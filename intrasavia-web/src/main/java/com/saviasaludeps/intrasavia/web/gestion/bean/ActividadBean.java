@@ -1,0 +1,353 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.web.gestion.bean;
+
+import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
+import com.saviasaludeps.intrasavia.dominio.gestion.Actividad;
+import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
+import com.saviasaludeps.intrasavia.dominio.registro.Persona;
+import com.saviasaludeps.intrasavia.web.gestion.servicio.ActividadServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import javax.annotation.PostConstruct;
+import javax.faces.bean.ManagedBean;
+import javax.faces.bean.ViewScoped;
+import org.primefaces.context.RequestContext;
+import org.primefaces.model.LazyDataModel;
+import org.primefaces.model.SortOrder;
+
+/**
+ *
+ * @author rpalacic (SystemTech Integral)
+ */
+@ManagedBean
+@ViewScoped
+public class ActividadBean extends Url {
+
+    private ActividadServicioIface vendedorServicio;
+    private Actividad objeto;
+    private List<Actividad> registros;
+    private LazyDataModel<Actividad> lazyActividad;
+
+    private List<Proyecto> listaProyectos;
+    private HashMap<Integer, Proyecto> hashProyectos;
+    private List<Tarea> listaTareas;
+    private List<Tarea> listaTareasFiltro;
+    private List<Tarea> listaTareasCrear;
+    private HashMap<Integer, Tarea> hashTareas;
+    private List<Persona> listaPersonas;
+    private HashMap<Integer, Persona> hashPersonas;
+    private HashMap<Integer, Persona> hashPersonasUsuario;
+
+    public ActividadBean() {
+        this.objeto = new Actividad();
+        Modulo mod = super.validarModulo(Modulo.ID_ACTIVIDADES);
+        if (mod == null) {
+            super.redireccionar("/system/home.faces");
+        } else {
+            super.setModulo(mod);
+            super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
+            if (super.isAccionAdicional1()) {
+                super.getParamConsulta().setUsuarioId(null);
+            } else {
+                super.getParamConsulta().setUsuarioId(super.getConexion().getUsuario().getId());
+            }
+            lazyActividad = new LazyDataModel<Actividad>() {
+
+                private List<Actividad> vendedores;
+
+                @Override
+                public List<Actividad> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                    getParamConsulta().setPrimerRegistro(primerRegistro);
+                    getParamConsulta().setRegistrosPagina(registrosPagina);
+                    getParamConsulta().setOrden(orden);
+                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setFiltros(filtros);
+                    refrescar();
+                    vendedores = getRegistros();
+                    setRowCount(getParamConsulta().getCantidadRegistros());
+                    return vendedores;
+                }
+
+                @Override
+                public Object getRowKey(Actividad vendedor) {
+                    return vendedor.getId();
+                }
+
+                @Override
+                public Actividad getRowData(String vendedorId) {
+                    Integer id = Integer.valueOf(vendedorId);
+                    for (Actividad vendedor : vendedores) {
+                        if (id.equals(vendedor.getId())) {
+                            return vendedor;
+                        }
+                    }
+                    return null;
+                }
+
+            };
+        }
+    }
+
+    @PostConstruct
+    public void postConstruct() {
+        getActividadServicio().cargaInial(this);
+        listar();
+    }
+
+    public Actividad getObjeto() {
+        return objeto;
+    }
+
+    public void setObjeto(Actividad objeto) {
+        this.objeto = objeto;
+    }
+
+    public List<Actividad> getRegistros() {
+        return registros;
+    }
+
+    public void setRegistros(List<Actividad> registros) {
+        this.registros = registros;
+    }
+
+    public LazyDataModel<Actividad> getLazyActividad() {
+        return lazyActividad;
+    }
+
+    public void setLazyActividad(LazyDataModel<Actividad> lazyActividad) {
+        this.lazyActividad = lazyActividad;
+    }
+
+    public ActividadServicioIface getVendedorServicio() {
+        return vendedorServicio;
+    }
+
+    public void setVendedorServicio(ActividadServicioIface vendedorServicio) {
+        this.vendedorServicio = vendedorServicio;
+    }
+
+    public List<Proyecto> getListaProyectos() {
+        return listaProyectos;
+    }
+
+    public void setListaProyectos(List<Proyecto> listaProyectos) {
+        this.listaProyectos = listaProyectos;
+    }
+
+    public HashMap<Integer, Proyecto> getHashProyectos() {
+        return hashProyectos;
+    }
+
+    public void setHashProyectos(HashMap<Integer, Proyecto> hashProyectos) {
+        this.hashProyectos = hashProyectos;
+    }
+
+    public List<Tarea> getListaTareas() {
+        return listaTareas;
+    }
+
+    public void setListaTareas(List<Tarea> listaTareas) {
+        this.listaTareas = listaTareas;
+    }
+
+    public List<Tarea> getListaTareasFiltro() {
+        return listaTareasFiltro;
+    }
+
+    public void setListaTareasFiltro(List<Tarea> listaTareasFiltro) {
+        this.listaTareasFiltro = listaTareasFiltro;
+    }
+
+    public List<Tarea> getListaTareasCrear() {
+        return listaTareasCrear;
+    }
+
+    public void setListaTareasCrear(List<Tarea> listaTareasCrear) {
+        this.listaTareasCrear = listaTareasCrear;
+    }
+
+    public HashMap<Integer, Tarea> getHashTareas() {
+        return hashTareas;
+    }
+
+    public void setHashTareas(HashMap<Integer, Tarea> hashTareas) {
+        this.hashTareas = hashTareas;
+    }
+
+    public List<Persona> getListaPersonas() {
+        return listaPersonas;
+    }
+
+    public void setListaPersonas(List<Persona> listaPersonas) {
+        this.listaPersonas = listaPersonas;
+    }
+
+    public HashMap<Integer, Persona> getHashPersonasUsuario() {
+        return hashPersonasUsuario;
+    }
+
+    public Persona getPersonaUsuario(Integer id) {
+        try {
+            return hashPersonasUsuario.get(id);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    public void setHashPersonasUsuario(HashMap<Integer, Persona> hashPersonasUsuario) {
+        this.hashPersonasUsuario = hashPersonasUsuario;
+    }
+
+    public HashMap<Integer, Persona> getHashPersonas() {
+        return hashPersonas;
+    }
+
+    public void setHashPersonas(HashMap<Integer, Persona> hashPersonas) {
+        this.hashPersonas = hashPersonas;
+    }
+
+    public ActividadServicioIface getActividadServicio() {
+        return vendedorServicio;
+    }
+
+    public void setActividadServicio(ActividadServicioIface vendedorServicio) {
+        this.vendedorServicio = vendedorServicio;
+    }
+
+    public void refrescar() {
+        super.setAccion(Url.ACCION_LISTAR);
+        getActividadServicio().Accion(this);
+    }
+
+    public void listar() {
+        super.setAccion(Url.ACCION_LISTAR);
+        getActividadServicio().Accion(this);
+        procesoFinal();
+    }
+
+    public void ver(int _id) {
+        getObjeto().setId(_id);
+        super.setAccion(ACCION_VER);
+        getActividadServicio().Accion(this);
+        RequestContext.getCurrentInstance().update("frmVer:panelVer");
+        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        procesoFinal();
+    }
+
+    public void crear() {
+        super.setAccion(ACCION_CREAR);
+        getActividadServicio().Accion(this);
+        String proyectoId = (String) getParamConsulta().getFiltros().get("proyecto.id");
+        if (proyectoId != null) {
+            getObjeto().setProyecto(getHashProyectos().get(Integer.parseInt(proyectoId)));
+        }
+        cargarTareas();
+        String tareaId = (String) getParamConsulta().getFiltros().get("tarea.id");
+        if (tareaId != null) {
+            getObjeto().setTarea(getHashTareas().get(Integer.parseInt(tareaId)));
+        }
+        getObjeto().setPersona(getPersonaUsuario(getConexion().getUsuario().getId()));
+        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
+        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+        procesoFinal();
+    }
+
+    public void guardar() {
+        super.setAccion(ACCION_GUARDAR);
+        getActividadServicio().Accion(this);
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
+        }
+        procesoFinal();
+    }
+
+    public void editar(int _id) {
+        getObjeto().setId(_id);
+        super.setAccion(ACCION_EDITAR);
+        getActividadServicio().Accion(this);
+        if (getObjeto().getTarea() != null) {
+            getObjeto().setTarea(getHashTareas().get(getObjeto().getTarea().getId()));
+        }
+        if (getObjeto().getPersona() != null) {
+            getObjeto().setPersona(getHashPersonas().get(getObjeto().getPersona().getId()));
+        }
+        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
+        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
+        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+        procesoFinal();
+    }
+
+    public void modificar() {
+        super.setAccion(ACCION_MODIFICAR);
+        getActividadServicio().Accion(this);
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+        }
+        procesoFinal();
+    }
+
+    public void borrar(int _id) {
+        getObjeto().setId(_id);
+        super.setAccion(ACCION_BORRAR);
+        getActividadServicio().Accion(this);
+        procesoFinal();
+    }
+
+    public void cargarTareas() {
+        List<Tarea> lista = new ArrayList();
+        if (getObjeto().getProyecto() != null) {
+            for (Tarea tar : listaTareas) {
+//                if (Objects.equals(tar.getProyecto().getId(), getObjeto().getProyecto().getId())
+//                        && Objects.equals(tar.getPersona().getUsuario().getId(), getConexion().getUsuario().getId())) {
+                if (Objects.equals(tar.getProyecto().getId(), getObjeto().getProyecto().getId())) {
+                    lista.add(tar);
+                }
+            }
+        }
+        setListaTareasCrear(lista);
+    }
+
+    public void cargarTareasFiltro() {
+        List<Tarea> lista = new ArrayList();
+        String proyectoId = (String) getParamConsulta().getFiltros().get("proyecto.id");
+        if (proyectoId != null) {
+            for (Tarea tar : listaTareas) {
+//                if (Objects.equals(tar.getProyecto().getId(), (Integer) Integer.parseInt(proyectoId))
+//                        && (Objects.equals(tar.getPersona().getUsuario().getId(), getConexion().getUsuario().getId())
+//                        || isAccionAdicional1())) {
+                if (Objects.equals(tar.getProyecto().getId(), (Integer) Integer.parseInt(proyectoId))) {
+                    lista.add(tar);
+                }
+            }
+        }
+        setListaTareasFiltro(lista);
+    }
+
+    private void procesoFinal() {
+        if (!super.isError()) {
+            crearLog(getObjeto().toString());
+            switch (getAccion()) {
+                case Url.ACCION_GUARDAR:
+                case Url.ACCION_MODIFICAR:
+                case Url.ACCION_BORRAR:
+                    RequestContext.getCurrentInstance().update("frmActividades");
+                    break;
+                case Url.ACCION_LISTAR:
+                    break;
+            }
+
+        }
+        generarMensajes();
+    }
+
+}

@@ -1,0 +1,340 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.web.registro.bean;
+
+import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
+import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
+import com.saviasaludeps.intrasavia.dominio.registro.Area;
+import com.saviasaludeps.intrasavia.dominio.registro.Persona;
+import com.saviasaludeps.intrasavia.web.registro.servicio.PersonaServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import javax.annotation.PostConstruct;
+import javax.faces.bean.ManagedBean;
+import javax.faces.bean.ViewScoped;
+import org.primefaces.context.RequestContext;
+import org.primefaces.model.LazyDataModel;
+import org.primefaces.model.SortOrder;
+
+/**
+ *
+ * @author rpalacic (SystemTech Integral)
+ */
+@ManagedBean
+@ViewScoped
+public class PersonaBean extends Url {
+
+    private PersonaServicioIface personaServicio;
+    private Persona objeto;
+    private List<Persona> registros;
+    private LazyDataModel<Persona> lazyPersona;
+
+    private List<Maestro> listaTiposDocumento;
+    private HashMap<Integer, Maestro> hashTiposDocumento;
+    private List<Maestro> listaCargos;
+    private HashMap<Integer, Maestro> hashCargos;
+    private List<Maestro> listaTiposPersona;
+    private HashMap<Integer, Maestro> hashTiposPersona;
+    private List<Area> listaAreas;
+    private HashMap<Integer, Area> hashAreas;
+    private List<Usuario> listaUsuarios;
+    private HashMap<Integer, Usuario> hashUsuarios;
+    private List<Perfil> listaPerfiles;
+
+    public PersonaBean() {
+        this.objeto = new Persona();
+        Modulo mod = super.validarModulo(Modulo.ID_PERSONAS);
+        super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
+        if (mod == null) {
+            super.redireccionar("/system/home.faces");
+        } else {
+            super.setModulo(mod);
+            lazyPersona = new LazyDataModel<Persona>() {
+
+                private List<Persona> personaes;
+                @Override
+                public List<Persona> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                    getParamConsulta().setPrimerRegistro(primerRegistro);
+                    getParamConsulta().setRegistrosPagina(registrosPagina);
+                    getParamConsulta().setOrden(orden);
+                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setFiltros(filtros);
+                    refrescar();
+                    personaes = getRegistros();
+                    setRowCount(getParamConsulta().getCantidadRegistros());
+                    return personaes;
+                }
+
+                @Override
+                public Object getRowKey(Persona persona) {
+                    return persona.getId();
+                }
+
+                @Override
+                public Persona getRowData(String personaId) {
+                    Integer id = Integer.valueOf(personaId);
+                    for (Persona persona : personaes) {
+                        if (id.equals(persona.getId())) {
+                            return persona;
+                        }
+                    }
+                    return null;
+                }
+
+            };
+        }
+    }
+
+    @PostConstruct
+    public void postConstruct() {
+        getPersonaServicio().cargaInial(this);
+        listar();
+    }
+
+    public Persona getObjeto() {
+        return objeto;
+    }
+
+    public void setObjeto(Persona objeto) {
+        this.objeto = objeto;
+    }
+
+    public List<Persona> getRegistros() {
+        return registros;
+    }
+
+    public void setRegistros(List<Persona> registros) {
+        this.registros = registros;
+    }
+
+    public LazyDataModel<Persona> getLazyPersona() {
+        return lazyPersona;
+    }
+
+    public void setLazyPersona(LazyDataModel<Persona> lazyPersona) {
+        this.lazyPersona = lazyPersona;
+    }
+
+    public List<Maestro> getListaTiposDocumento() {
+        return listaTiposDocumento;
+    }
+
+    public String getTipoDocumento(int id) {
+        try{
+            return hashTiposDocumento.get(id).getNombre();
+        }catch(Exception e){
+            return "";
+        }
+    }
+
+    public void setListaTiposDocumento(List<Maestro> listaTiposDocumento) {
+        this.listaTiposDocumento = listaTiposDocumento;
+    }
+
+    public HashMap<Integer, Maestro> getHashTiposDocumento() {
+        return hashTiposDocumento;
+    }
+
+    public void setHashTiposDocumento(HashMap<Integer, Maestro> hashTiposDocumento) {
+        this.hashTiposDocumento = hashTiposDocumento;
+    }
+
+    public List<Maestro> getListaCargos() {
+        return listaCargos;
+    }
+    
+    public String getCargo(int id) {
+        try{
+            return hashCargos.get(id).getNombre();
+        }catch(Exception e){
+            return "";
+        }
+    }
+
+    public void setListaCargos(List<Maestro> listaCargos) {
+        this.listaCargos = listaCargos;
+    }
+
+    public HashMap<Integer, Maestro> getHashCargos() {
+        return hashCargos;
+    }
+
+    public void setHashCargos(HashMap<Integer, Maestro> hashCargos) {
+        this.hashCargos = hashCargos;
+    }
+
+    public List<Maestro> getListaTiposPersona() {
+        return listaTiposPersona;
+    }
+    
+    public String getTipoPersona(int id) {
+        try{
+            return hashTiposPersona.get(id).getNombre();
+        }catch(Exception e){
+            return "";
+        }
+    }
+
+    public void setListaTiposPersona(List<Maestro> listaTiposPersona) {
+        this.listaTiposPersona = listaTiposPersona;
+    }
+
+    public HashMap<Integer, Maestro> getHashTiposPersona() {
+        return hashTiposPersona;
+    }
+
+    public void setHashTiposPersona(HashMap<Integer, Maestro> hashTiposPersona) {
+        this.hashTiposPersona = hashTiposPersona;
+    }
+
+    public List<Area> getListaAreas() {
+        return listaAreas;
+    }
+
+    public void setListaAreas(List<Area> listaAreas) {
+        this.listaAreas = listaAreas;
+    }
+
+    public HashMap<Integer, Area> getHashAreas() {
+        return hashAreas;
+    }
+
+    public void setHashAreas(HashMap<Integer, Area> hashAreas) {
+        this.hashAreas = hashAreas;
+    }
+
+    public List<Usuario> getListaUsuarios() {
+        return listaUsuarios;
+    }
+
+    public void setListaUsuarios(List<Usuario> listaUsuarios) {
+        this.listaUsuarios = listaUsuarios;
+    }
+
+    public HashMap<Integer, Usuario> getHashUsuarios() {
+        return hashUsuarios;
+    }
+    
+    public String getUsuario(int id) {
+        try{
+            return hashUsuarios.get(id).getUsuario();
+        }catch(Exception e){
+            return "";
+        }
+    }
+
+    public void setHashUsuarios(HashMap<Integer, Usuario> hashUsuarios) {
+        this.hashUsuarios = hashUsuarios;
+    }
+
+    public List<Perfil> getListaPerfiles() {
+        return listaPerfiles;
+    }
+
+    public void setListaPerfiles(List<Perfil> listaPerfiles) {
+        this.listaPerfiles = listaPerfiles;
+    }
+
+    public PersonaServicioIface getPersonaServicio() {
+        return personaServicio;
+    }
+
+    public void setPersonaServicio(PersonaServicioIface personaServicio) {
+        this.personaServicio = personaServicio;
+    }
+    
+    public void refrescar() {
+        super.setAccion(Url.ACCION_LISTAR);
+        getPersonaServicio().Accion(this);
+    }
+
+    public void listar() {
+        super.setAccion(Url.ACCION_LISTAR);
+        getPersonaServicio().Accion(this);
+        procesoFinal();
+    }
+
+    public void ver(int _id) {
+        getObjeto().setId(_id);
+        super.setAccion(ACCION_VER);
+        getPersonaServicio().Accion(this);
+        RequestContext.getCurrentInstance().update("frmVer:panelVer");
+        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        procesoFinal();
+    }
+
+    public void crear() {
+        super.setAccion(ACCION_CREAR);
+        getPersonaServicio().Accion(this);
+        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
+        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+        procesoFinal();
+    }
+
+    public void guardar() {
+        super.setAccion(ACCION_GUARDAR);
+        getPersonaServicio().Accion(this);
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
+        }
+        procesoFinal();
+    }
+
+    public void editar(int _id) {
+        getObjeto().setId(_id);
+        super.setAccion(ACCION_EDITAR);
+        getPersonaServicio().Accion(this);
+        if (getObjeto().getArea() != null) {
+            getObjeto().setArea(getHashAreas().get(getObjeto().getArea().getId()));
+        }
+        if (getObjeto().getUsuario() != null) {
+            getObjeto().setUsuario(getHashUsuarios().get(getObjeto().getUsuario().getId()));
+        }
+        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
+        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
+        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+        procesoFinal();
+    }
+
+    public void modificar() {
+        super.setAccion(ACCION_MODIFICAR);
+        getPersonaServicio().Accion(this);
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+        }
+        procesoFinal();
+    }
+
+    public void borrar(int _id) {
+        getObjeto().setId(_id);
+        super.setAccion(ACCION_BORRAR);
+        getPersonaServicio().Accion(this);
+        procesoFinal();
+    }
+
+    private void procesoFinal() {
+        if (!super.isError()) {
+            crearLog(getObjeto().toString());
+            switch (getAccion()) {
+                case Url.ACCION_GUARDAR:
+                case Url.ACCION_MODIFICAR:
+                case Url.ACCION_BORRAR:
+                    RequestContext.getCurrentInstance().update("frmPersonas");
+                    break;
+                case Url.ACCION_LISTAR:
+                    break;
+            }
+
+        }
+        generarMensajes();        
+    }
+    
+}

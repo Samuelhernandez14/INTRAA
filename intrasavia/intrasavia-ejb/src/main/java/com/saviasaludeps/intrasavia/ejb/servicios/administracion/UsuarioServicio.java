@@ -1,0 +1,408 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
+
+import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
+import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.negocio.administracion.UsuarioRemoto;
+import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
+import com.saviasaludeps.intrasavia.ejb.entidades.Perfiles;
+import com.saviasaludeps.intrasavia.ejb.entidades.Usuarios;
+import com.saviasaludeps.intrasavia.ejb.mensajes.Correo;
+import com.saviasaludeps.intrasavia.ejb.utilidades.Encrypt;
+import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import javax.ejb.Remote;
+import javax.ejb.Stateless;
+import javax.persistence.NoResultException;
+import javax.persistence.Query;
+
+/**
+ *
+ * @author raul-palacios
+ */
+@Stateless
+@Remote(UsuarioRemoto.class)
+public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
+
+    @Override
+    public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
+        int cant = 0;
+        try {
+            String strQuery = "SELECT COUNT(u) FROM Usuarios u "
+                    + "LEFT JOIN u.perfilesId p "
+                    + "WHERE u.empresasId.id = :empresa_id ";
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "usuario":
+                            strQuery += "AND u.usuario LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "correoElectronico":
+                            strQuery += "AND u.correoElectronico LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "nombre":
+                            strQuery += "AND u.nombre LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "activo":
+                            strQuery += "AND u.activo = " + (String) e.getValue() + " ";
+                            break;
+                        case "perfil.id":
+                            strQuery += "AND p.id = " + (String) e.getValue() + " ";
+                            break;
+                    }
+                }
+            }
+            cant = (int) (long) getEntityManager().createQuery(strQuery)
+                    .setParameter("empresa_id", paramConsulta.getEmpresaId())
+                    .getSingleResult();
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cant;
+    }
+
+    @Override
+    public List<Usuario> consultarLista(ParamConsulta paramConsulta) throws Exception {
+        List<Usuario> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM Usuarios u "
+                    + "LEFT JOIN u.perfilesId p "
+                    + "WHERE u.empresasId.id = :empresa_id ";
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "usuario":
+                            strQuery += "AND u.usuario LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "correoElectronico":
+                            strQuery += "AND u.correoElectronico LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "nombre":
+                            strQuery += "AND u.nombre LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "activo":
+                            strQuery += "AND u.activo = " + (String) e.getValue() + " ";
+                            break;
+                        case "perfil.id":
+                            strQuery += "AND p.id = " + (String) e.getValue() + " ";
+                            break;
+                    }
+                }
+            }
+            strQuery += "ORDER BY ";
+            if (paramConsulta.getOrden() != null) {
+                strQuery += "u." + paramConsulta.getOrden() + " "
+                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+            } else {
+                strQuery += "u.usuario ASC";
+            }
+            List<Usuarios> list = getEntityManager().createQuery(strQuery)
+                    .setFirstResult(paramConsulta.getPrimerRegistro())
+                    .setMaxResults(paramConsulta.getRegistrosPagina())
+                    .setParameter("empresa_id", paramConsulta.getEmpresaId())
+                    .getResultList();
+            for (Object obj : list) {
+                Usuario usu = UsuarioServicio.castEntidadNegocio((Usuarios) ((Object[]) obj)[0]);
+                usu.setPerfil(PerfilServicio.castEntidadNegocio((Perfiles) ((Object[]) obj)[1]));
+                listResult.add(usu);
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    @Override
+    public Usuario consultar(int id) throws Exception {
+        Usuario objRes = null;
+        try {
+            objRes = castEntidadNegocio((Usuarios) getEntityManager().find(Usuarios.class, id));
+        } catch (NoResultException e) {
+            objRes = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return objRes;
+    }
+
+    @Override
+    public int insertar(Usuario obj) throws Exception {
+        int _id = 0;
+        try {
+            _id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
+            obj.setId(_id);
+        } catch (NoResultException e) {
+            _id = 0;
+        } catch (Exception e) {
+            Exception(INSERTAR, e, "El nombre de usuario ya existe.");
+        } finally {
+            cerrarEntityManager();
+        }
+        return _id;
+    }
+
+    @Override
+    public void actualizar(Usuario per) throws Exception {
+        try {
+            String hql = "UPDATE Usuarios SET"
+                    + " perfilesId.id = :perfiles,"
+                    + " usuario = :usuario,"
+                    + " nombre = :nombre,"
+                    + " correoElectronico = :correo_electronico,"
+                    + " telefono = :telefono,"
+                    + " celular = :celular,"
+                    + " activo = :activo"
+                    + " WHERE id = :id";
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("perfiles", per.getPerfil().getId());
+            query.setParameter("usuario", per.getUsuario());
+            query.setParameter("nombre", per.getNombre());
+            query.setParameter("correo_electronico", per.getCorreoElectronico());
+            query.setParameter("telefono", per.getTelefono());
+            query.setParameter("celular", per.getCelular());
+            query.setParameter("activo", per.isActivo());
+            query.setParameter("id", per.getId());
+            query.executeUpdate();
+        } catch (NoResultException e) {
+
+        } catch (Exception e) {
+            Exception(INSERTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+    }
+    
+    @Override
+    public void registroConexion(Usuario obj) throws Exception {
+        try {
+            String hql = "UPDATE Usuarios SET"
+                    + " fechaUltimoIngreso = :fechaUltimoIngreso"
+                    + " WHERE id = :id";
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("fechaUltimoIngreso", new Date());
+            query.setParameter("id", obj.getId());
+            query.executeUpdate();
+        } catch (NoResultException e) {
+
+        } catch (Exception e) {
+            Exception(INSERTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+    }
+
+    @Override
+    public Usuario eliminar(int id) throws Exception {
+        Usuario obj = null;
+        try {
+            Usuarios ent = getEntityManager().find(Usuarios.class, id);
+            if (ent != null) {
+                obj = castEntidadNegocio(ent);
+                getEntityManager().remove(ent);
+            }
+        } catch (NoResultException e) {
+            obj = null;
+        } catch (Exception e) {
+            Exception(ELIMINAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return obj;
+    }
+
+    @Override
+    public Usuario validarUsuario(Usuario per) throws Exception {
+        Usuario objRes = null;
+        try {
+            String hql = "FROM Usuarios"
+                    + " WHERE id=:id"
+                    + " AND contrasena=:contrasena";
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("id", per.getId());
+            query.setParameter("contrasena", Encrypt.sha512(per.getContrasena()));
+            objRes = castEntidadNegocio((Usuarios) query.getSingleResult());
+        } catch (NoResultException e) {
+            objRes = null;
+        } catch (Exception e) {
+            Exception(ELIMINAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return objRes;
+    }
+
+    @Override
+    public void cambioContrasena(Usuario obj) throws Exception {
+        try {
+            String hql = "UPDATE Usuarios SET"
+                    + " contrasena=:contrasena"
+                    + " WHERE id=:id";
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("id", obj.getId());
+            query.setParameter("contrasena", Encrypt.sha512(obj.getContrasena()));
+            query.executeUpdate();
+        } catch (Exception e) {
+            Exception("Cambio Contraseña", e);
+        } finally {
+            cerrarEntityManager();
+        }
+    }
+
+    @Override
+    public void restaurarContrasena(Usuario obj) throws Exception {
+        try {
+            String hql = "UPDATE Usuarios SET"
+                    + " contrasena=:contrasena"
+                    + " WHERE id=:id";
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("id", obj.getId());
+            query.setParameter("contrasena", Encrypt.sha512(obj.getContrasena()));
+            query.executeUpdate();
+            new Thread(new Correo(obj.getCorreoElectronico(), obj.getEncabezado(), obj.getMensaje())).start();
+//            new Correo().envio(obj.getCorreoElectronico(), obj.getEncabezado(), obj.getMensaje());
+        } catch (NoResultException e) {
+
+        } catch (Exception e) {
+            Exception("Cambio Contraseña", e);
+        } finally {
+            cerrarEntityManager();
+        }
+    }
+
+    @Override
+    public List<Usuario> consultarPorEmpresa(int empresaId) throws Exception {
+        List<Usuario> listResult = new ArrayList();
+        String strQuery = "FROM Usuarios"
+                + " WHERE empresasId.id = :empresa_id"
+                + " ORDER BY nombre, usuario";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            query.setParameter("empresa_id", empresaId);
+            List<Usuarios> list = query.getResultList();
+            for (Usuarios obj : list) {
+                listResult.add(castEntidadNegocio(obj));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception("Consulta de registros", e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+    
+    @Override
+    public Usuario consultarPorUsuario(String usuario) throws Exception {
+        Usuario obj = null;
+        String strQuery = "FROM Usuarios"
+                + " WHERE usuario = :usuario";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            query.setParameter("usuario", usuario);
+            obj = castEntidadNegocio((Usuarios) query.getSingleResult());
+        } catch (NoResultException e) {
+            obj = null;
+        } catch (Exception e) {
+            obj = null;
+        } finally {
+            cerrarEntityManager();
+        }
+        return obj;
+    }
+    
+    @Override
+    public HashMap<Integer, Usuario> consultarHashTodos(int empresaId) throws Exception{
+        HashMap<Integer, Usuario> hashUsuarios = new HashMap();
+        String strQuery = "FROM Usuarios u"
+                + " LEFT JOIN u.perfilesId p"
+                + " WHERE u.empresasId.id = :empresa_id";
+        try{
+            Query query = getEntityManager().createQuery(strQuery);
+            query.setParameter("empresa_id", empresaId);
+            List<Object> list = query.getResultList();
+            for (Object obj : list) {
+                Usuario usu = UsuarioServicio.castEntidadNegocio((Usuarios)((Object[]) obj)[0]);
+                usu.setPerfil(PerfilServicio.castEntidadNegocio((Perfiles) ((Object[]) obj)[1]));
+                hashUsuarios.put(usu.getId(), usu);
+            }
+        } catch (NoResultException e) {
+            hashUsuarios = new HashMap();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return hashUsuarios;
+    }
+
+    public static Usuario castEntidadNegocio(Usuarios per) {
+        Usuario obj = new Usuario();
+        obj.setEmpresa(new Empresa(per.getEmpresasId().getId()));
+        obj.setId(per.getId());
+        obj.setUsuario(per.getUsuario());
+        obj.setNombre(per.getNombre());
+        obj.setCorreoElectronico(per.getCorreoElectronico());
+        obj.setTelefono(per.getTelefono());
+        obj.setCelular(per.getCelular());
+        obj.setActivo(per.getActivo());
+        obj.setFechaInicio(per.getFechaInicio());
+        obj.setFechaFin(per.getFechaFin());
+        obj.setPerfil(new Perfil(per.getPerfilesId().getId()));
+        obj.setFechaUltimoIngreso(per.getFechaUltimoIngreso());
+        //Auditoría
+        obj.setUsuarioCrea(per.getUsuarioCrea());
+        obj.setTerminalCrea(per.getTerminalCrea());
+        obj.setFechaHoraCrea(per.getFechaHoraCrea());
+        obj.setUsuarioModifica(per.getUsuarioModifica());
+        obj.setTerminalModifica(per.getTerminalModifica());
+        obj.setFechaHoraModifica(per.getFechaHoraModifica());
+        return obj;
+    }
+
+    public static Usuarios castNegocioEntidad(Usuario obj) {
+        Usuarios per = new Usuarios();
+        per.setEmpresasId(new Empresas(obj.getEmpresa().getId()));
+        per.setId(obj.getId());
+        per.setUsuario(obj.getUsuario());
+        per.setNombre(obj.getNombre());
+        per.setCorreoElectronico(obj.getCorreoElectronico());
+        per.setTelefono(obj.getTelefono());
+        per.setCelular(obj.getCelular());
+        per.setActivo(obj.isActivo());
+        per.setFechaInicio(obj.getFechaInicio());
+        per.setFechaFin(obj.getFechaFin());
+        per.setPerfilesId(PerfilServicio.castNegocioEntidad(obj.getPerfil()));
+        per.setContrasena(Encrypt.sha512(obj.getContrasena()));
+        per.setFechaUltimoIngreso(obj.getFechaUltimoIngreso());
+        //Auditoria
+        per.setUsuarioCrea(obj.getUsuarioCrea());
+        per.setTerminalCrea(obj.getTerminalCrea());
+        per.setFechaHoraCrea(obj.getFechaHoraCrea());
+        per.setUsuarioModifica(obj.getUsuarioModifica());
+        per.setTerminalModifica(obj.getTerminalModifica());
+        per.setFechaHoraModifica(obj.getFechaHoraModifica());
+        return per;
+    }
+
+}

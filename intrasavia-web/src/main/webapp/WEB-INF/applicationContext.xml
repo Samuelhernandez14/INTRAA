@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans 
+        http://www.springframework.org/schema/beans/spring-beans-4.0.xsd
+       http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-4.0.xsd">
+
+    <!--SERVICES-->
+    <bean id="conexionServicio" class="com.saviasaludeps.intrasavia.web.administracion.servicio.ConexionServicioImpl">
+    </bean>
+    <bean id="empresaServicio" class="com.saviasaludeps.intrasavia.web.administracion.servicio.EmpresaServicioImpl">
+    </bean>
+    <bean id="logServicio" class="com.saviasaludeps.intrasavia.web.administracion.servicio.LogServicioImpl">
+    </bean>
+    <bean id="maestroServicio" class="com.saviasaludeps.intrasavia.web.administracion.servicio.MaestroServicioImpl">
+    </bean>
+    <bean id="moduloServicio" class="com.saviasaludeps.intrasavia.web.administracion.servicio.ModuloServicioImpl">
+    </bean>
+    <bean id="perfilServicio" class="com.saviasaludeps.intrasavia.web.administracion.servicio.PerfilServicioImpl">
+    </bean>
+    <bean id="ubicacionServicio" class="com.saviasaludeps.intrasavia.web.administracion.servicio.UbicacionServicioImpl">
+    </bean>
+    <bean id="usuarioServicio" class="com.saviasaludeps.intrasavia.web.administracion.servicio.UsuarioServicioImpl">
+    </bean>
+    <bean id="calendarioServicio" class="com.saviasaludeps.intrasavia.web.administracion.servicio.CalendarioServicioImpl">
+    </bean>
+    
+    <bean id="sedeServicio" class="com.saviasaludeps.intrasavia.web.registro.servicio.SedeServicioImpl">
+    </bean>
+    <bean id="zonaServicio" class="com.saviasaludeps.intrasavia.web.registro.servicio.ZonaServicioImpl">
+    </bean>
+    
+    <bean id="baseDatosServicio" class="com.saviasaludeps.intrasavia.web.reporteador.servicio.BaseDatosServicioImpl">
+    </bean>
+    <bean id="informeServicio" class="com.saviasaludeps.intrasavia.web.reporteador.servicio.InformeServicioImpl">
+    </bean>
+    <bean id="visualizacionServicio" class="com.saviasaludeps.intrasavia.web.reporteador.servicio.VisualizacionServicioImpl">
+    </bean>
+    
+    <bean id="proveedorServicio" class="com.saviasaludeps.intrasavia.web.registro.servicio.ProveedorServicioImpl">
+    </bean>
+    <bean id="areaServicio" class="com.saviasaludeps.intrasavia.web.registro.servicio.AreaServicioImpl">
+    </bean>
+    <bean id="personaServicio" class="com.saviasaludeps.intrasavia.web.registro.servicio.PersonaServicioImpl">
+    </bean>
+    <bean id="sistemaServicio" class="com.saviasaludeps.intrasavia.web.registro.servicio.SistemaServicioImpl">
+    </bean>
+    
+    <bean id="proyectoServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.ProyectoServicioImpl">
+    </bean>
+    <bean id="tareaServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.TareaServicioImpl">
+    </bean>
+    <bean id="actividadServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.ActividadServicioImpl">
+    </bean>
+    <bean id="gestionActividadServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.GestionActividadServicioImpl">
+    </bean>
+    
+    <bean id="feProveedorServicio" class="com.saviasaludeps.intrasavia.web.facturacion.servicio.FeProveedorServicioImpl">
+    </bean>    
+    <bean id="feFacturaServicio" class="com.saviasaludeps.intrasavia.web.facturacion.servicio.FeFacturaServicioImpl">
+    </bean>
+    
+    <bean id="contratoServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.ContratoServicioImpl">
+    </bean>
+    
+    <bean id="recursoServicio" class="com.saviasaludeps.intrasavia.web.interno.servicio.RecursoServicioImpl">
+    </bean>
+	
+	<bean id="tutelaServicio" class="com.saviasaludeps.intrasavia.web.tutela.servicio.TutelaServicioImpl">
+    </bean>
+    
+    
+    <!--bean id="propertyConfigurer"
+          class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"
+          p:location="/WEB-INF/jdbc.properties" />
+
+<bean id="dataSource"
+    class="org.springframework.jdbc.datasource.DriverManagerDataSource"
+    p:driverClassName="${jdbc.driverClassName}"
+    p:url="${jdbc.url}"
+    p:username="${jdbc.username}"
+    p:password="${jdbc.password}" /-->
+
+    <!-- ADD PERSISTENCE SUPPORT HERE (jpa, hibernate, etc) -->
+
+</beans>

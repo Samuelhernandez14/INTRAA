@@ -1,0 +1,264 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.ejb.servicios.registro;
+
+import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
+import com.saviasaludeps.intrasavia.ejb.entidades.Areas;
+import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
+import com.saviasaludeps.intrasavia.dominio.registro.Area;
+import com.saviasaludeps.intrasavia.dominio.registro.Persona;
+import com.saviasaludeps.intrasavia.ejb.entidades.Personas;
+import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import javax.ejb.Local;
+import javax.ejb.Remote;
+import javax.ejb.Stateless;
+import javax.persistence.NoResultException;
+
+/**
+ *
+ * @author raul-palacios
+ */
+@Stateless
+@Remote(AreaRemoto.class)
+@Local(AreaLocal.class)
+public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRemoto {
+
+    @Override
+    public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
+        int cant = 0;
+        try {
+            String strQuery = "SELECT COUNT(a) FROM Areas a "
+                    + "WHERE a.empresasId.id = :empresa_id ";
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "nombre":
+                            strQuery += "AND a.nombre LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                    }
+                }
+            }
+            cant = (int) (long) getEntityManager().createQuery(strQuery)
+                    .setParameter("empresa_id", paramConsulta.getEmpresaId())
+                    .getSingleResult();
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cant;
+    }
+
+    @Override
+    public List<Area> consultarLista(ParamConsulta paramConsulta) throws Exception {
+        List<Area> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM Areas a "
+                    + "WHERE a.empresasId.id = :empresa_id ";
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "nombre":
+                            strQuery += "AND a.nombre LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                    }
+                }
+            }
+            strQuery += "ORDER BY ";
+            if (paramConsulta.getOrden() != null) {
+                strQuery += "a." + paramConsulta.getOrden() + " "
+                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+            } else {
+                strQuery += "a.nombre ASC";
+            }
+            List<Areas> list = getEntityManager().createQuery(strQuery)
+                    .setFirstResult(paramConsulta.getPrimerRegistro())
+                    .setMaxResults(paramConsulta.getRegistrosPagina())
+                    .setParameter("empresa_id", paramConsulta.getEmpresaId())
+                    .getResultList();
+            for (Areas per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    @Override
+    public Area consultar(int id) throws Exception {
+        Area objRes = null;
+        try {
+            objRes = castEntidadNegocio((Areas) getEntityManager().find(Areas.class, id));
+        } catch (NoResultException e) {
+            objRes = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return objRes;
+    }
+
+    @Override
+    public int insertar(Area obj) throws Exception {
+        int _id = 0;
+        try {
+            _id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
+            obj.setId(_id);
+        } catch (NoResultException e) {
+            _id = 0;
+        } catch (Exception e) {
+            Exception(INSERTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return _id;
+    }
+
+    @Override
+    public void actualizar(Area obj) throws Exception {
+        try {
+            getEntityManager().merge(castNegocioEntidad(obj));
+        } catch (NoResultException e) {
+
+        } catch (Exception e) {
+            Exception(ACTUALIZAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+    }
+
+    @Override
+    public Area eliminar(int id) throws Exception {
+        Area obj = null;
+        try {
+            Areas ent = getEntityManager().find(Areas.class, id);
+            if (ent != null) {
+                obj = castEntidadNegocio(ent);
+                getEntityManager().remove(ent);
+            }
+        } catch (NoResultException e) {
+            obj = null;
+        } catch (Exception e) {
+            Exception(ELIMINAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return obj;
+    }
+
+    @Override
+    public List<Area> consultarTodas(int empresaId) throws Exception {
+        List<Area> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM Areas a "
+                    + "WHERE a.empresasId.id = :empresa_id "
+                    + "ORDER BY a.nombre ASC";
+            List<Areas> list = getEntityManager().createQuery(strQuery)
+                    .setParameter("empresa_id", empresaId)
+                    .getResultList();
+            for (Areas per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    @Override
+    public HashMap<Integer, Area> consultarHashTodos(int empresaId) throws Exception {
+        HashMap<Integer, Area> hashAreas = new HashMap();
+        String strQuery = "FROM Areas a "
+                + "WHERE a.empresasId.id = :empresa_id "
+                + "ORDER BY a.nombre ASC";
+        try {
+            List<Areas> list = getEntityManager().createQuery(strQuery)
+                    .setParameter("empresa_id", empresaId)
+                    .getResultList();
+            for (Areas per : list) {
+                Area area = castEntidadNegocio(per);
+                hashAreas.put(area.getId(), area);
+            }
+        } catch (NoResultException e) {
+            hashAreas = new HashMap();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return hashAreas;
+    }
+
+    public static Area castEntidadNegocio(Areas per) {
+        Area obj = new Area();
+        obj.setId(per.getId());
+        obj.setEmpresa(new Empresa(per.getEmpresasId().getId()));
+        obj.setNombre(per.getNombre());
+        obj.setDescripcion(per.getDescripcion());
+        if (per.getAreasId() != null) {
+            Area area = new Area(per.getAreasId().getId());
+            area.setNombre(per.getAreasId().getNombre());
+            area.setDescripcion(per.getAreasId().getDescripcion());
+            obj.setArea(area);
+        }
+        if (per.getPersonasId() != null) {
+            Persona persona = new Persona(per.getPersonasId().getId());
+            persona.setNombres(per.getPersonasId().getNombres());
+            persona.setApellidos(per.getPersonasId().getApellidos());
+            persona.setNombreCompleto(per.getPersonasId().getNombreCompleto());
+            obj.setPersona(persona);
+        }
+        //Auditoría
+        obj.setUsuarioCrea(per.getUsuarioCrea());
+        obj.setTerminalCrea(per.getTerminalCrea());
+        obj.setFechaHoraCrea(per.getFechaHoraCrea());
+        obj.setUsuarioModifica(per.getUsuarioModifica());
+        obj.setTerminalModifica(per.getTerminalModifica());
+        obj.setFechaHoraModifica(per.getFechaHoraModifica());
+        return obj;
+    }
+
+    public static Areas castNegocioEntidad(Area obj) {
+        Areas per = new Areas();
+        per.setId(obj.getId());
+        per.setEmpresasId(new Empresas(obj.getEmpresa().getId()));
+        per.setNombre(obj.getNombre());
+        per.setDescripcion(obj.getDescripcion());
+        if (obj.getArea() != null) {
+            per.setAreasId(new Areas(obj.getArea().getId()));
+        }
+        if (obj.getPersona() != null) {
+            per.setPersonasId(new Personas(obj.getPersona().getId()));
+        }
+        //Auditoria
+        per.setUsuarioCrea(obj.getUsuarioCrea());
+        per.setTerminalCrea(obj.getTerminalCrea());
+        per.setFechaHoraCrea(obj.getFechaHoraCrea());
+        per.setUsuarioModifica(obj.getUsuarioModifica());
+        per.setTerminalModifica(obj.getTerminalModifica());
+        per.setFechaHoraModifica(obj.getFechaHoraModifica());
+        return per;
+    }
+
+}

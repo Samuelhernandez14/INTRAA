@@ -1,0 +1,497 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <ui:define name="bodyJR">
+        <center>
+            <h:form id="frmPersonas">
+                <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="#{personaBean.modulo.descripcion}">#{personaBean.modulo.nombre}</span>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{personaBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{personaBean.refrescar()}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{personaBean.accionCrear}" title="Crear" actionListener="#{personaBean.crear()}" icon="ui-icon-document"/>
+                    </f:facet>
+                </p:toolbar>
+                <p:dataTable var="obj" value="#{personaBean.lazyPersona}" paginator="true" rows="#{personaBean.tamanoPagina}" 
+                             emptyMessage="No se encontraron registros"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                             widgetVar="tablaWidget"
+                             rowKey="#{obj.id}" reflow="true">
+                    
+                    <p:column headerText="Tipo" filterBy="#{obj.maeTipo}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{personaBean.listaTiposPersona}" var="tipo" itemValue="#{tipo.id}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{personaBean.getTipoPersona(obj.maeTipo)}"/>
+                    </p:column>
+
+                    <p:column headerText="Documento" filterBy="#{obj.documento}">
+                        <f:facet name="filter">
+                            <p:inputText label="Documento" maxlength="16" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.documento}"/>
+                    </p:column>
+                    
+                    <p:column headerText="Nombres" sortBy="#{obj.nombres}" filterBy="#{obj.nombres}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nombres" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.nombres}" title="#{obj.nombres}"/>
+                    </p:column>
+                    
+                    <p:column headerText="Apellidos" sortBy="#{obj.apellidos}" filterBy="#{obj.apellidos}">
+                        <f:facet name="filter">
+                            <p:inputText label="Apellidos" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.apellidos}" title="#{obj.apellidos}"/>
+                    </p:column>
+
+                    <p:column headerText="Area" filterBy="#{obj.area.id}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{personaBean.listaAreas}" var="area" itemValue="#{area.id}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText title="#{obj.area.descripcion}" value="#{obj.area.nombre}"/>
+                    </p:column>
+
+                    <p:column headerText="Cargo">
+                        <h:outputText value="#{personaBean.getCargo(obj.maeCargo)}"/>
+                    </p:column>
+
+                    <p:column headerText="F.H. Registro" sortBy="#{obj.fechaHoraCrea}" >
+                        <h:outputText value="#{obj.fechaHoraCrea}" title="#{obj.fechaHoraCrea}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+
+                    <p:column style="text-align: center;">
+                        <f:facet name="header">
+                            <h:outputText value="Acciones"/>
+                        </f:facet>    
+                        <p:commandButton rendered="#{personaBean.accionVer}" title="Ver" actionListener="#{personaBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{personaBean.accionEditar}" title="Editar" actionListener="#{personaBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{personaBean.accionBorrar}" title="Borrar" action="#{personaBean.borrar(obj.id)}" icon="ui-icon-trash">
+                            <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                        </p:commandButton>
+                    </p:column>
+
+                </p:dataTable>
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                    <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
+                </p:confirmDialog>
+            </h:form>
+
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
+                <h:form id="frmVer">
+                    <p:panelGrid id="panelVer">
+                        
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Tipo" />
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:outputLabel value="#{personaBean.getTipoPersona(personaBean.objeto.maeTipo)}" />
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Tipo Documento" />
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{personaBean.getTipoDocumento(personaBean.objeto.maeTipoDocumento)}" />
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Documento" />
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{personaBean.objeto.documento}" />
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nombres" />
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{personaBean.objeto.nombres}" />
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Apellidos" />
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{personaBean.objeto.apellidos}" />
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Teléfono" />
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{personaBean.objeto.telefono}" />
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Celular" />
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{personaBean.objeto.celular}" />
+                            </p:column>
+                        </p:row>
+                        
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Correo Electrónico" />
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:outputLabel value="#{personaBean.objeto.correoElectronico}" />
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Area" />
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:outputLabel value="#{personaBean.objeto.area.nombre}" />
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Cargo" />
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:outputLabel value="#{personaBean.getCargo(personaBean.objeto.maeCargo)}" />
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Usuario" />
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{personaBean.getUsuario(personaBean.objeto.usuario.id)}" />
+                            </p:column>
+                        </p:row>
+
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                        <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
+                                    </h:panelGroup>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
+                <h:form id="frmCrear">
+                    <p:panelGrid id="panelCrear">
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Tipo" for="tipo" />
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectOneMenu id="tipo" label="Tipo" required="true" value="#{personaBean.objeto.maeTipo}" effect="fold" editable="fase" style="width: 300px;" rendered="true">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItems value="#{personaBean.listaTiposPersona}" var="tipo" itemValue="#{tipo.id}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}" />
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Tipo Documento" for="tipoDocumento" />
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" required="true" value="#{personaBean.objeto.maeTipoDocumento}" effect="fold" editable="fase" style="width: 170px;">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItems value="#{personaBean.listaTiposDocumento}" var="tipDoc" itemValue="#{tipDoc.id}" itemLabel="#{tipDoc.nombre}" itemDescription="#{tipDoc.descripcion}" />
+                                </p:selectOneMenu>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Documento" for="documento" />
+                            </p:column>
+                            <p:column>
+                                <p:inputText id="documento" label="Documento" value="#{personaBean.objeto.documento}" size="20" maxlength="16" required="true">
+                                </p:inputText>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nombres" for="nombres" />
+                            </p:column>
+                            <p:column>
+                                <p:inputText id="nombres" label="Nombres" value="#{personaBean.objeto.nombres}" size="30" maxlength="32" required="true">
+                                </p:inputText>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Apellidos" for="apellidos" />
+                            </p:column>
+                            <p:column>
+                                <p:inputText id="apellidos" label="Apellidos" value="#{personaBean.objeto.apellidos}" size="30" maxlength="32" required="true">
+                                </p:inputText>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Teléfono" for="telefono" />
+                            </p:column>
+                            <p:column>
+                                <p:inputText id="telefono" label="Teléfono" value="#{personaBean.objeto.telefono}" size="16" maxlength="16">
+                                </p:inputText>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Celular" for="celular" />
+                            </p:column>
+                            <p:column>
+                                <p:inputText id="celular" label="Celular" value="#{personaBean.objeto.celular}" size="16" maxlength="16" required="true">
+                                </p:inputText>
+                            </p:column>
+                        </p:row>
+                        
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Correo Electrónico" for="email" />
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:inputText id="email" label="Correo Electrónico" value="#{personaBean.objeto.correoElectronico}" size="50" maxlength="64" required="true">
+                                    <f:validator validatorId="validarCorreo"/>
+                                </p:inputText>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Area" for="area"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="area" label="Area" value="#{personaBean.objeto.area}" converter="areaConverterPersona" effect="fold" editable="fase" style="width:300px;" required="true">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{personaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Cargo" for="cargo" />
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="cargo" label="Cargo" required="true" value="#{personaBean.objeto.maeCargo}" effect="fold" editable="fase" style="width: 300px;">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItems value="#{personaBean.listaCargos}" var="cargo" itemValue="#{cargo.id}" itemLabel="#{cargo.nombre}" itemDescription="#{cargo.descripcion}" />
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+                        
+                        <p:row>
+                            <p:column style="text-align: center;" styleClass="ui-widget-header">
+                                <p:outputLabel value="Asignar Usuario" for="asignarUsuario"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneRadio id="asignarUsuario" label="Asignar Usuario" value="#{personaBean.objeto.usuarioAsignado}">
+                                    <f:selectItem itemLabel="Si" itemValue="true" />
+                                    <f:selectItem itemLabel="No" itemValue="false" />
+                                </p:selectOneRadio>
+                            </p:column>
+                        </p:row>
+                        
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nombre de Usuario" for="usuario"/>
+                            </p:column>
+                            <p:column>
+                                <p:inputText id="usuario" label="Nombre de Usuario" value="#{personaBean.objeto.usuarioNombre}" style="width: 200px;" maxlength="16">
+                                </p:inputText>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Perfil" for="perfil"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="perfil" label="Perfil" value="#{personaBean.objeto.perfil}" style="width: 200px;" converter="perfilConverterPersona"  effect="fold" editable="false">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItems value="#{personaBean.listaPerfiles}" var="perf" itemValue="#{perf}" itemLabel="#{perf.nombre}" itemDescription="#{perf.descripcion}" />
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+                        
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                        <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
+                                        <p:remoteCommand name="guardarRemote" action ="#{personaBean.guardar}" update="panelCrear"/>
+                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                    </h:panelGroup>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
+                <h:form id="frmEditar">
+                    <p:panelGrid id="panelEditar">
+                        <h:inputHidden id="id" value="#{personaBean.objeto.id}" />
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Tipo" for="tipo" />
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectOneMenu id="tipo" label="Tipo" required="true" value="#{personaBean.objeto.maeTipo}" effect="fold" editable="fase" style="width: 300px;" rendered="true">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItems value="#{personaBean.listaTiposPersona}" var="tipo" itemValue="#{tipo.id}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}" />
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+                        
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Tipo Documento" for="tipoDocumento" />
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" required="true" value="#{personaBean.objeto.maeTipoDocumento}" effect="fold" editable="fase" style="width: 170px;">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItems value="#{personaBean.listaTiposDocumento}" var="tipDoc" itemValue="#{tipDoc.id}" itemLabel="#{tipDoc.nombre}" itemDescription="#{tipDoc.descripcion}" />
+                                </p:selectOneMenu>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Documento" for="documento" />
+                            </p:column>
+                            <p:column>
+                                <p:inputText id="documento" label="Documento" value="#{personaBean.objeto.documento}" size="20" maxlength="16" required="true">
+                                </p:inputText>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nombres" for="nombres" />
+                            </p:column>
+                            <p:column>
+                                <p:inputText id="nombres" label="Nombres" value="#{personaBean.objeto.nombres}" size="30" maxlength="32" required="true">
+                                </p:inputText>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Apellidos" for="apellidos" />
+                            </p:column>
+                            <p:column>
+                                <p:inputText id="apellidos" label="Apellidos" value="#{personaBean.objeto.apellidos}" size="30" maxlength="32" required="true">
+                                </p:inputText>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Teléfono" for="telefono" />
+                            </p:column>
+                            <p:column>
+                                <p:inputText id="telefono" label="Teléfono" value="#{personaBean.objeto.telefono}" size="16" maxlength="16">
+                                </p:inputText>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Celular" for="celular" />
+                            </p:column>
+                            <p:column>
+                                <p:inputText id="celular" label="Celular" value="#{personaBean.objeto.celular}" size="16" maxlength="16" required="true">
+                                </p:inputText>
+                            </p:column>
+                        </p:row>
+                        
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Correo Electrónico" for="email" />
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:inputText id="email" label="Correo Electrónico" value="#{personaBean.objeto.correoElectronico}" size="50" maxlength="64" required="true">
+                                    <f:validator validatorId="validarCorreo"/>
+                                </p:inputText>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Area" for="area"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectOneMenu id="area" label="Area" value="#{personaBean.objeto.area}" converter="areaConverterPersona" effect="fold" editable="fase" style="width:300px;" required="true">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{personaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Cargo" for="cargo" />
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectOneMenu id="cargo" label="Cargo" required="true" value="#{personaBean.objeto.maeCargo}" effect="fold" editable="fase" style="width: 300px;">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItems value="#{personaBean.listaCargos}" var="cargo" itemValue="#{cargo.id}" itemLabel="#{cargo.nombre}" itemDescription="#{cargo.descripcion}" />
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Usuario" for="usuario"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="usuario" label="Usuario" value="#{personaBean.objeto.usuario}" converter="usuarioConverterPersona" effect="fold" editable="fase" style="width:150px;">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{personaBean.listaUsuarios}" var="usuario" itemValue="#{usuario}" itemLabel="#{usuario.usuario}" itemDescription="#{usuario.nombre}"/>
+                                </p:selectOneMenu>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                
+                            </p:column>
+                            <p:column>
+                                
+                            </p:column>
+                        </p:row>
+
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                        <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
+                                        <p:remoteCommand name="modificarRemote" action="#{personaBean.modificar}" update="panelEditar" />
+                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                    </h:panelGroup>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+        </center>
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,270 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <ui:define name="bodyJR">
+        <center>
+            <h:form id="frmRecursos">
+                <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="#{recursoBean.modulo.descripcion}">#{recursoBean.modulo.nombre}</span>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{recursoBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{recursoBean.refrescar}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{recursoBean.accionCrear}" title="Crear" actionListener="#{recursoBean.crear}" icon="ui-icon-document"/>
+                    </f:facet>
+                </p:toolbar>
+                <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{recursoBean.lazyRecurso}" rowKey="#{obj.id}"
+                             rows="#{recursoBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" 
+                             emptyMessage="No se encontraron registros">
+                    <p:column headerText="Documento" filterBy="#{obj.persona.documento}">
+                        <f:facet name="filter">
+                            <p:inputText label="Documento" maxlength="16" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{recursoBean.getTipoDocumentoCorto(obj.persona.maeTipoDocumento)} #{obj.persona.documento}" />
+                    </p:column>
+                    <p:column headerText="Nombre" filterBy="#{obj.persona.nombreCompleto}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nombre" maxlength="257" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.persona.nombreCompleto}" title="#{obj.persona.documento}" />
+                    </p:column>
+                    <p:column headerText="Tipo Sistema">
+                        <h:outputText value="#{recursoBean.getTipoSistema(obj.sistema.maeTipoSistema)}" />
+                    </p:column>
+                    <p:column headerText="Sistema" filterBy="#{obj.sistema.id}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{recursoBean.listaSistemas}" var="sistema" itemValue="#{sistema.id}" itemLabel="#{sistema.nombre}" itemDescription="#{recursoBean.getTipoDocumentoCorto(sistema.maeTipoSistema)}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.sistema.nombre}" title="#{obj.sistema.descripcion}" />
+                    </p:column>
+                    <p:column headerText="Usuario">
+                        <h:outputText value="#{obj.usuario}" />
+                    </p:column>
+                    <p:column headerText="Activo">
+                        <h:outputText value="#{obj.activoStr}" />
+                    </p:column>
+                    <p:column headerText="Fecha Inicio" sortBy="#{obj.fechaInicio}">                        
+                        <h:outputText value="#{obj.fechaInicio}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+                    <p:column style="text-align: center;">
+                        <f:facet name="header">
+                            <h:outputText value="Acciones"/>
+                        </f:facet>    
+                        <p:commandButton rendered="#{recursoBean.accionVer}" title="Ver" actionListener="#{recursoBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{recursoBean.accionEditar}" title="Editar" actionListener="#{recursoBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{recursoBean.accionBorrar}" title="Borrar" action="#{recursoBean.borrar(obj.id)}" icon="ui-icon-trash">
+                            <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                        </p:commandButton>
+                    </p:column>
+                </p:dataTable>
+
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                    <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
+                </p:confirmDialog>
+            </h:form>
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
+                <h:form id="frmVer">
+                    <p:panelGrid id="panelVer" style="width: 550px;">
+                        <p:row>
+                            <p:column styleClass="ui-widget-header" colspan="4">
+                                <p:outputLabel value="PERSONA" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Documento" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <h:outputText value="#{recursoBean.getTipoDocumentoCorto(recursoBean.objeto.persona.maeTipoDocumento)} #{recursoBean.objeto.persona.documento}" />
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nombre" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <h:outputText value="#{recursoBean.objeto.persona.nombreCompleto}" title="#{recursoBean.objeto.persona.documento}" />
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header" colspan="4">
+                                <p:outputLabel value="SISTEMA" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Tipo" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText value="#{recursoBean.getTipoSistema(recursoBean.objeto.sistema.maeTipoSistema)}" />
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nombre" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText value="#{recursoBean.objeto.sistema.nombre}" />
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header" colspan="4">
+                                <p:outputLabel value="USUARIO" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Usuario" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{recursoBean.objeto.usuario}"/>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Inicio" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{recursoBean.objeto.fechaInicio}">
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </p:outputLabel>
+                            </p:column>
+                        </p:row>
+                        
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
+                <h:form id="frmCrear">
+                    <p:panelGrid id="panelCrear">
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Persona" for="persona"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectOneMenu id="persona" label="Persona" value="#{recursoBean.objeto.persona}" converter="personaConverterRecurso" effect="fold" editable="fase" style="width:400px;" required="true">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{recursoBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
+                                </p:selectOneMenu>
+                            </p:column>                            
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Sistema" for="sistema"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectOneMenu id="sistema" label="Sistema" value="#{recursoBean.objeto.sistema}" converter="sistemaConverterRecurso" effect="fold" editable="fase" style="width:400px;" required="true">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{recursoBean.listaSistemas}" var="sistema" itemValue="#{sistema}" itemLabel="#{recursoBean.getTipoSistema(sistema.maeTipoSistema)} - #{sistema.nombre}" itemDescription="#{sistema.descripcion}"/>
+                                </p:selectOneMenu>
+                            </p:column>                            
+                        </p:row>
+                        
+                        <p:row>                            
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Usuario" for="usuario"/>
+                            </p:column>
+                            <p:column>
+                                <p:inputText id="usuario" label="Usuario" value="#{recursoBean.objeto.usuario}" size="30" maxlength="20" required="true"/>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Inicio" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{recursoBean.objeto.fechaInicio}">
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </p:outputLabel>
+                            </p:column>
+                        </p:row>
+                        
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
+                                    <p:remoteCommand name="guardarRemote" action ="#{recursoBean.guardar}" update="panelCrear"/>
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
+                <h:form id="frmEditar">
+                    <p:panelGrid id="panelEditar">
+                        
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Persona" for="persona"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectOneMenu id="persona" label="Persona" value="#{recursoBean.objeto.persona}" converter="personaConverterRecurso" effect="fold" editable="fase" style="width:400px;" required="true">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{recursoBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
+                                </p:selectOneMenu>
+                            </p:column>                            
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Sistema" for="sistema"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectOneMenu id="sistema" label="Sistema" value="#{recursoBean.objeto.sistema}" converter="sistemaConverterRecurso" effect="fold" editable="fase" style="width:400px;" required="true">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{recursoBean.listaSistemas}" var="sistema" itemValue="#{sistema}" itemLabel="#{recursoBean.getTipoSistema(sistema.maeTipoSistema)} - #{sistema.nombre}" itemDescription="#{sistema.descripcion}"/>
+                                </p:selectOneMenu>
+                            </p:column>                            
+                        </p:row>
+                        
+                        <p:row>                            
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Usuario" for="usuario"/>
+                            </p:column>
+                            <p:column>
+                                <p:inputText id="usuario" label="Usuario" value="#{recursoBean.objeto.usuario}" size="30" maxlength="20" required="true"/>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Inicio" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{recursoBean.objeto.fechaInicio}">
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </p:outputLabel>
+                            </p:column>
+                        </p:row>
+                        
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
+                                    <p:remoteCommand name="modificarRemote" action="#{recursoBean.modificar}" update="panelEditar" />
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+        </center>
+    </ui:define>
+</ui:composition>

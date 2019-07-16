@@ -1,0 +1,182 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.web.gestion.servicio;
+
+import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
+import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
+import com.saviasaludeps.intrasavia.dominio.registro.Persona;
+import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
+import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
+import com.saviasaludeps.intrasavia.negocio.gestion.TareaRemoto;
+import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
+import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
+import com.saviasaludeps.intrasavia.web.gestion.bean.TareaBean;
+import java.util.HashMap;
+import java.util.List;
+
+/**
+ *
+ * @author raul-palacios
+ */
+public class TareaServicioImpl extends AccionesBO implements TareaServicioIface {
+
+    private TareaRemoto getTareaRemoto() throws Exception {
+        return (TareaRemoto) RemotoEJB.getEJBRemoto("TareaServicio", TareaRemoto.class.getName());
+    }
+
+    private ProyectoRemoto getProyectoRemoto() throws Exception {
+        return (ProyectoRemoto) RemotoEJB.getEJBRemoto("ProyectoServicio", ProyectoRemoto.class.getName());
+    }
+
+    private PersonaRemoto getPersonaRemoto() throws Exception {
+        return (PersonaRemoto) RemotoEJB.getEJBRemoto("PersonaServicio", PersonaRemoto.class.getName());
+    }
+
+    @Override
+    public void Accion(TareaBean bean) {
+        if (super.ValidarSesion(bean)) {
+            switch (bean.getAccion()) {
+                case Url.ACCION_LISTAR:
+                    listar(bean);
+                    break;
+                case Url.ACCION_VER:
+                    ver(bean);
+                    break;
+                case Url.ACCION_CREAR:
+                    crear(bean);
+                    break;
+                case Url.ACCION_GUARDAR:
+                    guardar(bean);
+                    break;
+                case Url.ACCION_EDITAR:
+                    editar(bean);
+                    break;
+                case Url.ACCION_MODIFICAR:
+                    modificar(bean);
+                    break;
+                case Url.ACCION_BORRAR:
+                    borrar(bean);
+                    break;
+                case Url.ACCION_ADICIONAL_1:
+                    break;
+                case Url.ACCION_ADICIONAL_2:
+                    break;
+                case Url.ACCION_ADICIONAL_3:
+                    break;
+                default:
+                    break;
+            }
+            cargas(bean);
+        } else {
+            System.err.println("Sesion inactiva");
+        }
+    }
+
+    private void listar(TareaBean bean) {
+        try {
+            bean.getParamConsulta().setCantidadRegistros(getTareaRemoto().consultarCantidadLista(bean.getParamConsulta(), false));
+            bean.setRegistros(getTareaRemoto().consultarLista(bean.getParamConsulta(), false));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void ver(TareaBean bean) {
+        try {
+            bean.setObjeto(getTareaRemoto().consultar(bean.getObjeto().getId()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void crear(TareaBean bean) {
+        try {
+            bean.setObjeto(new Tarea());
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void editar(TareaBean bean) {
+        try {
+            bean.setObjeto(getTareaRemoto().consultar(bean.getObjeto().getId()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void guardar(TareaBean bean) {
+        try {
+            bean.auditoriaGuardar(bean.getObjeto());
+            getTareaRemoto().insertar(bean.getObjeto());
+            bean.addMensaje("Se creo un registro de manera exitosa");
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void modificar(TareaBean bean) {
+        try {
+            bean.auditoriaModificar(bean.getObjeto());
+            getTareaRemoto().actualizar(bean.getObjeto());
+            bean.addMensaje("Se actualizó un registro de manera exitosa");
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void borrar(TareaBean bean) {
+        try {
+            bean.setObjeto(getTareaRemoto().eliminar(bean.getObjeto().getId()));
+            bean.addMensaje("Se eliminó un registro de manera exitosa");
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void cargas(TareaBean bean) {
+        try {
+            switch (bean.getAccion()) {
+                case Url.ACCION_LISTAR:
+                    break;
+                case Url.ACCION_VER:
+                    break;
+                case Url.ACCION_CREAR:
+                case Url.ACCION_EDITAR:
+                    break;
+                default:
+                    break;
+            }
+        } catch (Exception ex) {
+
+        }
+    }
+
+    @Override
+    public void cargaInial(TareaBean bean) {
+        try {
+            //CARGAR PROVEEDORES
+            HashMap<Integer, Proyecto> hashProyectos = new HashMap();
+            List<Proyecto> listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), (Integer) bean.getParamConsulta().getUsuarioId());
+            for (Proyecto proveedor : listaProyectos) {
+                hashProyectos.put(proveedor.getId(), proveedor);
+            }
+            bean.setListaProyectos(listaProyectos);
+            bean.setHashProyectos(hashProyectos);
+            //CARGAR PERSONAS
+            HashMap<Integer, Persona> hashPersonas = new HashMap();
+            List<Persona> listaPersonas = getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
+            for (Persona persona : listaPersonas) {
+                hashPersonas.put(persona.getId(), persona);
+            }
+            bean.setListaPersonas(listaPersonas);
+            bean.setHashPersonas(hashPersonas);
+        } catch (Exception ex) {
+        }
+    }
+
+}

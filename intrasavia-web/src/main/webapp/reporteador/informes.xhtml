@@ -1,0 +1,582 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <ui:define name="bodyJR">
+        <center>
+            <h:form id="frmInformes">
+                <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="#{informeBean.modulo.descripcion}" >#{informeBeanean.modulo.nombre}</span>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{informeBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{informeBean.refrescar}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{informeBean.accionCrear}" title="Crear" actionListener="#{informeBean.crear}" icon="ui-icon-document"/>
+                        <p:commandButton rendered="#{informeBean.accionAdicional1}" title="Generar" actionListener="#{informeBean.generar}" icon="ui-icon-document"/>
+                    </f:facet>
+                </p:toolbar>
+                <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{informeBean.lazyInforme}" rowKey="#{obj.id}"
+                             rows="#{informeBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" 
+                             emptyMessage="No se encontraron registros">
+                    <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nombre" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.nombre}"/>
+                    </p:column>
+                    <p:column headerText="Descripción" >
+                        <h:outputText title="#{obj.descripcion}" value="#{obj.descripcion}"/>
+                    </p:column>
+                    <p:column headerText="Gráfico" filterBy="#{obj.grafico}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="SI" itemValue="true" />
+                                <f:selectItem itemLabel="NO" itemValue="false" />
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.graficoStr}"/>
+                    </p:column>
+                    <p:column headerText="Tipo" filterBy="#{obj.tipo}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="Generado" itemValue="0" />
+                                <f:selectItem itemLabel="Programado" itemValue="1" />
+                                <f:selectItem itemLabel="Periodico" itemValue="2" />
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.tipoStr}"/>
+                    </p:column>
+                    <p:column headerText="Activo" filterBy="#{obj.activo}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="SI" itemValue="true" />
+                                <f:selectItem itemLabel="NO" itemValue="false" />
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.activoStr}"/>
+                    </p:column>
+                    <p:column headerText="Estado" filterBy="#{obj.estado}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="Sin Probar" itemValue="0" />
+                                <f:selectItem itemLabel="Exitoso" itemValue="1" />
+                                <f:selectItem itemLabel="Error" itemValue="2" />
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.estadoStr}"/>
+                    </p:column>
+                    <p:column style="text-align: center;">
+                        <f:facet name="header">
+                            <h:outputText value="Acciones"/>
+                        </f:facet>    
+                        <p:commandButton rendered="#{informeBean.accionVer}" title="Ver" actionListener="#{informeBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{informeBean.accionEditar}" title="Editar" actionListener="#{informeBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{informeBean.accionBorrar}" title="Borrar" action="#{informeBean.borrar(obj.id)}" icon="ui-icon-trash">
+                            <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                        </p:commandButton>
+                    </p:column>
+                </p:dataTable>
+
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                    <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
+                </p:confirmDialog>
+            </h:form>
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
+                <h:form id="frmVer">
+                    <p:panelGrid id="panelVer" style="width: 550px;">
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nombre" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{informeBean.objeto.nombre}"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Descripción" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{informeBean.objeto.descripcion}"/>
+                            </p:column>
+                        </p:row>
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
+                <h:form id="frmCrear">
+                    <p:panelGrid id="panelCrear">
+                        <p:row>                            
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nombre" style="font-weight:bold" for="nombre"/>
+                            </p:column>
+                            <p:column>
+                                <p:inputText id="nombre" label="Nombre" value="#{informeBean.objeto.nombre}" maxlength="16" style="width: 160px;" required="true">
+                                </p:inputText>
+                            </p:column>
+                            <p:column rowspan="2" styleClass="ui-widget-header">
+                                <p:outputLabel value="Descripción" style="font-weight:bold" for="descripcion"/>
+                            </p:column>
+                            <p:column rowspan="2">
+                                <p:inputTextarea id="descripcion" label="Descripción" value="#{informeBean.objeto.descripcion}" cols="40" maxlength="512"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Base de Datos" style="font-weight:bold" for="baseDatos"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="baseDatos" label="Perfil" value="#{informeBean.objeto.baseDatos.id}" style="width: 300px;" effect="fold" editable="fase" required="true">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItems value="#{informeBean.listaBasesDatos}" var="bd" itemValue="#{bd.id}" itemLabel="#{bd.nombre} (#{bd.usuario})" itemDescription="#{bd.nombre} (#{bd.usuario})" />
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Grafico" style="font-weight:bold" for="grafico"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneRadio id="grafico" label="Grafico" value="#{informeBean.objeto.grafico}">
+                                    <f:selectItem itemLabel="Si" itemValue="true" />
+                                    <f:selectItem itemLabel="No" itemValue="false" />
+                                </p:selectOneRadio>
+                            </p:column>                            
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Activo" style="font-weight:bold" for="activo"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneRadio id="activo" value="#{informeBean.objeto.activo}">
+                                    <f:selectItem itemLabel="Si" itemValue="true" />
+                                    <f:selectItem itemLabel="No" itemValue="false" />
+                                </p:selectOneRadio>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header" colspan="4" style="text-align: center;">
+                                <p:outputLabel value="Tipo Informe" style="font-weight:bold" for="tipoInforme"/>
+                                <p:spacer width="10" />
+                                <p:selectOneMenu id="tipoInforme" label="Tipo Informe" value="#{informeBean.objeto.tipo}" style="width: 90px;" effect="fold" editable="fase" required="true">
+                                    <p:ajax update="frmCrear" />
+                                    <f:selectItem itemLabel="Generado" itemValue="0" />
+                                    <f:selectItem itemLabel="Programado" itemValue="1" />
+                                    <f:selectItem itemLabel="Periodico" itemValue="2" />
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+
+                        <p:row id="rowFechaHora" rendered="#{informeBean.objeto.tipoProgramado}">
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Programado" style="font-weight:bold" for="fechaHoraProgramado"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="fechaHoraProgramado" label="Fecha Hora Programado" value="#{informeBean.objeto.fechaHoraProgramado}" pattern="yyyy-MM-dd HH:mm" required="#{informeBean.objeto.tipoProgramado}" />
+                            </p:column>
+                        </p:row>
+
+                        <p:row id="rowDias" rendered="#{informeBean.objeto.tipoPeriodico}">
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Días" style="font-weight:bold" for="dias"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectManyCheckbox style="text-align: right; margin-left: 5px;" id="dias" label="Días Periodicidad" value="#{informeBean.objeto.diasPeriodicidadArreglo}" required="#{informeBean.objeto.tipoPeriodico}">
+                                    <f:selectItem itemLabel="L" itemValue="L" itemDescription="Lunes" />
+                                    <f:selectItem itemLabel="M" itemValue="M" itemDescription="Martes" />
+                                    <f:selectItem itemLabel="W" itemValue="W" itemDescription="Miercoles" />
+                                    <f:selectItem itemLabel="J" itemValue="J" itemDescription="Jueves" />
+                                    <f:selectItem itemLabel="V" itemValue="V" itemDescription="Viernes" />
+                                    <f:selectItem itemLabel="S" itemValue="S" itemDescription="Sabado" />
+                                    <f:selectItem itemLabel="D" itemValue="D" itemDescription="Domingo" />
+                                </p:selectManyCheckbox>
+                            </p:column>
+                        </p:row>                        
+
+                        <p:row id="rowHoras" rendered="#{informeBean.objeto.tipoPeriodico}">
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Horas" style="font-weight:bold" for="horas"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="horas" value="#{informeBean.objeto.horasPeriodicidad}" label="Horas Periodicidad" pattern="HH:mm" timeOnly="true" required="#{informeBean.objeto.tipoPeriodico}" />
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="From" style="font-weight:bold" for="from"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:inputTextarea id="from" label="From" value="#{informeBean.objeto.tablas}" cols="80" maxlength="2048" required="true"/>
+                            </p:column>
+                        </p:row>
+
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
+                                    <p:remoteCommand name="guardarRemote" action ="#{informeBean.guardar}" update="panelCrear"/>
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+            <p:dialog header="Generar" widgetVar="dialogoGenerar" appendTo="@(body)" modal="true">
+                <h:form id="frmGenerar">
+                    <p:panelGrid id="panelGenerar">
+                        <p:row>                            
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nombre" style="font-weight:bold" for="nombre"/>
+                            </p:column>
+                            <p:column>
+                                <p:inputText id="nombre" label="Nombre" value="#{informeBean.objeto.nombre}" maxlength="16" style="width: 160px;" required="true">
+                                </p:inputText>
+                            </p:column>
+                            <p:column rowspan="2" styleClass="ui-widget-header">
+                                <p:outputLabel value="Descripción" style="font-weight:bold" for="descripcion"/>
+                            </p:column>
+                            <p:column rowspan="2">
+                                <p:inputTextarea id="descripcion" label="Descripción" value="#{informeBean.objeto.descripcion}" cols="40" maxlength="512"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Activo" style="font-weight:bold" for="activo"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneRadio id="activo" value="#{informeBean.objeto.activo}">
+                                    <f:selectItem itemLabel="Si" itemValue="true" />
+                                    <f:selectItem itemLabel="No" itemValue="false" />
+                                </p:selectOneRadio>
+                            </p:column>
+                        </p:row>
+                        <p:row>                            
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Tipo" for="tipo"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="tipo" label="Tipo" value="#{informeBean.objeto.tipo}" style="width: 90px;" effect="fold" editable="fase" required="true">
+                                    <f:selectItem itemLabel="Generado" itemValue="0" />
+                                    <f:selectItem itemLabel="Programado" itemValue="1" />
+                                    <f:selectItem itemLabel="Periodico" itemValue="2" />
+                                </p:selectOneMenu>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Grafico" style="font-weight:bold" for="grafico"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneRadio id="grafico" label="Grafico" value="#{informeBean.objeto.grafico}">
+                                    <f:selectItem itemLabel="Si" itemValue="true" />
+                                    <f:selectItem itemLabel="No" itemValue="false" />
+                                </p:selectOneRadio>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Programado" style="font-weight:bold" for="fechaHoraProgramado"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="fechaHoraProgramado" label="Fecha Hora Programado" value="#{informeBean.objeto.fechaHoraProgramado}" pattern="yyyy-MM-dd HH:mm" />
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Días" style="font-weight:bold" for="dias"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectManyCheckbox style="text-align: right; margin-left: 5px;" id="dias" label="Días Periodicidad" value="#{informeBean.objeto.diasPeriodicidadArreglo}">
+                                    <f:selectItem itemLabel="L" itemValue="L" itemDescription="Lunes" />
+                                    <f:selectItem itemLabel="M" itemValue="M" itemDescription="Martes" />
+                                    <f:selectItem itemLabel="W" itemValue="W" itemDescription="Miercoles" />
+                                    <f:selectItem itemLabel="J" itemValue="J" itemDescription="Jueves" />
+                                    <f:selectItem itemLabel="V" itemValue="V" itemDescription="Viernes" />
+                                    <f:selectItem itemLabel="S" itemValue="S" itemDescription="Sabado" />
+                                    <f:selectItem itemLabel="D" itemValue="D" itemDescription="Domingo" />
+                                </p:selectManyCheckbox>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Horas" style="font-weight:bold" for="horas"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="horas" value="#{informeBean.objeto.horasPeriodicidad}" label="Horas Periodicidad" pattern="HH:mm" timeOnly="true" />
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column rowspan="2" styleClass="ui-widget-header">
+                                <p:outputLabel value="From" style="font-weight:bold" for="from"/>
+                            </p:column>
+                            <p:column rowspan="2" colspan="3">
+                                <p:inputTextarea id="from" label="From" value="#{informeBean.objeto.tablas}" cols="80" maxlength="2048" required="true"/>
+                            </p:column>
+                        </p:row>
+
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <p:commandButton value="Generar" type="button" onclick="generarRemote()" validateClient="true"/>
+                                    <p:remoteCommand name="generarRemote" action ="#{informeBean.guardar}" update="panelGenerar"/>
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoGenerar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
+                <h:form id="frmEditar">
+                    <p:panelGrid id="panelEditar">
+                        <p:row>                            
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nombre" style="font-weight:bold" for="nombre"/>
+                            </p:column>
+                            <p:column>
+                                <p:inputText id="nombre" label="Nombre" value="#{informeBean.objeto.nombre}" maxlength="16" style="width: 160px;" required="true">
+                                </p:inputText>
+                            </p:column>
+                            <p:column rowspan="2" styleClass="ui-widget-header">
+                                <p:outputLabel value="Descripción" style="font-weight:bold" for="descripcion"/>
+                            </p:column>
+                            <p:column rowspan="2">
+                                <p:inputTextarea id="descripcion" label="Descripción" value="#{informeBean.objeto.descripcion}" cols="40" maxlength="512"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Base de Datos" style="font-weight:bold" for="baseDatos"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="baseDatos" label="Perfil" value="#{informeBean.objeto.baseDatos.id}" style="width: 300px;" effect="fold" editable="fase" required="true">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItems value="#{informeBean.listaBasesDatos}" var="bd" itemValue="#{bd.id}" itemLabel="#{bd.nombre} (#{bd.usuario})" itemDescription="#{bd.nombre} (#{bd.usuario})" />
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Grafico" style="font-weight:bold" for="grafico"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneRadio id="grafico" label="Grafico" value="#{informeBean.objeto.grafico}">
+                                    <f:selectItem itemLabel="Si" itemValue="true" />
+                                    <f:selectItem itemLabel="No" itemValue="false" />
+                                </p:selectOneRadio>
+                            </p:column>                            
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Activo" style="font-weight:bold" for="activo"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneRadio id="activo" value="#{informeBean.objeto.activo}">
+                                    <f:selectItem itemLabel="Si" itemValue="true" />
+                                    <f:selectItem itemLabel="No" itemValue="false" />
+                                </p:selectOneRadio>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header" colspan="4" style="text-align: center;">
+                                <p:outputLabel value="Tipo Informe" style="font-weight:bold" for="tipoInforme"/>
+                                <p:spacer width="10" />
+                                <p:selectOneMenu id="tipoInforme" label="Tipo Informe" value="#{informeBean.objeto.tipo}" style="width: 90px;" effect="fold" editable="fase" required="true">
+                                    <p:ajax update="frmEditar" />
+                                    <f:selectItem itemLabel="Generado" itemValue="0" />
+                                    <f:selectItem itemLabel="Programado" itemValue="1" />
+                                    <f:selectItem itemLabel="Periodico" itemValue="2" />
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+
+                        <p:row id="rowFechaHora" rendered="#{informeBean.objeto.tipoProgramado}">
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Programado" style="font-weight:bold" for="fechaHoraProgramado"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="fechaHoraProgramado" label="Fecha Hora Programado" value="#{informeBean.objeto.fechaHoraProgramado}" pattern="yyyy-MM-dd HH:mm" required="#{informeBean.objeto.tipoProgramado}" />
+                            </p:column>
+                        </p:row>
+
+                        <p:row id="rowDias" rendered="#{informeBean.objeto.tipoPeriodico}">
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Días" style="font-weight:bold" for="dias"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectManyCheckbox style="text-align: right; margin-left: 5px;" id="dias" label="Días Periodicidad" value="#{informeBean.objeto.diasPeriodicidadArreglo}" required="#{informeBean.objeto.tipoPeriodico}">
+                                    <f:selectItem itemLabel="L" itemValue="L" itemDescription="Lunes" />
+                                    <f:selectItem itemLabel="M" itemValue="M" itemDescription="Martes" />
+                                    <f:selectItem itemLabel="W" itemValue="W" itemDescription="Miercoles" />
+                                    <f:selectItem itemLabel="J" itemValue="J" itemDescription="Jueves" />
+                                    <f:selectItem itemLabel="V" itemValue="V" itemDescription="Viernes" />
+                                    <f:selectItem itemLabel="S" itemValue="S" itemDescription="Sabado" />
+                                    <f:selectItem itemLabel="D" itemValue="D" itemDescription="Domingo" />
+                                </p:selectManyCheckbox>
+                            </p:column>
+                        </p:row>                        
+
+                        <p:row id="rowHoras" rendered="#{informeBean.objeto.tipoPeriodico}">
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Horas" style="font-weight:bold" for="horas"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="horas" value="#{informeBean.objeto.horasPeriodicidad}" label="Horas Periodicidad" pattern="HH:mm" timeOnly="true" required="#{informeBean.objeto.tipoPeriodico}" />
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="From" style="font-weight:bold" for="from"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:inputTextarea id="from" label="From" value="#{informeBean.objeto.tablas}" cols="80" maxlength="2048" required="true"/>
+                            </p:column>
+                        </p:row>
+                        
+                        <p:row>
+                            <p:column colspan="4">
+                                <p:dataTable id="campo1" widgetVar="campo1" var="campo" value="#{informeBean.objeto.listaCampos}" editable="true" style="margin-bottom:20px">
+
+                                    <f:facet name="header">
+                                        <p:toolbar>
+                                            <f:facet name="left" >
+                                                <span title="Campos" >Campos</span>
+                                            </f:facet>
+                                            <f:facet name="right">
+                                                <p:commandButton rendered="#{informeBean.accionEditar}" process="@this" title="Agregar Campo" actionListener="#{informeBean.nuevoCampo()}" icon="ui-icon-arrowthickstop-1-s" oncomplete="PF('campo1').addRow();"/>
+                                            </f:facet>
+                                        </p:toolbar>
+                                    </f:facet>
+
+                                    <p:ajax event="rowEdit" listener="#{informeBean.modificarCampo}" />
+                                    <p:ajax event="rowEditCancel" listener="#{informeBean.cancelarCampo}" />
+
+                                    <p:column headerText="Operación">
+                                        <p:cellEditor>
+                                            <f:facet name="output">
+                                                <h:outputText value="#{campo.operacionStr}" />
+                                            </f:facet>
+                                            <f:facet name="input">
+                                                <p:selectOneMenu id="operacion" label="Operación" value="#{campo.operacion}" style="width: 90px;" effect="fold" editable="fase" required="true">
+                                                    <f:selectItem itemLabel="Ninguno" itemValue="0" />
+                                                    <f:selectItem itemLabel="Dato" itemValue="1" />
+                                                    <f:selectItem itemLabel="Filtro" itemValue="2" />
+                                                    <f:selectItem itemLabel="Ambos" itemValue="3" />
+                                                </p:selectOneMenu>
+                                            </f:facet>
+                                        </p:cellEditor>
+                                    </p:column>
+
+                                    <p:column headerText="Nombre">
+                                        <p:cellEditor>
+                                            <f:facet name="output">
+                                                <h:outputText value="#{campo.nombre}" />
+                                            </f:facet>
+                                            <f:facet name="input">
+                                                <p:inputText value="#{campo.nombre}" style="width:100%" label="Nombre" maxlength="64" required="true"/>
+                                            </f:facet>
+                                        </p:cellEditor>
+                                    </p:column>
+
+                                    <p:column headerText="Visual">
+                                        <p:cellEditor>
+                                            <f:facet name="output">
+                                                <h:outputText value="#{campo.visual}" />
+                                            </f:facet>
+                                            <f:facet name="input">
+                                                <p:inputText value="#{campo.visual}" style="width:100%" label="Visual" maxlength="64" required="true"/>
+                                            </f:facet>
+                                        </p:cellEditor>
+                                    </p:column>
+
+                                    <p:column headerText="Tipo Dato">
+                                        <p:cellEditor>
+                                            <f:facet name="output">
+                                                <h:outputText value="#{campo.tipoDatoStr}" />
+                                            </f:facet>
+                                            <f:facet name="input">
+                                                <p:selectOneMenu id="tipoDato" label="Tipo Dato" value="#{campo.tipoDato}" style="width: 90px;" effect="fold" editable="fase" required="true">
+                                                    <f:selectItem itemLabel=" - - - " itemValue="#{null}" />
+                                                    <f:selectItem itemLabel="Cadena" itemValue="1" />
+                                                    <f:selectItem itemLabel="Entero" itemValue="2" />
+                                                    <f:selectItem itemLabel="Decimal" itemValue="3" />
+                                                    <f:selectItem itemLabel="Booleano" itemValue="4" />
+                                                    <f:selectItem itemLabel="Fecha" itemValue="5" />
+                                                    <f:selectItem itemLabel="Hora" itemValue="6" />
+                                                    <f:selectItem itemLabel="Fecha Hora" itemValue="7" />
+                                                </p:selectOneMenu>
+                                            </f:facet>
+                                        </p:cellEditor>
+                                    </p:column>
+
+                                    <p:column headerText="Orden">
+                                        <p:cellEditor>
+                                            <f:facet name="output">
+                                                <h:outputText value="#{campo.ordenStr}" />
+                                            </f:facet>
+                                            <f:facet name="input">
+                                                <p:selectOneButton value="#{campo.orden}">
+                                                    <f:selectItem itemLabel="N/A" itemValue="0" />
+                                                    <f:selectItem itemLabel="ASC" itemValue="1" />
+                                                    <f:selectItem itemLabel="DESC" itemValue="2" />
+                                                </p:selectOneButton>
+                                            </f:facet>
+                                        </p:cellEditor>
+                                    </p:column>
+
+                                    <p:column headerText="Activo">
+                                        <p:cellEditor>
+                                            <f:facet name="output">
+                                                <h:outputText value="#{campo.activoStr}" />
+                                            </f:facet>
+                                            <f:facet name="input">
+                                                <p:selectBooleanButton id="activo" value="#{campo.activo}" onLabel="SI" offLabel="NO" onIcon="ui-icon-check" offIcon="ui-icon-close" style="width:60px">
+                                                </p:selectBooleanButton>
+                                            </f:facet>
+                                        </p:cellEditor>
+                                    </p:column>
+
+                                    <p:column style="width:32px">
+                                        <p:rowEditor />
+                                        <p:commandLink id="borrarCampo" styleClass="ui-icon ui-icon-trash"  action="#{informeBean.borrarCampo(campo.id, campo.nombre)}" update="campo1"/>
+                                    </p:column>
+
+                                </p:dataTable>
+                            </p:column>
+                        </p:row>
+
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
+                                    <p:remoteCommand name="modificarRemote" action="#{informeBean.modificar}" update="panelEditar" />
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+
+        </center>
+    </ui:define>
+</ui:composition>

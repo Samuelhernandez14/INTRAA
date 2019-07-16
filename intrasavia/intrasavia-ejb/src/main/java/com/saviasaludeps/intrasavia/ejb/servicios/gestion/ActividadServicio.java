@@ -1,0 +1,253 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.ejb.servicios.gestion;
+
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.gestion.Actividad;
+import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
+import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
+import com.saviasaludeps.intrasavia.dominio.registro.Persona;
+import com.saviasaludeps.intrasavia.ejb.entidades.Actividades;
+import com.saviasaludeps.intrasavia.ejb.entidades.Personas;
+import com.saviasaludeps.intrasavia.ejb.entidades.Tareas;
+import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
+import com.saviasaludeps.intrasavia.negocio.gestion.ActividadRemoto;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import javax.ejb.Local;
+import javax.ejb.Remote;
+import javax.ejb.Stateless;
+import javax.persistence.NoResultException;
+import javax.persistence.Query;
+
+/**
+ *
+ * @author raul-palacios
+ */
+@Stateless
+@Remote(ActividadRemoto.class)
+@Local(ActividadLocal.class)
+public class ActividadServicio extends GenericoServicio implements ActividadLocal, ActividadRemoto {
+
+    @Override
+    public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
+        int cant = 0;
+        try {
+            String strQuery = "SELECT COUNT(a) FROM Actividades a "
+                    + "WHERE 1 = 1 ";
+            if (paramConsulta.getUsuarioId() != null) {
+                strQuery += "AND a.personasId.usuariosId.id = :usuario_id ";
+            }
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "proyecto.id":
+                            strQuery += "AND a.tareasId.proyectosId.id = " + (String) e.getValue() + " ";
+                            break;
+                        case "tarea.id":
+                            strQuery += "AND a.tareasId.id = " + e.getValue() + " ";
+                            break;
+                        case "persona.id":
+                            strQuery += "AND a.personasId.id = " + e.getValue() + " ";
+                            break;
+                    }
+                }
+            }
+            Query query = getEntityManager().createQuery(strQuery);
+            if (paramConsulta.getUsuarioId() != null) {
+                query.setParameter("usuario_id", paramConsulta.getUsuarioId());
+            }
+            cant = (int) (long) query.getSingleResult();
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cant;
+    }
+
+    @Override
+    public List<Actividad> consultarLista(ParamConsulta paramConsulta) throws Exception {
+        List<Actividad> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM Actividades a "
+                    + "WHERE 1 = 1 ";
+            if (paramConsulta.getUsuarioId() != null) {
+                strQuery += "AND a.personasId.usuariosId.id = :usuario_id ";
+            }
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "proyecto.id":
+                            strQuery += "AND a.tareasId.proyectosId.id = " + (String) e.getValue() + " ";
+                            break;
+                        case "tarea.id":
+                            strQuery += "AND a.tareasId.id = " + e.getValue() + " ";
+                            break;
+                        case "persona.id":
+                            strQuery += "AND a.personasId.id = " + e.getValue() + " ";
+                            break;
+                    }
+                }
+            }
+            strQuery += "ORDER BY ";
+            if (paramConsulta.getOrden() != null) {
+                strQuery += "a." + paramConsulta.getOrden() + " "
+                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+            } else {
+                strQuery += "a.fechaHora DESC";
+            }
+            Query query = getEntityManager().createQuery(strQuery);
+            if (paramConsulta.getUsuarioId() != null) {
+                query.setParameter("usuario_id", paramConsulta.getUsuarioId());
+            }
+            List<Actividades> list = query
+                    .setFirstResult(paramConsulta.getPrimerRegistro())
+                    .setMaxResults(paramConsulta.getRegistrosPagina())
+                    .getResultList();
+            for (Actividades per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    @Override
+    public Actividad consultar(int id) throws Exception {
+        Actividad objRes = null;
+        try {
+            objRes = castEntidadNegocio((Actividades) getEntityManager().find(Actividades.class, id));
+        } catch (NoResultException e) {
+            objRes = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return objRes;
+    }
+
+    @Override
+    public int insertar(Actividad obj) throws Exception {
+        int _id = 0;
+        try {
+            _id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
+            obj.setId(_id);
+        } catch (NoResultException e) {
+            _id = 0;
+        } catch (Exception e) {
+            Exception(INSERTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return _id;
+    }
+
+    @Override
+    public void actualizar(Actividad obj) throws Exception {
+        try {
+            getEntityManager().merge(castNegocioEntidad(obj));
+        } catch (NoResultException e) {
+
+        } catch (Exception e) {
+            Exception(ACTUALIZAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+    }
+
+    @Override
+    public Actividad eliminar(int id) throws Exception {
+        Actividad obj = null;
+        try {
+            Actividades ent = getEntityManager().find(Actividades.class, id);
+            if (ent != null) {
+                obj = castEntidadNegocio(ent);
+                getEntityManager().remove(ent);
+            }
+        } catch (NoResultException e) {
+            obj = null;
+        } catch (Exception e) {
+            Exception(ELIMINAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return obj;
+    }
+
+    @Override
+    public List<Actividad> consultarTodas(int proyectoId) throws Exception {
+        List<Actividad> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM Actividades a "
+                    + "WHERE a.proyectosId.id = :proyecto_id "
+                    + "ORDER BY a.nombre ASC";
+            List<Actividades> list = getEntityManager().createQuery(strQuery)
+                    .setParameter("proyecto_id", proyectoId)
+                    .getResultList();
+            for (Actividades per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    public static Actividad castEntidadNegocio(Actividades per) {
+        Actividad obj = new Actividad();
+        obj.setId(per.getId());
+        Proyecto proyecto = new Proyecto(per.getTareasId().getProyectosId().getId(), per.getTareasId().getProyectosId().getNombre(), per.getTareasId().getProyectosId().getDescripcion());
+        Tarea tarea = new Tarea(per.getTareasId().getId(), per.getTareasId().getNombre(), per.getTareasId().getDescripcion());
+//        tarea.setProyecto(proyecto);
+        obj.setProyecto(proyecto);
+        obj.setTarea(tarea);
+        obj.setPersona(new Persona(per.getPersonasId().getId(), per.getPersonasId().getNombreCompleto()));
+        obj.setFechaHora(per.getFechaHora());
+        obj.setTiempo(per.getTiempo());
+        obj.setDescripcion(per.getDescripcion());
+        //Auditoría
+        obj.setUsuarioCrea(per.getUsuarioCrea());
+        obj.setTerminalCrea(per.getTerminalCrea());
+        obj.setFechaHoraCrea(per.getFechaHoraCrea());
+        obj.setUsuarioModifica(per.getUsuarioModifica());
+        obj.setTerminalModifica(per.getTerminalModifica());
+        obj.setFechaHoraModifica(per.getFechaHoraModifica());
+        return obj;
+    }
+
+    public static Actividades castNegocioEntidad(Actividad obj) {
+        Actividades per = new Actividades();
+        per.setId(obj.getId());
+        per.setTareasId(new Tareas(obj.getTarea().getId()));
+        per.setPersonasId(new Personas(obj.getPersona().getId()));
+        per.setFechaHora(obj.getFechaHora());
+        per.setTiempo(obj.getTiempo());
+        per.setDescripcion(obj.getDescripcion());
+        //Auditoria
+        per.setUsuarioCrea(obj.getUsuarioCrea());
+        per.setTerminalCrea(obj.getTerminalCrea());
+        per.setFechaHoraCrea(obj.getFechaHoraCrea());
+        per.setUsuarioModifica(obj.getUsuarioModifica());
+        per.setTerminalModifica(obj.getTerminalModifica());
+        per.setFechaHoraModifica(obj.getFechaHoraModifica());
+        return per;
+    }
+
+}

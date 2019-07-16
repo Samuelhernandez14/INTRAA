@@ -1,0 +1,46 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : 22/06/2015, 09:41:53 AM
+    Author     : raul-palacios
+*/
+
+/*
+Barra superior
+*/
+/*.ui-widget-header {
+    background: #c4c4c4 -moz-linear-gradient(center top , rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0)) repeat scroll 0 0;
+    border: 1px solid #a8a8a8;
+    color: #333;
+    font-weight: bold;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}*/
+
+/*
+Campos pares e impares
+*/
+/*.ui-widget-content {
+    background: #ffffff none repeat scroll 0 0;
+    border: 1px solid #a8a8a8;
+    color: #4f4f4f;
+}
+.ui-datatable-even {
+    background-color: #ffffff;
+}
+.ui-datatable-old {
+    background-color: #f2f5f9;
+}*/
+
+/*
+Botón
+*/
+/*.ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default {
+    background: #c4c4c4 -moz-linear-gradient(center top , rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0)) repeat scroll 0 0;
+    border: 1px solid #a8a8a8;
+    color: #4f4f4f;
+    font-weight: bold;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}*/

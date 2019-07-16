@@ -1,0 +1,145 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <ui:define name="bodyJR">
+        <center>
+            <h:form id="frmModulos">
+                <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="#{moduloBean.modulo.descripcion}">#{moduloBean.modulo.nombre}</span>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{moduloBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{moduloBean.refrescar()}" icon="ui-icon-refresh"/>
+                    </f:facet>
+                </p:toolbar>
+
+                <p:treeTable id="tablaListaModulo" var="obj" value="#{moduloBean.raizArbol}" 
+                             widgetVar="tablaWidget" resizableColumns="true" >
+
+                    <p:column headerText="Nombre">
+                        <h:outputText value="#{obj.nombre}"/>
+                    </p:column>
+                    <p:column headerText="Tipo">
+                        <h:outputText value="#{obj.tipoStr}"/>
+                    </p:column>
+                    <p:column headerText="Icono" style="text-align: center;">
+                        <p:commandButton type="button" icon="#{obj.icono}" title="#{obj.icono}" rendered="#{obj.icono != ''}"/>
+                    </p:column>
+                    <p:column headerText="Activo">
+                        <h:outputText value="#{obj.activoStr}"/>
+                    </p:column>
+                    <p:column headerText="Descripción">
+                        <h:outputText value="#{obj.descripcionCorta}" title="#{obj.descripcion}"/>
+                    </p:column>
+                    <p:column headerText="Orden">
+                        <h:outputText value="#{obj.orden}"/>
+                    </p:column>
+                    <p:column headerText="Privilegios">
+                        <h:outputText value="#{obj.privilegiosStr}"/>
+                    </p:column>
+
+                    <p:column style="text-align: center;" headerText="Acciones">
+                        <p:commandButton title="Editar" actionListener="#{moduloBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                    </p:column>
+                </p:treeTable>
+            </h:form>
+
+
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
+                <h:form id="frmEditar">
+                    <p:panelGrid id="panelEditar">
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Padre" for="padre"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="padre" label="Padre" value="#{moduloBean.objeto.moduloPadre.id}" effect="fold" editable="fase" required="true">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItems value="#{moduloBean.modulosPadres}" var="pad" itemValue="#{pad.id}" itemLabel="#{pad.nombre} (#{pad.tipoStr})" itemDescription="#{pad.descripcion}" />
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nombre" for="nombre"/>
+                            </p:column>
+                            <p:column>
+                                <p:inputText id="nombre" label="Nombre" size="50" value="#{moduloBean.objeto.nombre}" maxlength="32" style="width: 300px" required="true">
+                                </p:inputText>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Icono" for="icono" />
+                            </p:column>
+                            <p:column>
+                                <p:inputText id="icono" label="Icono" size="50" value="#{moduloBean.objeto.icono}" maxlength="32" style="width: 200px" disabled="#{moduloBean.objeto.tipo != 'O'}" required="false">
+                                </p:inputText>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Activo" for="activo"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneRadio id="activo" value="#{moduloBean.objeto.activo}">
+                                    <f:selectItem itemLabel="Si" itemValue="true" />
+                                    <f:selectItem itemLabel="No" itemValue="false" />
+                                </p:selectOneRadio>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Descripcion" for="descripcion"/>
+                            </p:column>
+                            <p:column>
+                                <p:inputTextarea id="descripcion" label="Descripción" value="#{moduloBean.objeto.descripcion}" maxlength="512" style="width: 300px; height: 100px;"/>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Orden" for="orden"/>
+                            </p:column>
+                            <p:column>
+                                <p:inputText id="orden" label="Orden" value="#{moduloBean.objeto.orden}" style="width: 30px; text-align: right;" required="true">
+                                    <f:validateDoubleRange minimum="1" maximum="9" />
+                                </p:inputText>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Privilegios"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{moduloBean.objeto.privilegiosStr}"/>
+                            </p:column>
+                        </p:row>
+
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="2" style="text-align: center">
+                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
+                                    <p:remoteCommand name="modificarRemote" action="#{moduloBean.modificar}" update="panelEditar" />
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+        </center>
+    </ui:define>
+</ui:composition>
