@@ -1,0 +1,485 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <ui:define name="bodyJR">
+        <center>
+            <h:form id="frmRecobros">
+                <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="#{recobroBean.modulo.descripcion}">#{recobroBean.modulo.nombre}</span>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{recobroBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{recobroBean.refrescar()}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{recobroBean.accionCrear}" title="Crear" actionListener="#{recobroBean.crear()}" icon="ui-icon-document"/>
+                    </f:facet>
+                </p:toolbar>
+                <p:dataTable var="obj" value="#{recobroBean.lazyProyecto}" paginator="true" rows="#{recobroBean.tamanoPagina}" 
+                             emptyMessage="No se encontraron registros"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                             widgetVar="tablaWidget"
+                             rowKey="#{obj.id}" reflow="true">
+
+                    <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nombre" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.nombre}" title="#{obj.descripcion}"/>
+                    </p:column>
+
+                    <p:column headerText="Area" filterBy="#{obj.area.id}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{recobroBean.listaAreas}" var="area" itemValue="#{area.id}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.area.nombre}" title="#{obj.area.descripcion}"/>
+                    </p:column>
+
+                    <p:column headerText="Proveedor" filterBy="#{obj.proveedor.id}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{recobroBean.listaProveedores}" var="proveedor" itemValue="#{proveedor.id}" itemLabel="#{proveedor.nombreComercial}" itemDescription="#{proveedor.razonSocial}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.proveedor.razonSocial}" title="#{obj.proveedor.nombreComercial}"/>
+                    </p:column>
+
+                    <p:column headerText="Responsable" filterBy="#{obj.persona.id}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{recobroBean.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.persona.nombreCompleto}" title="#{obj.persona.documento}"/>
+                    </p:column>
+
+                    <p:column headerText="Avance">
+                        <h:outputText title="#{obj.avance}%" value="#{obj.avance}%"/>
+                    </p:column>
+
+                    <p:column headerText="Inicio" sortBy="#{obj.fechaInicio}">
+                        <h:outputText value="#{obj.fechaInicio}" title="#{obj.fechaInicio} - #{obj.fechaInicioReal}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+
+                    <p:column headerText="Fin" sortBy="#{obj.fechaFin}">
+                        <h:outputText value="#{obj.fechaFin}" title="#{obj.fechaFin} - #{obj.fechaFinReal}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+
+                    <p:column headerText="Contrato">
+                        <h:outputText value="#{obj.contrato.numero}" title="#{obj.contrato.tipoContrato} #{obj.contrato.objeto}"/>
+                    </p:column>
+
+                    <p:column style="text-align: center;">
+                        <f:facet name="header">
+                            <h:outputText value="Acciones"/>
+                        </f:facet>    
+                        <p:commandButton rendered="#{recobroBean.accionVer}" title="Ver" actionListener="#{recobroBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{recobroBean.accionEditar}" title="Editar" actionListener="#{recobroBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{recobroBean.accionBorrar}" title="Borrar" action="#{recobroBean.borrar(obj.id)}" icon="ui-icon-trash">
+                            <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                        </p:commandButton>
+                    </p:column>
+
+                </p:dataTable>
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                    <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
+                </p:confirmDialog>
+            </h:form>
+
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
+                <h:form id="frmVer">
+                    <p:panelGrid id="panelVer">
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Proveedor"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:outputLabel value="#{recobroBean.objeto.proveedor.nombreComercial}" title="#{recobroBean.objeto.proveedor.razonSocial}" />
+                            </p:column>                            
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Area"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:outputLabel value="#{recobroBean.objeto.area.nombre}" title="#{recobroBean.objeto.area.descripcion}" />
+                            </p:column>                            
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Responsable"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:outputLabel value="#{recobroBean.objeto.persona.nombreCompleto}" title="#{recobroBean.objeto.persona.documento}" />
+                            </p:column>                            
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Area"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:outputLabel value="#{recobroBean.objeto.area.nombre}" title="#{recobroBean.objeto.area.descripcion}" />
+                            </p:column>                            
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Contrato"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:outputLabel value="#{recobroBean.objeto.contrato.numero} - #{recobroBean.objeto.contrato.tipoContrato}" title="#{recobroBean.objeto.contrato.objeto}" />
+                            </p:column>                            
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nombre" />
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{recobroBean.objeto.nombre}" />
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Avance" />
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{recobroBean.objeto.avance}%" />
+                            </p:column>
+                        </p:row>
+
+                        <p:row>                            
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Descripcion" />
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:outputLabel value="#{recobroBean.objeto.descripcion}" />
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Inicio" />
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{recobroBean.objeto.fechaInicio}" >
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </p:outputLabel>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Fin" />
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{recobroBean.objeto.fechaFin}" >
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </p:outputLabel>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Inicio Real" />
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{recobroBean.objeto.fechaInicioReal}" >
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </p:outputLabel>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Fin Real" />
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{recobroBean.objeto.fechaFinReal}" >
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </p:outputLabel>
+                            </p:column>
+                        </p:row>
+
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                        <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
+                                    </h:panelGroup>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
+                <h:form id="frmCrear">
+                    <p:panelGrid id="panelCrear">
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Proveedor" for="proveedor"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectOneMenu id="proveedor" label="Proveedor" value="#{recobroBean.objeto.proveedor}" converter="proveedorConverterProyecto" effect="fold" editable="fase" style="width:400px;">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{recobroBean.listaProveedores}" var="proveedor" itemValue="#{proveedor}" itemLabel="#{proveedor.nombreComercial}" itemDescription="#{proveedor.razonSocial}"/>
+                                </p:selectOneMenu>
+                            </p:column>                            
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Area" for="area"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectOneMenu id="area" label="Area" value="#{recobroBean.objeto.area}" converter="areaConverterProyecto" effect="fold" editable="fase" style="width:400px;" required="true">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{recobroBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
+                                </p:selectOneMenu>
+                            </p:column>                            
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Responsable" for="responsable"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectOneMenu id="responsable" label="Responsable" value="#{recobroBean.objeto.persona}" converter="personaConverterProyecto" effect="fold" editable="fase" style="width:400px;" required="true">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{recobroBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
+                                </p:selectOneMenu>
+                            </p:column>                            
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Contrato" for="contrato"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectOneMenu id="contrato" label="Contrato" value="#{recobroBean.objeto.contrato}" converter="contratoConverterProyecto" effect="fold" editable="fase" style="width:400px;">  
+                                    <f:selectItem itemLabel=" -- NINGUNO -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{recobroBeanrecobroBean.listaContratos}" var="contrato" itemValue="#{contrato}" itemLabel="#{contrato.numero} - #{contrato.tipoContrato}" itemDescription="#{contrato.objeto}"/>
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nombre" for="nombre" />
+                            </p:column>
+                            <p:column>
+                                <p:inputText id="nombre" label="Nombre" value="#{recobroBean.objeto.nombre}" size="30" maxlength="32" required="true">
+                                </p:inputText>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Avance"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{recobroBean.objeto.avance}%" />
+                            </p:column>
+                        </p:row>
+
+                        <p:row>                            
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Descripcion" for="descripcion"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:inputTextarea id="descripcion" label="Descripción" value="#{recobroBean.objeto.descripcion}" cols="100" maxlength="2048"/>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="fechaInicio" label="Fecha Inicio" navigator="true" pattern="yyyy-MM-dd"  value="#{recobroBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
+                                </p:calendar>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Fin" for="fechaFin"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{recobroBean.objeto.fechaFin}" size="7" maxlength="10">
+                                </p:calendar>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Inicio Real" for="fechaInicioReal"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="fechaInicioReal" label="Fecha Inicio Real" navigator="true" pattern="yyyy-MM-dd"  value="#{recobroBean.objeto.fechaInicioReal}" size="7" maxlength="10">
+                                </p:calendar>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Fin Real" for="fechaFinReal"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="fechaFinReal" label="Fecha Fin Real" navigator="true" pattern="yyyy-MM-dd"  value="#{recobroBean.objeto.fechaFinReal}" size="7" maxlength="10">
+                                </p:calendar>
+                            </p:column>
+                        </p:row>
+
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                        <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
+                                        <p:remoteCommand name="guardarRemote" action ="#{recobroBean.guardar}" update="panelCrear"/>
+                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                    </h:panelGroup>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
+                <h:form id="frmEditar">
+                    <p:panelGrid id="panelEditar">
+                        <h:inputHidden id="id" value="#{recobroBean.objeto.id}" />
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Proveedor" for="proveedor"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectOneMenu id="proveedor" label="Proveedor" value="#{recobroBean.objeto.proveedor}" converter="proveedorConverterProyecto" effect="fold" editable="fase" style="width:400px;">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{recobroBean.listaProveedores}" var="proveedor" itemValue="#{proveedor}" itemLabel="#{proveedor.nombreComercial}" itemDescription="#{proveedor.razonSocial}"/>
+                                </p:selectOneMenu>
+                            </p:column>                            
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Area" for="area"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectOneMenu id="area" label="Area" value="#{recobroBean.objeto.area}" converter="areaConverterProyecto" effect="fold" editable="fase" style="width:400px;" required="true">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{recobroBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
+                                </p:selectOneMenu>
+                            </p:column>                            
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Responsable" for="responsable"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectOneMenu id="responsable" label="Responsable" value="#{recobroBean.objeto.persona}" converter="personaConverterProyecto" effect="fold" editable="fase" style="width:400px;" required="true">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{recobroBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
+                                </p:selectOneMenu>
+                            </p:column>                            
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Contrato" for="contrato"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectOneMenu id="contrato" label="Contrato" value="#{recobroBean.objeto.contrato}" converter="contratoConverterProyecto" effect="fold" editable="fase" style="width:400px;">  
+                                    <f:selectItem itemLabel=" -- NINGUNO -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{recobroBean.listaContratos}" var="contrato" itemValue="#{contrato}"  itemLabel="#{contrato.numero} - #{contrato.tipoContrato}" itemDescription="#{contrato.objeto}"/>
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nombre" for="nombre" />
+                            </p:column>
+                            <p:column>
+                                <p:inputText id="nombre" label="Nombre" value="#{recobroBean.objeto.nombre}" size="30" maxlength="32" required="true">
+                                </p:inputText>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Avance"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{recobroBean.objeto.avance}%" />
+                            </p:column>
+                        </p:row>
+
+                        <p:row>                            
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Descripcion" for="descripcion"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:inputTextarea id="descripcion" label="Descripción" value="#{recobroBean.objeto.descripcion}" cols="100" maxlength="2048"/>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="fechaInicio" label="Fecha Inicio" navigator="true" pattern="yyyy-MM-dd"  value="#{recobroBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
+                                </p:calendar>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Fin" for="fechaFin"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{recobroBean.objeto.fechaFin}" size="7" maxlength="10">
+                                </p:calendar>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Inicio Real" for="fechaInicioReal"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="fechaInicioReal" label="Fecha Inicio Real" navigator="true" pattern="yyyy-MM-dd"  value="#{recobroBean.objeto.fechaInicioReal}" size="7" maxlength="10">
+                                </p:calendar>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Fin Real" for="fechaFinReal"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="fechaFinReal" label="Fecha Fin Real" navigator="true" pattern="yyyy-MM-dd"  value="#{recobroBean.objeto.fechaFinReal}" size="7" maxlength="10">
+                                </p:calendar>
+                            </p:column>
+                        </p:row>
+
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                        <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
+                                        <p:remoteCommand name="modificarRemote" action="#{recobroBean.modificar}" update="panelEditar" />
+                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                    </h:panelGroup>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+        </center>
+    </ui:define>
+</ui:composition>
