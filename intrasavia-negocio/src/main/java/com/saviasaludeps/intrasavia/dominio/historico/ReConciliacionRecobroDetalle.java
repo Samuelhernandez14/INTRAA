@@ -3,11 +3,12 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.saviasaludeps.intrasavia.dominio.historico.recobro;
+package com.saviasaludeps.intrasavia.dominio.historico;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.text.DecimalFormat;
 import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
@@ -26,9 +27,7 @@ import javax.xml.bind.annotation.XmlRootElement;
  *
  * @author Fabian Coronel
  */
-public class ReConciliacionRecobroDetalle implements Serializable{
-
-    private static final long serialVersionUID = 1L;
+public class ReConciliacionRecobroDetalle extends Auditoria{
     private Integer id;
     private long numConciliacion;
     private String tipoRecobro;
@@ -36,7 +35,7 @@ public class ReConciliacionRecobroDetalle implements Serializable{
     private long numRadica;
     private String numFactura;
     private String contratoAfil;
-    private int codConceptoContable;
+    private MaConceptoContable codConceptoContable;
     private String crefi;
     private BigDecimal valorRecobro;
     private BigDecimal valorAPagar;
@@ -50,7 +49,8 @@ public class ReConciliacionRecobroDetalle implements Serializable{
     private String codServicio;
     private String nomServicio;
     private Date fecServicio;
-    private ReConciliacionRecobro ReConciliacionRecobro;
+    private ReConciliacionRecobro reConciliacionRecobro;
+    private String valorRecobroFormat;
 
     public ReConciliacionRecobroDetalle() {
     }
@@ -59,7 +59,7 @@ public class ReConciliacionRecobroDetalle implements Serializable{
         this.id = id;
     }
 
-    public ReConciliacionRecobroDetalle(Integer id, long numConciliacion, String tipoRecobro, int item, long numRadica, String numFactura, String contratoAfil, int codConceptoContable, String crefi, BigDecimal valorRecobro, BigDecimal valorAPagar, BigDecimal valorConcepto, String gruServicio, String codServicio, String nomServicio, Date fecServicio) {
+    public ReConciliacionRecobroDetalle(Integer id, long numConciliacion, String tipoRecobro, int item, long numRadica, String numFactura, String contratoAfil, MaConceptoContable codConceptoContable, String crefi, BigDecimal valorRecobro, BigDecimal valorAPagar, BigDecimal valorConcepto, String gruServicio, String codServicio, String nomServicio, Date fecServicio) {
         this.id = id;
         this.numConciliacion = numConciliacion;
         this.tipoRecobro = tipoRecobro;
@@ -134,11 +134,11 @@ public class ReConciliacionRecobroDetalle implements Serializable{
         this.contratoAfil = contratoAfil;
     }
 
-    public int getCodConceptoContable() {
+    public MaConceptoContable getCodConceptoContable() {
         return codConceptoContable;
     }
 
-    public void setCodConceptoContable(int codConceptoContable) {
+    public void setCodConceptoContable(MaConceptoContable codConceptoContable) {
         this.codConceptoContable = codConceptoContable;
     }
 
@@ -247,15 +247,23 @@ public class ReConciliacionRecobroDetalle implements Serializable{
     }
 
     public ReConciliacionRecobro getReConciliacionRecobro() {
-        return ReConciliacionRecobro;
+        return reConciliacionRecobro;
     }
 
-    public void setReConciliacionRecobro(ReConciliacionRecobro ReConciliacionRecobro) {
-        this.ReConciliacionRecobro = ReConciliacionRecobro;
+    public void setReConciliacionRecobro(ReConciliacionRecobro reConciliacionRecobro) {
+        this.reConciliacionRecobro = reConciliacionRecobro;
     }
 
+    public String getValorRecobroFormat() {
+        return valorRecobroFormat;
+    }
+
+    public void setValorRecobroFormat(String valorRecobroFormat) {
+        this.valorRecobroFormat = valorRecobroFormat;
+    }
+    
     @Override
     public String toString() {
-        return "ReConciliacionRecobroDetalle{" + "id=" + id + ", numConciliacion=" + numConciliacion + ", tipoRecobro=" + tipoRecobro + ", item=" + item + ", numRadica=" + numRadica + ", numFactura=" + numFactura + ", contratoAfil=" + contratoAfil + ", codConceptoContable=" + codConceptoContable + ", crefi=" + crefi + ", valorRecobro=" + valorRecobro + ", valorAPagar=" + valorAPagar + ", valorConcepto=" + valorConcepto + ", notaDebito=" + notaDebito + ", observacion=" + observacion + ", contratoMunicipio=" + contratoMunicipio + ", enviadoRecobro=" + enviadoRecobro + ", conciliado=" + conciliado + ", gruServicio=" + gruServicio + ", codServicio=" + codServicio + ", nomServicio=" + nomServicio + ", fecServicio=" + fecServicio + ", ReConciliacionRecobro=" + ReConciliacionRecobro + '}';
+        return "ReConciliacionRecobroDetalle{" + "id=" + id + ", numConciliacion=" + numConciliacion + ", tipoRecobro=" + tipoRecobro + ", item=" + item + ", numRadica=" + numRadica + ", numFactura=" + numFactura + ", contratoAfil=" + contratoAfil + ", codConceptoContable=" + codConceptoContable + ", crefi=" + crefi + ", valorRecobro=" + valorRecobro + ", valorAPagar=" + valorAPagar + ", valorConcepto=" + valorConcepto + ", notaDebito=" + notaDebito + ", observacion=" + observacion + ", contratoMunicipio=" + contratoMunicipio + ", enviadoRecobro=" + enviadoRecobro + ", conciliado=" + conciliado + ", gruServicio=" + gruServicio + ", codServicio=" + codServicio + ", nomServicio=" + nomServicio + ", fecServicio=" + fecServicio + ", reConciliacionRecobro=" + reConciliacionRecobro + '}';
     }
 }

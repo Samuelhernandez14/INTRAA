@@ -3,10 +3,10 @@
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/application_7.xsd"
       version="7">
-    <application-name>intrasavia-ear</application-name>
-    <display-name>intrasavia-ear</display-name>
+    <application-name>intrasavia-historico-ear</application-name>
+    <display-name>intrasavia-historico-ear</display-name>
     <module>
-        <ejb>intrasavia-ejb-1.0-SNAPSHOT.jar</ejb>
+        <ejb>intrasavia-historico-ejb-1.0-SNAPSHOT.jar</ejb>
     </module>
   
      <library-directory>lib</library-directory>

@@ -7,18 +7,23 @@ package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
 import java.io.Serializable;
 import java.util.Date;
+import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
@@ -41,7 +46,6 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "ReConciliacionRecobros.findByRepresentanteIps", query = "SELECT r FROM ReConciliacionRecobros r WHERE r.representanteIps = :representanteIps"),
     @NamedQuery(name = "ReConciliacionRecobros.findByRepresentanteEps", query = "SELECT r FROM ReConciliacionRecobros r WHERE r.representanteEps = :representanteEps"),
     @NamedQuery(name = "ReConciliacionRecobros.findByMunicipioConciliacion", query = "SELECT r FROM ReConciliacionRecobros r WHERE r.municipioConciliacion = :municipioConciliacion"),
-    @NamedQuery(name = "ReConciliacionRecobros.findByIdUsuarioSistema", query = "SELECT r FROM ReConciliacionRecobros r WHERE r.idUsuarioSistema = :idUsuarioSistema"),
     @NamedQuery(name = "ReConciliacionRecobros.findByNomUsuario", query = "SELECT r FROM ReConciliacionRecobros r WHERE r.nomUsuario = :nomUsuario"),
     @NamedQuery(name = "ReConciliacionRecobros.findByObservacion", query = "SELECT r FROM ReConciliacionRecobros r WHERE r.observacion = :observacion")})
 public class ReConciliacionRecobros implements Serializable {
@@ -100,8 +104,6 @@ public class ReConciliacionRecobros implements Serializable {
     @Size(max = 50)
     @Column(name = "municipio_conciliacion")
     private String municipioConciliacion;
-    @Column(name = "id_usuario_sistema")
-    private Integer idUsuarioSistema;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 50)
@@ -110,6 +112,11 @@ public class ReConciliacionRecobros implements Serializable {
     @Size(max = 1024)
     @Column(name = "observacion")
     private String observacion;
+    @JoinColumn(name = "id_usuario_sistema", referencedColumnName = "id_usuario_sistema")
+    @ManyToOne
+    private MaUsuariosSistema idUsuarioSistema;
+    @OneToMany(mappedBy = "idReConciliacionRecobro")
+    private List<ReConciliacionRecobrosDetalles> reConciliacionRecobrosDetallesList;
 
     public ReConciliacionRecobros() {
     }
@@ -227,14 +234,6 @@ public class ReConciliacionRecobros implements Serializable {
         this.municipioConciliacion = municipioConciliacion;
     }
 
-    public Integer getIdUsuarioSistema() {
-        return idUsuarioSistema;
-    }
-
-    public void setIdUsuarioSistema(Integer idUsuarioSistema) {
-        this.idUsuarioSistema = idUsuarioSistema;
-    }
-
     public String getNomUsuario() {
         return nomUsuario;
     }
@@ -249,6 +248,23 @@ public class ReConciliacionRecobros implements Serializable {
 
     public void setObservacion(String observacion) {
         this.observacion = observacion;
+    }
+
+    public MaUsuariosSistema getIdUsuarioSistema() {
+        return idUsuarioSistema;
+    }
+
+    public void setIdUsuarioSistema(MaUsuariosSistema idUsuarioSistema) {
+        this.idUsuarioSistema = idUsuarioSistema;
+    }
+
+    @XmlTransient
+    public List<ReConciliacionRecobrosDetalles> getReConciliacionRecobrosDetallesList() {
+        return reConciliacionRecobrosDetallesList;
+    }
+
+    public void setReConciliacionRecobrosDetallesList(List<ReConciliacionRecobrosDetalles> reConciliacionRecobrosDetallesList) {
+        this.reConciliacionRecobrosDetallesList = reConciliacionRecobrosDetallesList;
     }
 
     @Override

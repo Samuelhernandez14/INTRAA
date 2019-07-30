@@ -6,32 +6,35 @@
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
 import java.io.Serializable;
+import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
  * @author Fabian Coronel
  */
 @Entity
-@Table(name = "gn_municipios")
+@Table(name = "ma_municipios")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "GnMunicipios.findAll", query = "SELECT g FROM GnMunicipios g"),
-    @NamedQuery(name = "GnMunicipios.findByIdMunicipio", query = "SELECT g FROM GnMunicipios g WHERE g.idMunicipio = :idMunicipio"),
-    @NamedQuery(name = "GnMunicipios.findByCodMunicipio", query = "SELECT g FROM GnMunicipios g WHERE g.codMunicipio = :codMunicipio"),
-    @NamedQuery(name = "GnMunicipios.findByNomMunicipio", query = "SELECT g FROM GnMunicipios g WHERE g.nomMunicipio = :nomMunicipio"),
-    @NamedQuery(name = "GnMunicipios.findByDescRegion", query = "SELECT g FROM GnMunicipios g WHERE g.descRegion = :descRegion"),
-    @NamedQuery(name = "GnMunicipios.findByCodDepartamento", query = "SELECT g FROM GnMunicipios g WHERE g.codDepartamento = :codDepartamento")})
-public class GnMunicipios implements Serializable {
+    @NamedQuery(name = "MaMunicipios.findAll", query = "SELECT m FROM MaMunicipios m"),
+    @NamedQuery(name = "MaMunicipios.findByIdMunicipio", query = "SELECT m FROM MaMunicipios m WHERE m.idMunicipio = :idMunicipio"),
+    @NamedQuery(name = "MaMunicipios.findByCodMunicipio", query = "SELECT m FROM MaMunicipios m WHERE m.codMunicipio = :codMunicipio"),
+    @NamedQuery(name = "MaMunicipios.findByNomMunicipio", query = "SELECT m FROM MaMunicipios m WHERE m.nomMunicipio = :nomMunicipio"),
+    @NamedQuery(name = "MaMunicipios.findByDescRegion", query = "SELECT m FROM MaMunicipios m WHERE m.descRegion = :descRegion"),
+    @NamedQuery(name = "MaMunicipios.findByCodDepartamento", query = "SELECT m FROM MaMunicipios m WHERE m.codDepartamento = :codDepartamento")})
+public class MaMunicipios implements Serializable {
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -59,15 +62,19 @@ public class GnMunicipios implements Serializable {
     @Size(min = 1, max = 2)
     @Column(name = "cod_departamento")
     private String codDepartamento;
+    @OneToMany(mappedBy = "idMunicipio")
+    private List<ReRecobros> reRecobrosList;
+    @OneToMany(mappedBy = "idCodMunicipio")
+    private List<AfAfiliados> afAfiliadosList;
 
-    public GnMunicipios() {
+    public MaMunicipios() {
     }
 
-    public GnMunicipios(Integer idMunicipio) {
+    public MaMunicipios(Integer idMunicipio) {
         this.idMunicipio = idMunicipio;
     }
 
-    public GnMunicipios(Integer idMunicipio, String codMunicipio, String nomMunicipio, String descRegion, String codDepartamento) {
+    public MaMunicipios(Integer idMunicipio, String codMunicipio, String nomMunicipio, String descRegion, String codDepartamento) {
         this.idMunicipio = idMunicipio;
         this.codMunicipio = codMunicipio;
         this.nomMunicipio = nomMunicipio;
@@ -115,6 +122,24 @@ public class GnMunicipios implements Serializable {
         this.codDepartamento = codDepartamento;
     }
 
+    @XmlTransient
+    public List<ReRecobros> getReRecobrosList() {
+        return reRecobrosList;
+    }
+
+    public void setReRecobrosList(List<ReRecobros> reRecobrosList) {
+        this.reRecobrosList = reRecobrosList;
+    }
+
+    @XmlTransient
+    public List<AfAfiliados> getAfAfiliadosList() {
+        return afAfiliadosList;
+    }
+
+    public void setAfAfiliadosList(List<AfAfiliados> afAfiliadosList) {
+        this.afAfiliadosList = afAfiliadosList;
+    }
+
     @Override
     public int hashCode() {
         int hash = 0;
@@ -125,10 +150,10 @@ public class GnMunicipios implements Serializable {
     @Override
     public boolean equals(Object object) {
         // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof GnMunicipios)) {
+        if (!(object instanceof MaMunicipios)) {
             return false;
         }
-        GnMunicipios other = (GnMunicipios) object;
+        MaMunicipios other = (MaMunicipios) object;
         if ((this.idMunicipio == null && other.idMunicipio != null) || (this.idMunicipio != null && !this.idMunicipio.equals(other.idMunicipio))) {
             return false;
         }
@@ -137,7 +162,7 @@ public class GnMunicipios implements Serializable {
 
     @Override
     public String toString() {
-        return "com.saviasaludeps.intrasavia.historico.ejb.entidades.GnMunicipios[ idMunicipio=" + idMunicipio + " ]";
+        return "com.saviasaludeps.intrasavia.historico.ejb.entidades.MaMunicipios[ idMunicipio=" + idMunicipio + " ]";
     }
     
 }

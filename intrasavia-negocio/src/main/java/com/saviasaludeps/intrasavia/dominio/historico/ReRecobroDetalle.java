@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.saviasaludeps.intrasavia.dominio.historico.recobro;
+package com.saviasaludeps.intrasavia.dominio.historico;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.io.Serializable;
@@ -22,9 +22,7 @@ import javax.xml.bind.annotation.XmlRootElement;
  *
  * @author Fabian Coronel
  */
-public class ReRecobroDetalle implements Serializable{
-
-    private static final long serialVersionUID = 1L;
+public class ReRecobroDetalle extends Auditoria{
     private Integer id;
     private long numRadica;
     private int item;

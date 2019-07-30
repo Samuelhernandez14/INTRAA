@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.saviasaludeps.intrasavia.ejb.utilidades;
+package com.saviasaludeps.intrasavia.historico.ejb.utilidades;
 
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
@@ -20,7 +20,7 @@ public class GenericoServicio {
     protected static final String ACTUALIZAR = "ACTUALIZAR";
     protected static final String ELIMINAR = "ELIMINAR";
 
-    @PersistenceContext(unitName = "mysqlConnection")
+    @PersistenceContext(unitName = "mssqlConnection")
     protected EntityManager em;
     protected EntityManager getEntityManager() {
         return em;

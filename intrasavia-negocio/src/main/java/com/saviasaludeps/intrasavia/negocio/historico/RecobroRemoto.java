@@ -3,10 +3,10 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.saviasaludeps.intrasavia.negocio.historico.recobro;
+package com.saviasaludeps.intrasavia.negocio.historico;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.dominio.historico.recobro.ReConciliacionRecobro;
+import com.saviasaludeps.intrasavia.dominio.historico.ReConciliacionRecobroDetalle;
 import java.util.List;
 
 /**
@@ -29,7 +29,7 @@ public interface RecobroRemoto {
      * @return
      * @throws Exception 
      */
-    List<ReConciliacionRecobro> consultarLista(ParamConsulta paramConsulta) throws Exception;
+    List<ReConciliacionRecobroDetalle> consultarLista(ParamConsulta paramConsulta) throws Exception;
     
     /**
      * Método para consultar un registro por ID
@@ -37,7 +37,7 @@ public interface RecobroRemoto {
      * @return (ReConciliacionRecobros) cargado
      * @throws java.lang.Exception
      */
-    ReConciliacionRecobro consultar(int id) throws Exception;
+    ReConciliacionRecobroDetalle consultar(int id) throws Exception;
     
     /**
      * Método para crear una nuevo registro
@@ -45,28 +45,36 @@ public interface RecobroRemoto {
      * @return (int) id del registro generado
      * @throws java.lang.Exception
      */
-    int insertar(ReConciliacionRecobro obj) throws Exception;
+    int insertar(ReConciliacionRecobroDetalle obj) throws Exception;
     
     /**
      * Método para actualizar la información de un registro
-     * @param obj (ReConciliacionRecobros)
+     * @param obj (ReConciliacionRecobroDetalles)
      * @throws java.lang.Exception
      */
-    void actualizar(ReConciliacionRecobro obj) throws Exception;
+    void actualizar(ReConciliacionRecobroDetalle obj) throws Exception;
     
     /**
      * Método para eliminar un registro
      * @param id
-     * @return (ReConciliacionRecobros) La persistencia del objeto eliminado
+     * @return (ReConciliacionRecobroDetalles) La persistencia del objeto eliminado
      * @throws java.lang.Exception
      */
-    ReConciliacionRecobro eliminar(int id) throws Exception;
+    ReConciliacionRecobroDetalle eliminar(int id) throws Exception;
     
     /**
-     * Consultar todas las ReConciliacionRecobros
+     * Consultar todas las ReConciliacionRecobroDetalles
      * @param empresaId
      * @return
      * @throws Exception 
      */
-    List<ReConciliacionRecobro> consultarTodos(int empresaId) throws Exception;
+    List<ReConciliacionRecobroDetalle> consultarTodos(int empresaId) throws Exception;
+    
+    /**
+     * Valida si el valor del  filtro de la conciliación es una conciliación en la base de datos. 
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    boolean filtoXconciliacion(ParamConsulta paramConsulta) throws Exception;
 }

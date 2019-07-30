@@ -1,0 +1,127 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.historico.ejb.entidades;
+
+import java.io.Serializable;
+import java.util.List;
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.NamedQueries;
+import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
+import javax.persistence.Table;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
+import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlTransient;
+
+/**
+ *
+ * @author Fabian Coronel
+ */
+@Entity
+@Table(name = "ma_usuarios_sistema")
+@XmlRootElement
+@NamedQueries({
+    @NamedQuery(name = "MaUsuariosSistema.findAll", query = "SELECT m FROM MaUsuariosSistema m"),
+    @NamedQuery(name = "MaUsuariosSistema.findByIdUsuarioSistema", query = "SELECT m FROM MaUsuariosSistema m WHERE m.idUsuarioSistema = :idUsuarioSistema"),
+    @NamedQuery(name = "MaUsuariosSistema.findByCodUsuarioSistema", query = "SELECT m FROM MaUsuariosSistema m WHERE m.codUsuarioSistema = :codUsuarioSistema"),
+    @NamedQuery(name = "MaUsuariosSistema.findByNomUsuarioSistema", query = "SELECT m FROM MaUsuariosSistema m WHERE m.nomUsuarioSistema = :nomUsuarioSistema")})
+public class MaUsuariosSistema implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+    @Id
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "id_usuario_sistema")
+    private Integer idUsuarioSistema;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 20)
+    @Column(name = "cod_usuario_sistema")
+    private String codUsuarioSistema;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 50)
+    @Column(name = "nom_usuario_sistema")
+    private String nomUsuarioSistema;
+    @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<ReConciliacionRecobros> reConciliacionRecobrosList;
+
+    public MaUsuariosSistema() {
+    }
+
+    public MaUsuariosSistema(Integer idUsuarioSistema) {
+        this.idUsuarioSistema = idUsuarioSistema;
+    }
+
+    public MaUsuariosSistema(Integer idUsuarioSistema, String codUsuarioSistema, String nomUsuarioSistema) {
+        this.idUsuarioSistema = idUsuarioSistema;
+        this.codUsuarioSistema = codUsuarioSistema;
+        this.nomUsuarioSistema = nomUsuarioSistema;
+    }
+
+    public Integer getIdUsuarioSistema() {
+        return idUsuarioSistema;
+    }
+
+    public void setIdUsuarioSistema(Integer idUsuarioSistema) {
+        this.idUsuarioSistema = idUsuarioSistema;
+    }
+
+    public String getCodUsuarioSistema() {
+        return codUsuarioSistema;
+    }
+
+    public void setCodUsuarioSistema(String codUsuarioSistema) {
+        this.codUsuarioSistema = codUsuarioSistema;
+    }
+
+    public String getNomUsuarioSistema() {
+        return nomUsuarioSistema;
+    }
+
+    public void setNomUsuarioSistema(String nomUsuarioSistema) {
+        this.nomUsuarioSistema = nomUsuarioSistema;
+    }
+
+    @XmlTransient
+    public List<ReConciliacionRecobros> getReConciliacionRecobrosList() {
+        return reConciliacionRecobrosList;
+    }
+
+    public void setReConciliacionRecobrosList(List<ReConciliacionRecobros> reConciliacionRecobrosList) {
+        this.reConciliacionRecobrosList = reConciliacionRecobrosList;
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 0;
+        hash += (idUsuarioSistema != null ? idUsuarioSistema.hashCode() : 0);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        // TODO: Warning - this method won't work in the case the id fields are not set
+        if (!(object instanceof MaUsuariosSistema)) {
+            return false;
+        }
+        MaUsuariosSistema other = (MaUsuariosSistema) object;
+        if ((this.idUsuarioSistema == null && other.idUsuarioSistema != null) || (this.idUsuarioSistema != null && !this.idUsuarioSistema.equals(other.idUsuarioSistema))) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return "com.saviasaludeps.intrasavia.historico.ejb.entidades.MaUsuariosSistema[ idUsuarioSistema=" + idUsuarioSistema + " ]";
+    }
+    
+}

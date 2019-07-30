@@ -46,8 +46,11 @@
     </bean>
     <bean id="sistemaServicio" class="com.saviasaludeps.intrasavia.web.registro.servicio.SistemaServicioImpl">
     </bean>
-    
     <bean id="proyectoServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.ProyectoServicioImpl">
+    </bean>
+    <bean id="recobroServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.RecobroServicioImpl">
+    </bean>
+    <bean id="afiliadoServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.AfiliadoServicioImpl">
     </bean>
     <bean id="tareaServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.TareaServicioImpl">
     </bean>

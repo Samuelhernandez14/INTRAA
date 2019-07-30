@@ -57,6 +57,8 @@ public class Modulo extends Auditoria {
     
     public static final int ID_INT_RECURSOS = 49;
     public static final int ID_TUTELAS = 51;
+    public static final int ID_RECOBROS = 53;
+    public static final int ID_AFILIADOS = 54;
 
     public Modulo() {
     }

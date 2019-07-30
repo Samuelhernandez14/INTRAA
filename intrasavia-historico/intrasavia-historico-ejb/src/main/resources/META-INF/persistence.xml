@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <persistence version="1.0" xmlns="http://java.sun.com/xml/ns/persistence">
-  <persistence-unit name="mssqlConnection" transaction-type="JTA">
+  <persistence-unit name="mssqlConnection">
     <jta-data-source>java:/ODS_SAVIA</jta-data-source>
+    <exclude-unlisted-classes>false</exclude-unlisted-classes>
+    <properties>
+        <property name="hibernate.dialect" value="org.hibernate.dialect.SQLServer2008Dialect"/>
+    </properties>
   </persistence-unit>
 </persistence>

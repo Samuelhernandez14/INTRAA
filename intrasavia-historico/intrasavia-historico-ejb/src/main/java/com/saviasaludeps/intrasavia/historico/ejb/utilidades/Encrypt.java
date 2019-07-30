@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.saviasaludeps.intrasavia.ejb.utilidades;
+package com.saviasaludeps.intrasavia.historico.ejb.utilidades;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;

@@ -240,6 +240,27 @@
     </managed-bean>
     
     <managed-bean>
+        <managed-bean-name>recobroBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.historico.bean.RecobroBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>recobroServicio</property-name>
+            <value>#{recobroServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    
+    <managed-bean>
+        <managed-bean-name>afiliadoBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.historico.bean.AfiliadoBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>afiliadoServicio</property-name>
+            <value>#{afiliadoServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
         <managed-bean-name>actividadBean</managed-bean-name>
         <managed-bean-class>com.saviasaludeps.intrasavia.web.gestion.bean.ActividadBean</managed-bean-class>
         <managed-bean-scope>view</managed-bean-scope>

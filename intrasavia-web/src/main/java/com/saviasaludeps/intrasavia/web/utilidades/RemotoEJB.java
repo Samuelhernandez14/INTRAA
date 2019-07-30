@@ -93,7 +93,7 @@ public class RemotoEJB {
 //            props.put(Context.SECURITY_CREDENTIALS, "intrasavia");
 //            props.put("jboss.naming.client.ejb.context", true);
             Context context = new InitialContext(props);
-            String preContext = "ejb:intrasavia-externo-ear/intrasavia-historico-ejb-1.0-SNAPSHOT//";
+            String preContext = "ejb:intrasavia-historico-ear/intrasavia-historico-ejb-1.0-SNAPSHOT//";
             String nombre = preContext + nameEjb + "!" + iface;
             object = context.lookup(nombre);
         } catch (NamingException ex) {

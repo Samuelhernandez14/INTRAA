@@ -12,6 +12,8 @@ import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.OneToMany;
@@ -61,7 +63,6 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "ReRecobros.findByClasificado", query = "SELECT r FROM ReRecobros r WHERE r.clasificado = :clasificado"),
     @NamedQuery(name = "ReRecobros.findByObservaciones", query = "SELECT r FROM ReRecobros r WHERE r.observaciones = :observaciones"),
     @NamedQuery(name = "ReRecobros.findByOrigenRecobro", query = "SELECT r FROM ReRecobros r WHERE r.origenRecobro = :origenRecobro"),
-    @NamedQuery(name = "ReRecobros.findByIdMunicipio", query = "SELECT r FROM ReRecobros r WHERE r.idMunicipio = :idMunicipio"),
     @NamedQuery(name = "ReRecobros.findByCodMunicipio", query = "SELECT r FROM ReRecobros r WHERE r.codMunicipio = :codMunicipio")})
 public class ReRecobros implements Serializable {
 
@@ -180,13 +181,14 @@ public class ReRecobros implements Serializable {
     @Size(max = 100)
     @Column(name = "origen_recobro")
     private String origenRecobro;
-    @Column(name = "id_municipio")
-    private Integer idMunicipio;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 5)
     @Column(name = "cod_municipio")
     private String codMunicipio;
+    @JoinColumn(name = "id_municipio", referencedColumnName = "id_municipio")
+    @ManyToOne
+    private MaMunicipios idMunicipio;
     @OneToMany(mappedBy = "idReRecobros")
     private List<ReRecobrosDetalle> reRecobrosDetalleList;
 
@@ -450,20 +452,20 @@ public class ReRecobros implements Serializable {
         this.origenRecobro = origenRecobro;
     }
 
-    public Integer getIdMunicipio() {
-        return idMunicipio;
-    }
-
-    public void setIdMunicipio(Integer idMunicipio) {
-        this.idMunicipio = idMunicipio;
-    }
-
     public String getCodMunicipio() {
         return codMunicipio;
     }
 
     public void setCodMunicipio(String codMunicipio) {
         this.codMunicipio = codMunicipio;
+    }
+
+    public MaMunicipios getIdMunicipio() {
+        return idMunicipio;
+    }
+
+    public void setIdMunicipio(MaMunicipios idMunicipio) {
+        this.idMunicipio = idMunicipio;
     }
 
     @XmlTransient

@@ -1,0 +1,127 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.historico.ejb.entidades;
+
+import java.io.Serializable;
+import java.util.List;
+import javax.persistence.Basic;
+import javax.persistence.CascadeType;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.NamedQueries;
+import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
+import javax.persistence.Table;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
+import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlTransient;
+
+/**
+ *
+ * @author Fabian Coronel
+ */
+@Entity
+@Table(name = "ma_conceptos_contables")
+@XmlRootElement
+@NamedQueries({
+    @NamedQuery(name = "MaConceptosContables.findAll", query = "SELECT m FROM MaConceptosContables m"),
+    @NamedQuery(name = "MaConceptosContables.findByIdConceptoContable", query = "SELECT m FROM MaConceptosContables m WHERE m.idConceptoContable = :idConceptoContable"),
+    @NamedQuery(name = "MaConceptosContables.findByCodConceptoContable", query = "SELECT m FROM MaConceptosContables m WHERE m.codConceptoContable = :codConceptoContable"),
+    @NamedQuery(name = "MaConceptosContables.findByNomConceptoContable", query = "SELECT m FROM MaConceptosContables m WHERE m.nomConceptoContable = :nomConceptoContable")})
+public class MaConceptosContables implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+    @Id
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "id_concepto_contable")
+    private Integer idConceptoContable;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "cod_concepto_contable")
+    private int codConceptoContable;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 50)
+    @Column(name = "nom_concepto_contable")
+    private String nomConceptoContable;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idConceptoContable")
+    private List<ReConciliacionRecobrosDetalles> reConciliacionRecobrosDetallesList;
+
+    public MaConceptosContables() {
+    }
+
+    public MaConceptosContables(Integer idConceptoContable) {
+        this.idConceptoContable = idConceptoContable;
+    }
+
+    public MaConceptosContables(Integer idConceptoContable, int codConceptoContable, String nomConceptoContable) {
+        this.idConceptoContable = idConceptoContable;
+        this.codConceptoContable = codConceptoContable;
+        this.nomConceptoContable = nomConceptoContable;
+    }
+
+    public Integer getIdConceptoContable() {
+        return idConceptoContable;
+    }
+
+    public void setIdConceptoContable(Integer idConceptoContable) {
+        this.idConceptoContable = idConceptoContable;
+    }
+
+    public int getCodConceptoContable() {
+        return codConceptoContable;
+    }
+
+    public void setCodConceptoContable(int codConceptoContable) {
+        this.codConceptoContable = codConceptoContable;
+    }
+
+    public String getNomConceptoContable() {
+        return nomConceptoContable;
+    }
+
+    public void setNomConceptoContable(String nomConceptoContable) {
+        this.nomConceptoContable = nomConceptoContable;
+    }
+
+    @XmlTransient
+    public List<ReConciliacionRecobrosDetalles> getReConciliacionRecobrosDetallesList() {
+        return reConciliacionRecobrosDetallesList;
+    }
+
+    public void setReConciliacionRecobrosDetallesList(List<ReConciliacionRecobrosDetalles> reConciliacionRecobrosDetallesList) {
+        this.reConciliacionRecobrosDetallesList = reConciliacionRecobrosDetallesList;
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 0;
+        hash += (idConceptoContable != null ? idConceptoContable.hashCode() : 0);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        // TODO: Warning - this method won't work in the case the id fields are not set
+        if (!(object instanceof MaConceptosContables)) {
+            return false;
+        }
+        MaConceptosContables other = (MaConceptosContables) object;
+        if ((this.idConceptoContable == null && other.idConceptoContable != null) || (this.idConceptoContable != null && !this.idConceptoContable.equals(other.idConceptoContable))) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return "com.saviasaludeps.intrasavia.historico.ejb.entidades.MaConceptosContables[ idConceptoContable=" + idConceptoContable + " ]";
+    }
+    
+}
