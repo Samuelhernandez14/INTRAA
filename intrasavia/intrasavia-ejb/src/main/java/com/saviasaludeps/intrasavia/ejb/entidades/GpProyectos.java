@@ -1,0 +1,363 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.ejb.entidades;
+
+import java.io.Serializable;
+import java.math.BigDecimal;
+import java.util.Date;
+import java.util.List;
+import javax.persistence.Basic;
+import javax.persistence.CascadeType;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.NamedQueries;
+import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
+import javax.persistence.Table;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
+import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlTransient;
+
+/**
+ *
+ * @author Fabian Coronel
+ */
+@Entity
+@Table(name = "gp_proyectos")
+@XmlRootElement
+@NamedQueries({
+    @NamedQuery(name = "GpProyectos.findAll", query = "SELECT g FROM GpProyectos g"),
+    @NamedQuery(name = "GpProyectos.findById", query = "SELECT g FROM GpProyectos g WHERE g.id = :id"),
+    @NamedQuery(name = "GpProyectos.findByNombre", query = "SELECT g FROM GpProyectos g WHERE g.nombre = :nombre"),
+    @NamedQuery(name = "GpProyectos.findByDescripcion", query = "SELECT g FROM GpProyectos g WHERE g.descripcion = :descripcion"),
+    @NamedQuery(name = "GpProyectos.findByFechaInicio", query = "SELECT g FROM GpProyectos g WHERE g.fechaInicio = :fechaInicio"),
+    @NamedQuery(name = "GpProyectos.findByFechaFin", query = "SELECT g FROM GpProyectos g WHERE g.fechaFin = :fechaFin"),
+    @NamedQuery(name = "GpProyectos.findByFechaInicioReal", query = "SELECT g FROM GpProyectos g WHERE g.fechaInicioReal = :fechaInicioReal"),
+    @NamedQuery(name = "GpProyectos.findByFechaFinReal", query = "SELECT g FROM GpProyectos g WHERE g.fechaFinReal = :fechaFinReal"),
+    @NamedQuery(name = "GpProyectos.findByCosto", query = "SELECT g FROM GpProyectos g WHERE g.costo = :costo"),
+    @NamedQuery(name = "GpProyectos.findByEstado", query = "SELECT g FROM GpProyectos g WHERE g.estado = :estado"),
+    @NamedQuery(name = "GpProyectos.findByUsuarioCrea", query = "SELECT g FROM GpProyectos g WHERE g.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "GpProyectos.findByTerminalCrea", query = "SELECT g FROM GpProyectos g WHERE g.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "GpProyectos.findByFechaHoraCrea", query = "SELECT g FROM GpProyectos g WHERE g.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "GpProyectos.findByUsuarioModifica", query = "SELECT g FROM GpProyectos g WHERE g.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "GpProyectos.findByTerminalModifica", query = "SELECT g FROM GpProyectos g WHERE g.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "GpProyectos.findByFechaHoraModifica", query = "SELECT g FROM GpProyectos g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
+public class GpProyectos implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Basic(optional = false)
+    @Column(name = "id")
+    private Integer id;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 64)
+    @Column(name = "nombre")
+    private String nombre;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 2048)
+    @Column(name = "descripcion")
+    private String descripcion;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "fecha_inicio")
+    @Temporal(TemporalType.DATE)
+    private Date fechaInicio;
+    @Column(name = "fecha_fin")
+    @Temporal(TemporalType.DATE)
+    private Date fechaFin;
+    @Column(name = "fecha_inicio_real")
+    @Temporal(TemporalType.DATE)
+    private Date fechaInicioReal;
+    @Column(name = "fecha_fin_real")
+    @Temporal(TemporalType.DATE)
+    private Date fechaFinReal;
+    // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "costo")
+    private BigDecimal costo;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "estado")
+    private int estado;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 128)
+    @Column(name = "usuario_crea")
+    private String usuarioCrea;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 16)
+    @Column(name = "terminal_crea")
+    private String terminalCrea;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "fecha_hora_crea")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaHoraCrea;
+    @Size(max = 128)
+    @Column(name = "usuario_modifica")
+    private String usuarioModifica;
+    @Size(max = 16)
+    @Column(name = "terminal_modifica")
+    private String terminalModifica;
+    @Column(name = "fecha_hora_modifica")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaHoraModifica;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpProyectosId")
+    private List<GpAgrupadores> gpAgrupadoresList;
+    @JoinColumn(name = "areas_id", referencedColumnName = "id")
+    @ManyToOne(optional = false)
+    private Areas areasId;
+    @JoinColumn(name = "empresas_id", referencedColumnName = "id")
+    @ManyToOne(optional = false)
+    private Empresas empresasId;
+    @JoinColumn(name = "pc_contratos_id", referencedColumnName = "id")
+    @ManyToOne(optional = false)
+    private PcContratos pcContratosId;
+    @JoinColumn(name = "personas_id", referencedColumnName = "id")
+    @ManyToOne(optional = false)
+    private Personas personasId;
+    @JoinColumn(name = "proveedores_id", referencedColumnName = "id")
+    @ManyToOne
+    private Proveedores proveedoresId;
+    @JoinColumn(name = "sistemas_id", referencedColumnName = "id")
+    @ManyToOne
+    private Sistemas sistemasId;
+
+    public GpProyectos() {
+    }
+
+    public GpProyectos(Integer id) {
+        this.id = id;
+    }
+
+    public GpProyectos(Integer id, String nombre, String descripcion, Date fechaInicio, BigDecimal costo, int estado, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+        this.id = id;
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.fechaInicio = fechaInicio;
+        this.costo = costo;
+        this.estado = estado;
+        this.usuarioCrea = usuarioCrea;
+        this.terminalCrea = terminalCrea;
+        this.fechaHoraCrea = fechaHoraCrea;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
+    public Date getFechaInicio() {
+        return fechaInicio;
+    }
+
+    public void setFechaInicio(Date fechaInicio) {
+        this.fechaInicio = fechaInicio;
+    }
+
+    public Date getFechaFin() {
+        return fechaFin;
+    }
+
+    public void setFechaFin(Date fechaFin) {
+        this.fechaFin = fechaFin;
+    }
+
+    public Date getFechaInicioReal() {
+        return fechaInicioReal;
+    }
+
+    public void setFechaInicioReal(Date fechaInicioReal) {
+        this.fechaInicioReal = fechaInicioReal;
+    }
+
+    public Date getFechaFinReal() {
+        return fechaFinReal;
+    }
+
+    public void setFechaFinReal(Date fechaFinReal) {
+        this.fechaFinReal = fechaFinReal;
+    }
+
+    public BigDecimal getCosto() {
+        return costo;
+    }
+
+    public void setCosto(BigDecimal costo) {
+        this.costo = costo;
+    }
+
+    public int getEstado() {
+        return estado;
+    }
+
+    public void setEstado(int estado) {
+        this.estado = estado;
+    }
+
+    public String getUsuarioCrea() {
+        return usuarioCrea;
+    }
+
+    public void setUsuarioCrea(String usuarioCrea) {
+        this.usuarioCrea = usuarioCrea;
+    }
+
+    public String getTerminalCrea() {
+        return terminalCrea;
+    }
+
+    public void setTerminalCrea(String terminalCrea) {
+        this.terminalCrea = terminalCrea;
+    }
+
+    public Date getFechaHoraCrea() {
+        return fechaHoraCrea;
+    }
+
+    public void setFechaHoraCrea(Date fechaHoraCrea) {
+        this.fechaHoraCrea = fechaHoraCrea;
+    }
+
+    public String getUsuarioModifica() {
+        return usuarioModifica;
+    }
+
+    public void setUsuarioModifica(String usuarioModifica) {
+        this.usuarioModifica = usuarioModifica;
+    }
+
+    public String getTerminalModifica() {
+        return terminalModifica;
+    }
+
+    public void setTerminalModifica(String terminalModifica) {
+        this.terminalModifica = terminalModifica;
+    }
+
+    public Date getFechaHoraModifica() {
+        return fechaHoraModifica;
+    }
+
+    public void setFechaHoraModifica(Date fechaHoraModifica) {
+        this.fechaHoraModifica = fechaHoraModifica;
+    }
+
+    @XmlTransient
+    public List<GpAgrupadores> getGpAgrupadoresList() {
+        return gpAgrupadoresList;
+    }
+
+    public void setGpAgrupadoresList(List<GpAgrupadores> gpAgrupadoresList) {
+        this.gpAgrupadoresList = gpAgrupadoresList;
+    }
+
+    public Areas getAreasId() {
+        return areasId;
+    }
+
+    public void setAreasId(Areas areasId) {
+        this.areasId = areasId;
+    }
+
+    public Empresas getEmpresasId() {
+        return empresasId;
+    }
+
+    public void setEmpresasId(Empresas empresasId) {
+        this.empresasId = empresasId;
+    }
+
+    public PcContratos getPcContratosId() {
+        return pcContratosId;
+    }
+
+    public void setPcContratosId(PcContratos pcContratosId) {
+        this.pcContratosId = pcContratosId;
+    }
+
+    public Personas getPersonasId() {
+        return personasId;
+    }
+
+    public void setPersonasId(Personas personasId) {
+        this.personasId = personasId;
+    }
+
+    public Proveedores getProveedoresId() {
+        return proveedoresId;
+    }
+
+    public void setProveedoresId(Proveedores proveedoresId) {
+        this.proveedoresId = proveedoresId;
+    }
+
+    public Sistemas getSistemasId() {
+        return sistemasId;
+    }
+
+    public void setSistemasId(Sistemas sistemasId) {
+        this.sistemasId = sistemasId;
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 0;
+        hash += (id != null ? id.hashCode() : 0);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        // TODO: Warning - this method won't work in the case the id fields are not set
+        if (!(object instanceof GpProyectos)) {
+            return false;
+        }
+        GpProyectos other = (GpProyectos) object;
+        if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return "com.saviasaludeps.intrasavia.ejb.entidades.GpProyectos[ id=" + id + " ]";
+    }
+    
+}

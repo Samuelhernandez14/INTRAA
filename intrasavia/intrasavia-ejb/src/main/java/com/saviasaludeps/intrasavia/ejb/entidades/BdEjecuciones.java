@@ -13,8 +13,6 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.Table;
@@ -26,22 +24,23 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "bd_ejecuciones")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "BdEjecuciones.findAll", query = "SELECT b FROM BdEjecuciones b")
-    , @NamedQuery(name = "BdEjecuciones.findById", query = "SELECT b FROM BdEjecuciones b WHERE b.id = :id")
-    , @NamedQuery(name = "BdEjecuciones.findByTiket", query = "SELECT b FROM BdEjecuciones b WHERE b.tiket = :tiket")
-    , @NamedQuery(name = "BdEjecuciones.findByMotivo", query = "SELECT b FROM BdEjecuciones b WHERE b.motivo = :motivo")
-    , @NamedQuery(name = "BdEjecuciones.findByScript1", query = "SELECT b FROM BdEjecuciones b WHERE b.script1 = :script1")
-    , @NamedQuery(name = "BdEjecuciones.findByTiempoScript2", query = "SELECT b FROM BdEjecuciones b WHERE b.tiempoScript2 = :tiempoScript2")
-    , @NamedQuery(name = "BdEjecuciones.findByScript2", query = "SELECT b FROM BdEjecuciones b WHERE b.script2 = :script2")
-    , @NamedQuery(name = "BdEjecuciones.findByUsuarioCrea", query = "SELECT b FROM BdEjecuciones b WHERE b.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "BdEjecuciones.findByTerminalCrea", query = "SELECT b FROM BdEjecuciones b WHERE b.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "BdEjecuciones.findByFechaHoraCrea", query = "SELECT b FROM BdEjecuciones b WHERE b.fechaHoraCrea = :fechaHoraCrea")})
+    @NamedQuery(name = "BdEjecuciones.findAll", query = "SELECT b FROM BdEjecuciones b"),
+    @NamedQuery(name = "BdEjecuciones.findById", query = "SELECT b FROM BdEjecuciones b WHERE b.id = :id"),
+    @NamedQuery(name = "BdEjecuciones.findByBasesDatosId", query = "SELECT b FROM BdEjecuciones b WHERE b.basesDatosId = :basesDatosId"),
+    @NamedQuery(name = "BdEjecuciones.findByTiket", query = "SELECT b FROM BdEjecuciones b WHERE b.tiket = :tiket"),
+    @NamedQuery(name = "BdEjecuciones.findByMotivo", query = "SELECT b FROM BdEjecuciones b WHERE b.motivo = :motivo"),
+    @NamedQuery(name = "BdEjecuciones.findByScript1", query = "SELECT b FROM BdEjecuciones b WHERE b.script1 = :script1"),
+    @NamedQuery(name = "BdEjecuciones.findByTiempoScript2", query = "SELECT b FROM BdEjecuciones b WHERE b.tiempoScript2 = :tiempoScript2"),
+    @NamedQuery(name = "BdEjecuciones.findByScript2", query = "SELECT b FROM BdEjecuciones b WHERE b.script2 = :script2"),
+    @NamedQuery(name = "BdEjecuciones.findByUsuarioCrea", query = "SELECT b FROM BdEjecuciones b WHERE b.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "BdEjecuciones.findByTerminalCrea", query = "SELECT b FROM BdEjecuciones b WHERE b.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "BdEjecuciones.findByFechaHoraCrea", query = "SELECT b FROM BdEjecuciones b WHERE b.fechaHoraCrea = :fechaHoraCrea")})
 public class BdEjecuciones implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -50,6 +49,10 @@ public class BdEjecuciones implements Serializable {
     @Basic(optional = false)
     @Column(name = "id")
     private Integer id;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "bases_datos_id")
+    private int basesDatosId;
     @Size(max = 45)
     @Column(name = "tiket")
     private String tiket;
@@ -83,9 +86,6 @@ public class BdEjecuciones implements Serializable {
     @Column(name = "fecha_hora_crea")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraCrea;
-    @JoinColumn(name = "bases_datos_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
-    private BasesDatos basesDatosId;
 
     public BdEjecuciones() {
     }
@@ -94,8 +94,9 @@ public class BdEjecuciones implements Serializable {
         this.id = id;
     }
 
-    public BdEjecuciones(Integer id, String motivo, String script1, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public BdEjecuciones(Integer id, int basesDatosId, String motivo, String script1, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
+        this.basesDatosId = basesDatosId;
         this.motivo = motivo;
         this.script1 = script1;
         this.usuarioCrea = usuarioCrea;
@@ -109,6 +110,14 @@ public class BdEjecuciones implements Serializable {
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public int getBasesDatosId() {
+        return basesDatosId;
+    }
+
+    public void setBasesDatosId(int basesDatosId) {
+        this.basesDatosId = basesDatosId;
     }
 
     public String getTiket() {
@@ -173,14 +182,6 @@ public class BdEjecuciones implements Serializable {
 
     public void setFechaHoraCrea(Date fechaHoraCrea) {
         this.fechaHoraCrea = fechaHoraCrea;
-    }
-
-    public BasesDatos getBasesDatosId() {
-        return basesDatosId;
-    }
-
-    public void setBasesDatosId(BasesDatos basesDatosId) {
-        this.basesDatosId = basesDatosId;
     }
 
     @Override

@@ -130,15 +130,6 @@
 
                         <p:row>
                             <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Tipo"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:outputLabel value="#{tareaBean.objeto.tipoStr}"/>
-                            </p:column>
-                        </p:row>
-
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Asignado"/>
                             </p:column>
                             <p:column colspan="3">
@@ -251,18 +242,6 @@
                                     <f:selectItems value="#{tareaBean.listaProyectos}" var="proyecto" itemValue="#{proyecto}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
                                 </p:selectOneMenu>
                             </p:column>                            
-                        </p:row>
-
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Tipo" for="tipo"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:selectOneButton id="tipo" label="Tipo" value="#{tareaBean.objeto.tipo}">
-                                    <f:selectItem itemLabel="HITO" itemValue="0" />
-                                    <f:selectItem itemLabel="TAREA" itemValue="1" />
-                                </p:selectOneButton>
-                            </p:column>
                         </p:row>
 
                         <p:row>
@@ -402,15 +381,6 @@
 
                         <p:row>
                             <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Tipo"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:outputLabel value="#{tareaBean.objeto.tipoStr}"/>
-                            </p:column>
-                        </p:row>
-
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Asignado" for="asignado"/>
                             </p:column>
                             <p:column colspan="3">
@@ -518,100 +488,6 @@
                                         <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
                                         <p:remoteCommand name="modificarRemote" action="#{tareaBean.modificar}" update="panelEditar" />
                                         <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
-                                    </h:panelGroup>
-                                </p:column>
-                            </p:row>
-                        </f:facet>
-
-                    </p:panelGrid>
-                </h:form>
-            </p:dialog>
-            
-            <p:dialog header="Crear Resumen" widgetVar="dialogoCrearResumen" appendTo="@(body)" modal="true">
-                <h:form id="frmCrearResumen">
-                    <p:panelGrid id="panelCrearResumen">
-
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Proyecto" for="proyecto"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:selectOneMenu id="proyecto" label="Proyecto" value="#{tareaBean.objeto.proyecto}" converter="proyectoConverterTarea" effect="fold" editable="fase" required="true" style="width:400px;">  
-                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                    <f:selectItems value="#{tareaBean.listaProyectos}" var="proyecto" itemValue="#{proyecto}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
-                                </p:selectOneMenu>
-                            </p:column>                            
-                        </p:row>
-
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Nombre" for="nombre" />
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:inputText id="nombre" label="Nombre" value="#{tareaBean.objeto.nombre}" size="64" maxlength="64" required="true">
-                                </p:inputText>
-                            </p:column>
-                        </p:row>
-
-                        <p:row>                            
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Descripcion" for="descripcion"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:inputTextarea id="descripcion" label="Descripción" value="#{tareaBean.objeto.descripcion}" cols="100" maxlength="2048"/>
-                            </p:column>
-                        </p:row>
-
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Avance"/>
-                            </p:column>
-                            <p:column>
-                                <p:outputLabel value="Avance" value="#{tareaBean.objeto.avance}"/>
-                            </p:column>
-                        </p:row>
-
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
-                            </p:column>
-                            <p:column>
-                                <p:calendar id="fechaInicio" label="Fecha Inicio" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
-                                </p:calendar>
-                            </p:column>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Fecha Fin" for="fechaFin"/>
-                            </p:column>
-                            <p:column>
-                                <p:calendar id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10">
-                                </p:calendar>
-                            </p:column>
-                        </p:row>
-
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Fecha Inicio Real" for="fechaInicioReal"/>
-                            </p:column>
-                            <p:column>
-                                <p:calendar id="fechaInicioReal" label="Fecha Inicio Real" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicioReal}" size="7" maxlength="10">
-                                </p:calendar>
-                            </p:column>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Fecha Fin Real" for="fechaFinReal"/>
-                            </p:column>
-                            <p:column>
-                                <p:calendar id="fechaFinReal" label="Fecha Fin Real" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFinReal}" size="7" maxlength="10">
-                                </p:calendar>
-                            </p:column>
-                        </p:row>
-
-                        <f:facet name="footer">
-                            <p:row>
-                                <p:column colspan="4" style="text-align: center">
-                                    <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                        <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
-                                        <p:remoteCommand name="guardarRemote" action ="#{tareaBean.guardar}" update="panelCrear"/>
-                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
                                     </h:panelGroup>
                                 </p:column>
                             </p:row>

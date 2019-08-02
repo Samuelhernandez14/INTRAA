@@ -9,6 +9,7 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.Date;
+import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -17,12 +18,14 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
@@ -96,7 +99,7 @@ public class AfAfiliados implements Serializable {
     private String contratoAfil;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 3)
+    @Size(min = 1, max = 2)
     @Column(name = "cod_tipo_documento")
     private String codTipoDocumento;
     @Size(max = 20)
@@ -231,6 +234,12 @@ public class AfAfiliados implements Serializable {
     @Size(max = 2)
     @Column(name = "victima_ley1448")
     private String victimaLey1448;
+    @OneToMany(mappedBy = "idAfiliado")
+    private List<AfAfiliadosContributivo> afAfiliadosContributivoList;
+    @OneToMany(mappedBy = "idAfiliado")
+    private List<AfAfiliadosPortabilidad> afAfiliadosPortabilidadList;
+    @OneToMany(mappedBy = "idAfiliado")
+    private List<AfAfiliadosDatosAdicionales> afAfiliadosDatosAdicionalesList;
     @JoinColumn(name = "id_grupo_etnico", referencedColumnName = "id_grupo_etnico")
     @ManyToOne
     private MaGruposEtnicos idGrupoEtnico;
@@ -246,6 +255,8 @@ public class AfAfiliados implements Serializable {
     @JoinColumn(name = "id_tipo_documento", referencedColumnName = "id_tipo_documento")
     @ManyToOne
     private MaTiposDocumentos idTipoDocumento;
+    @OneToMany(mappedBy = "idAfiliado")
+    private List<AfAfiliadosPlan> afAfiliadosPlanList;
 
     public AfAfiliados() {
     }
@@ -647,6 +658,33 @@ public class AfAfiliados implements Serializable {
         this.victimaLey1448 = victimaLey1448;
     }
 
+    @XmlTransient
+    public List<AfAfiliadosContributivo> getAfAfiliadosContributivoList() {
+        return afAfiliadosContributivoList;
+    }
+
+    public void setAfAfiliadosContributivoList(List<AfAfiliadosContributivo> afAfiliadosContributivoList) {
+        this.afAfiliadosContributivoList = afAfiliadosContributivoList;
+    }
+
+    @XmlTransient
+    public List<AfAfiliadosPortabilidad> getAfAfiliadosPortabilidadList() {
+        return afAfiliadosPortabilidadList;
+    }
+
+    public void setAfAfiliadosPortabilidadList(List<AfAfiliadosPortabilidad> afAfiliadosPortabilidadList) {
+        this.afAfiliadosPortabilidadList = afAfiliadosPortabilidadList;
+    }
+
+    @XmlTransient
+    public List<AfAfiliadosDatosAdicionales> getAfAfiliadosDatosAdicionalesList() {
+        return afAfiliadosDatosAdicionalesList;
+    }
+
+    public void setAfAfiliadosDatosAdicionalesList(List<AfAfiliadosDatosAdicionales> afAfiliadosDatosAdicionalesList) {
+        this.afAfiliadosDatosAdicionalesList = afAfiliadosDatosAdicionalesList;
+    }
+
     public MaGruposEtnicos getIdGrupoEtnico() {
         return idGrupoEtnico;
     }
@@ -685,6 +723,15 @@ public class AfAfiliados implements Serializable {
 
     public void setIdTipoDocumento(MaTiposDocumentos idTipoDocumento) {
         this.idTipoDocumento = idTipoDocumento;
+    }
+
+    @XmlTransient
+    public List<AfAfiliadosPlan> getAfAfiliadosPlanList() {
+        return afAfiliadosPlanList;
+    }
+
+    public void setAfAfiliadosPlanList(List<AfAfiliadosPlan> afAfiliadosPlanList) {
+        this.afAfiliadosPlanList = afAfiliadosPlanList;
     }
 
     @Override

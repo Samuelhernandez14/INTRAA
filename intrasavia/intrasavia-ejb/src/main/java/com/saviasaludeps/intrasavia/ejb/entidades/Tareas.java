@@ -30,31 +30,32 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "tareas")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Tareas.findAll", query = "SELECT t FROM Tareas t")
-    , @NamedQuery(name = "Tareas.findById", query = "SELECT t FROM Tareas t WHERE t.id = :id")
-    , @NamedQuery(name = "Tareas.findByEstado", query = "SELECT t FROM Tareas t WHERE t.estado = :estado")
-    , @NamedQuery(name = "Tareas.findByNombre", query = "SELECT t FROM Tareas t WHERE t.nombre = :nombre")
-    , @NamedQuery(name = "Tareas.findByDescripcion", query = "SELECT t FROM Tareas t WHERE t.descripcion = :descripcion")
-    , @NamedQuery(name = "Tareas.findByRecurrencia", query = "SELECT t FROM Tareas t WHERE t.recurrencia = :recurrencia")
-    , @NamedQuery(name = "Tareas.findByFechaInicio", query = "SELECT t FROM Tareas t WHERE t.fechaInicio = :fechaInicio")
-    , @NamedQuery(name = "Tareas.findByFechaFin", query = "SELECT t FROM Tareas t WHERE t.fechaFin = :fechaFin")
-    , @NamedQuery(name = "Tareas.findByFechaInicioReal", query = "SELECT t FROM Tareas t WHERE t.fechaInicioReal = :fechaInicioReal")
-    , @NamedQuery(name = "Tareas.findByFechaFinReal", query = "SELECT t FROM Tareas t WHERE t.fechaFinReal = :fechaFinReal")
-    , @NamedQuery(name = "Tareas.findByMaeEstado", query = "SELECT t FROM Tareas t WHERE t.maeEstado = :maeEstado")
-    , @NamedQuery(name = "Tareas.findByPriorizacion", query = "SELECT t FROM Tareas t WHERE t.priorizacion = :priorizacion")
-    , @NamedQuery(name = "Tareas.findByAvance", query = "SELECT t FROM Tareas t WHERE t.avance = :avance")
-    , @NamedQuery(name = "Tareas.findByUsuarioCrea", query = "SELECT t FROM Tareas t WHERE t.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "Tareas.findByTerminalCrea", query = "SELECT t FROM Tareas t WHERE t.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "Tareas.findByFechaHoraCrea", query = "SELECT t FROM Tareas t WHERE t.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "Tareas.findByUsuarioModifica", query = "SELECT t FROM Tareas t WHERE t.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "Tareas.findByTerminalModifica", query = "SELECT t FROM Tareas t WHERE t.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "Tareas.findByFechaHoraModifica", query = "SELECT t FROM Tareas t WHERE t.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "Tareas.findAll", query = "SELECT t FROM Tareas t"),
+    @NamedQuery(name = "Tareas.findById", query = "SELECT t FROM Tareas t WHERE t.id = :id"),
+    @NamedQuery(name = "Tareas.findByTipoElemento", query = "SELECT t FROM Tareas t WHERE t.tipoElemento = :tipoElemento"),
+    @NamedQuery(name = "Tareas.findByEstado", query = "SELECT t FROM Tareas t WHERE t.estado = :estado"),
+    @NamedQuery(name = "Tareas.findByNombre", query = "SELECT t FROM Tareas t WHERE t.nombre = :nombre"),
+    @NamedQuery(name = "Tareas.findByDescripcion", query = "SELECT t FROM Tareas t WHERE t.descripcion = :descripcion"),
+    @NamedQuery(name = "Tareas.findByRecurrencia", query = "SELECT t FROM Tareas t WHERE t.recurrencia = :recurrencia"),
+    @NamedQuery(name = "Tareas.findByFechaInicio", query = "SELECT t FROM Tareas t WHERE t.fechaInicio = :fechaInicio"),
+    @NamedQuery(name = "Tareas.findByFechaFin", query = "SELECT t FROM Tareas t WHERE t.fechaFin = :fechaFin"),
+    @NamedQuery(name = "Tareas.findByFechaInicioReal", query = "SELECT t FROM Tareas t WHERE t.fechaInicioReal = :fechaInicioReal"),
+    @NamedQuery(name = "Tareas.findByFechaFinReal", query = "SELECT t FROM Tareas t WHERE t.fechaFinReal = :fechaFinReal"),
+    @NamedQuery(name = "Tareas.findByMaeEstado", query = "SELECT t FROM Tareas t WHERE t.maeEstado = :maeEstado"),
+    @NamedQuery(name = "Tareas.findByPriorizacion", query = "SELECT t FROM Tareas t WHERE t.priorizacion = :priorizacion"),
+    @NamedQuery(name = "Tareas.findByAvance", query = "SELECT t FROM Tareas t WHERE t.avance = :avance"),
+    @NamedQuery(name = "Tareas.findByUsuarioCrea", query = "SELECT t FROM Tareas t WHERE t.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "Tareas.findByTerminalCrea", query = "SELECT t FROM Tareas t WHERE t.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "Tareas.findByFechaHoraCrea", query = "SELECT t FROM Tareas t WHERE t.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "Tareas.findByUsuarioModifica", query = "SELECT t FROM Tareas t WHERE t.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "Tareas.findByTerminalModifica", query = "SELECT t FROM Tareas t WHERE t.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "Tareas.findByFechaHoraModifica", query = "SELECT t FROM Tareas t WHERE t.fechaHoraModifica = :fechaHoraModifica")})
 public class Tareas implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -63,6 +64,10 @@ public class Tareas implements Serializable {
     @Basic(optional = false)
     @Column(name = "id")
     private Integer id;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "tipo_elemento")
+    private int tipoElemento;
     @Basic(optional = false)
     @NotNull
     @Column(name = "estado")
@@ -137,6 +142,11 @@ public class Tareas implements Serializable {
     @JoinColumn(name = "proyectos_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Proyectos proyectosId;
+    @OneToMany(mappedBy = "tareasId")
+    private List<Tareas> tareasList;
+    @JoinColumn(name = "tareas_id", referencedColumnName = "id")
+    @ManyToOne
+    private Tareas tareasId;
 
     public Tareas() {
     }
@@ -145,8 +155,9 @@ public class Tareas implements Serializable {
         this.id = id;
     }
 
-    public Tareas(Integer id, int estado, String nombre, int recurrencia, Date fechaInicio, int maeEstado, int priorizacion, int avance, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public Tareas(Integer id, int tipoElemento, int estado, String nombre, int recurrencia, Date fechaInicio, int maeEstado, int priorizacion, int avance, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
+        this.tipoElemento = tipoElemento;
         this.estado = estado;
         this.nombre = nombre;
         this.recurrencia = recurrencia;
@@ -165,6 +176,14 @@ public class Tareas implements Serializable {
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public int getTipoElemento() {
+        return tipoElemento;
+    }
+
+    public void setTipoElemento(int tipoElemento) {
+        this.tipoElemento = tipoElemento;
     }
 
     public int getEstado() {
@@ -326,6 +345,23 @@ public class Tareas implements Serializable {
 
     public void setProyectosId(Proyectos proyectosId) {
         this.proyectosId = proyectosId;
+    }
+
+    @XmlTransient
+    public List<Tareas> getTareasList() {
+        return tareasList;
+    }
+
+    public void setTareasList(List<Tareas> tareasList) {
+        this.tareasList = tareasList;
+    }
+
+    public Tareas getTareasId() {
+        return tareasId;
+    }
+
+    public void setTareasId(Tareas tareasId) {
+        this.tareasId = tareasId;
     }
 
     @Override

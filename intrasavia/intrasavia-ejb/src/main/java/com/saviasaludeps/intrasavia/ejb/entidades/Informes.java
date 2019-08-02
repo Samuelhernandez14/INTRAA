@@ -30,32 +30,32 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "informes")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Informes.findAll", query = "SELECT i FROM Informes i")
-    , @NamedQuery(name = "Informes.findById", query = "SELECT i FROM Informes i WHERE i.id = :id")
-    , @NamedQuery(name = "Informes.findByNombre", query = "SELECT i FROM Informes i WHERE i.nombre = :nombre")
-    , @NamedQuery(name = "Informes.findByDescripcion", query = "SELECT i FROM Informes i WHERE i.descripcion = :descripcion")
-    , @NamedQuery(name = "Informes.findByActivo", query = "SELECT i FROM Informes i WHERE i.activo = :activo")
-    , @NamedQuery(name = "Informes.findByTipo", query = "SELECT i FROM Informes i WHERE i.tipo = :tipo")
-    , @NamedQuery(name = "Informes.findByGrafico", query = "SELECT i FROM Informes i WHERE i.grafico = :grafico")
-    , @NamedQuery(name = "Informes.findByFechaHoraProgramado", query = "SELECT i FROM Informes i WHERE i.fechaHoraProgramado = :fechaHoraProgramado")
-    , @NamedQuery(name = "Informes.findByDiasPeriodicidad", query = "SELECT i FROM Informes i WHERE i.diasPeriodicidad = :diasPeriodicidad")
-    , @NamedQuery(name = "Informes.findByHorasPeriodicidad", query = "SELECT i FROM Informes i WHERE i.horasPeriodicidad = :horasPeriodicidad")
-    , @NamedQuery(name = "Informes.findByTablas", query = "SELECT i FROM Informes i WHERE i.tablas = :tablas")
-    , @NamedQuery(name = "Informes.findByPreguntas", query = "SELECT i FROM Informes i WHERE i.preguntas = :preguntas")
-    , @NamedQuery(name = "Informes.findByEstado", query = "SELECT i FROM Informes i WHERE i.estado = :estado")
-    , @NamedQuery(name = "Informes.findByFechaHoraGeneracion", query = "SELECT i FROM Informes i WHERE i.fechaHoraGeneracion = :fechaHoraGeneracion")
-    , @NamedQuery(name = "Informes.findByUsuarioCrea", query = "SELECT i FROM Informes i WHERE i.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "Informes.findByTerminalCrea", query = "SELECT i FROM Informes i WHERE i.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "Informes.findByFechaHoraCrea", query = "SELECT i FROM Informes i WHERE i.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "Informes.findByUsuarioModifica", query = "SELECT i FROM Informes i WHERE i.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "Informes.findByTerminalModifica", query = "SELECT i FROM Informes i WHERE i.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "Informes.findByFechaHoraModifica", query = "SELECT i FROM Informes i WHERE i.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "Informes.findAll", query = "SELECT i FROM Informes i"),
+    @NamedQuery(name = "Informes.findById", query = "SELECT i FROM Informes i WHERE i.id = :id"),
+    @NamedQuery(name = "Informes.findByNombre", query = "SELECT i FROM Informes i WHERE i.nombre = :nombre"),
+    @NamedQuery(name = "Informes.findByDescripcion", query = "SELECT i FROM Informes i WHERE i.descripcion = :descripcion"),
+    @NamedQuery(name = "Informes.findByActivo", query = "SELECT i FROM Informes i WHERE i.activo = :activo"),
+    @NamedQuery(name = "Informes.findByTipo", query = "SELECT i FROM Informes i WHERE i.tipo = :tipo"),
+    @NamedQuery(name = "Informes.findByGrafico", query = "SELECT i FROM Informes i WHERE i.grafico = :grafico"),
+    @NamedQuery(name = "Informes.findByFechaHoraProgramado", query = "SELECT i FROM Informes i WHERE i.fechaHoraProgramado = :fechaHoraProgramado"),
+    @NamedQuery(name = "Informes.findByDiasPeriodicidad", query = "SELECT i FROM Informes i WHERE i.diasPeriodicidad = :diasPeriodicidad"),
+    @NamedQuery(name = "Informes.findByHorasPeriodicidad", query = "SELECT i FROM Informes i WHERE i.horasPeriodicidad = :horasPeriodicidad"),
+    @NamedQuery(name = "Informes.findByTablas", query = "SELECT i FROM Informes i WHERE i.tablas = :tablas"),
+    @NamedQuery(name = "Informes.findByPreguntas", query = "SELECT i FROM Informes i WHERE i.preguntas = :preguntas"),
+    @NamedQuery(name = "Informes.findByEstado", query = "SELECT i FROM Informes i WHERE i.estado = :estado"),
+    @NamedQuery(name = "Informes.findByFechaHoraGeneracion", query = "SELECT i FROM Informes i WHERE i.fechaHoraGeneracion = :fechaHoraGeneracion"),
+    @NamedQuery(name = "Informes.findByUsuarioCrea", query = "SELECT i FROM Informes i WHERE i.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "Informes.findByTerminalCrea", query = "SELECT i FROM Informes i WHERE i.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "Informes.findByFechaHoraCrea", query = "SELECT i FROM Informes i WHERE i.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "Informes.findByUsuarioModifica", query = "SELECT i FROM Informes i WHERE i.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "Informes.findByTerminalModifica", query = "SELECT i FROM Informes i WHERE i.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "Informes.findByFechaHoraModifica", query = "SELECT i FROM Informes i WHERE i.fechaHoraModifica = :fechaHoraModifica")})
 public class Informes implements Serializable {
 
     private static final long serialVersionUID = 1L;

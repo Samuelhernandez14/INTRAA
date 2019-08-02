@@ -26,18 +26,18 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "archivos_informe")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "ArchivosInforme.findAll", query = "SELECT a FROM ArchivosInforme a")
-    , @NamedQuery(name = "ArchivosInforme.findById", query = "SELECT a FROM ArchivosInforme a WHERE a.id = :id")
-    , @NamedQuery(name = "ArchivosInforme.findByTipo", query = "SELECT a FROM ArchivosInforme a WHERE a.tipo = :tipo")
-    , @NamedQuery(name = "ArchivosInforme.findByRuta", query = "SELECT a FROM ArchivosInforme a WHERE a.ruta = :ruta")
-    , @NamedQuery(name = "ArchivosInforme.findByArchivo", query = "SELECT a FROM ArchivosInforme a WHERE a.archivo = :archivo")
-    , @NamedQuery(name = "ArchivosInforme.findByFechaHoraCrea", query = "SELECT a FROM ArchivosInforme a WHERE a.fechaHoraCrea = :fechaHoraCrea")})
+    @NamedQuery(name = "ArchivosInforme.findAll", query = "SELECT a FROM ArchivosInforme a"),
+    @NamedQuery(name = "ArchivosInforme.findById", query = "SELECT a FROM ArchivosInforme a WHERE a.id = :id"),
+    @NamedQuery(name = "ArchivosInforme.findByTipo", query = "SELECT a FROM ArchivosInforme a WHERE a.tipo = :tipo"),
+    @NamedQuery(name = "ArchivosInforme.findByRuta", query = "SELECT a FROM ArchivosInforme a WHERE a.ruta = :ruta"),
+    @NamedQuery(name = "ArchivosInforme.findByArchivo", query = "SELECT a FROM ArchivosInforme a WHERE a.archivo = :archivo"),
+    @NamedQuery(name = "ArchivosInforme.findByFechaHoraCrea", query = "SELECT a FROM ArchivosInforme a WHERE a.fechaHoraCrea = :fechaHoraCrea")})
 public class ArchivosInforme implements Serializable {
 
     private static final long serialVersionUID = 1L;

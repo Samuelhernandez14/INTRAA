@@ -26,17 +26,20 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "ws_tokens")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "WsTokens.findAll", query = "SELECT w FROM WsTokens w")
-    , @NamedQuery(name = "WsTokens.findById", query = "SELECT w FROM WsTokens w WHERE w.id = :id")
-    , @NamedQuery(name = "WsTokens.findByToken", query = "SELECT w FROM WsTokens w WHERE w.token = :token")
-    , @NamedQuery(name = "WsTokens.findByTiempo", query = "SELECT w FROM WsTokens w WHERE w.tiempo = :tiempo")
-    , @NamedQuery(name = "WsTokens.findByFechaHoraCrea", query = "SELECT w FROM WsTokens w WHERE w.fechaHoraCrea = :fechaHoraCrea")})
+    @NamedQuery(name = "WsTokens.findAll", query = "SELECT w FROM WsTokens w"),
+    @NamedQuery(name = "WsTokens.findById", query = "SELECT w FROM WsTokens w WHERE w.id = :id"),
+    @NamedQuery(name = "WsTokens.findByToken", query = "SELECT w FROM WsTokens w WHERE w.token = :token"),
+    @NamedQuery(name = "WsTokens.findByFechaHoraInicio", query = "SELECT w FROM WsTokens w WHERE w.fechaHoraInicio = :fechaHoraInicio"),
+    @NamedQuery(name = "WsTokens.findByTiempo", query = "SELECT w FROM WsTokens w WHERE w.tiempo = :tiempo"),
+    @NamedQuery(name = "WsTokens.findByFechaHoraFin", query = "SELECT w FROM WsTokens w WHERE w.fechaHoraFin = :fechaHoraFin"),
+    @NamedQuery(name = "WsTokens.findByIpSolicita", query = "SELECT w FROM WsTokens w WHERE w.ipSolicita = :ipSolicita"),
+    @NamedQuery(name = "WsTokens.findByTransacciones", query = "SELECT w FROM WsTokens w WHERE w.transacciones = :transacciones")})
 public class WsTokens implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -52,19 +55,30 @@ public class WsTokens implements Serializable {
     private String token;
     @Basic(optional = false)
     @NotNull
+    @Column(name = "fecha_hora_inicio")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaHoraInicio;
+    @Basic(optional = false)
+    @NotNull
     @Column(name = "tiempo")
     private int tiempo;
     @Basic(optional = false)
     @NotNull
-    @Column(name = "fecha_hora_crea")
+    @Column(name = "fecha_hora_fin")
     @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaHoraCrea;
+    private Date fechaHoraFin;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 16)
+    @Column(name = "ip_solicita")
+    private String ipSolicita;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "transacciones")
+    private int transacciones;
     @JoinColumn(name = "ws_conexiones_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private WsConexiones wsConexionesId;
-    @JoinColumn(name = "ws_servicios_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
-    private WsServicios wsServiciosId;
 
     public WsTokens() {
     }
@@ -73,11 +87,14 @@ public class WsTokens implements Serializable {
         this.id = id;
     }
 
-    public WsTokens(Integer id, String token, int tiempo, Date fechaHoraCrea) {
+    public WsTokens(Integer id, String token, Date fechaHoraInicio, int tiempo, Date fechaHoraFin, String ipSolicita, int transacciones) {
         this.id = id;
         this.token = token;
+        this.fechaHoraInicio = fechaHoraInicio;
         this.tiempo = tiempo;
-        this.fechaHoraCrea = fechaHoraCrea;
+        this.fechaHoraFin = fechaHoraFin;
+        this.ipSolicita = ipSolicita;
+        this.transacciones = transacciones;
     }
 
     public Integer getId() {
@@ -96,6 +113,14 @@ public class WsTokens implements Serializable {
         this.token = token;
     }
 
+    public Date getFechaHoraInicio() {
+        return fechaHoraInicio;
+    }
+
+    public void setFechaHoraInicio(Date fechaHoraInicio) {
+        this.fechaHoraInicio = fechaHoraInicio;
+    }
+
     public int getTiempo() {
         return tiempo;
     }
@@ -104,12 +129,28 @@ public class WsTokens implements Serializable {
         this.tiempo = tiempo;
     }
 
-    public Date getFechaHoraCrea() {
-        return fechaHoraCrea;
+    public Date getFechaHoraFin() {
+        return fechaHoraFin;
     }
 
-    public void setFechaHoraCrea(Date fechaHoraCrea) {
-        this.fechaHoraCrea = fechaHoraCrea;
+    public void setFechaHoraFin(Date fechaHoraFin) {
+        this.fechaHoraFin = fechaHoraFin;
+    }
+
+    public String getIpSolicita() {
+        return ipSolicita;
+    }
+
+    public void setIpSolicita(String ipSolicita) {
+        this.ipSolicita = ipSolicita;
+    }
+
+    public int getTransacciones() {
+        return transacciones;
+    }
+
+    public void setTransacciones(int transacciones) {
+        this.transacciones = transacciones;
     }
 
     public WsConexiones getWsConexionesId() {
@@ -118,14 +159,6 @@ public class WsTokens implements Serializable {
 
     public void setWsConexionesId(WsConexiones wsConexionesId) {
         this.wsConexionesId = wsConexionesId;
-    }
-
-    public WsServicios getWsServiciosId() {
-        return wsServiciosId;
-    }
-
-    public void setWsServiciosId(WsServicios wsServiciosId) {
-        this.wsServiciosId = wsServiciosId;
     }
 
     @Override

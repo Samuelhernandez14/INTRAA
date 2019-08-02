@@ -36,6 +36,9 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MaMunicipios.findByCodDepartamento", query = "SELECT m FROM MaMunicipios m WHERE m.codDepartamento = :codDepartamento")})
 public class MaMunicipios implements Serializable {
 
+    @OneToMany(mappedBy = "idMunicipio")
+    private List<AfAfiliadosAltoCosto> afAfiliadosAltoCostoList;
+
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -163,6 +166,15 @@ public class MaMunicipios implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.MaMunicipios[ idMunicipio=" + idMunicipio + " ]";
+    }
+
+    @XmlTransient
+    public List<AfAfiliadosAltoCosto> getAfAfiliadosAltoCostoList() {
+        return afAfiliadosAltoCostoList;
+    }
+
+    public void setAfAfiliadosAltoCostoList(List<AfAfiliadosAltoCosto> afAfiliadosAltoCostoList) {
+        this.afAfiliadosAltoCostoList = afAfiliadosAltoCostoList;
     }
     
 }

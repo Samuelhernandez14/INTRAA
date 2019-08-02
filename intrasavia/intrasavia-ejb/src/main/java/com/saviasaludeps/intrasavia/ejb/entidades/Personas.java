@@ -30,36 +30,36 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "personas")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Personas.findAll", query = "SELECT p FROM Personas p")
-    , @NamedQuery(name = "Personas.findById", query = "SELECT p FROM Personas p WHERE p.id = :id")
-    , @NamedQuery(name = "Personas.findByUsuarioAsignado", query = "SELECT p FROM Personas p WHERE p.usuarioAsignado = :usuarioAsignado")
-    , @NamedQuery(name = "Personas.findByMaeTipo", query = "SELECT p FROM Personas p WHERE p.maeTipo = :maeTipo")
-    , @NamedQuery(name = "Personas.findByMaeTipoDocumento", query = "SELECT p FROM Personas p WHERE p.maeTipoDocumento = :maeTipoDocumento")
-    , @NamedQuery(name = "Personas.findByDocumento", query = "SELECT p FROM Personas p WHERE p.documento = :documento")
-    , @NamedQuery(name = "Personas.findByNombres", query = "SELECT p FROM Personas p WHERE p.nombres = :nombres")
-    , @NamedQuery(name = "Personas.findByApellidos", query = "SELECT p FROM Personas p WHERE p.apellidos = :apellidos")
-    , @NamedQuery(name = "Personas.findByNombreCompleto", query = "SELECT p FROM Personas p WHERE p.nombreCompleto = :nombreCompleto")
-    , @NamedQuery(name = "Personas.findByMaeEstado", query = "SELECT p FROM Personas p WHERE p.maeEstado = :maeEstado")
-    , @NamedQuery(name = "Personas.findByMaeCargo", query = "SELECT p FROM Personas p WHERE p.maeCargo = :maeCargo")
-    , @NamedQuery(name = "Personas.findByCorreoElectronico", query = "SELECT p FROM Personas p WHERE p.correoElectronico = :correoElectronico")
-    , @NamedQuery(name = "Personas.findByTelefono", query = "SELECT p FROM Personas p WHERE p.telefono = :telefono")
-    , @NamedQuery(name = "Personas.findByCelular", query = "SELECT p FROM Personas p WHERE p.celular = :celular")
-    , @NamedQuery(name = "Personas.findByFechaNacimiento", query = "SELECT p FROM Personas p WHERE p.fechaNacimiento = :fechaNacimiento")
-    , @NamedQuery(name = "Personas.findByModProyectos", query = "SELECT p FROM Personas p WHERE p.modProyectos = :modProyectos")
-    , @NamedQuery(name = "Personas.findByModContratos", query = "SELECT p FROM Personas p WHERE p.modContratos = :modContratos")
-    , @NamedQuery(name = "Personas.findByModSistemas", query = "SELECT p FROM Personas p WHERE p.modSistemas = :modSistemas")
-    , @NamedQuery(name = "Personas.findByUsuarioCrea", query = "SELECT p FROM Personas p WHERE p.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "Personas.findByTerminalCrea", query = "SELECT p FROM Personas p WHERE p.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "Personas.findByFechaHoraCrea", query = "SELECT p FROM Personas p WHERE p.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "Personas.findByUsuarioModifica", query = "SELECT p FROM Personas p WHERE p.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "Personas.findByTerminalModifica", query = "SELECT p FROM Personas p WHERE p.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "Personas.findByFechaHoraModifica", query = "SELECT p FROM Personas p WHERE p.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "Personas.findAll", query = "SELECT p FROM Personas p"),
+    @NamedQuery(name = "Personas.findById", query = "SELECT p FROM Personas p WHERE p.id = :id"),
+    @NamedQuery(name = "Personas.findByUsuarioAsignado", query = "SELECT p FROM Personas p WHERE p.usuarioAsignado = :usuarioAsignado"),
+    @NamedQuery(name = "Personas.findByMaeTipo", query = "SELECT p FROM Personas p WHERE p.maeTipo = :maeTipo"),
+    @NamedQuery(name = "Personas.findByMaeTipoDocumento", query = "SELECT p FROM Personas p WHERE p.maeTipoDocumento = :maeTipoDocumento"),
+    @NamedQuery(name = "Personas.findByDocumento", query = "SELECT p FROM Personas p WHERE p.documento = :documento"),
+    @NamedQuery(name = "Personas.findByNombres", query = "SELECT p FROM Personas p WHERE p.nombres = :nombres"),
+    @NamedQuery(name = "Personas.findByApellidos", query = "SELECT p FROM Personas p WHERE p.apellidos = :apellidos"),
+    @NamedQuery(name = "Personas.findByNombreCompleto", query = "SELECT p FROM Personas p WHERE p.nombreCompleto = :nombreCompleto"),
+    @NamedQuery(name = "Personas.findByMaeEstado", query = "SELECT p FROM Personas p WHERE p.maeEstado = :maeEstado"),
+    @NamedQuery(name = "Personas.findByMaeCargo", query = "SELECT p FROM Personas p WHERE p.maeCargo = :maeCargo"),
+    @NamedQuery(name = "Personas.findByCorreoElectronico", query = "SELECT p FROM Personas p WHERE p.correoElectronico = :correoElectronico"),
+    @NamedQuery(name = "Personas.findByTelefono", query = "SELECT p FROM Personas p WHERE p.telefono = :telefono"),
+    @NamedQuery(name = "Personas.findByCelular", query = "SELECT p FROM Personas p WHERE p.celular = :celular"),
+    @NamedQuery(name = "Personas.findByFechaNacimiento", query = "SELECT p FROM Personas p WHERE p.fechaNacimiento = :fechaNacimiento"),
+    @NamedQuery(name = "Personas.findByModProyectos", query = "SELECT p FROM Personas p WHERE p.modProyectos = :modProyectos"),
+    @NamedQuery(name = "Personas.findByModContratos", query = "SELECT p FROM Personas p WHERE p.modContratos = :modContratos"),
+    @NamedQuery(name = "Personas.findByModSistemas", query = "SELECT p FROM Personas p WHERE p.modSistemas = :modSistemas"),
+    @NamedQuery(name = "Personas.findByUsuarioCrea", query = "SELECT p FROM Personas p WHERE p.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "Personas.findByTerminalCrea", query = "SELECT p FROM Personas p WHERE p.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "Personas.findByFechaHoraCrea", query = "SELECT p FROM Personas p WHERE p.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "Personas.findByUsuarioModifica", query = "SELECT p FROM Personas p WHERE p.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "Personas.findByTerminalModifica", query = "SELECT p FROM Personas p WHERE p.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "Personas.findByFechaHoraModifica", query = "SELECT p FROM Personas p WHERE p.fechaHoraModifica = :fechaHoraModifica")})
 public class Personas implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -174,11 +174,17 @@ public class Personas implements Serializable {
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<PcContratoSupervisiones> pcContratoSupervisionesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
+    private List<GpProyectos> gpProyectosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
+    private List<GpActividades> gpActividadesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<PcContratoSupervisores> pcContratoSupervisoresList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<Actividades> actividadesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<Proyectos> proyectosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
+    private List<GpTareas> gpTareasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<PcContratos> pcContratosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
@@ -459,6 +465,24 @@ public class Personas implements Serializable {
     }
 
     @XmlTransient
+    public List<GpProyectos> getGpProyectosList() {
+        return gpProyectosList;
+    }
+
+    public void setGpProyectosList(List<GpProyectos> gpProyectosList) {
+        this.gpProyectosList = gpProyectosList;
+    }
+
+    @XmlTransient
+    public List<GpActividades> getGpActividadesList() {
+        return gpActividadesList;
+    }
+
+    public void setGpActividadesList(List<GpActividades> gpActividadesList) {
+        this.gpActividadesList = gpActividadesList;
+    }
+
+    @XmlTransient
     public List<PcContratoSupervisores> getPcContratoSupervisoresList() {
         return pcContratoSupervisoresList;
     }
@@ -483,6 +507,15 @@ public class Personas implements Serializable {
 
     public void setProyectosList(List<Proyectos> proyectosList) {
         this.proyectosList = proyectosList;
+    }
+
+    @XmlTransient
+    public List<GpTareas> getGpTareasList() {
+        return gpTareasList;
+    }
+
+    public void setGpTareasList(List<GpTareas> gpTareasList) {
+        this.gpTareasList = gpTareasList;
     }
 
     @XmlTransient

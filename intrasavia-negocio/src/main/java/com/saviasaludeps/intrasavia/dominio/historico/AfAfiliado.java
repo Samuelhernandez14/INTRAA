@@ -10,6 +10,7 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.Date;
+import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -80,16 +81,17 @@ public class AfAfiliado extends Auditoria{
     private String documentoCabezaFamilia;
     private String idMunicipioNacimiento;
     private String victimaLey1448;
-    private MaGrupoEtnico GrupoEtnico;
-    private MaGrupoPoblacionale GrupoPoblacional;
+    private MaGrupoEtnico grupoEtnico;
+    private MaGrupoPoblacionale grupoPoblacional;
     private MaMunicipio municipio;
-    private MaTipoDiscapacidade TipoDiscapacidad;
-    private MaTipoDocumento TipoDocumento;
+    private MaTipoDiscapacidade tipoDiscapacidad;
+    private MaTipoDocumento tipoDocumento;
+    private AfAfiliadoDatoAdicional afAfiliadosDatoAdicional;
 
     public AfAfiliado() {
     }
 
-    public AfAfiliado(Integer id, String contratoAfil, String codTipoDocumento, String documento, String primerNombre, String segundoNombre, String primerApellido, String segundoApellido, String codGenero, Date fecNacimiento, String nomBarrio, String discapacitado, String estadoCivil, String profesion, Character codZonaGeografica, String nomZonaGeografica, String codMunicipio, String codGrupoPoblacional, String codGrupoEtnico, BigInteger fichaSisben, BigInteger nucleo, BigInteger persona, BigInteger consecutivoBdua, Date fecSisben, BigDecimal puntajeSisben, String nivelSisben, Date fecAfiliacionSgss, String sector, String seccion, String manzana, String carnetizado, Date fecCarnetizado, String contratoMunicipio, Short numAdicionContratoMunicipio, String direccionAfiliado, String telefonoAfiliado, String documentoContacto, String nombreContacto, String telefonoContacto, Character rhAfiliado, String grupoSanguineoAfiliado, String correoElectronico, Character nivelEducativo, Character ultimoAnoAprobado, String codTipoDocumentoCabezaFamilia, String documentoCabezaFamilia, String idMunicipioNacimiento, String victimaLey1448, MaGrupoEtnico GrupoEtnico, MaGrupoPoblacionale GrupoPoblacional, MaMunicipio municipio, MaTipoDiscapacidade TipoDiscapacidad, MaTipoDocumento TipoDocumento) {
+    public AfAfiliado(Integer id, String contratoAfil, String codTipoDocumento, String documento, String primerNombre, String segundoNombre, String primerApellido, String segundoApellido, String codGenero, Date fecNacimiento, String nomBarrio, String discapacitado, String estadoCivil, String profesion, Character codZonaGeografica, String nomZonaGeografica, String codMunicipio, String codGrupoPoblacional, String codGrupoEtnico, BigInteger fichaSisben, BigInteger nucleo, BigInteger persona, BigInteger consecutivoBdua, Date fecSisben, BigDecimal puntajeSisben, String nivelSisben, Date fecAfiliacionSgss, String sector, String seccion, String manzana, String carnetizado, Date fecCarnetizado, String contratoMunicipio, Short numAdicionContratoMunicipio, String direccionAfiliado, String telefonoAfiliado, String documentoContacto, String nombreContacto, String telefonoContacto, Character rhAfiliado, String grupoSanguineoAfiliado, String correoElectronico, Character nivelEducativo, Character ultimoAnoAprobado, String codTipoDocumentoCabezaFamilia, String documentoCabezaFamilia, String idMunicipioNacimiento, String victimaLey1448, MaGrupoEtnico grupoEtnico, MaGrupoPoblacionale grupoPoblacional, MaMunicipio municipio, MaTipoDiscapacidade tipoDiscapacidad, MaTipoDocumento tipoDocumento) {
         this.id = id;
         this.contratoAfil = contratoAfil;
         this.codTipoDocumento = codTipoDocumento;
@@ -138,11 +140,11 @@ public class AfAfiliado extends Auditoria{
         this.documentoCabezaFamilia = documentoCabezaFamilia;
         this.idMunicipioNacimiento = idMunicipioNacimiento;
         this.victimaLey1448 = victimaLey1448;
-        this.GrupoEtnico = GrupoEtnico;
-        this.GrupoPoblacional = GrupoPoblacional;
+        this.grupoEtnico = grupoEtnico;
+        this.grupoPoblacional = grupoPoblacional;
         this.municipio = municipio;
-        this.TipoDiscapacidad = TipoDiscapacidad;
-        this.TipoDocumento = TipoDocumento;
+        this.tipoDiscapacidad = tipoDiscapacidad;
+        this.tipoDocumento = tipoDocumento;
     }
 
     public Integer getId() {
@@ -530,51 +532,56 @@ public class AfAfiliado extends Auditoria{
     }
 
     public MaGrupoEtnico getGrupoEtnico() {
-        return GrupoEtnico;
+        return grupoEtnico;
     }
 
-    public void setGrupoEtnico(MaGrupoEtnico GrupoEtnico) {
-        this.GrupoEtnico = GrupoEtnico;
+    public void setGrupoEtnico(MaGrupoEtnico grupoEtnico) {
+        this.grupoEtnico = grupoEtnico;
     }
 
     public MaGrupoPoblacionale getGrupoPoblacional() {
-        return GrupoPoblacional;
+        return grupoPoblacional;
     }
 
-    public void setGrupoPoblacional(MaGrupoPoblacionale GrupoPoblacional) {
-        this.GrupoPoblacional = GrupoPoblacional;
+    public void setGrupoPoblacional(MaGrupoPoblacionale grupoPoblacional) {
+        this.grupoPoblacional = grupoPoblacional;
     }
 
     public MaMunicipio getMunicipio() {
         return municipio;
     }
 
-    public void setCodMunicipio(MaMunicipio municipio) {
+    public void setMunicipio(MaMunicipio municipio) {
         this.municipio = municipio;
     }
 
     public MaTipoDiscapacidade getTipoDiscapacidad() {
-        return TipoDiscapacidad;
+        return tipoDiscapacidad;
     }
 
-    public void setTipoDiscapacidad(MaTipoDiscapacidade TipoDiscapacidad) {
-        this.TipoDiscapacidad = TipoDiscapacidad;
+    public void setTipoDiscapacidad(MaTipoDiscapacidade tipoDiscapacidad) {
+        this.tipoDiscapacidad = tipoDiscapacidad;
     }
 
     public MaTipoDocumento getTipoDocumento() {
-        return TipoDocumento;
+        return tipoDocumento;
     }
 
-    public void setTipoDocumento(MaTipoDocumento TipoDocumento) {
-        this.TipoDocumento = TipoDocumento;
+    public void setTipoDocumento(MaTipoDocumento tipoDocumento) {
+        this.tipoDocumento = tipoDocumento;
     }
 
-    
-    
+    public AfAfiliadoDatoAdicional getAfAfiliadosDatoAdicional() {
+        return afAfiliadosDatoAdicional;
+    }
+
+    public void setAfAfiliadosDatoAdicional(AfAfiliadoDatoAdicional afAfiliadosDatoAdicional) {
+        this.afAfiliadosDatoAdicional = afAfiliadosDatoAdicional;
+    }
     
     @Override
     public String toString() {
-        return "AfAfiliado{" + "id=" + id + ", contratoAfil=" + contratoAfil + ", codTipoDocumento=" + codTipoDocumento + ", documento=" + documento + ", primerNombre=" + primerNombre + ", segundoNombre=" + segundoNombre + ", primerApellido=" + primerApellido + ", segundoApellido=" + segundoApellido + ", codGenero=" + codGenero + ", fecNacimiento=" + fecNacimiento + ", nomBarrio=" + nomBarrio + ", discapacitado=" + discapacitado + ", estadoCivil=" + estadoCivil + ", profesion=" + profesion + ", codZonaGeografica=" + codZonaGeografica + ", nomZonaGeografica=" + nomZonaGeografica + ", codMunicipio=" + codMunicipio + ", codGrupoPoblacional=" + codGrupoPoblacional + ", codGrupoEtnico=" + codGrupoEtnico + ", fichaSisben=" + fichaSisben + ", nucleo=" + nucleo + ", persona=" + persona + ", consecutivoBdua=" + consecutivoBdua + ", fecSisben=" + fecSisben + ", puntajeSisben=" + puntajeSisben + ", nivelSisben=" + nivelSisben + ", fecAfiliacionSgss=" + fecAfiliacionSgss + ", sector=" + sector + ", seccion=" + seccion + ", manzana=" + manzana + ", carnetizado=" + carnetizado + ", fecCarnetizado=" + fecCarnetizado + ", contratoMunicipio=" + contratoMunicipio + ", numAdicionContratoMunicipio=" + numAdicionContratoMunicipio + ", direccionAfiliado=" + direccionAfiliado + ", telefonoAfiliado=" + telefonoAfiliado + ", documentoContacto=" + documentoContacto + ", nombreContacto=" + nombreContacto + ", telefonoContacto=" + telefonoContacto + ", rhAfiliado=" + rhAfiliado + ", grupoSanguineoAfiliado=" + grupoSanguineoAfiliado + ", correoElectronico=" + correoElectronico + ", nivelEducativo=" + nivelEducativo + ", ultimoAnoAprobado=" + ultimoAnoAprobado + ", codTipoDocumentoCabezaFamilia=" + codTipoDocumentoCabezaFamilia + ", documentoCabezaFamilia=" + documentoCabezaFamilia + ", idMunicipioNacimiento=" + idMunicipioNacimiento + ", victimaLey1448=" + victimaLey1448 + ", GrupoEtnico=" + GrupoEtnico + ", GrupoPoblacional=" + GrupoPoblacional + ", Municipio=" + municipio + ", TipoDiscapacidad=" + TipoDiscapacidad + ", TipoDocumento=" + TipoDocumento + '}';
+        return "AfAfiliado{" + "id=" + id + ", contratoAfil=" + contratoAfil + ", codTipoDocumento=" + codTipoDocumento + ", documento=" + documento + ", primerNombre=" + primerNombre + ", segundoNombre=" + segundoNombre + ", primerApellido=" + primerApellido + ", segundoApellido=" + segundoApellido + ", codGenero=" + codGenero + ", fecNacimiento=" + fecNacimiento + ", nomBarrio=" + nomBarrio + ", discapacitado=" + discapacitado + ", estadoCivil=" + estadoCivil + ", profesion=" + profesion + ", codZonaGeografica=" + codZonaGeografica + ", nomZonaGeografica=" + nomZonaGeografica + ", codMunicipio=" + codMunicipio + ", codGrupoPoblacional=" + codGrupoPoblacional + ", codGrupoEtnico=" + codGrupoEtnico + ", fichaSisben=" + fichaSisben + ", nucleo=" + nucleo + ", persona=" + persona + ", consecutivoBdua=" + consecutivoBdua + ", fecSisben=" + fecSisben + ", puntajeSisben=" + puntajeSisben + ", nivelSisben=" + nivelSisben + ", fecAfiliacionSgss=" + fecAfiliacionSgss + ", sector=" + sector + ", seccion=" + seccion + ", manzana=" + manzana + ", carnetizado=" + carnetizado + ", fecCarnetizado=" + fecCarnetizado + ", contratoMunicipio=" + contratoMunicipio + ", numAdicionContratoMunicipio=" + numAdicionContratoMunicipio + ", direccionAfiliado=" + direccionAfiliado + ", telefonoAfiliado=" + telefonoAfiliado + ", documentoContacto=" + documentoContacto + ", nombreContacto=" + nombreContacto + ", telefonoContacto=" + telefonoContacto + ", rhAfiliado=" + rhAfiliado + ", grupoSanguineoAfiliado=" + grupoSanguineoAfiliado + ", correoElectronico=" + correoElectronico + ", nivelEducativo=" + nivelEducativo + ", ultimoAnoAprobado=" + ultimoAnoAprobado + ", codTipoDocumentoCabezaFamilia=" + codTipoDocumentoCabezaFamilia + ", documentoCabezaFamilia=" + documentoCabezaFamilia + ", idMunicipioNacimiento=" + idMunicipioNacimiento + ", victimaLey1448=" + victimaLey1448 + ", grupoEtnico=" + grupoEtnico + ", GrupoPoblacional=" + grupoPoblacional + ", Municipio=" + municipio + ", TipoDiscapacidad=" + tipoDiscapacidad + ", TipoDocumento=" + tipoDocumento + '}';
     }
     
 }

@@ -6,16 +6,29 @@
 package com.saviasaludeps.intrasavia.dominio.webservice;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import java.io.Serializable;
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.NamedQueries;
+import javax.persistence.NamedQuery;
+import javax.persistence.Table;
+import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rpalacic
+ * @author Fabian Coronel
  */
 public class WsConexionServicio extends Auditoria{
 
     private Integer id;
-    private WsConexion wsConexionesId;
-    private WsServicio wsServiciosId;
+    private WsConexion wsConexiones;
+    private WsServicio wsServicios;
 
     public WsConexionServicio() {
     }
@@ -32,25 +45,25 @@ public class WsConexionServicio extends Auditoria{
         this.id = id;
     }
 
-    public WsConexion getWsConexionesId() {
-        return wsConexionesId;
+    public WsConexion getWsConexiones() {
+        return wsConexiones;
     }
 
-    public void setWsConexionesId(WsConexion wsConexionesId) {
-        this.wsConexionesId = wsConexionesId;
+    public void setWsConexiones(WsConexion wsConexiones) {
+        this.wsConexiones = wsConexiones;
     }
 
-    public WsServicio getWsServiciosId() {
-        return wsServiciosId;
+    public WsServicio getWsServicios() {
+        return wsServicios;
     }
 
-    public void setWsServiciosId(WsServicio wsServiciosId) {
-        this.wsServiciosId = wsServiciosId;
+    public void setWsServicios(WsServicio wsServicios) {
+        this.wsServicios = wsServicios;
     }
 
     @Override
     public String toString() {
-        return "WsConexionServicio{" + "id=" + id + ", wsConexionesId=" + wsConexionesId + ", wsServiciosId=" + wsServiciosId + '}';
+        return "WsConexionesServicios{" + "id=" + id + ", wsConexiones=" + wsConexiones + ", wsServicios=" + wsServicios + '}';
     }
     
 }

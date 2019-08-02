@@ -26,29 +26,29 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "campos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Campos.findAll", query = "SELECT c FROM Campos c")
-    , @NamedQuery(name = "Campos.findById", query = "SELECT c FROM Campos c WHERE c.id = :id")
-    , @NamedQuery(name = "Campos.findByOperacion", query = "SELECT c FROM Campos c WHERE c.operacion = :operacion")
-    , @NamedQuery(name = "Campos.findByPrefijo", query = "SELECT c FROM Campos c WHERE c.prefijo = :prefijo")
-    , @NamedQuery(name = "Campos.findByNombre", query = "SELECT c FROM Campos c WHERE c.nombre = :nombre")
-    , @NamedQuery(name = "Campos.findByAlias", query = "SELECT c FROM Campos c WHERE c.alias = :alias")
-    , @NamedQuery(name = "Campos.findByVisual", query = "SELECT c FROM Campos c WHERE c.visual = :visual")
-    , @NamedQuery(name = "Campos.findByTipoDato", query = "SELECT c FROM Campos c WHERE c.tipoDato = :tipoDato")
-    , @NamedQuery(name = "Campos.findByOrden", query = "SELECT c FROM Campos c WHERE c.orden = :orden")
-    , @NamedQuery(name = "Campos.findByActivo", query = "SELECT c FROM Campos c WHERE c.activo = :activo")
-    , @NamedQuery(name = "Campos.findByValorConsulta", query = "SELECT c FROM Campos c WHERE c.valorConsulta = :valorConsulta")
-    , @NamedQuery(name = "Campos.findByUsuarioCrea", query = "SELECT c FROM Campos c WHERE c.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "Campos.findByTerminalCrea", query = "SELECT c FROM Campos c WHERE c.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "Campos.findByFechaHoraCrea", query = "SELECT c FROM Campos c WHERE c.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "Campos.findByUsuarioModifica", query = "SELECT c FROM Campos c WHERE c.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "Campos.findByTerminalModifica", query = "SELECT c FROM Campos c WHERE c.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "Campos.findByFechaHoraModifica", query = "SELECT c FROM Campos c WHERE c.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "Campos.findAll", query = "SELECT c FROM Campos c"),
+    @NamedQuery(name = "Campos.findById", query = "SELECT c FROM Campos c WHERE c.id = :id"),
+    @NamedQuery(name = "Campos.findByOperacion", query = "SELECT c FROM Campos c WHERE c.operacion = :operacion"),
+    @NamedQuery(name = "Campos.findByPrefijo", query = "SELECT c FROM Campos c WHERE c.prefijo = :prefijo"),
+    @NamedQuery(name = "Campos.findByNombre", query = "SELECT c FROM Campos c WHERE c.nombre = :nombre"),
+    @NamedQuery(name = "Campos.findByAlias", query = "SELECT c FROM Campos c WHERE c.alias = :alias"),
+    @NamedQuery(name = "Campos.findByVisual", query = "SELECT c FROM Campos c WHERE c.visual = :visual"),
+    @NamedQuery(name = "Campos.findByTipoDato", query = "SELECT c FROM Campos c WHERE c.tipoDato = :tipoDato"),
+    @NamedQuery(name = "Campos.findByOrden", query = "SELECT c FROM Campos c WHERE c.orden = :orden"),
+    @NamedQuery(name = "Campos.findByActivo", query = "SELECT c FROM Campos c WHERE c.activo = :activo"),
+    @NamedQuery(name = "Campos.findByValorConsulta", query = "SELECT c FROM Campos c WHERE c.valorConsulta = :valorConsulta"),
+    @NamedQuery(name = "Campos.findByUsuarioCrea", query = "SELECT c FROM Campos c WHERE c.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "Campos.findByTerminalCrea", query = "SELECT c FROM Campos c WHERE c.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "Campos.findByFechaHoraCrea", query = "SELECT c FROM Campos c WHERE c.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "Campos.findByUsuarioModifica", query = "SELECT c FROM Campos c WHERE c.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "Campos.findByTerminalModifica", query = "SELECT c FROM Campos c WHERE c.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "Campos.findByFechaHoraModifica", query = "SELECT c FROM Campos c WHERE c.fechaHoraModifica = :fechaHoraModifica")})
 public class Campos implements Serializable {
 
     private static final long serialVersionUID = 1L;

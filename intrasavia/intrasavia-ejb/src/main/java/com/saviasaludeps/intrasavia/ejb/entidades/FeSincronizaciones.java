@@ -24,24 +24,24 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "fe_sincronizaciones")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "FeSincronizaciones.findAll", query = "SELECT f FROM FeSincronizaciones f")
-    , @NamedQuery(name = "FeSincronizaciones.findById", query = "SELECT f FROM FeSincronizaciones f WHERE f.id = :id")
-    , @NamedQuery(name = "FeSincronizaciones.findByTipo", query = "SELECT f FROM FeSincronizaciones f WHERE f.tipo = :tipo")
-    , @NamedQuery(name = "FeSincronizaciones.findByFechaHoraReferenciaInicial", query = "SELECT f FROM FeSincronizaciones f WHERE f.fechaHoraReferenciaInicial = :fechaHoraReferenciaInicial")
-    , @NamedQuery(name = "FeSincronizaciones.findByFechaHoraReferenciaFinal", query = "SELECT f FROM FeSincronizaciones f WHERE f.fechaHoraReferenciaFinal = :fechaHoraReferenciaFinal")
-    , @NamedQuery(name = "FeSincronizaciones.findByFechaHoraInicio", query = "SELECT f FROM FeSincronizaciones f WHERE f.fechaHoraInicio = :fechaHoraInicio")
-    , @NamedQuery(name = "FeSincronizaciones.findByFechaHoraFin", query = "SELECT f FROM FeSincronizaciones f WHERE f.fechaHoraFin = :fechaHoraFin")
-    , @NamedQuery(name = "FeSincronizaciones.findByDuracion", query = "SELECT f FROM FeSincronizaciones f WHERE f.duracion = :duracion")
-    , @NamedQuery(name = "FeSincronizaciones.findByEstado", query = "SELECT f FROM FeSincronizaciones f WHERE f.estado = :estado")
-    , @NamedQuery(name = "FeSincronizaciones.findByDescripcion", query = "SELECT f FROM FeSincronizaciones f WHERE f.descripcion = :descripcion")
-    , @NamedQuery(name = "FeSincronizaciones.findByRegistrosNuevos", query = "SELECT f FROM FeSincronizaciones f WHERE f.registrosNuevos = :registrosNuevos")
-    , @NamedQuery(name = "FeSincronizaciones.findByRegistrosActualizados", query = "SELECT f FROM FeSincronizaciones f WHERE f.registrosActualizados = :registrosActualizados")})
+    @NamedQuery(name = "FeSincronizaciones.findAll", query = "SELECT f FROM FeSincronizaciones f"),
+    @NamedQuery(name = "FeSincronizaciones.findById", query = "SELECT f FROM FeSincronizaciones f WHERE f.id = :id"),
+    @NamedQuery(name = "FeSincronizaciones.findByTipo", query = "SELECT f FROM FeSincronizaciones f WHERE f.tipo = :tipo"),
+    @NamedQuery(name = "FeSincronizaciones.findByFechaHoraReferenciaInicial", query = "SELECT f FROM FeSincronizaciones f WHERE f.fechaHoraReferenciaInicial = :fechaHoraReferenciaInicial"),
+    @NamedQuery(name = "FeSincronizaciones.findByFechaHoraReferenciaFinal", query = "SELECT f FROM FeSincronizaciones f WHERE f.fechaHoraReferenciaFinal = :fechaHoraReferenciaFinal"),
+    @NamedQuery(name = "FeSincronizaciones.findByFechaHoraInicio", query = "SELECT f FROM FeSincronizaciones f WHERE f.fechaHoraInicio = :fechaHoraInicio"),
+    @NamedQuery(name = "FeSincronizaciones.findByFechaHoraFin", query = "SELECT f FROM FeSincronizaciones f WHERE f.fechaHoraFin = :fechaHoraFin"),
+    @NamedQuery(name = "FeSincronizaciones.findByDuracion", query = "SELECT f FROM FeSincronizaciones f WHERE f.duracion = :duracion"),
+    @NamedQuery(name = "FeSincronizaciones.findByEstado", query = "SELECT f FROM FeSincronizaciones f WHERE f.estado = :estado"),
+    @NamedQuery(name = "FeSincronizaciones.findByDescripcion", query = "SELECT f FROM FeSincronizaciones f WHERE f.descripcion = :descripcion"),
+    @NamedQuery(name = "FeSincronizaciones.findByRegistrosNuevos", query = "SELECT f FROM FeSincronizaciones f WHERE f.registrosNuevos = :registrosNuevos"),
+    @NamedQuery(name = "FeSincronizaciones.findByRegistrosActualizados", query = "SELECT f FROM FeSincronizaciones f WHERE f.registrosActualizados = :registrosActualizados")})
 public class FeSincronizaciones implements Serializable {
 
     private static final long serialVersionUID = 1L;

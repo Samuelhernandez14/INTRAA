@@ -26,16 +26,16 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "ws_externo_servicios")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "WsExternoServicios.findAll", query = "SELECT w FROM WsExternoServicios w")
-    , @NamedQuery(name = "WsExternoServicios.findById", query = "SELECT w FROM WsExternoServicios w WHERE w.id = :id")
-    , @NamedQuery(name = "WsExternoServicios.findByNombre", query = "SELECT w FROM WsExternoServicios w WHERE w.nombre = :nombre")
-    , @NamedQuery(name = "WsExternoServicios.findByUrl", query = "SELECT w FROM WsExternoServicios w WHERE w.url = :url")})
+    @NamedQuery(name = "WsExternoServicios.findAll", query = "SELECT w FROM WsExternoServicios w"),
+    @NamedQuery(name = "WsExternoServicios.findById", query = "SELECT w FROM WsExternoServicios w WHERE w.id = :id"),
+    @NamedQuery(name = "WsExternoServicios.findByNombre", query = "SELECT w FROM WsExternoServicios w WHERE w.nombre = :nombre"),
+    @NamedQuery(name = "WsExternoServicios.findByTipo", query = "SELECT w FROM WsExternoServicios w WHERE w.tipo = :tipo")})
 public class WsExternoServicios implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -51,13 +51,17 @@ public class WsExternoServicios implements Serializable {
     private String nombre;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 128)
-    @Column(name = "url")
-    private String url;
+    @Column(name = "tipo")
+    private int tipo;
     @OneToMany(mappedBy = "wsExternoServiciosId")
     private List<WsServicios> wsServiciosList;
+    @OneToMany(mappedBy = "wsExternoServiciosIdCont")
+    private List<WsServicios> wsServiciosList1;
+    @JoinColumn(name = "bases_datos_id", referencedColumnName = "id")
+    @ManyToOne
+    private BasesDatos basesDatosId;
     @JoinColumn(name = "ws_externo_usuarios_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne
     private WsExternoUsuarios wsExternoUsuariosId;
 
     public WsExternoServicios() {
@@ -67,10 +71,10 @@ public class WsExternoServicios implements Serializable {
         this.id = id;
     }
 
-    public WsExternoServicios(Integer id, String nombre, String url) {
+    public WsExternoServicios(Integer id, String nombre, int tipo) {
         this.id = id;
         this.nombre = nombre;
-        this.url = url;
+        this.tipo = tipo;
     }
 
     public Integer getId() {
@@ -89,12 +93,12 @@ public class WsExternoServicios implements Serializable {
         this.nombre = nombre;
     }
 
-    public String getUrl() {
-        return url;
+    public int getTipo() {
+        return tipo;
     }
 
-    public void setUrl(String url) {
-        this.url = url;
+    public void setTipo(int tipo) {
+        this.tipo = tipo;
     }
 
     @XmlTransient
@@ -104,6 +108,23 @@ public class WsExternoServicios implements Serializable {
 
     public void setWsServiciosList(List<WsServicios> wsServiciosList) {
         this.wsServiciosList = wsServiciosList;
+    }
+
+    @XmlTransient
+    public List<WsServicios> getWsServiciosList1() {
+        return wsServiciosList1;
+    }
+
+    public void setWsServiciosList1(List<WsServicios> wsServiciosList1) {
+        this.wsServiciosList1 = wsServiciosList1;
+    }
+
+    public BasesDatos getBasesDatosId() {
+        return basesDatosId;
+    }
+
+    public void setBasesDatosId(BasesDatos basesDatosId) {
+        this.basesDatosId = basesDatosId;
     }
 
     public WsExternoUsuarios getWsExternoUsuariosId() {

@@ -30,23 +30,23 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "zonas")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Zonas.findAll", query = "SELECT z FROM Zonas z")
-    , @NamedQuery(name = "Zonas.findById", query = "SELECT z FROM Zonas z WHERE z.id = :id")
-    , @NamedQuery(name = "Zonas.findByNombre", query = "SELECT z FROM Zonas z WHERE z.nombre = :nombre")
-    , @NamedQuery(name = "Zonas.findByDescripcion", query = "SELECT z FROM Zonas z WHERE z.descripcion = :descripcion")
-    , @NamedQuery(name = "Zonas.findByUsuariosId", query = "SELECT z FROM Zonas z WHERE z.usuariosId = :usuariosId")
-    , @NamedQuery(name = "Zonas.findByUsuarioCrea", query = "SELECT z FROM Zonas z WHERE z.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "Zonas.findByTerminalCrea", query = "SELECT z FROM Zonas z WHERE z.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "Zonas.findByFechaHoraCrea", query = "SELECT z FROM Zonas z WHERE z.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "Zonas.findByUsuarioModifica", query = "SELECT z FROM Zonas z WHERE z.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "Zonas.findByTerminalModifica", query = "SELECT z FROM Zonas z WHERE z.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "Zonas.findByFechaHoraModifica", query = "SELECT z FROM Zonas z WHERE z.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "Zonas.findAll", query = "SELECT z FROM Zonas z"),
+    @NamedQuery(name = "Zonas.findById", query = "SELECT z FROM Zonas z WHERE z.id = :id"),
+    @NamedQuery(name = "Zonas.findByNombre", query = "SELECT z FROM Zonas z WHERE z.nombre = :nombre"),
+    @NamedQuery(name = "Zonas.findByDescripcion", query = "SELECT z FROM Zonas z WHERE z.descripcion = :descripcion"),
+    @NamedQuery(name = "Zonas.findByUsuariosId", query = "SELECT z FROM Zonas z WHERE z.usuariosId = :usuariosId"),
+    @NamedQuery(name = "Zonas.findByUsuarioCrea", query = "SELECT z FROM Zonas z WHERE z.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "Zonas.findByTerminalCrea", query = "SELECT z FROM Zonas z WHERE z.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "Zonas.findByFechaHoraCrea", query = "SELECT z FROM Zonas z WHERE z.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "Zonas.findByUsuarioModifica", query = "SELECT z FROM Zonas z WHERE z.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "Zonas.findByTerminalModifica", query = "SELECT z FROM Zonas z WHERE z.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "Zonas.findByFechaHoraModifica", query = "SELECT z FROM Zonas z WHERE z.fechaHoraModifica = :fechaHoraModifica")})
 public class Zonas implements Serializable {
 
     private static final long serialVersionUID = 1L;

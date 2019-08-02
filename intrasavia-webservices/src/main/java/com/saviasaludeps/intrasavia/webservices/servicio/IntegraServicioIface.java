@@ -51,15 +51,17 @@ public interface IntegraServicioIface {
      * @return
      * @throws Exception 
      */
-    AfiliadoLargoDTO consultarAfiliadoLargoWebServices(String tipoDocumento, String documento) throws Exception;
+    AfiliadoLargoDTO consultarAfiliadoLargoWebServices(String tipoDocumento, String documento, Integer idServicio, String bearerToken) throws Exception;
     
     /**
      * 
      * @param tipoDocumento
      * @param documento
+     * @param idServicio
+     * @param bearerToken
      * @return
      * @throws Exception 
      */
-    AfiliadoCortoDTO consultarAfiliadoCortoWebServices(String tipoDocumento, String documento) throws Exception;
+    AfiliadoCortoDTO consultarAfiliadoCortoWebServices(String tipoDocumento, String documento, Integer idServicio, String bearerToken) throws Exception;
     
 }

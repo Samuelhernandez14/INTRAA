@@ -28,25 +28,25 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "bases_datos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "BasesDatos.findAll", query = "SELECT b FROM BasesDatos b")
-    , @NamedQuery(name = "BasesDatos.findById", query = "SELECT b FROM BasesDatos b WHERE b.id = :id")
-    , @NamedQuery(name = "BasesDatos.findByTipo", query = "SELECT b FROM BasesDatos b WHERE b.tipo = :tipo")
-    , @NamedQuery(name = "BasesDatos.findByCadena", query = "SELECT b FROM BasesDatos b WHERE b.cadena = :cadena")
-    , @NamedQuery(name = "BasesDatos.findByNombre", query = "SELECT b FROM BasesDatos b WHERE b.nombre = :nombre")
-    , @NamedQuery(name = "BasesDatos.findByUsuario", query = "SELECT b FROM BasesDatos b WHERE b.usuario = :usuario")
-    , @NamedQuery(name = "BasesDatos.findByContrasena", query = "SELECT b FROM BasesDatos b WHERE b.contrasena = :contrasena")
-    , @NamedQuery(name = "BasesDatos.findByUsuarioCrea", query = "SELECT b FROM BasesDatos b WHERE b.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "BasesDatos.findByTerminalCrea", query = "SELECT b FROM BasesDatos b WHERE b.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "BasesDatos.findByFechaHoraCrea", query = "SELECT b FROM BasesDatos b WHERE b.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "BasesDatos.findByUsuarioModifica", query = "SELECT b FROM BasesDatos b WHERE b.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "BasesDatos.findByTerminalModifica", query = "SELECT b FROM BasesDatos b WHERE b.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "BasesDatos.findByFechaHoraModifica", query = "SELECT b FROM BasesDatos b WHERE b.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "BasesDatos.findAll", query = "SELECT b FROM BasesDatos b"),
+    @NamedQuery(name = "BasesDatos.findById", query = "SELECT b FROM BasesDatos b WHERE b.id = :id"),
+    @NamedQuery(name = "BasesDatos.findByTipo", query = "SELECT b FROM BasesDatos b WHERE b.tipo = :tipo"),
+    @NamedQuery(name = "BasesDatos.findByCadena", query = "SELECT b FROM BasesDatos b WHERE b.cadena = :cadena"),
+    @NamedQuery(name = "BasesDatos.findByNombre", query = "SELECT b FROM BasesDatos b WHERE b.nombre = :nombre"),
+    @NamedQuery(name = "BasesDatos.findByUsuario", query = "SELECT b FROM BasesDatos b WHERE b.usuario = :usuario"),
+    @NamedQuery(name = "BasesDatos.findByContrasena", query = "SELECT b FROM BasesDatos b WHERE b.contrasena = :contrasena"),
+    @NamedQuery(name = "BasesDatos.findByUsuarioCrea", query = "SELECT b FROM BasesDatos b WHERE b.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "BasesDatos.findByTerminalCrea", query = "SELECT b FROM BasesDatos b WHERE b.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "BasesDatos.findByFechaHoraCrea", query = "SELECT b FROM BasesDatos b WHERE b.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "BasesDatos.findByUsuarioModifica", query = "SELECT b FROM BasesDatos b WHERE b.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "BasesDatos.findByTerminalModifica", query = "SELECT b FROM BasesDatos b WHERE b.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "BasesDatos.findByFechaHoraModifica", query = "SELECT b FROM BasesDatos b WHERE b.fechaHoraModifica = :fechaHoraModifica")})
 public class BasesDatos implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -103,14 +103,8 @@ public class BasesDatos implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "basesDatosId")
-    private List<FeConfiguracion> feConfiguracionList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "basesDatosId")
-    private List<WsConexiones> wsConexionesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "basesDatosId")
-    private List<CmCierre> cmCierreList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "basesDatosId")
-    private List<BdEjecuciones> bdEjecucionesList;
+    @OneToMany(mappedBy = "basesDatosId")
+    private List<WsExternoServicios> wsExternoServiciosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "basesDatosId")
     private List<Informes> informesList;
 
@@ -230,39 +224,12 @@ public class BasesDatos implements Serializable {
     }
 
     @XmlTransient
-    public List<FeConfiguracion> getFeConfiguracionList() {
-        return feConfiguracionList;
+    public List<WsExternoServicios> getWsExternoServiciosList() {
+        return wsExternoServiciosList;
     }
 
-    public void setFeConfiguracionList(List<FeConfiguracion> feConfiguracionList) {
-        this.feConfiguracionList = feConfiguracionList;
-    }
-
-    @XmlTransient
-    public List<WsConexiones> getWsConexionesList() {
-        return wsConexionesList;
-    }
-
-    public void setWsConexionesList(List<WsConexiones> wsConexionesList) {
-        this.wsConexionesList = wsConexionesList;
-    }
-
-    @XmlTransient
-    public List<CmCierre> getCmCierreList() {
-        return cmCierreList;
-    }
-
-    public void setCmCierreList(List<CmCierre> cmCierreList) {
-        this.cmCierreList = cmCierreList;
-    }
-
-    @XmlTransient
-    public List<BdEjecuciones> getBdEjecucionesList() {
-        return bdEjecucionesList;
-    }
-
-    public void setBdEjecucionesList(List<BdEjecuciones> bdEjecucionesList) {
-        this.bdEjecucionesList = bdEjecucionesList;
+    public void setWsExternoServiciosList(List<WsExternoServicios> wsExternoServiciosList) {
+        this.wsExternoServiciosList = wsExternoServiciosList;
     }
 
     @XmlTransient

@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.negocio.webservice;
 import com.saviasaludeps.intrasavia.dominio.webservice.WsConexion;
 import com.saviasaludeps.intrasavia.dominio.webservice.WsExternoServicio;
 import com.saviasaludeps.intrasavia.dominio.webservice.WsServicio;
+import com.saviasaludeps.intrasavia.dominio.webservice.WsTransaccion;
 
 /**
  *
@@ -50,5 +51,31 @@ public interface WebserviceRemoto {
      * @throws Exception 
      */
     WsServicio consultarServicio(Integer id) throws Exception;
+    
+    /**
+     * 
+     * @param token
+     * @param idServicioInterno
+     * @return
+     * @throws Exception 
+     */
+    WsConexion consultaConexion(String token, Integer idServicioInterno) throws Exception;
+    
+    
+    /**
+     * 
+     * @param obj
+     * @return
+     * @throws Exception 
+     */
+    int insertarTransaccion(WsTransaccion obj) throws Exception;
+    
+    
+    /**
+     * 
+     * @param obj
+     * @throws Exception 
+     */
+    void actualizarTransaccion(WsTransaccion obj) throws Exception;
     
 }

@@ -1,0 +1,178 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <ui:define name="bodyJR">
+        <center>
+            <h:form id="frmPqrsf">
+                <p:toolbar>                                            
+                    <f:facet name="left" >
+                        <span title="#{pqrsfBean.modulo.descripcion}">#{pqrsfBean.modulo.nombre}</span>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{pqrsfBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{pqrsfBean.refrescar()}" icon="ui-icon-refresh"/>
+                    </f:facet>
+                </p:toolbar>
+                <p:dataTable var="obj" value="#{pqrsfBean.lazyPqrsf}" paginator="true" rows="#{pqrsfBean.tamanoPagina}" 
+                             emptyMessage="No se encontraron registros"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                             widgetVar="tablaWidget"
+                             rowKey="#{obj.id}" reflow="true">
+                    <p:column headerText="Documento" sortBy="#{obj.afiliado.documento}" filterBy="#{obj.afiliado.documento}">
+                        <f:facet name="filter">
+                            <p:inputText label="Documento" maxlength="16" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        PF('tablaWidget').filter();
+                                        return false;
+                                    }" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.afiliado.documento}" />
+                    </p:column>
+                    <p:column headerText="Nombres">
+                        <h:outputText value="#{obj.afiliado.nombre}" title="#{obj.afiliado.nombre}"/>
+                    </p:column>
+                    <p:column headerText="Direccion">
+                        <h:outputText value="#{obj.afiliado.direccion}" title="#{obj.afiliado.direccion}.tipoContrato} }"/>
+                    </p:column>
+                    <p:column headerText="Num PQRSF" sortBy="#{obj.id}" filterBy="#{obj.id}">
+                        <f:facet name="filter">
+                            <p:inputText label="Num PQRSF" maxlength="16" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        PF('tablaWidget').filter();
+                                        return false;
+                                    }" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.id}" />
+                    </p:column>
+                    <p:column headerText="Num Radicado" sortBy="#{obj.numeroRadicado}" filterBy="#{obj.numeroRadicado}">
+                        <f:facet name="filter">
+                            <p:inputText label="Num Radicado" maxlength="16" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        PF('tablaWidget').filter();
+                                        return false;
+                                    }" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.numeroRadicado}" />
+                    </p:column>
+                    <p:column style="text-align: center;">
+                        <f:facet name="header">
+                            <h:outputText value="Acciones"/>
+                        </f:facet>    
+                        <p:commandButton rendered="#{pqrsfBean.accionVer}" title="Ver" actionListener="#{pqrsfBean.ver(obj.id)}" icon="ui-icon-search"/>
+                    </p:column>
+                </p:dataTable>
+            </h:form>
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" height="650px">
+                <h:form id="frmVer">
+                    <p:panelGrid id="panelVer">
+                        <p:panelGrid id="panelVer2" style="width: 100%;">
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Afiliado"/>
+                                </p:column>
+                                <p:column colspan="3">
+                                    <p:outputLabel value="#{pqrsfBean.objeto.afiliado.nombre}" title="#{pqrsfBean.objeto.afiliado.nombre}" />
+                                </p:column>                            
+                            </p:row>                
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Num PQRSF"/>
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{pqrsfBean.objeto.id}" title="#{pqrsfBean.objeto.id}" />
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Proceso"/>
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{pqrsfBean.objeto.proceso} - #{pqrsfBean.objeto.proceso}" title="#{pqrsfBean.objeto.proceso}" />
+                                </p:column>                            
+                            </p:row>
+                            <p:row>                            
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Responsable Actual" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{pqrsfBean.objeto.responasbleActual}" />
+                                </p:column>                         
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Abogado Responsable" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{pqrsfBean.objeto.abogadoActual}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Entregas sucesivas" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{pqrsfBean.objeto.entregaSucesiva? 'SI' : 'NO'}" />
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Usuario crea" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{pqrsfBean.objeto.usuarioCrea}" />
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                        <br/>
+                        <p:dataTable var="seg" value="#{pqrsfBean.objeto.listaSeguimientos}">
+                            <f:facet name="header">
+                                Seguimiento
+                            </f:facet>
+                            <p:column headerText="Tipo">
+                                <h:outputText value="#{seg.tipoSeguimiento}" />
+                            </p:column>
+                            <p:column headerText="Fecha">
+                                <h:outputText value="#{seg.fechaSseguimiento}" />
+                            </p:column>
+                            <p:column headerText="Nombres">
+                                <h:outputText value="#{seg.estadoNombre}" title="#{seg.estadoNombre}"/>
+                            </p:column>
+                            <p:column headerText="Observación">
+                                <p:commandButton actionListener="#{pqrsfBean.mostrarMensaje(seg.observacion)}" icon="ui-icon-comment" title="Ver completo"/>
+                                <h:outputText value="#{seg.observacionCorto}" />
+                            </p:column> 
+                        </p:dataTable>
+                        <p:dialog header="Observación" widgetVar="dlg1" minHeight="50" width="60%">
+                            <p:ajax event="open" update="mensaje"/>
+                            <h:outputText id="mensaje" value="#{pqrsfBean.mensaje}" />
+                        </p:dialog>
+                        <br/>
+                        <p:dataTable var="anex" value="#{pqrsfBean.objeto.listaAnexos}">                            
+                            <f:facet name="header">
+                                Adjuntos
+                            </f:facet>
+                            <p:column headerText="Estado">
+                                <h:outputText value="#{anex.estadoNombre}" />
+                            </p:column>
+                            <p:column headerText="Archivo">
+                                <h:outputText value="#{anex.nombre}" />
+                            </p:column>
+                            <p:column headerText="Fecha de Carga">
+                                <h:outputText value="#{anex.estadoFechaHora}" />
+                            </p:column>
+                            <p:column headerText="Ver" style="text-align: center;">
+                                <p:commandButton rendered="#{pqrsfBean.accionAdicional1}" title="Descargar" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
+                                    <p:fileDownload value="#{pqrsfBean.descargarAdjunto(anex.ruta, anex.nombre)}" />
+                                </p:commandButton>
+                                <p:commandButton rendered="#{pqrsfBean.accionAdicional2}" actionListener="#{pqrsfBean.mostrarPdf(anex.ruta, anex.nombre)}" icon="ui-icon-folder-open" title="Ver Anexo"/>
+                            </p:column>
+                        </p:dataTable>
+                        <p:dialog header="Anexo" widgetVar="dlgPdf" minHeight="50" width="60%">
+                            <p:ajax event="open" update="arch"/>
+                            <p:media id="arch" value="#{pqrsfBean.streamedContent}" cache="false" player="pdf" width="100%" height="300px"/>
+                        </p:dialog>
+                        <br/>
+                        <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+        </center>
+    </ui:define>
+</ui:composition>

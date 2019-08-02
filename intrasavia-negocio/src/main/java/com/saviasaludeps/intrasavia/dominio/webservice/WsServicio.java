@@ -6,17 +6,24 @@
 package com.saviasaludeps.intrasavia.dominio.webservice;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import java.util.List;
 
 /**
  *
- * @author rpalacic
+ * @author Fabian Coronel
  */
 public class WsServicio extends Auditoria{
 
     private Integer id;
     private String nombre;
-    private String url;
+    private String descripcion;
+    private int tiempoCont;
+    private boolean cont;
+    private boolean activo;
+    private List<WsConexionServicio> wsConexionesServiciosList;
+    private List<WsTransaccion> wsTransaccionesList;
     private WsExternoServicio wsExternoServicio;
+    private WsExternoServicio wsExternoServicioCont;
 
     public WsServicio() {
     }
@@ -25,18 +32,35 @@ public class WsServicio extends Auditoria{
         this.id = id;
     }
 
-    public WsServicio(Integer id, String nombre, String url) {
+    public WsServicio(Integer id, String nombre, int tiempoCont, boolean cont, boolean activo) {
         this.id = id;
         this.nombre = nombre;
-        this.url = url;
+        this.tiempoCont = tiempoCont;
+        this.cont = cont;
+        this.activo = activo;
     }
 
-    public WsServicio(Integer id, String nombre, String url, WsExternoServicio wsExternoServicio) {
+    public WsServicio(Integer id, String nombre, String descripcion, int tiempoCont, boolean cont, boolean activo) {
         this.id = id;
         this.nombre = nombre;
-        this.url = url;
-        this.wsExternoServicio = wsExternoServicio;
+        this.descripcion = descripcion;
+        this.tiempoCont = tiempoCont;
+        this.cont = cont;
+        this.activo = activo;
     }
+
+    public WsServicio(Integer id, String nombre, String descripcion, int tiempoCont, boolean cont, boolean activo, WsExternoServicio wsExternoServicio, WsExternoServicio wsExternoServicioCont) {
+        this.id = id;
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.tiempoCont = tiempoCont;
+        this.cont = cont;
+        this.activo = activo;
+        this.wsExternoServicio = wsExternoServicio;
+        this.wsExternoServicioCont = wsExternoServicioCont;
+    }
+    
+    
 
     public Integer getId() {
         return id;
@@ -54,12 +78,52 @@ public class WsServicio extends Auditoria{
         this.nombre = nombre;
     }
 
-    public String getUrl() {
-        return url;
+    public String getDescripcion() {
+        return descripcion;
     }
 
-    public void setUrl(String url) {
-        this.url = url;
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
+    public int getTiempoCont() {
+        return tiempoCont;
+    }
+
+    public void setTiempoCont(int tiempoCont) {
+        this.tiempoCont = tiempoCont;
+    }
+
+    public boolean isCont() {
+        return cont;
+    }
+
+    public void setCont(boolean cont) {
+        this.cont = cont;
+    }
+
+    public boolean isActivo() {
+        return activo;
+    }
+
+    public void setActivo(boolean activo) {
+        this.activo = activo;
+    }
+
+    public List<WsConexionServicio> getWsConexionesServiciosList() {
+        return wsConexionesServiciosList;
+    }
+
+    public void setWsConexionesServiciosList(List<WsConexionServicio> wsConexionesServiciosList) {
+        this.wsConexionesServiciosList = wsConexionesServiciosList;
+    }
+
+    public List<WsTransaccion> getWsTransaccionesList() {
+        return wsTransaccionesList;
+    }
+
+    public void setWsTransaccionesList(List<WsTransaccion> wsTransaccionesList) {
+        this.wsTransaccionesList = wsTransaccionesList;
     }
 
     public WsExternoServicio getWsExternoServicio() {
@@ -70,9 +134,16 @@ public class WsServicio extends Auditoria{
         this.wsExternoServicio = wsExternoServicio;
     }
 
+    public WsExternoServicio getWsExternoServiciosCont() {
+        return wsExternoServicioCont;
+    }
+
+    public void setWsExternoServicioCont(WsExternoServicio wsExternoServicioCont) {
+        this.wsExternoServicioCont = wsExternoServicioCont;
+    }
+
     @Override
     public String toString() {
-        return "WsServicio{" + "id=" + id + ", nombre=" + nombre + ", url=" + url + ", wsExternoServicio=" + wsExternoServicio + '}';
+        return "WsServicios{" + "id=" + id + ", nombre=" + nombre + ", descripcion=" + descripcion + ", tiempoCont=" + tiempoCont + ", cont=" + cont + ", activo=" + activo + ", wsConexionesServiciosList=" + wsConexionesServiciosList + ", wsTransaccionesList=" + wsTransaccionesList + ", wsExternoServicio=" + wsExternoServicio + ", wsExternoServicioCont=" + wsExternoServicioCont + '}';
     }
-    
 }

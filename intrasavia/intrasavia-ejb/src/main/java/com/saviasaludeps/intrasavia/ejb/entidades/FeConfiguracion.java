@@ -12,8 +12,6 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.Table;
@@ -22,16 +20,17 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "fe_configuracion")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "FeConfiguracion.findAll", query = "SELECT f FROM FeConfiguracion f")
-    , @NamedQuery(name = "FeConfiguracion.findById", query = "SELECT f FROM FeConfiguracion f WHERE f.id = :id")
-    , @NamedQuery(name = "FeConfiguracion.findBySincronizacionRips", query = "SELECT f FROM FeConfiguracion f WHERE f.sincronizacionRips = :sincronizacionRips")
-    , @NamedQuery(name = "FeConfiguracion.findBySincronizacionSeres", query = "SELECT f FROM FeConfiguracion f WHERE f.sincronizacionSeres = :sincronizacionSeres")})
+    @NamedQuery(name = "FeConfiguracion.findAll", query = "SELECT f FROM FeConfiguracion f"),
+    @NamedQuery(name = "FeConfiguracion.findById", query = "SELECT f FROM FeConfiguracion f WHERE f.id = :id"),
+    @NamedQuery(name = "FeConfiguracion.findBySincronizacionRips", query = "SELECT f FROM FeConfiguracion f WHERE f.sincronizacionRips = :sincronizacionRips"),
+    @NamedQuery(name = "FeConfiguracion.findBySincronizacionSeres", query = "SELECT f FROM FeConfiguracion f WHERE f.sincronizacionSeres = :sincronizacionSeres"),
+    @NamedQuery(name = "FeConfiguracion.findByBasesDatosId", query = "SELECT f FROM FeConfiguracion f WHERE f.basesDatosId = :basesDatosId")})
 public class FeConfiguracion implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -48,9 +47,10 @@ public class FeConfiguracion implements Serializable {
     @NotNull
     @Column(name = "sincronizacion_seres")
     private int sincronizacionSeres;
-    @JoinColumn(name = "bases_datos_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
-    private BasesDatos basesDatosId;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "bases_datos_id")
+    private int basesDatosId;
 
     public FeConfiguracion() {
     }
@@ -59,10 +59,11 @@ public class FeConfiguracion implements Serializable {
         this.id = id;
     }
 
-    public FeConfiguracion(Integer id, int sincronizacionRips, int sincronizacionSeres) {
+    public FeConfiguracion(Integer id, int sincronizacionRips, int sincronizacionSeres, int basesDatosId) {
         this.id = id;
         this.sincronizacionRips = sincronizacionRips;
         this.sincronizacionSeres = sincronizacionSeres;
+        this.basesDatosId = basesDatosId;
     }
 
     public Integer getId() {
@@ -89,11 +90,11 @@ public class FeConfiguracion implements Serializable {
         this.sincronizacionSeres = sincronizacionSeres;
     }
 
-    public BasesDatos getBasesDatosId() {
+    public int getBasesDatosId() {
         return basesDatosId;
     }
 
-    public void setBasesDatosId(BasesDatos basesDatosId) {
+    public void setBasesDatosId(int basesDatosId) {
         this.basesDatosId = basesDatosId;
     }
 

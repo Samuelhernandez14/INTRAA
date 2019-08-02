@@ -26,20 +26,20 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "int_recurso_historicos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "IntRecursoHistoricos.findAll", query = "SELECT i FROM IntRecursoHistoricos i")
-    , @NamedQuery(name = "IntRecursoHistoricos.findById", query = "SELECT i FROM IntRecursoHistoricos i WHERE i.id = :id")
-    , @NamedQuery(name = "IntRecursoHistoricos.findByUsuario", query = "SELECT i FROM IntRecursoHistoricos i WHERE i.usuario = :usuario")
-    , @NamedQuery(name = "IntRecursoHistoricos.findByActivo", query = "SELECT i FROM IntRecursoHistoricos i WHERE i.activo = :activo")
-    , @NamedQuery(name = "IntRecursoHistoricos.findByFecha", query = "SELECT i FROM IntRecursoHistoricos i WHERE i.fecha = :fecha")
-    , @NamedQuery(name = "IntRecursoHistoricos.findByUsuarioCrea", query = "SELECT i FROM IntRecursoHistoricos i WHERE i.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "IntRecursoHistoricos.findByTerminalCrea", query = "SELECT i FROM IntRecursoHistoricos i WHERE i.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "IntRecursoHistoricos.findByFechaHoaraCrea", query = "SELECT i FROM IntRecursoHistoricos i WHERE i.fechaHoaraCrea = :fechaHoaraCrea")})
+    @NamedQuery(name = "IntRecursoHistoricos.findAll", query = "SELECT i FROM IntRecursoHistoricos i"),
+    @NamedQuery(name = "IntRecursoHistoricos.findById", query = "SELECT i FROM IntRecursoHistoricos i WHERE i.id = :id"),
+    @NamedQuery(name = "IntRecursoHistoricos.findByUsuario", query = "SELECT i FROM IntRecursoHistoricos i WHERE i.usuario = :usuario"),
+    @NamedQuery(name = "IntRecursoHistoricos.findByActivo", query = "SELECT i FROM IntRecursoHistoricos i WHERE i.activo = :activo"),
+    @NamedQuery(name = "IntRecursoHistoricos.findByFecha", query = "SELECT i FROM IntRecursoHistoricos i WHERE i.fecha = :fecha"),
+    @NamedQuery(name = "IntRecursoHistoricos.findByUsuarioCrea", query = "SELECT i FROM IntRecursoHistoricos i WHERE i.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "IntRecursoHistoricos.findByTerminalCrea", query = "SELECT i FROM IntRecursoHistoricos i WHERE i.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "IntRecursoHistoricos.findByFechaHoaraCrea", query = "SELECT i FROM IntRecursoHistoricos i WHERE i.fechaHoaraCrea = :fechaHoaraCrea")})
 public class IntRecursoHistoricos implements Serializable {
 
     private static final long serialVersionUID = 1L;

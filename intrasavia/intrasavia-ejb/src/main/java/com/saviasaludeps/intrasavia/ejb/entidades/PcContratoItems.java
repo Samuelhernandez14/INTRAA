@@ -23,17 +23,17 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "pc_contrato_items")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "PcContratoItems.findAll", query = "SELECT p FROM PcContratoItems p")
-    , @NamedQuery(name = "PcContratoItems.findById", query = "SELECT p FROM PcContratoItems p WHERE p.id = :id")
-    , @NamedQuery(name = "PcContratoItems.findByTipo", query = "SELECT p FROM PcContratoItems p WHERE p.tipo = :tipo")
-    , @NamedQuery(name = "PcContratoItems.findByNombre", query = "SELECT p FROM PcContratoItems p WHERE p.nombre = :nombre")
-    , @NamedQuery(name = "PcContratoItems.findByDescripcion", query = "SELECT p FROM PcContratoItems p WHERE p.descripcion = :descripcion")})
+    @NamedQuery(name = "PcContratoItems.findAll", query = "SELECT p FROM PcContratoItems p"),
+    @NamedQuery(name = "PcContratoItems.findById", query = "SELECT p FROM PcContratoItems p WHERE p.id = :id"),
+    @NamedQuery(name = "PcContratoItems.findByTipo", query = "SELECT p FROM PcContratoItems p WHERE p.tipo = :tipo"),
+    @NamedQuery(name = "PcContratoItems.findByNombre", query = "SELECT p FROM PcContratoItems p WHERE p.nombre = :nombre"),
+    @NamedQuery(name = "PcContratoItems.findByDescripcion", query = "SELECT p FROM PcContratoItems p WHERE p.descripcion = :descripcion")})
 public class PcContratoItems implements Serializable {
 
     private static final long serialVersionUID = 1L;

@@ -29,32 +29,32 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "usuarios")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Usuarios.findAll", query = "SELECT u FROM Usuarios u")
-    , @NamedQuery(name = "Usuarios.findById", query = "SELECT u FROM Usuarios u WHERE u.id = :id")
-    , @NamedQuery(name = "Usuarios.findByNombre", query = "SELECT u FROM Usuarios u WHERE u.nombre = :nombre")
-    , @NamedQuery(name = "Usuarios.findByUsuario", query = "SELECT u FROM Usuarios u WHERE u.usuario = :usuario")
-    , @NamedQuery(name = "Usuarios.findByCorreoElectronico", query = "SELECT u FROM Usuarios u WHERE u.correoElectronico = :correoElectronico")
-    , @NamedQuery(name = "Usuarios.findByContrasena", query = "SELECT u FROM Usuarios u WHERE u.contrasena = :contrasena")
-    , @NamedQuery(name = "Usuarios.findByTelefono", query = "SELECT u FROM Usuarios u WHERE u.telefono = :telefono")
-    , @NamedQuery(name = "Usuarios.findByCelular", query = "SELECT u FROM Usuarios u WHERE u.celular = :celular")
-    , @NamedQuery(name = "Usuarios.findByActivo", query = "SELECT u FROM Usuarios u WHERE u.activo = :activo")
-    , @NamedQuery(name = "Usuarios.findByFechaUltimoIngreso", query = "SELECT u FROM Usuarios u WHERE u.fechaUltimoIngreso = :fechaUltimoIngreso")
-    , @NamedQuery(name = "Usuarios.findByIntentos", query = "SELECT u FROM Usuarios u WHERE u.intentos = :intentos")
-    , @NamedQuery(name = "Usuarios.findByBloqueado", query = "SELECT u FROM Usuarios u WHERE u.bloqueado = :bloqueado")
-    , @NamedQuery(name = "Usuarios.findByFechaInicio", query = "SELECT u FROM Usuarios u WHERE u.fechaInicio = :fechaInicio")
-    , @NamedQuery(name = "Usuarios.findByFechaFin", query = "SELECT u FROM Usuarios u WHERE u.fechaFin = :fechaFin")
-    , @NamedQuery(name = "Usuarios.findByUsuarioCrea", query = "SELECT u FROM Usuarios u WHERE u.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "Usuarios.findByTerminalCrea", query = "SELECT u FROM Usuarios u WHERE u.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "Usuarios.findByFechaHoraCrea", query = "SELECT u FROM Usuarios u WHERE u.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "Usuarios.findByUsuarioModifica", query = "SELECT u FROM Usuarios u WHERE u.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "Usuarios.findByTerminalModifica", query = "SELECT u FROM Usuarios u WHERE u.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "Usuarios.findByFechaHoraModifica", query = "SELECT u FROM Usuarios u WHERE u.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "Usuarios.findAll", query = "SELECT u FROM Usuarios u"),
+    @NamedQuery(name = "Usuarios.findById", query = "SELECT u FROM Usuarios u WHERE u.id = :id"),
+    @NamedQuery(name = "Usuarios.findByNombre", query = "SELECT u FROM Usuarios u WHERE u.nombre = :nombre"),
+    @NamedQuery(name = "Usuarios.findByUsuario", query = "SELECT u FROM Usuarios u WHERE u.usuario = :usuario"),
+    @NamedQuery(name = "Usuarios.findByCorreoElectronico", query = "SELECT u FROM Usuarios u WHERE u.correoElectronico = :correoElectronico"),
+    @NamedQuery(name = "Usuarios.findByContrasena", query = "SELECT u FROM Usuarios u WHERE u.contrasena = :contrasena"),
+    @NamedQuery(name = "Usuarios.findByTelefono", query = "SELECT u FROM Usuarios u WHERE u.telefono = :telefono"),
+    @NamedQuery(name = "Usuarios.findByCelular", query = "SELECT u FROM Usuarios u WHERE u.celular = :celular"),
+    @NamedQuery(name = "Usuarios.findByActivo", query = "SELECT u FROM Usuarios u WHERE u.activo = :activo"),
+    @NamedQuery(name = "Usuarios.findByFechaUltimoIngreso", query = "SELECT u FROM Usuarios u WHERE u.fechaUltimoIngreso = :fechaUltimoIngreso"),
+    @NamedQuery(name = "Usuarios.findByIntentos", query = "SELECT u FROM Usuarios u WHERE u.intentos = :intentos"),
+    @NamedQuery(name = "Usuarios.findByBloqueado", query = "SELECT u FROM Usuarios u WHERE u.bloqueado = :bloqueado"),
+    @NamedQuery(name = "Usuarios.findByFechaInicio", query = "SELECT u FROM Usuarios u WHERE u.fechaInicio = :fechaInicio"),
+    @NamedQuery(name = "Usuarios.findByFechaFin", query = "SELECT u FROM Usuarios u WHERE u.fechaFin = :fechaFin"),
+    @NamedQuery(name = "Usuarios.findByUsuarioCrea", query = "SELECT u FROM Usuarios u WHERE u.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "Usuarios.findByTerminalCrea", query = "SELECT u FROM Usuarios u WHERE u.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "Usuarios.findByFechaHoraCrea", query = "SELECT u FROM Usuarios u WHERE u.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "Usuarios.findByUsuarioModifica", query = "SELECT u FROM Usuarios u WHERE u.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "Usuarios.findByTerminalModifica", query = "SELECT u FROM Usuarios u WHERE u.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "Usuarios.findByFechaHoraModifica", query = "SELECT u FROM Usuarios u WHERE u.fechaHoraModifica = :fechaHoraModifica")})
 public class Usuarios implements Serializable {
 
     private static final long serialVersionUID = 1L;

@@ -11,6 +11,8 @@ import com.google.gson.JsonSyntaxException;
 import com.saviasaludeps.intrasavia.dominio.reporteador.BaseDatos;
 import com.saviasaludeps.intrasavia.dominio.webservice.WsConexion;
 import com.saviasaludeps.intrasavia.dominio.webservice.WsExternoServicio;
+import com.saviasaludeps.intrasavia.dominio.webservice.WsServicio;
+import com.saviasaludeps.intrasavia.dominio.webservice.WsTransaccion;
 import com.saviasaludeps.intrasavia.dominio.webservices.Afiliado;
 import com.saviasaludeps.intrasavia.externo.negocio.integra.AfiliadoRemoto;
 import com.saviasaludeps.intrasavia.negocio.reporteador.BaseDatosRemoto;
@@ -32,6 +34,7 @@ import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.text.SimpleDateFormat;
+import java.util.Date;
 import javax.ws.rs.core.MediaType;
 import org.primefaces.json.JSONException;
 import sun.misc.BASE64Decoder;
@@ -252,65 +255,61 @@ public class IntegraServicioImpl implements IntegraServicioIface {
     }
 
     @Override
-    public AfiliadoCortoDTO consultarAfiliadoCortoWebServices(String tipoDocumento, String documento) throws Exception {
+    public AfiliadoCortoDTO consultarAfiliadoCortoWebServices(String tipoDocumento, String documento, Integer idServicio, String bearerToken) throws Exception {
         AfiliadoCortoDTO afiliadoDto = new AfiliadoCortoDTO();;
         try {
-            //CONSUMO TOKEN
-            Token token;
-            WsExternoServicio servicioToken = getWebserviceRemoto().consultarServicioExterno(SERVICIO_TOKEN);
-            WsExternoServicio servicioConsumo = getWebserviceRemoto().consultarServicioExterno(SERVICIO_CONSUMO);
-            if (servicioToken != null && servicioConsumo != null) {
-                if (servicioToken.getWsExternoUsuario() == null) {
-                    throw new Exception("Asignación de servicio inválido, comuniquese con el administrador");
-                }
-                String httpURL
-                        = servicioToken.getWsExternoUsuario().getUrl()
-                        + servicioToken.getUrl();
-                token = consumoToken(
-                        httpURL,
-                        servicioToken.getWsExternoUsuario().getUsuario(),
-                        servicioToken.getWsExternoUsuario().getContrasena()
-                );
-                httpURL
-                        = servicioConsumo.getWsExternoUsuario().getUrl()
-                        + servicioConsumo.getUrl();
-                SolicitudAfiliado solicituid = new SolicitudAfiliado();
-                solicituid.setTipoDocumento(tipoDocumento);
-                solicituid.setNumeroDocumento(documento);
-                RespuestaAfiliado respuestaAfiliado = consumoSolicitud(httpURL, token, solicituid);
-                if (respuestaAfiliado != null && respuestaAfiliado.getAfiliados() != null) {
-                    if (respuestaAfiliado.getCodigoRespuesta() == RespuestaAfiliado.CODIGO_RESPUESTA_ERROR_AUTENTICACION
-                            || respuestaAfiliado.getCodigoRespuesta() == RespuestaAfiliado.CODIGO_RESPUESTA_ERROR_COMUNICACION) {
-                        throw new Exception("Error interno de comunicación");
-                    }
-                    if (respuestaAfiliado.getCodigoRespuesta() == RespuestaAfiliado.CODIGO_RESPUESTA_AFILIADO_ENCONTRADO) {
-                        RespuestaListaAfiliados respListAfil = respuestaAfiliado.getAfiliados()[0];
-                        RespuestaAfiliadoInformacion afiliado = respListAfil.getAfiliado()[0];
-                        afiliadoDto.setContrato(afiliado.getContratoAfiliado());
-                        afiliadoDto.setDocumento(afiliado.getDocumento());
-                        afiliadoDto.setTipoDocumento(afiliado.getTipoDocumento());
-                        afiliadoDto.setPrimerNombre(afiliado.getPrimerNombre());
-                        afiliadoDto.setSegundoNombre(afiliado.getSegundoNombre());
-                        afiliadoDto.setPrimerApellido(afiliado.getPrimerApellido());
-                        afiliadoDto.setSegundoApellido(afiliado.getSegundoApellido());
-                        afiliadoDto.setCodigoSexo(afiliado.getSexoCodigo());
-                        afiliadoDto.setFechaNacimiento(afiliado.getFechaNacimiento());
-                        afiliadoDto.setDireccion(afiliado.getDireccion());
-                        afiliadoDto.setTelefono(afiliado.getTelefono());
-                        afiliadoDto.setCodigoDepartamento(Integer.parseInt(afiliado.getDepartamentoCodigo()));
-                        afiliadoDto.setCodigoCiudad(Integer.parseInt(afiliado.getCiudadCodigo()));
-//                        afiliadoDto.setCodigoBarrio(afiliado.getCodigoBarrio());
-                        afiliadoDto.setCodigoZona(afiliado.getZonaCodigo());
-//                        afiliadoDto.setEstadoCodigo(afiliado.getEstadoAfiliadoCodigo());
-                        afiliadoDto.setEstado(afiliado.getEstadoAfiliadoDescripcion());
-                        afiliadoDto.setRespuesta(AfiliadoCortoDTO.CODIGO_RESPUESTA_AFILIADO_ENCONTRADO);
-                    }
-                } else {
+            WsConexion conexion = getWebserviceRemoto().consultaConexion(bearerToken, idServicio);
+            WsServicio servicio = conexion.getServicio();
+            //construir e insertar registro en tabla trassacciones
+            WsTransaccion transaccion = new WsTransaccion(
+                    servicio.getId(),
+                    conexion.getId(),
+                    WsTransaccion.ESTADO_SOLICITUD,
+                    "127.0.0.1",
+                    conexion.getUsuario(),
+                    bearerToken,
+                    new Date(),
+                    "tipoDocumento:"+tipoDocumento+", documento:"+documento
+            );
+            transaccion.setId(getWebserviceRemoto().insertarTransaccion(transaccion));
+            
+            Token token = new Token();
+            token.setAccessToken(servicio.getWsExternoServicio().getWsExternoUsuario().getWsExternoToken().getToken());
+            SolicitudAfiliado solicituid = new SolicitudAfiliado();
+            solicituid.setTipoDocumento(tipoDocumento);
+            solicituid.setNumeroDocumento(documento);
+            RespuestaAfiliado respuestaAfiliado = consumoSolicitud(servicio.getWsExternoServicio().getWsExternoUsuario().getUrl(), token, solicituid);
+            if (respuestaAfiliado != null && respuestaAfiliado.getAfiliados() != null) {
+                if (respuestaAfiliado.getCodigoRespuesta() == RespuestaAfiliado.CODIGO_RESPUESTA_ERROR_AUTENTICACION
+                        || respuestaAfiliado.getCodigoRespuesta() == RespuestaAfiliado.CODIGO_RESPUESTA_ERROR_COMUNICACION) {
                     throw new Exception("Error interno de comunicación");
                 }
+                if (respuestaAfiliado.getCodigoRespuesta() == RespuestaAfiliado.CODIGO_RESPUESTA_AFILIADO_ENCONTRADO) {
+                    RespuestaListaAfiliados respListAfil = respuestaAfiliado.getAfiliados()[0];
+                    RespuestaAfiliadoInformacion afiliado = respListAfil.getAfiliado()[0];
+                    afiliadoDto.setContrato(afiliado.getContratoAfiliado());
+                    afiliadoDto.setDocumento(afiliado.getDocumento());
+                    afiliadoDto.setTipoDocumento(afiliado.getTipoDocumento());
+                    afiliadoDto.setPrimerNombre(afiliado.getPrimerNombre());
+                    afiliadoDto.setSegundoNombre(afiliado.getSegundoNombre());
+                    afiliadoDto.setPrimerApellido(afiliado.getPrimerApellido());
+                    afiliadoDto.setSegundoApellido(afiliado.getSegundoApellido());
+                    afiliadoDto.setCodigoSexo(afiliado.getSexoCodigo());
+                    afiliadoDto.setFechaNacimiento(afiliado.getFechaNacimiento());
+                    afiliadoDto.setDireccion(afiliado.getDireccion());
+                    afiliadoDto.setTelefono(afiliado.getTelefono());
+                    afiliadoDto.setCodigoDepartamento(Integer.parseInt(afiliado.getDepartamentoCodigo()));
+                    afiliadoDto.setCodigoCiudad(Integer.parseInt(afiliado.getCiudadCodigo()));
+//                        afiliadoDto.setCodigoBarrio(afiliado.getCodigoBarrio());
+                    afiliadoDto.setCodigoZona(afiliado.getZonaCodigo());
+//                        afiliadoDto.setEstadoCodigo(afiliado.getEstadoAfiliadoCodigo());
+                    afiliadoDto.setEstado(afiliado.getEstadoAfiliadoDescripcion());
+                    afiliadoDto.setRespuesta(AfiliadoCortoDTO.CODIGO_RESPUESTA_AFILIADO_ENCONTRADO);
+                }
             } else {
-                throw new Exception("No se logro la autenticación");
+                throw new Exception("Error interno de comunicación");
             }
+
         } catch (Exception e) {
             throw new Exception("ERROR. " + "MENSAJE: " + e.getMessage());
         }
@@ -318,32 +317,32 @@ public class IntegraServicioImpl implements IntegraServicioIface {
     }
 
     @Override
-    public AfiliadoLargoDTO consultarAfiliadoLargoWebServices(String tipoDocumento, String documento) throws Exception {
+    public AfiliadoLargoDTO consultarAfiliadoLargoWebServices(String tipoDocumento, String documento, Integer idServicio, String bearerToken) throws Exception {
         AfiliadoLargoDTO afiliadoDto = null;
         try {
             //CONSUMO TOKEN
-            Token token;
-            WsExternoServicio servicioToken = getWebserviceRemoto().consultarServicioExterno(SERVICIO_TOKEN);
-            WsExternoServicio servicioConsumo = getWebserviceRemoto().consultarServicioExterno(SERVICIO_CONSUMO);
-            if (servicioToken != null && servicioConsumo != null) {
-                if (servicioToken.getWsExternoUsuario() == null) {
-                    throw new Exception("Asignación de servicio inválido, comuniquese con el administrador");
-                }
-                String httpURL
-                        = servicioToken.getWsExternoUsuario().getUrl()
-                        + servicioToken.getUrl();
-                token = consumoToken(
-                        httpURL,
-                        servicioToken.getWsExternoUsuario().getUsuario(),
-                        servicioToken.getWsExternoUsuario().getContrasena()
-                );
-                httpURL
-                        = servicioConsumo.getWsExternoUsuario().getUrl()
-                        + servicioConsumo.getUrl();
+            WsConexion conexion = getWebserviceRemoto().consultaConexion(bearerToken, idServicio);
+            WsServicio servicio = conexion.getServicio();
+            //construir e insertar registro en tabla trassacciones
+            WsTransaccion transaccion = new WsTransaccion(
+                    servicio.getId(),
+                    conexion.getId(),
+                    WsTransaccion.ESTADO_SOLICITUD,
+                    "127.0.0.1",
+                    conexion.getUsuario(),
+                    bearerToken,
+                    new Date(),
+                    "tipoDocumento:"+tipoDocumento+", documento:"+documento
+            );
+            transaccion.setId(getWebserviceRemoto().insertarTransaccion(transaccion));
+            
+            Token token = new Token();
+            token.setAccessToken(servicio.getWsExternoServicio().getWsExternoUsuario().getWsExternoToken().getToken());
+            
                 SolicitudAfiliado solicituid = new SolicitudAfiliado();
                 solicituid.setTipoDocumento(tipoDocumento);
                 solicituid.setNumeroDocumento(documento);
-                RespuestaAfiliado respuestaAfiliado = consumoSolicitud(httpURL, token, solicituid);
+                RespuestaAfiliado respuestaAfiliado = consumoSolicitud(servicio.getWsExternoServicio().getWsExternoUsuario().getUrl(), token, solicituid);
                 if (respuestaAfiliado != null && respuestaAfiliado.getAfiliados() != null) {
                     if (respuestaAfiliado.getCodigoRespuesta() == RespuestaAfiliado.CODIGO_RESPUESTA_ERROR_AUTENTICACION
                             || respuestaAfiliado.getCodigoRespuesta() == RespuestaAfiliado.CODIGO_RESPUESTA_ERROR_COMUNICACION) {
@@ -427,9 +426,6 @@ public class IntegraServicioImpl implements IntegraServicioIface {
                         afiliadoDto.setDepartamentoEs(afiliado.getDepartamentoEs());
                         afiliadoDto.setVictima(afiliado.getVictima());
                     }
-                } else {
-                    throw new Exception("Error interno de comunicación");
-                }
             } else {
                 throw new Exception("No se logro la autenticación");
             }

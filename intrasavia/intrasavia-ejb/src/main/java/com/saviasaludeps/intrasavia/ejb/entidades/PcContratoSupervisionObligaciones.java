@@ -26,18 +26,18 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "pc_contrato_supervision_obligaciones")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "PcContratoSupervisionObligaciones.findAll", query = "SELECT p FROM PcContratoSupervisionObligaciones p")
-    , @NamedQuery(name = "PcContratoSupervisionObligaciones.findById", query = "SELECT p FROM PcContratoSupervisionObligaciones p WHERE p.id = :id")
-    , @NamedQuery(name = "PcContratoSupervisionObligaciones.findByDescripcion", query = "SELECT p FROM PcContratoSupervisionObligaciones p WHERE p.descripcion = :descripcion")
-    , @NamedQuery(name = "PcContratoSupervisionObligaciones.findByUsuarioCrea", query = "SELECT p FROM PcContratoSupervisionObligaciones p WHERE p.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "PcContratoSupervisionObligaciones.findByTerminalCrea", query = "SELECT p FROM PcContratoSupervisionObligaciones p WHERE p.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "PcContratoSupervisionObligaciones.findByFechaHoraCrea", query = "SELECT p FROM PcContratoSupervisionObligaciones p WHERE p.fechaHoraCrea = :fechaHoraCrea")})
+    @NamedQuery(name = "PcContratoSupervisionObligaciones.findAll", query = "SELECT p FROM PcContratoSupervisionObligaciones p"),
+    @NamedQuery(name = "PcContratoSupervisionObligaciones.findById", query = "SELECT p FROM PcContratoSupervisionObligaciones p WHERE p.id = :id"),
+    @NamedQuery(name = "PcContratoSupervisionObligaciones.findByDescripcion", query = "SELECT p FROM PcContratoSupervisionObligaciones p WHERE p.descripcion = :descripcion"),
+    @NamedQuery(name = "PcContratoSupervisionObligaciones.findByUsuarioCrea", query = "SELECT p FROM PcContratoSupervisionObligaciones p WHERE p.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "PcContratoSupervisionObligaciones.findByTerminalCrea", query = "SELECT p FROM PcContratoSupervisionObligaciones p WHERE p.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "PcContratoSupervisionObligaciones.findByFechaHoraCrea", query = "SELECT p FROM PcContratoSupervisionObligaciones p WHERE p.fechaHoraCrea = :fechaHoraCrea")})
 public class PcContratoSupervisionObligaciones implements Serializable {
 
     private static final long serialVersionUID = 1L;

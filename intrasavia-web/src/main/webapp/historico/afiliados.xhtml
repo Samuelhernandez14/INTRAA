@@ -28,8 +28,154 @@
                              rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
                              widgetVar="tablaWidget"
                              rowKey="#{obj.id}" reflow="true">
-                    <p:column headerText="Conciliación" filterBy="#{obj.contratoAfil}">
+                    
+                    <p:column headerText="Contrato" sortBy="#{obj.contratoAfil}" filterBy="#{obj.contratoAfil}">
+                        <f:facet name="filter">
+                            <p:inputText label="Contrato" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
                         <h:outputText value="#{obj.contratoAfil}" title="#{obj.contratoAfil}"/>
+                    </p:column>
+                    
+                    <p:column headerText="Primer nombre" sortBy="#{obj.primerNombre}" filterBy="#{obj.primerNombre}">
+                        <f:facet name="filter">
+                            <p:inputText label="Primer nombre" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.primerNombre}" title="#{obj.primerNombre}"/>
+                    </p:column>
+                    
+                    <p:column headerText="Segundo nombre" sortBy="#{obj.segundoNombre}" filterBy="#{obj.segundoNombre}">
+                        <f:facet name="filter">
+                            <p:inputText label="Segundo nombre" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.segundoNombre}" title="#{obj.segundoNombre}"/>
+                    </p:column>
+                    
+                    
+                    <p:column headerText="Primer apellido" sortBy="#{obj.primerApellido}" filterBy="#{obj.primerApellido}">
+                        <f:facet name="filter">
+                            <p:inputText label="Primer apellido" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.primerApellido}" title="#{obj.primerApellido}"/>
+                    </p:column>
+                    
+                    <p:column headerText="Segundo apellido" sortBy="#{obj.segundoApellido}" filterBy="#{obj.segundoApellido}">
+                        <f:facet name="filter">
+                            <p:inputText label="Segundo apellido" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.segundoApellido}" title="#{obj.segundoApellido}"/>
+                    </p:column>
+                    
+                    <p:column headerText="Genero"  filterBy="#{obj.codGenero}">
+                        <f:facet name="filter">
+                            <p:inputText label="Genero" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.codGenero}" title="#{obj.codGenero}"/>
+                    </p:column>
+                    
+                    
+                    <p:column headerText="Fecha nacimiento" sortBy="#{obj.fecNacimiento}">
+                        <h:outputText value="#{obj.fecNacimiento}" title="#{obj.fecNacimiento} - #{obj.fecNacimiento}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+                    
+                    <p:column headerText="Estado Civil" filterBy="#{obj.estadoCivil}">
+                        <f:facet name="filter">
+                            <p:inputText label="Estado Civil" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.estadoCivil}" title="#{obj.estadoCivil}"/>
+                    </p:column>
+                    
+                    <p:column headerText="IPS primaria" sortBy="#{obj.contratoAfil}" filterBy="#{obj.contratoAfil}">
+                        <f:facet name="filter">
+                            <p:inputText label="IPS primaria" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="Not found"/>
+                    </p:column>
+                    
+                    <p:column headerText="Municipio" sortBy="#{obj.municipio.nomMunicipio}" filterBy="#{obj.municipio.nomMunicipio}">
+                        <f:facet name="filter">
+                            <p:inputText label="Municipio" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.municipio.nomMunicipio}" title="#{obj.municipio.nomMunicipio}"/>
+                    </p:column>
+                    
+                    <p:column headerText="Zona Geográfica" sortBy="#{obj.nomZonaGeografica}" filterBy="#{obj.nomZonaGeografica}">
+                        <f:facet name="filter">
+                            <p:inputText label="Zona Geográfica" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.nomZonaGeografica}" title="#{obj.nomZonaGeografica}"/>
+                    </p:column>
+                    
+                    
+                    <p:column headerText="Discapacidad" sortBy="#{obj.tipoDiscapacidad.nomTipoDiscapacidad}" filterBy="#{obj.tipoDiscapacidad.nomTipoDiscapacidad}">
+                        <f:facet name="filter">
+                            <p:inputText label="Discapacidad" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.tipoDiscapacidad.nomTipoDiscapacidad}" title="#{obj.tipoDiscapacidad.nomTipoDiscapacidad}"/>
+                    </p:column>
+                    
+                    <p:column headerText="Profesión" sortBy="#{obj.profesion}" filterBy="#{obj.profesion}">
+                        <f:facet name="filter">
+                            <p:inputText label="Profesión" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.profesion}" title="#{obj.profesion}"/>
+                    </p:column>
+                    
+                    <p:column headerText="Dirección" sortBy="#{obj.direccionAfiliado}" filterBy="#{obj.direccionAfiliado}">
+                        <f:facet name="filter">
+                            <p:inputText label="Dirección" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.direccionAfiliado}" title="#{obj.direccionAfiliado}"/>
+                    </p:column>
+                    
+                    <p:column headerText="Teléfono" sortBy="#{obj.telefonoAfiliado}" filterBy="#{obj.telefonoAfiliado}">
+                        <f:facet name="filter">
+                            <p:inputText label="Teléfono" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.telefonoAfiliado}" title="#{obj.telefonoAfiliado}"/>
                     </p:column>
                     
                     <p:column style="text-align: center;">
@@ -48,7 +194,62 @@
 
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
                 <h:form id="frmVer">
-                    
+                    <div class="ui-fluid">
+                        <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
+                            <p:outputLabel for="input" value="Grupo étnico"/>
+                            <p:outputLabel value="#{recobroBean.objeto.grupoEtnico.nomGrupoEtnico}"/>
+                            
+                            <p:outputLabel for="input" value="Ficha del sisben"/>
+                            <p:outputLabel value="#{recobroBean.objeto.fichaSisben}"/>
+                            
+                            <p:outputLabel for="input" value="Fecha del sisben"/>
+                            <p:outputLabel value="#{recobroBean.objeto.fecSisben}"/>
+                            
+                            <p:outputLabel for="input" value="Puntaje"/>
+                            <p:outputLabel value="#{recobroBean.objeto.puntajeSisben}"/>
+                            
+                            <p:outputLabel for="input" value="Nivel"/>
+                            <p:outputLabel value="#{recobroBean.objeto.nivelSisben}"/>
+                            
+                            <p:outputLabel for="input" value="Fecha carnetizado"/>
+                            <p:outputLabel value="#{recobroBean.objeto.fecCarnetizado}"/>
+                            
+                            <p:outputLabel for="input" value="Grupo poblacional"/>
+                            <p:outputLabel value="#{recobroBean.objeto.grupoPoblacional.nomGrupoPoblacional}"/>
+                            
+                            <p:outputLabel for="input" value="Victima ley 1448"/>
+                            <p:outputLabel value="#{recobroBean.objeto.victimaLey1448}"/>
+                            
+                            <p:outputLabel for="input" value="Fecha de expedición del documento"/>
+                            <p:outputLabel value="Not found"/>
+                            
+                            <p:outputLabel for="input" value="Cabildo"/>
+                            <p:outputLabel value="#{recobroBean.objeto.afAfiliadosDatoAdicional.cabildo}"/>
+                            
+                            <p:outputLabel for="input" value="Celular"/>
+                            <p:outputLabel value="#{recobroBean.objeto.telefonoAfiliado}"/>
+                        </p:panelGrid>    
+                        <p:outputLabel for="input" value="Sección contributivo" style="margin-top:20px;display:block"/>
+                        <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
+                            <p:outputLabel for="input" value="Tipo de afiliado"/>
+                            <p:outputLabel value="#{recobroBean.objeto.afAfiliadosDatoAdicional.cabildo}"/>
+                            
+                            <p:outputLabel for="input" value="Tipo cotizante"/>
+                            <p:outputLabel value="#{recobroBean.objeto.telefonoAfiliado}"/>
+                            
+                            <p:outputLabel for="input" value="Fecha movilidad contributivo"/>
+                            <p:outputLabel value="#{recobroBean.objeto.afAfiliadosDatoAdicional.cabildo}"/>
+                            
+                            <p:outputLabel for="input" value="Fecha de inicio laboral"/>
+                            <p:outputLabel value="#{recobroBean.objeto.telefonoAfiliado}"/>
+                            
+                            <p:outputLabel for="input" value="Fecha movilidad subsidiado"/>
+                            <p:outputLabel value="#{recobroBean.objeto.afAfiliadosDatoAdicional.cabildo}"/>
+                            
+                            <p:outputLabel for="input" value="Tipo de traslado"/>
+                            <p:outputLabel value="#{recobroBean.objeto.telefonoAfiliado}"/>
+                        </p:panelGrid>
+                    </div>
                 </h:form>
             </p:dialog>
 

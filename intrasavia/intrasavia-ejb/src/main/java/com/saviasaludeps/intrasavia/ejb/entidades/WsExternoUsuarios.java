@@ -9,12 +9,13 @@ import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.Basic;
-import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.OneToMany;
@@ -28,24 +29,23 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "ws_externo_usuarios")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "WsExternoUsuarios.findAll", query = "SELECT w FROM WsExternoUsuarios w")
-    , @NamedQuery(name = "WsExternoUsuarios.findById", query = "SELECT w FROM WsExternoUsuarios w WHERE w.id = :id")
-    , @NamedQuery(name = "WsExternoUsuarios.findByNombre", query = "SELECT w FROM WsExternoUsuarios w WHERE w.nombre = :nombre")
-    , @NamedQuery(name = "WsExternoUsuarios.findByUsuario", query = "SELECT w FROM WsExternoUsuarios w WHERE w.usuario = :usuario")
-    , @NamedQuery(name = "WsExternoUsuarios.findByContrasena", query = "SELECT w FROM WsExternoUsuarios w WHERE w.contrasena = :contrasena")
-    , @NamedQuery(name = "WsExternoUsuarios.findByUrl", query = "SELECT w FROM WsExternoUsuarios w WHERE w.url = :url")
-    , @NamedQuery(name = "WsExternoUsuarios.findByUsuarioCrea", query = "SELECT w FROM WsExternoUsuarios w WHERE w.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "WsExternoUsuarios.findByTerminalCrea", query = "SELECT w FROM WsExternoUsuarios w WHERE w.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "WsExternoUsuarios.findByFechaHoraCrea", query = "SELECT w FROM WsExternoUsuarios w WHERE w.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "WsExternoUsuarios.findByUsuarioModifica", query = "SELECT w FROM WsExternoUsuarios w WHERE w.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "WsExternoUsuarios.findByTerminalModdifica", query = "SELECT w FROM WsExternoUsuarios w WHERE w.terminalModdifica = :terminalModdifica")
-    , @NamedQuery(name = "WsExternoUsuarios.findByFechaHoraModifica", query = "SELECT w FROM WsExternoUsuarios w WHERE w.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "WsExternoUsuarios.findAll", query = "SELECT w FROM WsExternoUsuarios w"),
+    @NamedQuery(name = "WsExternoUsuarios.findById", query = "SELECT w FROM WsExternoUsuarios w WHERE w.id = :id"),
+    @NamedQuery(name = "WsExternoUsuarios.findByNombre", query = "SELECT w FROM WsExternoUsuarios w WHERE w.nombre = :nombre"),
+    @NamedQuery(name = "WsExternoUsuarios.findByDescripcion", query = "SELECT w FROM WsExternoUsuarios w WHERE w.descripcion = :descripcion"),
+    @NamedQuery(name = "WsExternoUsuarios.findByUrl", query = "SELECT w FROM WsExternoUsuarios w WHERE w.url = :url"),
+    @NamedQuery(name = "WsExternoUsuarios.findByUsuarioCrea", query = "SELECT w FROM WsExternoUsuarios w WHERE w.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "WsExternoUsuarios.findByTerminalCrea", query = "SELECT w FROM WsExternoUsuarios w WHERE w.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "WsExternoUsuarios.findByFechaHoraCrea", query = "SELECT w FROM WsExternoUsuarios w WHERE w.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "WsExternoUsuarios.findByUsuarioModifica", query = "SELECT w FROM WsExternoUsuarios w WHERE w.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "WsExternoUsuarios.findByTerminalModdifica", query = "SELECT w FROM WsExternoUsuarios w WHERE w.terminalModdifica = :terminalModdifica"),
+    @NamedQuery(name = "WsExternoUsuarios.findByFechaHoraModifica", query = "SELECT w FROM WsExternoUsuarios w WHERE w.fechaHoraModifica = :fechaHoraModifica")})
 public class WsExternoUsuarios implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -59,16 +59,9 @@ public class WsExternoUsuarios implements Serializable {
     @Size(min = 1, max = 64)
     @Column(name = "nombre")
     private String nombre;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 20)
-    @Column(name = "usuario")
-    private String usuario;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 512)
-    @Column(name = "contrasena")
-    private String contrasena;
+    @Size(max = 512)
+    @Column(name = "descripcion")
+    private String descripcion;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -98,8 +91,11 @@ public class WsExternoUsuarios implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "wsExternoUsuariosId")
+    @OneToMany(mappedBy = "wsExternoUsuariosId")
     private List<WsExternoServicios> wsExternoServiciosList;
+    @JoinColumn(name = "ws_externo_tokens_id", referencedColumnName = "id")
+    @ManyToOne(optional = false)
+    private WsExternoTokens wsExternoTokensId;
 
     public WsExternoUsuarios() {
     }
@@ -108,11 +104,9 @@ public class WsExternoUsuarios implements Serializable {
         this.id = id;
     }
 
-    public WsExternoUsuarios(Integer id, String nombre, String usuario, String contrasena, String url, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public WsExternoUsuarios(Integer id, String nombre, String url, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.nombre = nombre;
-        this.usuario = usuario;
-        this.contrasena = contrasena;
         this.url = url;
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
@@ -135,20 +129,12 @@ public class WsExternoUsuarios implements Serializable {
         this.nombre = nombre;
     }
 
-    public String getUsuario() {
-        return usuario;
+    public String getDescripcion() {
+        return descripcion;
     }
 
-    public void setUsuario(String usuario) {
-        this.usuario = usuario;
-    }
-
-    public String getContrasena() {
-        return contrasena;
-    }
-
-    public void setContrasena(String contrasena) {
-        this.contrasena = contrasena;
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
     }
 
     public String getUrl() {
@@ -214,6 +200,14 @@ public class WsExternoUsuarios implements Serializable {
 
     public void setWsExternoServiciosList(List<WsExternoServicios> wsExternoServiciosList) {
         this.wsExternoServiciosList = wsExternoServiciosList;
+    }
+
+    public WsExternoTokens getWsExternoTokensId() {
+        return wsExternoTokensId;
+    }
+
+    public void setWsExternoTokensId(WsExternoTokens wsExternoTokensId) {
+        this.wsExternoTokensId = wsExternoTokensId;
     }
 
     @Override

@@ -46,11 +46,11 @@ public class MaGrupoEtnico extends Auditoria{
         this.nomGrupoEtnico = nomGrupoEtnico;
     }
 
-    public Integer getIdGrupoEtnico() {
+    public Integer getId() {
         return id;
     }
 
-    public void setIdGrupoEtnico(Integer id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 

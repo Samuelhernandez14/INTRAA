@@ -29,25 +29,25 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "pc_contrato_historicos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "PcContratoHistoricos.findAll", query = "SELECT p FROM PcContratoHistoricos p")
-    , @NamedQuery(name = "PcContratoHistoricos.findById", query = "SELECT p FROM PcContratoHistoricos p WHERE p.id = :id")
-    , @NamedQuery(name = "PcContratoHistoricos.findByTipoEspecificacion", query = "SELECT p FROM PcContratoHistoricos p WHERE p.tipoEspecificacion = :tipoEspecificacion")
-    , @NamedQuery(name = "PcContratoHistoricos.findByNombre", query = "SELECT p FROM PcContratoHistoricos p WHERE p.nombre = :nombre")
-    , @NamedQuery(name = "PcContratoHistoricos.findByFechaFin", query = "SELECT p FROM PcContratoHistoricos p WHERE p.fechaFin = :fechaFin")
-    , @NamedQuery(name = "PcContratoHistoricos.findByFechaInicio", query = "SELECT p FROM PcContratoHistoricos p WHERE p.fechaInicio = :fechaInicio")
-    , @NamedQuery(name = "PcContratoHistoricos.findByValor", query = "SELECT p FROM PcContratoHistoricos p WHERE p.valor = :valor")
-    , @NamedQuery(name = "PcContratoHistoricos.findByUsuarioCrea", query = "SELECT p FROM PcContratoHistoricos p WHERE p.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "PcContratoHistoricos.findByTerminalCrea", query = "SELECT p FROM PcContratoHistoricos p WHERE p.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "PcContratoHistoricos.findByFechaHoraCrea", query = "SELECT p FROM PcContratoHistoricos p WHERE p.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "PcContratoHistoricos.findByUsuarioModifica", query = "SELECT p FROM PcContratoHistoricos p WHERE p.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "PcContratoHistoricos.findByTerminalModifica", query = "SELECT p FROM PcContratoHistoricos p WHERE p.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "PcContratoHistoricos.findByFechaHoraModifica", query = "SELECT p FROM PcContratoHistoricos p WHERE p.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "PcContratoHistoricos.findAll", query = "SELECT p FROM PcContratoHistoricos p"),
+    @NamedQuery(name = "PcContratoHistoricos.findById", query = "SELECT p FROM PcContratoHistoricos p WHERE p.id = :id"),
+    @NamedQuery(name = "PcContratoHistoricos.findByTipoEspecificacion", query = "SELECT p FROM PcContratoHistoricos p WHERE p.tipoEspecificacion = :tipoEspecificacion"),
+    @NamedQuery(name = "PcContratoHistoricos.findByNombre", query = "SELECT p FROM PcContratoHistoricos p WHERE p.nombre = :nombre"),
+    @NamedQuery(name = "PcContratoHistoricos.findByFechaFin", query = "SELECT p FROM PcContratoHistoricos p WHERE p.fechaFin = :fechaFin"),
+    @NamedQuery(name = "PcContratoHistoricos.findByFechaInicio", query = "SELECT p FROM PcContratoHistoricos p WHERE p.fechaInicio = :fechaInicio"),
+    @NamedQuery(name = "PcContratoHistoricos.findByValor", query = "SELECT p FROM PcContratoHistoricos p WHERE p.valor = :valor"),
+    @NamedQuery(name = "PcContratoHistoricos.findByUsuarioCrea", query = "SELECT p FROM PcContratoHistoricos p WHERE p.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "PcContratoHistoricos.findByTerminalCrea", query = "SELECT p FROM PcContratoHistoricos p WHERE p.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "PcContratoHistoricos.findByFechaHoraCrea", query = "SELECT p FROM PcContratoHistoricos p WHERE p.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "PcContratoHistoricos.findByUsuarioModifica", query = "SELECT p FROM PcContratoHistoricos p WHERE p.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "PcContratoHistoricos.findByTerminalModifica", query = "SELECT p FROM PcContratoHistoricos p WHERE p.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "PcContratoHistoricos.findByFechaHoraModifica", query = "SELECT p FROM PcContratoHistoricos p WHERE p.fechaHoraModifica = :fechaHoraModifica")})
 public class PcContratoHistoricos implements Serializable {
 
     private static final long serialVersionUID = 1L;

@@ -50,11 +50,11 @@ public class MaTipoDocumento extends Auditoria{
         this.lonTipoDocumento = lonTipoDocumento;
     }
 
-    public Integer getIdTipoDocumento() {
+    public Integer getId() {
         return id;
     }
 
-    public void setIdTipoDocumento(Integer id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 

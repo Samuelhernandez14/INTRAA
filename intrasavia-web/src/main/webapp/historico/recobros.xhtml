@@ -28,10 +28,9 @@
                         <p:outputLabel value="Fecha de proceso"/>
                     </f:facet>
                     <f:facet id="frmRecobrosRight" name="right">
-                        <p:commandButton id="commandButtonExcel" rendered="#{recobroBean.filtroXConciliacion}" icon="ui-icon-arrowthickstop-1-s" ajax="false">
+                        <p:commandButton  icon="ui-icon-arrowthickstop-1-s" ajax="false">
                                 <p:dataExporter type="xls" target="tablaRegistros" fileName="recobros" pageOnly="false"/>
                         </p:commandButton>
-                        <p:commandButton id="commandButtonMsj"  rendered="#{!recobroBean.filtroXConciliacion}"  icon=" ui-icon-arrowreturnthick-1-n" oncomplete="PF('failedeDialog').show()" />
                         <p:commandButton rendered="#{recobroBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{recobroBean.refrescar()}" icon="ui-icon-refresh"/>
                     </f:facet>
                 </p:toolbar>
@@ -42,15 +41,12 @@
                              rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
                              widgetVar="tablaWidget"
                              rowKey="#{obj.id}" reflow="true">
-                    <f:ajax event="cellEdit"  render="@form"/>
                     <p:column headerText="Conciliación" sortBy="#{obj.numConciliacion}" filterBy="#{obj.numConciliacion}">
                         <f:facet name="filter">
                             <p:inputText label="Conciliación" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
                                         return false;
-                                    }"  onchange="PF('tablaWidget').filter()" >
-                                <f:ajax event="change" execute="@form" render="@form"/>
-                            </p:inputText>
+                                    }"  onchange="PF('tablaWidget').filter()" />
                         </f:facet>
                         <h:outputText value="#{obj.numConciliacion}" title="#{obj.numConciliacion}"/>
                     </p:column>
@@ -76,9 +72,7 @@
                             <p:inputText label="IPS" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
                                         return false;
-                                    }" onchange="PF('tablaWidget').filter()">
-                                <f:ajax event="change" execute="@form" render="@form"/>
-                            </p:inputText>
+                                    }" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.reConciliacionRecobro.razonSocial}" title="#{obj.reConciliacionRecobro.razonSocial}"/>
                     </p:column>
@@ -89,9 +83,7 @@
                             <p:inputText label="Radicado" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         PF('tablaWidget').filter();
                                         return false;
-                                    }" onchange="PF('tablaWidget').filter()">
-                                <f:ajax event="change" execute="@form" render="@form"/>
-                            </p:inputText>
+                                    }" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.numRadica}" title="#{obj.numRadica}"/>
                     </p:column>
@@ -102,9 +94,7 @@
                             <p:inputText label="Factura" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         PF('tablaWidget').filter();
                                         return false;
-                                    }" onchange="PF('tablaWidget').filter()">
-                                <f:ajax event="change" execute="@form" render="@form"/>
-                            </p:inputText>
+                                    }" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.numFactura}" title="#{obj.numFactura}"/>
                     </p:column>
@@ -122,9 +112,7 @@
                             <p:inputText label="Usuario" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         PF('tablaWidget').filter();
                                         return false;
-                                    }" onchange="PF('tablaWidget').filter()">
-                                <f:ajax event="change" execute="@form" render="@form"/>
-                            </p:inputText>
+                                    }" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.reConciliacionRecobro.nomUsuario}" title="#{obj.reConciliacionRecobro.nomUsuario}"/>
                     </p:column>

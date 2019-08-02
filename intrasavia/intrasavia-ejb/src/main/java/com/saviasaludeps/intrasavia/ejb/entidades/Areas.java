@@ -30,23 +30,23 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "areas")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Areas.findAll", query = "SELECT a FROM Areas a")
-    , @NamedQuery(name = "Areas.findById", query = "SELECT a FROM Areas a WHERE a.id = :id")
-    , @NamedQuery(name = "Areas.findByMaeTipoArea", query = "SELECT a FROM Areas a WHERE a.maeTipoArea = :maeTipoArea")
-    , @NamedQuery(name = "Areas.findByNombre", query = "SELECT a FROM Areas a WHERE a.nombre = :nombre")
-    , @NamedQuery(name = "Areas.findByDescripcion", query = "SELECT a FROM Areas a WHERE a.descripcion = :descripcion")
-    , @NamedQuery(name = "Areas.findByUsuarioCrea", query = "SELECT a FROM Areas a WHERE a.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "Areas.findByTerminalCrea", query = "SELECT a FROM Areas a WHERE a.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "Areas.findByFechaHoraCrea", query = "SELECT a FROM Areas a WHERE a.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "Areas.findByUsuarioModifica", query = "SELECT a FROM Areas a WHERE a.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "Areas.findByTerminalModifica", query = "SELECT a FROM Areas a WHERE a.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "Areas.findByFechaHoraModifica", query = "SELECT a FROM Areas a WHERE a.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "Areas.findAll", query = "SELECT a FROM Areas a"),
+    @NamedQuery(name = "Areas.findById", query = "SELECT a FROM Areas a WHERE a.id = :id"),
+    @NamedQuery(name = "Areas.findByMaeTipoArea", query = "SELECT a FROM Areas a WHERE a.maeTipoArea = :maeTipoArea"),
+    @NamedQuery(name = "Areas.findByNombre", query = "SELECT a FROM Areas a WHERE a.nombre = :nombre"),
+    @NamedQuery(name = "Areas.findByDescripcion", query = "SELECT a FROM Areas a WHERE a.descripcion = :descripcion"),
+    @NamedQuery(name = "Areas.findByUsuarioCrea", query = "SELECT a FROM Areas a WHERE a.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "Areas.findByTerminalCrea", query = "SELECT a FROM Areas a WHERE a.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "Areas.findByFechaHoraCrea", query = "SELECT a FROM Areas a WHERE a.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "Areas.findByUsuarioModifica", query = "SELECT a FROM Areas a WHERE a.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "Areas.findByTerminalModifica", query = "SELECT a FROM Areas a WHERE a.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "Areas.findByFechaHoraModifica", query = "SELECT a FROM Areas a WHERE a.fechaHoraModifica = :fechaHoraModifica")})
 public class Areas implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -100,6 +100,8 @@ public class Areas implements Serializable {
     private Personas personasId;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "areasId")
     private List<Personas> personasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "areasId")
+    private List<GpProyectos> gpProyectosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "areasId")
     private List<Proyectos> proyectosList;
 
@@ -237,6 +239,15 @@ public class Areas implements Serializable {
 
     public void setPersonasList(List<Personas> personasList) {
         this.personasList = personasList;
+    }
+
+    @XmlTransient
+    public List<GpProyectos> getGpProyectosList() {
+        return gpProyectosList;
+    }
+
+    public void setGpProyectosList(List<GpProyectos> gpProyectosList) {
+        this.gpProyectosList = gpProyectosList;
     }
 
     @XmlTransient

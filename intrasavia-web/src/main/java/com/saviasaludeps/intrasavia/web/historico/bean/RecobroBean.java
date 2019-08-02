@@ -222,7 +222,6 @@ public class RecobroBean extends Url {
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getRecobroServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmRecobros:commandButtonExcel");
     }
 
     public void ver(int _id) {

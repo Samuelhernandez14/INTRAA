@@ -15,8 +15,6 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.OneToMany;
@@ -30,25 +28,27 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "ws_conexiones")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "WsConexiones.findAll", query = "SELECT w FROM WsConexiones w")
-    , @NamedQuery(name = "WsConexiones.findById", query = "SELECT w FROM WsConexiones w WHERE w.id = :id")
-    , @NamedQuery(name = "WsConexiones.findByNombre", query = "SELECT w FROM WsConexiones w WHERE w.nombre = :nombre")
-    , @NamedQuery(name = "WsConexiones.findByUsuario", query = "SELECT w FROM WsConexiones w WHERE w.usuario = :usuario")
-    , @NamedQuery(name = "WsConexiones.findByContrasena", query = "SELECT w FROM WsConexiones w WHERE w.contrasena = :contrasena")
-    , @NamedQuery(name = "WsConexiones.findByActivo", query = "SELECT w FROM WsConexiones w WHERE w.activo = :activo")
-    , @NamedQuery(name = "WsConexiones.findByIp", query = "SELECT w FROM WsConexiones w WHERE w.ip = :ip")
-    , @NamedQuery(name = "WsConexiones.findByUsuarioCrea", query = "SELECT w FROM WsConexiones w WHERE w.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "WsConexiones.findByTerminalCrea", query = "SELECT w FROM WsConexiones w WHERE w.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "WsConexiones.findByFechaHoraCrea", query = "SELECT w FROM WsConexiones w WHERE w.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "WsConexiones.findByUsuarioModifica", query = "SELECT w FROM WsConexiones w WHERE w.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "WsConexiones.findByTerminalModifica", query = "SELECT w FROM WsConexiones w WHERE w.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "WsConexiones.findByFechaHoraModifica", query = "SELECT w FROM WsConexiones w WHERE w.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "WsConexiones.findAll", query = "SELECT w FROM WsConexiones w"),
+    @NamedQuery(name = "WsConexiones.findById", query = "SELECT w FROM WsConexiones w WHERE w.id = :id"),
+    @NamedQuery(name = "WsConexiones.findByNombre", query = "SELECT w FROM WsConexiones w WHERE w.nombre = :nombre"),
+    @NamedQuery(name = "WsConexiones.findByTipoAutenticacion", query = "SELECT w FROM WsConexiones w WHERE w.tipoAutenticacion = :tipoAutenticacion"),
+    @NamedQuery(name = "WsConexiones.findByUsuario", query = "SELECT w FROM WsConexiones w WHERE w.usuario = :usuario"),
+    @NamedQuery(name = "WsConexiones.findByContrasena", query = "SELECT w FROM WsConexiones w WHERE w.contrasena = :contrasena"),
+    @NamedQuery(name = "WsConexiones.findByLlave", query = "SELECT w FROM WsConexiones w WHERE w.llave = :llave"),
+    @NamedQuery(name = "WsConexiones.findByIp", query = "SELECT w FROM WsConexiones w WHERE w.ip = :ip"),
+    @NamedQuery(name = "WsConexiones.findByActivo", query = "SELECT w FROM WsConexiones w WHERE w.activo = :activo"),
+    @NamedQuery(name = "WsConexiones.findByUsuarioCrea", query = "SELECT w FROM WsConexiones w WHERE w.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "WsConexiones.findByTerminalCrea", query = "SELECT w FROM WsConexiones w WHERE w.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "WsConexiones.findByFechaHoraCrea", query = "SELECT w FROM WsConexiones w WHERE w.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "WsConexiones.findByUsuarioModifica", query = "SELECT w FROM WsConexiones w WHERE w.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "WsConexiones.findByTerminalModifica", query = "SELECT w FROM WsConexiones w WHERE w.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "WsConexiones.findByFechaHoraModifica", query = "SELECT w FROM WsConexiones w WHERE w.fechaHoraModifica = :fechaHoraModifica")})
 public class WsConexiones implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -64,6 +64,10 @@ public class WsConexiones implements Serializable {
     private String nombre;
     @Basic(optional = false)
     @NotNull
+    @Column(name = "tipo_autenticacion")
+    private int tipoAutenticacion;
+    @Basic(optional = false)
+    @NotNull
     @Size(min = 1, max = 12)
     @Column(name = "usuario")
     private String usuario;
@@ -72,13 +76,16 @@ public class WsConexiones implements Serializable {
     @Size(min = 1, max = 512)
     @Column(name = "contrasena")
     private String contrasena;
+    @Size(max = 512)
+    @Column(name = "llave")
+    private String llave;
+    @Size(max = 16)
+    @Column(name = "ip")
+    private String ip;
     @Basic(optional = false)
     @NotNull
     @Column(name = "activo")
     private boolean activo;
-    @Size(max = 16)
-    @Column(name = "ip")
-    private String ip;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -103,11 +110,10 @@ public class WsConexiones implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @JoinColumn(name = "bases_datos_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
-    private BasesDatos basesDatosId;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "wsConexionesId")
     private List<WsConexionesServicios> wsConexionesServiciosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "wsConexionesId")
+    private List<WsTransacciones> wsTransaccionesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "wsConexionesId")
     private List<WsTokens> wsTokensList;
 
@@ -118,9 +124,10 @@ public class WsConexiones implements Serializable {
         this.id = id;
     }
 
-    public WsConexiones(Integer id, String nombre, String usuario, String contrasena, boolean activo, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public WsConexiones(Integer id, String nombre, int tipoAutenticacion, String usuario, String contrasena, boolean activo, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.nombre = nombre;
+        this.tipoAutenticacion = tipoAutenticacion;
         this.usuario = usuario;
         this.contrasena = contrasena;
         this.activo = activo;
@@ -145,6 +152,14 @@ public class WsConexiones implements Serializable {
         this.nombre = nombre;
     }
 
+    public int getTipoAutenticacion() {
+        return tipoAutenticacion;
+    }
+
+    public void setTipoAutenticacion(int tipoAutenticacion) {
+        this.tipoAutenticacion = tipoAutenticacion;
+    }
+
     public String getUsuario() {
         return usuario;
     }
@@ -161,12 +176,12 @@ public class WsConexiones implements Serializable {
         this.contrasena = contrasena;
     }
 
-    public boolean getActivo() {
-        return activo;
+    public String getLlave() {
+        return llave;
     }
 
-    public void setActivo(boolean activo) {
-        this.activo = activo;
+    public void setLlave(String llave) {
+        this.llave = llave;
     }
 
     public String getIp() {
@@ -175,6 +190,14 @@ public class WsConexiones implements Serializable {
 
     public void setIp(String ip) {
         this.ip = ip;
+    }
+
+    public boolean getActivo() {
+        return activo;
+    }
+
+    public void setActivo(boolean activo) {
+        this.activo = activo;
     }
 
     public String getUsuarioCrea() {
@@ -225,14 +248,6 @@ public class WsConexiones implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
-    public BasesDatos getBasesDatosId() {
-        return basesDatosId;
-    }
-
-    public void setBasesDatosId(BasesDatos basesDatosId) {
-        this.basesDatosId = basesDatosId;
-    }
-
     @XmlTransient
     public List<WsConexionesServicios> getWsConexionesServiciosList() {
         return wsConexionesServiciosList;
@@ -240,6 +255,15 @@ public class WsConexiones implements Serializable {
 
     public void setWsConexionesServiciosList(List<WsConexionesServicios> wsConexionesServiciosList) {
         this.wsConexionesServiciosList = wsConexionesServiciosList;
+    }
+
+    @XmlTransient
+    public List<WsTransacciones> getWsTransaccionesList() {
+        return wsTransaccionesList;
+    }
+
+    public void setWsTransaccionesList(List<WsTransacciones> wsTransaccionesList) {
+        this.wsTransaccionesList = wsTransaccionesList;
     }
 
     @XmlTransient

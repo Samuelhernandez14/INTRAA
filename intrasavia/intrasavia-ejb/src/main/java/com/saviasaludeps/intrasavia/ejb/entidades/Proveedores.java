@@ -30,29 +30,29 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "proveedores")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Proveedores.findAll", query = "SELECT p FROM Proveedores p")
-    , @NamedQuery(name = "Proveedores.findById", query = "SELECT p FROM Proveedores p WHERE p.id = :id")
-    , @NamedQuery(name = "Proveedores.findByMaeTipoDocumento", query = "SELECT p FROM Proveedores p WHERE p.maeTipoDocumento = :maeTipoDocumento")
-    , @NamedQuery(name = "Proveedores.findByDocumento", query = "SELECT p FROM Proveedores p WHERE p.documento = :documento")
-    , @NamedQuery(name = "Proveedores.findByRazonSocial", query = "SELECT p FROM Proveedores p WHERE p.razonSocial = :razonSocial")
-    , @NamedQuery(name = "Proveedores.findByNombreComercial", query = "SELECT p FROM Proveedores p WHERE p.nombreComercial = :nombreComercial")
-    , @NamedQuery(name = "Proveedores.findByTelefono", query = "SELECT p FROM Proveedores p WHERE p.telefono = :telefono")
-    , @NamedQuery(name = "Proveedores.findByDireccion", query = "SELECT p FROM Proveedores p WHERE p.direccion = :direccion")
-    , @NamedQuery(name = "Proveedores.findByMaeTipoDocumentoRepresentante", query = "SELECT p FROM Proveedores p WHERE p.maeTipoDocumentoRepresentante = :maeTipoDocumentoRepresentante")
-    , @NamedQuery(name = "Proveedores.findByDocumentoRepresentante", query = "SELECT p FROM Proveedores p WHERE p.documentoRepresentante = :documentoRepresentante")
-    , @NamedQuery(name = "Proveedores.findByNombreRepresentante", query = "SELECT p FROM Proveedores p WHERE p.nombreRepresentante = :nombreRepresentante")
-    , @NamedQuery(name = "Proveedores.findByUsuarioCrea", query = "SELECT p FROM Proveedores p WHERE p.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "Proveedores.findByTerminalCrea", query = "SELECT p FROM Proveedores p WHERE p.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "Proveedores.findByFechaHoraCrea", query = "SELECT p FROM Proveedores p WHERE p.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "Proveedores.findByUsuarioModifica", query = "SELECT p FROM Proveedores p WHERE p.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "Proveedores.findByTerminalModifica", query = "SELECT p FROM Proveedores p WHERE p.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "Proveedores.findByFechaHoraModifica", query = "SELECT p FROM Proveedores p WHERE p.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "Proveedores.findAll", query = "SELECT p FROM Proveedores p"),
+    @NamedQuery(name = "Proveedores.findById", query = "SELECT p FROM Proveedores p WHERE p.id = :id"),
+    @NamedQuery(name = "Proveedores.findByMaeTipoDocumento", query = "SELECT p FROM Proveedores p WHERE p.maeTipoDocumento = :maeTipoDocumento"),
+    @NamedQuery(name = "Proveedores.findByDocumento", query = "SELECT p FROM Proveedores p WHERE p.documento = :documento"),
+    @NamedQuery(name = "Proveedores.findByRazonSocial", query = "SELECT p FROM Proveedores p WHERE p.razonSocial = :razonSocial"),
+    @NamedQuery(name = "Proveedores.findByNombreComercial", query = "SELECT p FROM Proveedores p WHERE p.nombreComercial = :nombreComercial"),
+    @NamedQuery(name = "Proveedores.findByTelefono", query = "SELECT p FROM Proveedores p WHERE p.telefono = :telefono"),
+    @NamedQuery(name = "Proveedores.findByDireccion", query = "SELECT p FROM Proveedores p WHERE p.direccion = :direccion"),
+    @NamedQuery(name = "Proveedores.findByMaeTipoDocumentoRepresentante", query = "SELECT p FROM Proveedores p WHERE p.maeTipoDocumentoRepresentante = :maeTipoDocumentoRepresentante"),
+    @NamedQuery(name = "Proveedores.findByDocumentoRepresentante", query = "SELECT p FROM Proveedores p WHERE p.documentoRepresentante = :documentoRepresentante"),
+    @NamedQuery(name = "Proveedores.findByNombreRepresentante", query = "SELECT p FROM Proveedores p WHERE p.nombreRepresentante = :nombreRepresentante"),
+    @NamedQuery(name = "Proveedores.findByUsuarioCrea", query = "SELECT p FROM Proveedores p WHERE p.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "Proveedores.findByTerminalCrea", query = "SELECT p FROM Proveedores p WHERE p.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "Proveedores.findByFechaHoraCrea", query = "SELECT p FROM Proveedores p WHERE p.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "Proveedores.findByUsuarioModifica", query = "SELECT p FROM Proveedores p WHERE p.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "Proveedores.findByTerminalModifica", query = "SELECT p FROM Proveedores p WHERE p.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "Proveedores.findByFechaHoraModifica", query = "SELECT p FROM Proveedores p WHERE p.fechaHoraModifica = :fechaHoraModifica")})
 public class Proveedores implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -134,6 +134,8 @@ public class Proveedores implements Serializable {
     @JoinColumn(name = "ubicaciones_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Ubicaciones ubicacionesId;
+    @OneToMany(mappedBy = "proveedoresId")
+    private List<GpProyectos> gpProyectosList;
     @OneToMany(mappedBy = "proveedoresId")
     private List<Proyectos> proyectosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "proveedoresId")
@@ -304,6 +306,15 @@ public class Proveedores implements Serializable {
 
     public void setUbicacionesId(Ubicaciones ubicacionesId) {
         this.ubicacionesId = ubicacionesId;
+    }
+
+    @XmlTransient
+    public List<GpProyectos> getGpProyectosList() {
+        return gpProyectosList;
+    }
+
+    public void setGpProyectosList(List<GpProyectos> gpProyectosList) {
+        this.gpProyectosList = gpProyectosList;
     }
 
     @XmlTransient

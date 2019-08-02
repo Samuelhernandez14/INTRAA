@@ -25,17 +25,17 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "zonas_horarias")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "ZonasHorarias.findAll", query = "SELECT z FROM ZonasHorarias z")
-    , @NamedQuery(name = "ZonasHorarias.findById", query = "SELECT z FROM ZonasHorarias z WHERE z.id = :id")
-    , @NamedQuery(name = "ZonasHorarias.findByCodigo", query = "SELECT z FROM ZonasHorarias z WHERE z.codigo = :codigo")
-    , @NamedQuery(name = "ZonasHorarias.findByNombre", query = "SELECT z FROM ZonasHorarias z WHERE z.nombre = :nombre")
-    , @NamedQuery(name = "ZonasHorarias.findByUtc", query = "SELECT z FROM ZonasHorarias z WHERE z.utc = :utc")})
+    @NamedQuery(name = "ZonasHorarias.findAll", query = "SELECT z FROM ZonasHorarias z"),
+    @NamedQuery(name = "ZonasHorarias.findById", query = "SELECT z FROM ZonasHorarias z WHERE z.id = :id"),
+    @NamedQuery(name = "ZonasHorarias.findByCodigo", query = "SELECT z FROM ZonasHorarias z WHERE z.codigo = :codigo"),
+    @NamedQuery(name = "ZonasHorarias.findByNombre", query = "SELECT z FROM ZonasHorarias z WHERE z.nombre = :nombre"),
+    @NamedQuery(name = "ZonasHorarias.findByUtc", query = "SELECT z FROM ZonasHorarias z WHERE z.utc = :utc")})
 public class ZonasHorarias implements Serializable {
 
     private static final long serialVersionUID = 1L;

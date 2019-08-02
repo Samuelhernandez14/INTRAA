@@ -46,11 +46,11 @@ public class MaGrupoPoblacionale extends Auditoria{
         this.nomGrupoPoblacional = nomGrupoPoblacional;
     }
 
-    public Integer getIdGrupoPoblacional() {
+    public Integer getId() {
         return id;
     }
 
-    public void setIdGrupoPoblacional(Integer id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 

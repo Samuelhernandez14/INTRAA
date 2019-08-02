@@ -40,10 +40,12 @@ public class AfiliadoServicio {
      * Creates a new instance of AfiliadoServicio
      */
     public AfiliadoServicio() {
+        
     }
 
     private static final int SERVICIO_CONSULTAR_AFILIADO = 1;
     private static final int SERVICIO_CONSULTAR_AFILIADO_2 = 2;
+    private static final String TOKEN= "dummy";
     
     private static final int SERVICIO_TOKEN = 1;
     private static final int SERVICIO_CONSUMO = 2;
@@ -76,7 +78,7 @@ public class AfiliadoServicio {
             if (conexion == null) {
                 afiliadoDto.setRespuesta(RespuestaAfiliadoDTO.CODIGO_RESPUESTA_ERROR_AUTENTICACION);
             } else {
-                afiliadoDto = servicio.consultarAfiliadoCortoWebServices(tipoDocumento, documento);
+                afiliadoDto = servicio.consultarAfiliadoCortoWebServices(tipoDocumento, documento,SERVICIO_CONSULTAR_AFILIADO, TOKEN);
                 afiliadoDto.setRespuesta(RespuestaAfiliadoDTO.CODIGO_RESPUESTA_AFILIADO_ENCONTRADO);
             }
         } catch (Exception ex) {
@@ -100,7 +102,7 @@ public class AfiliadoServicio {
             if (conexion == null) {
                 respuesta.setRespuesta(RespuestaAfiliadoDTO.CODIGO_RESPUESTA_ERROR_AUTENTICACION);
             } else {
-                respuesta.setAfiliado(servicio.consultarAfiliadoLargoWebServices(tipoDocumento, documento));
+                respuesta.setAfiliado(servicio.consultarAfiliadoLargoWebServices(tipoDocumento, documento,SERVICIO_CONSULTAR_AFILIADO, TOKEN));
                 respuesta.setRespuesta(RespuestaAfiliadoDTO.CODIGO_RESPUESTA_AFILIADO_ENCONTRADO);
             }
         } catch (Exception ex) {

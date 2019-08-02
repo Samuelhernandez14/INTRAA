@@ -51,11 +51,11 @@ public class MaMunicipio extends Auditoria{
         this.codDepartamento = codDepartamento;
     }
 
-    public Integer getIdMunicipio() {
+    public Integer getId() {
         return id;
     }
 
-    public void setIdMunicipio(Integer id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 

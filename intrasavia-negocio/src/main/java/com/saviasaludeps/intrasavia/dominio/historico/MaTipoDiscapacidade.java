@@ -47,11 +47,11 @@ public class MaTipoDiscapacidade extends Auditoria{
         this.nomTipoDiscapacidad = nomTipoDiscapacidad;
     }
 
-    public Integer getIdTipoDiscapacidad() {
+    public Integer getId() {
         return id;
     }
 
-    public void setIdTipoDiscapacidad(Integer id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 

@@ -48,10 +48,7 @@
     </bean>
     <bean id="proyectoServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.ProyectoServicioImpl">
     </bean>
-    <bean id="recobroServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.RecobroServicioImpl">
-    </bean>
-    <bean id="afiliadoServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.AfiliadoServicioImpl">
-    </bean>
+    
     <bean id="tareaServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.TareaServicioImpl">
     </bean>
     <bean id="actividadServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.ActividadServicioImpl">
@@ -70,9 +67,16 @@
     <bean id="recursoServicio" class="com.saviasaludeps.intrasavia.web.interno.servicio.RecursoServicioImpl">
     </bean>
 	
-	<bean id="tutelaServicio" class="com.saviasaludeps.intrasavia.web.tutela.servicio.TutelaServicioImpl">
+    <bean id="tutelaServicio" class="com.saviasaludeps.intrasavia.web.tutela.servicio.TutelaServicioImpl">
     </bean>
     
+    <bean id="recobroServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.RecobroServicioImpl">
+    </bean>
+    <bean id="afiliadoServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.AfiliadoServicioImpl">
+    </bean>
+    
+    <bean id="pqrsfServicio" class="com.saviasaludeps.intrasavia.web.pqrsf.servicio.PqrsfServicioImpl">
+    </bean>
     
     <!--bean id="propertyConfigurer"
           class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"

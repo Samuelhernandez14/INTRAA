@@ -24,23 +24,23 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "logs")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Logs.findAll", query = "SELECT l FROM Logs l")
-    , @NamedQuery(name = "Logs.findById", query = "SELECT l FROM Logs l WHERE l.id = :id")
-    , @NamedQuery(name = "Logs.findByAccion", query = "SELECT l FROM Logs l WHERE l.accion = :accion")
-    , @NamedQuery(name = "Logs.findByModulo", query = "SELECT l FROM Logs l WHERE l.modulo = :modulo")
-    , @NamedQuery(name = "Logs.findByEmpresaEjecucion", query = "SELECT l FROM Logs l WHERE l.empresaEjecucion = :empresaEjecucion")
-    , @NamedQuery(name = "Logs.findByUsuario", query = "SELECT l FROM Logs l WHERE l.usuario = :usuario")
-    , @NamedQuery(name = "Logs.findByEmpresaUsuario", query = "SELECT l FROM Logs l WHERE l.empresaUsuario = :empresaUsuario")
-    , @NamedQuery(name = "Logs.findByDescripcion", query = "SELECT l FROM Logs l WHERE l.descripcion = :descripcion")
-    , @NamedQuery(name = "Logs.findByFechaHora", query = "SELECT l FROM Logs l WHERE l.fechaHora = :fechaHora")
-    , @NamedQuery(name = "Logs.findByIpPublica", query = "SELECT l FROM Logs l WHERE l.ipPublica = :ipPublica")
-    , @NamedQuery(name = "Logs.findByIpPrivada", query = "SELECT l FROM Logs l WHERE l.ipPrivada = :ipPrivada")})
+    @NamedQuery(name = "Logs.findAll", query = "SELECT l FROM Logs l"),
+    @NamedQuery(name = "Logs.findById", query = "SELECT l FROM Logs l WHERE l.id = :id"),
+    @NamedQuery(name = "Logs.findByAccion", query = "SELECT l FROM Logs l WHERE l.accion = :accion"),
+    @NamedQuery(name = "Logs.findByModulo", query = "SELECT l FROM Logs l WHERE l.modulo = :modulo"),
+    @NamedQuery(name = "Logs.findByEmpresaEjecucion", query = "SELECT l FROM Logs l WHERE l.empresaEjecucion = :empresaEjecucion"),
+    @NamedQuery(name = "Logs.findByUsuario", query = "SELECT l FROM Logs l WHERE l.usuario = :usuario"),
+    @NamedQuery(name = "Logs.findByEmpresaUsuario", query = "SELECT l FROM Logs l WHERE l.empresaUsuario = :empresaUsuario"),
+    @NamedQuery(name = "Logs.findByDescripcion", query = "SELECT l FROM Logs l WHERE l.descripcion = :descripcion"),
+    @NamedQuery(name = "Logs.findByFechaHora", query = "SELECT l FROM Logs l WHERE l.fechaHora = :fechaHora"),
+    @NamedQuery(name = "Logs.findByIpPublica", query = "SELECT l FROM Logs l WHERE l.ipPublica = :ipPublica"),
+    @NamedQuery(name = "Logs.findByIpPrivada", query = "SELECT l FROM Logs l WHERE l.ipPrivada = :ipPrivada")})
 public class Logs implements Serializable {
 
     private static final long serialVersionUID = 1L;

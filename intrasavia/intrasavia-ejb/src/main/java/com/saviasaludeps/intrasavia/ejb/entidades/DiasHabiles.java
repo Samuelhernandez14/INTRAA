@@ -24,20 +24,20 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "dias_habiles")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "DiasHabiles.findAll", query = "SELECT d FROM DiasHabiles d")
-    , @NamedQuery(name = "DiasHabiles.findById", query = "SELECT d FROM DiasHabiles d WHERE d.id = :id")
-    , @NamedQuery(name = "DiasHabiles.findByAgno", query = "SELECT d FROM DiasHabiles d WHERE d.agno = :agno")
-    , @NamedQuery(name = "DiasHabiles.findByFecha", query = "SELECT d FROM DiasHabiles d WHERE d.fecha = :fecha")
-    , @NamedQuery(name = "DiasHabiles.findByHabil", query = "SELECT d FROM DiasHabiles d WHERE d.habil = :habil")
-    , @NamedQuery(name = "DiasHabiles.findByUsuarioCrea", query = "SELECT d FROM DiasHabiles d WHERE d.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "DiasHabiles.findByTerminalCrea", query = "SELECT d FROM DiasHabiles d WHERE d.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "DiasHabiles.findByFechaHoraCrea", query = "SELECT d FROM DiasHabiles d WHERE d.fechaHoraCrea = :fechaHoraCrea")})
+    @NamedQuery(name = "DiasHabiles.findAll", query = "SELECT d FROM DiasHabiles d"),
+    @NamedQuery(name = "DiasHabiles.findById", query = "SELECT d FROM DiasHabiles d WHERE d.id = :id"),
+    @NamedQuery(name = "DiasHabiles.findByAgno", query = "SELECT d FROM DiasHabiles d WHERE d.agno = :agno"),
+    @NamedQuery(name = "DiasHabiles.findByFecha", query = "SELECT d FROM DiasHabiles d WHERE d.fecha = :fecha"),
+    @NamedQuery(name = "DiasHabiles.findByHabil", query = "SELECT d FROM DiasHabiles d WHERE d.habil = :habil"),
+    @NamedQuery(name = "DiasHabiles.findByUsuarioCrea", query = "SELECT d FROM DiasHabiles d WHERE d.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "DiasHabiles.findByTerminalCrea", query = "SELECT d FROM DiasHabiles d WHERE d.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "DiasHabiles.findByFechaHoraCrea", query = "SELECT d FROM DiasHabiles d WHERE d.fechaHoraCrea = :fechaHoraCrea")})
 public class DiasHabiles implements Serializable {
 
     private static final long serialVersionUID = 1L;

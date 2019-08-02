@@ -24,17 +24,17 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "maestro_acciones")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "MaestroAcciones.findAll", query = "SELECT m FROM MaestroAcciones m")
-    , @NamedQuery(name = "MaestroAcciones.findById", query = "SELECT m FROM MaestroAcciones m WHERE m.id = :id")
-    , @NamedQuery(name = "MaestroAcciones.findByMaestrosTipo", query = "SELECT m FROM MaestroAcciones m WHERE m.maestrosTipo = :maestrosTipo")
-    , @NamedQuery(name = "MaestroAcciones.findByNombre", query = "SELECT m FROM MaestroAcciones m WHERE m.nombre = :nombre")
-    , @NamedQuery(name = "MaestroAcciones.findByDescripcion", query = "SELECT m FROM MaestroAcciones m WHERE m.descripcion = :descripcion")})
+    @NamedQuery(name = "MaestroAcciones.findAll", query = "SELECT m FROM MaestroAcciones m"),
+    @NamedQuery(name = "MaestroAcciones.findById", query = "SELECT m FROM MaestroAcciones m WHERE m.id = :id"),
+    @NamedQuery(name = "MaestroAcciones.findByMaestrosTipo", query = "SELECT m FROM MaestroAcciones m WHERE m.maestrosTipo = :maestrosTipo"),
+    @NamedQuery(name = "MaestroAcciones.findByNombre", query = "SELECT m FROM MaestroAcciones m WHERE m.nombre = :nombre"),
+    @NamedQuery(name = "MaestroAcciones.findByDescripcion", query = "SELECT m FROM MaestroAcciones m WHERE m.descripcion = :descripcion")})
 public class MaestroAcciones implements Serializable {
 
     private static final long serialVersionUID = 1L;

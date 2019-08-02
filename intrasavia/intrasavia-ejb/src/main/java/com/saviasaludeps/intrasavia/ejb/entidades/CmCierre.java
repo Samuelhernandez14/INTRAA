@@ -24,25 +24,26 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "cm_cierre")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "CmCierre.findAll", query = "SELECT c FROM CmCierre c")
-    , @NamedQuery(name = "CmCierre.findById", query = "SELECT c FROM CmCierre c WHERE c.id = :id")
-    , @NamedQuery(name = "CmCierre.findByFechaDesde", query = "SELECT c FROM CmCierre c WHERE c.fechaDesde = :fechaDesde")
-    , @NamedQuery(name = "CmCierre.findByFechaHasta", query = "SELECT c FROM CmCierre c WHERE c.fechaHasta = :fechaHasta")
-    , @NamedQuery(name = "CmCierre.findByEstado", query = "SELECT c FROM CmCierre c WHERE c.estado = :estado")
-    , @NamedQuery(name = "CmCierre.findByRegistros", query = "SELECT c FROM CmCierre c WHERE c.registros = :registros")
-    , @NamedQuery(name = "CmCierre.findByFechaHoraInicioBk", query = "SELECT c FROM CmCierre c WHERE c.fechaHoraInicioBk = :fechaHoraInicioBk")
-    , @NamedQuery(name = "CmCierre.findByFechaHoraFinBk", query = "SELECT c FROM CmCierre c WHERE c.fechaHoraFinBk = :fechaHoraFinBk")
-    , @NamedQuery(name = "CmCierre.findByFechaHoraInicioActualiza", query = "SELECT c FROM CmCierre c WHERE c.fechaHoraInicioActualiza = :fechaHoraInicioActualiza")
-    , @NamedQuery(name = "CmCierre.findByFechaHoraFinActualiza", query = "SELECT c FROM CmCierre c WHERE c.fechaHoraFinActualiza = :fechaHoraFinActualiza")
-    , @NamedQuery(name = "CmCierre.findByUsuarioCrea", query = "SELECT c FROM CmCierre c WHERE c.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "CmCierre.findByTerminalCrea", query = "SELECT c FROM CmCierre c WHERE c.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "CmCierre.findByFechaHoraCrea", query = "SELECT c FROM CmCierre c WHERE c.fechaHoraCrea = :fechaHoraCrea")})
+    @NamedQuery(name = "CmCierre.findAll", query = "SELECT c FROM CmCierre c"),
+    @NamedQuery(name = "CmCierre.findById", query = "SELECT c FROM CmCierre c WHERE c.id = :id"),
+    @NamedQuery(name = "CmCierre.findByBasesDatosId", query = "SELECT c FROM CmCierre c WHERE c.basesDatosId = :basesDatosId"),
+    @NamedQuery(name = "CmCierre.findByFechaDesde", query = "SELECT c FROM CmCierre c WHERE c.fechaDesde = :fechaDesde"),
+    @NamedQuery(name = "CmCierre.findByFechaHasta", query = "SELECT c FROM CmCierre c WHERE c.fechaHasta = :fechaHasta"),
+    @NamedQuery(name = "CmCierre.findByEstado", query = "SELECT c FROM CmCierre c WHERE c.estado = :estado"),
+    @NamedQuery(name = "CmCierre.findByRegistros", query = "SELECT c FROM CmCierre c WHERE c.registros = :registros"),
+    @NamedQuery(name = "CmCierre.findByFechaHoraInicioBk", query = "SELECT c FROM CmCierre c WHERE c.fechaHoraInicioBk = :fechaHoraInicioBk"),
+    @NamedQuery(name = "CmCierre.findByFechaHoraFinBk", query = "SELECT c FROM CmCierre c WHERE c.fechaHoraFinBk = :fechaHoraFinBk"),
+    @NamedQuery(name = "CmCierre.findByFechaHoraInicioActualiza", query = "SELECT c FROM CmCierre c WHERE c.fechaHoraInicioActualiza = :fechaHoraInicioActualiza"),
+    @NamedQuery(name = "CmCierre.findByFechaHoraFinActualiza", query = "SELECT c FROM CmCierre c WHERE c.fechaHoraFinActualiza = :fechaHoraFinActualiza"),
+    @NamedQuery(name = "CmCierre.findByUsuarioCrea", query = "SELECT c FROM CmCierre c WHERE c.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "CmCierre.findByTerminalCrea", query = "SELECT c FROM CmCierre c WHERE c.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "CmCierre.findByFechaHoraCrea", query = "SELECT c FROM CmCierre c WHERE c.fechaHoraCrea = :fechaHoraCrea")})
 public class CmCierre implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -51,6 +52,10 @@ public class CmCierre implements Serializable {
     @NotNull
     @Column(name = "id")
     private Integer id;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "bases_datos_id")
+    private int basesDatosId;
     @Basic(optional = false)
     @NotNull
     @Column(name = "fecha_desde")
@@ -94,9 +99,6 @@ public class CmCierre implements Serializable {
     @Column(name = "fecha_hora_crea")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraCrea;
-    @JoinColumn(name = "bases_datos_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
-    private BasesDatos basesDatosId;
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Empresas empresasId;
@@ -108,8 +110,9 @@ public class CmCierre implements Serializable {
         this.id = id;
     }
 
-    public CmCierre(Integer id, Date fechaDesde, Date fechaHasta, int estado, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public CmCierre(Integer id, int basesDatosId, Date fechaDesde, Date fechaHasta, int estado, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
+        this.basesDatosId = basesDatosId;
         this.fechaDesde = fechaDesde;
         this.fechaHasta = fechaHasta;
         this.estado = estado;
@@ -124,6 +127,14 @@ public class CmCierre implements Serializable {
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public int getBasesDatosId() {
+        return basesDatosId;
+    }
+
+    public void setBasesDatosId(int basesDatosId) {
+        this.basesDatosId = basesDatosId;
     }
 
     public Date getFechaDesde() {
@@ -212,14 +223,6 @@ public class CmCierre implements Serializable {
 
     public void setFechaHoraCrea(Date fechaHoraCrea) {
         this.fechaHoraCrea = fechaHoraCrea;
-    }
-
-    public BasesDatos getBasesDatosId() {
-        return basesDatosId;
-    }
-
-    public void setBasesDatosId(BasesDatos basesDatosId) {
-        this.basesDatosId = basesDatosId;
     }
 
     public Empresas getEmpresasId() {

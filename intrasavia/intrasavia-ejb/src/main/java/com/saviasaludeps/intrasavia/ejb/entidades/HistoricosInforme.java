@@ -30,25 +30,25 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "historicos_informe")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "HistoricosInforme.findAll", query = "SELECT h FROM HistoricosInforme h")
-    , @NamedQuery(name = "HistoricosInforme.findById", query = "SELECT h FROM HistoricosInforme h WHERE h.id = :id")
-    , @NamedQuery(name = "HistoricosInforme.findByNombreInforme", query = "SELECT h FROM HistoricosInforme h WHERE h.nombreInforme = :nombreInforme")
-    , @NamedQuery(name = "HistoricosInforme.findByEstado", query = "SELECT h FROM HistoricosInforme h WHERE h.estado = :estado")
-    , @NamedQuery(name = "HistoricosInforme.findByRegistrosTotal", query = "SELECT h FROM HistoricosInforme h WHERE h.registrosTotal = :registrosTotal")
-    , @NamedQuery(name = "HistoricosInforme.findByRegistrosProcesados", query = "SELECT h FROM HistoricosInforme h WHERE h.registrosProcesados = :registrosProcesados")
-    , @NamedQuery(name = "HistoricosInforme.findByFechaHoraInicio", query = "SELECT h FROM HistoricosInforme h WHERE h.fechaHoraInicio = :fechaHoraInicio")
-    , @NamedQuery(name = "HistoricosInforme.findByFechaHoraFin", query = "SELECT h FROM HistoricosInforme h WHERE h.fechaHoraFin = :fechaHoraFin")
-    , @NamedQuery(name = "HistoricosInforme.findByRegistros", query = "SELECT h FROM HistoricosInforme h WHERE h.registros = :registros")
-    , @NamedQuery(name = "HistoricosInforme.findByDescripcionProceso", query = "SELECT h FROM HistoricosInforme h WHERE h.descripcionProceso = :descripcionProceso")
-    , @NamedQuery(name = "HistoricosInforme.findByUsuarioCrea", query = "SELECT h FROM HistoricosInforme h WHERE h.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "HistoricosInforme.findByTerminalCrea", query = "SELECT h FROM HistoricosInforme h WHERE h.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "HistoricosInforme.findByFechaHoraCrea", query = "SELECT h FROM HistoricosInforme h WHERE h.fechaHoraCrea = :fechaHoraCrea")})
+    @NamedQuery(name = "HistoricosInforme.findAll", query = "SELECT h FROM HistoricosInforme h"),
+    @NamedQuery(name = "HistoricosInforme.findById", query = "SELECT h FROM HistoricosInforme h WHERE h.id = :id"),
+    @NamedQuery(name = "HistoricosInforme.findByNombreInforme", query = "SELECT h FROM HistoricosInforme h WHERE h.nombreInforme = :nombreInforme"),
+    @NamedQuery(name = "HistoricosInforme.findByEstado", query = "SELECT h FROM HistoricosInforme h WHERE h.estado = :estado"),
+    @NamedQuery(name = "HistoricosInforme.findByRegistrosTotal", query = "SELECT h FROM HistoricosInforme h WHERE h.registrosTotal = :registrosTotal"),
+    @NamedQuery(name = "HistoricosInforme.findByRegistrosProcesados", query = "SELECT h FROM HistoricosInforme h WHERE h.registrosProcesados = :registrosProcesados"),
+    @NamedQuery(name = "HistoricosInforme.findByFechaHoraInicio", query = "SELECT h FROM HistoricosInforme h WHERE h.fechaHoraInicio = :fechaHoraInicio"),
+    @NamedQuery(name = "HistoricosInforme.findByFechaHoraFin", query = "SELECT h FROM HistoricosInforme h WHERE h.fechaHoraFin = :fechaHoraFin"),
+    @NamedQuery(name = "HistoricosInforme.findByRegistros", query = "SELECT h FROM HistoricosInforme h WHERE h.registros = :registros"),
+    @NamedQuery(name = "HistoricosInforme.findByDescripcionProceso", query = "SELECT h FROM HistoricosInforme h WHERE h.descripcionProceso = :descripcionProceso"),
+    @NamedQuery(name = "HistoricosInforme.findByUsuarioCrea", query = "SELECT h FROM HistoricosInforme h WHERE h.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "HistoricosInforme.findByTerminalCrea", query = "SELECT h FROM HistoricosInforme h WHERE h.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "HistoricosInforme.findByFechaHoraCrea", query = "SELECT h FROM HistoricosInforme h WHERE h.fechaHoraCrea = :fechaHoraCrea")})
 public class HistoricosInforme implements Serializable {
 
     private static final long serialVersionUID = 1L;

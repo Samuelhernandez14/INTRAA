@@ -27,16 +27,19 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "ws_servicios")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "WsServicios.findAll", query = "SELECT w FROM WsServicios w")
-    , @NamedQuery(name = "WsServicios.findById", query = "SELECT w FROM WsServicios w WHERE w.id = :id")
-    , @NamedQuery(name = "WsServicios.findByNombre", query = "SELECT w FROM WsServicios w WHERE w.nombre = :nombre")
-    , @NamedQuery(name = "WsServicios.findByUrl", query = "SELECT w FROM WsServicios w WHERE w.url = :url")})
+    @NamedQuery(name = "WsServicios.findAll", query = "SELECT w FROM WsServicios w"),
+    @NamedQuery(name = "WsServicios.findById", query = "SELECT w FROM WsServicios w WHERE w.id = :id"),
+    @NamedQuery(name = "WsServicios.findByNombre", query = "SELECT w FROM WsServicios w WHERE w.nombre = :nombre"),
+    @NamedQuery(name = "WsServicios.findByDescripcion", query = "SELECT w FROM WsServicios w WHERE w.descripcion = :descripcion"),
+    @NamedQuery(name = "WsServicios.findByTiempoCont", query = "SELECT w FROM WsServicios w WHERE w.tiempoCont = :tiempoCont"),
+    @NamedQuery(name = "WsServicios.findByCont", query = "SELECT w FROM WsServicios w WHERE w.cont = :cont"),
+    @NamedQuery(name = "WsServicios.findByActivo", query = "SELECT w FROM WsServicios w WHERE w.activo = :activo")})
 public class WsServicios implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -50,18 +53,31 @@ public class WsServicios implements Serializable {
     @Size(min = 1, max = 64)
     @Column(name = "nombre")
     private String nombre;
+    @Size(max = 512)
+    @Column(name = "descripcion")
+    private String descripcion;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 128)
-    @Column(name = "url")
-    private String url;
+    @Column(name = "tiempo_cont")
+    private int tiempoCont;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "cont")
+    private boolean cont;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "activo")
+    private boolean activo;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "wsServiciosId")
     private List<WsConexionesServicios> wsConexionesServiciosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "wsServiciosId")
+    private List<WsTransacciones> wsTransaccionesList;
     @JoinColumn(name = "ws_externo_servicios_id", referencedColumnName = "id")
     @ManyToOne
     private WsExternoServicios wsExternoServiciosId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "wsServiciosId")
-    private List<WsTokens> wsTokensList;
+    @JoinColumn(name = "ws_externo_servicios_id_cont", referencedColumnName = "id")
+    @ManyToOne
+    private WsExternoServicios wsExternoServiciosIdCont;
 
     public WsServicios() {
     }
@@ -70,10 +86,12 @@ public class WsServicios implements Serializable {
         this.id = id;
     }
 
-    public WsServicios(Integer id, String nombre, String url) {
+    public WsServicios(Integer id, String nombre, int tiempoCont, boolean cont, boolean activo) {
         this.id = id;
         this.nombre = nombre;
-        this.url = url;
+        this.tiempoCont = tiempoCont;
+        this.cont = cont;
+        this.activo = activo;
     }
 
     public Integer getId() {
@@ -92,12 +110,36 @@ public class WsServicios implements Serializable {
         this.nombre = nombre;
     }
 
-    public String getUrl() {
-        return url;
+    public String getDescripcion() {
+        return descripcion;
     }
 
-    public void setUrl(String url) {
-        this.url = url;
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
+    public int getTiempoCont() {
+        return tiempoCont;
+    }
+
+    public void setTiempoCont(int tiempoCont) {
+        this.tiempoCont = tiempoCont;
+    }
+
+    public boolean getCont() {
+        return cont;
+    }
+
+    public void setCont(boolean cont) {
+        this.cont = cont;
+    }
+
+    public boolean getActivo() {
+        return activo;
+    }
+
+    public void setActivo(boolean activo) {
+        this.activo = activo;
     }
 
     @XmlTransient
@@ -109,6 +151,15 @@ public class WsServicios implements Serializable {
         this.wsConexionesServiciosList = wsConexionesServiciosList;
     }
 
+    @XmlTransient
+    public List<WsTransacciones> getWsTransaccionesList() {
+        return wsTransaccionesList;
+    }
+
+    public void setWsTransaccionesList(List<WsTransacciones> wsTransaccionesList) {
+        this.wsTransaccionesList = wsTransaccionesList;
+    }
+
     public WsExternoServicios getWsExternoServiciosId() {
         return wsExternoServiciosId;
     }
@@ -117,13 +168,12 @@ public class WsServicios implements Serializable {
         this.wsExternoServiciosId = wsExternoServiciosId;
     }
 
-    @XmlTransient
-    public List<WsTokens> getWsTokensList() {
-        return wsTokensList;
+    public WsExternoServicios getWsExternoServiciosIdCont() {
+        return wsExternoServiciosIdCont;
     }
 
-    public void setWsTokensList(List<WsTokens> wsTokensList) {
-        this.wsTokensList = wsTokensList;
+    public void setWsExternoServiciosIdCont(WsExternoServicios wsExternoServiciosIdCont) {
+        this.wsExternoServiciosIdCont = wsExternoServiciosIdCont;
     }
 
     @Override

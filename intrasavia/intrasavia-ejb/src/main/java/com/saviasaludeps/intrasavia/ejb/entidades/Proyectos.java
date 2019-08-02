@@ -31,29 +31,29 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author Fabian Coronel
  */
 @Entity
 @Table(name = "proyectos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Proyectos.findAll", query = "SELECT p FROM Proyectos p")
-    , @NamedQuery(name = "Proyectos.findById", query = "SELECT p FROM Proyectos p WHERE p.id = :id")
-    , @NamedQuery(name = "Proyectos.findByNombre", query = "SELECT p FROM Proyectos p WHERE p.nombre = :nombre")
-    , @NamedQuery(name = "Proyectos.findByDescripcion", query = "SELECT p FROM Proyectos p WHERE p.descripcion = :descripcion")
-    , @NamedQuery(name = "Proyectos.findByFechaInicio", query = "SELECT p FROM Proyectos p WHERE p.fechaInicio = :fechaInicio")
-    , @NamedQuery(name = "Proyectos.findByFechaFin", query = "SELECT p FROM Proyectos p WHERE p.fechaFin = :fechaFin")
-    , @NamedQuery(name = "Proyectos.findByFechaInicioReal", query = "SELECT p FROM Proyectos p WHERE p.fechaInicioReal = :fechaInicioReal")
-    , @NamedQuery(name = "Proyectos.findByFechaFinReal", query = "SELECT p FROM Proyectos p WHERE p.fechaFinReal = :fechaFinReal")
-    , @NamedQuery(name = "Proyectos.findByAvance", query = "SELECT p FROM Proyectos p WHERE p.avance = :avance")
-    , @NamedQuery(name = "Proyectos.findByCosto", query = "SELECT p FROM Proyectos p WHERE p.costo = :costo")
-    , @NamedQuery(name = "Proyectos.findByEstado", query = "SELECT p FROM Proyectos p WHERE p.estado = :estado")
-    , @NamedQuery(name = "Proyectos.findByUsuarioCrea", query = "SELECT p FROM Proyectos p WHERE p.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "Proyectos.findByTerminalCrea", query = "SELECT p FROM Proyectos p WHERE p.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "Proyectos.findByFechaHoraCrea", query = "SELECT p FROM Proyectos p WHERE p.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "Proyectos.findByUsuarioModifica", query = "SELECT p FROM Proyectos p WHERE p.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "Proyectos.findByTerminalModifica", query = "SELECT p FROM Proyectos p WHERE p.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "Proyectos.findByFechaHoraModifica", query = "SELECT p FROM Proyectos p WHERE p.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "Proyectos.findAll", query = "SELECT p FROM Proyectos p"),
+    @NamedQuery(name = "Proyectos.findById", query = "SELECT p FROM Proyectos p WHERE p.id = :id"),
+    @NamedQuery(name = "Proyectos.findByNombre", query = "SELECT p FROM Proyectos p WHERE p.nombre = :nombre"),
+    @NamedQuery(name = "Proyectos.findByDescripcion", query = "SELECT p FROM Proyectos p WHERE p.descripcion = :descripcion"),
+    @NamedQuery(name = "Proyectos.findByFechaInicio", query = "SELECT p FROM Proyectos p WHERE p.fechaInicio = :fechaInicio"),
+    @NamedQuery(name = "Proyectos.findByFechaFin", query = "SELECT p FROM Proyectos p WHERE p.fechaFin = :fechaFin"),
+    @NamedQuery(name = "Proyectos.findByFechaInicioReal", query = "SELECT p FROM Proyectos p WHERE p.fechaInicioReal = :fechaInicioReal"),
+    @NamedQuery(name = "Proyectos.findByFechaFinReal", query = "SELECT p FROM Proyectos p WHERE p.fechaFinReal = :fechaFinReal"),
+    @NamedQuery(name = "Proyectos.findByAvance", query = "SELECT p FROM Proyectos p WHERE p.avance = :avance"),
+    @NamedQuery(name = "Proyectos.findByCosto", query = "SELECT p FROM Proyectos p WHERE p.costo = :costo"),
+    @NamedQuery(name = "Proyectos.findByEstado", query = "SELECT p FROM Proyectos p WHERE p.estado = :estado"),
+    @NamedQuery(name = "Proyectos.findByUsuarioCrea", query = "SELECT p FROM Proyectos p WHERE p.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "Proyectos.findByTerminalCrea", query = "SELECT p FROM Proyectos p WHERE p.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "Proyectos.findByFechaHoraCrea", query = "SELECT p FROM Proyectos p WHERE p.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "Proyectos.findByUsuarioModifica", query = "SELECT p FROM Proyectos p WHERE p.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "Proyectos.findByTerminalModifica", query = "SELECT p FROM Proyectos p WHERE p.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "Proyectos.findByFechaHoraModifica", query = "SELECT p FROM Proyectos p WHERE p.fechaHoraModifica = :fechaHoraModifica")})
 public class Proyectos implements Serializable {
 
     private static final long serialVersionUID = 1L;
