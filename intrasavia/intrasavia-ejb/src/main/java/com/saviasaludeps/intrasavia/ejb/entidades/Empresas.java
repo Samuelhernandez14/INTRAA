@@ -30,34 +30,34 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "empresas")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Empresas.findAll", query = "SELECT e FROM Empresas e"),
-    @NamedQuery(name = "Empresas.findById", query = "SELECT e FROM Empresas e WHERE e.id = :id"),
-    @NamedQuery(name = "Empresas.findByRazonSocial", query = "SELECT e FROM Empresas e WHERE e.razonSocial = :razonSocial"),
-    @NamedQuery(name = "Empresas.findByNit", query = "SELECT e FROM Empresas e WHERE e.nit = :nit"),
-    @NamedQuery(name = "Empresas.findByNombreComercial", query = "SELECT e FROM Empresas e WHERE e.nombreComercial = :nombreComercial"),
-    @NamedQuery(name = "Empresas.findByDescripcion", query = "SELECT e FROM Empresas e WHERE e.descripcion = :descripcion"),
-    @NamedQuery(name = "Empresas.findByAdministradora", query = "SELECT e FROM Empresas e WHERE e.administradora = :administradora"),
-    @NamedQuery(name = "Empresas.findByActiva", query = "SELECT e FROM Empresas e WHERE e.activa = :activa"),
-    @NamedQuery(name = "Empresas.findByCodigoHabilitacion", query = "SELECT e FROM Empresas e WHERE e.codigoHabilitacion = :codigoHabilitacion"),
-    @NamedQuery(name = "Empresas.findByContrasenaLongitudMinimo", query = "SELECT e FROM Empresas e WHERE e.contrasenaLongitudMinimo = :contrasenaLongitudMinimo"),
-    @NamedQuery(name = "Empresas.findByContrasenaLongitudMaximo", query = "SELECT e FROM Empresas e WHERE e.contrasenaLongitudMaximo = :contrasenaLongitudMaximo"),
-    @NamedQuery(name = "Empresas.findByContrasenaDiasVencimiento", query = "SELECT e FROM Empresas e WHERE e.contrasenaDiasVencimiento = :contrasenaDiasVencimiento"),
-    @NamedQuery(name = "Empresas.findByContrasenaDiasNotificacion", query = "SELECT e FROM Empresas e WHERE e.contrasenaDiasNotificacion = :contrasenaDiasNotificacion"),
-    @NamedQuery(name = "Empresas.findByContrasenaIntentos", query = "SELECT e FROM Empresas e WHERE e.contrasenaIntentos = :contrasenaIntentos"),
-    @NamedQuery(name = "Empresas.findByReceptorUsuario", query = "SELECT e FROM Empresas e WHERE e.receptorUsuario = :receptorUsuario"),
-    @NamedQuery(name = "Empresas.findByReceptorContrasena", query = "SELECT e FROM Empresas e WHERE e.receptorContrasena = :receptorContrasena"),
-    @NamedQuery(name = "Empresas.findByUsuarioCrea", query = "SELECT e FROM Empresas e WHERE e.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "Empresas.findByTerminalCrea", query = "SELECT e FROM Empresas e WHERE e.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "Empresas.findByFechaHoraCrea", query = "SELECT e FROM Empresas e WHERE e.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "Empresas.findByUsuarioModifica", query = "SELECT e FROM Empresas e WHERE e.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "Empresas.findByTerminalModifica", query = "SELECT e FROM Empresas e WHERE e.terminalModifica = :terminalModifica"),
-    @NamedQuery(name = "Empresas.findByFechaHoraModifica", query = "SELECT e FROM Empresas e WHERE e.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "Empresas.findAll", query = "SELECT e FROM Empresas e")
+    , @NamedQuery(name = "Empresas.findById", query = "SELECT e FROM Empresas e WHERE e.id = :id")
+    , @NamedQuery(name = "Empresas.findByRazonSocial", query = "SELECT e FROM Empresas e WHERE e.razonSocial = :razonSocial")
+    , @NamedQuery(name = "Empresas.findByNit", query = "SELECT e FROM Empresas e WHERE e.nit = :nit")
+    , @NamedQuery(name = "Empresas.findByNombreComercial", query = "SELECT e FROM Empresas e WHERE e.nombreComercial = :nombreComercial")
+    , @NamedQuery(name = "Empresas.findByDescripcion", query = "SELECT e FROM Empresas e WHERE e.descripcion = :descripcion")
+    , @NamedQuery(name = "Empresas.findByAdministradora", query = "SELECT e FROM Empresas e WHERE e.administradora = :administradora")
+    , @NamedQuery(name = "Empresas.findByActiva", query = "SELECT e FROM Empresas e WHERE e.activa = :activa")
+    , @NamedQuery(name = "Empresas.findByCodigoHabilitacion", query = "SELECT e FROM Empresas e WHERE e.codigoHabilitacion = :codigoHabilitacion")
+    , @NamedQuery(name = "Empresas.findByContrasenaLongitudMinimo", query = "SELECT e FROM Empresas e WHERE e.contrasenaLongitudMinimo = :contrasenaLongitudMinimo")
+    , @NamedQuery(name = "Empresas.findByContrasenaLongitudMaximo", query = "SELECT e FROM Empresas e WHERE e.contrasenaLongitudMaximo = :contrasenaLongitudMaximo")
+    , @NamedQuery(name = "Empresas.findByContrasenaDiasVencimiento", query = "SELECT e FROM Empresas e WHERE e.contrasenaDiasVencimiento = :contrasenaDiasVencimiento")
+    , @NamedQuery(name = "Empresas.findByContrasenaDiasNotificacion", query = "SELECT e FROM Empresas e WHERE e.contrasenaDiasNotificacion = :contrasenaDiasNotificacion")
+    , @NamedQuery(name = "Empresas.findByContrasenaIntentos", query = "SELECT e FROM Empresas e WHERE e.contrasenaIntentos = :contrasenaIntentos")
+    , @NamedQuery(name = "Empresas.findByReceptorUsuario", query = "SELECT e FROM Empresas e WHERE e.receptorUsuario = :receptorUsuario")
+    , @NamedQuery(name = "Empresas.findByReceptorContrasena", query = "SELECT e FROM Empresas e WHERE e.receptorContrasena = :receptorContrasena")
+    , @NamedQuery(name = "Empresas.findByUsuarioCrea", query = "SELECT e FROM Empresas e WHERE e.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "Empresas.findByTerminalCrea", query = "SELECT e FROM Empresas e WHERE e.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "Empresas.findByFechaHoraCrea", query = "SELECT e FROM Empresas e WHERE e.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "Empresas.findByUsuarioModifica", query = "SELECT e FROM Empresas e WHERE e.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "Empresas.findByTerminalModifica", query = "SELECT e FROM Empresas e WHERE e.terminalModifica = :terminalModifica")
+    , @NamedQuery(name = "Empresas.findByFechaHoraModifica", query = "SELECT e FROM Empresas e WHERE e.fechaHoraModifica = :fechaHoraModifica")})
 public class Empresas implements Serializable {
 
     private static final long serialVersionUID = 1L;

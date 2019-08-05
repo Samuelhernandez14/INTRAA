@@ -30,32 +30,32 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "gp_tareas")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "GpTareas.findAll", query = "SELECT g FROM GpTareas g"),
-    @NamedQuery(name = "GpTareas.findById", query = "SELECT g FROM GpTareas g WHERE g.id = :id"),
-    @NamedQuery(name = "GpTareas.findByTipoElemento", query = "SELECT g FROM GpTareas g WHERE g.tipoElemento = :tipoElemento"),
-    @NamedQuery(name = "GpTareas.findByEstado", query = "SELECT g FROM GpTareas g WHERE g.estado = :estado"),
-    @NamedQuery(name = "GpTareas.findByNombre", query = "SELECT g FROM GpTareas g WHERE g.nombre = :nombre"),
-    @NamedQuery(name = "GpTareas.findByDescripcion", query = "SELECT g FROM GpTareas g WHERE g.descripcion = :descripcion"),
-    @NamedQuery(name = "GpTareas.findByRecurrencia", query = "SELECT g FROM GpTareas g WHERE g.recurrencia = :recurrencia"),
-    @NamedQuery(name = "GpTareas.findByFechaInicio", query = "SELECT g FROM GpTareas g WHERE g.fechaInicio = :fechaInicio"),
-    @NamedQuery(name = "GpTareas.findByFechaFin", query = "SELECT g FROM GpTareas g WHERE g.fechaFin = :fechaFin"),
-    @NamedQuery(name = "GpTareas.findByFechaInicioReal", query = "SELECT g FROM GpTareas g WHERE g.fechaInicioReal = :fechaInicioReal"),
-    @NamedQuery(name = "GpTareas.findByFechaFinReal", query = "SELECT g FROM GpTareas g WHERE g.fechaFinReal = :fechaFinReal"),
-    @NamedQuery(name = "GpTareas.findByMaeEstado", query = "SELECT g FROM GpTareas g WHERE g.maeEstado = :maeEstado"),
-    @NamedQuery(name = "GpTareas.findByPriorizacion", query = "SELECT g FROM GpTareas g WHERE g.priorizacion = :priorizacion"),
-    @NamedQuery(name = "GpTareas.findByAvance", query = "SELECT g FROM GpTareas g WHERE g.avance = :avance"),
-    @NamedQuery(name = "GpTareas.findByUsuarioCrea", query = "SELECT g FROM GpTareas g WHERE g.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "GpTareas.findByTerminalCrea", query = "SELECT g FROM GpTareas g WHERE g.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "GpTareas.findByFechaHoraCrea", query = "SELECT g FROM GpTareas g WHERE g.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "GpTareas.findByUsuarioModifica", query = "SELECT g FROM GpTareas g WHERE g.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "GpTareas.findByTerminalModifica", query = "SELECT g FROM GpTareas g WHERE g.terminalModifica = :terminalModifica"),
-    @NamedQuery(name = "GpTareas.findByFechaHoraModifica", query = "SELECT g FROM GpTareas g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "GpTareas.findAll", query = "SELECT g FROM GpTareas g")
+    , @NamedQuery(name = "GpTareas.findById", query = "SELECT g FROM GpTareas g WHERE g.id = :id")
+    , @NamedQuery(name = "GpTareas.findByTipoElemento", query = "SELECT g FROM GpTareas g WHERE g.tipoElemento = :tipoElemento")
+    , @NamedQuery(name = "GpTareas.findByEstado", query = "SELECT g FROM GpTareas g WHERE g.estado = :estado")
+    , @NamedQuery(name = "GpTareas.findByNombre", query = "SELECT g FROM GpTareas g WHERE g.nombre = :nombre")
+    , @NamedQuery(name = "GpTareas.findByDescripcion", query = "SELECT g FROM GpTareas g WHERE g.descripcion = :descripcion")
+    , @NamedQuery(name = "GpTareas.findByRecurrencia", query = "SELECT g FROM GpTareas g WHERE g.recurrencia = :recurrencia")
+    , @NamedQuery(name = "GpTareas.findByFechaInicio", query = "SELECT g FROM GpTareas g WHERE g.fechaInicio = :fechaInicio")
+    , @NamedQuery(name = "GpTareas.findByFechaFin", query = "SELECT g FROM GpTareas g WHERE g.fechaFin = :fechaFin")
+    , @NamedQuery(name = "GpTareas.findByFechaInicioReal", query = "SELECT g FROM GpTareas g WHERE g.fechaInicioReal = :fechaInicioReal")
+    , @NamedQuery(name = "GpTareas.findByFechaFinReal", query = "SELECT g FROM GpTareas g WHERE g.fechaFinReal = :fechaFinReal")
+    , @NamedQuery(name = "GpTareas.findByMaeEstado", query = "SELECT g FROM GpTareas g WHERE g.maeEstado = :maeEstado")
+    , @NamedQuery(name = "GpTareas.findByPriorizacion", query = "SELECT g FROM GpTareas g WHERE g.priorizacion = :priorizacion")
+    , @NamedQuery(name = "GpTareas.findByAvance", query = "SELECT g FROM GpTareas g WHERE g.avance = :avance")
+    , @NamedQuery(name = "GpTareas.findByUsuarioCrea", query = "SELECT g FROM GpTareas g WHERE g.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "GpTareas.findByTerminalCrea", query = "SELECT g FROM GpTareas g WHERE g.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "GpTareas.findByFechaHoraCrea", query = "SELECT g FROM GpTareas g WHERE g.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "GpTareas.findByUsuarioModifica", query = "SELECT g FROM GpTareas g WHERE g.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "GpTareas.findByTerminalModifica", query = "SELECT g FROM GpTareas g WHERE g.terminalModifica = :terminalModifica")
+    , @NamedQuery(name = "GpTareas.findByFechaHoraModifica", query = "SELECT g FROM GpTareas g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
 public class GpTareas implements Serializable {
 
     private static final long serialVersionUID = 1L;

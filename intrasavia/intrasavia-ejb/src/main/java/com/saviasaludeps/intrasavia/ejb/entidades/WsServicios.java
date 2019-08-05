@@ -27,19 +27,19 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "ws_servicios")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "WsServicios.findAll", query = "SELECT w FROM WsServicios w"),
-    @NamedQuery(name = "WsServicios.findById", query = "SELECT w FROM WsServicios w WHERE w.id = :id"),
-    @NamedQuery(name = "WsServicios.findByNombre", query = "SELECT w FROM WsServicios w WHERE w.nombre = :nombre"),
-    @NamedQuery(name = "WsServicios.findByDescripcion", query = "SELECT w FROM WsServicios w WHERE w.descripcion = :descripcion"),
-    @NamedQuery(name = "WsServicios.findByTiempoCont", query = "SELECT w FROM WsServicios w WHERE w.tiempoCont = :tiempoCont"),
-    @NamedQuery(name = "WsServicios.findByCont", query = "SELECT w FROM WsServicios w WHERE w.cont = :cont"),
-    @NamedQuery(name = "WsServicios.findByActivo", query = "SELECT w FROM WsServicios w WHERE w.activo = :activo")})
+    @NamedQuery(name = "WsServicios.findAll", query = "SELECT w FROM WsServicios w")
+    , @NamedQuery(name = "WsServicios.findById", query = "SELECT w FROM WsServicios w WHERE w.id = :id")
+    , @NamedQuery(name = "WsServicios.findByNombre", query = "SELECT w FROM WsServicios w WHERE w.nombre = :nombre")
+    , @NamedQuery(name = "WsServicios.findByDescripcion", query = "SELECT w FROM WsServicios w WHERE w.descripcion = :descripcion")
+    , @NamedQuery(name = "WsServicios.findByTiempoCont", query = "SELECT w FROM WsServicios w WHERE w.tiempoCont = :tiempoCont")
+    , @NamedQuery(name = "WsServicios.findByCont", query = "SELECT w FROM WsServicios w WHERE w.cont = :cont")
+    , @NamedQuery(name = "WsServicios.findByActivo", query = "SELECT w FROM WsServicios w WHERE w.activo = :activo")})
 public class WsServicios implements Serializable {
 
     private static final long serialVersionUID = 1L;

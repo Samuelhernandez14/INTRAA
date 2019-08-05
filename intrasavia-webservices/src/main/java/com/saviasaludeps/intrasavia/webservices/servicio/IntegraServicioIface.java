@@ -5,6 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.webservices.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.reporteador.BaseDatos;
 import com.saviasaludeps.intrasavia.dominio.webservice.WsConexion;
 import com.saviasaludeps.intrasavia.webservices.rest.dominio.AfiliadoLargoDTO;
 import com.saviasaludeps.intrasavia.webservices.rest.dominio.AfiliadoCortoDTO;
@@ -28,30 +29,21 @@ public interface IntegraServicioIface {
      * 
      * @param tipoDocumento
      * @param documento
-     * @param baseDatosId
+     * @param baseDatos
      * @return 
      * @throws java.lang.Exception 
      */
-    AfiliadoLargoDTO consultarAfiliadoLargo(String tipoDocumento, String documento, Integer baseDatosId) throws Exception;
+    AfiliadoLargoDTO consultarAfiliadoLargo(String tipoDocumento, String documento, BaseDatos baseDatos) throws Exception;
     
     /**
      * 
      * @param tipoDocumento
      * @param documento
-     * @param baseDatosId
+     * @param baseDatos
      * @return
      * @throws Exception 
      */
-    AfiliadoCortoDTO consultarAfiliadoCorto(String tipoDocumento, String documento, Integer baseDatosId) throws Exception;
-    
-    /**
-     * 
-     * @param tipoDocumento
-     * @param documento
-     * @return
-     * @throws Exception 
-     */
-    AfiliadoLargoDTO consultarAfiliadoLargoWebServices(String tipoDocumento, String documento, Integer idServicio, String bearerToken) throws Exception;
+    AfiliadoCortoDTO consultarAfiliadoCorto(String tipoDocumento, String documento, BaseDatos baseDatos) throws Exception;
     
     /**
      * 
@@ -62,6 +54,16 @@ public interface IntegraServicioIface {
      * @return
      * @throws Exception 
      */
-    AfiliadoCortoDTO consultarAfiliadoCortoWebServices(String tipoDocumento, String documento, Integer idServicio, String bearerToken) throws Exception;
+    AfiliadoLargoDTO consultarAfiliadoLargoWebServices(String tipoDocumento, String documento, Integer idServicio, String bearerToken) throws Exception;
+    
+    /**
+     * 
+     * @param tipoDocumento
+     * @param documento
+     * @param conexion
+     * @return
+     * @throws Exception 
+     */
+    AfiliadoCortoDTO consultarAfiliadoCortoWebServices(String tipoDocumento, String documento, WsConexion conexion) throws Exception;
     
 }

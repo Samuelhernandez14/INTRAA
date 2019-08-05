@@ -26,20 +26,20 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "int_persona_historicos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "IntPersonaHistoricos.findAll", query = "SELECT i FROM IntPersonaHistoricos i"),
-    @NamedQuery(name = "IntPersonaHistoricos.findById", query = "SELECT i FROM IntPersonaHistoricos i WHERE i.id = :id"),
-    @NamedQuery(name = "IntPersonaHistoricos.findByMaeTipoHistorico", query = "SELECT i FROM IntPersonaHistoricos i WHERE i.maeTipoHistorico = :maeTipoHistorico"),
-    @NamedQuery(name = "IntPersonaHistoricos.findByDescripcion", query = "SELECT i FROM IntPersonaHistoricos i WHERE i.descripcion = :descripcion"),
-    @NamedQuery(name = "IntPersonaHistoricos.findByFecha", query = "SELECT i FROM IntPersonaHistoricos i WHERE i.fecha = :fecha"),
-    @NamedQuery(name = "IntPersonaHistoricos.findByUsuarioCrea", query = "SELECT i FROM IntPersonaHistoricos i WHERE i.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "IntPersonaHistoricos.findByTerminalCrea", query = "SELECT i FROM IntPersonaHistoricos i WHERE i.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "IntPersonaHistoricos.findByFechaHoraCrea", query = "SELECT i FROM IntPersonaHistoricos i WHERE i.fechaHoraCrea = :fechaHoraCrea")})
+    @NamedQuery(name = "IntPersonaHistoricos.findAll", query = "SELECT i FROM IntPersonaHistoricos i")
+    , @NamedQuery(name = "IntPersonaHistoricos.findById", query = "SELECT i FROM IntPersonaHistoricos i WHERE i.id = :id")
+    , @NamedQuery(name = "IntPersonaHistoricos.findByMaeTipoHistorico", query = "SELECT i FROM IntPersonaHistoricos i WHERE i.maeTipoHistorico = :maeTipoHistorico")
+    , @NamedQuery(name = "IntPersonaHistoricos.findByDescripcion", query = "SELECT i FROM IntPersonaHistoricos i WHERE i.descripcion = :descripcion")
+    , @NamedQuery(name = "IntPersonaHistoricos.findByFecha", query = "SELECT i FROM IntPersonaHistoricos i WHERE i.fecha = :fecha")
+    , @NamedQuery(name = "IntPersonaHistoricos.findByUsuarioCrea", query = "SELECT i FROM IntPersonaHistoricos i WHERE i.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "IntPersonaHistoricos.findByTerminalCrea", query = "SELECT i FROM IntPersonaHistoricos i WHERE i.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "IntPersonaHistoricos.findByFechaHoraCrea", query = "SELECT i FROM IntPersonaHistoricos i WHERE i.fechaHoraCrea = :fechaHoraCrea")})
 public class IntPersonaHistoricos implements Serializable {
 
     private static final long serialVersionUID = 1L;

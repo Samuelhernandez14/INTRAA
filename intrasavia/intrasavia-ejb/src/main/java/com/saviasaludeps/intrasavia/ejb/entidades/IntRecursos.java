@@ -30,23 +30,23 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "int_recursos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "IntRecursos.findAll", query = "SELECT i FROM IntRecursos i"),
-    @NamedQuery(name = "IntRecursos.findById", query = "SELECT i FROM IntRecursos i WHERE i.id = :id"),
-    @NamedQuery(name = "IntRecursos.findByUsuario", query = "SELECT i FROM IntRecursos i WHERE i.usuario = :usuario"),
-    @NamedQuery(name = "IntRecursos.findByActivo", query = "SELECT i FROM IntRecursos i WHERE i.activo = :activo"),
-    @NamedQuery(name = "IntRecursos.findByFechaInicio", query = "SELECT i FROM IntRecursos i WHERE i.fechaInicio = :fechaInicio"),
-    @NamedQuery(name = "IntRecursos.findByUsuarioCrea", query = "SELECT i FROM IntRecursos i WHERE i.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "IntRecursos.findByTerminalCrea", query = "SELECT i FROM IntRecursos i WHERE i.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "IntRecursos.findByFechaHoraCrea", query = "SELECT i FROM IntRecursos i WHERE i.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "IntRecursos.findByUsuarioModifica", query = "SELECT i FROM IntRecursos i WHERE i.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "IntRecursos.findByTerminalModifica", query = "SELECT i FROM IntRecursos i WHERE i.terminalModifica = :terminalModifica"),
-    @NamedQuery(name = "IntRecursos.findByFechaHoraModifica", query = "SELECT i FROM IntRecursos i WHERE i.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "IntRecursos.findAll", query = "SELECT i FROM IntRecursos i")
+    , @NamedQuery(name = "IntRecursos.findById", query = "SELECT i FROM IntRecursos i WHERE i.id = :id")
+    , @NamedQuery(name = "IntRecursos.findByUsuario", query = "SELECT i FROM IntRecursos i WHERE i.usuario = :usuario")
+    , @NamedQuery(name = "IntRecursos.findByActivo", query = "SELECT i FROM IntRecursos i WHERE i.activo = :activo")
+    , @NamedQuery(name = "IntRecursos.findByFechaInicio", query = "SELECT i FROM IntRecursos i WHERE i.fechaInicio = :fechaInicio")
+    , @NamedQuery(name = "IntRecursos.findByUsuarioCrea", query = "SELECT i FROM IntRecursos i WHERE i.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "IntRecursos.findByTerminalCrea", query = "SELECT i FROM IntRecursos i WHERE i.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "IntRecursos.findByFechaHoraCrea", query = "SELECT i FROM IntRecursos i WHERE i.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "IntRecursos.findByUsuarioModifica", query = "SELECT i FROM IntRecursos i WHERE i.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "IntRecursos.findByTerminalModifica", query = "SELECT i FROM IntRecursos i WHERE i.terminalModifica = :terminalModifica")
+    , @NamedQuery(name = "IntRecursos.findByFechaHoraModifica", query = "SELECT i FROM IntRecursos i WHERE i.fechaHoraModifica = :fechaHoraModifica")})
 public class IntRecursos implements Serializable {
 
     private static final long serialVersionUID = 1L;

@@ -30,28 +30,28 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "ubicaciones")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Ubicaciones.findAll", query = "SELECT u FROM Ubicaciones u"),
-    @NamedQuery(name = "Ubicaciones.findById", query = "SELECT u FROM Ubicaciones u WHERE u.id = :id"),
-    @NamedQuery(name = "Ubicaciones.findByNombre", query = "SELECT u FROM Ubicaciones u WHERE u.nombre = :nombre"),
-    @NamedQuery(name = "Ubicaciones.findByTipo", query = "SELECT u FROM Ubicaciones u WHERE u.tipo = :tipo"),
-    @NamedQuery(name = "Ubicaciones.findByDescripcion", query = "SELECT u FROM Ubicaciones u WHERE u.descripcion = :descripcion"),
-    @NamedQuery(name = "Ubicaciones.findByPrefijo", query = "SELECT u FROM Ubicaciones u WHERE u.prefijo = :prefijo"),
-    @NamedQuery(name = "Ubicaciones.findByIndicativo", query = "SELECT u FROM Ubicaciones u WHERE u.indicativo = :indicativo"),
-    @NamedQuery(name = "Ubicaciones.findByCodigoPostal", query = "SELECT u FROM Ubicaciones u WHERE u.codigoPostal = :codigoPostal"),
-    @NamedQuery(name = "Ubicaciones.findByGpsCoordenadas", query = "SELECT u FROM Ubicaciones u WHERE u.gpsCoordenadas = :gpsCoordenadas"),
-    @NamedQuery(name = "Ubicaciones.findByGpsProfundidad", query = "SELECT u FROM Ubicaciones u WHERE u.gpsProfundidad = :gpsProfundidad"),
-    @NamedQuery(name = "Ubicaciones.findByUsuarioCrea", query = "SELECT u FROM Ubicaciones u WHERE u.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "Ubicaciones.findByTerminalCrea", query = "SELECT u FROM Ubicaciones u WHERE u.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "Ubicaciones.findByFechaHoraCrea", query = "SELECT u FROM Ubicaciones u WHERE u.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "Ubicaciones.findByUsuarioModifica", query = "SELECT u FROM Ubicaciones u WHERE u.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "Ubicaciones.findByTerminalModifica", query = "SELECT u FROM Ubicaciones u WHERE u.terminalModifica = :terminalModifica"),
-    @NamedQuery(name = "Ubicaciones.findByFechaHoraModifica", query = "SELECT u FROM Ubicaciones u WHERE u.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "Ubicaciones.findAll", query = "SELECT u FROM Ubicaciones u")
+    , @NamedQuery(name = "Ubicaciones.findById", query = "SELECT u FROM Ubicaciones u WHERE u.id = :id")
+    , @NamedQuery(name = "Ubicaciones.findByNombre", query = "SELECT u FROM Ubicaciones u WHERE u.nombre = :nombre")
+    , @NamedQuery(name = "Ubicaciones.findByTipo", query = "SELECT u FROM Ubicaciones u WHERE u.tipo = :tipo")
+    , @NamedQuery(name = "Ubicaciones.findByDescripcion", query = "SELECT u FROM Ubicaciones u WHERE u.descripcion = :descripcion")
+    , @NamedQuery(name = "Ubicaciones.findByPrefijo", query = "SELECT u FROM Ubicaciones u WHERE u.prefijo = :prefijo")
+    , @NamedQuery(name = "Ubicaciones.findByIndicativo", query = "SELECT u FROM Ubicaciones u WHERE u.indicativo = :indicativo")
+    , @NamedQuery(name = "Ubicaciones.findByCodigoPostal", query = "SELECT u FROM Ubicaciones u WHERE u.codigoPostal = :codigoPostal")
+    , @NamedQuery(name = "Ubicaciones.findByGpsCoordenadas", query = "SELECT u FROM Ubicaciones u WHERE u.gpsCoordenadas = :gpsCoordenadas")
+    , @NamedQuery(name = "Ubicaciones.findByGpsProfundidad", query = "SELECT u FROM Ubicaciones u WHERE u.gpsProfundidad = :gpsProfundidad")
+    , @NamedQuery(name = "Ubicaciones.findByUsuarioCrea", query = "SELECT u FROM Ubicaciones u WHERE u.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "Ubicaciones.findByTerminalCrea", query = "SELECT u FROM Ubicaciones u WHERE u.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "Ubicaciones.findByFechaHoraCrea", query = "SELECT u FROM Ubicaciones u WHERE u.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "Ubicaciones.findByUsuarioModifica", query = "SELECT u FROM Ubicaciones u WHERE u.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "Ubicaciones.findByTerminalModifica", query = "SELECT u FROM Ubicaciones u WHERE u.terminalModifica = :terminalModifica")
+    , @NamedQuery(name = "Ubicaciones.findByFechaHoraModifica", query = "SELECT u FROM Ubicaciones u WHERE u.fechaHoraModifica = :fechaHoraModifica")})
 public class Ubicaciones implements Serializable {
 
     private static final long serialVersionUID = 1L;

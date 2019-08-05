@@ -26,23 +26,23 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "gp_actividades")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "GpActividades.findAll", query = "SELECT g FROM GpActividades g"),
-    @NamedQuery(name = "GpActividades.findById", query = "SELECT g FROM GpActividades g WHERE g.id = :id"),
-    @NamedQuery(name = "GpActividades.findByFechaHora", query = "SELECT g FROM GpActividades g WHERE g.fechaHora = :fechaHora"),
-    @NamedQuery(name = "GpActividades.findByTiempo", query = "SELECT g FROM GpActividades g WHERE g.tiempo = :tiempo"),
-    @NamedQuery(name = "GpActividades.findByDescripcion", query = "SELECT g FROM GpActividades g WHERE g.descripcion = :descripcion"),
-    @NamedQuery(name = "GpActividades.findByUsuarioCrea", query = "SELECT g FROM GpActividades g WHERE g.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "GpActividades.findByTerminalCrea", query = "SELECT g FROM GpActividades g WHERE g.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "GpActividades.findByFechaHoraCrea", query = "SELECT g FROM GpActividades g WHERE g.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "GpActividades.findByUsuarioModifica", query = "SELECT g FROM GpActividades g WHERE g.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "GpActividades.findByTerminalModifica", query = "SELECT g FROM GpActividades g WHERE g.terminalModifica = :terminalModifica"),
-    @NamedQuery(name = "GpActividades.findByFechaHoraModifica", query = "SELECT g FROM GpActividades g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "GpActividades.findAll", query = "SELECT g FROM GpActividades g")
+    , @NamedQuery(name = "GpActividades.findById", query = "SELECT g FROM GpActividades g WHERE g.id = :id")
+    , @NamedQuery(name = "GpActividades.findByFechaHora", query = "SELECT g FROM GpActividades g WHERE g.fechaHora = :fechaHora")
+    , @NamedQuery(name = "GpActividades.findByTiempo", query = "SELECT g FROM GpActividades g WHERE g.tiempo = :tiempo")
+    , @NamedQuery(name = "GpActividades.findByDescripcion", query = "SELECT g FROM GpActividades g WHERE g.descripcion = :descripcion")
+    , @NamedQuery(name = "GpActividades.findByUsuarioCrea", query = "SELECT g FROM GpActividades g WHERE g.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "GpActividades.findByTerminalCrea", query = "SELECT g FROM GpActividades g WHERE g.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "GpActividades.findByFechaHoraCrea", query = "SELECT g FROM GpActividades g WHERE g.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "GpActividades.findByUsuarioModifica", query = "SELECT g FROM GpActividades g WHERE g.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "GpActividades.findByTerminalModifica", query = "SELECT g FROM GpActividades g WHERE g.terminalModifica = :terminalModifica")
+    , @NamedQuery(name = "GpActividades.findByFechaHoraModifica", query = "SELECT g FROM GpActividades g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
 public class GpActividades implements Serializable {
 
     private static final long serialVersionUID = 1L;

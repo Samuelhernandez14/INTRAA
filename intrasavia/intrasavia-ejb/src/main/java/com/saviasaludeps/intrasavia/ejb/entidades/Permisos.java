@@ -21,16 +21,16 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "permisos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Permisos.findAll", query = "SELECT p FROM Permisos p"),
-    @NamedQuery(name = "Permisos.findByPerfilesId", query = "SELECT p FROM Permisos p WHERE p.permisosPK.perfilesId = :perfilesId"),
-    @NamedQuery(name = "Permisos.findByModulosId", query = "SELECT p FROM Permisos p WHERE p.permisosPK.modulosId = :modulosId"),
-    @NamedQuery(name = "Permisos.findByPrivilegios", query = "SELECT p FROM Permisos p WHERE p.privilegios = :privilegios")})
+    @NamedQuery(name = "Permisos.findAll", query = "SELECT p FROM Permisos p")
+    , @NamedQuery(name = "Permisos.findByPerfilesId", query = "SELECT p FROM Permisos p WHERE p.permisosPK.perfilesId = :perfilesId")
+    , @NamedQuery(name = "Permisos.findByModulosId", query = "SELECT p FROM Permisos p WHERE p.permisosPK.modulosId = :modulosId")
+    , @NamedQuery(name = "Permisos.findByPrivilegios", query = "SELECT p FROM Permisos p WHERE p.privilegios = :privilegios")})
 public class Permisos implements Serializable {
 
     private static final long serialVersionUID = 1L;

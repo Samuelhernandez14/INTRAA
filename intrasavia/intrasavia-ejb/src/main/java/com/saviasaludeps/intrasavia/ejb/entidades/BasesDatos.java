@@ -28,25 +28,25 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "bases_datos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "BasesDatos.findAll", query = "SELECT b FROM BasesDatos b"),
-    @NamedQuery(name = "BasesDatos.findById", query = "SELECT b FROM BasesDatos b WHERE b.id = :id"),
-    @NamedQuery(name = "BasesDatos.findByTipo", query = "SELECT b FROM BasesDatos b WHERE b.tipo = :tipo"),
-    @NamedQuery(name = "BasesDatos.findByCadena", query = "SELECT b FROM BasesDatos b WHERE b.cadena = :cadena"),
-    @NamedQuery(name = "BasesDatos.findByNombre", query = "SELECT b FROM BasesDatos b WHERE b.nombre = :nombre"),
-    @NamedQuery(name = "BasesDatos.findByUsuario", query = "SELECT b FROM BasesDatos b WHERE b.usuario = :usuario"),
-    @NamedQuery(name = "BasesDatos.findByContrasena", query = "SELECT b FROM BasesDatos b WHERE b.contrasena = :contrasena"),
-    @NamedQuery(name = "BasesDatos.findByUsuarioCrea", query = "SELECT b FROM BasesDatos b WHERE b.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "BasesDatos.findByTerminalCrea", query = "SELECT b FROM BasesDatos b WHERE b.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "BasesDatos.findByFechaHoraCrea", query = "SELECT b FROM BasesDatos b WHERE b.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "BasesDatos.findByUsuarioModifica", query = "SELECT b FROM BasesDatos b WHERE b.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "BasesDatos.findByTerminalModifica", query = "SELECT b FROM BasesDatos b WHERE b.terminalModifica = :terminalModifica"),
-    @NamedQuery(name = "BasesDatos.findByFechaHoraModifica", query = "SELECT b FROM BasesDatos b WHERE b.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "BasesDatos.findAll", query = "SELECT b FROM BasesDatos b")
+    , @NamedQuery(name = "BasesDatos.findById", query = "SELECT b FROM BasesDatos b WHERE b.id = :id")
+    , @NamedQuery(name = "BasesDatos.findByTipo", query = "SELECT b FROM BasesDatos b WHERE b.tipo = :tipo")
+    , @NamedQuery(name = "BasesDatos.findByCadena", query = "SELECT b FROM BasesDatos b WHERE b.cadena = :cadena")
+    , @NamedQuery(name = "BasesDatos.findByNombre", query = "SELECT b FROM BasesDatos b WHERE b.nombre = :nombre")
+    , @NamedQuery(name = "BasesDatos.findByUsuario", query = "SELECT b FROM BasesDatos b WHERE b.usuario = :usuario")
+    , @NamedQuery(name = "BasesDatos.findByContrasena", query = "SELECT b FROM BasesDatos b WHERE b.contrasena = :contrasena")
+    , @NamedQuery(name = "BasesDatos.findByUsuarioCrea", query = "SELECT b FROM BasesDatos b WHERE b.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "BasesDatos.findByTerminalCrea", query = "SELECT b FROM BasesDatos b WHERE b.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "BasesDatos.findByFechaHoraCrea", query = "SELECT b FROM BasesDatos b WHERE b.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "BasesDatos.findByUsuarioModifica", query = "SELECT b FROM BasesDatos b WHERE b.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "BasesDatos.findByTerminalModifica", query = "SELECT b FROM BasesDatos b WHERE b.terminalModifica = :terminalModifica")
+    , @NamedQuery(name = "BasesDatos.findByFechaHoraModifica", query = "SELECT b FROM BasesDatos b WHERE b.fechaHoraModifica = :fechaHoraModifica")})
 public class BasesDatos implements Serializable {
 
     private static final long serialVersionUID = 1L;

@@ -30,32 +30,32 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "tareas")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Tareas.findAll", query = "SELECT t FROM Tareas t"),
-    @NamedQuery(name = "Tareas.findById", query = "SELECT t FROM Tareas t WHERE t.id = :id"),
-    @NamedQuery(name = "Tareas.findByTipoElemento", query = "SELECT t FROM Tareas t WHERE t.tipoElemento = :tipoElemento"),
-    @NamedQuery(name = "Tareas.findByEstado", query = "SELECT t FROM Tareas t WHERE t.estado = :estado"),
-    @NamedQuery(name = "Tareas.findByNombre", query = "SELECT t FROM Tareas t WHERE t.nombre = :nombre"),
-    @NamedQuery(name = "Tareas.findByDescripcion", query = "SELECT t FROM Tareas t WHERE t.descripcion = :descripcion"),
-    @NamedQuery(name = "Tareas.findByRecurrencia", query = "SELECT t FROM Tareas t WHERE t.recurrencia = :recurrencia"),
-    @NamedQuery(name = "Tareas.findByFechaInicio", query = "SELECT t FROM Tareas t WHERE t.fechaInicio = :fechaInicio"),
-    @NamedQuery(name = "Tareas.findByFechaFin", query = "SELECT t FROM Tareas t WHERE t.fechaFin = :fechaFin"),
-    @NamedQuery(name = "Tareas.findByFechaInicioReal", query = "SELECT t FROM Tareas t WHERE t.fechaInicioReal = :fechaInicioReal"),
-    @NamedQuery(name = "Tareas.findByFechaFinReal", query = "SELECT t FROM Tareas t WHERE t.fechaFinReal = :fechaFinReal"),
-    @NamedQuery(name = "Tareas.findByMaeEstado", query = "SELECT t FROM Tareas t WHERE t.maeEstado = :maeEstado"),
-    @NamedQuery(name = "Tareas.findByPriorizacion", query = "SELECT t FROM Tareas t WHERE t.priorizacion = :priorizacion"),
-    @NamedQuery(name = "Tareas.findByAvance", query = "SELECT t FROM Tareas t WHERE t.avance = :avance"),
-    @NamedQuery(name = "Tareas.findByUsuarioCrea", query = "SELECT t FROM Tareas t WHERE t.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "Tareas.findByTerminalCrea", query = "SELECT t FROM Tareas t WHERE t.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "Tareas.findByFechaHoraCrea", query = "SELECT t FROM Tareas t WHERE t.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "Tareas.findByUsuarioModifica", query = "SELECT t FROM Tareas t WHERE t.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "Tareas.findByTerminalModifica", query = "SELECT t FROM Tareas t WHERE t.terminalModifica = :terminalModifica"),
-    @NamedQuery(name = "Tareas.findByFechaHoraModifica", query = "SELECT t FROM Tareas t WHERE t.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "Tareas.findAll", query = "SELECT t FROM Tareas t")
+    , @NamedQuery(name = "Tareas.findById", query = "SELECT t FROM Tareas t WHERE t.id = :id")
+    , @NamedQuery(name = "Tareas.findByTipoElemento", query = "SELECT t FROM Tareas t WHERE t.tipoElemento = :tipoElemento")
+    , @NamedQuery(name = "Tareas.findByEstado", query = "SELECT t FROM Tareas t WHERE t.estado = :estado")
+    , @NamedQuery(name = "Tareas.findByNombre", query = "SELECT t FROM Tareas t WHERE t.nombre = :nombre")
+    , @NamedQuery(name = "Tareas.findByDescripcion", query = "SELECT t FROM Tareas t WHERE t.descripcion = :descripcion")
+    , @NamedQuery(name = "Tareas.findByRecurrencia", query = "SELECT t FROM Tareas t WHERE t.recurrencia = :recurrencia")
+    , @NamedQuery(name = "Tareas.findByFechaInicio", query = "SELECT t FROM Tareas t WHERE t.fechaInicio = :fechaInicio")
+    , @NamedQuery(name = "Tareas.findByFechaFin", query = "SELECT t FROM Tareas t WHERE t.fechaFin = :fechaFin")
+    , @NamedQuery(name = "Tareas.findByFechaInicioReal", query = "SELECT t FROM Tareas t WHERE t.fechaInicioReal = :fechaInicioReal")
+    , @NamedQuery(name = "Tareas.findByFechaFinReal", query = "SELECT t FROM Tareas t WHERE t.fechaFinReal = :fechaFinReal")
+    , @NamedQuery(name = "Tareas.findByMaeEstado", query = "SELECT t FROM Tareas t WHERE t.maeEstado = :maeEstado")
+    , @NamedQuery(name = "Tareas.findByPriorizacion", query = "SELECT t FROM Tareas t WHERE t.priorizacion = :priorizacion")
+    , @NamedQuery(name = "Tareas.findByAvance", query = "SELECT t FROM Tareas t WHERE t.avance = :avance")
+    , @NamedQuery(name = "Tareas.findByUsuarioCrea", query = "SELECT t FROM Tareas t WHERE t.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "Tareas.findByTerminalCrea", query = "SELECT t FROM Tareas t WHERE t.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "Tareas.findByFechaHoraCrea", query = "SELECT t FROM Tareas t WHERE t.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "Tareas.findByUsuarioModifica", query = "SELECT t FROM Tareas t WHERE t.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "Tareas.findByTerminalModifica", query = "SELECT t FROM Tareas t WHERE t.terminalModifica = :terminalModifica")
+    , @NamedQuery(name = "Tareas.findByFechaHoraModifica", query = "SELECT t FROM Tareas t WHERE t.fechaHoraModifica = :fechaHoraModifica")})
 public class Tareas implements Serializable {
 
     private static final long serialVersionUID = 1L;

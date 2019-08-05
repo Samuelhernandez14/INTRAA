@@ -21,17 +21,17 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "semaforos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Semaforos.findAll", query = "SELECT s FROM Semaforos s"),
-    @NamedQuery(name = "Semaforos.findById", query = "SELECT s FROM Semaforos s WHERE s.id = :id"),
-    @NamedQuery(name = "Semaforos.findByNombre", query = "SELECT s FROM Semaforos s WHERE s.nombre = :nombre"),
-    @NamedQuery(name = "Semaforos.findByTiempo", query = "SELECT s FROM Semaforos s WHERE s.tiempo = :tiempo"),
-    @NamedQuery(name = "Semaforos.findByColor", query = "SELECT s FROM Semaforos s WHERE s.color = :color")})
+    @NamedQuery(name = "Semaforos.findAll", query = "SELECT s FROM Semaforos s")
+    , @NamedQuery(name = "Semaforos.findById", query = "SELECT s FROM Semaforos s WHERE s.id = :id")
+    , @NamedQuery(name = "Semaforos.findByNombre", query = "SELECT s FROM Semaforos s WHERE s.nombre = :nombre")
+    , @NamedQuery(name = "Semaforos.findByTiempo", query = "SELECT s FROM Semaforos s WHERE s.tiempo = :tiempo")
+    , @NamedQuery(name = "Semaforos.findByColor", query = "SELECT s FROM Semaforos s WHERE s.color = :color")})
 public class Semaforos implements Serializable {
 
     private static final long serialVersionUID = 1L;

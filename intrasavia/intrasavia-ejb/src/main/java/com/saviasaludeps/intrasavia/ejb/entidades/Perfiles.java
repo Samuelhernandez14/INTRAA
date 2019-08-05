@@ -28,23 +28,23 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "perfiles")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Perfiles.findAll", query = "SELECT p FROM Perfiles p"),
-    @NamedQuery(name = "Perfiles.findById", query = "SELECT p FROM Perfiles p WHERE p.id = :id"),
-    @NamedQuery(name = "Perfiles.findByNombre", query = "SELECT p FROM Perfiles p WHERE p.nombre = :nombre"),
-    @NamedQuery(name = "Perfiles.findByDescripcion", query = "SELECT p FROM Perfiles p WHERE p.descripcion = :descripcion"),
-    @NamedQuery(name = "Perfiles.findByActivo", query = "SELECT p FROM Perfiles p WHERE p.activo = :activo"),
-    @NamedQuery(name = "Perfiles.findByUsuarioCrea", query = "SELECT p FROM Perfiles p WHERE p.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "Perfiles.findByTerminalCrea", query = "SELECT p FROM Perfiles p WHERE p.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "Perfiles.findByFechaHoraCrea", query = "SELECT p FROM Perfiles p WHERE p.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "Perfiles.findByUsuarioModifica", query = "SELECT p FROM Perfiles p WHERE p.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "Perfiles.findByTerminalModifica", query = "SELECT p FROM Perfiles p WHERE p.terminalModifica = :terminalModifica"),
-    @NamedQuery(name = "Perfiles.findByFechaHoraModifica", query = "SELECT p FROM Perfiles p WHERE p.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "Perfiles.findAll", query = "SELECT p FROM Perfiles p")
+    , @NamedQuery(name = "Perfiles.findById", query = "SELECT p FROM Perfiles p WHERE p.id = :id")
+    , @NamedQuery(name = "Perfiles.findByNombre", query = "SELECT p FROM Perfiles p WHERE p.nombre = :nombre")
+    , @NamedQuery(name = "Perfiles.findByDescripcion", query = "SELECT p FROM Perfiles p WHERE p.descripcion = :descripcion")
+    , @NamedQuery(name = "Perfiles.findByActivo", query = "SELECT p FROM Perfiles p WHERE p.activo = :activo")
+    , @NamedQuery(name = "Perfiles.findByUsuarioCrea", query = "SELECT p FROM Perfiles p WHERE p.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "Perfiles.findByTerminalCrea", query = "SELECT p FROM Perfiles p WHERE p.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "Perfiles.findByFechaHoraCrea", query = "SELECT p FROM Perfiles p WHERE p.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "Perfiles.findByUsuarioModifica", query = "SELECT p FROM Perfiles p WHERE p.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "Perfiles.findByTerminalModifica", query = "SELECT p FROM Perfiles p WHERE p.terminalModifica = :terminalModifica")
+    , @NamedQuery(name = "Perfiles.findByFechaHoraModifica", query = "SELECT p FROM Perfiles p WHERE p.fechaHoraModifica = :fechaHoraModifica")})
 public class Perfiles implements Serializable {
 
     private static final long serialVersionUID = 1L;

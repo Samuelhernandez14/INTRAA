@@ -27,21 +27,21 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "ws_transacciones")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "WsTransacciones.findAll", query = "SELECT w FROM WsTransacciones w"),
-    @NamedQuery(name = "WsTransacciones.findById", query = "SELECT w FROM WsTransacciones w WHERE w.id = :id"),
-    @NamedQuery(name = "WsTransacciones.findByEstado", query = "SELECT w FROM WsTransacciones w WHERE w.estado = :estado"),
-    @NamedQuery(name = "WsTransacciones.findByIpSolicitud", query = "SELECT w FROM WsTransacciones w WHERE w.ipSolicitud = :ipSolicitud"),
-    @NamedQuery(name = "WsTransacciones.findByUsuario", query = "SELECT w FROM WsTransacciones w WHERE w.usuario = :usuario"),
-    @NamedQuery(name = "WsTransacciones.findByToken", query = "SELECT w FROM WsTransacciones w WHERE w.token = :token"),
-    @NamedQuery(name = "WsTransacciones.findByFechaHoraSolicitud", query = "SELECT w FROM WsTransacciones w WHERE w.fechaHoraSolicitud = :fechaHoraSolicitud"),
-    @NamedQuery(name = "WsTransacciones.findByFechaHoraRespuesta", query = "SELECT w FROM WsTransacciones w WHERE w.fechaHoraRespuesta = :fechaHoraRespuesta"),
-    @NamedQuery(name = "WsTransacciones.findByContingencia", query = "SELECT w FROM WsTransacciones w WHERE w.contingencia = :contingencia")})
+    @NamedQuery(name = "WsTransacciones.findAll", query = "SELECT w FROM WsTransacciones w")
+    , @NamedQuery(name = "WsTransacciones.findById", query = "SELECT w FROM WsTransacciones w WHERE w.id = :id")
+    , @NamedQuery(name = "WsTransacciones.findByEstado", query = "SELECT w FROM WsTransacciones w WHERE w.estado = :estado")
+    , @NamedQuery(name = "WsTransacciones.findByIpSolicitud", query = "SELECT w FROM WsTransacciones w WHERE w.ipSolicitud = :ipSolicitud")
+    , @NamedQuery(name = "WsTransacciones.findByUsuario", query = "SELECT w FROM WsTransacciones w WHERE w.usuario = :usuario")
+    , @NamedQuery(name = "WsTransacciones.findByToken", query = "SELECT w FROM WsTransacciones w WHERE w.token = :token")
+    , @NamedQuery(name = "WsTransacciones.findByFechaHoraSolicitud", query = "SELECT w FROM WsTransacciones w WHERE w.fechaHoraSolicitud = :fechaHoraSolicitud")
+    , @NamedQuery(name = "WsTransacciones.findByFechaHoraRespuesta", query = "SELECT w FROM WsTransacciones w WHERE w.fechaHoraRespuesta = :fechaHoraRespuesta")
+    , @NamedQuery(name = "WsTransacciones.findByContingencia", query = "SELECT w FROM WsTransacciones w WHERE w.contingencia = :contingencia")})
 public class WsTransacciones implements Serializable {
 
     private static final long serialVersionUID = 1L;

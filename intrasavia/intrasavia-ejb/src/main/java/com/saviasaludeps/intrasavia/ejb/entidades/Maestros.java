@@ -26,25 +26,25 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "maestros")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Maestros.findAll", query = "SELECT m FROM Maestros m"),
-    @NamedQuery(name = "Maestros.findById", query = "SELECT m FROM Maestros m WHERE m.id = :id"),
-    @NamedQuery(name = "Maestros.findByNombre", query = "SELECT m FROM Maestros m WHERE m.nombre = :nombre"),
-    @NamedQuery(name = "Maestros.findByTipo", query = "SELECT m FROM Maestros m WHERE m.tipo = :tipo"),
-    @NamedQuery(name = "Maestros.findByValor", query = "SELECT m FROM Maestros m WHERE m.valor = :valor"),
-    @NamedQuery(name = "Maestros.findByDescripcion", query = "SELECT m FROM Maestros m WHERE m.descripcion = :descripcion"),
-    @NamedQuery(name = "Maestros.findByActivo", query = "SELECT m FROM Maestros m WHERE m.activo = :activo"),
-    @NamedQuery(name = "Maestros.findByUsuarioCrea", query = "SELECT m FROM Maestros m WHERE m.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "Maestros.findByTerminalCrea", query = "SELECT m FROM Maestros m WHERE m.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "Maestros.findByFechaHoraCrea", query = "SELECT m FROM Maestros m WHERE m.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "Maestros.findByUsuarioModifica", query = "SELECT m FROM Maestros m WHERE m.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "Maestros.findByTerminalModifica", query = "SELECT m FROM Maestros m WHERE m.terminalModifica = :terminalModifica"),
-    @NamedQuery(name = "Maestros.findByFechaHoraModifica", query = "SELECT m FROM Maestros m WHERE m.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "Maestros.findAll", query = "SELECT m FROM Maestros m")
+    , @NamedQuery(name = "Maestros.findById", query = "SELECT m FROM Maestros m WHERE m.id = :id")
+    , @NamedQuery(name = "Maestros.findByNombre", query = "SELECT m FROM Maestros m WHERE m.nombre = :nombre")
+    , @NamedQuery(name = "Maestros.findByTipo", query = "SELECT m FROM Maestros m WHERE m.tipo = :tipo")
+    , @NamedQuery(name = "Maestros.findByValor", query = "SELECT m FROM Maestros m WHERE m.valor = :valor")
+    , @NamedQuery(name = "Maestros.findByDescripcion", query = "SELECT m FROM Maestros m WHERE m.descripcion = :descripcion")
+    , @NamedQuery(name = "Maestros.findByActivo", query = "SELECT m FROM Maestros m WHERE m.activo = :activo")
+    , @NamedQuery(name = "Maestros.findByUsuarioCrea", query = "SELECT m FROM Maestros m WHERE m.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "Maestros.findByTerminalCrea", query = "SELECT m FROM Maestros m WHERE m.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "Maestros.findByFechaHoraCrea", query = "SELECT m FROM Maestros m WHERE m.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "Maestros.findByUsuarioModifica", query = "SELECT m FROM Maestros m WHERE m.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "Maestros.findByTerminalModifica", query = "SELECT m FROM Maestros m WHERE m.terminalModifica = :terminalModifica")
+    , @NamedQuery(name = "Maestros.findByFechaHoraModifica", query = "SELECT m FROM Maestros m WHERE m.fechaHoraModifica = :fechaHoraModifica")})
 public class Maestros implements Serializable {
 
     private static final long serialVersionUID = 1L;

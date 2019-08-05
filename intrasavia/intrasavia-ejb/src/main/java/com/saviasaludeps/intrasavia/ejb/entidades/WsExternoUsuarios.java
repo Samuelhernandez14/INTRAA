@@ -29,23 +29,23 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "ws_externo_usuarios")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "WsExternoUsuarios.findAll", query = "SELECT w FROM WsExternoUsuarios w"),
-    @NamedQuery(name = "WsExternoUsuarios.findById", query = "SELECT w FROM WsExternoUsuarios w WHERE w.id = :id"),
-    @NamedQuery(name = "WsExternoUsuarios.findByNombre", query = "SELECT w FROM WsExternoUsuarios w WHERE w.nombre = :nombre"),
-    @NamedQuery(name = "WsExternoUsuarios.findByDescripcion", query = "SELECT w FROM WsExternoUsuarios w WHERE w.descripcion = :descripcion"),
-    @NamedQuery(name = "WsExternoUsuarios.findByUrl", query = "SELECT w FROM WsExternoUsuarios w WHERE w.url = :url"),
-    @NamedQuery(name = "WsExternoUsuarios.findByUsuarioCrea", query = "SELECT w FROM WsExternoUsuarios w WHERE w.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "WsExternoUsuarios.findByTerminalCrea", query = "SELECT w FROM WsExternoUsuarios w WHERE w.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "WsExternoUsuarios.findByFechaHoraCrea", query = "SELECT w FROM WsExternoUsuarios w WHERE w.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "WsExternoUsuarios.findByUsuarioModifica", query = "SELECT w FROM WsExternoUsuarios w WHERE w.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "WsExternoUsuarios.findByTerminalModdifica", query = "SELECT w FROM WsExternoUsuarios w WHERE w.terminalModdifica = :terminalModdifica"),
-    @NamedQuery(name = "WsExternoUsuarios.findByFechaHoraModifica", query = "SELECT w FROM WsExternoUsuarios w WHERE w.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "WsExternoUsuarios.findAll", query = "SELECT w FROM WsExternoUsuarios w")
+    , @NamedQuery(name = "WsExternoUsuarios.findById", query = "SELECT w FROM WsExternoUsuarios w WHERE w.id = :id")
+    , @NamedQuery(name = "WsExternoUsuarios.findByNombre", query = "SELECT w FROM WsExternoUsuarios w WHERE w.nombre = :nombre")
+    , @NamedQuery(name = "WsExternoUsuarios.findByDescripcion", query = "SELECT w FROM WsExternoUsuarios w WHERE w.descripcion = :descripcion")
+    , @NamedQuery(name = "WsExternoUsuarios.findByUrl", query = "SELECT w FROM WsExternoUsuarios w WHERE w.url = :url")
+    , @NamedQuery(name = "WsExternoUsuarios.findByUsuarioCrea", query = "SELECT w FROM WsExternoUsuarios w WHERE w.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "WsExternoUsuarios.findByTerminalCrea", query = "SELECT w FROM WsExternoUsuarios w WHERE w.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "WsExternoUsuarios.findByFechaHoraCrea", query = "SELECT w FROM WsExternoUsuarios w WHERE w.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "WsExternoUsuarios.findByUsuarioModifica", query = "SELECT w FROM WsExternoUsuarios w WHERE w.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "WsExternoUsuarios.findByTerminalModdifica", query = "SELECT w FROM WsExternoUsuarios w WHERE w.terminalModdifica = :terminalModdifica")
+    , @NamedQuery(name = "WsExternoUsuarios.findByFechaHoraModifica", query = "SELECT w FROM WsExternoUsuarios w WHERE w.fechaHoraModifica = :fechaHoraModifica")})
 public class WsExternoUsuarios implements Serializable {
 
     private static final long serialVersionUID = 1L;

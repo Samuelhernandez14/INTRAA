@@ -26,20 +26,20 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "ws_tokens")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "WsTokens.findAll", query = "SELECT w FROM WsTokens w"),
-    @NamedQuery(name = "WsTokens.findById", query = "SELECT w FROM WsTokens w WHERE w.id = :id"),
-    @NamedQuery(name = "WsTokens.findByToken", query = "SELECT w FROM WsTokens w WHERE w.token = :token"),
-    @NamedQuery(name = "WsTokens.findByFechaHoraInicio", query = "SELECT w FROM WsTokens w WHERE w.fechaHoraInicio = :fechaHoraInicio"),
-    @NamedQuery(name = "WsTokens.findByTiempo", query = "SELECT w FROM WsTokens w WHERE w.tiempo = :tiempo"),
-    @NamedQuery(name = "WsTokens.findByFechaHoraFin", query = "SELECT w FROM WsTokens w WHERE w.fechaHoraFin = :fechaHoraFin"),
-    @NamedQuery(name = "WsTokens.findByIpSolicita", query = "SELECT w FROM WsTokens w WHERE w.ipSolicita = :ipSolicita"),
-    @NamedQuery(name = "WsTokens.findByTransacciones", query = "SELECT w FROM WsTokens w WHERE w.transacciones = :transacciones")})
+    @NamedQuery(name = "WsTokens.findAll", query = "SELECT w FROM WsTokens w")
+    , @NamedQuery(name = "WsTokens.findById", query = "SELECT w FROM WsTokens w WHERE w.id = :id")
+    , @NamedQuery(name = "WsTokens.findByToken", query = "SELECT w FROM WsTokens w WHERE w.token = :token")
+    , @NamedQuery(name = "WsTokens.findByFechaHoraInicio", query = "SELECT w FROM WsTokens w WHERE w.fechaHoraInicio = :fechaHoraInicio")
+    , @NamedQuery(name = "WsTokens.findByTiempo", query = "SELECT w FROM WsTokens w WHERE w.tiempo = :tiempo")
+    , @NamedQuery(name = "WsTokens.findByFechaHoraFin", query = "SELECT w FROM WsTokens w WHERE w.fechaHoraFin = :fechaHoraFin")
+    , @NamedQuery(name = "WsTokens.findByIpSolicita", query = "SELECT w FROM WsTokens w WHERE w.ipSolicita = :ipSolicita")
+    , @NamedQuery(name = "WsTokens.findByTransacciones", query = "SELECT w FROM WsTokens w WHERE w.transacciones = :transacciones")})
 public class WsTokens implements Serializable {
 
     private static final long serialVersionUID = 1L;

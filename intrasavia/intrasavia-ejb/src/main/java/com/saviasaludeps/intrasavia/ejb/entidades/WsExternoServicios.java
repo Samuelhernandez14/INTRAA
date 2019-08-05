@@ -26,16 +26,16 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "ws_externo_servicios")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "WsExternoServicios.findAll", query = "SELECT w FROM WsExternoServicios w"),
-    @NamedQuery(name = "WsExternoServicios.findById", query = "SELECT w FROM WsExternoServicios w WHERE w.id = :id"),
-    @NamedQuery(name = "WsExternoServicios.findByNombre", query = "SELECT w FROM WsExternoServicios w WHERE w.nombre = :nombre"),
-    @NamedQuery(name = "WsExternoServicios.findByTipo", query = "SELECT w FROM WsExternoServicios w WHERE w.tipo = :tipo")})
+    @NamedQuery(name = "WsExternoServicios.findAll", query = "SELECT w FROM WsExternoServicios w")
+    , @NamedQuery(name = "WsExternoServicios.findById", query = "SELECT w FROM WsExternoServicios w WHERE w.id = :id")
+    , @NamedQuery(name = "WsExternoServicios.findByNombre", query = "SELECT w FROM WsExternoServicios w WHERE w.nombre = :nombre")
+    , @NamedQuery(name = "WsExternoServicios.findByTipo", query = "SELECT w FROM WsExternoServicios w WHERE w.tipo = :tipo")})
 public class WsExternoServicios implements Serializable {
 
     private static final long serialVersionUID = 1L;

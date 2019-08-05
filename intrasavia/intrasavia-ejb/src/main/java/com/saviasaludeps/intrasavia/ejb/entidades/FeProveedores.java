@@ -30,30 +30,30 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "fe_proveedores")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "FeProveedores.findAll", query = "SELECT f FROM FeProveedores f"),
-    @NamedQuery(name = "FeProveedores.findById", query = "SELECT f FROM FeProveedores f WHERE f.id = :id"),
-    @NamedQuery(name = "FeProveedores.findByMaeTipoDocumento", query = "SELECT f FROM FeProveedores f WHERE f.maeTipoDocumento = :maeTipoDocumento"),
-    @NamedQuery(name = "FeProveedores.findByDocumento", query = "SELECT f FROM FeProveedores f WHERE f.documento = :documento"),
-    @NamedQuery(name = "FeProveedores.findByRazonSocial", query = "SELECT f FROM FeProveedores f WHERE f.razonSocial = :razonSocial"),
-    @NamedQuery(name = "FeProveedores.findByNombreComercial", query = "SELECT f FROM FeProveedores f WHERE f.nombreComercial = :nombreComercial"),
-    @NamedQuery(name = "FeProveedores.findByCodigoPrestador", query = "SELECT f FROM FeProveedores f WHERE f.codigoPrestador = :codigoPrestador"),
-    @NamedQuery(name = "FeProveedores.findBySalud", query = "SELECT f FROM FeProveedores f WHERE f.salud = :salud"),
-    @NamedQuery(name = "FeProveedores.findByAdmin", query = "SELECT f FROM FeProveedores f WHERE f.admin = :admin"),
-    @NamedQuery(name = "FeProveedores.findByCorreoElectronico", query = "SELECT f FROM FeProveedores f WHERE f.correoElectronico = :correoElectronico"),
-    @NamedQuery(name = "FeProveedores.findByTelefono", query = "SELECT f FROM FeProveedores f WHERE f.telefono = :telefono"),
-    @NamedQuery(name = "FeProveedores.findByDireccion", query = "SELECT f FROM FeProveedores f WHERE f.direccion = :direccion"),
-    @NamedQuery(name = "FeProveedores.findByUsuarioCrea", query = "SELECT f FROM FeProveedores f WHERE f.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "FeProveedores.findByTerminalCrea", query = "SELECT f FROM FeProveedores f WHERE f.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "FeProveedores.findByFechaHoraCrea", query = "SELECT f FROM FeProveedores f WHERE f.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "FeProveedores.findByUsuarioModifica", query = "SELECT f FROM FeProveedores f WHERE f.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "FeProveedores.findByTerminalModifica", query = "SELECT f FROM FeProveedores f WHERE f.terminalModifica = :terminalModifica"),
-    @NamedQuery(name = "FeProveedores.findByFechaHoraModifica", query = "SELECT f FROM FeProveedores f WHERE f.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "FeProveedores.findAll", query = "SELECT f FROM FeProveedores f")
+    , @NamedQuery(name = "FeProveedores.findById", query = "SELECT f FROM FeProveedores f WHERE f.id = :id")
+    , @NamedQuery(name = "FeProveedores.findByMaeTipoDocumento", query = "SELECT f FROM FeProveedores f WHERE f.maeTipoDocumento = :maeTipoDocumento")
+    , @NamedQuery(name = "FeProveedores.findByDocumento", query = "SELECT f FROM FeProveedores f WHERE f.documento = :documento")
+    , @NamedQuery(name = "FeProveedores.findByRazonSocial", query = "SELECT f FROM FeProveedores f WHERE f.razonSocial = :razonSocial")
+    , @NamedQuery(name = "FeProveedores.findByNombreComercial", query = "SELECT f FROM FeProveedores f WHERE f.nombreComercial = :nombreComercial")
+    , @NamedQuery(name = "FeProveedores.findByCodigoPrestador", query = "SELECT f FROM FeProveedores f WHERE f.codigoPrestador = :codigoPrestador")
+    , @NamedQuery(name = "FeProveedores.findBySalud", query = "SELECT f FROM FeProveedores f WHERE f.salud = :salud")
+    , @NamedQuery(name = "FeProveedores.findByAdmin", query = "SELECT f FROM FeProveedores f WHERE f.admin = :admin")
+    , @NamedQuery(name = "FeProveedores.findByCorreoElectronico", query = "SELECT f FROM FeProveedores f WHERE f.correoElectronico = :correoElectronico")
+    , @NamedQuery(name = "FeProveedores.findByTelefono", query = "SELECT f FROM FeProveedores f WHERE f.telefono = :telefono")
+    , @NamedQuery(name = "FeProveedores.findByDireccion", query = "SELECT f FROM FeProveedores f WHERE f.direccion = :direccion")
+    , @NamedQuery(name = "FeProveedores.findByUsuarioCrea", query = "SELECT f FROM FeProveedores f WHERE f.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "FeProveedores.findByTerminalCrea", query = "SELECT f FROM FeProveedores f WHERE f.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "FeProveedores.findByFechaHoraCrea", query = "SELECT f FROM FeProveedores f WHERE f.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "FeProveedores.findByUsuarioModifica", query = "SELECT f FROM FeProveedores f WHERE f.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "FeProveedores.findByTerminalModifica", query = "SELECT f FROM FeProveedores f WHERE f.terminalModifica = :terminalModifica")
+    , @NamedQuery(name = "FeProveedores.findByFechaHoraModifica", query = "SELECT f FROM FeProveedores f WHERE f.fechaHoraModifica = :fechaHoraModifica")})
 public class FeProveedores implements Serializable {
 
     private static final long serialVersionUID = 1L;

@@ -21,14 +21,14 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "ws_conexiones_servicios")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "WsConexionesServicios.findAll", query = "SELECT w FROM WsConexionesServicios w"),
-    @NamedQuery(name = "WsConexionesServicios.findById", query = "SELECT w FROM WsConexionesServicios w WHERE w.id = :id")})
+    @NamedQuery(name = "WsConexionesServicios.findAll", query = "SELECT w FROM WsConexionesServicios w")
+    , @NamedQuery(name = "WsConexionesServicios.findById", query = "SELECT w FROM WsConexionesServicios w WHERE w.id = :id")})
 public class WsConexionesServicios implements Serializable {
 
     private static final long serialVersionUID = 1L;

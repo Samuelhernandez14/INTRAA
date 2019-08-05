@@ -28,27 +28,27 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "ws_conexiones")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "WsConexiones.findAll", query = "SELECT w FROM WsConexiones w"),
-    @NamedQuery(name = "WsConexiones.findById", query = "SELECT w FROM WsConexiones w WHERE w.id = :id"),
-    @NamedQuery(name = "WsConexiones.findByNombre", query = "SELECT w FROM WsConexiones w WHERE w.nombre = :nombre"),
-    @NamedQuery(name = "WsConexiones.findByTipoAutenticacion", query = "SELECT w FROM WsConexiones w WHERE w.tipoAutenticacion = :tipoAutenticacion"),
-    @NamedQuery(name = "WsConexiones.findByUsuario", query = "SELECT w FROM WsConexiones w WHERE w.usuario = :usuario"),
-    @NamedQuery(name = "WsConexiones.findByContrasena", query = "SELECT w FROM WsConexiones w WHERE w.contrasena = :contrasena"),
-    @NamedQuery(name = "WsConexiones.findByLlave", query = "SELECT w FROM WsConexiones w WHERE w.llave = :llave"),
-    @NamedQuery(name = "WsConexiones.findByIp", query = "SELECT w FROM WsConexiones w WHERE w.ip = :ip"),
-    @NamedQuery(name = "WsConexiones.findByActivo", query = "SELECT w FROM WsConexiones w WHERE w.activo = :activo"),
-    @NamedQuery(name = "WsConexiones.findByUsuarioCrea", query = "SELECT w FROM WsConexiones w WHERE w.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "WsConexiones.findByTerminalCrea", query = "SELECT w FROM WsConexiones w WHERE w.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "WsConexiones.findByFechaHoraCrea", query = "SELECT w FROM WsConexiones w WHERE w.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "WsConexiones.findByUsuarioModifica", query = "SELECT w FROM WsConexiones w WHERE w.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "WsConexiones.findByTerminalModifica", query = "SELECT w FROM WsConexiones w WHERE w.terminalModifica = :terminalModifica"),
-    @NamedQuery(name = "WsConexiones.findByFechaHoraModifica", query = "SELECT w FROM WsConexiones w WHERE w.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "WsConexiones.findAll", query = "SELECT w FROM WsConexiones w")
+    , @NamedQuery(name = "WsConexiones.findById", query = "SELECT w FROM WsConexiones w WHERE w.id = :id")
+    , @NamedQuery(name = "WsConexiones.findByNombre", query = "SELECT w FROM WsConexiones w WHERE w.nombre = :nombre")
+    , @NamedQuery(name = "WsConexiones.findByTipoAutenticacion", query = "SELECT w FROM WsConexiones w WHERE w.tipoAutenticacion = :tipoAutenticacion")
+    , @NamedQuery(name = "WsConexiones.findByUsuario", query = "SELECT w FROM WsConexiones w WHERE w.usuario = :usuario")
+    , @NamedQuery(name = "WsConexiones.findByContrasena", query = "SELECT w FROM WsConexiones w WHERE w.contrasena = :contrasena")
+    , @NamedQuery(name = "WsConexiones.findByLlave", query = "SELECT w FROM WsConexiones w WHERE w.llave = :llave")
+    , @NamedQuery(name = "WsConexiones.findByIp", query = "SELECT w FROM WsConexiones w WHERE w.ip = :ip")
+    , @NamedQuery(name = "WsConexiones.findByActivo", query = "SELECT w FROM WsConexiones w WHERE w.activo = :activo")
+    , @NamedQuery(name = "WsConexiones.findByUsuarioCrea", query = "SELECT w FROM WsConexiones w WHERE w.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "WsConexiones.findByTerminalCrea", query = "SELECT w FROM WsConexiones w WHERE w.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "WsConexiones.findByFechaHoraCrea", query = "SELECT w FROM WsConexiones w WHERE w.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "WsConexiones.findByUsuarioModifica", query = "SELECT w FROM WsConexiones w WHERE w.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "WsConexiones.findByTerminalModifica", query = "SELECT w FROM WsConexiones w WHERE w.terminalModifica = :terminalModifica")
+    , @NamedQuery(name = "WsConexiones.findByFechaHoraModifica", query = "SELECT w FROM WsConexiones w WHERE w.fechaHoraModifica = :fechaHoraModifica")})
 public class WsConexiones implements Serializable {
 
     private static final long serialVersionUID = 1L;

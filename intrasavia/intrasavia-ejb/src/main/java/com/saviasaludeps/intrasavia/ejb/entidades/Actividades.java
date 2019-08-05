@@ -26,23 +26,23 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "actividades")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Actividades.findAll", query = "SELECT a FROM Actividades a"),
-    @NamedQuery(name = "Actividades.findById", query = "SELECT a FROM Actividades a WHERE a.id = :id"),
-    @NamedQuery(name = "Actividades.findByFechaHora", query = "SELECT a FROM Actividades a WHERE a.fechaHora = :fechaHora"),
-    @NamedQuery(name = "Actividades.findByTiempo", query = "SELECT a FROM Actividades a WHERE a.tiempo = :tiempo"),
-    @NamedQuery(name = "Actividades.findByDescripcion", query = "SELECT a FROM Actividades a WHERE a.descripcion = :descripcion"),
-    @NamedQuery(name = "Actividades.findByUsuarioCrea", query = "SELECT a FROM Actividades a WHERE a.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "Actividades.findByTerminalCrea", query = "SELECT a FROM Actividades a WHERE a.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "Actividades.findByFechaHoraCrea", query = "SELECT a FROM Actividades a WHERE a.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "Actividades.findByUsuarioModifica", query = "SELECT a FROM Actividades a WHERE a.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "Actividades.findByTerminalModifica", query = "SELECT a FROM Actividades a WHERE a.terminalModifica = :terminalModifica"),
-    @NamedQuery(name = "Actividades.findByFechaHoraModifica", query = "SELECT a FROM Actividades a WHERE a.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "Actividades.findAll", query = "SELECT a FROM Actividades a")
+    , @NamedQuery(name = "Actividades.findById", query = "SELECT a FROM Actividades a WHERE a.id = :id")
+    , @NamedQuery(name = "Actividades.findByFechaHora", query = "SELECT a FROM Actividades a WHERE a.fechaHora = :fechaHora")
+    , @NamedQuery(name = "Actividades.findByTiempo", query = "SELECT a FROM Actividades a WHERE a.tiempo = :tiempo")
+    , @NamedQuery(name = "Actividades.findByDescripcion", query = "SELECT a FROM Actividades a WHERE a.descripcion = :descripcion")
+    , @NamedQuery(name = "Actividades.findByUsuarioCrea", query = "SELECT a FROM Actividades a WHERE a.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "Actividades.findByTerminalCrea", query = "SELECT a FROM Actividades a WHERE a.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "Actividades.findByFechaHoraCrea", query = "SELECT a FROM Actividades a WHERE a.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "Actividades.findByUsuarioModifica", query = "SELECT a FROM Actividades a WHERE a.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "Actividades.findByTerminalModifica", query = "SELECT a FROM Actividades a WHERE a.terminalModifica = :terminalModifica")
+    , @NamedQuery(name = "Actividades.findByFechaHoraModifica", query = "SELECT a FROM Actividades a WHERE a.fechaHoraModifica = :fechaHoraModifica")})
 public class Actividades implements Serializable {
 
     private static final long serialVersionUID = 1L;

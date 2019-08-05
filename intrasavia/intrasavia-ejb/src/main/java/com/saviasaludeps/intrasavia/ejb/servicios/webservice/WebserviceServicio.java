@@ -45,7 +45,7 @@ public class WebserviceServicio extends GenericoServicio implements WebserviceRe
                     + "INNER JOIN cose.wsConexionesId AS co "
                     + "INNER JOIN cose.wsServiciosId AS se "
                     + "LEFT JOIN se.wsExternoServiciosId AS exse "
-                    + "INNER JOIN exse.wsExternoUsuariosId AS exus "
+                    + "LEFT JOIN exse.wsExternoUsuariosId AS exus "
                     + "WHERE co.usuario = :usuario "
                     + "AND co.contrasena = :contrasena "
                     + "AND se.id = :servicio_id ";

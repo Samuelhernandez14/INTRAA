@@ -30,22 +30,22 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "gp_agrupadores")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "GpAgrupadores.findAll", query = "SELECT g FROM GpAgrupadores g"),
-    @NamedQuery(name = "GpAgrupadores.findById", query = "SELECT g FROM GpAgrupadores g WHERE g.id = :id"),
-    @NamedQuery(name = "GpAgrupadores.findByNombre", query = "SELECT g FROM GpAgrupadores g WHERE g.nombre = :nombre"),
-    @NamedQuery(name = "GpAgrupadores.findByDescripcion", query = "SELECT g FROM GpAgrupadores g WHERE g.descripcion = :descripcion"),
-    @NamedQuery(name = "GpAgrupadores.findByUsuarioCrea", query = "SELECT g FROM GpAgrupadores g WHERE g.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "GpAgrupadores.findByTerminalCrea", query = "SELECT g FROM GpAgrupadores g WHERE g.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "GpAgrupadores.findByFechaHoraCrea", query = "SELECT g FROM GpAgrupadores g WHERE g.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "GpAgrupadores.findByUsuarioModifica", query = "SELECT g FROM GpAgrupadores g WHERE g.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "GpAgrupadores.findByTerminalModifica", query = "SELECT g FROM GpAgrupadores g WHERE g.terminalModifica = :terminalModifica"),
-    @NamedQuery(name = "GpAgrupadores.findByFechaHoraModifica", query = "SELECT g FROM GpAgrupadores g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "GpAgrupadores.findAll", query = "SELECT g FROM GpAgrupadores g")
+    , @NamedQuery(name = "GpAgrupadores.findById", query = "SELECT g FROM GpAgrupadores g WHERE g.id = :id")
+    , @NamedQuery(name = "GpAgrupadores.findByNombre", query = "SELECT g FROM GpAgrupadores g WHERE g.nombre = :nombre")
+    , @NamedQuery(name = "GpAgrupadores.findByDescripcion", query = "SELECT g FROM GpAgrupadores g WHERE g.descripcion = :descripcion")
+    , @NamedQuery(name = "GpAgrupadores.findByUsuarioCrea", query = "SELECT g FROM GpAgrupadores g WHERE g.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "GpAgrupadores.findByTerminalCrea", query = "SELECT g FROM GpAgrupadores g WHERE g.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "GpAgrupadores.findByFechaHoraCrea", query = "SELECT g FROM GpAgrupadores g WHERE g.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "GpAgrupadores.findByUsuarioModifica", query = "SELECT g FROM GpAgrupadores g WHERE g.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "GpAgrupadores.findByTerminalModifica", query = "SELECT g FROM GpAgrupadores g WHERE g.terminalModifica = :terminalModifica")
+    , @NamedQuery(name = "GpAgrupadores.findByFechaHoraModifica", query = "SELECT g FROM GpAgrupadores g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
 public class GpAgrupadores implements Serializable {
 
     private static final long serialVersionUID = 1L;

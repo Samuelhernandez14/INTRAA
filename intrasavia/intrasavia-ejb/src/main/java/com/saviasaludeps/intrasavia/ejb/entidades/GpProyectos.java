@@ -31,28 +31,28 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "gp_proyectos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "GpProyectos.findAll", query = "SELECT g FROM GpProyectos g"),
-    @NamedQuery(name = "GpProyectos.findById", query = "SELECT g FROM GpProyectos g WHERE g.id = :id"),
-    @NamedQuery(name = "GpProyectos.findByNombre", query = "SELECT g FROM GpProyectos g WHERE g.nombre = :nombre"),
-    @NamedQuery(name = "GpProyectos.findByDescripcion", query = "SELECT g FROM GpProyectos g WHERE g.descripcion = :descripcion"),
-    @NamedQuery(name = "GpProyectos.findByFechaInicio", query = "SELECT g FROM GpProyectos g WHERE g.fechaInicio = :fechaInicio"),
-    @NamedQuery(name = "GpProyectos.findByFechaFin", query = "SELECT g FROM GpProyectos g WHERE g.fechaFin = :fechaFin"),
-    @NamedQuery(name = "GpProyectos.findByFechaInicioReal", query = "SELECT g FROM GpProyectos g WHERE g.fechaInicioReal = :fechaInicioReal"),
-    @NamedQuery(name = "GpProyectos.findByFechaFinReal", query = "SELECT g FROM GpProyectos g WHERE g.fechaFinReal = :fechaFinReal"),
-    @NamedQuery(name = "GpProyectos.findByCosto", query = "SELECT g FROM GpProyectos g WHERE g.costo = :costo"),
-    @NamedQuery(name = "GpProyectos.findByEstado", query = "SELECT g FROM GpProyectos g WHERE g.estado = :estado"),
-    @NamedQuery(name = "GpProyectos.findByUsuarioCrea", query = "SELECT g FROM GpProyectos g WHERE g.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "GpProyectos.findByTerminalCrea", query = "SELECT g FROM GpProyectos g WHERE g.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "GpProyectos.findByFechaHoraCrea", query = "SELECT g FROM GpProyectos g WHERE g.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "GpProyectos.findByUsuarioModifica", query = "SELECT g FROM GpProyectos g WHERE g.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "GpProyectos.findByTerminalModifica", query = "SELECT g FROM GpProyectos g WHERE g.terminalModifica = :terminalModifica"),
-    @NamedQuery(name = "GpProyectos.findByFechaHoraModifica", query = "SELECT g FROM GpProyectos g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "GpProyectos.findAll", query = "SELECT g FROM GpProyectos g")
+    , @NamedQuery(name = "GpProyectos.findById", query = "SELECT g FROM GpProyectos g WHERE g.id = :id")
+    , @NamedQuery(name = "GpProyectos.findByNombre", query = "SELECT g FROM GpProyectos g WHERE g.nombre = :nombre")
+    , @NamedQuery(name = "GpProyectos.findByDescripcion", query = "SELECT g FROM GpProyectos g WHERE g.descripcion = :descripcion")
+    , @NamedQuery(name = "GpProyectos.findByFechaInicio", query = "SELECT g FROM GpProyectos g WHERE g.fechaInicio = :fechaInicio")
+    , @NamedQuery(name = "GpProyectos.findByFechaFin", query = "SELECT g FROM GpProyectos g WHERE g.fechaFin = :fechaFin")
+    , @NamedQuery(name = "GpProyectos.findByFechaInicioReal", query = "SELECT g FROM GpProyectos g WHERE g.fechaInicioReal = :fechaInicioReal")
+    , @NamedQuery(name = "GpProyectos.findByFechaFinReal", query = "SELECT g FROM GpProyectos g WHERE g.fechaFinReal = :fechaFinReal")
+    , @NamedQuery(name = "GpProyectos.findByCosto", query = "SELECT g FROM GpProyectos g WHERE g.costo = :costo")
+    , @NamedQuery(name = "GpProyectos.findByEstado", query = "SELECT g FROM GpProyectos g WHERE g.estado = :estado")
+    , @NamedQuery(name = "GpProyectos.findByUsuarioCrea", query = "SELECT g FROM GpProyectos g WHERE g.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "GpProyectos.findByTerminalCrea", query = "SELECT g FROM GpProyectos g WHERE g.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "GpProyectos.findByFechaHoraCrea", query = "SELECT g FROM GpProyectos g WHERE g.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "GpProyectos.findByUsuarioModifica", query = "SELECT g FROM GpProyectos g WHERE g.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "GpProyectos.findByTerminalModifica", query = "SELECT g FROM GpProyectos g WHERE g.terminalModifica = :terminalModifica")
+    , @NamedQuery(name = "GpProyectos.findByFechaHoraModifica", query = "SELECT g FROM GpProyectos g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
 public class GpProyectos implements Serializable {
 
     private static final long serialVersionUID = 1L;

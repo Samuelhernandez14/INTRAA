@@ -10,7 +10,6 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonSyntaxException;
 import com.saviasaludeps.intrasavia.dominio.reporteador.BaseDatos;
 import com.saviasaludeps.intrasavia.dominio.webservice.WsConexion;
-import com.saviasaludeps.intrasavia.dominio.webservice.WsExternoServicio;
 import com.saviasaludeps.intrasavia.dominio.webservice.WsServicio;
 import com.saviasaludeps.intrasavia.dominio.webservice.WsTransaccion;
 import com.saviasaludeps.intrasavia.dominio.webservices.Afiliado;
@@ -79,12 +78,12 @@ public class IntegraServicioImpl implements IntegraServicioIface {
     }
 
     @Override
-    public AfiliadoCortoDTO consultarAfiliadoCorto(String tipoDocumento, String documento, Integer baseDatosId) throws Exception {
+    public AfiliadoCortoDTO consultarAfiliadoCorto(String tipoDocumento, String documento, BaseDatos baseDatos) throws Exception {
 //        SimpleDateFormat fhSF = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
         SimpleDateFormat fSF = new SimpleDateFormat("yyyy-MM-dd");
         AfiliadoCortoDTO afiliadoDto = null;
         try {
-            BaseDatos baseDatos = getBaseDatosRemoto().consultar(baseDatosId);
+//            BaseDatos baseDatos = getBaseDatosRemoto().consultar(baseDatosId);
             if (baseDatos != null) {
                 Afiliado afiliado = getAfiliadoRemoto().consultarAfiliado(tipoDocumento, documento, baseDatos);
                 if (afiliado != null) {
@@ -118,12 +117,9 @@ public class IntegraServicioImpl implements IntegraServicioIface {
     }
 
     @Override
-    public AfiliadoLargoDTO consultarAfiliadoLargo(String tipoDocumento, String documento, Integer baseDatosId) throws Exception {
-//        SimpleDateFormat fhSF = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-//        SimpleDateFormat fSF = new SimpleDateFormat("yyyy-MM-dd");
+    public AfiliadoLargoDTO consultarAfiliadoLargo(String tipoDocumento, String documento, BaseDatos baseDatos) throws Exception {
         AfiliadoLargoDTO afiliadoDto = null;
         try {
-            BaseDatos baseDatos = getBaseDatosRemoto().consultar(baseDatosId);
             if (baseDatos != null) {
                 Afiliado afiliado = getAfiliadoRemoto().consultarAfiliado(tipoDocumento, documento, baseDatos);
                 if (afiliado != null) {
@@ -246,7 +242,8 @@ public class IntegraServicioImpl implements IntegraServicioIface {
 //                    afiliadoDto.setConsecutivoHistoria(afiliado.isConsecutivoHistoria());
                 }
             } else {
-                throw new Exception("ERROR interno del sistema, comuniquese con el administrador (Afiliado 1) - No encontro la BD destino");
+                afiliadoDto = null;
+//                throw new Exception("ERROR interno del sistema, comuniquese con el administrador (Afiliado 1) - No encontro la BD destino");
             }
         } catch (Exception e) {
             throw new Exception("ERROR interno del sistema, comuniquese con el administrador (Afiliado 2) - " + "MENSAJE: " + e.getMessage());
@@ -255,10 +252,9 @@ public class IntegraServicioImpl implements IntegraServicioIface {
     }
 
     @Override
-    public AfiliadoCortoDTO consultarAfiliadoCortoWebServices(String tipoDocumento, String documento, Integer idServicio, String bearerToken) throws Exception {
+    public AfiliadoCortoDTO consultarAfiliadoCortoWebServices(String tipoDocumento, String documento, WsConexion conexion) throws Exception {
         AfiliadoCortoDTO afiliadoDto = new AfiliadoCortoDTO();;
         try {
-            WsConexion conexion = getWebserviceRemoto().consultaConexion(bearerToken, idServicio);
             WsServicio servicio = conexion.getServicio();
             //construir e insertar registro en tabla trassacciones
             WsTransaccion transaccion = new WsTransaccion(
@@ -267,12 +263,11 @@ public class IntegraServicioImpl implements IntegraServicioIface {
                     WsTransaccion.ESTADO_SOLICITUD,
                     "127.0.0.1",
                     conexion.getUsuario(),
-                    bearerToken,
+                    null,
                     new Date(),
                     "tipoDocumento:"+tipoDocumento+", documento:"+documento
             );
-            transaccion.setId(getWebserviceRemoto().insertarTransaccion(transaccion));
-            
+            transaccion.setId(getWebserviceRemoto().insertarTransaccion(transaccion));            
             Token token = new Token();
             token.setAccessToken(servicio.getWsExternoServicio().getWsExternoUsuario().getWsExternoToken().getToken());
             SolicitudAfiliado solicituid = new SolicitudAfiliado();

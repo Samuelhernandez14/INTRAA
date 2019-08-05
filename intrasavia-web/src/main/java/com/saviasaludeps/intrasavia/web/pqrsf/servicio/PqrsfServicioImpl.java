@@ -5,8 +5,6 @@
  */
 package com.saviasaludeps.intrasavia.web.pqrsf.servicio;
 
-import com.saviasaludeps.intrasavia.web.pqrsf.servicio.PqrsfServicioIface;
-import com.saviasaludeps.intrasavia.web.tutela.servicio.*;
 import com.saviasaludeps.intrasavia.dominio.reporteador.BaseDatos;
 import com.saviasaludeps.intrasavia.negocio.pqrsf.PqrsfRemoto;
 import com.saviasaludeps.intrasavia.negocio.reporteador.BaseDatosRemoto;

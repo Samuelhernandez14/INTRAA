@@ -28,25 +28,25 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "ws_externo_tokens")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "WsExternoTokens.findAll", query = "SELECT w FROM WsExternoTokens w"),
-    @NamedQuery(name = "WsExternoTokens.findById", query = "SELECT w FROM WsExternoTokens w WHERE w.id = :id"),
-    @NamedQuery(name = "WsExternoTokens.findByNombre", query = "SELECT w FROM WsExternoTokens w WHERE w.nombre = :nombre"),
-    @NamedQuery(name = "WsExternoTokens.findByDescripcion", query = "SELECT w FROM WsExternoTokens w WHERE w.descripcion = :descripcion"),
-    @NamedQuery(name = "WsExternoTokens.findByUrl", query = "SELECT w FROM WsExternoTokens w WHERE w.url = :url"),
-    @NamedQuery(name = "WsExternoTokens.findByUsuario", query = "SELECT w FROM WsExternoTokens w WHERE w.usuario = :usuario"),
-    @NamedQuery(name = "WsExternoTokens.findByContrasena", query = "SELECT w FROM WsExternoTokens w WHERE w.contrasena = :contrasena"),
-    @NamedQuery(name = "WsExternoTokens.findByLlave", query = "SELECT w FROM WsExternoTokens w WHERE w.llave = :llave"),
-    @NamedQuery(name = "WsExternoTokens.findByIp", query = "SELECT w FROM WsExternoTokens w WHERE w.ip = :ip"),
-    @NamedQuery(name = "WsExternoTokens.findByToken", query = "SELECT w FROM WsExternoTokens w WHERE w.token = :token"),
-    @NamedQuery(name = "WsExternoTokens.findByFechaHoraInicio", query = "SELECT w FROM WsExternoTokens w WHERE w.fechaHoraInicio = :fechaHoraInicio"),
-    @NamedQuery(name = "WsExternoTokens.findByTiempo", query = "SELECT w FROM WsExternoTokens w WHERE w.tiempo = :tiempo"),
-    @NamedQuery(name = "WsExternoTokens.findByFechaHoraFin", query = "SELECT w FROM WsExternoTokens w WHERE w.fechaHoraFin = :fechaHoraFin")})
+    @NamedQuery(name = "WsExternoTokens.findAll", query = "SELECT w FROM WsExternoTokens w")
+    , @NamedQuery(name = "WsExternoTokens.findById", query = "SELECT w FROM WsExternoTokens w WHERE w.id = :id")
+    , @NamedQuery(name = "WsExternoTokens.findByNombre", query = "SELECT w FROM WsExternoTokens w WHERE w.nombre = :nombre")
+    , @NamedQuery(name = "WsExternoTokens.findByDescripcion", query = "SELECT w FROM WsExternoTokens w WHERE w.descripcion = :descripcion")
+    , @NamedQuery(name = "WsExternoTokens.findByUrl", query = "SELECT w FROM WsExternoTokens w WHERE w.url = :url")
+    , @NamedQuery(name = "WsExternoTokens.findByUsuario", query = "SELECT w FROM WsExternoTokens w WHERE w.usuario = :usuario")
+    , @NamedQuery(name = "WsExternoTokens.findByContrasena", query = "SELECT w FROM WsExternoTokens w WHERE w.contrasena = :contrasena")
+    , @NamedQuery(name = "WsExternoTokens.findByLlave", query = "SELECT w FROM WsExternoTokens w WHERE w.llave = :llave")
+    , @NamedQuery(name = "WsExternoTokens.findByIp", query = "SELECT w FROM WsExternoTokens w WHERE w.ip = :ip")
+    , @NamedQuery(name = "WsExternoTokens.findByToken", query = "SELECT w FROM WsExternoTokens w WHERE w.token = :token")
+    , @NamedQuery(name = "WsExternoTokens.findByFechaHoraInicio", query = "SELECT w FROM WsExternoTokens w WHERE w.fechaHoraInicio = :fechaHoraInicio")
+    , @NamedQuery(name = "WsExternoTokens.findByTiempo", query = "SELECT w FROM WsExternoTokens w WHERE w.tiempo = :tiempo")
+    , @NamedQuery(name = "WsExternoTokens.findByFechaHoraFin", query = "SELECT w FROM WsExternoTokens w WHERE w.fechaHoraFin = :fechaHoraFin")})
 public class WsExternoTokens implements Serializable {
 
     private static final long serialVersionUID = 1L;

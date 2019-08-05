@@ -30,23 +30,23 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "pc_contrato_supervisiones")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "PcContratoSupervisiones.findAll", query = "SELECT p FROM PcContratoSupervisiones p"),
-    @NamedQuery(name = "PcContratoSupervisiones.findById", query = "SELECT p FROM PcContratoSupervisiones p WHERE p.id = :id"),
-    @NamedQuery(name = "PcContratoSupervisiones.findByPeriodo", query = "SELECT p FROM PcContratoSupervisiones p WHERE p.periodo = :periodo"),
-    @NamedQuery(name = "PcContratoSupervisiones.findByDescripcion", query = "SELECT p FROM PcContratoSupervisiones p WHERE p.descripcion = :descripcion"),
-    @NamedQuery(name = "PcContratoSupervisiones.findByAdjunto", query = "SELECT p FROM PcContratoSupervisiones p WHERE p.adjunto = :adjunto"),
-    @NamedQuery(name = "PcContratoSupervisiones.findByUsuarioCrea", query = "SELECT p FROM PcContratoSupervisiones p WHERE p.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "PcContratoSupervisiones.findByTerminalCrea", query = "SELECT p FROM PcContratoSupervisiones p WHERE p.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "PcContratoSupervisiones.findByFechaHoraCrea", query = "SELECT p FROM PcContratoSupervisiones p WHERE p.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "PcContratoSupervisiones.findByUsuarioModifica", query = "SELECT p FROM PcContratoSupervisiones p WHERE p.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "PcContratoSupervisiones.findByTerminalModifica", query = "SELECT p FROM PcContratoSupervisiones p WHERE p.terminalModifica = :terminalModifica"),
-    @NamedQuery(name = "PcContratoSupervisiones.findByFechaHoraModifica", query = "SELECT p FROM PcContratoSupervisiones p WHERE p.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "PcContratoSupervisiones.findAll", query = "SELECT p FROM PcContratoSupervisiones p")
+    , @NamedQuery(name = "PcContratoSupervisiones.findById", query = "SELECT p FROM PcContratoSupervisiones p WHERE p.id = :id")
+    , @NamedQuery(name = "PcContratoSupervisiones.findByPeriodo", query = "SELECT p FROM PcContratoSupervisiones p WHERE p.periodo = :periodo")
+    , @NamedQuery(name = "PcContratoSupervisiones.findByDescripcion", query = "SELECT p FROM PcContratoSupervisiones p WHERE p.descripcion = :descripcion")
+    , @NamedQuery(name = "PcContratoSupervisiones.findByAdjunto", query = "SELECT p FROM PcContratoSupervisiones p WHERE p.adjunto = :adjunto")
+    , @NamedQuery(name = "PcContratoSupervisiones.findByUsuarioCrea", query = "SELECT p FROM PcContratoSupervisiones p WHERE p.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "PcContratoSupervisiones.findByTerminalCrea", query = "SELECT p FROM PcContratoSupervisiones p WHERE p.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "PcContratoSupervisiones.findByFechaHoraCrea", query = "SELECT p FROM PcContratoSupervisiones p WHERE p.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "PcContratoSupervisiones.findByUsuarioModifica", query = "SELECT p FROM PcContratoSupervisiones p WHERE p.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "PcContratoSupervisiones.findByTerminalModifica", query = "SELECT p FROM PcContratoSupervisiones p WHERE p.terminalModifica = :terminalModifica")
+    , @NamedQuery(name = "PcContratoSupervisiones.findByFechaHoraModifica", query = "SELECT p FROM PcContratoSupervisiones p WHERE p.fechaHoraModifica = :fechaHoraModifica")})
 public class PcContratoSupervisiones implements Serializable {
 
     private static final long serialVersionUID = 1L;

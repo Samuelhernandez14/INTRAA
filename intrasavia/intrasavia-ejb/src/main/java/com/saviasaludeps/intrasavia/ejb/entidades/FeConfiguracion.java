@@ -20,17 +20,17 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "fe_configuracion")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "FeConfiguracion.findAll", query = "SELECT f FROM FeConfiguracion f"),
-    @NamedQuery(name = "FeConfiguracion.findById", query = "SELECT f FROM FeConfiguracion f WHERE f.id = :id"),
-    @NamedQuery(name = "FeConfiguracion.findBySincronizacionRips", query = "SELECT f FROM FeConfiguracion f WHERE f.sincronizacionRips = :sincronizacionRips"),
-    @NamedQuery(name = "FeConfiguracion.findBySincronizacionSeres", query = "SELECT f FROM FeConfiguracion f WHERE f.sincronizacionSeres = :sincronizacionSeres"),
-    @NamedQuery(name = "FeConfiguracion.findByBasesDatosId", query = "SELECT f FROM FeConfiguracion f WHERE f.basesDatosId = :basesDatosId")})
+    @NamedQuery(name = "FeConfiguracion.findAll", query = "SELECT f FROM FeConfiguracion f")
+    , @NamedQuery(name = "FeConfiguracion.findById", query = "SELECT f FROM FeConfiguracion f WHERE f.id = :id")
+    , @NamedQuery(name = "FeConfiguracion.findBySincronizacionRips", query = "SELECT f FROM FeConfiguracion f WHERE f.sincronizacionRips = :sincronizacionRips")
+    , @NamedQuery(name = "FeConfiguracion.findBySincronizacionSeres", query = "SELECT f FROM FeConfiguracion f WHERE f.sincronizacionSeres = :sincronizacionSeres")
+    , @NamedQuery(name = "FeConfiguracion.findByBasesDatosId", query = "SELECT f FROM FeConfiguracion f WHERE f.basesDatosId = :basesDatosId")})
 public class FeConfiguracion implements Serializable {
 
     private static final long serialVersionUID = 1L;

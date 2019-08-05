@@ -27,31 +27,31 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "fe_facturas")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "FeFacturas.findAll", query = "SELECT f FROM FeFacturas f"),
-    @NamedQuery(name = "FeFacturas.findById", query = "SELECT f FROM FeFacturas f WHERE f.id = :id"),
-    @NamedQuery(name = "FeFacturas.findByCt", query = "SELECT f FROM FeFacturas f WHERE f.ct = :ct"),
-    @NamedQuery(name = "FeFacturas.findByFactura", query = "SELECT f FROM FeFacturas f WHERE f.factura = :factura"),
-    @NamedQuery(name = "FeFacturas.findByTipo", query = "SELECT f FROM FeFacturas f WHERE f.tipo = :tipo"),
-    @NamedQuery(name = "FeFacturas.findByFechaFactura", query = "SELECT f FROM FeFacturas f WHERE f.fechaFactura = :fechaFactura"),
-    @NamedQuery(name = "FeFacturas.findByFechaInicio", query = "SELECT f FROM FeFacturas f WHERE f.fechaInicio = :fechaInicio"),
-    @NamedQuery(name = "FeFacturas.findByFechaFinal", query = "SELECT f FROM FeFacturas f WHERE f.fechaFinal = :fechaFinal"),
-    @NamedQuery(name = "FeFacturas.findByValorBruto", query = "SELECT f FROM FeFacturas f WHERE f.valorBruto = :valorBruto"),
-    @NamedQuery(name = "FeFacturas.findByValorCopago", query = "SELECT f FROM FeFacturas f WHERE f.valorCopago = :valorCopago"),
-    @NamedQuery(name = "FeFacturas.findByValorComision", query = "SELECT f FROM FeFacturas f WHERE f.valorComision = :valorComision"),
-    @NamedQuery(name = "FeFacturas.findByValorImpuesto", query = "SELECT f FROM FeFacturas f WHERE f.valorImpuesto = :valorImpuesto"),
-    @NamedQuery(name = "FeFacturas.findByValorDescuento", query = "SELECT f FROM FeFacturas f WHERE f.valorDescuento = :valorDescuento"),
-    @NamedQuery(name = "FeFacturas.findByValorNeto", query = "SELECT f FROM FeFacturas f WHERE f.valorNeto = :valorNeto"),
-    @NamedQuery(name = "FeFacturas.findByDian", query = "SELECT f FROM FeFacturas f WHERE f.dian = :dian"),
-    @NamedQuery(name = "FeFacturas.findByRips", query = "SELECT f FROM FeFacturas f WHERE f.rips = :rips"),
-    @NamedQuery(name = "FeFacturas.findByFechaHoraDian", query = "SELECT f FROM FeFacturas f WHERE f.fechaHoraDian = :fechaHoraDian"),
-    @NamedQuery(name = "FeFacturas.findByFechaHoraRips", query = "SELECT f FROM FeFacturas f WHERE f.fechaHoraRips = :fechaHoraRips"),
-    @NamedQuery(name = "FeFacturas.findByFechaHoraCrea", query = "SELECT f FROM FeFacturas f WHERE f.fechaHoraCrea = :fechaHoraCrea")})
+    @NamedQuery(name = "FeFacturas.findAll", query = "SELECT f FROM FeFacturas f")
+    , @NamedQuery(name = "FeFacturas.findById", query = "SELECT f FROM FeFacturas f WHERE f.id = :id")
+    , @NamedQuery(name = "FeFacturas.findByCt", query = "SELECT f FROM FeFacturas f WHERE f.ct = :ct")
+    , @NamedQuery(name = "FeFacturas.findByFactura", query = "SELECT f FROM FeFacturas f WHERE f.factura = :factura")
+    , @NamedQuery(name = "FeFacturas.findByTipo", query = "SELECT f FROM FeFacturas f WHERE f.tipo = :tipo")
+    , @NamedQuery(name = "FeFacturas.findByFechaFactura", query = "SELECT f FROM FeFacturas f WHERE f.fechaFactura = :fechaFactura")
+    , @NamedQuery(name = "FeFacturas.findByFechaInicio", query = "SELECT f FROM FeFacturas f WHERE f.fechaInicio = :fechaInicio")
+    , @NamedQuery(name = "FeFacturas.findByFechaFinal", query = "SELECT f FROM FeFacturas f WHERE f.fechaFinal = :fechaFinal")
+    , @NamedQuery(name = "FeFacturas.findByValorBruto", query = "SELECT f FROM FeFacturas f WHERE f.valorBruto = :valorBruto")
+    , @NamedQuery(name = "FeFacturas.findByValorCopago", query = "SELECT f FROM FeFacturas f WHERE f.valorCopago = :valorCopago")
+    , @NamedQuery(name = "FeFacturas.findByValorComision", query = "SELECT f FROM FeFacturas f WHERE f.valorComision = :valorComision")
+    , @NamedQuery(name = "FeFacturas.findByValorImpuesto", query = "SELECT f FROM FeFacturas f WHERE f.valorImpuesto = :valorImpuesto")
+    , @NamedQuery(name = "FeFacturas.findByValorDescuento", query = "SELECT f FROM FeFacturas f WHERE f.valorDescuento = :valorDescuento")
+    , @NamedQuery(name = "FeFacturas.findByValorNeto", query = "SELECT f FROM FeFacturas f WHERE f.valorNeto = :valorNeto")
+    , @NamedQuery(name = "FeFacturas.findByDian", query = "SELECT f FROM FeFacturas f WHERE f.dian = :dian")
+    , @NamedQuery(name = "FeFacturas.findByRips", query = "SELECT f FROM FeFacturas f WHERE f.rips = :rips")
+    , @NamedQuery(name = "FeFacturas.findByFechaHoraDian", query = "SELECT f FROM FeFacturas f WHERE f.fechaHoraDian = :fechaHoraDian")
+    , @NamedQuery(name = "FeFacturas.findByFechaHoraRips", query = "SELECT f FROM FeFacturas f WHERE f.fechaHoraRips = :fechaHoraRips")
+    , @NamedQuery(name = "FeFacturas.findByFechaHoraCrea", query = "SELECT f FROM FeFacturas f WHERE f.fechaHoraCrea = :fechaHoraCrea")})
 public class FeFacturas implements Serializable {
 
     private static final long serialVersionUID = 1L;

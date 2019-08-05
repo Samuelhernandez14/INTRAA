@@ -30,23 +30,23 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "sistemas")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Sistemas.findAll", query = "SELECT s FROM Sistemas s"),
-    @NamedQuery(name = "Sistemas.findById", query = "SELECT s FROM Sistemas s WHERE s.id = :id"),
-    @NamedQuery(name = "Sistemas.findByNombre", query = "SELECT s FROM Sistemas s WHERE s.nombre = :nombre"),
-    @NamedQuery(name = "Sistemas.findByDescripcion", query = "SELECT s FROM Sistemas s WHERE s.descripcion = :descripcion"),
-    @NamedQuery(name = "Sistemas.findByMaeTipoSistema", query = "SELECT s FROM Sistemas s WHERE s.maeTipoSistema = :maeTipoSistema"),
-    @NamedQuery(name = "Sistemas.findByUsuarioCrea", query = "SELECT s FROM Sistemas s WHERE s.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "Sistemas.findByTerminalCrea", query = "SELECT s FROM Sistemas s WHERE s.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "Sistemas.findByFechaHoraCrea", query = "SELECT s FROM Sistemas s WHERE s.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "Sistemas.findByUsuarioModifica", query = "SELECT s FROM Sistemas s WHERE s.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "Sistemas.findByTerminalModifica", query = "SELECT s FROM Sistemas s WHERE s.terminalModifica = :terminalModifica"),
-    @NamedQuery(name = "Sistemas.findByFechaHoraModifica", query = "SELECT s FROM Sistemas s WHERE s.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "Sistemas.findAll", query = "SELECT s FROM Sistemas s")
+    , @NamedQuery(name = "Sistemas.findById", query = "SELECT s FROM Sistemas s WHERE s.id = :id")
+    , @NamedQuery(name = "Sistemas.findByNombre", query = "SELECT s FROM Sistemas s WHERE s.nombre = :nombre")
+    , @NamedQuery(name = "Sistemas.findByDescripcion", query = "SELECT s FROM Sistemas s WHERE s.descripcion = :descripcion")
+    , @NamedQuery(name = "Sistemas.findByMaeTipoSistema", query = "SELECT s FROM Sistemas s WHERE s.maeTipoSistema = :maeTipoSistema")
+    , @NamedQuery(name = "Sistemas.findByUsuarioCrea", query = "SELECT s FROM Sistemas s WHERE s.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "Sistemas.findByTerminalCrea", query = "SELECT s FROM Sistemas s WHERE s.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "Sistemas.findByFechaHoraCrea", query = "SELECT s FROM Sistemas s WHERE s.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "Sistemas.findByUsuarioModifica", query = "SELECT s FROM Sistemas s WHERE s.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "Sistemas.findByTerminalModifica", query = "SELECT s FROM Sistemas s WHERE s.terminalModifica = :terminalModifica")
+    , @NamedQuery(name = "Sistemas.findByFechaHoraModifica", query = "SELECT s FROM Sistemas s WHERE s.fechaHoraModifica = :fechaHoraModifica")})
 public class Sistemas implements Serializable {
 
     private static final long serialVersionUID = 1L;

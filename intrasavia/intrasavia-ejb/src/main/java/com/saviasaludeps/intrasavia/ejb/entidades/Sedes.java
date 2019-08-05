@@ -30,24 +30,24 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "sedes")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Sedes.findAll", query = "SELECT s FROM Sedes s"),
-    @NamedQuery(name = "Sedes.findById", query = "SELECT s FROM Sedes s WHERE s.id = :id"),
-    @NamedQuery(name = "Sedes.findByNombre", query = "SELECT s FROM Sedes s WHERE s.nombre = :nombre"),
-    @NamedQuery(name = "Sedes.findByDescripcion", query = "SELECT s FROM Sedes s WHERE s.descripcion = :descripcion"),
-    @NamedQuery(name = "Sedes.findByDireccion", query = "SELECT s FROM Sedes s WHERE s.direccion = :direccion"),
-    @NamedQuery(name = "Sedes.findByTelefono", query = "SELECT s FROM Sedes s WHERE s.telefono = :telefono"),
-    @NamedQuery(name = "Sedes.findByUsuarioCrea", query = "SELECT s FROM Sedes s WHERE s.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "Sedes.findByTerminalCrea", query = "SELECT s FROM Sedes s WHERE s.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "Sedes.findByFechaHoraCrea", query = "SELECT s FROM Sedes s WHERE s.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "Sedes.findByUsuarioModifica", query = "SELECT s FROM Sedes s WHERE s.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "Sedes.findByTerminalModifica", query = "SELECT s FROM Sedes s WHERE s.terminalModifica = :terminalModifica"),
-    @NamedQuery(name = "Sedes.findByFechaHoraModifica", query = "SELECT s FROM Sedes s WHERE s.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "Sedes.findAll", query = "SELECT s FROM Sedes s")
+    , @NamedQuery(name = "Sedes.findById", query = "SELECT s FROM Sedes s WHERE s.id = :id")
+    , @NamedQuery(name = "Sedes.findByNombre", query = "SELECT s FROM Sedes s WHERE s.nombre = :nombre")
+    , @NamedQuery(name = "Sedes.findByDescripcion", query = "SELECT s FROM Sedes s WHERE s.descripcion = :descripcion")
+    , @NamedQuery(name = "Sedes.findByDireccion", query = "SELECT s FROM Sedes s WHERE s.direccion = :direccion")
+    , @NamedQuery(name = "Sedes.findByTelefono", query = "SELECT s FROM Sedes s WHERE s.telefono = :telefono")
+    , @NamedQuery(name = "Sedes.findByUsuarioCrea", query = "SELECT s FROM Sedes s WHERE s.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "Sedes.findByTerminalCrea", query = "SELECT s FROM Sedes s WHERE s.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "Sedes.findByFechaHoraCrea", query = "SELECT s FROM Sedes s WHERE s.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "Sedes.findByUsuarioModifica", query = "SELECT s FROM Sedes s WHERE s.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "Sedes.findByTerminalModifica", query = "SELECT s FROM Sedes s WHERE s.terminalModifica = :terminalModifica")
+    , @NamedQuery(name = "Sedes.findByFechaHoraModifica", query = "SELECT s FROM Sedes s WHERE s.fechaHoraModifica = :fechaHoraModifica")})
 public class Sedes implements Serializable {
 
     private static final long serialVersionUID = 1L;

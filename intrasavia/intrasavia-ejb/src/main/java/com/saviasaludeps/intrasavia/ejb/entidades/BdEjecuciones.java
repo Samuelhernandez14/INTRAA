@@ -24,23 +24,23 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "bd_ejecuciones")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "BdEjecuciones.findAll", query = "SELECT b FROM BdEjecuciones b"),
-    @NamedQuery(name = "BdEjecuciones.findById", query = "SELECT b FROM BdEjecuciones b WHERE b.id = :id"),
-    @NamedQuery(name = "BdEjecuciones.findByBasesDatosId", query = "SELECT b FROM BdEjecuciones b WHERE b.basesDatosId = :basesDatosId"),
-    @NamedQuery(name = "BdEjecuciones.findByTiket", query = "SELECT b FROM BdEjecuciones b WHERE b.tiket = :tiket"),
-    @NamedQuery(name = "BdEjecuciones.findByMotivo", query = "SELECT b FROM BdEjecuciones b WHERE b.motivo = :motivo"),
-    @NamedQuery(name = "BdEjecuciones.findByScript1", query = "SELECT b FROM BdEjecuciones b WHERE b.script1 = :script1"),
-    @NamedQuery(name = "BdEjecuciones.findByTiempoScript2", query = "SELECT b FROM BdEjecuciones b WHERE b.tiempoScript2 = :tiempoScript2"),
-    @NamedQuery(name = "BdEjecuciones.findByScript2", query = "SELECT b FROM BdEjecuciones b WHERE b.script2 = :script2"),
-    @NamedQuery(name = "BdEjecuciones.findByUsuarioCrea", query = "SELECT b FROM BdEjecuciones b WHERE b.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "BdEjecuciones.findByTerminalCrea", query = "SELECT b FROM BdEjecuciones b WHERE b.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "BdEjecuciones.findByFechaHoraCrea", query = "SELECT b FROM BdEjecuciones b WHERE b.fechaHoraCrea = :fechaHoraCrea")})
+    @NamedQuery(name = "BdEjecuciones.findAll", query = "SELECT b FROM BdEjecuciones b")
+    , @NamedQuery(name = "BdEjecuciones.findById", query = "SELECT b FROM BdEjecuciones b WHERE b.id = :id")
+    , @NamedQuery(name = "BdEjecuciones.findByBasesDatosId", query = "SELECT b FROM BdEjecuciones b WHERE b.basesDatosId = :basesDatosId")
+    , @NamedQuery(name = "BdEjecuciones.findByTiket", query = "SELECT b FROM BdEjecuciones b WHERE b.tiket = :tiket")
+    , @NamedQuery(name = "BdEjecuciones.findByMotivo", query = "SELECT b FROM BdEjecuciones b WHERE b.motivo = :motivo")
+    , @NamedQuery(name = "BdEjecuciones.findByScript1", query = "SELECT b FROM BdEjecuciones b WHERE b.script1 = :script1")
+    , @NamedQuery(name = "BdEjecuciones.findByTiempoScript2", query = "SELECT b FROM BdEjecuciones b WHERE b.tiempoScript2 = :tiempoScript2")
+    , @NamedQuery(name = "BdEjecuciones.findByScript2", query = "SELECT b FROM BdEjecuciones b WHERE b.script2 = :script2")
+    , @NamedQuery(name = "BdEjecuciones.findByUsuarioCrea", query = "SELECT b FROM BdEjecuciones b WHERE b.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "BdEjecuciones.findByTerminalCrea", query = "SELECT b FROM BdEjecuciones b WHERE b.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "BdEjecuciones.findByFechaHoraCrea", query = "SELECT b FROM BdEjecuciones b WHERE b.fechaHoraCrea = :fechaHoraCrea")})
 public class BdEjecuciones implements Serializable {
 
     private static final long serialVersionUID = 1L;

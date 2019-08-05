@@ -30,39 +30,39 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "modulos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Modulos.findAll", query = "SELECT m FROM Modulos m"),
-    @NamedQuery(name = "Modulos.findById", query = "SELECT m FROM Modulos m WHERE m.id = :id"),
-    @NamedQuery(name = "Modulos.findByNombre", query = "SELECT m FROM Modulos m WHERE m.nombre = :nombre"),
-    @NamedQuery(name = "Modulos.findByTipo", query = "SELECT m FROM Modulos m WHERE m.tipo = :tipo"),
-    @NamedQuery(name = "Modulos.findByDescripcion", query = "SELECT m FROM Modulos m WHERE m.descripcion = :descripcion"),
-    @NamedQuery(name = "Modulos.findByActivo", query = "SELECT m FROM Modulos m WHERE m.activo = :activo"),
-    @NamedQuery(name = "Modulos.findByPrivilegios", query = "SELECT m FROM Modulos m WHERE m.privilegios = :privilegios"),
-    @NamedQuery(name = "Modulos.findByOrden", query = "SELECT m FROM Modulos m WHERE m.orden = :orden"),
-    @NamedQuery(name = "Modulos.findByUrl", query = "SELECT m FROM Modulos m WHERE m.url = :url"),
-    @NamedQuery(name = "Modulos.findByIcono", query = "SELECT m FROM Modulos m WHERE m.icono = :icono"),
-    @NamedQuery(name = "Modulos.findByAdicional1Nombre", query = "SELECT m FROM Modulos m WHERE m.adicional1Nombre = :adicional1Nombre"),
-    @NamedQuery(name = "Modulos.findByAdicional2Nombre", query = "SELECT m FROM Modulos m WHERE m.adicional2Nombre = :adicional2Nombre"),
-    @NamedQuery(name = "Modulos.findByAdicional3Nombre", query = "SELECT m FROM Modulos m WHERE m.adicional3Nombre = :adicional3Nombre"),
-    @NamedQuery(name = "Modulos.findByAdicional4Nombre", query = "SELECT m FROM Modulos m WHERE m.adicional4Nombre = :adicional4Nombre"),
-    @NamedQuery(name = "Modulos.findByAdicional5Nombre", query = "SELECT m FROM Modulos m WHERE m.adicional5Nombre = :adicional5Nombre"),
-    @NamedQuery(name = "Modulos.findByAdicional6Nombre", query = "SELECT m FROM Modulos m WHERE m.adicional6Nombre = :adicional6Nombre"),
-    @NamedQuery(name = "Modulos.findByAdicional7Nombre", query = "SELECT m FROM Modulos m WHERE m.adicional7Nombre = :adicional7Nombre"),
-    @NamedQuery(name = "Modulos.findByAdicional8Nombre", query = "SELECT m FROM Modulos m WHERE m.adicional8Nombre = :adicional8Nombre"),
-    @NamedQuery(name = "Modulos.findByAdicional9Nombre", query = "SELECT m FROM Modulos m WHERE m.adicional9Nombre = :adicional9Nombre"),
-    @NamedQuery(name = "Modulos.findByAdicional10Nombre", query = "SELECT m FROM Modulos m WHERE m.adicional10Nombre = :adicional10Nombre"),
-    @NamedQuery(name = "Modulos.findByAdicional11Nombre", query = "SELECT m FROM Modulos m WHERE m.adicional11Nombre = :adicional11Nombre"),
-    @NamedQuery(name = "Modulos.findByUsuarioCrea", query = "SELECT m FROM Modulos m WHERE m.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "Modulos.findByTerminalCrea", query = "SELECT m FROM Modulos m WHERE m.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "Modulos.findByFechaHoraCrea", query = "SELECT m FROM Modulos m WHERE m.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "Modulos.findByUsuarioModifica", query = "SELECT m FROM Modulos m WHERE m.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "Modulos.findByTerminalModifica", query = "SELECT m FROM Modulos m WHERE m.terminalModifica = :terminalModifica"),
-    @NamedQuery(name = "Modulos.findByFechaHoraModifica", query = "SELECT m FROM Modulos m WHERE m.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "Modulos.findAll", query = "SELECT m FROM Modulos m")
+    , @NamedQuery(name = "Modulos.findById", query = "SELECT m FROM Modulos m WHERE m.id = :id")
+    , @NamedQuery(name = "Modulos.findByNombre", query = "SELECT m FROM Modulos m WHERE m.nombre = :nombre")
+    , @NamedQuery(name = "Modulos.findByTipo", query = "SELECT m FROM Modulos m WHERE m.tipo = :tipo")
+    , @NamedQuery(name = "Modulos.findByDescripcion", query = "SELECT m FROM Modulos m WHERE m.descripcion = :descripcion")
+    , @NamedQuery(name = "Modulos.findByActivo", query = "SELECT m FROM Modulos m WHERE m.activo = :activo")
+    , @NamedQuery(name = "Modulos.findByPrivilegios", query = "SELECT m FROM Modulos m WHERE m.privilegios = :privilegios")
+    , @NamedQuery(name = "Modulos.findByOrden", query = "SELECT m FROM Modulos m WHERE m.orden = :orden")
+    , @NamedQuery(name = "Modulos.findByUrl", query = "SELECT m FROM Modulos m WHERE m.url = :url")
+    , @NamedQuery(name = "Modulos.findByIcono", query = "SELECT m FROM Modulos m WHERE m.icono = :icono")
+    , @NamedQuery(name = "Modulos.findByAdicional1Nombre", query = "SELECT m FROM Modulos m WHERE m.adicional1Nombre = :adicional1Nombre")
+    , @NamedQuery(name = "Modulos.findByAdicional2Nombre", query = "SELECT m FROM Modulos m WHERE m.adicional2Nombre = :adicional2Nombre")
+    , @NamedQuery(name = "Modulos.findByAdicional3Nombre", query = "SELECT m FROM Modulos m WHERE m.adicional3Nombre = :adicional3Nombre")
+    , @NamedQuery(name = "Modulos.findByAdicional4Nombre", query = "SELECT m FROM Modulos m WHERE m.adicional4Nombre = :adicional4Nombre")
+    , @NamedQuery(name = "Modulos.findByAdicional5Nombre", query = "SELECT m FROM Modulos m WHERE m.adicional5Nombre = :adicional5Nombre")
+    , @NamedQuery(name = "Modulos.findByAdicional6Nombre", query = "SELECT m FROM Modulos m WHERE m.adicional6Nombre = :adicional6Nombre")
+    , @NamedQuery(name = "Modulos.findByAdicional7Nombre", query = "SELECT m FROM Modulos m WHERE m.adicional7Nombre = :adicional7Nombre")
+    , @NamedQuery(name = "Modulos.findByAdicional8Nombre", query = "SELECT m FROM Modulos m WHERE m.adicional8Nombre = :adicional8Nombre")
+    , @NamedQuery(name = "Modulos.findByAdicional9Nombre", query = "SELECT m FROM Modulos m WHERE m.adicional9Nombre = :adicional9Nombre")
+    , @NamedQuery(name = "Modulos.findByAdicional10Nombre", query = "SELECT m FROM Modulos m WHERE m.adicional10Nombre = :adicional10Nombre")
+    , @NamedQuery(name = "Modulos.findByAdicional11Nombre", query = "SELECT m FROM Modulos m WHERE m.adicional11Nombre = :adicional11Nombre")
+    , @NamedQuery(name = "Modulos.findByUsuarioCrea", query = "SELECT m FROM Modulos m WHERE m.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "Modulos.findByTerminalCrea", query = "SELECT m FROM Modulos m WHERE m.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "Modulos.findByFechaHoraCrea", query = "SELECT m FROM Modulos m WHERE m.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "Modulos.findByUsuarioModifica", query = "SELECT m FROM Modulos m WHERE m.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "Modulos.findByTerminalModifica", query = "SELECT m FROM Modulos m WHERE m.terminalModifica = :terminalModifica")
+    , @NamedQuery(name = "Modulos.findByFechaHoraModifica", query = "SELECT m FROM Modulos m WHERE m.fechaHoraModifica = :fechaHoraModifica")})
 public class Modulos implements Serializable {
 
     private static final long serialVersionUID = 1L;
