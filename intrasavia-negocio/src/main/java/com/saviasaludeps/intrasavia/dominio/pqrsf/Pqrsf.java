@@ -4,6 +4,7 @@
  * and open the template in the editor.
  */
 package com.saviasaludeps.intrasavia.dominio.pqrsf;
+
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.util.List;
 
@@ -11,8 +12,8 @@ import java.util.List;
  *
  * @author rpalacios
  */
-public class Pqrsf extends Auditoria{
-    
+public class Pqrsf extends Auditoria {
+
     private Integer id;
     private Afiliado afiliado;
     private int numeroTutela;
@@ -20,15 +21,14 @@ public class Pqrsf extends Auditoria{
     private String proceso;
     private String responasbleActual;
     private String abogadoActual;
-    private int estadoId;
+    private Integer estadoId;
     private String estadoNombre;
-    private int procesoId;
+    private Integer procesoId;
     private String procesoNombre;
     private String departamento;
     private String municipio;
     private String responsableActual;
     private String abogadoAsignado;
-    private String usuarioCrea;
     private boolean integralidad;
     private boolean entregaSucesiva;
     private boolean exoneracion;
@@ -94,11 +94,11 @@ public class Pqrsf extends Auditoria{
         this.abogadoActual = abogadoActual;
     }
 
-    public int getEstadoId() {
+    public Integer getEstadoId() {
         return estadoId;
     }
 
-    public void setEstadoId(int estadoId) {
+    public void setEstadoId(Integer estadoId) {
         this.estadoId = estadoId;
     }
 
@@ -110,11 +110,11 @@ public class Pqrsf extends Auditoria{
         this.estadoNombre = estadoNombre;
     }
 
-    public int getProcesoId() {
+    public Integer getProcesoId() {
         return procesoId;
     }
 
-    public void setProcesoId(int procesoId) {
+    public void setProcesoId(Integer procesoId) {
         this.procesoId = procesoId;
     }
 
@@ -198,19 +198,9 @@ public class Pqrsf extends Auditoria{
         this.listaAnexos = listaAnexos;
     }
 
-    public String getUsuarioCrea() {
-        return usuarioCrea;
-    }
-
-    public void setUsuarioCrea(String usuarioCrea) {
-        this.usuarioCrea = usuarioCrea;
-    }
-    
-    
-
     @Override
     public String toString() {
         return "Tutela{" + "id=" + id + ", afiliado=" + afiliado + ", numeroTutela=" + numeroTutela + ", numeroRadicado=" + numeroRadicado + ", proceso=" + proceso + ", responasbleActual=" + responasbleActual + ", abogadoActual=" + abogadoActual + ", estadoId=" + estadoId + ", estadoNombre=" + estadoNombre + ", procesoId=" + procesoId + ", procesoNombre=" + procesoNombre + ", departamento=" + departamento + ", municipio=" + municipio + ", responsableActual=" + responsableActual + ", abogadoAsignado=" + abogadoAsignado + ", integralidad=" + integralidad + ", entregaSucesiva=" + entregaSucesiva + ", exoneracion=" + exoneracion + ", listaGestiones=" + listaSeguimientos + '}';
     }
-    
+
 }

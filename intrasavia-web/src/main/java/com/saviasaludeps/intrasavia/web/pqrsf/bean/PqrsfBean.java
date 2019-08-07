@@ -15,6 +15,7 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
@@ -34,10 +35,13 @@ import org.primefaces.model.StreamedContent;
 @ViewScoped
 public class PqrsfBean extends Url {
 
-    private PqrsfServicioIface tutelaServicio;
+    private PqrsfServicioIface pqrsfServicio;
     private Pqrsf objeto;
     private List<Pqrsf> registros;
     private LazyDataModel<Pqrsf> lazyPqrsf;
+
+    private HashMap<Integer, String> hashEstados;
+    private HashMap<Integer, String> hashProcesos;
 
     public PqrsfBean() {
         this.objeto = new Pqrsf();
@@ -86,6 +90,8 @@ public class PqrsfBean extends Url {
     @PostConstruct
     public void postConstruct() {
         getPqrsfServicio().cargaInial(this);
+        super.setAccion(ACCION_LISTAR);
+        crearLog(getObjeto().toString());
     }
 
     public Pqrsf getObjeto() {
@@ -112,20 +118,52 @@ public class PqrsfBean extends Url {
         this.lazyPqrsf = lazyPqrsf;
     }
 
-    public PqrsfServicioIface getPqrsfServicio() {
-        return tutelaServicio;
+    public HashMap<Integer, String> getHashEstados() {
+        return hashEstados;
+    }
+    
+    public String getEstado(Integer key) {
+        try {
+            return hashEstados.get(key);
+        } catch (Exception e) {
+            return " -- ";
+        }
     }
 
-    public void setPqrsfServicio(PqrsfServicioIface tutelaServicio) {
-        this.tutelaServicio = tutelaServicio;
+    public void setHashEstados(HashMap<Integer, String> hashEstados) {
+        this.hashEstados = hashEstados;
+    }
+
+    public HashMap<Integer, String> getHashProcesos() {
+        return hashProcesos;
+    }
+    
+    public String getProceso(Integer key) {
+        try {
+            return hashProcesos.get(key);
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    public void setHashProcesos(HashMap<Integer, String> hashProcesos) {
+        this.hashProcesos = hashProcesos;
+    }
+
+    public PqrsfServicioIface getPqrsfServicio() {
+        return pqrsfServicio;
+    }
+
+    public void setPqrsfServicio(PqrsfServicioIface pqrsfServicio) {
+        this.pqrsfServicio = pqrsfServicio;
     }
 
     public PqrsfServicioIface getPqrsfsServicio() {
-        return tutelaServicio;
+        return pqrsfServicio;
     }
 
-    public void setPqrsfsServicio(PqrsfServicioIface tutelaServicio) {
-        this.tutelaServicio = tutelaServicio;
+    public void setPqrsfsServicio(PqrsfServicioIface pqrsfServicio) {
+        this.pqrsfServicio = pqrsfServicio;
     }
 
     public void refrescar() {

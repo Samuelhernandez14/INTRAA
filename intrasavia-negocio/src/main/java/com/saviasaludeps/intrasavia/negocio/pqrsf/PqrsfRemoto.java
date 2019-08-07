@@ -5,10 +5,10 @@
  */
 package com.saviasaludeps.intrasavia.negocio.pqrsf;
 
-import com.saviasaludeps.intrasavia.negocio.tutela.*;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.reporteador.BaseDatos;
 import com.saviasaludeps.intrasavia.dominio.pqrsf.Pqrsf;
+import java.util.HashMap;
 import java.util.List;
 
 /**
@@ -50,5 +50,21 @@ public interface PqrsfRemoto {
      * @throws java.lang.Exception
      */
     Pqrsf consultar(int id, BaseDatos baseDatos) throws Exception;
+    
+    /**
+     * Consulta de Estados
+     * @param baseDatos
+     * @return
+     * @throws Exception 
+     */
+    HashMap<Integer, String> consultarEstados(BaseDatos baseDatos) throws Exception;
+    
+    /**
+     * Consulta de procesos
+     * @param baseDatos
+     * @return
+     * @throws Exception 
+     */
+    HashMap<Integer, String> consultarProcesos(BaseDatos baseDatos) throws Exception;
     
 }

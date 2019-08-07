@@ -57,6 +57,11 @@
                         </f:facet>
                         <h:outputText value="#{obj.numeroRadicado}" />
                     </p:column>
+                    <p:column headerText="Fecha Hora Crea" sortBy="#{obj.fechaHoraCrea}">
+                        <h:outputText value="#{obj.fechaHoraCrea}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
                     <p:column style="text-align: center;">
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
@@ -65,18 +70,10 @@
                     </p:column>
                 </p:dataTable>
             </h:form>
-            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" height="650px">
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" width="70%" height="650px">
                 <h:form id="frmVer">
                     <p:panelGrid id="panelVer">
                         <p:panelGrid id="panelVer2" style="width: 100%;">
-                            <p:row>
-                                <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Afiliado"/>
-                                </p:column>
-                                <p:column colspan="3">
-                                    <p:outputLabel value="#{pqrsfBean.objeto.afiliado.nombre}" title="#{pqrsfBean.objeto.afiliado.nombre}" />
-                                </p:column>                            
-                            </p:row>                
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Num PQRSF"/>
@@ -85,11 +82,27 @@
                                     <p:outputLabel value="#{pqrsfBean.objeto.id}" title="#{pqrsfBean.objeto.id}" />
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Proceso"/>
+                                    <p:outputLabel value="Fecha Hora Crea" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{pqrsfBean.objeto.proceso} - #{pqrsfBean.objeto.proceso}" title="#{pqrsfBean.objeto.proceso}" />
-                                </p:column>                            
+                                    <h:outputText value="#{pqrsfBean.objeto.fechaHoraCrea}" >
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Proceso (Estado)"/>
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{pqrsfBean.getProceso(pqrsfBean.objeto.procesoId)} (#{pqrsfBean.getEstado(pqrsfBean.objeto.estadoId)})" />
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Afiliado"/>
+                                </p:column>
+                                <p:column colspan="3">
+                                    <p:outputLabel value="#{pqrsfBean.objeto.afiliado.nombre}" title="#{pqrsfBean.objeto.afiliado.nombre}" />
+                                </p:column>
                             </p:row>
                             <p:row>                            
                                 <p:column styleClass="ui-widget-header">
@@ -139,7 +152,7 @@
                                 <h:outputText value="#{seg.observacionCorto}" />
                             </p:column> 
                         </p:dataTable>
-                        <p:dialog header="Observación" widgetVar="dlg1" minHeight="50" width="60%">
+                        <p:dialog header="Observación" widgetVar="dlg1" minHeight="50" width="30%">
                             <p:ajax event="open" update="mensaje"/>
                             <h:outputText id="mensaje" value="#{pqrsfBean.mensaje}" />
                         </p:dialog>
@@ -154,8 +167,10 @@
                             <p:column headerText="Archivo">
                                 <h:outputText value="#{anex.nombre}" />
                             </p:column>
-                            <p:column headerText="Fecha de Carga">
-                                <h:outputText value="#{anex.estadoFechaHora}" />
+                            <p:column headerText="Fecha Hora Carga">
+                                <h:outputText value="#{anex.estadoFechaHora}">
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                </h:outputText>
                             </p:column>
                             <p:column headerText="Ver" style="text-align: center;">
                                 <p:commandButton rendered="#{pqrsfBean.accionAdicional1}" title="Descargar" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">

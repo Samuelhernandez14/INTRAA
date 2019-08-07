@@ -12,18 +12,19 @@ import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.web.tutela.bean.TutelaBean;
+
 /**
  *
  * @author raul-palacios
  */
 public class TutelaServicioImpl extends AccionesBO implements TutelaServicioIface {
-    
+
     private static final int BASE_DATOS_TUTELAS = 2;
 
     private BaseDatosRemoto getBaseDatosRemoto() throws Exception {
         return (BaseDatosRemoto) RemotoEJB.getEJBRemoto("BaseDatosServicio", BaseDatosRemoto.class.getName());
     }
-    
+
     private TutelaRemoto getTutelaRemotoExterno() throws Exception {
         return (TutelaRemoto) RemotoEJB.getEJBRemotoExterno("TutelaServicio", TutelaRemoto.class.getName());
     }
@@ -67,7 +68,6 @@ public class TutelaServicioImpl extends AccionesBO implements TutelaServicioIfac
         }
     }
 
-    
     private void cargas(TutelaBean bean) {
         try {
             switch (bean.getAccion()) {
@@ -88,9 +88,13 @@ public class TutelaServicioImpl extends AccionesBO implements TutelaServicioIfac
 
     @Override
     public void cargaInial(TutelaBean bean) {
-        
-        
-        
+        try {
+            BaseDatos baseDatos = getBaseDatosRemoto().consultar(BASE_DATOS_TUTELAS);
+            bean.setHashEstados(getTutelaRemotoExterno().consultarEstados(baseDatos));
+            bean.setHashProcesos(getTutelaRemotoExterno().consultarProcesos(baseDatos));
+        } catch (Exception ex) {
+
+        }
     }
 
 }

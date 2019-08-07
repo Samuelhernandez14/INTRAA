@@ -21,9 +21,9 @@ public class Tutela extends Auditoria{
     private String proceso;
     private String responasbleActual;
     private String abogadoActual;
-    private int estadoId;
+    private Integer estadoId;
     private String estadoNombre;
-    private int procesoId;
+    private Integer procesoId;
     private String procesoNombre;
     private String departamento;
     private String municipio;
@@ -94,11 +94,11 @@ public class Tutela extends Auditoria{
         this.abogadoActual = abogadoActual;
     }
 
-    public int getEstadoId() {
+    public Integer getEstadoId() {
         return estadoId;
     }
 
-    public void setEstadoId(int estadoId) {
+    public void setEstadoId(Integer estadoId) {
         this.estadoId = estadoId;
     }
 
@@ -110,11 +110,11 @@ public class Tutela extends Auditoria{
         this.estadoNombre = estadoNombre;
     }
 
-    public int getProcesoId() {
+    public Integer getProcesoId() {
         return procesoId;
     }
 
-    public void setProcesoId(int procesoId) {
+    public void setProcesoId(Integer procesoId) {
         this.procesoId = procesoId;
     }
 

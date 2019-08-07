@@ -15,6 +15,7 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
@@ -38,6 +39,9 @@ public class TutelaBean extends Url {
     private Tutela objeto;
     private List<Tutela> registros;
     private LazyDataModel<Tutela> lazyTutela;
+
+    private HashMap<Integer, String> hashEstados;
+    private HashMap<Integer, String> hashProcesos;
 
     public TutelaBean() {
         this.objeto = new Tutela();
@@ -86,6 +90,8 @@ public class TutelaBean extends Url {
     @PostConstruct
     public void postConstruct() {
         getTutelaServicio().cargaInial(this);
+        super.setAccion(ACCION_LISTAR);
+        crearLog(getObjeto().toString());
     }
 
     public Tutela getObjeto() {
@@ -110,6 +116,38 @@ public class TutelaBean extends Url {
 
     public void setLazyTutela(LazyDataModel<Tutela> lazyTutela) {
         this.lazyTutela = lazyTutela;
+    }
+
+    public HashMap<Integer, String> getHashEstados() {
+        return hashEstados;
+    }
+
+    public String getEstado(Integer key) {
+        try {
+            return hashEstados.get(key);
+        } catch (Exception e) {
+            return " -- ";
+        }
+    }
+
+    public void setHashEstados(HashMap<Integer, String> hashEstados) {
+        this.hashEstados = hashEstados;
+    }
+
+    public HashMap<Integer, String> getHashProcesos() {
+        return hashProcesos;
+    }
+
+    public String getProceso(Integer key) {
+        try {
+            return hashProcesos.get(key);
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    public void setHashProcesos(HashMap<Integer, String> hashProcesos) {
+        this.hashProcesos = hashProcesos;
     }
 
     public TutelaServicioIface getTutelaServicio() {
@@ -183,7 +221,7 @@ public class TutelaBean extends Url {
 //        FileInputStream fis = null;
 //        try {
 //            ruta = ruta.replace(" ", "");
-            String archivo = ruta + nombre;
+        String archivo = ruta + nombre;
 //            nombre = "envio_01.pdf";
 //        String archivo = "E:\\SERVICIOS\\intersavia\\adjuntos_enviar\\envio_01.pdf";
 ////        File file = new File(archivo);

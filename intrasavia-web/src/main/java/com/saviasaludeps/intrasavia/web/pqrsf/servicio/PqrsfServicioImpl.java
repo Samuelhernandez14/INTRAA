@@ -88,7 +88,13 @@ public class PqrsfServicioImpl extends AccionesBO implements PqrsfServicioIface 
 
     @Override
     public void cargaInial(PqrsfBean bean) {
-        
+        try {
+            BaseDatos baseDatos = getBaseDatosRemoto().consultar(BASE_DATOS_PQRSF);
+            bean.setHashEstados(getPqrsfRemotoExterno().consultarEstados(baseDatos));
+            bean.setHashProcesos(getPqrsfRemotoExterno().consultarProcesos(baseDatos));
+        } catch (Exception ex) {
+
+        }
     }
 
 

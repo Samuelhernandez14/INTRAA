@@ -11,12 +11,10 @@ import com.saviasaludeps.intrasavia.dominio.reporteador.BaseDatos;
 import com.saviasaludeps.intrasavia.dominio.pqrsf.Afiliado;
 import com.saviasaludeps.intrasavia.dominio.pqrsf.Anexo;
 import com.saviasaludeps.intrasavia.dominio.pqrsf.Seguimiento;
+import com.saviasaludeps.intrasavia.negocio.pqrsf.PqrsfRemoto;
 
 import com.saviasaludeps.intrasavia.externo.ejb.generico.ConnectionManagerMySql;
-//import com.saviasaludeps.intrasavia.externo.ejb.generico.ContextManager;
-//import com.saviasaludeps.intrasavia.externo.ejb.generico.ParamsSQL;
 import com.saviasaludeps.intrasavia.externo.ejb.utilidades.GenericoServicio;
-import com.saviasaludeps.intrasavia.negocio.pqrsf.PqrsfRemoto;
 import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
@@ -25,6 +23,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.persistence.NoResultException;
@@ -165,6 +164,10 @@ public class PqrsfServicio extends GenericoServicio implements PqrsfLocal, Pqrsf
                         strQuery += "t.numero_radicado "
                                 + (paramConsulta.isAscendente() ? "ASC" : "DESC");
                         break;
+                    case "fechaHoraCrea":
+                        strQuery += "t.fecha_hora_crea "
+                                + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+                        break;
                 }
                 strQuery += " ";
             } else {
@@ -187,7 +190,9 @@ public class PqrsfServicio extends GenericoServicio implements PqrsfLocal, Pqrsf
                 afiliado.setDireccion(rs.getString("direccion"));
                 tutela.setAfiliado(afiliado);
                 tutela.setNumeroRadicado(rs.getString("numero_radicado"));
-                tutela.setFechaHoraCrea(rs.getDate("fecha_hora_crea"));
+//                tutela.setProcesoId((rs.getString("proceso_id") == null) ? null : rs.getInt("proceso_id"));
+                tutela.setEstadoId((rs.getString("estado_actual_id") == null) ? null : rs.getInt("estado_actual_id"));
+                tutela.setFechaHoraCrea(rs.getTimestamp("fecha_hora_crea"));
                 tutela.setUsuarioCrea(rs.getString("usuario_crea"));
                 listResult.add(tutela);
             }
@@ -240,9 +245,9 @@ public class PqrsfServicio extends GenericoServicio implements PqrsfLocal, Pqrsf
                     + "t.municipio_id, "
                     + "CONCAT(uc.primer_nombre,' ', uc.segundo_nombre, ' ', uc.primer_apellido, ' ', uc.segundo_apellido) AS usuario_crea, "
                     + "t.terminal_crea, "
-                    + "DATE_FORMAT(a.fecha_hora_crea, '%Y-%M-%d %H:%m:%s') fecha_hora_crea, "
+                    + "DATE_FORMAT(t.fecha_hora_crea, '%Y-%m-%d %T') fecha_hora_crea, "
                     + "t.usuario_modifica, t.terminal_modifica, "
-                    + "DATE_FORMAT(a.fecha_hora_modifica, '%Y-%M-%d %H:%m:%s') fecha_hora_modifica, "
+                    + "DATE_FORMAT(t.fecha_hora_modifica, '%Y-%m-%d %T') fecha_hora_modifica, "
                     + "a.tipo_identificacion_id, "
                     + "ti.nombre tipo_identificacion_nombre, "
                     + "a.identificacion, "
@@ -264,7 +269,8 @@ public class PqrsfServicio extends GenericoServicio implements PqrsfLocal, Pqrsf
                     + "ua.segundo_apellido abogado_segundo_apellido, "
                     + "e.integralidad integralidad, "
                     + "e.exoneracion exoneracion, "
-                    + "e.entrega_sucesiva entrega_sucesiva "
+                    + "e.entrega_sucesiva entrega_sucesiva, "
+                    + "e.proceso_id "
                     + "FROM tutelas t "
                     + "LEFT JOIN afiliados a ON a.id = t.afiliado_id "
                     + "INNER JOIN tipos_identificacion ti ON ti.id = a.tipo_identificacion_id "
@@ -276,7 +282,6 @@ public class PqrsfServicio extends GenericoServicio implements PqrsfLocal, Pqrsf
                     + "WHERE t.id = '" + String.valueOf(id) + "' "
                     + "ORDER BY e.id DESC "
                     + "LIMIT 1";
-
             pstmt = conn.prepareStatement(strQuery);
             rs = pstmt.executeQuery();
             if (rs.next()) {
@@ -295,12 +300,14 @@ public class PqrsfServicio extends GenericoServicio implements PqrsfLocal, Pqrsf
                 tutela.setExoneracion(rs.getBoolean("exoneracion"));
                 tutela.setEntregaSucesiva(rs.getBoolean("entrega_sucesiva"));
                 tutela.setUsuarioCrea(rs.getString("usuario_crea"));
-
+                tutela.setProcesoId((rs.getString("proceso_id") == null) ? null : rs.getInt("proceso_id"));
+                tutela.setEstadoId((rs.getString("estado_actual_id") == null) ? null : rs.getInt("estado_actual_id"));
+                tutela.setFechaHoraCrea(rs.getTimestamp("fecha_hora_crea"));
 //                Consulta y Carga de Seguimientos
                 conn = ConnectionManagerMySql.getInstance().getConnection(baseDatos);
                 strQuery = "SELECT "
                         + "e.nombre estado, "
-                        + "DATE_FORMAT(et.fecha_hora_crea, '%Y-%m-%d %T') estado_fecha_hora_crea, "
+                        + "DATE_FORMAT(et.fecha_hora_crea, '%Y-%m-%d %T') fecha_hora_crea, "
                         + "st.id, "
                         + "st.estado_tutela_id, "
                         + "st.tipo_seguimiento_tutela_id, "
@@ -316,7 +323,6 @@ public class PqrsfServicio extends GenericoServicio implements PqrsfLocal, Pqrsf
                         + "LEFT JOIN tipos_seguimiento_tutela ts ON ts.id = st.tipo_seguimiento_tutela_id "
                         + "WHERE t.id = '" + String.valueOf(id) + "' "
                         + "ORDER BY et.fecha_hora_crea DESC ";
-
                 pstmtInt = conn.prepareStatement(strQuery);
                 rsInt = pstmtInt.executeQuery();
                 List<Seguimiento> listaSeguimientos = new ArrayList();
@@ -325,6 +331,7 @@ public class PqrsfServicio extends GenericoServicio implements PqrsfLocal, Pqrsf
                     seguimiento.setTipoSeguimiento(rsInt.getString("tipo_seguimiento_tutela_nombre"));
                     seguimiento.setEstadoNombre(rsInt.getString("estado"));
                     seguimiento.setFechaSseguimiento(rsInt.getString("fecha_seguimiento"));
+                    seguimiento.setEstadoFechaHora(rsInt.getTimestamp("fecha_hora_crea"));
                     seguimiento.setObservacion(rsInt.getString("observacion"));
                     listaSeguimientos.add(seguimiento);
                 }
@@ -350,11 +357,11 @@ public class PqrsfServicio extends GenericoServicio implements PqrsfLocal, Pqrsf
                     anexo.setEstadoNombre(rsInt.getString("estado_nombre"));
                     anexo.setNombre(rsInt.getString("nombre"));
                     String ruta = rsInt.getString("ruta_archivo");
-                    if(ruta != null){
+                    if (ruta != null) {
                         anexo.setRuta(ruta.replace(" ", ""));
                     }
 //                    anexo.setRuta(rsInt.getString("ruta_archivo"));
-                    anexo.setEstadoFechaHora(rsInt.getDate("fecha_hora_crea"));
+                    anexo.setEstadoFechaHora(rsInt.getTimestamp("fecha_hora_crea"));
                     listaAnexos.add(anexo);
                 }
                 tutela.setListaAnexos(listaAnexos);
@@ -383,6 +390,94 @@ public class PqrsfServicio extends GenericoServicio implements PqrsfLocal, Pqrsf
             }
         }
         return tutela;
+    }
+
+    @Override
+    public HashMap<Integer, String> consultarEstados(BaseDatos baseDatos) throws Exception {
+        HashMap<Integer, String> hashResult = new HashMap();
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+        try {
+            conn = ConnectionManagerMySql.getInstance().getConnection(baseDatos);
+            String strQuery = "SELECT "
+                    + "id, "
+                    + "nombre "
+                    + "FROM estados ";
+            pstmt = conn.prepareStatement(strQuery);
+            rs = pstmt.executeQuery();
+            while (rs.next()) {
+                hashResult.put(rs.getInt("id"), rs.getString("nombre"));
+            }
+        } catch (NoResultException e) {
+            hashResult = new HashMap();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            try {
+                if (rs != null) {
+                    rs.close();
+                }
+            } catch (SQLException ex) {
+            }
+            try {
+                if (pstmt != null) {
+                    pstmt.close();
+                }
+            } catch (SQLException ex) {
+            }
+            try {
+                if (conn != null) {
+                    conn.close();
+                }
+            } catch (SQLException ex) {
+            }
+        }
+        return hashResult;
+    }
+
+    @Override
+    public HashMap<Integer, String> consultarProcesos(BaseDatos baseDatos) throws Exception {
+        HashMap<Integer, String> hashResult = new HashMap();
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+        try {
+            conn = ConnectionManagerMySql.getInstance().getConnection(baseDatos);
+            String strQuery = "SELECT "
+                    + "id, "
+                    + "nombre "
+                    + "FROM procesos ";
+            pstmt = conn.prepareStatement(strQuery);
+            rs = pstmt.executeQuery();
+            while (rs.next()) {
+                hashResult.put(rs.getInt("id"), rs.getString("nombre"));
+            }
+        } catch (NoResultException e) {
+            hashResult = new HashMap();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            try {
+                if (rs != null) {
+                    rs.close();
+                }
+            } catch (SQLException ex) {
+            }
+            try {
+                if (pstmt != null) {
+                    pstmt.close();
+                }
+            } catch (SQLException ex) {
+            }
+            try {
+                if (conn != null) {
+                    conn.close();
+                }
+            } catch (SQLException ex) {
+            }
+        }
+        return hashResult;
     }
 
 }

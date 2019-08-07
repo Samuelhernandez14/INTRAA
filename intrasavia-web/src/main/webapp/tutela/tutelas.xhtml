@@ -57,6 +57,11 @@
                         </f:facet>
                         <h:outputText value="#{obj.numeroRadicado}" />
                     </p:column>
+                    <p:column headerText="Fecha Hora Crea" sortBy="#{obj.fechaHoraCrea}">
+                        <h:outputText value="#{obj.fechaHoraCrea}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
                     <p:column style="text-align: center;">
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
@@ -65,18 +70,10 @@
                     </p:column>
                 </p:dataTable>
             </h:form>
-            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" height="650px">
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" width="70%" height="650px">
                 <h:form id="frmVer">
                     <p:panelGrid id="panelVer">
                         <p:panelGrid id="panelVer2" style="width: 100%;">
-                            <p:row>
-                                <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Afiliado"/>
-                                </p:column>
-                                <p:column colspan="3">
-                                    <p:outputLabel value="#{tutelaBean.objeto.afiliado.nombre}" title="#{tutelaBean.objeto.afiliado.nombre}" />
-                                </p:column>                            
-                            </p:row>                
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Num Tutela"/>
@@ -85,13 +82,29 @@
                                     <p:outputLabel value="#{tutelaBean.objeto.id}" title="#{tutelaBean.objeto.id}" />
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Proceso"/>
+                                    <p:outputLabel value="Fecha Hora Crea" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{tutelaBean.objeto.proceso} - #{tutelaBean.objeto.proceso}" title="#{tutelaBean.objeto.proceso}" />
-                                </p:column>                            
+                                    <h:outputText value="#{tutelaBean.objeto.fechaHoraCrea}" >
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
                             </p:row>
-                            <p:row>                            
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Proceso (Estado)"/>
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{tutelaBean.getProceso(tutelaBean.objeto.procesoId)} (#{tutelaBean.getEstado(tutelaBean.objeto.estadoId)})" />
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Afiliado"/>
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{tutelaBean.objeto.afiliado.nombre}" title="#{tutelaBean.objeto.afiliado.nombre}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Responsable Actual" />
                                 </p:column>
@@ -109,8 +122,14 @@
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Entregas sucesivas" />
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column>
                                     <p:outputLabel value="#{tutelaBean.objeto.entregaSucesiva? 'SI' : 'NO'}" />
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Usuario crea" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{tutelaBean.objeto.usuarioCrea}" />
                                 </p:column>
                             </p:row>
                         </p:panelGrid>
@@ -133,7 +152,7 @@
                                 <h:outputText value="#{seg.observacionCorto}" />
                             </p:column> 
                         </p:dataTable>
-                        <p:dialog header="Observación" widgetVar="dlg1" minHeight="50" width="60%">
+                        <p:dialog header="Observación" widgetVar="dlg1" minHeight="50" width="30%">
                             <p:ajax event="open" update="mensaje"/>
                             <h:outputText id="mensaje" value="#{tutelaBean.mensaje}" />
                         </p:dialog>
@@ -148,11 +167,13 @@
                             <p:column headerText="Archivo">
                                 <h:outputText value="#{anex.nombre}" />
                             </p:column>
-                            <p:column headerText="Fecha de Carga">
-                                <h:outputText value="#{anex.estadoFechaHora}" />
+                            <p:column headerText="Fecha Hora Carga">
+                                <h:outputText value="#{anex.estadoFechaHora}">
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                </h:outputText>
                             </p:column>
                             <p:column headerText="Ver" style="text-align: center;">
-                                <p:commandButton rendered="#{tutelaBean.accionAdicional1}" title="Descargar" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
+                                <p:commandButton rendered="#{tutelaBean.accionAdicional1}" title="Descargar" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
                                     <p:fileDownload value="#{tutelaBean.descargarAdjunto(anex.ruta, anex.nombre)}" />
                                 </p:commandButton>
                                 <p:commandButton rendered="#{tutelaBean.accionAdicional2}" actionListener="#{tutelaBean.mostrarPdf(anex.ruta, anex.nombre)}" icon="ui-icon-folder-open" title="Ver Anexo"/>
