@@ -34,8 +34,7 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "AfAfiliadosAltoCosto.findByIdAfiliadoAltoCosto", query = "SELECT a FROM AfAfiliadosAltoCosto a WHERE a.idAfiliadoAltoCosto = :idAfiliadoAltoCosto"),
     @NamedQuery(name = "AfAfiliadosAltoCosto.findByContratoAfil", query = "SELECT a FROM AfAfiliadosAltoCosto a WHERE a.contratoAfil = :contratoAfil"),
     @NamedQuery(name = "AfAfiliadosAltoCosto.findByPatologia", query = "SELECT a FROM AfAfiliadosAltoCosto a WHERE a.patologia = :patologia"),
-    @NamedQuery(name = "AfAfiliadosAltoCosto.findByFecIngresoAltoCosto", query = "SELECT a FROM AfAfiliadosAltoCosto a WHERE a.fecIngresoAltoCosto = :fecIngresoAltoCosto"),
-    @NamedQuery(name = "AfAfiliadosAltoCosto.findByIdAfiliado", query = "SELECT a FROM AfAfiliadosAltoCosto a WHERE a.idAfiliado = :idAfiliado")})
+    @NamedQuery(name = "AfAfiliadosAltoCosto.findByFecIngresoAltoCosto", query = "SELECT a FROM AfAfiliadosAltoCosto a WHERE a.fecIngresoAltoCosto = :fecIngresoAltoCosto")})
 public class AfAfiliadosAltoCosto implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -55,8 +54,9 @@ public class AfAfiliadosAltoCosto implements Serializable {
     @Column(name = "fec_ingreso_alto_costo")
     @Temporal(TemporalType.DATE)
     private Date fecIngresoAltoCosto;
-    @Column(name = "id_afiliado")
-    private Integer idAfiliado;
+    @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
+    @ManyToOne
+    private AfAfiliados idAfiliado;
     @JoinColumn(name = "id_diagnostico", referencedColumnName = "id_diagnostico")
     @ManyToOne
     private MaDiagnosticos idDiagnostico;
@@ -108,11 +108,11 @@ public class AfAfiliadosAltoCosto implements Serializable {
         this.fecIngresoAltoCosto = fecIngresoAltoCosto;
     }
 
-    public Integer getIdAfiliado() {
+    public AfAfiliados getIdAfiliado() {
         return idAfiliado;
     }
 
-    public void setIdAfiliado(Integer idAfiliado) {
+    public void setIdAfiliado(AfAfiliados idAfiliado) {
         this.idAfiliado = idAfiliado;
     }
 

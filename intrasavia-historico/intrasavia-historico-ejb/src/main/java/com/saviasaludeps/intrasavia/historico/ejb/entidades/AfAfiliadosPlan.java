@@ -62,7 +62,8 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "AfAfiliadosPlan.findByFecRegistroSistema", query = "SELECT a FROM AfAfiliadosPlan a WHERE a.fecRegistroSistema = :fecRegistroSistema"),
     @NamedQuery(name = "AfAfiliadosPlan.findByFecRetiro", query = "SELECT a FROM AfAfiliadosPlan a WHERE a.fecRetiro = :fecRetiro"),
     @NamedQuery(name = "AfAfiliadosPlan.findByFecActivacion", query = "SELECT a FROM AfAfiliadosPlan a WHERE a.fecActivacion = :fecActivacion"),
-    @NamedQuery(name = "AfAfiliadosPlan.findByFecVerificacion", query = "SELECT a FROM AfAfiliadosPlan a WHERE a.fecVerificacion = :fecVerificacion")})
+    @NamedQuery(name = "AfAfiliadosPlan.findByFecVerificacion", query = "SELECT a FROM AfAfiliadosPlan a WHERE a.fecVerificacion = :fecVerificacion"),
+    @NamedQuery(name = "AfAfiliadosPlan.findByIdAfiliado", query = "SELECT a FROM AfAfiliadosPlan a WHERE a.idAfiliado = :idAfiliado")})
 public class AfAfiliadosPlan implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -159,9 +160,11 @@ public class AfAfiliadosPlan implements Serializable {
     @Column(name = "fec_verificacion")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fecVerificacion;
-    @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
+    @Column(name = "id_afiliado")
+    private Integer idAfiliado;
+    @JoinColumn(name = "id_ips_sede", referencedColumnName = "id_ips_sede")
     @ManyToOne
-    private AfAfiliados idAfiliado;
+    private CoIpsSedes idIpsSede;
 
     public AfAfiliadosPlan() {
     }
@@ -418,12 +421,20 @@ public class AfAfiliadosPlan implements Serializable {
         this.fecVerificacion = fecVerificacion;
     }
 
-    public AfAfiliados getIdAfiliado() {
+    public Integer getIdAfiliado() {
         return idAfiliado;
     }
 
-    public void setIdAfiliado(AfAfiliados idAfiliado) {
+    public void setIdAfiliado(Integer idAfiliado) {
         this.idAfiliado = idAfiliado;
+    }
+
+    public CoIpsSedes getIdIpsSede() {
+        return idIpsSede;
+    }
+
+    public void setIdIpsSede(CoIpsSedes idIpsSede) {
+        this.idIpsSede = idIpsSede;
     }
 
     @Override

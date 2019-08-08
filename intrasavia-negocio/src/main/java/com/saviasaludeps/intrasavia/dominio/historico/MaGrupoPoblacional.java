@@ -25,7 +25,7 @@ import javax.xml.bind.annotation.XmlTransient;
  *
  * @author Fabian Coronel
  */
-public class MaGrupoPoblacionale extends Auditoria{
+public class MaGrupoPoblacional extends Auditoria{
 
     private static final long serialVersionUID = 1L;
     private Integer id;
@@ -33,14 +33,14 @@ public class MaGrupoPoblacionale extends Auditoria{
     private String nomGrupoPoblacional;
     private List<AfAfiliado> afAfiliadosList;
 
-    public MaGrupoPoblacionale() {
+    public MaGrupoPoblacional() {
     }
 
-    public MaGrupoPoblacionale(Integer id) {
+    public MaGrupoPoblacional(Integer id) {
         this.id = id;
     }
 
-    public MaGrupoPoblacionale(Integer id, String codGrupoPoblacional, String nomGrupoPoblacional) {
+    public MaGrupoPoblacional(Integer id, String codGrupoPoblacional, String nomGrupoPoblacional) {
         this.id = id;
         this.codGrupoPoblacional = codGrupoPoblacional;
         this.nomGrupoPoblacional = nomGrupoPoblacional;

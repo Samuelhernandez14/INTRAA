@@ -45,7 +45,7 @@ public class MaTiposDocumentos implements Serializable {
     private Integer idTipoDocumento;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 3)
+    @Size(min = 1, max = 2)
     @Column(name = "cod_tipo_documento")
     private String codTipoDocumento;
     @Basic(optional = false)

@@ -28,14 +28,13 @@ import javax.xml.bind.annotation.XmlRootElement;
  */
 public class AfAfiliadoAltoCosto implements Serializable {
 
-    private static final long serialVersionUID = 1L;
     private Integer id;
     private String contratoAfil;
     private String patologia;
     private Date fecIngresoAltoCosto;
-    private Integer idAfiliado;
-    private MaDiagnostico Diagnostico;
-    private MaMunicipio Municipio;
+    private AfAfiliado idAfiliado;
+    private MaDiagnostico diagnostico;
+    private MaMunicipio municipio;
 
     public AfAfiliadoAltoCosto() {
     }
@@ -76,33 +75,33 @@ public class AfAfiliadoAltoCosto implements Serializable {
         this.fecIngresoAltoCosto = fecIngresoAltoCosto;
     }
 
-    public Integer getIdAfiliado() {
+    public AfAfiliado getIdAfiliado() {
         return idAfiliado;
     }
 
-    public void setIdAfiliado(Integer idAfiliado) {
+    public void setIdAfiliado(AfAfiliado idAfiliado) {
         this.idAfiliado = idAfiliado;
     }
 
     public MaDiagnostico getDiagnostico() {
-        return Diagnostico;
+        return diagnostico;
     }
 
-    public void setDiagnostico(MaDiagnostico Diagnostico) {
-        this.Diagnostico = Diagnostico;
+    public void setDiagnostico(MaDiagnostico diagnostico) {
+        this.diagnostico = diagnostico;
     }
 
     public MaMunicipio getMunicipio() {
-        return Municipio;
+        return municipio;
     }
 
-    public void setMunicipio(MaMunicipio Municipio) {
-        this.Municipio = Municipio;
+    public void setMunicipio(MaMunicipio municipio) {
+        this.municipio = municipio;
     }
 
     @Override
     public String toString() {
-        return "AfAfiliadoAltoCosto{" + "id=" + id + ", contratoAfil=" + contratoAfil + ", patologia=" + patologia + ", fecIngresoAltoCosto=" + fecIngresoAltoCosto + ", idAfiliado=" + idAfiliado + ", Diagnostico=" + Diagnostico + ", Municipio=" + Municipio + '}';
+        return "AfAfiliadoAltoCosto{" + "id=" + id + ", contratoAfil=" + contratoAfil + ", patologia=" + patologia + ", fecIngresoAltoCosto=" + fecIngresoAltoCosto + ", idAfiliado=" + idAfiliado + ", diagnostico=" + diagnostico + ", municipio=" + municipio + '}';
     }
 
     

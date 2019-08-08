@@ -7,20 +7,32 @@ package com.saviasaludeps.intrasavia.historico.ejb.servicios.afiliados;
 
 import com.saviasaludeps.intrasavia.historico.ejb.servicios.recobros.*;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.dominio.historico.ReConciliacionRecobro;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliado;
+import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoAltoCosto;
+import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoContributivo;
+import com.saviasaludeps.intrasavia.dominio.historico.ReConciliacionRecobro;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoDatoAdicional;
+import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoPlan;
+import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoPortabilidad;
+import com.saviasaludeps.intrasavia.dominio.historico.CoIpsSede;
+import com.saviasaludeps.intrasavia.dominio.historico.MaDiagnostico;
 import com.saviasaludeps.intrasavia.dominio.historico.MaGrupoEtnico;
-import com.saviasaludeps.intrasavia.dominio.historico.MaGrupoPoblacionale;
+import com.saviasaludeps.intrasavia.dominio.historico.MaGrupoPoblacional;
 import com.saviasaludeps.intrasavia.dominio.historico.MaMunicipio;
-import com.saviasaludeps.intrasavia.dominio.historico.MaTipoDiscapacidade;
+import com.saviasaludeps.intrasavia.dominio.historico.MaTipoDiscapacidad;
 import com.saviasaludeps.intrasavia.dominio.historico.MaTipoDocumento;
 import com.saviasaludeps.intrasavia.dominio.historico.ReRecobro;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliados;
 import com.saviasaludeps.intrasavia.historico.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.ReConciliacionRecobros;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliados;
+import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliadosAltoCosto;
+import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliadosContributivo;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliadosDatosAdicionales;
+import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliadosPlan;
+import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliadosPortabilidad;
+import com.saviasaludeps.intrasavia.historico.ejb.entidades.CoIpsSedes;
+import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaDiagnosticos;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaGruposEtnicos;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaGruposPoblacionales;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaMunicipios;
@@ -55,20 +67,44 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
              if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
-                        case "numConciliacion":
-                            strQuery += "AND rd.numConciliacion = '" + (String) e.getValue() + "' ";
+                        case "contratoAfil":
+                            strQuery += "AND a.contratoAfil like '" + (String) e.getValue() + "' ";
                             break;
-                        case "reConciliacionRecobro.razonSocial":
-                            strQuery += "AND rd.idReConciliacionRecobro.razonSocial LIKE '" + (String) e.getValue() + "%' ";
+                        case "primerNombre":
+                            strQuery += "AND a.primerNombre like '" + (String) e.getValue() + "' ";
                             break;
-                        case "numRadica":
-                            strQuery += "AND rd.numRadica LIKE '" + (String) e.getValue() + "%' ";
+                        case "segundoNombre":
+                            strQuery += "AND a.segundoNombre like '" + (String) e.getValue() + "' ";
                             break;
-                        case "numFactura":
-                            strQuery += "AND rd.numFactura LIKE '" + (String) e.getValue() + "%' ";
+                        case "primerApellido":
+                            strQuery += "AND a.primerApellido like '" + (String) e.getValue() + "' ";
                             break;
-                        case "reConciliacionRecobro.nomUsuario":
-                            strQuery += "AND rd.idReConciliacionRecobro.nomUsuario = " + (String) e.getValue() + " ";
+                        case "segundoApellido":
+                            strQuery += "AND a.segundoApellido like '" + (String) e.getValue() + "' ";
+                            break;
+                        case "codGenero":
+                            strQuery += "AND a.codGenero like '" + (String) e.getValue() + "' ";
+                            break;
+                        case "estadoCivil":
+                            strQuery += "AND a.estadoCivil like '" + (String) e.getValue() + "' ";
+                            break;
+                        case "municipio.nomMunicipio":
+                            strQuery += "AND a.municipio.nomMunicipio like '" + (String) e.getValue() + "' ";
+                            break;
+                        case "nomZonaGeografica":
+                            strQuery += "AND a.nomZonaGeografica like '" + (String) e.getValue() + "' ";
+                            break;
+                        case "tipoDiscapacidad.nomTipoDiscapacidad":
+                            strQuery += "AND a.tipoDiscapacidad.nomTipoDiscapacidad like '" + (String) e.getValue() + "' ";
+                            break;
+                        case "profesion":
+                            strQuery += "AND a.profesion like '" + (String) e.getValue() + "' ";
+                            break;
+                        case "direccionAfiliado":
+                            strQuery += "AND a.direccionAfiliado like '" + (String) e.getValue() + "' ";
+                            break;
+                        case "telefonoAfiliado":
+                            strQuery += "AND a.telefonoAfiliado like '" + (String) e.getValue() + "' ";
                             break;
                     }
                 }
@@ -94,25 +130,55 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
-                        case "numConciliacion":
-                            strQuery += "AND rd.numConciliacion = '" + (String) e.getValue() + "' ";
+                        case "contratoAfil":
+                            strQuery += "AND a.contratoAfil like '" + (String) e.getValue() + "' ";
                             break;
-                        case "reConciliacionRecobro.razonSocial":
-                            strQuery += "AND rd.idReConciliacionRecobro.razonSocial LIKE '" + (String) e.getValue() + "%' ";
+                        case "primerNombre":
+                            strQuery += "AND a.primerNombre like '" + (String) e.getValue() + "' ";
                             break;
-                        case "numRadica":
-                            strQuery += "AND rd.numRadica LIKE '" + (String) e.getValue() + "%' ";
+                        case "segundoNombre":
+                            strQuery += "AND a.segundoNombre like '" + (String) e.getValue() + "' ";
                             break;
-                        case "numFactura":
-                            strQuery += "AND rd.numFactura LIKE '" + (String) e.getValue() + "%' ";
+                        case "primerApellido":
+                            strQuery += "AND a.primerApellido like '" + (String) e.getValue() + "' ";
                             break;
-                        case "reConciliacionRecobro.nomUsuario":
-                            strQuery += "AND rd.idReConciliacionRecobro.nomUsuario = " + (String) e.getValue() + " ";
+                        case "segundoApellido":
+                            strQuery += "AND a.segundoApellido like '" + (String) e.getValue() + "' ";
+                            break;
+                        case "codGenero":
+                            strQuery += "AND a.codGenero like '" + (String) e.getValue() + "' ";
+                            break;
+                        case "estadoCivil":
+                            strQuery += "AND a.estadoCivil like '" + (String) e.getValue() + "' ";
+                            break;
+                        case "municipio.nomMunicipio":
+                            strQuery += "AND a.municipio.nomMunicipio like '" + (String) e.getValue() + "' ";
+                            break;
+                        case "nomZonaGeografica":
+                            strQuery += "AND a.nomZonaGeografica like '" + (String) e.getValue() + "' ";
+                            break;
+                        case "tipoDiscapacidad.nomTipoDiscapacidad":
+                            strQuery += "AND a.tipoDiscapacidad.nomTipoDiscapacidad like '" + (String) e.getValue() + "' ";
+                            break;
+                        case "profesion":
+                            strQuery += "AND a.profesion like '" + (String) e.getValue() + "' ";
+                            break;
+                        case "direccionAfiliado":
+                            strQuery += "AND a.direccionAfiliado like '" + (String) e.getValue() + "' ";
+                            break;
+                        case "telefonoAfiliado":
+                            strQuery += "AND a.telefonoAfiliado like '" + (String) e.getValue() + "' ";
                             break;
                     }
                 }
             }
-            //strQuery += "ORDER BY rd.numConciliacion DESC ";
+            
+            if (paramConsulta.getOrden() != null) {
+                String paramCons = paramConsulta.getOrden().replace("municipio", "idCodMunicipio");
+                paramCons = paramConsulta.getOrden().replace("tipoDiscapacidad", "idTipoDiscapacidad");
+                strQuery += "ORDER BY a." +paramCons  + " "
+                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+            }
             List<AfAfiliados> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
@@ -220,8 +286,11 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
         obj.setMunicipio(castEntidadNegocio(ent.getIdCodMunicipio()));
         obj.setTipoDiscapacidad(castEntidadNegocio(ent.getIdTipoDiscapacidad()));
         obj.setTipoDocumento(castEntidadNegocio(ent.getIdTipoDocumento()));
-        obj.setAfAfiliadosDatoAdicional(castEntidadNegocio(ent.getAfAfiliadosDatosAdicionalesList()));
-        
+        obj.setAfAfiliadoDatoAdicional(castEntidadNegocio(ent.getAfAfiliadosDatosAdicionalesList()));
+        obj.setAfAfiliadoPortabilidad(castEntidadNegocio2(ent.getAfAfiliadosPortabilidadList()));
+        obj.setAfAfiliadoPlan(castEntidadNegocio3(ent.getAfAfiliadosPlanList()));
+        obj.setAfAfiliadoContributivo(castEntidadNegocio4(ent.getAfAfiliadosContributivoList()));
+        obj.setAfAfiliadoAltoCosto(castEntidadNegocio5(ent.getAfAfiliadosAltoCostoList()));
         return obj;
     }
     
@@ -232,8 +301,8 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
         obj.setNomGrupoEtnico(ent.getNomGrupoEtnico());
         return obj;
     }
-    public static MaGrupoPoblacionale castEntidadNegocio(MaGruposPoblacionales ent) {
-        MaGrupoPoblacionale obj = new MaGrupoPoblacionale();
+    public static MaGrupoPoblacional castEntidadNegocio(MaGruposPoblacionales ent) {
+        MaGrupoPoblacional obj = new MaGrupoPoblacional();
         obj.setId(ent.getIdGrupoPoblacional());
         obj.setCodGrupoPoblacional(ent.getCodGrupoPoblacional());
         obj.setNomGrupoPoblacional(ent.getNomGrupoPoblacional());
@@ -248,8 +317,23 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
         obj.setCodDepartamento(ent.getCodDepartamento());
         return obj;
     }
-    public static MaTipoDiscapacidade castEntidadNegocio(MaTiposDiscapacidades ent) {
-        MaTipoDiscapacidade obj = new MaTipoDiscapacidade();
+    
+    public static MaDiagnostico castEntidadNegocio(MaDiagnosticos ent) {
+        MaDiagnostico obj = new MaDiagnostico();
+        obj.setId(ent.getIdDiagnostico());
+        obj.setCodDiagnostico(ent.getCodDiagnostico());
+        obj.setNomDiagnostico(ent.getNomDiagnostico());
+        obj.setCodCategoria(ent.getCodCategoria());
+        obj.setAsterisco(ent.getAsterisco());
+        obj.setDaga(ent.getDaga());
+        obj.setEstado(ent.getEstado());
+        obj.setCaInfantil(ent.getCaInfantil());
+        //obj.setAfAfiliadoAltoCostoList(ent.getAfAfiliadoAltoCostoList());
+        return obj;
+    }
+    
+    public static MaTipoDiscapacidad castEntidadNegocio(MaTiposDiscapacidades ent) {
+        MaTipoDiscapacidad obj = new MaTipoDiscapacidad();
         obj.setId(ent.getIdTipoDiscapacidad());
         obj.setCodTipoDiscapacidad(ent.getCodTipoDiscapacidad());
         obj.setNomTipoDiscapacidad(ent.getNomTipoDiscapacidad());
@@ -267,6 +351,41 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
         return obj;
     }
     
+    public static CoIpsSede castEntidadNegocio(CoIpsSedes ent) {
+        CoIpsSede obj = new CoIpsSede();
+        obj.setId(ent.getIdIpsSede());
+        obj.setCodHabilitacionSede(ent.getCodHabilitacionSede());
+        obj.setCodHabilitacionIps(ent.getCodHabilitacionIps());
+        obj.setNomSede(ent.getNomSede());
+        obj.setTipoPrestador(ent.getTipoPrestador());
+        obj.setLocalidad(ent.getLocalidad());
+        obj.setIdMunicipio(ent.getIdMunicipio());
+        obj.setCodMunicipioSede(ent.getCodMunicipioSede());
+        obj.setBarrioSede(ent.getBarrioSede());
+        obj.setDireccionSede(ent.getDireccionSede());
+        obj.setTelefonoSede(ent.getTelefonoSede());
+        obj.setFaxSede(ent.getFaxSede());
+        obj.setEmailSede(ent.getEmailSede());
+        obj.setNumSede(ent.getNumSede());
+        obj.setActividadEconomica(ent.getActividadEconomica());
+        obj.setDirector(ent.getDirector());
+        obj.setFecIncripcion(ent.getFecIncripcion());
+        obj.setFecVencimiento(ent.getFecVencimiento());
+        obj.setNumActo(ent.getNumActo());
+        obj.setFechaActo(ent.getFechaActo());
+        obj.setFecRenovacion(ent.getFecRenovacion());
+        obj.setInterrupcionVoluntariaEmbarazo(ent.getInterrupcionVoluntariaEmbarazo());
+        obj.setSedePrincipal(ent.getSedePrincipal());
+        obj.setCodZonaGeografica(ent.getCodZonaGeografica());
+        obj.setAutorizaSinContrato(ent.getAutorizaSinContrato());
+        obj.setEstadoSedeIps(ent.getEstadoSedeIps());
+        obj.setEmailAlterno1(ent.getEmailAlterno1());
+        obj.setEmailAlterno2(ent.getEmailAlterno2());
+        obj.setPrefijoFacturacionDian(ent.getPrefijoFacturacionDian());
+        obj.setObsIpsSede(ent.getObsIpsSede());
+//        obj.setIdIps(ent.getIdIps());
+        return obj;
+    }
     
     public static AfAfiliadoDatoAdicional castEntidadNegocio(List<AfAfiliadosDatosAdicionales> entList) {
         AfAfiliadoDatoAdicional obj = new AfAfiliadoDatoAdicional();
@@ -287,8 +406,136 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
         
         return obj;
     }
-    public static AfAfiliados castNegocioEntidad(AfAfiliado obj) {
+    
+    public static AfAfiliadoPortabilidad castEntidadNegocio2(List<AfAfiliadosPortabilidad> entList) {
+        AfAfiliadoPortabilidad obj = new AfAfiliadoPortabilidad();
+        if(entList.size() > 0){
+            AfAfiliadosPortabilidad ent = entList.get(0);
+            obj.setId(ent.getIdPortabilidad());
+            obj.setContratoAfil(ent.getContratoAfil());
+            obj.setCodIps(ent.getCodIps());
+            obj.setNomIps(ent.getNomIps());
+            obj.setDescPortabilidad(ent.getDescPortabilidad());
+            obj.setPeriodo(ent.getPeriodo());
+            obj.setProrroga(ent.getProrroga());
+            obj.setFecSolicitud(ent.getFecSolicitud());
+            obj.setFecIngreso(ent.getFecIngreso());
+            obj.setObsPortabilidad(ent.getObsPortabilidad());
+            obj.setCodMunicipioPortabilidad(ent.getCodMunicipioPortabilidad());
+            obj.setMedioComunicacion(ent.getMedioComunicacion());
+            obj.setEstadoTramite(ent.getEstadoTramite());
+            obj.setTelContacto(ent.getTelContacto());
+            obj.setTel2Contacto(ent.getTel2Contacto());
+            obj.setEmail(ent.getEmail());
+            obj.setAcudiente(ent.getAcudiente());
+            //obj.setAfiliado(ent.getAfiliado());
+        }
+        return obj;
+    }
+    
+    
+    private static AfAfiliadoPlan castEntidadNegocio3(List<AfAfiliadosPlan> entList) {
+        AfAfiliadoPlan obj = new AfAfiliadoPlan();
+        if(entList.size() > 0){
+            AfAfiliadosPlan ent = entList.get(0);
+            obj.setId(ent.getIdAfiliadosPlan());
+            obj.setContratoAfil(ent.getContratoAfil());
+            obj.setNomRegional(ent.getNomRegional());
+            obj.setEqu1149Estadoafil(ent.getEqu1149Estadoafil());
+            obj.setDescEstadoAfiliado(ent.getDescEstadoAfiliado());
+            obj.setCodHabilitacionIpsPrimaria(ent.getCodHabilitacionIpsPrimaria());
+            obj.setDescCausa(ent.getDescCausa());
+            obj.setCodEps(ent.getCodEps());
+            obj.setEntidadPensional(ent.getEntidadPensional());
+            obj.setEntidadAnterior(ent.getEntidadAnterior());
+            obj.setTipoUsuario(ent.getTipoUsuario());
+            obj.setTipoContratoAfiliado(ent.getTipoContratoAfiliado());
+            obj.setTipoAfiliado(ent.getTipoAfiliado());
+            obj.setIngBaseCotizacion(ent.getIngBaseCotizacion());
+            obj.setParentesco(ent.getParentesco());
+            obj.setFechaAfiliacionEps(ent.getFechaAfiliacionEps());
+            obj.setTiempoAfil(ent.getTiempoAfil());
+            obj.setDescuentoAfil(ent.getDescuentoAfil());
+            obj.setOrigenAfiliado(ent.getOrigenAfiliado());
+            obj.setAfiliadoMayor18Anios(ent.getAfiliadoMayor18Anios());
+            obj.setModeloLiquidacion(ent.getModeloLiquidacion());
+            obj.setModalidadDeCobro(ent.getModalidadDeCobro());
+            obj.setSubsidioParcial(ent.getSubsidioParcial());
+            obj.setObs(ent.getObs());
+            obj.setExisteEnBdua(ent.getExisteEnBdua());
+            obj.setAfiliadoAsociado(ent.getAfiliadoAsociado());
+            obj.setFecVencimiento(ent.getFecVencimiento());
+            obj.setFecRegistroSistema(ent.getFecRegistroSistema());
+            obj.setFecRetiro(ent.getFecRetiro());
+            obj.setFecActivacion(ent.getFecActivacion());
+            obj.setFecVerificacion(ent.getFecVerificacion());
+            obj.setIpsSede(castEntidadNegocio(ent.getIdIpsSede()));
+            //obj.setAfiliado(ent.getAfiliado());
+        }
+        return obj;
+    }
+    private static AfAfiliadoContributivo castEntidadNegocio4(List<AfAfiliadosContributivo> entList) {
+        AfAfiliadoContributivo obj = new AfAfiliadoContributivo();
+        if(entList.size() > 0){
+            AfAfiliadosContributivo ent = entList.get(0);
+            obj.setId(ent.getIdAfiliadosContributivo());
+            obj.setContratoAfil(ent.getContratoAfil());
+            obj.setTipoAfiliado(ent.getTipoAfiliado());
+            obj.setTipoTraslado(ent.getTipoTraslado());
+            obj.setTipoCotizante(ent.getTipoCotizante());
+            obj.setCotizantePrincipal(ent.getCotizantePrincipal());
+            obj.setCodTipoDocumentoAportante(ent.getCodTipoDocumentoAportante());
+            obj.setDocumentoAportante(ent.getDocumentoAportante());
+            obj.setDigitoVerificacion(ent.getDigitoVerificacion());
+            obj.setActividadEconomica(ent.getActividadEconomica());
+            obj.setCodTipoDocumentoCotizante(ent.getCodTipoDocumentoCotizante());
+            obj.setDocumentoCotizante(ent.getDocumentoCotizante());
+            obj.setParentesco(ent.getParentesco());
+            obj.setFecMovilidadContributivo(ent.getFecMovilidadContributivo());
+            obj.setCondicionBeneficiarioMayor18(ent.getCondicionBeneficiarioMayor18());
+            obj.setSalario(ent.getSalario());
+            obj.setEstadoRegimenContributivo(ent.getEstadoRegimenContributivo());
+            obj.setCodTipoDiscapacidad(ent.getCodTipoDiscapacidad());
+            obj.setPorcDiscapacidadContributivo(ent.getPorcDiscapacidadContributivo());
+            obj.setFecMovilidadSubsidiado(ent.getFecMovilidadSubsidiado());
+            obj.setObsContributivo(ent.getObsContributivo());
+            obj.setCargo(ent.getCargo());
+            obj.setTipoContrato(ent.getTipoContrato());
+            obj.setAdministradoraRiesgoLaboral(ent.getAdministradoraRiesgoLaboral());
+            obj.setFondoPension(ent.getFondoPension());
+            obj.setCodMunicipioDesempenaCargo(ent.getCodMunicipioDesempenaCargo());
+            obj.setProductorAgropecuario(ent.getProductorAgropecuario());
+            obj.setViviendaPropia(ent.getViviendaPropia());
+            obj.setNivelEducativo(ent.getNivelEducativo());
+            obj.setUltimoAnoAprobado(ent.getUltimoAnoAprobado());
+            obj.setFecInicioLaboral(ent.getFecInicioLaboral());
+            obj.setUpcAdicional(ent.getUpcAdicional());
+            obj.setValorIbc(ent.getValorIbc());
+            obj.setValorCotizacion(ent.getValorCotizacion());
+            //obj.setAfiliado(ent.getAfiliado());
+        }
+        return obj;
+    }
+    
+    private static AfAfiliadoAltoCosto castEntidadNegocio5(List<AfAfiliadosAltoCosto> entList) {
+        AfAfiliadoAltoCosto obj = new AfAfiliadoAltoCosto();
+        if(entList.size() > 0){
+            AfAfiliadosAltoCosto ent = entList.get(0);
+            obj.setId(ent.getIdAfiliadoAltoCosto());
+            obj.setContratoAfil(ent.getContratoAfil());
+            obj.setPatologia(ent.getPatologia());
+            obj.setFecIngresoAltoCosto(ent.getFecIngresoAltoCosto());
+            //obj.setIdAfiliado(ent.getIdAfiliado());
+            obj.setDiagnostico(castEntidadNegocio(ent.getIdDiagnostico()));
+            obj.setMunicipio(castEntidadNegocio(ent.getIdMunicipio()));
+        }
+        return obj;
+    }
+    
+    public static AfAfiliados castNegocioEntidad(List<AfAfiliado> obj) {
         AfAfiliados per = new AfAfiliados();
         return per;
     }
+
+
 }

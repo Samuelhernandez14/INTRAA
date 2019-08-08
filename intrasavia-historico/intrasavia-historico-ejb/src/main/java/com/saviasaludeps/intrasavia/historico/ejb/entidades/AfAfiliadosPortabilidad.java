@@ -33,6 +33,7 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "AfAfiliadosPortabilidad.findAll", query = "SELECT a FROM AfAfiliadosPortabilidad a"),
     @NamedQuery(name = "AfAfiliadosPortabilidad.findByIdPortabilidad", query = "SELECT a FROM AfAfiliadosPortabilidad a WHERE a.idPortabilidad = :idPortabilidad"),
     @NamedQuery(name = "AfAfiliadosPortabilidad.findByContratoAfil", query = "SELECT a FROM AfAfiliadosPortabilidad a WHERE a.contratoAfil = :contratoAfil"),
+    @NamedQuery(name = "AfAfiliadosPortabilidad.findByIdIpsSede", query = "SELECT a FROM AfAfiliadosPortabilidad a WHERE a.idIpsSede = :idIpsSede"),
     @NamedQuery(name = "AfAfiliadosPortabilidad.findByCodIps", query = "SELECT a FROM AfAfiliadosPortabilidad a WHERE a.codIps = :codIps"),
     @NamedQuery(name = "AfAfiliadosPortabilidad.findByNomIps", query = "SELECT a FROM AfAfiliadosPortabilidad a WHERE a.nomIps = :nomIps"),
     @NamedQuery(name = "AfAfiliadosPortabilidad.findByDescPortabilidad", query = "SELECT a FROM AfAfiliadosPortabilidad a WHERE a.descPortabilidad = :descPortabilidad"),
@@ -40,7 +41,9 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "AfAfiliadosPortabilidad.findByProrroga", query = "SELECT a FROM AfAfiliadosPortabilidad a WHERE a.prorroga = :prorroga"),
     @NamedQuery(name = "AfAfiliadosPortabilidad.findByFecSolicitud", query = "SELECT a FROM AfAfiliadosPortabilidad a WHERE a.fecSolicitud = :fecSolicitud"),
     @NamedQuery(name = "AfAfiliadosPortabilidad.findByFecIngreso", query = "SELECT a FROM AfAfiliadosPortabilidad a WHERE a.fecIngreso = :fecIngreso"),
+    @NamedQuery(name = "AfAfiliadosPortabilidad.findByFecFinaliza", query = "SELECT a FROM AfAfiliadosPortabilidad a WHERE a.fecFinaliza = :fecFinaliza"),
     @NamedQuery(name = "AfAfiliadosPortabilidad.findByObsPortabilidad", query = "SELECT a FROM AfAfiliadosPortabilidad a WHERE a.obsPortabilidad = :obsPortabilidad"),
+    @NamedQuery(name = "AfAfiliadosPortabilidad.findByIdMunicipio", query = "SELECT a FROM AfAfiliadosPortabilidad a WHERE a.idMunicipio = :idMunicipio"),
     @NamedQuery(name = "AfAfiliadosPortabilidad.findByCodMunicipioPortabilidad", query = "SELECT a FROM AfAfiliadosPortabilidad a WHERE a.codMunicipioPortabilidad = :codMunicipioPortabilidad"),
     @NamedQuery(name = "AfAfiliadosPortabilidad.findByMedioComunicacion", query = "SELECT a FROM AfAfiliadosPortabilidad a WHERE a.medioComunicacion = :medioComunicacion"),
     @NamedQuery(name = "AfAfiliadosPortabilidad.findByEstadoTramite", query = "SELECT a FROM AfAfiliadosPortabilidad a WHERE a.estadoTramite = :estadoTramite"),
@@ -61,6 +64,8 @@ public class AfAfiliadosPortabilidad implements Serializable {
     @Size(min = 1, max = 20)
     @Column(name = "contrato_afil")
     private String contratoAfil;
+    @Column(name = "id_ips_sede")
+    private Integer idIpsSede;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 20)
@@ -84,9 +89,14 @@ public class AfAfiliadosPortabilidad implements Serializable {
     @Column(name = "fec_ingreso")
     @Temporal(TemporalType.DATE)
     private Date fecIngreso;
+    @Column(name = "fec_finaliza")
+    @Temporal(TemporalType.DATE)
+    private Date fecFinaliza;
     @Size(max = 250)
     @Column(name = "obs_portabilidad")
     private String obsPortabilidad;
+    @Column(name = "id_municipio")
+    private Integer idMunicipio;
     @Size(max = 5)
     @Column(name = "cod_municipio_portabilidad")
     private String codMunicipioPortabilidad;
@@ -141,6 +151,14 @@ public class AfAfiliadosPortabilidad implements Serializable {
 
     public void setContratoAfil(String contratoAfil) {
         this.contratoAfil = contratoAfil;
+    }
+
+    public Integer getIdIpsSede() {
+        return idIpsSede;
+    }
+
+    public void setIdIpsSede(Integer idIpsSede) {
+        this.idIpsSede = idIpsSede;
     }
 
     public String getCodIps() {
@@ -199,12 +217,28 @@ public class AfAfiliadosPortabilidad implements Serializable {
         this.fecIngreso = fecIngreso;
     }
 
+    public Date getFecFinaliza() {
+        return fecFinaliza;
+    }
+
+    public void setFecFinaliza(Date fecFinaliza) {
+        this.fecFinaliza = fecFinaliza;
+    }
+
     public String getObsPortabilidad() {
         return obsPortabilidad;
     }
 
     public void setObsPortabilidad(String obsPortabilidad) {
         this.obsPortabilidad = obsPortabilidad;
+    }
+
+    public Integer getIdMunicipio() {
+        return idMunicipio;
+    }
+
+    public void setIdMunicipio(Integer idMunicipio) {
+        this.idMunicipio = idMunicipio;
     }
 
     public String getCodMunicipioPortabilidad() {

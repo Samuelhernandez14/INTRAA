@@ -1,0 +1,168 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.web.administracion.bean;
+
+import java.io.Serializable;
+import java.util.List;
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.NamedQueries;
+import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
+import javax.persistence.Table;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
+import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlTransient;
+
+/**
+ *
+ * @author Fabian Coronel
+ */
+@Entity
+@Table(name = "ma_municipios")
+@XmlRootElement
+@NamedQueries({
+    @NamedQuery(name = "MaMunicipios.findAll", query = "SELECT m FROM MaMunicipios m"),
+    @NamedQuery(name = "MaMunicipios.findByIdMunicipio", query = "SELECT m FROM MaMunicipios m WHERE m.idMunicipio = :idMunicipio"),
+    @NamedQuery(name = "MaMunicipios.findByCodMunicipio", query = "SELECT m FROM MaMunicipios m WHERE m.codMunicipio = :codMunicipio"),
+    @NamedQuery(name = "MaMunicipios.findByNomMunicipio", query = "SELECT m FROM MaMunicipios m WHERE m.nomMunicipio = :nomMunicipio"),
+    @NamedQuery(name = "MaMunicipios.findByDescRegion", query = "SELECT m FROM MaMunicipios m WHERE m.descRegion = :descRegion"),
+    @NamedQuery(name = "MaMunicipios.findByCodDepartamento", query = "SELECT m FROM MaMunicipios m WHERE m.codDepartamento = :codDepartamento")})
+public class MaMunicipios implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+    @Id
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "id_municipio")
+    private Integer idMunicipio;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 5)
+    @Column(name = "cod_municipio")
+    private String codMunicipio;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 100)
+    @Column(name = "nom_municipio")
+    private String nomMunicipio;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 100)
+    @Column(name = "desc_region")
+    private String descRegion;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 2)
+    @Column(name = "cod_departamento")
+    private String codDepartamento;
+    @OneToMany(mappedBy = "idMunicipio")
+    private List<AfAfiliadosAltoCosto> afAfiliadosAltoCostoList;
+    @OneToMany(mappedBy = "idCodMunicipio")
+    private List<AfAfiliados> afAfiliadosList;
+
+    public MaMunicipios() {
+    }
+
+    public MaMunicipios(Integer idMunicipio) {
+        this.idMunicipio = idMunicipio;
+    }
+
+    public MaMunicipios(Integer idMunicipio, String codMunicipio, String nomMunicipio, String descRegion, String codDepartamento) {
+        this.idMunicipio = idMunicipio;
+        this.codMunicipio = codMunicipio;
+        this.nomMunicipio = nomMunicipio;
+        this.descRegion = descRegion;
+        this.codDepartamento = codDepartamento;
+    }
+
+    public Integer getIdMunicipio() {
+        return idMunicipio;
+    }
+
+    public void setIdMunicipio(Integer idMunicipio) {
+        this.idMunicipio = idMunicipio;
+    }
+
+    public String getCodMunicipio() {
+        return codMunicipio;
+    }
+
+    public void setCodMunicipio(String codMunicipio) {
+        this.codMunicipio = codMunicipio;
+    }
+
+    public String getNomMunicipio() {
+        return nomMunicipio;
+    }
+
+    public void setNomMunicipio(String nomMunicipio) {
+        this.nomMunicipio = nomMunicipio;
+    }
+
+    public String getDescRegion() {
+        return descRegion;
+    }
+
+    public void setDescRegion(String descRegion) {
+        this.descRegion = descRegion;
+    }
+
+    public String getCodDepartamento() {
+        return codDepartamento;
+    }
+
+    public void setCodDepartamento(String codDepartamento) {
+        this.codDepartamento = codDepartamento;
+    }
+
+    @XmlTransient
+    public List<AfAfiliadosAltoCosto> getAfAfiliadosAltoCostoList() {
+        return afAfiliadosAltoCostoList;
+    }
+
+    public void setAfAfiliadosAltoCostoList(List<AfAfiliadosAltoCosto> afAfiliadosAltoCostoList) {
+        this.afAfiliadosAltoCostoList = afAfiliadosAltoCostoList;
+    }
+
+    @XmlTransient
+    public List<AfAfiliados> getAfAfiliadosList() {
+        return afAfiliadosList;
+    }
+
+    public void setAfAfiliadosList(List<AfAfiliados> afAfiliadosList) {
+        this.afAfiliadosList = afAfiliadosList;
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 0;
+        hash += (idMunicipio != null ? idMunicipio.hashCode() : 0);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        // TODO: Warning - this method won't work in the case the id fields are not set
+        if (!(object instanceof MaMunicipios)) {
+            return false;
+        }
+        MaMunicipios other = (MaMunicipios) object;
+        if ((this.idMunicipio == null && other.idMunicipio != null) || (this.idMunicipio != null && !this.idMunicipio.equals(other.idMunicipio))) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return "com.saviasaludeps.intrasavia.web.administracion.bean.MaMunicipios[ idMunicipio=" + idMunicipio + " ]";
+    }
+    
+}

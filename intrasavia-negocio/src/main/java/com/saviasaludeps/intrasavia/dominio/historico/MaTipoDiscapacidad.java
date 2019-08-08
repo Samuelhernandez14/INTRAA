@@ -25,7 +25,7 @@ import javax.xml.bind.annotation.XmlTransient;
  *
  * @author Fabian Coronel
  */
-public class MaTipoDiscapacidade extends Auditoria{
+public class MaTipoDiscapacidad extends Auditoria{
 
     private static final long serialVersionUID = 1L;
     
@@ -34,14 +34,14 @@ public class MaTipoDiscapacidade extends Auditoria{
     private String nomTipoDiscapacidad;
     private List<AfAfiliado> afAfiliadosList;
 
-    public MaTipoDiscapacidade() {
+    public MaTipoDiscapacidad() {
     }
 
-    public MaTipoDiscapacidade(Integer id) {
+    public MaTipoDiscapacidad(Integer id) {
         this.id = id;
     }
 
-    public MaTipoDiscapacidade(Integer id, int codTipoDiscapacidad, String nomTipoDiscapacidad) {
+    public MaTipoDiscapacidad(Integer id, int codTipoDiscapacidad, String nomTipoDiscapacidad) {
         this.id = id;
         this.codTipoDiscapacidad = codTipoDiscapacidad;
         this.nomTipoDiscapacidad = nomTipoDiscapacidad;
