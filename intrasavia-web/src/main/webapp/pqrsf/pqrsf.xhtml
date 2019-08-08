@@ -92,11 +92,19 @@
                             </p:row>
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Proceso (Estado)"/>
+                                    <p:outputLabel value="Origen"/>
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{pqrsfBean.getProceso(pqrsfBean.objeto.procesoId)} (#{pqrsfBean.getEstado(pqrsfBean.objeto.estadoId)})" />
+                                    <p:outputLabel value="#{pqrsfBean.getEstado(pqrsfBean.objeto.estadoId)}" />
                                 </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Proceso"/>
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{pqrsfBean.getProceso(pqrsfBean.objeto.procesoId)}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Afiliado"/>
                                 </p:column>
