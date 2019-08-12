@@ -5,29 +5,15 @@
  */
 package com.saviasaludeps.intrasavia.dominio.historico;
 
-import java.io.Serializable;
+import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.math.BigDecimal;
 import java.util.Date;
-import javax.persistence.Basic;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.NamedQueries;
-import javax.persistence.NamedQuery;
-import javax.persistence.Table;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
-import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
  * @author Fabian Coronel
  */
-public class AfAfiliadoPlan implements Serializable {
+public class AfAfiliadoPlan extends Auditoria{
 
     private Integer id;
     private String contratoAfil;

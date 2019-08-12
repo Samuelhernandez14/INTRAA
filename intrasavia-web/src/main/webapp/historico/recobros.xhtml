@@ -81,9 +81,9 @@
                     <p:column headerText="Radicado" sortBy="#{obj.numRadica}" filterBy="#{obj.numRadica}">
                         <f:facet name="filter">
                             <p:inputText label="Radicado" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
-                                        PF('tablaWidget').filter();
+                                        onchange();
                                         return false;
-                                    }" onchange="PF('tablaWidget').filter()"/>
+                                    }"  onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.numRadica}" title="#{obj.numRadica}"/>
                     </p:column>
@@ -92,7 +92,7 @@
                     <p:column headerText="Factura" sortBy="#{obj.numFactura}" filterBy="#{obj.numFactura}">
                         <f:facet name="filter">
                             <p:inputText label="Factura" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
-                                        PF('tablaWidget').filter();
+                                        onchange();
                                         return false;
                                     }" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
@@ -110,7 +110,7 @@
                     <p:column headerText="Usuario" sortBy="#{obj.reConciliacionRecobro.nomUsuario}" filterBy="#{obj.reConciliacionRecobro.nomUsuario}">
                         <f:facet name="filter">
                             <p:inputText label="Usuario" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
-                                        PF('tablaWidget').filter();
+                                        onchange();
                                         return false;
                                     }" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>

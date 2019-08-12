@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <ui:define name="bodyJR">
+        <center>
+            <h:form id="frmAfiliados">
+                <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="#{contratoIpsBean.modulo.descripcion}">#{contratoIpsBean.modulo.nombre}</span>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton icon="ui-icon-arrowthickstop-1-s">
+                                <p:dataExporter type="xls" target="tablaRegistros" fileName="afiliados" pageOnly="false"/>  
+                        </p:commandButton>
+                            
+                        <p:commandButton rendered="#{contratoIpsBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{contratoIpsBean.refrescar()}" icon="ui-icon-refresh"/>
+                    </f:facet>
+                </p:toolbar>
+                <p:dataTable var="obj" value="#{contratoIpsBean.lazyContrato}" paginator="true" rows="#{contratoIpsBean.tamanoPagina}" 
+                             emptyMessage="No se encontraron registros"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                             widgetVar="tablaWidget"
+                             rowKey="#{obj.id}" reflow="true">
+                    
+                    <p:column headerText="Contrato" sortBy="#{obj.numContrato}" filterBy="#{obj.numContrato}">
+                        <f:facet name="filter">
+                            <p:inputText label="Contrato" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.numContrato}" />
+                    </p:column>
+                    
+                    <p:column headerText="Fecha nacimiento" sortBy="#{obj.fecInicio}">
+                        <h:outputText value="#{obj.fecInicio}" title="#{obj.fecInicio} - #{obj.fecInicio}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+                    
+                    <p:column style="text-align: center;">
+                        <f:facet name="header">
+                            <h:outputText value="Acciones"/>
+                        </f:facet>    
+                        <p:commandButton rendered="#{contratoIpsBean.accionVer}" title="Ver" actionListener="#{contratoIpsBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{contratoIpsBean.accionVer}" title="Ver Plan" actionListener="#{contratoIpsBean.verPlan(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{contratoIpsBean.accionVer}" title="Ver Portabilidad" actionListener="#{contratoIpsBean.verPortabilidades(obj.id)}" icon="ui-icon-search"/>
+
+                    </p:column>
+
+                </p:dataTable>
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                    <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
+                </p:confirmDialog>
+            </h:form>
+
+            <p:dialog header="Datos adicionales" widgetVar="dialogoVer" appendTo="@(body)" width="60%"  modal="true">
+                <h:form id="frmVer">
+                    <div class="ui-fluid">
+                        <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
+                            <p:outputLabel style="font-weight: bold" value="Grupo étnico"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.estadoContrato}"/>
+                            
+                            
+                        </p:panelGrid>    
+                        <p:outputLabel  value="Sección contributivo" style="margin-top:20px;display:block;font-weight: bold; font-size:18px"/>
+                       
+                    </div>
+                </h:form>
+            </p:dialog>
+
+            <p:dialog header="Plan y altocosto" widgetVar="dialogoVerPlan" appendTo="@(body)" width="60%" modal="true">
+                <h:form id="frmVerPlan">
+                    <div class="ui-fluid">
+                        <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
+                            
+                        </p:panelGrid>
+                    </div>
+                </h:form>
+            </p:dialog>
+
+            <p:dialog header="Posibles portabilidades" widgetVar="dialogoVerPortabilidades" appendTo="@(body)" width="60%" modal="true">
+                <h:form id="frmVerPortabilidades">
+                    <div class="ui-fluid">
+                        <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
+                            
+                        </p:panelGrid>
+                    </div>
+                </h:form>
+            </p:dialog>
+        </center>
+    </ui:define>
+</ui:composition>

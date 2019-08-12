@@ -5,12 +5,10 @@
  */
 package com.saviasaludeps.intrasavia.historico.ejb.servicios.afiliados;
 
-import com.saviasaludeps.intrasavia.historico.ejb.servicios.recobros.*;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliado;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoAltoCosto;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoContributivo;
-import com.saviasaludeps.intrasavia.dominio.historico.ReConciliacionRecobro;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoDatoAdicional;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoPlan;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoPortabilidad;
@@ -21,10 +19,7 @@ import com.saviasaludeps.intrasavia.dominio.historico.MaGrupoPoblacional;
 import com.saviasaludeps.intrasavia.dominio.historico.MaMunicipio;
 import com.saviasaludeps.intrasavia.dominio.historico.MaTipoDiscapacidad;
 import com.saviasaludeps.intrasavia.dominio.historico.MaTipoDocumento;
-import com.saviasaludeps.intrasavia.dominio.historico.ReRecobro;
-import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliados;
 import com.saviasaludeps.intrasavia.historico.ejb.utilidades.GenericoServicio;
-import com.saviasaludeps.intrasavia.historico.ejb.entidades.ReConciliacionRecobros;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliados;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliadosAltoCosto;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliadosContributivo;
@@ -38,9 +33,7 @@ import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaGruposPoblacionale
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaMunicipios;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaTiposDiscapacidades;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaTiposDocumentos;
-import com.saviasaludeps.intrasavia.historico.ejb.entidades.ReRecobros;
 import com.saviasaludeps.intrasavia.negocio.historico.AfiliadoRemoto;
-import com.saviasaludeps.intrasavia.negocio.historico.RecobroRemoto;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -68,43 +61,43 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "contratoAfil":
-                            strQuery += "AND a.contratoAfil like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.contratoAfil like '" + (String) e.getValue() + "%' ";
                             break;
                         case "primerNombre":
-                            strQuery += "AND a.primerNombre like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.primerNombre like '" + (String) e.getValue() + "%' ";
                             break;
                         case "segundoNombre":
-                            strQuery += "AND a.segundoNombre like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.segundoNombre like '" + (String) e.getValue() + "%' ";
                             break;
                         case "primerApellido":
-                            strQuery += "AND a.primerApellido like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.primerApellido like '" + (String) e.getValue() + "%' ";
                             break;
                         case "segundoApellido":
-                            strQuery += "AND a.segundoApellido like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.segundoApellido like '" + (String) e.getValue() + "%' ";
                             break;
                         case "codGenero":
-                            strQuery += "AND a.codGenero like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.codGenero like '" + (String) e.getValue() + "%' ";
                             break;
                         case "estadoCivil":
-                            strQuery += "AND a.estadoCivil like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.estadoCivil like '" + (String) e.getValue() + "%' ";
                             break;
                         case "municipio.nomMunicipio":
-                            strQuery += "AND a.municipio.nomMunicipio like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.municipio.nomMunicipio like '" + (String) e.getValue() + "%' ";
                             break;
                         case "nomZonaGeografica":
-                            strQuery += "AND a.nomZonaGeografica like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.nomZonaGeografica like '" + (String) e.getValue() + "%' ";
                             break;
                         case "tipoDiscapacidad.nomTipoDiscapacidad":
-                            strQuery += "AND a.tipoDiscapacidad.nomTipoDiscapacidad like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.tipoDiscapacidad.nomTipoDiscapacidad like '" + (String) e.getValue() + "%' ";
                             break;
                         case "profesion":
-                            strQuery += "AND a.profesion like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.profesion like '" + (String) e.getValue() + "%' ";
                             break;
                         case "direccionAfiliado":
-                            strQuery += "AND a.direccionAfiliado like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.direccionAfiliado like '" + (String) e.getValue() + "%' ";
                             break;
                         case "telefonoAfiliado":
-                            strQuery += "AND a.telefonoAfiliado like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.telefonoAfiliado like '" + (String) e.getValue() + "%' ";
                             break;
                     }
                 }
@@ -131,43 +124,43 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "contratoAfil":
-                            strQuery += "AND a.contratoAfil like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.contratoAfil like '" + (String) e.getValue() + "%' ";
                             break;
                         case "primerNombre":
-                            strQuery += "AND a.primerNombre like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.primerNombre like '" + (String) e.getValue() + "%' ";
                             break;
                         case "segundoNombre":
-                            strQuery += "AND a.segundoNombre like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.segundoNombre like '" + (String) e.getValue() + "%' ";
                             break;
                         case "primerApellido":
-                            strQuery += "AND a.primerApellido like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.primerApellido like '" + (String) e.getValue() + "%' ";
                             break;
                         case "segundoApellido":
-                            strQuery += "AND a.segundoApellido like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.segundoApellido like '" + (String) e.getValue() + "%' ";
                             break;
                         case "codGenero":
-                            strQuery += "AND a.codGenero like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.codGenero like '" + (String) e.getValue() + "%' ";
                             break;
                         case "estadoCivil":
-                            strQuery += "AND a.estadoCivil like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.estadoCivil like '" + (String) e.getValue() + "%' ";
                             break;
                         case "municipio.nomMunicipio":
-                            strQuery += "AND a.municipio.nomMunicipio like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.municipio.nomMunicipio like '" + (String) e.getValue() + "%' ";
                             break;
                         case "nomZonaGeografica":
-                            strQuery += "AND a.nomZonaGeografica like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.nomZonaGeografica like '" + (String) e.getValue() + "%' ";
                             break;
                         case "tipoDiscapacidad.nomTipoDiscapacidad":
-                            strQuery += "AND a.tipoDiscapacidad.nomTipoDiscapacidad like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.tipoDiscapacidad.nomTipoDiscapacidad like '" + (String) e.getValue() + "%' ";
                             break;
                         case "profesion":
-                            strQuery += "AND a.profesion like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.profesion like '" + (String) e.getValue() + "%' ";
                             break;
                         case "direccionAfiliado":
-                            strQuery += "AND a.direccionAfiliado like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.direccionAfiliado like '" + (String) e.getValue() + "%' ";
                             break;
                         case "telefonoAfiliado":
-                            strQuery += "AND a.telefonoAfiliado like '" + (String) e.getValue() + "' ";
+                            strQuery += "AND a.telefonoAfiliado like '" + (String) e.getValue() + "%' ";
                             break;
                     }
                 }

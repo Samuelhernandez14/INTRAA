@@ -35,6 +35,11 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MaConceptosContables.findByNomConceptoContable", query = "SELECT m FROM MaConceptosContables m WHERE m.nomConceptoContable = :nomConceptoContable")})
 public class MaConceptosContables implements Serializable {
 
+    @OneToMany(mappedBy = "idConceptoContableEvento")
+    private List<MaServicios> maServiciosList;
+    @OneToMany(mappedBy = "idConceptoContableCapita")
+    private List<MaServicios> maServiciosList1;
+
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -122,6 +127,24 @@ public class MaConceptosContables implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.MaConceptosContables[ idConceptoContable=" + idConceptoContable + " ]";
+    }
+
+    @XmlTransient
+    public List<MaServicios> getMaServiciosList() {
+        return maServiciosList;
+    }
+
+    public void setMaServiciosList(List<MaServicios> maServiciosList) {
+        this.maServiciosList = maServiciosList;
+    }
+
+    @XmlTransient
+    public List<MaServicios> getMaServiciosList1() {
+        return maServiciosList1;
+    }
+
+    public void setMaServiciosList1(List<MaServicios> maServiciosList1) {
+        this.maServiciosList1 = maServiciosList1;
     }
     
 }
