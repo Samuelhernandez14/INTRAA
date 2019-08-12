@@ -160,6 +160,8 @@ public class CoIpsSedes implements Serializable {
     private CoIps idIps;
     @OneToMany(mappedBy = "idIpsSede")
     private List<AfAfiliadosPlan> afAfiliadosPlanList;
+    @OneToMany(mappedBy = "idIpsSede")
+    private List<CoContratosIps> coContratosIpsList;
 
     public CoIpsSedes() {
     }
@@ -448,6 +450,15 @@ public class CoIpsSedes implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.CoIpsSedes[ idIpsSede=" + idIpsSede + " ]";
+    }
+
+    @XmlTransient
+    public List<CoContratosIps> getCoContratosIpsList() {
+        return coContratosIpsList;
+    }
+
+    public void setCoContratosIpsList(List<CoContratosIps> coContratosIpsList) {
+        this.coContratosIpsList = coContratosIpsList;
     }
     
 }

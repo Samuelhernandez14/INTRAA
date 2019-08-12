@@ -1,0 +1,430 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.historico.ejb.servicios.contratos;
+
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
+import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIps;
+import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIpsAnexo;
+import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIpsCobertura;
+import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIpsDetalle;
+import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIpsServicioHabilitado;
+import com.saviasaludeps.intrasavia.dominio.historico.CoIpsSede;
+import com.saviasaludeps.intrasavia.dominio.historico.MaConceptoContable;
+import com.saviasaludeps.intrasavia.dominio.historico.MaGrupoPoblacional;
+import com.saviasaludeps.intrasavia.dominio.historico.MaManualTarifario;
+import com.saviasaludeps.intrasavia.dominio.historico.MaServicio;
+import com.saviasaludeps.intrasavia.dominio.historico.MaServicioHabilitado;
+import com.saviasaludeps.intrasavia.dominio.historico.MaTipoAnexo;
+import com.saviasaludeps.intrasavia.dominio.historico.MaUsuarioSistema;
+import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaGruposPoblacionales;
+import com.saviasaludeps.intrasavia.historico.ejb.utilidades.GenericoServicio;
+import com.saviasaludeps.intrasavia.historico.ejb.entidades.CoContratosIps;
+import com.saviasaludeps.intrasavia.historico.ejb.entidades.CoContratosIpsAnexos;
+import com.saviasaludeps.intrasavia.historico.ejb.entidades.CoContratosIpsCobertura;
+import com.saviasaludeps.intrasavia.historico.ejb.entidades.CoContratosIpsDetalle;
+import com.saviasaludeps.intrasavia.historico.ejb.entidades.CoContratosIpsServiciosHabilitados;
+import com.saviasaludeps.intrasavia.historico.ejb.entidades.CoIpsSedes;
+import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaConceptosContables;
+import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaManualesTarifarios;
+import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaServicios;
+import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaTiposAnexos;
+import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaUsuariosSistema;
+import com.saviasaludeps.intrasavia.negocio.historico.ContratoRemoto;
+import com.saviasaludeps.intrasavia.negocio.historico.RecobroRemoto;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+import javax.ejb.Local;
+import javax.ejb.Remote;
+import javax.ejb.Stateless;
+import javax.persistence.NoResultException;
+import javax.persistence.TemporalType;
+
+/**
+ *
+ * @author Fabian Coronel
+ */
+@Stateless
+@Remote(ContratoRemoto.class)
+@Local(ContratoLocal.class)
+public class ContratoServicio extends GenericoServicio implements ContratoLocal, ContratoRemoto {
+
+    @Override
+    public int consultarCantidadLista(ParamConsulta paramConsulta) throws java.lang.Exception {
+        int cant = 0;
+        try {
+            String strQuery = "SELECT COUNT(c) FROM CoContratosIps c "
+                    + "WHERE 1 = 1 ";
+             if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "numConciliacion":
+                            strQuery += "AND c.numConciliacion LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "reConciliacionRecobro.razonSocial":
+                            strQuery += "AND c.idReConciliacionRecobro.razonSocial LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "numRadica":
+                            strQuery += "AND c.numRadica LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "numFactura":
+                            strQuery += "AND c.numFactura LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "reConciliacionRecobro.nomUsuario":
+                            strQuery += "AND c.idReConciliacionRecobro.nomUsuario LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                    }
+                }
+            }
+            cant = (int) (long) getEntityManager().createQuery(strQuery)
+                    .setParameter("fh_inicio", ((Date)paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP)
+                    .setParameter("fh_fin",((Date)paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP)
+                    .getSingleResult();
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cant;
+    }
+
+    @Override
+    public List<CoContratoIps> consultarLista(ParamConsulta paramConsulta) throws java.lang.Exception {
+        List<CoContratoIps> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM CoContratosIps c "
+                    + "WHERE 1 = 1 ";
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "numConciliacion":
+                            strQuery += "AND c.numConciliacion LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "reConciliacionRecobro.razonSocial":
+                            strQuery += "AND c.idReConciliacionRecobro.razonSocial LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "numRadica":
+                            strQuery += "AND c.numRadica LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "numFactura":
+                            strQuery += "AND c.numFactura LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "reConciliacionRecobro.nomUsuario":
+                            strQuery += "AND c.idReConciliacionRecobro.nomUsuario LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                    }
+                }
+            }
+            strQuery += "ORDER BY ";
+            if (paramConsulta.getOrden() != null) {
+                strQuery += "c." + paramConsulta.getOrden().replace("reConciliacionRecobro", "idReConciliacionRecobro") + " "
+                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+            } else {
+                strQuery += "c.numConciliacion DESC";
+            }
+            List<CoContratosIps> list = getEntityManager().createQuery(strQuery)
+                    .setFirstResult(paramConsulta.getPrimerRegistro())
+                    .setMaxResults(paramConsulta.getRegistrosPagina())
+                    .getResultList();
+            for (CoContratosIps coContratosIps : list) {
+                listResult.add(castEntidadNegocio(coContratosIps));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    
+    public static CoContratoIps castEntidadNegocio(CoContratosIps ent) {
+        CoContratoIps obj = new CoContratoIps();
+        obj.setId(ent.getIdContratoIps());
+        obj.setNumContrato(ent.getNumContrato());
+        obj.setRegional(ent.getRegional());
+        obj.setCodEps(ent.getCodEps());
+        obj.setRegimen(ent.getRegimen());
+        obj.setCodHabilitacion(ent.getCodHabilitacion());
+        obj.setComplejidad(ent.getComplejidad());
+        obj.setIpsPrimaria(ent.getIpsPrimaria());
+        obj.setAplicaAuditoriaConcurrente(ent.getAplicaAuditoriaConcurrente());
+        obj.setRecaudoCopago(ent.getRecaudoCopago());
+        obj.setValEjecutado(ent.getValEjecutado());
+        obj.setValAutorizado(ent.getValAutorizado());
+        obj.setDiasLimitePago(ent.getDiasLimitePago());
+        obj.setTipoAutorizacion(ent.getTipoAutorizacion());
+        obj.setEstadoContrato(ent.getEstadoContrato());
+        obj.setContratoLegalizado(ent.getContratoLegalizado());
+        obj.setDescuentoCopagoFactura(ent.getDescuentoCopagoFactura());
+        obj.setClaseContrato(ent.getClaseContrato());
+        obj.setMecanismoVerificacion(ent.getMecanismoVerificacion());
+        obj.setObjetoContractual(ent.getObjetoContractual());
+        obj.setEstadoCaratulaContrato(ent.getEstadoCaratulaContrato());
+        obj.setTipoMinuta(ent.getTipoMinuta());
+        obj.setNivelAtencioninred(ent.getNivelAtencioninred());
+        obj.setNivelComplejidadContrato(ent.getNivelComplejidadContrato());
+        obj.setAplicaPortabilidad(ent.getAplicaPortabilidad());
+        obj.setModeloContratado(ent.getModeloContratado());
+        obj.setNit(ent.getNit());
+        obj.setDigitoVerificacion(ent.getDigitoVerificacion());
+        obj.setRazonSocial(ent.getRazonSocial());
+        obj.setSedeContratada(ent.getSedeContratada());
+        obj.setDireccionSede(ent.getDireccionSede());
+        obj.setTelefonoSede(ent.getTelefonoSede());
+        obj.setFaxSede(ent.getFaxSede());
+        obj.setDireccionIps(ent.getDireccionIps());
+        obj.setTelefonoIps(ent.getTelefonoIps());
+        obj.setFaxIps(ent.getFaxIps());
+        obj.setContacto(ent.getContacto());
+        obj.setEmail(ent.getEmail());
+        obj.setTipoIdentificacion(ent.getTipoIdentificacion());
+        obj.setNumeroAdicion(ent.getNumeroAdicion());
+        obj.setFecInicio(ent.getFecInicio());
+        obj.setFecFinal(ent.getFecFinal());
+        obj.setNumAfiliados(ent.getNumAfiliados());
+        obj.setMonto(ent.getMonto());
+        obj.setCuantia(ent.getCuantia());
+        obj.setRegistroPresupuestal(ent.getRegistroPresupuestal());
+        obj.setCertPresupuestal(ent.getCertPresupuestal());
+        obj.setSupervisor(ent.getSupervisor());
+        obj.setObservacion(ent.getObservacion());
+        obj.setCuentaIps(ent.getCuentaIps());
+        obj.setEntidadFinanciera(ent.getEntidadFinanciera());
+        obj.setNumeroCta(ent.getNumeroCta());
+        obj.setCuentaEps(ent.getCuentaEps());
+        obj.setEntidadFinancieraEps(ent.getEntidadFinancieraEps());
+        obj.setNumCtaEps(ent.getNumCtaEps());
+        obj.setRepreLegalAdmin(ent.getRepreLegalAdmin());
+        obj.setTipoDocRepreLegalAdmin(ent.getTipoDocRepreLegalAdmin());
+        obj.setNumDocRepreLegalAdmin(ent.getNumDocRepreLegalAdmin());
+        obj.setRepreLegalIps(ent.getRepreLegalIps());
+        obj.setTipoDocRepreLegalIps(ent.getTipoDocRepreLegalIps());
+        obj.setNumDocRepreLegalIps(ent.getNumDocRepreLegalIps());
+        obj.setCargoRepreLegalEps(ent.getCargoRepreLegalEps());
+        obj.setEmailResponsableEps(ent.getEmailResponsableEps());
+        obj.setCargoRepreLegalIps(ent.getCargoRepreLegalIps());
+        obj.setEmailResponsableIps(ent.getEmailResponsableIps());
+        obj.setTipoContrato(ent.getTipoContrato());
+        obj.setManualTarifario(ent.getManualTarifario());
+        obj.setAplicaGlosaExtemporanea(ent.getAplicaGlosaExtemporanea());
+        obj.setObsModelo(ent.getObsModelo());
+        obj.setCoContratoIpsCoberturaList(castEntidadNegocio(ent.getCoContratosIpsCoberturaList()));
+        obj.setIdIpsSede(castEntidadNegocio(ent.getIdIpsSede()));
+        obj.setCoContratosIpsDetalleList(castEntidadNegocio2(ent.getCoContratosIpsDetalleList()));
+        obj.setCoContratoIpsAnexoList(castEntidadNegocio3(ent.getCoContratosIpsAnexosList()));
+        obj.setCoContratoIpsServicioHabilitadoList(castEntidadNegocio4(ent.getCoContratosIpsServiciosHabilitadosList()));
+        return obj;
+    }
+    
+    
+    public static List<CoContratoIpsCobertura> castEntidadNegocio(List<CoContratosIpsCobertura> entList) {
+        List<CoContratoIpsCobertura> objList = new ArrayList();
+        for (CoContratosIpsCobertura ent : entList) {
+            CoContratoIpsCobertura obj = new CoContratoIpsCobertura();
+            obj.setId(ent.getIdContratoCobertura());
+            obj.setNumContrato(ent.getNumContrato());
+            obj.setNumAdicion(ent.getNumAdicion());
+            obj.setRegional(ent.getRegional());
+            obj.setIdMunicipio(ent.getIdMunicipio());
+            obj.setCodMunicipio(ent.getCodMunicipio());
+            obj.setModeloContrata(ent.getModeloContrata());
+            obj.setFecInicio(ent.getFecInicio());
+            obj.setFecFinal(ent.getFecFinal());
+            obj.setIdIpsSede(ent.getIdIpsSede());
+            obj.setCodHabilitacionSede(ent.getCodHabilitacionSede());
+            objList.add(obj);
+        }
+        
+        return objList;
+    }
+    
+    public static CoIpsSede castEntidadNegocio(CoIpsSedes ent) {
+        CoIpsSede obj = new CoIpsSede();
+        obj.setId(ent.getIdIpsSede());
+        obj.setCodHabilitacionSede(ent.getCodHabilitacionSede());
+        obj.setCodHabilitacionIps(ent.getCodHabilitacionIps());
+        obj.setNomSede(ent.getNomSede());
+        obj.setTipoPrestador(ent.getTipoPrestador());
+        obj.setLocalidad(ent.getLocalidad());
+        obj.setIdMunicipio(ent.getIdMunicipio());
+        obj.setCodMunicipioSede(ent.getCodMunicipioSede());
+        obj.setBarrioSede(ent.getBarrioSede());
+        obj.setDireccionSede(ent.getDireccionSede());
+        obj.setTelefonoSede(ent.getTelefonoSede());
+        obj.setFaxSede(ent.getFaxSede());
+        obj.setEmailSede(ent.getEmailSede());
+        obj.setNumSede(ent.getNumSede());
+        obj.setActividadEconomica(ent.getActividadEconomica());
+        obj.setDirector(ent.getDirector());
+        obj.setFecIncripcion(ent.getFecIncripcion());
+        obj.setFecVencimiento(ent.getFecVencimiento());
+        obj.setNumActo(ent.getNumActo());
+        obj.setFechaActo(ent.getFechaActo());
+        obj.setFecRenovacion(ent.getFecRenovacion());
+        obj.setInterrupcionVoluntariaEmbarazo(ent.getInterrupcionVoluntariaEmbarazo());
+        obj.setSedePrincipal(ent.getSedePrincipal());
+        obj.setCodZonaGeografica(ent.getCodZonaGeografica());
+        obj.setAutorizaSinContrato(ent.getAutorizaSinContrato());
+        obj.setEstadoSedeIps(ent.getEstadoSedeIps());
+        obj.setEmailAlterno1(ent.getEmailAlterno1());
+        obj.setEmailAlterno2(ent.getEmailAlterno2());
+        obj.setPrefijoFacturacionDian(ent.getPrefijoFacturacionDian());
+        obj.setObsIpsSede(ent.getObsIpsSede());
+        //obj.setIdIps(ent.getIdIps());
+        return obj;
+    }
+    
+    public static List<CoContratoIpsDetalle> castEntidadNegocio2(List<CoContratosIpsDetalle> entList) {
+        for (CoContratosIpsDetalle ent : entList) {
+            CoContratoIpsDetalle obj = new CoContratoIpsDetalle();
+            obj.setId(ent.getIdContratoIpsDetalle());
+            obj.setNumContrato(ent.getNumContrato());
+            obj.setRegional(ent.getRegional());
+            obj.setModeloContratado(ent.getModeloContratado());
+            obj.setCodServicio(ent.getCodServicio());
+            obj.setGrupoServicio(ent.getGrupoServicio());
+            obj.setFecInicial(ent.getFecInicial());
+            obj.setFecFinal(ent.getFecFinal());
+            obj.setPeriodoTarifa(ent.getPeriodoTarifa());
+            obj.setValorContratado(ent.getValorContratado());
+            obj.setPorcVariacion(ent.getPorcVariacion());
+            obj.setObsServicio(ent.getObsServicio());
+            obj.setEstado(ent.getEstado());
+            //obj.setContratoIps(ent.getIdContratoIps());
+            obj.setManualTarifario(castEntidadNegocio(ent.getIdManualTarifario()));
+            obj.setServicio(castEntidadNegocio(ent.getIdServicio()));
+        }
+        List<CoContratoIpsDetalle> objList =  new ArrayList();
+        return objList;
+    }
+    
+    public static MaManualTarifario castEntidadNegocio(MaManualesTarifarios ent) {
+        MaManualTarifario obj = new MaManualTarifario();
+        obj.setId(ent.getIdManualTarifario());
+        obj.setNomManualTarifario(ent.getNomManualTarifario());
+        return obj;
+    }
+    public static MaServicio castEntidadNegocio(MaServicios ent) {
+        MaServicio obj = new MaServicio();
+        obj.setId(ent.getIdServicio());
+        obj.setCodServicio(ent.getCodServicio());
+        obj.setCodGrupo(ent.getCodGrupo());
+        obj.setNomServicio(ent.getNomServicio());
+        obj.setAbreviatura(ent.getAbreviatura());
+        obj.setCodEntidad(ent.getCodEntidad());
+        obj.setClasificacionContable(ent.getClasificacionContable());
+        obj.setAplicaEspecialidad(ent.getAplicaEspecialidad());
+        obj.setCodEntidadSinPuntos(ent.getCodEntidadSinPuntos());
+        obj.setComplejidad(ent.getComplejidad());
+        obj.setRegistroSanitario(ent.getRegistroSanitario());
+        obj.setTipoServicio(ent.getTipoServicio());
+        obj.setEstadoServicio(ent.getEstadoServicio());
+        obj.setCum(ent.getCum());
+        obj.setObsServicio(ent.getObsServicio());
+        obj.setFormulaMagistral(ent.getFormulaMagistral());
+        obj.setVitalDisponible(ent.getVitalDisponible());
+        obj.setDescTecnologia(ent.getDescTecnologia());
+        obj.setIdConceptoContableEvento(castEntidadNegocio(ent.getIdConceptoContableEvento()));
+        obj.setIdConceptoContableCapita(castEntidadNegocio(ent.getIdConceptoContableCapita()));
+        return obj;
+    }
+    public static MaConceptoContable castEntidadNegocio(MaConceptosContables ent) {
+        MaConceptoContable obj =  new MaConceptoContable();
+        obj.setId(ent.getIdConceptoContable());
+        obj.setCodConceptoContable(ent.getCodConceptoContable());
+        obj.setNomConceptoContable(ent.getNomConceptoContable());
+        return obj;
+    }
+    
+    public static List<CoContratoIpsAnexo> castEntidadNegocio3(List<CoContratosIpsAnexos> entList) {
+        List<CoContratoIpsAnexo> objList =  new ArrayList();
+        for (CoContratosIpsAnexos ent : entList) {
+            CoContratoIpsAnexo obj = new CoContratoIpsAnexo();
+            obj.setId(ent.getIdCoAnexos());
+            obj.setNumContrato(ent.getNumContrato());
+            obj.setRutAnexo(ent.getRutAnexo());
+            obj.setNomAnexo(ent.getNomAnexo());
+            obj.setFecAnexo(ent.getFecAnexo());
+            obj.setObsAnexo(ent.getObsAnexo());
+            //obj.setContratoIps(ent.getIdContratoIps());
+            obj.setTipoAnexo(castEntidadNegocio(ent.getIdTipoAnexo()));
+            obj.setUsuarioSistema(castEntidadNegocio(ent.getIdUsuarioSistema()));
+            objList.add(obj);
+        }
+        return objList;
+    }
+    
+    public static MaTipoAnexo castEntidadNegocio(MaTiposAnexos ent) {
+        MaTipoAnexo obj = new MaTipoAnexo();
+        obj.setId(ent.getIdTipoAnexo());
+        obj.setCodTipoAnexo(ent.getCodTipoAnexo());
+        obj.setNomTipoAnexo(ent.getNomTipoAnexo());
+        obj.setAltTipoAnexo(ent.getAltTipoAnexo());
+
+        return obj;
+    }
+    
+    public static MaUsuarioSistema castEntidadNegocio(MaUsuariosSistema ent) {
+        MaUsuarioSistema obj = new MaUsuarioSistema();
+        obj.setId(ent.getIdUsuarioSistema());
+        obj.setCodUsuarioSistema(ent.getCodUsuarioSistema());
+        obj.setNomUsuarioSistema(ent.getNomUsuarioSistema());
+        return obj;
+    }
+    
+    public static List<CoContratoIpsServicioHabilitado> castEntidadNegocio4(List<CoContratosIpsServiciosHabilitados> entList) {
+        
+        List<CoContratoIpsServicioHabilitado> objlist = new ArrayList();
+        for (CoContratosIpsServiciosHabilitados ent : entList) {
+            CoContratoIpsServicioHabilitado obj = new CoContratoIpsServicioHabilitado();
+            obj.setId(ent.getIdServiciosHabilitados());
+            obj.setCodServicio(ent.getCodServicio());
+            obj.setServHabilitadoContratado(ent.getServHabilitadoContratado());
+            obj.setNumContrato(ent.getNumContrato());
+            obj.setRegional(ent.getRegional());
+            obj.setModeloContratado(ent.getModeloContratado());
+            obj.setComplejidad(ent.getComplejidad());
+            obj.setIdMaServicioHabilitado(new MaServicioHabilitado(ent.getIdMaServicioHabilitado().getIdServicioHabilitado(), ent.getIdMaServicioHabilitado().getNomServicioHabilitado()));
+        }
+        return objlist;
+    }
+    
+    
+    @Override
+    public CoContratoIps consultar(int id) throws java.lang.Exception {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
+    @Override
+    public int insertar(CoContratoIps obj) throws java.lang.Exception {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
+    @Override
+    public void actualizar(CoContratoIps obj) throws java.lang.Exception {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
+    @Override
+    public CoContratoIps eliminar(int id) throws java.lang.Exception {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
+    @Override
+    public List<CoContratoIps> consultarTodos(int empresaId) throws java.lang.Exception {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+    
+   
+
+}
