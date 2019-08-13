@@ -235,9 +235,7 @@ public class AfAfiliados implements Serializable {
     @Column(name = "victima_ley1448")
     private String victimaLey1448;
     @OneToMany(mappedBy = "idAfiliado")
-    private List<AfAfiliadosContributivo> afAfiliadosContributivoList;
-    @OneToMany(mappedBy = "idAfiliado")
-    private List<AfAfiliadosPortabilidad> afAfiliadosPortabilidadList;
+    private List<AfAfiliadosAltoCosto> afAfiliadosAltoCostoList;
     @OneToMany(mappedBy = "idAfiliado")
     private List<AfAfiliadosDatosAdicionales> afAfiliadosDatosAdicionalesList;
     @JoinColumn(name = "id_grupo_etnico", referencedColumnName = "id_grupo_etnico")
@@ -255,6 +253,10 @@ public class AfAfiliados implements Serializable {
     @JoinColumn(name = "id_tipo_documento", referencedColumnName = "id_tipo_documento")
     @ManyToOne
     private MaTiposDocumentos idTipoDocumento;
+    @OneToMany(mappedBy = "idAfiliado")
+    private List<AfAfiliadosContributivo> afAfiliadosContributivoList;
+    @OneToMany(mappedBy = "idAfiliado")
+    private List<AfAfiliadosPortabilidad> afAfiliadosPortabilidadList;
     @OneToMany(mappedBy = "idAfiliado")
     private List<AfAfiliadosPlan> afAfiliadosPlanList;
 
@@ -659,21 +661,12 @@ public class AfAfiliados implements Serializable {
     }
 
     @XmlTransient
-    public List<AfAfiliadosContributivo> getAfAfiliadosContributivoList() {
-        return afAfiliadosContributivoList;
+    public List<AfAfiliadosAltoCosto> getAfAfiliadosAltoCostoList() {
+        return afAfiliadosAltoCostoList;
     }
 
-    public void setAfAfiliadosContributivoList(List<AfAfiliadosContributivo> afAfiliadosContributivoList) {
-        this.afAfiliadosContributivoList = afAfiliadosContributivoList;
-    }
-
-    @XmlTransient
-    public List<AfAfiliadosPortabilidad> getAfAfiliadosPortabilidadList() {
-        return afAfiliadosPortabilidadList;
-    }
-
-    public void setAfAfiliadosPortabilidadList(List<AfAfiliadosPortabilidad> afAfiliadosPortabilidadList) {
-        this.afAfiliadosPortabilidadList = afAfiliadosPortabilidadList;
+    public void setAfAfiliadosAltoCostoList(List<AfAfiliadosAltoCosto> afAfiliadosAltoCostoList) {
+        this.afAfiliadosAltoCostoList = afAfiliadosAltoCostoList;
     }
 
     @XmlTransient
@@ -723,6 +716,24 @@ public class AfAfiliados implements Serializable {
 
     public void setIdTipoDocumento(MaTiposDocumentos idTipoDocumento) {
         this.idTipoDocumento = idTipoDocumento;
+    }
+
+    @XmlTransient
+    public List<AfAfiliadosContributivo> getAfAfiliadosContributivoList() {
+        return afAfiliadosContributivoList;
+    }
+
+    public void setAfAfiliadosContributivoList(List<AfAfiliadosContributivo> afAfiliadosContributivoList) {
+        this.afAfiliadosContributivoList = afAfiliadosContributivoList;
+    }
+
+    @XmlTransient
+    public List<AfAfiliadosPortabilidad> getAfAfiliadosPortabilidadList() {
+        return afAfiliadosPortabilidadList;
+    }
+
+    public void setAfAfiliadosPortabilidadList(List<AfAfiliadosPortabilidad> afAfiliadosPortabilidadList) {
+        this.afAfiliadosPortabilidadList = afAfiliadosPortabilidadList;
     }
 
     @XmlTransient

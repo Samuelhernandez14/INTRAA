@@ -209,10 +209,28 @@ public class AfiliadoBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getAfiliadoServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer:panelVer");
+        RequestContext.getCurrentInstance().update("frmVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
         procesoFinal();
     }
+    public void verPlan(int _id) {
+        getObjeto().setId(_id);
+        super.setAccion(ACCION_VER);
+        getAfiliadoServicio().Accion(this);
+        RequestContext.getCurrentInstance().update("frmVerPlan");
+        RequestContext.getCurrentInstance().execute("PF('dialogoVerPlan').show()");
+        procesoFinal();
+    }
+    
+    public void verPortabilidades(int _id) {
+        getObjeto().setId(_id);
+        super.setAccion(ACCION_VER);
+        getAfiliadoServicio().Accion(this);
+        RequestContext.getCurrentInstance().update("frmVerPortabilidades");
+        RequestContext.getCurrentInstance().execute("PF('dialogoVerPortabilidades').show()");
+        procesoFinal();
+    }
+    
 
     public void crear() {
         super.setAccion(ACCION_CREAR);

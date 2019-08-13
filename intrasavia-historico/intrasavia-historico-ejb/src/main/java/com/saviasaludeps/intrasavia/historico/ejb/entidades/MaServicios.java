@@ -1,0 +1,326 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.historico.ejb.entidades;
+
+import java.io.Serializable;
+import java.util.List;
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.NamedQueries;
+import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
+import javax.persistence.Table;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
+import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlTransient;
+
+/**
+ *
+ * @author Fabian Coronel
+ */
+@Entity
+@Table(name = "ma_servicios")
+@XmlRootElement
+@NamedQueries({
+    @NamedQuery(name = "MaServicios.findAll", query = "SELECT m FROM MaServicios m"),
+    @NamedQuery(name = "MaServicios.findByIdServicio", query = "SELECT m FROM MaServicios m WHERE m.idServicio = :idServicio"),
+    @NamedQuery(name = "MaServicios.findByCodServicio", query = "SELECT m FROM MaServicios m WHERE m.codServicio = :codServicio"),
+    @NamedQuery(name = "MaServicios.findByCodGrupo", query = "SELECT m FROM MaServicios m WHERE m.codGrupo = :codGrupo"),
+    @NamedQuery(name = "MaServicios.findByNomServicio", query = "SELECT m FROM MaServicios m WHERE m.nomServicio = :nomServicio"),
+    @NamedQuery(name = "MaServicios.findByAbreviatura", query = "SELECT m FROM MaServicios m WHERE m.abreviatura = :abreviatura"),
+    @NamedQuery(name = "MaServicios.findByCodEntidad", query = "SELECT m FROM MaServicios m WHERE m.codEntidad = :codEntidad"),
+    @NamedQuery(name = "MaServicios.findByClasificacionContable", query = "SELECT m FROM MaServicios m WHERE m.clasificacionContable = :clasificacionContable"),
+    @NamedQuery(name = "MaServicios.findByAplicaEspecialidad", query = "SELECT m FROM MaServicios m WHERE m.aplicaEspecialidad = :aplicaEspecialidad"),
+    @NamedQuery(name = "MaServicios.findByCodEntidadSinPuntos", query = "SELECT m FROM MaServicios m WHERE m.codEntidadSinPuntos = :codEntidadSinPuntos"),
+    @NamedQuery(name = "MaServicios.findByComplejidad", query = "SELECT m FROM MaServicios m WHERE m.complejidad = :complejidad"),
+    @NamedQuery(name = "MaServicios.findByRegistroSanitario", query = "SELECT m FROM MaServicios m WHERE m.registroSanitario = :registroSanitario"),
+    @NamedQuery(name = "MaServicios.findByTipoServicio", query = "SELECT m FROM MaServicios m WHERE m.tipoServicio = :tipoServicio"),
+    @NamedQuery(name = "MaServicios.findByEstadoServicio", query = "SELECT m FROM MaServicios m WHERE m.estadoServicio = :estadoServicio"),
+    @NamedQuery(name = "MaServicios.findByCum", query = "SELECT m FROM MaServicios m WHERE m.cum = :cum"),
+    @NamedQuery(name = "MaServicios.findByObsServicio", query = "SELECT m FROM MaServicios m WHERE m.obsServicio = :obsServicio"),
+    @NamedQuery(name = "MaServicios.findByFormulaMagistral", query = "SELECT m FROM MaServicios m WHERE m.formulaMagistral = :formulaMagistral"),
+    @NamedQuery(name = "MaServicios.findByVitalDisponible", query = "SELECT m FROM MaServicios m WHERE m.vitalDisponible = :vitalDisponible"),
+    @NamedQuery(name = "MaServicios.findByDescTecnologia", query = "SELECT m FROM MaServicios m WHERE m.descTecnologia = :descTecnologia")})
+public class MaServicios implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+    @Id
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "id_servicio")
+    private Integer idServicio;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 20)
+    @Column(name = "cod_servicio")
+    private String codServicio;
+    @Size(max = 20)
+    @Column(name = "cod_grupo")
+    private String codGrupo;
+    @Size(max = 254)
+    @Column(name = "nom_servicio")
+    private String nomServicio;
+    @Size(max = 18)
+    @Column(name = "abreviatura")
+    private String abreviatura;
+    @Size(max = 18)
+    @Column(name = "cod_entidad")
+    private String codEntidad;
+    @Size(max = 50)
+    @Column(name = "clasificacion_contable")
+    private String clasificacionContable;
+    @Column(name = "aplica_especialidad")
+    private Character aplicaEspecialidad;
+    @Size(max = 18)
+    @Column(name = "cod_entidad_sin_puntos")
+    private String codEntidadSinPuntos;
+    @Column(name = "complejidad")
+    private Character complejidad;
+    @Size(max = 25)
+    @Column(name = "registro_sanitario")
+    private String registroSanitario;
+    @Size(max = 100)
+    @Column(name = "tipo_servicio")
+    private String tipoServicio;
+    @Size(max = 8)
+    @Column(name = "estado_servicio")
+    private String estadoServicio;
+    @Size(max = 20)
+    @Column(name = "cum")
+    private String cum;
+    @Size(max = 8000)
+    @Column(name = "obs_servicio")
+    private String obsServicio;
+    @Size(max = 2)
+    @Column(name = "formula_magistral")
+    private String formulaMagistral;
+    @Size(max = 8)
+    @Column(name = "vital_disponible")
+    private String vitalDisponible;
+    @Size(max = 500)
+    @Column(name = "desc_tecnologia")
+    private String descTecnologia;
+    @JoinColumn(name = "id_concepto_contable_evento", referencedColumnName = "id_concepto_contable")
+    @ManyToOne
+    private MaConceptosContables idConceptoContableEvento;
+    @JoinColumn(name = "id_concepto_contable_capita", referencedColumnName = "id_concepto_contable")
+    @ManyToOne
+    private MaConceptosContables idConceptoContableCapita;
+    @OneToMany(mappedBy = "idServicio")
+    private List<CoContratosIpsDetalle> coContratosIpsDetalleList;
+
+    public MaServicios() {
+    }
+
+    public MaServicios(Integer idServicio) {
+        this.idServicio = idServicio;
+    }
+
+    public MaServicios(Integer idServicio, String codServicio) {
+        this.idServicio = idServicio;
+        this.codServicio = codServicio;
+    }
+
+    public Integer getIdServicio() {
+        return idServicio;
+    }
+
+    public void setIdServicio(Integer idServicio) {
+        this.idServicio = idServicio;
+    }
+
+    public String getCodServicio() {
+        return codServicio;
+    }
+
+    public void setCodServicio(String codServicio) {
+        this.codServicio = codServicio;
+    }
+
+    public String getCodGrupo() {
+        return codGrupo;
+    }
+
+    public void setCodGrupo(String codGrupo) {
+        this.codGrupo = codGrupo;
+    }
+
+    public String getNomServicio() {
+        return nomServicio;
+    }
+
+    public void setNomServicio(String nomServicio) {
+        this.nomServicio = nomServicio;
+    }
+
+    public String getAbreviatura() {
+        return abreviatura;
+    }
+
+    public void setAbreviatura(String abreviatura) {
+        this.abreviatura = abreviatura;
+    }
+
+    public String getCodEntidad() {
+        return codEntidad;
+    }
+
+    public void setCodEntidad(String codEntidad) {
+        this.codEntidad = codEntidad;
+    }
+
+    public String getClasificacionContable() {
+        return clasificacionContable;
+    }
+
+    public void setClasificacionContable(String clasificacionContable) {
+        this.clasificacionContable = clasificacionContable;
+    }
+
+    public Character getAplicaEspecialidad() {
+        return aplicaEspecialidad;
+    }
+
+    public void setAplicaEspecialidad(Character aplicaEspecialidad) {
+        this.aplicaEspecialidad = aplicaEspecialidad;
+    }
+
+    public String getCodEntidadSinPuntos() {
+        return codEntidadSinPuntos;
+    }
+
+    public void setCodEntidadSinPuntos(String codEntidadSinPuntos) {
+        this.codEntidadSinPuntos = codEntidadSinPuntos;
+    }
+
+    public Character getComplejidad() {
+        return complejidad;
+    }
+
+    public void setComplejidad(Character complejidad) {
+        this.complejidad = complejidad;
+    }
+
+    public String getRegistroSanitario() {
+        return registroSanitario;
+    }
+
+    public void setRegistroSanitario(String registroSanitario) {
+        this.registroSanitario = registroSanitario;
+    }
+
+    public String getTipoServicio() {
+        return tipoServicio;
+    }
+
+    public void setTipoServicio(String tipoServicio) {
+        this.tipoServicio = tipoServicio;
+    }
+
+    public String getEstadoServicio() {
+        return estadoServicio;
+    }
+
+    public void setEstadoServicio(String estadoServicio) {
+        this.estadoServicio = estadoServicio;
+    }
+
+    public String getCum() {
+        return cum;
+    }
+
+    public void setCum(String cum) {
+        this.cum = cum;
+    }
+
+    public String getObsServicio() {
+        return obsServicio;
+    }
+
+    public void setObsServicio(String obsServicio) {
+        this.obsServicio = obsServicio;
+    }
+
+    public String getFormulaMagistral() {
+        return formulaMagistral;
+    }
+
+    public void setFormulaMagistral(String formulaMagistral) {
+        this.formulaMagistral = formulaMagistral;
+    }
+
+    public String getVitalDisponible() {
+        return vitalDisponible;
+    }
+
+    public void setVitalDisponible(String vitalDisponible) {
+        this.vitalDisponible = vitalDisponible;
+    }
+
+    public String getDescTecnologia() {
+        return descTecnologia;
+    }
+
+    public void setDescTecnologia(String descTecnologia) {
+        this.descTecnologia = descTecnologia;
+    }
+
+    public MaConceptosContables getIdConceptoContableEvento() {
+        return idConceptoContableEvento;
+    }
+
+    public void setIdConceptoContableEvento(MaConceptosContables idConceptoContableEvento) {
+        this.idConceptoContableEvento = idConceptoContableEvento;
+    }
+
+    public MaConceptosContables getIdConceptoContableCapita() {
+        return idConceptoContableCapita;
+    }
+
+    public void setIdConceptoContableCapita(MaConceptosContables idConceptoContableCapita) {
+        this.idConceptoContableCapita = idConceptoContableCapita;
+    }
+
+    @XmlTransient
+    public List<CoContratosIpsDetalle> getCoContratosIpsDetalleList() {
+        return coContratosIpsDetalleList;
+    }
+
+    public void setCoContratosIpsDetalleList(List<CoContratosIpsDetalle> coContratosIpsDetalleList) {
+        this.coContratosIpsDetalleList = coContratosIpsDetalleList;
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 0;
+        hash += (idServicio != null ? idServicio.hashCode() : 0);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        // TODO: Warning - this method won't work in the case the id fields are not set
+        if (!(object instanceof MaServicios)) {
+            return false;
+        }
+        MaServicios other = (MaServicios) object;
+        if ((this.idServicio == null && other.idServicio != null) || (this.idServicio != null && !this.idServicio.equals(other.idServicio))) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return "com.saviasaludeps.intrasavia.historico.ejb.entidades.MaServicios[ idServicio=" + idServicio + " ]";
+    }
+    
+}

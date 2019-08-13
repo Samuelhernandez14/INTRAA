@@ -37,7 +37,7 @@ import javax.xml.bind.annotation.XmlTransient;
 public class MaMunicipios implements Serializable {
 
     @OneToMany(mappedBy = "idMunicipio")
-    private List<AfAfiliadosAltoCosto> afAfiliadosAltoCostoList;
+    private List<CoIps> coIpsList;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -66,9 +66,11 @@ public class MaMunicipios implements Serializable {
     @Column(name = "cod_departamento")
     private String codDepartamento;
     @OneToMany(mappedBy = "idMunicipio")
-    private List<ReRecobros> reRecobrosList;
+    private List<AfAfiliadosAltoCosto> afAfiliadosAltoCostoList;
     @OneToMany(mappedBy = "idCodMunicipio")
     private List<AfAfiliados> afAfiliadosList;
+    @OneToMany(mappedBy = "idMunicipio")
+    private List<ReRecobros> reRecobrosList;
 
     public MaMunicipios() {
     }
@@ -126,12 +128,12 @@ public class MaMunicipios implements Serializable {
     }
 
     @XmlTransient
-    public List<ReRecobros> getReRecobrosList() {
-        return reRecobrosList;
+    public List<AfAfiliadosAltoCosto> getAfAfiliadosAltoCostoList() {
+        return afAfiliadosAltoCostoList;
     }
 
-    public void setReRecobrosList(List<ReRecobros> reRecobrosList) {
-        this.reRecobrosList = reRecobrosList;
+    public void setAfAfiliadosAltoCostoList(List<AfAfiliadosAltoCosto> afAfiliadosAltoCostoList) {
+        this.afAfiliadosAltoCostoList = afAfiliadosAltoCostoList;
     }
 
     @XmlTransient
@@ -141,6 +143,15 @@ public class MaMunicipios implements Serializable {
 
     public void setAfAfiliadosList(List<AfAfiliados> afAfiliadosList) {
         this.afAfiliadosList = afAfiliadosList;
+    }
+
+    @XmlTransient
+    public List<ReRecobros> getReRecobrosList() {
+        return reRecobrosList;
+    }
+
+    public void setReRecobrosList(List<ReRecobros> reRecobrosList) {
+        this.reRecobrosList = reRecobrosList;
     }
 
     @Override
@@ -169,12 +180,12 @@ public class MaMunicipios implements Serializable {
     }
 
     @XmlTransient
-    public List<AfAfiliadosAltoCosto> getAfAfiliadosAltoCostoList() {
-        return afAfiliadosAltoCostoList;
+    public List<CoIps> getCoIpsList() {
+        return coIpsList;
     }
 
-    public void setAfAfiliadosAltoCostoList(List<AfAfiliadosAltoCosto> afAfiliadosAltoCostoList) {
-        this.afAfiliadosAltoCostoList = afAfiliadosAltoCostoList;
+    public void setCoIpsList(List<CoIps> coIpsList) {
+        this.coIpsList = coIpsList;
     }
     
 }

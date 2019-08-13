@@ -221,8 +221,8 @@ public class RecobroServicio extends GenericoServicio implements RecobroLocal, R
         obj.setObservacion(ent.getObservacion());
         obj.setContratoMunicipio(ent.getContratoMunicipio());
         obj.setReConciliacionRecobro(castEntidadNegocio(ent.getIdReConciliacionRecobro()));
-         DecimalFormat formato = new DecimalFormat("$#,###.###");
-         obj.setValorRecobroFormat(formato.format(ent.getValorRecobro()));
+         DecimalFormat formato = new DecimalFormat("###,###.###");
+         obj.setValorRecobroFormat("$"+formato.format(ent.getValorRecobro()));
         return obj;
     }
     

@@ -6,26 +6,13 @@
 package com.saviasaludeps.intrasavia.dominio.historico;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
-import java.io.Serializable;
 import java.util.List;
-import javax.persistence.Basic;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.NamedQueries;
-import javax.persistence.NamedQuery;
-import javax.persistence.OneToMany;
-import javax.persistence.Table;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
-import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
  * @author Fabian Coronel
  */
-public class MaGrupoPoblacionale extends Auditoria{
+public class MaGrupoPoblacional extends Auditoria{
 
     private static final long serialVersionUID = 1L;
     private Integer id;
@@ -33,14 +20,14 @@ public class MaGrupoPoblacionale extends Auditoria{
     private String nomGrupoPoblacional;
     private List<AfAfiliado> afAfiliadosList;
 
-    public MaGrupoPoblacionale() {
+    public MaGrupoPoblacional() {
     }
 
-    public MaGrupoPoblacionale(Integer id) {
+    public MaGrupoPoblacional(Integer id) {
         this.id = id;
     }
 
-    public MaGrupoPoblacionale(Integer id, String codGrupoPoblacional, String nomGrupoPoblacional) {
+    public MaGrupoPoblacional(Integer id, String codGrupoPoblacional, String nomGrupoPoblacional) {
         this.id = id;
         this.codGrupoPoblacional = codGrupoPoblacional;
         this.nomGrupoPoblacional = nomGrupoPoblacional;
