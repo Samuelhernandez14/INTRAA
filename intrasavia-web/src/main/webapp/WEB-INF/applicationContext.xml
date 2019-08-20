@@ -55,6 +55,8 @@
     </bean>
     <bean id="gestionActividadServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.GestionActividadServicioImpl">
     </bean>
+    <bean id="gestionProyectoServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.GestionProyectoServicioImpl">
+    </bean>
     
     <bean id="feProveedorServicio" class="com.saviasaludeps.intrasavia.web.facturacion.servicio.FeProveedorServicioImpl">
     </bean>    
@@ -79,6 +81,9 @@
     </bean>
     
     <bean id="pqrsfServicio" class="com.saviasaludeps.intrasavia.web.pqrsf.servicio.PqrsfServicioImpl">
+    </bean>
+    
+    <bean id="ordenServicio" class="com.saviasaludeps.intrasavia.web.financiero.servicio.OrdenServicioImpl">
     </bean>
     
     <!--bean id="propertyConfigurer"

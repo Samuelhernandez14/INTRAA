@@ -137,6 +137,59 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
         }
         return listResult;
     }
+    
+    @Override
+    public List<Proyecto> consultarListaSinPaginacion(ParamConsulta paramConsulta) throws Exception {
+        List<Proyecto> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM Proyectos p "
+                    + "WHERE p.empresasId.id = :empresa_id ";            
+            if(paramConsulta.getAreaId() != null){
+                strQuery += "AND p.areasId.id = " + paramConsulta.getAreaId() + " ";
+            }
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "nombre":
+                            strQuery += "AND p.nombre LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "area.id":
+                            strQuery += "AND p.areasId.id = " + e.getValue() + " ";
+                            break;
+                        case "persona.id":
+                            strQuery += "AND p.personasId.id = " + e.getValue() + " ";
+                            break;
+                        case "proveedor.id":
+                            strQuery += "AND p.proveedoresId.id = " + e.getValue() + " ";
+                            break;
+                        case "contrato":
+                            strQuery += "AND p.contrato = " + e.getValue() + " ";
+                            break;
+                    }
+                }
+            }
+            strQuery += "ORDER BY ";
+            if (paramConsulta.getOrden() != null) {
+                strQuery += "p." + paramConsulta.getOrden() + " "
+                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+            } else {
+                strQuery += "p.nombre ASC";
+            }
+            List<Proyectos> list = getEntityManager().createQuery(strQuery)
+                    .setParameter("empresa_id", paramConsulta.getEmpresaId())
+                    .getResultList();
+            for (Proyectos per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
 
     @Override
     public Proyecto consultar(int id) throws Exception {

@@ -22,6 +22,10 @@ public class Maestro extends Auditoria {
     public static final String TIPO_PERSONA = "04";
     public static final String TIPO_SISTEMA = "05";
     public static final String TIPO_HISTORICO_PERSONA = "06";
+    
+    public static final String FI_TIPO_ORDEN = "07";
+    public static final String FI_TIPO_ACTA = "08";
+    public static final String FI_UNIDAD_MEDIDA = "09";
 
     private Integer id;
     private String tipo = "";
@@ -75,7 +79,15 @@ public class Maestro extends Auditoria {
             case TIPO_HISTORICO_PERSONA:
                 _str = "Tipo Historico Persona";
                 break;
-                
+            case FI_TIPO_ORDEN:
+                _str = "Financiero Tipo Orden";
+                break;
+            case FI_TIPO_ACTA:
+                _str = "Financiera Tipo Acta";
+                break;
+            case FI_UNIDAD_MEDIDA:
+                _str = "Financiero Unidad Medida";
+                break;                
             default:
                 _str = "Ninguno";
                 break;
@@ -91,6 +103,10 @@ public class Maestro extends Auditoria {
         tipos.put(Maestro.getTipoStr(Maestro.TIPO_PERSONA), Maestro.TIPO_PERSONA);
         tipos.put(Maestro.getTipoStr(Maestro.TIPO_SISTEMA), Maestro.TIPO_SISTEMA);
         tipos.put(Maestro.getTipoStr(Maestro.TIPO_HISTORICO_PERSONA), Maestro.TIPO_HISTORICO_PERSONA);
+        
+        tipos.put(Maestro.getTipoStr(Maestro.FI_TIPO_ORDEN), Maestro.FI_TIPO_ORDEN);
+        tipos.put(Maestro.getTipoStr(Maestro.FI_TIPO_ACTA), Maestro.FI_TIPO_ACTA);
+        tipos.put(Maestro.getTipoStr(Maestro.FI_UNIDAD_MEDIDA), Maestro.FI_UNIDAD_MEDIDA);
         return tipos;
     }
 

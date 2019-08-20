@@ -51,7 +51,7 @@ public class ActividadBean extends Url {
         this.objeto = new Actividad();
         Modulo mod = super.validarModulo(Modulo.ID_ACTIVIDADES);
         if (mod == null) {
-            super.redireccionar("/system/home.faces");
+            super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(mod);
             super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());

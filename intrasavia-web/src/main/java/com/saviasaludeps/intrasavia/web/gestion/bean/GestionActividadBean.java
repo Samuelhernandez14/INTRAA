@@ -45,7 +45,7 @@ public class GestionActividadBean extends Url {
         this.tarea = new Tarea();
         Modulo mod = super.validarModulo(Modulo.ID_GESTION_ACTIVIDADES);
         if (mod == null) {
-            super.redireccionar("/system/home.faces");
+            super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(mod);
             super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());

@@ -47,7 +47,7 @@ public class TutelaBean extends Url {
         this.objeto = new Tutela();
         Modulo mod = super.validarModulo(Modulo.ID_TUTELAS);
         if (mod == null) {
-            super.redireccionar("/system/home.faces");
+            super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(mod);
             lazyTutela = new LazyDataModel<Tutela>() {

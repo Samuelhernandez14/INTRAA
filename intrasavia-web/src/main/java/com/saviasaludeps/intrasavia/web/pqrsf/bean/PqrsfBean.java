@@ -47,7 +47,7 @@ public class PqrsfBean extends Url {
         this.objeto = new Pqrsf();
         Modulo mod = super.validarModulo(Modulo.ID_PQRSF);
         if (mod == null) {
-            super.redireccionar("/system/home.faces");
+            super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(mod);
             lazyPqrsf = new LazyDataModel<Pqrsf>() {
