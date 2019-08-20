@@ -254,8 +254,8 @@
         <managed-bean-class>com.saviasaludeps.intrasavia.web.historico.bean.ContratoIpsBean</managed-bean-class>
         <managed-bean-scope>view</managed-bean-scope>
         <managed-property>
-            <property-name>contratoServicio</property-name>
-            <value>#{contratoServicio}</value>
+            <property-name>contratoIpsServicio</property-name>
+            <value>#{contratoIpsServicio}</value>
         </managed-property>
     </managed-bean>
     

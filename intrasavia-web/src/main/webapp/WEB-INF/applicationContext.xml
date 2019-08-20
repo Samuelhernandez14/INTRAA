@@ -77,7 +77,7 @@
     <bean id="afiliadoServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.AfiliadoServicioImpl">
     </bean>
     
-    <bean id="ContratoServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.ContratoServicioImpl">
+    <bean id="contratoIpsServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.ContratoIpsServicioImpl">
     </bean>
     
     <bean id="cuentasMedicasServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.CuentasMedicasServicioImpl">
