@@ -39,6 +39,36 @@
                         <h:outputText value="#{obj.numContrato}" />
                     </p:column>
                     
+                    <p:column headerText="Nit IPS" sortBy="#{obj.nit}" filterBy="#{obj.nit}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nit IPS" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.nit}" />
+                    </p:column>
+                    
+                    <p:column headerText="IPS" sortBy="#{obj.sedeContratada}" filterBy="#{obj.sedeContratada}">
+                        <f:facet name="filter">
+                            <p:inputText label="IPS" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.sedeContratada}" />
+                    </p:column>
+                    
+                    <p:column headerText="Procedimiento" sortBy="#{obj.sedeContratada}" filterBy="#{obj.sedeContratada}">
+                        <f:facet name="filter">
+                            <p:inputText label="Procedimiento" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.sedeContratada}" />
+                    </p:column>
+                    
                     <p:column headerText="Fecha nacimiento" sortBy="#{obj.fecInicio}">
                         <h:outputText value="#{obj.fecInicio}" title="#{obj.fecInicio} - #{obj.fecInicio}">
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>

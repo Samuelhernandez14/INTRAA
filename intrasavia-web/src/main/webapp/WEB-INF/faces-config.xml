@@ -270,6 +270,16 @@
     </managed-bean>
     
     <managed-bean>
+        <managed-bean-name>contratoIpsBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.historico.bean.ContratoIpsBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>contratoIpsServicio</property-name>
+            <value>#{contratoIpsServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
         <managed-bean-name>pqrsfBean</managed-bean-name>
         <managed-bean-class>com.saviasaludeps.intrasavia.web.pqrsf.bean.PqrsfBean</managed-bean-class>
         <managed-bean-scope>view</managed-bean-scope>

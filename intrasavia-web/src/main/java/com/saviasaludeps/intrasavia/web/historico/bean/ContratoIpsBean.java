@@ -10,7 +10,6 @@ import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIps;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
-import com.saviasaludeps.intrasavia.web.historico.servicio.ContratoServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.HashMap;
 import java.util.List;
@@ -21,6 +20,7 @@ import javax.faces.bean.ViewScoped;
 import org.primefaces.context.RequestContext;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
+import com.saviasaludeps.intrasavia.web.historico.servicio.ContratoIpsServicioIface;
 
 /**
  *
@@ -30,7 +30,7 @@ import org.primefaces.model.SortOrder;
 @ViewScoped
 public class ContratoIpsBean extends Url {
 
-    private ContratoServicioIface vendedorServicio;
+    private ContratoIpsServicioIface vendedorServicio;
     private CoContratoIps objeto;
     private List<CoContratoIps> registros;
     private LazyDataModel<CoContratoIps> lazyContrato;
@@ -48,7 +48,7 @@ public class ContratoIpsBean extends Url {
         this.objeto = new CoContratoIps();
         Modulo mod = super.validarModulo(Modulo.ID_CONTRATOSIPS);
         if (mod == null) {
-            super.redireccionar("/intrasavia/home.faces");
+            super.redireccionar("/system/home.faces");
         } else {
             super.setModulo(mod);
             super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
@@ -91,7 +91,7 @@ public class ContratoIpsBean extends Url {
 
     @PostConstruct
     public void postConstruct() {
-        getAfiliadoServicio().cargaInial(this);
+        getcontratoIpsServicio().cargaInial(this);
     }
 
     public CoContratoIps getObjeto() {
@@ -118,11 +118,11 @@ public class ContratoIpsBean extends Url {
         this.lazyContrato = lazyContrato;
     }
 
-    public ContratoServicioIface getVendedorServicio() {
+    public ContratoIpsServicioIface getVendedorServicio() {
         return vendedorServicio;
     }
 
-    public void setVendedorServicio(ContratoServicioIface vendedorServicio) {
+    public void setVendedorServicio(ContratoIpsServicioIface vendedorServicio) {
         this.vendedorServicio = vendedorServicio;
     }
 
@@ -189,23 +189,23 @@ public class ContratoIpsBean extends Url {
         this.hashPersonas = hashPersonas;
     }
 
-    public ContratoServicioIface getAfiliadoServicio() {
+    public ContratoIpsServicioIface getcontratoIpsServicio() {
         return vendedorServicio;
     }
 
-    public void setAfiliadoServicio(ContratoServicioIface vendedorServicio) {
+    public void setcontratoIpsServicio(ContratoIpsServicioIface vendedorServicio) {
         this.vendedorServicio = vendedorServicio;
     }
 
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
-        getAfiliadoServicio().Accion(this);
+        getcontratoIpsServicio().Accion(this);
     }
 
     public void ver(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
-        getAfiliadoServicio().Accion(this);
+        getcontratoIpsServicio().Accion(this);
         RequestContext.getCurrentInstance().update("frmVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
         procesoFinal();
@@ -213,7 +213,7 @@ public class ContratoIpsBean extends Url {
     public void verPlan(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
-        getAfiliadoServicio().Accion(this);
+        getcontratoIpsServicio().Accion(this);
         RequestContext.getCurrentInstance().update("frmVerPlan");
         RequestContext.getCurrentInstance().execute("PF('dialogoVerPlan').show()");
         procesoFinal();
@@ -222,7 +222,7 @@ public class ContratoIpsBean extends Url {
     public void verPortabilidades(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
-        getAfiliadoServicio().Accion(this);
+        getcontratoIpsServicio().Accion(this);
         RequestContext.getCurrentInstance().update("frmVerPortabilidades");
         RequestContext.getCurrentInstance().execute("PF('dialogoVerPortabilidades').show()");
         procesoFinal();
@@ -231,7 +231,7 @@ public class ContratoIpsBean extends Url {
 
     public void crear() {
         super.setAccion(ACCION_CREAR);
-        getAfiliadoServicio().Accion(this);
+        getcontratoIpsServicio().Accion(this);
         RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
         RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
@@ -240,7 +240,7 @@ public class ContratoIpsBean extends Url {
 
     public void guardar() {
         super.setAccion(ACCION_GUARDAR);
-        getAfiliadoServicio().Accion(this);
+        getcontratoIpsServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
         }
@@ -250,7 +250,7 @@ public class ContratoIpsBean extends Url {
     public void editar(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
-        getAfiliadoServicio().Accion(this);
+        getcontratoIpsServicio().Accion(this);
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
@@ -259,7 +259,7 @@ public class ContratoIpsBean extends Url {
 
     public void modificar() {
         super.setAccion(ACCION_MODIFICAR);
-        getAfiliadoServicio().Accion(this);
+        getcontratoIpsServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
         }
@@ -269,7 +269,7 @@ public class ContratoIpsBean extends Url {
     public void borrar(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_BORRAR);
-        getAfiliadoServicio().Accion(this);
+        getcontratoIpsServicio().Accion(this);
         procesoFinal();
     }
 
