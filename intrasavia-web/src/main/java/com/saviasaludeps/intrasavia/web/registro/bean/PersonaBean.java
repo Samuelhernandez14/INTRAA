@@ -53,7 +53,7 @@ public class PersonaBean extends Url {
         Modulo mod = super.validarModulo(Modulo.ID_PERSONAS);
         super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
         if (mod == null) {
-            super.redireccionar("/system/home.faces");
+            super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(mod);
             lazyPersona = new LazyDataModel<Persona>() {

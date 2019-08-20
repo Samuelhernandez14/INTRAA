@@ -147,18 +147,18 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
 
     @Override
     public int insertar(Usuario obj) throws Exception {
-        int _id = 0;
+        int id = 0;
         try {
-            _id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
-            obj.setId(_id);
+            id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
+            obj.setId(id);
         } catch (NoResultException e) {
-            _id = 0;
+            id = 0;
         } catch (Exception e) {
             Exception(INSERTAR, e, "El nombre de usuario ya existe.");
         } finally {
             cerrarEntityManager();
         }
-        return _id;
+        return id;
     }
 
     @Override

@@ -49,7 +49,7 @@ public class ProyectoBean extends Url {
         this.objeto = new Proyecto();
         Modulo mod = super.validarModulo(Modulo.ID_PROYECTOS);
         if (mod == null) {
-            super.redireccionar("/system/home.faces");
+            super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(mod);
             super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());

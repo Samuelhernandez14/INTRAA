@@ -44,7 +44,7 @@ public class SistemaBean extends Url {
         Modulo mod = super.validarModulo(Modulo.ID_SISTEMAS);
         super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
         if (mod == null) {
-            super.redireccionar("/system/home.faces");
+            super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(mod);
             lazySistema = new LazyDataModel<Sistema>() {

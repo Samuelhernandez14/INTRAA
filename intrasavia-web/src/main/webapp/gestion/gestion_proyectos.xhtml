@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <ui:define name="bodyJR">
+        <center>
+            <h:form id="frmGestionProyectos">
+                <style type="text/css">
+                    /* Custom styles for the Timeline */  
+                    div.timeline-frame {  
+                        border-color: #5D99C3;  
+                        border-radius: 5px;  
+                    }  
+
+                    div.timeline-axis {  
+                        border-color: #5D99C3;  
+                        background-color: #5D99C3;  
+                        filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#5D99C3', endColorstr='#3A6DA0') alpha(opacity = 100);  
+                        background: -webkit-gradient(linear, left top, left bottom, from(#5D99C3), to(#3A6DA0));  
+                        background: -moz-linear-gradient(top,  #5D99C3,  #3A6DA0);  
+                        -khtml-opacity: 1;  
+                        -moz-opacity: 1;  
+                        opacity: 1;  
+                    }  
+
+                    div.timeline-groups-axis {  
+                        border-color: #5D99C3;  
+                    }  
+
+                    div.timeline-groups-axis-onleft {  
+                        border-style: none solid none none;  
+                    }  
+
+                    div.timeline-axis-text {  
+                        color: white;  
+                    }  
+
+                    div.timeline-event {  
+                        color: white !important;  
+                        border-radius: 5px !important;  
+                    }  
+
+                    div.timeline-event-content {  
+                        padding: 5px;  
+                        text-shadow: none;  
+                    }
+                    
+                    div.poriniciar {  
+                        background: #848484 none !important;  /* gris */  
+                        border-color: #585858 !important;     /* gris */  
+                    }
+                    
+                    div.finalizado {  
+                        background: #848484 none !important;  /* gris */  
+                        border-color: #585858 !important;     /* gris */  
+                    }
+
+                    div.aldia {  
+                        background: #1AA11A none !important;  /* verde */  
+                        border-color: #136e13 !important;     /* verde */  
+                    }
+
+                    div.intermedio {  
+                        background: #FFA500 none !important;  /* naranja */  
+                        border-color: #cc8100 !important;     /* naranja */  
+                    }
+
+                    div.atrasado {  
+                        background: #F03030 none !important;  /* rojo */  
+                        border-color: #bd2828 !important;     /* rojo */  
+                    }
+
+                    div.timeline-event-selected {  
+                        background: #BECEFE none !important;  
+                        border-color: #97B0F8 !important;  
+                    }  
+                </style>
+                <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="#{gestionProyectoBean.modulo.descripcion}">#{gestionProyectoBean.modulo.nombre}</span>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{gestionProyectoBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{gestionProyectoBean.refrescar()}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{gestionProyectoBean.accionCrear}" title="Crear" actionListener="#{gestionProyectoBean.crear()}" icon="ui-icon-document"/>
+                    </f:facet>
+                </p:toolbar>
+                <p:timeline id="timeline" value="#{gestionProyectoBean.modelo}" 
+                            editable="#{gestionProyectoBean.editable}" eventMargin="10" eventMarginAxis="0" 
+                            start="#{gestionProyectoBean.fechaInicio}" 
+                            end="#{gestionProyectoBean.fechaFin}" 
+                            showNavigation="true" showButtonNew="#{gestionProyectoBean.editable}" 
+                            axisOnTop="true" stackEvents="false" />
+            </h:form>
+
+        </center>
+    </ui:define>
+</ui:composition>

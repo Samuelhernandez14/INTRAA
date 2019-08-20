@@ -63,7 +63,7 @@ public class RecobroBean extends Url {
         super.getParamConsulta().setParametroConsulta1(calIni.getTime());
         super.getParamConsulta().setParametroConsulta2(calFin.getTime());
         if (mod == null) {
-            super.redireccionar("/system/home.faces");
+            super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(mod);
             super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());

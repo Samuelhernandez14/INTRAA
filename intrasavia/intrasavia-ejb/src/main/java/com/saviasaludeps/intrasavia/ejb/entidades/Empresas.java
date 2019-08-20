@@ -150,6 +150,8 @@ public class Empresas implements Serializable {
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
     private List<Usuarios> usuariosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
+    private List<FiOrdenes> fiOrdenesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
     private List<Proveedores> proveedoresList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
     private List<FeProveedores> feProveedoresList;
@@ -397,6 +399,15 @@ public class Empresas implements Serializable {
 
     public void setUsuariosList(List<Usuarios> usuariosList) {
         this.usuariosList = usuariosList;
+    }
+
+    @XmlTransient
+    public List<FiOrdenes> getFiOrdenesList() {
+        return fiOrdenesList;
+    }
+
+    public void setFiOrdenesList(List<FiOrdenes> fiOrdenesList) {
+        this.fiOrdenesList = fiOrdenesList;
     }
 
     @XmlTransient

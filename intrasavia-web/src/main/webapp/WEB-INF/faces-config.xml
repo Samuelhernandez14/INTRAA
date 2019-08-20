@@ -249,6 +249,15 @@
         </managed-property>
     </managed-bean>
     
+    <managed-bean>
+        <managed-bean-name>contratoIpsBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.historico.bean.ContratoIpsBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>contratoServicio</property-name>
+            <value>#{contratoServicio}</value>
+        </managed-property>
+    </managed-bean>
     
     <managed-bean>
         <managed-bean-name>afiliadoBean</managed-bean-name>
@@ -297,6 +306,16 @@
         <managed-property>
             <property-name>gestionActividadServicio</property-name>
             <value>#{gestionActividadServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>gestionProyectoBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.gestion.bean.GestionProyectoBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>gestionProyectoServicio</property-name>
+            <value>#{gestionProyectoServicio}</value>
         </managed-property>
     </managed-bean>
     
@@ -357,6 +376,16 @@
         <managed-property>
             <property-name>tutelaServicio</property-name>
             <value>#{tutelaServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>ordenBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.financiero.bean.OrdenBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>ordenServicio</property-name>
+            <value>#{ordenServicio}</value>
         </managed-property>
     </managed-bean>
 

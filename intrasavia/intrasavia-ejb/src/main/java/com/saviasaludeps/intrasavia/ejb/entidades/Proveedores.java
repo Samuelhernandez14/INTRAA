@@ -128,6 +128,8 @@ public class Proveedores implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "proveedoresId")
+    private List<FiOrdenes> fiOrdenesList;
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Empresas empresasId;
@@ -290,6 +292,15 @@ public class Proveedores implements Serializable {
 
     public void setFechaHoraModifica(Date fechaHoraModifica) {
         this.fechaHoraModifica = fechaHoraModifica;
+    }
+
+    @XmlTransient
+    public List<FiOrdenes> getFiOrdenesList() {
+        return fiOrdenesList;
+    }
+
+    public void setFiOrdenesList(List<FiOrdenes> fiOrdenesList) {
+        this.fiOrdenesList = fiOrdenesList;
     }
 
     public Empresas getEmpresasId() {

@@ -61,6 +61,16 @@ public class Modulo extends Auditoria {
     public static final int ID_AFILIADOS = 54;
     public static final int ID_PQRSF = 56;
     public static final int ID_CONTRATOSIPS = 57;
+    public static final int ID_AUTORIZACIONES = 58;
+    public static final int ID_CUENTAS_MEDICAS = 59;
+    public static final int ID_CENTRO_REGULADOR = 60;
+    public static final int ID_CTC = 61;
+    public static final int ID_MIPRES = 62;
+    public static final int ID_AUDITORIA_CONCURRENTE = 63;
+    
+    public static final int ID_GESTION_PROYECTOS = 64;
+    
+    public static final int ID_FINANCIERO_ORDENES = 66;
 
     public Modulo() {
     }
