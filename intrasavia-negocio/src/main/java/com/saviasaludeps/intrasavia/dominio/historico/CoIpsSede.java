@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.dominio.historico;
 
-import com.saviasaludeps.intrasavia.dominio.historico.CoIps;
+import com.saviasaludeps.intrasavia.dominio.historico.CoIpsObj;
 import java.io.Serializable;
 
 /**
@@ -20,7 +20,6 @@ public class CoIpsSede implements Serializable {
     private String nomSede;
     private String tipoPrestador;
     private String localidad;
-    private Integer idMunicipio;
     private String codMunicipioSede;
     private String barrioSede;
     private String direccionSede;
@@ -44,7 +43,8 @@ public class CoIpsSede implements Serializable {
     private String emailAlterno2;
     private String prefijoFacturacionDian;
     private String obsIpsSede;
-    private CoIps idIps;
+    private CoIpsObj idIps;
+    private MaMunicipio municipio;
 
     public CoIpsSede() {
     }
@@ -99,14 +99,6 @@ public class CoIpsSede implements Serializable {
 
     public void setLocalidad(String localidad) {
         this.localidad = localidad;
-    }
-
-    public Integer getIdMunicipio() {
-        return idMunicipio;
-    }
-
-    public void setIdMunicipio(Integer idMunicipio) {
-        this.idMunicipio = idMunicipio;
     }
 
     public String getCodMunicipioSede() {
@@ -293,17 +285,25 @@ public class CoIpsSede implements Serializable {
         this.obsIpsSede = obsIpsSede;
     }
 
-    public CoIps getIdIps() {
+    public CoIpsObj getIdIps() {
         return idIps;
     }
 
-    public void setIdIps(CoIps idIps) {
+    public void setIdIps(CoIpsObj idIps) {
         this.idIps = idIps;
+    }
+
+    public MaMunicipio getMunicipio() {
+        return municipio;
+    }
+
+    public void setMunicipio(MaMunicipio municipio) {
+        this.municipio = municipio;
     }
 
     @Override
     public String toString() {
-        return "CoIpsSedes{" + "id=" + id + ", codHabilitacionSede=" + codHabilitacionSede + ", codHabilitacionIps=" + codHabilitacionIps + ", nomSede=" + nomSede + ", tipoPrestador=" + tipoPrestador + ", localidad=" + localidad + ", idMunicipio=" + idMunicipio + ", codMunicipioSede=" + codMunicipioSede + ", barrioSede=" + barrioSede + ", direccionSede=" + direccionSede + ", telefonoSede=" + telefonoSede + ", faxSede=" + faxSede + ", emailSede=" + emailSede + ", numSede=" + numSede + ", actividadEconomica=" + actividadEconomica + ", director=" + director + ", fecIncripcion=" + fecIncripcion + ", fecVencimiento=" + fecVencimiento + ", numActo=" + numActo + ", fechaActo=" + fechaActo + ", fecRenovacion=" + fecRenovacion + ", interrupcionVoluntariaEmbarazo=" + interrupcionVoluntariaEmbarazo + ", sedePrincipal=" + sedePrincipal + ", codZonaGeografica=" + codZonaGeografica + ", autorizaSinContrato=" + autorizaSinContrato + ", estadoSedeIps=" + estadoSedeIps + ", emailAlterno1=" + emailAlterno1 + ", emailAlterno2=" + emailAlterno2 + ", prefijoFacturacionDian=" + prefijoFacturacionDian + ", obsIpsSede=" + obsIpsSede + ", idIps=" + idIps + '}';
+        return "CoIpsSede{" + "id=" + id + ", codHabilitacionSede=" + codHabilitacionSede + ", codHabilitacionIps=" + codHabilitacionIps + ", nomSede=" + nomSede + ", tipoPrestador=" + tipoPrestador + ", localidad=" + localidad + ", codMunicipioSede=" + codMunicipioSede + ", barrioSede=" + barrioSede + ", direccionSede=" + direccionSede + ", telefonoSede=" + telefonoSede + ", faxSede=" + faxSede + ", emailSede=" + emailSede + ", numSede=" + numSede + ", actividadEconomica=" + actividadEconomica + ", director=" + director + ", fecIncripcion=" + fecIncripcion + ", fecVencimiento=" + fecVencimiento + ", numActo=" + numActo + ", fechaActo=" + fechaActo + ", fecRenovacion=" + fecRenovacion + ", interrupcionVoluntariaEmbarazo=" + interrupcionVoluntariaEmbarazo + ", sedePrincipal=" + sedePrincipal + ", codZonaGeografica=" + codZonaGeografica + ", autorizaSinContrato=" + autorizaSinContrato + ", estadoSedeIps=" + estadoSedeIps + ", emailAlterno1=" + emailAlterno1 + ", emailAlterno2=" + emailAlterno2 + ", prefijoFacturacionDian=" + prefijoFacturacionDian + ", obsIpsSede=" + obsIpsSede + ", idIps=" + idIps + ", municipio=" + municipio + '}';
     }
     
 }

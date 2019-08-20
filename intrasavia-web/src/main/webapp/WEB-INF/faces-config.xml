@@ -339,6 +339,16 @@
             <value>#{recursoServicio}</value>
         </managed-property>
     </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>cuentasMedicasBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.interno.bean.CuentasMedicasBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>cuentasMedicasServicio</property-name>
+            <value>#{cuentasMedicasServicio}</value>
+        </managed-property>
+    </managed-bean>
 	
 	<managed-bean>
         <managed-bean-name>tutelaBean</managed-bean-name>

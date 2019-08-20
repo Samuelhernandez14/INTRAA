@@ -58,6 +58,9 @@ public class RecobroServicio extends GenericoServicio implements RecobroLocal, R
                         case "reConciliacionRecobro.nomUsuario":
                             strQuery += "AND rd.idReConciliacionRecobro.nomUsuario LIKE '" + (String) e.getValue() + "%' ";
                             break;
+                        case "reConciliacionRecobro.nitIps":
+                            strQuery += "AND rd.idReConciliacionRecobro.nitIps LIKE '" + (String) e.getValue() + "%' ";
+                            break;
                     }
                 }
             }
@@ -100,6 +103,10 @@ public class RecobroServicio extends GenericoServicio implements RecobroLocal, R
                         case "reConciliacionRecobro.nomUsuario":
                             strQuery += "AND rd.idReConciliacionRecobro.nomUsuario LIKE '" + (String) e.getValue() + "%' ";
                             break;
+                        case "reConciliacionRecobro.nitIps":
+                            strQuery += "AND rd.idReConciliacionRecobro.nitIps LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                          
                     }
                 }
             }

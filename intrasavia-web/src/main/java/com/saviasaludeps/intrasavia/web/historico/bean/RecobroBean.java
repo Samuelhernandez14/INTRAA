@@ -14,6 +14,7 @@ import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.web.historico.servicio.RecobroServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
@@ -24,6 +25,7 @@ import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import javax.faces.context.FacesContext;
 import org.primefaces.context.RequestContext;
+import org.primefaces.event.SelectEvent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 
@@ -223,7 +225,7 @@ public class RecobroBean extends Url {
         super.setAccion(Url.ACCION_LISTAR);
         getRecobroServicio().Accion(this);
     }
-
+    
     public void ver(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);

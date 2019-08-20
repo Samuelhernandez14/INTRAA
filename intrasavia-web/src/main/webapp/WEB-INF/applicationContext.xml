@@ -78,6 +78,9 @@
     <bean id="contratoIpsServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.ContratoIpsServicioImpl">
     </bean>
     
+    <bean id="cuentasMedicasServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.CuentasMedicasServicioImpl">
+    </bean>
+    
     <bean id="pqrsfServicio" class="com.saviasaludeps.intrasavia.web.pqrsf.servicio.PqrsfServicioImpl">
     </bean>
     

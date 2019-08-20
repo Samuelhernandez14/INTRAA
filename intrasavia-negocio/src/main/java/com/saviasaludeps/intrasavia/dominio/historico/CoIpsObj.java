@@ -12,13 +12,11 @@ import java.util.List;
  *
  * @author Fabian Coronel
  */
-public class CoIps implements Serializable {
+public class CoIpsObj implements Serializable {
 
-    private static final long serialVersionUID = 1L;
     private Integer id;
     private String codHabilitacionIps;
     private String razonSocial;
-    private Integer idActividadEconomica;
     private String direccion;
     private String telefono;
     private String fax;
@@ -48,13 +46,15 @@ public class CoIps implements Serializable {
     private String sitioWeb;
     private String cargoRepresentanteLegal;
     private String ipsCertificadaMinistroGiroDirecto;
-    private MaMunicipio idMunicipio;
+    private MaMunicipio municipio;
+    private MaActividadeEconomica actividadEconomica;
     private List<CoIpsSede> coIpsSedesList;
+    private String nombreCompletoRepresentanteLegal;
 
-    public CoIps() {
+    public CoIpsObj() {
     }
 
-    public CoIps(Integer id) {
+    public CoIpsObj(Integer id) {
         this.id = id;
     }
 
@@ -82,14 +82,14 @@ public class CoIps implements Serializable {
         this.razonSocial = razonSocial;
     }
 
-    public Integer getIdActividadEconomica() {
-        return idActividadEconomica;
+
+    public MaMunicipio getMunicipio() {
+        return municipio;
     }
 
-    public void setIdActividadEconomica(Integer idActividadEconomica) {
-        this.idActividadEconomica = idActividadEconomica;
+    public void setMunicipio(MaMunicipio municipio) {
+        this.municipio = municipio;
     }
-
     public String getDireccion() {
         return direccion;
     }
@@ -322,14 +322,6 @@ public class CoIps implements Serializable {
         this.ipsCertificadaMinistroGiroDirecto = ipsCertificadaMinistroGiroDirecto;
     }
 
-    public MaMunicipio getIdMunicipio() {
-        return idMunicipio;
-    }
-
-    public void setIdMunicipio(MaMunicipio idMunicipio) {
-        this.idMunicipio = idMunicipio;
-    }
-
     public List<CoIpsSede> getCoIpsSedesList() {
         return coIpsSedesList;
     }
@@ -338,9 +330,25 @@ public class CoIps implements Serializable {
         this.coIpsSedesList = coIpsSedesList;
     }
 
+    public String getNombreCompletoRepresentanteLegal() {
+        return nombreCompletoRepresentanteLegal;
+    }
+
+    public void setNombreCompletoRepresentanteLegal(String nombreCompletoRepresentanteLegal) {
+        this.nombreCompletoRepresentanteLegal = nombreCompletoRepresentanteLegal;
+    }
+
+    public MaActividadeEconomica getActividadEconomica() {
+        return actividadEconomica;
+    }
+
+    public void setActividadEconomica(MaActividadeEconomica actividadEconomica) {
+        this.actividadEconomica = actividadEconomica;
+    }
+    
     @Override
     public String toString() {
-        return "CoIps{" + "id=" + id + ", codHabilitacionIps=" + codHabilitacionIps + ", razonSocial=" + razonSocial + ", idActividadEconomica=" + idActividadEconomica + ", direccion=" + direccion + ", telefono=" + telefono + ", fax=" + fax + ", contacto=" + contacto + ", email=" + email + ", nit=" + nit + ", tipoIdentificacion=" + tipoIdentificacion + ", digitoChequeo=" + digitoChequeo + ", estadoIps=" + estadoIps + ", sectorEmpresa=" + sectorEmpresa + ", relacionIps=" + relacionIps + ", representanteLegal=" + representanteLegal + ", documentoRepresentanteLegal=" + documentoRepresentanteLegal + ", tipoDocumentoRepresentanteLegal=" + tipoDocumentoRepresentanteLegal + ", clasePrestador=" + clasePrestador + ", auditoriaConcurrente=" + auditoriaConcurrente + ", nivelComplejidad=" + nivelComplejidad + ", caracterTerritorial=" + caracterTerritorial + ", codMunicipioIps=" + codMunicipioIps + ", prefijoIps=" + prefijoIps + ", tipoPersona=" + tipoPersona + ", formaVinculacion=" + formaVinculacion + ", primerNombreRepresentanteLegal=" + primerNombreRepresentanteLegal + ", segundoNombreRepresentanteLegal=" + segundoNombreRepresentanteLegal + ", primerApellidoRepresentanteLegal=" + primerApellidoRepresentanteLegal + ", segundoApellidoRepresentanteLegal=" + segundoApellidoRepresentanteLegal + ", sitioWeb=" + sitioWeb + ", cargoRepresentanteLegal=" + cargoRepresentanteLegal + ", ipsCertificadaMinistroGiroDirecto=" + ipsCertificadaMinistroGiroDirecto + ", idMunicipio=" + idMunicipio + ", coIpsSedesList=" + coIpsSedesList + '}';
+        return "CoIps{" + "id=" + id + ", codHabilitacionIps=" + codHabilitacionIps + ", razonSocial=" + razonSocial + ", actividadEconomica=" + actividadEconomica + ", direccion=" + direccion + ", telefono=" + telefono + ", fax=" + fax + ", contacto=" + contacto + ", email=" + email + ", nit=" + nit + ", tipoIdentificacion=" + tipoIdentificacion + ", digitoChequeo=" + digitoChequeo + ", estadoIps=" + estadoIps + ", sectorEmpresa=" + sectorEmpresa + ", relacionIps=" + relacionIps + ", representanteLegal=" + representanteLegal + ", documentoRepresentanteLegal=" + documentoRepresentanteLegal + ", tipoDocumentoRepresentanteLegal=" + tipoDocumentoRepresentanteLegal + ", clasePrestador=" + clasePrestador + ", auditoriaConcurrente=" + auditoriaConcurrente + ", nivelComplejidad=" + nivelComplejidad + ", caracterTerritorial=" + caracterTerritorial + ", codMunicipioIps=" + codMunicipioIps + ", prefijoIps=" + prefijoIps + ", tipoPersona=" + tipoPersona + ", formaVinculacion=" + formaVinculacion + ", primerNombreRepresentanteLegal=" + primerNombreRepresentanteLegal + ", segundoNombreRepresentanteLegal=" + segundoNombreRepresentanteLegal + ", primerApellidoRepresentanteLegal=" + primerApellidoRepresentanteLegal + ", segundoApellidoRepresentanteLegal=" + segundoApellidoRepresentanteLegal + ", sitioWeb=" + sitioWeb + ", cargoRepresentanteLegal=" + cargoRepresentanteLegal + ", ipsCertificadaMinistroGiroDirecto=" + ipsCertificadaMinistroGiroDirecto + ", municipio=" + municipio + ", coIpsSedesList=" + coIpsSedesList + '}';
     }
 
     

@@ -5,6 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.historico.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.web.gestion.servicio.*;
 import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
@@ -14,6 +15,7 @@ import com.saviasaludeps.intrasavia.dominio.historico.ReConciliacionRecobroDetal
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
+import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ContratoRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
 import com.saviasaludeps.intrasavia.negocio.historico.AfiliadoRemoto;
@@ -38,6 +40,10 @@ public class AfiliadoServicioImpl extends AccionesBO implements AfiliadoServicio
 
     private AfiliadoRemoto getAfiliadoRemotoHistorico() throws Exception {
         return (AfiliadoRemoto) RemotoEJB.getEJBRemotoHistorico("AfiliadoServicio", AfiliadoRemoto.class.getName());
+    }
+    
+    private MaestroRemoto getMaestroRemoto() throws Exception {
+        return (MaestroRemoto) RemotoEJB.getEJBRemoto("MaestroServicio", MaestroRemoto.class.getName());
     }
 
     @Override
@@ -163,7 +169,10 @@ public class AfiliadoServicioImpl extends AccionesBO implements AfiliadoServicio
     @Override
     public void cargaInial(AfiliadoBean bean) {
         try {
-           
+           bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO));
+           bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(Maestro.TIPO_DOCUMENTO));
+           bean.setListaTiposGenero(getMaestroRemoto().consultarPorTipo(Maestro.SEXO));
+           bean.setHashTiposGenero(getMaestroRemoto().consultarHashPorTipoValor(Maestro.SEXO));
         } catch (Exception ex) {
         }
     }

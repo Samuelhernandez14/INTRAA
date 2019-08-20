@@ -36,9 +36,6 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MaMunicipios.findByCodDepartamento", query = "SELECT m FROM MaMunicipios m WHERE m.codDepartamento = :codDepartamento")})
 public class MaMunicipios implements Serializable {
 
-    @OneToMany(mappedBy = "idMunicipio")
-    private List<CoIps> coIpsList;
-
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -70,7 +67,13 @@ public class MaMunicipios implements Serializable {
     @OneToMany(mappedBy = "idCodMunicipio")
     private List<AfAfiliados> afAfiliadosList;
     @OneToMany(mappedBy = "idMunicipio")
+    private List<CoContratosIpsCobertura> coContratosIpsCoberturaList;
+    @OneToMany(mappedBy = "idMunicipio")
     private List<ReRecobros> reRecobrosList;
+    @OneToMany(mappedBy = "idMunicipio")
+    private List<CoIps> coIpsList;
+    @OneToMany(mappedBy = "idMunicipio")
+    private List<CoIpsSedes> coIpsSedesList;
 
     public MaMunicipios() {
     }
@@ -146,12 +149,39 @@ public class MaMunicipios implements Serializable {
     }
 
     @XmlTransient
+    public List<CoContratosIpsCobertura> getCoContratosIpsCoberturaList() {
+        return coContratosIpsCoberturaList;
+    }
+
+    public void setCoContratosIpsCoberturaList(List<CoContratosIpsCobertura> coContratosIpsCoberturaList) {
+        this.coContratosIpsCoberturaList = coContratosIpsCoberturaList;
+    }
+
+    @XmlTransient
     public List<ReRecobros> getReRecobrosList() {
         return reRecobrosList;
     }
 
     public void setReRecobrosList(List<ReRecobros> reRecobrosList) {
         this.reRecobrosList = reRecobrosList;
+    }
+
+    @XmlTransient
+    public List<CoIps> getCoIpsList() {
+        return coIpsList;
+    }
+
+    public void setCoIpsList(List<CoIps> coIpsList) {
+        this.coIpsList = coIpsList;
+    }
+
+    @XmlTransient
+    public List<CoIpsSedes> getCoIpsSedesList() {
+        return coIpsSedesList;
+    }
+
+    public void setCoIpsSedesList(List<CoIpsSedes> coIpsSedesList) {
+        this.coIpsSedesList = coIpsSedesList;
     }
 
     @Override
@@ -177,15 +207,6 @@ public class MaMunicipios implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.MaMunicipios[ idMunicipio=" + idMunicipio + " ]";
-    }
-
-    @XmlTransient
-    public List<CoIps> getCoIpsList() {
-        return coIpsList;
-    }
-
-    public void setCoIpsList(List<CoIps> coIpsList) {
-        this.coIpsList = coIpsList;
     }
     
 }

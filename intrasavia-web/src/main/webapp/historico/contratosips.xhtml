@@ -15,9 +15,9 @@
                     </f:facet>
                     <f:facet name="right">
                         <p:commandButton icon="ui-icon-arrowthickstop-1-s">
-                                <p:dataExporter type="xls" target="tablaRegistros" fileName="afiliados" pageOnly="false"/>  
+                            <p:dataExporter type="xls" target="tablaRegistros" fileName="afiliados" pageOnly="false"/>  
                         </p:commandButton>
-                            
+
                         <p:commandButton rendered="#{contratoIpsBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{contratoIpsBean.refrescar()}" icon="ui-icon-refresh"/>
                     </f:facet>
                 </p:toolbar>
@@ -25,11 +25,25 @@
                              emptyMessage="No se encontraron registros"
                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                             rowsPerPageTemplate="5,10,30,120,100" id="tablaRegistros" lazy="true"
                              widgetVar="tablaWidget"
+                             scrollable="true"
+                             scrollWidth="100%"
+                             style="font-size:11px;"
                              rowKey="#{obj.id}" reflow="true">
-                    
-                    <p:column headerText="Contrato" sortBy="#{obj.numContrato}" filterBy="#{obj.numContrato}">
+
+                    <p:column width="120" style="text-align: center;">
+                        <f:facet name="header">
+                            <h:outputText value="Acciones"/>
+                        </f:facet>    
+                        <p:commandButton rendered="#{contratoIpsBean.accionVer}" title="Ver" actionListener="#{contratoIpsBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{contratoIpsBean.accionVer}" title="Ver Servicios" actionListener="#{contratoIpsBean.verServicios(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{contratoIpsBean.accionVer}" title="Ver Cobertura" actionListener="#{contratoIpsBean.verCobertura(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{contratoIpsBean.accionVer}" title="Ver Cobertura" actionListener="#{contratoIpsBean.verIPS(obj.id)}" icon="ui-icon-search"/>
+
+                    </p:column>
+
+                    <p:column width="120" headerText="Contrato" sortBy="#{obj.numContrato}" filterBy="#{obj.numContrato}">
                         <f:facet name="filter">
                             <p:inputText label="Contrato" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
@@ -38,8 +52,30 @@
                         </f:facet>
                         <h:outputText value="#{obj.numContrato}" />
                     </p:column>
-                    
-                    <p:column headerText="Nit IPS" sortBy="#{obj.nit}" filterBy="#{obj.nit}">
+
+                    <p:column width="120" headerText="Modelo" sortBy="#{obj.modeloContratado}" filterBy="#{obj.modeloContratado}">
+                        <f:facet name="filter">
+                            <p:inputText label="Modelo" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.modeloContratado}" />
+                    </p:column>
+
+
+                    <p:column width="120" headerText="Régimen" sortBy="#{obj.regimen}" filterBy="#{obj.regimen}">
+                        <f:facet name="filter">
+                            <p:inputText label="Régimen" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.regimen}" />
+                    </p:column>
+
+
+                    <p:column width="120" headerText="Nit IPS" sortBy="#{obj.nit}" filterBy="#{obj.nit}">
                         <f:facet name="filter">
                             <p:inputText label="Nit IPS" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
@@ -48,8 +84,18 @@
                         </f:facet>
                         <h:outputText value="#{obj.nit}" />
                     </p:column>
-                    
-                    <p:column headerText="IPS" sortBy="#{obj.sedeContratada}" filterBy="#{obj.sedeContratada}">
+
+                    <p:column width="120" headerText="Digito de verificación" sortBy="#{obj.digitoVerificacion}" filterBy="#{obj.digitoVerificacion}">
+                        <f:facet name="filter">
+                            <p:inputText label="Digito de verificación" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.digitoVerificacion}" />
+                    </p:column>
+
+                    <p:column width="300" headerText="IPS" sortBy="#{obj.sedeContratada}" filterBy="#{obj.sedeContratada}">
                         <f:facet name="filter">
                             <p:inputText label="IPS" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
@@ -58,32 +104,80 @@
                         </f:facet>
                         <h:outputText value="#{obj.sedeContratada}" />
                     </p:column>
-                    
-                    <p:column headerText="Procedimiento" sortBy="#{obj.sedeContratada}" filterBy="#{obj.sedeContratada}">
+
+                    <p:column width="120" headerText="Código de habilitación" sortBy="#{obj.codHabilitacion}" filterBy="#{obj.codHabilitacion}">
                         <f:facet name="filter">
-                            <p:inputText label="Procedimiento" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                            <p:inputText label="Código de habilitación" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
                                         return false;
                                     }"  onchange="PF('tablaWidget').filter()" />
                         </f:facet>
-                        <h:outputText value="#{obj.sedeContratada}" />
+                        <h:outputText value="#{obj.codHabilitacion}" />
                     </p:column>
-                    
-                    <p:column headerText="Fecha nacimiento" sortBy="#{obj.fecInicio}">
-                        <h:outputText value="#{obj.fecInicio}" title="#{obj.fecInicio} - #{obj.fecInicio}">
+
+                    <p:column width="120" headerText="Fecha inicial" sortBy="#{obj.fecInicio}">
+                        <h:outputText value="#{obj.fecInicio}">
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                         </h:outputText>
                     </p:column>
-                    
-                    <p:column style="text-align: center;">
-                        <f:facet name="header">
-                            <h:outputText value="Acciones"/>
-                        </f:facet>    
-                        <p:commandButton rendered="#{contratoIpsBean.accionVer}" title="Ver" actionListener="#{contratoIpsBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{contratoIpsBean.accionVer}" title="Ver Plan" actionListener="#{contratoIpsBean.verPlan(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{contratoIpsBean.accionVer}" title="Ver Portabilidad" actionListener="#{contratoIpsBean.verPortabilidades(obj.id)}" icon="ui-icon-search"/>
 
+                    <p:column width="120" headerText="Fecha final" sortBy="#{obj.fecFinal}">
+                        <h:outputText value="#{obj.fecFinal}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                        </h:outputText>
                     </p:column>
+
+                    <p:column width="120" headerText="Tipo de contrato" sortBy="#{obj.tipoContrato}" filterBy="#{obj.tipoContrato}">
+                        <f:facet name="filter">
+                            <p:inputText label="Tipo de contrato" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.tipoContrato}" />
+                    </p:column>
+
+                    <p:column width="120" headerText="Clase de contrato" sortBy="#{obj.claseContrato}" filterBy="#{obj.claseContrato}">
+                        <f:facet name="filter">
+                            <p:inputText label="Clase de contrato" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.claseContrato}" />
+                    </p:column>
+
+                    <p:column width="120" headerText="Tipo de minuta" sortBy="#{obj.tipoMinuta}" filterBy="#{obj.tipoMinuta}">
+                        <f:facet name="filter">
+                            <p:inputText label="Tipo de minuta" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.tipoMinuta}" />
+                    </p:column>
+
+                    <p:column width="120" headerText="Nivel de complejidad" sortBy="#{obj.nivelComplejidadContrato}" filterBy="#{obj.nivelComplejidadContrato}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nivel de complejidad" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.nivelComplejidadContrato}" />
+                    </p:column>
+
+                    <p:column width="120" headerText="Estado del contrato" sortBy="#{obj.estadoContrato}" filterBy="#{obj.estadoContrato}">
+                        <f:facet name="filter">
+                            <p:inputText label="Estado del contrato" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.estadoContrato}" />
+                    </p:column>
+
+
 
                 </p:dataTable>
                 <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
@@ -93,39 +187,309 @@
             </h:form>
 
             <p:dialog header="Datos adicionales" widgetVar="dialogoVer" appendTo="@(body)" width="60%"  modal="true">
-                <h:form id="frmVer">
-                    <div class="ui-fluid">
-                        <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
-                            <p:outputLabel style="font-weight: bold" value="Grupo étnico"/>
-                            <p:outputLabel value="#{contratoIpsBean.objeto.estadoContrato}"/>
-                            
-                            
-                        </p:panelGrid>    
-                        <p:outputLabel  value="Sección contributivo" style="margin-top:20px;display:block;font-weight: bold; font-size:18px"/>
-                       
-                    </div>
-                </h:form>
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmVer">
+                        <div class="ui-fluid">
+                            <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" >
+                                <p:outputLabel style="font-weight: bold" value="Grupo étnico"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.estadoContrato}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Modelo"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.modeloContratado}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Ips primaria"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.ipsPrimaria}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Aplica en auditoria concurrente"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.aplicaAuditoriaConcurrente}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Aplica en glosa extemporánea"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.aplicaGlosaExtemporanea}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Aplica en portabilidad"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.aplicaPortabilidad}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Días limite pago"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.diasLimitePago}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Recaudo"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.recaudoCopago}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Descuento en copago factura"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.descuentoCopagoFactura}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Tipo de autorización"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.tipoAutorizacion}"/>
+
+                            </p:panelGrid>    
+                            <p:outputLabel  value="Información IPS" style="margin-top:20px;display:block;font-weight: bold; font-size:18px"/>
+                            <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" >
+                                <p:outputLabel style="font-weight: bold" value="Tipo documento representante IPS"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.tipoDocRepreLegalIps}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Documento representante IPS"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.numDocRepreLegalIps}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Nombre representante IPS"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.repreLegalIps}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Cargo representante IPS"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.cargoRepreLegalIps}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Email representante IPS"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.emailResponsableIps}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Entidad IPS"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.entidadFinanciera}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Cuenta IPS"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.cuentaIps}"/>
+                            </p:panelGrid>
+                            <p:outputLabel  value="Información EPS" style="margin-top:20px;display:block;font-weight: bold; font-size:18px"/>
+                            <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid">
+                                <p:outputLabel style="font-weight: bold" value="Tipo documento representante EPS"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.tipoDocRepreLegalAdmin}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Documento representante EPS"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.numDocRepreLegalAdmin}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Nombre representante EPS"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.repreLegalAdmin}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Cargo representante EPS"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.cargoRepreLegalEps}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Email representante EPS"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.emailResponsableEps}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Entidad EPS"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.entidadFinancieraEps}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Cuenta EPS"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.cuentaEps}"/>
+                            </p:panelGrid>
+                            <p:outputLabel  value="Información General" style="margin-top:20px;display:block;font-weight: bold; font-size:18px"/>
+                            <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" >
+                                <p:outputLabel style="font-weight: bold" value="Mecanismo de verificación"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.mecanismoVerificacion}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Registro presupuestal"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.registroPresupuestal}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Certificado disponibilidad presupuestal"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.certPresupuestal}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Objeto contractual"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.objetoContractual}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Adición"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.numeroAdicion}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Número de afiliados"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.numAfiliados}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Cuantía"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.cuantia}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Monto"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.monto}"/>
+                            </p:panelGrid>
+                            <p:outputLabel  value="Observaciones" style="margin-top:20px;display:block;font-weight: bold; font-size:18px"/>
+                            <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" >
+                                <p:outputLabel style="font-weight: bold" value="Observación del modelo"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.obsModelo}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Observación general "/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.observacion}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Estado de caratula"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.estadoCaratulaContrato}"/>
+                            </p:panelGrid>
+                        </div>
+                    </h:form>
+                </p:scrollPanel>
             </p:dialog>
 
-            <p:dialog header="Plan y altocosto" widgetVar="dialogoVerPlan" appendTo="@(body)" width="60%" modal="true">
-                <h:form id="frmVerPlan">
-                    <div class="ui-fluid">
-                        <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
-                            
-                        </p:panelGrid>
-                    </div>
-                </h:form>
+            <p:dialog header="Servicios habilitados contratados" widgetVar="dialogoVerServicios" appendTo="@(body)" width="60%" modal="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmVerServicios">
+                        <p:repeat value="#{contratoIpsBean.objeto.coContratoIpsServicioHabilitadoList}" var="obj">
+                            <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" >
+                                <p:outputLabel style="font-weight: bold" value="Número del contrato"/>
+                                <p:outputLabel value="#{obj.numContrato}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Código del servicio habilitado"/>
+                                <p:outputLabel value="#{obj.codServicio}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Nombre del servicio habilitado"/>
+                                <p:outputLabel value="#{obj.servHabilitadoContratado}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Complejidad"/>
+                                <p:outputLabel value="#{obj.complejidad}"/>
+                            </p:panelGrid> 
+                        </p:repeat>
+                    </h:form>
+                </p:scrollPanel>
             </p:dialog>
 
-            <p:dialog header="Posibles portabilidades" widgetVar="dialogoVerPortabilidades" appendTo="@(body)" width="60%" modal="true">
-                <h:form id="frmVerPortabilidades">
-                    <div class="ui-fluid">
-                        <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
-                            
-                        </p:panelGrid>
-                    </div>
-                </h:form>
+            <p:dialog header="Cobertura del contrato" widgetVar="dialogoVerCobertura" appendTo="@(body)" width="60%" modal="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmVerCobertura">
+                        <p:repeat value="#{contratoIpsBean.objeto.coContratoIpsCoberturaList}" var="obj">
+                            <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" >
+                                <p:outputLabel style="font-weight: bold" value="Número del contrato"/>
+                                <p:outputLabel value="#{obj.numContrato}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Fecha Inicial"/>
+                                <p:outputLabel value="#{obj.fecInicio}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Fecha Final"/>
+                                <p:outputLabel value="#{obj.fecFinal}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Código del municipio"/>
+                                <p:outputLabel value="#{obj.municipio.codMunicipio}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Nombre del Municipio"/>
+                                <p:outputLabel value="#{obj.municipio.nomMunicipio}"/>
+                            </p:panelGrid> 
+                        </p:repeat>
+                    </h:form>
+                </p:scrollPanel>
             </p:dialog>
+
+
+            <p:dialog header="Informacios IPS" widgetVar="dialogoVerIPS" appendTo="@(body)" width="60%" modal="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmVerIPS">
+                        <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" >
+                            <p:outputLabel style="font-weight: bold" value="Nit"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.nit}"/>
+
+                            <p:outputLabel style="font-weight: bold" value="Tipo de identificación"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.tipoIdentificacion}"/>
+
+                            <p:outputLabel style="font-weight: bold" value="Digito de verificación"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.digitoChequeo}"/>
+
+                            <p:outputLabel style="font-weight: bold" value="Código de habilitación"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.codHabilitacionIps}"/>
+
+                            <p:outputLabel style="font-weight: bold" value="Razón social"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.razonSocial}"/>
+                            
+                            <p:outputLabel style="font-weight: bold" value="Sector empresa"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.sectorEmpresa}"/>
+                            
+                            
+                            <p:outputLabel style="font-weight: bold" value="Naturaleza jurídica"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.tipoPersona}"/>
+                            
+                            
+                            <p:outputLabel style="font-weight: bold" value="Relación de IPS"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.relacionIps}"/>
+                            
+                            
+                            <p:outputLabel style="font-weight: bold" value="Clase de IPS"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.clasePrestador}"/>
+                            
+                            <p:outputLabel style="font-weight: bold" value="Carácter territorial"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.caracterTerritorial}"/>
+                            
+                            <p:outputLabel style="font-weight: bold" value="Actividad económica"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.actividadEconomica}"/>
+                            
+                            <p:outputLabel style="font-weight: bold" value="Auditoria concurrente"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.auditoriaConcurrente}"/>
+                            
+                            <p:outputLabel style="font-weight: bold" value="Código del municipio"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.municipio.codMunicipio}"/>
+                            
+                            <p:outputLabel style="font-weight: bold" value="Nombre del municipio"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.municipio.nomMunicipio}"/>
+                            
+                            <p:outputLabel style="font-weight: bold" value="Dirección"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.direccion}"/>
+                            
+                            <p:outputLabel style="font-weight: bold" value="Teléfono"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.telefono}"/>
+                            
+                            <p:outputLabel style="font-weight: bold" value="Fax"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.fax}"/>
+                            
+                            <p:outputLabel style="font-weight: bold" value="Correo electrónico"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.email}"/>
+                            
+                            <p:outputLabel style="font-weight: bold" value="Sitio web"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.sitioWeb}"/>
+                            
+                            <p:outputLabel style="font-weight: bold" value="Tipo identificación representante legal"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.tipoDocumentoRepresentanteLegal}"/>
+                            
+                            <p:outputLabel style="font-weight: bold" value="Documento representante legal"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.documentoRepresentanteLegal}"/>
+                            
+                            <p:outputLabel style="font-weight: bold" value="Nombre representante legal"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.nombreCompletoRepresentanteLegal}"/>
+                            
+                            <p:outputLabel style="font-weight: bold" value="Cargo representante legal"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.cargoRepresentanteLegal}"/>
+                            
+                            <p:outputLabel style="font-weight: bold" value="Giro directo"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.ipsCertificadaMinistroGiroDirecto}"/>
+                            
+                            <p:outputLabel style="font-weight: bold" value="Estado IPS"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.estadoIps}"/>
+                        </p:panelGrid>
+                        <p:outputLabel  value="Lista de sedes" style="margin-top:20px;display:block;font-weight: bold; font-size:18px"/>
+                        <p:repeat value="#{contratoIpsBean.objeto.ipsSede.idIps.coIpsSedesList}" var="obj">
+                            <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" >
+                                <p:outputLabel style="font-weight: bold" value="Código de habilitación"/>
+                                <p:outputLabel value="#{obj.codHabilitacionSede}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Numero de sede"/>
+                                <p:outputLabel value="#{obj.numSede}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Nombre de sede"/>
+                                <p:outputLabel value="#{obj.nomSede}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Tipo de Prestador"/>
+                                <p:outputLabel value="#{obj.tipoPrestador}"/>
+
+                                <p:outputLabel style="font-weight: bold" value="Código municipio"/>
+                                <p:outputLabel value="#{obj.municipio.codMunicipio}"/>
+                                
+                                <p:outputLabel style="font-weight: bold" value="Nombre municipio"/>
+                                <p:outputLabel value="#{obj.municipio.nomMunicipio}"/>
+                                
+                                <p:outputLabel style="font-weight: bold" value="Zona"/>
+                                <p:outputLabel value="#{obj.codZonaGeografica}"/>
+                                
+                                <p:outputLabel style="font-weight: bold" value="Dirección de la sede"/>
+                                <p:outputLabel value="#{obj.direccionSede}"/>
+                                
+                                <p:outputLabel style="font-weight: bold" value="Teléfono"/>
+                                <p:outputLabel value="#{obj.telefonoSede}"/>
+                                
+                                <p:outputLabel style="font-weight: bold" value="Fax"/>
+                                <p:outputLabel value="#{obj.faxSede}"/>
+                                
+                                <p:outputLabel style="font-weight: bold" value="Correo electrónico"/>
+                                <p:outputLabel value="#{obj.emailSede}"/>
+                                
+                                <p:outputLabel style="font-weight: bold" value="Director"/>
+                                <p:outputLabel value="#{obj.director}"/>
+                                
+                                <p:outputLabel style="font-weight: bold" value="Autoriza sin contrato"/>
+                                <p:outputLabel value="#{obj.autorizaSinContrato}"/>
+                                
+                                <p:outputLabel style="font-weight: bold" value="Estado de IPS"/>
+                                <p:outputLabel value="#{obj.estadoSedeIps}"/>
+                            </p:panelGrid> 
+                        </p:repeat>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+            
         </center>
     </ui:define>
 </ui:composition>

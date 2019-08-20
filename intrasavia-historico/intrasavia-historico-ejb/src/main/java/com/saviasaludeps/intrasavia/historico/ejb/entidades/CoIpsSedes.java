@@ -37,7 +37,6 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CoIpsSedes.findByNomSede", query = "SELECT c FROM CoIpsSedes c WHERE c.nomSede = :nomSede"),
     @NamedQuery(name = "CoIpsSedes.findByTipoPrestador", query = "SELECT c FROM CoIpsSedes c WHERE c.tipoPrestador = :tipoPrestador"),
     @NamedQuery(name = "CoIpsSedes.findByLocalidad", query = "SELECT c FROM CoIpsSedes c WHERE c.localidad = :localidad"),
-    @NamedQuery(name = "CoIpsSedes.findByIdMunicipio", query = "SELECT c FROM CoIpsSedes c WHERE c.idMunicipio = :idMunicipio"),
     @NamedQuery(name = "CoIpsSedes.findByCodMunicipioSede", query = "SELECT c FROM CoIpsSedes c WHERE c.codMunicipioSede = :codMunicipioSede"),
     @NamedQuery(name = "CoIpsSedes.findByBarrioSede", query = "SELECT c FROM CoIpsSedes c WHERE c.barrioSede = :barrioSede"),
     @NamedQuery(name = "CoIpsSedes.findByDireccionSede", query = "SELECT c FROM CoIpsSedes c WHERE c.direccionSede = :direccionSede"),
@@ -84,8 +83,6 @@ public class CoIpsSedes implements Serializable {
     @Size(max = 50)
     @Column(name = "localidad")
     private String localidad;
-    @Column(name = "id_municipio")
-    private Integer idMunicipio;
     @Size(max = 5)
     @Column(name = "cod_municipio_sede")
     private String codMunicipioSede;
@@ -155,13 +152,16 @@ public class CoIpsSedes implements Serializable {
     @Size(max = 200)
     @Column(name = "obs_ips_sede")
     private String obsIpsSede;
+    @OneToMany(mappedBy = "idIpsSede")
+    private List<CoContratosIps> coContratosIpsList;
     @JoinColumn(name = "id_ips", referencedColumnName = "id_ips")
     @ManyToOne
     private CoIps idIps;
+    @JoinColumn(name = "id_municipio", referencedColumnName = "id_municipio")
+    @ManyToOne
+    private MaMunicipios idMunicipio;
     @OneToMany(mappedBy = "idIpsSede")
     private List<AfAfiliadosPlan> afAfiliadosPlanList;
-    @OneToMany(mappedBy = "idIpsSede")
-    private List<CoContratosIps> coContratosIpsList;
 
     public CoIpsSedes() {
     }
@@ -216,14 +216,6 @@ public class CoIpsSedes implements Serializable {
 
     public void setLocalidad(String localidad) {
         this.localidad = localidad;
-    }
-
-    public Integer getIdMunicipio() {
-        return idMunicipio;
-    }
-
-    public void setIdMunicipio(Integer idMunicipio) {
-        this.idMunicipio = idMunicipio;
     }
 
     public String getCodMunicipioSede() {
@@ -410,12 +402,29 @@ public class CoIpsSedes implements Serializable {
         this.obsIpsSede = obsIpsSede;
     }
 
+    @XmlTransient
+    public List<CoContratosIps> getCoContratosIpsList() {
+        return coContratosIpsList;
+    }
+
+    public void setCoContratosIpsList(List<CoContratosIps> coContratosIpsList) {
+        this.coContratosIpsList = coContratosIpsList;
+    }
+
     public CoIps getIdIps() {
         return idIps;
     }
 
     public void setIdIps(CoIps idIps) {
         this.idIps = idIps;
+    }
+
+    public MaMunicipios getIdMunicipio() {
+        return idMunicipio;
+    }
+
+    public void setIdMunicipio(MaMunicipios idMunicipio) {
+        this.idMunicipio = idMunicipio;
     }
 
     @XmlTransient
@@ -450,15 +459,6 @@ public class CoIpsSedes implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.CoIpsSedes[ idIpsSede=" + idIpsSede + " ]";
-    }
-
-    @XmlTransient
-    public List<CoContratosIps> getCoContratosIpsList() {
-        return coContratosIpsList;
-    }
-
-    public void setCoContratosIpsList(List<CoContratosIps> coContratosIpsList) {
-        this.coContratosIpsList = coContratosIpsList;
     }
     
 }

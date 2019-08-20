@@ -34,9 +34,6 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MaUsuariosSistema.findByNomUsuarioSistema", query = "SELECT m FROM MaUsuariosSistema m WHERE m.nomUsuarioSistema = :nomUsuarioSistema")})
 public class MaUsuariosSistema implements Serializable {
 
-    @OneToMany(mappedBy = "idUsuarioSistema")
-    private List<CoContratosIpsAnexos> coContratosIpsAnexosList;
-
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -53,6 +50,8 @@ public class MaUsuariosSistema implements Serializable {
     @Size(min = 1, max = 50)
     @Column(name = "nom_usuario_sistema")
     private String nomUsuarioSistema;
+    @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<CoContratosIpsAnexos> coContratosIpsAnexosList;
     @OneToMany(mappedBy = "idUsuarioSistema")
     private List<ReConciliacionRecobros> reConciliacionRecobrosList;
 
@@ -94,6 +93,15 @@ public class MaUsuariosSistema implements Serializable {
     }
 
     @XmlTransient
+    public List<CoContratosIpsAnexos> getCoContratosIpsAnexosList() {
+        return coContratosIpsAnexosList;
+    }
+
+    public void setCoContratosIpsAnexosList(List<CoContratosIpsAnexos> coContratosIpsAnexosList) {
+        this.coContratosIpsAnexosList = coContratosIpsAnexosList;
+    }
+
+    @XmlTransient
     public List<ReConciliacionRecobros> getReConciliacionRecobrosList() {
         return reConciliacionRecobrosList;
     }
@@ -125,15 +133,6 @@ public class MaUsuariosSistema implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.MaUsuariosSistema[ idUsuarioSistema=" + idUsuarioSistema + " ]";
-    }
-
-    @XmlTransient
-    public List<CoContratosIpsAnexos> getCoContratosIpsAnexosList() {
-        return coContratosIpsAnexosList;
-    }
-
-    public void setCoContratosIpsAnexosList(List<CoContratosIpsAnexos> coContratosIpsAnexosList) {
-        this.coContratosIpsAnexosList = coContratosIpsAnexosList;
     }
     
 }

@@ -15,21 +15,23 @@
                         <p:spacer width="30"/>                        
                         <p:outputLabel value="Desde"/>
                         <p:spacer width="5"/>
-                        <p:calendar id="fInicial" value="#{recobroBean.paramConsulta.parametroConsulta1}" style="width: 115px;" pattern="yyyy-MM-dd HH:mm">
+                        <p:calendar id="fInicial" value="#{recobroBean.paramConsulta.parametroConsulta1}" onchange="PF('tablaWidget').filter()" style="width: 115px;" pattern="yyyy-MM-dd">
                             <p:ajax event="dateSelect" update="tablaRegistros"/>
+                            <p:ajax event="change" update="tablaRegistros"/>
                         </p:calendar>
                         <p:spacer width="10"/>                        
                         <p:outputLabel value="Hasta"/>
                         <p:spacer width="5"/>
-                        <p:calendar id="fFinal" value="#{recobroBean.paramConsulta.parametroConsulta2}" style="width: 115px;" pattern="yyyy-MM-dd HH:mm">
+                        <p:calendar id="fFinal" value="#{recobroBean.paramConsulta.parametroConsulta2}" style="width: 115px;" pattern="yyyy-MM-dd">
                             <p:ajax event="dateSelect" update="tablaRegistros"/>
+                            <p:ajax event="change" update="tablaRegistros"/>
                         </p:calendar>
                         <p:spacer width="30"/> 
                         <p:outputLabel value="Fecha de proceso"/>
                     </f:facet>
                     <f:facet id="frmRecobrosRight" name="right">
                         <p:commandButton  icon="ui-icon-arrowthickstop-1-s" ajax="false">
-                                <p:dataExporter type="xls" target="tablaRegistros" fileName="recobros" pageOnly="false"/>
+                                <p:dataExporter type="xls" target="tablaRegistros" fileName="recobros" pageOnly="true"/>
                         </p:commandButton>
                         <p:commandButton rendered="#{recobroBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{recobroBean.refrescar()}" icon="ui-icon-refresh"/>
                     </f:facet>
@@ -40,8 +42,18 @@
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                              rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
                              widgetVar="tablaWidget"
+                             scrollable="true"
+                             scrollWidth="100%"
+                             style="font-size:11px;"
                              rowKey="#{obj.id}" reflow="true">
-                    <p:column headerText="Conciliación" sortBy="#{obj.numConciliacion}" filterBy="#{obj.numConciliacion}">
+                    <p:column width="50" style="text-align: center;">
+                        <f:facet name="header">
+                            <h:outputText value="Acciones"/>
+                        </f:facet>    
+                        <p:commandButton rendered="#{recobroBean.accionVer}" title="Ver" actionListener="#{recobroBean.ver(obj.id)}" icon="ui-icon-search"/>
+                    </p:column>
+                    
+                    <p:column width="120" headerText="Conciliación" sortBy="#{obj.numConciliacion}" filterBy="#{obj.numConciliacion}">
                         <f:facet name="filter">
                             <p:inputText label="Conciliación" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
@@ -51,23 +63,17 @@
                         <h:outputText value="#{obj.numConciliacion}" title="#{obj.numConciliacion}"/>
                     </p:column>
                     
-                    <p:column headerText="Fecha del Proceso" sortBy="#{obj.reConciliacionRecobro.fecProceso}">
-                        <h:outputText value="#{obj.reConciliacionRecobro.fecProceso}" title="#{obj.reConciliacionRecobro.fecProceso} - #{obj.reConciliacionRecobro.fecProceso}">
-                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
-                        </h:outputText>
-                    </p:column>
-                    <p:column headerText="Fecha del Reunión" sortBy="#{obj.reConciliacionRecobro.fecReunion}">
-                        <h:outputText value="#{obj.reConciliacionRecobro.fecReunion}" title="#{obj.reConciliacionRecobro.fecReunion} - #{obj.reConciliacionRecobro.fecReunion}">
-                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
-                        </h:outputText>
-                    </p:column>
-                    <p:column headerText="Fecha del Corte" sortBy="#{obj.reConciliacionRecobro.fecCorte}" >
-                        <h:outputText value="#{obj.reConciliacionRecobro.fecCorte}" title="#{obj.reConciliacionRecobro.fecCorte} - #{obj.reConciliacionRecobro.fecCorte}">
-                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
-                        </h:outputText>
+                    <p:column width="120" headerText="Nit" sortBy="#{obj.reConciliacionRecobro.nitIps}" filterBy="#{obj.reConciliacionRecobro.nitIps}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nit" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.reConciliacionRecobro.nitIps}" title="#{obj.reConciliacionRecobro.nitIps}"/>
                     </p:column>
                     
-                    <p:column headerText="IPS" sortBy="#{obj.reConciliacionRecobro.razonSocial}" filterBy="#{obj.reConciliacionRecobro.razonSocial}">
+                    <p:column width="200" headerText="IPS" sortBy="#{obj.reConciliacionRecobro.razonSocial}" filterBy="#{obj.reConciliacionRecobro.razonSocial}">
                         <f:facet name="filter">
                             <p:inputText label="IPS" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
@@ -77,8 +83,23 @@
                         <h:outputText value="#{obj.reConciliacionRecobro.razonSocial}" title="#{obj.reConciliacionRecobro.razonSocial}"/>
                     </p:column>
                     
+                    <p:column width="120" headerText="Fecha del proceso" sortBy="#{obj.reConciliacionRecobro.fecProceso}">
+                        <h:outputText value="#{obj.reConciliacionRecobro.fecProceso}" title="#{obj.reConciliacionRecobro.fecProceso} - #{obj.reConciliacionRecobro.fecProceso}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+                    <p:column width="120" headerText="Fecha del reunión" sortBy="#{obj.reConciliacionRecobro.fecReunion}">
+                        <h:outputText value="#{obj.reConciliacionRecobro.fecReunion}" title="#{obj.reConciliacionRecobro.fecReunion} - #{obj.reConciliacionRecobro.fecReunion}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+                    <p:column width="120" headerText="Fecha del corte" sortBy="#{obj.reConciliacionRecobro.fecCorte}" >
+                        <h:outputText value="#{obj.reConciliacionRecobro.fecCorte}" title="#{obj.reConciliacionRecobro.fecCorte} - #{obj.reConciliacionRecobro.fecCorte}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
                     
-                    <p:column headerText="Radicado" sortBy="#{obj.numRadica}" filterBy="#{obj.numRadica}">
+                    <p:column width="120" headerText="Radicado" sortBy="#{obj.numRadica}" filterBy="#{obj.numRadica}">
                         <f:facet name="filter">
                             <p:inputText label="Radicado" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
@@ -89,7 +110,7 @@
                     </p:column>
                     
                     
-                    <p:column headerText="Factura" sortBy="#{obj.numFactura}" filterBy="#{obj.numFactura}">
+                    <p:column width="120" headerText="Factura" sortBy="#{obj.numFactura}" filterBy="#{obj.numFactura}">
                         <f:facet name="filter">
                             <p:inputText label="Factura" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
@@ -100,14 +121,11 @@
                     </p:column>
                     
                     
-                    <p:column headerText="Valor de Recobro" sortBy="#{obj.valorRecobro}" >
+                    <p:column width="200" headerText="Valor de recobro" sortBy="#{obj.valorRecobro}" >
                         <h:outputText value="#{obj.valorRecobroFormat}" title="#{obj.valorRecobroFormat}"/>
                     </p:column>
-                    <p:column headerText="Observación" >
-                        <h:outputText value="#{obj.observacion}" title="#{obj.observacion}"/>
-                    </p:column>
                     
-                    <p:column headerText="Usuario" sortBy="#{obj.reConciliacionRecobro.nomUsuario}" filterBy="#{obj.reConciliacionRecobro.nomUsuario}">
+                    <p:column width="200" headerText="Usuario" sortBy="#{obj.reConciliacionRecobro.nomUsuario}" filterBy="#{obj.reConciliacionRecobro.nomUsuario}">
                         <f:facet name="filter">
                             <p:inputText label="Usuario" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
@@ -116,14 +134,6 @@
                         </f:facet>
                         <h:outputText value="#{obj.reConciliacionRecobro.nomUsuario}" title="#{obj.reConciliacionRecobro.nomUsuario}"/>
                     </p:column>
-                    
-                    <p:column style="text-align: center;">
-                        <f:facet name="header">
-                            <h:outputText value="Acciones"/>
-                        </f:facet>    
-                        <p:commandButton rendered="#{recobroBean.accionVer}" title="Ver" actionListener="#{recobroBean.ver(obj.id)}" icon="ui-icon-search"/>
-                    </p:column>
-
                 </p:dataTable>
                 <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
                     <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
@@ -159,7 +169,7 @@
                         </p:row>
                         <p:row>
                             <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Numero de Factura"/>
+                                <p:outputLabel value="Numero de factura"/>
                             </p:column>
                             <p:column>
                                 <p:outputLabel value="#{recobroBean.objeto.numFactura}" title="#{recobroBean.objeto.numFactura}" />
@@ -175,7 +185,7 @@
                         </p:row>
                         <p:row>
                             <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Código del Servicio"/>
+                                <p:outputLabel value="Código del servicio"/>
                             </p:column>
                             <p:column>
                                 <p:outputLabel value="#{recobroBean.objeto.codServicio}" title="#{recobroBean.objeto.codServicio}" />
@@ -183,7 +193,7 @@
                         </p:row>
                         <p:row>
                             <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Nombre del Servicio"/>
+                                <p:outputLabel value="Nombre del servicio"/>
                             </p:column>
                             <p:column colspan="3">
                                 <p:outputLabel value="#{recobroBean.objeto.nomServicio}" title="#{recobroBean.objeto.nomServicio}" />
@@ -191,7 +201,7 @@
                         </p:row>
                         <p:row>
                             <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Fecha del Servicio"/>
+                                <p:outputLabel value="Fecha del servicio"/>
                             </p:column>
                             <p:column>
                                 <p:outputLabel value="#{recobroBean.objeto.fecServicio}" >
@@ -201,7 +211,7 @@
                         </p:row>
                         <p:row>
                             <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Tipo de Recobro"/>
+                                <p:outputLabel value="Tipo de recobro"/>
                             </p:column>
                             <p:column>
                                 <p:outputLabel value="#{recobroBean.objeto.tipoRecobro}" title="#{recobroBean.objeto.tipoRecobro}" />
@@ -209,7 +219,7 @@
                         </p:row>
                         <p:row>
                             <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Valor del Recobro"/>
+                                <p:outputLabel value="Valor del recobro"/>
                             </p:column>
                             <p:column>
                                 <p:outputLabel value="#{recobroBean.objeto.valorRecobroFormat}" title="#{recobroBean.objeto.valorRecobroFormat}" />
@@ -217,7 +227,7 @@
                         </p:row>
                         <p:row>
                             <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Número de Nota Debito"/>
+                                <p:outputLabel value="Número de nota debito"/>
                             </p:column>
                             <p:column>
                                 <p:outputLabel value="#{recobroBean.objeto.notaDebito}" title="#{recobroBean.objeto.notaDebito}" />
@@ -225,7 +235,7 @@
                         </p:row>
                         <p:row>
                             <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Concepto Contable"/>
+                                <p:outputLabel value="Concepto contable"/>
                             </p:column>
                             <p:column>
                                 <p:outputLabel value="#{recobroBean.objeto.codConceptoContable}" title="#{recobroBean.objeto.codConceptoContable}" />
@@ -233,7 +243,7 @@
                         </p:row>
                         <p:row>
                             <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Enviado a Recobro"/>
+                                <p:outputLabel value="Enviado a recobro"/>
                             </p:column>
                             <p:column>
                                 <p:outputLabel value="#{recobroBean.objeto.enviadoRecobro}" title="#{recobroBean.objeto.enviadoRecobro}" />

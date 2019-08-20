@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.web.historico.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIps;
+import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIps;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
@@ -210,21 +211,30 @@ public class ContratoIpsBean extends Url {
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
         procesoFinal();
     }
-    public void verPlan(int _id) {
+    public void verServicios(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getcontratoIpsServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVerPlan");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVerPlan').show()");
+        RequestContext.getCurrentInstance().update("frmVerServicios");
+        RequestContext.getCurrentInstance().execute("PF('dialogoVerServicios').show()");
         procesoFinal();
     }
     
-    public void verPortabilidades(int _id) {
+    public void verCobertura(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getcontratoIpsServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVerPortabilidades");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVerPortabilidades').show()");
+        RequestContext.getCurrentInstance().update("frmVerCobertura");
+        RequestContext.getCurrentInstance().execute("PF('dialogoVerCobertura').show()");
+        procesoFinal();
+    }
+    
+    public void verIPS(int _id) {
+        getObjeto().setId(_id);
+        super.setAccion(ACCION_VER);
+        getcontratoIpsServicio().Accion(this);
+        RequestContext.getCurrentInstance().update("frmVerIPS");
+        RequestContext.getCurrentInstance().execute("PF('dialogoVerIPS').show()");
         procesoFinal();
     }
     

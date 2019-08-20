@@ -9,6 +9,7 @@ import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -64,16 +65,16 @@ public class AfAfiliado extends Auditoria{
     private String documentoCabezaFamilia;
     private String idMunicipioNacimiento;
     private String victimaLey1448;
-    private AfAfiliadoAltoCosto afAfiliadoAltoCosto;
-    private AfAfiliadoDatoAdicional afAfiliadoDatoAdicional;
+    private List<AfAfiliadoDatoAdicional> afAfiliadoDatoAdicional;
     private MaGrupoEtnico grupoEtnico;
     private MaGrupoPoblacional grupoPoblacional;
     private MaMunicipio municipio;
     private MaTipoDiscapacidad tipoDiscapacidad;
     private MaTipoDocumento tipoDocumento;
-    private AfAfiliadoContributivo afAfiliadoContributivo;
-    private AfAfiliadoPortabilidad afAfiliadoPortabilidad;
-    private AfAfiliadoPlan afAfiliadoPlan;
+    private List<AfAfiliadoContributivo> afAfiliadoContributivo;
+    private List<AfAfiliadoPortabilidad> afAfiliadoPortabilidad;
+    private List<AfAfiliadoPlan> afAfiliadoPlan;
+    private List<AfAfiliadoAltoCosto> afAfiliadoAltoCosto;
 
     public AfAfiliado() {
     }
@@ -528,46 +529,13 @@ public class AfAfiliado extends Auditoria{
         this.tipoDiscapacidad = tipoDiscapacidad;
     }
 
-    public AfAfiliadoAltoCosto getAfAfiliadoAltoCosto() {
-        return afAfiliadoAltoCosto;
-    }
-
-    public void setAfAfiliadoAltoCosto(AfAfiliadoAltoCosto afAfiliadoAltoCosto) {
-        this.afAfiliadoAltoCosto = afAfiliadoAltoCosto;
-    }
-
-    public AfAfiliadoDatoAdicional getAfAfiliadoDatoAdicional() {
+    public List<AfAfiliadoDatoAdicional> getAfAfiliadoDatoAdicional() {
         return afAfiliadoDatoAdicional;
     }
 
-    public void setAfAfiliadoDatoAdicional(AfAfiliadoDatoAdicional afAfiliadoDatoAdicional) {
+    public void setAfAfiliadoDatoAdicional(List<AfAfiliadoDatoAdicional> afAfiliadoDatoAdicional) {
         this.afAfiliadoDatoAdicional = afAfiliadoDatoAdicional;
     }
-
-    public AfAfiliadoContributivo getAfAfiliadoContributivo() {
-        return afAfiliadoContributivo;
-    }
-
-    public void setAfAfiliadoContributivo(AfAfiliadoContributivo afAfiliadoContributivo) {
-        this.afAfiliadoContributivo = afAfiliadoContributivo;
-    }
-
-    public AfAfiliadoPortabilidad getAfAfiliadoPortabilidad() {
-        return afAfiliadoPortabilidad;
-    }
-
-    public void setAfAfiliadoPortabilidad(AfAfiliadoPortabilidad afAfiliadoPortabilidad) {
-        this.afAfiliadoPortabilidad = afAfiliadoPortabilidad;
-    }
-
-    public AfAfiliadoPlan getAfAfiliadoPlan() {
-        return afAfiliadoPlan;
-    }
-
-    public void setAfAfiliadoPlan(AfAfiliadoPlan afAfiliadoPlan) {
-        this.afAfiliadoPlan = afAfiliadoPlan;
-    }
-
 
     public String getIdMunicipioNacimiento() {
         return idMunicipioNacimiento;
@@ -601,6 +569,38 @@ public class AfAfiliado extends Auditoria{
         this.tipoDocumento = tipoDocumento;
     }
 
+    public List<AfAfiliadoContributivo> getAfAfiliadoContributivo() {
+        return afAfiliadoContributivo;
+    }
+
+    public void setAfAfiliadoContributivo(List<AfAfiliadoContributivo> afAfiliadoContributivo) {
+        this.afAfiliadoContributivo = afAfiliadoContributivo;
+    }
+
+    public List<AfAfiliadoPortabilidad> getAfAfiliadoPortabilidad() {
+        return afAfiliadoPortabilidad;
+    }
+
+    public void setAfAfiliadoPortabilidad(List<AfAfiliadoPortabilidad> afAfiliadoPortabilidad) {
+        this.afAfiliadoPortabilidad = afAfiliadoPortabilidad;
+    }
+
+    public List<AfAfiliadoPlan> getAfAfiliadoPlan() {
+        return afAfiliadoPlan;
+    }
+
+    public void setAfAfiliadoPlan(List<AfAfiliadoPlan> afAfiliadoPlan) {
+        this.afAfiliadoPlan = afAfiliadoPlan;
+    }
+
+    public List<AfAfiliadoAltoCosto> getAfAfiliadoAltoCosto() {
+        return afAfiliadoAltoCosto;
+    }
+
+    public void setAfAfiliadoAltoCosto(List<AfAfiliadoAltoCosto> afAfiliadoAltoCosto) {
+        this.afAfiliadoAltoCosto = afAfiliadoAltoCosto;
+    }
+    
     @Override
     public String toString() {
         return "AfAfiliado{" + "id=" + id + ", contratoAfil=" + contratoAfil + ", codTipoDocumento=" + codTipoDocumento + ", documento=" + documento + ", primerNombre=" + primerNombre + ", segundoNombre=" + segundoNombre + ", primerApellido=" + primerApellido + ", segundoApellido=" + segundoApellido + ", codGenero=" + codGenero + ", fecNacimiento=" + fecNacimiento + ", nomBarrio=" + nomBarrio + ", discapacitado=" + discapacitado + ", estadoCivil=" + estadoCivil + ", profesion=" + profesion + ", codZonaGeografica=" + codZonaGeografica + ", nomZonaGeografica=" + nomZonaGeografica + ", codMunicipio=" + codMunicipio + ", codGrupoPoblacional=" + codGrupoPoblacional + ", codGrupoEtnico=" + codGrupoEtnico + ", fichaSisben=" + fichaSisben + ", nucleo=" + nucleo + ", persona=" + persona + ", consecutivoBdua=" + consecutivoBdua + ", fecSisben=" + fecSisben + ", puntajeSisben=" + puntajeSisben + ", nivelSisben=" + nivelSisben + ", fecAfiliacionSgss=" + fecAfiliacionSgss + ", sector=" + sector + ", seccion=" + seccion + ", manzana=" + manzana + ", carnetizado=" + carnetizado + ", fecCarnetizado=" + fecCarnetizado + ", contratoMunicipio=" + contratoMunicipio + ", numAdicionContratoMunicipio=" + numAdicionContratoMunicipio + ", direccionAfiliado=" + direccionAfiliado + ", telefonoAfiliado=" + telefonoAfiliado + ", documentoContacto=" + documentoContacto + ", nombreContacto=" + nombreContacto + ", telefonoContacto=" + telefonoContacto + ", rhAfiliado=" + rhAfiliado + ", grupoSanguineoAfiliado=" + grupoSanguineoAfiliado + ", correoElectronico=" + correoElectronico + ", nivelEducativo=" + nivelEducativo + ", ultimoAnoAprobado=" + ultimoAnoAprobado + ", codTipoDocumentoCabezaFamilia=" + codTipoDocumentoCabezaFamilia + ", documentoCabezaFamilia=" + documentoCabezaFamilia + ", idMunicipioNacimiento=" + idMunicipioNacimiento + ", victimaLey1448=" + victimaLey1448 + '}';

@@ -5,6 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.historico.bean;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.web.gestion.bean.*;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
@@ -45,6 +46,10 @@ public class AfiliadoBean extends Url {
     private HashMap<Integer, Proveedor> hashProveedores;
     private List<Persona> listaPersonas;
     private HashMap<Integer, Persona> hashPersonas;
+    private List<Maestro> listaTiposDocumento;
+    private HashMap<String, Maestro> hashTiposDocumento;
+    private List<Maestro> listaTiposGenero;
+    private HashMap<String, Maestro> hashTiposGenero;
 
     public AfiliadoBean() {
         this.objeto = new AfAfiliado();
@@ -200,6 +205,54 @@ public class AfiliadoBean extends Url {
         this.vendedorServicio = vendedorServicio;
     }
 
+    public List<Maestro> getListaTiposDocumento() {
+        return listaTiposDocumento;
+    }
+
+    public void setListaTiposDocumento(List<Maestro> listaTiposDocumento) {
+        this.listaTiposDocumento = listaTiposDocumento;
+    }
+
+    public HashMap<String, Maestro> getHashTiposDocumento() {
+        return hashTiposDocumento;
+    }
+
+    public void setHashTiposDocumento(HashMap<String, Maestro> hashTiposDocumento) {
+        this.hashTiposDocumento = hashTiposDocumento;
+    }
+
+    public List<Maestro> getListaTiposGenero() {
+        return listaTiposGenero;
+    }
+
+    public void setListaTiposGenero(List<Maestro> listaTiposGenero) {
+        this.listaTiposGenero = listaTiposGenero;
+    }
+
+    public HashMap<String, Maestro> getHashTiposGenero() {
+        return hashTiposGenero;
+    }
+
+    public void setHashTiposGenero(HashMap<String, Maestro> hashTiposGenero) {
+        this.hashTiposGenero = hashTiposGenero;
+    }
+    
+    public String getTipoGenero(String id) {
+        try{
+            return hashTiposGenero.get(id).getNombre();
+        }catch(Exception e){
+            return "";
+        }
+    }
+    
+    public String getTipoDocumento(String id) {
+        try{
+            return hashTiposDocumento.get(id).getNombre();
+        }catch(Exception e){
+            return "";
+        }
+    }
+    
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getAfiliadoServicio().Accion(this);

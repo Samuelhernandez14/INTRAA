@@ -83,7 +83,7 @@ public class RecobroServicioImpl extends AccionesBO implements RecobroServicioIf
         try {
             bean.getParamConsulta().setCantidadRegistros(getRecobrosRemotoHistorico().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistros(getRecobrosRemotoHistorico().consultarLista(bean.getParamConsulta()));
-            bean.setFiltroXConciliacion(getRecobrosRemotoHistorico().filtoXconciliacion(bean.getParamConsulta()));
+            //bean.setFiltroXConciliacion(getRecobrosRemotoHistorico().filtoXconciliacion(bean.getParamConsulta()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

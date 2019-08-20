@@ -18,7 +18,6 @@ public class CoContratoIpsCobertura extends Auditoria{
     private String numContrato;
     private Integer numAdicion;
     private String regional;
-    private Integer idMunicipio;
     private String codMunicipio;
     private Integer modeloContrata;
     private Date fecInicio;
@@ -26,6 +25,7 @@ public class CoContratoIpsCobertura extends Auditoria{
     private Integer idIpsSede;
     private String codHabilitacionSede;
     private CoContratoIps idContratoIps;
+    private MaMunicipio municipio;
 
     public CoContratoIpsCobertura() {
     }
@@ -34,12 +34,11 @@ public class CoContratoIpsCobertura extends Auditoria{
         this.id = id;
     }
 
-    public CoContratoIpsCobertura(Integer id, String numContrato, Integer numAdicion, String regional, Integer idMunicipio, String codMunicipio, Integer modeloContrata, Date fecInicio, Date fecFinal, Integer idIpsSede, String codHabilitacionSede, CoContratoIps idContratoIps) {
+    public CoContratoIpsCobertura(Integer id, String numContrato, Integer numAdicion, String regional, Integer idMunicipio, Integer modeloContrata, Date fecInicio, Date fecFinal, Integer idIpsSede, String codHabilitacionSede, CoContratoIps idContratoIps) {
         this.id = id;
         this.numContrato = numContrato;
         this.numAdicion = numAdicion;
         this.regional = regional;
-        this.idMunicipio = idMunicipio;
         this.codMunicipio = codMunicipio;
         this.modeloContrata = modeloContrata;
         this.fecInicio = fecInicio;
@@ -79,14 +78,6 @@ public class CoContratoIpsCobertura extends Auditoria{
 
     public void setRegional(String regional) {
         this.regional = regional;
-    }
-
-    public Integer getIdMunicipio() {
-        return idMunicipio;
-    }
-
-    public void setIdMunicipio(Integer idMunicipio) {
-        this.idMunicipio = idMunicipio;
     }
 
     public String getCodMunicipio() {
@@ -145,9 +136,17 @@ public class CoContratoIpsCobertura extends Auditoria{
         this.idContratoIps = idContratoIps;
     }
 
+    public MaMunicipio getMunicipio() {
+        return municipio;
+    }
+
+    public void setMunicipio(MaMunicipio municipio) {
+        this.municipio = municipio;
+    }
+
     @Override
     public String toString() {
-        return "CoContratoIpsCobertura{" + "id=" + id + ", numContrato=" + numContrato + ", numAdicion=" + numAdicion + ", regional=" + regional + ", idMunicipio=" + idMunicipio + ", codMunicipio=" + codMunicipio + ", modeloContrata=" + modeloContrata + ", fecInicio=" + fecInicio + ", fecFinal=" + fecFinal + ", idIpsSede=" + idIpsSede + ", codHabilitacionSede=" + codHabilitacionSede + ", idContratoIps=" + idContratoIps + '}';
+        return "CoContratoIpsCobertura{" + "id=" + id + ", numContrato=" + numContrato + ", numAdicion=" + numAdicion + ", regional=" + regional + ", codMunicipio=" + codMunicipio + ", modeloContrata=" + modeloContrata + ", fecInicio=" + fecInicio + ", fecFinal=" + fecFinal + ", idIpsSede=" + idIpsSede + ", codHabilitacionSede=" + codHabilitacionSede + ", idContratoIps=" + idContratoIps + ", municipio=" + municipio + '}';
     }
 
 }

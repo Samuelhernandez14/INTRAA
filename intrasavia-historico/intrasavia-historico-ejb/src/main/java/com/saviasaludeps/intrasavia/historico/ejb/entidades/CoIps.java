@@ -34,7 +34,6 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CoIps.findByIdIps", query = "SELECT c FROM CoIps c WHERE c.idIps = :idIps"),
     @NamedQuery(name = "CoIps.findByCodHabilitacionIps", query = "SELECT c FROM CoIps c WHERE c.codHabilitacionIps = :codHabilitacionIps"),
     @NamedQuery(name = "CoIps.findByRazonSocial", query = "SELECT c FROM CoIps c WHERE c.razonSocial = :razonSocial"),
-    @NamedQuery(name = "CoIps.findByIdActividadEconomica", query = "SELECT c FROM CoIps c WHERE c.idActividadEconomica = :idActividadEconomica"),
     @NamedQuery(name = "CoIps.findByDireccion", query = "SELECT c FROM CoIps c WHERE c.direccion = :direccion"),
     @NamedQuery(name = "CoIps.findByTelefono", query = "SELECT c FROM CoIps c WHERE c.telefono = :telefono"),
     @NamedQuery(name = "CoIps.findByFax", query = "SELECT c FROM CoIps c WHERE c.fax = :fax"),
@@ -78,8 +77,6 @@ public class CoIps implements Serializable {
     @Size(max = 200)
     @Column(name = "razon_social")
     private String razonSocial;
-    @Column(name = "id_actividad_economica")
-    private Integer idActividadEconomica;
     @Size(max = 100)
     @Column(name = "direccion")
     private String direccion;
@@ -167,6 +164,9 @@ public class CoIps implements Serializable {
     @Size(max = 2)
     @Column(name = "ips_certificada_ministro_giro_directo")
     private String ipsCertificadaMinistroGiroDirecto;
+    @JoinColumn(name = "id_actividad_economica", referencedColumnName = "id_actividad_economica")
+    @ManyToOne
+    private MaActividadesEconomicas idActividadEconomica;
     @JoinColumn(name = "id_municipio", referencedColumnName = "id_municipio")
     @ManyToOne
     private MaMunicipios idMunicipio;
@@ -202,14 +202,6 @@ public class CoIps implements Serializable {
 
     public void setRazonSocial(String razonSocial) {
         this.razonSocial = razonSocial;
-    }
-
-    public Integer getIdActividadEconomica() {
-        return idActividadEconomica;
-    }
-
-    public void setIdActividadEconomica(Integer idActividadEconomica) {
-        this.idActividadEconomica = idActividadEconomica;
     }
 
     public String getDireccion() {
@@ -442,6 +434,14 @@ public class CoIps implements Serializable {
 
     public void setIpsCertificadaMinistroGiroDirecto(String ipsCertificadaMinistroGiroDirecto) {
         this.ipsCertificadaMinistroGiroDirecto = ipsCertificadaMinistroGiroDirecto;
+    }
+
+    public MaActividadesEconomicas getIdActividadEconomica() {
+        return idActividadEconomica;
+    }
+
+    public void setIdActividadEconomica(MaActividadesEconomicas idActividadEconomica) {
+        this.idActividadEconomica = idActividadEconomica;
     }
 
     public MaMunicipios getIdMunicipio() {

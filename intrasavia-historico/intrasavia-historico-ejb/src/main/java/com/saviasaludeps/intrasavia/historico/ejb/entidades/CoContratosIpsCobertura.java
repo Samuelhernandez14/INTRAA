@@ -35,7 +35,6 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "CoContratosIpsCobertura.findByNumContrato", query = "SELECT c FROM CoContratosIpsCobertura c WHERE c.numContrato = :numContrato"),
     @NamedQuery(name = "CoContratosIpsCobertura.findByNumAdicion", query = "SELECT c FROM CoContratosIpsCobertura c WHERE c.numAdicion = :numAdicion"),
     @NamedQuery(name = "CoContratosIpsCobertura.findByRegional", query = "SELECT c FROM CoContratosIpsCobertura c WHERE c.regional = :regional"),
-    @NamedQuery(name = "CoContratosIpsCobertura.findByIdMunicipio", query = "SELECT c FROM CoContratosIpsCobertura c WHERE c.idMunicipio = :idMunicipio"),
     @NamedQuery(name = "CoContratosIpsCobertura.findByCodMunicipio", query = "SELECT c FROM CoContratosIpsCobertura c WHERE c.codMunicipio = :codMunicipio"),
     @NamedQuery(name = "CoContratosIpsCobertura.findByModeloContrata", query = "SELECT c FROM CoContratosIpsCobertura c WHERE c.modeloContrata = :modeloContrata"),
     @NamedQuery(name = "CoContratosIpsCobertura.findByFecInicio", query = "SELECT c FROM CoContratosIpsCobertura c WHERE c.fecInicio = :fecInicio"),
@@ -58,8 +57,6 @@ public class CoContratosIpsCobertura implements Serializable {
     @Size(max = 30)
     @Column(name = "regional")
     private String regional;
-    @Column(name = "id_municipio")
-    private Integer idMunicipio;
     @Size(max = 5)
     @Column(name = "cod_municipio")
     private String codMunicipio;
@@ -79,6 +76,9 @@ public class CoContratosIpsCobertura implements Serializable {
     @JoinColumn(name = "id_contrato_ips", referencedColumnName = "id_contrato_ips")
     @ManyToOne
     private CoContratosIps idContratoIps;
+    @JoinColumn(name = "id_municipio", referencedColumnName = "id_municipio")
+    @ManyToOne
+    private MaMunicipios idMunicipio;
 
     public CoContratosIpsCobertura() {
     }
@@ -117,14 +117,6 @@ public class CoContratosIpsCobertura implements Serializable {
 
     public void setRegional(String regional) {
         this.regional = regional;
-    }
-
-    public Integer getIdMunicipio() {
-        return idMunicipio;
-    }
-
-    public void setIdMunicipio(Integer idMunicipio) {
-        this.idMunicipio = idMunicipio;
     }
 
     public String getCodMunicipio() {
@@ -181,6 +173,14 @@ public class CoContratosIpsCobertura implements Serializable {
 
     public void setIdContratoIps(CoContratosIps idContratoIps) {
         this.idContratoIps = idContratoIps;
+    }
+
+    public MaMunicipios getIdMunicipio() {
+        return idMunicipio;
+    }
+
+    public void setIdMunicipio(MaMunicipios idMunicipio) {
+        this.idMunicipio = idMunicipio;
     }
 
     @Override

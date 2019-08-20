@@ -21,7 +21,7 @@ public class CoContratoIpsServicioHabilitado extends Auditoria{
     private Integer modeloContratado;
     private String complejidad;
     private CoContratoIps contratoIps;
-    private MaServicioHabilitado idMaServicioHabilitado;
+    private MaServicioHabilitado maServicioHabilitado;
 
     public CoContratoIpsServicioHabilitado() {
     }
@@ -105,16 +105,16 @@ public class CoContratoIpsServicioHabilitado extends Auditoria{
     }
 
     public MaServicioHabilitado getIdMaServicioHabilitado() {
-        return idMaServicioHabilitado;
+        return maServicioHabilitado;
     }
 
-    public void setIdMaServicioHabilitado(MaServicioHabilitado idMaServicioHabilitado) {
-        this.idMaServicioHabilitado = idMaServicioHabilitado;
+    public void setIdMaServicioHabilitado(MaServicioHabilitado maServicioHabilitado) {
+        this.maServicioHabilitado = maServicioHabilitado;
     }
 
     @Override
     public String toString() {
-        return "CoContratoIpsServicioHabilitado{" + "id=" + id + ", codServicio=" + codServicio + ", servHabilitadoContratado=" + servHabilitadoContratado + ", numContrato=" + numContrato + ", regional=" + regional + ", modeloContratado=" + modeloContratado + ", complejidad=" + complejidad + ", contratoIps=" + contratoIps + ", idMaServicioHabilitado=" + idMaServicioHabilitado + '}';
+        return "CoContratoIpsServicioHabilitado{" + "id=" + id + ", codServicio=" + codServicio + ", servHabilitadoContratado=" + servHabilitadoContratado + ", numContrato=" + numContrato + ", regional=" + regional + ", modeloContratado=" + modeloContratado + ", complejidad=" + complejidad + ", contratoIps=" + contratoIps + ", maServicioHabilitado=" + maServicioHabilitado + '}';
     }
     
 }

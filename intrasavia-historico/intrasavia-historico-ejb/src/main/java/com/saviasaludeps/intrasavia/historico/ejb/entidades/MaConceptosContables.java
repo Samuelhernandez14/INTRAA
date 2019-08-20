@@ -35,11 +35,6 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MaConceptosContables.findByNomConceptoContable", query = "SELECT m FROM MaConceptosContables m WHERE m.nomConceptoContable = :nomConceptoContable")})
 public class MaConceptosContables implements Serializable {
 
-    @OneToMany(mappedBy = "idConceptoContableEvento")
-    private List<MaServicios> maServiciosList;
-    @OneToMany(mappedBy = "idConceptoContableCapita")
-    private List<MaServicios> maServiciosList1;
-
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -50,11 +45,13 @@ public class MaConceptosContables implements Serializable {
     @NotNull
     @Column(name = "cod_concepto_contable")
     private int codConceptoContable;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 50)
+    @Size(max = 50)
     @Column(name = "nom_concepto_contable")
     private String nomConceptoContable;
+    @OneToMany(mappedBy = "idConceptoContableEvento")
+    private List<MaServicios> maServiciosList;
+    @OneToMany(mappedBy = "idConceptoContableCapita")
+    private List<MaServicios> maServiciosList1;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idConceptoContable")
     private List<ReConciliacionRecobrosDetalles> reConciliacionRecobrosDetallesList;
 
@@ -65,10 +62,9 @@ public class MaConceptosContables implements Serializable {
         this.idConceptoContable = idConceptoContable;
     }
 
-    public MaConceptosContables(Integer idConceptoContable, int codConceptoContable, String nomConceptoContable) {
+    public MaConceptosContables(Integer idConceptoContable, int codConceptoContable) {
         this.idConceptoContable = idConceptoContable;
         this.codConceptoContable = codConceptoContable;
-        this.nomConceptoContable = nomConceptoContable;
     }
 
     public Integer getIdConceptoContable() {
@@ -93,6 +89,24 @@ public class MaConceptosContables implements Serializable {
 
     public void setNomConceptoContable(String nomConceptoContable) {
         this.nomConceptoContable = nomConceptoContable;
+    }
+
+    @XmlTransient
+    public List<MaServicios> getMaServiciosList() {
+        return maServiciosList;
+    }
+
+    public void setMaServiciosList(List<MaServicios> maServiciosList) {
+        this.maServiciosList = maServiciosList;
+    }
+
+    @XmlTransient
+    public List<MaServicios> getMaServiciosList1() {
+        return maServiciosList1;
+    }
+
+    public void setMaServiciosList1(List<MaServicios> maServiciosList1) {
+        this.maServiciosList1 = maServiciosList1;
     }
 
     @XmlTransient
@@ -127,24 +141,6 @@ public class MaConceptosContables implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.MaConceptosContables[ idConceptoContable=" + idConceptoContable + " ]";
-    }
-
-    @XmlTransient
-    public List<MaServicios> getMaServiciosList() {
-        return maServiciosList;
-    }
-
-    public void setMaServiciosList(List<MaServicios> maServiciosList) {
-        this.maServiciosList = maServiciosList;
-    }
-
-    @XmlTransient
-    public List<MaServicios> getMaServiciosList1() {
-        return maServiciosList1;
-    }
-
-    public void setMaServiciosList1(List<MaServicios> maServiciosList1) {
-        this.maServiciosList1 = maServiciosList1;
     }
     
 }
