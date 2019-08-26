@@ -14,10 +14,6 @@
                         <span title="#{afiliadoBean.modulo.descripcion}">#{afiliadoBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton icon="ui-icon-arrowthickstop-1-s">
-                            <p:dataExporter type="xls" target="tablaRegistros" fileName="afiliados" pageOnly="false"/>  
-                        </p:commandButton>
-
                         <p:commandButton rendered="#{afiliadoBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{afiliadoBean.refrescar()}" icon="ui-icon-refresh"/>
                     </f:facet>
                 </p:toolbar>

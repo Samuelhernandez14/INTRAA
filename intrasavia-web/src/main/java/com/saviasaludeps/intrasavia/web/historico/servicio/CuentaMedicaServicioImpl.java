@@ -5,42 +5,27 @@
  */
 package com.saviasaludeps.intrasavia.web.historico.servicio;
 
-import com.saviasaludeps.intrasavia.web.gestion.servicio.*;
-import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
-import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
-import com.saviasaludeps.intrasavia.dominio.historico.ReConciliacionRecobro;
-import com.saviasaludeps.intrasavia.dominio.historico.ReConciliacionRecobroDetalle;
-import com.saviasaludeps.intrasavia.dominio.registro.Area;
-import com.saviasaludeps.intrasavia.dominio.registro.Persona;
-import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
-import com.saviasaludeps.intrasavia.negocio.gestion.ContratoRemoto;
-import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
-import com.saviasaludeps.intrasavia.negocio.historico.RecobroRemoto;
+import com.saviasaludeps.intrasavia.dominio.historico.CmCuentaMedica;
+import com.saviasaludeps.intrasavia.negocio.historico.CuentaMedicaRemoto;
+import com.saviasaludeps.intrasavia.web.historico.bean.CuentaMedicaBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
-import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
-import com.saviasaludeps.intrasavia.negocio.registro.ProveedorRemoto;
-import com.saviasaludeps.intrasavia.web.historico.bean.RecobroBean;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
 
 /**
  *
  * @author Fabian Coronel
  */
-public class CuentasMedicasServicioImpl extends AccionesBO implements RecobroServicioIface {
+public class CuentaMedicaServicioImpl extends AccionesBO implements CuentaMedicaServicioIface {
 
-    private RecobroRemoto getRecobrosRemotoHistorico() throws Exception {
-        return (RecobroRemoto) RemotoEJB.getEJBRemotoHistorico("RecobroServicio", RecobroRemoto.class.getName());
+    private CuentaMedicaRemoto getRecobrosRemotoHistorico() throws Exception {
+        return (CuentaMedicaRemoto) RemotoEJB.getEJBRemotoHistorico("CuentaMedicaServicio", CuentaMedicaRemoto.class.getName());
     }
 
    
 
     @Override
-    public void Accion(RecobroBean bean) {
+    public void Accion(CuentaMedicaBean bean) {
         if (super.ValidarSesion(bean)) {
             switch (bean.getAccion()) {
                 case Url.ACCION_LISTAR:
@@ -79,7 +64,7 @@ public class CuentasMedicasServicioImpl extends AccionesBO implements RecobroSer
         }
     }
 
-    private void listar(RecobroBean bean) {
+    private void listar(CuentaMedicaBean bean) {
         try {
             bean.getParamConsulta().setCantidadRegistros(getRecobrosRemotoHistorico().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistros(getRecobrosRemotoHistorico().consultarLista(bean.getParamConsulta()));
@@ -89,7 +74,7 @@ public class CuentasMedicasServicioImpl extends AccionesBO implements RecobroSer
         }
     }
 
-    private void ver(RecobroBean bean) {
+    private void ver(CuentaMedicaBean bean) {
         try {
             bean.setObjeto(getRecobrosRemotoHistorico().consultar(bean.getObjeto().getId()));
         } catch (Exception e) {
@@ -97,15 +82,15 @@ public class CuentasMedicasServicioImpl extends AccionesBO implements RecobroSer
         }
     }
 
-    private void crear(RecobroBean bean) {
+    private void crear(CuentaMedicaBean bean) {
         try {
-            bean.setObjeto(new ReConciliacionRecobroDetalle());
+            bean.setObjeto(new CmCuentaMedica());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
 
-    private void editar(RecobroBean bean) {
+    private void editar(CuentaMedicaBean bean) {
         try {
             bean.setObjeto(getRecobrosRemotoHistorico().consultar(bean.getObjeto().getId()));
         } catch (Exception e) {
@@ -113,7 +98,7 @@ public class CuentasMedicasServicioImpl extends AccionesBO implements RecobroSer
         }
     }
 
-    private void guardar(RecobroBean bean) {
+    private void guardar(CuentaMedicaBean bean) {
         try {
             bean.auditoriaGuardar(bean.getObjeto());
             getRecobrosRemotoHistorico().insertar(bean.getObjeto());
@@ -123,7 +108,7 @@ public class CuentasMedicasServicioImpl extends AccionesBO implements RecobroSer
         }
     }
 
-    private void modificar(RecobroBean bean) {
+    private void modificar(CuentaMedicaBean bean) {
         try {
             bean.auditoriaModificar(bean.getObjeto());
             getRecobrosRemotoHistorico().actualizar(bean.getObjeto());
@@ -133,7 +118,7 @@ public class CuentasMedicasServicioImpl extends AccionesBO implements RecobroSer
         }
     }
 
-    private void borrar(RecobroBean bean) {
+    private void borrar(CuentaMedicaBean bean) {
         try {
             bean.setObjeto(getRecobrosRemotoHistorico().eliminar(bean.getObjeto().getId()));
             bean.addMensaje("Se eliminó un registro de manera exitosa");
@@ -142,7 +127,7 @@ public class CuentasMedicasServicioImpl extends AccionesBO implements RecobroSer
         }
     }
     
-    private void cargas(RecobroBean bean) {
+    private void cargas(CuentaMedicaBean bean) {
         try {
             switch (bean.getAccion()) {
                 case Url.ACCION_LISTAR:
@@ -161,7 +146,7 @@ public class CuentasMedicasServicioImpl extends AccionesBO implements RecobroSer
     }
 
     @Override
-    public void cargaInial(RecobroBean bean) {
+    public void cargaInial(CuentaMedicaBean bean) {
         try { 
             
         } catch (Exception ex) {

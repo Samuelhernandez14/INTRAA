@@ -6,14 +6,14 @@
 package com.saviasaludeps.intrasavia.negocio.historico;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIps;
+import com.saviasaludeps.intrasavia.dominio.historico.CmCuentaMedica;
 import java.util.List;
 
 /**
  *
  * @author Fabian Coronel
  */
-public interface ContratoRemoto {
+public interface CuentaMedicaRemoto {
     
     /**
      * Consulta de cantidad de registros en una lista
@@ -29,7 +29,7 @@ public interface ContratoRemoto {
      * @return
      * @throws Exception 
      */
-    List<CoContratoIps> consultarLista(ParamConsulta paramConsulta) throws Exception;
+    List<CmCuentaMedica> consultarLista(ParamConsulta paramConsulta) throws Exception;
     
     /**
      * Método para consultar un registro por ID
@@ -37,7 +37,7 @@ public interface ContratoRemoto {
      * @return (ReConciliacionRecobros) cargado
      * @throws java.lang.Exception
      */
-    CoContratoIps consultar(int id) throws Exception;
+    CmCuentaMedica consultar(int id) throws Exception;
     
     /**
      * Método para crear una nuevo registro
@@ -45,28 +45,36 @@ public interface ContratoRemoto {
      * @return (int) id del registro generado
      * @throws java.lang.Exception
      */
-    int insertar(CoContratoIps obj) throws Exception;
+    int insertar(CmCuentaMedica obj) throws Exception;
     
     /**
      * Método para actualizar la información de un registro
-     * @param obj (CoContratoIpss)
+     * @param obj (CmCuentaMedicas)
      * @throws java.lang.Exception
      */
-    void actualizar(CoContratoIps obj) throws Exception;
+    void actualizar(CmCuentaMedica obj) throws Exception;
     
     /**
      * Método para eliminar un registro
      * @param id
-     * @return (CoContratoIpss) La persistencia del objeto eliminado
+     * @return (CmCuentaMedicas) La persistencia del objeto eliminado
      * @throws java.lang.Exception
      */
-    CoContratoIps eliminar(int id) throws Exception;
+    CmCuentaMedica eliminar(int id) throws Exception;
     
     /**
-     * Consultar todas las CoContratoIpss
+     * Consultar todas las CmCuentaMedicas
      * @param empresaId
      * @return
      * @throws Exception 
      */
-    List<CoContratoIps> consultarTodos(int empresaId) throws Exception;
+    List<CmCuentaMedica> consultarTodos(int empresaId) throws Exception;
+    
+    /**
+     * Valida si el valor del  filtro de la conciliación es una conciliación en la base de datos. 
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    boolean filtoXconciliacion(ParamConsulta paramConsulta) throws Exception;
 }

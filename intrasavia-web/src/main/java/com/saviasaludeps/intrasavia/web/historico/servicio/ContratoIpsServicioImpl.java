@@ -6,7 +6,6 @@
 package com.saviasaludeps.intrasavia.web.historico.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIps;
-import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIps;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;

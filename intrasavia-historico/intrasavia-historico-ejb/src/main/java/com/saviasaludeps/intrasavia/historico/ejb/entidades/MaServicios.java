@@ -48,7 +48,9 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MaServicios.findByObsServicio", query = "SELECT m FROM MaServicios m WHERE m.obsServicio = :obsServicio"),
     @NamedQuery(name = "MaServicios.findByFormulaMagistral", query = "SELECT m FROM MaServicios m WHERE m.formulaMagistral = :formulaMagistral"),
     @NamedQuery(name = "MaServicios.findByVitalDisponible", query = "SELECT m FROM MaServicios m WHERE m.vitalDisponible = :vitalDisponible"),
-    @NamedQuery(name = "MaServicios.findByDescTecnologia", query = "SELECT m FROM MaServicios m WHERE m.descTecnologia = :descTecnologia")})
+    @NamedQuery(name = "MaServicios.findByDescTecnologia", query = "SELECT m FROM MaServicios m WHERE m.descTecnologia = :descTecnologia"),
+    @NamedQuery(name = "MaServicios.findByCodConceptoContableEvento", query = "SELECT m FROM MaServicios m WHERE m.codConceptoContableEvento = :codConceptoContableEvento"),
+    @NamedQuery(name = "MaServicios.findByCodConceptoContableCapita", query = "SELECT m FROM MaServicios m WHERE m.codConceptoContableCapita = :codConceptoContableCapita")})
 public class MaServicios implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -108,6 +110,10 @@ public class MaServicios implements Serializable {
     @Size(max = 500)
     @Column(name = "desc_tecnologia")
     private String descTecnologia;
+    @Column(name = "cod_concepto_contable_evento")
+    private Integer codConceptoContableEvento;
+    @Column(name = "cod_concepto_contable_capita")
+    private Integer codConceptoContableCapita;
     @JoinColumn(name = "id_concepto_contable_evento", referencedColumnName = "id_concepto_contable")
     @ManyToOne
     private MaConceptosContables idConceptoContableEvento;
@@ -271,6 +277,22 @@ public class MaServicios implements Serializable {
 
     public void setDescTecnologia(String descTecnologia) {
         this.descTecnologia = descTecnologia;
+    }
+
+    public Integer getCodConceptoContableEvento() {
+        return codConceptoContableEvento;
+    }
+
+    public void setCodConceptoContableEvento(Integer codConceptoContableEvento) {
+        this.codConceptoContableEvento = codConceptoContableEvento;
+    }
+
+    public Integer getCodConceptoContableCapita() {
+        return codConceptoContableCapita;
+    }
+
+    public void setCodConceptoContableCapita(Integer codConceptoContableCapita) {
+        this.codConceptoContableCapita = codConceptoContableCapita;
     }
 
     public MaConceptosContables getIdConceptoContableEvento() {

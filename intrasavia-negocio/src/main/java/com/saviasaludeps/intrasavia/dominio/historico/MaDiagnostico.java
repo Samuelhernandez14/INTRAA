@@ -5,14 +5,14 @@
  */
 package com.saviasaludeps.intrasavia.dominio.historico;
 
-import java.io.Serializable;
+import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.util.List;
 
 /**
  *
  * @author Fabian Coronel
  */
-public class MaDiagnostico implements Serializable {
+public class MaDiagnostico extends Auditoria{
 
     private Integer id;
     private String codDiagnostico;

@@ -8,16 +8,12 @@
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
         <center>
-            <h:form id="frmAfiliados">
+            <h:form id="frmContrato">
                 <p:toolbar>
                     <f:facet name="left" >
                         <span title="#{contratoIpsBean.modulo.descripcion}">#{contratoIpsBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton icon="ui-icon-arrowthickstop-1-s">
-                            <p:dataExporter type="xls" target="tablaRegistros" fileName="afiliados" pageOnly="false"/>  
-                        </p:commandButton>
-
                         <p:commandButton rendered="#{contratoIpsBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{contratoIpsBean.refrescar()}" icon="ui-icon-refresh"/>
                     </f:facet>
                 </p:toolbar>
@@ -39,7 +35,7 @@
                         <p:commandButton rendered="#{contratoIpsBean.accionVer}" title="Ver" actionListener="#{contratoIpsBean.ver(obj.id)}" icon="ui-icon-search"/>
                         <p:commandButton rendered="#{contratoIpsBean.accionVer}" title="Ver Servicios" actionListener="#{contratoIpsBean.verServicios(obj.id)}" icon="ui-icon-search"/>
                         <p:commandButton rendered="#{contratoIpsBean.accionVer}" title="Ver Cobertura" actionListener="#{contratoIpsBean.verCobertura(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{contratoIpsBean.accionVer}" title="Ver Cobertura" actionListener="#{contratoIpsBean.verIPS(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{contratoIpsBean.accionVer}" title="Ver IPS" actionListener="#{contratoIpsBean.verIPS(obj.id)}" icon="ui-icon-search"/>
 
                     </p:column>
 
@@ -75,9 +71,9 @@
                     </p:column>
 
 
-                    <p:column width="120" headerText="Nit IPS" sortBy="#{obj.nit}" filterBy="#{obj.nit}">
+                    <p:column width="120" headerText="NIT IPS" sortBy="#{obj.nit}" filterBy="#{obj.nit}">
                         <f:facet name="filter">
-                            <p:inputText label="Nit IPS" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                            <p:inputText label="NIT IPS" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
                                         return false;
                                     }"  onchange="PF('tablaWidget').filter()" />
@@ -362,7 +358,7 @@
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVerIPS">
                         <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" >
-                            <p:outputLabel style="font-weight: bold" value="Nit"/>
+                            <p:outputLabel style="font-weight: bold" value="NIT"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.nit}"/>
 
                             <p:outputLabel style="font-weight: bold" value="Tipo de identificación"/>

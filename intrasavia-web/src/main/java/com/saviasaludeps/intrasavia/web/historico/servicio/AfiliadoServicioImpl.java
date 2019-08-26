@@ -6,31 +6,13 @@
 package com.saviasaludeps.intrasavia.web.historico.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
-import com.saviasaludeps.intrasavia.web.gestion.servicio.*;
-import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
-import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliado;
-import com.saviasaludeps.intrasavia.dominio.historico.ReConciliacionRecobro;
-import com.saviasaludeps.intrasavia.dominio.historico.ReConciliacionRecobroDetalle;
-import com.saviasaludeps.intrasavia.dominio.registro.Area;
-import com.saviasaludeps.intrasavia.dominio.registro.Persona;
-import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
-import com.saviasaludeps.intrasavia.negocio.gestion.ContratoRemoto;
-import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
-import com.saviasaludeps.intrasavia.negocio.historico.AfiliadoRemoto;
 import com.saviasaludeps.intrasavia.negocio.historico.AfiliadoRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
-import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
-import com.saviasaludeps.intrasavia.negocio.registro.ProveedorRemoto;
 import com.saviasaludeps.intrasavia.web.historico.bean.AfiliadoBean;
-import com.saviasaludeps.intrasavia.web.historico.bean.AfiliadoBean;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
 
 /**
  *

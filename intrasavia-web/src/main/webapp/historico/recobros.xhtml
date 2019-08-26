@@ -63,9 +63,9 @@
                         <h:outputText value="#{obj.numConciliacion}" title="#{obj.numConciliacion}"/>
                     </p:column>
                     
-                    <p:column width="120" headerText="Nit" sortBy="#{obj.reConciliacionRecobro.nitIps}" filterBy="#{obj.reConciliacionRecobro.nitIps}">
+                    <p:column width="120" headerText="NIT" sortBy="#{obj.reConciliacionRecobro.nitIps}" filterBy="#{obj.reConciliacionRecobro.nitIps}">
                         <f:facet name="filter">
-                            <p:inputText label="Nit" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                            <p:inputText label="NIT" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
                                         return false;
                                     }"  onchange="PF('tablaWidget').filter()" />

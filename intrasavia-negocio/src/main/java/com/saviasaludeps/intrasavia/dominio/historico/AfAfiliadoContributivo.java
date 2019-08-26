@@ -6,7 +6,6 @@
 package com.saviasaludeps.intrasavia.dominio.historico;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
-import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
 

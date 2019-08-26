@@ -164,6 +164,10 @@ public class CoIps implements Serializable {
     @Size(max = 2)
     @Column(name = "ips_certificada_ministro_giro_directo")
     private String ipsCertificadaMinistroGiroDirecto;
+    @OneToMany(mappedBy = "idIps")
+    private List<CmConciliaciones> cmConciliacionesList;
+    @OneToMany(mappedBy = "idIps")
+    private List<CmCuentasMedicas> cmCuentasMedicasList;
     @JoinColumn(name = "id_actividad_economica", referencedColumnName = "id_actividad_economica")
     @ManyToOne
     private MaActividadesEconomicas idActividadEconomica;
@@ -434,6 +438,24 @@ public class CoIps implements Serializable {
 
     public void setIpsCertificadaMinistroGiroDirecto(String ipsCertificadaMinistroGiroDirecto) {
         this.ipsCertificadaMinistroGiroDirecto = ipsCertificadaMinistroGiroDirecto;
+    }
+
+    @XmlTransient
+    public List<CmConciliaciones> getCmConciliacionesList() {
+        return cmConciliacionesList;
+    }
+
+    public void setCmConciliacionesList(List<CmConciliaciones> cmConciliacionesList) {
+        this.cmConciliacionesList = cmConciliacionesList;
+    }
+
+    @XmlTransient
+    public List<CmCuentasMedicas> getCmCuentasMedicasList() {
+        return cmCuentasMedicasList;
+    }
+
+    public void setCmCuentasMedicasList(List<CmCuentasMedicas> cmCuentasMedicasList) {
+        this.cmCuentasMedicasList = cmCuentasMedicasList;
     }
 
     public MaActividadesEconomicas getIdActividadEconomica() {

@@ -280,6 +280,15 @@
     </managed-bean>
     
     <managed-bean>
+        <managed-bean-name>cuentaMedicaBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.historico.bean.CuentaMedicaBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>cuentaMedicaServicio</property-name>
+            <value>#{cuentaMedicaServicio}</value>
+        </managed-property></managed-bean>
+    
+    <managed-bean>
         <managed-bean-name>pqrsfBean</managed-bean-name>
         <managed-bean-class>com.saviasaludeps.intrasavia.web.pqrsf.bean.PqrsfBean</managed-bean-class>
         <managed-bean-scope>view</managed-bean-scope>
@@ -360,16 +369,6 @@
     </managed-bean>
     
     <managed-bean>
-        <managed-bean-name>cuentasMedicasBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.interno.bean.CuentasMedicasBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>cuentasMedicasServicio</property-name>
-            <value>#{cuentasMedicasServicio}</value>
-        </managed-property>
-    </managed-bean>
-	
-	<managed-bean>
         <managed-bean-name>tutelaBean</managed-bean-name>
         <managed-bean-class>com.saviasaludeps.intrasavia.web.tutela.bean.TutelaBean</managed-bean-class>
         <managed-bean-scope>view</managed-bean-scope>

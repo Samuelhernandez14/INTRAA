@@ -52,6 +52,8 @@ public class MaConceptosContables implements Serializable {
     private List<MaServicios> maServiciosList;
     @OneToMany(mappedBy = "idConceptoContableCapita")
     private List<MaServicios> maServiciosList1;
+    @OneToMany(mappedBy = "idMaConceptoContable")
+    private List<CmConceptosContables> cmConceptosContablesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idConceptoContable")
     private List<ReConciliacionRecobrosDetalles> reConciliacionRecobrosDetallesList;
 
@@ -107,6 +109,15 @@ public class MaConceptosContables implements Serializable {
 
     public void setMaServiciosList1(List<MaServicios> maServiciosList1) {
         this.maServiciosList1 = maServiciosList1;
+    }
+
+    @XmlTransient
+    public List<CmConceptosContables> getCmConceptosContablesList() {
+        return cmConceptosContablesList;
+    }
+
+    public void setCmConceptosContablesList(List<CmConceptosContables> cmConceptosContablesList) {
+        this.cmConceptosContablesList = cmConceptosContablesList;
     }
 
     @XmlTransient

@@ -142,6 +142,7 @@ public class ContratoIpsBean extends Url {
     public void setHashContratos(HashMap<Integer, CoContratoIps> hashContratos) {
         this.hashContratos = hashContratos;
     }
+
     public List<Area> getListaAreas() {
         return listaAreas;
     }
@@ -211,33 +212,45 @@ public class ContratoIpsBean extends Url {
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
         procesoFinal();
     }
+
     public void verServicios(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getcontratoIpsServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVerServicios");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVerServicios').show()");
+        if (this.objeto.getCoContratoIpsServicioHabilitadoList() != null && this.objeto.getCoContratoIpsServicioHabilitadoList().size() > 0) {
+            RequestContext.getCurrentInstance().update("frmVerServicios");
+            RequestContext.getCurrentInstance().execute("PF('dialogoVerServicios').show()");
+        } else {
+            addMensaje("No hay información de los servicios");
+        }
         procesoFinal();
     }
-    
+
     public void verCobertura(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getcontratoIpsServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVerCobertura");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVerCobertura').show()");
+        if (this.objeto.getCoContratoIpsCoberturaList() != null && this.objeto.getCoContratoIpsCoberturaList().size() > 0) {
+            RequestContext.getCurrentInstance().update("frmVerCobertura");
+            RequestContext.getCurrentInstance().execute("PF('dialogoVerCobertura').show()");
+        } else {
+            addMensaje("No hay información de cobertura");
+        }
         procesoFinal();
     }
-    
+
     public void verIPS(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getcontratoIpsServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVerIPS");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVerIPS').show()");
+        if (this.objeto.getIpsSede() != null && this.objeto.getIpsSede().getIdIps() != null && this.objeto.getIpsSede().getIdIps().getNit() != null) {
+            RequestContext.getCurrentInstance().update("frmVerIPS");
+            RequestContext.getCurrentInstance().execute("PF('dialogoVerIPS').show()");
+        } else {
+            addMensaje("No hay información de la IPS");
+        }
         procesoFinal();
     }
-    
 
     public void crear() {
         super.setAccion(ACCION_CREAR);
@@ -290,7 +303,7 @@ public class ContratoIpsBean extends Url {
                 case Url.ACCION_GUARDAR:
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
-                    RequestContext.getCurrentInstance().update("frmAfiliados");
+                    RequestContext.getCurrentInstance().update("frmContrato");
                     break;
                 case Url.ACCION_LISTAR:
                     break;

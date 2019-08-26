@@ -80,7 +80,7 @@
     <bean id="contratoIpsServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.ContratoIpsServicioImpl">
     </bean>
     
-    <bean id="cuentasMedicasServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.CuentasMedicasServicioImpl">
+    <bean id="cuentaMedicaServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.CuentaMedicaServicioImpl">
     </bean>
     
     <bean id="pqrsfServicio" class="com.saviasaludeps.intrasavia.web.pqrsf.servicio.PqrsfServicioImpl">

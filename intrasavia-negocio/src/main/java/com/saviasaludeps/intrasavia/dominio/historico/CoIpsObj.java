@@ -5,14 +5,14 @@
  */
 package com.saviasaludeps.intrasavia.dominio.historico;
 
-import java.io.Serializable;
+import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.util.List;
 
 /**
  *
  * @author Fabian Coronel
  */
-public class CoIpsObj implements Serializable {
+public class CoIpsObj extends Auditoria{
 
     private Integer id;
     private String codHabilitacionIps;

@@ -5,28 +5,22 @@
  */
 package com.saviasaludeps.intrasavia.web.historico.bean;
 
-import com.saviasaludeps.intrasavia.web.gestion.bean.*;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
-import com.saviasaludeps.intrasavia.dominio.historico.ReConciliacionRecobroDetalle;
+import com.saviasaludeps.intrasavia.dominio.historico.CmCuentaMedica;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
-import com.saviasaludeps.intrasavia.web.historico.servicio.CuentasMedicasServicioIface;
-import com.saviasaludeps.intrasavia.web.historico.servicio.CuentasMedicasServicioIface;
+import com.saviasaludeps.intrasavia.web.historico.servicio.CuentaMedicaServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
-import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import javax.faces.context.FacesContext;
 import org.primefaces.context.RequestContext;
-import org.primefaces.event.SelectEvent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 
@@ -36,12 +30,12 @@ import org.primefaces.model.SortOrder;
  */
 @ManagedBean
 @ViewScoped
-public class CuentasMedicasBean extends Url {
+public class CuentaMedicaBean extends Url {
 
-    private CuentasMedicasServicioIface vendedorServicio;
-    private ReConciliacionRecobroDetalle objeto;
-    private List<ReConciliacionRecobroDetalle> registros;
-    private LazyDataModel<ReConciliacionRecobroDetalle> lazyRecobro;
+    private CuentaMedicaServicioIface vendedorServicio;
+    private CmCuentaMedica objeto;
+    private List<CmCuentaMedica> registros;
+    private LazyDataModel<CmCuentaMedica> lazyCuentaMedica;
     private List<Contrato> listaContratos;
     private HashMap<Integer, Contrato> hashContratos;
     private List<Area> listaAreas;
@@ -52,28 +46,28 @@ public class CuentasMedicasBean extends Url {
     private HashMap<Integer, Persona> hashPersonas;
     private boolean filtroXConciliacion= false;
 
-    public CuentasMedicasBean() {
-        this.objeto = new ReConciliacionRecobroDetalle();
-        Modulo mod = super.validarModulo(Modulo.ID_RECOBROS);
+    public CuentaMedicaBean() {
+        this.objeto = new CmCuentaMedica();
+        Modulo mod = super.validarModulo(Modulo.ID_CUENTAS_MEDICAS);
         Calendar cal = Calendar.getInstance();
         Calendar calIni = (Calendar)cal.clone();
-        calIni.set(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), 1, 00, 00, 00);
+        calIni.set(cal.get(Calendar.YEAR) - 1, cal.get(Calendar.MONTH), 1, 00, 00, 00);
         Calendar calFin = (Calendar)cal.clone();
         calFin.set(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH)+1, cal.get(Calendar.DAY_OF_MONTH), 23, 59, 59);
         calFin.add(Calendar.MONTH, -1);
         super.getParamConsulta().setParametroConsulta1(calIni.getTime());
         super.getParamConsulta().setParametroConsulta2(calFin.getTime());
         if (mod == null) {
-            super.redireccionar("/system/home.faces");
+            super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(mod);
             super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
-            lazyRecobro = new LazyDataModel<ReConciliacionRecobroDetalle>() {
+            lazyCuentaMedica = new LazyDataModel<CmCuentaMedica>() {
 
-                private List<ReConciliacionRecobroDetalle> vendedores;
+                private List<CmCuentaMedica> vendedores;
 
                 @Override
-                public List<ReConciliacionRecobroDetalle> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<CmCuentaMedica> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
@@ -86,14 +80,14 @@ public class CuentasMedicasBean extends Url {
                 }
 
                 @Override
-                public Object getRowKey(ReConciliacionRecobroDetalle vendedor) {
+                public Object getRowKey(CmCuentaMedica vendedor) {
                     return vendedor.getId();
                 }
 
                 @Override
-                public ReConciliacionRecobroDetalle getRowData(String vendedorId) {
+                public CmCuentaMedica getRowData(String vendedorId) {
                     Integer id = Integer.valueOf(vendedorId);
-                    for (ReConciliacionRecobroDetalle vendedor : vendedores) {
+                    for (CmCuentaMedica vendedor : vendedores) {
                         if (id.equals(vendedor.getId())) {
                             return vendedor;
                         }
@@ -107,38 +101,38 @@ public class CuentasMedicasBean extends Url {
 
     @PostConstruct
     public void postConstruct() {
-        getRecobroServicio().cargaInial(this);
+        getCuentaMedicaServicio().cargaInial(this);
     }
 
-    public ReConciliacionRecobroDetalle getObjeto() {
+    public CmCuentaMedica getObjeto() {
         return objeto;
     }
 
-    public void setObjeto(ReConciliacionRecobroDetalle objeto) {
+    public void setObjeto(CmCuentaMedica objeto) {
         this.objeto = objeto;
     }
 
-    public List<ReConciliacionRecobroDetalle> getRegistros() {
+    public List<CmCuentaMedica> getRegistros() {
         return registros;
     }
 
-    public void setRegistros(List<ReConciliacionRecobroDetalle> registros) {
+    public void setRegistros(List<CmCuentaMedica> registros) {
         this.registros = registros;
     }
 
-    public LazyDataModel<ReConciliacionRecobroDetalle> getLazyRecobro() {
-        return lazyRecobro;
+    public LazyDataModel<CmCuentaMedica> getLazyCuentaMedica() {
+        return lazyCuentaMedica;
     }
 
-    public void setLazyRecobro(LazyDataModel<ReConciliacionRecobroDetalle> lazyRecobro) {
-        this.lazyRecobro = lazyRecobro;
+    public void setLazyCuentaMedica(LazyDataModel<CmCuentaMedica> lazyCuentaMedica) {
+        this.lazyCuentaMedica = lazyCuentaMedica;
     }
 
-    public CuentasMedicasServicioIface getVendedorServicio() {
+    public CuentaMedicaServicioIface getVendedorServicio() {
         return vendedorServicio;
     }
 
-    public void setVendedorServicio(CuentasMedicasServicioIface vendedorServicio) {
+    public void setVendedorServicio(CuentaMedicaServicioIface vendedorServicio) {
         this.vendedorServicio = vendedorServicio;
     }
 
@@ -206,11 +200,11 @@ public class CuentasMedicasBean extends Url {
         this.hashPersonas = hashPersonas;
     }
 
-    public CuentasMedicasServicioIface getRecobroServicio() {
+    public CuentaMedicaServicioIface getCuentaMedicaServicio() {
         return vendedorServicio;
     }
 
-    public void setRecobroServicio(CuentasMedicasServicioIface vendedorServicio) {
+    public void setCuentaMedicaServicio(CuentaMedicaServicioIface vendedorServicio) {
         this.vendedorServicio = vendedorServicio;
     }
 
@@ -224,21 +218,39 @@ public class CuentasMedicasBean extends Url {
     
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
-        getRecobroServicio().Accion(this);
+        getCuentaMedicaServicio().Accion(this);
     }
     
     public void ver(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
-        getRecobroServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer:panelVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        getCuentaMedicaServicio().Accion(this);
+        if(this.objeto.getCmCuentasMedicasDetallesList() != null && this.objeto.getCmCuentasMedicasDetallesList().size() > 0) {
+            RequestContext.getCurrentInstance().update("frmVer");
+            RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        }else{
+            addMensaje("No hay detalle de la cuenta medica");
+        }
         procesoFinal();
     }
+    
+    public void verRespuesta(int _id) {
+        getObjeto().setId(_id);
+        super.setAccion(ACCION_VER);
+        getCuentaMedicaServicio().Accion(this);
+        if(this.objeto.getCmRespuestasGlosasList() != null && this.objeto.getCmRespuestasGlosasList().size() > 0) {
+            RequestContext.getCurrentInstance().update("frmVerGlosas");
+            RequestContext.getCurrentInstance().execute("PF('dialogoVerGlosas').show()");
+        }else{
+            addMensaje("No hay respuestas a glosa");
+        }
+        procesoFinal();
+    }
+    
 
     public void crear() {
         super.setAccion(ACCION_CREAR);
-        getRecobroServicio().Accion(this);
+        getCuentaMedicaServicio().Accion(this);
         RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
         RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
@@ -247,7 +259,7 @@ public class CuentasMedicasBean extends Url {
 
     public void guardar() {
         super.setAccion(ACCION_GUARDAR);
-        getRecobroServicio().Accion(this);
+        getCuentaMedicaServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
         }
@@ -257,7 +269,7 @@ public class CuentasMedicasBean extends Url {
     public void editar(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
-        getRecobroServicio().Accion(this);
+        getCuentaMedicaServicio().Accion(this);
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
@@ -266,7 +278,7 @@ public class CuentasMedicasBean extends Url {
 
     public void modificar() {
         super.setAccion(ACCION_MODIFICAR);
-        getRecobroServicio().Accion(this);
+        getCuentaMedicaServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
         }
@@ -276,7 +288,7 @@ public class CuentasMedicasBean extends Url {
     public void borrar(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_BORRAR);
-        getRecobroServicio().Accion(this);
+        getCuentaMedicaServicio().Accion(this);
         procesoFinal();
     }
     
@@ -287,7 +299,7 @@ public class CuentasMedicasBean extends Url {
                 case Url.ACCION_GUARDAR:
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
-                    RequestContext.getCurrentInstance().update("frmRecobros");
+                    RequestContext.getCurrentInstance().update("frmCuentaMedicas");
                     break;
                 case Url.ACCION_LISTAR:
                     break;
