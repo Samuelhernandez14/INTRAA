@@ -89,6 +89,12 @@
     <bean id="ordenServicio" class="com.saviasaludeps.intrasavia.web.financiero.servicio.OrdenServicioImpl">
     </bean>
     
+    <bean id="centroReguladorServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.CentroReguladorServicioImpl">
+    </bean>
+    
+    <bean id="autorizacionServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.AutorizacionServicioImpl">
+    </bean>
+    
     <!--bean id="propertyConfigurer"
           class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"
           p:location="/WEB-INF/jdbc.properties" />

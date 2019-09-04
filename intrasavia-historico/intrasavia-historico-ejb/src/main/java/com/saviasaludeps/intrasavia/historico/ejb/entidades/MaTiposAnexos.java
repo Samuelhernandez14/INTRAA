@@ -36,6 +36,9 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MaTiposAnexos.findByAltTipoAnexo", query = "SELECT m FROM MaTiposAnexos m WHERE m.altTipoAnexo = :altTipoAnexo")})
 public class MaTiposAnexos implements Serializable {
 
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idTipoAnexo")
+    private List<AuAnexo4Anexos> auAnexo4AnexosList;
+
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -56,6 +59,8 @@ public class MaTiposAnexos implements Serializable {
     @Size(min = 1, max = 100)
     @Column(name = "alt_tipo_anexo")
     private String altTipoAnexo;
+    @OneToMany(mappedBy = "idTipoAnexo")
+    private List<CrContactosAnexos> crContactosAnexosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idTipoAnexo")
     private List<CoContratosIpsAnexos> coContratosIpsAnexosList;
 
@@ -106,6 +111,15 @@ public class MaTiposAnexos implements Serializable {
     }
 
     @XmlTransient
+    public List<CrContactosAnexos> getCrContactosAnexosList() {
+        return crContactosAnexosList;
+    }
+
+    public void setCrContactosAnexosList(List<CrContactosAnexos> crContactosAnexosList) {
+        this.crContactosAnexosList = crContactosAnexosList;
+    }
+
+    @XmlTransient
     public List<CoContratosIpsAnexos> getCoContratosIpsAnexosList() {
         return coContratosIpsAnexosList;
     }
@@ -137,6 +151,15 @@ public class MaTiposAnexos implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.MaTiposAnexos[ idTipoAnexo=" + idTipoAnexo + " ]";
+    }
+
+    @XmlTransient
+    public List<AuAnexo4Anexos> getAuAnexo4AnexosList() {
+        return auAnexo4AnexosList;
+    }
+
+    public void setAuAnexo4AnexosList(List<AuAnexo4Anexos> auAnexo4AnexosList) {
+        this.auAnexo4AnexosList = auAnexo4AnexosList;
     }
     
 }

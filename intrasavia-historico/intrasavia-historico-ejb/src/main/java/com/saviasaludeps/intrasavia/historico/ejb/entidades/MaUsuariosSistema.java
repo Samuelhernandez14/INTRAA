@@ -34,6 +34,9 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MaUsuariosSistema.findByNomUsuarioSistema", query = "SELECT m FROM MaUsuariosSistema m WHERE m.nomUsuarioSistema = :nomUsuarioSistema")})
 public class MaUsuariosSistema implements Serializable {
 
+    @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<AuAnexo4Anexos> auAnexo4AnexosList;
+
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -50,6 +53,8 @@ public class MaUsuariosSistema implements Serializable {
     @Size(min = 1, max = 50)
     @Column(name = "nom_usuario_sistema")
     private String nomUsuarioSistema;
+    @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<CrContactosAnexos> crContactosAnexosList;
     @OneToMany(mappedBy = "idUsuarioSistema")
     private List<CoContratosIpsAnexos> coContratosIpsAnexosList;
     @OneToMany(mappedBy = "idUsuarioSistema")
@@ -93,6 +98,15 @@ public class MaUsuariosSistema implements Serializable {
     }
 
     @XmlTransient
+    public List<CrContactosAnexos> getCrContactosAnexosList() {
+        return crContactosAnexosList;
+    }
+
+    public void setCrContactosAnexosList(List<CrContactosAnexos> crContactosAnexosList) {
+        this.crContactosAnexosList = crContactosAnexosList;
+    }
+
+    @XmlTransient
     public List<CoContratosIpsAnexos> getCoContratosIpsAnexosList() {
         return coContratosIpsAnexosList;
     }
@@ -133,6 +147,15 @@ public class MaUsuariosSistema implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.MaUsuariosSistema[ idUsuarioSistema=" + idUsuarioSistema + " ]";
+    }
+
+    @XmlTransient
+    public List<AuAnexo4Anexos> getAuAnexo4AnexosList() {
+        return auAnexo4AnexosList;
+    }
+
+    public void setAuAnexo4AnexosList(List<AuAnexo4Anexos> auAnexo4AnexosList) {
+        this.auAnexo4AnexosList = auAnexo4AnexosList;
     }
     
 }

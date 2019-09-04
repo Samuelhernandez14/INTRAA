@@ -154,6 +154,10 @@ public class CoIpsSedes implements Serializable {
     private String obsIpsSede;
     @OneToMany(mappedBy = "idIpsSede")
     private List<CoContratosIps> coContratosIpsList;
+    @OneToMany(mappedBy = "idIpsSede")
+    private List<AuAnexo3> auAnexo3List;
+    @OneToMany(mappedBy = "idIpsSede")
+    private List<CrContactosFallidos> crContactosFallidosList;
     @JoinColumn(name = "id_ips", referencedColumnName = "id_ips")
     @ManyToOne
     private CoIps idIps;
@@ -161,7 +165,13 @@ public class CoIpsSedes implements Serializable {
     @ManyToOne
     private MaMunicipios idMunicipio;
     @OneToMany(mappedBy = "idIpsSede")
+    private List<CrAcciones> crAccionesList;
+    @OneToMany(mappedBy = "idIpsSede")
     private List<AfAfiliadosPlan> afAfiliadosPlanList;
+    @OneToMany(mappedBy = "idIpsSede")
+    private List<AuAnexo4> auAnexo4List;
+    @OneToMany(mappedBy = "idIpsSede")
+    private List<CrContactos> crContactosList;
 
     public CoIpsSedes() {
     }
@@ -411,6 +421,24 @@ public class CoIpsSedes implements Serializable {
         this.coContratosIpsList = coContratosIpsList;
     }
 
+    @XmlTransient
+    public List<AuAnexo3> getAuAnexo3List() {
+        return auAnexo3List;
+    }
+
+    public void setAuAnexo3List(List<AuAnexo3> auAnexo3List) {
+        this.auAnexo3List = auAnexo3List;
+    }
+
+    @XmlTransient
+    public List<CrContactosFallidos> getCrContactosFallidosList() {
+        return crContactosFallidosList;
+    }
+
+    public void setCrContactosFallidosList(List<CrContactosFallidos> crContactosFallidosList) {
+        this.crContactosFallidosList = crContactosFallidosList;
+    }
+
     public CoIps getIdIps() {
         return idIps;
     }
@@ -428,12 +456,39 @@ public class CoIpsSedes implements Serializable {
     }
 
     @XmlTransient
+    public List<CrAcciones> getCrAccionesList() {
+        return crAccionesList;
+    }
+
+    public void setCrAccionesList(List<CrAcciones> crAccionesList) {
+        this.crAccionesList = crAccionesList;
+    }
+
+    @XmlTransient
     public List<AfAfiliadosPlan> getAfAfiliadosPlanList() {
         return afAfiliadosPlanList;
     }
 
     public void setAfAfiliadosPlanList(List<AfAfiliadosPlan> afAfiliadosPlanList) {
         this.afAfiliadosPlanList = afAfiliadosPlanList;
+    }
+
+    @XmlTransient
+    public List<AuAnexo4> getAuAnexo4List() {
+        return auAnexo4List;
+    }
+
+    public void setAuAnexo4List(List<AuAnexo4> auAnexo4List) {
+        this.auAnexo4List = auAnexo4List;
+    }
+
+    @XmlTransient
+    public List<CrContactos> getCrContactosList() {
+        return crContactosList;
+    }
+
+    public void setCrContactosList(List<CrContactos> crContactosList) {
+        this.crContactosList = crContactosList;
     }
 
     @Override

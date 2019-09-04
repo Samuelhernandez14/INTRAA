@@ -73,7 +73,17 @@ public class MaMunicipios implements Serializable {
     @OneToMany(mappedBy = "idMunicipio")
     private List<CoIps> coIpsList;
     @OneToMany(mappedBy = "idMunicipio")
+    private List<AuAnexo3> auAnexo3List;
+    @OneToMany(mappedBy = "idMunicipio")
+    private List<CrContactosFallidos> crContactosFallidosList;
+    @OneToMany(mappedBy = "idMunicipio")
     private List<CoIpsSedes> coIpsSedesList;
+    @OneToMany(mappedBy = "idMunicipio")
+    private List<CrAcciones> crAccionesList;
+    @OneToMany(mappedBy = "idMunicipio")
+    private List<AuAnexo4> auAnexo4List;
+    @OneToMany(mappedBy = "idMunicipio")
+    private List<CrContactos> crContactosList;
 
     public MaMunicipios() {
     }
@@ -176,12 +186,57 @@ public class MaMunicipios implements Serializable {
     }
 
     @XmlTransient
+    public List<AuAnexo3> getAuAnexo3List() {
+        return auAnexo3List;
+    }
+
+    public void setAuAnexo3List(List<AuAnexo3> auAnexo3List) {
+        this.auAnexo3List = auAnexo3List;
+    }
+
+    @XmlTransient
+    public List<CrContactosFallidos> getCrContactosFallidosList() {
+        return crContactosFallidosList;
+    }
+
+    public void setCrContactosFallidosList(List<CrContactosFallidos> crContactosFallidosList) {
+        this.crContactosFallidosList = crContactosFallidosList;
+    }
+
+    @XmlTransient
     public List<CoIpsSedes> getCoIpsSedesList() {
         return coIpsSedesList;
     }
 
     public void setCoIpsSedesList(List<CoIpsSedes> coIpsSedesList) {
         this.coIpsSedesList = coIpsSedesList;
+    }
+
+    @XmlTransient
+    public List<CrAcciones> getCrAccionesList() {
+        return crAccionesList;
+    }
+
+    public void setCrAccionesList(List<CrAcciones> crAccionesList) {
+        this.crAccionesList = crAccionesList;
+    }
+
+    @XmlTransient
+    public List<AuAnexo4> getAuAnexo4List() {
+        return auAnexo4List;
+    }
+
+    public void setAuAnexo4List(List<AuAnexo4> auAnexo4List) {
+        this.auAnexo4List = auAnexo4List;
+    }
+
+    @XmlTransient
+    public List<CrContactos> getCrContactosList() {
+        return crContactosList;
+    }
+
+    public void setCrContactosList(List<CrContactos> crContactosList) {
+        this.crContactosList = crContactosList;
     }
 
     @Override

@@ -7,7 +7,8 @@ package com.saviasaludeps.intrasavia.web.historico.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIps;
-import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIps;
+import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIpsCobertura;
+import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIpsServicioHabilitado;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
@@ -33,6 +34,8 @@ public class ContratoIpsBean extends Url {
 
     private ContratoIpsServicioIface vendedorServicio;
     private CoContratoIps objeto;
+    private List<CoContratoIpsCobertura> objetoFilter;
+    private List<CoContratoIpsServicioHabilitado> objetoFilter2;
     private List<CoContratoIps> registros;
     private LazyDataModel<CoContratoIps> lazyContrato;
 
@@ -197,6 +200,22 @@ public class ContratoIpsBean extends Url {
 
     public void setcontratoIpsServicio(ContratoIpsServicioIface vendedorServicio) {
         this.vendedorServicio = vendedorServicio;
+    }
+
+    public List<CoContratoIpsCobertura> getObjetoFilter() {
+        return objetoFilter;
+    }
+
+    public void setObjetoFilter(List<CoContratoIpsCobertura> objetoFilter) {
+        this.objetoFilter = objetoFilter;
+    }
+
+    public List<CoContratoIpsServicioHabilitado> getObjetoFilter2() {
+        return objetoFilter2;
+    }
+
+    public void setObjetoFilter2(List<CoContratoIpsServicioHabilitado> objetoFilter2) {
+        this.objetoFilter2 = objetoFilter2;
     }
 
     public void refrescar() {

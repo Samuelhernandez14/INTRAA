@@ -122,6 +122,10 @@ public class MaServicios implements Serializable {
     private MaConceptosContables idConceptoContableCapita;
     @OneToMany(mappedBy = "idServicio")
     private List<CoContratosIpsDetalle> coContratosIpsDetalleList;
+    @OneToMany(mappedBy = "idServicio")
+    private List<AuAnexo3> auAnexo3List;
+    @OneToMany(mappedBy = "idServicio")
+    private List<AuAnexo4> auAnexo4List;
 
     public MaServicios() {
     }
@@ -318,6 +322,24 @@ public class MaServicios implements Serializable {
 
     public void setCoContratosIpsDetalleList(List<CoContratosIpsDetalle> coContratosIpsDetalleList) {
         this.coContratosIpsDetalleList = coContratosIpsDetalleList;
+    }
+
+    @XmlTransient
+    public List<AuAnexo3> getAuAnexo3List() {
+        return auAnexo3List;
+    }
+
+    public void setAuAnexo3List(List<AuAnexo3> auAnexo3List) {
+        this.auAnexo3List = auAnexo3List;
+    }
+
+    @XmlTransient
+    public List<AuAnexo4> getAuAnexo4List() {
+        return auAnexo4List;
+    }
+
+    public void setAuAnexo4List(List<AuAnexo4> auAnexo4List) {
+        this.auAnexo4List = auAnexo4List;
     }
 
     @Override

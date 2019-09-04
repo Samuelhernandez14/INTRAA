@@ -32,10 +32,10 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{contratoIpsBean.accionVer}" title="Ver" actionListener="#{contratoIpsBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{contratoIpsBean.accionVer}" title="Ver Servicios" actionListener="#{contratoIpsBean.verServicios(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{contratoIpsBean.accionVer}" title="Ver" actionListener="#{contratoIpsBean.ver(obj.id)}" icon="ui-icon-script"/>
+                        <p:commandButton rendered="#{contratoIpsBean.accionVer}" title="Ver Servicios" actionListener="#{contratoIpsBean.verServicios(obj.id)}" icon="ui-icon-check"/>
                         <p:commandButton rendered="#{contratoIpsBean.accionVer}" title="Ver Cobertura" actionListener="#{contratoIpsBean.verCobertura(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{contratoIpsBean.accionVer}" title="Ver IPS" actionListener="#{contratoIpsBean.verIPS(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{contratoIpsBean.accionVer}" title="Ver IPS" actionListener="#{contratoIpsBean.verIPS(obj.id)}" icon="ui-icon-plusthick"/>
 
                     </p:column>
 
@@ -309,21 +309,25 @@
             <p:dialog header="Servicios habilitados contratados" widgetVar="dialogoVerServicios" appendTo="@(body)" width="60%" modal="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVerServicios">
-                        <p:repeat value="#{contratoIpsBean.objeto.coContratoIpsServicioHabilitadoList}" var="obj">
-                            <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" >
-                                <p:outputLabel style="font-weight: bold" value="Número del contrato"/>
-                                <p:outputLabel value="#{obj.numContrato}"/>
+                        <p:dataTable var="obj" value="#{contratoIpsBean.objeto.coContratoIpsServicioHabilitadoList}" widgetVar="anexoTable"
+                                     emptyMessage="No se encontraron Servicios con los criterios dados" filteredValue="#{contratoIpsBean.objetoFilter2}">
 
-                                <p:outputLabel style="font-weight: bold" value="Código del servicio habilitado"/>
-                                <p:outputLabel value="#{obj.codServicio}"/>
+                            <p:column filterBy="#{obj.numContrato}" headerText="Número del contrato"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.numContrato}"/>
+                            </p:column>
 
-                                <p:outputLabel style="font-weight: bold" value="Nombre del servicio habilitado"/>
-                                <p:outputLabel value="#{obj.servHabilitadoContratado}"/>
+                            <p:column filterBy="#{obj.codServicio}" headerText="Código del Servicio Habilitado"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.codServicio}"/>
+                            </p:column>
 
-                                <p:outputLabel style="font-weight: bold" value="Complejidad"/>
-                                <p:outputLabel value="#{obj.complejidad}"/>
-                            </p:panelGrid> 
-                        </p:repeat>
+                            <p:column filterBy="#{obj.servHabilitadoContratado}" headerText="Nombre del servicio habilitado"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.servHabilitadoContratado}" />
+                            </p:column>
+
+                            <p:column filterBy="#{obj.complejidad}" headerText="Complejidad"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.complejidad}" />
+                            </p:column>
+                        </p:dataTable>
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
@@ -331,24 +335,33 @@
             <p:dialog header="Cobertura del contrato" widgetVar="dialogoVerCobertura" appendTo="@(body)" width="60%" modal="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVerCobertura">
-                        <p:repeat value="#{contratoIpsBean.objeto.coContratoIpsCoberturaList}" var="obj">
-                            <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" >
-                                <p:outputLabel style="font-weight: bold" value="Número del contrato"/>
-                                <p:outputLabel value="#{obj.numContrato}"/>
+                        <p:dataTable var="obj" value="#{contratoIpsBean.objeto.coContratoIpsCoberturaList}" widgetVar="anexoTable"
+                                     emptyMessage="No se encontraron Cobertura con los criterios dados" filteredValue="#{contratoIpsBean.objetoFilter}">
 
-                                <p:outputLabel style="font-weight: bold" value="Fecha Inicial"/>
-                                <p:outputLabel value="#{obj.fecInicio}"/>
+                            <p:column filterBy="#{obj.numContrato}" headerText="Número del contrato"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.numContrato}">
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </h:outputText>
+                            </p:column>
 
-                                <p:outputLabel style="font-weight: bold" value="Fecha Final"/>
-                                <p:outputLabel value="#{obj.fecFinal}"/>
+                            <p:column filterBy="#{obj.fecInicio}" headerText="Fecha Inicial"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.fecInicio}">
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </h:outputText>
+                            </p:column>
 
-                                <p:outputLabel style="font-weight: bold" value="Código del municipio"/>
-                                <p:outputLabel value="#{obj.municipio.codMunicipio}"/>
+                            <p:column filterBy="#{obj.fecFinal}" headerText="Fecha Final"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.fecFinal}" />
+                            </p:column>
 
-                                <p:outputLabel style="font-weight: bold" value="Nombre del Municipio"/>
-                                <p:outputLabel value="#{obj.municipio.nomMunicipio}"/>
-                            </p:panelGrid> 
-                        </p:repeat>
+                            <p:column filterBy="#{obj.municipio.codMunicipio}" headerText="Código del municipio"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.municipio.codMunicipio}" />
+                            </p:column>
+
+                            <p:column filterBy="#{obj.municipio.nomMunicipio}" headerText="Nombre del Municipio"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.municipio.nomMunicipio}" />
+                            </p:column>
+                        </p:dataTable>
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>

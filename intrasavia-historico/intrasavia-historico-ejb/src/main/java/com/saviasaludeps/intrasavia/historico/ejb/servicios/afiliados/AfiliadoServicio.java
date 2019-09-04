@@ -100,7 +100,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
                             strQuery += "AND a.telefonoAfiliado like '" + (String) e.getValue() + "%' ";
                             break;
                         case "codTipoDocumento":
-                            strQuery += "AND a.codTipoDocumento like '" + (String) e.getValue() + "%' ";
+                            strQuery += "AND a.codTipoDocumento = '" + (String) e.getValue() + "' ";
                             break;
                         case "documento":
                             strQuery += "AND a.documento like '" + (String) e.getValue() + "%' ";

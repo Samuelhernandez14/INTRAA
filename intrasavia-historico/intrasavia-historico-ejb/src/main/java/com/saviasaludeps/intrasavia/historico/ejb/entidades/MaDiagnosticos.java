@@ -75,6 +75,20 @@ public class MaDiagnosticos implements Serializable {
     private Integer caInfantil;
     @OneToMany(mappedBy = "idDiagnostico")
     private List<AfAfiliadosAltoCosto> afAfiliadosAltoCostoList;
+    @OneToMany(mappedBy = "idDiagnostico")
+    private List<AuAnexo3> auAnexo3List;
+    @OneToMany(mappedBy = "idDiagnostico1")
+    private List<AuAnexo3> auAnexo3List1;
+    @OneToMany(mappedBy = "idDiagnostico2")
+    private List<AuAnexo3> auAnexo3List2;
+    @OneToMany(mappedBy = "idDiagnostico")
+    private List<CrDatosClinicos> crDatosClinicosList;
+    @OneToMany(mappedBy = "idDiagnostico1")
+    private List<CrDatosClinicos> crDatosClinicosList1;
+    @OneToMany(mappedBy = "idDiagnostico2")
+    private List<CrDatosClinicos> crDatosClinicosList2;
+    @OneToMany(mappedBy = "idDiagnostico")
+    private List<AuAnexo4> auAnexo4List;
 
     public MaDiagnosticos() {
     }
@@ -162,6 +176,69 @@ public class MaDiagnosticos implements Serializable {
 
     public void setAfAfiliadosAltoCostoList(List<AfAfiliadosAltoCosto> afAfiliadosAltoCostoList) {
         this.afAfiliadosAltoCostoList = afAfiliadosAltoCostoList;
+    }
+
+    @XmlTransient
+    public List<AuAnexo3> getAuAnexo3List() {
+        return auAnexo3List;
+    }
+
+    public void setAuAnexo3List(List<AuAnexo3> auAnexo3List) {
+        this.auAnexo3List = auAnexo3List;
+    }
+
+    @XmlTransient
+    public List<AuAnexo3> getAuAnexo3List1() {
+        return auAnexo3List1;
+    }
+
+    public void setAuAnexo3List1(List<AuAnexo3> auAnexo3List1) {
+        this.auAnexo3List1 = auAnexo3List1;
+    }
+
+    @XmlTransient
+    public List<AuAnexo3> getAuAnexo3List2() {
+        return auAnexo3List2;
+    }
+
+    public void setAuAnexo3List2(List<AuAnexo3> auAnexo3List2) {
+        this.auAnexo3List2 = auAnexo3List2;
+    }
+
+    @XmlTransient
+    public List<CrDatosClinicos> getCrDatosClinicosList() {
+        return crDatosClinicosList;
+    }
+
+    public void setCrDatosClinicosList(List<CrDatosClinicos> crDatosClinicosList) {
+        this.crDatosClinicosList = crDatosClinicosList;
+    }
+
+    @XmlTransient
+    public List<CrDatosClinicos> getCrDatosClinicosList1() {
+        return crDatosClinicosList1;
+    }
+
+    public void setCrDatosClinicosList1(List<CrDatosClinicos> crDatosClinicosList1) {
+        this.crDatosClinicosList1 = crDatosClinicosList1;
+    }
+
+    @XmlTransient
+    public List<CrDatosClinicos> getCrDatosClinicosList2() {
+        return crDatosClinicosList2;
+    }
+
+    public void setCrDatosClinicosList2(List<CrDatosClinicos> crDatosClinicosList2) {
+        this.crDatosClinicosList2 = crDatosClinicosList2;
+    }
+
+    @XmlTransient
+    public List<AuAnexo4> getAuAnexo4List() {
+        return auAnexo4List;
+    }
+
+    public void setAuAnexo4List(List<AuAnexo4> auAnexo4List) {
+        this.auAnexo4List = auAnexo4List;
     }
 
     @Override

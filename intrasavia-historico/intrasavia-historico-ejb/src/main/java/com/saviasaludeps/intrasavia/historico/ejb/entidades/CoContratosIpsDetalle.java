@@ -41,8 +41,9 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "CoContratosIpsDetalle.findByFecInicial", query = "SELECT c FROM CoContratosIpsDetalle c WHERE c.fecInicial = :fecInicial"),
     @NamedQuery(name = "CoContratosIpsDetalle.findByFecFinal", query = "SELECT c FROM CoContratosIpsDetalle c WHERE c.fecFinal = :fecFinal"),
     @NamedQuery(name = "CoContratosIpsDetalle.findByPeriodoTarifa", query = "SELECT c FROM CoContratosIpsDetalle c WHERE c.periodoTarifa = :periodoTarifa"),
-    @NamedQuery(name = "CoContratosIpsDetalle.findByValorContratado", query = "SELECT c FROM CoContratosIpsDetalle c WHERE c.valorContratado = :valorContratado"),
+    @NamedQuery(name = "CoContratosIpsDetalle.findByValorBase", query = "SELECT c FROM CoContratosIpsDetalle c WHERE c.valorBase = :valorBase"),
     @NamedQuery(name = "CoContratosIpsDetalle.findByPorcVariacion", query = "SELECT c FROM CoContratosIpsDetalle c WHERE c.porcVariacion = :porcVariacion"),
+    @NamedQuery(name = "CoContratosIpsDetalle.findByValorContratado", query = "SELECT c FROM CoContratosIpsDetalle c WHERE c.valorContratado = :valorContratado"),
     @NamedQuery(name = "CoContratosIpsDetalle.findByObsServicio", query = "SELECT c FROM CoContratosIpsDetalle c WHERE c.obsServicio = :obsServicio"),
     @NamedQuery(name = "CoContratosIpsDetalle.findByEstado", query = "SELECT c FROM CoContratosIpsDetalle c WHERE c.estado = :estado")})
 public class CoContratosIpsDetalle implements Serializable {
@@ -87,11 +88,13 @@ public class CoContratosIpsDetalle implements Serializable {
     @NotNull
     @Column(name = "periodo_tarifa")
     private short periodoTarifa;
-    @Column(name = "valor_contratado")
-    private Long valorContratado;
+    @Column(name = "valor_base")
+    private Long valorBase;
     // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
     @Column(name = "porc_variacion")
     private BigDecimal porcVariacion;
+    @Column(name = "valor_contratado")
+    private Long valorContratado;
     @Size(max = 1024)
     @Column(name = "obs_servicio")
     private String obsServicio;
@@ -200,12 +203,12 @@ public class CoContratosIpsDetalle implements Serializable {
         this.periodoTarifa = periodoTarifa;
     }
 
-    public Long getValorContratado() {
-        return valorContratado;
+    public Long getValorBase() {
+        return valorBase;
     }
 
-    public void setValorContratado(Long valorContratado) {
-        this.valorContratado = valorContratado;
+    public void setValorBase(Long valorBase) {
+        this.valorBase = valorBase;
     }
 
     public BigDecimal getPorcVariacion() {
@@ -214,6 +217,14 @@ public class CoContratosIpsDetalle implements Serializable {
 
     public void setPorcVariacion(BigDecimal porcVariacion) {
         this.porcVariacion = porcVariacion;
+    }
+
+    public Long getValorContratado() {
+        return valorContratado;
+    }
+
+    public void setValorContratado(Long valorContratado) {
+        this.valorContratado = valorContratado;
     }
 
     public String getObsServicio() {
