@@ -15,7 +15,7 @@
                     </f:facet>
                     <f:facet name="right">
                         <p:commandButton  icon="ui-icon-arrowthickstop-1-s" ajax="false">
-                                <p:dataExporter type="xls" target="tablaRegistros" fileName="recobros" pageOnly="true"/>
+                            <p:dataExporter type="xls" target="tablaRegistros" fileName="recobros" pageOnly="true"/>
                         </p:commandButton>
                         <p:commandButton rendered="#{centroReguladorBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{centroReguladorBean.refrescar()}" icon="ui-icon-refresh"/>
                     </f:facet>
@@ -48,19 +48,19 @@
                         </f:facet>
                         <h:outputText value="#{obj.contacto.numContacto}" title="#{obj.contacto.numContacto}"/>
                     </p:column>
-                    
+
                     <p:column width="120" headerText="Fecha llamada" sortBy="#{obj.contacto.fecLlamada}">
                         <h:outputText value="#{obj.contacto.fecLlamada}" >
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                         </h:outputText>
                     </p:column>
-                    
+
                     <p:column width="120" headerText="Fecha evento" sortBy="#{obj.contacto.fecEvento}">
                         <h:outputText value="#{obj.contacto.fecEvento}" >
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                         </h:outputText>
                     </p:column>
-                    
+
                     <p:column width="200" headerText="Especialidad" sortBy="#{obj.especialidad.nomEspecialidad}" filterBy="#{obj.especialidad.nomEspecialidad}">
                         <f:facet name="filter">
                             <p:inputText label="Especialidad" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
@@ -70,7 +70,7 @@
                         </f:facet>
                         <h:outputText value="#{obj.especialidad.nomEspecialidad}" />
                     </p:column>
-                    
+
                     <p:column width="200" headerText="Tipo de Remisión" sortBy="#{obj.tipoRemision}" filterBy="#{obj.tipoRemision}">
                         <f:facet name="filter">
                             <p:inputText label="Tipo de Remisión" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
@@ -100,7 +100,7 @@
                         </f:facet>
                         <h:outputText value="#{obj.contacto.afiliado.documento} " title="#{obj.contacto.afiliado.documento}"/>
                     </p:column>
-                    
+
                     <p:column width="200" headerText="Nombres afiliado" sortBy="#{obj.contacto.afiliado.primerNombre}" filterBy="#{obj.contacto.afiliado.primerNombre}">
                         <f:facet name="filter">
                             <p:inputText label="Nombres" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
@@ -121,7 +121,7 @@
                         </f:facet>
                         <h:outputText value="#{obj.contacto.afiliado.primerApellido} #{obj.contacto.afiliado.segundoApellido}" title="#{obj.contacto.afiliado.primerApellido} #{obj.contacto.afiliado.segundoApellido}"/>
                     </p:column>
-                    
+
                     <p:column width="200" headerText="IPS que reporta" sortBy="#{obj.contacto.ipsSede.nomSede}" filterBy="#{obj.contacto.ipsSede.nomSede}">
                         <f:facet name="filter">
                             <p:inputText label="IPS que reporta" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
@@ -131,7 +131,7 @@
                         </f:facet>
                         <h:outputText value="#{obj.contacto.ipsSede.nomSede}" />
                     </p:column>
-                    
+
                     <p:column width="120" headerText="Municipio de reporte" sortBy="#{obj.contacto.municipio.nomMunicipio}" filterBy="#{obj.contacto.municipio.nomMunicipio}">
                         <f:facet name="filter">
                             <p:inputText label="Municipio de reporte" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
@@ -141,7 +141,7 @@
                         </f:facet>
                         <h:outputText value="#{obj.contacto.municipio.nomMunicipio}" />
                     </p:column>
-                    
+
                     <p:column width="200" headerText="Persona que reporta" sortBy="#{obj.contacto.vinculo} - #{obj.contacto.nomQuienReporta}" filterBy="#{obj.contacto.vinculo} - #{obj.contacto.nomQuienReporta}">
                         <f:facet name="filter">
                             <p:inputText label="Persona que reporta" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
@@ -151,7 +151,7 @@
                         </f:facet>
                         <h:outputText value="#{obj.contacto.vinculo} - #{obj.contacto.nomQuienReporta}" />
                     </p:column>
-                    
+
                     <p:column width="120" headerText="Estado de remisión" sortBy="#{obj.contacto.estadoRemision}" filterBy="#{obj.contacto.estadoRemision}">
                         <f:facet name="filter">
                             <p:inputText label="Estado de remisión" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
@@ -161,7 +161,7 @@
                         </f:facet>
                         <h:outputText value="#{obj.contacto.estadoRemision}" />
                     </p:column>
-                    
+
                     <p:column width="120" headerText="Autorización" sortBy="#{obj.contacto.numAutorizacion}" filterBy="#{obj.contacto.numAutorizacion}">
                         <f:facet name="filter">
                             <p:inputText label="Autorización" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
@@ -171,7 +171,7 @@
                         </f:facet>
                         <h:outputText value="#{obj.contacto.numAutorizacion}" />
                     </p:column>
-                    
+
                     <p:column width="120" headerText="Nombre de usuario" sortBy="#{obj.contacto.nomUsuario}" filterBy="#{obj.contacto.nomUsuario}">
                         <f:facet name="filter">
                             <p:inputText label="Nombre de usuario" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
@@ -181,7 +181,7 @@
                         </f:facet>
                         <h:outputText value="#{obj.contacto.nomUsuario}" />
                     </p:column>
-                    
+
                 </p:dataTable>
                 <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
                     <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
@@ -197,19 +197,19 @@
                             <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
                                 <p:outputLabel style="font-weight: bold" value="Medico"/>
                                 <p:outputLabel value="#{centroReguladorBean.objeto.registroMedico}"/>    
-                                
+
                                 <p:outputLabel style="font-weight: bold" value="Remisión pertinente"/>
                                 <p:outputLabel value="#{centroReguladorBean.objeto.contacto.remisionPertinente}"/>    
-                                
+
                                 <p:outputLabel style="font-weight: bold" value="Remisión oportuna"/>
                                 <p:outputLabel value="#{centroReguladorBean.objeto.contacto.remisionOportuna}"/>    
-                                
+
                                 <p:outputLabel style="font-weight: bold" value="Remisión Completa"/>
                                 <p:outputLabel value="#{centroReguladorBean.objeto.contacto.remisionCompleta}"/>  
-                                
+
                                 <p:outputLabel style="font-weight: bold" value="Maternas"/>
                                 <p:outputLabel value="#{centroReguladorBean.objeto.materna}"/>    
-                                
+
                                 <p:outputLabel style="font-weight: bold" value="Neonatos"/>
                                 <p:outputLabel value="#{centroReguladorBean.objeto.neonato}"/>    
                             </p:panelGrid>  
@@ -217,125 +217,139 @@
                             <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
                                 <p:outputLabel style="font-weight: bold" value="Talla"/>
                                 <p:outputLabel value="#{centroReguladorBean.objeto.talla}"/>    
-                                
+
                                 <p:outputLabel style="font-weight: bold" value="Peso"/>
                                 <p:outputLabel value="#{centroReguladorBean.objeto.peso}"/>    
-                                
+
                                 <p:outputLabel style="font-weight: bold" value="Temperatura"/>
                                 <p:outputLabel value="#{centroReguladorBean.objeto.temperatura}"/>    
-                                
+
                                 <p:outputLabel style="font-weight: bold" value="Presión arterial"/>
                                 <p:outputLabel value="#{centroReguladorBean.objeto.presionArterial}"/>  
-                                
+
                                 <p:outputLabel style="font-weight: bold" value="Presión arterial diastólica"/>
                                 <p:outputLabel value="#{centroReguladorBean.objeto.presionArterialDiastolica}"/>
-                                
+
                                 <p:outputLabel style="font-weight: bold" value="Frecuencia cardiaca"/>
                                 <p:outputLabel value="#{centroReguladorBean.objeto.frecuenciaCardiaca}"/>  
-                                
+
                                 <p:outputLabel style="font-weight: bold" value="Frecuencia respiratoria"/>
                                 <p:outputLabel value="#{centroReguladorBean.objeto.frecuenciaRespiratoria}"/>
-                                  
+
                             </p:panelGrid>
                             <p:outputLabel   value="Diagnósticos" style="margin-top:20px;display:block;font-weight: bold;font-size:18px"/>
                             <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
                                 <p:outputLabel style="font-weight: bold" value="Diagnostico principal"/>
                                 <p:outputLabel value="#{centroReguladorBean.objeto.diagnostico.nomDiagnostico}"/>    
-                                
+
                                 <p:outputLabel style="font-weight: bold" value="Diagnostico relacionado"/>
                                 <p:outputLabel value="#{centroReguladorBean.objeto.diagnostico1.nomDiagnostico}"/>    
-                                
+
                                 <p:outputLabel style="font-weight: bold" value="Diagnostico relacionado1"/>
                                 <p:outputLabel value="#{centroReguladorBean.objeto.diagnostico2.nomDiagnostico}"/>    
-                              
+
                             </p:panelGrid>
                             <p:outputLabel   value="Sistemas" style="margin-top:20px;display:block;font-weight: bold;font-size:18px"/>
                             <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
                                 <p:outputLabel style="font-weight: bold" value="Sistema neurológico"/>
                                 <p:outputLabel value="#{centroReguladorBean.objeto.sistemaNeurologico}"/>    
-                                
+
                                 <p:outputLabel style="font-weight: bold" value="Sistema de organos de los sentidos"/>
                                 <p:outputLabel value="#{centroReguladorBean.objeto.sistemaOrgSentidos}"/>    
-                                
+
                                 <p:outputLabel style="font-weight: bold" value="Sistema cardiovascular"/>
                                 <p:outputLabel value="#{centroReguladorBean.objeto.sistemaCardiovascular}"/>    
-                                
+
                                 <p:outputLabel style="font-weight: bold" value="Sistema respiratorio"/>
                                 <p:outputLabel value="#{centroReguladorBean.objeto.sistemaRespiratorio}"/>  
-                                
+
                                 <p:outputLabel style="font-weight: bold" value="Sistema genito urinario"/>
                                 <p:outputLabel value="#{centroReguladorBean.objeto.sistemaGenitoUrinario}"/>
-                                
+
                                 <p:outputLabel style="font-weight: bold" value="Sistema osteomuscular"/>
                                 <p:outputLabel value="#{centroReguladorBean.objeto.sistemaOsteomuscular}"/>
-                                  
+
                             </p:panelGrid>
                             <p:outputLabel   value="Observaciones" style="margin-top:20px;display:block;font-weight: bold;font-size:18px"/>
                             <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
                                 <p:outputLabel style="font-weight: bold" value="Ayudas Diagnosticas"/>
                                 <p:outputLabel value="#{centroReguladorBean.objeto.ayudaDiagnostica}"/>    
-                                
+
                                 <p:outputLabel style="font-weight: bold" value="Tratamiento"/>
                                 <p:outputLabel value="#{centroReguladorBean.objeto.tratamiento}"/>    
-                                
+
                                 <p:outputLabel style="font-weight: bold" value="Observaciones"/>
                                 <p:outputLabel value="#{centroReguladorBean.objeto.obsDatosClinicos}"/>    
-                                
+
                             </p:panelGrid>
                         </div>
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
 
-            <p:dialog header="Bitácoras asociadas a la regulación" widgetVar="dialogoVerBitacora" appendTo="@(body)" width="60%" modal="true">
-                 <p:scrollPanel mode="native" style="height:500px">
+            <p:dialog header="Bitácoras asociadas a la regulación" widgetVar="dialogoVerBitacora" appendTo="@(body)" width="90%" modal="true">
+                <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVerBitacora">
-                        <p:repeat value="#{centroReguladorBean.objeto.contacto.crAccionesList}" var="obj">
-                            <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" >
-                                <p:outputLabel style="font-weight: bold" value="Fecha de acción"/>
-                                <p:outputLabel value="#{obj.fecAccion}"/>
+                        <p:dataTable var="obj" value="#{centroReguladorBean.objeto.contacto.crAccionesList}" widgetVar="anexoTable"
+                                     scrollable="true" scrollWidth="100%" style="font-size:11px;"
+                                     emptyMessage="No se encontraron Anexos con los criterios dados" filteredValue="#{centroReguladorBean.objetoFilter}">
 
-                                <p:outputLabel style="font-weight: bold" value="IPS"/>
-                                <p:outputLabel value="#{obj.otraIps}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Fecha llegada a la IPS"/>
-                                <p:outputLabel value="#{obj.fecLlegadaIps}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Municipio"/>
-                                <p:outputLabel value="#{obj.municipio.codMunicipio}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Medico"/>
-                                <p:outputLabel value="#{obj.medico}"/>
-                                
-                                <p:outputLabel style="font-weight: bold" value="Respuesta"/>
-                                <p:outputLabel value="#{obj.respuesta}"/>
-                                
-                                <p:outputLabel style="font-weight: bold" value="Remitido"/>
-                                <p:outputLabel value="#{obj.remitido}"/>
-                                
-                                <p:outputLabel style="font-weight: bold" value="Acepta remisión"/>
-                                <p:outputLabel value="#{obj.aceptaRemisionString}"/>
-                                
-                                <p:outputLabel style="font-weight: bold" value="Recibe paciente"/>
-                                <p:outputLabel value="#{obj.recibePacienteString}"/> 
-                                
-                                <p:outputLabel style="font-weight: bold" value="Estado remisión"/>
-                                <p:outputLabel value="#{obj.estadoRemision}"/>
-                                
-                                <p:outputLabel style="font-weight: bold" value="Motivo de cierre"/>
-                                <p:outputLabel value="#{obj.motivoCierre}"/> 
-                                
-                                <p:outputLabel style="font-weight: bold" value="Motivo de cancelación"/>
-                                <p:outputLabel value="#{obj.motivoCancelacion}"/>
-                                
-                                <p:outputLabel style="font-weight: bold" value="Observación"/>
-                                <p:outputLabel value="#{obj.obsAccion}"/>
-                                
-                                <p:outputLabel style="font-weight: bold" value="Nombre de usuario"/>
-                                <p:outputLabel value="#{obj.nomUsuarioAccion}"/>
-                                
-                            </p:panelGrid> 
-                        </p:repeat>
+                            <p:column width="120" filterBy="#{obj.fecAccion}" headerText="Fecha de acción"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.fecAccion}" >
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </h:outputText>
+                            </p:column>
+                            
+                            <p:column width="120" filterBy="#{obj.otraIps}" headerText="IPS"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.otraIps}" />
+                            </p:column>
+                            
+                            <p:column width="120" filterBy="#{obj.fecLlegadaIps}" headerText="Fecha llegada a la IPS"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.fecLlegadaIps}" >
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </h:outputText>
+                            </p:column>
+                            
+                            <p:column width="120" filterBy="#{obj.municipio.codMunicipio}" headerText="Municipio"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.municipio.codMunicipio}" />
+                            </p:column>
+                            
+                            <p:column width="120" filterBy="#{obj.medico}" headerText="Medico"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.medico}" />
+                            </p:column>
+                            
+                            <p:column width="200" filterBy="#{obj.respuesta}" headerText="Respuesta"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.respuesta}" />
+                            </p:column>
+                            
+                            <p:column width="120" filterBy="#{obj.remitido}" headerText="Remitido"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.remitido}" />
+                            </p:column>
+                            
+                            <p:column  width="120" filterBy="#{obj.recibePacienteString}" headerText="Acepta remisión"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.recibePacienteString}" />
+                            </p:column>
+                            
+                            <p:column width="120" filterBy="#{obj.estadoRemision}" headerText="Estado remisión"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.estadoRemision}" />
+                            </p:column>
+                            
+                            <p:column width="120" filterBy="#{obj.motivoCierre}" headerText="Motivo de cierre"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.motivoCierre}" />
+                            </p:column>
+                            
+                            <p:column width="120" filterBy="#{obj.motivoCancelacion}" headerText="Motivo de cancelación"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.motivoCancelacion}" />
+                            </p:column>
+                            
+                            <p:column width="120" filterBy="#{obj.obsAccion}" headerText="Observación"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.obsAccion}" />
+                            </p:column>
+                            
+                            <p:column width="120" filterBy="#{obj.nomUsuarioAccion}" headerText="Nombre de usuario"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.nomUsuarioAccion}" />
+                            </p:column>
+                        </p:dataTable>
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>

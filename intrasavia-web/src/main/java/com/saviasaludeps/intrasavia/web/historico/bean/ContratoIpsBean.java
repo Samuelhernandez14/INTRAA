@@ -9,6 +9,7 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIps;
 import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIpsCobertura;
 import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIpsServicioHabilitado;
+import com.saviasaludeps.intrasavia.dominio.historico.CoIpsSede;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
@@ -34,6 +35,7 @@ public class ContratoIpsBean extends Url {
 
     private ContratoIpsServicioIface vendedorServicio;
     private CoContratoIps objeto;
+    private List<CoIpsSede> objetoFilter3;
     private List<CoContratoIpsCobertura> objetoFilter;
     private List<CoContratoIpsServicioHabilitado> objetoFilter2;
     private List<CoContratoIps> registros;
@@ -218,6 +220,14 @@ public class ContratoIpsBean extends Url {
         this.objetoFilter2 = objetoFilter2;
     }
 
+    public List<CoIpsSede> getObjetoFilter3() {
+        return objetoFilter3;
+    }
+
+    public void setObjetoFilter3(List<CoIpsSede> objetoFilter3) {
+        this.objetoFilter3 = objetoFilter3;
+    }
+
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getcontratoIpsServicio().Accion(this);
@@ -233,6 +243,7 @@ public class ContratoIpsBean extends Url {
     }
 
     public void verServicios(int _id) {
+        setObjeto(new CoContratoIps());
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getcontratoIpsServicio().Accion(this);

@@ -9,6 +9,7 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.web.gestion.bean.*;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
+import com.saviasaludeps.intrasavia.dominio.historico.CrAccion;
 import com.saviasaludeps.intrasavia.dominio.historico.CrDatoClinico;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
@@ -35,6 +36,7 @@ public class CentroReguladorBean extends Url {
 
     private CentroReguladorServicioIface vendedorServicio;
     private CrDatoClinico objeto;
+    private List<CrAccion> objetoFilter;
     private List<CrDatoClinico> registros;
     private LazyDataModel<CrDatoClinico> lazyCrDatoClinico;
 
@@ -50,7 +52,7 @@ public class CentroReguladorBean extends Url {
     private HashMap<String, Maestro> hashTiposDocumento;
     private List<Maestro> listaTiposGenero;
     private HashMap<String, Maestro> hashTiposGenero;
-
+    
     public CentroReguladorBean() {
         this.objeto = new CrDatoClinico();
         Modulo mod = super.validarModulo(Modulo.ID_CENTRO_REGULADOR);
@@ -236,6 +238,15 @@ public class CentroReguladorBean extends Url {
     public void setHashTiposGenero(HashMap<String, Maestro> hashTiposGenero) {
         this.hashTiposGenero = hashTiposGenero;
     }
+
+    public List<CrAccion> getObjetoFilter() {
+        return objetoFilter;
+    }
+
+    public void setObjetoFilter(List<CrAccion> objetoFilter) {
+        this.objetoFilter = objetoFilter;
+    }
+    
     
     public String getTipoGenero(String id) {
         try{

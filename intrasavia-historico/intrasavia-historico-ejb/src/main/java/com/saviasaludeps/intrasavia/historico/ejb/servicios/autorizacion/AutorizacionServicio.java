@@ -233,7 +233,7 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
                     .setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP)
                     .getResultList();
             for (AuAnexo4 crDatosClinicos : list) {
-                listResult.add(castEntidadNegocio(crDatosClinicos));
+                listResult.add(castEntidadNegocio(crDatosClinicos, true));
             }
         } catch (NoResultException e) {
             listResult = new ArrayList();
@@ -245,7 +245,7 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
         return listResult;
     }
 
-    public static AuAnexo4Obj castEntidadNegocio(AuAnexo4 ent) {
+    public static AuAnexo4Obj castEntidadNegocio(AuAnexo4 ent, boolean lista) {
         AuAnexo4Obj obj = new AuAnexo4Obj();
         obj.setId(ent.getIdAnexo4());
         obj.setNumeroDeSolicitud(ent.getNumeroDeSolicitud());
@@ -293,16 +293,18 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
         obj.setOrdenPaga(ent.getOrdenPaga());
         obj.setNotaAuditor(ent.getNotaAuditor());
         obj.setFechaProcesoNota(ent.getFechaProcesoNota());
-        obj.setAfiliado(castEntidadNegocio(ent.getIdAfiliado()));
         obj.setAnexo3(castEntidadNegocio(ent.getIdAnexo3()));
         obj.setIpsSede(castEntidadNegocio(ent.getIdIpsSede()));
-        obj.setDiagnostico(castEntidadNegocio(ent.getIdDiagnostico()));
         obj.setEspecialidad(castEntidadNegocio(ent.getIdEspecialidad()));
-        obj.setGrupoServicio(castEntidadNegocio(ent.getIdGrupoServicio()));
-        obj.setMunicipio(castEntidadNegocio(ent.getIdMunicipio()));
         obj.setServicio(castEntidadNegocio(ent.getIdServicio()));
-        obj.setCrContactosList(castEntidadNegocio2(ent.getCrContactosList()));
-        obj.setAuAnexo4AnexosList(castEntidadNegocio5(ent.getAuAnexo4AnexosList()));
+        if(!lista){
+            obj.setMunicipio(castEntidadNegocio(ent.getIdMunicipio()));
+            obj.setDiagnostico(castEntidadNegocio(ent.getIdDiagnostico()));
+            obj.setGrupoServicio(castEntidadNegocio(ent.getIdGrupoServicio()));
+            obj.setAfiliado(castEntidadNegocio(ent.getIdAfiliado()));
+            obj.setCrContactosList(castEntidadNegocio2(ent.getCrContactosList()));
+            obj.setAuAnexo4AnexosList(castEntidadNegocio5(ent.getAuAnexo4AnexosList()));
+        }
         return obj;
     }
 
@@ -765,7 +767,7 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
     public AuAnexo4Obj consultar(int id) throws java.lang.Exception {
         AuAnexo4Obj objRes = null;
         try {
-            objRes = castEntidadNegocio((AuAnexo4) getEntityManager().find(AuAnexo4.class, id));
+            objRes = castEntidadNegocio((AuAnexo4) getEntityManager().find(AuAnexo4.class, id), false);
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {

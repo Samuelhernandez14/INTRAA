@@ -367,9 +367,12 @@
             </p:dialog>
 
 
-            <p:dialog header="Informacios IPS" widgetVar="dialogoVerIPS" appendTo="@(body)" width="60%" modal="true">
+            <p:dialog header="Informacios IPS" widgetVar="dialogoVerIPS" appendTo="@(body)" width="90%" modal="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVerIPS">
+                        
+                        
+                        
                         <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" >
                             <p:outputLabel style="font-weight: bold" value="NIT"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.nit}"/>
@@ -385,120 +388,139 @@
 
                             <p:outputLabel style="font-weight: bold" value="Razón social"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.razonSocial}"/>
-                            
+
                             <p:outputLabel style="font-weight: bold" value="Sector empresa"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.sectorEmpresa}"/>
-                            
-                            
+
+
                             <p:outputLabel style="font-weight: bold" value="Naturaleza jurídica"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.tipoPersona}"/>
-                            
-                            
+
+
                             <p:outputLabel style="font-weight: bold" value="Relación de IPS"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.relacionIps}"/>
-                            
-                            
+
+
                             <p:outputLabel style="font-weight: bold" value="Clase de IPS"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.clasePrestador}"/>
-                            
+
                             <p:outputLabel style="font-weight: bold" value="Carácter territorial"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.caracterTerritorial}"/>
-                            
+
                             <p:outputLabel style="font-weight: bold" value="Actividad económica"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.actividadEconomica}"/>
-                            
+
                             <p:outputLabel style="font-weight: bold" value="Auditoria concurrente"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.auditoriaConcurrente}"/>
-                            
+
                             <p:outputLabel style="font-weight: bold" value="Código del municipio"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.municipio.codMunicipio}"/>
-                            
+
                             <p:outputLabel style="font-weight: bold" value="Nombre del municipio"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.municipio.nomMunicipio}"/>
-                            
+
                             <p:outputLabel style="font-weight: bold" value="Dirección"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.direccion}"/>
-                            
+
                             <p:outputLabel style="font-weight: bold" value="Teléfono"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.telefono}"/>
-                            
+
                             <p:outputLabel style="font-weight: bold" value="Fax"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.fax}"/>
-                            
+
                             <p:outputLabel style="font-weight: bold" value="Correo electrónico"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.email}"/>
-                            
+
                             <p:outputLabel style="font-weight: bold" value="Sitio web"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.sitioWeb}"/>
-                            
+
                             <p:outputLabel style="font-weight: bold" value="Tipo identificación representante legal"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.tipoDocumentoRepresentanteLegal}"/>
-                            
+
                             <p:outputLabel style="font-weight: bold" value="Documento representante legal"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.documentoRepresentanteLegal}"/>
-                            
+
                             <p:outputLabel style="font-weight: bold" value="Nombre representante legal"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.nombreCompletoRepresentanteLegal}"/>
-                            
+
                             <p:outputLabel style="font-weight: bold" value="Cargo representante legal"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.cargoRepresentanteLegal}"/>
-                            
+
                             <p:outputLabel style="font-weight: bold" value="Giro directo"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.ipsCertificadaMinistroGiroDirecto}"/>
-                            
+
                             <p:outputLabel style="font-weight: bold" value="Estado IPS"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.estadoIps}"/>
                         </p:panelGrid>
                         <p:outputLabel  value="Lista de sedes" style="margin-top:20px;display:block;font-weight: bold; font-size:18px"/>
-                        <p:repeat value="#{contratoIpsBean.objeto.ipsSede.idIps.coIpsSedesList}" var="obj">
-                            <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" >
-                                <p:outputLabel style="font-weight: bold" value="Código de habilitación"/>
-                                <p:outputLabel value="#{obj.codHabilitacionSede}"/>
+                        <p:dataTable var="obj" value="#{contratoIpsBean.objeto.ipsSede.idIps.coIpsSedesList}" widgetVar="anexoTable" scrollable="true"
+                                     scrollWidth="100%" style="font-size:11px;"
+                                     emptyMessage="No se encontraron Anexos con los criterios dados" filteredValue="#{contratoIpsBean.objetoFilter3}">
 
-                                <p:outputLabel style="font-weight: bold" value="Numero de sede"/>
-                                <p:outputLabel value="#{obj.numSede}"/>
+                            <p:column width="120" filterBy="#{obj.codHabilitacionSede}" headerText="Código de habilitación"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.codHabilitacionSede}" />
+                            </p:column>
 
-                                <p:outputLabel style="font-weight: bold" value="Nombre de sede"/>
-                                <p:outputLabel value="#{obj.nomSede}"/>
+                            <p:column width="120" filterBy="#{obj.numSede}" headerText="Numero de sede"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.numSede}" />
+                            </p:column>
 
-                                <p:outputLabel style="font-weight: bold" value="Tipo de Prestador"/>
-                                <p:outputLabel value="#{obj.tipoPrestador}"/>
+                            <p:column width="120" filterBy="#{obj.nomSede}" headerText="Nombre de sede"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.nomSede}" />
+                            </p:column>
 
-                                <p:outputLabel style="font-weight: bold" value="Código municipio"/>
-                                <p:outputLabel value="#{obj.municipio.codMunicipio}"/>
-                                
-                                <p:outputLabel style="font-weight: bold" value="Nombre municipio"/>
-                                <p:outputLabel value="#{obj.municipio.nomMunicipio}"/>
-                                
-                                <p:outputLabel style="font-weight: bold" value="Zona"/>
-                                <p:outputLabel value="#{obj.codZonaGeografica}"/>
-                                
-                                <p:outputLabel style="font-weight: bold" value="Dirección de la sede"/>
-                                <p:outputLabel value="#{obj.direccionSede}"/>
-                                
-                                <p:outputLabel style="font-weight: bold" value="Teléfono"/>
-                                <p:outputLabel value="#{obj.telefonoSede}"/>
-                                
-                                <p:outputLabel style="font-weight: bold" value="Fax"/>
-                                <p:outputLabel value="#{obj.faxSede}"/>
-                                
-                                <p:outputLabel style="font-weight: bold" value="Correo electrónico"/>
-                                <p:outputLabel value="#{obj.emailSede}"/>
-                                
-                                <p:outputLabel style="font-weight: bold" value="Director"/>
-                                <p:outputLabel value="#{obj.director}"/>
-                                
-                                <p:outputLabel style="font-weight: bold" value="Autoriza sin contrato"/>
-                                <p:outputLabel value="#{obj.autorizaSinContrato}"/>
-                                
-                                <p:outputLabel style="font-weight: bold" value="Estado de IPS"/>
-                                <p:outputLabel value="#{obj.estadoSedeIps}"/>
-                            </p:panelGrid> 
-                        </p:repeat>
+                            <p:column width="120" filterBy="#{obj.tipoPrestador}" headerText="Tipo de Prestador"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.tipoPrestador}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.municipio.codMunicipio}" headerText="Código municipio"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.municipio.codMunicipio}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.municipio.nomMunicipio}" headerText="Nombre municipio"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.municipio.nomMunicipio}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.codZonaGeografica}" headerText="Zona"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.codZonaGeografica}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.direccionSede}" headerText="Dirección de la sede"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.direccionSede}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.telefonoSede}" headerText="Teléfono"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.telefonoSede}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.codZonaGeografica}" headerText="Zona"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.codZonaGeografica}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.faxSede}" headerText="Fax"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.faxSede}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.emailSede}" headerText="Correo electrónico"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.emailSede}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.director}" headerText="Director"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.director}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.autorizaSinContrato}" headerText="Autoriza sin contrato"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.autorizaSinContrato}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.estadoSedeIps}" headerText="Estado de IPS"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.estadoSedeIps}" />
+                            </p:column>
+                        </p:dataTable>
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-            
+
         </center>
     </ui:define>
 </ui:composition>

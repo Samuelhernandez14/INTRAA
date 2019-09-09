@@ -276,12 +276,18 @@ public class AutorizacionBean extends Url {
         getAutorizacionServicio().Accion(this);
     }
 
+    
     public void ver(int _id) {
+        setObjeto(new AuAnexo4Obj());
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getAutorizacionServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        if (this.objeto.getAuAnexo4AnexosList() != null && this.objeto.getAuAnexo4AnexosList().size() > 0) {
+            RequestContext.getCurrentInstance().update("frmVer");
+            RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        } else {
+            addMensaje("No hay información de Anexos 4");
+        }
         procesoFinal();
     }
     public void verBitacora(int _id) {
