@@ -26,6 +26,7 @@ public class CoContratoIpsDetalle extends Auditoria{
     private short periodoTarifa;
     private Long valorContratado;
     private BigDecimal porcVariacion;
+    private Long valorTotal;
     private String obsServicio;
     private String estado;
     private CoContratoIps contratoIps;
@@ -186,6 +187,14 @@ public class CoContratoIpsDetalle extends Auditoria{
         this.servicio = servicio;
     }
 
+    public Long getValorTotal() {
+        return valorTotal;
+    }
+
+    public void setValorTotal(Long valorTotal) {
+        this.valorTotal = valorTotal;
+    }
+    
     @Override
     public String toString() {
         return "CoContratoIpsDetalle{" + "id=" + id + ", numContrato=" + numContrato + ", regional=" + regional + ", modeloContratado=" + modeloContratado + ", codServicio=" + codServicio + ", grupoServicio=" + grupoServicio + ", fecInicial=" + fecInicial + ", fecFinal=" + fecFinal + ", periodoTarifa=" + periodoTarifa + ", valorContratado=" + valorContratado + ", porcVariacion=" + porcVariacion + ", obsServicio=" + obsServicio + ", estado=" + estado + ", contratoIps=" + contratoIps + ", manualTarifario=" + manualTarifario + ", servicio=" + servicio + '}';

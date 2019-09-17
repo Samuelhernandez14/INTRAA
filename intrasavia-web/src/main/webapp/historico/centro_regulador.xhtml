@@ -14,9 +14,6 @@
                         <span title="#{centroReguladorBean.modulo.descripcion}">#{centroReguladorBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton  icon="ui-icon-arrowthickstop-1-s" ajax="false">
-                            <p:dataExporter type="xls" target="tablaRegistros" fileName="recobros" pageOnly="true"/>
-                        </p:commandButton>
                         <p:commandButton rendered="#{centroReguladorBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{centroReguladorBean.refrescar()}" icon="ui-icon-refresh"/>
                     </f:facet>
                 </p:toolbar>

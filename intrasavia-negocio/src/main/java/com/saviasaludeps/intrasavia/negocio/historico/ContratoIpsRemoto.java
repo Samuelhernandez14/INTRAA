@@ -40,6 +40,14 @@ public interface ContratoIpsRemoto {
     CoContratoIps consultar(int id) throws Exception;
     
     /**
+     * Método para consultar un registro por ID
+     * @param id
+     * @return (ReConciliacionRecobros) cargado
+     * @throws java.lang.Exception
+     */
+    CoContratoIps consultarDetalle(int id) throws Exception;
+    
+    /**
      * Método para crear una nuevo registro
      * @param obj (ReConciliacionRecobros)
      * @return (int) id del registro generado

@@ -28,14 +28,15 @@
                              style="font-size:11px;"
                              rowKey="#{obj.id}" reflow="true">
 
-                    <p:column width="120" style="text-align: center;">
+                    <p:column width="150" style="text-align: center;">
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
                         <p:commandButton rendered="#{contratoIpsBean.accionVer}" title="Ver" actionListener="#{contratoIpsBean.ver(obj.id)}" icon="ui-icon-script"/>
-                        <p:commandButton rendered="#{contratoIpsBean.accionAdicional1}" title="Ver Servicios" actionListener="#{contratoIpsBean.verServicios(obj.id)}" icon="ui-icon-check"/>
-                        <p:commandButton rendered="#{contratoIpsBean.accionAdicional2}" title="Ver Cobertura" actionListener="#{contratoIpsBean.verCobertura(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{contratoIpsBean.accionAdicional3}" title="Ver IPS" actionListener="#{contratoIpsBean.verIPS(obj.id)}" icon="ui-icon-plusthick"/>
+                        <p:commandButton rendered="#{contratoIpsBean.accionAdicional1}" title="Ver Detalle Servicios" actionListener="#{contratoIpsBean.verServiciosDetalle(obj.id)}" icon="ui-icon-bullet"/>
+                        <p:commandButton rendered="#{contratoIpsBean.accionAdicional2}" title="Ver Servicios Habilitados" actionListener="#{contratoIpsBean.verServicios(obj.id)}" icon="ui-icon-check"/>
+                        <p:commandButton rendered="#{contratoIpsBean.accionAdicional3}" title="Ver Cobertura" actionListener="#{contratoIpsBean.verCobertura(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{contratoIpsBean.accionAdicional4}" title="Ver IPS" actionListener="#{contratoIpsBean.verIPS(obj.id)}" icon="ui-icon-plusthick"/>
 
                     </p:column>
 
@@ -187,8 +188,8 @@
                     <h:form id="frmVer">
                         <div class="ui-fluid">
                             <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" >
-                                <p:outputLabel style="font-weight: bold" value="Grupo étnico"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.estadoContrato}"/>
+                                <p:outputLabel style="font-weight: bold" value="Número del contrato"/>
+                                <p:outputLabel value="#{contratoIpsBean.objeto.numContrato}"/>
 
                                 <p:outputLabel style="font-weight: bold" value="Modelo"/>
                                 <p:outputLabel value="#{contratoIpsBean.objeto.modeloContratado}"/>
@@ -305,6 +306,56 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
+            
+            <p:dialog header="Detalle servicios" widgetVar="dialogoVerServiciosDetalle" appendTo="@(body)" width="90%" modal="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmVerServiciosDetalle">
+                        <p:dataTable var="obj" value="#{contratoIpsBean.objeto.coContratosIpsDetalleList}" widgetVar="anexoTable"
+                                     emptyMessage="No se encontraron detalle de servicios con los criterios dados" filteredValue="#{contratoIpsBean.objetoFilter2}">
+
+                            <p:column filterBy="#{obj.numContrato}" headerText="Número del contrato"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.numContrato}"/>
+                            </p:column>
+
+                            <p:column filterBy="#{obj.modeloContratado}" headerText="Modelo"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.modeloContratado}"/>
+                            </p:column>
+
+                            <p:column filterBy="#{obj.grupoServicio}" headerText="Tipo de servicio"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.grupoServicio}" />
+                            </p:column>
+
+                            <p:column filterBy="#{obj.codServicio}" headerText="Código del servicio"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.codServicio}" />
+                            </p:column>
+                            
+                            <p:column filterBy="#{obj.servicio.nomServicio}" headerText="Nombre del servicio"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.servicio.nomServicio}"/>
+                            </p:column>
+                            
+                            <p:column filterBy="#{obj.valorContratado}" headerText="Valor base"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.valorContratado}"/>
+                            </p:column>
+                            
+                            <p:column filterBy="#{obj.porcVariacion}" headerText="Porcentaje variación"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.porcVariacion}"/>
+                            </p:column>
+                            
+                            <p:column filterBy="#{obj.valorTotal}" headerText="Valor contratado"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.valorTotal}"/>
+                            </p:column>
+                            
+                            <p:column filterBy="#{obj.obsServicio}" headerText="Observación del servicio"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.obsServicio}"/>
+                            </p:column>
+                            
+                            <p:column filterBy="#{obj.estado}" headerText="Estado de servicio"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.estado}"/>
+                            </p:column>
+                        </p:dataTable>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
 
             <p:dialog header="Servicios habilitados contratados" widgetVar="dialogoVerServicios" appendTo="@(body)" width="60%" modal="true">
                 <p:scrollPanel mode="native" style="height:500px">
@@ -351,7 +402,9 @@
                             </p:column>
 
                             <p:column filterBy="#{obj.fecFinal}" headerText="Fecha Final"   filterMatchMode="contains">
-                                <h:outputText value="#{obj.fecFinal}" />
+                                <h:outputText value="#{obj.fecFinal}" >
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </h:outputText>
                             </p:column>
 
                             <p:column filterBy="#{obj.municipio.codMunicipio}" headerText="Código del municipio"   filterMatchMode="contains">
@@ -406,6 +459,9 @@
 
                             <p:outputLabel style="font-weight: bold" value="Carácter territorial"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.caracterTerritorial}"/>
+                            
+                            <p:outputLabel style="font-weight: bold" value="Nivel de complejidad"/>
+                            <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.nivelComplejidad}"/>
 
                             <p:outputLabel style="font-weight: bold" value="Actividad económica"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.actividadEconomica}"/>
@@ -467,6 +523,12 @@
 
                             <p:column width="120" filterBy="#{obj.nomSede}" headerText="Nombre de sede"   filterMatchMode="contains">
                                 <h:outputText value="#{obj.nomSede}" />
+                            </p:column>
+                            
+                            <p:column width="120" filterBy="#{obj.fecIncripcion}" headerText="Fecha de inscripción"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.fecIncripcion}" >
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </h:outputText>
                             </p:column>
 
                             <p:column width="120" filterBy="#{obj.tipoPrestador}" headerText="Tipo de Prestador"   filterMatchMode="contains">

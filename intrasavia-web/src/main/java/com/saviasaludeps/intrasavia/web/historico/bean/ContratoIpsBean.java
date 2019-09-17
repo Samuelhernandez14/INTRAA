@@ -241,11 +241,25 @@ public class ContratoIpsBean extends Url {
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
         procesoFinal();
     }
+    
+    public void verServiciosDetalle(int _id) {
+        setObjeto(new CoContratoIps());
+        getObjeto().setId(_id);
+        super.setAccion(ACCION_ADICIONAL_1);
+        getcontratoIpsServicio().Accion(this);
+        if (this.objeto.getCoContratosIpsDetalleList() != null && this.objeto.getCoContratosIpsDetalleList().size() > 0) {
+            RequestContext.getCurrentInstance().update("frmVerServiciosDetalle");
+            RequestContext.getCurrentInstance().execute("PF('dialogoVerServiciosDetalle').show()");
+        } else {
+            addMensaje("No hay información de los detalle servicios");
+        }
+        procesoFinal();
+    }
 
     public void verServicios(int _id) {
         setObjeto(new CoContratoIps());
         getObjeto().setId(_id);
-        super.setAccion(ACCION_ADICIONAL_1);
+        super.setAccion(ACCION_ADICIONAL_2);
         getcontratoIpsServicio().Accion(this);
         if (this.objeto.getCoContratoIpsServicioHabilitadoList() != null && this.objeto.getCoContratoIpsServicioHabilitadoList().size() > 0) {
             RequestContext.getCurrentInstance().update("frmVerServicios");
@@ -255,10 +269,10 @@ public class ContratoIpsBean extends Url {
         }
         procesoFinal();
     }
-
+    
     public void verCobertura(int _id) {
         getObjeto().setId(_id);
-        super.setAccion(ACCION_ADICIONAL_2);
+        super.setAccion(ACCION_ADICIONAL_3);
         getcontratoIpsServicio().Accion(this);
         if (this.objeto.getCoContratoIpsCoberturaList() != null && this.objeto.getCoContratoIpsCoberturaList().size() > 0) {
             RequestContext.getCurrentInstance().update("frmVerCobertura");
@@ -271,7 +285,7 @@ public class ContratoIpsBean extends Url {
 
     public void verIPS(int _id) {
         getObjeto().setId(_id);
-        super.setAccion(ACCION_ADICIONAL_3);
+        super.setAccion(ACCION_ADICIONAL_4);
         getcontratoIpsServicio().Accion(this);
         if (this.objeto.getIpsSede() != null && this.objeto.getIpsSede().getIdIps() != null && this.objeto.getIpsSede().getIdIps().getNit() != null) {
             RequestContext.getCurrentInstance().update("frmVerIPS");

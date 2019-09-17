@@ -31,6 +31,7 @@ import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaConceptosContables
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaMunicipios;
 import com.saviasaludeps.intrasavia.negocio.historico.CuentaMedicaRemoto;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -161,7 +162,7 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
     public CmCuentaMedica consultar(int id) throws java.lang.Exception {
         CmCuentaMedica objRes = null;
         try {
-            objRes = castEntidadNegocio((CmCuentasMedicas) getEntityManager().find(CmCuentasMedicas.class, id), 1     );
+            objRes = castEntidadNegocio((CmCuentasMedicas) getEntityManager().find(CmCuentasMedicas.class, id), 1);
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -171,7 +172,7 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
         }
         return objRes;
     }
-    
+
     @Override
     public CmCuentaMedica consultarGlosas(int id) throws java.lang.Exception {
         CmCuentaMedica objRes = null;
@@ -277,8 +278,10 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
         obj.setTipoContrato(ent.getTipoContrato());
         obj.setIps(castEntidadNegocio(ent.getIdIps()));
         if (tipo == 1) {
-            obj.setCmCuentasMedicasDetallesList(castEntidadNegocio(ent.getCmCuentasMedicasDetallesList()));
-        }else if(tipo == 2){
+            List<CmCuentaMedicaDetalle> cmCuentasMedicasDetallesList = castEntidadNegocio(ent.getCmCuentasMedicasDetallesList());
+            cmCuentasMedicasDetallesList.sort(Comparator.comparing(CmCuentaMedicaDetalle::getItem));
+            obj.setCmCuentasMedicasDetallesList(cmCuentasMedicasDetallesList);
+        } else if (tipo == 2) {
             obj.setCmRespuestasGlosasList(castEntidadNegocio4(ent.getCmRespuestasGlosasList()));
         }
 

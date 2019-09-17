@@ -280,9 +280,84 @@ public class ContratoIpsServicio extends GenericoServicio implements ContratoIps
         obj.setObsModelo(ent.getObsModelo());
         obj.setCoContratoIpsCoberturaList(castEntidadNegocio(ent.getCoContratosIpsCoberturaList()));
         obj.setIpsSede(castEntidadNegocio(ent.getIdIpsSede(), false));
-//        obj.setCoContratosIpsDetalleList(castEntidadNegocio2(ent.getCoContratosIpsDetalleList()));
         obj.setCoContratoIpsAnexoList(castEntidadNegocio3(ent.getCoContratosIpsAnexosList()));
         obj.setCoContratoIpsServicioHabilitadoList(castEntidadNegocio4(ent.getCoContratosIpsServiciosHabilitadosList()));
+        return obj;
+    }
+    
+    public static CoContratoIps castEntidadNegocio3(CoContratosIps ent) {
+        CoContratoIps obj = new CoContratoIps();
+        obj.setId(ent.getIdContratoIps());
+        obj.setNumContrato(ent.getNumContrato());
+        obj.setRegional(ent.getRegional());
+        obj.setCodEps(ent.getCodEps());
+        obj.setRegimen(ent.getRegimen());
+        obj.setCodHabilitacion(ent.getCodHabilitacion());
+        obj.setComplejidad(ent.getComplejidad());
+        obj.setIpsPrimaria(ent.getIpsPrimaria());
+        obj.setAplicaAuditoriaConcurrente(ent.getAplicaAuditoriaConcurrente());
+        obj.setRecaudoCopago(ent.getRecaudoCopago());
+        obj.setValEjecutado(ent.getValEjecutado());
+        obj.setValAutorizado(ent.getValAutorizado());
+        obj.setDiasLimitePago(ent.getDiasLimitePago());
+        obj.setTipoAutorizacion(ent.getTipoAutorizacion());
+        obj.setEstadoContrato(ent.getEstadoContrato());
+        obj.setContratoLegalizado(ent.getContratoLegalizado());
+        obj.setDescuentoCopagoFactura(ent.getDescuentoCopagoFactura());
+        obj.setClaseContrato(ent.getClaseContrato());
+        obj.setMecanismoVerificacion(ent.getMecanismoVerificacion());
+        obj.setObjetoContractual(ent.getObjetoContractual());
+        obj.setEstadoCaratulaContrato(ent.getEstadoCaratulaContrato());
+        obj.setTipoMinuta(ent.getTipoMinuta());
+        obj.setNivelAtencioninred(ent.getNivelAtencioninred());
+        obj.setNivelComplejidadContrato(ent.getNivelComplejidadContrato());
+        obj.setAplicaPortabilidad(ent.getAplicaPortabilidad());
+        obj.setModeloContratado(ent.getModeloContratado());
+        obj.setNit(ent.getNit());
+        obj.setDigitoVerificacion(ent.getDigitoVerificacion());
+        obj.setRazonSocial(ent.getRazonSocial());
+        obj.setSedeContratada(ent.getSedeContratada());
+        obj.setDireccionSede(ent.getDireccionSede());
+        obj.setTelefonoSede(ent.getTelefonoSede());
+        obj.setFaxSede(ent.getFaxSede());
+        obj.setDireccionIps(ent.getDireccionIps());
+        obj.setTelefonoIps(ent.getTelefonoIps());
+        obj.setFaxIps(ent.getFaxIps());
+        obj.setContacto(ent.getContacto());
+        obj.setEmail(ent.getEmail());
+        obj.setTipoIdentificacion(ent.getTipoIdentificacion());
+        obj.setNumeroAdicion(ent.getNumeroAdicion());
+        obj.setFecInicio(ent.getFecInicio());
+        obj.setFecFinal(ent.getFecFinal());
+        obj.setNumAfiliados(ent.getNumAfiliados());
+        obj.setMonto(ent.getMonto());
+        obj.setCuantia(ent.getCuantia());
+        obj.setRegistroPresupuestal(ent.getRegistroPresupuestal());
+        obj.setCertPresupuestal(ent.getCertPresupuestal());
+        obj.setSupervisor(ent.getSupervisor());
+        obj.setObservacion(ent.getObservacion());
+        obj.setCuentaIps(ent.getCuentaIps());
+        obj.setEntidadFinanciera(ent.getEntidadFinanciera());
+        obj.setNumeroCta(ent.getNumeroCta());
+        obj.setCuentaEps(ent.getCuentaEps());
+        obj.setEntidadFinancieraEps(ent.getEntidadFinancieraEps());
+        obj.setNumCtaEps(ent.getNumCtaEps());
+        obj.setRepreLegalAdmin(ent.getRepreLegalAdmin());
+        obj.setTipoDocRepreLegalAdmin(ent.getTipoDocRepreLegalAdmin());
+        obj.setNumDocRepreLegalAdmin(ent.getNumDocRepreLegalAdmin());
+        obj.setRepreLegalIps(ent.getRepreLegalIps());
+        obj.setTipoDocRepreLegalIps(ent.getTipoDocRepreLegalIps());
+        obj.setNumDocRepreLegalIps(ent.getNumDocRepreLegalIps());
+        obj.setCargoRepreLegalEps(ent.getCargoRepreLegalEps());
+        obj.setEmailResponsableEps(ent.getEmailResponsableEps());
+        obj.setCargoRepreLegalIps(ent.getCargoRepreLegalIps());
+        obj.setEmailResponsableIps(ent.getEmailResponsableIps());
+        obj.setTipoContrato(ent.getTipoContrato());
+        obj.setManualTarifario(ent.getManualTarifario());
+        obj.setAplicaGlosaExtemporanea(ent.getAplicaGlosaExtemporanea());
+        obj.setObsModelo(ent.getObsModelo());
+        obj.setIpsSede(castEntidadNegocio(ent.getIdIpsSede(), false));
+        obj.setCoContratosIpsDetalleList(castEntidadNegocio2(ent.getCoContratosIpsDetalleList()));
         return obj;
     }
 
@@ -504,7 +579,11 @@ public class ContratoIpsServicio extends GenericoServicio implements ContratoIps
             obj.setRegional(ent.getRegional());
             obj.setModeloContratado(ent.getModeloContratado());
             obj.setCodServicio(ent.getCodServicio());
-            obj.setGrupoServicio(ent.getGrupoServicio());
+            if(ent.getGrupoServicio().equals("MANUAL MEDICAMENTOS")){
+                obj.setGrupoServicio("Medicamentos");
+            }else{
+                obj.setGrupoServicio("Procedimientos");
+            }
             obj.setFecInicial(ent.getFecInicial());
             obj.setFecFinal(ent.getFecFinal());
             obj.setPeriodoTarifa(ent.getPeriodoTarifa());
@@ -512,7 +591,12 @@ public class ContratoIpsServicio extends GenericoServicio implements ContratoIps
             obj.setPorcVariacion(ent.getPorcVariacion());
             obj.setObsServicio(ent.getObsServicio());
             obj.setEstado(ent.getEstado());
-            //obj.setContratoIps(ent.getIdContratoIps());
+            try {
+                Long res = ent.getValorContratado() * ent.getPorcVariacion().longValue();
+                obj.setValorTotal(ent.getValorContratado() + res);
+            } catch (Exception e) {
+                obj.setValorTotal(new Long(0));
+            }
             obj.setManualTarifario(castEntidadNegocio(ent.getIdManualTarifario()));
             if (ent.getIdServicio() != null) {
                 obj.setServicio(castEntidadNegocio(ent.getIdServicio()));
@@ -625,6 +709,21 @@ public class ContratoIpsServicio extends GenericoServicio implements ContratoIps
         CoContratoIps objRes = null;
         try {
             objRes = castEntidadNegocio2((CoContratosIps) getEntityManager().find(CoContratosIps.class, id));
+        } catch (NoResultException e) {
+            objRes = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return objRes;
+    }
+    
+    @Override
+    public CoContratoIps consultarDetalle(int id) throws java.lang.Exception {
+        CoContratoIps objRes = null;
+        try {
+            objRes = castEntidadNegocio3((CoContratosIps) getEntityManager().find(CoContratosIps.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {

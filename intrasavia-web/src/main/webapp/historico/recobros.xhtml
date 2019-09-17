@@ -30,9 +30,6 @@
                         <p:outputLabel value="Fecha de proceso"/>
                     </f:facet>
                     <f:facet id="frmRecobrosRight" name="right">
-                        <p:commandButton  icon="ui-icon-arrowthickstop-1-s" ajax="false">
-                                <p:dataExporter type="xls" target="tablaRegistros" fileName="recobros" pageOnly="true"/>
-                        </p:commandButton>
                         <p:commandButton rendered="#{recobroBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{recobroBean.refrescar()}" icon="ui-icon-refresh"/>
                     </f:facet>
                 </p:toolbar>
