@@ -54,6 +54,9 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CrContactos.findByRemisionCompleta", query = "SELECT c FROM CrContactos c WHERE c.remisionCompleta = :remisionCompleta")})
 public class CrContactos implements Serializable {
 
+    @OneToMany(mappedBy = "idContacto")
+    private List<CrContactosDatosClinicos> crContactosDatosClinicosList;
+
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -116,8 +119,6 @@ public class CrContactos implements Serializable {
     private List<CrContactosAnexos> crContactosAnexosList;
     @OneToMany(mappedBy = "idContacto")
     private List<CrContactosFallidos> crContactosFallidosList;
-    @OneToMany(mappedBy = "idContacto")
-    private List<CrDatosClinicos> crDatosClinicosList;
     @OneToMany(mappedBy = "idContacto")
     private List<CrAcciones> crAccionesList;
     @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
@@ -307,14 +308,6 @@ public class CrContactos implements Serializable {
         this.crContactosFallidosList = crContactosFallidosList;
     }
 
-    @XmlTransient
-    public List<CrDatosClinicos> getCrDatosClinicosList() {
-        return crDatosClinicosList;
-    }
-
-    public void setCrDatosClinicosList(List<CrDatosClinicos> crDatosClinicosList) {
-        this.crDatosClinicosList = crDatosClinicosList;
-    }
 
     @XmlTransient
     public List<CrAcciones> getCrAccionesList() {
@@ -380,6 +373,15 @@ public class CrContactos implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.CrContactos[ idContacto=" + idContacto + " ]";
+    }
+
+    @XmlTransient
+    public List<CrContactosDatosClinicos> getCrContactosDatosClinicosList() {
+        return crContactosDatosClinicosList;
+    }
+
+    public void setCrContactosDatosClinicosList(List<CrContactosDatosClinicos> crContactosDatosClinicosList) {
+        this.crContactosDatosClinicosList = crContactosDatosClinicosList;
     }
     
 }

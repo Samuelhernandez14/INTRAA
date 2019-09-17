@@ -86,6 +86,14 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "AfAfiliados.findByVictimaLey1448", query = "SELECT a FROM AfAfiliados a WHERE a.victimaLey1448 = :victimaLey1448")})
 public class AfAfiliados implements Serializable {
 
+    @OneToMany(mappedBy = "idAfiliado")
+    private List<AcAuditorias> acAuditoriasList;
+
+    @OneToMany(mappedBy = "idAfiliado")
+    private List<CtCtcMedicamentos> ctCtcMedicamentosList;
+    @OneToMany(mappedBy = "idAfiliado")
+    private List<CtCtcProcedimientos> ctCtcProcedimientosList;
+
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -812,6 +820,33 @@ public class AfAfiliados implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliados[ idAfiliado=" + idAfiliado + " ]";
+    }
+
+    @XmlTransient
+    public List<CtCtcMedicamentos> getCtCtcMedicamentosList() {
+        return ctCtcMedicamentosList;
+    }
+
+    public void setCtCtcMedicamentosList(List<CtCtcMedicamentos> ctCtcMedicamentosList) {
+        this.ctCtcMedicamentosList = ctCtcMedicamentosList;
+    }
+
+    @XmlTransient
+    public List<CtCtcProcedimientos> getCtCtcProcedimientosList() {
+        return ctCtcProcedimientosList;
+    }
+
+    public void setCtCtcProcedimientosList(List<CtCtcProcedimientos> ctCtcProcedimientosList) {
+        this.ctCtcProcedimientosList = ctCtcProcedimientosList;
+    }
+
+    @XmlTransient
+    public List<AcAuditorias> getAcAuditoriasList() {
+        return acAuditoriasList;
+    }
+
+    public void setAcAuditoriasList(List<AcAuditorias> acAuditoriasList) {
+        this.acAuditoriasList = acAuditoriasList;
     }
     
 }

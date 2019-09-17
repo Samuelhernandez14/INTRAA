@@ -19,7 +19,7 @@ public class MaEspecialidad extends Auditoria{
     private String nomEspecialidad;
     private String estEspecialidad;
     private Integer somEspecialidad;
-    private List<CrDatoClinico> crDatosClinicosList;
+    private List<CrContactoDatoClinico> crDatosClinicosList;
     private List<CrAccion> crAccionesList;
 //    private List<AuAnexo4> auAnexo4List;
 
@@ -66,11 +66,11 @@ public class MaEspecialidad extends Auditoria{
         this.somEspecialidad = somEspecialidad;
     }
 
-    public List<CrDatoClinico> getCrDatosClinicosList() {
+    public List<CrContactoDatoClinico> getCrDatosClinicosList() {
         return crDatosClinicosList;
     }
 
-    public void setCrDatosClinicosList(List<CrDatoClinico> crDatosClinicosList) {
+    public void setCrDatosClinicosList(List<CrContactoDatoClinico> crDatosClinicosList) {
         this.crDatosClinicosList = crDatosClinicosList;
     }
 

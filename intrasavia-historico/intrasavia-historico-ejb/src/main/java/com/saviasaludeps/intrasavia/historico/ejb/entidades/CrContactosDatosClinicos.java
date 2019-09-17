@@ -25,49 +25,49 @@ import javax.xml.bind.annotation.XmlRootElement;
  * @author Fabian Coronel
  */
 @Entity
-@Table(name = "cr_datos_clinicos")
+@Table(name = "cr_contactos_datos_clinicos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "CrDatosClinicos.findAll", query = "SELECT c FROM CrDatosClinicos c"),
-    @NamedQuery(name = "CrDatosClinicos.findByIdDatoClinico", query = "SELECT c FROM CrDatosClinicos c WHERE c.idDatoClinico = :idDatoClinico"),
-    @NamedQuery(name = "CrDatosClinicos.findByNumContacto", query = "SELECT c FROM CrDatosClinicos c WHERE c.numContacto = :numContacto"),
-    @NamedQuery(name = "CrDatosClinicos.findByDocumentoMedico", query = "SELECT c FROM CrDatosClinicos c WHERE c.documentoMedico = :documentoMedico"),
-    @NamedQuery(name = "CrDatosClinicos.findByRegistroMedico", query = "SELECT c FROM CrDatosClinicos c WHERE c.registroMedico = :registroMedico"),
-    @NamedQuery(name = "CrDatosClinicos.findByNombreMedico", query = "SELECT c FROM CrDatosClinicos c WHERE c.nombreMedico = :nombreMedico"),
-    @NamedQuery(name = "CrDatosClinicos.findByApellidoMedico", query = "SELECT c FROM CrDatosClinicos c WHERE c.apellidoMedico = :apellidoMedico"),
-    @NamedQuery(name = "CrDatosClinicos.findByCodDiagnostico", query = "SELECT c FROM CrDatosClinicos c WHERE c.codDiagnostico = :codDiagnostico"),
-    @NamedQuery(name = "CrDatosClinicos.findByCodDiagnosticoRelacionado1", query = "SELECT c FROM CrDatosClinicos c WHERE c.codDiagnosticoRelacionado1 = :codDiagnosticoRelacionado1"),
-    @NamedQuery(name = "CrDatosClinicos.findByCodDiagnosticoRelacionado2", query = "SELECT c FROM CrDatosClinicos c WHERE c.codDiagnosticoRelacionado2 = :codDiagnosticoRelacionado2"),
-    @NamedQuery(name = "CrDatosClinicos.findByCodEspecialidad", query = "SELECT c FROM CrDatosClinicos c WHERE c.codEspecialidad = :codEspecialidad"),
-    @NamedQuery(name = "CrDatosClinicos.findByTipoRemision", query = "SELECT c FROM CrDatosClinicos c WHERE c.tipoRemision = :tipoRemision"),
-    @NamedQuery(name = "CrDatosClinicos.findByObsDatosClinicos", query = "SELECT c FROM CrDatosClinicos c WHERE c.obsDatosClinicos = :obsDatosClinicos"),
-    @NamedQuery(name = "CrDatosClinicos.findByFrecuenciaCardiaca", query = "SELECT c FROM CrDatosClinicos c WHERE c.frecuenciaCardiaca = :frecuenciaCardiaca"),
-    @NamedQuery(name = "CrDatosClinicos.findByFrecuenciaRespiratoria", query = "SELECT c FROM CrDatosClinicos c WHERE c.frecuenciaRespiratoria = :frecuenciaRespiratoria"),
-    @NamedQuery(name = "CrDatosClinicos.findByTemperatura", query = "SELECT c FROM CrDatosClinicos c WHERE c.temperatura = :temperatura"),
-    @NamedQuery(name = "CrDatosClinicos.findByPresionArterial", query = "SELECT c FROM CrDatosClinicos c WHERE c.presionArterial = :presionArterial"),
-    @NamedQuery(name = "CrDatosClinicos.findBySistemaNeurologico", query = "SELECT c FROM CrDatosClinicos c WHERE c.sistemaNeurologico = :sistemaNeurologico"),
-    @NamedQuery(name = "CrDatosClinicos.findBySistemaOrgSentidos", query = "SELECT c FROM CrDatosClinicos c WHERE c.sistemaOrgSentidos = :sistemaOrgSentidos"),
-    @NamedQuery(name = "CrDatosClinicos.findBySistemaCardiovascular", query = "SELECT c FROM CrDatosClinicos c WHERE c.sistemaCardiovascular = :sistemaCardiovascular"),
-    @NamedQuery(name = "CrDatosClinicos.findBySistemaRespiratorio", query = "SELECT c FROM CrDatosClinicos c WHERE c.sistemaRespiratorio = :sistemaRespiratorio"),
-    @NamedQuery(name = "CrDatosClinicos.findBySistemaDigestivo", query = "SELECT c FROM CrDatosClinicos c WHERE c.sistemaDigestivo = :sistemaDigestivo"),
-    @NamedQuery(name = "CrDatosClinicos.findBySistemaGenitoUrinario", query = "SELECT c FROM CrDatosClinicos c WHERE c.sistemaGenitoUrinario = :sistemaGenitoUrinario"),
-    @NamedQuery(name = "CrDatosClinicos.findBySistemaOsteomuscular", query = "SELECT c FROM CrDatosClinicos c WHERE c.sistemaOsteomuscular = :sistemaOsteomuscular"),
-    @NamedQuery(name = "CrDatosClinicos.findByAyudaDiagnostica", query = "SELECT c FROM CrDatosClinicos c WHERE c.ayudaDiagnostica = :ayudaDiagnostica"),
-    @NamedQuery(name = "CrDatosClinicos.findByTratamiento", query = "SELECT c FROM CrDatosClinicos c WHERE c.tratamiento = :tratamiento"),
-    @NamedQuery(name = "CrDatosClinicos.findByConductaRemision", query = "SELECT c FROM CrDatosClinicos c WHERE c.conductaRemision = :conductaRemision"),
-    @NamedQuery(name = "CrDatosClinicos.findByPresionArterialDiastolica", query = "SELECT c FROM CrDatosClinicos c WHERE c.presionArterialDiastolica = :presionArterialDiastolica"),
-    @NamedQuery(name = "CrDatosClinicos.findByTalla", query = "SELECT c FROM CrDatosClinicos c WHERE c.talla = :talla"),
-    @NamedQuery(name = "CrDatosClinicos.findByPeso", query = "SELECT c FROM CrDatosClinicos c WHERE c.peso = :peso"),
-    @NamedQuery(name = "CrDatosClinicos.findByMaterna", query = "SELECT c FROM CrDatosClinicos c WHERE c.materna = :materna"),
-    @NamedQuery(name = "CrDatosClinicos.findByNeonato", query = "SELECT c FROM CrDatosClinicos c WHERE c.neonato = :neonato")})
-public class CrDatosClinicos implements Serializable {
+    @NamedQuery(name = "CrContactosDatosClinicos.findAll", query = "SELECT c FROM CrContactosDatosClinicos c"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findByIdContactoDatoClinico", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.idContactoDatoClinico = :idContactoDatoClinico"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findByNumContacto", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.numContacto = :numContacto"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findByDocumentoMedico", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.documentoMedico = :documentoMedico"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findByRegistroMedico", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.registroMedico = :registroMedico"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findByNombreMedico", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.nombreMedico = :nombreMedico"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findByApellidoMedico", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.apellidoMedico = :apellidoMedico"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findByCodDiagnostico", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.codDiagnostico = :codDiagnostico"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findByCodDiagnosticoRelacionado1", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.codDiagnosticoRelacionado1 = :codDiagnosticoRelacionado1"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findByCodDiagnosticoRelacionado2", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.codDiagnosticoRelacionado2 = :codDiagnosticoRelacionado2"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findByCodEspecialidad", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.codEspecialidad = :codEspecialidad"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findByTipoRemision", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.tipoRemision = :tipoRemision"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findByObsDatosClinicos", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.obsDatosClinicos = :obsDatosClinicos"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findByFrecuenciaCardiaca", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.frecuenciaCardiaca = :frecuenciaCardiaca"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findByFrecuenciaRespiratoria", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.frecuenciaRespiratoria = :frecuenciaRespiratoria"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findByTemperatura", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.temperatura = :temperatura"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findByPresionArterial", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.presionArterial = :presionArterial"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findBySistemaNeurologico", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.sistemaNeurologico = :sistemaNeurologico"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findBySistemaOrgSentidos", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.sistemaOrgSentidos = :sistemaOrgSentidos"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findBySistemaCardiovascular", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.sistemaCardiovascular = :sistemaCardiovascular"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findBySistemaRespiratorio", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.sistemaRespiratorio = :sistemaRespiratorio"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findBySistemaDigestivo", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.sistemaDigestivo = :sistemaDigestivo"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findBySistemaGenitoUrinario", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.sistemaGenitoUrinario = :sistemaGenitoUrinario"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findBySistemaOsteomuscular", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.sistemaOsteomuscular = :sistemaOsteomuscular"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findByAyudaDiagnostica", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.ayudaDiagnostica = :ayudaDiagnostica"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findByTratamiento", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.tratamiento = :tratamiento"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findByConductaRemision", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.conductaRemision = :conductaRemision"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findByPresionArterialDiastolica", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.presionArterialDiastolica = :presionArterialDiastolica"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findByTalla", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.talla = :talla"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findByPeso", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.peso = :peso"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findByMaterna", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.materna = :materna"),
+    @NamedQuery(name = "CrContactosDatosClinicos.findByNeonato", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.neonato = :neonato")})
+public class CrContactosDatosClinicos implements Serializable {
 
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
     @NotNull
-    @Column(name = "id_dato_clinico")
-    private Integer idDatoClinico;
+    @Column(name = "id_contacto_dato_clinico")
+    private Integer idContactoDatoClinico;
     @Column(name = "num_contacto")
     private BigInteger numContacto;
     @Size(max = 20)
@@ -173,19 +173,19 @@ public class CrDatosClinicos implements Serializable {
     @ManyToOne
     private MaEspecialidades idEspecialidad;
 
-    public CrDatosClinicos() {
+    public CrContactosDatosClinicos() {
     }
 
-    public CrDatosClinicos(Integer idDatoClinico) {
-        this.idDatoClinico = idDatoClinico;
+    public CrContactosDatosClinicos(Integer idContactoDatoClinico) {
+        this.idContactoDatoClinico = idContactoDatoClinico;
     }
 
-    public Integer getIdDatoClinico() {
-        return idDatoClinico;
+    public Integer getIdContactoDatoClinico() {
+        return idContactoDatoClinico;
     }
 
-    public void setIdDatoClinico(Integer idDatoClinico) {
-        this.idDatoClinico = idDatoClinico;
+    public void setIdContactoDatoClinico(Integer idContactoDatoClinico) {
+        this.idContactoDatoClinico = idContactoDatoClinico;
     }
 
     public BigInteger getNumContacto() {
@@ -471,18 +471,18 @@ public class CrDatosClinicos implements Serializable {
     @Override
     public int hashCode() {
         int hash = 0;
-        hash += (idDatoClinico != null ? idDatoClinico.hashCode() : 0);
+        hash += (idContactoDatoClinico != null ? idContactoDatoClinico.hashCode() : 0);
         return hash;
     }
 
     @Override
     public boolean equals(Object object) {
         // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof CrDatosClinicos)) {
+        if (!(object instanceof CrContactosDatosClinicos)) {
             return false;
         }
-        CrDatosClinicos other = (CrDatosClinicos) object;
-        if ((this.idDatoClinico == null && other.idDatoClinico != null) || (this.idDatoClinico != null && !this.idDatoClinico.equals(other.idDatoClinico))) {
+        CrContactosDatosClinicos other = (CrContactosDatosClinicos) object;
+        if ((this.idContactoDatoClinico == null && other.idContactoDatoClinico != null) || (this.idContactoDatoClinico != null && !this.idContactoDatoClinico.equals(other.idContactoDatoClinico))) {
             return false;
         }
         return true;
@@ -490,7 +490,7 @@ public class CrDatosClinicos implements Serializable {
 
     @Override
     public String toString() {
-        return "com.saviasaludeps.intrasavia.historico.ejb.entidades.CrDatosClinicos[ idDatoClinico=" + idDatoClinico + " ]";
+        return "com.saviasaludeps.intrasavia.historico.ejb.entidades.CrContactosDatosClinicos[ idContactoDatoClinico=" + idContactoDatoClinico + " ]";
     }
     
 }

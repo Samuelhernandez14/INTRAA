@@ -8,7 +8,7 @@ package com.saviasaludeps.intrasavia.web.historico.servicio;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliado;
 import com.saviasaludeps.intrasavia.dominio.historico.CrContacto;
-import com.saviasaludeps.intrasavia.dominio.historico.CrDatoClinico;
+import com.saviasaludeps.intrasavia.dominio.historico.CrContactoDatoClinico;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.historico.CentroReguladorRemoto;
 import com.saviasaludeps.intrasavia.negocio.historico.CentroReguladorRemoto;
@@ -57,6 +57,7 @@ public class CentroReguladorServicioImpl extends AccionesBO implements CentroReg
                     borrar(bean);
                     break;
                 case Url.ACCION_ADICIONAL_1:
+                    ver(bean);
                     break;
                 case Url.ACCION_ADICIONAL_2:
                     break;
@@ -90,7 +91,7 @@ public class CentroReguladorServicioImpl extends AccionesBO implements CentroReg
 
     private void crear(CentroReguladorBean bean) {
         try {
-            bean.setObjeto(new CrDatoClinico());
+            bean.setObjeto(new CrContactoDatoClinico());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

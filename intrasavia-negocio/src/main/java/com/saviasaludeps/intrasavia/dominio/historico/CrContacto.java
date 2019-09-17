@@ -35,7 +35,7 @@ public class CrContacto extends Auditoria{
     private String remisionCompleta;
     private List<CrContactoAnexo> crContactosAnexosList;
     private List<CrContactoFallido> crContactosFallidosList;
-    private List<CrDatoClinico> crDatosClinicosList;
+    private List<CrContactoDatoClinico> crDatosClinicosList;
     private List<CrAccion> crAccionesList;
     private AfAfiliado afiliado;
 //    private AuAnexo4 idAnexo4;
@@ -205,11 +205,11 @@ public class CrContacto extends Auditoria{
         this.crContactosFallidosList = crContactosFallidosList;
     }
 
-    public List<CrDatoClinico> getCrDatosClinicosList() {
+    public List<CrContactoDatoClinico> getCrDatosClinicosList() {
         return crDatosClinicosList;
     }
 
-    public void setCrDatosClinicosList(List<CrDatoClinico> crDatosClinicosList) {
+    public void setCrDatosClinicosList(List<CrContactoDatoClinico> crDatosClinicosList) {
         this.crDatosClinicosList = crDatosClinicosList;
     }
 

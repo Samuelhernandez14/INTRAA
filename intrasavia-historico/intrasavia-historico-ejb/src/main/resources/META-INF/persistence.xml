@@ -51,6 +51,23 @@
     <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.AuAnexo3</class>
     <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.MaGruposServicios</class>
     <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.AuAnexo4Anexos</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.CtMipresEvaluacionComplementarios</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.CtCtcMedicamentos</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.CtMipresPrescripcionTutelas</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.CtMipresPrescripcion</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.CtMipresEvaluacionMedicamentos</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.CtMipresEvaluacionNutricionales</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.CtMipresEvaluacionDispositivos</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.CtMipresEvaluacionProcedimientos</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.CtCtcProcedimientos</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.AcAuditoriasCambiosUbicaciones</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.AcAuditoriasObjecionesGlosas</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.AcAuditoriasAtenciones</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.AcAuditoriasEventosAdversos</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.AcAuditoriasProcedimientos</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.AcAuditorias</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.AcAuditoriasEvoluciones</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.CrContactosDatosClinicos</class>
     <exclude-unlisted-classes>false</exclude-unlisted-classes>
     <properties>
       <property name="hibernate.dialect" value="org.hibernate.dialect.SQLServer2008Dialect"/>

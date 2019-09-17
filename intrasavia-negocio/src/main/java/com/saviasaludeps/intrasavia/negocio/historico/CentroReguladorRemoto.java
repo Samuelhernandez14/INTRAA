@@ -6,7 +6,7 @@
 package com.saviasaludeps.intrasavia.negocio.historico;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.dominio.historico.CrDatoClinico;
+import com.saviasaludeps.intrasavia.dominio.historico.CrContactoDatoClinico;
 import java.util.List;
 
 /**
@@ -29,7 +29,7 @@ public interface CentroReguladorRemoto {
      * @return
      * @throws Exception 
      */
-    List<CrDatoClinico> consultarLista(ParamConsulta paramConsulta) throws Exception;
+    List<CrContactoDatoClinico> consultarLista(ParamConsulta paramConsulta) throws Exception;
     
     /**
      * Método para consultar un registro por ID
@@ -37,7 +37,7 @@ public interface CentroReguladorRemoto {
      * @return (ReConciliacionRecobros) cargado
      * @throws java.lang.Exception
      */
-    CrDatoClinico consultar(int id) throws Exception;
+    CrContactoDatoClinico consultar(int id) throws Exception;
     
     /**
      * Método para crear una nuevo registro
@@ -45,14 +45,14 @@ public interface CentroReguladorRemoto {
      * @return (int) id del registro generado
      * @throws java.lang.Exception
      */
-    int insertar(CrDatoClinico obj) throws Exception;
+    int insertar(CrContactoDatoClinico obj) throws Exception;
     
     /**
      * Método para actualizar la información de un registro
      * @param obj (CrDatoClinicos)
      * @throws java.lang.Exception
      */
-    void actualizar(CrDatoClinico obj) throws Exception;
+    void actualizar(CrContactoDatoClinico obj) throws Exception;
     
     /**
      * Método para eliminar un registro
@@ -60,7 +60,7 @@ public interface CentroReguladorRemoto {
      * @return (CrDatoClinicos) La persistencia del objeto eliminado
      * @throws java.lang.Exception
      */
-    CrDatoClinico eliminar(int id) throws Exception;
+    CrContactoDatoClinico eliminar(int id) throws Exception;
     
     /**
      * Consultar todas las CrDatoClinicos
@@ -68,7 +68,7 @@ public interface CentroReguladorRemoto {
      * @return
      * @throws Exception 
      */
-    List<CrDatoClinico> consultarTodos(int empresaId) throws Exception;
+    List<CrContactoDatoClinico> consultarTodos(int empresaId) throws Exception;
     
     /**
      * Valida si el valor del  filtro de la conciliación es una conciliación en la base de datos. 

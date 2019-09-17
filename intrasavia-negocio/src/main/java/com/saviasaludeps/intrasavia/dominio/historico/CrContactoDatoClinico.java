@@ -12,7 +12,7 @@ import java.math.BigInteger;
  *
  * @author Fabian Coronel
  */
-public class CrDatoClinico extends Auditoria{
+public class CrContactoDatoClinico extends Auditoria{
 
     private Integer id;
     private BigInteger numContacto;
@@ -51,7 +51,7 @@ public class CrDatoClinico extends Auditoria{
     private MaDiagnostico diagnostico2;
     private MaEspecialidad especialidad;
 
-    public CrDatoClinico() {
+    public CrContactoDatoClinico() {
     }
 
     public Integer getId() {

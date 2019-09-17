@@ -50,6 +50,7 @@ public class CuentaMedicaServicioImpl extends AccionesBO implements CuentaMedica
                     borrar(bean);
                     break;
                 case Url.ACCION_ADICIONAL_1:
+                    verGlosas(bean);
                     break;
                 case Url.ACCION_ADICIONAL_2:
                     break;
@@ -77,6 +78,14 @@ public class CuentaMedicaServicioImpl extends AccionesBO implements CuentaMedica
     private void ver(CuentaMedicaBean bean) {
         try {
             bean.setObjeto(getRecobrosRemotoHistorico().consultar(bean.getObjeto().getId()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void verGlosas(CuentaMedicaBean bean) {
+        try {
+            bean.setObjeto(getRecobrosRemotoHistorico().consultarGlosas(bean.getObjeto().getId()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

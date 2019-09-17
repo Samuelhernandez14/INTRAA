@@ -8,6 +8,8 @@ package com.saviasaludeps.intrasavia.web.historico.bean;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
 import com.saviasaludeps.intrasavia.dominio.historico.CmCuentaMedica;
+import com.saviasaludeps.intrasavia.dominio.historico.CmCuentaMedicaDetalle;
+import com.saviasaludeps.intrasavia.dominio.historico.CmRespuestaGlosa;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
@@ -34,6 +36,8 @@ public class CuentaMedicaBean extends Url {
 
     private CuentaMedicaServicioIface vendedorServicio;
     private CmCuentaMedica objeto;
+    private List<CmCuentaMedicaDetalle> objetoFilter;
+    private List<CmRespuestaGlosa> objetoFilter2;
     private List<CmCuentaMedica> registros;
     private LazyDataModel<CmCuentaMedica> lazyCuentaMedica;
     private List<Contrato> listaContratos;
@@ -220,6 +224,22 @@ public class CuentaMedicaBean extends Url {
         super.setAccion(Url.ACCION_LISTAR);
         getCuentaMedicaServicio().Accion(this);
     }
+
+    public List<CmCuentaMedicaDetalle> getObjetoFilter() {
+        return objetoFilter;
+    }
+
+    public void setObjetoFilter(List<CmCuentaMedicaDetalle> objetoFilter) {
+        this.objetoFilter = objetoFilter;
+    }
+
+    public List<CmRespuestaGlosa> getObjetoFilter2() {
+        return objetoFilter2;
+    }
+
+    public void setObjetoFilter2(List<CmRespuestaGlosa> objetoFilter2) {
+        this.objetoFilter2 = objetoFilter2;
+    }
     
     public void ver(int _id) {
         getObjeto().setId(_id);
@@ -236,7 +256,7 @@ public class CuentaMedicaBean extends Url {
     
     public void verRespuesta(int _id) {
         getObjeto().setId(_id);
-        super.setAccion(ACCION_VER);
+        super.setAccion(ACCION_ADICIONAL_1);
         getCuentaMedicaServicio().Accion(this);
         if(this.objeto.getCmRespuestasGlosasList() != null && this.objeto.getCmRespuestasGlosasList().size() > 0) {
             RequestContext.getCurrentInstance().update("frmVerGlosas");

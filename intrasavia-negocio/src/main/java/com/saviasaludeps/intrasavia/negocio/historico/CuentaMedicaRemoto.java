@@ -39,6 +39,15 @@ public interface CuentaMedicaRemoto {
      */
     CmCuentaMedica consultar(int id) throws Exception;
     
+     /**
+     * Método para consultar un registro por ID
+     * @param id
+     * @return (ReConciliacionRecobros) cargado
+     * @throws java.lang.Exception
+     */
+    CmCuentaMedica consultarGlosas(int id) throws Exception;
+    
+    
     /**
      * Método para crear una nuevo registro
      * @param obj (ReConciliacionRecobros)

@@ -35,6 +35,9 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MaConceptosContables.findByNomConceptoContable", query = "SELECT m FROM MaConceptosContables m WHERE m.nomConceptoContable = :nomConceptoContable")})
 public class MaConceptosContables implements Serializable {
 
+    @Column(name = "res019_a1")
+    private Integer res019A1;
+
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -152,6 +155,14 @@ public class MaConceptosContables implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.MaConceptosContables[ idConceptoContable=" + idConceptoContable + " ]";
+    }
+
+    public Integer getRes019A1() {
+        return res019A1;
+    }
+
+    public void setRes019A1(Integer res019A1) {
+        this.res019A1 = res019A1;
     }
     
 }

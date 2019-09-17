@@ -33,6 +33,22 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MaGruposServicios.findByNomGrupoServicio", query = "SELECT m FROM MaGruposServicios m WHERE m.nomGrupoServicio = :nomGrupoServicio")})
 public class MaGruposServicios implements Serializable {
 
+    @OneToMany(mappedBy = "idGrupoServicio")
+    private List<AcAuditoriasProcedimientos> acAuditoriasProcedimientosList;
+    @OneToMany(mappedBy = "idGrupoServicio")
+    private List<AcAuditoriasEvoluciones> acAuditoriasEvolucionesList;
+
+    @OneToMany(mappedBy = "idGrupoServicio")
+    private List<CtMipresEvaluacionNutricionales> ctMipresEvaluacionNutricionalesList;
+    @OneToMany(mappedBy = "idGrupoServicio")
+    private List<CtMipresEvaluacionDispositivos> ctMipresEvaluacionDispositivosList;
+    @OneToMany(mappedBy = "idGrupoServicio")
+    private List<CtMipresEvaluacionMedicamentos> ctMipresEvaluacionMedicamentosList;
+    @OneToMany(mappedBy = "idGrupoServicio")
+    private List<CtMipresEvaluacionProcedimientos> ctMipresEvaluacionProcedimientosList;
+    @OneToMany(mappedBy = "idGrupoServicio")
+    private List<CtMipresEvaluacionComplementarios> ctMipresEvaluacionComplementariosList;
+
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -107,6 +123,69 @@ public class MaGruposServicios implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.MaGruposServicios[ idGrupoServicio=" + idGrupoServicio + " ]";
+    }
+
+    @XmlTransient
+    public List<CtMipresEvaluacionNutricionales> getCtMipresEvaluacionNutricionalesList() {
+        return ctMipresEvaluacionNutricionalesList;
+    }
+
+    public void setCtMipresEvaluacionNutricionalesList(List<CtMipresEvaluacionNutricionales> ctMipresEvaluacionNutricionalesList) {
+        this.ctMipresEvaluacionNutricionalesList = ctMipresEvaluacionNutricionalesList;
+    }
+
+    @XmlTransient
+    public List<CtMipresEvaluacionDispositivos> getCtMipresEvaluacionDispositivosList() {
+        return ctMipresEvaluacionDispositivosList;
+    }
+
+    public void setCtMipresEvaluacionDispositivosList(List<CtMipresEvaluacionDispositivos> ctMipresEvaluacionDispositivosList) {
+        this.ctMipresEvaluacionDispositivosList = ctMipresEvaluacionDispositivosList;
+    }
+
+    @XmlTransient
+    public List<CtMipresEvaluacionMedicamentos> getCtMipresEvaluacionMedicamentosList() {
+        return ctMipresEvaluacionMedicamentosList;
+    }
+
+    public void setCtMipresEvaluacionMedicamentosList(List<CtMipresEvaluacionMedicamentos> ctMipresEvaluacionMedicamentosList) {
+        this.ctMipresEvaluacionMedicamentosList = ctMipresEvaluacionMedicamentosList;
+    }
+
+    @XmlTransient
+    public List<CtMipresEvaluacionProcedimientos> getCtMipresEvaluacionProcedimientosList() {
+        return ctMipresEvaluacionProcedimientosList;
+    }
+
+    public void setCtMipresEvaluacionProcedimientosList(List<CtMipresEvaluacionProcedimientos> ctMipresEvaluacionProcedimientosList) {
+        this.ctMipresEvaluacionProcedimientosList = ctMipresEvaluacionProcedimientosList;
+    }
+
+    @XmlTransient
+    public List<CtMipresEvaluacionComplementarios> getCtMipresEvaluacionComplementariosList() {
+        return ctMipresEvaluacionComplementariosList;
+    }
+
+    public void setCtMipresEvaluacionComplementariosList(List<CtMipresEvaluacionComplementarios> ctMipresEvaluacionComplementariosList) {
+        this.ctMipresEvaluacionComplementariosList = ctMipresEvaluacionComplementariosList;
+    }
+
+    @XmlTransient
+    public List<AcAuditoriasProcedimientos> getAcAuditoriasProcedimientosList() {
+        return acAuditoriasProcedimientosList;
+    }
+
+    public void setAcAuditoriasProcedimientosList(List<AcAuditoriasProcedimientos> acAuditoriasProcedimientosList) {
+        this.acAuditoriasProcedimientosList = acAuditoriasProcedimientosList;
+    }
+
+    @XmlTransient
+    public List<AcAuditoriasEvoluciones> getAcAuditoriasEvolucionesList() {
+        return acAuditoriasEvolucionesList;
+    }
+
+    public void setAcAuditoriasEvolucionesList(List<AcAuditoriasEvoluciones> acAuditoriasEvolucionesList) {
+        this.acAuditoriasEvolucionesList = acAuditoriasEvolucionesList;
     }
     
 }

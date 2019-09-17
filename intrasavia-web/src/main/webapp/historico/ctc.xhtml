@@ -1,0 +1,211 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <ui:define name="bodyJR">
+        <center>
+            <h:form id="frmCtcs">
+                <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="#{ctcBean.modulo.descripcion}">#{ctcBean.modulo.nombre}</span>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{ctcBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{ctcBean.refrescar()}" icon="ui-icon-refresh"/>
+                    </f:facet>
+                </p:toolbar>
+                <p:dataTable var="obj" value="#{ctcBean.lazyCtc}" paginator="true" rows="#{ctcBean.tamanoPagina}" 
+                             emptyMessage="No se encontraron registros"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                             widgetVar="tablaWidget"
+                             style="font-size:11px;"
+                             scrollable="true"
+                             scrollWidth="100%"
+                             rowKey="#{obj.id}" reflow="true">
+
+                    <p:column width="50" style="text-align: center;">
+                        <f:facet name="header">
+                            <h:outputText value="Acciones"/>
+                        </f:facet>    
+                        <p:commandButton rendered="#{ctcBean.accionVer}" title="Ver" actionListener="#{ctcBean.ver(obj.id)}" icon="ui-icon-search"/>
+                    </p:column>
+                    
+                    <p:column width="120" headerText="Tipo documento" sortBy="#{obj.afiliado.codTipoDocumento}" filterBy="#{obj.afiliado.codTipoDocumento}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{ctcBean.listaTiposDocumento}" var="tipo" itemValue="#{tipo.valor}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{ctcBean.getTipoDocumento(obj.afiliado.codTipoDocumento)} "/>
+                    </p:column>
+
+                    <p:column width="120" headerText="Documento" sortBy="#{obj.afiliado.documento}" filterBy="#{obj.afiliado.documento}">
+                        <f:facet name="filter">
+                            <p:inputText label="Numero de documento" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.afiliado.documento} " title="#{obj.afiliado.documento}"/>
+                    </p:column>
+
+                    <p:column width="120" headerText="Número de acta" sortBy="#{obj.numeroActa}" filterBy="#{obj.numeroActa}">
+                        <f:facet name="filter">
+                            <p:inputText label="Número de acta" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.numeroActa}" title="#{obj.numeroActa}"/>
+                    </p:column>
+                    
+                    <p:column width="120" headerText="Número de caso" sortBy="#{obj.numeroCaso}" filterBy="#{obj.numeroCaso}">
+                        <f:facet name="filter">
+                            <p:inputText label="Número de caso" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.numeroCaso}" title="#{obj.numeroCaso}"/>
+                    </p:column>
+                    
+                    <p:column width="120" headerText="Tratamiento" sortBy="#{obj.tratamiento}" filterBy="#{obj.tratamiento}">
+                        <f:facet name="filter">
+                            <p:inputText label="Tratamiento" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.tratamiento}" title="#{obj.tratamiento}"/>
+                    </p:column>
+                    
+                    <p:column width="120" headerText="Fecha acta" sortBy="#{obj.fecActa}">
+                        <h:outputText value="#{obj.fecActa}" >
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+                    
+                    <p:column width="120" headerText="Procedimiento" sortBy="#{obj.nomServicio}}" filterBy="#{obj.nomServicio}">
+                        <f:facet name="filter">
+                            <p:inputText label="Procedimiento" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.nomServicio}" title="#{obj.nomServicio}"/>
+                    </p:column>
+
+                    
+
+                    <p:column width="200" headerText="IPS sede tratante" sortBy="#{obj.ipsSedeTratante}" filterBy="#{obj.ipsSedeTratante}">
+                        <f:facet name="filter">
+                            <p:inputText label="IPS sede tratante" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.ipsSedeTratante}" />
+                    </p:column>
+                    
+                    <p:column width="120" headerText="Cantidad" sortBy="#{obj.cantidad}}" filterBy="#{obj.cantidad}">
+                        <f:facet name="filter">
+                            <p:inputText label="Cantidad" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.cantidad}" title="#{obj.cantidad}"/>
+                    </p:column>
+                    
+                    <p:column width="120" headerText="Conclusión" sortBy="#{obj.conclusion}}" filterBy="#{obj.conclusion}">
+                        <f:facet name="filter">
+                            <p:inputText label="Conclusión" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.conclusion}" title="#{obj.conclusion}"/>
+                    </p:column>
+                    
+                    <p:column width="120" headerText="Fecha  orden médica" sortBy="#{obj.fecOrdenMedica}">
+                        <h:outputText value="#{obj.fecOrdenMedica}" >
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+                    
+                    <p:column width="120" headerText="Justificación" sortBy="#{obj.justificacion}}" filterBy="#{obj.justificacion}">
+                        <f:facet name="filter">
+                            <p:inputText label="Justificación" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.justificacion}" title="#{obj.justificacion}"/>
+                    </p:column>
+                </p:dataTable>
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                    <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
+                </p:confirmDialog>
+            </h:form>
+
+            <p:dialog header="Datos adicionales" widgetVar="dialogoVer" appendTo="@(body)" width="60%"  modal="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmVer">
+                        <div class="ui-fluid">
+                            <p:dataTable var="obj" value="#{ctcBean.objeto.coContratoIpsCoberturaList}" widgetVar="anexoTable"
+                                     emptyMessage="No se encontraron Cobertura con los criterios dados" filteredValue="#{ctcBean.objetoFilter}">
+
+                            <p:column filterBy="#{obj.numContrato}" headerText="Número del contrato"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.numContrato}">
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </h:outputText>
+                            </p:column>
+
+                            <p:column filterBy="#{obj.fecInicio}" headerText="Fecha Inicial"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.fecInicio}">
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </h:outputText>
+                            </p:column>
+
+                            <p:column filterBy="#{obj.fecFinal}" headerText="Fecha Final"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.fecFinal}" />
+                            </p:column>
+
+                            <p:column filterBy="#{obj.municipio.codMunicipio}" headerText="Código del municipio"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.municipio.codMunicipio}" />
+                            </p:column>
+
+                            <p:column filterBy="#{obj.municipio.nomMunicipio}" headerText="Nombre del Municipio"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.municipio.nomMunicipio}" />
+                            </p:column>
+                        </p:dataTable>
+                        </div>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+
+            <p:dialog header="Plan y altocosto" widgetVar="dialogoVerPlan" appendTo="@(body)" width="60%" modal="true">
+                <h:form id="frmVerPlan">
+                    <div class="ui-fluid">
+
+                    </div>
+                </h:form>
+            </p:dialog>
+
+            <p:dialog header="Posibles portabilidades" widgetVar="dialogoVerPortabilidades" appendTo="@(body)" width="60%" modal="true">
+                <h:form id="frmVerPortabilidades">
+                    <div class="ui-fluid">
+
+                    </div>
+                </h:form>
+            </p:dialog>
+        </center>
+    </ui:define>
+</ui:composition>

@@ -145,7 +145,7 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
                     .setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP)
                     .getResultList();
             for (CmCuentasMedicas cmCuentasMedicas : list) {
-                listResult.add(castEntidadNegocio(cmCuentasMedicas, true));
+                listResult.add(castEntidadNegocio(cmCuentasMedicas, 0));
             }
         } catch (NoResultException e) {
             listResult = new ArrayList();
@@ -161,7 +161,22 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
     public CmCuentaMedica consultar(int id) throws java.lang.Exception {
         CmCuentaMedica objRes = null;
         try {
-            objRes = castEntidadNegocio((CmCuentasMedicas) getEntityManager().find(CmCuentasMedicas.class, id), false);
+            objRes = castEntidadNegocio((CmCuentasMedicas) getEntityManager().find(CmCuentasMedicas.class, id), 1     );
+        } catch (NoResultException e) {
+            objRes = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return objRes;
+    }
+    
+    @Override
+    public CmCuentaMedica consultarGlosas(int id) throws java.lang.Exception {
+        CmCuentaMedica objRes = null;
+        try {
+            objRes = castEntidadNegocio((CmCuentasMedicas) getEntityManager().find(CmCuentasMedicas.class, id), 2);
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -225,7 +240,7 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
         return res;
     }
 
-    public static CmCuentaMedica castEntidadNegocio(CmCuentasMedicas ent, boolean listar) {
+    public static CmCuentaMedica castEntidadNegocio(CmCuentasMedicas ent, int tipo) {
         CmCuentaMedica obj = new CmCuentaMedica();
         obj.setId(ent.getIdCuentaMedica());
         obj.setNumRadica(ent.getNumRadica());
@@ -261,8 +276,9 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
         obj.setValorNotaCredito(ent.getValorNotaCredito());
         obj.setTipoContrato(ent.getTipoContrato());
         obj.setIps(castEntidadNegocio(ent.getIdIps()));
-        if (!listar) {
+        if (tipo == 1) {
             obj.setCmCuentasMedicasDetallesList(castEntidadNegocio(ent.getCmCuentasMedicasDetallesList()));
+        }else if(tipo == 2){
             obj.setCmRespuestasGlosasList(castEntidadNegocio4(ent.getCmRespuestasGlosasList()));
         }
 
@@ -382,13 +398,13 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
             obj.setObsGlosa5(ent.getObsGlosa5());
             obj.setObsGlosa6(ent.getObsGlosa6());
             obj.setObsGlosaParcial(ent.getObsGlosaParcial());
-            obj.setObsGlosaTotal(ent.getClaseGlosa() != null ? ent.getClaseGlosa().trim() :"" 
-                    + ent.getObsGlosa1() != null? "-"+ent.getObsGlosa1().trim(): ""
-                    + ent.getObsGlosa2() != null? "-"+ent.getObsGlosa2().trim(): ""
-                    + ent.getObsGlosa3() != null? "-"+ent.getObsGlosa3().trim(): ""
-                    + ent.getObsGlosa4() != null? "-"+ent.getObsGlosa4().trim(): ""
-                    + ent.getObsGlosa5() != null? "-"+ent.getObsGlosa5().trim(): ""
-                    + ent.getObsGlosa6() != null? "-"+ent.getObsGlosa6().trim(): ""
+            obj.setObsGlosaTotal(ent.getClaseGlosa() != null ? ent.getClaseGlosa().trim() : ""
+                    + ent.getObsGlosa1() != null ? "-" + ent.getObsGlosa1().trim() : ""
+                            + ent.getObsGlosa2() != null ? "-" + ent.getObsGlosa2().trim() : ""
+                                    + ent.getObsGlosa3() != null ? "-" + ent.getObsGlosa3().trim() : ""
+                                            + ent.getObsGlosa4() != null ? "-" + ent.getObsGlosa4().trim() : ""
+                                                    + ent.getObsGlosa5() != null ? "-" + ent.getObsGlosa5().trim() : ""
+                                                            + ent.getObsGlosa6() != null ? "-" + ent.getObsGlosa6().trim() : ""
             );
 //            obj.setCuentaMedicaDetalle(ent.getCuentaMedicaDetalle());
             objList.add(obj);
@@ -412,6 +428,7 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
             obj.setIdDiagnosticoRel3(ent.getIdDiagnosticoRel3());
             obj.setCodDiagnosticoRelacionado3(ent.getCodDiagnosticoRelacionado3());
 //            obj.setCuentaMedicaDetalle(ent.getCuentaMedicaDetalle());
+            objList.add(obj);
         }
         return objList;
     }

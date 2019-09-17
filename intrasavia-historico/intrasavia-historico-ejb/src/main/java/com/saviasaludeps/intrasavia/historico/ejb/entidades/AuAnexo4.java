@@ -84,6 +84,11 @@ import javax.xml.bind.annotation.XmlTransient;
 public class AuAnexo4 implements Serializable {
 
     @OneToMany(mappedBy = "idAnexo4")
+    private List<CtCtcMedicamentos> ctCtcMedicamentosList;
+    @OneToMany(mappedBy = "idAnexo4")
+    private List<CtCtcProcedimientos> ctCtcProcedimientosList;
+
+    @OneToMany(mappedBy = "idAnexo4")
     private List<AuAnexo4Anexos> auAnexo4AnexosList;
 
     private static final long serialVersionUID = 1L;
@@ -731,6 +736,24 @@ public class AuAnexo4 implements Serializable {
 
     public void setAuAnexo4AnexosList(List<AuAnexo4Anexos> auAnexo4AnexosList) {
         this.auAnexo4AnexosList = auAnexo4AnexosList;
+    }
+
+    @XmlTransient
+    public List<CtCtcMedicamentos> getCtCtcMedicamentosList() {
+        return ctCtcMedicamentosList;
+    }
+
+    public void setCtCtcMedicamentosList(List<CtCtcMedicamentos> ctCtcMedicamentosList) {
+        this.ctCtcMedicamentosList = ctCtcMedicamentosList;
+    }
+
+    @XmlTransient
+    public List<CtCtcProcedimientos> getCtCtcProcedimientosList() {
+        return ctCtcProcedimientosList;
+    }
+
+    public void setCtCtcProcedimientosList(List<CtCtcProcedimientos> ctCtcProcedimientosList) {
+        this.ctCtcProcedimientosList = ctCtcProcedimientosList;
     }
     
 }

@@ -57,7 +57,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
         try {
             String strQuery = "SELECT COUNT(a) FROM AfAfiliados a "
                     + "WHERE 1 = 1 ";
-             if (paramConsulta.getFiltros() != null) {
+            if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "contratoAfil":
@@ -82,7 +82,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
                             strQuery += "AND a.estadoCivil like '" + (String) e.getValue() + "%' ";
                             break;
                         case "municipio.nomMunicipio":
-                            strQuery += "AND a.municipio.nomMunicipio like '" + (String) e.getValue() + "%' ";
+                            strQuery += "AND a.idCodMunicipio.nomMunicipio like '" + (String) e.getValue() + "%' ";
                             break;
                         case "nomZonaGeografica":
                             strQuery += "AND a.nomZonaGeografica like '" + (String) e.getValue() + "%' ";
@@ -151,7 +151,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
                             strQuery += "AND a.estadoCivil like '" + (String) e.getValue() + "%' ";
                             break;
                         case "municipio.nomMunicipio":
-                            strQuery += "AND a.municipio.nomMunicipio like '" + (String) e.getValue() + "%' ";
+                            strQuery += "AND a.idCodMunicipio.nomMunicipio like '" + (String) e.getValue() + "%' ";
                             break;
                         case "nomZonaGeografica":
                             strQuery += "AND a.nomZonaGeografica like '" + (String) e.getValue() + "%' ";
@@ -177,11 +177,11 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
                     }
                 }
             }
-            
+
             if (paramConsulta.getOrden() != null) {
                 String paramCons = paramConsulta.getOrden().replace("municipio", "idCodMunicipio");
                 paramCons = paramConsulta.getOrden().replace("tipoDiscapacidad", "idTipoDiscapacidad");
-                strQuery += "ORDER BY a." +paramCons  + " "
+                strQuery += "ORDER BY a." + paramCons + " "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             }
             List<AfAfiliados> list = getEntityManager().createQuery(strQuery)
@@ -189,12 +189,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .getResultList();
             for (AfAfiliados afiliados : list) {
-                afiliados.getAfAfiliadosDatosAdicionalesList().toString();
-                afiliados.getAfAfiliadosPortabilidadList().toString();
-                afiliados.getAfAfiliadosPlanList().toString();
-                afiliados.getAfAfiliadosContributivoList().toString();
-                afiliados.getAfAfiliadosAltoCostoList().toString();
-                listResult.add(castEntidadNegocio(afiliados));
+                listResult.add(castEntidadNegocio(afiliados, true));
             }
         } catch (NoResultException e) {
             listResult = new ArrayList();
@@ -205,12 +200,12 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
         }
         return listResult;
     }
-    
+
     @Override
     public AfAfiliado consultar(int id) throws java.lang.Exception {
         AfAfiliado objRes = null;
         try {
-            objRes = castEntidadNegocio((AfAfiliados) getEntityManager().find(AfAfiliados.class, id));
+            objRes = castEntidadNegocio((AfAfiliados) getEntityManager().find(AfAfiliados.class, id), false);
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -220,7 +215,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
         }
         return objRes;
     }
-    
+
     @Override
     public int insertar(AfAfiliado obj) throws java.lang.Exception {
         throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
@@ -240,8 +235,8 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
     public List<AfAfiliado> consultarTodos(int empresaId) throws java.lang.Exception {
         throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
-    
-    public static AfAfiliado castEntidadNegocio(AfAfiliados ent) {
+
+    public static AfAfiliado castEntidadNegocio(AfAfiliados ent, boolean list) {
         AfAfiliado obj = new AfAfiliado();
         obj.setId(ent.getIdAfiliado());
         obj.setContratoAfil(ent.getContratoAfil());
@@ -296,14 +291,16 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
         obj.setMunicipio(castEntidadNegocio(ent.getIdCodMunicipio()));
         obj.setTipoDiscapacidad(castEntidadNegocio(ent.getIdTipoDiscapacidad()));
         obj.setTipoDocumento(castEntidadNegocio(ent.getIdTipoDocumento()));
-        obj.setAfAfiliadoDatoAdicional(castEntidadNegocio(ent.getAfAfiliadosDatosAdicionalesList()));
-        obj.setAfAfiliadoPortabilidad(castEntidadNegocio2(ent.getAfAfiliadosPortabilidadList()));
-        obj.setAfAfiliadoPlan(castEntidadNegocio3(ent.getAfAfiliadosPlanList()));
-        obj.setAfAfiliadoContributivo(castEntidadNegocio4(ent.getAfAfiliadosContributivoList()));
-        obj.setAfAfiliadoAltoCosto(castEntidadNegocio5(ent.getAfAfiliadosAltoCostoList()));
+        if (!list) {
+            obj.setAfAfiliadoDatoAdicional(castEntidadNegocio(ent.getAfAfiliadosDatosAdicionalesList()));
+            obj.setAfAfiliadoPortabilidad(castEntidadNegocio2(ent.getAfAfiliadosPortabilidadList()));
+            obj.setAfAfiliadoPlan(castEntidadNegocio3(ent.getAfAfiliadosPlanList()));
+            obj.setAfAfiliadoContributivo(castEntidadNegocio4(ent.getAfAfiliadosContributivoList()));
+            obj.setAfAfiliadoAltoCosto(castEntidadNegocio5(ent.getAfAfiliadosAltoCostoList()));
+        }
         return obj;
     }
-    
+
     public static MaGrupoEtnico castEntidadNegocio(MaGruposEtnicos ent) {
         MaGrupoEtnico obj = new MaGrupoEtnico();
         obj.setId(ent.getIdGrupoEtnico());
@@ -311,6 +308,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
         obj.setNomGrupoEtnico(ent.getNomGrupoEtnico());
         return obj;
     }
+
     public static MaGrupoPoblacional castEntidadNegocio(MaGruposPoblacionales ent) {
         MaGrupoPoblacional obj = new MaGrupoPoblacional();
         obj.setId(ent.getIdGrupoPoblacional());
@@ -318,6 +316,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
         obj.setNomGrupoPoblacional(ent.getNomGrupoPoblacional());
         return obj;
     }
+
     public static MaMunicipio castEntidadNegocio(MaMunicipios ent) {
         MaMunicipio obj = new MaMunicipio();
         obj.setId(ent.getIdMunicipio());
@@ -327,7 +326,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
         obj.setCodDepartamento(ent.getCodDepartamento());
         return obj;
     }
-    
+
     public static MaDiagnostico castEntidadNegocio(MaDiagnosticos ent) {
         MaDiagnostico obj = new MaDiagnostico();
         obj.setId(ent.getIdDiagnostico());
@@ -341,7 +340,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
         //obj.setAfAfiliadoAltoCostoList(ent.getAfAfiliadoAltoCostoList());
         return obj;
     }
-    
+
     public static MaTipoDiscapacidad castEntidadNegocio(MaTiposDiscapacidades ent) {
         MaTipoDiscapacidad obj = new MaTipoDiscapacidad();
         obj.setId(ent.getIdTipoDiscapacidad());
@@ -349,7 +348,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
         obj.setNomTipoDiscapacidad(ent.getNomTipoDiscapacidad());
         return obj;
     }
-    
+
     public static MaTipoDocumento castEntidadNegocio(MaTiposDocumentos ent) {
         MaTipoDocumento obj = new MaTipoDocumento();
         obj.setId(ent.getIdTipoDocumento());
@@ -360,7 +359,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
         obj.setLonTipoDocumento(ent.getLonTipoDocumento());
         return obj;
     }
-    
+
     public static CoIpsSede castEntidadNegocio(CoIpsSedes ent) {
         CoIpsSede obj = new CoIpsSede();
         obj.setId(ent.getIdIpsSede());
@@ -396,9 +395,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
 //        obj.setIdIps(ent.getIdIps());
         return obj;
     }
-    
-   
-    
+
     public static List<AfAfiliadoDatoAdicional> castEntidadNegocio(List<AfAfiliadosDatosAdicionales> entList) {
         List<AfAfiliadoDatoAdicional> objList = new ArrayList<>();
         for (AfAfiliadosDatosAdicionales ent : entList) {
@@ -418,7 +415,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
         }
         return objList;
     }
-    
+
     public static List<AfAfiliadoPortabilidad> castEntidadNegocio2(List<AfAfiliadosPortabilidad> entList) {
         List<AfAfiliadoPortabilidad> objList = new ArrayList<>();
         for (AfAfiliadosPortabilidad ent : entList) {
@@ -445,8 +442,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
         }
         return objList;
     }
-    
-    
+
     private static List<AfAfiliadoPlan> castEntidadNegocio3(List<AfAfiliadosPlan> entList) {
         List<AfAfiliadoPlan> objList = new ArrayList<>();
         for (AfAfiliadosPlan ent : entList) {
@@ -488,6 +484,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
         }
         return objList;
     }
+
     private static List<AfAfiliadoContributivo> castEntidadNegocio4(List<AfAfiliadosContributivo> entList) {
         List<AfAfiliadoContributivo> objList = new ArrayList<>();
         for (AfAfiliadosContributivo ent : entList) {
@@ -529,10 +526,10 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
             //obj.setAfiliado(ent.getAfiliado());
             objList.add(obj);
         }
-        
+
         return objList;
     }
-    
+
     private static List<AfAfiliadoAltoCosto> castEntidadNegocio5(List<AfAfiliadosAltoCosto> entList) {
         List<AfAfiliadoAltoCosto> objList = new ArrayList<>();
         for (AfAfiliadosAltoCosto ent : entList) {
@@ -543,13 +540,10 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
             obj.setFecIngresoAltoCosto(ent.getFecIngresoAltoCosto());
             //obj.setIdAfiliado(ent.getIdAfiliado());
             obj.setDiagnostico(castEntidadNegocio(ent.getIdDiagnostico()));
-            obj.setMunicipio(castEntidadNegocio(ent.getIdMunicipio()));  
+            obj.setMunicipio(castEntidadNegocio(ent.getIdMunicipio()));
             objList.add(obj);
         }
         return objList;
     }
-    
-  
-
 
 }

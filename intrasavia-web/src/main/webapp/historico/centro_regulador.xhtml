@@ -36,7 +36,7 @@
                             <h:outputText value="Acciones"/>
                         </f:facet>    
                         <p:commandButton rendered="#{centroReguladorBean.accionVer}" title="Ver" actionListener="#{centroReguladorBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{centroReguladorBean.accionVer}" title="Ver bitácora" actionListener="#{centroReguladorBean.verBitacora(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{centroReguladorBean.accionAdicional1}" title="Ver bitácora" actionListener="#{centroReguladorBean.verBitacora(obj.id)}" icon="ui-icon-search"/>
                     </p:column>
 
                     <p:column width="120" headerText="Contacto" sortBy="#{obj.contacto.numContacto}" filterBy="#{obj.contacto.numContacto}">

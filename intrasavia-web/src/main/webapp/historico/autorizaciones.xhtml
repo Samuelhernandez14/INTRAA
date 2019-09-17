@@ -286,8 +286,12 @@
                                 </p:column>
 
                                 <p:column filterBy="#{obj.rutAnexo}" headerText="Ruta del anexo"   filterMatchMode="contains">
-                                    <h:outputText value="#{obj.rutAnexo}" />
+                                    <p:commandButton value="Download" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);" icon="pi pi-arrow-down">
+                                        <p:fileDownload value="#{obj.rutAnexo}#{obj.nomAnexo}" />
+                                    </p:commandButton> 
+                                    <h:outputText value="#{obj.rutAnexo}#{obj.nomAnexo}" />
                                 </p:column>
+
 
                                 <p:column filterBy="#{obj.nomAnexo}" headerText="Nombre del anexo"   filterMatchMode="contains">
                                     <h:outputText value="#{obj.nomAnexo}" />

@@ -280,7 +280,7 @@ public class ContratoIpsServicio extends GenericoServicio implements ContratoIps
         obj.setObsModelo(ent.getObsModelo());
         obj.setCoContratoIpsCoberturaList(castEntidadNegocio(ent.getCoContratosIpsCoberturaList()));
         obj.setIpsSede(castEntidadNegocio(ent.getIdIpsSede(), false));
-        obj.setCoContratosIpsDetalleList(castEntidadNegocio2(ent.getCoContratosIpsDetalleList()));
+//        obj.setCoContratosIpsDetalleList(castEntidadNegocio2(ent.getCoContratosIpsDetalleList()));
         obj.setCoContratoIpsAnexoList(castEntidadNegocio3(ent.getCoContratosIpsAnexosList()));
         obj.setCoContratoIpsServicioHabilitadoList(castEntidadNegocio4(ent.getCoContratosIpsServiciosHabilitadosList()));
         return obj;

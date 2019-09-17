@@ -10,7 +10,7 @@ import com.saviasaludeps.intrasavia.web.gestion.bean.*;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
 import com.saviasaludeps.intrasavia.dominio.historico.CrAccion;
-import com.saviasaludeps.intrasavia.dominio.historico.CrDatoClinico;
+import com.saviasaludeps.intrasavia.dominio.historico.CrContactoDatoClinico;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
@@ -35,10 +35,10 @@ import org.primefaces.model.SortOrder;
 public class CentroReguladorBean extends Url {
 
     private CentroReguladorServicioIface vendedorServicio;
-    private CrDatoClinico objeto;
+    private CrContactoDatoClinico objeto;
     private List<CrAccion> objetoFilter;
-    private List<CrDatoClinico> registros;
-    private LazyDataModel<CrDatoClinico> lazyCrDatoClinico;
+    private List<CrContactoDatoClinico> registros;
+    private LazyDataModel<CrContactoDatoClinico> lazyCrDatoClinico;
 
     private List<Contrato> listaContratos;
     private HashMap<Integer, Contrato> hashContratos;
@@ -54,19 +54,19 @@ public class CentroReguladorBean extends Url {
     private HashMap<String, Maestro> hashTiposGenero;
     
     public CentroReguladorBean() {
-        this.objeto = new CrDatoClinico();
+        this.objeto = new CrContactoDatoClinico();
         Modulo mod = super.validarModulo(Modulo.ID_CENTRO_REGULADOR);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(mod);
             super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
-            lazyCrDatoClinico = new LazyDataModel<CrDatoClinico>() {
+            lazyCrDatoClinico = new LazyDataModel<CrContactoDatoClinico>() {
 
-                private List<CrDatoClinico> vendedores;
+                private List<CrContactoDatoClinico> vendedores;
 
                 @Override
-                public List<CrDatoClinico> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<CrContactoDatoClinico> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
@@ -79,14 +79,14 @@ public class CentroReguladorBean extends Url {
                 }
 
                 @Override
-                public Object getRowKey(CrDatoClinico vendedor) {
+                public Object getRowKey(CrContactoDatoClinico vendedor) {
                     return vendedor.getId();
                 }
 
                 @Override
-                public CrDatoClinico getRowData(String vendedorId) {
+                public CrContactoDatoClinico getRowData(String vendedorId) {
                     Integer id = Integer.valueOf(vendedorId);
-                    for (CrDatoClinico vendedor : vendedores) {
+                    for (CrContactoDatoClinico vendedor : vendedores) {
                         if (id.equals(vendedor.getId())) {
                             return vendedor;
                         }
@@ -103,27 +103,27 @@ public class CentroReguladorBean extends Url {
         getCentroReguladorServicio().cargaInial(this);
     }
 
-    public CrDatoClinico getObjeto() {
+    public CrContactoDatoClinico getObjeto() {
         return objeto;
     }
 
-    public void setObjeto(CrDatoClinico objeto) {
+    public void setObjeto(CrContactoDatoClinico objeto) {
         this.objeto = objeto;
     }
 
-    public List<CrDatoClinico> getRegistros() {
+    public List<CrContactoDatoClinico> getRegistros() {
         return registros;
     }
 
-    public void setRegistros(List<CrDatoClinico> registros) {
+    public void setRegistros(List<CrContactoDatoClinico> registros) {
         this.registros = registros;
     }
 
-    public LazyDataModel<CrDatoClinico> getLazyCrDatoClinico() {
+    public LazyDataModel<CrContactoDatoClinico> getLazyCrDatoClinico() {
         return lazyCrDatoClinico;
     }
 
-    public void setLazyCrDatoClinico(LazyDataModel<CrDatoClinico> lazyCrDatoClinico) {
+    public void setLazyCrDatoClinico(LazyDataModel<CrContactoDatoClinico> lazyCrDatoClinico) {
         this.lazyCrDatoClinico = lazyCrDatoClinico;
     }
 
@@ -279,7 +279,7 @@ public class CentroReguladorBean extends Url {
     }
     public void verBitacora(int _id) {
         getObjeto().setId(_id);
-        super.setAccion(ACCION_VER);
+        super.setAccion(ACCION_ADICIONAL_1);
         getCentroReguladorServicio().Accion(this);
         if(null != this.objeto.getContacto().getCrAccionesList() && this.objeto.getContacto().getCrAccionesList().size() >0 ){
             RequestContext.getCurrentInstance().update("frmVerBitacora");

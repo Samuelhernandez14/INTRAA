@@ -250,6 +250,26 @@
     </managed-bean>
     
     <managed-bean>
+        <managed-bean-name>mipresBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.historico.bean.MipresBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>mipresServicio</property-name>
+            <value>#{mipresServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>auditoriaConcurrenteBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.historico.bean.AuditoriaConcurrenteBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>auditoriaConcurrenteServicio</property-name>
+            <value>#{auditoriaConcurrenteServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
         <managed-bean-name>centroReguladorBean</managed-bean-name>
         <managed-bean-class>com.saviasaludeps.intrasavia.web.historico.bean.CentroReguladorBean</managed-bean-class>
         <managed-bean-scope>view</managed-bean-scope>

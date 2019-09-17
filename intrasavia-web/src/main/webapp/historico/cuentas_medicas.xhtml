@@ -48,7 +48,7 @@
                             <h:outputText value="Acciones"/>
                         </f:facet>
                         <p:commandButton rendered="#{cuentaMedicaBean.accionVer}" title="Detalle de la factura" actionListener="#{cuentaMedicaBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{cuentaMedicaBean.accionVer}" title="Respuestas a glosas" actionListener="#{cuentaMedicaBean.verRespuesta(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{cuentaMedicaBean.accionAdicional1}" title="Respuestas a glosas" actionListener="#{cuentaMedicaBean.verRespuesta(obj.id)}" icon="ui-icon-search"/>
                     </p:column>
 
                     <p:column width="200" headerText="Numero de radicado" sortBy="#{obj.numRadica}" filterBy="#{obj.numRadica}">
@@ -160,7 +160,7 @@
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVer">
                         <p:dataTable var="obj" value="#{cuentaMedicaBean.objeto.cmCuentasMedicasDetallesList}" widgetVar="anexoTable"
-                                     emptyMessage="No se encontraron Anexos con los criterios dados" filteredValue="#{cuentaMedicaBean.objetoFilter}">
+                                     emptyMessage="No se encontraron detalle de la factura con los criterios dados" filteredValue="#{cuentaMedicaBean.objetoFilter}">
                             <p:column style="width:16px">
                                 <p:rowToggler />
                             </p:column>
@@ -198,15 +198,7 @@
                             <p:column filterBy="#{obj.conceptoContable.maConceptoContable.nomConceptoContable}" headerText="Concepto Contable"   filterMatchMode="contains">
                                 <h:outputText value="#{obj.conceptoContable.maConceptoContable.nomConceptoContable}" />
                             </p:column>
-
-                            <p:column filterBy="#{obj.cmDetallesDiagnosticosList}" headerText="Código del diagnostico"   filterMatchMode="contains">
-                                <h:outputText value="#{obj.cmDetallesDiagnosticosList}" />
-                            </p:column>
-                            <p:column filterBy="#{obj.fecAnexo}" headerText="Fecha de anexo"   filterMatchMode="contains">
-                                <h:outputText value="#{obj.fecAnexo}" >
-                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
-                                </h:outputText>
-                            </p:column>
+                            
                             <p:rowExpansion>
                                 <p:repeat value="#{obj.cmDetallesGlosasList}" var="obj1">
                                     <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" >
@@ -231,7 +223,7 @@
                     <h:form id="frmVerGlosas">
                         <p:dataTable var="obj" value="#{cuentaMedicaBean.objeto.cmRespuestasGlosasList}" widgetVar="anexoTable"
                                      scrollable="true" scrollWidth="100%" style="font-size:11px;"
-                                     emptyMessage="No se encontraron Anexos con los criterios dados">
+                                     emptyMessage="No se encontraron Anexos con los criterios dados" filteredValue="#{cuentaMedicaBean.objetoFilter2}">
 
                             <p:column style="width:16px">
                                 <p:rowToggler />

@@ -48,10 +48,13 @@ public class ContratoIpsServicioImpl extends AccionesBO implements ContratoIpsSe
                     borrar(bean);
                     break;
                 case Url.ACCION_ADICIONAL_1:
+                    ver(bean);
                     break;
                 case Url.ACCION_ADICIONAL_2:
+                    ver(bean);
                     break;
                 case Url.ACCION_ADICIONAL_3:
+                    ver(bean);
                     break;
                 default:
                     break;
@@ -145,10 +148,9 @@ public class ContratoIpsServicioImpl extends AccionesBO implements ContratoIpsSe
     @Override
     public void cargaInial(ContratoIpsBean bean) {
         try {
-           
+
         } catch (Exception ex) {
         }
     }
-
 
 }

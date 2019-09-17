@@ -35,6 +35,30 @@ import javax.xml.bind.annotation.XmlTransient;
 public class MaUsuariosSistema implements Serializable {
 
     @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<AcAuditorias> acAuditoriasList;
+    @OneToMany(mappedBy = "idUsuarioSistemaUltreg")
+    private List<AcAuditorias> acAuditoriasList1;
+    @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<AcAuditoriasAtenciones> acAuditoriasAtencionesList;
+    @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<AcAuditoriasEventosAdversos> acAuditoriasEventosAdversosList;
+    @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<AcAuditoriasEvoluciones> acAuditoriasEvolucionesList;
+    @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<AcAuditoriasCambiosUbicaciones> acAuditoriasCambiosUbicacionesList;
+
+    @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<CtMipresEvaluacionNutricionales> ctMipresEvaluacionNutricionalesList;
+    @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<CtMipresEvaluacionDispositivos> ctMipresEvaluacionDispositivosList;
+    @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<CtMipresEvaluacionMedicamentos> ctMipresEvaluacionMedicamentosList;
+    @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<CtMipresEvaluacionProcedimientos> ctMipresEvaluacionProcedimientosList;
+    @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<CtMipresEvaluacionComplementarios> ctMipresEvaluacionComplementariosList;
+
+    @OneToMany(mappedBy = "idUsuarioSistema")
     private List<AuAnexo4Anexos> auAnexo4AnexosList;
 
     private static final long serialVersionUID = 1L;
@@ -156,6 +180,105 @@ public class MaUsuariosSistema implements Serializable {
 
     public void setAuAnexo4AnexosList(List<AuAnexo4Anexos> auAnexo4AnexosList) {
         this.auAnexo4AnexosList = auAnexo4AnexosList;
+    }
+
+    @XmlTransient
+    public List<CtMipresEvaluacionNutricionales> getCtMipresEvaluacionNutricionalesList() {
+        return ctMipresEvaluacionNutricionalesList;
+    }
+
+    public void setCtMipresEvaluacionNutricionalesList(List<CtMipresEvaluacionNutricionales> ctMipresEvaluacionNutricionalesList) {
+        this.ctMipresEvaluacionNutricionalesList = ctMipresEvaluacionNutricionalesList;
+    }
+
+    @XmlTransient
+    public List<CtMipresEvaluacionDispositivos> getCtMipresEvaluacionDispositivosList() {
+        return ctMipresEvaluacionDispositivosList;
+    }
+
+    public void setCtMipresEvaluacionDispositivosList(List<CtMipresEvaluacionDispositivos> ctMipresEvaluacionDispositivosList) {
+        this.ctMipresEvaluacionDispositivosList = ctMipresEvaluacionDispositivosList;
+    }
+
+    @XmlTransient
+    public List<CtMipresEvaluacionMedicamentos> getCtMipresEvaluacionMedicamentosList() {
+        return ctMipresEvaluacionMedicamentosList;
+    }
+
+    public void setCtMipresEvaluacionMedicamentosList(List<CtMipresEvaluacionMedicamentos> ctMipresEvaluacionMedicamentosList) {
+        this.ctMipresEvaluacionMedicamentosList = ctMipresEvaluacionMedicamentosList;
+    }
+
+    @XmlTransient
+    public List<CtMipresEvaluacionProcedimientos> getCtMipresEvaluacionProcedimientosList() {
+        return ctMipresEvaluacionProcedimientosList;
+    }
+
+    public void setCtMipresEvaluacionProcedimientosList(List<CtMipresEvaluacionProcedimientos> ctMipresEvaluacionProcedimientosList) {
+        this.ctMipresEvaluacionProcedimientosList = ctMipresEvaluacionProcedimientosList;
+    }
+
+    @XmlTransient
+    public List<CtMipresEvaluacionComplementarios> getCtMipresEvaluacionComplementariosList() {
+        return ctMipresEvaluacionComplementariosList;
+    }
+
+    public void setCtMipresEvaluacionComplementariosList(List<CtMipresEvaluacionComplementarios> ctMipresEvaluacionComplementariosList) {
+        this.ctMipresEvaluacionComplementariosList = ctMipresEvaluacionComplementariosList;
+    }
+
+    @XmlTransient
+    public List<AcAuditorias> getAcAuditoriasList() {
+        return acAuditoriasList;
+    }
+
+    public void setAcAuditoriasList(List<AcAuditorias> acAuditoriasList) {
+        this.acAuditoriasList = acAuditoriasList;
+    }
+
+    @XmlTransient
+    public List<AcAuditorias> getAcAuditoriasList1() {
+        return acAuditoriasList1;
+    }
+
+    public void setAcAuditoriasList1(List<AcAuditorias> acAuditoriasList1) {
+        this.acAuditoriasList1 = acAuditoriasList1;
+    }
+
+    @XmlTransient
+    public List<AcAuditoriasAtenciones> getAcAuditoriasAtencionesList() {
+        return acAuditoriasAtencionesList;
+    }
+
+    public void setAcAuditoriasAtencionesList(List<AcAuditoriasAtenciones> acAuditoriasAtencionesList) {
+        this.acAuditoriasAtencionesList = acAuditoriasAtencionesList;
+    }
+
+    @XmlTransient
+    public List<AcAuditoriasEventosAdversos> getAcAuditoriasEventosAdversosList() {
+        return acAuditoriasEventosAdversosList;
+    }
+
+    public void setAcAuditoriasEventosAdversosList(List<AcAuditoriasEventosAdversos> acAuditoriasEventosAdversosList) {
+        this.acAuditoriasEventosAdversosList = acAuditoriasEventosAdversosList;
+    }
+
+    @XmlTransient
+    public List<AcAuditoriasEvoluciones> getAcAuditoriasEvolucionesList() {
+        return acAuditoriasEvolucionesList;
+    }
+
+    public void setAcAuditoriasEvolucionesList(List<AcAuditoriasEvoluciones> acAuditoriasEvolucionesList) {
+        this.acAuditoriasEvolucionesList = acAuditoriasEvolucionesList;
+    }
+
+    @XmlTransient
+    public List<AcAuditoriasCambiosUbicaciones> getAcAuditoriasCambiosUbicacionesList() {
+        return acAuditoriasCambiosUbicacionesList;
+    }
+
+    public void setAcAuditoriasCambiosUbicacionesList(List<AcAuditoriasCambiosUbicaciones> acAuditoriasCambiosUbicacionesList) {
+        this.acAuditoriasCambiosUbicacionesList = acAuditoriasCambiosUbicacionesList;
     }
     
 }

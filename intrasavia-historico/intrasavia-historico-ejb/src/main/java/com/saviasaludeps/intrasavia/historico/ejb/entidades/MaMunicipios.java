@@ -36,6 +36,16 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MaMunicipios.findByCodDepartamento", query = "SELECT m FROM MaMunicipios m WHERE m.codDepartamento = :codDepartamento")})
 public class MaMunicipios implements Serializable {
 
+    @OneToMany(mappedBy = "idMunicipio")
+    private List<AcAuditorias> acAuditoriasList;
+
+    @OneToMany(mappedBy = "idMunicipio")
+    private List<CtMipresPrescripcion> ctMipresPrescripcionList;
+    @OneToMany(mappedBy = "idMunicipio")
+    private List<CtCtcMedicamentos> ctCtcMedicamentosList;
+    @OneToMany(mappedBy = "idMunicipio")
+    private List<CtCtcProcedimientos> ctCtcProcedimientosList;
+
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -262,6 +272,42 @@ public class MaMunicipios implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.MaMunicipios[ idMunicipio=" + idMunicipio + " ]";
+    }
+
+    @XmlTransient
+    public List<CtMipresPrescripcion> getCtMipresPrescripcionList() {
+        return ctMipresPrescripcionList;
+    }
+
+    public void setCtMipresPrescripcionList(List<CtMipresPrescripcion> ctMipresPrescripcionList) {
+        this.ctMipresPrescripcionList = ctMipresPrescripcionList;
+    }
+
+    @XmlTransient
+    public List<CtCtcMedicamentos> getCtCtcMedicamentosList() {
+        return ctCtcMedicamentosList;
+    }
+
+    public void setCtCtcMedicamentosList(List<CtCtcMedicamentos> ctCtcMedicamentosList) {
+        this.ctCtcMedicamentosList = ctCtcMedicamentosList;
+    }
+
+    @XmlTransient
+    public List<CtCtcProcedimientos> getCtCtcProcedimientosList() {
+        return ctCtcProcedimientosList;
+    }
+
+    public void setCtCtcProcedimientosList(List<CtCtcProcedimientos> ctCtcProcedimientosList) {
+        this.ctCtcProcedimientosList = ctCtcProcedimientosList;
+    }
+
+    @XmlTransient
+    public List<AcAuditorias> getAcAuditoriasList() {
+        return acAuditoriasList;
+    }
+
+    public void setAcAuditoriasList(List<AcAuditorias> acAuditoriasList) {
+        this.acAuditoriasList = acAuditoriasList;
     }
     
 }

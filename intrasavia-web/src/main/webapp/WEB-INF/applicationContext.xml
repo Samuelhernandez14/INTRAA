@@ -95,6 +95,12 @@
     <bean id="autorizacionServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.AutorizacionServicioImpl">
     </bean>
     
+    <bean id="mipresServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.MipresServicioImpl">
+    </bean>
+
+    <bean id="auditoriaConcurrenteServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.AuditoriaConcurrenteServicioImpl">
+    </bean>
+    
     <!--bean id="propertyConfigurer"
           class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"
           p:location="/WEB-INF/jdbc.properties" />

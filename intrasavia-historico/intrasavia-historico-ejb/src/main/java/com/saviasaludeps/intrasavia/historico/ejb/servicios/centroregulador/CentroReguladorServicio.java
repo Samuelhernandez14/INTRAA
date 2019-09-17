@@ -13,7 +13,7 @@ import com.saviasaludeps.intrasavia.dominio.historico.CrAccion;
 import com.saviasaludeps.intrasavia.dominio.historico.CrContacto;
 import com.saviasaludeps.intrasavia.dominio.historico.CrContactoAnexo;
 import com.saviasaludeps.intrasavia.dominio.historico.CrContactoFallido;
-import com.saviasaludeps.intrasavia.dominio.historico.CrDatoClinico;
+import com.saviasaludeps.intrasavia.dominio.historico.CrContactoDatoClinico;
 import com.saviasaludeps.intrasavia.dominio.historico.MaDiagnostico;
 import com.saviasaludeps.intrasavia.dominio.historico.MaEspecialidad;
 import com.saviasaludeps.intrasavia.dominio.historico.MaMunicipio;
@@ -23,9 +23,9 @@ import com.saviasaludeps.intrasavia.historico.ejb.entidades.CoIpsSedes;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.CrAcciones;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.CrContactos;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.CrContactosAnexos;
+import com.saviasaludeps.intrasavia.historico.ejb.entidades.CrContactosDatosClinicos;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.CrContactosFallidos;
 import com.saviasaludeps.intrasavia.historico.ejb.utilidades.GenericoServicio;
-import com.saviasaludeps.intrasavia.historico.ejb.entidades.CrDatosClinicos;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaDiagnosticos;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaEspecialidades;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaMunicipios;
@@ -51,7 +51,7 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws java.lang.Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(c) FROM CrDatosClinicos c "
+            String strQuery = "SELECT COUNT(c) FROM CrContactosDatosClinicos c "
                     + "WHERE 1 = 1 ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -111,10 +111,10 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
     }
 
     @Override
-    public List<CrDatoClinico> consultarLista(ParamConsulta paramConsulta) throws java.lang.Exception {
-        List<CrDatoClinico> listResult = new ArrayList();
+    public List<CrContactoDatoClinico> consultarLista(ParamConsulta paramConsulta) throws java.lang.Exception {
+        List<CrContactoDatoClinico> listResult = new ArrayList();
         try {
-            String strQuery = "FROM CrDatosClinicos c "
+            String strQuery = "FROM CrContactosDatosClinicos c "
                     + "WHERE 1 = 1 ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -170,11 +170,11 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
                 strQuery += "ORDER BY  c." + replaceString + " "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             }
-            List<CrDatosClinicos> list = getEntityManager().createQuery(strQuery)
+            List<CrContactosDatosClinicos> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .getResultList();
-            for (CrDatosClinicos crDatosClinicos : list) {
+            for (CrContactosDatosClinicos crDatosClinicos : list) {
                 listResult.add(castEntidadNegocio(crDatosClinicos));
             }
         } catch (NoResultException e) {
@@ -187,9 +187,9 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
         return listResult;
     }
 
-    public static CrDatoClinico castEntidadNegocio(CrDatosClinicos ent) {
-        CrDatoClinico obj = new CrDatoClinico();
-        obj.setId(ent.getIdDatoClinico());
+    public static CrContactoDatoClinico castEntidadNegocio(CrContactosDatosClinicos ent) {
+        CrContactoDatoClinico obj = new CrContactoDatoClinico();
+        obj.setId(ent.getIdContactoDatoClinico());
         obj.setNumContacto(ent.getNumContacto());
         obj.setDocumentoMedico(ent.getDocumentoMedico());
         obj.setRegistroMedico(ent.getRegistroMedico());
@@ -236,7 +236,7 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
             obj.setNomEspecialidad(ent.getNomEspecialidad());
             obj.setEstEspecialidad(ent.getEstEspecialidad());
             obj.setSomEspecialidad(ent.getSomEspecialidad());
-            //obj.setCrDatosClinicosList(ent.getCrDatosClinicosList());
+            //obj.setCrContactosDatosClinicosList(ent.getCrContactosDatosClinicosList());
             //obj.setCrAccionesList(ent.getCrAccionesList());
         }
 
@@ -284,7 +284,7 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
         obj.setCrAccionesList(castEntidadNegocio4(ent.getCrAccionesList()));
 //        obj.setCrContactosAnexosList(castEntidadNegocio(ent.getCrContactosAnexosList()));
 //        obj.setCrContactosFallidosList(castEntidadNegocio2(ent.getCrContactosFallidosList()));
-//        obj.setCrDatosClinicosList(castEntidadNegocio3(ent.getCrDatosClinicosList()));
+//        obj.setCrContactosDatosClinicosList(castEntidadNegocio3(ent.getCrContactosDatosClinicosList()));
 
         return obj;
     }
@@ -488,11 +488,11 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
         return objList;
     }
 
-    public static List<CrDatoClinico> castEntidadNegocio3(List<CrDatosClinicos> entList) {
-        List<CrDatoClinico> objList = new ArrayList<>();
-        for (CrDatosClinicos ent : entList) {
-            CrDatoClinico obj = new CrDatoClinico();
-            obj.setId(ent.getIdDatoClinico());
+    public static List<CrContactoDatoClinico> castEntidadNegocio3(List<CrContactosDatosClinicos> entList) {
+        List<CrContactoDatoClinico> objList = new ArrayList<>();
+        for (CrContactosDatosClinicos ent : entList) {
+            CrContactoDatoClinico obj = new CrContactoDatoClinico();
+            obj.setId(ent.getIdContactoDatoClinico());
             obj.setNumContacto(ent.getNumContacto());
             obj.setDocumentoMedico(ent.getDocumentoMedico());
             obj.setRegistroMedico(ent.getRegistroMedico());
@@ -591,10 +591,10 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
     }
 
     @Override
-    public CrDatoClinico consultar(int id) throws java.lang.Exception {
-        CrDatoClinico objRes = null;
+    public CrContactoDatoClinico consultar(int id) throws java.lang.Exception {
+        CrContactoDatoClinico objRes = null;
         try {
-            objRes = castEntidadNegocio((CrDatosClinicos) getEntityManager().find(CrDatosClinicos.class, id));
+            objRes = castEntidadNegocio((CrContactosDatosClinicos) getEntityManager().find(CrContactosDatosClinicos.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -606,22 +606,22 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
     }
 
     @Override
-    public int insertar(CrDatoClinico obj) throws java.lang.Exception {
+    public int insertar(CrContactoDatoClinico obj) throws java.lang.Exception {
         throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
 
     @Override
-    public void actualizar(CrDatoClinico obj) throws java.lang.Exception {
+    public void actualizar(CrContactoDatoClinico obj) throws java.lang.Exception {
         throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
 
     @Override
-    public CrDatoClinico eliminar(int id) throws java.lang.Exception {
+    public CrContactoDatoClinico eliminar(int id) throws java.lang.Exception {
         throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
 
     @Override
-    public List<CrDatoClinico> consultarTodos(int empresaId) throws java.lang.Exception {
+    public List<CrContactoDatoClinico> consultarTodos(int empresaId) throws java.lang.Exception {
         throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
 
