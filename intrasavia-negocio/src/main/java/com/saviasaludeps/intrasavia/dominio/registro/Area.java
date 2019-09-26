@@ -17,6 +17,7 @@ import java.util.List;
 public class Area extends Auditoria{
 
     private Integer id;
+    private Integer maeTipoArea;
     private Empresa empresa;
     private Area area;
     private Persona persona;
@@ -24,6 +25,7 @@ public class Area extends Auditoria{
     private String descripcion;
     private List<Proyecto> listaProyectos;
     private List<Persona> listaPersonas;
+    private List<Area> listaAreas;
 
     public Area() {
     }
@@ -44,6 +46,14 @@ public class Area extends Auditoria{
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public Integer getMaeTipoArea() {
+        return maeTipoArea;
+    }
+
+    public void setMaeTipoArea(Integer maeTipoArea) {
+        this.maeTipoArea = maeTipoArea;
     }
 
     public Empresa getEmpresa() {
@@ -102,9 +112,17 @@ public class Area extends Auditoria{
         this.listaPersonas = listaPersonas;
     }
 
+    public List<Area> getListaAreas() {
+        return listaAreas;
+    }
+
+    public void setListaAreas(List<Area> listaAreas) {
+        this.listaAreas = listaAreas;
+    }
+
     @Override
     public String toString() {
-        return "Area{" + "id=" + id + ", empresa=" + empresa + ", area=" + area + ", persona=" + persona + ", nombre=" + nombre + ", descripcion=" + descripcion + '}';
+        return "Area{" + "id=" + id + ", maeTipoArea=" + maeTipoArea + ", empresa=" + empresa + ", area=" + area + ", persona=" + persona + ", nombre=" + nombre + ", descripcion=" + descripcion + ", listaProyectos=" + listaProyectos + ", listaPersonas=" + listaPersonas + ", listaAreas=" + listaAreas + '}';
     }
     
 }

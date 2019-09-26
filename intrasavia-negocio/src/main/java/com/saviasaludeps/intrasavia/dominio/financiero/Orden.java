@@ -10,6 +10,7 @@ import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 
 /**
@@ -18,7 +19,16 @@ import java.util.List;
  */
 public class Orden extends Auditoria {
 
+    public static final int ESTADO_SOLICITADO = 0;
+    public static final int ESTADO_REVISADO = 1;
+    public static final int ESTADO_APROBADO = 2;
+    public static final int ESTADO_CONTABILIZADO = 3;
+    public static final int ESTADO_PAGADO = 4;
+    public static final int ESTADO_ANULADO = 5;
+
     private Integer id;
+    private Integer estadoAnt;
+    private Integer estado;
     private int maeTipoOrden;
     private Date fechaOrden;
     private Integer maeActaTipo;
@@ -54,6 +64,45 @@ public class Orden extends Auditoria {
 
     public Integer getId() {
         return id;
+    }
+
+    public Integer getEstadoAnt() {
+        return estadoAnt;
+    }
+
+    public void setEstadoAnt(Integer estadoAnt) {
+        this.estadoAnt = estadoAnt;
+    }
+
+    public Integer getEstado() {
+        return estado;
+    }
+
+    public String getEstadoStr() {
+        if (estado != null) {
+            switch (estado) {
+                case ESTADO_SOLICITADO:
+                    return "Solicitado";
+                case ESTADO_REVISADO:
+                    return "Revisado";
+                case ESTADO_APROBADO:
+                    return "Aprobado";
+                case ESTADO_CONTABILIZADO:
+                    return "Contabilizado";
+                case ESTADO_PAGADO:
+                    return "Pagado";
+                case ESTADO_ANULADO:
+                    return "Anulado";
+                default:
+                    return "";
+            }
+        } else {
+            return "";
+        }
+    }
+
+    public void setEstado(Integer estado) {
+        this.estado = estado;
     }
 
     public void setId(Integer id) {
@@ -264,5 +313,5 @@ public class Orden extends Auditoria {
     public String toString() {
         return "Orden{" + "id=" + id + ", tipoOrden=" + maeTipoOrden + ", fechaOrden=" + fechaOrden + ", actaTipo=" + maeActaTipo + ", actaNumero=" + actaNumero + ", actaFecha=" + actaFecha + ", objeto=" + objeto + ", observacion=" + observacion + ", subTotalSinIva=" + subTotalSinIva + ", valorDescuento=" + valorDescuento + ", subTotal=" + subTotal + ", porcentajeImpuestoConsumo=" + porcentajeImpuestoConsumo + ", valorImpuestoConsumo=" + valorImpuestoConsumo + ", porcentajeRetefuente=" + porcentajeRetefuente + ", valorRetefuente=" + valorRetefuente + ", valorIva=" + valorIva + ", total=" + total + ", anticipo=" + anticipo + ", plazo=" + plazo + ", solicito=" + solicito + ", reviso=" + reviso + ", aprobo=" + aprobo + ", area=" + area + ", empresa=" + empresa + ", proveedor=" + proveedor + ", listaOrdenDetalles=" + listaOrdenDetalles + '}';
     }
-    
+
 }

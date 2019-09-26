@@ -22,10 +22,12 @@ public class Maestro extends Auditoria {
     public static final String TIPO_PERSONA = "04";
     public static final String TIPO_SISTEMA = "05";
     public static final String TIPO_HISTORICO_PERSONA = "06";
-    
+
     public static final String FI_TIPO_ORDEN = "07";
     public static final String FI_TIPO_ACTA = "08";
     public static final String FI_UNIDAD_MEDIDA = "09";
+
+    public static final String TIPO_AREA = "10";
 
     private Integer id;
     private String tipo = "";
@@ -87,15 +89,18 @@ public class Maestro extends Auditoria {
                 break;
             case FI_UNIDAD_MEDIDA:
                 _str = "Financiero Unidad Medida";
-                break;                
+                break;
+            case TIPO_AREA:
+                _str = "Tipo Área";
+                break;
             default:
                 _str = "Ninguno";
                 break;
         }
         return _str;
     }
-    
-    public static Map<String, String> getTipos(){
+
+    public static Map<String, String> getTipos() {
         Map<String, String> tipos = new HashMap<>();
         tipos.put(Maestro.getTipoStr(Maestro.TIPO_DOCUMENTO), Maestro.TIPO_DOCUMENTO);
         tipos.put(Maestro.getTipoStr(Maestro.SEXO), Maestro.SEXO);
@@ -103,10 +108,12 @@ public class Maestro extends Auditoria {
         tipos.put(Maestro.getTipoStr(Maestro.TIPO_PERSONA), Maestro.TIPO_PERSONA);
         tipos.put(Maestro.getTipoStr(Maestro.TIPO_SISTEMA), Maestro.TIPO_SISTEMA);
         tipos.put(Maestro.getTipoStr(Maestro.TIPO_HISTORICO_PERSONA), Maestro.TIPO_HISTORICO_PERSONA);
-        
+
         tipos.put(Maestro.getTipoStr(Maestro.FI_TIPO_ORDEN), Maestro.FI_TIPO_ORDEN);
         tipos.put(Maestro.getTipoStr(Maestro.FI_TIPO_ACTA), Maestro.FI_TIPO_ACTA);
         tipos.put(Maestro.getTipoStr(Maestro.FI_UNIDAD_MEDIDA), Maestro.FI_UNIDAD_MEDIDA);
+        
+        tipos.put(Maestro.getTipoStr(Maestro.TIPO_AREA), Maestro.TIPO_AREA);
         return tipos;
     }
 

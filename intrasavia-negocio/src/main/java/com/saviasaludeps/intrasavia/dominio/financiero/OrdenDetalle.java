@@ -12,17 +12,23 @@ import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
  * @author rpalacios
  */
 public class OrdenDetalle extends Auditoria{
+    
+    public static final int ACCION_INSERTAR = 0;
+    public static final int ACCION_BORRAR = 1;
+    public static final int ACCION_NINGUNO= 2;
 
     private Integer id;
     private String descripcion;
     private int maeUnidadMedida;
-    private int cantidad;
-    private double valorUnitario;
-    private double subTotal;
-    private int porcentajeIva;
-    private double valorIva;
-    private double total;
+    private int cantidad = 0;
+    private double valorUnitario = 0.0;
+    private double subTotal = 0.0;
+    private int porcentajeIva = 0;
+    private double valorIva = 0.0;
+    private double total = 0.0;
     private Orden orden;
+    private int pos;
+    private int accion = ACCION_INSERTAR;
 
     public OrdenDetalle() {
     }
@@ -109,6 +115,22 @@ public class OrdenDetalle extends Auditoria{
 
     public void setOrden(Orden orden) {
         this.orden = orden;
+    }
+
+    public int getPos() {
+        return pos;
+    }
+
+    public void setPos(int pos) {
+        this.pos = pos;
+    }
+
+    public int getAccion() {
+        return accion;
+    }
+
+    public void setAccion(int accion) {
+        this.accion = accion;
     }
 
     @Override
