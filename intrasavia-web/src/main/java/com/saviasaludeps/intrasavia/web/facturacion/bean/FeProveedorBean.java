@@ -50,7 +50,7 @@ public class FeProveedorBean extends Url {
         Modulo _mod = super.validarModulo(Modulo.ID_FE_PROVEEDORES);
         super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
         if (_mod == null) {
-            super.redireccionar("/wicloud/home.faces");
+            super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(_mod);
             lazyProveedor = new LazyDataModel<FeProveedor>() {

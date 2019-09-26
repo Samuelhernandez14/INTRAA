@@ -44,7 +44,7 @@ public class FeFacturaBean extends Url {
         Modulo _mod = super.validarModulo(Modulo.ID_FE_FACTURAS);
         super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
         if (_mod == null) {
-            super.redireccionar("/wicloud/home.faces");
+            super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(_mod);
             lazyFactura = new LazyDataModel<FeFactura>() {

@@ -42,7 +42,7 @@ public class ZonaBean extends Url {
         Modulo _mod = super.validarModulo(Modulo.ID_ZONAS);
         super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
         if (_mod == null) {
-            super.redireccionar("/wicloud/home.faces");
+            super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(_mod);
             lazyZona = new LazyDataModel<Zona>() {

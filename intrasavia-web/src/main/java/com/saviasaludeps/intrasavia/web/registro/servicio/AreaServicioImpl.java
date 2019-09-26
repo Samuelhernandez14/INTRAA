@@ -5,9 +5,11 @@
  */
 package com.saviasaludeps.intrasavia.web.registro.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.web.registro.bean.AreaBean;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
+import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
@@ -29,6 +31,10 @@ public class AreaServicioImpl extends AccionesBO implements AreaServicioIface {
 
     private PersonaRemoto getPersonaRemoto() throws Exception {
         return (PersonaRemoto) RemotoEJB.getEJBRemoto("PersonaServicio", PersonaRemoto.class.getName());
+    }
+    
+    private MaestroRemoto getMaestroRemoto() throws Exception {
+        return (MaestroRemoto) RemotoEJB.getEJBRemoto("MaestroServicio", MaestroRemoto.class.getName());
     }
 
     @Override
@@ -130,14 +136,6 @@ public class AreaServicioImpl extends AccionesBO implements AreaServicioIface {
         }
     }
 
-    @Override
-    public void cargaInicial(AreaBean bean) {
-        try {
-        } catch (Exception ex) {
-
-        }
-    }
-
     private void cargas(AreaBean bean) {
         try {
             switch (bean.getAccion()) {
@@ -151,6 +149,7 @@ public class AreaServicioImpl extends AccionesBO implements AreaServicioIface {
                     break;
                 case Url.ACCION_CREAR:
                 case Url.ACCION_EDITAR:
+                    cargarAreas(bean);
 //                    bean.setHashUbicaciones(getUbicacionRemoto().consultarMunicipios());
 //                    bean.setListaUbicaciones(getUbicacionRemoto().consultarPorTipo(Ubicacion.TIPO_MUNICIPIO));
                     break;
@@ -165,7 +164,6 @@ public class AreaServicioImpl extends AccionesBO implements AreaServicioIface {
     @Override
     public void cargaInial(AreaBean bean) {
         try {
-            cargarAreas(bean);
             //CARGAR PERSONAS
             HashMap<Integer, Persona> hashPersonas = new HashMap();
             List<Persona> listaPersonas = getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
@@ -174,6 +172,9 @@ public class AreaServicioImpl extends AccionesBO implements AreaServicioIface {
             }
             bean.setListaPersonas(listaPersonas);
             bean.setHashPersonas(hashPersonas);
+            
+            bean.setListaMaeTiposArea(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_AREA));
+            bean.setHashMaeTiposArea(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_AREA));
         } catch (Exception ex) {
         }
     }

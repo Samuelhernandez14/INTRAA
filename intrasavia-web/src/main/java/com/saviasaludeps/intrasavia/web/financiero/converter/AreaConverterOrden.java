@@ -8,7 +8,7 @@
 package com.saviasaludeps.intrasavia.web.financiero.converter;
 
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
-import com.saviasaludeps.intrasavia.web.gestion.bean.ProyectoBean;
+import com.saviasaludeps.intrasavia.web.financiero.bean.OrdenBean;
 
 import java.util.Map;
 import javax.faces.component.UIComponent;
@@ -25,7 +25,7 @@ public class AreaConverterOrden implements Converter {
         if (value != null && value.trim().length() > 0) {
             try {
                 Map<String, Object> viewMap = FacesContext.getCurrentInstance().getViewRoot().getViewMap();
-                ProyectoBean service = (ProyectoBean) viewMap.get("orenBean");
+                OrdenBean service = (OrdenBean) viewMap.get("ordenBean");
                 for (Area objRec : service.getListaAreas()) {
                     if (Integer.parseInt(value) == objRec.getId()) {
                         obj = objRec;

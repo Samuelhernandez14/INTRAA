@@ -49,7 +49,7 @@ public class RecursoBean extends Url {
         Modulo _mod = super.validarModulo(Modulo.ID_INT_RECURSOS);
         super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
         if (_mod == null) {
-            super.redireccionar("/wicloud/home.faces");
+            super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(_mod);
             lazyRecurso = new LazyDataModel<Recurso>() {

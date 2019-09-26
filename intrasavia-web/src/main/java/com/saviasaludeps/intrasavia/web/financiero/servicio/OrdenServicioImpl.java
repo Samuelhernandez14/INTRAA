@@ -19,6 +19,7 @@ import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.ProveedorRemoto;
 import com.saviasaludeps.intrasavia.web.financiero.bean.OrdenBean;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
@@ -109,6 +110,7 @@ public class OrdenServicioImpl extends AccionesBO implements OrdenServicioIface 
     private void crear(OrdenBean bean) {
         try {
             bean.setObjeto(new Orden());
+            bean.setListaDetalles(new ArrayList());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

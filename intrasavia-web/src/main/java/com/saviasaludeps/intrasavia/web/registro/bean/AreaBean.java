@@ -5,6 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.registro.bean;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
@@ -33,17 +34,21 @@ public class AreaBean extends Url {
     private List<Area> registros;
     private LazyDataModel<Area> lazyArea;
     
+    
     private List<Area> listaAreas;
     private HashMap<Integer, Area> hashAreas;
     private List<Persona> listaPersonas;
     private HashMap<Integer, Persona> hashPersonas;
+    
+    private HashMap<Integer, Maestro> hashMaeTiposArea;
+    private List<Maestro> listaMaeTiposArea;
 
     public AreaBean() {
         this.objeto = new Area();
-        Modulo _mod = super.validarModulo(Modulo.ID_PROVEEDORES);
+        Modulo _mod = super.validarModulo(Modulo.ID_AREAS);
         super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
         if (_mod == null) {
-            super.redireccionar("/wicloud/home.faces");
+            super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(_mod);
             lazyArea = new LazyDataModel<Area>() {
@@ -84,9 +89,8 @@ public class AreaBean extends Url {
 
     @PostConstruct
     public void postConstruct() {
-        getAreaServicio().cargaInicial(this);
-        listar();
         getAreaServicio().cargaInial(this);
+        listar();
     }
 
     public Area getObjeto() {
@@ -168,6 +172,30 @@ public class AreaBean extends Url {
     public void setHashPersonas(HashMap<Integer, Persona> hashPersonas) {
         this.hashPersonas = hashPersonas;
     }
+
+    public HashMap<Integer, Maestro> getHashMaeTiposArea() {
+        return hashMaeTiposArea;
+    }
+    
+    public String getTipoArea(int id) {
+        try{
+            return hashMaeTiposArea.get(id).getNombre();
+        }catch(Exception e){
+            return "";
+        }
+    }
+
+    public void setHashMaeTiposArea(HashMap<Integer, Maestro> hashMaeTiposArea) {
+        this.hashMaeTiposArea = hashMaeTiposArea;
+    }
+
+    public List<Maestro> getListaMaeTiposArea() {
+        return listaMaeTiposArea;
+    }
+
+    public void setListaMaeTiposArea(List<Maestro> listaMaeTiposArea) {
+        this.listaMaeTiposArea = listaMaeTiposArea;
+    }
     
     public void listar(){
         super.setAccion(ACCION_LISTAR);
@@ -205,6 +233,12 @@ public class AreaBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
         getAreaServicio().Accion(this);
+        if (getObjeto().getArea() != null) {
+            getObjeto().setArea(getHashAreas().get(getObjeto().getArea().getId()));
+        }
+        if (getObjeto().getPersona() != null) {
+            getObjeto().setPersona(getHashPersonas().get(getObjeto().getPersona().getId()));
+        }
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");

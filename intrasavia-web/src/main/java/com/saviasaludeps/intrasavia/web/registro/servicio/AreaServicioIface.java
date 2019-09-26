@@ -15,8 +15,6 @@ public interface AreaServicioIface {
 
     void Accion(AreaBean bean);
     
-    void cargaInicial(AreaBean bean);
-    
     void cargaInial(AreaBean bean);
     
 }

@@ -36,7 +36,7 @@ public class BaseDatosBean extends Url {
         Modulo _mod = super.validarModulo(Modulo.ID_BASES_DATOS);
         super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
         if (_mod == null) {
-            super.redireccionar("/wicloud/home.faces");
+            super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(_mod);
             lazyBaseDatos = new LazyDataModel<BaseDatos>() {

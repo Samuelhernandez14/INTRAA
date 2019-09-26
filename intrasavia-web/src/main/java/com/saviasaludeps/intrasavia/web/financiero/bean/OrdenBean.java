@@ -8,14 +8,18 @@ package com.saviasaludeps.intrasavia.web.financiero.bean;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.financiero.Orden;
+import com.saviasaludeps.intrasavia.dominio.financiero.OrdenDetalle;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 //import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.web.financiero.servicio.OrdenServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
@@ -33,6 +37,8 @@ public class OrdenBean extends Url {
 
     private OrdenServicioIface ordenServicio;
     private Orden objeto;
+    private OrdenDetalle detalle;
+    List<OrdenDetalle> listaDetalles;
     private List<Orden> registros;
     private LazyDataModel<Orden> lazyOrden;
 
@@ -109,6 +115,52 @@ public class OrdenBean extends Url {
         this.objeto = objeto;
     }
 
+    public OrdenDetalle getDetalle() {
+        return detalle;
+    }
+
+    public void setDetalle(OrdenDetalle detalle) {
+        this.detalle = detalle;
+    }
+
+    public List<OrdenDetalle> getListaDetalles() {
+        return listaDetalles;
+    }
+
+    public OrdenDetalle getDetalle(int pos) {
+        try {
+            return listaDetalles.get(pos);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    public void setListaDetalles(List<OrdenDetalle> listaDetalles) {
+        this.listaDetalles = listaDetalles;
+    }
+
+    public void addDetalle(OrdenDetalle obj) {
+        if (listaDetalles == null) {
+            listaDetalles = new ArrayList();
+        }
+        obj.setPos(listaDetalles.size());
+        this.listaDetalles.add(obj);
+    }
+
+    public void delDetalle(int pos) {
+        List<OrdenDetalle> lista = new ArrayList();
+        int i = 0, j = 0;
+        for (OrdenDetalle det : listaDetalles) {
+            if (j != pos) {
+                det.setPos(i);
+                lista.add(det);
+                i++;
+            }
+            j++;
+        }
+        listaDetalles = lista;
+    }
+
     public List<Orden> getRegistros() {
         return registros;
     }
@@ -165,26 +217,10 @@ public class OrdenBean extends Url {
         this.hashProveedores = hashProveedores;
     }
 
-//    public List<Persona> getListaPersonas() {
-//        return listaPersonas;
-//    }
-//
-//    public void setListaPersonas(List<Persona> listaPersonas) {
-//        this.listaPersonas = listaPersonas;
-//    }
-//
-//    public HashMap<Integer, Persona> getHashPersonas() {
-//        return hashPersonas;
-//    }
-//
-//    public void setHashPersonas(HashMap<Integer, Persona> hashPersonas) {
-//        this.hashPersonas = hashPersonas;
-//    }
-
     public HashMap<Integer, Maestro> getHashMaeTiposOrden() {
         return hashMaeTiposOrden;
     }
-    
+
     public String getTipoOrden(int id) {
         try {
             return hashMaeTiposOrden.get(id).getNombre();
@@ -192,7 +228,7 @@ public class OrdenBean extends Url {
             return "";
         }
     }
-    
+
     public void setHashMaeTiposOrden(HashMap<Integer, Maestro> hashMaeTiposOrden) {
         this.hashMaeTiposOrden = hashMaeTiposOrden;
     }
@@ -208,7 +244,7 @@ public class OrdenBean extends Url {
     public HashMap<Integer, Maestro> getHashMaeTiposActa() {
         return hashMaeTiposActa;
     }
-    
+
     public String getTipoActa(int id) {
         try {
             return hashMaeTiposActa.get(id).getNombre();
@@ -232,7 +268,7 @@ public class OrdenBean extends Url {
     public HashMap<Integer, Maestro> getHashMaeUnidades() {
         return hashMaeUnidades;
     }
-    
+
     public String getUnidad(int id) {
         try {
             return hashMaeUnidades.get(id).getNombre();
@@ -252,7 +288,6 @@ public class OrdenBean extends Url {
     public void setListaMaeUnidades(List<Maestro> listaMaeUnidades) {
         this.listaMaeUnidades = listaMaeUnidades;
     }
-    
 
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
@@ -269,21 +304,28 @@ public class OrdenBean extends Url {
         getObjeto().setId(id);
         super.setAccion(ACCION_VER);
         getOrdenServicio().Accion(this);
+        listaDetalles = objeto.getListaOrdenDetalles();
         RequestContext.getCurrentInstance().update("frmVer:panelVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+//        RequestContext.getCurrentInstance().update("frmVer:detalles");
         procesoFinal();
     }
 
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getOrdenServicio().Accion(this);
+        getObjeto().setEstado(Orden.ESTADO_SOLICITADO);
+        inicialEncabezadoCrear();
         RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
         RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+//        RequestContext.getCurrentInstance().update("frmCrear:detalles");
         procesoFinal();
     }
 
     public void guardar() {
+        objeto.setListaOrdenDetalles(listaDetalles);
+        calculoValores();
         super.setAccion(ACCION_GUARDAR);
         getOrdenServicio().Accion(this);
         if (!super.isError()) {
@@ -296,18 +338,59 @@ public class OrdenBean extends Url {
         getObjeto().setId(id);
         super.setAccion(ACCION_EDITAR);
         getOrdenServicio().Accion(this);
-        if (getObjeto().getProveedor() != null) {
-            getObjeto().setProveedor(getHashProveedores().get(getObjeto().getProveedor().getId()));
+        objeto.setEstadoAnt(objeto.getEstado());
+        if (isPermisoEditar(getObjeto())) {
+            listaDetalles = new ArrayList(objeto.getListaOrdenDetalles());
+            if (getObjeto().getArea() != null) {
+                getObjeto().setArea(getHashAreas().get(getObjeto().getArea().getId()));
+            }
+            if (getObjeto().getProveedor() != null) {
+                getObjeto().setProveedor(getHashProveedores().get(getObjeto().getProveedor().getId()));
+            }
+            inicialEncabezadoEditar();
+            RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
+            RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
+            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+        } else {
+            addError("Este registro no se puede editar");
         }
-        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
         procesoFinal();
+//        RequestContext.getCurrentInstance().update("frmEditar:detalles");
     }
 
     public void modificar() {
-        super.setAccion(ACCION_MODIFICAR);
-        getOrdenServicio().Accion(this);
+        if (isPermisoEditar(getObjeto())) {
+            List<OrdenDetalle> listaInicial = new ArrayList();
+            listaInicial.addAll(objeto.getListaOrdenDetalles());
+            List<OrdenDetalle> listaFinal = new ArrayList();
+            listaFinal.addAll(listaDetalles);
+            List<OrdenDetalle> listaResultado = new ArrayList();
+            for (OrdenDetalle detIni : listaInicial) {
+                boolean encontro = false;
+                for (OrdenDetalle detFin : listaFinal) {
+                    if (detIni.getId() != null && Objects.equals(detIni.getId(), detFin.getId())) {
+                        detIni.setAccion(OrdenDetalle.ACCION_NINGUNO);
+                        listaResultado.add(detIni);
+                        listaFinal.remove(detFin);
+                        encontro = true;
+                        break;
+                    }
+                }
+                if (!encontro) {
+                    detIni.setAccion(OrdenDetalle.ACCION_BORRAR);
+                    listaResultado.add(detIni);
+                }
+            }
+            for (OrdenDetalle detFin : listaFinal) {
+                detFin.setAccion(OrdenDetalle.ACCION_INSERTAR);
+                listaResultado.add(detFin);
+            }
+            objeto.setListaOrdenDetalles(listaResultado);
+            super.setAccion(ACCION_MODIFICAR);
+            getOrdenServicio().Accion(this);
+        } else {
+            addError("Este registro no se puede editar");
+        }
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
         }
@@ -319,6 +402,135 @@ public class OrdenBean extends Url {
         super.setAccion(ACCION_BORRAR);
         getOrdenServicio().Accion(this);
         procesoFinal();
+    }
+
+    public void crearDetalle() {
+        detalle = new OrdenDetalle();
+        RequestContext.getCurrentInstance().reset("frmCrearDetalle:panelCrearDetalle");
+        RequestContext.getCurrentInstance().update("frmCrearDetalle:panelCrearDetalle");
+        RequestContext.getCurrentInstance().execute("PF('dialogoCrearDetalle').show()");
+    }
+
+    public void adicionarDetalle() {
+        try {
+            OrdenDetalle obj = getDetalle();
+            obj.setSubTotal(obj.getCantidad() * obj.getValorUnitario());
+            obj.setValorIva(obj.getSubTotal() * obj.getPorcentajeIva() / 100);
+            obj.setTotal(obj.getSubTotal() + obj.getValorIva());
+            addDetalle(obj);
+            calculoValores();
+        } catch (Exception e) {
+            super.addError("No es posible adicionar detalle");
+        }
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().execute("PF('dialogoCrearDetalle').hide();");
+            RequestContext.getCurrentInstance().update("frmCrear:detalles");
+            RequestContext.getCurrentInstance().update("frmEditar:detalles");
+        }
+    }
+
+    public void borrarDetalle(int pos) {
+        try {
+            delDetalle(pos);
+            calculoValores();
+        } catch (Exception e) {
+            super.addError("No es posible borrar detalle");
+        }
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().execute("PF('dialogoCrearDetalle').hide();");
+            RequestContext.getCurrentInstance().update("frmCrear:detalles");
+            RequestContext.getCurrentInstance().update("frmEditar:detalles");
+        }
+    }
+
+    public void inicialEncabezadoCrear() {
+        objeto.setValorDescuento(0);
+        objeto.setValorImpuestoConsumo(0);
+        objeto.setValorRetefuente(0);
+        objeto.setPorcentajeRetefuente(0);
+        objeto.setPorcentajeImpuestoConsumo(0);
+        objeto.setAnticipo(0);
+        objeto.setPlazo(0);
+        refrescarValores();
+    }
+
+    private void inicialEncabezadoEditar() {
+        refrescarValores();
+    }
+
+    public void calculoValores() {
+        double valorSinIva = 0;
+        double subTotal = 0;
+        double valorIva = 0;
+        double total = 0;
+        for (OrdenDetalle det : listaDetalles) {
+            valorSinIva += det.getSubTotal();
+            valorIva += det.getValorIva();
+        }
+        subTotal = valorSinIva - objeto.getValorDescuento();
+        total = subTotal + valorIva + objeto.getValorImpuestoConsumo() - objeto.getValorRetefuente();
+
+        objeto.setSubTotalSinIva(valorSinIva);
+        objeto.setSubTotal(subTotal);
+        objeto.setValorIva(valorIva);
+        objeto.setTotal(total);
+        refrescarValores();
+    }
+
+    private void refrescarValores() {
+        RequestContext.getCurrentInstance().update("frmCrear:detalles");
+        RequestContext.getCurrentInstance().update("frmCrear:valorSinIva");
+        RequestContext.getCurrentInstance().update("frmCrear:valorSubtotalGeneral");
+        RequestContext.getCurrentInstance().update("frmCrear:valorIva");
+        RequestContext.getCurrentInstance().update("frmCrear:valorTotal");
+        RequestContext.getCurrentInstance().update("frmEditar:detalles");
+        RequestContext.getCurrentInstance().update("frmEditar:valorSinIva");
+        RequestContext.getCurrentInstance().update("frmEditar:valorSubtotalGeneral");
+        RequestContext.getCurrentInstance().update("frmEditar:valorIva");
+        RequestContext.getCurrentInstance().update("frmEditar:valorTotal");
+    }
+
+    public boolean isPermisoEditar(Orden ord) {
+        if (ord != null && ord.getEstadoAnt() != null) {
+            return !(ord.getEstadoAnt() == Orden.ESTADO_CONTABILIZADO
+                    || ord.getEstadoAnt() == Orden.ESTADO_PAGADO
+                    || ord.getEstadoAnt() == Orden.ESTADO_ANULADO);
+        } else {
+            return false;
+        }
+    }
+
+    public LinkedHashMap<String, Integer> getEstadosConsumo() {
+        LinkedHashMap<String, Integer> estados = new LinkedHashMap();
+        if (objeto != null && objeto.getEstado() != null) {
+            switch (objeto.getEstado()) {
+                case Orden.ESTADO_SOLICITADO:
+                    estados.put("Solicitado", Orden.ESTADO_SOLICITADO);
+                case Orden.ESTADO_REVISADO:
+                    estados.put("Revisado", Orden.ESTADO_REVISADO);
+                case Orden.ESTADO_APROBADO:
+                    estados.put("Aprobado", Orden.ESTADO_APROBADO);
+                case Orden.ESTADO_CONTABILIZADO:
+                    estados.put("Contabilizado", Orden.ESTADO_CONTABILIZADO);
+                case Orden.ESTADO_PAGADO:
+                    estados.put("Pagado", Orden.ESTADO_PAGADO);
+                case Orden.ESTADO_ANULADO:
+                    estados.put("Anulado", Orden.ESTADO_ANULADO);
+                default:
+            }
+        }
+        return estados;
+    }
+
+    public LinkedHashMap<String, Integer> getEstados() {
+        LinkedHashMap<String, Integer> estados = new LinkedHashMap();
+        estados.put("Solicitado", Orden.ESTADO_SOLICITADO);
+        estados.put("Revisado", Orden.ESTADO_REVISADO);
+        estados.put("Aprobado", Orden.ESTADO_APROBADO);
+        estados.put("Contabilizado", Orden.ESTADO_CONTABILIZADO);
+        estados.put("Pagado", Orden.ESTADO_PAGADO);
+        estados.put("Anulado", Orden.ESTADO_ANULADO);
+        return estados;
     }
 
     private void procesoFinal() {

@@ -28,6 +28,15 @@
                     <p:column headerText="Área Padre">
                         <h:outputText value="#{obj.area.nombre}" />
                     </p:column>
+                    <p:column headerText="Tipo Área" filterBy="#{obj.maeTipoArea}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{areaBean.listaMaeTiposArea}" var="tipoArea" itemValue="#{tipoArea.id}" itemLabel="#{tipoArea.nombre}" itemDescription="#{tipoArea.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{areaBean.getTipoArea(obj.maeTipoArea)}"/>
+                    </p:column>
                     <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
                         <f:facet name="filter">
                             <p:inputText label="Nombre" maxlength="16" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
@@ -62,6 +71,23 @@
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
                 <h:form id="frmVer">
                     <p:panelGrid id="panelVer" style="width: 550px;">
+                        
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Área Padre"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:outputLabel value="#{areaBean.objeto.area.nombre}" title="#{areaBean.objeto.area.descripcion}" />
+                            </p:column>                            
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Tipo Área" />
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{areaBean.getTipoArea(areaBean.objeto.maeTipoArea)}" />
+                            </p:column>
+                        </p:row>
                         <p:row>                            
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Nombre" style="font-weight:bold"/>
@@ -77,14 +103,6 @@
                             <p:column>
                                 <p:outputLabel value="#{areaBean.objeto.descripcion}"/>
                             </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Área Padre"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:outputLabel value="#{areaBean.objeto.area.nombre}" title="#{areaBean.objeto.area.descripcion}" />
-                            </p:column>                            
                         </p:row>
 
                         <p:row>
@@ -108,6 +126,28 @@
             <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
                 <h:form id="frmCrear">
                     <p:panelGrid id="panelCrear">
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Área Padre" for="area"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectOneMenu id="area" label="Área Padre" value="#{areaBean.objeto.area}" converter="areaConverterArea" effect="fold" editable="fase" style="width:400px;" required="true">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{areaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Tipo Área" for="tipoArea"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="tipoArea" label="Tipo Área" required="true" value="#{areaBean.objeto.maeTipoArea}" effect="fold" editable="fase" style="width: 170px;">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItems value="#{areaBean.listaMaeTiposArea}" var="tipoArea" itemValue="#{tipoArea.id}" itemLabel="#{tipoArea.nombre}" itemDescription="#{tipoArea.descripcion}" />
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
                         <p:row>                            
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Nombre" for="nombre"/>
@@ -123,17 +163,6 @@
                             <p:column>
                                 <p:inputTextarea id="descripcion" label="Descripción" value="#{areaBean.objeto.descripcion}" cols="60" maxlength="1024"/>
                             </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Área Padre" for="area"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:selectOneMenu id="area" label="Área Padre" value="#{areaBean.objeto.area}" converter="areaConverterArea" effect="fold" editable="fase" style="width:400px;" required="true">  
-                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                    <f:selectItems value="#{areaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
-                                </p:selectOneMenu>
-                            </p:column>                            
                         </p:row>
                         <p:row>
                             <p:column styleClass="ui-widget-header">
@@ -163,6 +192,28 @@
                     <p:panelGrid id="panelEditar">
                         <p:row>
                             <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Área Padre" for="area"/>
+                            </p:column>
+                            <p:column >
+                                <p:selectOneMenu id="area" label="Área Padre" value="#{areaBean.objeto.area}" converter="areaConverterArea" effect="fold" editable="fase" style="width:400px;" required="true">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{areaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Tipo Área" for="tipoArea"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="tipoArea" label="Tipo Área" required="true" value="#{areaBean.objeto.maeTipoArea}" effect="fold" editable="fase" style="width: 170px;">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItems value="#{areaBean.listaMaeTiposArea}" var="tipoArea" itemValue="#{tipoArea.id}" itemLabel="#{tipoArea.nombre}" itemDescription="#{tipoArea.descripcion}" />
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Nombre" for="nombre"/>
                             </p:column>
                             <p:column>
@@ -176,17 +227,6 @@
                             <p:column>
                                 <p:inputTextarea id="descripcion" label="Descripción" value="#{areaBean.objeto.descripcion}" cols="60" maxlength="1024"/>
                             </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Área Padre" for="area"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:selectOneMenu id="area" label="Área Padre" value="#{areaBean.objeto.area}" converter="areaConverterArea" effect="fold" editable="fase" style="width:400px;" required="true">  
-                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                    <f:selectItems value="#{areaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
-                                </p:selectOneMenu>
-                            </p:column>                            
                         </p:row>
                         <p:row>
                             <p:column styleClass="ui-widget-header">
