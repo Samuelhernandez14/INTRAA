@@ -158,6 +158,12 @@ public class Personas implements Serializable {
     private Date fechaHoraModifica;
     @OneToMany(mappedBy = "personasId")
     private List<Areas> areasList;
+    @OneToMany(mappedBy = "solicitaId")
+    private List<FiOrdenes> fiOrdenesList;
+    @OneToMany(mappedBy = "revisaId")
+    private List<FiOrdenes> fiOrdenesList1;
+    @OneToMany(mappedBy = "apruebaId")
+    private List<FiOrdenes> fiOrdenesList2;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<IntTareas> intTareasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
@@ -411,6 +417,33 @@ public class Personas implements Serializable {
 
     public void setAreasList(List<Areas> areasList) {
         this.areasList = areasList;
+    }
+
+    @XmlTransient
+    public List<FiOrdenes> getFiOrdenesList() {
+        return fiOrdenesList;
+    }
+
+    public void setFiOrdenesList(List<FiOrdenes> fiOrdenesList) {
+        this.fiOrdenesList = fiOrdenesList;
+    }
+
+    @XmlTransient
+    public List<FiOrdenes> getFiOrdenesList1() {
+        return fiOrdenesList1;
+    }
+
+    public void setFiOrdenesList1(List<FiOrdenes> fiOrdenesList1) {
+        this.fiOrdenesList1 = fiOrdenesList1;
+    }
+
+    @XmlTransient
+    public List<FiOrdenes> getFiOrdenesList2() {
+        return fiOrdenesList2;
+    }
+
+    public void setFiOrdenesList2(List<FiOrdenes> fiOrdenesList2) {
+        this.fiOrdenesList2 = fiOrdenesList2;
     }
 
     @XmlTransient

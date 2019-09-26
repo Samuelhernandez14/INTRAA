@@ -44,6 +44,9 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
                         case "nombre":
                             strQuery += "AND a.nombre LIKE '" + (String) e.getValue() + "%' ";
                             break;
+                        case "maeTipoArea":
+                            strQuery += "AND a.maeTipoArea = " + (String) e.getValue() + " ";
+                            break;
                     }
                 }
             }
@@ -71,6 +74,9 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
                     switch ((String) e.getKey()) {
                         case "nombre":
                             strQuery += "AND a.nombre LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "maeTipoArea":
+                            strQuery += "AND a.maeTipoArea = " + (String) e.getValue() + " ";
                             break;
                     }
                 }
@@ -214,6 +220,7 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
         Area obj = new Area();
         obj.setId(per.getId());
         obj.setEmpresa(new Empresa(per.getEmpresasId().getId()));
+        obj.setMaeTipoArea(per.getMaeTipoArea());
         obj.setNombre(per.getNombre());
         obj.setDescripcion(per.getDescripcion());
         if (per.getAreasId() != null) {
@@ -243,6 +250,7 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
         Areas per = new Areas();
         per.setId(obj.getId());
         per.setEmpresasId(new Empresas(obj.getEmpresa().getId()));
+        per.setMaeTipoArea(obj.getMaeTipoArea());
         per.setNombre(obj.getNombre());
         per.setDescripcion(obj.getDescripcion());
         if (obj.getArea() != null) {

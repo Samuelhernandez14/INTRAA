@@ -60,6 +60,10 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "FiOrdenes.findBySolicito", query = "SELECT f FROM FiOrdenes f WHERE f.solicito = :solicito")
     , @NamedQuery(name = "FiOrdenes.findByReviso", query = "SELECT f FROM FiOrdenes f WHERE f.reviso = :reviso")
     , @NamedQuery(name = "FiOrdenes.findByAprobo", query = "SELECT f FROM FiOrdenes f WHERE f.aprobo = :aprobo")
+    , @NamedQuery(name = "FiOrdenes.findByEstado", query = "SELECT f FROM FiOrdenes f WHERE f.estado = :estado")
+    , @NamedQuery(name = "FiOrdenes.findByFechaHoraSolicita", query = "SELECT f FROM FiOrdenes f WHERE f.fechaHoraSolicita = :fechaHoraSolicita")
+    , @NamedQuery(name = "FiOrdenes.findByFechaHoraRevisa", query = "SELECT f FROM FiOrdenes f WHERE f.fechaHoraRevisa = :fechaHoraRevisa")
+    , @NamedQuery(name = "FiOrdenes.findByFechaHoraAprueba", query = "SELECT f FROM FiOrdenes f WHERE f.fechaHoraAprueba = :fechaHoraAprueba")
     , @NamedQuery(name = "FiOrdenes.findByUsuarioCrea", query = "SELECT f FROM FiOrdenes f WHERE f.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "FiOrdenes.findByTerminalCrea", query = "SELECT f FROM FiOrdenes f WHERE f.terminalCrea = :terminalCrea")
     , @NamedQuery(name = "FiOrdenes.findByFechaHoraCrea", query = "SELECT f FROM FiOrdenes f WHERE f.fechaHoraCrea = :fechaHoraCrea")
@@ -142,21 +146,28 @@ public class FiOrdenes implements Serializable {
     @NotNull
     @Column(name = "plazo")
     private int plazo;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 128)
+    @Size(max = 128)
     @Column(name = "solicito")
     private String solicito;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 128)
+    @Size(max = 128)
     @Column(name = "reviso")
     private String reviso;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 128)
+    @Size(max = 128)
     @Column(name = "aprobo")
     private String aprobo;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "estado")
+    private int estado;
+    @Column(name = "fecha_hora_solicita")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaHoraSolicita;
+    @Column(name = "fecha_hora_revisa")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaHoraRevisa;
+    @Column(name = "fecha_hora_aprueba")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaHoraAprueba;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -187,9 +198,20 @@ public class FiOrdenes implements Serializable {
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Empresas empresasId;
+    @JoinColumn(name = "solicita_id", referencedColumnName = "id")
+    @ManyToOne
+    private Personas solicitaId;
+    @JoinColumn(name = "revisa_id", referencedColumnName = "id")
+    @ManyToOne
+    private Personas revisaId;
+    @JoinColumn(name = "aprueba_id", referencedColumnName = "id")
+    @ManyToOne
+    private Personas apruebaId;
     @JoinColumn(name = "proveedores_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Proveedores proveedoresId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "fiOrdenesId")
+    private List<FiAdjuntos> fiAdjuntosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "fiOrdenesId")
     private List<FiOrdenDetalles> fiOrdenDetallesList;
 
@@ -200,7 +222,7 @@ public class FiOrdenes implements Serializable {
         this.id = id;
     }
 
-    public FiOrdenes(Integer id, int maeTipoOrden, Date fechaOrden, BigDecimal subTotalSinIva, BigDecimal valorDescuento, BigDecimal subTotal, int porcentajeImpuestoConsumo, BigDecimal valorImpuestoConsumo, int porcentajeRetefuente, BigDecimal valorRetefuente, BigDecimal valorIva, BigDecimal total, BigDecimal anticipo, int plazo, String solicito, String reviso, String aprobo, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public FiOrdenes(Integer id, int maeTipoOrden, Date fechaOrden, BigDecimal subTotalSinIva, BigDecimal valorDescuento, BigDecimal subTotal, int porcentajeImpuestoConsumo, BigDecimal valorImpuestoConsumo, int porcentajeRetefuente, BigDecimal valorRetefuente, BigDecimal valorIva, BigDecimal total, BigDecimal anticipo, int plazo, int estado, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.maeTipoOrden = maeTipoOrden;
         this.fechaOrden = fechaOrden;
@@ -215,9 +237,7 @@ public class FiOrdenes implements Serializable {
         this.total = total;
         this.anticipo = anticipo;
         this.plazo = plazo;
-        this.solicito = solicito;
-        this.reviso = reviso;
-        this.aprobo = aprobo;
+        this.estado = estado;
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
         this.fechaHoraCrea = fechaHoraCrea;
@@ -399,6 +419,38 @@ public class FiOrdenes implements Serializable {
         this.aprobo = aprobo;
     }
 
+    public int getEstado() {
+        return estado;
+    }
+
+    public void setEstado(int estado) {
+        this.estado = estado;
+    }
+
+    public Date getFechaHoraSolicita() {
+        return fechaHoraSolicita;
+    }
+
+    public void setFechaHoraSolicita(Date fechaHoraSolicita) {
+        this.fechaHoraSolicita = fechaHoraSolicita;
+    }
+
+    public Date getFechaHoraRevisa() {
+        return fechaHoraRevisa;
+    }
+
+    public void setFechaHoraRevisa(Date fechaHoraRevisa) {
+        this.fechaHoraRevisa = fechaHoraRevisa;
+    }
+
+    public Date getFechaHoraAprueba() {
+        return fechaHoraAprueba;
+    }
+
+    public void setFechaHoraAprueba(Date fechaHoraAprueba) {
+        this.fechaHoraAprueba = fechaHoraAprueba;
+    }
+
     public String getUsuarioCrea() {
         return usuarioCrea;
     }
@@ -463,12 +515,45 @@ public class FiOrdenes implements Serializable {
         this.empresasId = empresasId;
     }
 
+    public Personas getSolicitaId() {
+        return solicitaId;
+    }
+
+    public void setSolicitaId(Personas solicitaId) {
+        this.solicitaId = solicitaId;
+    }
+
+    public Personas getRevisaId() {
+        return revisaId;
+    }
+
+    public void setRevisaId(Personas revisaId) {
+        this.revisaId = revisaId;
+    }
+
+    public Personas getApruebaId() {
+        return apruebaId;
+    }
+
+    public void setApruebaId(Personas apruebaId) {
+        this.apruebaId = apruebaId;
+    }
+
     public Proveedores getProveedoresId() {
         return proveedoresId;
     }
 
     public void setProveedoresId(Proveedores proveedoresId) {
         this.proveedoresId = proveedoresId;
+    }
+
+    @XmlTransient
+    public List<FiAdjuntos> getFiAdjuntosList() {
+        return fiAdjuntosList;
+    }
+
+    public void setFiAdjuntosList(List<FiAdjuntos> fiAdjuntosList) {
+        this.fiAdjuntosList = fiAdjuntosList;
     }
 
     @XmlTransient
