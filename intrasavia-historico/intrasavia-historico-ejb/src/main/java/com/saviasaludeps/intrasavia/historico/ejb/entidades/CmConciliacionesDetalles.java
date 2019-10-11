@@ -38,7 +38,7 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "CmConciliacionesDetalles.findByValorConciliar", query = "SELECT c FROM CmConciliacionesDetalles c WHERE c.valorConciliar = :valorConciliar"),
     @NamedQuery(name = "CmConciliacionesDetalles.findByValorAceptadaIps", query = "SELECT c FROM CmConciliacionesDetalles c WHERE c.valorAceptadaIps = :valorAceptadaIps"),
     @NamedQuery(name = "CmConciliacionesDetalles.findByValorAFavorEps", query = "SELECT c FROM CmConciliacionesDetalles c WHERE c.valorAFavorEps = :valorAFavorEps"),
-    @NamedQuery(name = "CmConciliacionesDetalles.findByNotaDebito", query = "SELECT c FROM CmConciliacionesDetalles c WHERE c.notaDebito = :notaDebito"),
+    @NamedQuery(name = "CmConciliacionesDetalles.findByNotaCredito", query = "SELECT c FROM CmConciliacionesDetalles c WHERE c.notaCredito = :notaCredito"),
     @NamedQuery(name = "CmConciliacionesDetalles.findByEstadoFacturaConciliacion", query = "SELECT c FROM CmConciliacionesDetalles c WHERE c.estadoFacturaConciliacion = :estadoFacturaConciliacion"),
     @NamedQuery(name = "CmConciliacionesDetalles.findByFecContable", query = "SELECT c FROM CmConciliacionesDetalles c WHERE c.fecContable = :fecContable"),
     @NamedQuery(name = "CmConciliacionesDetalles.findByObsFactura", query = "SELECT c FROM CmConciliacionesDetalles c WHERE c.obsFactura = :obsFactura")})
@@ -74,8 +74,8 @@ public class CmConciliacionesDetalles implements Serializable {
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 50)
-    @Column(name = "nota_debito")
-    private String notaDebito;
+    @Column(name = "nota_credito")
+    private String notaCredito;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 50)
@@ -98,14 +98,14 @@ public class CmConciliacionesDetalles implements Serializable {
         this.idCmConciliacionDetalle = idCmConciliacionDetalle;
     }
 
-    public CmConciliacionesDetalles(Integer idCmConciliacionDetalle, long numConciliacion, long numRadica, BigDecimal valorConciliar, BigDecimal valorAceptadaIps, BigDecimal valorAFavorEps, String notaDebito, String estadoFacturaConciliacion) {
+    public CmConciliacionesDetalles(Integer idCmConciliacionDetalle, long numConciliacion, long numRadica, BigDecimal valorConciliar, BigDecimal valorAceptadaIps, BigDecimal valorAFavorEps, String notaCredito, String estadoFacturaConciliacion) {
         this.idCmConciliacionDetalle = idCmConciliacionDetalle;
         this.numConciliacion = numConciliacion;
         this.numRadica = numRadica;
         this.valorConciliar = valorConciliar;
         this.valorAceptadaIps = valorAceptadaIps;
         this.valorAFavorEps = valorAFavorEps;
-        this.notaDebito = notaDebito;
+        this.notaCredito = notaCredito;
         this.estadoFacturaConciliacion = estadoFacturaConciliacion;
     }
 
@@ -157,12 +157,12 @@ public class CmConciliacionesDetalles implements Serializable {
         this.valorAFavorEps = valorAFavorEps;
     }
 
-    public String getNotaDebito() {
-        return notaDebito;
+    public String getNotaCredito() {
+        return notaCredito;
     }
 
-    public void setNotaDebito(String notaDebito) {
-        this.notaDebito = notaDebito;
+    public void setNotaCredito(String notaCredito) {
+        this.notaCredito = notaCredito;
     }
 
     public String getEstadoFacturaConciliacion() {

@@ -453,7 +453,6 @@ public class ContratoIpsServicio extends GenericoServicio implements ContratoIps
             obj.setModeloContrata(ent.getModeloContrata());
             obj.setFecInicio(ent.getFecInicio());
             obj.setFecFinal(ent.getFecFinal());
-            obj.setIdIpsSede(ent.getIdIpsSede());
             obj.setCodHabilitacionSede(ent.getCodHabilitacionSede());
             objList.add(obj);
         }
@@ -695,7 +694,7 @@ public class ContratoIpsServicio extends GenericoServicio implements ContratoIps
                 obj.setRegional(ent.getRegional());
                 obj.setModeloContratado(ent.getModeloContratado());
                 obj.setComplejidad(ent.getComplejidad());
-                obj.setIdMaServicioHabilitado(new MaServicioHabilitado(ent.getIdMaServicioHabilitado().getIdServicioHabilitado(), ent.getIdMaServicioHabilitado().getNomServicioHabilitado()));
+//                obj.setIdMaServicioHabilitado(new MaServicioHabilitado(ent.getIdMaServicioHabilitado().getIdServicioHabilitado(), ent.getIdMaServicioHabilitado().getNomServicioHabilitado()));
                 objlist.add(obj);
             } else {
                 System.out.println("error");

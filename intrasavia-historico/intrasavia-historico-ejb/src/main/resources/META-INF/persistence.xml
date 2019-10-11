@@ -68,6 +68,12 @@
     <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.AcAuditorias</class>
     <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.AcAuditoriasEvoluciones</class>
     <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.CrContactosDatosClinicos</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.MaAmbitosAtencion</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.MaFinalidadesConsulta</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliadosAnexos</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.CmCuentasMedicasLog</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.MaNovedadesAfiliaciones</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliadosNovedades</class>
     <exclude-unlisted-classes>false</exclude-unlisted-classes>
     <properties>
       <property name="hibernate.dialect" value="org.hibernate.dialect.SQLServer2008Dialect"/>

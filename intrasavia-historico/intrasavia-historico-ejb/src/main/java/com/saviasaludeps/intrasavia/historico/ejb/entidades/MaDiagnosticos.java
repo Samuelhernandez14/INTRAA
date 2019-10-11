@@ -39,39 +39,6 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MaDiagnosticos.findByCaInfantil", query = "SELECT m FROM MaDiagnosticos m WHERE m.caInfantil = :caInfantil")})
 public class MaDiagnosticos implements Serializable {
 
-    @OneToMany(mappedBy = "idDiagnostico")
-    private List<CrContactosDatosClinicos> crContactosDatosClinicosList;
-    @OneToMany(mappedBy = "idDiagnostico1")
-    private List<CrContactosDatosClinicos> crContactosDatosClinicosList1;
-    @OneToMany(mappedBy = "idDiagnostico2")
-    private List<CrContactosDatosClinicos> crContactosDatosClinicosList2;
-
-    @OneToMany(mappedBy = "idDiagnostico")
-    private List<AcAuditoriasEvoluciones> acAuditoriasEvolucionesList;
-
-    @OneToMany(mappedBy = "idDiagnostico")
-    private List<CtMipresPrescripcionTutelas> ctMipresPrescripcionTutelasList;
-    @OneToMany(mappedBy = "idDiagnostico1")
-    private List<CtMipresPrescripcionTutelas> ctMipresPrescripcionTutelasList1;
-    @OneToMany(mappedBy = "idDiagnostico2")
-    private List<CtMipresPrescripcionTutelas> ctMipresPrescripcionTutelasList2;
-    @OneToMany(mappedBy = "iddiagnosticoMot")
-    private List<CtMipresPrescripcionTutelas> ctMipresPrescripcionTutelasList3;
-    @OneToMany(mappedBy = "iddiagnosticoMotS2")
-    private List<CtMipresPrescripcionTutelas> ctMipresPrescripcionTutelasList4;
-    @OneToMany(mappedBy = "iddiagnosticoMotS3")
-    private List<CtMipresPrescripcionTutelas> ctMipresPrescripcionTutelasList5;
-    @OneToMany(mappedBy = "idDiagnostico")
-    private List<CtMipresPrescripcion> ctMipresPrescripcionList;
-    @OneToMany(mappedBy = "idDiagnostico1")
-    private List<CtMipresPrescripcion> ctMipresPrescripcionList1;
-    @OneToMany(mappedBy = "idDiagnostico2")
-    private List<CtMipresPrescripcion> ctMipresPrescripcionList2;
-    @OneToMany(mappedBy = "idDiagnostico")
-    private List<CtCtcMedicamentos> ctCtcMedicamentosList;
-    @OneToMany(mappedBy = "idDiagnostico")
-    private List<CtCtcProcedimientos> ctCtcProcedimientosList;
-
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -109,6 +76,8 @@ public class MaDiagnosticos implements Serializable {
     @OneToMany(mappedBy = "idDiagnostico")
     private List<AfAfiliadosAltoCosto> afAfiliadosAltoCostoList;
     @OneToMany(mappedBy = "idDiagnostico")
+    private List<AcAuditoriasEvoluciones> acAuditoriasEvolucionesList;
+    @OneToMany(mappedBy = "idDiagnostico")
     private List<AuAnexo3> auAnexo3List;
     @OneToMany(mappedBy = "idDiagnostico1")
     private List<AuAnexo3> auAnexo3List1;
@@ -116,6 +85,20 @@ public class MaDiagnosticos implements Serializable {
     private List<AuAnexo3> auAnexo3List2;
     @OneToMany(mappedBy = "idDiagnostico")
     private List<AuAnexo4> auAnexo4List;
+    @OneToMany(mappedBy = "idDiagnosticoPpal")
+    private List<CmDetallesDiagnosticos> cmDetallesDiagnosticosList;
+    @OneToMany(mappedBy = "idDiagnosticoRel1")
+    private List<CmDetallesDiagnosticos> cmDetallesDiagnosticosList1;
+    @OneToMany(mappedBy = "idDiagnosticoRel2")
+    private List<CmDetallesDiagnosticos> cmDetallesDiagnosticosList2;
+    @OneToMany(mappedBy = "idDiagnosticoRel3")
+    private List<CmDetallesDiagnosticos> cmDetallesDiagnosticosList3;
+    @OneToMany(mappedBy = "idDiagnostico")
+    private List<CrContactosDatosClinicos> crContactosDatosClinicosList;
+    @OneToMany(mappedBy = "idDiagnostico1")
+    private List<CrContactosDatosClinicos> crContactosDatosClinicosList1;
+    @OneToMany(mappedBy = "idDiagnostico2")
+    private List<CrContactosDatosClinicos> crContactosDatosClinicosList2;
 
     public MaDiagnosticos() {
     }
@@ -206,6 +189,15 @@ public class MaDiagnosticos implements Serializable {
     }
 
     @XmlTransient
+    public List<AcAuditoriasEvoluciones> getAcAuditoriasEvolucionesList() {
+        return acAuditoriasEvolucionesList;
+    }
+
+    public void setAcAuditoriasEvolucionesList(List<AcAuditoriasEvoluciones> acAuditoriasEvolucionesList) {
+        this.acAuditoriasEvolucionesList = acAuditoriasEvolucionesList;
+    }
+
+    @XmlTransient
     public List<AuAnexo3> getAuAnexo3List() {
         return auAnexo3List;
     }
@@ -241,137 +233,40 @@ public class MaDiagnosticos implements Serializable {
         this.auAnexo4List = auAnexo4List;
     }
 
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (idDiagnostico != null ? idDiagnostico.hashCode() : 0);
-        return hash;
+    @XmlTransient
+    public List<CmDetallesDiagnosticos> getCmDetallesDiagnosticosList() {
+        return cmDetallesDiagnosticosList;
     }
 
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof MaDiagnosticos)) {
-            return false;
-        }
-        MaDiagnosticos other = (MaDiagnosticos) object;
-        if ((this.idDiagnostico == null && other.idDiagnostico != null) || (this.idDiagnostico != null && !this.idDiagnostico.equals(other.idDiagnostico))) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public String toString() {
-        return "com.saviasaludeps.intrasavia.historico.ejb.entidades.MaDiagnosticos[ idDiagnostico=" + idDiagnostico + " ]";
+    public void setCmDetallesDiagnosticosList(List<CmDetallesDiagnosticos> cmDetallesDiagnosticosList) {
+        this.cmDetallesDiagnosticosList = cmDetallesDiagnosticosList;
     }
 
     @XmlTransient
-    public List<CtMipresPrescripcionTutelas> getCtMipresPrescripcionTutelasList() {
-        return ctMipresPrescripcionTutelasList;
+    public List<CmDetallesDiagnosticos> getCmDetallesDiagnosticosList1() {
+        return cmDetallesDiagnosticosList1;
     }
 
-    public void setCtMipresPrescripcionTutelasList(List<CtMipresPrescripcionTutelas> ctMipresPrescripcionTutelasList) {
-        this.ctMipresPrescripcionTutelasList = ctMipresPrescripcionTutelasList;
-    }
-
-    @XmlTransient
-    public List<CtMipresPrescripcionTutelas> getCtMipresPrescripcionTutelasList1() {
-        return ctMipresPrescripcionTutelasList1;
-    }
-
-    public void setCtMipresPrescripcionTutelasList1(List<CtMipresPrescripcionTutelas> ctMipresPrescripcionTutelasList1) {
-        this.ctMipresPrescripcionTutelasList1 = ctMipresPrescripcionTutelasList1;
+    public void setCmDetallesDiagnosticosList1(List<CmDetallesDiagnosticos> cmDetallesDiagnosticosList1) {
+        this.cmDetallesDiagnosticosList1 = cmDetallesDiagnosticosList1;
     }
 
     @XmlTransient
-    public List<CtMipresPrescripcionTutelas> getCtMipresPrescripcionTutelasList2() {
-        return ctMipresPrescripcionTutelasList2;
+    public List<CmDetallesDiagnosticos> getCmDetallesDiagnosticosList2() {
+        return cmDetallesDiagnosticosList2;
     }
 
-    public void setCtMipresPrescripcionTutelasList2(List<CtMipresPrescripcionTutelas> ctMipresPrescripcionTutelasList2) {
-        this.ctMipresPrescripcionTutelasList2 = ctMipresPrescripcionTutelasList2;
-    }
-
-    @XmlTransient
-    public List<CtMipresPrescripcionTutelas> getCtMipresPrescripcionTutelasList3() {
-        return ctMipresPrescripcionTutelasList3;
-    }
-
-    public void setCtMipresPrescripcionTutelasList3(List<CtMipresPrescripcionTutelas> ctMipresPrescripcionTutelasList3) {
-        this.ctMipresPrescripcionTutelasList3 = ctMipresPrescripcionTutelasList3;
+    public void setCmDetallesDiagnosticosList2(List<CmDetallesDiagnosticos> cmDetallesDiagnosticosList2) {
+        this.cmDetallesDiagnosticosList2 = cmDetallesDiagnosticosList2;
     }
 
     @XmlTransient
-    public List<CtMipresPrescripcionTutelas> getCtMipresPrescripcionTutelasList4() {
-        return ctMipresPrescripcionTutelasList4;
+    public List<CmDetallesDiagnosticos> getCmDetallesDiagnosticosList3() {
+        return cmDetallesDiagnosticosList3;
     }
 
-    public void setCtMipresPrescripcionTutelasList4(List<CtMipresPrescripcionTutelas> ctMipresPrescripcionTutelasList4) {
-        this.ctMipresPrescripcionTutelasList4 = ctMipresPrescripcionTutelasList4;
-    }
-
-    @XmlTransient
-    public List<CtMipresPrescripcionTutelas> getCtMipresPrescripcionTutelasList5() {
-        return ctMipresPrescripcionTutelasList5;
-    }
-
-    public void setCtMipresPrescripcionTutelasList5(List<CtMipresPrescripcionTutelas> ctMipresPrescripcionTutelasList5) {
-        this.ctMipresPrescripcionTutelasList5 = ctMipresPrescripcionTutelasList5;
-    }
-
-    @XmlTransient
-    public List<CtMipresPrescripcion> getCtMipresPrescripcionList() {
-        return ctMipresPrescripcionList;
-    }
-
-    public void setCtMipresPrescripcionList(List<CtMipresPrescripcion> ctMipresPrescripcionList) {
-        this.ctMipresPrescripcionList = ctMipresPrescripcionList;
-    }
-
-    @XmlTransient
-    public List<CtMipresPrescripcion> getCtMipresPrescripcionList1() {
-        return ctMipresPrescripcionList1;
-    }
-
-    public void setCtMipresPrescripcionList1(List<CtMipresPrescripcion> ctMipresPrescripcionList1) {
-        this.ctMipresPrescripcionList1 = ctMipresPrescripcionList1;
-    }
-
-    @XmlTransient
-    public List<CtMipresPrescripcion> getCtMipresPrescripcionList2() {
-        return ctMipresPrescripcionList2;
-    }
-
-    public void setCtMipresPrescripcionList2(List<CtMipresPrescripcion> ctMipresPrescripcionList2) {
-        this.ctMipresPrescripcionList2 = ctMipresPrescripcionList2;
-    }
-
-    @XmlTransient
-    public List<CtCtcMedicamentos> getCtCtcMedicamentosList() {
-        return ctCtcMedicamentosList;
-    }
-
-    public void setCtCtcMedicamentosList(List<CtCtcMedicamentos> ctCtcMedicamentosList) {
-        this.ctCtcMedicamentosList = ctCtcMedicamentosList;
-    }
-
-    @XmlTransient
-    public List<CtCtcProcedimientos> getCtCtcProcedimientosList() {
-        return ctCtcProcedimientosList;
-    }
-
-    public void setCtCtcProcedimientosList(List<CtCtcProcedimientos> ctCtcProcedimientosList) {
-        this.ctCtcProcedimientosList = ctCtcProcedimientosList;
-    }
-
-    @XmlTransient
-    public List<AcAuditoriasEvoluciones> getAcAuditoriasEvolucionesList() {
-        return acAuditoriasEvolucionesList;
-    }
-
-    public void setAcAuditoriasEvolucionesList(List<AcAuditoriasEvoluciones> acAuditoriasEvolucionesList) {
-        this.acAuditoriasEvolucionesList = acAuditoriasEvolucionesList;
+    public void setCmDetallesDiagnosticosList3(List<CmDetallesDiagnosticos> cmDetallesDiagnosticosList3) {
+        this.cmDetallesDiagnosticosList3 = cmDetallesDiagnosticosList3;
     }
 
     @XmlTransient
@@ -399,6 +294,31 @@ public class MaDiagnosticos implements Serializable {
 
     public void setCrContactosDatosClinicosList2(List<CrContactosDatosClinicos> crContactosDatosClinicosList2) {
         this.crContactosDatosClinicosList2 = crContactosDatosClinicosList2;
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 0;
+        hash += (idDiagnostico != null ? idDiagnostico.hashCode() : 0);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        // TODO: Warning - this method won't work in the case the id fields are not set
+        if (!(object instanceof MaDiagnosticos)) {
+            return false;
+        }
+        MaDiagnosticos other = (MaDiagnosticos) object;
+        if ((this.idDiagnostico == null && other.idDiagnostico != null) || (this.idDiagnostico != null && !this.idDiagnostico.equals(other.idDiagnostico))) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return "com.saviasaludeps.intrasavia.historico.ejb.entidades.MaDiagnosticos[ idDiagnostico=" + idDiagnostico + " ]";
     }
     
 }

@@ -86,14 +86,6 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "AfAfiliados.findByVictimaLey1448", query = "SELECT a FROM AfAfiliados a WHERE a.victimaLey1448 = :victimaLey1448")})
 public class AfAfiliados implements Serializable {
 
-    @OneToMany(mappedBy = "idAfiliado")
-    private List<AcAuditorias> acAuditoriasList;
-
-    @OneToMany(mappedBy = "idAfiliado")
-    private List<CtCtcMedicamentos> ctCtcMedicamentosList;
-    @OneToMany(mappedBy = "idAfiliado")
-    private List<CtCtcProcedimientos> ctCtcProcedimientosList;
-
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -244,8 +236,6 @@ public class AfAfiliados implements Serializable {
     private String victimaLey1448;
     @OneToMany(mappedBy = "idAfiliado")
     private List<AfAfiliadosAltoCosto> afAfiliadosAltoCostoList;
-    @OneToMany(mappedBy = "idAfiliado")
-    private List<AfAfiliadosDatosAdicionales> afAfiliadosDatosAdicionalesList;
     @JoinColumn(name = "id_grupo_etnico", referencedColumnName = "id_grupo_etnico")
     @ManyToOne
     private MaGruposEtnicos idGrupoEtnico;
@@ -262,9 +252,17 @@ public class AfAfiliados implements Serializable {
     @ManyToOne
     private MaTiposDocumentos idTipoDocumento;
     @OneToMany(mappedBy = "idAfiliado")
+    private List<CmRespuestasGlosasDetalles> cmRespuestasGlosasDetallesList;
+    @OneToMany(mappedBy = "idAfiliado")
+    private List<AcAuditorias> acAuditoriasList;
+    @OneToMany(mappedBy = "idAfiliado")
     private List<AuAnexo3> auAnexo3List;
     @OneToMany(mappedBy = "idAfiliado")
     private List<CrContactosFallidos> crContactosFallidosList;
+    @OneToMany(mappedBy = "idAfiliado")
+    private List<AfAfiliadosNovedades> afAfiliadosNovedadesList;
+    @OneToMany(mappedBy = "idAfiliado")
+    private List<AfAfiliadosAnexos> afAfiliadosAnexosList;
     @OneToMany(mappedBy = "idAfiliado")
     private List<AfAfiliadosContributivo> afAfiliadosContributivoList;
     @OneToMany(mappedBy = "idAfiliado")
@@ -273,6 +271,10 @@ public class AfAfiliados implements Serializable {
     private List<AfAfiliadosPlan> afAfiliadosPlanList;
     @OneToMany(mappedBy = "idAfiliado")
     private List<AuAnexo4> auAnexo4List;
+    @OneToMany(mappedBy = "idAfiliado")
+    private List<AfAfiliadosDatosAdicionales> afAfiliadosDatosAdicionalesList;
+    @OneToMany(mappedBy = "idAfiliado")
+    private List<CmCuentasMedicasDetalles> cmCuentasMedicasDetallesList;
     @OneToMany(mappedBy = "idAfiliado")
     private List<CrContactos> crContactosList;
 
@@ -685,15 +687,6 @@ public class AfAfiliados implements Serializable {
         this.afAfiliadosAltoCostoList = afAfiliadosAltoCostoList;
     }
 
-    @XmlTransient
-    public List<AfAfiliadosDatosAdicionales> getAfAfiliadosDatosAdicionalesList() {
-        return afAfiliadosDatosAdicionalesList;
-    }
-
-    public void setAfAfiliadosDatosAdicionalesList(List<AfAfiliadosDatosAdicionales> afAfiliadosDatosAdicionalesList) {
-        this.afAfiliadosDatosAdicionalesList = afAfiliadosDatosAdicionalesList;
-    }
-
     public MaGruposEtnicos getIdGrupoEtnico() {
         return idGrupoEtnico;
     }
@@ -735,6 +728,24 @@ public class AfAfiliados implements Serializable {
     }
 
     @XmlTransient
+    public List<CmRespuestasGlosasDetalles> getCmRespuestasGlosasDetallesList() {
+        return cmRespuestasGlosasDetallesList;
+    }
+
+    public void setCmRespuestasGlosasDetallesList(List<CmRespuestasGlosasDetalles> cmRespuestasGlosasDetallesList) {
+        this.cmRespuestasGlosasDetallesList = cmRespuestasGlosasDetallesList;
+    }
+
+    @XmlTransient
+    public List<AcAuditorias> getAcAuditoriasList() {
+        return acAuditoriasList;
+    }
+
+    public void setAcAuditoriasList(List<AcAuditorias> acAuditoriasList) {
+        this.acAuditoriasList = acAuditoriasList;
+    }
+
+    @XmlTransient
     public List<AuAnexo3> getAuAnexo3List() {
         return auAnexo3List;
     }
@@ -750,6 +761,24 @@ public class AfAfiliados implements Serializable {
 
     public void setCrContactosFallidosList(List<CrContactosFallidos> crContactosFallidosList) {
         this.crContactosFallidosList = crContactosFallidosList;
+    }
+
+    @XmlTransient
+    public List<AfAfiliadosNovedades> getAfAfiliadosNovedadesList() {
+        return afAfiliadosNovedadesList;
+    }
+
+    public void setAfAfiliadosNovedadesList(List<AfAfiliadosNovedades> afAfiliadosNovedadesList) {
+        this.afAfiliadosNovedadesList = afAfiliadosNovedadesList;
+    }
+
+    @XmlTransient
+    public List<AfAfiliadosAnexos> getAfAfiliadosAnexosList() {
+        return afAfiliadosAnexosList;
+    }
+
+    public void setAfAfiliadosAnexosList(List<AfAfiliadosAnexos> afAfiliadosAnexosList) {
+        this.afAfiliadosAnexosList = afAfiliadosAnexosList;
     }
 
     @XmlTransient
@@ -789,6 +818,24 @@ public class AfAfiliados implements Serializable {
     }
 
     @XmlTransient
+    public List<AfAfiliadosDatosAdicionales> getAfAfiliadosDatosAdicionalesList() {
+        return afAfiliadosDatosAdicionalesList;
+    }
+
+    public void setAfAfiliadosDatosAdicionalesList(List<AfAfiliadosDatosAdicionales> afAfiliadosDatosAdicionalesList) {
+        this.afAfiliadosDatosAdicionalesList = afAfiliadosDatosAdicionalesList;
+    }
+
+    @XmlTransient
+    public List<CmCuentasMedicasDetalles> getCmCuentasMedicasDetallesList() {
+        return cmCuentasMedicasDetallesList;
+    }
+
+    public void setCmCuentasMedicasDetallesList(List<CmCuentasMedicasDetalles> cmCuentasMedicasDetallesList) {
+        this.cmCuentasMedicasDetallesList = cmCuentasMedicasDetallesList;
+    }
+
+    @XmlTransient
     public List<CrContactos> getCrContactosList() {
         return crContactosList;
     }
@@ -820,33 +867,6 @@ public class AfAfiliados implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliados[ idAfiliado=" + idAfiliado + " ]";
-    }
-
-    @XmlTransient
-    public List<CtCtcMedicamentos> getCtCtcMedicamentosList() {
-        return ctCtcMedicamentosList;
-    }
-
-    public void setCtCtcMedicamentosList(List<CtCtcMedicamentos> ctCtcMedicamentosList) {
-        this.ctCtcMedicamentosList = ctCtcMedicamentosList;
-    }
-
-    @XmlTransient
-    public List<CtCtcProcedimientos> getCtCtcProcedimientosList() {
-        return ctCtcProcedimientosList;
-    }
-
-    public void setCtCtcProcedimientosList(List<CtCtcProcedimientos> ctCtcProcedimientosList) {
-        this.ctCtcProcedimientosList = ctCtcProcedimientosList;
-    }
-
-    @XmlTransient
-    public List<AcAuditorias> getAcAuditoriasList() {
-        return acAuditoriasList;
-    }
-
-    public void setAcAuditoriasList(List<AcAuditorias> acAuditoriasList) {
-        this.acAuditoriasList = acAuditoriasList;
     }
     
 }

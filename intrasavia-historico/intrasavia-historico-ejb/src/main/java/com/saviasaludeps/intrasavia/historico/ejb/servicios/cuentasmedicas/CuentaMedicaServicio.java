@@ -335,14 +335,12 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
         List<CmCuentaMedicaDetalle> objList = new ArrayList<>();
         for (CmCuentasMedicasDetalles ent : entList) {
             CmCuentaMedicaDetalle obj = new CmCuentaMedicaDetalle();
-            obj.setId(ent.getIdAfiliado());
+            obj.setId(ent.getIdCuentaMedicaDetalle());
             obj.setNumRadica(ent.getNumRadica());
             obj.setItem(ent.getItem());
             obj.setNumFactura(ent.getNumFactura());
             obj.setOrden(ent.getOrden());
-            obj.setIdAfiliado(ent.getIdAfiliado());
             obj.setContratoAfil(ent.getContratoAfil());
-            obj.setIdServicio(ent.getIdServicio());
             obj.setCodGrupo(ent.getCodGrupo());
             obj.setCodServicio(ent.getCodServicio());
             obj.setFecPrestacion(ent.getFecPrestacion());
@@ -353,17 +351,13 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
             obj.setValorCopagoSistema(ent.getValorCopagoSistema());
             obj.setValorAPagar(ent.getValorAPagar());
             obj.setCantServicio(ent.getCantServicio());
-            obj.setIdAutorizacion(ent.getIdAutorizacion());
             obj.setAutorizacionSistema(ent.getAutorizacionSistema());
             obj.setAutorizacionRegistrada(ent.getAutorizacionRegistrada());
-            obj.setIdAmbitoAtencion(ent.getIdAmbitoAtencion());
             obj.setCodAmbitoAtencion(ent.getCodAmbitoAtencion());
             obj.setCrefi(ent.getCrefi());
             obj.setPagoGlosas(ent.getPagoGlosas());
-            obj.setIdUsuario(ent.getIdUsuario());
             obj.setUsuario(ent.getUsuario());
             obj.setNoPagoGlosa(ent.getNoPagoGlosa());
-            obj.setIdFinalidad(ent.getIdFinalidad());
             obj.setCodFinalidad(ent.getCodFinalidad());
             obj.setValorIva(ent.getValorIva());
             obj.setValorGravable(ent.getValorGravable());
@@ -409,7 +403,6 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
                                                     + ent.getObsGlosa5() != null ? "-" + ent.getObsGlosa5().trim() : ""
                                                             + ent.getObsGlosa6() != null ? "-" + ent.getObsGlosa6().trim() : ""
             );
-//            obj.setCuentaMedicaDetalle(ent.getCuentaMedicaDetalle());
             objList.add(obj);
         }
         return objList;
@@ -422,15 +415,7 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
             obj.setId(ent.getIdDetalleDiagnostico());
             obj.setNumRadica(ent.getNumRadica());
             obj.setItem(ent.getItem());
-            obj.setIdDiagnosticoPpal(ent.getIdDiagnosticoPpal());
             obj.setCodDiagnostico(ent.getCodDiagnostico());
-            obj.setIdDiagnosticoRel1(ent.getIdDiagnosticoRel1());
-            obj.setCodDiagnosticoRelacionado(ent.getCodDiagnosticoRelacionado());
-            obj.setIdDiagnosticoRel2(ent.getIdDiagnosticoRel2());
-            obj.setCodDiagnosticoRelacionado2(ent.getCodDiagnosticoRelacionado2());
-            obj.setIdDiagnosticoRel3(ent.getIdDiagnosticoRel3());
-            obj.setCodDiagnosticoRelacionado3(ent.getCodDiagnosticoRelacionado3());
-//            obj.setCuentaMedicaDetalle(ent.getCuentaMedicaDetalle());
             objList.add(obj);
         }
         return objList;
@@ -441,7 +426,6 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
         obj.setId(ent.getIdActividadEconomica());
         obj.setCodActividadEconomica(ent.getCodActividadEconomica());
         obj.setNomActividadEconomica(ent.getNomActividadEconomica());
-//        obj.setCoIpsList(ent.getCoIpsList());
         return obj;
     }
 
@@ -505,9 +489,7 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
             obj.setNumRadicaGlosa(ent.getNumRadicaGlosa());
             obj.setItemGlosa(ent.getItemGlosa());
             obj.setItem(ent.getItem());
-            obj.setIdAfiliado(ent.getIdAfiliado());
             obj.setContratoAfil(ent.getContratoAfil());
-            obj.setIdServicio(ent.getIdServicio());
             obj.setCodGrupo(ent.getCodGrupo());
             obj.setCodServicio(ent.getCodServicio());
             obj.setDescServicio(ent.getDescServicio());
@@ -518,7 +500,6 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
             obj.setNumFactura(ent.getNumFactura());
             obj.setAutorizacionDetectadaSistema(ent.getAutorizacionDetectadaSistema());
             obj.setAutorizacionRegistrada(ent.getAutorizacionRegistrada());
-            obj.setIdAmbitoAtencion(ent.getIdAmbitoAtencion());
             obj.setCrefi(ent.getCrefi());
             obj.setIdUsuario(ent.getIdUsuario());
             obj.setNomUsuario(ent.getNomUsuario());

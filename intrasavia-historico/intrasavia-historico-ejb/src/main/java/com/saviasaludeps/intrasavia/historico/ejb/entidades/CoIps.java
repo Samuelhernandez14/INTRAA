@@ -65,12 +65,6 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CoIps.findByIpsCertificadaMinistroGiroDirecto", query = "SELECT c FROM CoIps c WHERE c.ipsCertificadaMinistroGiroDirecto = :ipsCertificadaMinistroGiroDirecto")})
 public class CoIps implements Serializable {
 
-    @OneToMany(mappedBy = "idIps")
-    private List<AcAuditoriasAtenciones> acAuditoriasAtencionesList;
-
-    @OneToMany(mappedBy = "idIps")
-    private List<CtMipresPrescripcion> ctMipresPrescripcionList;
-
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -171,6 +165,10 @@ public class CoIps implements Serializable {
     @Column(name = "ips_certificada_ministro_giro_directo")
     private String ipsCertificadaMinistroGiroDirecto;
     @OneToMany(mappedBy = "idIps")
+    private List<AcAuditoriasAtenciones> acAuditoriasAtencionesList;
+    @OneToMany(mappedBy = "idIps")
+    private List<CoIpsSedes> coIpsSedesList;
+    @OneToMany(mappedBy = "idIps")
     private List<CmConciliaciones> cmConciliacionesList;
     @OneToMany(mappedBy = "idIps")
     private List<CmCuentasMedicas> cmCuentasMedicasList;
@@ -180,8 +178,6 @@ public class CoIps implements Serializable {
     @JoinColumn(name = "id_municipio", referencedColumnName = "id_municipio")
     @ManyToOne
     private MaMunicipios idMunicipio;
-    @OneToMany(mappedBy = "idIps")
-    private List<CoIpsSedes> coIpsSedesList;
 
     public CoIps() {
     }
@@ -447,6 +443,24 @@ public class CoIps implements Serializable {
     }
 
     @XmlTransient
+    public List<AcAuditoriasAtenciones> getAcAuditoriasAtencionesList() {
+        return acAuditoriasAtencionesList;
+    }
+
+    public void setAcAuditoriasAtencionesList(List<AcAuditoriasAtenciones> acAuditoriasAtencionesList) {
+        this.acAuditoriasAtencionesList = acAuditoriasAtencionesList;
+    }
+
+    @XmlTransient
+    public List<CoIpsSedes> getCoIpsSedesList() {
+        return coIpsSedesList;
+    }
+
+    public void setCoIpsSedesList(List<CoIpsSedes> coIpsSedesList) {
+        this.coIpsSedesList = coIpsSedesList;
+    }
+
+    @XmlTransient
     public List<CmConciliaciones> getCmConciliacionesList() {
         return cmConciliacionesList;
     }
@@ -480,15 +494,6 @@ public class CoIps implements Serializable {
         this.idMunicipio = idMunicipio;
     }
 
-    @XmlTransient
-    public List<CoIpsSedes> getCoIpsSedesList() {
-        return coIpsSedesList;
-    }
-
-    public void setCoIpsSedesList(List<CoIpsSedes> coIpsSedesList) {
-        this.coIpsSedesList = coIpsSedesList;
-    }
-
     @Override
     public int hashCode() {
         int hash = 0;
@@ -512,24 +517,6 @@ public class CoIps implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.CoIps[ idIps=" + idIps + " ]";
-    }
-
-    @XmlTransient
-    public List<CtMipresPrescripcion> getCtMipresPrescripcionList() {
-        return ctMipresPrescripcionList;
-    }
-
-    public void setCtMipresPrescripcionList(List<CtMipresPrescripcion> ctMipresPrescripcionList) {
-        this.ctMipresPrescripcionList = ctMipresPrescripcionList;
-    }
-
-    @XmlTransient
-    public List<AcAuditoriasAtenciones> getAcAuditoriasAtencionesList() {
-        return acAuditoriasAtencionesList;
-    }
-
-    public void setAcAuditoriasAtencionesList(List<AcAuditoriasAtenciones> acAuditoriasAtencionesList) {
-        this.acAuditoriasAtencionesList = acAuditoriasAtencionesList;
     }
     
 }

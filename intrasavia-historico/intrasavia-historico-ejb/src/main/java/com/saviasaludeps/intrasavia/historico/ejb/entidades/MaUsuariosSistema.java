@@ -34,33 +34,6 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MaUsuariosSistema.findByNomUsuarioSistema", query = "SELECT m FROM MaUsuariosSistema m WHERE m.nomUsuarioSistema = :nomUsuarioSistema")})
 public class MaUsuariosSistema implements Serializable {
 
-    @OneToMany(mappedBy = "idUsuarioSistema")
-    private List<AcAuditorias> acAuditoriasList;
-    @OneToMany(mappedBy = "idUsuarioSistemaUltreg")
-    private List<AcAuditorias> acAuditoriasList1;
-    @OneToMany(mappedBy = "idUsuarioSistema")
-    private List<AcAuditoriasAtenciones> acAuditoriasAtencionesList;
-    @OneToMany(mappedBy = "idUsuarioSistema")
-    private List<AcAuditoriasEventosAdversos> acAuditoriasEventosAdversosList;
-    @OneToMany(mappedBy = "idUsuarioSistema")
-    private List<AcAuditoriasEvoluciones> acAuditoriasEvolucionesList;
-    @OneToMany(mappedBy = "idUsuarioSistema")
-    private List<AcAuditoriasCambiosUbicaciones> acAuditoriasCambiosUbicacionesList;
-
-    @OneToMany(mappedBy = "idUsuarioSistema")
-    private List<CtMipresEvaluacionNutricionales> ctMipresEvaluacionNutricionalesList;
-    @OneToMany(mappedBy = "idUsuarioSistema")
-    private List<CtMipresEvaluacionDispositivos> ctMipresEvaluacionDispositivosList;
-    @OneToMany(mappedBy = "idUsuarioSistema")
-    private List<CtMipresEvaluacionMedicamentos> ctMipresEvaluacionMedicamentosList;
-    @OneToMany(mappedBy = "idUsuarioSistema")
-    private List<CtMipresEvaluacionProcedimientos> ctMipresEvaluacionProcedimientosList;
-    @OneToMany(mappedBy = "idUsuarioSistema")
-    private List<CtMipresEvaluacionComplementarios> ctMipresEvaluacionComplementariosList;
-
-    @OneToMany(mappedBy = "idUsuarioSistema")
-    private List<AuAnexo4Anexos> auAnexo4AnexosList;
-
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -78,11 +51,29 @@ public class MaUsuariosSistema implements Serializable {
     @Column(name = "nom_usuario_sistema")
     private String nomUsuarioSistema;
     @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<AcAuditoriasEvoluciones> acAuditoriasEvolucionesList;
+    @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<AcAuditoriasCambiosUbicaciones> acAuditoriasCambiosUbicacionesList;
+    @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<AcAuditorias> acAuditoriasList;
+    @OneToMany(mappedBy = "idUsuarioSistemaUltreg")
+    private List<AcAuditorias> acAuditoriasList1;
+    @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<AcAuditoriasAtenciones> acAuditoriasAtencionesList;
+    @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<ReConciliacionRecobros> reConciliacionRecobrosList;
+    @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<AfAfiliadosAnexos> afAfiliadosAnexosList;
+    @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<AcAuditoriasEventosAdversos> acAuditoriasEventosAdversosList;
+    @OneToMany(mappedBy = "idUsuarioSistema")
     private List<CrContactosAnexos> crContactosAnexosList;
     @OneToMany(mappedBy = "idUsuarioSistema")
     private List<CoContratosIpsAnexos> coContratosIpsAnexosList;
     @OneToMany(mappedBy = "idUsuarioSistema")
-    private List<ReConciliacionRecobros> reConciliacionRecobrosList;
+    private List<AuAnexo4Anexos> auAnexo4AnexosList;
+    @OneToMany(mappedBy = "idUsuario")
+    private List<CmCuentasMedicasDetalles> cmCuentasMedicasDetallesList;
 
     public MaUsuariosSistema() {
     }
@@ -122,109 +113,21 @@ public class MaUsuariosSistema implements Serializable {
     }
 
     @XmlTransient
-    public List<CrContactosAnexos> getCrContactosAnexosList() {
-        return crContactosAnexosList;
+    public List<AcAuditoriasEvoluciones> getAcAuditoriasEvolucionesList() {
+        return acAuditoriasEvolucionesList;
     }
 
-    public void setCrContactosAnexosList(List<CrContactosAnexos> crContactosAnexosList) {
-        this.crContactosAnexosList = crContactosAnexosList;
-    }
-
-    @XmlTransient
-    public List<CoContratosIpsAnexos> getCoContratosIpsAnexosList() {
-        return coContratosIpsAnexosList;
-    }
-
-    public void setCoContratosIpsAnexosList(List<CoContratosIpsAnexos> coContratosIpsAnexosList) {
-        this.coContratosIpsAnexosList = coContratosIpsAnexosList;
+    public void setAcAuditoriasEvolucionesList(List<AcAuditoriasEvoluciones> acAuditoriasEvolucionesList) {
+        this.acAuditoriasEvolucionesList = acAuditoriasEvolucionesList;
     }
 
     @XmlTransient
-    public List<ReConciliacionRecobros> getReConciliacionRecobrosList() {
-        return reConciliacionRecobrosList;
+    public List<AcAuditoriasCambiosUbicaciones> getAcAuditoriasCambiosUbicacionesList() {
+        return acAuditoriasCambiosUbicacionesList;
     }
 
-    public void setReConciliacionRecobrosList(List<ReConciliacionRecobros> reConciliacionRecobrosList) {
-        this.reConciliacionRecobrosList = reConciliacionRecobrosList;
-    }
-
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (idUsuarioSistema != null ? idUsuarioSistema.hashCode() : 0);
-        return hash;
-    }
-
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof MaUsuariosSistema)) {
-            return false;
-        }
-        MaUsuariosSistema other = (MaUsuariosSistema) object;
-        if ((this.idUsuarioSistema == null && other.idUsuarioSistema != null) || (this.idUsuarioSistema != null && !this.idUsuarioSistema.equals(other.idUsuarioSistema))) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public String toString() {
-        return "com.saviasaludeps.intrasavia.historico.ejb.entidades.MaUsuariosSistema[ idUsuarioSistema=" + idUsuarioSistema + " ]";
-    }
-
-    @XmlTransient
-    public List<AuAnexo4Anexos> getAuAnexo4AnexosList() {
-        return auAnexo4AnexosList;
-    }
-
-    public void setAuAnexo4AnexosList(List<AuAnexo4Anexos> auAnexo4AnexosList) {
-        this.auAnexo4AnexosList = auAnexo4AnexosList;
-    }
-
-    @XmlTransient
-    public List<CtMipresEvaluacionNutricionales> getCtMipresEvaluacionNutricionalesList() {
-        return ctMipresEvaluacionNutricionalesList;
-    }
-
-    public void setCtMipresEvaluacionNutricionalesList(List<CtMipresEvaluacionNutricionales> ctMipresEvaluacionNutricionalesList) {
-        this.ctMipresEvaluacionNutricionalesList = ctMipresEvaluacionNutricionalesList;
-    }
-
-    @XmlTransient
-    public List<CtMipresEvaluacionDispositivos> getCtMipresEvaluacionDispositivosList() {
-        return ctMipresEvaluacionDispositivosList;
-    }
-
-    public void setCtMipresEvaluacionDispositivosList(List<CtMipresEvaluacionDispositivos> ctMipresEvaluacionDispositivosList) {
-        this.ctMipresEvaluacionDispositivosList = ctMipresEvaluacionDispositivosList;
-    }
-
-    @XmlTransient
-    public List<CtMipresEvaluacionMedicamentos> getCtMipresEvaluacionMedicamentosList() {
-        return ctMipresEvaluacionMedicamentosList;
-    }
-
-    public void setCtMipresEvaluacionMedicamentosList(List<CtMipresEvaluacionMedicamentos> ctMipresEvaluacionMedicamentosList) {
-        this.ctMipresEvaluacionMedicamentosList = ctMipresEvaluacionMedicamentosList;
-    }
-
-    @XmlTransient
-    public List<CtMipresEvaluacionProcedimientos> getCtMipresEvaluacionProcedimientosList() {
-        return ctMipresEvaluacionProcedimientosList;
-    }
-
-    public void setCtMipresEvaluacionProcedimientosList(List<CtMipresEvaluacionProcedimientos> ctMipresEvaluacionProcedimientosList) {
-        this.ctMipresEvaluacionProcedimientosList = ctMipresEvaluacionProcedimientosList;
-    }
-
-    @XmlTransient
-    public List<CtMipresEvaluacionComplementarios> getCtMipresEvaluacionComplementariosList() {
-        return ctMipresEvaluacionComplementariosList;
-    }
-
-    public void setCtMipresEvaluacionComplementariosList(List<CtMipresEvaluacionComplementarios> ctMipresEvaluacionComplementariosList) {
-        this.ctMipresEvaluacionComplementariosList = ctMipresEvaluacionComplementariosList;
+    public void setAcAuditoriasCambiosUbicacionesList(List<AcAuditoriasCambiosUbicaciones> acAuditoriasCambiosUbicacionesList) {
+        this.acAuditoriasCambiosUbicacionesList = acAuditoriasCambiosUbicacionesList;
     }
 
     @XmlTransient
@@ -255,6 +158,24 @@ public class MaUsuariosSistema implements Serializable {
     }
 
     @XmlTransient
+    public List<ReConciliacionRecobros> getReConciliacionRecobrosList() {
+        return reConciliacionRecobrosList;
+    }
+
+    public void setReConciliacionRecobrosList(List<ReConciliacionRecobros> reConciliacionRecobrosList) {
+        this.reConciliacionRecobrosList = reConciliacionRecobrosList;
+    }
+
+    @XmlTransient
+    public List<AfAfiliadosAnexos> getAfAfiliadosAnexosList() {
+        return afAfiliadosAnexosList;
+    }
+
+    public void setAfAfiliadosAnexosList(List<AfAfiliadosAnexos> afAfiliadosAnexosList) {
+        this.afAfiliadosAnexosList = afAfiliadosAnexosList;
+    }
+
+    @XmlTransient
     public List<AcAuditoriasEventosAdversos> getAcAuditoriasEventosAdversosList() {
         return acAuditoriasEventosAdversosList;
     }
@@ -264,21 +185,64 @@ public class MaUsuariosSistema implements Serializable {
     }
 
     @XmlTransient
-    public List<AcAuditoriasEvoluciones> getAcAuditoriasEvolucionesList() {
-        return acAuditoriasEvolucionesList;
+    public List<CrContactosAnexos> getCrContactosAnexosList() {
+        return crContactosAnexosList;
     }
 
-    public void setAcAuditoriasEvolucionesList(List<AcAuditoriasEvoluciones> acAuditoriasEvolucionesList) {
-        this.acAuditoriasEvolucionesList = acAuditoriasEvolucionesList;
+    public void setCrContactosAnexosList(List<CrContactosAnexos> crContactosAnexosList) {
+        this.crContactosAnexosList = crContactosAnexosList;
     }
 
     @XmlTransient
-    public List<AcAuditoriasCambiosUbicaciones> getAcAuditoriasCambiosUbicacionesList() {
-        return acAuditoriasCambiosUbicacionesList;
+    public List<CoContratosIpsAnexos> getCoContratosIpsAnexosList() {
+        return coContratosIpsAnexosList;
     }
 
-    public void setAcAuditoriasCambiosUbicacionesList(List<AcAuditoriasCambiosUbicaciones> acAuditoriasCambiosUbicacionesList) {
-        this.acAuditoriasCambiosUbicacionesList = acAuditoriasCambiosUbicacionesList;
+    public void setCoContratosIpsAnexosList(List<CoContratosIpsAnexos> coContratosIpsAnexosList) {
+        this.coContratosIpsAnexosList = coContratosIpsAnexosList;
+    }
+
+    @XmlTransient
+    public List<AuAnexo4Anexos> getAuAnexo4AnexosList() {
+        return auAnexo4AnexosList;
+    }
+
+    public void setAuAnexo4AnexosList(List<AuAnexo4Anexos> auAnexo4AnexosList) {
+        this.auAnexo4AnexosList = auAnexo4AnexosList;
+    }
+
+    @XmlTransient
+    public List<CmCuentasMedicasDetalles> getCmCuentasMedicasDetallesList() {
+        return cmCuentasMedicasDetallesList;
+    }
+
+    public void setCmCuentasMedicasDetallesList(List<CmCuentasMedicasDetalles> cmCuentasMedicasDetallesList) {
+        this.cmCuentasMedicasDetallesList = cmCuentasMedicasDetallesList;
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 0;
+        hash += (idUsuarioSistema != null ? idUsuarioSistema.hashCode() : 0);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        // TODO: Warning - this method won't work in the case the id fields are not set
+        if (!(object instanceof MaUsuariosSistema)) {
+            return false;
+        }
+        MaUsuariosSistema other = (MaUsuariosSistema) object;
+        if ((this.idUsuarioSistema == null && other.idUsuarioSistema != null) || (this.idUsuarioSistema != null && !this.idUsuarioSistema.equals(other.idUsuarioSistema))) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return "com.saviasaludeps.intrasavia.historico.ejb.entidades.MaUsuariosSistema[ idUsuarioSistema=" + idUsuarioSistema + " ]";
     }
     
 }

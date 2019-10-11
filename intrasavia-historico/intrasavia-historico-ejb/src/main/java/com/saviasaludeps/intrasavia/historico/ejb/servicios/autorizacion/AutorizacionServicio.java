@@ -17,7 +17,6 @@ import com.saviasaludeps.intrasavia.dominio.historico.CrContactoAnexo;
 import com.saviasaludeps.intrasavia.dominio.historico.AuAnexo4Obj;
 import com.saviasaludeps.intrasavia.dominio.historico.MaDiagnostico;
 import com.saviasaludeps.intrasavia.dominio.historico.MaEspecialidad;
-import com.saviasaludeps.intrasavia.dominio.historico.MaGrupoServicio;
 import com.saviasaludeps.intrasavia.dominio.historico.MaMunicipio;
 import com.saviasaludeps.intrasavia.dominio.historico.MaServicio;
 import com.saviasaludeps.intrasavia.dominio.historico.MaTiposAnexosObj;
@@ -34,7 +33,6 @@ import com.saviasaludeps.intrasavia.historico.ejb.entidades.AuAnexo4;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.AuAnexo4Anexos;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaDiagnosticos;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaEspecialidades;
-import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaGruposServicios;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaMunicipios;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaServicios;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaTiposAnexos;
@@ -300,7 +298,7 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
         if(!lista){
             obj.setMunicipio(castEntidadNegocio(ent.getIdMunicipio()));
             obj.setDiagnostico(castEntidadNegocio(ent.getIdDiagnostico()));
-            obj.setGrupoServicio(castEntidadNegocio(ent.getIdGrupoServicio()));
+//            obj.setGrupoServicio(castEntidadNegocio(ent.getIdGrupoServicio()));
             obj.setAfiliado(castEntidadNegocio(ent.getIdAfiliado()));
             obj.setCrContactosList(castEntidadNegocio2(ent.getCrContactosList()));
             obj.setAuAnexo4AnexosList(castEntidadNegocio5(ent.getAuAnexo4AnexosList()));
@@ -471,14 +469,7 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
         return obj;
     }
 
-    private static MaGrupoServicio castEntidadNegocio(MaGruposServicios ent) {
-        MaGrupoServicio obj = new MaGrupoServicio();
-        if (null != ent) {
-            obj.setId(ent.getIdGrupoServicio());
-            obj.setNomGrupoServicio(ent.getNomGrupoServicio());
-        }
-        return obj;
-    }
+
 
     public static MaEspecialidad castEntidadNegocio(MaEspecialidades ent) {
         MaEspecialidad obj = new MaEspecialidad();

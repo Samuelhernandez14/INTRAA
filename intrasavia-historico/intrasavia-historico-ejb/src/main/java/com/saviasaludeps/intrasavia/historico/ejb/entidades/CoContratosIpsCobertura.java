@@ -39,7 +39,6 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "CoContratosIpsCobertura.findByModeloContrata", query = "SELECT c FROM CoContratosIpsCobertura c WHERE c.modeloContrata = :modeloContrata"),
     @NamedQuery(name = "CoContratosIpsCobertura.findByFecInicio", query = "SELECT c FROM CoContratosIpsCobertura c WHERE c.fecInicio = :fecInicio"),
     @NamedQuery(name = "CoContratosIpsCobertura.findByFecFinal", query = "SELECT c FROM CoContratosIpsCobertura c WHERE c.fecFinal = :fecFinal"),
-    @NamedQuery(name = "CoContratosIpsCobertura.findByIdIpsSede", query = "SELECT c FROM CoContratosIpsCobertura c WHERE c.idIpsSede = :idIpsSede"),
     @NamedQuery(name = "CoContratosIpsCobertura.findByCodHabilitacionSede", query = "SELECT c FROM CoContratosIpsCobertura c WHERE c.codHabilitacionSede = :codHabilitacionSede")})
 public class CoContratosIpsCobertura implements Serializable {
 
@@ -68,14 +67,15 @@ public class CoContratosIpsCobertura implements Serializable {
     @Column(name = "fec_final")
     @Temporal(TemporalType.DATE)
     private Date fecFinal;
-    @Column(name = "id_ips_sede")
-    private Integer idIpsSede;
     @Size(max = 13)
     @Column(name = "cod_habilitacion_sede")
     private String codHabilitacionSede;
     @JoinColumn(name = "id_contrato_ips", referencedColumnName = "id_contrato_ips")
     @ManyToOne
     private CoContratosIps idContratoIps;
+    @JoinColumn(name = "id_ips_sede", referencedColumnName = "id_ips_sede")
+    @ManyToOne
+    private CoIpsSedes idIpsSede;
     @JoinColumn(name = "id_municipio", referencedColumnName = "id_municipio")
     @ManyToOne
     private MaMunicipios idMunicipio;
@@ -151,14 +151,6 @@ public class CoContratosIpsCobertura implements Serializable {
         this.fecFinal = fecFinal;
     }
 
-    public Integer getIdIpsSede() {
-        return idIpsSede;
-    }
-
-    public void setIdIpsSede(Integer idIpsSede) {
-        this.idIpsSede = idIpsSede;
-    }
-
     public String getCodHabilitacionSede() {
         return codHabilitacionSede;
     }
@@ -173,6 +165,14 @@ public class CoContratosIpsCobertura implements Serializable {
 
     public void setIdContratoIps(CoContratosIps idContratoIps) {
         this.idContratoIps = idContratoIps;
+    }
+
+    public CoIpsSedes getIdIpsSede() {
+        return idIpsSede;
+    }
+
+    public void setIdIpsSede(CoIpsSedes idIpsSede) {
+        this.idIpsSede = idIpsSede;
     }
 
     public MaMunicipios getIdMunicipio() {

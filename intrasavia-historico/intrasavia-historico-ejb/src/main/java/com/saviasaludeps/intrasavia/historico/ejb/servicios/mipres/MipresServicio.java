@@ -25,16 +25,8 @@ import com.saviasaludeps.intrasavia.dominio.historico.MaUsuarioSistema;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliados;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.CoIps;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.CoIpsSedes;
-import com.saviasaludeps.intrasavia.historico.ejb.entidades.CtCtcProcedimientos;
-import com.saviasaludeps.intrasavia.historico.ejb.entidades.CtMipresEvaluacionComplementarios;
-import com.saviasaludeps.intrasavia.historico.ejb.entidades.CtMipresEvaluacionDispositivos;
-import com.saviasaludeps.intrasavia.historico.ejb.entidades.CtMipresEvaluacionMedicamentos;
-import com.saviasaludeps.intrasavia.historico.ejb.entidades.CtMipresEvaluacionNutricionales;
-import com.saviasaludeps.intrasavia.historico.ejb.entidades.CtMipresEvaluacionProcedimientos;
-import com.saviasaludeps.intrasavia.historico.ejb.entidades.CtMipresPrescripcion;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaDiagnosticos;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaEspecialidades;
-import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaGruposServicios;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaMunicipios;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaServicios;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaUsuariosSistema;
@@ -190,13 +182,7 @@ public class MipresServicio extends GenericoServicio implements MipresLocal, Mip
                 strQuery += "ORDER BY a." + paramCons + " "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             }
-            List<CtMipresPrescripcion> list = getEntityManager().createQuery(strQuery)
-                    .setFirstResult(paramConsulta.getPrimerRegistro())
-                    .setMaxResults(paramConsulta.getRegistrosPagina())
-                    .getResultList();
-            for (CtMipresPrescripcion afiliados : list) {
-                listResult.add(castEntidadNegocio(afiliados));
-            }
+            
         } catch (NoResultException e) {
             listResult = new ArrayList();
         } catch (Exception e) {
@@ -210,15 +196,7 @@ public class MipresServicio extends GenericoServicio implements MipresLocal, Mip
     @Override
     public CtMipresPrescripcionObj consultar(int id) throws java.lang.Exception {
         CtMipresPrescripcionObj objRes = null;
-        try {
-            objRes = castEntidadNegocio((CtMipresPrescripcion) getEntityManager().find(CtMipresPrescripcion.class, id));
-        } catch (NoResultException e) {
-            objRes = null;
-        } catch (Exception e) {
-            Exception(CONSULTAR, e);
-        } finally {
-            cerrarEntityManager();
-        }
+       
         return objRes;
     }
 
@@ -242,214 +220,23 @@ public class MipresServicio extends GenericoServicio implements MipresLocal, Mip
         throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
 
-    public static CtCtcProcedimiento castEntidadNegocio(CtCtcProcedimientos ent) {
-        CtCtcProcedimiento obj = new CtCtcProcedimiento();
-        obj.setId(ent.getIdCtcProcedimiento());
-        obj.setNomEps(ent.getNomEps());
-        obj.setTipoDocumento(ent.getTipoDocumento());
-        obj.setDocumentoAfiliado(ent.getDocumentoAfiliado());
-        obj.setNomAfiliado(ent.getNomAfiliado());
-        obj.setSexo(ent.getSexo());
-        obj.setFechaNacimiento(ent.getFechaNacimiento());
-        obj.setMunicipioAfiliado(ent.getMunicipioAfiliado());
-        obj.setFecRadicacion(ent.getFecRadicacion());
-        obj.setNumeroActa(ent.getNumeroActa());
-        obj.setNumeroCaso(ent.getNumeroCaso());
-        obj.setFecActa(ent.getFecActa());
-        obj.setNumActaeps(ent.getNumActaeps());
-        obj.setIpsSedeTratante(ent.getIpsSedeTratante());
-        obj.setCodigoHabilitacion(ent.getCodigoHabilitacion());
-        obj.setNumHistoriaClinica(ent.getNumHistoriaClinica());
-        obj.setResHistoriaClinica(ent.getResHistoriaClinica());
-        obj.setAnalisisCaso(ent.getAnalisisCaso());
-        obj.setFecOrdenMedica(ent.getFecOrdenMedica());
-        obj.setMedicoTratante(ent.getMedicoTratante());
-        obj.setRegMedico(ent.getRegMedico());
-        obj.setNomEspecialidad(ent.getNomEspecialidad());
-        obj.setNomDiagnostico(ent.getNomDiagnostico());
-        obj.setCodDiagnostico(ent.getCodDiagnostico());
-        obj.setEnfermedadAltocosto(ent.getEnfermedadAltocosto());
-        obj.setTratamiento(ent.getTratamiento());
-        obj.setCodServicio(ent.getCodServicio());
-        obj.setNomServicio(ent.getNomServicio());
-        obj.setFrecuenciaUso(ent.getFrecuenciaUso());
-        obj.setCantidad(ent.getCantidad());
-        obj.setNomServicioHomologo(ent.getNomServicioHomologo());
-        obj.setCodServicioHomologo(ent.getCodServicioHomologo());
-        obj.setFrecuenciaHomologo(ent.getFrecuenciaHomologo());
-        obj.setCantidadHomologo(ent.getCantidadHomologo());
-        obj.setPactObjUnicoHomologo(ent.getPactObjUnicoHomologo());
-        obj.setPactObjReptHomologo(ent.getPactObjReptHomologo());
-        obj.setPactMotivoHomologo(ent.getPactMotivoHomologo());
-        obj.setObjetivo(ent.getObjetivo());
-        obj.setJustificacion(ent.getJustificacion());
-        obj.setObservacion(ent.getObservacion());
-        obj.setConclusion(ent.getConclusion());
-        obj.setNumAutorizacion(ent.getNumAutorizacion());
-        obj.setAfiliado(castEntidadNegocio(ent.getIdAfiliado()));
-//        obj.setAnexo4(ent.getAnexo4());
-        obj.setIpsSede(castEntidadNegocio(ent.getIdIpsSede()));
-        obj.setDiagnostico(castEntidadNegocio(ent.getIdDiagnostico()));
-        obj.setEspecialidad(castEntidadNegocio(ent.getIdEspecialidad()));
-        obj.setMunicipio(castEntidadNegocio(ent.getIdMunicipio()));
-        obj.setServicio(castEntidadNegocio(ent.getIdServicio()));
-        obj.setServicioHomologo(castEntidadNegocio(ent.getIdServicioHomologo()));
-        return obj;
-    }
-
-    public static CtMipresPrescripcionObj castEntidadNegocio(CtMipresPrescripcion ent) {
-        CtMipresPrescripcionObj obj = new CtMipresPrescripcionObj();
-        obj.setId(ent.getIdMipresPrescripcion());
-        obj.setNumPrescripcion(ent.getNumPrescripcion());
-        obj.setFecPrescripcion(ent.getFecPrescripcion());
-        obj.setHorPrescripcion(ent.getHorPrescripcion());
-        obj.setCodigoHabilitacion(ent.getCodigoHabilitacion());
-        obj.setCodTipoDocumentoIps(ent.getCodTipoDocumentoIps());
-        obj.setNitIps(ent.getNitIps());
-        obj.setCodMunicipioIps(ent.getCodMunicipioIps());
-        obj.setDireccionSedeIps(ent.getDireccionSedeIps());
-        obj.setTelefonoSedeIps(ent.getTelefonoSedeIps());
-        obj.setCodTipoDocumentoProfesional(ent.getCodTipoDocumentoProfesional());
-        obj.setDocumentoProfesional(ent.getDocumentoProfesional());
-        obj.setPrimerNombreProfesional(ent.getPrimerNombreProfesional());
-        obj.setSegundoNombreProfesional(ent.getSegundoNombreProfesional());
-        obj.setPrimerApellidoProfesional(ent.getPrimerApellidoProfesional());
-        obj.setSegundoApellidoProfesional(ent.getSegundoApellidoProfesional());
-        obj.setRegistroProfesional(ent.getRegistroProfesional());
-        obj.setCodTipoDocumentoPaciente(ent.getCodTipoDocumentoPaciente());
-        obj.setDocumentoPaciente(ent.getDocumentoPaciente());
-        obj.setPrimerNombrePaciente(ent.getPrimerNombrePaciente());
-        obj.setSegundoNombrePaciente(ent.getSegundoNombrePaciente());
-        obj.setPrimerApellidoPaciente(ent.getPrimerApellidoPaciente());
-        obj.setSegundoApellidoPaciente(ent.getSegundoApellidoPaciente());
-        obj.setAmbitoAtencion(ent.getAmbitoAtencion());
-        obj.setTieneEnfermedadHuerfana(ent.getTieneEnfermedadHuerfana());
-        obj.setEnfermedadHuerfana(ent.getEnfermedadHuerfana());
-        obj.setCodDiagnosticoPrincipal(ent.getCodDiagnosticoPrincipal());
-        obj.setCodDiagnosticoRelacionado1(ent.getCodDiagnosticoRelacionado1());
-        obj.setCodDiagnosticoRelacionado2(ent.getCodDiagnosticoRelacionado2());
-        obj.setSopNutricional(ent.getSopNutricional());
-        obj.setCodEps(ent.getCodEps());
-        obj.setCodTipoDocumentoMadre(ent.getCodTipoDocumentoMadre());
-        obj.setDocumentoMadre(ent.getDocumentoMadre());
-        obj.setEstGestion(ent.getEstGestion());
-        obj.setTipoTransaccion(ent.getTipoTransaccion());
-        obj.setCodTipoDocumentoDonante(ent.getCodTipoDocumentoDonante());
-        obj.setDocumentoDonante(ent.getDocumentoDonante());
-        obj.setEstPrescripcion(ent.getEstPrescripcion());
-        obj.setRegimen(ent.getRegimen());
-        obj.setIps(castEntidadNegocio(ent.getIdIps()));
-        obj.setIpsSede(castEntidadNegocio(ent.getIdIpsSede()));
-        obj.setDiagnostico(castEntidadNegocio(ent.getIdDiagnostico()));
-        obj.setDiagnostico1(castEntidadNegocio(ent.getIdDiagnostico1()));
-        obj.setDiagnostico2(castEntidadNegocio(ent.getIdDiagnostico2()));
-        obj.setIdMunicipio(castEntidadNegocio(ent.getIdMunicipio()));
-        obj.setNombreCompleto(ent.getPrimerNombrePaciente() + " " + ent.getSegundoNombrePaciente() + " " + ent.getPrimerApellidoProfesional() + " " + ent.getSegundoApellidoProfesional());
-        String tecnologia = "";
-        if (ent.getCtMipresEvaluacionNutricionalesList() != null && ent.getCtMipresEvaluacionNutricionalesList().size() > 0) {
-            obj.setCtMipresEvaluacionNutricionalesList(castEntidadNegocio(ent.getCtMipresEvaluacionNutricionalesList()));
-            tecnologia = "Nutricionales";
-        } else if (ent.getCtMipresEvaluacionDispositivosList() != null && ent.getCtMipresEvaluacionDispositivosList().size() > 0) {
-            obj.setCtMipresEvaluacionDispositivosList(castEntidadNegocio2(ent.getCtMipresEvaluacionDispositivosList()));
-            tecnologia = "Dispositivos";
-        } else if (ent.getCtMipresEvaluacionMedicamentosList() != null && ent.getCtMipresEvaluacionMedicamentosList().size() > 0) {
-            obj.setCtMipresEvaluacionMedicamentosList(castEntidadNegocio3(ent.getCtMipresEvaluacionMedicamentosList()));
-            tecnologia = "Medicamentos";
-        } else if (ent.getCtMipresEvaluacionProcedimientosList() != null && ent.getCtMipresEvaluacionProcedimientosList().size() > 0) {
-            obj.setCtMipresEvaluacionProcedimientosList(castEntidadNegocio4(ent.getCtMipresEvaluacionProcedimientosList()));
-            tecnologia = "Procedimientos";
-        } else if (ent.getCtMipresEvaluacionComplementariosList() != null && ent.getCtMipresEvaluacionComplementariosList().size() > 0) {
-            obj.setCtMipresEvaluacionComplementariosList(castEntidadNegocio5(ent.getCtMipresEvaluacionComplementariosList()));
-            tecnologia = "Complementarios";
-        }
-        obj.setTecnologica(tecnologia);
-
-        return obj;
-    }
-
-    public static List<CtMipresEvaluacionNutricional> castEntidadNegocio(List<CtMipresEvaluacionNutricionales> entList) {
-        List<CtMipresEvaluacionNutricional> objList = new ArrayList<>();
-        for (CtMipresEvaluacionNutricionales ent : entList) {
-            CtMipresEvaluacionNutricional obj = new CtMipresEvaluacionNutricional();
-            obj.setId(ent.getIdEvaluacionMipresNutricional());
-            obj.setNumPrescripcion(ent.getNumPrescripcion());
-            obj.setConsecutivoOrden(ent.getConsecutivoOrden());
-            obj.setAnalisis(ent.getAnalisis());
-            obj.setConceptoEvaluacion(ent.getConceptoEvaluacion());
-            obj.setCodGrupo(ent.getCodGrupo());
-            obj.setCodServicio(ent.getCodServicio());
-            obj.setNumOrden(ent.getNumOrden());
-            obj.setCanAutorizar(ent.getCanAutorizar());
-            obj.setNomUsuario(ent.getNomUsuario());
-            obj.setFecEvaluacion(ent.getFecEvaluacion());
-            obj.setCodEvaluacion(ent.getCodEvaluacion());
-            obj.setCausaNoEntrega(ent.getCausaNoEntrega());
-            obj.setNumPrescripcionAsociada(ent.getNumPrescripcionAsociada());
-            obj.setConsecutivoOrdenAsociada(ent.getConsecutivoOrdenAsociada());
-            obj.setMipresPrescripcion(castEntidadNegocio(ent.getIdMipresPrescripcion()));
-            obj.setGrupoServicio(castEntidadNegocio(ent.getIdGrupoServicio()));
-            obj.setServicio(castEntidadNegocio(ent.getIdServicio()));
-            obj.setUsuarioSistema(castEntidadNegocio(ent.getIdUsuarioSistema()));
-
-            objList.add(obj);
-        }
-        return objList;
-    }
     
-    private static MaGrupoServicio castEntidadNegocio(MaGruposServicios ent) {
-        MaGrupoServicio obj = new MaGrupoServicio();
-        if (null != ent) {
-            obj.setId(ent.getIdGrupoServicio());
-            obj.setNomGrupoServicio(ent.getNomGrupoServicio());
-        }
-        return obj;
-    }
+
     
-    public static MaUsuarioSistema castEntidadNegocio(MaUsuariosSistema ent) {
-        MaUsuarioSistema obj = new MaUsuarioSistema();
-        if (ent != null) {
-            obj.setId(ent.getIdUsuarioSistema());
-            obj.setNomUsuarioSistema(ent.getNomUsuarioSistema());
-            obj.setCodUsuarioSistema(ent.getCodUsuarioSistema());
-        }
-        return obj;
-    }
 
-    public static List<CtMipresEvaluacionDispositivo> castEntidadNegocio2(List<CtMipresEvaluacionDispositivos> entList) {
-        List<CtMipresEvaluacionDispositivo> objList = new ArrayList<>();
-        for (CtMipresEvaluacionDispositivos ent : entList) {
-            CtMipresEvaluacionDispositivo obj = new CtMipresEvaluacionDispositivo();
-            objList.add(obj);
-        }
-        return objList;
-    }
+   
+    
+    
+    
+    
 
-    public static List<CtMipresEvaluacionMedicamento> castEntidadNegocio3(List<CtMipresEvaluacionMedicamentos> entList) {
-        List<CtMipresEvaluacionMedicamento> objList = new ArrayList<>();
-        for (CtMipresEvaluacionMedicamentos ent : entList) {
-            CtMipresEvaluacionMedicamento obj = new CtMipresEvaluacionMedicamento();
-            objList.add(obj);
-        }
-        return objList;
-    }
+    
 
-    public static List<CtMipresEvaluacionProcedimiento> castEntidadNegocio4(List<CtMipresEvaluacionProcedimientos> entList) {
-        List<CtMipresEvaluacionProcedimiento> objList = new ArrayList<>();
-        for (CtMipresEvaluacionProcedimientos ent : entList) {
-            CtMipresEvaluacionProcedimiento obj = new CtMipresEvaluacionProcedimiento();
-            objList.add(obj);
-        }
-        return objList;
-    }
+   
 
-    public static List<CtMipresEvaluacionComplementario> castEntidadNegocio5(List<CtMipresEvaluacionComplementarios> entList) {
-        List<CtMipresEvaluacionComplementario> objList = new ArrayList<>();
-        for (CtMipresEvaluacionComplementarios ent : entList) {
-            CtMipresEvaluacionComplementario obj = new CtMipresEvaluacionComplementario();
-            objList.add(obj);
-        }
-        return objList;
-    }
+    
+
+   
 
     public static MaServicio castEntidadNegocio(MaServicios ent) {
         MaServicio obj = new MaServicio();

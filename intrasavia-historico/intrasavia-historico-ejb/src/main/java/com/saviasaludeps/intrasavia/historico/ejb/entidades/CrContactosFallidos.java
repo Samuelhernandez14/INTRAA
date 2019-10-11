@@ -100,10 +100,10 @@ public class CrContactosFallidos implements Serializable {
     @Column(name = "vinculo")
     private String vinculo;
     @Column(name = "fecha_llamada")
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     private Date fechaLlamada;
     @Column(name = "fecha_evento")
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     private Date fechaEvento;
     @Size(max = 40)
     @Column(name = "nombre_usuario")

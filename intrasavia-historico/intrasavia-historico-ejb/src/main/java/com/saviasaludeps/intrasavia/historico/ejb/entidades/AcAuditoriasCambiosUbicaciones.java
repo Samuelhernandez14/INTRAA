@@ -50,8 +50,6 @@ public class AcAuditoriasCambiosUbicaciones implements Serializable {
     @NotNull
     @Column(name = "id_cambio_ubicacion")
     private Integer idCambioUbicacion;
-    @Basic(optional = false)
-    @NotNull
     @Column(name = "consecutivo_cambio_ubicacion")
     private BigInteger consecutivoCambioUbicacion;
     @Basic(optional = false)
@@ -93,9 +91,8 @@ public class AcAuditoriasCambiosUbicaciones implements Serializable {
         this.idCambioUbicacion = idCambioUbicacion;
     }
 
-    public AcAuditoriasCambiosUbicaciones(Integer idCambioUbicacion, BigInteger consecutivoCambioUbicacion, long numAuditoria) {
+    public AcAuditoriasCambiosUbicaciones(Integer idCambioUbicacion, long numAuditoria) {
         this.idCambioUbicacion = idCambioUbicacion;
-        this.consecutivoCambioUbicacion = consecutivoCambioUbicacion;
         this.numAuditoria = numAuditoria;
     }
 

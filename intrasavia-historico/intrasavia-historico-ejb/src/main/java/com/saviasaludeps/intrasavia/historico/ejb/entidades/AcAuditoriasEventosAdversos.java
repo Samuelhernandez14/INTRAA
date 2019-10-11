@@ -80,7 +80,7 @@ public class AcAuditoriasEventosAdversos implements Serializable {
     @Temporal(TemporalType.DATE)
     private Date fecRespuestaIps;
     @Column(name = "fec_proceso")
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     private Date fecProceso;
     @Size(max = 50)
     @Column(name = "usuario_sistema")

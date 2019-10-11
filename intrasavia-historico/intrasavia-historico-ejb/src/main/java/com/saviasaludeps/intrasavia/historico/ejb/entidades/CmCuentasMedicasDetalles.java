@@ -41,9 +41,7 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByItem", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.item = :item"),
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByNumFactura", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.numFactura = :numFactura"),
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByOrden", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.orden = :orden"),
-    @NamedQuery(name = "CmCuentasMedicasDetalles.findByIdAfiliado", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.idAfiliado = :idAfiliado"),
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByContratoAfil", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.contratoAfil = :contratoAfil"),
-    @NamedQuery(name = "CmCuentasMedicasDetalles.findByIdServicio", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.idServicio = :idServicio"),
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByCodGrupo", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.codGrupo = :codGrupo"),
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByCodServicio", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.codServicio = :codServicio"),
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByFecPrestacion", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.fecPrestacion = :fecPrestacion"),
@@ -54,17 +52,13 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByValorCopagoSistema", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.valorCopagoSistema = :valorCopagoSistema"),
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByValorAPagar", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.valorAPagar = :valorAPagar"),
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByCantServicio", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.cantServicio = :cantServicio"),
-    @NamedQuery(name = "CmCuentasMedicasDetalles.findByIdAutorizacion", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.idAutorizacion = :idAutorizacion"),
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByAutorizacionSistema", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.autorizacionSistema = :autorizacionSistema"),
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByAutorizacionRegistrada", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.autorizacionRegistrada = :autorizacionRegistrada"),
-    @NamedQuery(name = "CmCuentasMedicasDetalles.findByIdAmbitoAtencion", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.idAmbitoAtencion = :idAmbitoAtencion"),
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByCodAmbitoAtencion", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.codAmbitoAtencion = :codAmbitoAtencion"),
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByCrefi", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.crefi = :crefi"),
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByPagoGlosas", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.pagoGlosas = :pagoGlosas"),
-    @NamedQuery(name = "CmCuentasMedicasDetalles.findByIdUsuario", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.idUsuario = :idUsuario"),
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByUsuario", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.usuario = :usuario"),
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByNoPagoGlosa", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.noPagoGlosa = :noPagoGlosa"),
-    @NamedQuery(name = "CmCuentasMedicasDetalles.findByIdFinalidad", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.idFinalidad = :idFinalidad"),
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByCodFinalidad", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.codFinalidad = :codFinalidad"),
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByValorIva", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.valorIva = :valorIva"),
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByValorGravable", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.valorGravable = :valorGravable"),
@@ -95,13 +89,9 @@ public class CmCuentasMedicasDetalles implements Serializable {
     private String numFactura;
     @Column(name = "orden")
     private Integer orden;
-    @Column(name = "id_afiliado")
-    private Integer idAfiliado;
     @Size(max = 20)
     @Column(name = "contrato_afil")
     private String contratoAfil;
-    @Column(name = "id_servicio")
-    private Integer idServicio;
     @Size(max = 18)
     @Column(name = "cod_grupo")
     private String codGrupo;
@@ -126,16 +116,12 @@ public class CmCuentasMedicasDetalles implements Serializable {
     private BigDecimal valorAPagar;
     @Column(name = "cant_servicio")
     private Integer cantServicio;
-    @Column(name = "id_autorizacion")
-    private Integer idAutorizacion;
     @Size(max = 20)
     @Column(name = "autorizacion_sistema")
     private String autorizacionSistema;
     @Size(max = 20)
     @Column(name = "autorizacion_registrada")
     private String autorizacionRegistrada;
-    @Column(name = "id_ambito_atencion")
-    private Integer idAmbitoAtencion;
     @Column(name = "cod_ambito_atencion")
     private Integer codAmbitoAtencion;
     @Size(max = 6)
@@ -143,15 +129,11 @@ public class CmCuentasMedicasDetalles implements Serializable {
     private String crefi;
     @Column(name = "pago_glosas")
     private BigDecimal pagoGlosas;
-    @Column(name = "id_usuario")
-    private Integer idUsuario;
     @Size(max = 50)
     @Column(name = "usuario")
     private String usuario;
     @Column(name = "no_pago_glosa")
     private BigDecimal noPagoGlosa;
-    @Column(name = "id_finalidad")
-    private Integer idFinalidad;
     @Column(name = "cod_finalidad")
     private Short codFinalidad;
     @Column(name = "valor_iva")
@@ -179,12 +161,30 @@ public class CmCuentasMedicasDetalles implements Serializable {
     private List<CmDetallesGlosas> cmDetallesGlosasList;
     @OneToMany(mappedBy = "idCuentaMedicaDetalle")
     private List<CmDetallesDiagnosticos> cmDetallesDiagnosticosList;
+    @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
+    @ManyToOne
+    private AfAfiliados idAfiliado;
+    @JoinColumn(name = "id_anexo4", referencedColumnName = "id_anexo4")
+    @ManyToOne
+    private AuAnexo4 idAnexo4;
     @JoinColumn(name = "id_concepto_contable", referencedColumnName = "id_concepto_contable")
     @ManyToOne
     private CmConceptosContables idConceptoContable;
     @JoinColumn(name = "id_cuenta_medica", referencedColumnName = "id_cuenta_medica")
     @ManyToOne
     private CmCuentasMedicas idCuentaMedica;
+    @JoinColumn(name = "id_ambito_atencion", referencedColumnName = "id_ambito_atencion")
+    @ManyToOne
+    private MaAmbitosAtencion idAmbitoAtencion;
+    @JoinColumn(name = "id_finalidad", referencedColumnName = "id_finalidad_consulta")
+    @ManyToOne
+    private MaFinalidadesConsulta idFinalidad;
+    @JoinColumn(name = "id_servicio", referencedColumnName = "id_servicio")
+    @ManyToOne
+    private MaServicios idServicio;
+    @JoinColumn(name = "id_usuario", referencedColumnName = "id_usuario_sistema")
+    @ManyToOne
+    private MaUsuariosSistema idUsuario;
 
     public CmCuentasMedicasDetalles() {
     }
@@ -239,28 +239,12 @@ public class CmCuentasMedicasDetalles implements Serializable {
         this.orden = orden;
     }
 
-    public Integer getIdAfiliado() {
-        return idAfiliado;
-    }
-
-    public void setIdAfiliado(Integer idAfiliado) {
-        this.idAfiliado = idAfiliado;
-    }
-
     public String getContratoAfil() {
         return contratoAfil;
     }
 
     public void setContratoAfil(String contratoAfil) {
         this.contratoAfil = contratoAfil;
-    }
-
-    public Integer getIdServicio() {
-        return idServicio;
-    }
-
-    public void setIdServicio(Integer idServicio) {
-        this.idServicio = idServicio;
     }
 
     public String getCodGrupo() {
@@ -343,14 +327,6 @@ public class CmCuentasMedicasDetalles implements Serializable {
         this.cantServicio = cantServicio;
     }
 
-    public Integer getIdAutorizacion() {
-        return idAutorizacion;
-    }
-
-    public void setIdAutorizacion(Integer idAutorizacion) {
-        this.idAutorizacion = idAutorizacion;
-    }
-
     public String getAutorizacionSistema() {
         return autorizacionSistema;
     }
@@ -365,14 +341,6 @@ public class CmCuentasMedicasDetalles implements Serializable {
 
     public void setAutorizacionRegistrada(String autorizacionRegistrada) {
         this.autorizacionRegistrada = autorizacionRegistrada;
-    }
-
-    public Integer getIdAmbitoAtencion() {
-        return idAmbitoAtencion;
-    }
-
-    public void setIdAmbitoAtencion(Integer idAmbitoAtencion) {
-        this.idAmbitoAtencion = idAmbitoAtencion;
     }
 
     public Integer getCodAmbitoAtencion() {
@@ -399,14 +367,6 @@ public class CmCuentasMedicasDetalles implements Serializable {
         this.pagoGlosas = pagoGlosas;
     }
 
-    public Integer getIdUsuario() {
-        return idUsuario;
-    }
-
-    public void setIdUsuario(Integer idUsuario) {
-        this.idUsuario = idUsuario;
-    }
-
     public String getUsuario() {
         return usuario;
     }
@@ -421,14 +381,6 @@ public class CmCuentasMedicasDetalles implements Serializable {
 
     public void setNoPagoGlosa(BigDecimal noPagoGlosa) {
         this.noPagoGlosa = noPagoGlosa;
-    }
-
-    public Integer getIdFinalidad() {
-        return idFinalidad;
-    }
-
-    public void setIdFinalidad(Integer idFinalidad) {
-        this.idFinalidad = idFinalidad;
     }
 
     public Short getCodFinalidad() {
@@ -521,6 +473,22 @@ public class CmCuentasMedicasDetalles implements Serializable {
         this.cmDetallesDiagnosticosList = cmDetallesDiagnosticosList;
     }
 
+    public AfAfiliados getIdAfiliado() {
+        return idAfiliado;
+    }
+
+    public void setIdAfiliado(AfAfiliados idAfiliado) {
+        this.idAfiliado = idAfiliado;
+    }
+
+    public AuAnexo4 getIdAnexo4() {
+        return idAnexo4;
+    }
+
+    public void setIdAnexo4(AuAnexo4 idAnexo4) {
+        this.idAnexo4 = idAnexo4;
+    }
+
     public CmConceptosContables getIdConceptoContable() {
         return idConceptoContable;
     }
@@ -535,6 +503,38 @@ public class CmCuentasMedicasDetalles implements Serializable {
 
     public void setIdCuentaMedica(CmCuentasMedicas idCuentaMedica) {
         this.idCuentaMedica = idCuentaMedica;
+    }
+
+    public MaAmbitosAtencion getIdAmbitoAtencion() {
+        return idAmbitoAtencion;
+    }
+
+    public void setIdAmbitoAtencion(MaAmbitosAtencion idAmbitoAtencion) {
+        this.idAmbitoAtencion = idAmbitoAtencion;
+    }
+
+    public MaFinalidadesConsulta getIdFinalidad() {
+        return idFinalidad;
+    }
+
+    public void setIdFinalidad(MaFinalidadesConsulta idFinalidad) {
+        this.idFinalidad = idFinalidad;
+    }
+
+    public MaServicios getIdServicio() {
+        return idServicio;
+    }
+
+    public void setIdServicio(MaServicios idServicio) {
+        this.idServicio = idServicio;
+    }
+
+    public MaUsuariosSistema getIdUsuario() {
+        return idUsuario;
+    }
+
+    public void setIdUsuario(MaUsuariosSistema idUsuario) {
+        this.idUsuario = idUsuario;
     }
 
     @Override
