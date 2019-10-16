@@ -252,8 +252,6 @@ public class AfAfiliados implements Serializable {
     @ManyToOne
     private MaTiposDocumentos idTipoDocumento;
     @OneToMany(mappedBy = "idAfiliado")
-    private List<CmRespuestasGlosasDetalles> cmRespuestasGlosasDetallesList;
-    @OneToMany(mappedBy = "idAfiliado")
     private List<AcAuditorias> acAuditoriasList;
     @OneToMany(mappedBy = "idAfiliado")
     private List<AuAnexo3> auAnexo3List;
@@ -273,8 +271,6 @@ public class AfAfiliados implements Serializable {
     private List<AuAnexo4> auAnexo4List;
     @OneToMany(mappedBy = "idAfiliado")
     private List<AfAfiliadosDatosAdicionales> afAfiliadosDatosAdicionalesList;
-    @OneToMany(mappedBy = "idAfiliado")
-    private List<CmCuentasMedicasDetalles> cmCuentasMedicasDetallesList;
     @OneToMany(mappedBy = "idAfiliado")
     private List<CrContactos> crContactosList;
 
@@ -728,15 +724,6 @@ public class AfAfiliados implements Serializable {
     }
 
     @XmlTransient
-    public List<CmRespuestasGlosasDetalles> getCmRespuestasGlosasDetallesList() {
-        return cmRespuestasGlosasDetallesList;
-    }
-
-    public void setCmRespuestasGlosasDetallesList(List<CmRespuestasGlosasDetalles> cmRespuestasGlosasDetallesList) {
-        this.cmRespuestasGlosasDetallesList = cmRespuestasGlosasDetallesList;
-    }
-
-    @XmlTransient
     public List<AcAuditorias> getAcAuditoriasList() {
         return acAuditoriasList;
     }
@@ -824,15 +811,6 @@ public class AfAfiliados implements Serializable {
 
     public void setAfAfiliadosDatosAdicionalesList(List<AfAfiliadosDatosAdicionales> afAfiliadosDatosAdicionalesList) {
         this.afAfiliadosDatosAdicionalesList = afAfiliadosDatosAdicionalesList;
-    }
-
-    @XmlTransient
-    public List<CmCuentasMedicasDetalles> getCmCuentasMedicasDetallesList() {
-        return cmCuentasMedicasDetallesList;
-    }
-
-    public void setCmCuentasMedicasDetallesList(List<CmCuentasMedicasDetalles> cmCuentasMedicasDetallesList) {
-        this.cmCuentasMedicasDetallesList = cmCuentasMedicasDetallesList;
     }
 
     @XmlTransient

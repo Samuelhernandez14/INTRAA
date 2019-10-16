@@ -300,7 +300,6 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
             obj.setDiagnostico(castEntidadNegocio(ent.getIdDiagnostico()));
 //            obj.setGrupoServicio(castEntidadNegocio(ent.getIdGrupoServicio()));
             obj.setAfiliado(castEntidadNegocio(ent.getIdAfiliado()));
-            obj.setCrContactosList(castEntidadNegocio2(ent.getCrContactosList()));
             obj.setAuAnexo4AnexosList(castEntidadNegocio5(ent.getAuAnexo4AnexosList()));
         }
         return obj;

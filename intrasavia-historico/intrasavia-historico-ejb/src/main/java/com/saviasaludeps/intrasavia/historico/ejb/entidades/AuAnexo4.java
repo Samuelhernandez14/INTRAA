@@ -36,12 +36,12 @@ import javax.xml.bind.annotation.XmlTransient;
 @NamedQueries({
     @NamedQuery(name = "AuAnexo4.findAll", query = "SELECT a FROM AuAnexo4 a"),
     @NamedQuery(name = "AuAnexo4.findByIdAnexo4", query = "SELECT a FROM AuAnexo4 a WHERE a.idAnexo4 = :idAnexo4"),
-    @NamedQuery(name = "AuAnexo4.findByIdGrupoServicio", query = "SELECT a FROM AuAnexo4 a WHERE a.idGrupoServicio = :idGrupoServicio"),
     @NamedQuery(name = "AuAnexo4.findByNumeroDeSolicitud", query = "SELECT a FROM AuAnexo4 a WHERE a.numeroDeSolicitud = :numeroDeSolicitud"),
     @NamedQuery(name = "AuAnexo4.findByAutorizacion", query = "SELECT a FROM AuAnexo4 a WHERE a.autorizacion = :autorizacion"),
     @NamedQuery(name = "AuAnexo4.findByContratoAfil", query = "SELECT a FROM AuAnexo4 a WHERE a.contratoAfil = :contratoAfil"),
     @NamedQuery(name = "AuAnexo4.findByCodHabilitacionSede", query = "SELECT a FROM AuAnexo4 a WHERE a.codHabilitacionSede = :codHabilitacionSede"),
     @NamedQuery(name = "AuAnexo4.findByFechaYHoraSolicitud", query = "SELECT a FROM AuAnexo4 a WHERE a.fechaYHoraSolicitud = :fechaYHoraSolicitud"),
+    @NamedQuery(name = "AuAnexo4.findByEstadoSolicitud", query = "SELECT a FROM AuAnexo4 a WHERE a.estadoSolicitud = :estadoSolicitud"),
     @NamedQuery(name = "AuAnexo4.findByFechaAutorizacion", query = "SELECT a FROM AuAnexo4 a WHERE a.fechaAutorizacion = :fechaAutorizacion"),
     @NamedQuery(name = "AuAnexo4.findByTipoAutorizacion", query = "SELECT a FROM AuAnexo4 a WHERE a.tipoAutorizacion = :tipoAutorizacion"),
     @NamedQuery(name = "AuAnexo4.findByCodEps", query = "SELECT a FROM AuAnexo4 a WHERE a.codEps = :codEps"),
@@ -90,8 +90,6 @@ public class AuAnexo4 implements Serializable {
     @NotNull
     @Column(name = "id_anexo4")
     private Integer idAnexo4;
-    @Column(name = "id_grupo_servicio")
-    private Integer idGrupoServicio;
     @Size(max = 25)
     @Column(name = "numero_de_solicitud")
     private String numeroDeSolicitud;
@@ -107,6 +105,9 @@ public class AuAnexo4 implements Serializable {
     @Column(name = "fecha_y_hora_solicitud")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaYHoraSolicitud;
+    @Size(max = 35)
+    @Column(name = "estado_solicitud")
+    private String estadoSolicitud;
     @Column(name = "fecha_autorizacion")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaAutorizacion;
@@ -224,6 +225,10 @@ public class AuAnexo4 implements Serializable {
     @Column(name = "fecha_proceso_nota")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaProcesoNota;
+    @OneToMany(mappedBy = "idAnexo4")
+    private List<AuAnexo4LogAutorizaciones> auAnexo4LogAutorizacionesList;
+    @OneToMany(mappedBy = "idAnexo4")
+    private List<AuAnexo4LogAnulaciones> auAnexo4LogAnulacionesList;
     @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
     @ManyToOne
     private AfAfiliados idAfiliado;
@@ -248,8 +253,6 @@ public class AuAnexo4 implements Serializable {
     @OneToMany(mappedBy = "idAnexo4")
     private List<AuAnexo4Anexos> auAnexo4AnexosList;
     @OneToMany(mappedBy = "idAnexo4")
-    private List<CmCuentasMedicasDetalles> cmCuentasMedicasDetallesList;
-    @OneToMany(mappedBy = "idAnexo4")
     private List<CrContactos> crContactosList;
 
     public AuAnexo4() {
@@ -265,14 +268,6 @@ public class AuAnexo4 implements Serializable {
 
     public void setIdAnexo4(Integer idAnexo4) {
         this.idAnexo4 = idAnexo4;
-    }
-
-    public Integer getIdGrupoServicio() {
-        return idGrupoServicio;
-    }
-
-    public void setIdGrupoServicio(Integer idGrupoServicio) {
-        this.idGrupoServicio = idGrupoServicio;
     }
 
     public String getNumeroDeSolicitud() {
@@ -313,6 +308,14 @@ public class AuAnexo4 implements Serializable {
 
     public void setFechaYHoraSolicitud(Date fechaYHoraSolicitud) {
         this.fechaYHoraSolicitud = fechaYHoraSolicitud;
+    }
+
+    public String getEstadoSolicitud() {
+        return estadoSolicitud;
+    }
+
+    public void setEstadoSolicitud(String estadoSolicitud) {
+        this.estadoSolicitud = estadoSolicitud;
     }
 
     public Date getFechaAutorizacion() {
@@ -635,6 +638,24 @@ public class AuAnexo4 implements Serializable {
         this.fechaProcesoNota = fechaProcesoNota;
     }
 
+    @XmlTransient
+    public List<AuAnexo4LogAutorizaciones> getAuAnexo4LogAutorizacionesList() {
+        return auAnexo4LogAutorizacionesList;
+    }
+
+    public void setAuAnexo4LogAutorizacionesList(List<AuAnexo4LogAutorizaciones> auAnexo4LogAutorizacionesList) {
+        this.auAnexo4LogAutorizacionesList = auAnexo4LogAutorizacionesList;
+    }
+
+    @XmlTransient
+    public List<AuAnexo4LogAnulaciones> getAuAnexo4LogAnulacionesList() {
+        return auAnexo4LogAnulacionesList;
+    }
+
+    public void setAuAnexo4LogAnulacionesList(List<AuAnexo4LogAnulaciones> auAnexo4LogAnulacionesList) {
+        this.auAnexo4LogAnulacionesList = auAnexo4LogAnulacionesList;
+    }
+
     public AfAfiliados getIdAfiliado() {
         return idAfiliado;
     }
@@ -698,15 +719,6 @@ public class AuAnexo4 implements Serializable {
 
     public void setAuAnexo4AnexosList(List<AuAnexo4Anexos> auAnexo4AnexosList) {
         this.auAnexo4AnexosList = auAnexo4AnexosList;
-    }
-
-    @XmlTransient
-    public List<CmCuentasMedicasDetalles> getCmCuentasMedicasDetallesList() {
-        return cmCuentasMedicasDetallesList;
-    }
-
-    public void setCmCuentasMedicasDetallesList(List<CmCuentasMedicasDetalles> cmCuentasMedicasDetallesList) {
-        this.cmCuentasMedicasDetallesList = cmCuentasMedicasDetallesList;
     }
 
     @XmlTransient

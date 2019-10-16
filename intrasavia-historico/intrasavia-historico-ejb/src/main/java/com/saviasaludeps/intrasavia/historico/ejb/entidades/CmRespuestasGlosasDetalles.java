@@ -37,6 +37,7 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "CmRespuestasGlosasDetalles.findByNumRadicaGlosa", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.numRadicaGlosa = :numRadicaGlosa"),
     @NamedQuery(name = "CmRespuestasGlosasDetalles.findByItemGlosa", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.itemGlosa = :itemGlosa"),
     @NamedQuery(name = "CmRespuestasGlosasDetalles.findByItem", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.item = :item"),
+    @NamedQuery(name = "CmRespuestasGlosasDetalles.findByIdAfiliado", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.idAfiliado = :idAfiliado"),
     @NamedQuery(name = "CmRespuestasGlosasDetalles.findByContratoAfil", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.contratoAfil = :contratoAfil"),
     @NamedQuery(name = "CmRespuestasGlosasDetalles.findByCodGrupo", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.codGrupo = :codGrupo"),
     @NamedQuery(name = "CmRespuestasGlosasDetalles.findByCodServicio", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.codServicio = :codServicio"),
@@ -73,6 +74,8 @@ public class CmRespuestasGlosasDetalles implements Serializable {
     @NotNull
     @Column(name = "item")
     private int item;
+    @Column(name = "id_afiliado")
+    private Integer idAfiliado;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 20)
@@ -136,9 +139,6 @@ public class CmRespuestasGlosasDetalles implements Serializable {
     @Size(max = 6000)
     @Column(name = "obs_glosa_detalle")
     private String obsGlosaDetalle;
-    @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
-    @ManyToOne
-    private AfAfiliados idAfiliado;
     @JoinColumn(name = "id_respuesta_glosa", referencedColumnName = "id_respuestas_glosas")
     @ManyToOne
     private CmRespuestasGlosas idRespuestaGlosa;
@@ -203,6 +203,14 @@ public class CmRespuestasGlosasDetalles implements Serializable {
 
     public void setItem(int item) {
         this.item = item;
+    }
+
+    public Integer getIdAfiliado() {
+        return idAfiliado;
+    }
+
+    public void setIdAfiliado(Integer idAfiliado) {
+        this.idAfiliado = idAfiliado;
     }
 
     public String getContratoAfil() {
@@ -331,14 +339,6 @@ public class CmRespuestasGlosasDetalles implements Serializable {
 
     public void setObsGlosaDetalle(String obsGlosaDetalle) {
         this.obsGlosaDetalle = obsGlosaDetalle;
-    }
-
-    public AfAfiliados getIdAfiliado() {
-        return idAfiliado;
-    }
-
-    public void setIdAfiliado(AfAfiliados idAfiliado) {
-        this.idAfiliado = idAfiliado;
     }
 
     public CmRespuestasGlosas getIdRespuestaGlosa() {

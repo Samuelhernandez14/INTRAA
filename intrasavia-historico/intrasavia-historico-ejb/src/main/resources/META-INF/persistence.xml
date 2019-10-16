@@ -74,6 +74,16 @@
     <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.CmCuentasMedicasLog</class>
     <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.MaNovedadesAfiliaciones</class>
     <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliadosNovedades</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.CmHomoloMedicamentos</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.AuAnexo4LogAnulaciones</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.CmInterfasesDetalles</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.RePartidasSap</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.ReDetalleAval</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.CmCuentasMedicasLote</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.ReResumenAval</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.CmConciliacionesDetallesItem</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.AuAnexo4LogAutorizaciones</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.CmInterfasesEncabezados</class>
     <exclude-unlisted-classes>false</exclude-unlisted-classes>
     <properties>
       <property name="hibernate.dialect" value="org.hibernate.dialect.SQLServer2008Dialect"/>

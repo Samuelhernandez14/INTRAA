@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -16,12 +17,14 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
@@ -87,6 +90,8 @@ public class CmConciliacionesDetalles implements Serializable {
     @Size(max = 5000)
     @Column(name = "obs_factura")
     private String obsFactura;
+    @OneToMany(mappedBy = "idConciliacionDetalle")
+    private List<CmConciliacionesDetallesItem> cmConciliacionesDetallesItemList;
     @JoinColumn(name = "id_cm_conciliacion", referencedColumnName = "id_cm_conciliacion")
     @ManyToOne
     private CmConciliaciones idCmConciliacion;
@@ -187,6 +192,15 @@ public class CmConciliacionesDetalles implements Serializable {
 
     public void setObsFactura(String obsFactura) {
         this.obsFactura = obsFactura;
+    }
+
+    @XmlTransient
+    public List<CmConciliacionesDetallesItem> getCmConciliacionesDetallesItemList() {
+        return cmConciliacionesDetallesItemList;
+    }
+
+    public void setCmConciliacionesDetallesItemList(List<CmConciliacionesDetallesItem> cmConciliacionesDetallesItemList) {
+        this.cmConciliacionesDetallesItemList = cmConciliacionesDetallesItemList;
     }
 
     public CmConciliaciones getIdCmConciliacion() {

@@ -61,19 +61,21 @@ public class MaUsuariosSistema implements Serializable {
     @OneToMany(mappedBy = "idUsuarioSistema")
     private List<AcAuditoriasAtenciones> acAuditoriasAtencionesList;
     @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<AuAnexo4LogAutorizaciones> auAnexo4LogAutorizacionesList;
+    @OneToMany(mappedBy = "idUsuarioSistema")
     private List<ReConciliacionRecobros> reConciliacionRecobrosList;
     @OneToMany(mappedBy = "idUsuarioSistema")
     private List<AfAfiliadosAnexos> afAfiliadosAnexosList;
     @OneToMany(mappedBy = "idUsuarioSistema")
     private List<AcAuditoriasEventosAdversos> acAuditoriasEventosAdversosList;
+    @OneToMany(mappedBy = "idUsuario")
+    private List<CmCuentasMedicasLote> cmCuentasMedicasLoteList;
     @OneToMany(mappedBy = "idUsuarioSistema")
     private List<CrContactosAnexos> crContactosAnexosList;
     @OneToMany(mappedBy = "idUsuarioSistema")
     private List<CoContratosIpsAnexos> coContratosIpsAnexosList;
     @OneToMany(mappedBy = "idUsuarioSistema")
     private List<AuAnexo4Anexos> auAnexo4AnexosList;
-    @OneToMany(mappedBy = "idUsuario")
-    private List<CmCuentasMedicasDetalles> cmCuentasMedicasDetallesList;
 
     public MaUsuariosSistema() {
     }
@@ -158,6 +160,15 @@ public class MaUsuariosSistema implements Serializable {
     }
 
     @XmlTransient
+    public List<AuAnexo4LogAutorizaciones> getAuAnexo4LogAutorizacionesList() {
+        return auAnexo4LogAutorizacionesList;
+    }
+
+    public void setAuAnexo4LogAutorizacionesList(List<AuAnexo4LogAutorizaciones> auAnexo4LogAutorizacionesList) {
+        this.auAnexo4LogAutorizacionesList = auAnexo4LogAutorizacionesList;
+    }
+
+    @XmlTransient
     public List<ReConciliacionRecobros> getReConciliacionRecobrosList() {
         return reConciliacionRecobrosList;
     }
@@ -185,6 +196,15 @@ public class MaUsuariosSistema implements Serializable {
     }
 
     @XmlTransient
+    public List<CmCuentasMedicasLote> getCmCuentasMedicasLoteList() {
+        return cmCuentasMedicasLoteList;
+    }
+
+    public void setCmCuentasMedicasLoteList(List<CmCuentasMedicasLote> cmCuentasMedicasLoteList) {
+        this.cmCuentasMedicasLoteList = cmCuentasMedicasLoteList;
+    }
+
+    @XmlTransient
     public List<CrContactosAnexos> getCrContactosAnexosList() {
         return crContactosAnexosList;
     }
@@ -209,15 +229,6 @@ public class MaUsuariosSistema implements Serializable {
 
     public void setAuAnexo4AnexosList(List<AuAnexo4Anexos> auAnexo4AnexosList) {
         this.auAnexo4AnexosList = auAnexo4AnexosList;
-    }
-
-    @XmlTransient
-    public List<CmCuentasMedicasDetalles> getCmCuentasMedicasDetallesList() {
-        return cmCuentasMedicasDetallesList;
-    }
-
-    public void setCmCuentasMedicasDetallesList(List<CmCuentasMedicasDetalles> cmCuentasMedicasDetallesList) {
-        this.cmCuentasMedicasDetallesList = cmCuentasMedicasDetallesList;
     }
 
     @Override

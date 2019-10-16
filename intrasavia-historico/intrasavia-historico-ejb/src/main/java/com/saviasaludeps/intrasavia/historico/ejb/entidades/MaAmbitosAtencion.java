@@ -57,8 +57,6 @@ public class MaAmbitosAtencion implements Serializable {
     private String nomAbreviatura;
     @OneToMany(mappedBy = "idAmbitoAtencion")
     private List<CmRespuestasGlosasDetalles> cmRespuestasGlosasDetallesList;
-    @OneToMany(mappedBy = "idAmbitoAtencion")
-    private List<CmCuentasMedicasDetalles> cmCuentasMedicasDetallesList;
 
     public MaAmbitosAtencion() {
     }
@@ -113,15 +111,6 @@ public class MaAmbitosAtencion implements Serializable {
 
     public void setCmRespuestasGlosasDetallesList(List<CmRespuestasGlosasDetalles> cmRespuestasGlosasDetallesList) {
         this.cmRespuestasGlosasDetallesList = cmRespuestasGlosasDetallesList;
-    }
-
-    @XmlTransient
-    public List<CmCuentasMedicasDetalles> getCmCuentasMedicasDetallesList() {
-        return cmCuentasMedicasDetallesList;
-    }
-
-    public void setCmCuentasMedicasDetallesList(List<CmCuentasMedicasDetalles> cmCuentasMedicasDetallesList) {
-        this.cmCuentasMedicasDetallesList = cmCuentasMedicasDetallesList;
     }
 
     @Override
