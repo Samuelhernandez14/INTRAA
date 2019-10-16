@@ -30,7 +30,8 @@ import javax.xml.bind.annotation.XmlTransient;
 @NamedQueries({
     @NamedQuery(name = "MaServiciosHabilitados.findAll", query = "SELECT m FROM MaServiciosHabilitados m"),
     @NamedQuery(name = "MaServiciosHabilitados.findByIdServicioHabilitado", query = "SELECT m FROM MaServiciosHabilitados m WHERE m.idServicioHabilitado = :idServicioHabilitado"),
-    @NamedQuery(name = "MaServiciosHabilitados.findByNomServicioHabilitado", query = "SELECT m FROM MaServiciosHabilitados m WHERE m.nomServicioHabilitado = :nomServicioHabilitado")})
+    @NamedQuery(name = "MaServiciosHabilitados.findByNomServicioHabilitado", query = "SELECT m FROM MaServiciosHabilitados m WHERE m.nomServicioHabilitado = :nomServicioHabilitado"),
+    @NamedQuery(name = "MaServiciosHabilitados.findByCodServicioHabilitado", query = "SELECT m FROM MaServiciosHabilitados m WHERE m.codServicioHabilitado = :codServicioHabilitado")})
 public class MaServiciosHabilitados implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -44,6 +45,8 @@ public class MaServiciosHabilitados implements Serializable {
     @Size(min = 1, max = 100)
     @Column(name = "nom_servicio_habilitado")
     private String nomServicioHabilitado;
+    @Column(name = "cod_servicio_habilitado")
+    private Integer codServicioHabilitado;
     @OneToMany(mappedBy = "idMaServicioHabilitado")
     private List<CoContratosIpsServiciosHabilitados> coContratosIpsServiciosHabilitadosList;
 
@@ -73,6 +76,14 @@ public class MaServiciosHabilitados implements Serializable {
 
     public void setNomServicioHabilitado(String nomServicioHabilitado) {
         this.nomServicioHabilitado = nomServicioHabilitado;
+    }
+
+    public Integer getCodServicioHabilitado() {
+        return codServicioHabilitado;
+    }
+
+    public void setCodServicioHabilitado(Integer codServicioHabilitado) {
+        this.codServicioHabilitado = codServicioHabilitado;
     }
 
     @XmlTransient

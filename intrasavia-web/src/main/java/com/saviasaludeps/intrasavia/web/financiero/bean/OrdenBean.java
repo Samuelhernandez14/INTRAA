@@ -120,6 +120,7 @@ public class OrdenBean extends Url implements Serializable{
         getOrdenServicio().cargaInial(this);
         listar();
     }
+    
 
     public Orden getObjeto() {
         return objeto;
@@ -330,12 +331,13 @@ public class OrdenBean extends Url implements Serializable{
         procesoFinal();
     }
 
+    
     public void ver(int id) {
         getObjeto().setId(id);
         super.setAccion(ACCION_VER);
         getOrdenServicio().Accion(this);
         listaDetalles = objeto.getListaOrdenDetalles();
-        RequestContext.getCurrentInstance().update("frmVer:panelVer");
+        RequestContext.getCurrentInstance().update("frmVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
 //        RequestContext.getCurrentInstance().update("frmVer:detalles");
         procesoFinal();
@@ -383,8 +385,7 @@ public class OrdenBean extends Url implements Serializable{
         getOrdenServicio().Accion(this);
         getObjeto().setEstado(Orden.ESTADO_SOLICITADO);
         inicialEncabezadoCrear();
-        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
+        RequestContext.getCurrentInstance().update("frmCrear");
         RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
 //        RequestContext.getCurrentInstance().update("frmCrear:detalles");
         procesoFinal();
@@ -415,8 +416,7 @@ public class OrdenBean extends Url implements Serializable{
                 getObjeto().setProveedor(getHashProveedores().get(getObjeto().getProveedor().getId()));
             }
             inicialEncabezadoEditar();
-            RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
-            RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
+            RequestContext.getCurrentInstance().update("frmEditar");
             RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
         } else {
             addError("Este registro no se puede editar");

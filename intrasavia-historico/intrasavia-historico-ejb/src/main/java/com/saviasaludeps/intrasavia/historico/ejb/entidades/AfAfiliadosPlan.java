@@ -62,7 +62,8 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "AfAfiliadosPlan.findByFecRegistroSistema", query = "SELECT a FROM AfAfiliadosPlan a WHERE a.fecRegistroSistema = :fecRegistroSistema"),
     @NamedQuery(name = "AfAfiliadosPlan.findByFecRetiro", query = "SELECT a FROM AfAfiliadosPlan a WHERE a.fecRetiro = :fecRetiro"),
     @NamedQuery(name = "AfAfiliadosPlan.findByFecActivacion", query = "SELECT a FROM AfAfiliadosPlan a WHERE a.fecActivacion = :fecActivacion"),
-    @NamedQuery(name = "AfAfiliadosPlan.findByFecVerificacion", query = "SELECT a FROM AfAfiliadosPlan a WHERE a.fecVerificacion = :fecVerificacion")})
+    @NamedQuery(name = "AfAfiliadosPlan.findByFecVerificacion", query = "SELECT a FROM AfAfiliadosPlan a WHERE a.fecVerificacion = :fecVerificacion"),
+    @NamedQuery(name = "AfAfiliadosPlan.findByRegimen", query = "SELECT a FROM AfAfiliadosPlan a WHERE a.regimen = :regimen")})
 public class AfAfiliadosPlan implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -159,6 +160,9 @@ public class AfAfiliadosPlan implements Serializable {
     @Column(name = "fec_verificacion")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fecVerificacion;
+    @Size(max = 20)
+    @Column(name = "regimen")
+    private String regimen;
     @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
     @ManyToOne
     private AfAfiliados idAfiliado;
@@ -419,6 +423,14 @@ public class AfAfiliadosPlan implements Serializable {
 
     public void setFecVerificacion(Date fecVerificacion) {
         this.fecVerificacion = fecVerificacion;
+    }
+
+    public String getRegimen() {
+        return regimen;
+    }
+
+    public void setRegimen(String regimen) {
+        this.regimen = regimen;
     }
 
     public AfAfiliados getIdAfiliado() {

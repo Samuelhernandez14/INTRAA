@@ -51,6 +51,8 @@ public class MaTiposDiscapacidades implements Serializable {
     private String nomTipoDiscapacidad;
     @OneToMany(mappedBy = "idTipoDiscapacidad")
     private List<AfAfiliados> afAfiliadosList;
+    @OneToMany(mappedBy = "idTipoDiscapacidad")
+    private List<AfAfiliadosContributivo> afAfiliadosContributivoList;
 
     public MaTiposDiscapacidades() {
     }
@@ -96,6 +98,15 @@ public class MaTiposDiscapacidades implements Serializable {
 
     public void setAfAfiliadosList(List<AfAfiliados> afAfiliadosList) {
         this.afAfiliadosList = afAfiliadosList;
+    }
+
+    @XmlTransient
+    public List<AfAfiliadosContributivo> getAfAfiliadosContributivoList() {
+        return afAfiliadosContributivoList;
+    }
+
+    public void setAfAfiliadosContributivoList(List<AfAfiliadosContributivo> afAfiliadosContributivoList) {
+        this.afAfiliadosContributivoList = afAfiliadosContributivoList;
     }
 
     @Override

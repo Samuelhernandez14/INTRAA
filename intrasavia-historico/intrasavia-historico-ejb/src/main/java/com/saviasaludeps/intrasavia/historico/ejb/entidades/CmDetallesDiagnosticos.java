@@ -32,13 +32,9 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "CmDetallesDiagnosticos.findByIdDetalleDiagnostico", query = "SELECT c FROM CmDetallesDiagnosticos c WHERE c.idDetalleDiagnostico = :idDetalleDiagnostico"),
     @NamedQuery(name = "CmDetallesDiagnosticos.findByNumRadica", query = "SELECT c FROM CmDetallesDiagnosticos c WHERE c.numRadica = :numRadica"),
     @NamedQuery(name = "CmDetallesDiagnosticos.findByItem", query = "SELECT c FROM CmDetallesDiagnosticos c WHERE c.item = :item"),
-    @NamedQuery(name = "CmDetallesDiagnosticos.findByIdDiagnosticoPpal", query = "SELECT c FROM CmDetallesDiagnosticos c WHERE c.idDiagnosticoPpal = :idDiagnosticoPpal"),
     @NamedQuery(name = "CmDetallesDiagnosticos.findByCodDiagnostico", query = "SELECT c FROM CmDetallesDiagnosticos c WHERE c.codDiagnostico = :codDiagnostico"),
-    @NamedQuery(name = "CmDetallesDiagnosticos.findByIdDiagnosticoRel1", query = "SELECT c FROM CmDetallesDiagnosticos c WHERE c.idDiagnosticoRel1 = :idDiagnosticoRel1"),
     @NamedQuery(name = "CmDetallesDiagnosticos.findByCodDiagnosticoRelacionado", query = "SELECT c FROM CmDetallesDiagnosticos c WHERE c.codDiagnosticoRelacionado = :codDiagnosticoRelacionado"),
-    @NamedQuery(name = "CmDetallesDiagnosticos.findByIdDiagnosticoRel2", query = "SELECT c FROM CmDetallesDiagnosticos c WHERE c.idDiagnosticoRel2 = :idDiagnosticoRel2"),
     @NamedQuery(name = "CmDetallesDiagnosticos.findByCodDiagnosticoRelacionado2", query = "SELECT c FROM CmDetallesDiagnosticos c WHERE c.codDiagnosticoRelacionado2 = :codDiagnosticoRelacionado2"),
-    @NamedQuery(name = "CmDetallesDiagnosticos.findByIdDiagnosticoRel3", query = "SELECT c FROM CmDetallesDiagnosticos c WHERE c.idDiagnosticoRel3 = :idDiagnosticoRel3"),
     @NamedQuery(name = "CmDetallesDiagnosticos.findByCodDiagnosticoRelacionado3", query = "SELECT c FROM CmDetallesDiagnosticos c WHERE c.codDiagnosticoRelacionado3 = :codDiagnosticoRelacionado3")})
 public class CmDetallesDiagnosticos implements Serializable {
 
@@ -56,29 +52,33 @@ public class CmDetallesDiagnosticos implements Serializable {
     @NotNull
     @Column(name = "item")
     private int item;
-    @Column(name = "id_diagnostico_ppal")
-    private Integer idDiagnosticoPpal;
     @Size(max = 10)
     @Column(name = "cod_diagnostico")
     private String codDiagnostico;
-    @Column(name = "id_diagnostico_rel1")
-    private Integer idDiagnosticoRel1;
     @Size(max = 10)
     @Column(name = "cod_diagnostico_relacionado")
     private String codDiagnosticoRelacionado;
-    @Column(name = "id_diagnostico_rel2")
-    private Integer idDiagnosticoRel2;
     @Size(max = 10)
     @Column(name = "cod_diagnostico_relacionado_2")
     private String codDiagnosticoRelacionado2;
-    @Column(name = "id_diagnostico_rel3")
-    private Integer idDiagnosticoRel3;
     @Size(max = 10)
     @Column(name = "cod_diagnostico_relacionado_3")
     private String codDiagnosticoRelacionado3;
     @JoinColumn(name = "id_cuenta_medica_detalle", referencedColumnName = "id_cuenta_medica_detalle")
     @ManyToOne
     private CmCuentasMedicasDetalles idCuentaMedicaDetalle;
+    @JoinColumn(name = "id_diagnostico_ppal", referencedColumnName = "id_diagnostico")
+    @ManyToOne
+    private MaDiagnosticos idDiagnosticoPpal;
+    @JoinColumn(name = "id_diagnostico_rel1", referencedColumnName = "id_diagnostico")
+    @ManyToOne
+    private MaDiagnosticos idDiagnosticoRel1;
+    @JoinColumn(name = "id_diagnostico_rel2", referencedColumnName = "id_diagnostico")
+    @ManyToOne
+    private MaDiagnosticos idDiagnosticoRel2;
+    @JoinColumn(name = "id_diagnostico_rel3", referencedColumnName = "id_diagnostico")
+    @ManyToOne
+    private MaDiagnosticos idDiagnosticoRel3;
 
     public CmDetallesDiagnosticos() {
     }
@@ -117,28 +117,12 @@ public class CmDetallesDiagnosticos implements Serializable {
         this.item = item;
     }
 
-    public Integer getIdDiagnosticoPpal() {
-        return idDiagnosticoPpal;
-    }
-
-    public void setIdDiagnosticoPpal(Integer idDiagnosticoPpal) {
-        this.idDiagnosticoPpal = idDiagnosticoPpal;
-    }
-
     public String getCodDiagnostico() {
         return codDiagnostico;
     }
 
     public void setCodDiagnostico(String codDiagnostico) {
         this.codDiagnostico = codDiagnostico;
-    }
-
-    public Integer getIdDiagnosticoRel1() {
-        return idDiagnosticoRel1;
-    }
-
-    public void setIdDiagnosticoRel1(Integer idDiagnosticoRel1) {
-        this.idDiagnosticoRel1 = idDiagnosticoRel1;
     }
 
     public String getCodDiagnosticoRelacionado() {
@@ -149,28 +133,12 @@ public class CmDetallesDiagnosticos implements Serializable {
         this.codDiagnosticoRelacionado = codDiagnosticoRelacionado;
     }
 
-    public Integer getIdDiagnosticoRel2() {
-        return idDiagnosticoRel2;
-    }
-
-    public void setIdDiagnosticoRel2(Integer idDiagnosticoRel2) {
-        this.idDiagnosticoRel2 = idDiagnosticoRel2;
-    }
-
     public String getCodDiagnosticoRelacionado2() {
         return codDiagnosticoRelacionado2;
     }
 
     public void setCodDiagnosticoRelacionado2(String codDiagnosticoRelacionado2) {
         this.codDiagnosticoRelacionado2 = codDiagnosticoRelacionado2;
-    }
-
-    public Integer getIdDiagnosticoRel3() {
-        return idDiagnosticoRel3;
-    }
-
-    public void setIdDiagnosticoRel3(Integer idDiagnosticoRel3) {
-        this.idDiagnosticoRel3 = idDiagnosticoRel3;
     }
 
     public String getCodDiagnosticoRelacionado3() {
@@ -187,6 +155,38 @@ public class CmDetallesDiagnosticos implements Serializable {
 
     public void setIdCuentaMedicaDetalle(CmCuentasMedicasDetalles idCuentaMedicaDetalle) {
         this.idCuentaMedicaDetalle = idCuentaMedicaDetalle;
+    }
+
+    public MaDiagnosticos getIdDiagnosticoPpal() {
+        return idDiagnosticoPpal;
+    }
+
+    public void setIdDiagnosticoPpal(MaDiagnosticos idDiagnosticoPpal) {
+        this.idDiagnosticoPpal = idDiagnosticoPpal;
+    }
+
+    public MaDiagnosticos getIdDiagnosticoRel1() {
+        return idDiagnosticoRel1;
+    }
+
+    public void setIdDiagnosticoRel1(MaDiagnosticos idDiagnosticoRel1) {
+        this.idDiagnosticoRel1 = idDiagnosticoRel1;
+    }
+
+    public MaDiagnosticos getIdDiagnosticoRel2() {
+        return idDiagnosticoRel2;
+    }
+
+    public void setIdDiagnosticoRel2(MaDiagnosticos idDiagnosticoRel2) {
+        this.idDiagnosticoRel2 = idDiagnosticoRel2;
+    }
+
+    public MaDiagnosticos getIdDiagnosticoRel3() {
+        return idDiagnosticoRel3;
+    }
+
+    public void setIdDiagnosticoRel3(MaDiagnosticos idDiagnosticoRel3) {
+        this.idDiagnosticoRel3 = idDiagnosticoRel3;
     }
 
     @Override

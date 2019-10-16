@@ -128,11 +128,11 @@ public class CmConciliaciones implements Serializable {
     @Size(max = 5000)
     @Column(name = "obs_anulacion")
     private String obsAnulacion;
+    @OneToMany(mappedBy = "idCmConciliacion")
+    private List<CmConciliacionesDetalles> cmConciliacionesDetallesList;
     @JoinColumn(name = "id_ips", referencedColumnName = "id_ips")
     @ManyToOne
     private CoIps idIps;
-    @OneToMany(mappedBy = "idCmConciliacion")
-    private List<CmConciliacionesDetalles> cmConciliacionesDetallesList;
 
     public CmConciliaciones() {
     }
@@ -304,14 +304,6 @@ public class CmConciliaciones implements Serializable {
         this.obsAnulacion = obsAnulacion;
     }
 
-    public CoIps getIdIps() {
-        return idIps;
-    }
-
-    public void setIdIps(CoIps idIps) {
-        this.idIps = idIps;
-    }
-
     @XmlTransient
     public List<CmConciliacionesDetalles> getCmConciliacionesDetallesList() {
         return cmConciliacionesDetallesList;
@@ -319,6 +311,14 @@ public class CmConciliaciones implements Serializable {
 
     public void setCmConciliacionesDetallesList(List<CmConciliacionesDetalles> cmConciliacionesDetallesList) {
         this.cmConciliacionesDetallesList = cmConciliacionesDetallesList;
+    }
+
+    public CoIps getIdIps() {
+        return idIps;
+    }
+
+    public void setIdIps(CoIps idIps) {
+        this.idIps = idIps;
     }
 
     @Override

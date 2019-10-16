@@ -37,6 +37,7 @@ import javax.xml.bind.annotation.XmlTransient;
 @NamedQueries({
     @NamedQuery(name = "AcAuditoriasProcedimientos.findAll", query = "SELECT a FROM AcAuditoriasProcedimientos a"),
     @NamedQuery(name = "AcAuditoriasProcedimientos.findByIdProcedimiento", query = "SELECT a FROM AcAuditoriasProcedimientos a WHERE a.idProcedimiento = :idProcedimiento"),
+    @NamedQuery(name = "AcAuditoriasProcedimientos.findByIdGrupoServicio", query = "SELECT a FROM AcAuditoriasProcedimientos a WHERE a.idGrupoServicio = :idGrupoServicio"),
     @NamedQuery(name = "AcAuditoriasProcedimientos.findByConsecutivoProcedimiento", query = "SELECT a FROM AcAuditoriasProcedimientos a WHERE a.consecutivoProcedimiento = :consecutivoProcedimiento"),
     @NamedQuery(name = "AcAuditoriasProcedimientos.findByNumAuditoria", query = "SELECT a FROM AcAuditoriasProcedimientos a WHERE a.numAuditoria = :numAuditoria"),
     @NamedQuery(name = "AcAuditoriasProcedimientos.findByCodServicio", query = "SELECT a FROM AcAuditoriasProcedimientos a WHERE a.codServicio = :codServicio"),
@@ -58,6 +59,8 @@ public class AcAuditoriasProcedimientos implements Serializable {
     @NotNull
     @Column(name = "id_procedimiento")
     private Integer idProcedimiento;
+    @Column(name = "id_grupo_servicio")
+    private Integer idGrupoServicio;
     @Basic(optional = false)
     @NotNull
     @Column(name = "consecutivo_procedimiento")
@@ -102,9 +105,6 @@ public class AcAuditoriasProcedimientos implements Serializable {
     @JoinColumn(name = "id_auditoria", referencedColumnName = "id_auditoria")
     @ManyToOne
     private AcAuditorias idAuditoria;
-    @JoinColumn(name = "id_grupo_servicio", referencedColumnName = "id_grupo_servicio")
-    @ManyToOne
-    private MaGruposServicios idGrupoServicio;
     @JoinColumn(name = "id_servicio", referencedColumnName = "id_servicio")
     @ManyToOne
     private MaServicios idServicio;
@@ -130,6 +130,14 @@ public class AcAuditoriasProcedimientos implements Serializable {
 
     public void setIdProcedimiento(Integer idProcedimiento) {
         this.idProcedimiento = idProcedimiento;
+    }
+
+    public Integer getIdGrupoServicio() {
+        return idGrupoServicio;
+    }
+
+    public void setIdGrupoServicio(Integer idGrupoServicio) {
+        this.idGrupoServicio = idGrupoServicio;
     }
 
     public BigInteger getConsecutivoProcedimiento() {
@@ -242,14 +250,6 @@ public class AcAuditoriasProcedimientos implements Serializable {
 
     public void setIdAuditoria(AcAuditorias idAuditoria) {
         this.idAuditoria = idAuditoria;
-    }
-
-    public MaGruposServicios getIdGrupoServicio() {
-        return idGrupoServicio;
-    }
-
-    public void setIdGrupoServicio(MaGruposServicios idGrupoServicio) {
-        this.idGrupoServicio = idGrupoServicio;
     }
 
     public MaServicios getIdServicio() {

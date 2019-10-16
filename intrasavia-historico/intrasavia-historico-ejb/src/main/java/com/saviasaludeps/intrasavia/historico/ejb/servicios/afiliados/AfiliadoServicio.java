@@ -506,7 +506,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
             obj.setCondicionBeneficiarioMayor18(ent.getCondicionBeneficiarioMayor18());
             obj.setSalario(ent.getSalario());
             obj.setEstadoRegimenContributivo(ent.getEstadoRegimenContributivo());
-            obj.setCodTipoDiscapacidad(ent.getCodTipoDiscapacidad());
+            obj.setCodTipoDiscapacidad(ent.getIdTipoDiscapacidad().getIdTipoDiscapacidad());
             obj.setPorcDiscapacidadContributivo(ent.getPorcDiscapacidadContributivo());
             obj.setFecMovilidadSubsidiado(ent.getFecMovilidadSubsidiado());
             obj.setObsContributivo(ent.getObsContributivo());

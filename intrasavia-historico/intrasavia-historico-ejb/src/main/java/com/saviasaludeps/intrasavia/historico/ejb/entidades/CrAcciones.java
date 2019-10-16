@@ -67,7 +67,7 @@ public class CrAcciones implements Serializable {
     @Column(name = "num_contacto")
     private BigInteger numContacto;
     @Column(name = "fec_accion")
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     private Date fecAccion;
     @Size(max = 5)
     @Column(name = "cod_municipio_reporte")
@@ -94,7 +94,7 @@ public class CrAcciones implements Serializable {
     @Column(name = "motivo_cierre")
     private String motivoCierre;
     @Column(name = "fec_llegada_ips")
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     private Date fecLlegadaIps;
     @Size(max = 3)
     @Column(name = "cod_especialidad")
@@ -127,7 +127,7 @@ public class CrAcciones implements Serializable {
     @Column(name = "cargo_quien_recibe_paciente")
     private String cargoQuienRecibePaciente;
     @Column(name = "fec_ingreso")
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     private Date fecIngreso;
     @Size(max = 30)
     @Column(name = "motivo_cancelacion")

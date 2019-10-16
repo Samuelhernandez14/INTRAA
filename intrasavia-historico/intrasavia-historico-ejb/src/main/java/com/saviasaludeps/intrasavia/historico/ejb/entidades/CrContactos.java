@@ -54,9 +54,6 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CrContactos.findByRemisionCompleta", query = "SELECT c FROM CrContactos c WHERE c.remisionCompleta = :remisionCompleta")})
 public class CrContactos implements Serializable {
 
-    @OneToMany(mappedBy = "idContacto")
-    private List<CrContactosDatosClinicos> crContactosDatosClinicosList;
-
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -92,7 +89,7 @@ public class CrContactos implements Serializable {
     @Column(name = "vinculo")
     private String vinculo;
     @Column(name = "fec_evento")
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     private Date fecEvento;
     @Size(max = 50)
     @Column(name = "estado_remision")
@@ -101,7 +98,7 @@ public class CrContactos implements Serializable {
     @Column(name = "nom_usuario")
     private String nomUsuario;
     @Column(name = "fec_llamada")
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     private Date fecLlamada;
     @Size(max = 2)
     @Column(name = "remision_pertinente")
@@ -116,11 +113,13 @@ public class CrContactos implements Serializable {
     @Column(name = "remision_completa")
     private String remisionCompleta;
     @OneToMany(mappedBy = "idContacto")
-    private List<CrContactosAnexos> crContactosAnexosList;
-    @OneToMany(mappedBy = "idContacto")
     private List<CrContactosFallidos> crContactosFallidosList;
     @OneToMany(mappedBy = "idContacto")
+    private List<CrContactosAnexos> crContactosAnexosList;
+    @OneToMany(mappedBy = "idContacto")
     private List<CrAcciones> crAccionesList;
+    @OneToMany(mappedBy = "idContacto")
+    private List<CrContactosDatosClinicos> crContactosDatosClinicosList;
     @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
     @ManyToOne
     private AfAfiliados idAfiliado;
@@ -291,6 +290,15 @@ public class CrContactos implements Serializable {
     }
 
     @XmlTransient
+    public List<CrContactosFallidos> getCrContactosFallidosList() {
+        return crContactosFallidosList;
+    }
+
+    public void setCrContactosFallidosList(List<CrContactosFallidos> crContactosFallidosList) {
+        this.crContactosFallidosList = crContactosFallidosList;
+    }
+
+    @XmlTransient
     public List<CrContactosAnexos> getCrContactosAnexosList() {
         return crContactosAnexosList;
     }
@@ -300,22 +308,21 @@ public class CrContactos implements Serializable {
     }
 
     @XmlTransient
-    public List<CrContactosFallidos> getCrContactosFallidosList() {
-        return crContactosFallidosList;
-    }
-
-    public void setCrContactosFallidosList(List<CrContactosFallidos> crContactosFallidosList) {
-        this.crContactosFallidosList = crContactosFallidosList;
-    }
-
-
-    @XmlTransient
     public List<CrAcciones> getCrAccionesList() {
         return crAccionesList;
     }
 
     public void setCrAccionesList(List<CrAcciones> crAccionesList) {
         this.crAccionesList = crAccionesList;
+    }
+
+    @XmlTransient
+    public List<CrContactosDatosClinicos> getCrContactosDatosClinicosList() {
+        return crContactosDatosClinicosList;
+    }
+
+    public void setCrContactosDatosClinicosList(List<CrContactosDatosClinicos> crContactosDatosClinicosList) {
+        this.crContactosDatosClinicosList = crContactosDatosClinicosList;
     }
 
     public AfAfiliados getIdAfiliado() {
@@ -373,15 +380,6 @@ public class CrContactos implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.CrContactos[ idContacto=" + idContacto + " ]";
-    }
-
-    @XmlTransient
-    public List<CrContactosDatosClinicos> getCrContactosDatosClinicosList() {
-        return crContactosDatosClinicosList;
-    }
-
-    public void setCrContactosDatosClinicosList(List<CrContactosDatosClinicos> crContactosDatosClinicosList) {
-        this.crContactosDatosClinicosList = crContactosDatosClinicosList;
     }
     
 }

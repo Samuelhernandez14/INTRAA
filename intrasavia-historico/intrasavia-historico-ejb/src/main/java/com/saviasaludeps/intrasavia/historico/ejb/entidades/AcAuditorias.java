@@ -104,6 +104,10 @@ public class AcAuditorias implements Serializable {
     @Size(max = 2)
     @Column(name = "auditoria_reabierta")
     private String auditoriaReabierta;
+    @OneToMany(mappedBy = "idAuditoria")
+    private List<AcAuditoriasEvoluciones> acAuditoriasEvolucionesList;
+    @OneToMany(mappedBy = "idAuditoria")
+    private List<AcAuditoriasCambiosUbicaciones> acAuditoriasCambiosUbicacionesList;
     @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
     @ManyToOne
     private AfAfiliados idAfiliado;
@@ -124,10 +128,6 @@ public class AcAuditorias implements Serializable {
     private List<AcAuditoriasProcedimientos> acAuditoriasProcedimientosList;
     @OneToMany(mappedBy = "idAuditoria")
     private List<AcAuditoriasObjecionesGlosas> acAuditoriasObjecionesGlosasList;
-    @OneToMany(mappedBy = "idAuditoria")
-    private List<AcAuditoriasEvoluciones> acAuditoriasEvolucionesList;
-    @OneToMany(mappedBy = "idAuditoria")
-    private List<AcAuditoriasCambiosUbicaciones> acAuditoriasCambiosUbicacionesList;
 
     public AcAuditorias() {
     }
@@ -269,6 +269,24 @@ public class AcAuditorias implements Serializable {
         this.auditoriaReabierta = auditoriaReabierta;
     }
 
+    @XmlTransient
+    public List<AcAuditoriasEvoluciones> getAcAuditoriasEvolucionesList() {
+        return acAuditoriasEvolucionesList;
+    }
+
+    public void setAcAuditoriasEvolucionesList(List<AcAuditoriasEvoluciones> acAuditoriasEvolucionesList) {
+        this.acAuditoriasEvolucionesList = acAuditoriasEvolucionesList;
+    }
+
+    @XmlTransient
+    public List<AcAuditoriasCambiosUbicaciones> getAcAuditoriasCambiosUbicacionesList() {
+        return acAuditoriasCambiosUbicacionesList;
+    }
+
+    public void setAcAuditoriasCambiosUbicacionesList(List<AcAuditoriasCambiosUbicaciones> acAuditoriasCambiosUbicacionesList) {
+        this.acAuditoriasCambiosUbicacionesList = acAuditoriasCambiosUbicacionesList;
+    }
+
     public AfAfiliados getIdAfiliado() {
         return idAfiliado;
     }
@@ -335,24 +353,6 @@ public class AcAuditorias implements Serializable {
 
     public void setAcAuditoriasObjecionesGlosasList(List<AcAuditoriasObjecionesGlosas> acAuditoriasObjecionesGlosasList) {
         this.acAuditoriasObjecionesGlosasList = acAuditoriasObjecionesGlosasList;
-    }
-
-    @XmlTransient
-    public List<AcAuditoriasEvoluciones> getAcAuditoriasEvolucionesList() {
-        return acAuditoriasEvolucionesList;
-    }
-
-    public void setAcAuditoriasEvolucionesList(List<AcAuditoriasEvoluciones> acAuditoriasEvolucionesList) {
-        this.acAuditoriasEvolucionesList = acAuditoriasEvolucionesList;
-    }
-
-    @XmlTransient
-    public List<AcAuditoriasCambiosUbicaciones> getAcAuditoriasCambiosUbicacionesList() {
-        return acAuditoriasCambiosUbicacionesList;
-    }
-
-    public void setAcAuditoriasCambiosUbicacionesList(List<AcAuditoriasCambiosUbicaciones> acAuditoriasCambiosUbicacionesList) {
-        this.acAuditoriasCambiosUbicacionesList = acAuditoriasCambiosUbicacionesList;
     }
 
     @Override

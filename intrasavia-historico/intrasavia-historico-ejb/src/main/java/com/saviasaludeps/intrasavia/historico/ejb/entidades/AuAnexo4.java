@@ -41,6 +41,7 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "AuAnexo4.findByContratoAfil", query = "SELECT a FROM AuAnexo4 a WHERE a.contratoAfil = :contratoAfil"),
     @NamedQuery(name = "AuAnexo4.findByCodHabilitacionSede", query = "SELECT a FROM AuAnexo4 a WHERE a.codHabilitacionSede = :codHabilitacionSede"),
     @NamedQuery(name = "AuAnexo4.findByFechaYHoraSolicitud", query = "SELECT a FROM AuAnexo4 a WHERE a.fechaYHoraSolicitud = :fechaYHoraSolicitud"),
+    @NamedQuery(name = "AuAnexo4.findByEstadoSolicitud", query = "SELECT a FROM AuAnexo4 a WHERE a.estadoSolicitud = :estadoSolicitud"),
     @NamedQuery(name = "AuAnexo4.findByFechaAutorizacion", query = "SELECT a FROM AuAnexo4 a WHERE a.fechaAutorizacion = :fechaAutorizacion"),
     @NamedQuery(name = "AuAnexo4.findByTipoAutorizacion", query = "SELECT a FROM AuAnexo4 a WHERE a.tipoAutorizacion = :tipoAutorizacion"),
     @NamedQuery(name = "AuAnexo4.findByCodEps", query = "SELECT a FROM AuAnexo4 a WHERE a.codEps = :codEps"),
@@ -83,14 +84,6 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "AuAnexo4.findByFechaProcesoNota", query = "SELECT a FROM AuAnexo4 a WHERE a.fechaProcesoNota = :fechaProcesoNota")})
 public class AuAnexo4 implements Serializable {
 
-    @OneToMany(mappedBy = "idAnexo4")
-    private List<CtCtcMedicamentos> ctCtcMedicamentosList;
-    @OneToMany(mappedBy = "idAnexo4")
-    private List<CtCtcProcedimientos> ctCtcProcedimientosList;
-
-    @OneToMany(mappedBy = "idAnexo4")
-    private List<AuAnexo4Anexos> auAnexo4AnexosList;
-
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -112,6 +105,9 @@ public class AuAnexo4 implements Serializable {
     @Column(name = "fecha_y_hora_solicitud")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaYHoraSolicitud;
+    @Size(max = 35)
+    @Column(name = "estado_solicitud")
+    private String estadoSolicitud;
     @Column(name = "fecha_autorizacion")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaAutorizacion;
@@ -229,6 +225,10 @@ public class AuAnexo4 implements Serializable {
     @Column(name = "fecha_proceso_nota")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaProcesoNota;
+    @OneToMany(mappedBy = "idAnexo4")
+    private List<AuAnexo4LogAutorizaciones> auAnexo4LogAutorizacionesList;
+    @OneToMany(mappedBy = "idAnexo4")
+    private List<AuAnexo4LogAnulaciones> auAnexo4LogAnulacionesList;
     @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
     @ManyToOne
     private AfAfiliados idAfiliado;
@@ -244,15 +244,14 @@ public class AuAnexo4 implements Serializable {
     @JoinColumn(name = "id_especialidad", referencedColumnName = "id_especialidad")
     @ManyToOne
     private MaEspecialidades idEspecialidad;
-    @JoinColumn(name = "id_grupo_servicio", referencedColumnName = "id_grupo_servicio")
-    @ManyToOne
-    private MaGruposServicios idGrupoServicio;
     @JoinColumn(name = "id_municipio", referencedColumnName = "id_municipio")
     @ManyToOne
     private MaMunicipios idMunicipio;
     @JoinColumn(name = "id_servicio", referencedColumnName = "id_servicio")
     @ManyToOne
     private MaServicios idServicio;
+    @OneToMany(mappedBy = "idAnexo4")
+    private List<AuAnexo4Anexos> auAnexo4AnexosList;
     @OneToMany(mappedBy = "idAnexo4")
     private List<CrContactos> crContactosList;
 
@@ -309,6 +308,14 @@ public class AuAnexo4 implements Serializable {
 
     public void setFechaYHoraSolicitud(Date fechaYHoraSolicitud) {
         this.fechaYHoraSolicitud = fechaYHoraSolicitud;
+    }
+
+    public String getEstadoSolicitud() {
+        return estadoSolicitud;
+    }
+
+    public void setEstadoSolicitud(String estadoSolicitud) {
+        this.estadoSolicitud = estadoSolicitud;
     }
 
     public Date getFechaAutorizacion() {
@@ -631,6 +638,24 @@ public class AuAnexo4 implements Serializable {
         this.fechaProcesoNota = fechaProcesoNota;
     }
 
+    @XmlTransient
+    public List<AuAnexo4LogAutorizaciones> getAuAnexo4LogAutorizacionesList() {
+        return auAnexo4LogAutorizacionesList;
+    }
+
+    public void setAuAnexo4LogAutorizacionesList(List<AuAnexo4LogAutorizaciones> auAnexo4LogAutorizacionesList) {
+        this.auAnexo4LogAutorizacionesList = auAnexo4LogAutorizacionesList;
+    }
+
+    @XmlTransient
+    public List<AuAnexo4LogAnulaciones> getAuAnexo4LogAnulacionesList() {
+        return auAnexo4LogAnulacionesList;
+    }
+
+    public void setAuAnexo4LogAnulacionesList(List<AuAnexo4LogAnulaciones> auAnexo4LogAnulacionesList) {
+        this.auAnexo4LogAnulacionesList = auAnexo4LogAnulacionesList;
+    }
+
     public AfAfiliados getIdAfiliado() {
         return idAfiliado;
     }
@@ -671,14 +696,6 @@ public class AuAnexo4 implements Serializable {
         this.idEspecialidad = idEspecialidad;
     }
 
-    public MaGruposServicios getIdGrupoServicio() {
-        return idGrupoServicio;
-    }
-
-    public void setIdGrupoServicio(MaGruposServicios idGrupoServicio) {
-        this.idGrupoServicio = idGrupoServicio;
-    }
-
     public MaMunicipios getIdMunicipio() {
         return idMunicipio;
     }
@@ -693,6 +710,15 @@ public class AuAnexo4 implements Serializable {
 
     public void setIdServicio(MaServicios idServicio) {
         this.idServicio = idServicio;
+    }
+
+    @XmlTransient
+    public List<AuAnexo4Anexos> getAuAnexo4AnexosList() {
+        return auAnexo4AnexosList;
+    }
+
+    public void setAuAnexo4AnexosList(List<AuAnexo4Anexos> auAnexo4AnexosList) {
+        this.auAnexo4AnexosList = auAnexo4AnexosList;
     }
 
     @XmlTransient
@@ -727,33 +753,6 @@ public class AuAnexo4 implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.AuAnexo4[ idAnexo4=" + idAnexo4 + " ]";
-    }
-
-    @XmlTransient
-    public List<AuAnexo4Anexos> getAuAnexo4AnexosList() {
-        return auAnexo4AnexosList;
-    }
-
-    public void setAuAnexo4AnexosList(List<AuAnexo4Anexos> auAnexo4AnexosList) {
-        this.auAnexo4AnexosList = auAnexo4AnexosList;
-    }
-
-    @XmlTransient
-    public List<CtCtcMedicamentos> getCtCtcMedicamentosList() {
-        return ctCtcMedicamentosList;
-    }
-
-    public void setCtCtcMedicamentosList(List<CtCtcMedicamentos> ctCtcMedicamentosList) {
-        this.ctCtcMedicamentosList = ctCtcMedicamentosList;
-    }
-
-    @XmlTransient
-    public List<CtCtcProcedimientos> getCtCtcProcedimientosList() {
-        return ctCtcProcedimientosList;
-    }
-
-    public void setCtCtcProcedimientosList(List<CtCtcProcedimientos> ctCtcProcedimientosList) {
-        this.ctCtcProcedimientosList = ctCtcProcedimientosList;
     }
     
 }

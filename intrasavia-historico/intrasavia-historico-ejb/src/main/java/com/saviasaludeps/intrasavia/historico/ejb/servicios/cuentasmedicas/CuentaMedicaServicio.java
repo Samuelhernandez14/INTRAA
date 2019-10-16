@@ -55,21 +55,26 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
         int cant = 0;
         try {
             String strQuery = "SELECT COUNT(c) FROM CmCuentasMedicas c "
-                    + "WHERE c.fecRadicacion BETWEEN :fh_inicio AND :fh_fin ";
+                    + "WHERE 1 = 1 ";
+            boolean whereDate = true;
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "numRadica":
-                            strQuery += "AND c.numRadica LIKE '" + (String) e.getValue() + "%' ";
+                            whereDate = false;
+                            strQuery += "AND c.numRadica = '" + (String) e.getValue() + "' ";
                             break;
                         case "nit":
-                            strQuery += "AND c.nit LIKE '" + (String) e.getValue() + "%' ";
+                            whereDate = false;
+                            strQuery += "AND c.nit = '" + (String) e.getValue() + "' ";
                             break;
                         case "ips.razonSocial":
+                            whereDate = false;
                             strQuery += "AND c.idIps.razonSocial LIKE '" + (String) e.getValue() + "%' ";
                             break;
                         case "numFactura":
-                            strQuery += "AND c.numFactura LIKE '" + (String) e.getValue() + "%' ";
+                            whereDate = false;
+                            strQuery += "AND c.numFactura = '" + (String) e.getValue() + "' ";
                             break;
                         case "tipoContrato":
                             strQuery += "AND c.tipoContrato LIKE '" + (String) e.getValue() + "%' ";
@@ -83,10 +88,18 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
                     }
                 }
             }
-            cant = (int) (long) getEntityManager().createQuery(strQuery)
-                    .setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP)
-                    .setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP)
-                    .getSingleResult();
+            
+            if (whereDate) {
+                strQuery += " AND c.fecRadicacion BETWEEN :fh_inicio AND :fh_fin ";
+                cant = (int) (long) getEntityManager().createQuery(strQuery)
+                        .setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP)
+                        .setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP)
+                        .getSingleResult();
+            } else {
+                cant = (int) (long) getEntityManager().createQuery(strQuery)
+                        .getSingleResult();
+            }
+
         } catch (NoResultException e) {
             cant = 0;
         } catch (Exception e) {
@@ -102,22 +115,26 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
         List<CmCuentaMedica> listResult = new ArrayList();
         try {
             String strQuery = " FROM CmCuentasMedicas c "
-                    + "WHERE c.fecRadicacion BETWEEN :fh_inicio AND :fh_fin ";
-
+                    + "WHERE 1 = 1 ";
+            boolean whereDate = true;
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "numRadica":
-                            strQuery += "AND c.numRadica LIKE '" + (String) e.getValue() + "%' ";
+                            whereDate = false;
+                            strQuery += "AND c.numRadica = '" + (String) e.getValue() + "' ";
                             break;
                         case "nit":
-                            strQuery += "AND c.nit LIKE '" + (String) e.getValue() + "%' ";
+                            whereDate = false;
+                            strQuery += "AND c.nit = '" + (String) e.getValue() + "' ";
                             break;
                         case "ips.razonSocial":
+                            whereDate = false;
                             strQuery += "AND c.idIps.razonSocial LIKE '" + (String) e.getValue() + "%' ";
                             break;
                         case "numFactura":
-                            strQuery += "AND c.numFactura LIKE '" + (String) e.getValue() + "%' ";
+                            whereDate = false;
+                            strQuery += "AND c.numFactura = '" + (String) e.getValue() + "' ";
                             break;
                         case "tipoContrato":
                             strQuery += "AND c.tipoContrato LIKE '" + (String) e.getValue() + "%' ";
@@ -132,6 +149,8 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
                 }
 
             }
+            if(whereDate)
+                 strQuery += " AND c.fecRadicacion BETWEEN :fh_inicio AND :fh_fin ";
             strQuery += "ORDER BY ";
             if (paramConsulta.getOrden() != null) {
                 strQuery += "c." + paramConsulta.getOrden().replace("ips", "idIps") + " "
@@ -139,12 +158,21 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
             } else {
                 strQuery += "c.fecRadicacion DESC";
             }
-            List<CmCuentasMedicas> list = getEntityManager().createQuery(strQuery)
+            List<CmCuentasMedicas> list = new ArrayList<>();
+            if(whereDate){
+                list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP)
                     .setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP)
                     .getResultList();
+            }else{
+                list = getEntityManager().createQuery(strQuery)
+                    .setFirstResult(paramConsulta.getPrimerRegistro())
+                    .setMaxResults(paramConsulta.getRegistrosPagina())
+                    .getResultList();
+            }
+            
             for (CmCuentasMedicas cmCuentasMedicas : list) {
                 listResult.add(castEntidadNegocio(cmCuentasMedicas, 0));
             }
@@ -290,44 +318,46 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
 
     public static CoIpsObj castEntidadNegocio(CoIps ent) {
         CoIpsObj obj = new CoIpsObj();
-        obj.setId(ent.getIdIps());
-        obj.setCodHabilitacionIps(ent.getCodHabilitacionIps());
-        obj.setRazonSocial(ent.getRazonSocial());
-        if (ent.getIdActividadEconomica() != null) {
-            obj.setActividadEconomica(castEntidadNegocio(ent.getIdActividadEconomica()));
-        }
-        obj.setDireccion(ent.getDireccion());
-        obj.setTelefono(ent.getTelefono());
-        obj.setFax(ent.getFax());
-        obj.setContacto(ent.getContacto());
-        obj.setEmail(ent.getEmail());
-        obj.setNit(ent.getNit());
-        obj.setTipoIdentificacion(ent.getTipoIdentificacion());
-        obj.setDigitoChequeo(ent.getDigitoChequeo());
-        obj.setEstadoIps(ent.getEstadoIps());
-        obj.setSectorEmpresa(ent.getSectorEmpresa());
-        obj.setRelacionIps(ent.getRelacionIps());
-        obj.setRepresentanteLegal(ent.getRepresentanteLegal());
-        obj.setDocumentoRepresentanteLegal(ent.getDocumentoRepresentanteLegal());
-        obj.setTipoDocumentoRepresentanteLegal(ent.getTipoDocumentoRepresentanteLegal());
-        obj.setClasePrestador(ent.getClasePrestador());
-        obj.setAuditoriaConcurrente(ent.getAuditoriaConcurrente());
-        obj.setNivelComplejidad(ent.getNivelComplejidad());
-        obj.setCaracterTerritorial(ent.getCaracterTerritorial());
-        obj.setCodMunicipioIps(ent.getCodMunicipioIps());
-        obj.setPrefijoIps(ent.getPrefijoIps());
-        obj.setTipoPersona(ent.getTipoPersona());
-        obj.setFormaVinculacion(ent.getFormaVinculacion());
-        obj.setPrimerNombreRepresentanteLegal(ent.getPrimerNombreRepresentanteLegal());
-        obj.setSegundoNombreRepresentanteLegal(ent.getSegundoNombreRepresentanteLegal());
-        obj.setPrimerApellidoRepresentanteLegal(ent.getPrimerApellidoRepresentanteLegal());
-        obj.setSegundoApellidoRepresentanteLegal(ent.getSegundoApellidoRepresentanteLegal());
-        obj.setNombreCompletoRepresentanteLegal(ent.getPrimerNombreRepresentanteLegal() + " " + ent.getSegundoNombreRepresentanteLegal() + " " + ent.getPrimerApellidoRepresentanteLegal() + " " + ent.getSegundoApellidoRepresentanteLegal());
-        obj.setSitioWeb(ent.getSitioWeb());
-        obj.setCargoRepresentanteLegal(ent.getCargoRepresentanteLegal());
-        obj.setIpsCertificadaMinistroGiroDirecto(ent.getIpsCertificadaMinistroGiroDirecto());
-        obj.setMunicipio(castEntidadNegocio(ent.getIdMunicipio()));
+        if (ent != null) {
+            obj.setId(ent.getIdIps());
+            obj.setCodHabilitacionIps(ent.getCodHabilitacionIps());
+            obj.setRazonSocial(ent.getRazonSocial());
+            if (ent.getIdActividadEconomica() != null) {
+                obj.setActividadEconomica(castEntidadNegocio(ent.getIdActividadEconomica()));
+            }
+            obj.setDireccion(ent.getDireccion());
+            obj.setTelefono(ent.getTelefono());
+            obj.setFax(ent.getFax());
+            obj.setContacto(ent.getContacto());
+            obj.setEmail(ent.getEmail());
+            obj.setNit(ent.getNit());
+            obj.setTipoIdentificacion(ent.getTipoIdentificacion());
+            obj.setDigitoChequeo(ent.getDigitoChequeo());
+            obj.setEstadoIps(ent.getEstadoIps());
+            obj.setSectorEmpresa(ent.getSectorEmpresa());
+            obj.setRelacionIps(ent.getRelacionIps());
+            obj.setRepresentanteLegal(ent.getRepresentanteLegal());
+            obj.setDocumentoRepresentanteLegal(ent.getDocumentoRepresentanteLegal());
+            obj.setTipoDocumentoRepresentanteLegal(ent.getTipoDocumentoRepresentanteLegal());
+            obj.setClasePrestador(ent.getClasePrestador());
+            obj.setAuditoriaConcurrente(ent.getAuditoriaConcurrente());
+            obj.setNivelComplejidad(ent.getNivelComplejidad());
+            obj.setCaracterTerritorial(ent.getCaracterTerritorial());
+            obj.setCodMunicipioIps(ent.getCodMunicipioIps());
+            obj.setPrefijoIps(ent.getPrefijoIps());
+            obj.setTipoPersona(ent.getTipoPersona());
+            obj.setFormaVinculacion(ent.getFormaVinculacion());
+            obj.setPrimerNombreRepresentanteLegal(ent.getPrimerNombreRepresentanteLegal());
+            obj.setSegundoNombreRepresentanteLegal(ent.getSegundoNombreRepresentanteLegal());
+            obj.setPrimerApellidoRepresentanteLegal(ent.getPrimerApellidoRepresentanteLegal());
+            obj.setSegundoApellidoRepresentanteLegal(ent.getSegundoApellidoRepresentanteLegal());
+            obj.setNombreCompletoRepresentanteLegal(ent.getPrimerNombreRepresentanteLegal() + " " + ent.getSegundoNombreRepresentanteLegal() + " " + ent.getPrimerApellidoRepresentanteLegal() + " " + ent.getSegundoApellidoRepresentanteLegal());
+            obj.setSitioWeb(ent.getSitioWeb());
+            obj.setCargoRepresentanteLegal(ent.getCargoRepresentanteLegal());
+            obj.setIpsCertificadaMinistroGiroDirecto(ent.getIpsCertificadaMinistroGiroDirecto());
+            obj.setMunicipio(castEntidadNegocio(ent.getIdMunicipio()));
 //        obj.setCoIpsSedesList(castEntidadNegocio5(ent.getCoIpsSedesList()));
+        }
         return obj;
     }
 
@@ -335,14 +365,12 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
         List<CmCuentaMedicaDetalle> objList = new ArrayList<>();
         for (CmCuentasMedicasDetalles ent : entList) {
             CmCuentaMedicaDetalle obj = new CmCuentaMedicaDetalle();
-            obj.setId(ent.getIdAfiliado());
+            obj.setId(ent.getIdCuentaMedicaDetalle());
             obj.setNumRadica(ent.getNumRadica());
             obj.setItem(ent.getItem());
             obj.setNumFactura(ent.getNumFactura());
             obj.setOrden(ent.getOrden());
-            obj.setIdAfiliado(ent.getIdAfiliado());
             obj.setContratoAfil(ent.getContratoAfil());
-            obj.setIdServicio(ent.getIdServicio());
             obj.setCodGrupo(ent.getCodGrupo());
             obj.setCodServicio(ent.getCodServicio());
             obj.setFecPrestacion(ent.getFecPrestacion());
@@ -353,17 +381,13 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
             obj.setValorCopagoSistema(ent.getValorCopagoSistema());
             obj.setValorAPagar(ent.getValorAPagar());
             obj.setCantServicio(ent.getCantServicio());
-            obj.setIdAutorizacion(ent.getIdAutorizacion());
             obj.setAutorizacionSistema(ent.getAutorizacionSistema());
             obj.setAutorizacionRegistrada(ent.getAutorizacionRegistrada());
-            obj.setIdAmbitoAtencion(ent.getIdAmbitoAtencion());
             obj.setCodAmbitoAtencion(ent.getCodAmbitoAtencion());
             obj.setCrefi(ent.getCrefi());
             obj.setPagoGlosas(ent.getPagoGlosas());
-            obj.setIdUsuario(ent.getIdUsuario());
             obj.setUsuario(ent.getUsuario());
             obj.setNoPagoGlosa(ent.getNoPagoGlosa());
-            obj.setIdFinalidad(ent.getIdFinalidad());
             obj.setCodFinalidad(ent.getCodFinalidad());
             obj.setValorIva(ent.getValorIva());
             obj.setValorGravable(ent.getValorGravable());
@@ -409,7 +433,6 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
                                                     + ent.getObsGlosa5() != null ? "-" + ent.getObsGlosa5().trim() : ""
                                                             + ent.getObsGlosa6() != null ? "-" + ent.getObsGlosa6().trim() : ""
             );
-//            obj.setCuentaMedicaDetalle(ent.getCuentaMedicaDetalle());
             objList.add(obj);
         }
         return objList;
@@ -422,15 +445,7 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
             obj.setId(ent.getIdDetalleDiagnostico());
             obj.setNumRadica(ent.getNumRadica());
             obj.setItem(ent.getItem());
-            obj.setIdDiagnosticoPpal(ent.getIdDiagnosticoPpal());
             obj.setCodDiagnostico(ent.getCodDiagnostico());
-            obj.setIdDiagnosticoRel1(ent.getIdDiagnosticoRel1());
-            obj.setCodDiagnosticoRelacionado(ent.getCodDiagnosticoRelacionado());
-            obj.setIdDiagnosticoRel2(ent.getIdDiagnosticoRel2());
-            obj.setCodDiagnosticoRelacionado2(ent.getCodDiagnosticoRelacionado2());
-            obj.setIdDiagnosticoRel3(ent.getIdDiagnosticoRel3());
-            obj.setCodDiagnosticoRelacionado3(ent.getCodDiagnosticoRelacionado3());
-//            obj.setCuentaMedicaDetalle(ent.getCuentaMedicaDetalle());
             objList.add(obj);
         }
         return objList;
@@ -441,7 +456,6 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
         obj.setId(ent.getIdActividadEconomica());
         obj.setCodActividadEconomica(ent.getCodActividadEconomica());
         obj.setNomActividadEconomica(ent.getNomActividadEconomica());
-//        obj.setCoIpsList(ent.getCoIpsList());
         return obj;
     }
 
@@ -505,9 +519,7 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
             obj.setNumRadicaGlosa(ent.getNumRadicaGlosa());
             obj.setItemGlosa(ent.getItemGlosa());
             obj.setItem(ent.getItem());
-            obj.setIdAfiliado(ent.getIdAfiliado());
             obj.setContratoAfil(ent.getContratoAfil());
-            obj.setIdServicio(ent.getIdServicio());
             obj.setCodGrupo(ent.getCodGrupo());
             obj.setCodServicio(ent.getCodServicio());
             obj.setDescServicio(ent.getDescServicio());
@@ -518,7 +530,6 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
             obj.setNumFactura(ent.getNumFactura());
             obj.setAutorizacionDetectadaSistema(ent.getAutorizacionDetectadaSistema());
             obj.setAutorizacionRegistrada(ent.getAutorizacionRegistrada());
-            obj.setIdAmbitoAtencion(ent.getIdAmbitoAtencion());
             obj.setCrefi(ent.getCrefi());
             obj.setIdUsuario(ent.getIdUsuario());
             obj.setNomUsuario(ent.getNomUsuario());

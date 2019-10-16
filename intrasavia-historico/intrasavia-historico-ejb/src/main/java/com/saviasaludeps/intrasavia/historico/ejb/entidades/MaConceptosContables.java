@@ -32,11 +32,9 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MaConceptosContables.findAll", query = "SELECT m FROM MaConceptosContables m"),
     @NamedQuery(name = "MaConceptosContables.findByIdConceptoContable", query = "SELECT m FROM MaConceptosContables m WHERE m.idConceptoContable = :idConceptoContable"),
     @NamedQuery(name = "MaConceptosContables.findByCodConceptoContable", query = "SELECT m FROM MaConceptosContables m WHERE m.codConceptoContable = :codConceptoContable"),
-    @NamedQuery(name = "MaConceptosContables.findByNomConceptoContable", query = "SELECT m FROM MaConceptosContables m WHERE m.nomConceptoContable = :nomConceptoContable")})
+    @NamedQuery(name = "MaConceptosContables.findByNomConceptoContable", query = "SELECT m FROM MaConceptosContables m WHERE m.nomConceptoContable = :nomConceptoContable"),
+    @NamedQuery(name = "MaConceptosContables.findByRes019A1", query = "SELECT m FROM MaConceptosContables m WHERE m.res019A1 = :res019A1")})
 public class MaConceptosContables implements Serializable {
-
-    @Column(name = "res019_a1")
-    private Integer res019A1;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -51,6 +49,8 @@ public class MaConceptosContables implements Serializable {
     @Size(max = 50)
     @Column(name = "nom_concepto_contable")
     private String nomConceptoContable;
+    @Column(name = "res019_a1")
+    private Integer res019A1;
     @OneToMany(mappedBy = "idConceptoContableEvento")
     private List<MaServicios> maServiciosList;
     @OneToMany(mappedBy = "idConceptoContableCapita")
@@ -94,6 +94,14 @@ public class MaConceptosContables implements Serializable {
 
     public void setNomConceptoContable(String nomConceptoContable) {
         this.nomConceptoContable = nomConceptoContable;
+    }
+
+    public Integer getRes019A1() {
+        return res019A1;
+    }
+
+    public void setRes019A1(Integer res019A1) {
+        this.res019A1 = res019A1;
     }
 
     @XmlTransient
@@ -155,14 +163,6 @@ public class MaConceptosContables implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.MaConceptosContables[ idConceptoContable=" + idConceptoContable + " ]";
-    }
-
-    public Integer getRes019A1() {
-        return res019A1;
-    }
-
-    public void setRes019A1(Integer res019A1) {
-        this.res019A1 = res019A1;
     }
     
 }

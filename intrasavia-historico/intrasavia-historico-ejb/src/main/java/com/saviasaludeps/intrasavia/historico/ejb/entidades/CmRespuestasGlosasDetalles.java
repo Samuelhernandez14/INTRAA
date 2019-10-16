@@ -39,7 +39,6 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "CmRespuestasGlosasDetalles.findByItem", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.item = :item"),
     @NamedQuery(name = "CmRespuestasGlosasDetalles.findByIdAfiliado", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.idAfiliado = :idAfiliado"),
     @NamedQuery(name = "CmRespuestasGlosasDetalles.findByContratoAfil", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.contratoAfil = :contratoAfil"),
-    @NamedQuery(name = "CmRespuestasGlosasDetalles.findByIdServicio", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.idServicio = :idServicio"),
     @NamedQuery(name = "CmRespuestasGlosasDetalles.findByCodGrupo", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.codGrupo = :codGrupo"),
     @NamedQuery(name = "CmRespuestasGlosasDetalles.findByCodServicio", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.codServicio = :codServicio"),
     @NamedQuery(name = "CmRespuestasGlosasDetalles.findByDescServicio", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.descServicio = :descServicio"),
@@ -50,7 +49,6 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "CmRespuestasGlosasDetalles.findByNumFactura", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.numFactura = :numFactura"),
     @NamedQuery(name = "CmRespuestasGlosasDetalles.findByAutorizacionDetectadaSistema", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.autorizacionDetectadaSistema = :autorizacionDetectadaSistema"),
     @NamedQuery(name = "CmRespuestasGlosasDetalles.findByAutorizacionRegistrada", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.autorizacionRegistrada = :autorizacionRegistrada"),
-    @NamedQuery(name = "CmRespuestasGlosasDetalles.findByIdAmbitoAtencion", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.idAmbitoAtencion = :idAmbitoAtencion"),
     @NamedQuery(name = "CmRespuestasGlosasDetalles.findByCrefi", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.crefi = :crefi"),
     @NamedQuery(name = "CmRespuestasGlosasDetalles.findByIdUsuario", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.idUsuario = :idUsuario"),
     @NamedQuery(name = "CmRespuestasGlosasDetalles.findByNomUsuario", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.nomUsuario = :nomUsuario"),
@@ -83,8 +81,6 @@ public class CmRespuestasGlosasDetalles implements Serializable {
     @Size(min = 1, max = 20)
     @Column(name = "contrato_afil")
     private String contratoAfil;
-    @Column(name = "id_servicio")
-    private Integer idServicio;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 10)
@@ -125,8 +121,6 @@ public class CmRespuestasGlosasDetalles implements Serializable {
     private BigInteger autorizacionDetectadaSistema;
     @Column(name = "autorizacion_registrada")
     private BigInteger autorizacionRegistrada;
-    @Column(name = "id_ambito_atencion")
-    private Integer idAmbitoAtencion;
     @Size(max = 6)
     @Column(name = "crefi")
     private String crefi;
@@ -148,6 +142,12 @@ public class CmRespuestasGlosasDetalles implements Serializable {
     @JoinColumn(name = "id_respuesta_glosa", referencedColumnName = "id_respuestas_glosas")
     @ManyToOne
     private CmRespuestasGlosas idRespuestaGlosa;
+    @JoinColumn(name = "id_ambito_atencion", referencedColumnName = "id_ambito_atencion")
+    @ManyToOne
+    private MaAmbitosAtencion idAmbitoAtencion;
+    @JoinColumn(name = "id_servicio", referencedColumnName = "id_servicio")
+    @ManyToOne
+    private MaServicios idServicio;
 
     public CmRespuestasGlosasDetalles() {
     }
@@ -219,14 +219,6 @@ public class CmRespuestasGlosasDetalles implements Serializable {
 
     public void setContratoAfil(String contratoAfil) {
         this.contratoAfil = contratoAfil;
-    }
-
-    public Integer getIdServicio() {
-        return idServicio;
-    }
-
-    public void setIdServicio(Integer idServicio) {
-        this.idServicio = idServicio;
     }
 
     public String getCodGrupo() {
@@ -309,14 +301,6 @@ public class CmRespuestasGlosasDetalles implements Serializable {
         this.autorizacionRegistrada = autorizacionRegistrada;
     }
 
-    public Integer getIdAmbitoAtencion() {
-        return idAmbitoAtencion;
-    }
-
-    public void setIdAmbitoAtencion(Integer idAmbitoAtencion) {
-        this.idAmbitoAtencion = idAmbitoAtencion;
-    }
-
     public String getCrefi() {
         return crefi;
     }
@@ -363,6 +347,22 @@ public class CmRespuestasGlosasDetalles implements Serializable {
 
     public void setIdRespuestaGlosa(CmRespuestasGlosas idRespuestaGlosa) {
         this.idRespuestaGlosa = idRespuestaGlosa;
+    }
+
+    public MaAmbitosAtencion getIdAmbitoAtencion() {
+        return idAmbitoAtencion;
+    }
+
+    public void setIdAmbitoAtencion(MaAmbitosAtencion idAmbitoAtencion) {
+        this.idAmbitoAtencion = idAmbitoAtencion;
+    }
+
+    public MaServicios getIdServicio() {
+        return idServicio;
+    }
+
+    public void setIdServicio(MaServicios idServicio) {
+        this.idServicio = idServicio;
     }
 
     @Override

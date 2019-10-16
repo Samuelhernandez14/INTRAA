@@ -165,6 +165,8 @@ public class CmCuentasMedicas implements Serializable {
     private String tipoContrato;
     @OneToMany(mappedBy = "idCuentaMedica")
     private List<CmRespuestasGlosas> cmRespuestasGlosasList;
+    @OneToMany(mappedBy = "idCuentaMedica")
+    private List<CmCuentasMedicasLog> cmCuentasMedicasLogList;
     @JoinColumn(name = "id_ips", referencedColumnName = "id_ips")
     @ManyToOne
     private CoIps idIps;
@@ -455,6 +457,15 @@ public class CmCuentasMedicas implements Serializable {
 
     public void setCmRespuestasGlosasList(List<CmRespuestasGlosas> cmRespuestasGlosasList) {
         this.cmRespuestasGlosasList = cmRespuestasGlosasList;
+    }
+
+    @XmlTransient
+    public List<CmCuentasMedicasLog> getCmCuentasMedicasLogList() {
+        return cmCuentasMedicasLogList;
+    }
+
+    public void setCmCuentasMedicasLogList(List<CmCuentasMedicasLog> cmCuentasMedicasLogList) {
+        this.cmCuentasMedicasLogList = cmCuentasMedicasLogList;
     }
 
     public CoIps getIdIps() {

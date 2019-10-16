@@ -33,6 +33,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 @NamedQueries({
     @NamedQuery(name = "AcAuditoriasEvoluciones.findAll", query = "SELECT a FROM AcAuditoriasEvoluciones a"),
     @NamedQuery(name = "AcAuditoriasEvoluciones.findByIdEvolucion", query = "SELECT a FROM AcAuditoriasEvoluciones a WHERE a.idEvolucion = :idEvolucion"),
+    @NamedQuery(name = "AcAuditoriasEvoluciones.findByIdGrupoServicio", query = "SELECT a FROM AcAuditoriasEvoluciones a WHERE a.idGrupoServicio = :idGrupoServicio"),
     @NamedQuery(name = "AcAuditoriasEvoluciones.findByObsEvolucion", query = "SELECT a FROM AcAuditoriasEvoluciones a WHERE a.obsEvolucion = :obsEvolucion"),
     @NamedQuery(name = "AcAuditoriasEvoluciones.findByNumAuditoria", query = "SELECT a FROM AcAuditoriasEvoluciones a WHERE a.numAuditoria = :numAuditoria"),
     @NamedQuery(name = "AcAuditoriasEvoluciones.findByCodServicioEvolucion", query = "SELECT a FROM AcAuditoriasEvoluciones a WHERE a.codServicioEvolucion = :codServicioEvolucion"),
@@ -52,6 +53,8 @@ public class AcAuditoriasEvoluciones implements Serializable {
     @NotNull
     @Column(name = "id_evolucion")
     private Integer idEvolucion;
+    @Column(name = "id_grupo_servicio")
+    private Integer idGrupoServicio;
     @Size(max = 1024)
     @Column(name = "obs_evolucion")
     private String obsEvolucion;
@@ -92,9 +95,6 @@ public class AcAuditoriasEvoluciones implements Serializable {
     @JoinColumn(name = "id_diagnostico", referencedColumnName = "id_diagnostico")
     @ManyToOne
     private MaDiagnosticos idDiagnostico;
-    @JoinColumn(name = "id_grupo_servicio", referencedColumnName = "id_grupo_servicio")
-    @ManyToOne
-    private MaGruposServicios idGrupoServicio;
     @JoinColumn(name = "id_servicio", referencedColumnName = "id_servicio")
     @ManyToOne
     private MaServicios idServicio;
@@ -120,6 +120,14 @@ public class AcAuditoriasEvoluciones implements Serializable {
 
     public void setIdEvolucion(Integer idEvolucion) {
         this.idEvolucion = idEvolucion;
+    }
+
+    public Integer getIdGrupoServicio() {
+        return idGrupoServicio;
+    }
+
+    public void setIdGrupoServicio(Integer idGrupoServicio) {
+        this.idGrupoServicio = idGrupoServicio;
     }
 
     public String getObsEvolucion() {
@@ -224,14 +232,6 @@ public class AcAuditoriasEvoluciones implements Serializable {
 
     public void setIdDiagnostico(MaDiagnosticos idDiagnostico) {
         this.idDiagnostico = idDiagnostico;
-    }
-
-    public MaGruposServicios getIdGrupoServicio() {
-        return idGrupoServicio;
-    }
-
-    public void setIdGrupoServicio(MaGruposServicios idGrupoServicio) {
-        this.idGrupoServicio = idGrupoServicio;
     }
 
     public MaServicios getIdServicio() {

@@ -27,7 +27,7 @@
                             <p:ajax event="change" update="tablaRegistros"/>
                         </p:calendar>
                         <p:spacer width="30"/> 
-                        <p:outputLabel value="Fecha de proceso"/>
+                        <p:outputLabel value="Fecha de radicación"/>
                     </f:facet>
                     <f:facet id="frmCuentaMedicasRight" name="right">
                         <p:commandButton rendered="#{cuentaMedicaBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{cuentaMedicaBean.refrescar()}" icon="ui-icon-refresh"/>
@@ -97,7 +97,7 @@
                         </h:outputText>
                     </p:column>
 
-                    <p:column width="120" headerText="Fecha del radicación" sortBy="#{obj.fecRadicacion}">
+                    <p:column width="120" headerText="Fecha de radicación" sortBy="#{obj.fecRadicacion}">
                         <h:outputText value="#{obj.fecRadicacion}" title="#{obj.fecRadicacion}">
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                         </h:outputText>
@@ -165,11 +165,11 @@
                                 <p:rowToggler />
                             </p:column>
 
-                            <p:column filterBy="#{obj.item}" headerText="Item"   filterMatchMode="contains">
+                            <p:column filterBy="#{obj.item}" sortBy="#{obj.item}" headerText="Item"   filterMatchMode="contains">
                                 <h:outputText value="#{obj.item}" />
                             </p:column>
 
-                            <p:column filterBy="#{obj.codServicio}" headerText="Código del servicio"   filterMatchMode="contains">
+                            <p:column filterBy="#{obj.codServicio}" sortBy="#{obj.codServicio}" headerText="Código del servicio"   filterMatchMode="contains">
                                 <h:outputText value="#{obj.codServicio}" />
                             </p:column>
 
@@ -177,7 +177,7 @@
                                 <h:outputText value="#{obj.cantServicio}" />
                             </p:column>
 
-                            <p:column filterBy="#{obj.fecPrestacion}" headerText="Fecha de prestación"   filterMatchMode="contains">
+                            <p:column filterBy="#{obj.fecPrestacion}" sortBy="#{obj.fecPrestacion}" headerText="Fecha prestación"   filterMatchMode="contains">
                                 <h:outputText value="#{obj.fecPrestacion}">
                                     <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                 </h:outputText>
@@ -200,16 +200,17 @@
                             </p:column>
                             
                             <p:rowExpansion>
+                                <p:outputLabel style="font-weight: bold" value="Observación glosas"/>
                                 <p:repeat value="#{obj.cmDetallesGlosasList}" var="obj1">
                                     <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" >
-                                        <p:outputLabel style="font-weight: bold" value="Observación glosas"/>
-                                        <p:outputLabel value="#{obj1.obsGlosaTotal}"/>
+                                        <p:outputLabel value="-#{obj1.obsGlosaTotal}"/>
                                     </p:panelGrid> 
                                 </p:repeat>
+                                <p:separator />
+                                <p:outputLabel style="font-weight: bold" value="Códigos del diagnostico"/>
                                 <p:repeat value="#{obj.cmDetallesDiagnosticosList}" var="obj2">
                                     <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" >
-                                        <p:outputLabel style="font-weight: bold" value="Código del diagnostico"/>
-                                        <p:outputLabel value="#{obj2.codDiagnostico}"/>
+                                        <p:outputLabel value="-#{obj2.codDiagnostico}"/>
                                     </p:panelGrid> 
                                 </p:repeat>
                             </p:rowExpansion>

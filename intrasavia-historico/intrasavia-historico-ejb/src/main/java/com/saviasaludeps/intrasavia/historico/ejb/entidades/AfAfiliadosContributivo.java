@@ -49,7 +49,6 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "AfAfiliadosContributivo.findByCondicionBeneficiarioMayor18", query = "SELECT a FROM AfAfiliadosContributivo a WHERE a.condicionBeneficiarioMayor18 = :condicionBeneficiarioMayor18"),
     @NamedQuery(name = "AfAfiliadosContributivo.findBySalario", query = "SELECT a FROM AfAfiliadosContributivo a WHERE a.salario = :salario"),
     @NamedQuery(name = "AfAfiliadosContributivo.findByEstadoRegimenContributivo", query = "SELECT a FROM AfAfiliadosContributivo a WHERE a.estadoRegimenContributivo = :estadoRegimenContributivo"),
-    @NamedQuery(name = "AfAfiliadosContributivo.findByCodTipoDiscapacidad", query = "SELECT a FROM AfAfiliadosContributivo a WHERE a.codTipoDiscapacidad = :codTipoDiscapacidad"),
     @NamedQuery(name = "AfAfiliadosContributivo.findByPorcDiscapacidadContributivo", query = "SELECT a FROM AfAfiliadosContributivo a WHERE a.porcDiscapacidadContributivo = :porcDiscapacidadContributivo"),
     @NamedQuery(name = "AfAfiliadosContributivo.findByFecMovilidadSubsidiado", query = "SELECT a FROM AfAfiliadosContributivo a WHERE a.fecMovilidadSubsidiado = :fecMovilidadSubsidiado"),
     @NamedQuery(name = "AfAfiliadosContributivo.findByObsContributivo", query = "SELECT a FROM AfAfiliadosContributivo a WHERE a.obsContributivo = :obsContributivo"),
@@ -123,8 +122,6 @@ public class AfAfiliadosContributivo implements Serializable {
     @Size(max = 10)
     @Column(name = "estado_regimen_contributivo")
     private String estadoRegimenContributivo;
-    @Column(name = "cod_tipo_discapacidad")
-    private Integer codTipoDiscapacidad;
     @Column(name = "porc_discapacidad_contributivo")
     private Float porcDiscapacidadContributivo;
     @Column(name = "fec_movilidad_subsidiado")
@@ -172,6 +169,9 @@ public class AfAfiliadosContributivo implements Serializable {
     @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
     @ManyToOne
     private AfAfiliados idAfiliado;
+    @JoinColumn(name = "id_tipo_discapacidad", referencedColumnName = "id_tipo_discapacidad")
+    @ManyToOne
+    private MaTiposDiscapacidades idTipoDiscapacidad;
 
     public AfAfiliadosContributivo() {
     }
@@ -321,14 +321,6 @@ public class AfAfiliadosContributivo implements Serializable {
         this.estadoRegimenContributivo = estadoRegimenContributivo;
     }
 
-    public Integer getCodTipoDiscapacidad() {
-        return codTipoDiscapacidad;
-    }
-
-    public void setCodTipoDiscapacidad(Integer codTipoDiscapacidad) {
-        this.codTipoDiscapacidad = codTipoDiscapacidad;
-    }
-
     public Float getPorcDiscapacidadContributivo() {
         return porcDiscapacidadContributivo;
     }
@@ -463,6 +455,14 @@ public class AfAfiliadosContributivo implements Serializable {
 
     public void setIdAfiliado(AfAfiliados idAfiliado) {
         this.idAfiliado = idAfiliado;
+    }
+
+    public MaTiposDiscapacidades getIdTipoDiscapacidad() {
+        return idTipoDiscapacidad;
+    }
+
+    public void setIdTipoDiscapacidad(MaTiposDiscapacidades idTipoDiscapacidad) {
+        this.idTipoDiscapacidad = idTipoDiscapacidad;
     }
 
     @Override
