@@ -54,6 +54,7 @@ public class Orden extends Auditoria {
     private Empresa empresa;
     private Proveedor proveedor;
     private List<OrdenDetalle> listaOrdenDetalles;
+    private List<OrdenReporte> listaReporteOC;
 
     public Orden() {
     }
@@ -307,6 +308,14 @@ public class Orden extends Auditoria {
 
     public void setListaOrdenDetalles(List<OrdenDetalle> listaOrdenDetalles) {
         this.listaOrdenDetalles = listaOrdenDetalles;
+    }
+    
+    public List<OrdenReporte> getListaReporteOC() {
+        return listaReporteOC;
+    }
+
+    public void setListaReporteOC(List<OrdenReporte> listaOrdenReporteOC) {
+        this.listaReporteOC = listaOrdenReporteOC;
     }
 
     @Override

@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.web.financiero.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.financiero.Orden;
+import com.saviasaludeps.intrasavia.dominio.financiero.OrdenReporte;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 //import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
@@ -76,6 +77,7 @@ public class OrdenServicioImpl extends AccionesBO implements OrdenServicioIface 
                     borrar(bean);
                     break;
                 case Url.ACCION_ADICIONAL_1:
+                    verReporteOC(bean);
                     break;
                 case Url.ACCION_ADICIONAL_2:
                     break;
@@ -102,6 +104,31 @@ public class OrdenServicioImpl extends AccionesBO implements OrdenServicioIface 
     private void ver(OrdenBean bean) {
         try {
             bean.setObjeto(getOrdenRemoto().consultar(bean.getObjeto().getId()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void verReporteOC(OrdenBean bean) {
+        try {
+            
+            bean.getObjeto().setEmpresa(bean.getConexion().getEmpresa());
+            
+            bean.setHashMaeTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_DOCUMENTO));
+            //Informacion del Proveedor
+            bean.setObjeto(getOrdenRemoto().consultarReporteOC(bean.getObjeto().getId()));
+//            HashMap<Integer, Proveedor> hashProveedores = new HashMap();
+//            List<Proveedor> listaProveedores = getProveedorRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
+//            for (Proveedor proveedor : listaProveedores) {
+//                hashProveedores.put(proveedor.getId(), proveedor);
+//            }
+//            bean.setListaProveedores(listaProveedores);
+//            bean.setHashProveedores(hashProveedores);
+            
+            //OrdenReporte obj = new OrdenReporte();
+            
+            
+            
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -163,6 +190,9 @@ public class OrdenServicioImpl extends AccionesBO implements OrdenServicioIface 
                 case Url.ACCION_CREAR:
                 case Url.ACCION_EDITAR:
                     break;
+                case Url.ACCION_ADICIONAL_1:
+                    verReporteOC(bean);
+                    break;
                 default:
                     break;
             }
@@ -205,6 +235,7 @@ public class OrdenServicioImpl extends AccionesBO implements OrdenServicioIface 
             bean.setHashMaeTiposActa(getMaestroRemoto().consultarHashPorTipo(Maestro.FI_TIPO_ACTA));
             bean.setListaMaeUnidades(getMaestroRemoto().consultarPorTipo(Maestro.FI_UNIDAD_MEDIDA));
             bean.setHashMaeUnidades(getMaestroRemoto().consultarHashPorTipo(Maestro.FI_UNIDAD_MEDIDA));
+            
         
         } catch (Exception ex) {
         }

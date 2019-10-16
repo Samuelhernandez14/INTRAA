@@ -99,6 +99,9 @@ public class Url {
             case ACCION_BORRAR:
                 str = "Borrar";
                 break;
+            case ACCION_ADICIONAL_1:
+                str = "ReporteOrdenCompra";
+                break;
         }
         return str;
     }
@@ -123,6 +126,9 @@ public class Url {
                 break;
             case ACCION_BORRAR:
                 str = "Borrar";
+                break;
+            case ACCION_ADICIONAL_1:
+                str = "ReporteOrdenCompra";
                 break;
         }
         return str;
@@ -212,6 +218,10 @@ public class Url {
     }
 
     public boolean isAccionVer() {
+        return getModulo().getPrivilegios().contains(String.valueOf(ACCION_VER));
+    }
+    
+    public boolean isAccionVerReporte() {
         return getModulo().getPrivilegios().contains(String.valueOf(ACCION_VER));
     }
 

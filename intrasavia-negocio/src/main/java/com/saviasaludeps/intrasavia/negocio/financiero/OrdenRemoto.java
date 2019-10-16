@@ -39,6 +39,7 @@ public interface OrdenRemoto {
      */
     Orden consultar(int id) throws Exception;
     
+    Orden consultarReporteOC(int id) throws Exception;
     /**
      * Método para crear una nuevo registro
      * @param obj (Ordenes)

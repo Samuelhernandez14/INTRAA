@@ -6,7 +6,8 @@
                 xmlns:f="http://java.sun.com/jsf/core"
                 xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:p="http://primefaces.org/ui"
-                xmlns:b="http://bootsfaces.net/ui">
+                xmlns:b="http://bootsfaces.net/ui"
+                xmlns:pe="http://primefaces.org/ui/extensions" >
     <ui:define name="bodyJR">
         <center>
             <h:form id="frmOrdenes">
@@ -82,7 +83,10 @@
                     <p:column style="text-align: center;">
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
-                        </f:facet>    
+                        </f:facet>
+                        <p:commandButton rendered="#{ordenBean.accionEditar and ordenBean.isPermisoEditar(obj)}" title="Descargar" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-document">
+                            <p:fileDownload value="#{ordenBean.verReporte(obj.id)}" />
+                        </p:commandButton>
                         <p:commandButton rendered="#{ordenBean.accionVer}" title="Ver" actionListener="#{ordenBean.ver(obj.id)}" icon="ui-icon-search"/>
                         <p:commandButton rendered="#{ordenBean.accionEditar and ordenBean.isPermisoEditar(obj)}" title="Editar" actionListener="#{ordenBean.editar(obj.id)}" icon="ui-icon-pencil"/>
                         <p:commandButton rendered="#{ordenBean.accionBorrar}" title="Borrar" action="#{ordenBean.borrar(obj.id)}" icon="ui-icon-trash">

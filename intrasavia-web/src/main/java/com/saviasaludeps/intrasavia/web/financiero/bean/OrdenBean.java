@@ -9,36 +9,49 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.financiero.Orden;
 import com.saviasaludeps.intrasavia.dominio.financiero.OrdenDetalle;
+import com.saviasaludeps.intrasavia.dominio.financiero.OrdenReporte;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 //import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.web.financiero.servicio.OrdenServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.io.ByteArrayInputStream;
+import java.io.InputStream;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import org.primefaces.context.RequestContext;
+import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
+import org.primefaces.model.StreamedContent;
 
+//Librerias para JasperReports
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JRParameter;
+import net.sf.jasperreports.engine.JasperRunManager;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 /**
  *
  * @author rpalacic (SystemTech Integral)
  */
 @ManagedBean
 @ViewScoped
-public class OrdenBean extends Url {
+public class OrdenBean extends Url implements Serializable{
 
     private OrdenServicioIface ordenServicio;
     private Orden objeto;
     private OrdenDetalle detalle;
     List<OrdenDetalle> listaDetalles;
+    List<OrdenReporte> listaReporteOC;
     private List<Orden> registros;
     private LazyDataModel<Orden> lazyOrden;
 
@@ -49,6 +62,7 @@ public class OrdenBean extends Url {
 //    private List<Persona> listaPersonas;
 //    private HashMap<Integer, Persona> hashPersonas;
     //Maestros
+    private HashMap<Integer, Maestro> hashMaeTiposDocumento;
     private HashMap<Integer, Maestro> hashMaeTiposOrden;
     private List<Maestro> listaMaeTiposOrden;
     private HashMap<Integer, Maestro> hashMaeTiposActa;
@@ -217,6 +231,22 @@ public class OrdenBean extends Url {
         this.hashProveedores = hashProveedores;
     }
 
+    public HashMap<Integer, Maestro> getHashMaeTiposDocumento() {
+        return hashMaeTiposDocumento;
+    }
+    
+    public String getTipoDocumento(int id) {
+        try {
+            return hashMaeTiposDocumento.get(id).getNombre();
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    public void setHashMaeTiposDocumento(HashMap<Integer, Maestro> hashMaeTiposDocumento) {
+        this.hashMaeTiposDocumento = hashMaeTiposDocumento;
+    }
+
     public HashMap<Integer, Maestro> getHashMaeTiposOrden() {
         return hashMaeTiposOrden;
     }
@@ -309,6 +339,43 @@ public class OrdenBean extends Url {
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
 //        RequestContext.getCurrentInstance().update("frmVer:detalles");
         procesoFinal();
+    }
+    
+    public StreamedContent verReporte(int id) {
+        StreamedContent streamedContent2 = null;
+        try {
+            getObjeto().setId(id);
+            super.setAccion(ACCION_ADICIONAL_1);
+            getOrdenServicio().Accion(this);
+            listaReporteOC = new ArrayList();
+            for(OrdenReporte ordenRep : objeto.getListaReporteOC()){
+                String strUnidadMedida = this.getUnidad(Integer.valueOf(ordenRep.getUnidad_medida()));
+                String strTipoOrden = this.getTipoOrden(Integer.valueOf(ordenRep.getTipo_orden()));
+                String strTipoActa = this.getTipoActa(Integer.valueOf(ordenRep.getActa_tipo()));
+                String strTipoDocumento  = this.getTipoDocumento(Integer.valueOf(ordenRep.getTipo_identificacion()));
+                ordenRep.setUnidad_medida(strUnidadMedida);
+                ordenRep.setTipo_orden(strTipoOrden);
+                ordenRep.setActa_tipo(strTipoActa);
+                ordenRep.setTipo_identificacion(strTipoDocumento);
+                listaReporteOC.add(ordenRep);
+            }
+            //Estrucutra de JasperReport
+            InputStream is = getClass().getResourceAsStream("/reportes/orden_compra.jasper");
+            JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReporteOC);
+            
+            Map parameters = new HashMap();
+            parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO")); 
+            
+            byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, beanColDataSource);
+            InputStream stream = new ByteArrayInputStream(bytes);
+            stream.mark(0); //remember to this position!
+            streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");
+            
+        } catch (JRException ex) {
+            streamedContent2 = null;
+            System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
+        }
+        return streamedContent2;
     }
 
     public void crear() {
