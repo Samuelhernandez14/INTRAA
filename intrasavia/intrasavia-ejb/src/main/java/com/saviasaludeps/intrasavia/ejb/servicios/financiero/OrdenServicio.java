@@ -463,7 +463,7 @@ public class OrdenServicio extends GenericoServicio implements OrdenLocal, Orden
             obj.setDepartamento(ord.getProveedor().getUbicacion().getUbicacionPadre().getNombre());//ord.getProveedor().getUbicacion().getUbicacionPadre().getNombre()//Maestro
             obj.setMunicipio(ord.getProveedor().getUbicacion().getNombre());//ord.getProveedor().getUbicacion().getNombre()//Maestro
             obj.setDireccion(ord.getProveedor().getDireccion());//ord.getProveedor().getDireccion()//Maestro
-            obj.setEmail("");
+            obj.setEmail(ord.getProveedor().getContactoCorreoElectronico());
             obj.setMae_tipo_documento_representante(String.valueOf(ord.getProveedor().getMaeTipoDocumento()));//Maestro
             obj.setDocumento(ord.getProveedor().getDocumento());//Maestro  ord.getProveedor().getEmpresa().getNit()
             obj.setDigito_verificacion("0");//Maestro
@@ -480,13 +480,13 @@ public class OrdenServicio extends GenericoServicio implements OrdenLocal, Orden
             obj.setDetalle_total(per.getTotal().doubleValue());
 
             obj.setProceso(ord.getArea().getNombre());
-            obj.setSubgerencia("SubGerencia");//ord.getArea().getArea().getNombre()//Maestro
+            obj.setSubgerencia(ord.getArea().getArea().getNombre());//ord.getArea().getArea().getNombre()//Maestro
 
             //String[] strIdentificacion =  ord.getProveedor().getDocumento().split("-");
             obj.setNit(ord.getProveedor().getDocumento());//ord.getProveedor().getDocumento()//Maestro
             obj.setDigito("0");
-            obj.setClasificacion("");//Repetido
-            obj.setNaturaleza("");//Repetido
+            obj.setClasificacion("");//Contacto
+            obj.setNaturaleza("");//Contacto
             obj.setObservaciones(ord.getObservacion());
             obj.setTipo_identificacion(String.valueOf(ord.getProveedor().getMaeTipoDocumento()));//Maestro
 
