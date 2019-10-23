@@ -354,8 +354,6 @@ public class OrdenBean extends Url implements Serializable{
                 String strUnidadMedida = this.getUnidad(Integer.valueOf(ordenRep.getUnidad_medida()));
                 String strTipoOrden = this.getTipoOrden(Integer.valueOf(ordenRep.getTipo_orden()));
                 String strTipoActa = this.getTipoActa(Integer.valueOf(ordenRep.getActa_tipo()));
-                String strPrueba = ordenRep.getTipo_identificacion();
-                strPrueba = "";
                 String strTipoDocumento  = this.getTipoDocumento(Integer.valueOf(ordenRep.getTipo_identificacion()));
                 ordenRep.setUnidad_medida(strUnidadMedida);
                 ordenRep.setTipo_orden(strTipoOrden);

@@ -293,6 +293,11 @@ public class OrdenServicio extends GenericoServicio implements OrdenLocal, Orden
         obj.setMaeTipoOrden(per.getMaeTipoOrden());
         obj.setFechaOrden(per.getFechaOrden());
         obj.setArea(new Area(per.getAreasId().getId(), per.getAreasId().getNombre(), per.getAreasId().getDescripcion()));
+        if (per.getAreasId().getAreasId() == null) {
+            obj.getArea().setArea(new Area());
+        } else {
+            obj.getArea().setArea(new Area(per.getAreasId().getAreasId().getId(), per.getAreasId().getAreasId().getNombre(), per.getAreasId().getAreasId().getDescripcion()));
+        }
         Proveedor prov = ProveedorServicio.castEntidadNegocio(per.getProveedoresId());
         prov.setUbicacion(UbicacionServicio.castEntidadNegocio(per.getProveedoresId().getUbicacionesId()));
         obj.setProveedor(prov);
@@ -479,9 +484,6 @@ public class OrdenServicio extends GenericoServicio implements OrdenLocal, Orden
             obj.setPorcentaje_iva(new Double(per.getPorcentajeIva()));
             obj.setDetalle_total(per.getTotal().doubleValue());
 
-            obj.setProceso(ord.getArea().getNombre());
-            obj.setSubgerencia(ord.getArea().getArea().getNombre());//ord.getArea().getArea().getNombre()//Maestro
-
             //String[] strIdentificacion =  ord.getProveedor().getDocumento().split("-");
             obj.setNit(ord.getProveedor().getDocumento());//ord.getProveedor().getDocumento()//Maestro
             obj.setDigito("0");
@@ -496,6 +498,9 @@ public class OrdenServicio extends GenericoServicio implements OrdenLocal, Orden
             obj.setUsuarioCrea(per.getUsuarioCrea());
             obj.setTerminalCrea(per.getTerminalCrea());
             obj.setFechaHoraCrea(per.getFechaHoraCrea());
+
+            obj.setProceso(ord.getArea().getNombre());
+            obj.setSubgerencia(ord.getArea().getArea().getNombre());//ord.getArea().getArea().getNombre()//Maestro
 
         } catch (Exception e) {
             System.out.println("Campo con error en reporte" + e.toString() + " " + e.getMessage());
