@@ -89,7 +89,7 @@ public class Perfiles implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "perfilesId")
+    @OneToMany(mappedBy = "perfilesId")
     private List<Usuarios> usuariosList;
     @OneToMany(mappedBy = "perfilesId")
     private List<FeProveedores> feProveedoresList;

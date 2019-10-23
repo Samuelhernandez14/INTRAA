@@ -44,6 +44,9 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Proveedores.findByNombreComercial", query = "SELECT p FROM Proveedores p WHERE p.nombreComercial = :nombreComercial")
     , @NamedQuery(name = "Proveedores.findByTelefono", query = "SELECT p FROM Proveedores p WHERE p.telefono = :telefono")
     , @NamedQuery(name = "Proveedores.findByDireccion", query = "SELECT p FROM Proveedores p WHERE p.direccion = :direccion")
+    , @NamedQuery(name = "Proveedores.findByContactoNombre", query = "SELECT p FROM Proveedores p WHERE p.contactoNombre = :contactoNombre")
+    , @NamedQuery(name = "Proveedores.findByContactoCorreoElectronico", query = "SELECT p FROM Proveedores p WHERE p.contactoCorreoElectronico = :contactoCorreoElectronico")
+    , @NamedQuery(name = "Proveedores.findByContactoTelefono", query = "SELECT p FROM Proveedores p WHERE p.contactoTelefono = :contactoTelefono")
     , @NamedQuery(name = "Proveedores.findByMaeTipoDocumentoRepresentante", query = "SELECT p FROM Proveedores p WHERE p.maeTipoDocumentoRepresentante = :maeTipoDocumentoRepresentante")
     , @NamedQuery(name = "Proveedores.findByDocumentoRepresentante", query = "SELECT p FROM Proveedores p WHERE p.documentoRepresentante = :documentoRepresentante")
     , @NamedQuery(name = "Proveedores.findByNombreRepresentante", query = "SELECT p FROM Proveedores p WHERE p.nombreRepresentante = :nombreRepresentante")
@@ -90,6 +93,15 @@ public class Proveedores implements Serializable {
     @Size(min = 1, max = 256)
     @Column(name = "direccion")
     private String direccion;
+    @Size(max = 128)
+    @Column(name = "contacto_nombre")
+    private String contactoNombre;
+    @Size(max = 128)
+    @Column(name = "contacto_correo_electronico")
+    private String contactoCorreoElectronico;
+    @Size(max = 32)
+    @Column(name = "contacto_telefono")
+    private String contactoTelefono;
     @Basic(optional = false)
     @NotNull
     @Column(name = "mae_tipo_documento_representante")
@@ -220,6 +232,30 @@ public class Proveedores implements Serializable {
 
     public void setDireccion(String direccion) {
         this.direccion = direccion;
+    }
+
+    public String getContactoNombre() {
+        return contactoNombre;
+    }
+
+    public void setContactoNombre(String contactoNombre) {
+        this.contactoNombre = contactoNombre;
+    }
+
+    public String getContactoCorreoElectronico() {
+        return contactoCorreoElectronico;
+    }
+
+    public void setContactoCorreoElectronico(String contactoCorreoElectronico) {
+        this.contactoCorreoElectronico = contactoCorreoElectronico;
+    }
+
+    public String getContactoTelefono() {
+        return contactoTelefono;
+    }
+
+    public void setContactoTelefono(String contactoTelefono) {
+        this.contactoTelefono = contactoTelefono;
     }
 
     public int getMaeTipoDocumentoRepresentante() {

@@ -136,8 +136,11 @@ public class Usuarios implements Serializable {
     @ManyToOne(optional = false)
     private Empresas empresasId;
     @JoinColumn(name = "perfiles_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne
     private Perfiles perfilesId;
+    @JoinColumn(name = "roles_id", referencedColumnName = "id")
+    @ManyToOne
+    private Roles rolesId;
     @JoinColumn(name = "zonas_id", referencedColumnName = "id")
     @ManyToOne
     private Zonas zonasId;
@@ -333,6 +336,14 @@ public class Usuarios implements Serializable {
 
     public void setPerfilesId(Perfiles perfilesId) {
         this.perfilesId = perfilesId;
+    }
+
+    public Roles getRolesId() {
+        return rolesId;
+    }
+
+    public void setRolesId(Roles rolesId) {
+        this.rolesId = rolesId;
     }
 
     public Zonas getZonasId() {
