@@ -95,6 +95,8 @@ public class Perfiles implements Serializable {
     private List<FeProveedores> feProveedoresList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "perfiles")
     private List<Permisos> permisosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "perfilesId")
+    private List<RolesPerfiles> rolesPerfilesList;
 
     public Perfiles() {
     }
@@ -217,6 +219,15 @@ public class Perfiles implements Serializable {
 
     public void setPermisosList(List<Permisos> permisosList) {
         this.permisosList = permisosList;
+    }
+
+    @XmlTransient
+    public List<RolesPerfiles> getRolesPerfilesList() {
+        return rolesPerfilesList;
+    }
+
+    public void setRolesPerfilesList(List<RolesPerfiles> rolesPerfilesList) {
+        this.rolesPerfilesList = rolesPerfilesList;
     }
 
     @Override
