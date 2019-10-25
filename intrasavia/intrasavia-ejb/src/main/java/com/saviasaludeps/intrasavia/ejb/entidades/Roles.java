@@ -39,7 +39,6 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Roles.findByNombre", query = "SELECT r FROM Roles r WHERE r.nombre = :nombre")
     , @NamedQuery(name = "Roles.findByDescripcion", query = "SELECT r FROM Roles r WHERE r.descripcion = :descripcion")
     , @NamedQuery(name = "Roles.findByActivo", query = "SELECT r FROM Roles r WHERE r.activo = :activo")
-    , @NamedQuery(name = "Roles.findByRolescol", query = "SELECT r FROM Roles r WHERE r.rolescol = :rolescol")
     , @NamedQuery(name = "Roles.findByUsuarioCrea", query = "SELECT r FROM Roles r WHERE r.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "Roles.findByTerminalCrea", query = "SELECT r FROM Roles r WHERE r.terminalCrea = :terminalCrea")
     , @NamedQuery(name = "Roles.findByFechaHoraCrea", query = "SELECT r FROM Roles r WHERE r.fechaHoraCrea = :fechaHoraCrea")
@@ -62,13 +61,10 @@ public class Roles implements Serializable {
     @Size(max = 512)
     @Column(name = "descripcion")
     private String descripcion;
-    @Size(max = 45)
-    @Column(name = "activo")
-    private String activo;
     @Basic(optional = false)
     @NotNull
-    @Column(name = "rolescol")
-    private boolean rolescol;
+    @Column(name = "activo")
+    private boolean activo;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -105,10 +101,10 @@ public class Roles implements Serializable {
         this.id = id;
     }
 
-    public Roles(Integer id, String nombre, boolean rolescol, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public Roles(Integer id, String nombre, boolean activo, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.nombre = nombre;
-        this.rolescol = rolescol;
+        this.activo = activo;
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
         this.fechaHoraCrea = fechaHoraCrea;
@@ -138,20 +134,12 @@ public class Roles implements Serializable {
         this.descripcion = descripcion;
     }
 
-    public String getActivo() {
+    public boolean getActivo() {
         return activo;
     }
 
-    public void setActivo(String activo) {
+    public void setActivo(boolean activo) {
         this.activo = activo;
-    }
-
-    public boolean getRolescol() {
-        return rolescol;
-    }
-
-    public void setRolescol(boolean rolescol) {
-        this.rolescol = rolescol;
     }
 
     public String getUsuarioCrea() {

@@ -275,7 +275,7 @@
                                 <p:outputLabel value="Tipo Documento" style="font-weight:bold" for="tipoDocumentoRepresentante"/>
                             </p:column>
                             <p:column style="">
-                                <p:selectOneMenu id="tipoDocumentoRepresentante" label="Tipo Documento Representante" value="#{proveedorBean.objeto.maeTipoDocumentoRepresentante}" effect="fold" editable="fase" required="true">
+                                <p:selectOneMenu id="tipoDocumentoRepresentante" label="Tipo Documento Representante" value="#{proveedorBean.objeto.maeTipoDocumentoRepresentante}" effect="fold" editable="fase" required="false">
                                     <f:selectItem itemLabel=" -- -- " itemValue="#{null}" />
                                     <f:selectItems value="#{proveedorBean.listaTiposDocumento}" var="tr" itemLabel="#{tr.nombre}" itemValue="#{tr.id}" />
                                 </p:selectOneMenu>
@@ -284,7 +284,7 @@
                                 <p:outputLabel value="Documento" style="font-weight:bold" for="documentoRepresentante"/>
                             </p:column>
                             <p:column>
-                                <p:inputText id="documentoRepresentante" label="Documento Representante" value="#{proveedorBean.objeto.documentoRepresentante}" size="16" maxlength="16" required="true">
+                                <p:inputText id="documentoRepresentante" label="Documento Representante" value="#{proveedorBean.objeto.documentoRepresentante}" size="16" maxlength="16" required="false">
                                 </p:inputText>
                             </p:column>
                         </p:row>
@@ -293,7 +293,7 @@
                                 <p:outputLabel value="Nombres y Apellidos" style="font-weight:bold" for="nombreRepresentante"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:inputText id="nombreRepresentante" label="Nombres y Apellidos Representante" value="#{proveedorBean.objeto.nombreRepresentante}" size="100" maxlength="256" required="true">
+                                <p:inputText id="nombreRepresentante" label="Nombres y Apellidos Representante" value="#{proveedorBean.objeto.nombreRepresentante}" size="100" maxlength="256" required="false">
                                 </p:inputText>
                             </p:column>
                         </p:row>
@@ -318,7 +318,7 @@
                             </p:column>
                             <p:column colspan="3">
                                 <p:inputText id="contactoCorreoElectronico" label="Correo Electrónico Contacto" value="#{proveedorBean.objeto.contactoCorreoElectronico}" size="100" maxlength="128" required="false">
-                                    <f:validateRegex pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$" />
+                                    <f:validator validatorId="validarCorreo"/>
                                 </p:inputText>
                             </p:column>
                         </p:row>
@@ -421,7 +421,7 @@
                                 <p:outputLabel value="Tipo Documento" style="font-weight:bold" for="tipoDocumentoRepresentante"/>
                             </p:column>
                             <p:column style="">
-                                <p:selectOneMenu id="tipoDocumentoRepresentante" label="Tipo Documento Representante" value="#{proveedorBean.objeto.maeTipoDocumentoRepresentante}" effect="fold" editable="fase" required="true">
+                                <p:selectOneMenu id="tipoDocumentoRepresentante" label="Tipo Documento Representante" value="#{proveedorBean.objeto.maeTipoDocumentoRepresentante}" effect="fold" editable="fase" required="false">
                                     <f:selectItem itemLabel=" -- -- " itemValue="#{null}" />
                                     <f:selectItems value="#{proveedorBean.listaTiposDocumento}" var="tr" itemLabel="#{tr.nombre}" itemValue="#{tr.id}" />
                                 </p:selectOneMenu>
@@ -430,7 +430,7 @@
                                 <p:outputLabel value="Documento" style="font-weight:bold" for="documentoRepresentante"/>
                             </p:column>
                             <p:column>
-                                <p:inputText id="documentoRepresentante" label="Documento Representante" value="#{proveedorBean.objeto.documentoRepresentante}" size="16" maxlength="16" required="true">
+                                <p:inputText id="documentoRepresentante" label="Documento Representante" value="#{proveedorBean.objeto.documentoRepresentante}" size="16" maxlength="16" required="false">
                                 </p:inputText>
                             </p:column>
                         </p:row>
@@ -439,7 +439,7 @@
                                 <p:outputLabel value="Nombres y Apellidos" style="font-weight:bold" for="nombreRepresentante"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:inputText id="nombreRepresentante" label="Nombres y Apellidos Representante" value="#{proveedorBean.objeto.nombreRepresentante}" size="100" maxlength="256" required="true">
+                                <p:inputText id="nombreRepresentante" label="Nombres y Apellidos Representante" value="#{proveedorBean.objeto.nombreRepresentante}" size="100" maxlength="256" required="false">
                                 </p:inputText>
                             </p:column>
                         </p:row>
@@ -464,7 +464,7 @@
                             </p:column>
                             <p:column colspan="3">
                                 <p:inputText id="contactoCorreoElectronico" label="Correo Electrónico Contacto" value="#{proveedorBean.objeto.contactoCorreoElectronico}" size="100" maxlength="128" required="false">
-                                    <f:validateRegex pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$" />
+                                    <f:validator validatorId="validarCorreo"/>
                                 </p:inputText>
                             </p:column>
                         </p:row>
