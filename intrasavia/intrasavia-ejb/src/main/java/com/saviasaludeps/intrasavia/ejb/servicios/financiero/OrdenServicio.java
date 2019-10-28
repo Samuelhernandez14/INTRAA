@@ -48,6 +48,12 @@ public class OrdenServicio extends GenericoServicio implements OrdenLocal, Orden
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
+                        case "maeTipoOrden":
+                            strQuery += "AND o.maeTipoOrden = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "area.id":
+                            strQuery += "AND o.areasId.id = '" + (String) e.getValue() + "' ";
+                            break;
                         case "numero":
                             strQuery += "AND o.numero LIKE '%" + (String) e.getValue() + "%' ";
                             break;
@@ -85,6 +91,12 @@ public class OrdenServicio extends GenericoServicio implements OrdenLocal, Orden
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
+                        case "maeTipoOrden":
+                            strQuery += "AND o.maeTipoOrden = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "area.id":
+                            strQuery += "AND o.areasId.id = '" + (String) e.getValue() + "' ";
+                            break;
                         case "numero":
                             strQuery += "AND o.numero LIKE '%" + (String) e.getValue() + "%' ";
                             break;
@@ -124,9 +136,9 @@ public class OrdenServicio extends GenericoServicio implements OrdenLocal, Orden
         }
         return listResult;
     }
-    
+
     @Override
-    public Orden consultarReporteOC(int id) throws Exception {        
+    public Orden consultarReporteOC(int id) throws Exception {
         Orden objRes = null;
         try {
             FiOrdenes per = (FiOrdenes) getEntityManager().find(FiOrdenes.class, id);
@@ -145,7 +157,7 @@ public class OrdenServicio extends GenericoServicio implements OrdenLocal, Orden
         }
         return objRes;
     }
-    
+
     @Override
     public Orden consultar(int id) throws Exception {
         Orden objRes = null;
@@ -166,8 +178,7 @@ public class OrdenServicio extends GenericoServicio implements OrdenLocal, Orden
         }
         return objRes;
     }
-    
-    
+
     @Override
     public int insertar(Orden obj) throws Exception {
         int id = 0;
@@ -272,7 +283,7 @@ public class OrdenServicio extends GenericoServicio implements OrdenLocal, Orden
         }
         return listResult;
     }
-    
+
     public static Orden castEntidadNegocioReporte(FiOrdenes per) {
         Orden obj = new Orden();
         obj.setId(per.getId());
@@ -282,6 +293,11 @@ public class OrdenServicio extends GenericoServicio implements OrdenLocal, Orden
         obj.setMaeTipoOrden(per.getMaeTipoOrden());
         obj.setFechaOrden(per.getFechaOrden());
         obj.setArea(new Area(per.getAreasId().getId(), per.getAreasId().getNombre(), per.getAreasId().getDescripcion()));
+        if (per.getAreasId().getAreasId() == null) {
+            obj.getArea().setArea(new Area());
+        } else {
+            obj.getArea().setArea(new Area(per.getAreasId().getAreasId().getId(), per.getAreasId().getAreasId().getNombre(), per.getAreasId().getAreasId().getDescripcion()));
+        }
         Proveedor prov = ProveedorServicio.castEntidadNegocio(per.getProveedoresId());
         prov.setUbicacion(UbicacionServicio.castEntidadNegocio(per.getProveedoresId().getUbicacionesId()));
         obj.setProveedor(prov);
@@ -326,6 +342,11 @@ public class OrdenServicio extends GenericoServicio implements OrdenLocal, Orden
         obj.setMaeTipoOrden(per.getMaeTipoOrden());
         obj.setFechaOrden(per.getFechaOrden());
         obj.setArea(new Area(per.getAreasId().getId(), per.getAreasId().getNombre(), per.getAreasId().getDescripcion()));
+        if (per.getAreasId().getAreasId() == null) {
+            obj.getArea().setArea(new Area());
+        } else {
+            obj.getArea().setArea(new Area(per.getAreasId().getAreasId().getId(), per.getAreasId().getAreasId().getNombre(), per.getAreasId().getDescripcion()));
+        }
         obj.setProveedor(new Proveedor(per.getProveedoresId().getId(), per.getProveedoresId().getRazonSocial(), per.getProveedoresId().getNombreComercial()));
         obj.setMaeActaTipo(per.getMaeActaTipo());
         obj.setActaNumero(per.getActaNumero());
@@ -414,77 +435,75 @@ public class OrdenServicio extends GenericoServicio implements OrdenLocal, Orden
         obj.setFechaHoraCrea(per.getFechaHoraCrea());
         return obj;
     }
-    
+
     public static OrdenReporte castEntidadNegocioReporte(Orden ord, FiOrdenDetalles per) {
         OrdenReporte obj = new OrdenReporte();
-        
-        try{
-        obj.setRow_num(per.getId());
-        obj.setId(per.getId());
-        obj.setTipo_orden(String.valueOf(ord.getMaeTipoOrden()));//Maestro
-        obj.setFecha_orden(ord.getFechaOrden());
-        obj.setActa_tipo(String.valueOf(ord.getMaeActaTipo()));
-        obj.setActa_numero(ord.getActaNumero() );
-        obj.setActa_fecha(ord.getActaFecha());
-        obj.setProveedor_id(ord.getProveedor().getDocumento());
-        obj.setSolicito(ord.getSolicito());
-        obj.setReviso(ord.getReviso());
-        
-        obj.setAprobo(ord.getAprobo());
-        obj.setValor_descuento(ord.getValorDescuento());
-        obj.setSub_total_sin_iva(ord.getSubTotalSinIva());
-        obj.setSub_total(ord.getSubTotal());
-        obj.setValor_impuesto_consumo(ord.getValorImpuestoConsumo());
-        obj.setValor_retefuente(ord.getValorRetefuente());
-        obj.setValor_iva(ord.getValorIva());
-        obj.setTotal(ord.getTotal());
-        obj.setAnticipo(ord.getAnticipo());
-        obj.setPlazo(ord.getPlazo());
-        
-        obj.setNombre_comercial(ord.getProveedor().getNombreComercial());
-        obj.setContacto_proveedor(ord.getProveedor().getNombreRepresentante());
-        obj.setTelefono(ord.getProveedor().getTelefono());
-        obj.setDepartamento(ord.getProveedor().getUbicacion().getUbicacionPadre().getNombre());//ord.getProveedor().getUbicacion().getUbicacionPadre().getNombre()//Maestro
-        obj.setMunicipio(ord.getProveedor().getUbicacion().getNombre());//ord.getProveedor().getUbicacion().getNombre()//Maestro
-        obj.setDireccion(ord.getProveedor().getDireccion());//ord.getProveedor().getDireccion()//Maestro
-        obj.setEmail("");
-        obj.setMae_tipo_documento_representante(String.valueOf(ord.getProveedor().getMaeTipoDocumento()));//Maestro
-        obj.setDocumento(ord.getProveedor().getDocumento());//Maestro  ord.getProveedor().getEmpresa().getNit()
-        obj.setDigito_verificacion("0");//Maestro
-        
-        obj.setClasificacion_proveedor("");
-        obj.setNaturaleza_proveedor("");
-        obj.setDescripcion(per.getDescripcion());
-        obj.setUnidad_medida(String.valueOf(per.getMaeUnidadMedida()));//per.getMaeUnidadMedida()//Maestro
-        obj.setCantidad(per.getCantidad());
-        obj.setValor_unitario(per.getValorUnitario().doubleValue());
-        obj.setDetalle_sub_total(per.getSubTotal().doubleValue());
-        obj.setDetalle_valor_iva(per.getValorIva().doubleValue());
-        obj.setPorcentaje_iva(new Double(per.getPorcentajeIva()));
-        obj.setDetalle_total(per.getTotal().doubleValue());
-        
-        obj.setProceso(ord.getArea().getNombre());
-        obj.setSubgerencia("SubGerencia");//ord.getArea().getArea().getNombre()//Maestro
-        
-        //String[] strIdentificacion =  ord.getProveedor().getDocumento().split("-");
-        
-        obj.setNit(ord.getProveedor().getDocumento());//ord.getProveedor().getDocumento()//Maestro
-        obj.setDigito("0");
-        obj.setClasificacion("");//Repetido
-        obj.setNaturaleza("");//Repetido
-        obj.setObservaciones(ord.getObservacion());
-        obj.setTipo_identificacion(String.valueOf(ord.getProveedor().getMaeTipoDocumento()));//Maestro
-        
-        //obj.setMaeUnidadMedida(per.getMaeUnidadMedida());
-        //obj.setValorUnitario(per.getValorUnitario());
-        //Auditoría
-        obj.setUsuarioCrea(per.getUsuarioCrea());
-        obj.setTerminalCrea(per.getTerminalCrea());
-        obj.setFechaHoraCrea(per.getFechaHoraCrea());
-       
-        
-        }catch(Exception e){
-            System.out.println("Campo con error en reporte" + e.toString()  + " " + e.getMessage());
+
+        try {
+            obj.setRow_num(per.getId());
+            obj.setId(per.getId());
+            obj.setTipo_orden(String.valueOf(ord.getMaeTipoOrden()));//Maestro
+            obj.setFecha_orden(ord.getFechaOrden());
+            obj.setActa_tipo(String.valueOf(ord.getMaeActaTipo()));
+            obj.setActa_numero(ord.getActaNumero());
+            obj.setActa_fecha(ord.getActaFecha());
+            obj.setProveedor_id(ord.getProveedor().getDocumento());
+            obj.setSolicito(ord.getSolicito());
+            obj.setReviso(ord.getReviso());
+
+            obj.setAprobo(ord.getAprobo());
+            obj.setValor_descuento(ord.getValorDescuento());
+            obj.setSub_total_sin_iva(ord.getSubTotalSinIva());
+            obj.setSub_total(ord.getSubTotal());
+            obj.setValor_impuesto_consumo(ord.getValorImpuestoConsumo());
+            obj.setValor_retefuente(ord.getValorRetefuente());
+            obj.setValor_iva(ord.getValorIva());
+            obj.setTotal(ord.getTotal());
+            obj.setAnticipo(ord.getAnticipo());
+            obj.setPlazo(ord.getPlazo());
+
+            obj.setNombre_comercial(ord.getProveedor().getNombreComercial());
+            obj.setContacto_proveedor(ord.getProveedor().getNombreRepresentante());
+            obj.setTelefono(ord.getProveedor().getTelefono());
+            obj.setDepartamento(ord.getProveedor().getUbicacion().getUbicacionPadre().getNombre());//ord.getProveedor().getUbicacion().getUbicacionPadre().getNombre()//Maestro
+            obj.setMunicipio(ord.getProveedor().getUbicacion().getNombre());//ord.getProveedor().getUbicacion().getNombre()//Maestro
+            obj.setDireccion(ord.getProveedor().getDireccion());//ord.getProveedor().getDireccion()//Maestro
+            obj.setEmail(ord.getProveedor().getContactoCorreoElectronico());
+            obj.setMae_tipo_documento_representante(String.valueOf(ord.getProveedor().getMaeTipoDocumento()));//Maestro
+            obj.setDocumento(ord.getProveedor().getDocumento());//Maestro  ord.getProveedor().getEmpresa().getNit()
+            obj.setDigito_verificacion("0");//Maestro
+
+            obj.setClasificacion_proveedor("");
+            obj.setNaturaleza_proveedor("");
+            obj.setDescripcion(per.getDescripcion());
+            obj.setUnidad_medida(String.valueOf(per.getMaeUnidadMedida()));//per.getMaeUnidadMedida()//Maestro
+            obj.setCantidad(per.getCantidad());
+            obj.setValor_unitario(per.getValorUnitario().doubleValue());
+            obj.setDetalle_sub_total(per.getSubTotal().doubleValue());
+            obj.setDetalle_valor_iva(per.getValorIva().doubleValue());
+            obj.setPorcentaje_iva(new Double(per.getPorcentajeIva()));
+            obj.setDetalle_total(per.getTotal().doubleValue());
+
+            //String[] strIdentificacion =  ord.getProveedor().getDocumento().split("-");
+            obj.setNit(ord.getProveedor().getDocumento());//ord.getProveedor().getDocumento()//Maestro
+            obj.setDigito("0");
+            obj.setClasificacion("");//Contacto
+            obj.setNaturaleza("");//Contacto
+            obj.setObservaciones(ord.getObservacion());
+            obj.setTipo_identificacion(String.valueOf(ord.getProveedor().getMaeTipoDocumento()));//Maestro
+
+            //obj.setMaeUnidadMedida(per.getMaeUnidadMedida());
+            //obj.setValorUnitario(per.getValorUnitario());
+            //Auditoría
+            obj.setUsuarioCrea(per.getUsuarioCrea());
+            obj.setTerminalCrea(per.getTerminalCrea());
+            obj.setFechaHoraCrea(per.getFechaHoraCrea());
+
+            obj.setProceso(ord.getArea().getNombre());
+            obj.setSubgerencia(ord.getArea().getArea().getNombre());//ord.getArea().getArea().getNombre()//Maestro
+
+        } catch (Exception e) {
+            System.out.println("Campo con error en reporte" + e.toString() + " " + e.getMessage());
         };
         return obj;
     }

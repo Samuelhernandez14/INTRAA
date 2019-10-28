@@ -56,7 +56,7 @@ public class FiOrdenDetalles implements Serializable {
     private Integer id;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 64)
+    @Size(min = 1, max = 128)
     @Column(name = "descripcion")
     private String descripcion;
     @Basic(optional = false)

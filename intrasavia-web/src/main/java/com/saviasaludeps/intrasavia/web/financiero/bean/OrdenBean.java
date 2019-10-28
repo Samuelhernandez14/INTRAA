@@ -343,8 +343,8 @@ public class OrdenBean extends Url implements Serializable{
         procesoFinal();
     }
     
-    public StreamedContent verReporte(int id) {
-        StreamedContent streamedContent2 = null;
+    public StreamedContent generarReporte(int id) {
+        StreamedContent streamedContent2;
         try {
             getObjeto().setId(id);
             super.setAccion(ACCION_ADICIONAL_1);

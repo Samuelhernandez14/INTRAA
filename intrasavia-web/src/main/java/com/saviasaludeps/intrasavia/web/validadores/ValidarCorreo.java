@@ -41,7 +41,7 @@ public class ValidarCorreo implements Validator{
             label = htmlInputText.getLabel();
         }
         matcher = pattern.matcher((CharSequence)value);
-        if(!matcher.matches()){
+        if(!value.equals("") && !matcher.matches()){
             throw new ValidatorException(new FacesMessage(FacesMessage.SEVERITY_ERROR, "ERROR: ", label+": "+label+" es inválido"));
         }
     }

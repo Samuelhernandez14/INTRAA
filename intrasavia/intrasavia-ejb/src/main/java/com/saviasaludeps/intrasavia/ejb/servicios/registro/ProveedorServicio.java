@@ -218,7 +218,10 @@ public class ProveedorServicio extends GenericoServicio implements ProveedorLoca
         obj.setDireccion(per.getDireccion());
         obj.setMaeTipoDocumentoRepresentante(per.getMaeTipoDocumentoRepresentante());
         obj.setDocumentoRepresentante(per.getDocumentoRepresentante());
-        obj.setNombreRepresentante(per.getNombreRepresentante());        
+        obj.setNombreRepresentante(per.getNombreRepresentante());
+        obj.setContactoNombre(per.getContactoNombre());
+        obj.setContactoCorreoElectronico(per.getContactoCorreoElectronico());
+        obj.setContactoTelefono(per.getContactoTelefono());
         //Auditoría
         obj.setUsuarioCrea(per.getUsuarioCrea());
         obj.setTerminalCrea(per.getTerminalCrea());
@@ -241,7 +244,10 @@ public class ProveedorServicio extends GenericoServicio implements ProveedorLoca
         per.setDireccion(obj.getDireccion());
         per.setMaeTipoDocumentoRepresentante(obj.getMaeTipoDocumentoRepresentante());
         per.setDocumentoRepresentante(obj.getDocumentoRepresentante());
-        per.setNombreRepresentante(obj.getNombreRepresentante());        
+        per.setNombreRepresentante(obj.getNombreRepresentante());
+        per.setContactoNombre(obj.getContactoNombre());
+        per.setContactoCorreoElectronico(obj.getContactoCorreoElectronico());
+        per.setContactoTelefono(obj.getContactoTelefono());
         //Auditoria
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setTerminalCrea(obj.getTerminalCrea());

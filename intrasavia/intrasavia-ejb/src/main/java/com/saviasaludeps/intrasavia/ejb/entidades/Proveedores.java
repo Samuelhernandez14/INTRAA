@@ -47,6 +47,9 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Proveedores.findByMaeTipoDocumentoRepresentante", query = "SELECT p FROM Proveedores p WHERE p.maeTipoDocumentoRepresentante = :maeTipoDocumentoRepresentante")
     , @NamedQuery(name = "Proveedores.findByDocumentoRepresentante", query = "SELECT p FROM Proveedores p WHERE p.documentoRepresentante = :documentoRepresentante")
     , @NamedQuery(name = "Proveedores.findByNombreRepresentante", query = "SELECT p FROM Proveedores p WHERE p.nombreRepresentante = :nombreRepresentante")
+    , @NamedQuery(name = "Proveedores.findByContactoNombre", query = "SELECT p FROM Proveedores p WHERE p.contactoNombre = :contactoNombre")
+    , @NamedQuery(name = "Proveedores.findByContactoCorreoElectronico", query = "SELECT p FROM Proveedores p WHERE p.contactoCorreoElectronico = :contactoCorreoElectronico")
+    , @NamedQuery(name = "Proveedores.findByContactoTelefono", query = "SELECT p FROM Proveedores p WHERE p.contactoTelefono = :contactoTelefono")
     , @NamedQuery(name = "Proveedores.findByUsuarioCrea", query = "SELECT p FROM Proveedores p WHERE p.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "Proveedores.findByTerminalCrea", query = "SELECT p FROM Proveedores p WHERE p.terminalCrea = :terminalCrea")
     , @NamedQuery(name = "Proveedores.findByFechaHoraCrea", query = "SELECT p FROM Proveedores p WHERE p.fechaHoraCrea = :fechaHoraCrea")
@@ -90,20 +93,23 @@ public class Proveedores implements Serializable {
     @Size(min = 1, max = 256)
     @Column(name = "direccion")
     private String direccion;
-    @Basic(optional = false)
-    @NotNull
     @Column(name = "mae_tipo_documento_representante")
-    private int maeTipoDocumentoRepresentante;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 16)
+    private Integer maeTipoDocumentoRepresentante;
+    @Size(max = 16)
     @Column(name = "documento_representante")
     private String documentoRepresentante;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 256)
+    @Size(max = 256)
     @Column(name = "nombre_representante")
     private String nombreRepresentante;
+    @Size(max = 128)
+    @Column(name = "contacto_nombre")
+    private String contactoNombre;
+    @Size(max = 128)
+    @Column(name = "contacto_correo_electronico")
+    private String contactoCorreoElectronico;
+    @Size(max = 32)
+    @Column(name = "contacto_telefono")
+    private String contactoTelefono;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -150,7 +156,7 @@ public class Proveedores implements Serializable {
         this.id = id;
     }
 
-    public Proveedores(Integer id, int maeTipoDocumento, String documento, String razonSocial, String nombreComercial, String telefono, String direccion, int maeTipoDocumentoRepresentante, String documentoRepresentante, String nombreRepresentante, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public Proveedores(Integer id, int maeTipoDocumento, String documento, String razonSocial, String nombreComercial, String telefono, String direccion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.maeTipoDocumento = maeTipoDocumento;
         this.documento = documento;
@@ -158,9 +164,6 @@ public class Proveedores implements Serializable {
         this.nombreComercial = nombreComercial;
         this.telefono = telefono;
         this.direccion = direccion;
-        this.maeTipoDocumentoRepresentante = maeTipoDocumentoRepresentante;
-        this.documentoRepresentante = documentoRepresentante;
-        this.nombreRepresentante = nombreRepresentante;
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
         this.fechaHoraCrea = fechaHoraCrea;
@@ -222,11 +225,11 @@ public class Proveedores implements Serializable {
         this.direccion = direccion;
     }
 
-    public int getMaeTipoDocumentoRepresentante() {
+    public Integer getMaeTipoDocumentoRepresentante() {
         return maeTipoDocumentoRepresentante;
     }
 
-    public void setMaeTipoDocumentoRepresentante(int maeTipoDocumentoRepresentante) {
+    public void setMaeTipoDocumentoRepresentante(Integer maeTipoDocumentoRepresentante) {
         this.maeTipoDocumentoRepresentante = maeTipoDocumentoRepresentante;
     }
 
@@ -244,6 +247,30 @@ public class Proveedores implements Serializable {
 
     public void setNombreRepresentante(String nombreRepresentante) {
         this.nombreRepresentante = nombreRepresentante;
+    }
+
+    public String getContactoNombre() {
+        return contactoNombre;
+    }
+
+    public void setContactoNombre(String contactoNombre) {
+        this.contactoNombre = contactoNombre;
+    }
+
+    public String getContactoCorreoElectronico() {
+        return contactoCorreoElectronico;
+    }
+
+    public void setContactoCorreoElectronico(String contactoCorreoElectronico) {
+        this.contactoCorreoElectronico = contactoCorreoElectronico;
+    }
+
+    public String getContactoTelefono() {
+        return contactoTelefono;
+    }
+
+    public void setContactoTelefono(String contactoTelefono) {
+        this.contactoTelefono = contactoTelefono;
     }
 
     public String getUsuarioCrea() {

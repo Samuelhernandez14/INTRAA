@@ -47,8 +47,6 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Perfiles.findByFechaHoraModifica", query = "SELECT p FROM Perfiles p WHERE p.fechaHoraModifica = :fechaHoraModifica")})
 public class Perfiles implements Serializable {
 
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "perfilesId")
-    private List<RolesPerfiles> rolesPerfilesList;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -92,12 +90,14 @@ public class Perfiles implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "perfilesId")
+    @OneToMany(mappedBy = "perfilesId")
     private List<Usuarios> usuariosList;
     @OneToMany(mappedBy = "perfilesId")
     private List<FeProveedores> feProveedoresList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "perfiles")
     private List<Permisos> permisosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "perfilesId")
+    private List<RolesPerfiles> rolesPerfilesList;
 
     public Perfiles() {
     }
@@ -222,6 +222,15 @@ public class Perfiles implements Serializable {
         this.permisosList = permisosList;
     }
 
+    @XmlTransient
+    public List<RolesPerfiles> getRolesPerfilesList() {
+        return rolesPerfilesList;
+    }
+
+    public void setRolesPerfilesList(List<RolesPerfiles> rolesPerfilesList) {
+        this.rolesPerfilesList = rolesPerfilesList;
+    }
+
     @Override
     public int hashCode() {
         int hash = 0;
@@ -246,14 +255,5 @@ public class Perfiles implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.Perfiles[ id=" + id + " ]";
     }
-
-    @XmlTransient
-    public List<RolesPerfiles> getRolesPerfilesList() {
-        return rolesPerfilesList;
-    }
-
-    public void setRolesPerfilesList(List<RolesPerfiles> rolesPerfilesList) {
-        this.rolesPerfilesList = rolesPerfilesList;
-    }
-    
+  
 }

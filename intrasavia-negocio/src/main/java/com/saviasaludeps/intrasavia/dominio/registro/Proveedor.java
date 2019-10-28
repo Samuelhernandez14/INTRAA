@@ -25,6 +25,9 @@ public class Proveedor extends Auditoria {
     private int maeTipoDocumentoRepresentante;
     private String documentoRepresentante;
     private String nombreRepresentante;
+    private String contactoNombre;
+    private String contactoCorreoElectronico;
+    private String contactoTelefono;
     private List<Proyecto> listaProyectos;
 
     public Proveedor() {
@@ -136,6 +139,30 @@ public class Proveedor extends Auditoria {
         this.nombreRepresentante = nombreRepresentante;
     }
 
+    public String getContactoNombre() {
+        return contactoNombre;
+    }
+
+    public void setContactoNombre(String contactoNombre) {
+        this.contactoNombre = contactoNombre;
+    }
+
+    public String getContactoCorreoElectronico() {
+        return contactoCorreoElectronico;
+    }
+
+    public void setContactoCorreoElectronico(String contactoCorreoElectronico) {
+        this.contactoCorreoElectronico = contactoCorreoElectronico;
+    }
+
+    public String getContactoTelefono() {
+        return contactoTelefono;
+    }
+
+    public void setContactoTelefono(String contactoTelefono) {
+        this.contactoTelefono = contactoTelefono;
+    }
+
     public List<Proyecto> getListaProyectos() {
         return listaProyectos;
     }
@@ -146,7 +173,7 @@ public class Proveedor extends Auditoria {
 
     @Override
     public String toString() {
-        return "Proveedor{" + "id=" + id + ", empresa=" + empresa + ", ubicacion=" + ubicacion + ", maeTipoDocumento=" + maeTipoDocumento + ", documento=" + documento + ", razonSocial=" + razonSocial + ", nombreComercial=" + nombreComercial + ", telefono=" + telefono + ", direccion=" + direccion + ", maeTipoDocumentoRepresentante=" + maeTipoDocumentoRepresentante + ", documentoRepresentante=" + documentoRepresentante + ", nombreRepresentante=" + nombreRepresentante + '}';
+        return "Proveedor{" + "id=" + id + ", empresa=" + empresa + ", ubicacion=" + ubicacion + ", maeTipoDocumento=" + maeTipoDocumento + ", documento=" + documento + ", razonSocial=" + razonSocial + ", nombreComercial=" + nombreComercial + ", telefono=" + telefono + ", direccion=" + direccion + ", maeTipoDocumentoRepresentante=" + maeTipoDocumentoRepresentante + ", documentoRepresentante=" + documentoRepresentante + ", nombreRepresentante=" + nombreRepresentante + ", contactoNombre=" + contactoNombre + ", contactoCorreoElectronico=" + contactoCorreoElectronico + ", contactoTelefono=" + contactoTelefono + '}';
     }
     
 }

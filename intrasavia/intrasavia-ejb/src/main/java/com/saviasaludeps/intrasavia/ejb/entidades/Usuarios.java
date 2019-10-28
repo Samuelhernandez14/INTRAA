@@ -57,9 +57,6 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Usuarios.findByFechaHoraModifica", query = "SELECT u FROM Usuarios u WHERE u.fechaHoraModifica = :fechaHoraModifica")})
 public class Usuarios implements Serializable {
 
-    @JoinColumn(name = "roles_id", referencedColumnName = "id")
-    @ManyToOne
-    private Roles rolesId;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -140,8 +137,11 @@ public class Usuarios implements Serializable {
     @ManyToOne(optional = false)
     private Empresas empresasId;
     @JoinColumn(name = "perfiles_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne
     private Perfiles perfilesId;
+    @JoinColumn(name = "roles_id", referencedColumnName = "id")
+    @ManyToOne
+    private Roles rolesId;
     @JoinColumn(name = "zonas_id", referencedColumnName = "id")
     @ManyToOne
     private Zonas zonasId;
@@ -339,6 +339,14 @@ public class Usuarios implements Serializable {
         this.perfilesId = perfilesId;
     }
 
+    public Roles getRolesId() {
+        return rolesId;
+    }
+
+    public void setRolesId(Roles rolesId) {
+        this.rolesId = rolesId;
+    }
+
     public Zonas getZonasId() {
         return zonasId;
     }
@@ -389,12 +397,5 @@ public class Usuarios implements Serializable {
         return "com.saviasaludeps.intrasavia.ejb.entidades.Usuarios[ id=" + id + " ]";
     }
 
-    public Roles getRolesId() {
-        return rolesId;
-    }
-
-    public void setRolesId(Roles rolesId) {
-        this.rolesId = rolesId;
-    }
     
 }

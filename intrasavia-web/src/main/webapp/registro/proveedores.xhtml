@@ -159,6 +159,35 @@
                                 <p:outputLabel value="#{proveedorBean.objeto.nombreRepresentante}"/>
                             </p:column>
                         </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header" style="text-align: center;" colspan="4">
+                                CONTACTO
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nombres y Apellidos" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:outputLabel value="#{proveedorBean.objeto.contactoNombre}"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Correo Electrónico" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:outputLabel value="#{proveedorBean.objeto.contactoCorreoElectronico}"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Teléfono" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:outputLabel value="#{proveedorBean.objeto.contactoTelefono}"/>
+                            </p:column>
+                        </p:row>
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
@@ -246,7 +275,7 @@
                                 <p:outputLabel value="Tipo Documento" style="font-weight:bold" for="tipoDocumentoRepresentante"/>
                             </p:column>
                             <p:column style="">
-                                <p:selectOneMenu id="tipoDocumentoRepresentante" label="Tipo Documento Representante" value="#{proveedorBean.objeto.maeTipoDocumentoRepresentante}" effect="fold" editable="fase" required="true">
+                                <p:selectOneMenu id="tipoDocumentoRepresentante" label="Tipo Documento Representante" value="#{proveedorBean.objeto.maeTipoDocumentoRepresentante}" effect="fold" editable="fase" required="false">
                                     <f:selectItem itemLabel=" -- -- " itemValue="#{null}" />
                                     <f:selectItems value="#{proveedorBean.listaTiposDocumento}" var="tr" itemLabel="#{tr.nombre}" itemValue="#{tr.id}" />
                                 </p:selectOneMenu>
@@ -255,7 +284,7 @@
                                 <p:outputLabel value="Documento" style="font-weight:bold" for="documentoRepresentante"/>
                             </p:column>
                             <p:column>
-                                <p:inputText id="documentoRepresentante" label="Documento Representante" value="#{proveedorBean.objeto.documentoRepresentante}" size="16" maxlength="16" required="true">
+                                <p:inputText id="documentoRepresentante" label="Documento Representante" value="#{proveedorBean.objeto.documentoRepresentante}" size="16" maxlength="16" required="false">
                                 </p:inputText>
                             </p:column>
                         </p:row>
@@ -264,10 +293,45 @@
                                 <p:outputLabel value="Nombres y Apellidos" style="font-weight:bold" for="nombreRepresentante"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:inputText id="nombreRepresentante" label="Nombres y Apellidos Representante" value="#{proveedorBean.objeto.nombreRepresentante}" size="100" maxlength="256" required="true">
+                                <p:inputText id="nombreRepresentante" label="Nombres y Apellidos Representante" value="#{proveedorBean.objeto.nombreRepresentante}" size="100" maxlength="256" required="false">
                                 </p:inputText>
                             </p:column>
                         </p:row>
+                        
+                        <p:row>
+                            <p:column styleClass="ui-widget-header" style="text-align: center;" colspan="4">
+                                CONTACTO
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nombres y Apellidos" style="font-weight:bold" for="contactoNombre"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:inputText id="contactoNombre" label="Nombres y Apellidos Contacto" value="#{proveedorBean.objeto.contactoNombre}" size="100" maxlength="128" required="false">
+                                </p:inputText>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Correo Electrónico" style="font-weight:bold" for="contactoCorreoElectronico"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:inputText id="contactoCorreoElectronico" label="Correo Electrónico Contacto" value="#{proveedorBean.objeto.contactoCorreoElectronico}" size="100" maxlength="128" required="false">
+                                    <f:validator validatorId="validarCorreo"/>
+                                </p:inputText>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Teléfono" style="font-weight:bold" for="contactoTelefono"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:inputText id="contactoTelefono" label="Teléfono Contacto" value="#{proveedorBean.objeto.contactoTelefono}" size="45" maxlength="32" required="false">
+                                </p:inputText>
+                            </p:column>
+                        </p:row>
+                        
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
@@ -357,7 +421,7 @@
                                 <p:outputLabel value="Tipo Documento" style="font-weight:bold" for="tipoDocumentoRepresentante"/>
                             </p:column>
                             <p:column style="">
-                                <p:selectOneMenu id="tipoDocumentoRepresentante" label="Tipo Documento Representante" value="#{proveedorBean.objeto.maeTipoDocumentoRepresentante}" effect="fold" editable="fase" required="true">
+                                <p:selectOneMenu id="tipoDocumentoRepresentante" label="Tipo Documento Representante" value="#{proveedorBean.objeto.maeTipoDocumentoRepresentante}" effect="fold" editable="fase" required="false">
                                     <f:selectItem itemLabel=" -- -- " itemValue="#{null}" />
                                     <f:selectItems value="#{proveedorBean.listaTiposDocumento}" var="tr" itemLabel="#{tr.nombre}" itemValue="#{tr.id}" />
                                 </p:selectOneMenu>
@@ -366,7 +430,7 @@
                                 <p:outputLabel value="Documento" style="font-weight:bold" for="documentoRepresentante"/>
                             </p:column>
                             <p:column>
-                                <p:inputText id="documentoRepresentante" label="Documento Representante" value="#{proveedorBean.objeto.documentoRepresentante}" size="16" maxlength="16" required="true">
+                                <p:inputText id="documentoRepresentante" label="Documento Representante" value="#{proveedorBean.objeto.documentoRepresentante}" size="16" maxlength="16" required="false">
                                 </p:inputText>
                             </p:column>
                         </p:row>
@@ -375,7 +439,41 @@
                                 <p:outputLabel value="Nombres y Apellidos" style="font-weight:bold" for="nombreRepresentante"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:inputText id="nombreRepresentante" label="Nombres y Apellidos Representante" value="#{proveedorBean.objeto.nombreRepresentante}" size="100" maxlength="256" required="true">
+                                <p:inputText id="nombreRepresentante" label="Nombres y Apellidos Representante" value="#{proveedorBean.objeto.nombreRepresentante}" size="100" maxlength="256" required="false">
+                                </p:inputText>
+                            </p:column>
+                        </p:row>
+                        
+                        <p:row>
+                            <p:column styleClass="ui-widget-header" style="text-align: center;" colspan="4">
+                                CONTACTO
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nombres y Apellidos" style="font-weight:bold" for="contactoNombre"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:inputText id="contactoNombre" label="Nombres y Apellidos Contacto" value="#{proveedorBean.objeto.contactoNombre}" size="100" maxlength="128" required="false">
+                                </p:inputText>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Correo Electrónico" style="font-weight:bold" for="contactoCorreoElectronico"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:inputText id="contactoCorreoElectronico" label="Correo Electrónico Contacto" value="#{proveedorBean.objeto.contactoCorreoElectronico}" size="100" maxlength="128" required="false">
+                                    <f:validator validatorId="validarCorreo"/>
+                                </p:inputText>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Teléfono" style="font-weight:bold" for="contactoTelefono"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:inputText id="contactoTelefono" label="Teléfono Contacto" value="#{proveedorBean.objeto.contactoTelefono}" size="45" maxlength="32" required="false">
                                 </p:inputText>
                             </p:column>
                         </p:row>
