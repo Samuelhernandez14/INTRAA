@@ -85,7 +85,7 @@
                             <h:outputText value="Acciones"/>
                         </f:facet>
                         <p:commandButton rendered="#{ordenBean.accionAdicional1}" title="Descargar" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-document">
-                            <p:fileDownload value="#{ordenBean.verReporte(obj.id)}" />
+                            <p:fileDownload value="#{ordenBean.generarReporte(obj.id)}" />
                         </p:commandButton>
                         <p:commandButton rendered="#{ordenBean.accionVer}" title="Ver" actionListener="#{ordenBean.ver(obj.id)}" icon="ui-icon-search"/>
                         <p:commandButton rendered="#{ordenBean.accionEditar and ordenBean.isPermisoEditar(obj)}" title="Editar" actionListener="#{ordenBean.editar(obj.id)}" icon="ui-icon-pencil"/>
@@ -126,7 +126,7 @@
                                     <p:outputLabel value="Área" />
                                 </p:column>                            
                                 <p:column colspan="1" styleClass="ui-widget-header">
-                                    <p:outputLabel value="SubGerencia" />
+                                    <p:outputLabel value="Dependencia" />
                                 </p:column>
                             </p:row>
 
@@ -143,7 +143,7 @@
                                     <p:outputLabel value="#{ordenBean.objeto.area.nombre}" title="#{ordenBean.objeto.area.descripcion}" />
                                 </p:column>
                                 <p:column colspan="1">
-                                    <p:outputLabel value="SubGerencia"/>
+                                    <p:outputLabel value="#{ordenBean.objeto.area.area.nombre}" title="#{ordenBean.objeto.area.area.descripcion}" />
                                 </p:column>
                             </p:row>
 
@@ -398,9 +398,6 @@
                                 <p:column colspan="2" styleClass="ui-widget-header">
                                     <p:outputLabel value="Área" for="area"/>
                                 </p:column>
-                                <p:column colspan="2" styleClass="ui-widget-header">
-                                    <p:outputLabel value="SubGerencia"/>
-                                </p:column>
                             </p:row>
                             <p:row>                            
                                 <p:column>
@@ -413,14 +410,11 @@
                                     <p:calendar id="fechaOrden" label="Fecha Orden" navigator="true" pattern="yyyy-MM-dd"  value="#{ordenBean.objeto.fechaOrden}" size="7" maxlength="10" required="true">
                                     </p:calendar>
                                 </p:column>
-                                <p:column colspan="2">
+                                <p:column colspan="4">
                                     <p:selectOneMenu id="area" label="Área" value="#{ordenBean.objeto.area}" converter="areaConverterOrden" effect="fold" editable="fase" style="width:400px;">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{ordenBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
                                     </p:selectOneMenu>
-                                </p:column>
-                                <p:column colspan="2">
-                                    <p:outputLabel value="SubGerencia"/>
                                 </p:column>
                             </p:row>
                             <p:row>                            
@@ -695,9 +689,6 @@
                                 <p:column colspan="2" styleClass="ui-widget-header">
                                     <p:outputLabel value="Área" for="area"/>
                                 </p:column>
-                                <p:column colspan="2" styleClass="ui-widget-header">
-                                    <p:outputLabel value="SubGerencia"/>
-                                </p:column>
                             </p:row>
                             <p:row>                            
                                 <p:column>
@@ -710,14 +701,11 @@
                                     <p:calendar id="fechaOrden" label="Fecha Orden" navigator="true" pattern="yyyy-MM-dd"  value="#{ordenBean.objeto.fechaOrden}" size="7" maxlength="10" required="true">
                                     </p:calendar>
                                 </p:column>
-                                <p:column colspan="2">
+                                <p:column colspan="4">
                                     <p:selectOneMenu id="area" label="Área" value="#{ordenBean.objeto.area}" converter="areaConverterOrden" effect="fold" editable="fase" style="width:400px;">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{ordenBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
                                     </p:selectOneMenu>
-                                </p:column>
-                                <p:column colspan="2">
-                                    <p:outputLabel value="SubGerencia"/>
                                 </p:column>
                             </p:row>
                             <p:row>                            
@@ -975,7 +963,7 @@
                                 <p:outputLabel value="Descripción" for="descripcion"/>
                             </p:column>
                             <p:column>
-                                <p:inputText id="descripcion" label="Descripción" value="#{ordenBean.detalle.descripcion}" size="30" maxlength="32" required="true" />
+                                <p:inputText id="descripcion" label="Descripción" value="#{ordenBean.detalle.descripcion}" size="30" maxlength="128" required="true" />
                             </p:column>
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Unidad Medida" for="unidadMedida"/>
