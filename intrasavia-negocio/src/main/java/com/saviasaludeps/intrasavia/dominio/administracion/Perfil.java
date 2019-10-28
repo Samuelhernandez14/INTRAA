@@ -35,6 +35,7 @@ public class Perfil extends Auditoria {
     private String descripcion = "";
     private boolean activo = true;
     private List<Modulo> modulos = new ArrayList();
+    private List<RolPerfil> rolesPerfilesList;
     
     public Integer getId() {
         return id;
@@ -85,6 +86,14 @@ public class Perfil extends Auditoria {
     
     public void setModulos(List<Modulo> modulos) {
         this.modulos = modulos;
+    }
+
+    public List<RolPerfil> getRolesPerfilesList() {
+        return rolesPerfilesList;
+    }
+
+    public void setRolesPerfilesList(List<RolPerfil> rolesPerfilesList) {
+        this.rolesPerfilesList = rolesPerfilesList;
     }
     
     @Override

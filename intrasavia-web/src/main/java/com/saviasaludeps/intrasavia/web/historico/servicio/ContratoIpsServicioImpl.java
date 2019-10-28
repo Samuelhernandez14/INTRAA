@@ -59,6 +59,12 @@ public class ContratoIpsServicioImpl extends AccionesBO implements ContratoIpsSe
                 case Url.ACCION_ADICIONAL_4:
                     ver(bean);
                     break;
+                case Url.ACCION_ADICIONAL_5:
+                    ver(bean);
+                    break;
+                case Url.ACCION_ADICIONAL_6:
+                    ver(bean);
+                    break;
                 default:
                     break;
             }
@@ -84,7 +90,7 @@ public class ContratoIpsServicioImpl extends AccionesBO implements ContratoIpsSe
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void verDetalle(ContratoIpsBean bean) {
         try {
             bean.setObjeto(getContratoRemotoHistorico().consultarDetalle(bean.getObjeto().getId()));

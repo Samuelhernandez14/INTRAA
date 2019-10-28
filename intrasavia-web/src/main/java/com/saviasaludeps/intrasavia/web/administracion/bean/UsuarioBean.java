@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.web.administracion.bean;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
+import com.saviasaludeps.intrasavia.dominio.administracion.Rol;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.UsuarioServicioImpl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -35,6 +36,7 @@ public class UsuarioBean extends Url{
     private LazyDataModel<Usuario> lazyUsuario;
     
     private List<Perfil> perfilesList;
+    private List<Rol> rolesList;
     private List<Maestro> maestros;
 
     public UsuarioBean() {
@@ -124,6 +126,14 @@ public class UsuarioBean extends Url{
 
     public void setPerfilesList(List<Perfil> perfilesList) {
         this.perfilesList = perfilesList;
+    }
+
+    public List<Rol> getRolesList() {
+        return rolesList;
+    }
+
+    public void setRolesList(List<Rol> rolesList) {
+        this.rolesList = rolesList;
     }
 
     public List<Maestro> getMaestros() {

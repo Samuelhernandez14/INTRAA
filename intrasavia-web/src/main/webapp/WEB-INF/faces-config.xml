@@ -429,5 +429,15 @@
                 <value>#{ordenServicio}</value>
             </managed-property>
         </managed-bean>
+        
+        <managed-bean>
+            <managed-bean-name>rolBean</managed-bean-name>
+            <managed-bean-class>com.saviasaludeps.intrasavia.web.administracion.bean.RolBean</managed-bean-class>
+            <managed-bean-scope>view</managed-bean-scope>
+            <managed-property>
+                <property-name>rolServicio</property-name>
+                <value>#{rolServicio}</value>
+            </managed-property>
+        </managed-bean>
 
 </faces-config>

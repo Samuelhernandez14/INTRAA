@@ -505,7 +505,9 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
             obj.setDocumentoRespuestaGlosa(ent.getDocumentoRespuestaGlosa());
             obj.setEstadoRespuestaGlosa(ent.getEstadoRespuestaGlosa());
             obj.setObsRespuestaGlosa(ent.getObsRespuestaGlosa());
-            obj.setCmRespuestasGlosasDetallesList(castEntidadNegocio5(ent.getCmRespuestasGlosasDetallesList()));
+            List<CmRespuestaGlosaDetalle> cmRespuestaGlosaDetalles = castEntidadNegocio5(ent.getCmRespuestasGlosasDetallesList());
+            cmRespuestaGlosaDetalles.sort(Comparator.comparing(CmRespuestaGlosaDetalle::getItem));
+            obj.setCmRespuestasGlosasDetallesList(cmRespuestaGlosaDetalles);
             objList.add(obj);
         }
         return objList;

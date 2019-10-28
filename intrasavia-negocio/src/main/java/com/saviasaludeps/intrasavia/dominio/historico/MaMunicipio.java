@@ -20,6 +20,7 @@ public class MaMunicipio extends Auditoria{
     private String nomMunicipio;
     private String descRegion;
     private String codDepartamento;
+    private MaDepartamento departamento;
     private List<ReRecobro> reRecobrosList;
     private List<AfAfiliado> afAfiliadosList;
 
@@ -94,6 +95,14 @@ public class MaMunicipio extends Auditoria{
         this.afAfiliadosList = afAfiliadosList;
     }
 
+    public MaDepartamento getDepartamento() {
+        return departamento;
+    }
+
+    public void setDepartamento(MaDepartamento departamento) {
+        this.departamento = departamento;
+    }
+    
     @Override
     public String toString() {
         return "MaMunicipio{" + "id=" + id + ", codMunicipio=" + codMunicipio + ", nomMunicipio=" + nomMunicipio + ", descRegion=" + descRegion + ", codDepartamento=" + codDepartamento + ", reRecobrosList=" + reRecobrosList + ", afAfiliadosList=" + afAfiliadosList + '}';

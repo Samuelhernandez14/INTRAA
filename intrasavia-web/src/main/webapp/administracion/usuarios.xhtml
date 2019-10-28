@@ -154,6 +154,14 @@
                                 <p:outputLabel value="#{usuarioBean.objeto.celular}"/>
                             </p:column>
                         </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Rol" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{usuarioBean.objeto.rol.nombre}"/>
+                            </p:column>
+                        </p:row>
                         <!--<p:row>                            
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Fecha Inicio" style="font-weight:bold"/>
@@ -252,6 +260,17 @@
                             <p:column>
                                 <p:inputText id="telefono" label="Telefono" value="#{usuarioBean.objeto.telefono}" size="16" maxlength="16">
                                 </p:inputText>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Rol" for="rol"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="rol" label="Rol" value="#{usuarioBean.objeto.rol.id}" style="width: 200px;" effect="fold" editable="false" required="true">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItems value="#{usuarioBean.rolesList}" var="rol" itemValue="#{rol.id}" itemLabel="#{rol.nombre}" itemDescription="#{rol.descripcion}" />
+                                </p:selectOneMenu>
                             </p:column>
                         </p:row>
                         <!--<p:row>
@@ -374,6 +393,17 @@
                             <p:column>
                                 <p:inputText id="telefono" label="Telefono" value="#{usuarioBean.objeto.telefono}" size="16" maxlength="16">
                                 </p:inputText>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Rol" for="rol"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="rol" label="Rol" value="#{usuarioBean.objeto.rol.id}" style="width: 200px;" effect="fold" editable="false" required="true">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItems value="#{usuarioBean.rolesList}" var="rol" itemValue="#{rol.id}" itemLabel="#{rol.nombre}" itemDescription="#{rol.descripcion}" />
+                                </p:selectOneMenu>
                             </p:column>
                         </p:row>
                         <!--<p:row>

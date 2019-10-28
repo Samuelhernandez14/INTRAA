@@ -101,6 +101,9 @@
     <bean id="auditoriaConcurrenteServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.AuditoriaConcurrenteServicioImpl">
     </bean>
     
+    <bean id="rolServicio" class="com.saviasaludeps.intrasavia.web.administracion.servicio.RolServicioImpl">
+    </bean>
+    
     <!--bean id="propertyConfigurer"
           class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"
           p:location="/WEB-INF/jdbc.properties" />

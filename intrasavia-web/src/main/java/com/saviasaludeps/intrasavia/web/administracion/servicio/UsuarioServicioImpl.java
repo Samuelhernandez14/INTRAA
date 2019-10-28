@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.web.administracion.servicio;
 import com.saviasaludeps.intrasavia.web.administracion.bean.UsuarioBean;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.negocio.administracion.PerfilRemoto;
+import com.saviasaludeps.intrasavia.negocio.administracion.RolRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.UsuarioRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.Correo;
@@ -32,6 +33,10 @@ public class UsuarioServicioImpl extends AccionesBO implements UsuarioServicioIf
     
     private PerfilRemoto getPerfilRemoto() throws Exception {
         return (PerfilRemoto) RemotoEJB.getEJBRemoto("PerfilServicio", PerfilRemoto.class.getName());
+    }
+    
+    private RolRemoto getRolRemoto() throws Exception {
+        return (RolRemoto) RemotoEJB.getEJBRemoto("RolServicio", RolRemoto.class.getName());
     }
     
     @Override
@@ -169,6 +174,7 @@ public class UsuarioServicioImpl extends AccionesBO implements UsuarioServicioIf
             switch(bean.getAccion()){
                 case Url.ACCION_LISTAR:
                     bean.setPerfilesList(getPerfilRemoto().consultarTodos());
+                    bean.setRolesList(getRolRemoto().consultarTodos());
                     break;
                 case Url.ACCION_VER:
                     break;

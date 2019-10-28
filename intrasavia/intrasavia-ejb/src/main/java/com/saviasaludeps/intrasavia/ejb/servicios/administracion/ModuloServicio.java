@@ -7,13 +7,17 @@ package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Permiso;
+import com.saviasaludeps.intrasavia.dominio.administracion.RolPerfil;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
+import com.saviasaludeps.intrasavia.ejb.dto.administracion.permisosMap;
 import com.saviasaludeps.intrasavia.negocio.administracion.ModuloRemoto;
 import com.saviasaludeps.intrasavia.ejb.entidades.Modulos;
 import com.saviasaludeps.intrasavia.ejb.entidades.Permisos;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
@@ -25,8 +29,8 @@ import javax.persistence.Query;
  */
 @Stateless
 @Remote(ModuloRemoto.class)
-public class ModuloServicio extends GenericoServicio implements ModuloRemoto{
-    
+public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
+
     @Override
     public List<Modulo> consultarTodos() throws Exception {
         List<Modulo> listResult = new ArrayList();
@@ -109,12 +113,12 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto{
         }
         return obj;
     }
-    
+
     @Override
-    public List<Modulo> consultarPorTipo(char _tipo) throws Exception{
+    public List<Modulo> consultarPorTipo(char _tipo) throws Exception {
         List<Modulo> listResult = new ArrayList();
         String strQuery = "FROM Modulos e"
-                + " WHERE e.tipo = '"+_tipo+"'"
+                + " WHERE e.tipo = '" + _tipo + "'"
                 + " ORDER BY e.orden";
         try {
             Query query = getEntityManager().createQuery(strQuery);
@@ -131,24 +135,39 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto{
         }
         return listResult;
     }
-    
+
     @Override
     public List<Modulo> consultarModulosPorUsuario(Usuario usuario) throws Exception {
         List<Modulo> list = new ArrayList();
+        Map<Integer, permisosMap> permisosMap = new LinkedHashMap<Integer, permisosMap>();
         try {
+            String perfiles = "";
+            if (usuario.getRol() != null && usuario.getRol().getRolesPerfilesList() != null) {
+                for (RolPerfil rolPerfil : usuario.getRol().getRolesPerfilesList()) {
+                    perfiles += "," + rolPerfil.getPerfiles().getId();
+                }
+            }
             String strQuery = "FROM Permisos AS p "
                     + "INNER JOIN p.modulos AS m "
-                    + "WHERE p.perfiles.id = :perfil_id "
+                    + "WHERE p.perfiles.id IN (" + usuario.getPerfil().getId() + perfiles + ") "
                     + "AND m.activo = :modulo_activo "
                     + "ORDER BY m.tipo, m.nombre, m.orden";
             Query query = getEntityManager().createQuery(strQuery)
-                    .setParameter("perfil_id",  usuario.getPerfil().getId())
                     .setParameter("modulo_activo", true);
             List<Object> listObjs = query.getResultList();
             for (Object list1 : listObjs) {
-                Permiso per = PermisoServicio.castEntidadNegocio((Permisos)((Object[]) list1)[0]);
+                Permiso per = PermisoServicio.castEntidadNegocio((Permisos) ((Object[]) list1)[0]);
                 Modulo _mod = castEntidadNegocio((Modulos) ((Object[]) list1)[1]);
-                _mod.setPrivilegios(per.getPrivilegios());
+                if (permisosMap.containsKey(_mod.getId())) {
+                    permisosMap value = permisosMap.get(_mod.getId());
+                    permisosMap.put(_mod.getId(), new permisosMap(value.getPrivilegios() + per.getPrivilegios(), _mod));
+                } else {
+                    permisosMap.put(_mod.getId(), new permisosMap(per.getPrivilegios(), _mod));
+                }
+            }
+            for (Map.Entry<Integer, permisosMap> entry : permisosMap.entrySet()) {
+                Modulo _mod = entry.getValue().getMod();
+                _mod.setPrivilegios(entry.getValue().getPrivilegios());
                 list.add(_mod);
             }
         } catch (NoResultException e) {
@@ -158,28 +177,28 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto{
         }
         return list;
     }
-    
+
     @Override
     public Modulo consultarArbolModulo() throws Exception {
         Modulo _modPadre = new Modulo();
         try {
             _modPadre = consultar(1);
             _modPadre.setModulosHijos(consultaRecursivaModulosPorPadre(_modPadre));
-        } catch (NoResultException  e) {
+        } catch (NoResultException e) {
             throw e;
         } catch (Exception e) {
             throw e;
         }
         return _modPadre;
     }
-    
+
     @Override
     public Modulo consultarArbolModuloPorUsuario(Usuario usuario) throws Exception {
         Modulo _modPadre = new Modulo();
         try {
             _modPadre = consultar(1);
             _modPadre.setModulosHijos(consultaRecursivaModulosPorPadreYPermisos(_modPadre, usuario));
-        } catch (NoResultException  e) {
+        } catch (NoResultException e) {
             throw e;
         } catch (Exception e) {
             throw e;
@@ -188,18 +207,27 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto{
     }
 
     /**
-     * Método para consultar de manera recursiva los módulos segun si padre y los permisos asignados al usuario
+     * Método para consultar de manera recursiva los módulos segun si padre y
+     * los permisos asignados al usuario
+     *
      * @param moduleFather
      * @param usuario
      * @return
-     * @throws java.lang.Exception 
+     * @throws java.lang.Exception
      */
     private List<Modulo> consultaRecursivaModulosPorPadreYPermisos(Modulo moduloPadre, Usuario usuario) throws java.lang.Exception {
         List<Modulo> listaElement = new ArrayList<>();
+        Map<Integer, permisosMap> permisosMap = new LinkedHashMap<Integer, permisosMap>();
         try {
+            String perfiles = "";
+            if (usuario.getRol() != null && usuario.getRol().getRolesPerfilesList() != null) {
+                for (RolPerfil rolPerfil : usuario.getRol().getRolesPerfilesList()) {
+                    perfiles += "," + rolPerfil.getPerfiles().getId();
+                }
+            }
             String strQuery = "FROM Permisos p "
                     + "INNER JOIN p.modulos m "
-                    + "WHERE p.perfiles.id = " + usuario.getPerfil().getId() + " "
+                    + "WHERE p.perfiles.id IN (" + usuario.getPerfil().getId() + perfiles + ") "
                     + "AND m.modulosId.id = " + moduloPadre.getId() + " "
                     + "AND m.activo = 1 "
                     + "ORDER BY m.orden, m.nombre";
@@ -208,13 +236,27 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto{
             for (Object list1 : list) {
                 Permisos _permit = (Permisos) ((Object[]) list1)[0];
                 Modulo _mod = castEntidadNegocio((Modulos) ((Object[]) list1)[1]);
-                if (_permit.getPrivilegios().contains("L")) {
-                    if (_mod.getTipo()== Modulo.TIPO_MODULO) {
-                        _mod.setModulosHijos(consultaRecursivaModulosPorPadreYPermisos(_mod, usuario));
-                    }
-                    listaElement.add(_mod);
+                if (_mod.getTipo() == Modulo.TIPO_MODULO) {
+                    _mod.setModulosHijos(consultaRecursivaModulosPorPadreYPermisos(_mod, usuario));
+                }
+                if (permisosMap.containsKey(_mod.getId())) {
+                    permisosMap value = permisosMap.get(_mod.getId());
+                    permisosMap.put(_mod.getId(), new permisosMap(value.getPrivilegios() + _permit.getPrivilegios(), _mod));
+                } else {
+                    permisosMap.put(_mod.getId(), new permisosMap(_permit.getPrivilegios(), _mod));
                 }
             }
+            for (Map.Entry<Integer, permisosMap> entry : permisosMap.entrySet()) {
+                Integer key = entry.getKey();
+                permisosMap value = entry.getValue();
+                if (value.getPrivilegios().contains("L")) {
+                    if (value.getMod().getTipo() == Modulo.TIPO_MODULO) {
+                        value.getMod().setModulosHijos(consultaRecursivaModulosPorPadreYPermisos(value.getMod(), usuario));
+                    }
+                    listaElement.add(value.getMod());
+                }
+            }
+
         } catch (NoResultException e) {
             throw e;
         } catch (javax.persistence.PersistenceException e) {
@@ -224,13 +266,15 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto{
         }
         return listaElement;
     }
-    
+
     /**
-     * Método para consultar de manera recursiva los módulos segun si padre y los permisos asignados al usuario
+     * Método para consultar de manera recursiva los módulos segun si padre y
+     * los permisos asignados al usuario
+     *
      * @param moduleFather
      * @param usuario
      * @return
-     * @throws java.lang.Exception 
+     * @throws java.lang.Exception
      */
     private List<Modulo> consultaRecursivaModulosPorPadre(Modulo moduloPadre) throws java.lang.Exception {
         List<Modulo> listaElement = new ArrayList<>();
@@ -244,20 +288,12 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto{
             List<Modulos> list = query.getResultList();
             for (Modulos per : list) {
                 Modulo _mod = castEntidadNegocio(per);
-                if (_mod.getTipo()== Modulo.TIPO_MODULO) {
+                if (_mod.getTipo() == Modulo.TIPO_MODULO) {
                     _mod.setModulosHijos(consultaRecursivaModulosPorPadre(_mod));
                 }
                 listaElement.add(_mod);
             }
-//            List<Object> list = query.getResultList();
-//            for (Object list1 : list) {
-//                Permisos _permit = (Permisos) ((Object[]) list1)[0];
-//                Modulo _mod = castEntidadNegocio((Modulos) ((Object[]) list1)[1]);
-//                if (_mod.getTipo()== Modulo.TIPO_MODULO) {
-//                    _mod.setModulosHijos(consultaRecursivaModulosPorPadre(_mod));
-//                }
-//                listaElement.add(_mod);
-//            }
+
         } catch (NoResultException e) {
             throw e;
         } catch (Exception e) {
@@ -265,12 +301,12 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto{
         }
         return listaElement;
     }
-    
-    public static Modulo castEntidadNegocio(Modulos per){
+
+    public static Modulo castEntidadNegocio(Modulos per) {
         Modulo obj = new Modulo();
         obj.setModuloPadre(per.getModulosId() != null ? castEntidadNegocio(per.getModulosId()) : null);
         obj.setId(per.getId());
-        obj.setTipo(per.getTipo() != null ?per.getTipo().charAt(0) : 0);
+        obj.setTipo(per.getTipo() != null ? per.getTipo().charAt(0) : 0);
         obj.setNombre(per.getNombre());
         obj.setDescripcion(per.getDescripcion());
         obj.setActivo(per.getActivo());
@@ -297,9 +333,10 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto{
         obj.setTerminalModifica(per.getTerminalModifica());
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
         return obj;
-    }    
-    public static Modulos castNegocioEntidad(Modulo obj){
-        Modulos per = new Modulos();        
+    }
+
+    public static Modulos castNegocioEntidad(Modulo obj) {
+        Modulos per = new Modulos();
         per.setModulosId((obj.getModuloPadre() != null) ? castNegocioEntidad(obj.getModuloPadre()) : null);
         per.setId(obj.getId());
         per.setTipo(String.valueOf(obj.getTipo()));
@@ -319,5 +356,5 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto{
         per.setFechaHoraModifica(obj.getFechaHoraModifica());
         return per;
     }
-    
+
 }

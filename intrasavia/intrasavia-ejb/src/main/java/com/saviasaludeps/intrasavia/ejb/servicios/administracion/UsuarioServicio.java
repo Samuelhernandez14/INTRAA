@@ -7,11 +7,13 @@ package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
+import com.saviasaludeps.intrasavia.dominio.administracion.Rol;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.negocio.administracion.UsuarioRemoto;
 import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
 import com.saviasaludeps.intrasavia.ejb.entidades.Perfiles;
+import com.saviasaludeps.intrasavia.ejb.entidades.Roles;
 import com.saviasaludeps.intrasavia.ejb.entidades.Usuarios;
 import com.saviasaludeps.intrasavia.ejb.mensajes.Correo;
 import com.saviasaludeps.intrasavia.ejb.utilidades.Encrypt;
@@ -166,6 +168,7 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         try {
             String hql = "UPDATE Usuarios SET"
                     + " perfilesId.id = :perfiles,"
+                    + " rolesId.id = :roles,"
                     + " usuario = :usuario,"
                     + " nombre = :nombre,"
                     + " correoElectronico = :correo_electronico,"
@@ -175,6 +178,7 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
                     + " WHERE id = :id";
             Query query = getEntityManager().createQuery(hql);
             query.setParameter("perfiles", per.getPerfil().getId());
+            query.setParameter("roles", per.getRol().getId());
             query.setParameter("usuario", per.getUsuario());
             query.setParameter("nombre", per.getNombre());
             query.setParameter("correo_electronico", per.getCorreoElectronico());
@@ -369,6 +373,9 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         obj.setFechaInicio(per.getFechaInicio());
         obj.setFechaFin(per.getFechaFin());
         obj.setPerfil(new Perfil(per.getPerfilesId().getId()));
+        if(per.getRolesId() != null){
+          obj.setRol(RolServicio.castEntidadNegocio2(per.getRolesId()));
+        }
         obj.setFechaUltimoIngreso(per.getFechaUltimoIngreso());
         //Auditoría
         obj.setUsuarioCrea(per.getUsuarioCrea());
@@ -393,6 +400,9 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         per.setFechaInicio(obj.getFechaInicio());
         per.setFechaFin(obj.getFechaFin());
         per.setPerfilesId(PerfilServicio.castNegocioEntidad(obj.getPerfil()));
+        if(obj.getRol() != null){
+            per.setRolesId(new Roles(obj.getRol().getId()));
+        }
         per.setContrasena(Encrypt.sha512(obj.getContrasena()));
         per.setFechaUltimoIngreso(obj.getFechaUltimoIngreso());
         //Auditoria

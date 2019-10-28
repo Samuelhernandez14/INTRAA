@@ -1,0 +1,243 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.web.administracion.bean;
+
+import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
+import com.saviasaludeps.intrasavia.dominio.administracion.Rol;
+import com.saviasaludeps.intrasavia.dominio.administracion.RolPerfil;
+import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.util.List;
+import javax.annotation.PostConstruct;
+import javax.faces.bean.ManagedBean;
+import javax.faces.bean.ViewScoped;
+import org.primefaces.context.RequestContext;
+import com.saviasaludeps.intrasavia.web.administracion.servicio.RolServicioIface;
+import com.saviasaludeps.intrasavia.web.administracion.servicio.RolServicioImpl;
+import java.util.ArrayList;
+import java.util.Map;
+import org.primefaces.model.LazyDataModel;
+import org.primefaces.model.SortOrder;
+
+/**
+ *
+ * @author rpalacic (SystemTech Integral)
+ */
+@ManagedBean
+@ViewScoped
+public class RolBean extends Url{    
+    
+    private RolServicioIface rolServicio;
+    private Rol objeto;
+    private List<Rol> registros;
+    private LazyDataModel<Rol> lazyRol;
+    private List<Perfil> perfilesList;
+    private List<Integer> selectedPerfiles = new ArrayList<Integer>();;
+    private List<Maestro> maestros;
+
+    public RolBean() {
+        this.objeto = new Rol();
+        Modulo _mod = super.validarModulo(Modulo.ID_ROL);
+        super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
+        if (_mod == null) {
+            super.redireccionar("/intrasavia/home.faces");
+        }else{
+            super.setModulo(_mod);
+            lazyRol = new LazyDataModel<Rol>() {
+
+                private List<Rol> lista;
+                @Override
+                public List<Rol> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                    getParamConsulta().setPrimerRegistro(primerRegistro);
+                    getParamConsulta().setRegistrosPagina(registrosPagina);
+                    getParamConsulta().setOrden(orden);
+                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setFiltros(filtros);
+                    refrescar();
+                    lista = getRegistros();
+                    setRowCount(getParamConsulta().getCantidadRegistros());
+                    return lista;
+                }
+
+                @Override
+                public Object getRowKey(Rol objeto) {
+                    return objeto.getId();
+                }
+
+                @Override
+                public Rol getRowData(String objetoId) {
+                    Integer id = Integer.valueOf(objetoId);
+                    for (Rol objeto : lista) {
+                        if (id.equals(objeto.getId())) {
+                            return objeto;
+                        }
+                    }
+                    return null;
+                }
+
+            };
+        }
+    }
+    
+    @PostConstruct
+    public void postConstruct() {
+        listar();
+    }
+
+    public RolServicioIface getRolServicio() {
+        if(rolServicio==null)rolServicio = new RolServicioImpl();
+        return rolServicio;
+    }
+    public void setRolServicio(RolServicioIface rolServicio) {
+        this.rolServicio = rolServicio;
+    }
+
+    public Rol getObjeto() {
+        return objeto;
+    }
+
+    public void setObjeto(Rol objeto) {
+        selectedPerfiles = new ArrayList<Integer>();
+        if(objeto != null && objeto.getRolesPerfilesList() != null && objeto.getRolesPerfilesList().size() > 0){
+            for (RolPerfil perfil : objeto.getRolesPerfilesList()) {
+                selectedPerfiles.add(perfil.getPerfiles().getId());
+            }
+        }
+        this.objeto = objeto;
+    }
+    
+
+    public List<Rol> getRegistros() {
+        return registros;
+    }
+
+    public void setRegistros(List<Rol> registros) {
+        this.registros = registros;
+    }
+
+    public LazyDataModel<Rol> getLazyRol() {
+        return lazyRol;
+    }
+
+    public void setLazyRol(LazyDataModel<Rol> lazyRol) {
+        this.lazyRol = lazyRol;
+    }
+
+    public List<Perfil> getPerfilesList() {
+        return perfilesList;
+    }
+
+    public void setPerfilesList(List<Perfil> perfilesList) {
+        this.perfilesList = perfilesList;
+    }
+
+    public List<Maestro> getMaestros() {
+        return maestros;
+    }
+    public void setMaestros(List<Maestro> maestros) {
+        this.maestros = maestros;
+    }
+
+    public List<Integer> getSelectedPerfiles() {
+        return selectedPerfiles;
+    }
+
+    public void setSelectedPerfiles(List<Integer> selectedPerfiles) {
+        this.selectedPerfiles = selectedPerfiles;
+    }
+
+    
+    public void listar(){
+        super.setAccion(ACCION_LISTAR);
+        procesoFinal();
+    }
+    
+    public void ver(int _id){
+        getObjeto().setId(_id);
+        super.setAccion(ACCION_VER);
+        getRolServicio().Accion(this);
+        RequestContext.getCurrentInstance().update("frmVer:panelVer");
+        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        procesoFinal();
+    }
+    
+    public void crear(){
+        super.setAccion(ACCION_CREAR);
+        getRolServicio().Accion(this);
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
+        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+        procesoFinal();
+    }
+    
+    public void guardar(){
+        super.setAccion(ACCION_GUARDAR);
+        getRolServicio().Accion(this);
+        if(!super.isError()){
+            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
+        }
+        procesoFinal();
+    }
+    
+    public void editar(int _id){
+        getObjeto().setId(_id);
+        super.setAccion(ACCION_EDITAR);
+        getRolServicio().Accion(this);
+        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
+        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+        procesoFinal();
+    }
+    
+    public void modificar(){
+        super.setAccion(ACCION_MODIFICAR);
+        getRolServicio().Accion(this);
+        if(!super.isError()){
+            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+        }
+        procesoFinal();
+    }
+    
+    public void borrar(int _id){
+        getObjeto().setId(_id);
+        super.setAccion(ACCION_BORRAR);
+        getRolServicio().Accion(this);
+        procesoFinal();
+    }    
+
+    public void refrescar() {
+        super.setAccion(Url.ACCION_LISTAR);
+        getRolServicio().Accion(this);
+    }
+    
+    public void restaurarContrasena(int _id){
+        getObjeto().setId(_id);
+        super.setAccion(ACCION_ADICIONAL_1);
+        getRolServicio().Accion(this);
+        crearLog("Restauración de Contraseña", getObjeto().toString());
+        procesoFinal();
+    }
+    
+    private void procesoFinal() {
+        if (!super.isError()) {            
+            switch (getAccion()) {
+                case Url.ACCION_GUARDAR:
+                case Url.ACCION_MODIFICAR:
+                case Url.ACCION_BORRAR:
+                case Url.ACCION_LISTAR:
+                case Url.ACCION_CREAR:
+                case Url.ACCION_EDITAR:
+                    crearLog(getObjeto().toString());
+                    RequestContext.getCurrentInstance().update("frmRols");
+                    break;
+                case Url.ACCION_ADICIONAL_1:
+                    crearLog("Restauración de Contraseña", getObjeto().toString());
+                    break;
+            }
+            refrescar();
+        }
+        generarMensajes();        
+    }
+}

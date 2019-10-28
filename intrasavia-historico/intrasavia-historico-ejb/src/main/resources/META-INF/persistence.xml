@@ -84,6 +84,7 @@
     <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.CmConciliacionesDetallesItem</class>
     <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.AuAnexo4LogAutorizaciones</class>
     <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.CmInterfasesEncabezados</class>
+    <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.MaDepartamentos</class>
     <exclude-unlisted-classes>false</exclude-unlisted-classes>
     <properties>
       <property name="hibernate.dialect" value="org.hibernate.dialect.SQLServer2008Dialect"/>

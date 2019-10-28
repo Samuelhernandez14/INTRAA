@@ -22,7 +22,7 @@ public class CoContratoIpsCobertura extends Auditoria{
     private Integer modeloContrata;
     private Date fecInicio;
     private Date fecFinal;
-    private Integer idIpsSede;
+    private CoIpsSede ipsSede;
     private String codHabilitacionSede;
     private CoContratoIps idContratoIps;
     private MaMunicipio municipio;
@@ -34,7 +34,7 @@ public class CoContratoIpsCobertura extends Auditoria{
         this.id = id;
     }
 
-    public CoContratoIpsCobertura(Integer id, String numContrato, Integer numAdicion, String regional, Integer idMunicipio, Integer modeloContrata, Date fecInicio, Date fecFinal, Integer idIpsSede, String codHabilitacionSede, CoContratoIps idContratoIps) {
+    public CoContratoIpsCobertura(Integer id, String numContrato, Integer numAdicion, String regional, Integer idMunicipio, Integer modeloContrata, Date fecInicio, Date fecFinal, CoIpsSede ipsSede, String codHabilitacionSede, CoContratoIps idContratoIps) {
         this.id = id;
         this.numContrato = numContrato;
         this.numAdicion = numAdicion;
@@ -43,7 +43,7 @@ public class CoContratoIpsCobertura extends Auditoria{
         this.modeloContrata = modeloContrata;
         this.fecInicio = fecInicio;
         this.fecFinal = fecFinal;
-        this.idIpsSede = idIpsSede;
+        this.ipsSede = ipsSede;
         this.codHabilitacionSede = codHabilitacionSede;
         this.idContratoIps = idContratoIps;
     }
@@ -112,12 +112,12 @@ public class CoContratoIpsCobertura extends Auditoria{
         this.fecFinal = fecFinal;
     }
 
-    public Integer getIdIpsSede() {
-        return idIpsSede;
+    public CoIpsSede getIpsSede() {
+        return ipsSede;
     }
 
-    public void setIdIpsSede(Integer idIpsSede) {
-        this.idIpsSede = idIpsSede;
+    public void setIpsSede(CoIpsSede ipsSede) {
+        this.ipsSede = ipsSede;
     }
 
     public String getCodHabilitacionSede() {
@@ -146,7 +146,7 @@ public class CoContratoIpsCobertura extends Auditoria{
 
     @Override
     public String toString() {
-        return "CoContratoIpsCobertura{" + "id=" + id + ", numContrato=" + numContrato + ", numAdicion=" + numAdicion + ", regional=" + regional + ", codMunicipio=" + codMunicipio + ", modeloContrata=" + modeloContrata + ", fecInicio=" + fecInicio + ", fecFinal=" + fecFinal + ", idIpsSede=" + idIpsSede + ", codHabilitacionSede=" + codHabilitacionSede + ", idContratoIps=" + idContratoIps + ", municipio=" + municipio + '}';
+        return "CoContratoIpsCobertura{" + "id=" + id + ", numContrato=" + numContrato + ", numAdicion=" + numAdicion + ", regional=" + regional + ", codMunicipio=" + codMunicipio + ", modeloContrata=" + modeloContrata + ", fecInicio=" + fecInicio + ", fecFinal=" + fecFinal + ", ipsSede=" + ipsSede + ", codHabilitacionSede=" + codHabilitacionSede + ", idContratoIps=" + idContratoIps + ", municipio=" + municipio + '}';
     }
 
 }

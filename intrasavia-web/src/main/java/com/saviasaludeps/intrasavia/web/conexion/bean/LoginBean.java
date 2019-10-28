@@ -94,7 +94,7 @@ public class LoginBean extends Url {
                     conexion.setMenuModel(construirArbol(getConexionServicio().consultarArbolModuloPorUsuario(obj.getUsuario())));
                     //Carga de lista de modulos
                     conexion.setModulos(getConexionServicio().consultarModulosPermiso(obj.getUsuario()));
-                    //Carga de lista de empresas
+                    //Carga de lista de empresass
                     if (conexion.getUsuario().getEmpresa().isAdministradora()) {
                         conexion.setEmpresas(getConexionServicio().consultarEmpresasActivas());
                     } else {

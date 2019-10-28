@@ -84,7 +84,7 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>
-                        <p:commandButton rendered="#{ordenBean.accionEditar and ordenBean.isPermisoEditar(obj)}" title="Descargar" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-document">
+                        <p:commandButton rendered="#{ordenBean.accionAdicional1}" title="Descargar" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-document">
                             <p:fileDownload value="#{ordenBean.verReporte(obj.id)}" />
                         </p:commandButton>
                         <p:commandButton rendered="#{ordenBean.accionVer}" title="Ver" actionListener="#{ordenBean.ver(obj.id)}" icon="ui-icon-search"/>

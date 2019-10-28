@@ -16,6 +16,7 @@ public class Usuario extends Auditoria {
 
     public Usuario() {
         perfil = new Perfil();
+        rol = new Rol();
     }
 
     public Usuario(Integer id) {
@@ -41,6 +42,7 @@ public class Usuario extends Auditoria {
     private String correo = "";
     private String encabezado = "";
     private String mensaje = "";
+    private Rol rol;
 
     public Integer getId() {
         return id;
@@ -194,6 +196,14 @@ public class Usuario extends Auditoria {
         this.mensaje = mensaje;
     }
 
+    public Rol getRol() {
+        return rol;
+    }
+
+    public void setRol(Rol rol) {
+        this.rol = rol;
+    }
+  
     @Override
     public String toString() {
         return "Usuario{" + "id=" + id + ", empresa=" + empresa + ", perfil=" + perfil + ", usuario=" + usuario + ", nombre=" + nombre + ", correoElectronico=" + correoElectronico + ", celular=" + celular + ", telefono=" + telefono + ", activo=" + getActivoStr() + '}';

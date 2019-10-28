@@ -161,10 +161,7 @@
                     <h:form id="frmVer">
                         <p:dataTable var="obj" value="#{cuentaMedicaBean.objeto.cmCuentasMedicasDetallesList}" widgetVar="anexoTable"
                                      emptyMessage="No se encontraron detalle de la factura con los criterios dados" filteredValue="#{cuentaMedicaBean.objetoFilter}">
-                            <p:column style="width:16px">
-                                <p:rowToggler />
-                            </p:column>
-
+                           
                             <p:column filterBy="#{obj.item}" sortBy="#{obj.item}" headerText="Item"   filterMatchMode="contains">
                                 <h:outputText value="#{obj.item}" />
                             </p:column>
@@ -199,21 +196,21 @@
                                 <h:outputText value="#{obj.conceptoContable.maConceptoContable.nomConceptoContable}" />
                             </p:column>
                             
-                            <p:rowExpansion>
-                                <p:outputLabel style="font-weight: bold" value="Observación glosas"/>
+                            <p:column headerText="Observación glosas"   filterMatchMode="contains">
                                 <p:repeat value="#{obj.cmDetallesGlosasList}" var="obj1">
-                                    <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" >
+                                    <p:panelGrid>
                                         <p:outputLabel value="-#{obj1.obsGlosaTotal}"/>
                                     </p:panelGrid> 
                                 </p:repeat>
-                                <p:separator />
-                                <p:outputLabel style="font-weight: bold" value="Códigos del diagnostico"/>
+                            </p:column>
+                            
+                            <p:column headerText="Códigos del diagnostico"   filterMatchMode="contains">
                                 <p:repeat value="#{obj.cmDetallesDiagnosticosList}" var="obj2">
-                                    <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" >
+                                    <p:panelGrid>
                                         <p:outputLabel value="-#{obj2.codDiagnostico}"/>
                                     </p:panelGrid> 
                                 </p:repeat>
-                            </p:rowExpansion>
+                            </p:column>
                         </p:dataTable>    
                     </h:form>
                 </p:scrollPanel>

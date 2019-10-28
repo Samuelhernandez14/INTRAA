@@ -47,6 +47,9 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Perfiles.findByFechaHoraModifica", query = "SELECT p FROM Perfiles p WHERE p.fechaHoraModifica = :fechaHoraModifica")})
 public class Perfiles implements Serializable {
 
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "perfilesId")
+    private List<RolesPerfiles> rolesPerfilesList;
+
     private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -242,6 +245,15 @@ public class Perfiles implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.Perfiles[ id=" + id + " ]";
+    }
+
+    @XmlTransient
+    public List<RolesPerfiles> getRolesPerfilesList() {
+        return rolesPerfilesList;
+    }
+
+    public void setRolesPerfilesList(List<RolesPerfiles> rolesPerfilesList) {
+        this.rolesPerfilesList = rolesPerfilesList;
     }
     
 }

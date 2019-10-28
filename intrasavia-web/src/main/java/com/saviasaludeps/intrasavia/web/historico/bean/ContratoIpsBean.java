@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.web.historico.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIps;
+import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIpsAnexo;
 import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIpsCobertura;
 import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIpsServicioHabilitado;
 import com.saviasaludeps.intrasavia.dominio.historico.CoIpsSede;
@@ -38,6 +39,8 @@ public class ContratoIpsBean extends Url {
     private List<CoIpsSede> objetoFilter3;
     private List<CoContratoIpsCobertura> objetoFilter;
     private List<CoContratoIpsServicioHabilitado> objetoFilter2;
+    private List<CoContratoIpsAnexo> objetoFilter4;
+    private List<CoContratoIpsCobertura> objetoFilter5;
     private List<CoContratoIps> registros;
     private LazyDataModel<CoContratoIps> lazyContrato;
 
@@ -228,6 +231,22 @@ public class ContratoIpsBean extends Url {
         this.objetoFilter3 = objetoFilter3;
     }
 
+    public List<CoContratoIpsAnexo> getObjetoFilter4() {
+        return objetoFilter4;
+    }
+
+    public void setObjetoFilter4(List<CoContratoIpsAnexo> objetoFilter4) {
+        this.objetoFilter4 = objetoFilter4;
+    }
+
+    public List<CoContratoIpsCobertura> getObjetoFilter5() {
+        return objetoFilter5;
+    }
+
+    public void setObjetoFilter5(List<CoContratoIpsCobertura> objetoFilter5) {
+        this.objetoFilter5 = objetoFilter5;
+    }
+   
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getcontratoIpsServicio().Accion(this);
@@ -241,7 +260,7 @@ public class ContratoIpsBean extends Url {
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
         procesoFinal();
     }
-    
+
     public void verServiciosDetalle(int _id) {
         setObjeto(new CoContratoIps());
         getObjeto().setId(_id);
@@ -269,7 +288,7 @@ public class ContratoIpsBean extends Url {
         }
         procesoFinal();
     }
-    
+
     public void verCobertura(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_ADICIONAL_3);
@@ -292,6 +311,32 @@ public class ContratoIpsBean extends Url {
             RequestContext.getCurrentInstance().execute("PF('dialogoVerIPS').show()");
         } else {
             addMensaje("No hay información de la IPS");
+        }
+        procesoFinal();
+    }
+
+    public void verArchivosAnexos(int _id) {
+        getObjeto().setId(_id);
+        super.setAccion(ACCION_ADICIONAL_5);
+        getcontratoIpsServicio().Accion(this);
+        if (this.objeto.getCoContratoIpsAnexoList() != null && this.objeto.getCoContratoIpsAnexoList().size() > 0) {
+            RequestContext.getCurrentInstance().update("frmVerArchivosAnexos");
+            RequestContext.getCurrentInstance().execute("PF('dialogoVerArchivosAnexos').show()");
+        } else {
+            addMensaje("No hay información archivos anexos");
+        } 
+        procesoFinal();
+    }
+
+    public void verCoberturaMunicipios(int _id) {
+        getObjeto().setId(_id);
+        super.setAccion(ACCION_ADICIONAL_6);
+        getcontratoIpsServicio().Accion(this);
+        if (this.objeto.getCoContratoIpsCoberturaList() != null && this.objeto.getCoContratoIpsCoberturaList().size() > 0) {
+            RequestContext.getCurrentInstance().update("frmVerMunicipios");
+            RequestContext.getCurrentInstance().execute("PF('dialogoVerCoberturaMunicipios').show()");
+        } else {
+            addMensaje("No hay información cobertura por municipios");
         }
         procesoFinal();
     }

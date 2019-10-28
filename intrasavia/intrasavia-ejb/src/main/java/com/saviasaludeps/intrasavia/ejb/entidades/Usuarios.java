@@ -57,6 +57,10 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Usuarios.findByFechaHoraModifica", query = "SELECT u FROM Usuarios u WHERE u.fechaHoraModifica = :fechaHoraModifica")})
 public class Usuarios implements Serializable {
 
+    @JoinColumn(name = "roles_id", referencedColumnName = "id")
+    @ManyToOne
+    private Roles rolesId;
+
     private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -383,6 +387,14 @@ public class Usuarios implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.Usuarios[ id=" + id + " ]";
+    }
+
+    public Roles getRolesId() {
+        return rolesId;
+    }
+
+    public void setRolesId(Roles rolesId) {
+        this.rolesId = rolesId;
     }
     
 }

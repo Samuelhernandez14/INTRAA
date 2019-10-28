@@ -15,6 +15,7 @@ import com.saviasaludeps.intrasavia.dominio.historico.CoIpsObj;
 import com.saviasaludeps.intrasavia.dominio.historico.CoIpsSede;
 import com.saviasaludeps.intrasavia.dominio.historico.MaActividadeEconomica;
 import com.saviasaludeps.intrasavia.dominio.historico.MaConceptoContable;
+import com.saviasaludeps.intrasavia.dominio.historico.MaDepartamento;
 import com.saviasaludeps.intrasavia.dominio.historico.MaManualTarifario;
 import com.saviasaludeps.intrasavia.dominio.historico.MaMunicipio;
 import com.saviasaludeps.intrasavia.dominio.historico.MaServicio;
@@ -31,11 +32,13 @@ import com.saviasaludeps.intrasavia.historico.ejb.entidades.CoIps;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.CoIpsSedes;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaActividadesEconomicas;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaConceptosContables;
+import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaDepartamentos;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaManualesTarifarios;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaMunicipios;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaServicios;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaTiposAnexos;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaUsuariosSistema;
+import static com.saviasaludeps.intrasavia.historico.ejb.servicios.centroregulador.CentroReguladorServicio.castEntidadNegocio;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -203,6 +206,43 @@ public class ContratoIpsServicio extends GenericoServicio implements ContratoIps
         obj.setManualTarifario(castEntidadNegocio(ent.getIdManualTarifario()));
         if (ent.getIdServicio() != null) {
             obj.setServicio(castEntidadNegocio(ent.getIdServicio()));
+        }
+        return obj;
+    }
+    
+    public static CoIpsSede castEntidadNegocio(CoIpsSedes ent) {
+        CoIpsSede obj = new CoIpsSede();
+        if (null != ent) {
+            obj.setId(ent.getIdIpsSede());
+            obj.setCodHabilitacionSede(ent.getCodHabilitacionSede());
+            obj.setCodHabilitacionIps(ent.getCodHabilitacionIps());
+            obj.setNomSede(ent.getNomSede());
+            obj.setTipoPrestador(ent.getTipoPrestador());
+            obj.setLocalidad(ent.getLocalidad());
+//            obj.setMunicipio(castEntidadNegocio(ent.getIdMunicipio()));
+            obj.setCodMunicipioSede(ent.getCodMunicipioSede());
+            obj.setBarrioSede(ent.getBarrioSede());
+            obj.setDireccionSede(ent.getDireccionSede());
+            obj.setTelefonoSede(ent.getTelefonoSede());
+            obj.setFaxSede(ent.getFaxSede());
+            obj.setEmailSede(ent.getEmailSede());
+            obj.setNumSede(ent.getNumSede());
+            obj.setActividadEconomica(ent.getActividadEconomica());
+            obj.setDirector(ent.getDirector());
+            obj.setFecIncripcion(ent.getFecIncripcion());
+            obj.setFecVencimiento(ent.getFecVencimiento());
+            obj.setNumActo(ent.getNumActo());
+            obj.setFechaActo(ent.getFechaActo());
+            obj.setFecRenovacion(ent.getFecRenovacion());
+            obj.setInterrupcionVoluntariaEmbarazo(ent.getInterrupcionVoluntariaEmbarazo());
+            obj.setSedePrincipal(ent.getSedePrincipal());
+            obj.setCodZonaGeografica(ent.getCodZonaGeografica());
+            obj.setAutorizaSinContrato(ent.getAutorizaSinContrato());
+            obj.setEstadoSedeIps(ent.getEstadoSedeIps());
+            obj.setEmailAlterno1(ent.getEmailAlterno1());
+            obj.setEmailAlterno2(ent.getEmailAlterno2());
+            obj.setPrefijoFacturacionDian(ent.getPrefijoFacturacionDian());
+            obj.setObsIpsSede(ent.getObsIpsSede());
         }
         return obj;
     }
@@ -449,6 +489,7 @@ public class ContratoIpsServicio extends GenericoServicio implements ContratoIps
             obj.setNumAdicion(ent.getNumAdicion());
             obj.setRegional(ent.getRegional());
             obj.setMunicipio(castEntidadNegocio(ent.getIdMunicipio()));
+            obj.setIpsSede(castEntidadNegocio(ent.getIdIpsSede()));
             obj.setCodMunicipio(ent.getCodMunicipio());
             obj.setModeloContrata(ent.getModeloContrata());
             obj.setFecInicio(ent.getFecInicio());
@@ -558,15 +599,24 @@ public class ContratoIpsServicio extends GenericoServicio implements ContratoIps
         obj.setNomMunicipio(ent.getNomMunicipio());
         obj.setDescRegion(ent.getDescRegion());
         obj.setCodDepartamento(ent.getCodDepartamento());
+        obj.setDepartamento(castEntidadNegocio(ent.getIdDepartamento()));
         return obj;
     }
-
+    
     public static List<CoIpsSede> castEntidadNegocio5(List<CoIpsSedes> entList) {
         List<CoIpsSede> objList = new ArrayList();
         for (CoIpsSedes ent : entList) {
             objList.add(castEntidadNegocio(ent, true));
         }
         return objList;
+    }
+    
+     public static MaDepartamento castEntidadNegocio(MaDepartamentos ent) {
+        MaDepartamento obj = new MaDepartamento();
+        obj.setId(ent.getIdDepartamento());
+        obj.setCodDepartamento(ent.getCodDepartamento());
+        obj.setNomDepartamento(ent.getNomDepartamento());
+        return obj;
     }
 
     public static List<CoContratoIpsDetalle> castEntidadNegocio2(List<CoContratosIpsDetalle> entList) {

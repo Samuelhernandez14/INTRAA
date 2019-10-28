@@ -7,7 +7,6 @@ package com.saviasaludeps.intrasavia.negocio.administracion;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.DiaHabil;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import java.util.Date;
 import java.util.List;
 
 /**

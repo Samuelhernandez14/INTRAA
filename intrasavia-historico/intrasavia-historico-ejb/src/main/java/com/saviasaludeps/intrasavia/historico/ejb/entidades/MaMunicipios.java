@@ -11,6 +11,8 @@ import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.OneToMany;
@@ -35,6 +37,10 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MaMunicipios.findByDescRegion", query = "SELECT m FROM MaMunicipios m WHERE m.descRegion = :descRegion"),
     @NamedQuery(name = "MaMunicipios.findByCodDepartamento", query = "SELECT m FROM MaMunicipios m WHERE m.codDepartamento = :codDepartamento")})
 public class MaMunicipios implements Serializable {
+
+    @JoinColumn(name = "id_departamento", referencedColumnName = "id_departamento")
+    @ManyToOne
+    private MaDepartamentos idDepartamento;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -284,6 +290,14 @@ public class MaMunicipios implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.MaMunicipios[ idMunicipio=" + idMunicipio + " ]";
+    }
+
+    public MaDepartamentos getIdDepartamento() {
+        return idDepartamento;
+    }
+
+    public void setIdDepartamento(MaDepartamentos idDepartamento) {
+        this.idDepartamento = idDepartamento;
     }
     
 }

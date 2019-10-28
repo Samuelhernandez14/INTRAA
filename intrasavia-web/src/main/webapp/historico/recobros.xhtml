@@ -117,9 +117,12 @@
                         <h:outputText value="#{obj.numFactura}" title="#{obj.numFactura}"/>
                     </p:column>
                     
-                    
                     <p:column width="200" headerText="Valor de recobro" sortBy="#{obj.valorRecobro}" >
                         <h:outputText value="#{obj.valorRecobroFormat}" title="#{obj.valorRecobroFormat}"/>
+                    </p:column>
+                    
+                    <p:column width="200" headerText="Observación">
+                        <h:outputText value="#{obj.observacion}"/>
                     </p:column>
                     
                     <p:column width="200" headerText="Usuario" sortBy="#{obj.reConciliacionRecobro.nomUsuario}" filterBy="#{obj.reConciliacionRecobro.nomUsuario}">
