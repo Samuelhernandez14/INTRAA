@@ -5,16 +5,17 @@
  */
 package com.saviasaludeps.intrasavia.dominio.historico;
 
-import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import java.io.Serializable;
 import java.util.Date;
 
 /**
  *
  * @author Fabian Coronel
  */
-public class CtMipresEvaluacionProcedimiento extends Auditoria {
+public class CtMipresEvaluacionProcedimiento implements Serializable {
 
     private Integer id;
+    private Integer idGrupoServicio;
     private String numPrescripcion;
     private String consecutivoOrden;
     private String analisis;
@@ -30,7 +31,6 @@ public class CtMipresEvaluacionProcedimiento extends Auditoria {
     private String numPrescripcionAsociada;
     private String consecutivoOrdenAsociada;
     private CtMipresPrescripcionObj idMipresPrescripcion;
-    private MaGrupoServicio grupoServicio;
     private MaServicio servicio;
     private MaUsuarioSistema usuarioSistema;
 
@@ -43,6 +43,14 @@ public class CtMipresEvaluacionProcedimiento extends Auditoria {
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public Integer getIdGrupoServicio() {
+        return idGrupoServicio;
+    }
+
+    public void setIdGrupoServicio(Integer idGrupoServicio) {
+        this.idGrupoServicio = idGrupoServicio;
     }
 
     public String getNumPrescripcion() {
@@ -165,14 +173,6 @@ public class CtMipresEvaluacionProcedimiento extends Auditoria {
         this.idMipresPrescripcion = idMipresPrescripcion;
     }
 
-    public MaGrupoServicio getGrupoServicio() {
-        return grupoServicio;
-    }
-
-    public void setGrupoServicio(MaGrupoServicio grupoServicio) {
-        this.grupoServicio = grupoServicio;
-    }
-
     public MaServicio getServicio() {
         return servicio;
     }
@@ -188,10 +188,10 @@ public class CtMipresEvaluacionProcedimiento extends Auditoria {
     public void setUsuarioSistema(MaUsuarioSistema usuarioSistema) {
         this.usuarioSistema = usuarioSistema;
     }
-    
+
     @Override
     public String toString() {
-        return "CtMipresEvaluacionProcedimientos{" + "id=" + id + ", numPrescripcion=" + numPrescripcion + ", consecutivoOrden=" + consecutivoOrden + ", analisis=" + analisis + ", conceptoEvaluacion=" + conceptoEvaluacion + ", codGrupo=" + codGrupo + ", codServicio=" + codServicio + ", numOrden=" + numOrden + ", cantAutorizar=" + cantAutorizar + ", nombreUsuario=" + nombreUsuario + ", fecEvaluacion=" + fecEvaluacion + ", codEvaluacion=" + codEvaluacion + ", causaNoEntrega=" + causaNoEntrega + ", numPrescripcionAsociada=" + numPrescripcionAsociada + ", consecutivoOrdenAsociada=" + consecutivoOrdenAsociada + ", idMipresPrescripcion=" + idMipresPrescripcion + ", grupoServicio=" + grupoServicio + ", servicio=" + servicio + ", usuarioSistema=" + usuarioSistema + '}';
+        return "CtMipresEvaluacionProcedimiento{" + "id=" + id + ", idGrupoServicio=" + idGrupoServicio + ", numPrescripcion=" + numPrescripcion + ", consecutivoOrden=" + consecutivoOrden + ", analisis=" + analisis + ", conceptoEvaluacion=" + conceptoEvaluacion + ", codGrupo=" + codGrupo + ", codServicio=" + codServicio + ", numOrden=" + numOrden + ", cantAutorizar=" + cantAutorizar + ", nombreUsuario=" + nombreUsuario + ", fecEvaluacion=" + fecEvaluacion + ", codEvaluacion=" + codEvaluacion + ", causaNoEntrega=" + causaNoEntrega + ", numPrescripcionAsociada=" + numPrescripcionAsociada + ", consecutivoOrdenAsociada=" + consecutivoOrdenAsociada + ", idMipresPrescripcion=" + idMipresPrescripcion + ", servicio=" + servicio + ", usuarioSistema=" + usuarioSistema + '}';
     }
-    
+
 }

@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.negocio.historico;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.historico.CtMipresPrescripcionObj;
+import com.saviasaludeps.intrasavia.dominio.historico.CtMipresPrescripcionTutela;
 import java.util.List;
 
 /**
@@ -69,4 +70,20 @@ public interface MipresRemoto {
      * @throws Exception 
      */
     List<CtMipresPrescripcionObj> consultarTodos(int empresaId) throws Exception;
+    
+        /**
+     * Consulta de cantidad de registros en una lista
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    int consultarCantidadListaTutelas(ParamConsulta paramConsulta) throws Exception;
+    
+    /**
+     * Consultar lista de registros
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    List<CtMipresPrescripcionTutela> consultarListaTutelas(ParamConsulta paramConsulta) throws Exception;
 }

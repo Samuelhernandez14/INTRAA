@@ -323,7 +323,11 @@
                                 <h:outputText value="#{obj.remitido}" />
                             </p:column>
                             
-                            <p:column  width="120" filterBy="#{obj.recibePacienteString}" headerText="Acepta remisión"   filterMatchMode="contains">
+                            <p:column  width="120"  headerText="Acepta remisión" >
+                                <h:outputText value="#{obj.aceptaRemisionString}" />
+                            </p:column>
+                            
+                            <p:column  width="120" headerText="Recibe paciente">
                                 <h:outputText value="#{obj.recibePacienteString}" />
                             </p:column>
                             

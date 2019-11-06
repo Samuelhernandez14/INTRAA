@@ -30,6 +30,7 @@
                         <p:outputLabel value="Fecha de solicitud"/>
                     </f:facet>
                     <f:facet name="right">
+                        <p:commandButton rendered="#{autorizacionBean.accionAdicional1}" title="Extaer" ajax="false" actionListener="#{autorizacionBean.verExtraer()}" icon=" ui-icon-document"/>
                         <p:commandButton rendered="#{autorizacionBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{autorizacionBean.refrescar()}" icon="ui-icon-refresh"/>
                     </f:facet>
                 </p:toolbar>
@@ -286,11 +287,55 @@
                                 </p:column>
 
                                 <p:column filterBy="#{obj.rutAnexo}" headerText="Ruta del anexo"   filterMatchMode="contains">
-                                    <p:commandButton value="Download" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);">
-                                        <p:fileDownload value="#{obj.rutAnexo}#{obj.nomAnexo}" />
-                                    </p:commandButton> 
+                                    <p:commandButton rendered="#{autorizacionBean.accionAdicional2}" title="Descargar" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
+                                        <p:fileDownload value="#{autorizacionBean.descargarAdjunto(anex.ruta, anex.nombre)}" />
+                                    </p:commandButton>
                                 </p:column>
 
+                                <p:column filterBy="#{obj.nomAnexo}" headerText="Nombre del anexo"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.nomAnexo}" />
+                                </p:column>
+
+                                <p:column filterBy="#{obj.usuarioSistema.nomUsuarioSistema}" headerText="Nombre del usuario"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.usuarioSistema.nomUsuarioSistema}" />
+                                </p:column>
+
+                                <p:column filterBy="#{obj.obsAnexo}" headerText="Observación"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.obsAnexo}" />
+                                </p:column>
+
+
+                            </p:dataTable>
+                        </div>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+
+            <p:dialog header="Extracciones" widgetVar="dialogoExtracciones" appendTo="@(body)" width="60%"  modal="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmExtracciones">
+                        <div class="ui-fluid">
+                            <p:commandButton title="Refrescar" value="Extraer tabla" ajax="false" actionListener="#{autorizacionBean.extraer()}" icon="ui-icon-document"/>
+                            <p:dataTable var="obj" value="#{autorizacionBean.objeto.auAnexo4AnexosList}" widgetVar="anexoTable"
+                                         emptyMessage="No se encontraron Anexos con los criterios dados" filteredValue="#{autorizacionBean.objetoFilter}">
+
+                                <p:column filterBy="#{obj.numAutorizacion}" headerText="Numero de autorizacion"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.numAutorizacion}" />
+                                </p:column>
+
+                                <p:column filterBy="#{obj.fecAnexo}" headerText="Fecha de anexo"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.fecAnexo}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+
+                                <p:column filterBy="#{obj.tipoAnexo.nomTipoAnexo}" headerText="Tipo de documento"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.tipoAnexo.nomTipoAnexo}" />
+                                </p:column>
+
+                                <p:commandButton rendered="#{tutelaBean.accionAdicional2}" title="Descargar" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
+                                    <p:fileDownload value="#{autorizacionBean.descargarAdjunto(anex.ruta, anex.nombre)}" />
+                                </p:commandButton>
 
                                 <p:column filterBy="#{obj.nomAnexo}" headerText="Nombre del anexo"   filterMatchMode="contains">
                                     <h:outputText value="#{obj.nomAnexo}" />

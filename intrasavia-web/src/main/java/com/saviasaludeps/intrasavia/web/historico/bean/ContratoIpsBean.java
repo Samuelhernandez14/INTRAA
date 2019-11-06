@@ -25,6 +25,19 @@ import org.primefaces.context.RequestContext;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import com.saviasaludeps.intrasavia.web.historico.servicio.ContratoIpsServicioIface;
+import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import javax.faces.context.ExternalContext;
+import javax.faces.context.FacesContext;
+import org.primefaces.model.DefaultStreamedContent;
+import org.primefaces.model.StreamedContent;
 
 /**
  *
@@ -340,7 +353,22 @@ public class ContratoIpsBean extends Url {
         }
         procesoFinal();
     }
-
+    
+    public StreamedContent descargarAdjunto(String ruta, String nombre) {
+        StreamedContent streamedContent2 = null;
+        try {
+            String archivo = ruta + nombre;
+//            archivo = "E:\\SERVICIOS\\intersavia\\adjuntos_enviar\\envio_01.pdf";
+            Path path = Paths.get(archivo);
+            byte[] bytes = Files.readAllBytes(path);
+            InputStream stream = new ByteArrayInputStream(bytes);
+            stream.mark(0); //remember to this position!
+            streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", nombre);
+        } catch (IOException ex) {
+            streamedContent2 = null;
+        }
+        return streamedContent2;
+    }
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getcontratoIpsServicio().Accion(this);

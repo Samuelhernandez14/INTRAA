@@ -97,6 +97,15 @@
     
     <bean id="mipresServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.MipresServicioImpl">
     </bean>
+    
+    <bean id="mipresTutelasServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.MipresTutelasServicioImpl">
+    </bean>
+    
+    <bean id="ctcServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.CtcServicioImpl">
+    </bean>
+    
+    <bean id="ctcMedicamentosServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.CtcMedicamentosServicioImpl">
+    </bean>
 
     <bean id="auditoriaConcurrenteServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.AuditoriaConcurrenteServicioImpl">
     </bean>

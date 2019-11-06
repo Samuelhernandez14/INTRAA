@@ -103,7 +103,6 @@ public class CtcServicioImpl extends AccionesBO implements CtcServicioIface {
 
     private void guardar(CtcBean bean) {
         try {
-            bean.auditoriaGuardar(bean.getObjeto());
             getCtcRemotoHistorico().insertar(bean.getObjeto());
             bean.addMensaje("Se creo un registro de manera exitosa");
         } catch (Exception e) {
@@ -113,7 +112,6 @@ public class CtcServicioImpl extends AccionesBO implements CtcServicioIface {
 
     private void modificar(CtcBean bean) {
         try {
-            bean.auditoriaModificar(bean.getObjeto());
             getCtcRemotoHistorico().actualizar(bean.getObjeto());
             bean.addMensaje("Se actualizó un registro de manera exitosa");
         } catch (Exception e) {

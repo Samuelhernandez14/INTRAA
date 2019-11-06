@@ -54,6 +54,7 @@ public class AutorizacionServicioImpl extends AccionesBO implements Autorizacion
                     borrar(bean);
                     break;
                 case Url.ACCION_ADICIONAL_1:
+                    extraer(bean);
                     break;
                 case Url.ACCION_ADICIONAL_2:
                     break;
@@ -156,6 +157,15 @@ public class AutorizacionServicioImpl extends AccionesBO implements Autorizacion
         } catch (Exception ex) {
         }
     }
+
+    private void extraer(AutorizacionBean bean) {
+        try {
+            getAutorizacionRemotoHistorico().extracion(bean.getParamConsulta());
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
 
 
 }

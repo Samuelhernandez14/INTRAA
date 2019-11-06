@@ -36,6 +36,11 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MaEspecialidades.findBySomEspecialidad", query = "SELECT m FROM MaEspecialidades m WHERE m.somEspecialidad = :somEspecialidad")})
 public class MaEspecialidades implements Serializable {
 
+    @OneToMany(mappedBy = "idEspecialidad")
+    private List<CtCtcMedicamentos> ctCtcMedicamentosList;
+    @OneToMany(mappedBy = "idEspecialidad")
+    private List<CtCtcProcedimientos> ctCtcProcedimientosList;
+
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -181,6 +186,24 @@ public class MaEspecialidades implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.MaEspecialidades[ idEspecialidad=" + idEspecialidad + " ]";
+    }
+
+    @XmlTransient
+    public List<CtCtcMedicamentos> getCtCtcMedicamentosList() {
+        return ctCtcMedicamentosList;
+    }
+
+    public void setCtCtcMedicamentosList(List<CtCtcMedicamentos> ctCtcMedicamentosList) {
+        this.ctCtcMedicamentosList = ctCtcMedicamentosList;
+    }
+
+    @XmlTransient
+    public List<CtCtcProcedimientos> getCtCtcProcedimientosList() {
+        return ctCtcProcedimientosList;
+    }
+
+    public void setCtCtcProcedimientosList(List<CtCtcProcedimientos> ctCtcProcedimientosList) {
+        this.ctCtcProcedimientosList = ctCtcProcedimientosList;
     }
     
 }

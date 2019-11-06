@@ -5,7 +5,6 @@
  */
 package com.saviasaludeps.intrasavia.dominio.historico;
 
-import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.io.Serializable;
 import java.util.Date;
 
@@ -13,7 +12,7 @@ import java.util.Date;
  *
  * @author Fabian Coronel
  */
-public class CtMipresPrescripcionTutela extends Auditoria {
+public class CtMipresPrescripcionTutela implements Serializable {
 
     private Integer id;
     private String numTutela;
@@ -53,6 +52,7 @@ public class CtMipresPrescripcionTutela extends Auditoria {
     private String justificacionMedica;
     private String criterioDef1CC;
     private String criterioDef2CC;
+    private String criterioDef3CC;
     private String criterioDef4CC;
     private String codTipoDocumentoMadre;
     private String documentoMadre;
@@ -370,6 +370,14 @@ public class CtMipresPrescripcionTutela extends Auditoria {
         this.criterioDef2CC = criterioDef2CC;
     }
 
+    public String getCriterioDef3CC() {
+        return criterioDef3CC;
+    }
+
+    public void setCriterioDef3CC(String criterioDef3CC) {
+        this.criterioDef3CC = criterioDef3CC;
+    }
+
     public String getCriterioDef4CC() {
         return criterioDef4CC;
     }
@@ -444,7 +452,7 @@ public class CtMipresPrescripcionTutela extends Auditoria {
 
     @Override
     public String toString() {
-        return "CtMipresPrescripcionTutelas{" + "id=" + id + ", numTutela=" + numTutela + ", fechaTutela=" + fechaTutela + ", horaTutela=" + horaTutela + ", codEps=" + codEps + ", codTipoDocumentoEps=" + codTipoDocumentoEps + ", nitEps=" + nitEps + ", codTipoDocumentoProfesional=" + codTipoDocumentoProfesional + ", documentoProfesional=" + documentoProfesional + ", primerNombreProfesional=" + primerNombreProfesional + ", segundoNombreProfesional=" + segundoNombreProfesional + ", primerApellidoProfesional=" + primerApellidoProfesional + ", segundoApellidoProfesional=" + segundoApellidoProfesional + ", registroProfesional=" + registroProfesional + ", codTipoDocumentoPaciente=" + codTipoDocumentoPaciente + ", documentoPaciente=" + documentoPaciente + ", primerNombrePaciente=" + primerNombrePaciente + ", segundoNombrePaciente=" + segundoNombrePaciente + ", primerApellidoPaciente=" + primerApellidoPaciente + ", segundoApellidoPaciente=" + segundoApellidoPaciente + ", numeroFallo=" + numeroFallo + ", fecFalloTutela=" + fecFalloTutela + ", fecPrimeraInstancia=" + fecPrimeraInstancia + ", fecSegundaInstancia=" + fecSegundaInstancia + ", fecCorte=" + fecCorte + ", fecDesacato=" + fecDesacato + ", tieneEnfermedadHuerfana=" + tieneEnfermedadHuerfana + ", enfermedadHuerfana=" + enfermedadHuerfana + ", codDiagnosticoPrincipal=" + codDiagnosticoPrincipal + ", codDiagnosticoRelacionado=" + codDiagnosticoRelacionado + ", codDiagnosticoRelacionado2=" + codDiagnosticoRelacionado2 + ", aclaracionFalloTutela=" + aclaracionFalloTutela + ", codDiagnostico=" + codDiagnostico + ", coddiagnosticoMotS2=" + coddiagnosticoMotS2 + ", coddiagnosticoMotS3=" + coddiagnosticoMotS3 + ", justificacionMedica=" + justificacionMedica + ", criterioDef1CC=" + criterioDef1CC + ", criterioDef2CC=" + criterioDef2CC + ", criterioDef4CC=" + criterioDef4CC + ", codTipoDocumentoMadre=" + codTipoDocumentoMadre + ", documentoMadre=" + documentoMadre + ", diagnostico=" + diagnostico + ", diagnostico1=" + diagnostico1 + ", diagnostico2=" + diagnostico2 + ", diagnosticoMot=" + diagnosticoMot + ", diagnosticoMotS2=" + diagnosticoMotS2 + ", diagnosticoMotS3=" + diagnosticoMotS3 + '}';
+        return "CtMipresPrescripcionTutela{" + "id=" + id + ", numTutela=" + numTutela + ", fechaTutela=" + fechaTutela + ", horaTutela=" + horaTutela + ", codEps=" + codEps + ", codTipoDocumentoEps=" + codTipoDocumentoEps + ", nitEps=" + nitEps + ", codTipoDocumentoProfesional=" + codTipoDocumentoProfesional + ", documentoProfesional=" + documentoProfesional + ", primerNombreProfesional=" + primerNombreProfesional + ", segundoNombreProfesional=" + segundoNombreProfesional + ", primerApellidoProfesional=" + primerApellidoProfesional + ", segundoApellidoProfesional=" + segundoApellidoProfesional + ", registroProfesional=" + registroProfesional + ", codTipoDocumentoPaciente=" + codTipoDocumentoPaciente + ", documentoPaciente=" + documentoPaciente + ", primerNombrePaciente=" + primerNombrePaciente + ", segundoNombrePaciente=" + segundoNombrePaciente + ", primerApellidoPaciente=" + primerApellidoPaciente + ", segundoApellidoPaciente=" + segundoApellidoPaciente + ", numeroFallo=" + numeroFallo + ", fecFalloTutela=" + fecFalloTutela + ", fecPrimeraInstancia=" + fecPrimeraInstancia + ", fecSegundaInstancia=" + fecSegundaInstancia + ", fecCorte=" + fecCorte + ", fecDesacato=" + fecDesacato + ", tieneEnfermedadHuerfana=" + tieneEnfermedadHuerfana + ", enfermedadHuerfana=" + enfermedadHuerfana + ", codDiagnosticoPrincipal=" + codDiagnosticoPrincipal + ", codDiagnosticoRelacionado=" + codDiagnosticoRelacionado + ", codDiagnosticoRelacionado2=" + codDiagnosticoRelacionado2 + ", aclaracionFalloTutela=" + aclaracionFalloTutela + ", codDiagnostico=" + codDiagnostico + ", coddiagnosticoMotS2=" + coddiagnosticoMotS2 + ", coddiagnosticoMotS3=" + coddiagnosticoMotS3 + ", justificacionMedica=" + justificacionMedica + ", criterioDef1CC=" + criterioDef1CC + ", criterioDef2CC=" + criterioDef2CC + ", criterioDef3CC=" + criterioDef3CC + ", criterioDef4CC=" + criterioDef4CC + ", codTipoDocumentoMadre=" + codTipoDocumentoMadre + ", documentoMadre=" + documentoMadre + ", diagnostico=" + diagnostico + ", diagnostico1=" + diagnostico1 + ", diagnostico2=" + diagnostico2 + ", diagnosticoMot=" + diagnosticoMot + ", diagnosticoMotS2=" + diagnosticoMotS2 + ", diagnosticoMotS3=" + diagnosticoMotS3 + '}';
     }
 
 }

@@ -15,6 +15,15 @@ import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.web.historico.servicio.AutorizacionServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
@@ -22,9 +31,13 @@ import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import javax.faces.context.ExternalContext;
+import javax.faces.context.FacesContext;
 import org.primefaces.context.RequestContext;
+import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
+import org.primefaces.model.StreamedContent;
 
 /**
  *
@@ -57,10 +70,10 @@ public class AutorizacionBean extends Url {
         this.objeto = new AuAnexo4Obj();
         Modulo mod = super.validarModulo(Modulo.ID_AUTORIZACIONES);
         Calendar cal = Calendar.getInstance();
-        Calendar calIni = (Calendar)cal.clone();
+        Calendar calIni = (Calendar) cal.clone();
         calIni.set(cal.get(Calendar.YEAR) - 1, cal.get(Calendar.MONTH), 1, 00, 00, 00);
-        Calendar calFin = (Calendar)cal.clone();
-        calFin.set(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH)+1, cal.get(Calendar.DAY_OF_MONTH), 23, 59, 59);
+        Calendar calFin = (Calendar) cal.clone();
+        calFin.set(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH) + 1, cal.get(Calendar.DAY_OF_MONTH), 23, 59, 59);
         calFin.add(Calendar.MONTH, -1);
         super.getParamConsulta().setParametroConsulta1(calIni.getTime());
         super.getParamConsulta().setParametroConsulta2(calFin.getTime());
@@ -126,7 +139,7 @@ public class AutorizacionBean extends Url {
     public void setObjetoFilter(List<AuAnexo4AnexosObj> objetoFilter) {
         this.objetoFilter = objetoFilter;
     }
-    
+
     public List<AuAnexo4Obj> getRegistros() {
         return registros;
     }
@@ -254,29 +267,33 @@ public class AutorizacionBean extends Url {
     public void setHashTiposGenero(HashMap<String, Maestro> hashTiposGenero) {
         this.hashTiposGenero = hashTiposGenero;
     }
-    
+
     public String getTipoGenero(String id) {
-        try{
+        try {
             return hashTiposGenero.get(id).getNombre();
-        }catch(Exception e){
+        } catch (Exception e) {
             return "";
         }
     }
-    
+
     public String getTipoDocumento(String id) {
-        try{
+        try {
             return hashTiposDocumento.get(id).getNombre();
-        }catch(Exception e){
+        } catch (Exception e) {
             return "";
         }
     }
-    
+
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getAutorizacionServicio().Accion(this);
     }
 
-    
+    public void extraer() {
+        super.setAccion(Url.ACCION_ADICIONAL_1);
+        getAutorizacionServicio().Accion(this);
+    }
+
     public void ver(int _id) {
         setObjeto(new AuAnexo4Obj());
         getObjeto().setId(_id);
@@ -290,21 +307,44 @@ public class AutorizacionBean extends Url {
         }
         procesoFinal();
     }
+
+    public void verExtraer() {
+        super.setAccion(ACCION_ADICIONAL_1);
+        getAutorizacionServicio().Accion(this);
+        RequestContext.getCurrentInstance().update("frmExtracciones");
+        RequestContext.getCurrentInstance().execute("PF('dialogoExtracciones').show()");
+        procesoFinal();
+    }
+
     public void verBitacora(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getAutorizacionServicio().Accion(this);
         //if(null != this.objeto.getContacto().getCrAccionesList() && this.objeto.getContacto().getCrAccionesList().size() >0 ){
-            RequestContext.getCurrentInstance().update("frmVerBitacora");
-            RequestContext.getCurrentInstance().execute("PF('dialogoVerBitacora').show()");
+        RequestContext.getCurrentInstance().update("frmVerBitacora");
+        RequestContext.getCurrentInstance().execute("PF('dialogoVerBitacora').show()");
         //}else{
-            addMensaje("No hay información de las bitácoras");
+        addMensaje("No hay información de las bitácoras");
         //}
-        
-        procesoFinal(); 
+
+        procesoFinal();
     }
-    
-    
+
+    public StreamedContent descargarAdjunto(String ruta, String nombre) {
+        StreamedContent streamedContent2 = null;
+        try {
+            String archivo = ruta + nombre;
+//            archivo = "E:\\SERVICIOS\\intersavia\\adjuntos_enviar\\envio_01.pdf";
+            Path path = Paths.get(archivo);
+            byte[] bytes = Files.readAllBytes(path);
+            InputStream stream = new ByteArrayInputStream(bytes);
+            stream.mark(0); //remember to this position!
+            streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", nombre);
+        } catch (IOException ex) {
+            streamedContent2 = null;
+        }
+        return streamedContent2;
+    }
 
     public void crear() {
         super.setAccion(ACCION_CREAR);

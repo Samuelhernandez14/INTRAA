@@ -34,6 +34,17 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MaUsuariosSistema.findByNomUsuarioSistema", query = "SELECT m FROM MaUsuariosSistema m WHERE m.nomUsuarioSistema = :nomUsuarioSistema")})
 public class MaUsuariosSistema implements Serializable {
 
+    @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<CtMipresEvaluacionNutricionales> ctMipresEvaluacionNutricionalesList;
+    @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<CtMipresEvaluacionDispositivos> ctMipresEvaluacionDispositivosList;
+    @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<CtMipresEvaluacionMedicamentos> ctMipresEvaluacionMedicamentosList;
+    @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<CtMipresEvaluacionProcedimientos> ctMipresEvaluacionProcedimientosList;
+    @OneToMany(mappedBy = "idUsuarioSistema")
+    private List<CtMipresEvaluacionComplementarios> ctMipresEvaluacionComplementariosList;
+
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -254,6 +265,51 @@ public class MaUsuariosSistema implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.MaUsuariosSistema[ idUsuarioSistema=" + idUsuarioSistema + " ]";
+    }
+
+    @XmlTransient
+    public List<CtMipresEvaluacionNutricionales> getCtMipresEvaluacionNutricionalesList() {
+        return ctMipresEvaluacionNutricionalesList;
+    }
+
+    public void setCtMipresEvaluacionNutricionalesList(List<CtMipresEvaluacionNutricionales> ctMipresEvaluacionNutricionalesList) {
+        this.ctMipresEvaluacionNutricionalesList = ctMipresEvaluacionNutricionalesList;
+    }
+
+    @XmlTransient
+    public List<CtMipresEvaluacionDispositivos> getCtMipresEvaluacionDispositivosList() {
+        return ctMipresEvaluacionDispositivosList;
+    }
+
+    public void setCtMipresEvaluacionDispositivosList(List<CtMipresEvaluacionDispositivos> ctMipresEvaluacionDispositivosList) {
+        this.ctMipresEvaluacionDispositivosList = ctMipresEvaluacionDispositivosList;
+    }
+
+    @XmlTransient
+    public List<CtMipresEvaluacionMedicamentos> getCtMipresEvaluacionMedicamentosList() {
+        return ctMipresEvaluacionMedicamentosList;
+    }
+
+    public void setCtMipresEvaluacionMedicamentosList(List<CtMipresEvaluacionMedicamentos> ctMipresEvaluacionMedicamentosList) {
+        this.ctMipresEvaluacionMedicamentosList = ctMipresEvaluacionMedicamentosList;
+    }
+
+    @XmlTransient
+    public List<CtMipresEvaluacionProcedimientos> getCtMipresEvaluacionProcedimientosList() {
+        return ctMipresEvaluacionProcedimientosList;
+    }
+
+    public void setCtMipresEvaluacionProcedimientosList(List<CtMipresEvaluacionProcedimientos> ctMipresEvaluacionProcedimientosList) {
+        this.ctMipresEvaluacionProcedimientosList = ctMipresEvaluacionProcedimientosList;
+    }
+
+    @XmlTransient
+    public List<CtMipresEvaluacionComplementarios> getCtMipresEvaluacionComplementariosList() {
+        return ctMipresEvaluacionComplementariosList;
+    }
+
+    public void setCtMipresEvaluacionComplementariosList(List<CtMipresEvaluacionComplementarios> ctMipresEvaluacionComplementariosList) {
+        this.ctMipresEvaluacionComplementariosList = ctMipresEvaluacionComplementariosList;
     }
     
 }

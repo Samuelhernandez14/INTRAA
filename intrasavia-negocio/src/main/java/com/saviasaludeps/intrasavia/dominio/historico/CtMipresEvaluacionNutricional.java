@@ -5,14 +5,14 @@
  */
 package com.saviasaludeps.intrasavia.dominio.historico;
 
-import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import java.io.Serializable;
 import java.util.Date;
 
 /**
  *
  * @author Fabian Coronel
  */
-public class CtMipresEvaluacionNutricional extends Auditoria {
+public class CtMipresEvaluacionNutricional implements Serializable {
 
     private Integer id;
     private String numPrescripcion;
@@ -165,14 +165,6 @@ public class CtMipresEvaluacionNutricional extends Auditoria {
         this.mipresPrescripcion = mipresPrescripcion;
     }
 
-    public MaGrupoServicio getGrupoServicio() {
-        return grupoServicio;
-    }
-
-    public void setGrupoServicio(MaGrupoServicio grupoServicio) {
-        this.grupoServicio = grupoServicio;
-    }
-
     public MaServicio getServicio() {
         return servicio;
     }
@@ -189,11 +181,17 @@ public class CtMipresEvaluacionNutricional extends Auditoria {
         this.usuarioSistema = usuarioSistema;
     }
 
-    @Override
-    public String toString() {
-        return "CtMipresEvaluacionNutricionales{" + "id=" + id + ", numPrescripcion=" + numPrescripcion + ", consecutivoOrden=" + consecutivoOrden + ", analisis=" + analisis + ", conceptoEvaluacion=" + conceptoEvaluacion + ", codGrupo=" + codGrupo + ", codServicio=" + codServicio + ", numOrden=" + numOrden + ", canAutorizar=" + canAutorizar + ", nomUsuario=" + nomUsuario + ", fecEvaluacion=" + fecEvaluacion + ", codEvaluacion=" + codEvaluacion + ", causaNoEntrega=" + causaNoEntrega + ", numPrescripcionAsociada=" + numPrescripcionAsociada + ", consecutivoOrdenAsociada=" + consecutivoOrdenAsociada + ", mipresPrescripcion=" + mipresPrescripcion + ", grupoServicio=" + grupoServicio + ", servicio=" + servicio + ", usuarioSistema=" + usuarioSistema + '}';
+    public MaGrupoServicio getGrupoServicio() {
+        return grupoServicio;
     }
 
-    
-    
+    public void setGrupoServicio(MaGrupoServicio grupoServicio) {
+        this.grupoServicio = grupoServicio;
+    }
+
+    @Override
+    public String toString() {
+        return "CtMipresEvaluacionNutricional{" + "id=" + id + ", numPrescripcion=" + numPrescripcion + ", consecutivoOrden=" + consecutivoOrden + ", analisis=" + analisis + ", conceptoEvaluacion=" + conceptoEvaluacion + ", codGrupo=" + codGrupo + ", codServicio=" + codServicio + ", numOrden=" + numOrden + ", canAutorizar=" + canAutorizar + ", nomUsuario=" + nomUsuario + ", fecEvaluacion=" + fecEvaluacion + ", codEvaluacion=" + codEvaluacion + ", causaNoEntrega=" + causaNoEntrega + ", numPrescripcionAsociada=" + numPrescripcionAsociada + ", consecutivoOrdenAsociada=" + consecutivoOrdenAsociada + ", mipresPrescripcion=" + mipresPrescripcion + ", grupoServicio=" + grupoServicio + ", servicio=" + servicio + ", usuarioSistema=" + usuarioSistema + '}';
+    }
+ 
 }

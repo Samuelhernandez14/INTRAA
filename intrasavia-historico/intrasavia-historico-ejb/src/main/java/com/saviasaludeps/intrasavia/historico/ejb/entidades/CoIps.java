@@ -65,6 +65,9 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CoIps.findByIpsCertificadaMinistroGiroDirecto", query = "SELECT c FROM CoIps c WHERE c.ipsCertificadaMinistroGiroDirecto = :ipsCertificadaMinistroGiroDirecto")})
 public class CoIps implements Serializable {
 
+    @OneToMany(mappedBy = "idIps")
+    private List<CtMipresPrescripcion> ctMipresPrescripcionList;
+
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -517,6 +520,15 @@ public class CoIps implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.CoIps[ idIps=" + idIps + " ]";
+    }
+
+    @XmlTransient
+    public List<CtMipresPrescripcion> getCtMipresPrescripcionList() {
+        return ctMipresPrescripcionList;
+    }
+
+    public void setCtMipresPrescripcionList(List<CtMipresPrescripcion> ctMipresPrescripcionList) {
+        this.ctMipresPrescripcionList = ctMipresPrescripcionList;
     }
     
 }

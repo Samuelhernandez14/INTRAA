@@ -5,16 +5,17 @@
  */
 package com.saviasaludeps.intrasavia.dominio.historico;
 
-import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import java.io.Serializable;
 import java.util.Date;
 
 /**
  *
  * @author Fabian Coronel
  */
-public class CtCtcMedicamento extends Auditoria{
-    
+public class CtCtcMedicamento implements Serializable {
+
     private Integer id;
+    private Integer idServicioHomologo;
     private int numActa;
     private int numCaso;
     private Date fecActa;
@@ -67,7 +68,6 @@ public class CtCtcMedicamento extends Auditoria{
     private MaEspecialidad maEspecialidad;
     private MaMunicipio municipio;
     private MaServicio servicio;
-    private MaServicio servicioHomologo;
 
     public CtCtcMedicamento() {
     }
@@ -78,6 +78,14 @@ public class CtCtcMedicamento extends Auditoria{
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public Integer getIdServicioHomologo() {
+        return idServicioHomologo;
+    }
+
+    public void setIdServicioHomologo(Integer idServicioHomologo) {
+        this.idServicioHomologo = idServicioHomologo;
     }
 
     public int getNumActa() {
@@ -496,17 +504,9 @@ public class CtCtcMedicamento extends Auditoria{
         this.servicio = servicio;
     }
 
-    public MaServicio getServicioHomologo() {
-        return servicioHomologo;
-    }
-
-    public void setServicioHomologo(MaServicio servicioHomologo) {
-        this.servicioHomologo = servicioHomologo;
-    }
-
     @Override
     public String toString() {
-        return "CtCtcMedicamentos{" + "id=" + id + ", numActa=" + numActa + ", numCaso=" + numCaso + ", fecActa=" + fecActa + ", fecRadicacion=" + fecRadicacion + ", nomEps=" + nomEps + ", numActaEps=" + numActaEps + ", tipoDocumento=" + tipoDocumento + ", documentoAfiliado=" + documentoAfiliado + ", nomAfiliado=" + nomAfiliado + ", sexo=" + sexo + ", fecNacimiento=" + fecNacimiento + ", municipioAfiliado=" + municipioAfiliado + ", ipsSedeTratante=" + ipsSedeTratante + ", codigoHabilitacion=" + codigoHabilitacion + ", numeroHistoriaClinica=" + numeroHistoriaClinica + ", resumenHistoriaClinica=" + resumenHistoriaClinica + ", analisisCaso=" + analisisCaso + ", fecOrdenMedica=" + fecOrdenMedica + ", medicoTratante=" + medicoTratante + ", registroMedico=" + registroMedico + ", especialidad=" + especialidad + ", codDiagnostico=" + codDiagnostico + ", nomDiagnostico=" + nomDiagnostico + ", enfermedadAltocosto=" + enfermedadAltocosto + ", tratamiento=" + tratamiento + ", codServicio=" + codServicio + ", nomServicio=" + nomServicio + ", posologia=" + posologia + ", formaFarmaceutica=" + formaFarmaceutica + ", dosisDia=" + dosisDia + ", cantidad=" + cantidad + ", tiempoMes=" + tiempoMes + ", codigocum=" + codigocum + ", codServicioHomologo=" + codServicioHomologo + ", nomServicioHomologo=" + nomServicioHomologo + ", posologiaHomologo=" + posologiaHomologo + ", formaFarmaHomologo=" + formaFarmaHomologo + ", dosisDiaHomologo=" + dosisDiaHomologo + ", cantidadHomologo=" + cantidadHomologo + ", tiempoMesHomologo=" + tiempoMesHomologo + ", objetivo=" + objetivo + ", justificacion=" + justificacion + ", observacion=" + observacion + ", conclusion=" + conclusion + ", numeroAutorizacion=" + numeroAutorizacion + ", afiliado=" + afiliado + ", anexo4=" + anexo4 + ", ipsSede=" + ipsSede + ", diagnostico=" + diagnostico + ", maEspecialidad=" + maEspecialidad + ", municipio=" + municipio + ", servicio=" + servicio + ", servicioHomologo=" + servicioHomologo + '}';
+        return "CtCtcMedicamento{" + "id=" + id + ", idServicioHomologo=" + idServicioHomologo + ", numActa=" + numActa + ", numCaso=" + numCaso + ", fecActa=" + fecActa + ", fecRadicacion=" + fecRadicacion + ", nomEps=" + nomEps + ", numActaEps=" + numActaEps + ", tipoDocumento=" + tipoDocumento + ", documentoAfiliado=" + documentoAfiliado + ", nomAfiliado=" + nomAfiliado + ", sexo=" + sexo + ", fecNacimiento=" + fecNacimiento + ", municipioAfiliado=" + municipioAfiliado + ", ipsSedeTratante=" + ipsSedeTratante + ", codigoHabilitacion=" + codigoHabilitacion + ", numeroHistoriaClinica=" + numeroHistoriaClinica + ", resumenHistoriaClinica=" + resumenHistoriaClinica + ", analisisCaso=" + analisisCaso + ", fecOrdenMedica=" + fecOrdenMedica + ", medicoTratante=" + medicoTratante + ", registroMedico=" + registroMedico + ", especialidad=" + especialidad + ", codDiagnostico=" + codDiagnostico + ", nomDiagnostico=" + nomDiagnostico + ", enfermedadAltocosto=" + enfermedadAltocosto + ", tratamiento=" + tratamiento + ", codServicio=" + codServicio + ", nomServicio=" + nomServicio + ", posologia=" + posologia + ", formaFarmaceutica=" + formaFarmaceutica + ", dosisDia=" + dosisDia + ", cantidad=" + cantidad + ", tiempoMes=" + tiempoMes + ", codigocum=" + codigocum + ", codServicioHomologo=" + codServicioHomologo + ", nomServicioHomologo=" + nomServicioHomologo + ", posologiaHomologo=" + posologiaHomologo + ", formaFarmaHomologo=" + formaFarmaHomologo + ", dosisDiaHomologo=" + dosisDiaHomologo + ", cantidadHomologo=" + cantidadHomologo + ", tiempoMesHomologo=" + tiempoMesHomologo + ", objetivo=" + objetivo + ", justificacion=" + justificacion + ", observacion=" + observacion + ", conclusion=" + conclusion + ", numeroAutorizacion=" + numeroAutorizacion + ", afiliado=" + afiliado + ", anexo4=" + anexo4 + ", ipsSede=" + ipsSede + ", diagnostico=" + diagnostico + ", maEspecialidad=" + maEspecialidad + ", municipio=" + municipio + ", servicio=" + servicio + '}';
     }
-    
+
 }

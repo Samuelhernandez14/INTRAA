@@ -582,7 +582,6 @@
                 </p:scrollPanel>
             </p:dialog>
 
-
             <p:dialog header="Archivos anexos" widgetVar="dialogoVerArchivosAnexos" appendTo="@(body)" width="90%" modal="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVerArchivosAnexos">
@@ -601,11 +600,12 @@
                                 <h:outputText value="#{obj.nomAnexo}" />
                             </p:column>
 
-                            <p:column  headerText="Ruta del anexo"   filterMatchMode="contains">
-                                <p:commandButton value="Download" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);">
-                                    <p:fileDownload value="#{obj.rutAnexo}#{obj.nomAnexo}" />
-                                </p:commandButton> 
+                            <p:column filterBy="#{obj.rutAnexo}" headerText="Ruta del anexo"   filterMatchMode="contains">
+                                <p:commandButton rendered="#{contratoIpsBean.accionAdicional7}" title="Descargar" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
+                                    <p:fileDownload value="#{contratoIpsBean.descargarAdjunto(anex.ruta, anex.nombre)}" />
+                                </p:commandButton>
                             </p:column>
+
 
                             <p:column filterBy="#{obj.fecAnexo}" headerText="Fecha del anexo"   filterMatchMode="contains">
                                 <h:outputText value="#{obj.fecAnexo}">
