@@ -60,6 +60,7 @@ public class CentroReguladorServicioImpl extends AccionesBO implements CentroReg
                     ver(bean);
                     break;
                 case Url.ACCION_ADICIONAL_2:
+                    ver(bean);
                     break;
                 case Url.ACCION_ADICIONAL_3:
                     break;

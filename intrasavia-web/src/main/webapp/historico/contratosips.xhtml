@@ -600,9 +600,9 @@
                                 <h:outputText value="#{obj.nomAnexo}" />
                             </p:column>
 
-                            <p:column filterBy="#{obj.rutAnexo}" headerText="Ruta del anexo"   filterMatchMode="contains">
-                                <p:commandButton rendered="#{contratoIpsBean.accionAdicional7}" title="Descargar" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
-                                    <p:fileDownload value="#{contratoIpsBean.descargarAdjunto(anex.ruta, anex.nombre)}" />
+                            <p:column headerText="Ruta del anexo"   >
+                                <p:commandButton rendered="#{contratoIpsBean.accionAdicional7}" value="Descargar" title="Descargar" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
+                                    <p:fileDownload value="#{contratoIpsBean.descargarAdjunto(obj.rutAnexo, obj.nomAnexo)}" />
                                 </p:commandButton>
                             </p:column>
 

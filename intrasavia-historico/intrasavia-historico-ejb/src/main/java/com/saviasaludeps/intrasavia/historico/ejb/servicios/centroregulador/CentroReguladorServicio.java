@@ -29,6 +29,7 @@ import com.saviasaludeps.intrasavia.historico.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaDiagnosticos;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaEspecialidades;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaMunicipios;
+import com.saviasaludeps.intrasavia.historico.ejb.servicios.contratos.ContratoIpsServicio;
 import com.saviasaludeps.intrasavia.negocio.historico.CentroReguladorRemoto;
 import java.util.ArrayList;
 import java.util.List;
@@ -282,7 +283,7 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
         obj.setIpsSede(castEntidadNegocio(ent.getIdIpsSede()));
         obj.setMunicipio(castEntidadNegocio(ent.getIdMunicipio()));
         obj.setCrAccionesList(castEntidadNegocio4(ent.getCrAccionesList()));
-//        obj.setCrContactosAnexosList(castEntidadNegocio(ent.getCrContactosAnexosList()));
+        obj.setCrContactosAnexosList(castEntidadNegocio(ent.getCrContactosAnexosList()));
 //        obj.setCrContactosFallidosList(castEntidadNegocio2(ent.getCrContactosFallidosList()));
 //        obj.setCrContactosDatosClinicosList(castEntidadNegocio3(ent.getCrContactosDatosClinicosList()));
 
@@ -452,7 +453,15 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
         List<CrContactoAnexo> objList = new ArrayList<>();
         for (CrContactosAnexos ent : entList) {
             CrContactoAnexo obj = new CrContactoAnexo();
-
+            obj.setId(ent.getIdContactoAnexo());
+            obj.setNumContacto(ent.getNumContacto());
+            obj.setNomUsuario(ent.getNomUsuario());
+            obj.setTipoAnexo(ent.getTipoAnexo());
+            obj.setRutAnexo(ent.getRutAnexo());
+            obj.setNomAnexo(ent.getNomAnexo());
+            obj.setFecAnexo(ent.getFecAnexo());
+            obj.setObsAnexo(ent.getObsAnexo());
+            obj.setMaTipoAnexo(ContratoIpsServicio.castEntidadNegocio(ent.getIdTipoAnexo()));
             objList.add(obj);
         }
         return objList;

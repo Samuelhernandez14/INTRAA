@@ -34,6 +34,7 @@
                         </f:facet>    
                         <p:commandButton rendered="#{centroReguladorBean.accionVer}" title="Ver" actionListener="#{centroReguladorBean.ver(obj.id)}" icon="ui-icon-search"/>
                         <p:commandButton rendered="#{centroReguladorBean.accionAdicional1}" title="Ver bitácora" actionListener="#{centroReguladorBean.verBitacora(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{centroReguladorBean.accionAdicional2}" title="Archivos anexos" actionListener="#{centroReguladorBean.verArchivosAnexos(obj.id)}" icon="ui-icon-lightbulb"/>
                     </p:column>
 
                     <p:column width="120" headerText="Contacto" sortBy="#{obj.contacto.numContacto}" filterBy="#{obj.contacto.numContacto}">
@@ -296,59 +297,93 @@
                                     <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                 </h:outputText>
                             </p:column>
-                            
+
                             <p:column width="120" filterBy="#{obj.otraIps}" headerText="IPS"   filterMatchMode="contains">
                                 <h:outputText value="#{obj.otraIps}" />
                             </p:column>
-                            
+
                             <p:column width="120" filterBy="#{obj.fecLlegadaIps}" headerText="Fecha llegada a la IPS"   filterMatchMode="contains">
                                 <h:outputText value="#{obj.fecLlegadaIps}" >
                                     <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                 </h:outputText>
                             </p:column>
-                            
+
                             <p:column width="120" filterBy="#{obj.municipio.codMunicipio}" headerText="Municipio"   filterMatchMode="contains">
                                 <h:outputText value="#{obj.municipio.codMunicipio}" />
                             </p:column>
-                            
+
                             <p:column width="120" filterBy="#{obj.medico}" headerText="Medico"   filterMatchMode="contains">
                                 <h:outputText value="#{obj.medico}" />
                             </p:column>
-                            
+
                             <p:column width="200" filterBy="#{obj.respuesta}" headerText="Respuesta"   filterMatchMode="contains">
                                 <h:outputText value="#{obj.respuesta}" />
                             </p:column>
-                            
+
                             <p:column width="120" filterBy="#{obj.remitido}" headerText="Remitido"   filterMatchMode="contains">
                                 <h:outputText value="#{obj.remitido}" />
                             </p:column>
-                            
+
                             <p:column  width="120"  headerText="Acepta remisión" >
                                 <h:outputText value="#{obj.aceptaRemisionString}" />
                             </p:column>
-                            
+
                             <p:column  width="120" headerText="Recibe paciente">
                                 <h:outputText value="#{obj.recibePacienteString}" />
                             </p:column>
-                            
+
                             <p:column width="120" filterBy="#{obj.estadoRemision}" headerText="Estado remisión"   filterMatchMode="contains">
                                 <h:outputText value="#{obj.estadoRemision}" />
                             </p:column>
-                            
+
                             <p:column width="120" filterBy="#{obj.motivoCierre}" headerText="Motivo de cierre"   filterMatchMode="contains">
                                 <h:outputText value="#{obj.motivoCierre}" />
                             </p:column>
-                            
+
                             <p:column width="120" filterBy="#{obj.motivoCancelacion}" headerText="Motivo de cancelación"   filterMatchMode="contains">
                                 <h:outputText value="#{obj.motivoCancelacion}" />
                             </p:column>
-                            
+
                             <p:column width="120" filterBy="#{obj.obsAccion}" headerText="Observación"   filterMatchMode="contains">
                                 <h:outputText value="#{obj.obsAccion}" />
                             </p:column>
-                            
+
                             <p:column width="120" filterBy="#{obj.nomUsuarioAccion}" headerText="Nombre de usuario"   filterMatchMode="contains">
                                 <h:outputText value="#{obj.nomUsuarioAccion}" />
+                            </p:column>
+                        </p:dataTable>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+
+            <p:dialog header="Archivos anexos" widgetVar="dialogoVerArchivosAnexos" appendTo="@(body)" width="90%" modal="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmVerArchivosAnexos">
+                        <p:dataTable var="obj" value="#{centroReguladorBean.objeto.contacto.crContactosAnexosList}" widgetVar="anexoTable"
+                                     emptyMessage="No se encontraron detalle de servicios con los criterios dados" filteredValue="#{centroReguladorBean.objetoFilter2}">
+
+                            <p:column filterBy="#{obj.tipoAnexo}" headerText="Tipo de anexo"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.tipoAnexo}"/>
+                            </p:column>
+
+                            <p:column filterBy="#{obj.fecAnexo}" headerText="Fecha del anexo"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.fecAnexo}">
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </h:outputText>
+                            </p:column>
+
+                            <p:column filterBy="#{obj.nomAnexo}" headerText="Nombre anexo"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.nomAnexo}" />
+                            </p:column>
+
+                            <p:column  headerText="Ruta del anexo">
+                                <p:commandButton rendered="#{centroReguladorBean.accionAdicional3}" value="Descargar"  title="Descargar" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
+                                    <p:fileDownload value="#{centroReguladorBean.descargarAdjunto(obj.rutAnexo, obj.nomAnexo)}" />
+                                </p:commandButton>
+                            </p:column>
+
+                            <p:column filterBy="#{obj.obsAnexo}" headerText="Observación"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.obsAnexo}"/>
                             </p:column>
                         </p:dataTable>
                     </h:form>

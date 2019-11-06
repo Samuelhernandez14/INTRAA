@@ -286,9 +286,9 @@
                                     <h:outputText value="#{obj.tipoAnexo.nomTipoAnexo}" />
                                 </p:column>
 
-                                <p:column filterBy="#{obj.rutAnexo}" headerText="Ruta del anexo"   filterMatchMode="contains">
-                                    <p:commandButton rendered="#{autorizacionBean.accionAdicional2}" title="Descargar" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
-                                        <p:fileDownload value="#{autorizacionBean.descargarAdjunto(anex.ruta, anex.nombre)}" />
+                                <p:column  headerText="Ruta del anexo">
+                                    <p:commandButton rendered="#{autorizacionBean.accionAdicional2}" value="Descargar" title="Descargar" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
+                                        <p:fileDownload value="#{autorizacionBean.descargarAdjunto(obj.rutAnexo, obj.nomAnexo)}" />
                                     </p:commandButton>
                                 </p:column>
 
@@ -333,8 +333,8 @@
                                     <h:outputText value="#{obj.tipoAnexo.nomTipoAnexo}" />
                                 </p:column>
 
-                                <p:commandButton rendered="#{tutelaBean.accionAdicional2}" title="Descargar" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
-                                    <p:fileDownload value="#{autorizacionBean.descargarAdjunto(anex.ruta, anex.nombre)}" />
+                                <p:commandButton rendered="#{tutelaBean.accionAdicional2}" value="Descargar" title="Descargar" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
+                                    <p:fileDownload value="#{autorizacionBean.descargarAdjunto(obj.rutAnexo, obj.nomAnexo)}" />
                                 </p:commandButton>
 
                                 <p:column filterBy="#{obj.nomAnexo}" headerText="Nombre del anexo"   filterMatchMode="contains">

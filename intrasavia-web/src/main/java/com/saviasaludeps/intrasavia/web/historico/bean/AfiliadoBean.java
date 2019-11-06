@@ -10,11 +10,19 @@ import com.saviasaludeps.intrasavia.web.gestion.bean.*;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliado;
+import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoAnexo;
+import com.saviasaludeps.intrasavia.dominio.historico.CrAccion;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.web.historico.servicio.AfiliadoServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -22,8 +30,10 @@ import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import org.primefaces.context.RequestContext;
+import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
+import org.primefaces.model.StreamedContent;
 
 /**
  *
@@ -36,6 +46,7 @@ public class AfiliadoBean extends Url {
     private AfiliadoServicioIface vendedorServicio;
     private AfAfiliado objeto;
     private List<AfAfiliado> registros;
+    private List<AfAfiliadoAnexo> objetoFilter;
     private LazyDataModel<AfAfiliado> lazyAfiliado;
 
     private List<Contrato> listaContratos;
@@ -252,6 +263,14 @@ public class AfiliadoBean extends Url {
             return "";
         }
     }
+
+    public List<AfAfiliadoAnexo> getObjetoFilter() {
+        return objetoFilter;
+    }
+
+    public void setObjetoFilter(List<AfAfiliadoAnexo> objetoFilter) {
+        this.objetoFilter = objetoFilter;
+    }
     
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
@@ -266,25 +285,37 @@ public class AfiliadoBean extends Url {
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
         procesoFinal();
     }
-    public void verPlan(int _id) {
+    
+    public void verArchivosAnexos(int _id) {
         getObjeto().setId(_id);
-        super.setAccion(ACCION_VER);
+        super.setAccion(ACCION_ADICIONAL_1);
         getAfiliadoServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVerPlan");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVerPlan').show()");
+        if (this.objeto.getAfAfiliadosAnexosList() != null && this.objeto.getAfAfiliadosAnexosList().size() > 0) {
+            RequestContext.getCurrentInstance().update("frmVerArchivosAnexos");
+            RequestContext.getCurrentInstance().execute("PF('dialogoVerArchivosAnexos').show()");
+        } else {
+            addMensaje("No hay información archivos anexos");
+        } 
         procesoFinal();
     }
     
-    public void verPortabilidades(int _id) {
-        getObjeto().setId(_id);
-        super.setAccion(ACCION_VER);
-        getAfiliadoServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVerPortabilidades");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVerPortabilidades').show()");
-        procesoFinal();
+    public StreamedContent descargarAdjunto(String ruta, String nombre) {
+        StreamedContent streamedContent2 = null;
+        try {
+            String archivo = ruta + nombre;
+//            archivo = "E:\\SERVICIOS\\intersavia\\adjuntos_enviar\\envio_01.pdf";
+            Path path = Paths.get(archivo);
+            byte[] bytes = Files.readAllBytes(path);
+            InputStream stream = new ByteArrayInputStream(bytes);
+            stream.mark(0); //remember to this position!
+            streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", nombre);
+        } catch (IOException ex) {
+            streamedContent2 = null;
+        }
+        return streamedContent2;
     }
-    
 
+    
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getAfiliadoServicio().Accion(this);
