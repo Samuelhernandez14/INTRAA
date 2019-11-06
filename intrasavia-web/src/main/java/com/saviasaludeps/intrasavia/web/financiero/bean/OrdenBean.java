@@ -512,6 +512,7 @@ public class OrdenBean extends Url implements Serializable{
 
     public void inicialEncabezadoCrear() {
         objeto.setValorDescuento(0);
+        objeto.setValorAdicional(0);
         objeto.setValorImpuestoConsumo(0);
         objeto.setValorRetefuente(0);
         objeto.setPorcentajeRetefuente(0);
@@ -534,7 +535,7 @@ public class OrdenBean extends Url implements Serializable{
             valorSinIva += det.getSubTotal();
             valorIva += det.getValorIva();
         }
-        subTotal = valorSinIva - objeto.getValorDescuento();
+        subTotal = valorSinIva - objeto.getValorDescuento() + objeto.getValorAdicional();
         total = subTotal + valorIva + objeto.getValorImpuestoConsumo() - objeto.getValorRetefuente();
 
         objeto.setSubTotalSinIva(valorSinIva);

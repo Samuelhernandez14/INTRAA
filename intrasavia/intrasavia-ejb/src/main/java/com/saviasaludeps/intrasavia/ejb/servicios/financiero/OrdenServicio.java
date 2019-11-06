@@ -309,6 +309,7 @@ public class OrdenServicio extends GenericoServicio implements OrdenLocal, Orden
         //Valores finales
         obj.setSubTotal(per.getSubTotal().doubleValue());
         obj.setValorDescuento(per.getValorDescuento().doubleValue());
+        obj.setValorAdicional(per.getValorAdicional().doubleValue());
         obj.setSubTotalSinIva(per.getSubTotalSinIva().doubleValue());
         obj.setPorcentajeRetefuente(per.getPorcentajeRetefuente());
         obj.setValorRetefuente(per.getValorRetefuente().doubleValue());
@@ -356,6 +357,7 @@ public class OrdenServicio extends GenericoServicio implements OrdenLocal, Orden
         //Valores finales
         obj.setSubTotal(per.getSubTotal().doubleValue());
         obj.setValorDescuento(per.getValorDescuento().doubleValue());
+        obj.setValorAdicional(per.getValorAdicional().doubleValue());
         obj.setSubTotalSinIva(per.getSubTotalSinIva().doubleValue());
         obj.setPorcentajeRetefuente(per.getPorcentajeRetefuente());
         obj.setValorRetefuente(per.getValorRetefuente().doubleValue());
@@ -395,6 +397,7 @@ public class OrdenServicio extends GenericoServicio implements OrdenLocal, Orden
         //Valores finales
         per.setSubTotal(BigDecimal.valueOf(obj.getSubTotal()));
         per.setValorDescuento(BigDecimal.valueOf(obj.getValorDescuento()));
+        per.setValorAdicional(BigDecimal.valueOf(obj.getValorAdicional()));
         per.setSubTotalSinIva(BigDecimal.valueOf(obj.getSubTotalSinIva()));
         per.setPorcentajeRetefuente(obj.getPorcentajeRetefuente());
         per.setValorRetefuente(BigDecimal.valueOf(obj.getValorRetefuente()));

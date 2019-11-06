@@ -38,6 +38,7 @@ public class Orden extends Auditoria {
     private String observacion;
     private double subTotalSinIva;
     private double valorDescuento;
+    private double valorAdicional;
     private double subTotal;
     private int porcentajeImpuestoConsumo;
     private double valorImpuestoConsumo;
@@ -182,6 +183,15 @@ public class Orden extends Auditoria {
         this.valorDescuento = valorDescuento;
     }
 
+    public double getValorAdicional() {
+        return valorAdicional;
+    }
+
+    public void setValorAdicional(double valorAdicional) {
+        this.valorAdicional = valorAdicional;
+    }
+
+
     public double getSubTotal() {
         return subTotal;
     }
@@ -320,7 +330,7 @@ public class Orden extends Auditoria {
 
     @Override
     public String toString() {
-        return "Orden{" + "id=" + id + ", tipoOrden=" + maeTipoOrden + ", fechaOrden=" + fechaOrden + ", actaTipo=" + maeActaTipo + ", actaNumero=" + actaNumero + ", actaFecha=" + actaFecha + ", objeto=" + objeto + ", observacion=" + observacion + ", subTotalSinIva=" + subTotalSinIva + ", valorDescuento=" + valorDescuento + ", subTotal=" + subTotal + ", porcentajeImpuestoConsumo=" + porcentajeImpuestoConsumo + ", valorImpuestoConsumo=" + valorImpuestoConsumo + ", porcentajeRetefuente=" + porcentajeRetefuente + ", valorRetefuente=" + valorRetefuente + ", valorIva=" + valorIva + ", total=" + total + ", anticipo=" + anticipo + ", plazo=" + plazo + ", solicito=" + solicito + ", reviso=" + reviso + ", aprobo=" + aprobo + ", area=" + area + ", empresa=" + empresa + ", proveedor=" + proveedor + ", listaOrdenDetalles=" + listaOrdenDetalles + '}';
+        return "Orden{" + "id=" + id + ", tipoOrden=" + maeTipoOrden + ", fechaOrden=" + fechaOrden + ", actaTipo=" + maeActaTipo + ", actaNumero=" + actaNumero + ", actaFecha=" + actaFecha + ", objeto=" + objeto + ", observacion=" + observacion + ", subTotalSinIva=" + subTotalSinIva + ", valorDescuento=" + valorDescuento + ", valorAdicional=" + valorAdicional + ", subTotal=" + subTotal + ", porcentajeImpuestoConsumo=" + porcentajeImpuestoConsumo + ", valorImpuestoConsumo=" + valorImpuestoConsumo + ", porcentajeRetefuente=" + porcentajeRetefuente + ", valorRetefuente=" + valorRetefuente + ", valorIva=" + valorIva + ", total=" + total + ", anticipo=" + anticipo + ", plazo=" + plazo + ", solicito=" + solicito + ", reviso=" + reviso + ", aprobo=" + aprobo + ", area=" + area + ", empresa=" + empresa + ", proveedor=" + proveedor + ", listaOrdenDetalles=" + listaOrdenDetalles + '}';
     }
 
 }

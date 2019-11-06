@@ -29,7 +29,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author jgramirez
  */
 @Entity
 @Table(name = "usuarios")
@@ -56,7 +56,6 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Usuarios.findByTerminalModifica", query = "SELECT u FROM Usuarios u WHERE u.terminalModifica = :terminalModifica")
     , @NamedQuery(name = "Usuarios.findByFechaHoraModifica", query = "SELECT u FROM Usuarios u WHERE u.fechaHoraModifica = :fechaHoraModifica")})
 public class Usuarios implements Serializable {
-
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -396,6 +395,5 @@ public class Usuarios implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.Usuarios[ id=" + id + " ]";
     }
-
     
 }
