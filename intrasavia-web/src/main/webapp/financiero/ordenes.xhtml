@@ -255,12 +255,15 @@
                                 <p:column styleClass="ui-widget-header" colspan="2">
                                     <p:outputLabel value="Descuento" />
                                 </p:column>
-                                <p:column styleClass="ui-widget-header" >
 
+                                <p:column styleClass="ui-widget-header" >
+                                    <p:outputLabel value="Otros valores"/>
                                 </p:column>
+
                                 <p:column styleClass="ui-widget-header" >
                                     <p:outputLabel value="SubTotal"/>
                                 </p:column>
+
                             </p:row>
                             <p:row>                            
                                 <p:column colspan="2">
@@ -273,9 +276,13 @@
                                         <f:convertNumber currencySymbol = "$ " type = "currency" />
                                     </p:outputLabel>
                                 </p:column>
-                                <p:column>
 
+                                <p:column colspan="1">
+                                    <p:outputLabel value="#{ordenBean.objeto.valorAdicional}">
+                                        <f:convertNumber currencySymbol = "$ " type = "currency" />
+                                    </p:outputLabel>
                                 </p:column>
+
                                 <p:column>
                                     <p:outputLabel id="valorSubtotalGeneral" style="font-weight: bold;" value="#{ordenBean.objeto.subTotal}" >
                                         <f:convertNumber currencySymbol = "$ " type = "currency" />
@@ -544,9 +551,11 @@
                                 <p:column styleClass="ui-widget-header" colspan="2">
                                     <p:outputLabel value="Descuento" for="valorDescuento" />
                                 </p:column>
-                                <p:column styleClass="ui-widget-header" >
 
+                                <p:column styleClass="ui-widget-header" colspan="1">
+                                    <p:outputLabel value="Otros valores" for="valorDescuento" />
                                 </p:column>
+
                                 <p:column styleClass="ui-widget-header" >
                                     <p:outputLabel value="SubTotal"/>
                                 </p:column>
@@ -562,9 +571,13 @@
                                         <p:ajax event="change" listener="#{ordenBean.calculoValores}" />
                                     </p:inputNumber>
                                 </p:column>
-                                <p:column>
-
+                                
+                                  <p:column colspan="1">
+                                      <p:inputNumber required="true" symbol="$ " id="otrosValores" label="Otros valores" value="#{ordenBean.objeto.valorAdicional}" decimalPlaces="2" minValue="0.00" maxValue="999999999.99" size="20" >
+                                        <p:ajax event="change" listener="#{ordenBean.calculoValores}" />
+                                    </p:inputNumber>
                                 </p:column>
+                               
                                 <p:column>
                                     <p:outputLabel id="valorSubtotalGeneral" style="font-weight: bold;" value="#{ordenBean.objeto.subTotal}" >
                                         <f:convertNumber currencySymbol = "$ " type = "currency" />
@@ -835,9 +848,10 @@
                                 <p:column styleClass="ui-widget-header" colspan="2">
                                     <p:outputLabel value="Descuento" for="valorDescuento" />
                                 </p:column>
-                                <p:column styleClass="ui-widget-header" >
-
+                                 <p:column styleClass="ui-widget-header" colspan="1">
+                                    <p:outputLabel value="Otros valores" for="otrosValores" />
                                 </p:column>
+                              
                                 <p:column styleClass="ui-widget-header" >
                                     <p:outputLabel value="SubTotal"/>
                                 </p:column>
@@ -853,8 +867,10 @@
                                         <p:ajax event="change" listener="#{ordenBean.calculoValores}" />
                                     </p:inputNumber>
                                 </p:column>
-                                <p:column>
-
+                              <p:column colspan="1">
+                                  <p:inputNumber required="true" symbol="$ " id="otrosValores" label="Otros valores" value="#{ordenBean.objeto.valorAdicional}" decimalPlaces="2" minValue="0.00" maxValue="999999999.99" size="20" >
+                                        <p:ajax event="change" listener="#{ordenBean.calculoValores}" />
+                                    </p:inputNumber>
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel id="valorSubtotalGeneral" style="font-weight: bold;" value="#{ordenBean.objeto.subTotal}" >

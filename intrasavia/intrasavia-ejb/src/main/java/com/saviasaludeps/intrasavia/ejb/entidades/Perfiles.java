@@ -28,7 +28,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author jgramirez
  */
 @Entity
 @Table(name = "perfiles")
@@ -46,7 +46,6 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Perfiles.findByTerminalModifica", query = "SELECT p FROM Perfiles p WHERE p.terminalModifica = :terminalModifica")
     , @NamedQuery(name = "Perfiles.findByFechaHoraModifica", query = "SELECT p FROM Perfiles p WHERE p.fechaHoraModifica = :fechaHoraModifica")})
 public class Perfiles implements Serializable {
-
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -255,5 +254,5 @@ public class Perfiles implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.Perfiles[ id=" + id + " ]";
     }
-  
+    
 }
