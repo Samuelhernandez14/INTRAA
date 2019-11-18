@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.web.historico.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.historico.AuAnexo4Obj;
+import com.saviasaludeps.intrasavia.negocio.administracion.HistDescargasRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.historico.AutorizacionRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
@@ -23,9 +24,13 @@ public class AutorizacionServicioImpl extends AccionesBO implements Autorizacion
     private AutorizacionRemoto getAutorizacionRemotoHistorico() throws Exception {
         return (AutorizacionRemoto) RemotoEJB.getEJBRemotoHistorico("AutorizacionServicio", AutorizacionRemoto.class.getName());
     }
-    
+
     private MaestroRemoto getMaestroRemoto() throws Exception {
         return (MaestroRemoto) RemotoEJB.getEJBRemoto("MaestroServicio", MaestroRemoto.class.getName());
+    }
+
+    private HistDescargasRemoto getHistDescargasRemoto() throws Exception {
+        return (HistDescargasRemoto) RemotoEJB.getEJBRemoto("HistDescargasServicio", HistDescargasRemoto.class.getName());
     }
 
     @Override
@@ -54,11 +59,15 @@ public class AutorizacionServicioImpl extends AccionesBO implements Autorizacion
                     borrar(bean);
                     break;
                 case Url.ACCION_ADICIONAL_1:
-                    extraer(bean);
+                    extraerList(bean);
                     break;
                 case Url.ACCION_ADICIONAL_2:
                     break;
                 case Url.ACCION_ADICIONAL_3:
+                    extraer(bean);
+                    break;
+                case Url.ACCION_ADICIONAL_4:
+                    cancelarExtraer(bean);
                     break;
                 default:
                     break;
@@ -152,20 +161,39 @@ public class AutorizacionServicioImpl extends AccionesBO implements Autorizacion
     @Override
     public void cargaInial(AutorizacionBean bean) {
         try {
-           bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO));
-           bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(Maestro.TIPO_DOCUMENTO));
+            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO));
+            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(Maestro.TIPO_DOCUMENTO));
         } catch (Exception ex) {
         }
     }
 
     private void extraer(AutorizacionBean bean) {
         try {
-            getAutorizacionRemotoHistorico().extracion(bean.getParamConsulta());
+            if (!getHistDescargasRemoto().existeRegistro(bean.getParamConsulta())) {
+                getAutorizacionRemotoHistorico().extracion(bean.getParamConsulta());
+            } else {
+                bean.addError("Esta en ejecución una extracción");
+            }
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void extraerList(AutorizacionBean bean) {
+        try {
+            bean.setListaDescargas(getHistDescargasRemoto().consultarLista(bean.getParamConsulta()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
     
-
+    private void cancelarExtraer(AutorizacionBean bean) {
+        try {
+            getHistDescargasRemoto().actualizar(bean.getObjetoDescarga());
+            bean.addMensaje("Se cancelo la extracción de manera exitosa");
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
 
 }

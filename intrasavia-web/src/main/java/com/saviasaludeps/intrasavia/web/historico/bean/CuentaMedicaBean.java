@@ -106,6 +106,8 @@ public class CuentaMedicaBean extends Url {
     @PostConstruct
     public void postConstruct() {
         getCuentaMedicaServicio().cargaInial(this);
+        super.setAccion(Url.ACCION_LISTAR);
+        procesoFinal();
     }
 
     public CmCuentaMedica getObjeto() {

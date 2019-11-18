@@ -52,7 +52,7 @@ public class CtcBean extends Url {
 
     public CtcBean() {
         this.objeto = new CtCtcProcedimiento();
-        Modulo mod = super.validarModulo(Modulo.ID_MIPRES);
+        Modulo mod = super.validarModulo(Modulo.ID_CTC);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
@@ -98,6 +98,8 @@ public class CtcBean extends Url {
     @PostConstruct
     public void postConstruct() {
         getCtcServicio().cargaInial(this);
+        super.setAccion(Url.ACCION_LISTAR);
+        procesoFinal();
     }
 
     public CtCtcProcedimiento getObjeto() {

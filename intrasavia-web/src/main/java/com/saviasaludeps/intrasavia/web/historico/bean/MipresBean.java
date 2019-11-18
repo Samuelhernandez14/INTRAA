@@ -108,6 +108,8 @@ public class MipresBean extends Url {
     @PostConstruct
     public void postConstruct() {
         getMipresServicio().cargaInial(this);
+        super.setAccion(Url.ACCION_LISTAR);
+        procesoFinal();
     }
 
     public CtMipresPrescripcionObj getObjeto() {

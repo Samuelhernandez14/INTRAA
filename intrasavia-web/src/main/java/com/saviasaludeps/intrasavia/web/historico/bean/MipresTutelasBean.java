@@ -52,7 +52,7 @@ public class MipresTutelasBean extends Url {
 
     public MipresTutelasBean() {
         this.objeto = new CtMipresPrescripcionTutela();
-        Modulo mod = super.validarModulo(Modulo.ID_MIPRES);
+        Modulo mod = super.validarModulo(Modulo.ID_MIPRES_TUTELAS);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
         } else {

@@ -110,6 +110,8 @@ public class AfiliadoBean extends Url {
     @PostConstruct
     public void postConstruct() {
         getAfiliadoServicio().cargaInial(this);
+        super.setAccion(Url.ACCION_LISTAR);
+        procesoFinal();
     }
 
     public AfAfiliado getObjeto() {

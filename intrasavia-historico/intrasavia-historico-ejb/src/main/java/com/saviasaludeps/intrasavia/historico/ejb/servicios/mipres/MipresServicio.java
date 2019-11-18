@@ -509,24 +509,26 @@ public class MipresServicio extends GenericoServicio implements MipresLocal, Mip
 
     public static MaServicio castEntidadNegocio(MaServicios ent) {
         MaServicio obj = new MaServicio();
-        obj.setId(ent.getIdServicio());
-        obj.setCodServicio(ent.getCodServicio());
-        obj.setCodGrupo(ent.getCodGrupo());
-        obj.setNomServicio(ent.getNomServicio());
-        obj.setAbreviatura(ent.getAbreviatura());
-        obj.setCodEntidad(ent.getCodEntidad());
-        obj.setClasificacionContable(ent.getClasificacionContable());
-        obj.setAplicaEspecialidad(ent.getAplicaEspecialidad());
-        obj.setCodEntidadSinPuntos(ent.getCodEntidadSinPuntos());
-        obj.setComplejidad(ent.getComplejidad());
-        obj.setRegistroSanitario(ent.getRegistroSanitario());
-        obj.setTipoServicio(ent.getTipoServicio());
-        obj.setEstadoServicio(ent.getEstadoServicio());
-        obj.setCum(ent.getCum());
-        obj.setObsServicio(ent.getObsServicio());
-        obj.setFormulaMagistral(ent.getFormulaMagistral());
-        obj.setVitalDisponible(ent.getVitalDisponible());
-        obj.setDescTecnologia(ent.getDescTecnologia());
+        if (ent != null) {
+            obj.setId(ent.getIdServicio());
+            obj.setCodServicio(ent.getCodServicio());
+            obj.setCodGrupo(ent.getCodGrupo());
+            obj.setNomServicio(ent.getNomServicio());
+            obj.setAbreviatura(ent.getAbreviatura());
+            obj.setCodEntidad(ent.getCodEntidad());
+            obj.setClasificacionContable(ent.getClasificacionContable());
+            obj.setAplicaEspecialidad(ent.getAplicaEspecialidad());
+            obj.setCodEntidadSinPuntos(ent.getCodEntidadSinPuntos());
+            obj.setComplejidad(ent.getComplejidad());
+            obj.setRegistroSanitario(ent.getRegistroSanitario());
+            obj.setTipoServicio(ent.getTipoServicio());
+            obj.setEstadoServicio(ent.getEstadoServicio());
+            obj.setCum(ent.getCum());
+            obj.setObsServicio(ent.getObsServicio());
+            obj.setFormulaMagistral(ent.getFormulaMagistral());
+            obj.setVitalDisponible(ent.getVitalDisponible());
+            obj.setDescTecnologia(ent.getDescTecnologia());
+        }
         return obj;
     }
 
@@ -739,7 +741,7 @@ public class MipresServicio extends GenericoServicio implements MipresLocal, Mip
                         case "documentoPaciente":
                             strQuery += "AND c.documentoPaciente like '" + (String) e.getValue() + "%' ";
                             break;
-                            case "primerNombrePaciente":
+                        case "primerNombrePaciente":
                             strQuery += "AND concat(c.primerNombrePaciente, ' ', c.segundoNombrePaciente, ' ', c.primerApellidoPaciente, ' ', c.segundoApellidoPaciente) like '%" + (String) e.getValue() + "%' ";
                             break;
                         case "numeroFallo":
@@ -796,7 +798,7 @@ public class MipresServicio extends GenericoServicio implements MipresLocal, Mip
                         case "documentoPaciente":
                             strQuery += "AND c.documentoPaciente like '" + (String) e.getValue() + "%' ";
                             break;
-                            case "primerNombrePaciente":
+                        case "primerNombrePaciente":
                             strQuery += "AND concat(c.primerNombrePaciente, ' ', c.segundoNombrePaciente, ' ', c.primerApellidoPaciente, ' ', c.segundoApellidoPaciente) like '%" + (String) e.getValue() + "%' ";
                             break;
                         case "numeroFallo":
@@ -835,7 +837,6 @@ public class MipresServicio extends GenericoServicio implements MipresLocal, Mip
         return listResult;
     }
 
-    
     private CtMipresPrescripcionTutela castEntidadNegocio(CtMipresPrescripcionTutelas ent) {
         CtMipresPrescripcionTutela obj = new CtMipresPrescripcionTutela();
         obj.setId(ent.getIdMipresPrescripcionTutela());

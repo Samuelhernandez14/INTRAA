@@ -9,9 +9,11 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliado;
 import com.saviasaludeps.intrasavia.dominio.historico.CrContacto;
 import com.saviasaludeps.intrasavia.dominio.historico.CrContactoDatoClinico;
+import com.saviasaludeps.intrasavia.negocio.administracion.HistDescargasRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.historico.CentroReguladorRemoto;
 import com.saviasaludeps.intrasavia.negocio.historico.CentroReguladorRemoto;
+import com.saviasaludeps.intrasavia.web.historico.bean.AutorizacionBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -26,9 +28,13 @@ public class CentroReguladorServicioImpl extends AccionesBO implements CentroReg
     private CentroReguladorRemoto getCentroReguladorRemotoHistorico() throws Exception {
         return (CentroReguladorRemoto) RemotoEJB.getEJBRemotoHistorico("CentroReguladorServicio", CentroReguladorRemoto.class.getName());
     }
-    
+
     private MaestroRemoto getMaestroRemoto() throws Exception {
         return (MaestroRemoto) RemotoEJB.getEJBRemoto("MaestroServicio", MaestroRemoto.class.getName());
+    }
+    
+    private HistDescargasRemoto getHistDescargasRemoto() throws Exception {
+        return (HistDescargasRemoto) RemotoEJB.getEJBRemoto("HistDescargasServicio", HistDescargasRemoto.class.getName());
     }
 
     @Override
@@ -63,6 +69,15 @@ public class CentroReguladorServicioImpl extends AccionesBO implements CentroReg
                     ver(bean);
                     break;
                 case Url.ACCION_ADICIONAL_3:
+                    break;
+                case Url.ACCION_ADICIONAL_4:
+                    extraerList(bean);
+                    break;
+                case Url.ACCION_ADICIONAL_5:
+                    extraer(bean);
+                    break;
+                case Url.ACCION_ADICIONAL_6:
+                    cancelarExtraer(bean);
                     break;
                 default:
                     break;
@@ -134,6 +149,35 @@ public class CentroReguladorServicioImpl extends AccionesBO implements CentroReg
             bean.addError(e.getMessage());
         }
     }
+    
+    private void extraer(CentroReguladorBean bean) {
+        try {
+            if (!getHistDescargasRemoto().existeRegistro(bean.getParamConsulta())) {
+                getCentroReguladorRemotoHistorico().extracion(bean.getParamConsulta());
+            } else {
+                bean.addError("Esta en ejecución una extracción");
+            }
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void extraerList(CentroReguladorBean bean) {
+        try {
+            bean.setListaDescargas(getHistDescargasRemoto().consultarLista(bean.getParamConsulta()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void cancelarExtraer(CentroReguladorBean bean) {
+        try {
+            getHistDescargasRemoto().actualizar(bean.getObjetoDescarga());
+            bean.addMensaje("Se cancelo la extracción de manera exitosa");
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
 
     private void cargas(CentroReguladorBean bean) {
         try {
@@ -156,11 +200,10 @@ public class CentroReguladorServicioImpl extends AccionesBO implements CentroReg
     @Override
     public void cargaInial(CentroReguladorBean bean) {
         try {
-           bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO));
-           bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(Maestro.TIPO_DOCUMENTO));
+            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO));
+            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(Maestro.TIPO_DOCUMENTO));
         } catch (Exception ex) {
         }
     }
-
 
 }

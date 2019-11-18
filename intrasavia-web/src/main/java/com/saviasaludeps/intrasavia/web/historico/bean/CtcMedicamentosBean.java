@@ -52,7 +52,7 @@ public class CtcMedicamentosBean extends Url {
 
     public CtcMedicamentosBean() {
         this.objeto = new CtCtcMedicamento();
-        Modulo mod = super.validarModulo(Modulo.ID_MIPRES);
+        Modulo mod = super.validarModulo(Modulo.ID_CTC_MEDICAMENTOS);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
@@ -98,6 +98,8 @@ public class CtcMedicamentosBean extends Url {
     @PostConstruct
     public void postConstruct() {
         getCtcMedicamentosServicio().cargaInial(this);
+        super.setAccion(Url.ACCION_LISTAR);
+        procesoFinal();
     }
 
     public CtCtcMedicamento getObjeto() {

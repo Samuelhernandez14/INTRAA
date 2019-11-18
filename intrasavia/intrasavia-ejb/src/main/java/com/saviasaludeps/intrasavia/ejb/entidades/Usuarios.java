@@ -9,6 +9,7 @@ import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.Basic;
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -56,6 +57,9 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Usuarios.findByTerminalModifica", query = "SELECT u FROM Usuarios u WHERE u.terminalModifica = :terminalModifica")
     , @NamedQuery(name = "Usuarios.findByFechaHoraModifica", query = "SELECT u FROM Usuarios u WHERE u.fechaHoraModifica = :fechaHoraModifica")})
 public class Usuarios implements Serializable {
+
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId")
+    private List<HistDescargas> histDescargasList;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -394,6 +398,15 @@ public class Usuarios implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.Usuarios[ id=" + id + " ]";
+    }
+
+    @XmlTransient
+    public List<HistDescargas> getHistDescargasList() {
+        return histDescargasList;
+    }
+
+    public void setHistDescargasList(List<HistDescargas> histDescargasList) {
+        this.histDescargasList = histDescargasList;
     }
     
 }
