@@ -464,6 +464,7 @@ public class OrdenServicio extends GenericoServicio implements OrdenLocal, Orden
             obj.setTotal(ord.getTotal());
             obj.setAnticipo(ord.getAnticipo());
             obj.setPlazo(ord.getPlazo());
+            obj.setValor_adicional(ord.getValorAdicional());
 
             obj.setNombre_comercial(ord.getProveedor().getNombreComercial());
             obj.setContacto_proveedor(ord.getProveedor().getNombreRepresentante());
