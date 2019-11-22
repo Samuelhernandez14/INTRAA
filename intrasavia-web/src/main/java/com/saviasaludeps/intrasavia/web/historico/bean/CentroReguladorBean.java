@@ -399,7 +399,6 @@ public class CentroReguladorBean extends Url {
     public void extraer() {
         super.setAccion(Url.ACCION_ADICIONAL_5);
         getCentroReguladorServicio().Accion(this);
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
         verExtraer();
     }
 

@@ -6,9 +6,11 @@
 package com.saviasaludeps.intrasavia.web.historico.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliado;
 import com.saviasaludeps.intrasavia.dominio.historico.CrContacto;
 import com.saviasaludeps.intrasavia.dominio.historico.CrContactoDatoClinico;
+import com.saviasaludeps.intrasavia.dominio.historico.HistDescarga;
 import com.saviasaludeps.intrasavia.negocio.administracion.HistDescargasRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.historico.CentroReguladorRemoto;
@@ -18,6 +20,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.web.historico.bean.CentroReguladorBean;
+import java.util.Date;
 
 /**
  *
@@ -32,7 +35,7 @@ public class CentroReguladorServicioImpl extends AccionesBO implements CentroReg
     private MaestroRemoto getMaestroRemoto() throws Exception {
         return (MaestroRemoto) RemotoEJB.getEJBRemoto("MaestroServicio", MaestroRemoto.class.getName());
     }
-    
+
     private HistDescargasRemoto getHistDescargasRemoto() throws Exception {
         return (HistDescargasRemoto) RemotoEJB.getEJBRemoto("HistDescargasServicio", HistDescargasRemoto.class.getName());
     }
@@ -149,10 +152,19 @@ public class CentroReguladorServicioImpl extends AccionesBO implements CentroReg
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void extraer(CentroReguladorBean bean) {
         try {
             if (!getHistDescargasRemoto().existeRegistro(bean.getParamConsulta())) {
+                HistDescarga histDescarga = new HistDescarga();
+                histDescarga.setUsuariosId(new Usuario(bean.getParamConsulta().getUsuarioId()));
+                histDescarga.setTipo((int) bean.getParamConsulta().getParametroConsulta3());
+                histDescarga.setEstado(1);
+                histDescarga.setFechaHoraInicio(new Date());
+                histDescarga.setResgistrosTotal(getCentroReguladorRemotoHistorico().consultarCantidadLista(bean.getParamConsulta()));
+                int id = getHistDescargasRemoto().insertar(histDescarga);
+                histDescarga.setId(id);
+                bean.getParamConsulta().setParametroConsulta4(histDescarga);
                 getCentroReguladorRemotoHistorico().extracion(bean.getParamConsulta());
             } else {
                 bean.addError("Esta en ejecución una extracción");
@@ -169,7 +181,7 @@ public class CentroReguladorServicioImpl extends AccionesBO implements CentroReg
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void cancelarExtraer(CentroReguladorBean bean) {
         try {
             getHistDescargasRemoto().actualizar(bean.getObjetoDescarga());

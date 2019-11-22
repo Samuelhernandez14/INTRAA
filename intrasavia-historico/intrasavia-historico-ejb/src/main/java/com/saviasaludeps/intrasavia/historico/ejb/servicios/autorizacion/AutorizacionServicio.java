@@ -6,8 +6,6 @@
 package com.saviasaludeps.intrasavia.historico.ejb.servicios.autorizacion;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.GnConfiguracionObj;
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
-import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliado;
 import com.saviasaludeps.intrasavia.dominio.historico.AuAnexo3Obj;
@@ -836,15 +834,8 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
 
     public void extracionRun(ParamConsulta paramConsulta) throws java.lang.Exception {
         int segmento = 2000;
-        int cantidad = consultarCantidadLista(paramConsulta);
-        HistDescarga histDescarga = new HistDescarga();
-        histDescarga.setUsuariosId(new Usuario(paramConsulta.getUsuarioId()));
-        histDescarga.setTipo((int) paramConsulta.getParametroConsulta3());
-        histDescarga.setEstado(1);
-        histDescarga.setFechaHoraInicio(new Date());
-        histDescarga.setResgistrosTotal(cantidad);
-        int id = getHistDescargasRemoto().insertar(histDescarga);
-        histDescarga.setId(id);
+        HistDescarga histDescarga = (HistDescarga) paramConsulta.getParametroConsulta4();
+        int cantidad = histDescarga.getResgistrosTotal();
         SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
         String nombre = "Autorizaciones" + sdf.format(new Date()) + "_.xls";
         GnConfiguracionObj configuracionObj = getGnConfiguracionObjRemoto().consultar(GnConfiguracionObj.RUTA_HISTORICO);
@@ -984,8 +975,9 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
                 fileOut.close();
             }
         } catch (Exception e) {
+            finalizo= false;
             histDescarga.setMensaje(e.getMessage());
-            histDescarga.setEstado(0);
+            histDescarga.setEstado(2);
             getHistDescargasRemoto().actualizar(histDescarga);
         } finally {
             if (finalizo) {

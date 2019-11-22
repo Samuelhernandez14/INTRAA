@@ -126,6 +126,8 @@ public class HistDescargasServicio extends GenericoServicio implements HistDesca
 
         } catch (Exception e) {
             Exception(ACTUALIZAR, e);
+        } finally {
+            cerrarEntityManager();
         }
     }
 

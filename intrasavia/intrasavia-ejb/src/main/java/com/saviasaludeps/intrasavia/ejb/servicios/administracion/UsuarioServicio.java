@@ -372,7 +372,11 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         obj.setActivo(per.getActivo());
         obj.setFechaInicio(per.getFechaInicio());
         obj.setFechaFin(per.getFechaFin());
-        obj.setPerfil(new Perfil(per.getPerfilesId().getId()));
+        if(per.getPerfilesId() != null){
+           obj.setPerfil(new Perfil(per.getPerfilesId().getId())); 
+        }else{
+            obj.setPerfil(new Perfil(0)); 
+        }
         if(per.getRolesId() != null){
           obj.setRol(RolServicio.castEntidadNegocio2(per.getRolesId()));
         }

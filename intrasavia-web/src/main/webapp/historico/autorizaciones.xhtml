@@ -30,7 +30,7 @@
                         <p:outputLabel value="Fecha de solicitud"/>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{autorizacionBean.accionAdicional1}" title="Extaer" ajax="false" actionListener="#{autorizacionBean.verExtraer()}" icon=" ui-icon-document"/>
+                        <p:commandButton rendered="#{autorizacionBean.accionAdicional1}" title="Extaer" actionListener="#{autorizacionBean.verExtraer()}" icon=" ui-icon-document"/>
                         <p:commandButton rendered="#{autorizacionBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{autorizacionBean.refrescar()}" icon="ui-icon-refresh"/>
                     </f:facet>
                 </p:toolbar>
@@ -311,11 +311,12 @@
                 </p:scrollPanel>
             </p:dialog>
 
+            
             <p:dialog header="Extracciones" widgetVar="dialogoExtracciones" appendTo="@(body)" width="60%"  modal="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmExtracciones">
                         <div class="ui-fluid">
-                            <p:commandButton rendered="#{autorizacionBean.accionAdicional3}" title="Refrescar" value="Extraer tabla" ajax="false" actionListener="#{autorizacionBean.extraer()}" icon="ui-icon-document"/>
+                            <p:commandButton rendered="#{autorizacionBean.accionAdicional3}" title="Refrescar" value="Extraer tabla" actionListener="#{autorizacionBean.extraer()}" icon="ui-icon-document"/>
                             <p:dataTable var="obj" value="#{autorizacionBean.listaDescargas}" widgetVar="anexoTable"
                                          emptyMessage="No se encontraron extracciones">
 

@@ -149,11 +149,11 @@ public class CtcServicio extends GenericoServicio implements CtcLocal, CtcRemoto
                         case "afiliado.documento":
                             strQuery += "AND c.idAfiliado.documento like '" + (String) e.getValue() + "%' ";
                             break;
-                        case "numeroActa":
-                            strQuery += "AND c.numeroActa like '" + (String) e.getValue() + "%' ";
+                        case "numActa":
+                            strQuery += "AND c.numActa like '" + (String) e.getValue() + "%' ";
                             break;
-                        case "numeroCaso":
-                            strQuery += "AND c.numeroCaso like '" + (String) e.getValue() + "%' ";
+                        case "numCaso":
+                            strQuery += "AND c.numCaso like '" + (String) e.getValue() + "%' ";
                             break;
                         case "nomServicio":
                             strQuery += "AND c.nomServicio like '" + (String) e.getValue() + "%' ";
@@ -203,11 +203,11 @@ public class CtcServicio extends GenericoServicio implements CtcLocal, CtcRemoto
                         case "afiliado.documento":
                             strQuery += "AND c.idAfiliado.documento like '" + (String) e.getValue() + "%' ";
                             break;
-                        case "numeroActa":
-                            strQuery += "AND c.numeroActa like '" + (String) e.getValue() + "%' ";
+                        case "numActa":
+                            strQuery += "AND c.numActa like '" + (String) e.getValue() + "%' ";
                             break;
-                        case "numeroCaso":
-                            strQuery += "AND c.numeroCaso like '" + (String) e.getValue() + "%' ";
+                        case "numCaso":
+                            strQuery += "AND c.numCaso like '" + (String) e.getValue() + "%' ";
                             break;
                         case "nomServicio":
                             strQuery += "AND c.nomServicio like '" + (String) e.getValue() + "%' ";

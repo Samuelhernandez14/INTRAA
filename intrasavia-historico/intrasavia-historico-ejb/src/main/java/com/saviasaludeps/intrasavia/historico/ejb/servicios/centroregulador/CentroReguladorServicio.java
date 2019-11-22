@@ -6,10 +6,8 @@
 package com.saviasaludeps.intrasavia.historico.ejb.servicios.centroregulador;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.GnConfiguracionObj;
-import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliado;
-import com.saviasaludeps.intrasavia.dominio.historico.AuAnexo4Obj;
 import com.saviasaludeps.intrasavia.dominio.historico.CoIpsObj;
 import com.saviasaludeps.intrasavia.dominio.historico.CoIpsSede;
 import com.saviasaludeps.intrasavia.dominio.historico.CrAccion;
@@ -194,7 +192,7 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .getResultList();
             for (CrContactosDatosClinicos crDatosClinicos : list) {
-                listResult.add(castEntidadNegocio(crDatosClinicos));
+                listResult.add(castEntidadNegocio(crDatosClinicos, true));
             }
         } catch (NoResultException e) {
             listResult = new ArrayList();
@@ -206,7 +204,30 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
         return listResult;
     }
 
-    public static CrContactoDatoClinico castEntidadNegocio(CrContactosDatosClinicos ent) {
+    public List<CrAccion> consultarListaExtraccion(ParamConsulta paramConsulta) throws java.lang.Exception {
+        List<CrAccion> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM CrAcciones c "
+                    + "WHERE 1 = 1 ";
+
+            List<CrAcciones> list = getEntityManager().createQuery(strQuery)
+                    .setFirstResult(paramConsulta.getPrimerRegistro())
+                    .setMaxResults(paramConsulta.getRegistrosPagina())
+                    .getResultList();
+            for (CrAcciones crAccion : list) {
+                listResult.add(castEntidadNegocio(crAccion));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    public static CrContactoDatoClinico castEntidadNegocio(CrContactosDatosClinicos ent, boolean list) {
         CrContactoDatoClinico obj = new CrContactoDatoClinico();
         obj.setId(ent.getIdContactoDatoClinico());
         obj.setNumContacto(ent.getNumContacto());
@@ -239,7 +260,7 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
         obj.setPeso(ent.getPeso());
         obj.setMaterna(ent.getMaterna());
         obj.setNeonato(ent.getNeonato());
-        obj.setContacto(castEntidadNegocio(ent.getIdContacto()));
+        obj.setContacto(castEntidadNegocio(ent.getIdContacto(), list));
         obj.setDiagnostico(castEntidadNegocio(ent.getIdDiagnostico()));
         obj.setDiagnostico1(castEntidadNegocio(ent.getIdDiagnostico1()));
         obj.setDiagnostico2(castEntidadNegocio(ent.getIdDiagnostico2()));
@@ -277,7 +298,7 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
         return obj;
     }
 
-    public static CrContacto castEntidadNegocio(CrContactos ent) {
+    public static CrContacto castEntidadNegocio(CrContactos ent, boolean list) {
         CrContacto obj = new CrContacto();
         obj.setId(ent.getIdContacto());
         obj.setNumContacto(ent.getNumContacto());
@@ -300,11 +321,13 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
         obj.setAfiliado(castEntidadNegocio(ent.getIdAfiliado()));
         obj.setIpsSede(castEntidadNegocio(ent.getIdIpsSede()));
         obj.setMunicipio(castEntidadNegocio(ent.getIdMunicipio()));
-        obj.setCrAccionesList(castEntidadNegocio4(ent.getCrAccionesList()));
-        obj.setCrContactosAnexosList(castEntidadNegocio(ent.getCrContactosAnexosList()));
+        if (!list) {
+            obj.setCrAccionesList(castEntidadNegocio4(ent.getCrAccionesList()));
+            obj.setCrContactosAnexosList(castEntidadNegocio(ent.getCrContactosAnexosList()));
+        }
+
 //        obj.setCrContactosFallidosList(castEntidadNegocio2(ent.getCrContactosFallidosList()));
 //        obj.setCrContactosDatosClinicosList(castEntidadNegocio3(ent.getCrContactosDatosClinicosList()));
-
         return obj;
     }
 
@@ -550,7 +573,7 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
             obj.setPeso(ent.getPeso());
             obj.setMaterna(ent.getMaterna());
             obj.setNeonato(ent.getNeonato());
-            obj.setContacto(castEntidadNegocio(ent.getIdContacto()));
+            obj.setContacto(castEntidadNegocio(ent.getIdContacto(), true));
             obj.setDiagnostico(castEntidadNegocio(ent.getIdDiagnostico()));
             obj.setDiagnostico1(castEntidadNegocio(ent.getIdDiagnostico1()));
             obj.setDiagnostico2(castEntidadNegocio(ent.getIdDiagnostico2()));
@@ -617,11 +640,64 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
         return objList;
     }
 
+    public static CrAccion castEntidadNegocio(CrAcciones ent) {
+        CrAccion obj = new CrAccion();
+        obj.setId(ent.getIdAccion());
+        obj.setNumContacto(ent.getNumContacto());
+        obj.setFecAccion(ent.getFecAccion());
+        obj.setCodMunicipioReporte(ent.getCodMunicipioReporte());
+        obj.setCodHabilitacionSede(ent.getCodHabilitacionSede());
+        obj.setOtraIps(ent.getOtraIps());
+        obj.setMedico(ent.getMedico());
+        obj.setRespuesta(ent.getRespuesta());
+        obj.setRemitido(ent.getRemitido());
+        obj.setNomUsuarioAccion(ent.getNomUsuarioAccion());
+        obj.setMotivoCierre(ent.getMotivoCierre());
+        obj.setFecLlegadaIps(ent.getFecLlegadaIps());
+        obj.setCodEspecialidad(ent.getCodEspecialidad());
+        obj.setObsAccion(ent.getObsAccion());
+        obj.setTelefonoQuienAceptaRemision(ent.getTelefonoQuienAceptaRemision());
+        obj.setCelularQuienAceptaRemision(ent.getCelularQuienAceptaRemision());
+        obj.setCargoQuienAceptaRemision(ent.getCargoQuienAceptaRemision());
+        obj.setEstadoRemision(ent.getEstadoRemision());
+        obj.setNomQuienRecibePaciente(ent.getNomQuienRecibePaciente());
+        obj.setTelefonoQuienRecibePaciente(ent.getTelefonoQuienRecibePaciente());
+        obj.setCelularQuienRecibePaciente(ent.getCelularQuienRecibePaciente());
+        obj.setCargoQuienRecibePaciente(ent.getCargoQuienRecibePaciente());
+        obj.setFecIngreso(ent.getFecIngreso());
+        obj.setMotivoCancelacion(ent.getMotivoCancelacion());
+        obj.setIpsSede(castEntidadNegocio(ent.getIdIpsSede()));
+        obj.setContacto(castEntidadNegocio(ent.getIdContacto(), true));
+        obj.setEspecialidad(castEntidadNegocio(ent.getIdEspecialidad()));
+        obj.setMunicipio(castEntidadNegocio(ent.getIdMunicipio()));
+        try {
+            obj.setAceptaRemisionString(
+                    (null != ent.getCargoQuienAceptaRemision() ? ent.getCargoQuienAceptaRemision().trim() + "-" : "")
+                    + (null != ent.getCelularQuienAceptaRemision() ? ent.getCelularQuienAceptaRemision().trim() + "-" : "")
+                    + (null != ent.getTelefonoQuienAceptaRemision() ? ent.getTelefonoQuienAceptaRemision().trim() + "-" : "")
+            );
+        } catch (Exception e) {
+            obj.setAceptaRemisionString("");
+        }
+        try {
+            obj.setRecibePacienteString(
+                    (null != ent.getCargoQuienRecibePaciente() ? ent.getCargoQuienAceptaRemision().trim() + "-" : "")
+                    + (null != ent.getNomQuienRecibePaciente() ? ent.getNomQuienRecibePaciente().trim() + "-" : "")
+                    + (null != ent.getCelularQuienRecibePaciente() ? ent.getCelularQuienRecibePaciente().trim() + "-" : "")
+                    + (null != ent.getTelefonoQuienRecibePaciente() ? ent.getTelefonoQuienRecibePaciente().trim() + "-" : "")
+            );
+        } catch (Exception e) {
+            obj.setRecibePacienteString("");
+        }
+
+        return obj;
+    }
+
     @Override
     public CrContactoDatoClinico consultar(int id) throws java.lang.Exception {
         CrContactoDatoClinico objRes = null;
         try {
-            objRes = castEntidadNegocio((CrContactosDatosClinicos) getEntityManager().find(CrContactosDatosClinicos.class, id));
+            objRes = castEntidadNegocio((CrContactosDatosClinicos) getEntityManager().find(CrContactosDatosClinicos.class, id), false);
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -659,36 +735,24 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
 
     @Override
     public void extracion(ParamConsulta paramConsulta) throws java.lang.Exception {
-        int cantidad = 0;
-        HistDescarga histDescarga = new HistDescarga();
-        histDescarga.setUsuariosId(new Usuario(paramConsulta.getUsuarioId()));
-        histDescarga.setTipo((int) paramConsulta.getParametroConsulta3());
-        histDescarga.setEstado(1);
-        histDescarga.setFechaHoraInicio(new Date());
-        histDescarga.setResgistrosTotal(cantidad);
-        int id = getHistDescargasRemoto().insertar(histDescarga);
-        histDescarga.setId(id);
-        MiThread miThread = new MiThread(paramConsulta, histDescarga);
+        MiThread miThread = new MiThread(paramConsulta);
     }
 
     public class MiThread extends Thread {
 
         private ParamConsulta paramConsulta;
-        private HistDescarga histDescarga;
         private Thread hilo;
 
-        public MiThread(ParamConsulta paramConsulta, HistDescarga histDescarga) {
+        public MiThread(ParamConsulta paramConsulta) {
             this.paramConsulta = paramConsulta;
-            this.histDescarga = histDescarga;
             hilo = new Thread(this);
-            hilo.setName("hiloPing-" + paramConsulta.getUsuarioId()); // Puedes hacer un 'Profile' por ejemplo con NetBeans y ver como se comporto tu hilo.
+            hilo.setName("hiloPing-" + paramConsulta.getUsuarioId() + paramConsulta.getParametroConsulta1()); // Puedes hacer un 'Profile' por ejemplo con NetBeans y ver como se comporto tu hilo.
             hilo.start();
         }
 
         public void run() {
             try {
-                
-                extracionRun(this.paramConsulta, this.histDescarga);
+                extracionRun(this.paramConsulta);
             } catch (java.lang.Exception ex) {
                 Logger.getLogger(AutorizacionServicio.class.getName()).log(Level.SEVERE, null, ex);
             }
@@ -703,8 +767,9 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
         return (GnConfiguracionObjRemoto) RemotoEJB.getEJBRemoto("ConfiguracionServicio", GnConfiguracionObjRemoto.class.getName());
     }
 
-    public void extracionRun(ParamConsulta paramConsulta, HistDescarga histDescarga) throws java.lang.Exception {
+    public void extracionRun(ParamConsulta paramConsulta) throws java.lang.Exception {
         int segmento = 2000;
+        HistDescarga histDescarga = (HistDescarga) paramConsulta.getParametroConsulta4();
         SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
         String nombre = "CentroRegulador" + sdf.format(new Date()) + "_.xls";
         GnConfiguracionObj configuracionObj = getGnConfiguracionObjRemoto().consultar(GnConfiguracionObj.RUTA_HISTORICO);
@@ -731,7 +796,7 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
             Cell dataMedico;
             Cell dataRemisionPertinente;
             Cell dataRemisionoportuna;
-            Cell dataRemisiónCompleta;
+            Cell dataRemisionCompleta;
             Cell dataMaternas;
             Cell dataNeonatos;
             Cell dataTalla;
@@ -753,11 +818,11 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
             Cell dataDiagnosticas;
             Cell dataTratamiento;
             Cell dataObservaciones;
-            
+
             for (int i = 0; i <= ciclos; i++) {
                 paramConsulta.setPrimerRegistro(segmento * i);
                 paramConsulta.setRegistrosPagina(segmento);
-                List<CrContactoDatoClinico> contactoDatoClinicos = consultarListaExtraer(paramConsulta);
+                List<CrContactoDatoClinico> contactoDatoClinicos = consultarLista(paramConsulta);
                 int page = i + 1;
                 int row = 1;
                 Sheet informeSheet = wb.createSheet("Pagina " + page);
@@ -796,8 +861,8 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
                 dataRemisionPertinente.setCellValue("Remisión pertinente");
                 dataRemisionoportuna = headerRow.createCell(16);
                 dataRemisionoportuna.setCellValue("Remisión oportuna");
-                dataRemisiónCompleta = headerRow.createCell(17);
-                dataRemisiónCompleta.setCellValue("Remisión completa");
+                dataRemisionCompleta = headerRow.createCell(17);
+                dataRemisionCompleta.setCellValue("Remisión completa");
                 dataMaternas = headerRow.createCell(18);
                 dataMaternas.setCellValue("Maternas");
                 dataNeonatos = headerRow.createCell(19);
@@ -854,7 +919,7 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
                     dataTipoRemision = dataRow.createCell(4);
                     dataTipoRemision.setCellValue(contactoDatoClinico.getTipoRemision());
                     dataTipoDocumentoAfiliado = dataRow.createCell(5);
-                    dataTipoDocumentoAfiliado.setCellValue(contactoDatoClinico.getContacto().getAfiliado().getTipoDocumento().toString());
+                    dataTipoDocumentoAfiliado.setCellValue(contactoDatoClinico.getContacto().getAfiliado().getTipoDocumento() != null ? contactoDatoClinico.getContacto().getAfiliado().getTipoDocumento().getNomTipoDocumento() : "");
                     dataDocumentoAfiliado = dataRow.createCell(6);
                     dataDocumentoAfiliado.setCellValue(contactoDatoClinico.getContacto().getAfiliado().getDocumento());
                     dataNombreAfiliado = dataRow.createCell(7);
@@ -882,8 +947,8 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
                     dataRemisionPertinente.setCellValue(contactoDatoClinico.getContacto().getRemisionPertinente());
                     dataRemisionoportuna = dataRow.createCell(16);
                     dataRemisionoportuna.setCellValue(contactoDatoClinico.getContacto().getRemisionOportuna());
-                    dataRemisiónCompleta = dataRow.createCell(17);
-                    dataRemisiónCompleta.setCellValue(contactoDatoClinico.getContacto().getRemisionCompleta());
+                    dataRemisionCompleta = dataRow.createCell(17);
+                    dataRemisionCompleta.setCellValue(contactoDatoClinico.getContacto().getRemisionCompleta());
                     dataMaternas = dataRow.createCell(18);
                     dataMaternas.setCellValue(contactoDatoClinico.getMaterna());
                     dataNeonatos = dataRow.createCell(19);
@@ -893,7 +958,7 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
                     dataPeso = dataRow.createCell(20);
                     dataPeso.setCellValue(contactoDatoClinico.getPeso());
                     dataTemperatura = dataRow.createCell(20);
-                    dataTemperatura.setCellValue(contactoDatoClinico.getTemperatura());
+                    dataTemperatura.setCellValue(contactoDatoClinico.getTemperatura() != null ? contactoDatoClinico.getTemperatura().toString() : " ");
                     dataPresionArterial = dataRow.createCell(20);
                     dataPresionArterial.setCellValue(contactoDatoClinico.getPresionArterial());
                     dataPresion = dataRow.createCell(20);
@@ -926,7 +991,7 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
                     dataTratamiento.setCellValue(contactoDatoClinico.getTratamiento());
                     dataObservaciones = dataRow.createCell(20);
                     dataObservaciones.setCellValue(contactoDatoClinico.getObsDatosClinicos());
-                    
+
                     row++;
                 }
                 if (getHistDescargasRemoto().consultar(histDescarga.getId()).getEstado() == 3) {
@@ -942,8 +1007,9 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
                 fileOut.close();
             }
         } catch (Exception e) {
+            finalizo = false;
             histDescarga.setMensaje(e.getMessage());
-            histDescarga.setEstado(0);
+            histDescarga.setEstado(2);
             getHistDescargasRemoto().actualizar(histDescarga);
         } finally {
             if (finalizo) {
@@ -960,78 +1026,5 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
             }
         }
     }
-    
-    public List<CrContactoDatoClinico> consultarListaExtraer(ParamConsulta paramConsulta) throws java.lang.Exception {
-        List<CrContactoDatoClinico> listResult = new ArrayList();
-        try {
-            String strQuery = "FROM CrContactosDatosClinicos c "
-                    + "WHERE 1 = 1 ";
-            if (paramConsulta.getFiltros() != null) {
-                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
-                    switch ((String) e.getKey()) {
-                        case "contacto.numContacto":
-                            strQuery += "AND c.idContacto.numContacto LIKE '" + (String) e.getValue() + "%' ";
-                            break;
-                        case "especialidad.nomEspecialidad":
-                            strQuery += "AND c.idEspecialidad.nomEspecialidad LIKE '" + (String) e.getValue() + "%' ";
-                            break;
-                        case "tipoRemision":
-                            strQuery += "AND c.tipoRemision LIKE '" + (String) e.getValue() + "%' ";
-                            break;
-                        case "contacto.afiliado.codTipoDocumento":
-                            strQuery += "AND c.idContacto.idAfiliado.codTipoDocumento = '" + (String) e.getValue() + "' ";
-                            break;
-                        case "contacto.afiliado.documento":
-                            strQuery += "AND c.idContacto.idAfiliado.documento LIKE '" + (String) e.getValue() + "%' ";
-                            break;
-                        case "contacto.afiliado.primerNombre":
-                            strQuery += "AND concat(c.idContacto.idAfiliado.primerNombre, ' ',c.idContacto.idAfiliado.segundoNombre) like '%" + (String) e.getValue() + "%' ";
-                            break;
-                        case "contacto.afiliado.primerApellido":
-                            strQuery += "AND concat(c.idContacto.idAfiliado.primerApellido, ' ',c.idContacto.idAfiliado.segundoApellido) like '%" + (String) e.getValue() + "%' ";
-                            break;
-                        case "contacto.ipsSede.nomSede":
-                            strQuery += "AND c.idContacto.idIpsSede.nomSede LIKE '" + (String) e.getValue() + "%' ";
-                            break;
-                        case "contacto.municipio.nomMunicipio":
-                            strQuery += "AND c.idContacto.idMunicipio.nomMunicipio LIKE '" + (String) e.getValue() + "%' ";
-                            break;
-                        case "contacto.vinculo":
-                            strQuery += "AND c.idContacto.vinculo LIKE '" + (String) e.getValue() + "%' ";
-                            break;
-                        case "contacto.estadoRemision":
-                            strQuery += "AND c.idContacto.estadoRemision LIKE '" + (String) e.getValue() + "%' ";
-                            break;
-                        case "contacto.numAutorizacion":
-                            strQuery += "AND c.idContacto.numAutorizacion LIKE '" + (String) e.getValue() + "%' ";
-                            break;
-                        case "contacto.nomUsuario":
-                            strQuery += "AND c.idContacto.nomUsuario LIKE '" + (String) e.getValue() + "%' ";
-                            break;
-                    }
-                }
-            }
-            if (paramConsulta.getOrden() != null) {
-                String replaceString = paramConsulta.getOrden().replace("contacto", "idContacto");
-                replaceString = replaceString.replace(".afiliado", ".idAfiliado");
-                replaceString = replaceString.replace(".ipsSede", ".idIpsSede");
-                replaceString = replaceString.replace(".municipio", ".idMunicipio");
-                replaceString = replaceString.replace("especialidad", "idEspecialidad");
-                strQuery += "ORDER BY  c." + replaceString + " "
-                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
-            }
-            List<CrContactosDatosClinicos> list = getEntityManager().createQuery(strQuery)
-                    .setFirstResult(paramConsulta.getPrimerRegistro())
-                    .setMaxResults(paramConsulta.getRegistrosPagina())
-                    .getResultList();
-            for (CrContactosDatosClinicos crDatosClinicos : list) {
-                listResult.add(castEntidadNegocio(crDatosClinicos));
-            }
-        } catch (NoResultException e) {
-            listResult = new ArrayList();
-        } catch (Exception e) {
-            Exception(CONSULTAR_TODOS, e);
-        }
-        return listResult;
-    }
+
 }

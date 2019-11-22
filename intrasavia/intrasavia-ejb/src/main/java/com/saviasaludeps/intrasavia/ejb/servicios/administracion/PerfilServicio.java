@@ -45,7 +45,7 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
                 }
             }
             cant = (int) (long) getEntityManager().createQuery(strQuery)
-//                    .setParameter("empresa_id", paramConsulta.getEmpresaId())
+                    //                    .setParameter("empresa_id", paramConsulta.getEmpresaId())
                     .getSingleResult();
         } catch (NoResultException e) {
             cant = 0;
@@ -86,7 +86,7 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
             List<Perfiles> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
-//                    .setParameter("empresa_id", paramConsulta.getEmpresaId())
+                    //                    .setParameter("empresa_id", paramConsulta.getEmpresaId())
                     .getResultList();
             for (Perfiles per : list) {
                 listResult.add(castEntidadNegocio(per));
@@ -100,11 +100,11 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
         }
         return listResult;
     }
-    
+
     @Override
-    public Perfil consultar(int id) throws Exception{
+    public Perfil consultar(int id) throws Exception {
         Perfil objRes = null;
-        try{
+        try {
             objRes = castEntidadNegocio((Perfiles) getEntityManager().find(Perfiles.class, id));
         } catch (NoResultException e) {
             objRes = null;
@@ -117,10 +117,10 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
     }
 
     @Override
-    public int insertar(Perfil _obj) throws Exception{
+    public int insertar(Perfil _obj) throws Exception {
         int _id = 0;
-        try{
-            _id = (int)getEntityManager().merge(castNegocioEntidad(_obj)).getId();
+        try {
+            _id = (int) getEntityManager().merge(castNegocioEntidad(_obj)).getId();
             _obj.setId(_id);
         } catch (NoResultException e) {
             _id = 0;
@@ -133,11 +133,11 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
     }
 
     @Override
-    public void actualizar(Perfil _obj) throws Exception{
-        try{
+    public void actualizar(Perfil _obj) throws Exception {
+        try {
             getEntityManager().merge(castNegocioEntidad(_obj));
         } catch (NoResultException e) {
-            
+
         } catch (Exception e) {
             Exception(ACTUALIZAR, e);
         } finally {
@@ -146,11 +146,11 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
     }
 
     @Override
-    public Perfil eliminar(int id) throws Exception{
+    public Perfil eliminar(int id) throws Exception {
         Perfil _obj = null;
-        try{
+        try {
             Perfiles _per = getEntityManager().find(Perfiles.class, id);
-            if(_per!=null){
+            if (_per != null) {
                 _obj = castEntidadNegocio(_per);
                 getEntityManager().remove(_per);
             }
@@ -163,12 +163,12 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
         }
         return _obj;
     }
-    
+
     @Override
-    public List<Perfil> consultarTodos() throws Exception{
+    public List<Perfil> consultarTodos() throws Exception {
         List<Perfil> listResult = new ArrayList();
         String strQuery = "FROM Perfiles";
-        try{
+        try {
             javax.persistence.Query query = getEntityManager().createQuery(strQuery);
             List<Perfiles> list = query.getResultList();
             for (Perfiles _obj : list) {
@@ -184,22 +184,27 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
         return listResult;
     }
 
-    public static Perfil castEntidadNegocio(Perfiles _per){
+    public static Perfil castEntidadNegocio(Perfiles _per) {
         Perfil _obj = new Perfil();
-        _obj.setId(_per.getId());
-        _obj.setNombre(_per.getNombre());
-        _obj.setDescripcion(_per.getDescripcion());
-        _obj.setActivo(_per.getActivo());
-        //Auditoria
-        _obj.setUsuarioCrea(_per.getUsuarioCrea());
-        _obj.setTerminalCrea(_per.getTerminalCrea());
-        _obj.setFechaHoraCrea(_per.getFechaHoraCrea());        
-        _obj.setUsuarioModifica(_per.getUsuarioModifica());
-        _obj.setTerminalModifica(_per.getTerminalModifica());
-        _obj.setFechaHoraModifica(_per.getFechaHoraModifica()); 
+        if (_per != null) {
+            _obj.setId(_per.getId());
+            _obj.setNombre(_per.getNombre());
+            _obj.setDescripcion(_per.getDescripcion());
+            _obj.setActivo(_per.getActivo());
+            //Auditoria
+            _obj.setUsuarioCrea(_per.getUsuarioCrea());
+            _obj.setTerminalCrea(_per.getTerminalCrea());
+            _obj.setFechaHoraCrea(_per.getFechaHoraCrea());
+            _obj.setUsuarioModifica(_per.getUsuarioModifica());
+            _obj.setTerminalModifica(_per.getTerminalModifica());
+            _obj.setFechaHoraModifica(_per.getFechaHoraModifica());
+        } else {
+            _obj.setId(0);
+        }
         return _obj;
-    }    
-    public static Perfiles castNegocioEntidad(Perfil _obj){
+    }
+
+    public static Perfiles castNegocioEntidad(Perfil _obj) {
         Perfiles _per = new Perfiles();
         _per.setId(_obj.getId());
         _per.setNombre(_obj.getNombre());
@@ -208,11 +213,11 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
         //Auditoria
         _per.setUsuarioCrea(_obj.getUsuarioCrea());
         _per.setTerminalCrea(_obj.getTerminalCrea());
-        _per.setFechaHoraCrea(_obj.getFechaHoraCrea());        
+        _per.setFechaHoraCrea(_obj.getFechaHoraCrea());
         _per.setUsuarioModifica(_obj.getUsuarioModifica());
         _per.setTerminalModifica(_obj.getTerminalModifica());
-        _per.setFechaHoraModifica(_obj.getFechaHoraModifica());        
+        _per.setFechaHoraModifica(_obj.getFechaHoraModifica());
         return _per;
     }
-    
+
 }

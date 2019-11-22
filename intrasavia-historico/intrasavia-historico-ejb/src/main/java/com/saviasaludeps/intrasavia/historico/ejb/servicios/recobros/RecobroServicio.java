@@ -335,15 +335,8 @@ public class RecobroServicio extends GenericoServicio implements RecobroLocal, R
     
     public void extracionRun(ParamConsulta paramConsulta) throws java.lang.Exception {
         int segmento = 2000;
-        int cantidad = consultarCantidadLista(paramConsulta);
-        HistDescarga histDescarga = new HistDescarga();
-        histDescarga.setUsuariosId(new Usuario(paramConsulta.getUsuarioId()));
-        histDescarga.setTipo((int) paramConsulta.getParametroConsulta3());
-        histDescarga.setEstado(1);
-        histDescarga.setFechaHoraInicio(new Date());
-        histDescarga.setResgistrosTotal(cantidad);
-        int id = getHistDescargasRemoto().insertar(histDescarga);
-        histDescarga.setId(id);
+        HistDescarga histDescarga = (HistDescarga) paramConsulta.getParametroConsulta4();
+        int cantidad = histDescarga.getResgistrosTotal();
         SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
         String nombre = "Recobros" + sdf.format(new Date()) + "_.xls";
         GnConfiguracionObj configuracionObj = getGnConfiguracionObjRemoto().consultar(GnConfiguracionObj.RUTA_HISTORICO);
@@ -449,8 +442,9 @@ public class RecobroServicio extends GenericoServicio implements RecobroLocal, R
                 fileOut.close();
             }
         } catch (Exception e) {
+            finalizo= false;
             histDescarga.setMensaje(e.getMessage());
-            histDescarga.setEstado(0);
+            histDescarga.setEstado(2);
             getHistDescargasRemoto().actualizar(histDescarga);
         } finally {
             if (finalizo) {

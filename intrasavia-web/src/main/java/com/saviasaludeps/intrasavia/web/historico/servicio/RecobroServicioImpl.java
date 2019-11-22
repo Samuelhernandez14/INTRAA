@@ -5,6 +5,8 @@
  */
 package com.saviasaludeps.intrasavia.web.historico.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
+import com.saviasaludeps.intrasavia.dominio.historico.HistDescarga;
 import com.saviasaludeps.intrasavia.dominio.historico.ReConciliacionRecobroDetalle;
 import com.saviasaludeps.intrasavia.negocio.administracion.HistDescargasRemoto;
 import com.saviasaludeps.intrasavia.negocio.historico.RecobroRemoto;
@@ -13,6 +15,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.web.historico.bean.AutorizacionBean;
 import com.saviasaludeps.intrasavia.web.historico.bean.RecobroBean;
+import java.util.Date;
 
 /**
  *
@@ -74,6 +77,15 @@ public class RecobroServicioImpl extends AccionesBO implements RecobroServicioIf
     private void extraer(RecobroBean bean) {
         try {
             if (!getHistDescargasRemoto().existeRegistro(bean.getParamConsulta())) {
+                HistDescarga histDescarga = new HistDescarga();
+                histDescarga.setUsuariosId(new Usuario(bean.getParamConsulta().getUsuarioId()));
+                histDescarga.setTipo((int) bean.getParamConsulta().getParametroConsulta3());
+                histDescarga.setEstado(1);
+                histDescarga.setFechaHoraInicio(new Date());
+                histDescarga.setResgistrosTotal(getRecobrosRemotoHistorico().consultarCantidadLista(bean.getParamConsulta()));
+                int id = getHistDescargasRemoto().insertar(histDescarga);
+                histDescarga.setId(id);
+                bean.getParamConsulta().setParametroConsulta4(histDescarga);
                 getRecobrosRemotoHistorico().extracion(bean.getParamConsulta());
             } else {
                 bean.addError("Esta en ejecución una extracción");
