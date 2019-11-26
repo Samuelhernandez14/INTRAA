@@ -469,5 +469,15 @@
             <value>#{rolServicio}</value>
         </managed-property>
     </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>recobrosTutelaBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.recobrostutela.bean.RecobrosTutelaBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>recobrosTutelaServicio</property-name>
+            <value>#{recobrosTutelaServicio}</value>
+        </managed-property>
+    </managed-bean>
 
 </faces-config>

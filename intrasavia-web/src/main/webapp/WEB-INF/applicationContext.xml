@@ -113,6 +113,9 @@
     <bean id="rolServicio" class="com.saviasaludeps.intrasavia.web.administracion.servicio.RolServicioImpl">
     </bean>
     
+    <bean id="recobrosTutelaServicio" class="com.saviasaludeps.intrasavia.web.recobrostutela.servicio.RecobrosTutelaServicioImpl">
+    </bean>
+    
     <!--bean id="propertyConfigurer"
           class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"
           p:location="/WEB-INF/jdbc.properties" />
