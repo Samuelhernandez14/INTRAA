@@ -8,7 +8,6 @@ package com.saviasaludeps.intrasavia.web.conexion.bean;
 import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Login;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
-import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.web.utilidades.Conexion;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.ArrayList;
@@ -149,7 +148,7 @@ public class LoginBean extends Url {
 //            );
         } catch (Exception ex) {
             addError("Error intentando restaurar contraseña: " + ex.getMessage());
-            crearLog("Restauración de Contraseña", "El usuario '" + getObjeto().getUsuario() + "' intento resetear la contraseña de manera infriuctuosa desde la IP '" + ip + "'.");
+            crearLog("Restauración de Contraseña", "El usuario '" + getObjeto().getUsuario() + "' intento resetear la contraseña de manera infructuosa desde la IP '" + ip + "'.");
 //            crearLogRestaurarContrasena(
 //                    getObjeto().getUsuario().getUsuario(),
 //                    "SIN IDENTIFICAR",
