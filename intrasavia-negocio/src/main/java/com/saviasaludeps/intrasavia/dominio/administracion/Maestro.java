@@ -29,6 +29,15 @@ public class Maestro extends Auditoria {
 
     public static final String TIPO_AREA = "10";
 
+    public static final String RT_AMBITO = "11";
+    public static final String RT_TECNOLOGIA = "12";
+    public static final String RT_FALLO_PLATAFORMA = "13";
+    public static final String RT_ESTADO_TECNOLOGIA = "14";
+    public static final String RT_DECICISION_EVALUADOR_INTEGRA = "15";
+    public static final String RT_GRUPO_RIESGO_PACIENTE = "16";
+    public static final String RT_TECNOLOGIA_CUBIERTA_FALLO = "17";
+    public static final String RT_DECISION_RECOBRO = "18";
+
     private Integer id;
     private String tipo = "";
     private String valor = "";
@@ -93,6 +102,32 @@ public class Maestro extends Auditoria {
             case TIPO_AREA:
                 _str = "Tipo Área";
                 break;
+
+            case RT_AMBITO:
+                _str = "RT Ambito";
+                break;
+            case RT_TECNOLOGIA:
+                _str = "RT Tecnología";
+                break;
+            case RT_FALLO_PLATAFORMA:
+                _str = "RT Fallo Plataforma";
+                break;
+            case RT_ESTADO_TECNOLOGIA:
+                _str = "RT Estado Tecnología";
+                break;
+            case RT_DECICISION_EVALUADOR_INTEGRA:
+                _str = "RT DeciSión Evaluador Integra";
+                break;
+            case RT_GRUPO_RIESGO_PACIENTE:
+                _str = "Grupo Riesgo Paciente";
+                break;
+            case RT_TECNOLOGIA_CUBIERTA_FALLO:
+                _str = "Tecnologúa Cubierta por Fallo";
+                break;
+            case RT_DECISION_RECOBRO:
+                _str = "Decisión Recobro";
+                break;
+
             default:
                 _str = "Ninguno";
                 break;
@@ -112,8 +147,18 @@ public class Maestro extends Auditoria {
         tipos.put(Maestro.getTipoStr(Maestro.FI_TIPO_ORDEN), Maestro.FI_TIPO_ORDEN);
         tipos.put(Maestro.getTipoStr(Maestro.FI_TIPO_ACTA), Maestro.FI_TIPO_ACTA);
         tipos.put(Maestro.getTipoStr(Maestro.FI_UNIDAD_MEDIDA), Maestro.FI_UNIDAD_MEDIDA);
-        
+
         tipos.put(Maestro.getTipoStr(Maestro.TIPO_AREA), Maestro.TIPO_AREA);
+
+        tipos.put(Maestro.getTipoStr(Maestro.RT_AMBITO), Maestro.RT_AMBITO);
+        tipos.put(Maestro.getTipoStr(Maestro.RT_TECNOLOGIA), Maestro.RT_TECNOLOGIA);
+        tipos.put(Maestro.getTipoStr(Maestro.RT_FALLO_PLATAFORMA), Maestro.RT_FALLO_PLATAFORMA);
+        tipos.put(Maestro.getTipoStr(Maestro.RT_ESTADO_TECNOLOGIA), Maestro.RT_ESTADO_TECNOLOGIA);
+        tipos.put(Maestro.getTipoStr(Maestro.RT_DECICISION_EVALUADOR_INTEGRA), Maestro.RT_DECICISION_EVALUADOR_INTEGRA);
+        tipos.put(Maestro.getTipoStr(Maestro.RT_GRUPO_RIESGO_PACIENTE), Maestro.RT_GRUPO_RIESGO_PACIENTE);
+        tipos.put(Maestro.getTipoStr(Maestro.RT_TECNOLOGIA_CUBIERTA_FALLO), Maestro.RT_TECNOLOGIA_CUBIERTA_FALLO);
+        tipos.put(Maestro.getTipoStr(Maestro.RT_DECISION_RECOBRO), Maestro.RT_DECISION_RECOBRO);
+
         return tipos;
     }
 

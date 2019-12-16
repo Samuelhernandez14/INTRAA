@@ -10,7 +10,6 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.MaestroServicioImpl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
