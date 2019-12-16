@@ -54,6 +54,7 @@ public class AfiliadoServicioImpl extends AccionesBO implements AfiliadoServicio
                     borrar(bean);
                     break;
                 case Url.ACCION_ADICIONAL_1:
+                    ver(bean);
                     break;
                 case Url.ACCION_ADICIONAL_2:
                     break;

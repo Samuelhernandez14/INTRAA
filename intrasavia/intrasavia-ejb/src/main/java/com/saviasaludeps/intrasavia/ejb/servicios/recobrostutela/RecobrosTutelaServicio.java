@@ -1,0 +1,345 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.ejb.servicios.recobrostutela;
+
+import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.recobrostutela.RecobroTutela;
+import com.saviasaludeps.intrasavia.ejb.entidades.Maestros;
+import com.saviasaludeps.intrasavia.ejb.entidades.Perfiles;
+import com.saviasaludeps.intrasavia.ejb.entidades.RecobrosTutela;
+import com.saviasaludeps.intrasavia.ejb.servicios.administracion.MaestroServicio;
+import com.saviasaludeps.intrasavia.ejb.servicios.administracion.UsuarioServicio;
+import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
+import com.saviasaludeps.intrasavia.negocio.recobrostutelas.RecobroTutelaRemoto;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import javax.ejb.Remote;
+import javax.ejb.Stateless;
+import javax.persistence.NoResultException;
+import javax.persistence.Query;
+
+/**
+ *
+ * @author raul-palacios
+ */
+@Stateless
+@Remote(RecobroTutelaRemoto.class)
+public class RecobrosTutelaServicio extends GenericoServicio implements RecobroTutelaRemoto {
+
+    
+
+    @Override
+    public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
+        int cant = 0;
+        try {
+            String strQuery = "SELECT COUNT(u) FROM RecobrosTutela u "
+                    + "WHERE 1 = 1 ";
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "usuario":
+                            strQuery += "AND u.usuario LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "correoElectronico":
+                            strQuery += "AND u.correoElectronico LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "nombre":
+                            strQuery += "AND u.nombre LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "activo":
+                            strQuery += "AND u.activo = " + (String) e.getValue() + " ";
+                            break;
+                        case "perfil.id":
+                            strQuery += "AND p.id = " + (String) e.getValue() + " ";
+                            break;
+                    }
+                }
+            }
+            cant = (int) (long) getEntityManager().createQuery(strQuery)
+                    .getSingleResult();
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cant;
+    }
+
+    @Override
+    public List<RecobroTutela> consultarLista(ParamConsulta paramConsulta) throws Exception {
+        List<RecobroTutela> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM RecobrosTutela r "
+                    + "WHERE 1 = 1 ";
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "usuario":
+                            strQuery += "AND u.usuario LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "correoElectronico":
+                            strQuery += "AND u.correoElectronico LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "nombre":
+                            strQuery += "AND u.nombre LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "activo":
+                            strQuery += "AND u.activo = " + (String) e.getValue() + " ";
+                            break;
+                        case "perfil.id":
+                            strQuery += "AND p.id = " + (String) e.getValue() + " ";
+                            break;
+                    }
+                }
+            }
+            strQuery += "ORDER BY ";
+            if (paramConsulta.getOrden() != null) {
+                strQuery += "u." + paramConsulta.getOrden() + " "
+                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+            } else {
+
+                strQuery += "r.id ASC ";
+            }
+            List<RecobrosTutela> list = getEntityManager().createQuery(strQuery)
+                    .setFirstResult(paramConsulta.getPrimerRegistro())
+                    .setMaxResults(paramConsulta.getRegistrosPagina())
+                    .getResultList();
+            for (RecobrosTutela obj : list) {
+                RecobroTutela recobroTutela = castEntidadNegocio(obj);
+                listResult.add(recobroTutela);
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    @Override
+    public RecobroTutela consultar(int id) throws Exception {
+        RecobroTutela objRes = null;
+        try {
+            objRes = castEntidadNegocio((RecobrosTutela) getEntityManager().find(RecobrosTutela.class, id));
+        } catch (NoResultException e) {
+            objRes = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return objRes;
+    }
+
+    @Override
+    public int insertar(RecobroTutela rol) throws Exception {
+        int id = 0;
+        try {
+            RecobrosTutela roles = castNegocioEntidad(rol);
+            id = (int) getEntityManager().merge(roles).getId();
+            rol.setId(id);
+            roles.setId(id);
+        } catch (NoResultException e) {
+            id = 0;
+        } catch (Exception e) {
+            Exception(INSERTAR, e, "El nombre de usuario ya existe.");
+        } finally {
+            cerrarEntityManager();
+        }
+        return id;
+    }
+
+    @Override
+    public void actualizar(RecobroTutela rol) throws Exception {
+        try {
+            RecobrosTutela roles = castNegocioEntidad(rol);
+            getEntityManager().merge(roles);
+        } catch (NoResultException e) {
+
+        } catch (Exception e) {
+            Exception(INSERTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+    }
+
+    @Override
+    public RecobroTutela eliminar(int id) throws Exception {
+        RecobroTutela obj = null;
+        try {
+            RecobrosTutela ent = getEntityManager().find(RecobrosTutela.class, id);
+            if (ent != null) {
+                obj = castEntidadNegocio(ent);
+                getEntityManager().remove(ent);
+            }
+        } catch (NoResultException e) {
+            obj = null;
+        } catch (Exception e) {
+            Exception(ELIMINAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return obj;
+    }
+
+    @Override
+    public RecobroTutela consultarPorRecobroTutela(String usuario) throws Exception {
+        RecobroTutela obj = null;
+        String strQuery = "FROM RecobrosTutela"
+                + " WHERE usuario = :usuario";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            query.setParameter("usuario", usuario);
+            obj = castEntidadNegocio((RecobrosTutela) query.getSingleResult());
+        } catch (NoResultException e) {
+            obj = null;
+        } catch (Exception e) {
+            obj = null;
+        } finally {
+            cerrarEntityManager();
+        }
+        return obj;
+    }
+
+    @Override
+    public HashMap<Integer, RecobroTutela> consultarHashTodos(int empresaId) throws Exception {
+        HashMap<Integer, RecobroTutela> hashRecobrosTutela = new HashMap();
+        String strQuery = "FROM RecobrosTutela u"
+                + " LEFT JOIN u.perfilesId p"
+                + " WHERE u.empresasId.id = :empresa_id";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            query.setParameter("empresa_id", empresaId);
+            List<Object> list = query.getResultList();
+            for (Object obj : list) {
+                RecobroTutela usu = RecobrosTutelaServicio.castEntidadNegocio((RecobrosTutela) ((Object[]) obj)[0]);
+                hashRecobrosTutela.put(usu.getId(), usu);
+            }
+        } catch (NoResultException e) {
+            hashRecobrosTutela = new HashMap();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return hashRecobrosTutela;
+    }
+
+    @Override
+    public List<RecobroTutela> consultarTodos() throws Exception {
+        List<RecobroTutela> listResult = new ArrayList();
+        String strQuery = "FROM RecobrosTutela where activo = true";
+        try {
+            javax.persistence.Query query = getEntityManager().createQuery(strQuery);
+            List<RecobrosTutela> list = query.getResultList();
+            for (RecobrosTutela obj : list) {
+                listResult.add(castEntidadNegocio2(obj));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    public static RecobroTutela castEntidadNegocio(RecobrosTutela ent) {
+        RecobroTutela obj = new RecobroTutela();
+        obj.setId(ent.getId());
+        obj.setFechaAuto(ent.getFechaAuto());
+        obj.setAutorizacion(ent.getAutorizacion());
+        obj.setRegimen(ent.getRegimen());
+        obj.setTipoDocumento(ent.getTipoDocumento());
+        obj.setDocumentoAfiliado(ent.getDocumentoAfiliado());
+        obj.setPrimerNombre(ent.getPrimerNombre());
+        obj.setSegundoNombre(ent.getSegundoNombre());
+        obj.setPrimerApellido(ent.getPrimerApellido());
+        obj.setSegundoApellido(ent.getSegundoApellido());
+        obj.setCodSexo(ent.getCodSexo());
+        obj.setFechaNacimiento(ent.getFechaNacimiento());
+        obj.setMunicipio(ent.getMunicipio());
+        obj.setRegion(ent.getRegion());
+        obj.setCobertura(ent.getCobertura());
+        obj.setPrioridad(ent.getPrioridad());
+        obj.setRazonSocialIpsOrigen(ent.getRazonSocialIpsOrigen());
+        obj.setMunicipioIpsOrigen(ent.getMunicipioIpsOrigen());
+        obj.setRegionIpsOrigen(ent.getRegionIpsOrigen());
+        obj.setRazonSocialIpsAsignada(ent.getRazonSocialIpsAsignada());
+        obj.setMunicipioIpsAsignada(ent.getMunicipioIpsAsignada());
+        obj.setRegionIpsAsignada(ent.getRegionIpsAsignada());
+        obj.setCodDx(ent.getCodDx());
+        obj.setDiagnostico(ent.getDiagnostico());
+        obj.setTecnologia(ent.getTecnologia());
+        obj.setCostoTotal(ent.getCostoTotal());
+        obj.setCantidadServicios(ent.getCantidadServicios());
+        obj.setFechaGestion(ent.getFechaGestion());
+        obj.setTutelaIntegra(ent.getTutelaIntegra());
+        obj.setRedicadoJudicialFallo(ent.getRedicadoJudicialFallo());
+        obj.setFechaFallo(ent.getFechaFallo());
+        obj.setResumenFallo(ent.getResumenFallo());
+        obj.setFechaIncidente(ent.getFechaIncidente());
+        obj.setDxTutela(ent.getDxTutela());
+        obj.setNumeroPrescripcionMipres(ent.getNumeroPrescripcionMipres());
+        obj.setFechaPrescripcion(ent.getFechaPrescripcion());
+        obj.setDetallePrescripcion(ent.getDetallePrescripcion());
+        obj.setEntrega(ent.getEntrega());
+        obj.setTiempoCubierto(ent.getTiempoCubierto());
+        obj.setPrescripcionCubreHasta(ent.getPrescripcionCubreHasta());
+        obj.setResumenClinico(ent.getResumenClinico());
+        obj.setFechaHoraGestionQf(ent.getFechaHoraGestionQf());
+        obj.setIndicacionesInvima(ent.getIndicacionesInvima());
+        obj.setArgumentoFinal(ent.getArgumentoFinal());
+        obj.setRegistroMipres(ent.getRegistroMipres());
+        obj.setFechaHoraGestionMedicoAuditor(ent.getFechaHoraGestionMedicoAuditor());
+        obj.setCorreosEnviadosGestion(ent.getCorreosEnviadosGestion());
+        obj.setObservaciones(ent.getObservaciones());
+        obj.setGrupoRiesgo(MaestroServicio.castEntidadNegocio(ent.getGrupoRiesgo()));
+        obj.setTecnologiaSolicitada(MaestroServicio.castEntidadNegocio(ent.getTecnologiaSolicitada()));
+        obj.setDecisionRecobro(MaestroServicio.castEntidadNegocio(ent.getDecisionRecobro()));
+        obj.setEvaluador(UsuarioServicio.castEntidadNegocio(ent.getEvaluador()));
+        obj.setControlGestion(MaestroServicio.castEntidadNegocio(ent.getControlGestion()));
+        obj.setAmbito(MaestroServicio.castEntidadNegocio(ent.getAmbito()));
+        obj.setGestor(UsuarioServicio.castEntidadNegocio(ent.getGestor()));
+        obj.setFalloPlataforma(MaestroServicio.castEntidadNegocio(ent.getFalloPlataforma()));
+        obj.setTecnologiaCubiertaFallo(MaestroServicio.castEntidadNegocio(ent.getTecnologiaCubiertaFallo()));
+        obj.setEstadoTecnologiaFallo(MaestroServicio.castEntidadNegocio(ent.getEstadoTecnologiaFallo()));
+        obj.setTecnologiaRecobrable(MaestroServicio.castEntidadNegocio(ent.getTecnologiaRecobrable()));
+        obj.setPrescripcionFormula(MaestroServicio.castEntidadNegocio(ent.getPrescripcionFormula()));
+        obj.setDecisionEvaluadorIntegra(MaestroServicio.castEntidadNegocio(ent.getDecisionEvaluadorIntegra()));
+        obj.setMedicoAuditor(UsuarioServicio.castEntidadNegocio(ent.getMedicoAuditor()));
+        return obj;
+    }
+
+    public static RecobroTutela castEntidadNegocio2(RecobrosTutela ent) {
+        RecobroTutela obj = new RecobroTutela();
+        return obj;
+    }
+
+    public static Perfil castEntidadNegocio(Perfiles ent) {
+        Perfil obj = new Perfil();
+        obj.setId(ent.getId());
+        obj.setNombre(ent.getNombre());
+        return obj;
+    }
+
+    private RecobrosTutela castNegocioEntidad(RecobroTutela ent) {
+        RecobrosTutela obj = new RecobrosTutela();
+        return obj;
+    }
+    
+   
+
+}

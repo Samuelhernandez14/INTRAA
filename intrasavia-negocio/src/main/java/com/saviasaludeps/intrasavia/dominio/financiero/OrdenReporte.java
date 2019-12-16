@@ -19,6 +19,7 @@ public class OrdenReporte extends Auditoria{
     private String aprobo;
     private Double valor_descuento = 0.0;
     private Double sub_total_sin_iva = 0.0;
+    private Double valor_adicional = 0.0;
     private Double sub_total;
     private Double valor_impuesto_consumo;
     private Double valor_retefuente;
@@ -460,11 +461,19 @@ public class OrdenReporte extends Auditoria{
         this.valor_descuento = valor_descuento;
     }
     
+    public Double getValor_adicional() {
+        return valor_adicional;
+    }
+
+    public void setValor_adicional(Double valor_adicional) {
+        this.valor_adicional = valor_adicional;
+    }
+    
     
     
     @Override
     public String toString() {
-        return "OrdenReporte{" + "id=" + id + ", descripcion=" + descripcion +  ", cantidad=" + cantidad + ",valor_unitario=" +valor_unitario + ",acta_fecha=" +acta_fecha + '}';
+        return "OrdenReporte{" + "id=" + id + ", descripcion=" + descripcion +  ", cantidad=" + cantidad + ",valor_unitario=" +valor_unitario + ",valor_adicional=" + valor_adicional + ",acta_fecha=" + acta_fecha + '}';
     }
     
 }

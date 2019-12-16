@@ -2,5 +2,8 @@
 <persistence version="1.0" xmlns="http://java.sun.com/xml/ns/persistence">
   <persistence-unit name="mysqlConnection" transaction-type="JTA">
     <jta-data-source>java:/jboss/datasources/intra_savia</jta-data-source>
+    <class>com.saviasaludeps.intrasavia.ejb.entidades.HistDescargas</class>
+    <class>com.saviasaludeps.intrasavia.ejb.entidades.GnConfiguracion</class>
+    <class>com.saviasaludeps.intrasavia.ejb.entidades.RecobrosTutela</class>
   </persistence-unit>
 </persistence>

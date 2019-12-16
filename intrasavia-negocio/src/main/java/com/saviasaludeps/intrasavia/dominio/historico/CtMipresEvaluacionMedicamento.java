@@ -5,16 +5,17 @@
  */
 package com.saviasaludeps.intrasavia.dominio.historico;
 
-import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import java.io.Serializable;
 import java.util.Date;
 
 /**
  *
  * @author Fabian Coronel
  */
-public class CtMipresEvaluacionMedicamento extends Auditoria{
+public class CtMipresEvaluacionMedicamento implements Serializable {
 
     private Integer id;
+    private Integer idGrupoServicio;
     private String numPrescripcion;
     private String consecutivoOrden;
     private String analisis;
@@ -44,7 +45,6 @@ public class CtMipresEvaluacionMedicamento extends Auditoria{
     private String numPrescripcionAsociada;
     private String consecutivoOrdenAsociada;
     private CtMipresPrescripcionObj idMipresPrescripcion;
-    private MaGrupoServicio grupoServicio;
     private MaServicio servicio;
     private MaUsuarioSistema usuarioSistema;
 
@@ -57,6 +57,14 @@ public class CtMipresEvaluacionMedicamento extends Auditoria{
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public Integer getIdGrupoServicio() {
+        return idGrupoServicio;
+    }
+
+    public void setIdGrupoServicio(Integer idGrupoServicio) {
+        this.idGrupoServicio = idGrupoServicio;
     }
 
     public String getNumPrescripcion() {
@@ -291,14 +299,6 @@ public class CtMipresEvaluacionMedicamento extends Auditoria{
         this.idMipresPrescripcion = idMipresPrescripcion;
     }
 
-    public MaGrupoServicio getGrupoServicio() {
-        return grupoServicio;
-    }
-
-    public void setGrupoServicio(MaGrupoServicio grupoServicio) {
-        this.grupoServicio = grupoServicio;
-    }
-
     public MaServicio getServicio() {
         return servicio;
     }
@@ -317,7 +317,7 @@ public class CtMipresEvaluacionMedicamento extends Auditoria{
 
     @Override
     public String toString() {
-        return "CtMipresEvaluacionMedicamentos{" + "id=" + id + ", numPrescripcion=" + numPrescripcion + ", consecutivoOrden=" + consecutivoOrden + ", analisis=" + analisis + ", conceptoEvaluacion=" + conceptoEvaluacion + ", codGrupo=" + codGrupo + ", codServicio=" + codServicio + ", grupoTerapeutico=" + grupoTerapeutico + ", numOrden=" + numOrden + ", cantidadAutorizar=" + cantidadAutorizar + ", nombreUsuario=" + nombreUsuario + ", fecEvaluacion=" + fecEvaluacion + ", codEvaluacion=" + codEvaluacion + ", causaNoEntrega=" + causaNoEntrega + ", requiereCantidadDiferida=" + requiereCantidadDiferida + ", canAutorizada1=" + canAutorizada1 + ", canAutorizada2=" + canAutorizada2 + ", canAutorizada3=" + canAutorizada3 + ", canAutorizada4=" + canAutorizada4 + ", canAutorizada5=" + canAutorizada5 + ", canAutorizada6=" + canAutorizada6 + ", canAutorizada7=" + canAutorizada7 + ", canAutorizada8=" + canAutorizada8 + ", canAutorizada9=" + canAutorizada9 + ", canAutorizada10=" + canAutorizada10 + ", canAutorizada11=" + canAutorizada11 + ", canAutorizada12=" + canAutorizada12 + ", numPrescripcionAsociada=" + numPrescripcionAsociada + ", consecutivoOrdenAsociada=" + consecutivoOrdenAsociada + ", idMipresPrescripcion=" + idMipresPrescripcion + ", grupoServicio=" + grupoServicio + ", servicio=" + servicio + ", usuarioSistema=" + usuarioSistema + '}';
+        return "CtMipresEvaluacionMedicamento{" + "id=" + id + ", idGrupoServicio=" + idGrupoServicio + ", numPrescripcion=" + numPrescripcion + ", consecutivoOrden=" + consecutivoOrden + ", analisis=" + analisis + ", conceptoEvaluacion=" + conceptoEvaluacion + ", codGrupo=" + codGrupo + ", codServicio=" + codServicio + ", grupoTerapeutico=" + grupoTerapeutico + ", numOrden=" + numOrden + ", cantidadAutorizar=" + cantidadAutorizar + ", nombreUsuario=" + nombreUsuario + ", fecEvaluacion=" + fecEvaluacion + ", codEvaluacion=" + codEvaluacion + ", causaNoEntrega=" + causaNoEntrega + ", requiereCantidadDiferida=" + requiereCantidadDiferida + ", canAutorizada1=" + canAutorizada1 + ", canAutorizada2=" + canAutorizada2 + ", canAutorizada3=" + canAutorizada3 + ", canAutorizada4=" + canAutorizada4 + ", canAutorizada5=" + canAutorizada5 + ", canAutorizada6=" + canAutorizada6 + ", canAutorizada7=" + canAutorizada7 + ", canAutorizada8=" + canAutorizada8 + ", canAutorizada9=" + canAutorizada9 + ", canAutorizada10=" + canAutorizada10 + ", canAutorizada11=" + canAutorizada11 + ", canAutorizada12=" + canAutorizada12 + ", numPrescripcionAsociada=" + numPrescripcionAsociada + ", consecutivoOrdenAsociada=" + consecutivoOrdenAsociada + ", idMipresPrescripcion=" + idMipresPrescripcion + ", servicio=" + servicio + ", usuarioSistema=" + usuarioSistema + '}';
     }
 
 }

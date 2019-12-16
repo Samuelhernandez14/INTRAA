@@ -31,7 +31,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author jgramirez
  */
 @Entity
 @Table(name = "fi_ordenes")
@@ -48,6 +48,7 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "FiOrdenes.findByObservacion", query = "SELECT f FROM FiOrdenes f WHERE f.observacion = :observacion")
     , @NamedQuery(name = "FiOrdenes.findBySubTotalSinIva", query = "SELECT f FROM FiOrdenes f WHERE f.subTotalSinIva = :subTotalSinIva")
     , @NamedQuery(name = "FiOrdenes.findByValorDescuento", query = "SELECT f FROM FiOrdenes f WHERE f.valorDescuento = :valorDescuento")
+    , @NamedQuery(name = "FiOrdenes.findByValorAdicional", query = "SELECT f FROM FiOrdenes f WHERE f.valorAdicional = :valorAdicional")
     , @NamedQuery(name = "FiOrdenes.findBySubTotal", query = "SELECT f FROM FiOrdenes f WHERE f.subTotal = :subTotal")
     , @NamedQuery(name = "FiOrdenes.findByPorcentajeImpuestoConsumo", query = "SELECT f FROM FiOrdenes f WHERE f.porcentajeImpuestoConsumo = :porcentajeImpuestoConsumo")
     , @NamedQuery(name = "FiOrdenes.findByValorImpuestoConsumo", query = "SELECT f FROM FiOrdenes f WHERE f.valorImpuestoConsumo = :valorImpuestoConsumo")
@@ -110,6 +111,8 @@ public class FiOrdenes implements Serializable {
     @NotNull
     @Column(name = "valor_descuento")
     private BigDecimal valorDescuento;
+    @Column(name = "valor_adicional")
+    private BigDecimal valorAdicional;
     @Basic(optional = false)
     @NotNull
     @Column(name = "sub_total")
@@ -321,6 +324,14 @@ public class FiOrdenes implements Serializable {
 
     public void setValorDescuento(BigDecimal valorDescuento) {
         this.valorDescuento = valorDescuento;
+    }
+
+    public BigDecimal getValorAdicional() {
+        return valorAdicional;
+    }
+
+    public void setValorAdicional(BigDecimal valorAdicional) {
+        this.valorAdicional = valorAdicional;
     }
 
     public BigDecimal getSubTotal() {

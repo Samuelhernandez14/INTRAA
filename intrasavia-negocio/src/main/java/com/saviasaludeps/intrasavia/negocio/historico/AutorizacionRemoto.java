@@ -77,4 +77,11 @@ public interface AutorizacionRemoto {
      * @throws Exception 
      */
     boolean filtoXconciliacion(ParamConsulta paramConsulta) throws Exception;
+    
+    /**
+     * Generar Excel en backend
+     * @param paramConsulta
+     * @throws Exception 
+     */
+    void extracion(ParamConsulta paramConsulta) throws Exception;
 }

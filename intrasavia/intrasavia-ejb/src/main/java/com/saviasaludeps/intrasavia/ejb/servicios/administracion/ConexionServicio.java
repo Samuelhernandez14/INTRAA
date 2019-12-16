@@ -22,7 +22,7 @@ import javax.persistence.Query;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 
 /**
- * 
+ *
  * @author ripalacios
  */
 @Stateless
@@ -44,22 +44,24 @@ public class ConexionServicio extends GenericoServicio implements ConexionRemoto
         Usuario usu = null;
         try {
             String _sql = "FROM Usuarios AS us "
-                    + "INNER JOIN us.perfilesId perf "
+                    + "LEFT JOIN us.perfilesId perf "
                     + "INNER JOIN us.empresasId emp "
+                    + "LEFT JOIN us.rolesId rol "
                     + "WHERE us.usuario = :usuario "
                     + "AND us.contrasena = :contrasena "
                     + "AND us.activo = :usuario_activo "
                     + "AND emp.activa = :empresa_activa "
-                    + "AND perf.activo = :perfil_activo";
+                    + "AND (perf.activo = :perfil_activo OR rol.activo= :rol_activo )";
             Query query = getEntityManager().createQuery(_sql)
                     .setParameter("usuario", obj.getUsuario().getUsuario())
                     .setParameter("contrasena", Encrypt.sha512(obj.getUsuario().getContrasena()))
                     .setParameter("usuario_activo", true)
                     .setParameter("empresa_activa", true)
-                    .setParameter("perfil_activo", true);
+                    .setParameter("perfil_activo", true)
+                    .setParameter("rol_activo", true);
             List<Object> list = query.getResultList();
             if (list != null && list.size() > 0) {
-                usu = UsuarioServicio.castEntidadNegocio((Usuarios)((Object[]) list.get(0))[0]);
+                usu = UsuarioServicio.castEntidadNegocio((Usuarios) ((Object[]) list.get(0))[0]);
                 usu.setPerfil(PerfilServicio.castEntidadNegocio((Perfiles) ((Object[]) list.get(0))[1]));
                 usu.setEmpresa(EmpresaServicio.castEntidadNegocio((Empresas) ((Object[]) list.get(0))[2]));
             } else {
@@ -72,6 +74,7 @@ public class ConexionServicio extends GenericoServicio implements ConexionRemoto
         } finally {
             cerrarEntityManager();
         }
+        
         return usu;
     }
 

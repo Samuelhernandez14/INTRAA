@@ -11,6 +11,7 @@ import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIpsAnexo;
 import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIpsCobertura;
 import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIpsServicioHabilitado;
 import com.saviasaludeps.intrasavia.dominio.historico.CoIpsSede;
+import com.saviasaludeps.intrasavia.dominio.historico.HistDescarga;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
@@ -25,6 +26,21 @@ import org.primefaces.context.RequestContext;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import com.saviasaludeps.intrasavia.web.historico.servicio.ContratoIpsServicioIface;
+import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_1;
+import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_3;
+import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import javax.faces.context.ExternalContext;
+import javax.faces.context.FacesContext;
+import org.primefaces.model.DefaultStreamedContent;
+import org.primefaces.model.StreamedContent;
 
 /**
  *
@@ -36,6 +52,7 @@ public class ContratoIpsBean extends Url {
 
     private ContratoIpsServicioIface vendedorServicio;
     private CoContratoIps objeto;
+    private HistDescarga objetoDescarga;
     private List<CoIpsSede> objetoFilter3;
     private List<CoContratoIpsCobertura> objetoFilter;
     private List<CoContratoIpsServicioHabilitado> objetoFilter2;
@@ -43,6 +60,7 @@ public class ContratoIpsBean extends Url {
     private List<CoContratoIpsCobertura> objetoFilter5;
     private List<CoContratoIps> registros;
     private LazyDataModel<CoContratoIps> lazyContrato;
+    private List<HistDescarga> listaDescargas;
 
     private List<CoContratoIps> listaContratos;
     private HashMap<Integer, CoContratoIps> hashContratos;
@@ -60,7 +78,9 @@ public class ContratoIpsBean extends Url {
             super.redireccionar("/system/home.faces");
         } else {
             super.setModulo(mod);
+            super.getParamConsulta().setUsuarioId(super.getConexion().getUsuario().getId());
             super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
+            super.getParamConsulta().setParametroConsulta3(Modulo.ID_CONTRATOSIPS);
             lazyContrato = new LazyDataModel<CoContratoIps>() {
 
                 private List<CoContratoIps> vendedores;
@@ -246,7 +266,24 @@ public class ContratoIpsBean extends Url {
     public void setObjetoFilter5(List<CoContratoIpsCobertura> objetoFilter5) {
         this.objetoFilter5 = objetoFilter5;
     }
-   
+
+    public HistDescarga getObjetoDescarga() {
+        return objetoDescarga;
+    }
+
+    
+    public void setObjetoDescarga(HistDescarga objetoDescarga) {
+        this.objetoDescarga = objetoDescarga;
+    }
+
+    public List<HistDescarga> getListaDescargas() {
+        return listaDescargas;
+    }
+
+    public void setListaDescargas(List<HistDescarga> listaDescargas) {
+        this.listaDescargas = listaDescargas;
+    }
+    
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getcontratoIpsServicio().Accion(this);
@@ -340,7 +377,53 @@ public class ContratoIpsBean extends Url {
         }
         procesoFinal();
     }
+    
+    public void extraer() {
+        super.setAccion(Url.ACCION_ADICIONAL_9);
+        getcontratoIpsServicio().Accion(this);
+        verExtraer();
+    }
 
+    public void verExtraer() {
+        super.setAccion(ACCION_ADICIONAL_8);
+        getcontratoIpsServicio().Accion(this);
+        RequestContext.getCurrentInstance().update("frmExtracciones");
+        RequestContext.getCurrentInstance().execute("PF('dialogoExtracciones').show()");
+        procesoFinal();
+    }
+    
+    public void cancelarExtraer(HistDescarga descarga) {
+        setObjetoDescarga(descarga);
+        getObjetoDescarga().setEstado(3);
+        super.setAccion(ACCION_ADICIONAL_10);
+        getcontratoIpsServicio().Accion(this);
+        if (!super.isError()) {
+            verExtraer();
+        }else{
+            procesoFinal();
+        }
+        
+    }
+
+    public StreamedContent descargarAdjunto(String ruta, String nombre) {
+        StreamedContent streamedContent2 = null;
+        try {
+            String archivo = ruta + nombre;
+            Path path = Paths.get(archivo);
+            byte[] bytes = Files.readAllBytes(path);
+            InputStream stream = new ByteArrayInputStream(bytes);
+            stream.mark(0); //remember to this position!
+            if(nombre.contains("pdf")|| nombre.contains("PDF")){
+                streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", nombre);
+            }else{
+                streamedContent2 = new DefaultStreamedContent(stream, "application/xls", nombre);
+            }
+        } catch (IOException ex) {
+            streamedContent2 = null;
+        }
+        return streamedContent2;
+    }
+    
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getcontratoIpsServicio().Accion(this);

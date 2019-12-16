@@ -52,7 +52,7 @@ public class CtcBean extends Url {
 
     public CtcBean() {
         this.objeto = new CtCtcProcedimiento();
-        Modulo mod = super.validarModulo(Modulo.ID_MIPRES);
+        Modulo mod = super.validarModulo(Modulo.ID_CTC);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
@@ -98,6 +98,8 @@ public class CtcBean extends Url {
     @PostConstruct
     public void postConstruct() {
         getCtcServicio().cargaInial(this);
+        super.setAccion(Url.ACCION_LISTAR);
+        procesoFinal();
     }
 
     public CtCtcProcedimiento getObjeto() {
@@ -257,69 +259,7 @@ public class CtcBean extends Url {
         getCtcServicio().Accion(this);
     }
 
-    public void ver(int _id) {
-        getObjeto().setId(_id);
-        super.setAccion(ACCION_VER);
-        getCtcServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
-        procesoFinal();
-    }
-    public void verPlan(int _id) {
-        getObjeto().setId(_id);
-        super.setAccion(ACCION_VER);
-        getCtcServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVerPlan");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVerPlan').show()");
-        procesoFinal();
-    }
-    
-    public void verPortabilidades(int _id) {
-        getObjeto().setId(_id);
-        super.setAccion(ACCION_VER);
-        getCtcServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVerPortabilidades");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVerPortabilidades').show()");
-        procesoFinal();
-    }
-    
-
-    public void crear() {
-        super.setAccion(ACCION_CREAR);
-        getCtcServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
-        procesoFinal();
-    }
-
-    public void guardar() {
-        super.setAccion(ACCION_GUARDAR);
-        getCtcServicio().Accion(this);
-        if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
-        }
-        procesoFinal();
-    }
-
-    public void editar(int _id) {
-        getObjeto().setId(_id);
-        super.setAccion(ACCION_EDITAR);
-        getCtcServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
-        procesoFinal();
-    }
-
-    public void modificar() {
-        super.setAccion(ACCION_MODIFICAR);
-        getCtcServicio().Accion(this);
-        if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
-        }
-        procesoFinal();
-    }
+   
 
     public void borrar(int _id) {
         getObjeto().setId(_id);

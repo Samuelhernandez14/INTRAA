@@ -5,32 +5,15 @@
  */
 package com.saviasaludeps.intrasavia.dominio.historico;
 
-import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
-import javax.persistence.Basic;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.NamedQueries;
-import javax.persistence.NamedQuery;
-import javax.persistence.OneToMany;
-import javax.persistence.Table;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
-import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
  * @author Fabian Coronel
  */
-public class CtMipresPrescripcionObj extends Auditoria {
+public class CtMipresPrescripcionObj implements Serializable {
 
     private Integer id;
     private String numPrescripcion;
@@ -80,11 +63,10 @@ public class CtMipresPrescripcionObj extends Auditoria {
     private MaDiagnostico diagnostico;
     private MaDiagnostico diagnostico1;
     private MaDiagnostico diagnostico2;
-    private MaMunicipio idMunicipio;
+    private MaMunicipio municipio;
     private List<CtMipresEvaluacionComplementario> ctMipresEvaluacionComplementariosList;
     private String tecnologica;
     private String nombreCompleto;
-            
 
     public CtMipresPrescripcionObj() {
     }
@@ -473,12 +455,12 @@ public class CtMipresPrescripcionObj extends Auditoria {
         this.diagnostico2 = diagnostico2;
     }
 
-    public MaMunicipio getIdMunicipio() {
-        return idMunicipio;
+    public MaMunicipio getMunicipio() {
+        return municipio;
     }
 
-    public void setIdMunicipio(MaMunicipio idMunicipio) {
-        this.idMunicipio = idMunicipio;
+    public void setMunicipio(MaMunicipio municipio) {
+        this.municipio = municipio;
     }
 
     public List<CtMipresEvaluacionComplementario> getCtMipresEvaluacionComplementariosList() {
@@ -507,6 +489,8 @@ public class CtMipresPrescripcionObj extends Auditoria {
     
     @Override
     public String toString() {
-        return "CtMipresPrescripcion{" + "id=" + id + ", numPrescripcion=" + numPrescripcion + ", fecPrescripcion=" + fecPrescripcion + ", horPrescripcion=" + horPrescripcion + ", codigoHabilitacion=" + codigoHabilitacion + ", codTipoDocumentoIps=" + codTipoDocumentoIps + ", nitIps=" + nitIps + ", codMunicipioIps=" + codMunicipioIps + ", direccionSedeIps=" + direccionSedeIps + ", telefonoSedeIps=" + telefonoSedeIps + ", codTipoDocumentoProfesional=" + codTipoDocumentoProfesional + ", documentoProfesional=" + documentoProfesional + ", primerNombreProfesional=" + primerNombreProfesional + ", segundoNombreProfesional=" + segundoNombreProfesional + ", primerApellidoProfesional=" + primerApellidoProfesional + ", segundoApellidoProfesional=" + segundoApellidoProfesional + ", registroProfesional=" + registroProfesional + ", codTipoDocumentoPaciente=" + codTipoDocumentoPaciente + ", documentoPaciente=" + documentoPaciente + ", primerNombrePaciente=" + primerNombrePaciente + ", segundoNombrePaciente=" + segundoNombrePaciente + ", primerApellidoPaciente=" + primerApellidoPaciente + ", segundoApellidoPaciente=" + segundoApellidoPaciente + ", ambitoAtencion=" + ambitoAtencion + ", tieneEnfermedadHuerfana=" + tieneEnfermedadHuerfana + ", enfermedadHuerfana=" + enfermedadHuerfana + ", codDiagnosticoPrincipal=" + codDiagnosticoPrincipal + ", codDiagnosticoRelacionado1=" + codDiagnosticoRelacionado1 + ", codDiagnosticoRelacionado2=" + codDiagnosticoRelacionado2 + ", sopNutricional=" + sopNutricional + ", codEps=" + codEps + ", codTipoDocumentoMadre=" + codTipoDocumentoMadre + ", documentoMadre=" + documentoMadre + ", estGestion=" + estGestion + ", tipoTransaccion=" + tipoTransaccion + ", codTipoDocumentoDonante=" + codTipoDocumentoDonante + ", documentoDonante=" + documentoDonante + ", estPrescripcion=" + estPrescripcion + ", regimen=" + regimen + ", ctMipresEvaluacionNutricionalesList=" + ctMipresEvaluacionNutricionalesList + ", ctMipresEvaluacionDispositivosList=" + ctMipresEvaluacionDispositivosList + ", ctMipresEvaluacionMedicamentosList=" + ctMipresEvaluacionMedicamentosList + ", ctMipresEvaluacionProcedimientosList=" + ctMipresEvaluacionProcedimientosList + ", ips=" + ips + ", ipsSede=" + ipsSede + ", diagnostico=" + diagnostico + ", diagnostico1=" + diagnostico1 + ", diagnostico2=" + diagnostico2 + ", idMunicipio=" + idMunicipio + ", ctMipresEvaluacionComplementariosList=" + ctMipresEvaluacionComplementariosList + '}';
+        return "CtMipresPrescripcion{" + "id=" + id + ", numPrescripcion=" + numPrescripcion + ", fecPrescripcion=" + fecPrescripcion + ", horPrescripcion=" + horPrescripcion + ", codigoHabilitacion=" + codigoHabilitacion + ", codTipoDocumentoIps=" + codTipoDocumentoIps + ", nitIps=" + nitIps + ", codMunicipioIps=" + codMunicipioIps + ", direccionSedeIps=" + direccionSedeIps + ", telefonoSedeIps=" + telefonoSedeIps + ", codTipoDocumentoProfesional=" + codTipoDocumentoProfesional + ", documentoProfesional=" + documentoProfesional + ", primerNombreProfesional=" + primerNombreProfesional + ", segundoNombreProfesional=" + segundoNombreProfesional + ", primerApellidoProfesional=" + primerApellidoProfesional + ", segundoApellidoProfesional=" + segundoApellidoProfesional + ", registroProfesional=" + registroProfesional + ", codTipoDocumentoPaciente=" + codTipoDocumentoPaciente + ", documentoPaciente=" + documentoPaciente + ", primerNombrePaciente=" + primerNombrePaciente + ", segundoNombrePaciente=" + segundoNombrePaciente + ", primerApellidoPaciente=" + primerApellidoPaciente + ", segundoApellidoPaciente=" + segundoApellidoPaciente + ", ambitoAtencion=" + ambitoAtencion + ", tieneEnfermedadHuerfana=" + tieneEnfermedadHuerfana + ", enfermedadHuerfana=" + enfermedadHuerfana + ", codDiagnosticoPrincipal=" + codDiagnosticoPrincipal + ", codDiagnosticoRelacionado1=" + codDiagnosticoRelacionado1 + ", codDiagnosticoRelacionado2=" + codDiagnosticoRelacionado2 + ", sopNutricional=" + sopNutricional + ", codEps=" + codEps + ", codTipoDocumentoMadre=" + codTipoDocumentoMadre + ", documentoMadre=" + documentoMadre + ", estGestion=" + estGestion + ", tipoTransaccion=" + tipoTransaccion + ", codTipoDocumentoDonante=" + codTipoDocumentoDonante + ", documentoDonante=" + documentoDonante + ", estPrescripcion=" + estPrescripcion + ", regimen=" + regimen + ", ctMipresEvaluacionNutricionalesList=" + ctMipresEvaluacionNutricionalesList + ", ctMipresEvaluacionDispositivosList=" + ctMipresEvaluacionDispositivosList + ", ctMipresEvaluacionMedicamentosList=" + ctMipresEvaluacionMedicamentosList + ", ctMipresEvaluacionProcedimientosList=" + ctMipresEvaluacionProcedimientosList + ", ips=" + ips + ", ipsSede=" + ipsSede + ", diagnostico=" + diagnostico + ", diagnostico1=" + diagnostico1 + ", diagnostico2=" + diagnostico2 + ", municipio=" + municipio + ", ctMipresEvaluacionComplementariosList=" + ctMipresEvaluacionComplementariosList + '}';
     }
+
+    
 }

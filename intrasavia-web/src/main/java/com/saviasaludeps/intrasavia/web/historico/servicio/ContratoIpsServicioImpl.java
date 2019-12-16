@@ -5,12 +5,16 @@
  */
 package com.saviasaludeps.intrasavia.web.historico.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIps;
+import com.saviasaludeps.intrasavia.dominio.historico.HistDescarga;
+import com.saviasaludeps.intrasavia.negocio.administracion.HistDescargasRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.web.historico.bean.ContratoIpsBean;
 import com.saviasaludeps.intrasavia.negocio.historico.ContratoIpsRemoto;
+import java.util.Date;
 
 /**
  *
@@ -20,6 +24,10 @@ public class ContratoIpsServicioImpl extends AccionesBO implements ContratoIpsSe
 
     private ContratoIpsRemoto getContratoRemotoHistorico() throws Exception {
         return (ContratoIpsRemoto) RemotoEJB.getEJBRemotoHistorico("ContratoIpsServicio", ContratoIpsRemoto.class.getName());
+    }
+
+    private HistDescargasRemoto getHistDescargasRemoto() throws Exception {
+        return (HistDescargasRemoto) RemotoEJB.getEJBRemoto("HistDescargasServicio", HistDescargasRemoto.class.getName());
     }
 
     @Override
@@ -64,6 +72,15 @@ public class ContratoIpsServicioImpl extends AccionesBO implements ContratoIpsSe
                     break;
                 case Url.ACCION_ADICIONAL_6:
                     ver(bean);
+                    break;
+                case Url.ACCION_ADICIONAL_8:
+                    extraerList(bean);
+                    break;
+                case Url.ACCION_ADICIONAL_9:
+                    extraer(bean);
+                    break;
+                case Url.ACCION_ADICIONAL_10:
+                    cancelarExtraer(bean);
                     break;
                 default:
                     break;
@@ -139,6 +156,44 @@ public class ContratoIpsServicioImpl extends AccionesBO implements ContratoIpsSe
         try {
             bean.setObjeto(getContratoRemotoHistorico().eliminar(bean.getObjeto().getId()));
             bean.addMensaje("Se eliminó un registro de manera exitosa");
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void extraer(ContratoIpsBean bean) {
+        try {
+            if (!getHistDescargasRemoto().existeRegistro(bean.getParamConsulta())) {
+                HistDescarga histDescarga = new HistDescarga();
+                histDescarga.setUsuariosId(new Usuario(bean.getParamConsulta().getUsuarioId()));
+                histDescarga.setTipo((int) bean.getParamConsulta().getParametroConsulta3());
+                histDescarga.setEstado(1);
+                histDescarga.setFechaHoraInicio(new Date());
+                histDescarga.setResgistrosTotal(getContratoRemotoHistorico().consultarCantidadLista(bean.getParamConsulta()));
+                int id = getHistDescargasRemoto().insertar(histDescarga);
+                histDescarga.setId(id);
+                bean.getParamConsulta().setParametroConsulta4(histDescarga);
+                getContratoRemotoHistorico().extracion(bean.getParamConsulta());
+            } else {
+                bean.addError("Esta en ejecución una extracción");
+            }
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void extraerList(ContratoIpsBean bean) {
+        try {
+            bean.setListaDescargas(getHistDescargasRemoto().consultarLista(bean.getParamConsulta()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void cancelarExtraer(ContratoIpsBean bean) {
+        try {
+            getHistDescargasRemoto().actualizar(bean.getObjetoDescarga());
+            bean.addMensaje("Se cancelo la extracción de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

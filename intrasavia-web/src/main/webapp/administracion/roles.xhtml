@@ -81,16 +81,20 @@
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Nombre" style="font-weight:bold"/>
                             </p:column>
-                            <p:column>
+                            <p:column colspan="3">
                                 <p:outputLabel value="#{rolBean.objeto.nombre}"/>
                             </p:column>
+                        </p:row>
+                        
+                        <p:row>     
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Activo" style="font-weight:bold"/>
                             </p:column>
-                            <p:column>
+                            <p:column colspan="3">
                                 <p:outputLabel value="#{rolBean.objeto.activoStr}"/>
                             </p:column>
                         </p:row>
+                        
                         <p:row>
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Descripción" style="font-weight:bold"/>
@@ -120,14 +124,16 @@
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Nombre" for="nombre"/>
                             </p:column>
-                            <p:column>
-                                <p:inputText id="nombre" label="Nombre" value="#{rolBean.objeto.nombre}" size="15" maxlength="12" required="true">
+                            <p:column colspan="3">
+                                <p:inputText id="nombre" label="Nombre" value="#{rolBean.objeto.nombre}" size="60" maxlength="12" required="true">
                                 </p:inputText>
                             </p:column>
+                        </p:row>
+                        <p:row>
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Activo" for="activo"/>
                             </p:column>
-                            <p:column>
+                            <p:column colspan="3">
                                 <p:selectOneRadio id="activo" value="#{rolBean.objeto.activo}">
                                     <f:selectItem itemLabel="Si" itemValue="true" />
                                     <f:selectItem itemLabel="No" itemValue="false" />
@@ -175,14 +181,16 @@
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Nombre" for="nombre"/>
                             </p:column>
-                            <p:column>
-                                <p:inputText id="nombre" label="Nombre" value="#{rolBean.objeto.nombre}" size="15" maxlength="12" required="true">
+                            <p:column colspan="3">
+                                <p:inputText id="nombre" label="Nombre" value="#{rolBean.objeto.nombre}" size="60" maxlength="12" required="true">
                                 </p:inputText>
                             </p:column>
+                        </p:row>
+                        <p:row>
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Activo" for="activo"/>
                             </p:column>
-                            <p:column>
+                            <p:column colspan="3">
                                 <p:selectOneRadio id="activo" value="#{rolBean.objeto.activo}">
                                     <f:selectItem itemLabel="Si" itemValue="true" />
                                     <f:selectItem itemLabel="No" itemValue="false" />

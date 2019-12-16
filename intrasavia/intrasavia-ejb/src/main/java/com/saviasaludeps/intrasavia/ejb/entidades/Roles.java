@@ -28,27 +28,24 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author jgramirez
  */
 @Entity
 @Table(name = "roles")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Roles.findAll", query = "SELECT r FROM Roles r"),
-    @NamedQuery(name = "Roles.findById", query = "SELECT r FROM Roles r WHERE r.id = :id"),
-    @NamedQuery(name = "Roles.findByNombre", query = "SELECT r FROM Roles r WHERE r.nombre = :nombre"),
-    @NamedQuery(name = "Roles.findByDescripcion", query = "SELECT r FROM Roles r WHERE r.descripcion = :descripcion"),
-    @NamedQuery(name = "Roles.findByActivo", query = "SELECT r FROM Roles r WHERE r.activo = :activo"),
-    @NamedQuery(name = "Roles.findByUsuarioCrea", query = "SELECT r FROM Roles r WHERE r.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "Roles.findByTerminalCrea", query = "SELECT r FROM Roles r WHERE r.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "Roles.findByFechaHoraCrea", query = "SELECT r FROM Roles r WHERE r.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "Roles.findByUsuarioModifica", query = "SELECT r FROM Roles r WHERE r.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "Roles.findByTerminalModifica", query = "SELECT r FROM Roles r WHERE r.terminalModifica = :terminalModifica"),
-    @NamedQuery(name = "Roles.findByFechaHoraModifica", query = "SELECT r FROM Roles r WHERE r.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "Roles.findAll", query = "SELECT r FROM Roles r")
+    , @NamedQuery(name = "Roles.findById", query = "SELECT r FROM Roles r WHERE r.id = :id")
+    , @NamedQuery(name = "Roles.findByNombre", query = "SELECT r FROM Roles r WHERE r.nombre = :nombre")
+    , @NamedQuery(name = "Roles.findByDescripcion", query = "SELECT r FROM Roles r WHERE r.descripcion = :descripcion")
+    , @NamedQuery(name = "Roles.findByActivo", query = "SELECT r FROM Roles r WHERE r.activo = :activo")
+    , @NamedQuery(name = "Roles.findByUsuarioCrea", query = "SELECT r FROM Roles r WHERE r.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "Roles.findByTerminalCrea", query = "SELECT r FROM Roles r WHERE r.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "Roles.findByFechaHoraCrea", query = "SELECT r FROM Roles r WHERE r.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "Roles.findByUsuarioModifica", query = "SELECT r FROM Roles r WHERE r.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "Roles.findByTerminalModifica", query = "SELECT r FROM Roles r WHERE r.terminalModifica = :terminalModifica")
+    , @NamedQuery(name = "Roles.findByFechaHoraModifica", query = "SELECT r FROM Roles r WHERE r.fechaHoraModifica = :fechaHoraModifica")})
 public class Roles implements Serializable {
-
-    @OneToMany(mappedBy = "rolesId")
-    private List<Usuarios> usuariosList;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -92,6 +89,8 @@ public class Roles implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @OneToMany(mappedBy = "rolesId")
+    private List<Usuarios> usuariosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "rolesId")
     private List<RolesPerfiles> rolesPerfilesList;
 
@@ -192,6 +191,15 @@ public class Roles implements Serializable {
     }
 
     @XmlTransient
+    public List<Usuarios> getUsuariosList() {
+        return usuariosList;
+    }
+
+    public void setUsuariosList(List<Usuarios> usuariosList) {
+        this.usuariosList = usuariosList;
+    }
+
+    @XmlTransient
     public List<RolesPerfiles> getRolesPerfilesList() {
         return rolesPerfilesList;
     }
@@ -224,13 +232,5 @@ public class Roles implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.Roles[ id=" + id + " ]";
     }
-
-    @XmlTransient
-    public List<Usuarios> getUsuariosList() {
-        return usuariosList;
-    }
-
-    public void setUsuariosList(List<Usuarios> usuariosList) {
-        this.usuariosList = usuariosList;
-    }
+    
 }

@@ -5,27 +5,17 @@
  */
 package com.saviasaludeps.intrasavia.web.historico.servicio;
 
-import com.saviasaludeps.intrasavia.web.gestion.servicio.*;
-import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
-import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
-import com.saviasaludeps.intrasavia.dominio.historico.ReConciliacionRecobro;
+import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
+import com.saviasaludeps.intrasavia.dominio.historico.HistDescarga;
 import com.saviasaludeps.intrasavia.dominio.historico.ReConciliacionRecobroDetalle;
-import com.saviasaludeps.intrasavia.dominio.registro.Area;
-import com.saviasaludeps.intrasavia.dominio.registro.Persona;
-import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
-import com.saviasaludeps.intrasavia.negocio.gestion.ContratoRemoto;
-import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
+import com.saviasaludeps.intrasavia.negocio.administracion.HistDescargasRemoto;
 import com.saviasaludeps.intrasavia.negocio.historico.RecobroRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
-import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
-import com.saviasaludeps.intrasavia.negocio.registro.ProveedorRemoto;
+import com.saviasaludeps.intrasavia.web.historico.bean.AutorizacionBean;
 import com.saviasaludeps.intrasavia.web.historico.bean.RecobroBean;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
+import java.util.Date;
 
 /**
  *
@@ -37,7 +27,9 @@ public class RecobroServicioImpl extends AccionesBO implements RecobroServicioIf
         return (RecobroRemoto) RemotoEJB.getEJBRemotoHistorico("RecobroServicio", RecobroRemoto.class.getName());
     }
 
-   
+    private HistDescargasRemoto getHistDescargasRemoto() throws Exception {
+        return (HistDescargasRemoto) RemotoEJB.getEJBRemoto("HistDescargasServicio", HistDescargasRemoto.class.getName());
+    }
 
     @Override
     public void Accion(RecobroBean bean) {
@@ -65,10 +57,13 @@ public class RecobroServicioImpl extends AccionesBO implements RecobroServicioIf
                     borrar(bean);
                     break;
                 case Url.ACCION_ADICIONAL_1:
+                    extraerList(bean);
                     break;
                 case Url.ACCION_ADICIONAL_2:
+                    extraer(bean);
                     break;
                 case Url.ACCION_ADICIONAL_3:
+                    cancelarExtraer(bean);
                     break;
                 default:
                     break;
@@ -76,6 +71,44 @@ public class RecobroServicioImpl extends AccionesBO implements RecobroServicioIf
             cargas(bean);
         } else {
             System.err.println("Sesion inactiva");
+        }
+    }
+
+    private void extraer(RecobroBean bean) {
+        try {
+            if (!getHistDescargasRemoto().existeRegistro(bean.getParamConsulta())) {
+                HistDescarga histDescarga = new HistDescarga();
+                histDescarga.setUsuariosId(new Usuario(bean.getParamConsulta().getUsuarioId()));
+                histDescarga.setTipo((int) bean.getParamConsulta().getParametroConsulta3());
+                histDescarga.setEstado(1);
+                histDescarga.setFechaHoraInicio(new Date());
+                histDescarga.setResgistrosTotal(getRecobrosRemotoHistorico().consultarCantidadLista(bean.getParamConsulta()));
+                int id = getHistDescargasRemoto().insertar(histDescarga);
+                histDescarga.setId(id);
+                bean.getParamConsulta().setParametroConsulta4(histDescarga);
+                getRecobrosRemotoHistorico().extracion(bean.getParamConsulta());
+            } else {
+                bean.addError("Esta en ejecución una extracción");
+            }
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void extraerList(RecobroBean bean) {
+        try {
+            bean.setListaDescargas(getHistDescargasRemoto().consultarLista(bean.getParamConsulta()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void cancelarExtraer(RecobroBean bean) {
+        try {
+            getHistDescargasRemoto().actualizar(bean.getObjetoDescarga());
+            bean.addMensaje("Se cancelo la extracción de manera exitosa");
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
         }
     }
 
@@ -141,7 +174,7 @@ public class RecobroServicioImpl extends AccionesBO implements RecobroServicioIf
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void cargas(RecobroBean bean) {
         try {
             switch (bean.getAccion()) {
@@ -162,11 +195,10 @@ public class RecobroServicioImpl extends AccionesBO implements RecobroServicioIf
 
     @Override
     public void cargaInial(RecobroBean bean) {
-        try { 
-            
+        try {
+
         } catch (Exception ex) {
         }
     }
-
 
 }

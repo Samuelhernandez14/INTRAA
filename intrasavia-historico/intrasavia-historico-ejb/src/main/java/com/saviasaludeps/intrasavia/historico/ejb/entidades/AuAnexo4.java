@@ -84,6 +84,11 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "AuAnexo4.findByFechaProcesoNota", query = "SELECT a FROM AuAnexo4 a WHERE a.fechaProcesoNota = :fechaProcesoNota")})
 public class AuAnexo4 implements Serializable {
 
+    @OneToMany(mappedBy = "idAnexo4")
+    private List<CtCtcMedicamentos> ctCtcMedicamentosList;
+    @OneToMany(mappedBy = "idAnexo4")
+    private List<CtCtcProcedimientos> ctCtcProcedimientosList;
+
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -753,6 +758,24 @@ public class AuAnexo4 implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.AuAnexo4[ idAnexo4=" + idAnexo4 + " ]";
+    }
+
+    @XmlTransient
+    public List<CtCtcMedicamentos> getCtCtcMedicamentosList() {
+        return ctCtcMedicamentosList;
+    }
+
+    public void setCtCtcMedicamentosList(List<CtCtcMedicamentos> ctCtcMedicamentosList) {
+        this.ctCtcMedicamentosList = ctCtcMedicamentosList;
+    }
+
+    @XmlTransient
+    public List<CtCtcProcedimientos> getCtCtcProcedimientosList() {
+        return ctCtcProcedimientosList;
+    }
+
+    public void setCtCtcProcedimientosList(List<CtCtcProcedimientos> ctCtcProcedimientosList) {
+        this.ctCtcProcedimientosList = ctCtcProcedimientosList;
     }
     
 }

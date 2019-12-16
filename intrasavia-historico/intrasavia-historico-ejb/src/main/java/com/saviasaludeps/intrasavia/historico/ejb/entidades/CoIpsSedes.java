@@ -62,6 +62,13 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CoIpsSedes.findByObsIpsSede", query = "SELECT c FROM CoIpsSedes c WHERE c.obsIpsSede = :obsIpsSede")})
 public class CoIpsSedes implements Serializable {
 
+    @OneToMany(mappedBy = "idIpsSede")
+    private List<CtMipresPrescripcion> ctMipresPrescripcionList;
+    @OneToMany(mappedBy = "idIpsSede")
+    private List<CtCtcMedicamentos> ctCtcMedicamentosList;
+    @OneToMany(mappedBy = "idIpsSede")
+    private List<CtCtcProcedimientos> ctCtcProcedimientosList;
+
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -536,6 +543,33 @@ public class CoIpsSedes implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.CoIpsSedes[ idIpsSede=" + idIpsSede + " ]";
+    }
+
+    @XmlTransient
+    public List<CtMipresPrescripcion> getCtMipresPrescripcionList() {
+        return ctMipresPrescripcionList;
+    }
+
+    public void setCtMipresPrescripcionList(List<CtMipresPrescripcion> ctMipresPrescripcionList) {
+        this.ctMipresPrescripcionList = ctMipresPrescripcionList;
+    }
+
+    @XmlTransient
+    public List<CtCtcMedicamentos> getCtCtcMedicamentosList() {
+        return ctCtcMedicamentosList;
+    }
+
+    public void setCtCtcMedicamentosList(List<CtCtcMedicamentos> ctCtcMedicamentosList) {
+        this.ctCtcMedicamentosList = ctCtcMedicamentosList;
+    }
+
+    @XmlTransient
+    public List<CtCtcProcedimientos> getCtCtcProcedimientosList() {
+        return ctCtcProcedimientosList;
+    }
+
+    public void setCtCtcProcedimientosList(List<CtCtcProcedimientos> ctCtcProcedimientosList) {
+        this.ctCtcProcedimientosList = ctCtcProcedimientosList;
     }
     
 }

@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.historico.ejb.servicios.afiliados;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliado;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoAltoCosto;
+import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoAnexo;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoContributivo;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoDatoAdicional;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoPlan;
@@ -22,6 +23,7 @@ import com.saviasaludeps.intrasavia.dominio.historico.MaTipoDocumento;
 import com.saviasaludeps.intrasavia.historico.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliados;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliadosAltoCosto;
+import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliadosAnexos;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliadosContributivo;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliadosDatosAdicionales;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliadosPlan;
@@ -33,6 +35,7 @@ import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaGruposPoblacionale
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaMunicipios;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaTiposDiscapacidades;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaTiposDocumentos;
+import com.saviasaludeps.intrasavia.historico.ejb.servicios.contratos.ContratoIpsServicio;
 import com.saviasaludeps.intrasavia.negocio.historico.AfiliadoRemoto;
 import java.util.ArrayList;
 import java.util.List;
@@ -297,6 +300,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
             obj.setAfAfiliadoPlan(castEntidadNegocio3(ent.getAfAfiliadosPlanList()));
             obj.setAfAfiliadoContributivo(castEntidadNegocio4(ent.getAfAfiliadosContributivoList()));
             obj.setAfAfiliadoAltoCosto(castEntidadNegocio5(ent.getAfAfiliadosAltoCostoList()));
+            obj.setAfAfiliadosAnexosList(castEntidadNegocio6(ent.getAfAfiliadosAnexosList()));
         }
         return obj;
     }
@@ -541,6 +545,22 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
             //obj.setIdAfiliado(ent.getIdAfiliado());
             obj.setDiagnostico(castEntidadNegocio(ent.getIdDiagnostico()));
             obj.setMunicipio(castEntidadNegocio(ent.getIdMunicipio()));
+            objList.add(obj);
+        }
+        return objList;
+    }
+
+    private static List<AfAfiliadoAnexo> castEntidadNegocio6(List<AfAfiliadosAnexos> entList) {
+        List<AfAfiliadoAnexo> objList = new ArrayList<>();
+        for (AfAfiliadosAnexos ent : entList) {
+            AfAfiliadoAnexo obj = new AfAfiliadoAnexo();
+            obj.setId(ent.getIdAfAfiliadosAnexos());
+            obj.setContratoAfil(ent.getContratoAfil());
+            obj.setRutAnexo(ent.getRutAnexo());
+            obj.setNomAnexo(ent.getNomAnexo());
+            obj.setFecAnexo(ent.getFecAnexo());
+            obj.setObsAnexo(ent.getObsAnexo());
+            obj.setTipoAnexo(ContratoIpsServicio.castEntidadNegocio(ent.getIdTipoAnexo()));
             objList.add(obj);
         }
         return objList;

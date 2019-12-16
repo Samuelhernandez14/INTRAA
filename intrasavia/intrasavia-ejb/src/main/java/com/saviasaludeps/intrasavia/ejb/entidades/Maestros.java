@@ -7,7 +7,9 @@ package com.saviasaludeps.intrasavia.ejb.entidades;
 
 import java.io.Serializable;
 import java.util.Date;
+import java.util.List;
 import javax.persistence.Basic;
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -17,16 +19,18 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author jgramirez
  */
 @Entity
 @Table(name = "maestros")
@@ -46,6 +50,29 @@ import javax.xml.bind.annotation.XmlRootElement;
     , @NamedQuery(name = "Maestros.findByTerminalModifica", query = "SELECT m FROM Maestros m WHERE m.terminalModifica = :terminalModifica")
     , @NamedQuery(name = "Maestros.findByFechaHoraModifica", query = "SELECT m FROM Maestros m WHERE m.fechaHoraModifica = :fechaHoraModifica")})
 public class Maestros implements Serializable {
+
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "grupoRiesgo")
+    private List<RecobrosTutela> recobrosTutelaList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "tecnologiaSolicitada")
+    private List<RecobrosTutela> recobrosTutelaList1;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "decisionRecobro")
+    private List<RecobrosTutela> recobrosTutelaList2;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "controlGestion")
+    private List<RecobrosTutela> recobrosTutelaList3;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ambito")
+    private List<RecobrosTutela> recobrosTutelaList4;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "falloPlataforma")
+    private List<RecobrosTutela> recobrosTutelaList5;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "tecnologiaCubiertaFallo")
+    private List<RecobrosTutela> recobrosTutelaList6;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "estadoTecnologiaFallo")
+    private List<RecobrosTutela> recobrosTutelaList7;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "tecnologiaRecobrable")
+    private List<RecobrosTutela> recobrosTutelaList8;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "prescripcionFormula")
+    private List<RecobrosTutela> recobrosTutelaList9;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "decisionEvaluadorIntegra")
+    private List<RecobrosTutela> recobrosTutelaList10;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -245,6 +272,105 @@ public class Maestros implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.Maestros[ id=" + id + " ]";
+    }
+
+    @XmlTransient
+    public List<RecobrosTutela> getRecobrosTutelaList() {
+        return recobrosTutelaList;
+    }
+
+    public void setRecobrosTutelaList(List<RecobrosTutela> recobrosTutelaList) {
+        this.recobrosTutelaList = recobrosTutelaList;
+    }
+
+    @XmlTransient
+    public List<RecobrosTutela> getRecobrosTutelaList1() {
+        return recobrosTutelaList1;
+    }
+
+    public void setRecobrosTutelaList1(List<RecobrosTutela> recobrosTutelaList1) {
+        this.recobrosTutelaList1 = recobrosTutelaList1;
+    }
+
+    @XmlTransient
+    public List<RecobrosTutela> getRecobrosTutelaList2() {
+        return recobrosTutelaList2;
+    }
+
+    public void setRecobrosTutelaList2(List<RecobrosTutela> recobrosTutelaList2) {
+        this.recobrosTutelaList2 = recobrosTutelaList2;
+    }
+
+    @XmlTransient
+    public List<RecobrosTutela> getRecobrosTutelaList3() {
+        return recobrosTutelaList3;
+    }
+
+    public void setRecobrosTutelaList3(List<RecobrosTutela> recobrosTutelaList3) {
+        this.recobrosTutelaList3 = recobrosTutelaList3;
+    }
+
+    @XmlTransient
+    public List<RecobrosTutela> getRecobrosTutelaList4() {
+        return recobrosTutelaList4;
+    }
+
+    public void setRecobrosTutelaList4(List<RecobrosTutela> recobrosTutelaList4) {
+        this.recobrosTutelaList4 = recobrosTutelaList4;
+    }
+
+    @XmlTransient
+    public List<RecobrosTutela> getRecobrosTutelaList5() {
+        return recobrosTutelaList5;
+    }
+
+    public void setRecobrosTutelaList5(List<RecobrosTutela> recobrosTutelaList5) {
+        this.recobrosTutelaList5 = recobrosTutelaList5;
+    }
+
+    @XmlTransient
+    public List<RecobrosTutela> getRecobrosTutelaList6() {
+        return recobrosTutelaList6;
+    }
+
+    public void setRecobrosTutelaList6(List<RecobrosTutela> recobrosTutelaList6) {
+        this.recobrosTutelaList6 = recobrosTutelaList6;
+    }
+
+    @XmlTransient
+    public List<RecobrosTutela> getRecobrosTutelaList7() {
+        return recobrosTutelaList7;
+    }
+
+    public void setRecobrosTutelaList7(List<RecobrosTutela> recobrosTutelaList7) {
+        this.recobrosTutelaList7 = recobrosTutelaList7;
+    }
+
+    @XmlTransient
+    public List<RecobrosTutela> getRecobrosTutelaList8() {
+        return recobrosTutelaList8;
+    }
+
+    public void setRecobrosTutelaList8(List<RecobrosTutela> recobrosTutelaList8) {
+        this.recobrosTutelaList8 = recobrosTutelaList8;
+    }
+
+    @XmlTransient
+    public List<RecobrosTutela> getRecobrosTutelaList9() {
+        return recobrosTutelaList9;
+    }
+
+    public void setRecobrosTutelaList9(List<RecobrosTutela> recobrosTutelaList9) {
+        this.recobrosTutelaList9 = recobrosTutelaList9;
+    }
+
+    @XmlTransient
+    public List<RecobrosTutela> getRecobrosTutelaList10() {
+        return recobrosTutelaList10;
+    }
+
+    public void setRecobrosTutelaList10(List<RecobrosTutela> recobrosTutelaList10) {
+        this.recobrosTutelaList10 = recobrosTutelaList10;
     }
     
 }

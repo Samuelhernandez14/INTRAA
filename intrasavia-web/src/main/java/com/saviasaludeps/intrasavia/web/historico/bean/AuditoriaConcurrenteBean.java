@@ -110,6 +110,8 @@ public class AuditoriaConcurrenteBean extends Url {
     @PostConstruct
     public void postConstruct() {
         getAuditoriaConcurrenteServicio().cargaInial(this);
+        super.setAccion(Url.ACCION_LISTAR);
+        procesoFinal();
     }
 
     public AcAuditoria getObjeto() {

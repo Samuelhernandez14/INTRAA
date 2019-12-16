@@ -103,7 +103,6 @@ public class MipresServicioImpl extends AccionesBO implements MipresServicioIfac
 
     private void guardar(MipresBean bean) {
         try {
-            bean.auditoriaGuardar(bean.getObjeto());
             getMipresRemotoHistorico().insertar(bean.getObjeto());
             bean.addMensaje("Se creo un registro de manera exitosa");
         } catch (Exception e) {
@@ -113,7 +112,6 @@ public class MipresServicioImpl extends AccionesBO implements MipresServicioIfac
 
     private void modificar(MipresBean bean) {
         try {
-            bean.auditoriaModificar(bean.getObjeto());
             getMipresRemotoHistorico().actualizar(bean.getObjeto());
             bean.addMensaje("Se actualizó un registro de manera exitosa");
         } catch (Exception e) {

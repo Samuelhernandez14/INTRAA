@@ -5,6 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.historico.ejb.servicios.centroregulador;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.GnConfiguracionObj;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliado;
 import com.saviasaludeps.intrasavia.dominio.historico.CoIpsObj;
@@ -14,6 +15,7 @@ import com.saviasaludeps.intrasavia.dominio.historico.CrContacto;
 import com.saviasaludeps.intrasavia.dominio.historico.CrContactoAnexo;
 import com.saviasaludeps.intrasavia.dominio.historico.CrContactoFallido;
 import com.saviasaludeps.intrasavia.dominio.historico.CrContactoDatoClinico;
+import com.saviasaludeps.intrasavia.dominio.historico.HistDescarga;
 import com.saviasaludeps.intrasavia.dominio.historico.MaDiagnostico;
 import com.saviasaludeps.intrasavia.dominio.historico.MaEspecialidad;
 import com.saviasaludeps.intrasavia.dominio.historico.MaMunicipio;
@@ -29,14 +31,29 @@ import com.saviasaludeps.intrasavia.historico.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaDiagnosticos;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaEspecialidades;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaMunicipios;
+import com.saviasaludeps.intrasavia.historico.ejb.servicios.autorizacion.AutorizacionServicio;
+import com.saviasaludeps.intrasavia.historico.ejb.servicios.contratos.ContratoIpsServicio;
+import com.saviasaludeps.intrasavia.historico.ejb.utilidades.RemotoEJB;
+import com.saviasaludeps.intrasavia.negocio.administracion.GnConfiguracionObjRemoto;
+import com.saviasaludeps.intrasavia.negocio.administracion.HistDescargasRemoto;
 import com.saviasaludeps.intrasavia.negocio.historico.CentroReguladorRemoto;
+import java.io.FileOutputStream;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
+import org.apache.poi.hssf.usermodel.HSSFWorkbook;
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
 
 /**
  *
@@ -175,7 +192,7 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .getResultList();
             for (CrContactosDatosClinicos crDatosClinicos : list) {
-                listResult.add(castEntidadNegocio(crDatosClinicos));
+                listResult.add(castEntidadNegocio(crDatosClinicos, true));
             }
         } catch (NoResultException e) {
             listResult = new ArrayList();
@@ -187,7 +204,30 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
         return listResult;
     }
 
-    public static CrContactoDatoClinico castEntidadNegocio(CrContactosDatosClinicos ent) {
+    public List<CrAccion> consultarListaExtraccion(ParamConsulta paramConsulta) throws java.lang.Exception {
+        List<CrAccion> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM CrAcciones c "
+                    + "WHERE 1 = 1 ";
+
+            List<CrAcciones> list = getEntityManager().createQuery(strQuery)
+                    .setFirstResult(paramConsulta.getPrimerRegistro())
+                    .setMaxResults(paramConsulta.getRegistrosPagina())
+                    .getResultList();
+            for (CrAcciones crAccion : list) {
+                listResult.add(castEntidadNegocio(crAccion));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    public static CrContactoDatoClinico castEntidadNegocio(CrContactosDatosClinicos ent, boolean list) {
         CrContactoDatoClinico obj = new CrContactoDatoClinico();
         obj.setId(ent.getIdContactoDatoClinico());
         obj.setNumContacto(ent.getNumContacto());
@@ -220,7 +260,7 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
         obj.setPeso(ent.getPeso());
         obj.setMaterna(ent.getMaterna());
         obj.setNeonato(ent.getNeonato());
-        obj.setContacto(castEntidadNegocio(ent.getIdContacto()));
+        obj.setContacto(castEntidadNegocio(ent.getIdContacto(), list));
         obj.setDiagnostico(castEntidadNegocio(ent.getIdDiagnostico()));
         obj.setDiagnostico1(castEntidadNegocio(ent.getIdDiagnostico1()));
         obj.setDiagnostico2(castEntidadNegocio(ent.getIdDiagnostico2()));
@@ -258,7 +298,7 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
         return obj;
     }
 
-    public static CrContacto castEntidadNegocio(CrContactos ent) {
+    public static CrContacto castEntidadNegocio(CrContactos ent, boolean list) {
         CrContacto obj = new CrContacto();
         obj.setId(ent.getIdContacto());
         obj.setNumContacto(ent.getNumContacto());
@@ -281,11 +321,13 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
         obj.setAfiliado(castEntidadNegocio(ent.getIdAfiliado()));
         obj.setIpsSede(castEntidadNegocio(ent.getIdIpsSede()));
         obj.setMunicipio(castEntidadNegocio(ent.getIdMunicipio()));
-        obj.setCrAccionesList(castEntidadNegocio4(ent.getCrAccionesList()));
-//        obj.setCrContactosAnexosList(castEntidadNegocio(ent.getCrContactosAnexosList()));
+        if (!list) {
+            obj.setCrAccionesList(castEntidadNegocio4(ent.getCrAccionesList()));
+            obj.setCrContactosAnexosList(castEntidadNegocio(ent.getCrContactosAnexosList()));
+        }
+
 //        obj.setCrContactosFallidosList(castEntidadNegocio2(ent.getCrContactosFallidosList()));
 //        obj.setCrContactosDatosClinicosList(castEntidadNegocio3(ent.getCrContactosDatosClinicosList()));
-
         return obj;
     }
 
@@ -452,7 +494,15 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
         List<CrContactoAnexo> objList = new ArrayList<>();
         for (CrContactosAnexos ent : entList) {
             CrContactoAnexo obj = new CrContactoAnexo();
-
+            obj.setId(ent.getIdContactoAnexo());
+            obj.setNumContacto(ent.getNumContacto());
+            obj.setNomUsuario(ent.getNomUsuario());
+            obj.setTipoAnexo(ent.getTipoAnexo());
+            obj.setRutAnexo(ent.getRutAnexo());
+            obj.setNomAnexo(ent.getNomAnexo());
+            obj.setFecAnexo(ent.getFecAnexo());
+            obj.setObsAnexo(ent.getObsAnexo());
+            obj.setMaTipoAnexo(ContratoIpsServicio.castEntidadNegocio(ent.getIdTipoAnexo()));
             objList.add(obj);
         }
         return objList;
@@ -523,7 +573,7 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
             obj.setPeso(ent.getPeso());
             obj.setMaterna(ent.getMaterna());
             obj.setNeonato(ent.getNeonato());
-            obj.setContacto(castEntidadNegocio(ent.getIdContacto()));
+            obj.setContacto(castEntidadNegocio(ent.getIdContacto(), true));
             obj.setDiagnostico(castEntidadNegocio(ent.getIdDiagnostico()));
             obj.setDiagnostico1(castEntidadNegocio(ent.getIdDiagnostico1()));
             obj.setDiagnostico2(castEntidadNegocio(ent.getIdDiagnostico2()));
@@ -590,11 +640,64 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
         return objList;
     }
 
+    public static CrAccion castEntidadNegocio(CrAcciones ent) {
+        CrAccion obj = new CrAccion();
+        obj.setId(ent.getIdAccion());
+        obj.setNumContacto(ent.getNumContacto());
+        obj.setFecAccion(ent.getFecAccion());
+        obj.setCodMunicipioReporte(ent.getCodMunicipioReporte());
+        obj.setCodHabilitacionSede(ent.getCodHabilitacionSede());
+        obj.setOtraIps(ent.getOtraIps());
+        obj.setMedico(ent.getMedico());
+        obj.setRespuesta(ent.getRespuesta());
+        obj.setRemitido(ent.getRemitido());
+        obj.setNomUsuarioAccion(ent.getNomUsuarioAccion());
+        obj.setMotivoCierre(ent.getMotivoCierre());
+        obj.setFecLlegadaIps(ent.getFecLlegadaIps());
+        obj.setCodEspecialidad(ent.getCodEspecialidad());
+        obj.setObsAccion(ent.getObsAccion());
+        obj.setTelefonoQuienAceptaRemision(ent.getTelefonoQuienAceptaRemision());
+        obj.setCelularQuienAceptaRemision(ent.getCelularQuienAceptaRemision());
+        obj.setCargoQuienAceptaRemision(ent.getCargoQuienAceptaRemision());
+        obj.setEstadoRemision(ent.getEstadoRemision());
+        obj.setNomQuienRecibePaciente(ent.getNomQuienRecibePaciente());
+        obj.setTelefonoQuienRecibePaciente(ent.getTelefonoQuienRecibePaciente());
+        obj.setCelularQuienRecibePaciente(ent.getCelularQuienRecibePaciente());
+        obj.setCargoQuienRecibePaciente(ent.getCargoQuienRecibePaciente());
+        obj.setFecIngreso(ent.getFecIngreso());
+        obj.setMotivoCancelacion(ent.getMotivoCancelacion());
+        obj.setIpsSede(castEntidadNegocio(ent.getIdIpsSede()));
+        obj.setContacto(castEntidadNegocio(ent.getIdContacto(), true));
+        obj.setEspecialidad(castEntidadNegocio(ent.getIdEspecialidad()));
+        obj.setMunicipio(castEntidadNegocio(ent.getIdMunicipio()));
+        try {
+            obj.setAceptaRemisionString(
+                    (null != ent.getCargoQuienAceptaRemision() ? ent.getCargoQuienAceptaRemision().trim() + "-" : "")
+                    + (null != ent.getCelularQuienAceptaRemision() ? ent.getCelularQuienAceptaRemision().trim() + "-" : "")
+                    + (null != ent.getTelefonoQuienAceptaRemision() ? ent.getTelefonoQuienAceptaRemision().trim() + "-" : "")
+            );
+        } catch (Exception e) {
+            obj.setAceptaRemisionString("");
+        }
+        try {
+            obj.setRecibePacienteString(
+                    (null != ent.getCargoQuienRecibePaciente() ? ent.getCargoQuienAceptaRemision().trim() + "-" : "")
+                    + (null != ent.getNomQuienRecibePaciente() ? ent.getNomQuienRecibePaciente().trim() + "-" : "")
+                    + (null != ent.getCelularQuienRecibePaciente() ? ent.getCelularQuienRecibePaciente().trim() + "-" : "")
+                    + (null != ent.getTelefonoQuienRecibePaciente() ? ent.getTelefonoQuienRecibePaciente().trim() + "-" : "")
+            );
+        } catch (Exception e) {
+            obj.setRecibePacienteString("");
+        }
+
+        return obj;
+    }
+
     @Override
     public CrContactoDatoClinico consultar(int id) throws java.lang.Exception {
         CrContactoDatoClinico objRes = null;
         try {
-            objRes = castEntidadNegocio((CrContactosDatosClinicos) getEntityManager().find(CrContactosDatosClinicos.class, id));
+            objRes = castEntidadNegocio((CrContactosDatosClinicos) getEntityManager().find(CrContactosDatosClinicos.class, id), false);
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -629,4 +732,299 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
     public boolean filtoXconciliacion(ParamConsulta paramConsulta) throws java.lang.Exception {
         throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
+
+    @Override
+    public void extracion(ParamConsulta paramConsulta) throws java.lang.Exception {
+        MiThread miThread = new MiThread(paramConsulta);
+    }
+
+    public class MiThread extends Thread {
+
+        private ParamConsulta paramConsulta;
+        private Thread hilo;
+
+        public MiThread(ParamConsulta paramConsulta) {
+            this.paramConsulta = paramConsulta;
+            hilo = new Thread(this);
+            hilo.setName("hiloPing-" + paramConsulta.getUsuarioId() + paramConsulta.getParametroConsulta1()); // Puedes hacer un 'Profile' por ejemplo con NetBeans y ver como se comporto tu hilo.
+            hilo.start();
+        }
+
+        public void run() {
+            try {
+                extracionRun(this.paramConsulta);
+            } catch (java.lang.Exception ex) {
+                Logger.getLogger(AutorizacionServicio.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+    }
+
+    private HistDescargasRemoto getHistDescargasRemoto() throws Exception {
+        return (HistDescargasRemoto) RemotoEJB.getEJBRemoto("HistDescargasServicio", HistDescargasRemoto.class.getName());
+    }
+
+    private GnConfiguracionObjRemoto getGnConfiguracionObjRemoto() throws Exception {
+        return (GnConfiguracionObjRemoto) RemotoEJB.getEJBRemoto("ConfiguracionServicio", GnConfiguracionObjRemoto.class.getName());
+    }
+
+    public void extracionRun(ParamConsulta paramConsulta) throws java.lang.Exception {
+        int segmento = 2000;
+        HistDescarga histDescarga = (HistDescarga) paramConsulta.getParametroConsulta4();
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
+        String nombre = "CentroRegulador" + sdf.format(new Date()) + "_.xls";
+        GnConfiguracionObj configuracionObj = getGnConfiguracionObjRemoto().consultar(GnConfiguracionObj.RUTA_HISTORICO);
+        String ruta = configuracionObj.getValor();
+        boolean finalizo = true;
+        try {
+            paramConsulta.setCantidadRegistros(histDescarga.getResgistrosTotal());
+            int ciclos = histDescarga.getResgistrosTotal() / segmento;
+            Workbook wb = new HSSFWorkbook();
+            Cell dataContacto;
+            Cell dataFechaLlamada;
+            Cell dataFechaEvento;
+            Cell dataEspecialidad;
+            Cell dataTipoRemision;
+            Cell dataTipoDocumentoAfiliado;
+            Cell dataDocumentoAfiliado;
+            Cell dataNombreAfiliado;
+            Cell dataIPSReporta;
+            Cell dataMunicipioReporte;
+            Cell dataPersonaReporta;
+            Cell dataEstadoRemisión;
+            Cell dataAutorización;
+            Cell dataNombreUsuario;
+            Cell dataMedico;
+            Cell dataRemisionPertinente;
+            Cell dataRemisionoportuna;
+            Cell dataRemisionCompleta;
+            Cell dataMaternas;
+            Cell dataNeonatos;
+            Cell dataTalla;
+            Cell dataPeso;
+            Cell dataTemperatura;
+            Cell dataPresionArterial;
+            Cell dataPresion;
+            Cell dataCardiaca;
+            Cell dataRespiratoria;
+            Cell dataDiagnosticop;
+            Cell dataDiagnosticoRelacionado;
+            Cell dataDiagnosticoRelacionado1;
+            Cell dataSistemaNeurologico;
+            Cell dataSentidos;
+            Cell dataCardiovascular;
+            Cell dataRespiratorio;
+            Cell dataUrinario;
+            Cell dataOsteomuscular;
+            Cell dataDiagnosticas;
+            Cell dataTratamiento;
+            Cell dataObservaciones;
+
+            for (int i = 0; i <= ciclos; i++) {
+                paramConsulta.setPrimerRegistro(segmento * i);
+                paramConsulta.setRegistrosPagina(segmento);
+                List<CrContactoDatoClinico> contactoDatoClinicos = consultarLista(paramConsulta);
+                int page = i + 1;
+                int row = 1;
+                Sheet informeSheet = wb.createSheet("Pagina " + page);
+                Row headerRow = informeSheet.createRow(0);
+                dataContacto = headerRow.createCell(0);
+                dataContacto.setCellValue("Contacto");
+                dataFechaLlamada = headerRow.createCell(1);
+                dataFechaLlamada.setCellValue("Fecha llamada");
+                dataFechaEvento = headerRow.createCell(2);
+                dataFechaEvento.setCellValue("Fecha evento");
+                dataEspecialidad = headerRow.createCell(3);
+                dataEspecialidad.setCellValue("Especialidad");
+                dataTipoRemision = headerRow.createCell(4);
+                dataTipoRemision.setCellValue("Tipo remisión");
+                dataTipoDocumentoAfiliado = headerRow.createCell(5);
+                dataTipoDocumentoAfiliado.setCellValue("Tipo documento afiliado");
+                dataDocumentoAfiliado = headerRow.createCell(6);
+                dataDocumentoAfiliado.setCellValue("Documento afiliado");
+                dataNombreAfiliado = headerRow.createCell(7);
+                dataNombreAfiliado.setCellValue("Nombre afiliado");
+                dataIPSReporta = headerRow.createCell(8);
+                dataIPSReporta.setCellValue("IPS reporta");
+                dataMunicipioReporte = headerRow.createCell(9);
+                dataMunicipioReporte.setCellValue("Municipio reporte");
+                dataPersonaReporta = headerRow.createCell(10);
+                dataPersonaReporta.setCellValue("Persona reporta");
+                dataEstadoRemisión = headerRow.createCell(11);
+                dataEstadoRemisión.setCellValue("Estado remisión");
+                dataAutorización = headerRow.createCell(12);
+                dataAutorización.setCellValue("Autorización");
+                dataNombreUsuario = headerRow.createCell(13);
+                dataNombreUsuario.setCellValue("Nombre usuario");
+                dataMedico = headerRow.createCell(14);
+                dataMedico.setCellValue("Medico");
+                dataRemisionPertinente = headerRow.createCell(15);
+                dataRemisionPertinente.setCellValue("Remisión pertinente");
+                dataRemisionoportuna = headerRow.createCell(16);
+                dataRemisionoportuna.setCellValue("Remisión oportuna");
+                dataRemisionCompleta = headerRow.createCell(17);
+                dataRemisionCompleta.setCellValue("Remisión completa");
+                dataMaternas = headerRow.createCell(18);
+                dataMaternas.setCellValue("Maternas");
+                dataNeonatos = headerRow.createCell(19);
+                dataNeonatos.setCellValue("Neonatos");
+                dataTalla = headerRow.createCell(20);
+                dataTalla.setCellValue("Talla");
+                dataPeso = headerRow.createCell(20);
+                dataPeso.setCellValue("Peso");
+                dataTemperatura = headerRow.createCell(20);
+                dataTemperatura.setCellValue("Temperatura");
+                dataPresionArterial = headerRow.createCell(20);
+                dataPresionArterial.setCellValue("Presión arterial");
+                dataPresion = headerRow.createCell(20);
+                dataPresion.setCellValue("Presión arterial diastólica");
+                dataCardiaca = headerRow.createCell(20);
+                dataCardiaca.setCellValue("Frecuencia cardiaca");
+                dataRespiratoria = headerRow.createCell(20);
+                dataRespiratoria.setCellValue("Frecuencia respiratoria");
+                dataDiagnosticop = headerRow.createCell(20);
+                dataDiagnosticop.setCellValue("Diagnostico principal");
+                dataDiagnosticoRelacionado = headerRow.createCell(20);
+                dataDiagnosticoRelacionado.setCellValue("Diagnostico relacionado");
+                dataDiagnosticoRelacionado1 = headerRow.createCell(20);
+                dataDiagnosticoRelacionado1.setCellValue("Diagnostico relacionado1");
+                dataSistemaNeurologico = headerRow.createCell(20);
+                dataSistemaNeurologico.setCellValue("Sistema neurológico");
+                dataSentidos = headerRow.createCell(20);
+                dataSentidos.setCellValue("Sistema de órganos de los sentidos");
+                dataCardiovascular = headerRow.createCell(20);
+                dataCardiovascular.setCellValue("Sistema cardiovascular");
+                dataRespiratorio = headerRow.createCell(20);
+                dataRespiratorio.setCellValue("Sistema respiratorio");
+                dataUrinario = headerRow.createCell(20);
+                dataUrinario.setCellValue("Sistema genito urinario");
+                dataOsteomuscular = headerRow.createCell(20);
+                dataOsteomuscular.setCellValue("Sistema osteomuscular");
+                dataDiagnosticas = headerRow.createCell(20);
+                dataDiagnosticas.setCellValue("Ayudas diagnosticas");
+                dataTratamiento = headerRow.createCell(20);
+                dataTratamiento.setCellValue("Tratamiento");
+                dataObservaciones = headerRow.createCell(20);
+                dataObservaciones.setCellValue("Observaciones");
+
+                for (CrContactoDatoClinico contactoDatoClinico : contactoDatoClinicos) {
+                    Row dataRow = informeSheet.createRow(row);
+                    dataContacto = dataRow.createCell(0);
+                    dataContacto.setCellValue(contactoDatoClinico.getContacto().getNumContacto());
+                    dataFechaLlamada = dataRow.createCell(1);
+                    dataFechaLlamada.setCellValue(contactoDatoClinico.getContacto().getFecLlamada());
+                    dataFechaEvento = dataRow.createCell(2);
+                    dataFechaEvento.setCellValue(contactoDatoClinico.getContacto().getFecEvento());
+                    dataEspecialidad = dataRow.createCell(3);
+                    dataEspecialidad.setCellValue(contactoDatoClinico.getEspecialidad().getNomEspecialidad());
+                    dataTipoRemision = dataRow.createCell(4);
+                    dataTipoRemision.setCellValue(contactoDatoClinico.getTipoRemision());
+                    dataTipoDocumentoAfiliado = dataRow.createCell(5);
+                    dataTipoDocumentoAfiliado.setCellValue(contactoDatoClinico.getContacto().getAfiliado().getTipoDocumento() != null ? contactoDatoClinico.getContacto().getAfiliado().getTipoDocumento().getNomTipoDocumento() : "");
+                    dataDocumentoAfiliado = dataRow.createCell(6);
+                    dataDocumentoAfiliado.setCellValue(contactoDatoClinico.getContacto().getAfiliado().getDocumento());
+                    dataNombreAfiliado = dataRow.createCell(7);
+                    dataNombreAfiliado.setCellValue(
+                            contactoDatoClinico.getContacto().getAfiliado().getPrimerNombre()
+                            + contactoDatoClinico.getContacto().getAfiliado().getSegundoNombre()
+                            + contactoDatoClinico.getContacto().getAfiliado().getPrimerApellido()
+                            + contactoDatoClinico.getContacto().getAfiliado().getSegundoApellido()
+                    );
+                    dataIPSReporta = dataRow.createCell(8);
+                    dataIPSReporta.setCellValue(contactoDatoClinico.getContacto().getIpsSede().getNomSede());
+                    dataMunicipioReporte = dataRow.createCell(9);
+                    dataMunicipioReporte.setCellValue(contactoDatoClinico.getContacto().getMunicipio().getNomMunicipio());
+                    dataPersonaReporta = dataRow.createCell(10);
+                    dataPersonaReporta.setCellValue(contactoDatoClinico.getContacto().getVinculo() + "-" + contactoDatoClinico.getContacto().getNomQuienReporta());
+                    dataEstadoRemisión = dataRow.createCell(11);
+                    dataEstadoRemisión.setCellValue(contactoDatoClinico.getContacto().getEstadoRemision());
+                    dataAutorización = dataRow.createCell(12);
+                    dataAutorización.setCellValue(contactoDatoClinico.getContacto().getNumAutorizacion());
+                    dataNombreUsuario = dataRow.createCell(13);
+                    dataNombreUsuario.setCellValue(contactoDatoClinico.getContacto().getNomUsuario());
+                    dataMedico = dataRow.createCell(14);
+                    dataMedico.setCellValue(contactoDatoClinico.getRegistroMedico());
+                    dataRemisionPertinente = dataRow.createCell(15);
+                    dataRemisionPertinente.setCellValue(contactoDatoClinico.getContacto().getRemisionPertinente());
+                    dataRemisionoportuna = dataRow.createCell(16);
+                    dataRemisionoportuna.setCellValue(contactoDatoClinico.getContacto().getRemisionOportuna());
+                    dataRemisionCompleta = dataRow.createCell(17);
+                    dataRemisionCompleta.setCellValue(contactoDatoClinico.getContacto().getRemisionCompleta());
+                    dataMaternas = dataRow.createCell(18);
+                    dataMaternas.setCellValue(contactoDatoClinico.getMaterna());
+                    dataNeonatos = dataRow.createCell(19);
+                    dataNeonatos.setCellValue(contactoDatoClinico.getNeonato());
+                    dataTalla = dataRow.createCell(20);
+                    dataTalla.setCellValue(contactoDatoClinico.getTalla());
+                    dataPeso = dataRow.createCell(20);
+                    dataPeso.setCellValue(contactoDatoClinico.getPeso());
+                    dataTemperatura = dataRow.createCell(20);
+                    dataTemperatura.setCellValue(contactoDatoClinico.getTemperatura() != null ? contactoDatoClinico.getTemperatura().toString() : " ");
+                    dataPresionArterial = dataRow.createCell(20);
+                    dataPresionArterial.setCellValue(contactoDatoClinico.getPresionArterial());
+                    dataPresion = dataRow.createCell(20);
+                    dataPresion.setCellValue(contactoDatoClinico.getPresionArterialDiastolica());
+                    dataCardiaca = dataRow.createCell(20);
+                    dataCardiaca.setCellValue(contactoDatoClinico.getFrecuenciaCardiaca());
+                    dataRespiratoria = dataRow.createCell(20);
+                    dataRespiratoria.setCellValue(contactoDatoClinico.getFrecuenciaRespiratoria());
+                    dataDiagnosticop = dataRow.createCell(20);
+                    dataDiagnosticop.setCellValue(contactoDatoClinico.getDiagnostico().getNomDiagnostico());
+                    dataDiagnosticoRelacionado = dataRow.createCell(20);
+                    dataDiagnosticoRelacionado.setCellValue(contactoDatoClinico.getDiagnostico1().getNomDiagnostico());
+                    dataDiagnosticoRelacionado1 = dataRow.createCell(20);
+                    dataDiagnosticoRelacionado1.setCellValue(contactoDatoClinico.getDiagnostico2().getNomDiagnostico());
+                    dataSistemaNeurologico = dataRow.createCell(20);
+                    dataSistemaNeurologico.setCellValue(contactoDatoClinico.getSistemaNeurologico());
+                    dataSentidos = dataRow.createCell(20);
+                    dataSentidos.setCellValue(contactoDatoClinico.getSistemaOrgSentidos());
+                    dataCardiovascular = dataRow.createCell(20);
+                    dataCardiovascular.setCellValue(contactoDatoClinico.getSistemaCardiovascular());
+                    dataRespiratorio = dataRow.createCell(20);
+                    dataRespiratorio.setCellValue(contactoDatoClinico.getSistemaRespiratorio());
+                    dataUrinario = dataRow.createCell(20);
+                    dataUrinario.setCellValue(contactoDatoClinico.getSistemaGenitoUrinario());
+                    dataOsteomuscular = dataRow.createCell(20);
+                    dataOsteomuscular.setCellValue(contactoDatoClinico.getSistemaOsteomuscular());
+                    dataDiagnosticas = dataRow.createCell(20);
+                    dataDiagnosticas.setCellValue(contactoDatoClinico.getAyudaDiagnostica());
+                    dataTratamiento = dataRow.createCell(20);
+                    dataTratamiento.setCellValue(contactoDatoClinico.getTratamiento());
+                    dataObservaciones = dataRow.createCell(20);
+                    dataObservaciones.setCellValue(contactoDatoClinico.getObsDatosClinicos());
+
+                    row++;
+                }
+                if (getHistDescargasRemoto().consultar(histDescarga.getId()).getEstado() == 3) {
+                    finalizo = false;
+                    break;
+                }
+                histDescarga.setRegistrosProceso(page * segmento);
+                getHistDescargasRemoto().actualizar(histDescarga);
+            }
+            if (finalizo) {
+                FileOutputStream fileOut = new FileOutputStream(ruta + nombre);
+                wb.write(fileOut);
+                fileOut.close();
+            }
+        } catch (Exception e) {
+            finalizo = false;
+            histDescarga.setMensaje(e.getMessage());
+            histDescarga.setEstado(2);
+            getHistDescargasRemoto().actualizar(histDescarga);
+        } finally {
+            if (finalizo) {
+                histDescarga.setEstado(0);
+                histDescarga.setRuta(ruta);
+                histDescarga.setNombre(nombre);
+                histDescarga.setRegistrosProceso(histDescarga.getResgistrosTotal());
+                StringBuilder filtros = new StringBuilder("");
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    filtros.append(e.getKey() + ":" + e.getValue() + "|");
+                }
+                histDescarga.setFiltros(filtros.toString());
+                getHistDescargasRemoto().actualizar(histDescarga);
+            }
+        }
+    }
+
 }

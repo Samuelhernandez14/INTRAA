@@ -9,21 +9,13 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
 import com.saviasaludeps.intrasavia.dominio.administracion.Rol;
 import com.saviasaludeps.intrasavia.dominio.administracion.RolPerfil;
 import com.saviasaludeps.intrasavia.web.administracion.bean.RolBean;
-import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.negocio.administracion.PerfilRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.RolRemoto;
-import com.saviasaludeps.intrasavia.negocio.administracion.RolRemoto;
-import com.saviasaludeps.intrasavia.negocio.administracion.UsuarioRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
-import com.saviasaludeps.intrasavia.web.utilidades.Correo;
-import com.saviasaludeps.intrasavia.web.utilidades.GeneradorContrasena;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Date;
-import javax.faces.context.FacesContext;
-import javax.servlet.http.HttpServletRequest;
 
 /**
  *

@@ -10,12 +10,23 @@ import com.saviasaludeps.intrasavia.web.gestion.bean.*;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
 import com.saviasaludeps.intrasavia.dominio.historico.CrAccion;
+import com.saviasaludeps.intrasavia.dominio.historico.CrContactoAnexo;
 import com.saviasaludeps.intrasavia.dominio.historico.CrContactoDatoClinico;
+import com.saviasaludeps.intrasavia.dominio.historico.HistDescarga;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.web.historico.servicio.CentroReguladorServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_1;
+import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_2;
+import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_4;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -23,8 +34,10 @@ import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import org.primefaces.context.RequestContext;
+import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
+import org.primefaces.model.StreamedContent;
 
 /**
  *
@@ -36,7 +49,9 @@ public class CentroReguladorBean extends Url {
 
     private CentroReguladorServicioIface vendedorServicio;
     private CrContactoDatoClinico objeto;
+    private HistDescarga objetoDescarga;
     private List<CrAccion> objetoFilter;
+    private List<CrContactoAnexo> objetoFilter2;
     private List<CrContactoDatoClinico> registros;
     private LazyDataModel<CrContactoDatoClinico> lazyCrDatoClinico;
 
@@ -52,6 +67,7 @@ public class CentroReguladorBean extends Url {
     private HashMap<String, Maestro> hashTiposDocumento;
     private List<Maestro> listaTiposGenero;
     private HashMap<String, Maestro> hashTiposGenero;
+    private List<HistDescarga> listaDescargas;
     
     public CentroReguladorBean() {
         this.objeto = new CrContactoDatoClinico();
@@ -60,7 +76,9 @@ public class CentroReguladorBean extends Url {
             super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(mod);
+            super.getParamConsulta().setUsuarioId(super.getConexion().getUsuario().getId());
             super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
+            super.getParamConsulta().setParametroConsulta3(Modulo.ID_CENTRO_REGULADOR);
             lazyCrDatoClinico = new LazyDataModel<CrContactoDatoClinico>() {
 
                 private List<CrContactoDatoClinico> vendedores;
@@ -101,6 +119,8 @@ public class CentroReguladorBean extends Url {
     @PostConstruct
     public void postConstruct() {
         getCentroReguladorServicio().cargaInial(this);
+        super.setAccion(Url.ACCION_LISTAR);
+        procesoFinal();
     }
 
     public CrContactoDatoClinico getObjeto() {
@@ -264,6 +284,30 @@ public class CentroReguladorBean extends Url {
         }
     }
     
+    public List<HistDescarga> getListaDescargas() {
+        return listaDescargas;
+    }
+
+    public void setListaDescargas(List<HistDescarga> listaDescargas) {
+        this.listaDescargas = listaDescargas;
+    }
+
+    public HistDescarga getObjetoDescarga() {
+        return objetoDescarga;
+    }
+
+    public void setObjetoDescarga(HistDescarga objetoDescarga) {
+        this.objetoDescarga = objetoDescarga;
+    }
+
+    public List<CrContactoAnexo> getObjetoFilter2() {
+        return objetoFilter2;
+    }
+
+    public void setObjetoFilter2(List<CrContactoAnexo> objetoFilter2) {
+        this.objetoFilter2 = objetoFilter2;
+    }
+    
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getCentroReguladorServicio().Accion(this);
@@ -277,6 +321,21 @@ public class CentroReguladorBean extends Url {
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
         procesoFinal();
     }
+    
+    public void verArchivosAnexos(int _id) {
+        getObjeto().setId(_id);
+        super.setAccion(ACCION_ADICIONAL_2);
+        getCentroReguladorServicio().Accion(this);
+        if (this.objeto.getContacto().getCrContactosAnexosList() != null && this.objeto.getContacto().getCrContactosAnexosList().size() > 0) {
+            RequestContext.getCurrentInstance().update("frmVerArchivosAnexos");
+            RequestContext.getCurrentInstance().execute("PF('dialogoVerArchivosAnexos').show()");
+        } else {
+            addMensaje("No hay información archivos anexos");
+        } 
+        procesoFinal();
+    }
+    
+    
     public void verBitacora(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_ADICIONAL_1);
@@ -335,6 +394,55 @@ public class CentroReguladorBean extends Url {
         super.setAccion(ACCION_BORRAR);
         getCentroReguladorServicio().Accion(this);
         procesoFinal();
+    }
+    
+    public void extraer() {
+        super.setAccion(Url.ACCION_ADICIONAL_5);
+        getCentroReguladorServicio().Accion(this);
+        verExtraer();
+    }
+
+    public void verExtraer() {
+        super.setAccion(ACCION_ADICIONAL_4);
+        getCentroReguladorServicio().Accion(this);
+        RequestContext.getCurrentInstance().update("frmExtracciones");
+        RequestContext.getCurrentInstance().execute("PF('dialogoExtracciones').show()");
+        procesoFinal();
+    }
+    
+    public void cancelarExtraer(HistDescarga descarga) {
+        setObjetoDescarga(descarga);
+        getObjetoDescarga().setEstado(3);
+        super.setAccion(ACCION_ADICIONAL_6);
+        getCentroReguladorServicio().Accion(this);
+        if (!super.isError()) {
+            verExtraer();
+        }else{
+            procesoFinal();
+        }
+        
+    }
+
+    
+    public StreamedContent descargarAdjunto(String ruta, String nombre) {
+        StreamedContent streamedContent2 = null;
+        try {
+            String archivo = ruta + nombre;
+            Path path = Paths.get(archivo);
+            byte[] bytes = Files.readAllBytes(path);
+            InputStream stream = new ByteArrayInputStream(bytes);
+            stream.mark(0); //remember to this position!
+            if(nombre.contains("pdf")|| nombre.contains("PDF")){
+                streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", nombre);
+            }else{
+                streamedContent2 = new DefaultStreamedContent(stream, "application/xls", nombre);
+            }
+            
+            
+        } catch (IOException ex) {
+            streamedContent2 = null;
+        }
+        return streamedContent2;
     }
 
     private void procesoFinal() {

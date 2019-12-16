@@ -5,6 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.historico.ejb.servicios.autorizacion;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.GnConfiguracionObj;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliado;
 import com.saviasaludeps.intrasavia.dominio.historico.AuAnexo3Obj;
@@ -15,6 +16,7 @@ import com.saviasaludeps.intrasavia.dominio.historico.CrAccion;
 import com.saviasaludeps.intrasavia.dominio.historico.CrContacto;
 import com.saviasaludeps.intrasavia.dominio.historico.CrContactoAnexo;
 import com.saviasaludeps.intrasavia.dominio.historico.AuAnexo4Obj;
+import com.saviasaludeps.intrasavia.dominio.historico.HistDescarga;
 import com.saviasaludeps.intrasavia.dominio.historico.MaDiagnostico;
 import com.saviasaludeps.intrasavia.dominio.historico.MaEspecialidad;
 import com.saviasaludeps.intrasavia.dominio.historico.MaMunicipio;
@@ -37,16 +39,30 @@ import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaMunicipios;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaServicios;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaTiposAnexos;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaUsuariosSistema;
+import com.saviasaludeps.intrasavia.historico.ejb.servicios.afiliados.AfiliadoServicio;
+import com.saviasaludeps.intrasavia.historico.ejb.servicios.contratos.ContratoIpsServicio;
+import com.saviasaludeps.intrasavia.historico.ejb.utilidades.RemotoEJB;
+import com.saviasaludeps.intrasavia.negocio.administracion.GnConfiguracionObjRemoto;
+import com.saviasaludeps.intrasavia.negocio.administracion.HistDescargasRemoto;
 import com.saviasaludeps.intrasavia.negocio.historico.AutorizacionRemoto;
+import java.io.FileOutputStream;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
 import javax.persistence.TemporalType;
+import org.apache.poi.hssf.usermodel.HSSFWorkbook;
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
 
 /**
  *
@@ -245,63 +261,66 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
 
     public static AuAnexo4Obj castEntidadNegocio(AuAnexo4 ent, boolean lista) {
         AuAnexo4Obj obj = new AuAnexo4Obj();
-        obj.setId(ent.getIdAnexo4());
-        obj.setNumeroDeSolicitud(ent.getNumeroDeSolicitud());
-        obj.setAutorizacion(ent.getAutorizacion());
-        obj.setContratoAfil(ent.getContratoAfil());
-        obj.setCodHabilitacionSede(ent.getCodHabilitacionSede());
-        obj.setFechaYHoraSolicitud(ent.getFechaYHoraSolicitud());
-        obj.setFechaAutorizacion(ent.getFechaAutorizacion());
-        obj.setTipoAutorizacion(ent.getTipoAutorizacion());
-        obj.setCodEps(ent.getCodEps());
-        obj.setNombreEps(ent.getNombreEps());
-        obj.setPrimerApe(ent.getPrimerApe());
-        obj.setSegundoApe(ent.getSegundoApe());
-        obj.setPrimerNom(ent.getPrimerNom());
-        obj.setSegundoNom(ent.getSegundoNom());
-        obj.setCodTipoDocumento(ent.getCodTipoDocumento());
-        obj.setDocAfiliado(ent.getDocAfiliado());
-        obj.setFechaNacAfil(ent.getFechaNacAfil());
-        obj.setCodGenero(ent.getCodGenero());
-        obj.setDireccionafiliado(ent.getDireccionafiliado());
-        obj.setNomDeparAfil(ent.getNomDeparAfil());
-        obj.setNomCiudadAfil(ent.getNomCiudadAfil());
-        obj.setTelresAfil(ent.getTelresAfil());
-        obj.setEmailAfil(ent.getEmailAfil());
-        obj.setUbicacionDePaciente(ent.getUbicacionDePaciente());
-        obj.setGuia(ent.getGuia());
-        obj.setCantidadAut(ent.getCantidadAut());
-        obj.setCodServicio(ent.getCodServicio());
-        obj.setCodGrupo(ent.getCodGrupo());
-        obj.setObservaciones(ent.getObservaciones());
-        obj.setDescrServicio(ent.getDescrServicio());
-        obj.setCodDiagnostico(ent.getCodDiagnostico());
-        obj.setDescrDiagnostico(ent.getDescrDiagnostico());
-        obj.setCodEspecialidad(ent.getCodEspecialidad());
-        obj.setValorCopago(ent.getValorCopago());
-        obj.setValorCuotaModeradora(ent.getValorCuotaModeradora());
-        obj.setNombreSolicitante(ent.getNombreSolicitante());
-        obj.setTelefonoSolicitante(ent.getTelefonoSolicitante());
-        obj.setCargoSolicitante(ent.getCargoSolicitante());
-        obj.setCelularSolicitante(ent.getCelularSolicitante());
-        obj.setSemanasAfiliado(ent.getSemanasAfiliado());
-        obj.setRegimen(ent.getRegimen());
-        obj.setCama(ent.getCama());
-        obj.setUsuarioAutoriza(ent.getUsuarioAutoriza());
-        obj.setOrdenPaga(ent.getOrdenPaga());
-        obj.setNotaAuditor(ent.getNotaAuditor());
-        obj.setFechaProcesoNota(ent.getFechaProcesoNota());
-        obj.setAnexo3(castEntidadNegocio(ent.getIdAnexo3()));
-        obj.setIpsSede(castEntidadNegocio(ent.getIdIpsSede()));
-        obj.setEspecialidad(castEntidadNegocio(ent.getIdEspecialidad()));
-        obj.setServicio(castEntidadNegocio(ent.getIdServicio()));
-        if(!lista){
-            obj.setMunicipio(castEntidadNegocio(ent.getIdMunicipio()));
-            obj.setDiagnostico(castEntidadNegocio(ent.getIdDiagnostico()));
+        if (ent != null) {
+            obj.setId(ent.getIdAnexo4());
+            obj.setNumeroDeSolicitud(ent.getNumeroDeSolicitud());
+            obj.setAutorizacion(ent.getAutorizacion());
+            obj.setContratoAfil(ent.getContratoAfil());
+            obj.setCodHabilitacionSede(ent.getCodHabilitacionSede());
+            obj.setFechaYHoraSolicitud(ent.getFechaYHoraSolicitud());
+            obj.setFechaAutorizacion(ent.getFechaAutorizacion());
+            obj.setTipoAutorizacion(ent.getTipoAutorizacion());
+            obj.setCodEps(ent.getCodEps());
+            obj.setNombreEps(ent.getNombreEps());
+            obj.setPrimerApe(ent.getPrimerApe());
+            obj.setSegundoApe(ent.getSegundoApe());
+            obj.setPrimerNom(ent.getPrimerNom());
+            obj.setSegundoNom(ent.getSegundoNom());
+            obj.setCodTipoDocumento(ent.getCodTipoDocumento());
+            obj.setDocAfiliado(ent.getDocAfiliado());
+            obj.setFechaNacAfil(ent.getFechaNacAfil());
+            obj.setCodGenero(ent.getCodGenero());
+            obj.setDireccionafiliado(ent.getDireccionafiliado());
+            obj.setNomDeparAfil(ent.getNomDeparAfil());
+            obj.setNomCiudadAfil(ent.getNomCiudadAfil());
+            obj.setTelresAfil(ent.getTelresAfil());
+            obj.setEmailAfil(ent.getEmailAfil());
+            obj.setUbicacionDePaciente(ent.getUbicacionDePaciente());
+            obj.setGuia(ent.getGuia());
+            obj.setCantidadAut(ent.getCantidadAut());
+            obj.setCodServicio(ent.getCodServicio());
+            obj.setCodGrupo(ent.getCodGrupo());
+            obj.setObservaciones(ent.getObservaciones());
+            obj.setDescrServicio(ent.getDescrServicio());
+            obj.setCodDiagnostico(ent.getCodDiagnostico());
+            obj.setDescrDiagnostico(ent.getDescrDiagnostico());
+            obj.setCodEspecialidad(ent.getCodEspecialidad());
+            obj.setValorCopago(ent.getValorCopago());
+            obj.setValorCuotaModeradora(ent.getValorCuotaModeradora());
+            obj.setNombreSolicitante(ent.getNombreSolicitante());
+            obj.setTelefonoSolicitante(ent.getTelefonoSolicitante());
+            obj.setCargoSolicitante(ent.getCargoSolicitante());
+            obj.setCelularSolicitante(ent.getCelularSolicitante());
+            obj.setSemanasAfiliado(ent.getSemanasAfiliado());
+            obj.setRegimen(ent.getRegimen());
+            obj.setCama(ent.getCama());
+            obj.setUsuarioAutoriza(ent.getUsuarioAutoriza());
+            obj.setOrdenPaga(ent.getOrdenPaga());
+            obj.setNotaAuditor(ent.getNotaAuditor());
+            obj.setFechaProcesoNota(ent.getFechaProcesoNota());
+            obj.setAnexo3(castEntidadNegocio(ent.getIdAnexo3()));
+            obj.setIpsSede(castEntidadNegocio(ent.getIdIpsSede()));
+            obj.setEspecialidad(castEntidadNegocio(ent.getIdEspecialidad()));
+            obj.setServicio(castEntidadNegocio(ent.getIdServicio()));
+            if (!lista) {
+                obj.setMunicipio(castEntidadNegocio(ent.getIdMunicipio()));
+                obj.setDiagnostico(castEntidadNegocio(ent.getIdDiagnostico()));
 //            obj.setGrupoServicio(castEntidadNegocio(ent.getIdGrupoServicio()));
-            obj.setAfiliado(castEntidadNegocio(ent.getIdAfiliado()));
-            obj.setAuAnexo4AnexosList(castEntidadNegocio5(ent.getAuAnexo4AnexosList()));
+                obj.setAfiliado(castEntidadNegocio(ent.getIdAfiliado()));
+                obj.setAuAnexo4AnexosList(castEntidadNegocio5(ent.getAuAnexo4AnexosList()));
+            }
         }
+
         return obj;
     }
 
@@ -468,8 +487,6 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
         return obj;
     }
 
-
-
     public static MaEspecialidad castEntidadNegocio(MaEspecialidades ent) {
         MaEspecialidad obj = new MaEspecialidad();
         if (null != ent) {
@@ -586,7 +603,7 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
 //        obj.setGrupoPoblacional(castEntidadNegocio(ent.getIdGrupoPoblacional()));
 //        obj.setMunicipio(castEntidadNegocio(ent.getIdCodMunicipio()));
 //        obj.setTipoDiscapacidad(castEntidadNegocio(ent.getIdTipoDiscapacidad()));
-//        obj.setTipoDocumento(castEntidadNegocio(ent.getIdTipoDocumento()));
+            obj.setTipoDocumento(AfiliadoServicio.castEntidadNegocio(ent.getIdTipoDocumento()));
 //        obj.setAfAfiliadoDatoAdicional(castEntidadNegocio(ent.getAfAfiliadosDatosAdicionalesList()));
 //        obj.setAfAfiliadoPortabilidad(castEntidadNegocio2(ent.getAfAfiliadosPortabilidadList()));
 //        obj.setAfAfiliadoPlan(castEntidadNegocio3(ent.getAfAfiliadosPlanList()));
@@ -681,7 +698,16 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
         List<CrContactoAnexo> objList = new ArrayList<>();
         for (CrContactosAnexos ent : entList) {
             CrContactoAnexo obj = new CrContactoAnexo();
-
+            obj.setId(ent.getIdContactoAnexo());
+            obj.setNumContacto(ent.getNumContacto());
+            obj.setNomUsuario(ent.getNomUsuario());
+            obj.setTipoAnexo(ent.getTipoAnexo());
+            obj.setRutAnexo(ent.getRutAnexo());
+            obj.setNomAnexo(ent.getNomAnexo());
+            obj.setFecAnexo(ent.getFecAnexo());
+            obj.setObsAnexo(ent.getObsAnexo());
+            obj.setMaTipoAnexo(ContratoIpsServicio.castEntidadNegocio(ent.getIdTipoAnexo()));
+            obj.setUsuarioSistema(ContratoIpsServicio.castEntidadNegocio(ent.getIdUsuarioSistema()));
             objList.add(obj);
         }
         return objList;
@@ -791,5 +817,202 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
     @Override
     public boolean filtoXconciliacion(ParamConsulta paramConsulta) throws java.lang.Exception {
         throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
+    @Override
+    public void extracion(ParamConsulta paramConsulta) throws java.lang.Exception {
+        MiThread miThread = new MiThread(paramConsulta);
+    }
+
+    private HistDescargasRemoto getHistDescargasRemoto() throws Exception {
+        return (HistDescargasRemoto) RemotoEJB.getEJBRemoto("HistDescargasServicio", HistDescargasRemoto.class.getName());
+    }
+    
+    private GnConfiguracionObjRemoto getGnConfiguracionObjRemoto() throws Exception {
+        return (GnConfiguracionObjRemoto) RemotoEJB.getEJBRemoto("ConfiguracionServicio", GnConfiguracionObjRemoto.class.getName());
+    }
+
+    public void extracionRun(ParamConsulta paramConsulta) throws java.lang.Exception {
+        int segmento = 2000;
+        HistDescarga histDescarga = (HistDescarga) paramConsulta.getParametroConsulta4();
+        int cantidad = histDescarga.getResgistrosTotal();
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
+        String nombre = "Autorizaciones" + sdf.format(new Date()) + "_.xls";
+        GnConfiguracionObj configuracionObj = getGnConfiguracionObjRemoto().consultar(GnConfiguracionObj.RUTA_HISTORICO);
+        String ruta = configuracionObj.getValor();
+        boolean finalizo = true;
+        try {
+            paramConsulta.setCantidadRegistros(cantidad);
+            int ciclos = cantidad / segmento;
+            Workbook wb = new HSSFWorkbook();
+            Cell dataTipoDocumento;
+            Cell dataDocumento;
+            Cell dataNombre;
+            Cell dataApellido;
+            Cell dataAutorizacion;
+            Cell dataFechaSolicitud;
+            Cell dataFechaAutorizacion;
+            Cell dataIpsSolicitante;
+            Cell dataIpsAsignada;
+            Cell dataTipoRegimen;
+            Cell dataCodigoServicio;
+            Cell dataNombreServicio;
+            Cell dataCantidad;
+            Cell dataNombreEspecialidad;
+            Cell dataMotivoConsulta;
+            Cell dataCodigoDiagnóstico;
+            Cell dataEstadoAutorización;
+            Cell dataOrdenPaga;
+            Cell dataNombreAutorizador;
+            Cell dataNotasAuditoria;
+            Cell dataObservaciones;
+            for (int i = 0; i <= ciclos; i++) {
+                paramConsulta.setPrimerRegistro(segmento * i);
+                paramConsulta.setRegistrosPagina(segmento);
+                List<AuAnexo4Obj> anexo4Objs = consultarLista(paramConsulta);
+                int page = i + 1;
+                int row = 1;
+                Sheet informeSheet = wb.createSheet("Pagina " + page);
+                Row headerRow = informeSheet.createRow(0);
+                dataTipoDocumento = headerRow.createCell(0);
+                dataTipoDocumento.setCellValue("Tipo de documento");
+                dataDocumento = headerRow.createCell(1);
+                dataDocumento.setCellValue("Documento del afiliado");
+                dataNombre = headerRow.createCell(2);
+                dataNombre.setCellValue("Nombres de afiliado");
+                dataApellido = headerRow.createCell(3);
+                dataApellido.setCellValue("Apellidos de afiliado");
+                dataAutorizacion = headerRow.createCell(4);
+                dataAutorizacion.setCellValue("Autorización");
+                dataFechaSolicitud = headerRow.createCell(5);
+                dataFechaSolicitud.setCellValue("Fecha de solicitud");
+                dataFechaAutorizacion = headerRow.createCell(6);
+                dataFechaAutorizacion.setCellValue("Fecha de autorización");
+                dataIpsSolicitante = headerRow.createCell(7);
+                dataIpsSolicitante.setCellValue("IPS solicitante");
+                dataIpsAsignada = headerRow.createCell(8);
+                dataIpsAsignada.setCellValue("IPS asignada");
+                dataTipoRegimen = headerRow.createCell(9);
+                dataTipoRegimen.setCellValue("Tipo de régimen");
+                dataCodigoServicio = headerRow.createCell(10);
+                dataCodigoServicio.setCellValue("Código del servicio");
+                dataNombreServicio = headerRow.createCell(11);
+                dataNombreServicio.setCellValue("Nombre del servicio");
+                dataCantidad = headerRow.createCell(12);
+                dataCantidad.setCellValue("Cantidad");
+                dataNombreEspecialidad = headerRow.createCell(13);
+                dataNombreEspecialidad.setCellValue("Nombre especialidad");
+                dataMotivoConsulta = headerRow.createCell(14);
+                dataMotivoConsulta.setCellValue("Motivo consulta");
+                dataCodigoDiagnóstico = headerRow.createCell(15);
+                dataCodigoDiagnóstico.setCellValue("Código diagnóstico");
+                dataEstadoAutorización = headerRow.createCell(16);
+                dataEstadoAutorización.setCellValue("Estado autorización");
+                dataOrdenPaga = headerRow.createCell(17);
+                dataOrdenPaga.setCellValue("Orden paga");
+                dataNombreAutorizador = headerRow.createCell(18);
+                dataNombreAutorizador.setCellValue("Nombre autorizador");
+                dataNotasAuditoria = headerRow.createCell(19);
+                dataNotasAuditoria.setCellValue("Notas auditoria");
+                dataObservaciones = headerRow.createCell(20);
+                dataObservaciones.setCellValue("Observaciones");
+                for (AuAnexo4Obj anexo4Obj : anexo4Objs) {
+                    Row dataRow = informeSheet.createRow(row);
+                    dataTipoDocumento = dataRow.createCell(0);
+                    dataTipoDocumento.setCellValue(anexo4Obj.getAnexo3().getAfiliado().getTipoDocumento().getNomTipoDocumento());
+                    dataDocumento = dataRow.createCell(1);
+                    dataDocumento.setCellValue(anexo4Obj.getAnexo3().getAfiliado().getDocumento());
+                    dataNombre = dataRow.createCell(2);
+                    dataNombre.setCellValue(anexo4Obj.getAnexo3().getAfiliado().getPrimerNombre() + " " + anexo4Obj.getAnexo3().getAfiliado().getSegundoNombre());
+                    dataApellido = dataRow.createCell(3);
+                    dataApellido.setCellValue(anexo4Obj.getAnexo3().getAfiliado().getPrimerApellido() + " " + anexo4Obj.getAnexo3().getAfiliado().getSegundoApellido());
+                    dataAutorizacion = dataRow.createCell(4);
+                    dataAutorizacion.setCellValue(anexo4Obj.getAutorizacion());
+                    dataFechaSolicitud = dataRow.createCell(5);
+                    dataFechaSolicitud.setCellValue(anexo4Obj.getFechaYHoraSolicitud());
+                    dataFechaAutorizacion = dataRow.createCell(6);
+                    dataFechaAutorizacion.setCellValue(anexo4Obj.getFechaAutorizacion());
+                    dataIpsSolicitante = dataRow.createCell(7);
+                    dataIpsSolicitante.setCellValue(anexo4Obj.getAnexo3().getIpsSede().getNomSede());
+                    dataIpsAsignada = dataRow.createCell(8);
+                    dataIpsAsignada.setCellValue(anexo4Obj.getIpsSede().getNomSede());
+                    dataTipoRegimen = dataRow.createCell(9);
+                    dataTipoRegimen.setCellValue(anexo4Obj.getAnexo3().getPlanAnexo3());
+                    dataCodigoServicio = dataRow.createCell(10);
+                    dataCodigoServicio.setCellValue(anexo4Obj.getCodServicio());
+                    dataNombreServicio = dataRow.createCell(11);
+                    dataNombreServicio.setCellValue(anexo4Obj.getDescrDiagnostico());
+                    dataCantidad = dataRow.createCell(12);
+                    dataCantidad.setCellValue(anexo4Obj.getCantidadAut());
+                    dataNombreEspecialidad = dataRow.createCell(13);
+                    dataNombreEspecialidad.setCellValue(anexo4Obj.getEspecialidad().getNomEspecialidad());
+                    dataMotivoConsulta = dataRow.createCell(14);
+                    dataMotivoConsulta.setCellValue(anexo4Obj.getAnexo3().getMotivoConsulta());
+                    dataCodigoDiagnóstico = dataRow.createCell(15);
+                    dataCodigoDiagnóstico.setCellValue(anexo4Obj.getCodDiagnostico());
+                    dataEstadoAutorización = dataRow.createCell(16);
+                    dataEstadoAutorización.setCellValue(anexo4Obj.getAnexo3().getEstadoSolicitud());
+                    dataOrdenPaga = dataRow.createCell(17);
+                    dataOrdenPaga.setCellValue(anexo4Obj.getOrdenPaga());
+                    dataNombreAutorizador = dataRow.createCell(18);
+                    dataNombreAutorizador.setCellValue(anexo4Obj.getNombreSolicitante());
+                    dataNotasAuditoria = dataRow.createCell(19);
+                    dataNotasAuditoria.setCellValue(anexo4Obj.getNotaAuditor());
+                    dataObservaciones = dataRow.createCell(20);
+                    dataObservaciones.setCellValue(anexo4Obj.getObservaciones());
+                    row++;
+                }
+                if (getHistDescargasRemoto().consultar(histDescarga.getId()).getEstado() == 3) {
+                    finalizo = false;
+                    break;
+                }
+                histDescarga.setRegistrosProceso(page * segmento);
+                getHistDescargasRemoto().actualizar(histDescarga);
+            }
+            if (finalizo) {
+                FileOutputStream fileOut = new FileOutputStream(ruta + nombre);
+                wb.write(fileOut);
+                fileOut.close();
+            }
+        } catch (Exception e) {
+            finalizo= false;
+            histDescarga.setMensaje(e.getMessage());
+            histDescarga.setEstado(2);
+            getHistDescargasRemoto().actualizar(histDescarga);
+        } finally {
+            if (finalizo) {
+                histDescarga.setEstado(0);
+                histDescarga.setRuta(ruta);
+                histDescarga.setNombre(nombre);
+                histDescarga.setRegistrosProceso(cantidad);
+                StringBuilder filtros = new StringBuilder("");
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    filtros.append(e.getKey() + ":" + e.getValue() + "|");
+                }
+                histDescarga.setFiltros(filtros.toString());
+                getHistDescargasRemoto().actualizar(histDescarga);
+            }
+        }
+    }
+
+    public class MiThread extends Thread {
+
+        private ParamConsulta paramConsulta;
+        private Thread hilo;
+
+        public MiThread(ParamConsulta paramConsulta) {
+            this.paramConsulta = paramConsulta;
+            hilo = new Thread(this);
+            hilo.setName("hiloPing-" + paramConsulta.getUsuarioId()); // Puedes hacer un 'Profile' por ejemplo con NetBeans y ver como se comporto tu hilo.
+            hilo.start();
+        }
+
+        public void run() {
+            try {
+                extracionRun(this.paramConsulta);
+            } catch (java.lang.Exception ex) {
+                Logger.getLogger(AutorizacionServicio.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
     }
 }

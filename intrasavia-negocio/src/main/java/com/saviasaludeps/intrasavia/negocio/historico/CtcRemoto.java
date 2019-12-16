@@ -6,7 +6,7 @@
 package com.saviasaludeps.intrasavia.negocio.historico;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.dominio.historico.CtCtcProcedimiento;
+import com.saviasaludeps.intrasavia.dominio.historico.CtCtcMedicamento;
 import com.saviasaludeps.intrasavia.dominio.historico.CtCtcProcedimiento;
 import java.util.List;
 
@@ -70,4 +70,20 @@ public interface CtcRemoto {
      * @throws Exception 
      */
     List<CtCtcProcedimiento> consultarTodos(int empresaId) throws Exception;
+    
+    /**
+     * Consulta de cantidad de registros en una lista
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    int consultarCantidadListaMedicamentos(ParamConsulta paramConsulta) throws Exception;
+    
+    /**
+     * Consultar lista de registros
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    List<CtCtcMedicamento> consultarListaMedicamentos(ParamConsulta paramConsulta) throws Exception;
 }

@@ -38,6 +38,13 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MaMunicipios.findByCodDepartamento", query = "SELECT m FROM MaMunicipios m WHERE m.codDepartamento = :codDepartamento")})
 public class MaMunicipios implements Serializable {
 
+    @OneToMany(mappedBy = "idMunicipio")
+    private List<CtMipresPrescripcion> ctMipresPrescripcionList;
+    @OneToMany(mappedBy = "idMunicipio")
+    private List<CtCtcMedicamentos> ctCtcMedicamentosList;
+    @OneToMany(mappedBy = "idMunicipio")
+    private List<CtCtcProcedimientos> ctCtcProcedimientosList;
+
     @JoinColumn(name = "id_departamento", referencedColumnName = "id_departamento")
     @ManyToOne
     private MaDepartamentos idDepartamento;
@@ -298,6 +305,33 @@ public class MaMunicipios implements Serializable {
 
     public void setIdDepartamento(MaDepartamentos idDepartamento) {
         this.idDepartamento = idDepartamento;
+    }
+
+    @XmlTransient
+    public List<CtMipresPrescripcion> getCtMipresPrescripcionList() {
+        return ctMipresPrescripcionList;
+    }
+
+    public void setCtMipresPrescripcionList(List<CtMipresPrescripcion> ctMipresPrescripcionList) {
+        this.ctMipresPrescripcionList = ctMipresPrescripcionList;
+    }
+
+    @XmlTransient
+    public List<CtCtcMedicamentos> getCtCtcMedicamentosList() {
+        return ctCtcMedicamentosList;
+    }
+
+    public void setCtCtcMedicamentosList(List<CtCtcMedicamentos> ctCtcMedicamentosList) {
+        this.ctCtcMedicamentosList = ctCtcMedicamentosList;
+    }
+
+    @XmlTransient
+    public List<CtCtcProcedimientos> getCtCtcProcedimientosList() {
+        return ctCtcProcedimientosList;
+    }
+
+    public void setCtCtcProcedimientosList(List<CtCtcProcedimientos> ctCtcProcedimientosList) {
+        this.ctCtcProcedimientosList = ctCtcProcedimientosList;
     }
     
 }

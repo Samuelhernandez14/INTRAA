@@ -5,16 +5,17 @@
  */
 package com.saviasaludeps.intrasavia.dominio.historico;
 
-import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import java.io.Serializable;
 import java.util.Date;
 
 /**
  *
  * @author Fabian Coronel
  */
-public class CtMipresEvaluacionDispositivo extends Auditoria{
+public class CtMipresEvaluacionDispositivo implements Serializable {
 
     private Integer id;
+    private Integer idGrupoServicio;
     private String numPrescripcion;
     private String consecutivoOrden;
     private String analisis;
@@ -29,8 +30,7 @@ public class CtMipresEvaluacionDispositivo extends Auditoria{
     private String causaNoEntrega;
     private String numPrescripcionAsociada;
     private String consecutivoOrdenAsociada;
-    private CtMipresPrescripcionObj idMipresPrescripcion;
-    private MaGrupoServicio grupoServicio;
+    private CtMipresPrescripcionObj mipresPrescripcion;
     private MaServicio servicio;
     private MaUsuarioSistema usuarioSistema;
 
@@ -43,6 +43,14 @@ public class CtMipresEvaluacionDispositivo extends Auditoria{
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public Integer getIdGrupoServicio() {
+        return idGrupoServicio;
+    }
+
+    public void setIdGrupoServicio(Integer idGrupoServicio) {
+        this.idGrupoServicio = idGrupoServicio;
     }
 
     public String getNumPrescripcion() {
@@ -157,20 +165,12 @@ public class CtMipresEvaluacionDispositivo extends Auditoria{
         this.consecutivoOrdenAsociada = consecutivoOrdenAsociada;
     }
 
-    public CtMipresPrescripcionObj getIdMipresPrescripcion() {
-        return idMipresPrescripcion;
+    public CtMipresPrescripcionObj getMipresPrescripcion() {
+        return mipresPrescripcion;
     }
 
-    public void setIdMipresPrescripcion(CtMipresPrescripcionObj idMipresPrescripcion) {
-        this.idMipresPrescripcion = idMipresPrescripcion;
-    }
-
-    public MaGrupoServicio getGrupoServicio() {
-        return grupoServicio;
-    }
-
-    public void setGrupoServicio(MaGrupoServicio grupoServicio) {
-        this.grupoServicio = grupoServicio;
+    public void setMipresPrescripcion(CtMipresPrescripcionObj mipresPrescripcion) {
+        this.mipresPrescripcion = mipresPrescripcion;
     }
 
     public MaServicio getServicio() {
@@ -189,10 +189,9 @@ public class CtMipresEvaluacionDispositivo extends Auditoria{
         this.usuarioSistema = usuarioSistema;
     }
 
-    
     @Override
     public String toString() {
-        return "CtMipresEvaluacionDispositivos{" + "id=" + id + ", numPrescripcion=" + numPrescripcion + ", consecutivoOrden=" + consecutivoOrden + ", analisis=" + analisis + ", conceptoEvaluacion=" + conceptoEvaluacion + ", codGrupo=" + codGrupo + ", codServicio=" + codServicio + ", numOrden=" + numOrden + ", canAutorizar=" + canAutorizar + ", nomUsuario=" + nomUsuario + ", fecEvaluacion=" + fecEvaluacion + ", codEvaluacion=" + codEvaluacion + ", causaNoEntrega=" + causaNoEntrega + ", numPrescripcionAsociada=" + numPrescripcionAsociada + ", consecutivoOrdenAsociada=" + consecutivoOrdenAsociada + ", idMipresPrescripcion=" + idMipresPrescripcion + ", grupoServicio=" + grupoServicio + ", servicio=" + servicio + ", usuarioSistema=" + usuarioSistema + '}';
+        return "CtMipresEvaluacionDispositivo{" + "id=" + id + ", idGrupoServicio=" + idGrupoServicio + ", numPrescripcion=" + numPrescripcion + ", consecutivoOrden=" + consecutivoOrden + ", analisis=" + analisis + ", conceptoEvaluacion=" + conceptoEvaluacion + ", codGrupo=" + codGrupo + ", codServicio=" + codServicio + ", numOrden=" + numOrden + ", canAutorizar=" + canAutorizar + ", nomUsuario=" + nomUsuario + ", fecEvaluacion=" + fecEvaluacion + ", codEvaluacion=" + codEvaluacion + ", causaNoEntrega=" + causaNoEntrega + ", numPrescripcionAsociada=" + numPrescripcionAsociada + ", consecutivoOrdenAsociada=" + consecutivoOrdenAsociada + ", mipresPrescripcion=" + mipresPrescripcion + ", servicio=" + servicio + ", usuarioSistema=" + usuarioSistema + '}';
     }
-    
+
 }

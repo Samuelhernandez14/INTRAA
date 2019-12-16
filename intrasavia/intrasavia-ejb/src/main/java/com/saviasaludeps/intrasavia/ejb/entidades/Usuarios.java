@@ -9,6 +9,7 @@ import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.Basic;
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -29,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author jgramirez
  */
 @Entity
 @Table(name = "usuarios")
@@ -57,6 +58,15 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Usuarios.findByFechaHoraModifica", query = "SELECT u FROM Usuarios u WHERE u.fechaHoraModifica = :fechaHoraModifica")})
 public class Usuarios implements Serializable {
 
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "evaluador")
+    private List<RecobrosTutela> recobrosTutelaList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gestor")
+    private List<RecobrosTutela> recobrosTutelaList1;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "medicoAuditor")
+    private List<RecobrosTutela> recobrosTutelaList2;
+
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId")
+    private List<HistDescargas> histDescargasList;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -397,5 +407,40 @@ public class Usuarios implements Serializable {
         return "com.saviasaludeps.intrasavia.ejb.entidades.Usuarios[ id=" + id + " ]";
     }
 
+    @XmlTransient
+    public List<HistDescargas> getHistDescargasList() {
+        return histDescargasList;
+    }
+
+    public void setHistDescargasList(List<HistDescargas> histDescargasList) {
+        this.histDescargasList = histDescargasList;
+    }
+
+    @XmlTransient
+    public List<RecobrosTutela> getRecobrosTutelaList() {
+        return recobrosTutelaList;
+    }
+
+    public void setRecobrosTutelaList(List<RecobrosTutela> recobrosTutelaList) {
+        this.recobrosTutelaList = recobrosTutelaList;
+    }
+
+    @XmlTransient
+    public List<RecobrosTutela> getRecobrosTutelaList1() {
+        return recobrosTutelaList1;
+    }
+
+    public void setRecobrosTutelaList1(List<RecobrosTutela> recobrosTutelaList1) {
+        this.recobrosTutelaList1 = recobrosTutelaList1;
+    }
+
+    @XmlTransient
+    public List<RecobrosTutela> getRecobrosTutelaList2() {
+        return recobrosTutelaList2;
+    }
+
+    public void setRecobrosTutelaList2(List<RecobrosTutela> recobrosTutelaList2) {
+        this.recobrosTutelaList2 = recobrosTutelaList2;
+    }
     
 }

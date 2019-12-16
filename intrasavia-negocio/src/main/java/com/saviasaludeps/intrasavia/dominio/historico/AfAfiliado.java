@@ -75,6 +75,7 @@ public class AfAfiliado extends Auditoria{
     private List<AfAfiliadoPortabilidad> afAfiliadoPortabilidad;
     private List<AfAfiliadoPlan> afAfiliadoPlan;
     private List<AfAfiliadoAltoCosto> afAfiliadoAltoCosto;
+    private List<AfAfiliadoAnexo> afAfiliadosAnexosList;
 
     public AfAfiliado() {
     }
@@ -599,6 +600,14 @@ public class AfAfiliado extends Auditoria{
 
     public void setAfAfiliadoAltoCosto(List<AfAfiliadoAltoCosto> afAfiliadoAltoCosto) {
         this.afAfiliadoAltoCosto = afAfiliadoAltoCosto;
+    }
+
+    public List<AfAfiliadoAnexo> getAfAfiliadosAnexosList() {
+        return afAfiliadosAnexosList;
+    }
+
+    public void setAfAfiliadosAnexosList(List<AfAfiliadoAnexo> afAfiliadosAnexosList) {
+        this.afAfiliadosAnexosList = afAfiliadosAnexosList;
     }
     
     @Override

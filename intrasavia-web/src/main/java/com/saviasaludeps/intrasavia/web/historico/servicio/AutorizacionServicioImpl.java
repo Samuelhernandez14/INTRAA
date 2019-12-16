@@ -6,13 +6,17 @@
 package com.saviasaludeps.intrasavia.web.historico.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.historico.AuAnexo4Obj;
+import com.saviasaludeps.intrasavia.dominio.historico.HistDescarga;
+import com.saviasaludeps.intrasavia.negocio.administracion.HistDescargasRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.historico.AutorizacionRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.web.historico.bean.AutorizacionBean;
+import java.util.Date;
 
 /**
  *
@@ -23,9 +27,13 @@ public class AutorizacionServicioImpl extends AccionesBO implements Autorizacion
     private AutorizacionRemoto getAutorizacionRemotoHistorico() throws Exception {
         return (AutorizacionRemoto) RemotoEJB.getEJBRemotoHistorico("AutorizacionServicio", AutorizacionRemoto.class.getName());
     }
-    
+
     private MaestroRemoto getMaestroRemoto() throws Exception {
         return (MaestroRemoto) RemotoEJB.getEJBRemoto("MaestroServicio", MaestroRemoto.class.getName());
+    }
+
+    private HistDescargasRemoto getHistDescargasRemoto() throws Exception {
+        return (HistDescargasRemoto) RemotoEJB.getEJBRemoto("HistDescargasServicio", HistDescargasRemoto.class.getName());
     }
 
     @Override
@@ -54,10 +62,15 @@ public class AutorizacionServicioImpl extends AccionesBO implements Autorizacion
                     borrar(bean);
                     break;
                 case Url.ACCION_ADICIONAL_1:
+                    extraerList(bean);
                     break;
                 case Url.ACCION_ADICIONAL_2:
                     break;
                 case Url.ACCION_ADICIONAL_3:
+                    extraer(bean);
+                    break;
+                case Url.ACCION_ADICIONAL_4:
+                    cancelarExtraer(bean);
                     break;
                 default:
                     break;
@@ -151,11 +164,48 @@ public class AutorizacionServicioImpl extends AccionesBO implements Autorizacion
     @Override
     public void cargaInial(AutorizacionBean bean) {
         try {
-           bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO));
-           bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(Maestro.TIPO_DOCUMENTO));
+            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO));
+            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(Maestro.TIPO_DOCUMENTO));
         } catch (Exception ex) {
         }
     }
 
+    private void extraer(AutorizacionBean bean) {
+        try {
+            if (!getHistDescargasRemoto().existeRegistro(bean.getParamConsulta())) {
+                HistDescarga histDescarga = new HistDescarga();
+                histDescarga.setUsuariosId(new Usuario(bean.getParamConsulta().getUsuarioId()));
+                histDescarga.setTipo((int) bean.getParamConsulta().getParametroConsulta3());
+                histDescarga.setEstado(1);
+                histDescarga.setFechaHoraInicio(new Date());
+                histDescarga.setResgistrosTotal(getAutorizacionRemotoHistorico().consultarCantidadLista(bean.getParamConsulta()));
+                int id = getHistDescargasRemoto().insertar(histDescarga);
+                histDescarga.setId(id);
+                bean.getParamConsulta().setParametroConsulta4(histDescarga);
+                getAutorizacionRemotoHistorico().extracion(bean.getParamConsulta());
+            } else {
+                bean.addError("Esta en ejecución una extracción");
+            }
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void extraerList(AutorizacionBean bean) {
+        try {
+            bean.setListaDescargas(getHistDescargasRemoto().consultarLista(bean.getParamConsulta()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void cancelarExtraer(AutorizacionBean bean) {
+        try {
+            getHistDescargasRemoto().actualizar(bean.getObjetoDescarga());
+            bean.addMensaje("Se cancelo la extracción de manera exitosa");
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
 
 }

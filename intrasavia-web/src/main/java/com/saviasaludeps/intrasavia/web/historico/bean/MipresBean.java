@@ -8,6 +8,11 @@ package com.saviasaludeps.intrasavia.web.historico.bean;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
+import com.saviasaludeps.intrasavia.dominio.historico.CtMipresEvaluacionComplementario;
+import com.saviasaludeps.intrasavia.dominio.historico.CtMipresEvaluacionDispositivo;
+import com.saviasaludeps.intrasavia.dominio.historico.CtMipresEvaluacionMedicamento;
+import com.saviasaludeps.intrasavia.dominio.historico.CtMipresEvaluacionNutricional;
+import com.saviasaludeps.intrasavia.dominio.historico.CtMipresEvaluacionProcedimiento;
 import com.saviasaludeps.intrasavia.dominio.historico.CtMipresPrescripcionObj;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
@@ -49,6 +54,11 @@ public class MipresBean extends Url {
     private HashMap<String, Maestro> hashTiposDocumento;
     private List<Maestro> listaTiposGenero;
     private HashMap<String, Maestro> hashTiposGenero;
+    private List<CtMipresEvaluacionProcedimiento> objetoFilter;
+    private List<CtMipresEvaluacionMedicamento> objetoFilter2;
+    private List<CtMipresEvaluacionDispositivo> objetoFilter3;
+    private List<CtMipresEvaluacionNutricional> objetoFilter4;
+    private List<CtMipresEvaluacionComplementario> objetoFilter5;
 
     public MipresBean() {
         this.objeto = new CtMipresPrescripcionObj();
@@ -98,6 +108,8 @@ public class MipresBean extends Url {
     @PostConstruct
     public void postConstruct() {
         getMipresServicio().cargaInial(this);
+        super.setAccion(Url.ACCION_LISTAR);
+        procesoFinal();
     }
 
     public CtMipresPrescripcionObj getObjeto() {
@@ -235,23 +247,63 @@ public class MipresBean extends Url {
     public void setHashTiposGenero(HashMap<String, Maestro> hashTiposGenero) {
         this.hashTiposGenero = hashTiposGenero;
     }
+
+    public List<CtMipresEvaluacionProcedimiento> getObjetoFilter() {
+        return objetoFilter;
+    }
+
+    public void setObjetoFilter(List<CtMipresEvaluacionProcedimiento> objetoFilter) {
+        this.objetoFilter = objetoFilter;
+    }
+
+    public List<CtMipresEvaluacionMedicamento> getObjetoFilter2() {
+        return objetoFilter2;
+    }
+
+    public void setObjetoFilter2(List<CtMipresEvaluacionMedicamento> objetoFilter2) {
+        this.objetoFilter2 = objetoFilter2;
+    }
+
+    public List<CtMipresEvaluacionDispositivo> getObjetoFilter3() {
+        return objetoFilter3;
+    }
+
+    public void setObjetoFilter3(List<CtMipresEvaluacionDispositivo> objetoFilter3) {
+        this.objetoFilter3 = objetoFilter3;
+    }
+
+    public List<CtMipresEvaluacionNutricional> getObjetoFilter4() {
+        return objetoFilter4;
+    }
+
+    public void setObjetoFilter4(List<CtMipresEvaluacionNutricional> objetoFilter4) {
+        this.objetoFilter4 = objetoFilter4;
+    }
+
+    public List<CtMipresEvaluacionComplementario> getObjetoFilter5() {
+        return objetoFilter5;
+    }
+
+    public void setObjetoFilter5(List<CtMipresEvaluacionComplementario> objetoFilter5) {
+        this.objetoFilter5 = objetoFilter5;
+    }
     
     public String getTipoGenero(String id) {
-        try{
+        try {
             return hashTiposGenero.get(id).getNombre();
-        }catch(Exception e){
+        } catch (Exception e) {
             return "";
         }
     }
-    
+
     public String getTipoDocumento(String id) {
-        try{
+        try {
             return hashTiposDocumento.get(id).getNombre();
-        }catch(Exception e){
+        } catch (Exception e) {
             return "";
         }
     }
-    
+
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getMipresServicio().Accion(this);
@@ -261,10 +313,28 @@ public class MipresBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getMipresServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        if(getObjeto().getTecnologica().equals("Nutricionales")) {
+            RequestContext.getCurrentInstance().update("frmVerNutricionales");
+            RequestContext.getCurrentInstance().execute("PF('dialogoVerNutricionales').show()");
+        } else if (getObjeto().getTecnologica().equals("Dispositivos")) {
+            RequestContext.getCurrentInstance().update("frmVerDispositivos");
+            RequestContext.getCurrentInstance().execute("PF('dialogoVerDispositivos').show()");
+        } else if (getObjeto().getTecnologica().equals("Medicamentos")) {
+            RequestContext.getCurrentInstance().update("frmVerMedicamentos");
+            RequestContext.getCurrentInstance().execute("PF('dialogoVerMedicamentos').show()");
+        } else if (getObjeto().getTecnologica().equals("Procedimientos")) {
+            RequestContext.getCurrentInstance().update("frmVer");
+            RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        } else if (getObjeto().getTecnologica().equals("Complementarios")) {
+            RequestContext.getCurrentInstance().update("frmVerComplementarios");
+            RequestContext.getCurrentInstance().execute("PF('dialogoVerComplementarios').show()");
+        }else {
+            RequestContext.getCurrentInstance().update("frmVer");
+            RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        }
         procesoFinal();
     }
+
     public void verPlan(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
@@ -273,7 +343,7 @@ public class MipresBean extends Url {
         RequestContext.getCurrentInstance().execute("PF('dialogoVerPlan').show()");
         procesoFinal();
     }
-    
+
     public void verPortabilidades(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
@@ -282,7 +352,6 @@ public class MipresBean extends Url {
         RequestContext.getCurrentInstance().execute("PF('dialogoVerPortabilidades').show()");
         procesoFinal();
     }
-    
 
     public void crear() {
         super.setAccion(ACCION_CREAR);

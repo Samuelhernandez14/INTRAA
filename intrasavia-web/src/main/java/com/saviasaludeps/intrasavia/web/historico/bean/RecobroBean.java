@@ -5,29 +5,33 @@
  */
 package com.saviasaludeps.intrasavia.web.historico.bean;
 
-import com.saviasaludeps.intrasavia.web.gestion.bean.*;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
+import com.saviasaludeps.intrasavia.dominio.historico.HistDescarga;
 import com.saviasaludeps.intrasavia.dominio.historico.ReConciliacionRecobroDetalle;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.web.historico.servicio.RecobroServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import java.text.SimpleDateFormat;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
-import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import javax.faces.context.FacesContext;
 import org.primefaces.context.RequestContext;
-import org.primefaces.event.SelectEvent;
+import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
+import org.primefaces.model.StreamedContent;
 
 /**
  *
@@ -39,6 +43,7 @@ public class RecobroBean extends Url {
 
     private RecobroServicioIface vendedorServicio;
     private ReConciliacionRecobroDetalle objeto;
+    private HistDescarga objetoDescarga;
     private List<ReConciliacionRecobroDetalle> registros;
     private LazyDataModel<ReConciliacionRecobroDetalle> lazyRecobro;
     private List<Contrato> listaContratos;
@@ -50,6 +55,7 @@ public class RecobroBean extends Url {
     private List<Persona> listaPersonas;
     private HashMap<Integer, Persona> hashPersonas;
     private boolean filtroXConciliacion= false;
+    private List<HistDescarga> listaDescargas;
 
     public RecobroBean() {
         this.objeto = new ReConciliacionRecobroDetalle();
@@ -66,7 +72,9 @@ public class RecobroBean extends Url {
             super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(mod);
+            super.getParamConsulta().setUsuarioId(super.getConexion().getUsuario().getId());
             super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
+            super.getParamConsulta().setParametroConsulta3(Modulo.ID_RECOBROS);
             lazyRecobro = new LazyDataModel<ReConciliacionRecobroDetalle>() {
 
                 private List<ReConciliacionRecobroDetalle> vendedores;
@@ -107,6 +115,8 @@ public class RecobroBean extends Url {
     @PostConstruct
     public void postConstruct() {
         getRecobroServicio().cargaInial(this);
+        super.setAccion(Url.ACCION_LISTAR);
+        procesoFinal();
     }
 
     public ReConciliacionRecobroDetalle getObjeto() {
@@ -221,6 +231,22 @@ public class RecobroBean extends Url {
         this.filtroXConciliacion = filtroXConciliacion;
     }
     
+    public List<HistDescarga> getListaDescargas() {
+        return listaDescargas;
+    }
+
+    public void setListaDescargas(List<HistDescarga> listaDescargas) {
+        this.listaDescargas = listaDescargas;
+    }
+    
+    public HistDescarga getObjetoDescarga() {
+        return objetoDescarga;
+    }
+
+    public void setObjetoDescarga(HistDescarga objetoDescarga) {
+        this.objetoDescarga = objetoDescarga;
+    }
+    
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getRecobroServicio().Accion(this);
@@ -277,6 +303,55 @@ public class RecobroBean extends Url {
         super.setAccion(ACCION_BORRAR);
         getRecobroServicio().Accion(this);
         procesoFinal();
+    }
+    
+    public void extraer() {
+        super.setAccion(Url.ACCION_ADICIONAL_2);
+        getRecobroServicio().Accion(this);
+        verExtraer();
+    }
+
+    public void verExtraer() {
+        super.setAccion(ACCION_ADICIONAL_1);
+        getRecobroServicio().Accion(this);
+        RequestContext.getCurrentInstance().update("frmExtracciones");
+        RequestContext.getCurrentInstance().execute("PF('dialogoExtracciones').show()");
+        procesoFinal();
+    }
+    
+    public void cancelarExtraer(HistDescarga descarga) {
+        setObjetoDescarga(descarga);
+        getObjetoDescarga().setEstado(3);
+        super.setAccion(ACCION_ADICIONAL_3);
+        getRecobroServicio().Accion(this);
+        if (!super.isError()) {
+            verExtraer();
+        }else{
+            procesoFinal();
+        }
+        
+    }
+
+    
+    public StreamedContent descargarAdjunto(String ruta, String nombre) {
+        StreamedContent streamedContent2 = null;
+        try {
+            String archivo = ruta + nombre;
+            Path path = Paths.get(archivo);
+            byte[] bytes = Files.readAllBytes(path);
+            InputStream stream = new ByteArrayInputStream(bytes);
+            stream.mark(0); //remember to this position!
+            if(nombre.contains("pdf")|| nombre.contains("PDF")){
+                streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", nombre);
+            }else{
+                streamedContent2 = new DefaultStreamedContent(stream, "application/xls", nombre);
+            }
+            
+            
+        } catch (IOException ex) {
+            streamedContent2 = null;
+        }
+        return streamedContent2;
     }
     
     private void procesoFinal() {
