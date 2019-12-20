@@ -5,28 +5,35 @@
  */
 package com.saviasaludeps.intrasavia.web.recobrostutela.servicio;
 
-
+import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.recobrostutela.RecobroTutela;
+import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.recobrostutelas.RecobroTutelaRemoto;
 import com.saviasaludeps.intrasavia.web.recobrostutela.bean.RecobrosTutelaBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.util.HashMap;
+import java.util.List;
 
 /**
  *
  * @author raul-palacios
  */
-public class RecobrosTutelaServicioImpl extends AccionesBO implements RecobrosTutelaServicioIface{
-     
+public class RecobrosTutelaServicioImpl extends AccionesBO implements RecobrosTutelaServicioIface {
+
     private RecobroTutelaRemoto getRecobroTutelaRemoto() throws Exception {
         return (RecobroTutelaRemoto) RemotoEJB.getEJBRemoto("RecobrosTutelaServicio", RecobroTutelaRemoto.class.getName());
     }
     
+    private MaestroRemoto getMaestroRemoto() throws Exception {
+        return (MaestroRemoto) RemotoEJB.getEJBRemoto("MaestroServicio", MaestroRemoto.class.getName());
+    }
+
     @Override
     public void Accion(RecobrosTutelaBean bean) {
-        if(super.ValidarSesion(bean)){
-            switch(bean.getAccion()){
+        if (super.ValidarSesion(bean)) {
+            switch (bean.getAccion()) {
                 case Url.ACCION_LISTAR:
                     listar(bean);
                     break;
@@ -58,75 +65,75 @@ public class RecobrosTutelaServicioImpl extends AccionesBO implements RecobrosTu
                     break;
             }
             cargas(bean);
-        }else{
+        } else {
             System.err.println("Sesion inactiva");
         }
     }
-    
-    private void listar(RecobrosTutelaBean bean){
-        try{
+
+    private void listar(RecobrosTutelaBean bean) {
+        try {
             bean.getParamConsulta().setCantidadRegistros(getRecobroTutelaRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistros(getRecobroTutelaRemoto().consultarLista(bean.getParamConsulta()));
-        }catch(Exception e){
+        } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
-    
-    private void ver(RecobrosTutelaBean bean){
-        try{
+
+    private void ver(RecobrosTutelaBean bean) {
+        try {
             bean.setObjeto(getRecobroTutelaRemoto().consultar(bean.getObjeto().getId()));
-        }catch(Exception e){
+        } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
-    
-    private void crear(RecobrosTutelaBean bean){
-        try{
+
+    private void crear(RecobrosTutelaBean bean) {
+        try {
             bean.setObjeto(new RecobroTutela());
-        }catch(Exception e){
+        } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
-    
-    private void editar(RecobrosTutelaBean bean){
-        try{
+
+    private void editar(RecobrosTutelaBean bean) {
+        try {
             bean.setObjeto(getRecobroTutelaRemoto().consultar(bean.getObjeto().getId()));
-        }catch(Exception e){
+        } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
-    
-    private void guardar(RecobrosTutelaBean bean){
-        try{
-           
-        }catch(Exception e){
+
+    private void guardar(RecobrosTutelaBean bean) {
+        try {
+            bean.auditoriaGuardar(bean.getObjeto());
+            getRecobroTutelaRemoto().insertar(bean.getObjeto());
+            bean.addMensaje("Se creo un registro de manera exitosa");
+        } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
-    
-    private void modificar(RecobrosTutelaBean bean){
-        try{
+
+    private void modificar(RecobrosTutelaBean bean) {
+        try {
             getRecobroTutelaRemoto().actualizar(bean.getObjeto());
             bean.addMensaje("Se actualizó un registro de manera exitosa");
-        }catch(Exception e){
+        } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
-    
-    private void borrar(RecobrosTutelaBean bean){
-        try{
+
+    private void borrar(RecobrosTutelaBean bean) {
+        try {
             bean.setObjeto(getRecobroTutelaRemoto().eliminar(bean.getObjeto().getId()));
             bean.addMensaje("Se eliminó un registro de manera exitosa");
-        }catch(Exception e){
+        } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
-    
 
-    
-    private void cargas(RecobrosTutelaBean bean){
-        try{
-            switch(bean.getAccion()){
+    private void cargas(RecobrosTutelaBean bean) {
+        try {
+            switch (bean.getAccion()) {
                 case Url.ACCION_LISTAR:
                     break;
                 case Url.ACCION_VER:
@@ -137,8 +144,33 @@ public class RecobrosTutelaServicioImpl extends AccionesBO implements RecobrosTu
                 default:
                     break;
             }
-        }catch(Exception e){
+        } catch (Exception e) {
             bean.addError("No fue posible cargar las listas de apoyo");
         }
-    }   
+    }
+
+    @Override
+    public void cargaInial(RecobrosTutelaBean bean) {
+        try {
+            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO));
+            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_DOCUMENTO));
+            bean.setListaTiposGenero(getMaestroRemoto().consultarPorTipo (Maestro.SEXO));
+            bean.setHashTiposGenero(getMaestroRemoto().consultarHashPorTipo(Maestro.SEXO));
+            bean.setListaTiposAmbito(getMaestroRemoto().consultarPorTipo (Maestro.AMBITO));
+            bean.setHashTiposAmbito(getMaestroRemoto().consultarHashPorTipo(Maestro.AMBITO));
+            bean.setListaTiposFallo(getMaestroRemoto().consultarPorTipo (Maestro.FALLO_PLATAFORMA));
+            bean.setHashTiposFallo(getMaestroRemoto().consultarHashPorTipo(Maestro.FALLO_PLATAFORMA));
+            bean.setListaTiposTecnologiaCubiertaFallo(getMaestroRemoto().consultarPorTipo (Maestro.TECNOLOGIA_CUBIERTA_FALLO));
+            bean.setHashTiposTecnologiaCubiertaFallo(getMaestroRemoto().consultarHashPorTipo(Maestro.TECNOLOGIA_CUBIERTA_FALLO));
+            bean.setListaTiposEstadoTecnologia(getMaestroRemoto().consultarPorTipo (Maestro.ESTADO_TECNOLOGIA));
+            bean.setHashTiposEstadoTecnologia(getMaestroRemoto().consultarHashPorTipo(Maestro.ESTADO_TECNOLOGIA));
+            bean.setListaTiposGrupoDeRiesgo(getMaestroRemoto().consultarPorTipo (Maestro.GRUPO_RIESGO_PACIENTE));
+            bean.setHashTiposGrupoDeRiesgo(getMaestroRemoto().consultarHashPorTipo(Maestro.GRUPO_RIESGO_PACIENTE));
+            bean.setListaDecisionDelEvaluador(getMaestroRemoto().consultarPorTipo (Maestro.DECICISION_EVALUADOR_INTEGRA));
+            bean.setHashDecisionDelEvaluador(getMaestroRemoto().consultarHashPorTipo(Maestro.DECICISION_EVALUADOR_INTEGRA));
+            bean.setListaDecisionDelRecobro(getMaestroRemoto().consultarPorTipo (Maestro.DECISION_RECOBRO));
+            bean.setHashDecisionDelRecobro(getMaestroRemoto().consultarHashPorTipo(Maestro.DECISION_RECOBRO));
+        } catch (Exception ex) {
+        }
+    }
 }

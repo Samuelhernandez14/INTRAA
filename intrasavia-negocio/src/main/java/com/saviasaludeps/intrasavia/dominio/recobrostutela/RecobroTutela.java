@@ -7,15 +7,16 @@ package com.saviasaludeps.intrasavia.dominio.recobrostutela;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
-import java.io.Serializable;
+import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.util.Date;
 
 /**
  *
  * @author Fabian Coronel
  */
-public class RecobroTutela implements Serializable {
+public class RecobroTutela extends Auditoria {
 
+    
     private Integer id;
     private Date fechaAuto;
     private String autorizacion;
@@ -28,6 +29,7 @@ public class RecobroTutela implements Serializable {
     private String segundoApellido;
     private String codSexo;
     private Date fechaNacimiento;
+    private String edadCal;
     private String municipio;
     private String region;
     private String cobertura;
@@ -120,6 +122,7 @@ public class RecobroTutela implements Serializable {
     public void setTipoDocumento(String tipoDocumento) {
         this.tipoDocumento = tipoDocumento;
     }
+    
 
     public String getDocumentoAfiliado() {
         return documentoAfiliado;
@@ -177,6 +180,14 @@ public class RecobroTutela implements Serializable {
         this.fechaNacimiento = fechaNacimiento;
     }
 
+    public String getEdadCal() {
+        return edadCal;
+    }
+
+    public void setEdadCal(String edadCal) {
+        this.edadCal = edadCal;
+    }
+    
     public String getMunicipio() {
         return municipio;
     }

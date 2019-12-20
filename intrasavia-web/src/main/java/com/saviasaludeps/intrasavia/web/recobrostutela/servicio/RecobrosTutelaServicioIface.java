@@ -15,4 +15,11 @@ import com.saviasaludeps.intrasavia.web.recobrostutela.bean.RecobrosTutelaBean;
  */
 public interface RecobrosTutelaServicioIface {
     void Accion(RecobrosTutelaBean bean);
+    
+    /**
+     * Carga inicial de información
+     * @param bean 
+     */
+    void cargaInial(RecobrosTutelaBean bean);
+    
 }

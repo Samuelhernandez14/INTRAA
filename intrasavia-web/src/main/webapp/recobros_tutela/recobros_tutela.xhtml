@@ -1,0 +1,1472 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <ui:define name="bodyJR">
+        <center>
+            <h:form id="frmRecobrosTutela">
+
+
+                <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="#{recobrosTutelaBean.modulo.descripcion}">#{recobrosTutelaBean.modulo.nombre} </span> 
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{recobrosTutelaBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{recobrosTutelaBean.refrescar}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{recobrosTutelaBean.accionCrear}" title="Crear" actionListener="#{recobrosTutelaBean.crear}" icon="ui-icon-document"/>
+                        
+                    </f:facet>
+                </p:toolbar>
+
+
+                <p:dataTable id="tablaRegistros" 
+                             widgetVar="tablaWidget" var="obj" 
+                             value="#{recobrosTutelaBean.lazyRecobroTutela}" 
+                             scrollable="true" scrollWidth="100%" 
+                             paginator="true" lazy="true" rows="#{recobrosTutelaBean.tamanoPagina}"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" 
+                             emptyMessage="No se encontraron registros"
+                             rowKey="#{obj.id}"  reflow="true">
+                    <p:column width= "120" headerText="Acciones">
+                        <p:commandButton rendered="#{recobrosTutelaBean.accionVer}" title="Ver" actionListener="#{recobrosTutelaBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{recobrosTutelaBean.accionEditar}" title="Editar" actionListener="#{recobrosTutelaBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{recobrosTutelaBean.accionBorrar}" title="Borrar" action="#{recobrosTutelaBean.borrar(obj.id)}" icon="ui-icon-trash">
+                            <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                        </p:commandButton>
+                    </p:column>
+                    <p:column width= "120" headerText="Feacha Autorización" sortBy="#{obj.fechaAuto}" >
+                        <h:outputText value="#{obj.fechaAuto}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+                    <p:column width= "100" headerText="Autorización" sortBy="#{obj.autorizacion}" filterBy="#{obj.autorizacion}">
+                        <f:facet name="filter">
+                            <p:inputText label="Autorización" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.autorizacion}"/>
+                    </p:column>
+                    <p:column width= "120" headerText="Regimen" sortBy="#{obj.regimen}" filterBy="#{obj.regimen}">
+                        <f:facet name="filter">
+                            <p:inputText label="Regimen" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.regimen}"/>
+                    </p:column>
+                    <p:column width= "120" headerText="Tipo Documento" sortBy="#{obj.tipoDocumento}" filterBy="#{obj.tipoDocumento}">
+                        <f:facet name="filter">
+                            <p:inputText label="Tipo Documento" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.tipoDocumento}"/>
+                    </p:column>                    
+                    <p:column width= "120" headerText="Documento Afiliado" sortBy="#{obj.documentoAfiliado}" filterBy="#{obj.documentoAfiliado}">
+                        <f:facet name="filter">
+                            <p:inputText label="Documento Afiliado" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.documentoAfiliado}"/>
+                    </p:column>                    
+                    <p:column width= "120" headerText="Primer Nombre" sortBy="#{obj.primerNombre}" filterBy="#{obj.primerNombre}">
+                        <f:facet name="filter">
+                            <p:inputText label="Primer Nombre" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.primerNombre}"/>
+                    </p:column>
+                    <p:column width= "120" headerText="Segundo Nombre" sortBy="#{obj.segundoNombre}" filterBy="#{obj.segundoNombre}">
+                        <f:facet name="filter">
+                            <p:inputText label="Segundo Nombre" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.segundoNombre}"/>
+                    </p:column>                       
+                    <p:column width= "120" headerText="Primer Apellido" sortBy="#{obj.primerApellido}" filterBy="#{obj.primerApellido}">
+                        <f:facet name="filter">
+                            <p:inputText label="Primer Apellido" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.primerApellido}"/>
+                    </p:column>                    
+                    <p:column width= "120" headerText="Segundo Apellido" sortBy="#{obj.segundoApellido}" filterBy="#{obj.segundoApellido}">
+                        <f:facet name="filter">
+                            <p:inputText label="Segundo Apellido" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.segundoApellido}"/>
+                    </p:column>                    
+                    <p:column width= "120" headerText="Genero" sortBy="#{obj.codSexo}" filterBy="#{obj.codSexo}">
+                        <f:facet name="filter">
+                            <p:inputText label="Genero" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.codSexo}"/>
+                    </p:column>                    
+                    <p:column width= "120" headerText="Feacha Nacimiento" sortBy="#{obj.fechaNacimiento}" >
+                        <h:outputText value="#{obj.fechaNacimiento}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>                    
+                    <p:column width= "120" headerText="Edad" sortBy="#{obj.edadCal}" filterBy="#{obj.edadCal}">
+                        <f:facet name="filter">
+                            <p:inputText label="Edad" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.edadCal}"/>
+                    </p:column>
+                    <p:column width= "120" headerText="Municipio" sortBy="#{obj.municipio}" filterBy="#{obj.municipio}">
+                        <f:facet name="filter">
+                            <p:inputText label="Municipio" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.municipio}"/>
+                    </p:column>
+                    <p:column width= "120" headerText="Región" sortBy="#{obj.region}" filterBy="#{obj.region}">
+                        <f:facet name="filter">
+                            <p:inputText label="Región" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.region}"/>
+                    </p:column>
+                    <p:column width= "120" headerText="Cobertura" sortBy="#{obj.cobertura}" filterBy="#{obj.cobertura}">
+                        <f:facet name="filter">
+                            <p:inputText label="Cobertura" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.cobertura}"/>
+                    </p:column>
+                    <p:column width= "120" headerText="Prioridad" sortBy="#{obj.prioridad}" filterBy="#{obj.prioridad}">
+                        <f:facet name="filter">
+                            <p:inputText label="Prioridad" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.prioridad}"/>
+                    </p:column>
+                    <p:column width= "120" headerText="Razón Social IPS Origen" sortBy="#{obj.razonSocialIpsOrigen}" filterBy="#{obj.razonSocialIpsOrigen}">
+                        <f:facet name="filter">
+                            <p:inputText label="Razón Social IPS Origen" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.razonSocialIpsOrigen}"/>
+                    </p:column>
+                    <p:column width= "120" headerText="Municipio IPS Origen" sortBy="#{obj.municipioIpsOrigen}" filterBy="#{obj.municipioIpsOrigen}">
+                        <f:facet name="filter">
+                            <p:inputText label="Municipio IPS Origen" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.municipioIpsOrigen}"/>
+                    </p:column>
+                    <p:column width= "120" headerText="Región IPS Origen" sortBy="#{obj.regionIpsOrigen}" filterBy="#{obj.regionIpsOrigen}">
+                        <f:facet name="filter">
+                            <p:inputText label="Región IPS Origen" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.regionIpsOrigen}"/>
+                    </p:column>
+                    <p:column width= "120" headerText="Razón Social IPS Asignada" sortBy="#{obj.razonSocialIpsAsignada}" filterBy="#{obj.razonSocialIpsAsignada}">
+                        <f:facet name="filter">
+                            <p:inputText label="Razón Social IPS Asignada" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.razonSocialIpsAsignada}"/>
+                    </p:column>
+                    <p:column width= "120" headerText="Municipio IPS Asignada" sortBy="#{obj.municipioIpsAsignada}" filterBy="#{obj.municipioIpsAsignada}">
+                        <f:facet name="filter">
+                            <p:inputText label="Municipio IPS Asignada" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.municipioIpsAsignada}"/>
+                    </p:column>
+                    <p:column width= "120" headerText="Región IPS Asignada" sortBy="#{obj.regionIpsAsignada}" filterBy="#{obj.regionIpsAsignada}">
+                        <f:facet name="filter">
+                            <p:inputText label="Región IPS Asignada" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.regionIpsAsignada}"/>
+                    </p:column>
+                    <p:column width= "120" headerText="Codigo Diagnostico" sortBy="#{obj.codDx}" filterBy="#{obj.codDx}">
+                        <f:facet name="filter">
+                            <p:inputText label="Codigo Diagnostico" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.codDx}"/>
+                    </p:column>
+                    <p:column width= "120" headerText="Diagnostico" sortBy="#{obj.diagnostico}" filterBy="#{obj.diagnostico}">
+                        <f:facet name="filter">
+                            <p:inputText label="Diagnostico" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.diagnostico}"/>
+                    </p:column>
+                    <p:column width= "120" headerText="Tecnología" sortBy="#{obj.tecnologia}" filterBy="#{obj.tecnologia}">
+                        <f:facet name="filter">
+                            <p:inputText label="Tecnología" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.tecnologia}"/>
+                    </p:column>
+                    <p:column width= "120" headerText="Costo Total" sortBy="#{obj.costoTotal}" filterBy="#{obj.costoTotal}">
+                        <f:facet name="filter">
+                            <p:inputText label="Costo Total" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.costoTotal}"/>
+                    </p:column>
+                    <p:column width= "125" headerText="Cantidad De Servicos" sortBy="#{obj.cantidadServicios}" filterBy="#{obj.cantidadServicios}">
+                        <f:facet name="filter">
+                            <p:inputText label="Cantidad De Servicios" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.cantidadServicios}"/>
+                    </p:column> 
+                </p:dataTable>
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                    <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
+                </p:confirmDialog>
+                </h:form>
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmVer">
+                        <p:panelGrid id="panelVer" style="width:980px; margin:1px 1px">
+                            <h:inputHidden id="id" value="#{recobrosTutelaBean.objeto.id}" />
+
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Fecha Autorización"  />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaAuto}" />
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Autorización" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.autorizacion}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Regimen" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.regimen}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Tipo Documento" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.tipoDocumento}" />
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Documento Afiliado" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.documentoAfiliado}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Primer Nombre" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.primerNombre}" />
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Segundo Nombre" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.segundoNombre}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Primer Apellido" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.primerApellido}" />
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Segundo Apellido" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.segundoApellido}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Genero" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.codSexo}" />
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Fecha Nacimiento" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaNacimiento}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Edad" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.edadCal}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Municipio" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.municipio}" />
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Region" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.region}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Cobertura" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.cobertura}" />
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Prioridad" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.prioridad}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Razon Social Ips Origen" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.razonSocialIpsOrigen}" />
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Municipio Ips Origen" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.municipioIpsOrigen}" />
+                                </p:column> 
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Region Ips Origen" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.regionIpsOrigen}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Razon Social Ips Asignada" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.razonSocialIpsAsignada}" />
+                                </p:column> 
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Municipio Ips Asignada" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.municipioIpsAsignada}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Region Ips Asignada" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.regionIpsAsignada}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Codigo Diagnostico" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.codDx}" />
+                                </p:column> 
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Diagnostico" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.diagnostico}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Tecnologia" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.tecnologia}" />
+                                </p:column> 
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Costo Total" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.costoTotal}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Cantidad De Servicio" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.cantidadServicios}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header" style="text-align: center;" colspan="4">
+                                    GESTOR
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Fecha De Gestion" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaGestion}" />
+                                </p:column> 
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Tecnologia Solicitada" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.tecnologiaSolicitada}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Grupo De Riesgo" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.grupoRiesgo}" />
+                                </p:column> 
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Ambito" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.ambito}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Tutela Integra" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.tutelaIntegra}" />
+                                </p:column> 
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Redicado Judicial Del Fallo" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.redicadoJudicialFallo}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Fecha Del Fallo" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaFallo}" />
+                                </p:column> 
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Resumen Fallo" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.resumenFallo}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Fecha Del Incidente/Sanción" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaIncidente}" />
+                                </p:column> 
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Fallo En Plataforma" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.falloPlataforma}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Tecnología Cubierta Por El Fallo" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.tecnologiaCubiertaFallo}" />
+                                </p:column> 
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Edatado De La Tecnología En El Fallo De Tutela" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.estadoTecnologiaFallo}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Tecnología Recobrable" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.tecnologiaRecobrable}" />
+                                </p:column> 
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Diagnostico Tutela" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.dxTutela}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Prescripción Formulario" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.prescripcionFormula}" />
+                                </p:column> 
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Numero Prescripción Mipres" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.numeroPrescripcionMipres}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Fecha De La Prescripcion" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaPrescripcion}" />
+                                </p:column> 
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Detalle De La Prescripción" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.detallePrescripcion}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Decisión Del Evaluador" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.decisionEvaluadorIntegra}" />
+                                </p:column> 
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Entrega Numero" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.entrega}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Tiempo Cubierto Por La Prescripción" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.tiempoCubierto}" />
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="La Prescripción Cubre Hasta" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.prescripcionCubreHasta}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Resumen Clinico" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.resumenClinico}" />
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Gestor" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.gestor}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header" style="text-align: center;" colspan="4">
+                                    EVALUADOR
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Fecha Y Hora De Gestión Por QF/R" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaHoraGestionQf}" />
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Evaluador (R/QF)" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.evaluador}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Indicación Invima/Unirs" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.indicacionesInvima}" />
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Argumento Final En Mipres Recobro" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.argumentoFinal}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
+                                </p:column>
+                            </p:row>                      
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+
+
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmCrear">
+                        <p:panelGrid id="panelCrear" style="width:98%;margin:5px 5px">
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Autorización" for="autorizacion" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="autorizacion" label="Autorización" value="#{recobrosTutelaBean.objeto.autorizacion}" 
+                                                 size="30" maxlength="30" required="true">
+                                    </p:inputText>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Fecha Atención" for="fechaAuto"/>
+                                </p:column>
+                                <p:column>   
+                                    <p:calendar id="fechaAuto" label="Fecha Autorización" navigator="true" pattern="yyyy-MM-dd"  
+                                                value="#{recobrosTutelaBean.objeto.fechaAuto}" 
+                                                size="30" maxlength="30" required="true">
+                                    </p:calendar>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Regimen" for="regimen" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="regimen" label="Regimen" value="#{recobrosTutelaBean.objeto.regimen}" 
+                                                 size="30" maxlength="30" required="true">
+                                    </p:inputText>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Tipo Documento" for="tipoDocumento" />
+                                </p:column>
+                                <p:column>
+                                    <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" required="true" value="#{recobrosTutelaBean.objeto.tipoDocumento}" 
+                                                     effect="fold" editable="fase" style="width: 170px;">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{recobrosTutelaBean.listaTiposDocumento}" var="TIPO_DOCUMENTO" itemValue="#{TIPO_DOCUMENTO.id}" itemLabel="#{TIPO_DOCUMENTO.nombre}" itemDescription="#{TIPO_DOCUMENTO.descripcion}" />
+                                    </p:selectOneMenu>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Documento Afiliado" for="documentoAfiliado" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="documentoAfiliado" label="Documento Afiliado" value="#{recobrosTutelaBean.objeto.documentoAfiliado}" 
+                                                 size="30" maxlength="30" required="true">
+                                    </p:inputText>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Primer Nombre" for="primerNombre" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="primerNombre" label="Primer Nombre" value="#{recobrosTutelaBean.objeto.primerNombre}" 
+                                                 size="30" maxlength="30" required="true">
+                                    </p:inputText>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Segundo Nombre" for="segundoNombre" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="segundoNombre" label="Segundo Nombre" value="#{recobrosTutelaBean.objeto.segundoNombre}" 
+                                                 size="30" maxlength="30" required="false">
+                                    </p:inputText>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Primer Apellido" for="primerApellido" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="primerApellido" label="Primer Apellido" value="#{recobrosTutelaBean.objeto.primerApellido}" 
+                                                 size="30" maxlength="30" required="true">
+                                    </p:inputText>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Segundo Apellido" for="segundoApellido" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="segundoApellido" label="Segundo Apellido" value="#{recobrosTutelaBean.objeto.segundoApellido}" 
+                                                 size="30" maxlength="30" required="false">
+                                    </p:inputText>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Genero" for="codSexo" />
+                                </p:column>
+                                <p:column>
+                                    <p:selectOneMenu id="codSexo" label="Genero" required="true" value="#{recobrosTutelaBean.objeto.codSexo}" 
+                                                     effect="fold" editable="fase" style="width: 170px;">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{recobrosTutelaBean.listaTiposGenero}" var="SEXO" itemValue="#{SEXO.id}" itemLabel="#{SEXO.nombre}" itemDescription="#{SEXO.descripcion}" />
+                                    </p:selectOneMenu>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Fecha Nacimiento" for="fechaNacimiento"/>
+                                </p:column>
+                                <p:column>   
+                                    <p:calendar id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="yyyy-MM-dd"  
+                                                value="#{recobrosTutelaBean.objeto.fechaNacimiento}" 
+                                                size="30" maxlength="30" required="true">
+                                    </p:calendar>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Edad" for="edadCal" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="edadCal" label="Edad" value="#{recobrosTutelaBean.objeto.edadCal}" 
+                                                 size="30" maxlength="30" required="false">
+                                    </p:inputText>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Municipio" for="municipio" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="municipio" label="Municipio" value="#{recobrosTutelaBean.objeto.municipio}" 
+                                                 size="30" maxlength="30" required="false">
+                                    </p:inputText>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Región" for="region" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="region" label="Región" value="#{recobrosTutelaBean.objeto.region}" 
+                                                 size="30" maxlength="30" required="false">
+                                    </p:inputText>
+                                </p:column> 
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Cobertura" for="cobertura" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="cobertura" label="Cobertura" value="#{recobrosTutelaBean.objeto.cobertura}" 
+                                                 size="30" maxlength="30" required="false" >
+                                    </p:inputText>
+                                </p:column> 
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Prioridad" for="prioridad" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="prioridad" label="Prioridad" value="#{recobrosTutelaBean.objeto.prioridad}" 
+                                                 size="30" maxlength="30" required="false">
+                                    </p:inputText>
+                                </p:column> 
+                            </p:row>  
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Razon Social Ips Origen" for="razonSocialIpsOrigen" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="razonSocialIpsOrigen" label="Razon Social Ips Origen" value="#{recobrosTutelaBean.objeto.razonSocialIpsOrigen}" 
+                                                 size="30" maxlength="30" required="false">
+                                    </p:inputText>
+                                </p:column> 
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Municipio Ips Origen" for="municipioIpsOrigen" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="municipioIpsOrigen" label="Municipio Ips Origen" value="#{recobrosTutelaBean.objeto.municipioIpsOrigen}" 
+                                                 size="30" maxlength="30" required="false">
+                                    </p:inputText>
+                                </p:column> 
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Region Ips Origen" for="regionIpsOrigen" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="regionIpsOrigen" label="Region Ips Origen" value="#{recobrosTutelaBean.objeto.regionIpsOrigen}" 
+                                                 size="30" maxlength="30" required="false">
+                                    </p:inputText>
+                                </p:column> 
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Razon Social Ips Asignada" for="razonSocialIpsAsignada" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="razonSocialIpsAsignada" label="Razon Social Ips Asignada" value="#{recobrosTutelaBean.objeto.razonSocialIpsAsignada}" 
+                                                 size="30" maxlength="30" required="false">
+                                    </p:inputText>
+                                </p:column> 
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Municipio Ips Asignada" for="municipioIpsAsignada" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="municipioIpsAsignada" label="Municipio Ips Asignada" value="#{recobrosTutelaBean.objeto.municipioIpsAsignada}" 
+                                                 size="30" maxlength="30" required="false">
+                                    </p:inputText>
+                                </p:column> 
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Region Ips Asignada" for="regionIpsAsignada" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="regionIpsAsignada" label="Region Ips Asignada" value="#{recobrosTutelaBean.objeto.regionIpsAsignada}" 
+                                                 size="30" maxlength="30" required="false">
+                                    </p:inputText>
+                                </p:column>  
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Codigo Diagnostico" for="codDx" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="codDx" label="Codigo Diagnostico" value="#{recobrosTutelaBean.objeto.codDx}" 
+                                                 size="30" maxlength="30" required="false">
+                                    </p:inputText>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Diagnostico" for="diagnostico" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="diagnostico" label="Diagnostico" value="#{recobrosTutelaBean.objeto.diagnostico}" 
+                                                 size="30" maxlength="30" required="false">
+                                    </p:inputText>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Tecnologia" for="tecnologia" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="tecnologia" label="Tecnologia" value="#{recobrosTutelaBean.objeto.tecnologia}" 
+                                                 size="30" maxlength="30" required="false">
+                                    </p:inputText>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Costo Total" >
+                                    </p:outputLabel>
+                                </p:column>
+                                <p:column>
+                                    <p:inputNumber required="true" symbol="$ " id="otrosValores" label="Costo Total" value="#{recobrosTutelaBean.objeto.costoTotal}"
+                                                   decimalPlaces="2" minValue="0.00" maxValue="999999999.99" size="20" >
+                                        <p:ajax event="change" listener="#{recobrosTutelaBean.objeto.costoTotal}" />
+                                    </p:inputNumber>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Cantidad Servicios" for="cantidadServicios" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="cantidadServicios" label="Cantidad Servicios" value="#{recobrosTutelaBean.objeto.cantidadServicios}" 
+                                                 size="30" maxlength="30" required="false">
+                                    </p:inputText>
+                                </p:column>
+                            </p:row>
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column colspan="4" style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                            <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
+                                            <p:remoteCommand name="guardarRemote" action ="#{recobrosTutelaBean.guardar}" update="panelCrear"/>
+                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" >
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmEditar" >
+                        <p:panelGrid id="panelEditar" style="width:960px; margin:1px 1px">
+                            <h:inputHidden id="id" value="#{recobrosTutelaBean.objeto.id}" />
+                            <p:row>
+                                <p:column>
+                                <p:panelGrid  id="panelgeneral" style="width:980px; margin:1px 1px">
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha Autorización"  />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaAuto}" />
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Autorización" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.autorizacion}" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Regimen" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.regimen}" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Tipo Documento" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.tipoDocumento}" />
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Documento Afiliado" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.documentoAfiliado}" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Primer Nombre" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.primerNombre}" />
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Segundo Nombre" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.segundoNombre}" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Primer Apellido" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.primerApellido}" />
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Segundo Apellido" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.segundoApellido}" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Genero" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.codSexo}" />
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha Nacimiento" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaNacimiento}" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Edad" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.edadCal}" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Municipio" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.municipio}" />
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Region" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.region}" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Cobertura" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.cobertura}" />
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Prioridad" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.prioridad}" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Razon Social Ips Origen" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.razonSocialIpsOrigen}" />
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Municipio Ips Origen" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.municipioIpsOrigen}" />
+                                    </p:column> 
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Region Ips Origen" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.regionIpsOrigen}" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Razon Social Ips Asignada" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.razonSocialIpsAsignada}" />
+                                    </p:column> 
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Municipio Ips Asignada" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.municipioIpsAsignada}" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Region Ips Asignada" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.regionIpsAsignada}" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Codigo Diagnostico" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.codDx}" />
+                                    </p:column> 
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Diagnostico" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.diagnostico}" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Tecnologia" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.tecnologia}" />
+                                    </p:column> 
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Costo Total" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.costoTotal}" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Cantidad De Servicio" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.cantidadServicios}" />
+                                    </p:column>
+                                </p:row>
+                                    </p:panelGrid>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:panelGrid rendered="#{recobrosTutelaBean.accionAdicional1}">
+                                        <p:row>
+                                            <p:column styleClass="ui-widget-header" style="text-align: center;" colspan="10">
+                                                GESTOR 
+                                            </p:column>
+                                        </p:row>
+                                        <p:row>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Tecnología Solicitada" for="tecnologiaSolicitada" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="tecnologiaSolicitada" label="Tecnología Solicitada" value="#{recobrosTutelaBean.objeto.tecnologiaSolicitada}" size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Fecha De Gestion" for="fechaGestion" />
+                                            </p:column>
+                                            <p:column>   
+                                                <p:calendar id="fechaGestion" label="Fecha De Gestion" navigator="true" pattern="yyyy-MM-dd"  
+                                                            value="#{recobrosTutelaBean.objeto.fechaGestion}" 
+                                                            size="30" maxlength="30" required="true">
+                                                </p:calendar>
+                                            </p:column>
+                                        </p:row>
+                                        <p:row>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Grupo De Riesgo De PTE" for="grupoRiesgo" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:selectOneMenu id="grupoRiesgo" label="Grupo De Riesgo De PTE" required="true" value="#{recobrosTutelaBean.objeto.grupoRiesgo}" 
+                                                                 effect="fold" editable="fase" style="width: 170px;">
+                                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                    <f:selectItems value="#{recobrosTutelaBean.listaTiposGrupoDeRiesgo}" var="GRUPO_RIESGO_PACIENTE" itemValue="#{GRUPO_RIESGO_PACIENTE.id}" itemLabel="#{GRUPO_RIESGO_PACIENTE.nombre}" itemDescription="#{GRUPO_RIESGO_PACIENTE.descripcion}" />
+                                                </p:selectOneMenu>
+                                            </p:column>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Ambito" for="ambito" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:selectOneMenu id="ambito" label="Ambito" required="true" value="#{recobrosTutelaBean.objeto.ambito}" 
+                                                                 effect="fold" editable="fase" style="width: 170px;">
+                                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                    <f:selectItems value="#{recobrosTutelaBean.listaTiposAmbito}" var="TIPO_AMBITO" itemValue="#{TIPO_AMBITO.id}" itemLabel="#{TIPO_AMBITO.nombre}" itemDescription="#{TIPO_AMBITO.descripcion}" />
+                                                </p:selectOneMenu>
+                                            </p:column>
+                                        </p:row>
+                                        <p:row>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Tutela Integra" for="tutelaIntegra" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="tutelaIntegra" label="Tutela Integra" value="#{recobrosTutelaBean.objeto.tutelaIntegra}" size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Radicado Judicial Del Fallo" for="redicadoJudicialFallo" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="redicadoJudicialFallo" label="Radicado Judicial Del Fallo" value="#{recobrosTutelaBean.objeto.redicadoJudicialFallo}" size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                        </p:row>
+                                        <p:row>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Fecha Del Fallo" for="fechaFallo" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="fechaFallo" label="Fecha Del Fallo" value="#{recobrosTutelaBean.objeto.fechaFallo}" size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Resumen Fallo" for="resumenFallo" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="resumenFallo" label="Resumen Fallo" value="#{recobrosTutelaBean.objeto.resumenFallo}" size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                        </p:row>
+                                        <p:row>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Fecha Del Incidente/Sanción" for="fechaIncidente" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="fechaIncidente" label="Fecha Del Incidente/Sanción" value="#{recobrosTutelaBean.objeto.fechaIncidente}" size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Fallo En Plataforma" for="falloPlataforma" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:selectOneMenu id="falloPlataforma" label="Fallo En Plataforma" required="true" value="#{recobrosTutelaBean.objeto.falloPlataforma}" 
+                                                                 effect="fold" editable="fase" style="width: 170px;">
+                                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                    <f:selectItems value="#{recobrosTutelaBean.listaTiposFallo}" var="TIPO_FALLO" itemValue="#{TIPO_FALLO.id}" itemLabel="#{TIPO_FALLO.nombre}" itemDescription="#{TIPO_FALLO.descripcion}" />
+                                                </p:selectOneMenu>
+                                            </p:column>
+                                        </p:row>
+                                        <p:row>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Tecnología Cubierta Por El Fallo" for="tecnologiaCubiertaFallo" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:selectOneMenu id="tecnologiaCubiertaFallo" label="Fallo En Plataforma" required="true" value="#{recobrosTutelaBean.objeto.tecnologiaCubiertaFallo}" 
+                                                                 effect="fold" editable="fase" style="width: 170px;">
+                                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                    <f:selectItems value="#{recobrosTutelaBean.listaTiposTecnologiaCubiertaFallo}" var="TECNOLOGIA_CUBIERTA_FALLO" itemValue="#{TECNOLOGIA_CUBIERTA_FALLO.id}" itemLabel="#{TECNOLOGIA_CUBIERTA_FALLO.nombre}" itemDescription="#{TECNOLOGIA_CUBIERTA_FALLO.descripcion}" />
+                                                </p:selectOneMenu>
+                                            </p:column>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Estado De La Tecnología En El Fallo De Tutela" for="estadoTecnologiaFallo" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:selectOneMenu id="estadoTecnologiaFallo" label="Estado De La Tecnología En El Fallo De Tutela" required="true" value="#{recobrosTutelaBean.objeto.estadoTecnologiaFallo}" 
+                                                                 effect="fold" editable="fase" style="width: 170px;">
+                                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                    <f:selectItems value="#{recobrosTutelaBean.listaTiposEstadoTecnologia}" var="TIPO_ESTADO_TECNOLOGIA" itemValue="#{TIPO_ESTADO_TECNOLOGIA.id}" itemLabel="#{TIPO_ESTADO_TECNOLOGIA.nombre}" itemDescription="#{TIPO_ESTADO_TECNOLOGIA.descripcion}" />
+                                                </p:selectOneMenu>
+                                            </p:column>
+                                        </p:row>
+                                        <p:row>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Diagnostico Tutela" for="dxTutela" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="dxTutela" label="Diagnostico Tutela" value="#{recobrosTutelaBean.objeto.dxTutela}" 
+                                                             size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                        </p:row>
+                                        <p:row>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Prescripción Formulario" for="prescripcionFormula" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="prescripcionFormula" label="Prescripción Formulario" value="#{recobrosTutelaBean.objeto.prescripcionFormula}" 
+                                                             size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Numero Prescripcion Mipres" for="numeroPrescripcionMipres" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="numeroPrescripcionMipres" label="Numero Prescripcion Mipres" value="#{recobrosTutelaBean.objeto.numeroPrescripcionMipres}" 
+                                                             size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                        </p:row>
+                                        <p:row>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Fecha De La Prescripcion" for="fechaPrescripcion" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="fechaPrescripcion" label="Fecha De La Prescripcion" value="#{recobrosTutelaBean.objeto.fechaPrescripcion}" 
+                                                             size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Detalle De La Prescripcion" for="detallePrescripcion" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="detallePrescripcion" label="Detalle De La Prescripcion" value="#{recobrosTutelaBean.objeto.detallePrescripcion}" 
+                                                             size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                        </p:row>
+                                        <p:row>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Decision Del Evaluador" for="decisionEvaluadorIntegra" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:selectOneMenu id="decisionEvaluadorIntegra" label="Decision Del Evaluador" required="true" value="#{recobrosTutelaBean.objeto.decisionEvaluadorIntegra}" 
+                                                                 effect="fold" editable="fase" style="width: 170px;">
+                                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                    <f:selectItems value="#{recobrosTutelaBean.listaDecisionDelEvaluador}" var="DECICISION_EVALUADOR_INTEGRA" itemValue="#{DECICISION_EVALUADOR_INTEGRA.id}" itemLabel="#{DECICISION_EVALUADOR_INTEGRA.nombre}" itemDescription="#{DECICISION_EVALUADOR_INTEGRA.descripcion}" />
+                                                </p:selectOneMenu>
+                                            </p:column>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Entrega" for="entrega" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="entrega" label="Entrega" value="#{recobrosTutelaBean.objeto.entrega}" 
+                                                             size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                        </p:row>
+                                        <p:row>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Tiempo Cubierto Por La Prescripción" for="tiempoCubierto" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="tiempoCubierto" label="Tiempo Cubierto Por La Prescripción" value="#{recobrosTutelaBean.objeto.tiempoCubierto}" 
+                                                             size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="La Prescripcion Cubre Hasta" for="prescripcionCubreHasta" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="prescripcionCubreHasta" label="La Prescripcion Cubre Hasta" value="#{recobrosTutelaBean.objeto.prescripcionCubreHasta}" 
+                                                             size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                        </p:row>
+                                        <p:row>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Resumen Clinico" for="resumenClinico" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="resumenClinico" label="Resumen Clinico" value="#{recobrosTutelaBean.objeto.resumenClinico}" 
+                                                             size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Gestor" for="gestor" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="gestor" label="Gestor" value="#{recobrosTutelaBean.objeto.gestor}" 
+                                                             size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                        </p:row>
+                                    </p:panelGrid>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:panelGrid rendered="#{recobrosTutelaBean.accionAdicional2}">
+                                        <p:row>
+                                            <p:column styleClass="ui-widget-header" style="text-align: center;" colspan="10">
+                                                EVALUADOR
+                                            </p:column>
+                                        </p:row>
+                                        <p:row>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Fecha Y Hora De Gestión Por QF/R" for="fechaHoraGestionQf" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="fechaHoraGestionQf" label="Fecha Y Hora De Gestión Por QF/R" value="#{recobrosTutelaBean.objeto.fechaHoraGestionQf}" 
+                                                             size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Evaluador (R/QF)" for="evaluador" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="evaluador" label="Evaluador (R/QF)" value="#{recobrosTutelaBean.objeto.evaluador}" 
+                                                             size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                        </p:row>
+                                        <p:row>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Indicación Invima/Unirs" for="indicacionesInvima" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="indicacionesInvima" label="Indicación Invima/Unirs" value="#{recobrosTutelaBean.objeto.indicacionesInvima}" 
+                                                             size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Argumento Final En Mipres Recobro" for="argumentoFinal" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="argumentoFinal" label="Argumento Final En Mipres Recobro" value="#{recobrosTutelaBean.objeto.argumentoFinal}" 
+                                                             size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                        </p:row>
+                                    </p:panelGrid>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:panelGrid rendered="#{recobrosTutelaBean.accionAdicional3}">
+                                        <p:row>
+                                            <p:column styleClass="ui-widget-header" style="text-align: center;" colspan="10">
+                                                MEDICO AUDITOR
+                                            </p:column>
+                                        </p:row>
+                                        <p:row>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Medico Auditor Asignado" for="medicoAuditor" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="medicoAuditor" label="Medico Auditor Asignado" value="#{recobrosTutelaBean.objeto.medicoAuditor}" 
+                                                             size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Registro Mipres Rol Recobrante" for="registroMipres" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="registroMipres" label="Registro Mipres Rol Recobrante" value="#{recobrosTutelaBean.objeto.registroMipres}" 
+                                                             size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                        </p:row>
+                                        <p:row>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Decisión De Recobro" for="decisionRecobro" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:selectOneMenu id="decisionRecobro" label="Decision Del Recobro" required="true" value="#{recobrosTutelaBean.objeto.decisionRecobro}" 
+                                                                 effect="fold" editable="fase" style="width: 170px;">
+                                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                    <f:selectItems value="#{recobrosTutelaBean.listaDecisionDelRecobro}" var="DECISION_RECOBRO" itemValue="#{DECISION_RECOBRO.id}" itemLabel="#{DECISION_RECOBRO.nombre}" itemDescription="#{DECISION_RECOBRO.descripcion}" />
+                                                </p:selectOneMenu>
+                                            </p:column>
+                                        </p:row>
+                                        <p:row>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Fecha Y Hora Gestion Del Medico Auditor" for="fechaHoraGestionMedicoAuditor" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="fechaHoraGestionMedicoAuditor" label="Fecha Y Hora Gestion Del Medico Auditor" value="#{recobrosTutelaBean.objeto.fechaHoraGestionMedicoAuditor}" 
+                                                             size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Correos Enviados Para Gestion" for="correosEnviadosGestion" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="correosEnviadosGestion" label="Correos Enviados Para Gestion" value="#{recobrosTutelaBean.objeto.correosEnviadosGestion}" 
+                                                             size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                        </p:row>
+                                        <p:row>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Control De Gestión" for="controlGestion" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="controlGestion" label="Control De Gestión" value="#{recobrosTutelaBean.objeto.controlGestion}" 
+                                                             size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                            <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Observaciones" for="observaciones" />
+                                            </p:column>
+                                            <p:column>
+                                                <p:inputText id="observaciones" label="Observaciones" value="#{recobrosTutelaBean.objeto.observaciones}" 
+                                                             size="30" maxlength="32" required="true">
+                                                </p:inputText>
+                                            </p:column>
+                                        </p:row>
+                                    </p:panelGrid>
+                                </p:column>
+                            </p:row> 
+                            <p:row>
+                                <p:column colspan="4"  style="text-align:center">
+                                    <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                            <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
+                                            <p:remoteCommand name="modificarRemote" action="#{recobrosTutelaBean.modificar}" update="panelEditar" />
+                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true"/>
+                                    </h:panelGroup>
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                    </h:form> 
+                </p:scrollPanel>
+            </p:dialog>
+        </center>
+    </ui:define>
+</ui:composition>

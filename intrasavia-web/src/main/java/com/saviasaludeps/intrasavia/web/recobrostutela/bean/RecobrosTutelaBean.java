@@ -13,6 +13,7 @@ import com.saviasaludeps.intrasavia.dominio.recobrostutela.RecobroTutela;
 import com.saviasaludeps.intrasavia.web.recobrostutela.servicio.RecobrosTutelaServicioIface;
 import com.saviasaludeps.intrasavia.web.recobrostutela.servicio.RecobrosTutelaServicioImpl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.util.HashMap;
 import java.util.List;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
@@ -38,7 +39,27 @@ public class RecobrosTutelaBean extends Url {
     private List<Perfil> perfilesList;
     private List<Rol> rolesList;
     private List<Maestro> maestros;
+    
+    private List<Maestro> listaTiposDocumento;
+    private HashMap<Integer, Maestro> hashTiposDocumento;
+    private List<Maestro> listaTiposGenero;
+    private HashMap<Integer, Maestro> hashTiposGenero;
+    private List<Maestro> listaTiposAmbito;
+    private HashMap<Integer, Maestro> hashTiposAmbito;
+    private List<Maestro> listaTiposFallo;
+    private HashMap<Integer, Maestro> hashTiposFallo;
+    private List<Maestro> listaTiposTecnologiaCubiertaFallo;
+    private HashMap<Integer, Maestro> hashTiposTecnologiaCubiertaFallo;
+    private List<Maestro> listaTiposEstadoTecnologia;
+    private HashMap<Integer, Maestro> hashTiposEstadoTecnologia;
+    private List<Maestro> listaTiposGrupoDeRiesgo;
+    private HashMap<Integer, Maestro> hashTiposGrupoDeRiesgo;
+    private List<Maestro> listaDecisionDelEvaluador;
+    private HashMap<Integer, Maestro> hashDecisionDelEvaluador;
+    private List<Maestro> listaDecisionDelRecobro;
+    private HashMap<Integer, Maestro> hashDecisionDelRecobro;
 
+   
     public RecobrosTutelaBean() {
         this.objeto = new RecobroTutela();
         Modulo _mod = super.validarModulo(Modulo.ID_RECOBROS_TUTELA);
@@ -50,8 +71,8 @@ public class RecobrosTutelaBean extends Url {
             lazyRecobroTutela = new LazyDataModel<RecobroTutela>() {
 
                 private List<RecobroTutela> lista;
-
                 @Override
+                
                 public List<RecobroTutela> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
@@ -86,6 +107,7 @@ public class RecobrosTutelaBean extends Url {
 
     @PostConstruct
     public void postConstruct() {
+        getRecobrosTutelaServicio().cargaInial(this);
         listar();
     }
 
@@ -148,6 +170,223 @@ public class RecobrosTutelaBean extends Url {
         this.maestros = maestros;
     }
 
+    public List<Maestro> getListaTiposDocumento() {
+        return listaTiposDocumento;
+    }
+    
+    public String getTipoDocumento(int id) {
+        try{
+            return hashTiposDocumento.get(id).getNombre();
+        }catch(Exception e){
+            return "";
+        }
+    }
+
+    public void setListaTiposDocumento(List<Maestro> listaTiposDocumento) {
+        this.listaTiposDocumento = listaTiposDocumento;
+    }
+
+    public HashMap<Integer, Maestro> getHashTiposDocumento() {
+        return hashTiposDocumento;
+    }
+
+    public void setHashTiposDocumento(HashMap<Integer, Maestro> hashTiposDocumento) {
+        this.hashTiposDocumento = hashTiposDocumento;
+    }
+    
+        public List<Maestro> getListaTiposGenero() {
+        return listaTiposGenero;
+    }
+    
+    public String getTiposGenero(int id) {
+        try{
+            return hashTiposGenero.get(id).getNombre();
+        }catch(Exception e){
+            return "";
+        }
+    }
+
+    public void setListaTiposGenero(List<Maestro> listaTiposGenero) {
+        this.listaTiposGenero = listaTiposGenero;
+    }
+
+    public HashMap<Integer, Maestro> getHashTiposGenero() {
+        return hashTiposGenero;
+    }
+
+    public void setHashTiposGenero(HashMap<Integer, Maestro> hashTiposGenero) {
+        this.hashTiposGenero = hashTiposGenero;
+    }
+    
+    public List<Maestro> getListaTiposAmbito() {
+        return listaTiposAmbito;
+    }
+    
+    public String getTiposAmbito(int id) {
+        try{
+            return hashTiposAmbito.get(id).getNombre();
+        }catch(Exception e){
+            return "";
+        }
+    }
+
+    public void setListaTiposAmbito(List<Maestro> listaTiposAmbito) {
+        this.listaTiposAmbito = listaTiposAmbito;
+    }
+
+    public HashMap<Integer, Maestro> getHashTiposAmbito() {
+        return hashTiposAmbito;
+    }
+
+    public void setHashTiposAmbito(HashMap<Integer, Maestro> hashTiposAmbito) {
+        this.hashTiposAmbito = hashTiposAmbito;
+    }
+    
+    
+     public List<Maestro> getListaTiposFallo() {
+        return listaTiposFallo;
+    }
+    
+    public String getTiposFallo(int id) {
+        try{
+            return hashTiposFallo.get(id).getNombre();
+        }catch(Exception e){
+            return "";
+        }
+    }
+
+    public void setListaTiposFallo(List<Maestro> listaTiposFallo) {
+        this.listaTiposFallo = listaTiposFallo;
+    }
+
+    public HashMap<Integer, Maestro> getHashTiposFallo() {
+        return hashTiposFallo;
+    }
+
+    public void setHashTiposFallo(HashMap<Integer, Maestro> hashTiposFallo) {
+        this.hashTiposFallo = hashTiposFallo;
+    }
+
+    public List<Maestro> getListaTiposTecnologiaCubiertaFallo() {
+        return listaTiposTecnologiaCubiertaFallo;
+    }
+    
+    public String getTiposTecnologiaCubiertaFallo(int id) {
+        try{
+            return hashTiposTecnologiaCubiertaFallo.get(id).getNombre();
+        }catch(Exception e){
+            return "";
+        }
+    }
+
+    public void setListaTiposTecnologiaCubiertaFallo(List<Maestro> listaTiposTecnologiaCubiertaFallo) {
+        this.listaTiposTecnologiaCubiertaFallo = listaTiposTecnologiaCubiertaFallo;
+    }
+
+    public HashMap<Integer, Maestro> getHashTiposTecnologiaCubiertaFallo() {
+        return hashTiposTecnologiaCubiertaFallo;
+    }
+
+    public void setHashTiposTecnologiaCubiertaFallo(HashMap<Integer, Maestro> hashTiposTecnologiaCubiertaFallo) {
+        this.hashTiposTecnologiaCubiertaFallo = hashTiposTecnologiaCubiertaFallo;
+    }
+    
+    public List<Maestro> getListaTiposEstadoTecnologia() {
+        return listaTiposEstadoTecnologia;
+    }
+    
+    public String getTiposEstadoTecnologia (int id) {
+        try{
+            return hashTiposEstadoTecnologia.get(id).getNombre();
+        }catch(Exception e){
+            return "";
+        }
+    }
+
+    public void setListaTiposEstadoTecnologia(List<Maestro> listaTiposEstadoTecnologia) {
+        this.listaTiposEstadoTecnologia = listaTiposEstadoTecnologia;
+    }
+
+    public HashMap<Integer, Maestro> getHashTiposEstadoTecnologia() {
+        return hashTiposEstadoTecnologia;
+    }
+
+    public void setHashTiposEstadoTecnologia(HashMap<Integer, Maestro> hashTiposEstadoTecnologia) {
+        this.hashTiposEstadoTecnologia = hashTiposEstadoTecnologia;
+    }
+    
+    public List<Maestro> getListaTiposGrupoDeRiesgo() {
+        return listaTiposGrupoDeRiesgo;
+    }
+    
+    public String getTiposGrupoDeRiesgo(int id) {
+        try{
+            return hashTiposGrupoDeRiesgo.get(id).getNombre();
+        }catch(Exception e){
+            return "";
+        }
+    }
+
+    public void setListaTiposGrupoDeRiesgo(List<Maestro> listaTiposGrupoDeRiesgo) {
+        this.listaTiposGrupoDeRiesgo = listaTiposGrupoDeRiesgo;
+    }
+
+    public HashMap<Integer, Maestro> getHashTiposGrupoDeRiesgo() {
+        return hashTiposGrupoDeRiesgo;
+    }
+    
+    public void setHashTiposGrupoDeRiesgo(HashMap<Integer, Maestro> hashTiposGrupoDeRiesgo) {
+        this.hashTiposGrupoDeRiesgo = hashTiposGrupoDeRiesgo;
+    }
+    
+    public List<Maestro> getListaDecisionDelEvaluador() {
+        return listaDecisionDelEvaluador;
+    }
+    
+    public String getDecisionDelEvaluador(int id) {
+        try{
+            return hashDecisionDelEvaluador.get(id).getNombre();
+        }catch(Exception e){
+            return "";
+        }
+    }
+
+    public void setListaDecisionDelEvaluador(List<Maestro> listaDecisionDelEvaluador) {
+        this.listaDecisionDelEvaluador = listaDecisionDelEvaluador;
+    }
+
+    public HashMap<Integer, Maestro> getHashDecisionDelEvaluador() {
+        return hashDecisionDelEvaluador;
+    }
+
+    public void setHashDecisionDelEvaluador(HashMap<Integer, Maestro> hashDecisionDelEvaluador) {
+        this.hashDecisionDelEvaluador = hashDecisionDelEvaluador;
+    }
+    
+    public List<Maestro> getListaDecisionDelRecobro() {
+        return listaDecisionDelRecobro;
+    }
+    
+    public String getDecisionDelRecobro(int id) {
+        try{
+            return hashDecisionDelRecobro.get(id).getNombre();
+        }catch(Exception e){
+            return "";
+        }
+    }
+
+    public void setListaDecisionDelRecobro(List<Maestro> listaDecisionDelRecobro) {
+        this.listaDecisionDelRecobro = listaDecisionDelRecobro;
+    }
+
+    public HashMap<Integer, Maestro> getHashDecisionDelRecobro() {
+        return hashDecisionDelRecobro;
+    }
+
+    public void setHashDecisionDelRecobro(HashMap<Integer, Maestro> hashDecisionDelRecobro) {
+        this.hashDecisionDelRecobro = hashDecisionDelRecobro;
+    }
+    
     public void listar() {
         super.setAccion(ACCION_LISTAR);
         procesoFinal();
@@ -177,7 +416,8 @@ public class RecobrosTutelaBean extends Url {
             RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
         }
         procesoFinal();
-    }
+        refrescar();
+     }
 
     public void editar(int _id) {
         getObjeto().setId(_id);
@@ -208,15 +448,6 @@ public class RecobrosTutelaBean extends Url {
         super.setAccion(Url.ACCION_LISTAR);
         getRecobrosTutelaServicio().Accion(this);
     }
-
-    public void restaurarContrasena(int _id) {
-        getObjeto().setId(_id);
-        super.setAccion(ACCION_ADICIONAL_1);
-        getRecobrosTutelaServicio().Accion(this);
-        crearLog("Restauración de Contraseña", getObjeto().toString());
-        procesoFinal();
-    }
-
     
     private void procesoFinal() {
         if (!super.isError()) {
@@ -225,7 +456,7 @@ public class RecobrosTutelaBean extends Url {
                 case Url.ACCION_GUARDAR:
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
-                    RequestContext.getCurrentInstance().update("frmAfiliados");
+                    RequestContext.getCurrentInstance().update("frmRecobrosTutela");
                     break;
                 case Url.ACCION_LISTAR:
                     break;

@@ -10,6 +10,8 @@ import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -18,13 +20,12 @@ import javax.persistence.NamedQuery;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
-import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author amazo
  */
 @Entity
 @Table(name = "recobros_tutela")
@@ -83,8 +84,8 @@ public class RecobrosTutela implements Serializable {
 
     private static final long serialVersionUID = 1L;
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Basic(optional = false)
-    @NotNull
     @Column(name = "id")
     private Integer id;
     @Column(name = "fecha_auto")
@@ -229,46 +230,46 @@ public class RecobrosTutela implements Serializable {
     @Column(name = "observaciones")
     private String observaciones;
     @JoinColumn(name = "decision_recobro", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne
     private Maestros decisionRecobro;
     @JoinColumn(name = "tecnologia_solicitada", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne
     private Maestros tecnologiaSolicitada;
     @JoinColumn(name = "control_gestion", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne
     private Maestros controlGestion;
-    @JoinColumn(name = "grupo_riesgo", referencedColumnName = "id")
-    @ManyToOne(optional = false)
-    private Maestros grupoRiesgo;
-    @JoinColumn(name = "ambito", referencedColumnName = "id")
-    @ManyToOne(optional = false)
-    private Maestros ambito;
-    @JoinColumn(name = "fallo_plataforma", referencedColumnName = "id")
-    @ManyToOne(optional = false)
-    private Maestros falloPlataforma;
-    @JoinColumn(name = "tecnologia_cubierta_fallo", referencedColumnName = "id")
-    @ManyToOne(optional = false)
-    private Maestros tecnologiaCubiertaFallo;
-    @JoinColumn(name = "estado_tecnologia_fallo", referencedColumnName = "id")
-    @ManyToOne(optional = false)
-    private Maestros estadoTecnologiaFallo;
-    @JoinColumn(name = "tecnologia_recobrable", referencedColumnName = "id")
-    @ManyToOne(optional = false)
-    private Maestros tecnologiaRecobrable;
-    @JoinColumn(name = "prescripcion_formula", referencedColumnName = "id")
-    @ManyToOne(optional = false)
-    private Maestros prescripcionFormula;
+    @JoinColumn(name = "evaluador", referencedColumnName = "id")
+    @ManyToOne
+    private Usuarios evaluador;
     @JoinColumn(name = "medico_auditor", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne
     private Usuarios medicoAuditor;
     @JoinColumn(name = "gestor", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne
     private Usuarios gestor;
-    @JoinColumn(name = "evaluador", referencedColumnName = "id")
-    @ManyToOne(optional = false)
-    private Usuarios evaluador;
+    @JoinColumn(name = "grupo_riesgo", referencedColumnName = "id")
+    @ManyToOne
+    private Maestros grupoRiesgo;
+    @JoinColumn(name = "ambito", referencedColumnName = "id")
+    @ManyToOne
+    private Maestros ambito;
+    @JoinColumn(name = "fallo_plataforma", referencedColumnName = "id")
+    @ManyToOne
+    private Maestros falloPlataforma;
+    @JoinColumn(name = "tecnologia_cubierta_fallo", referencedColumnName = "id")
+    @ManyToOne
+    private Maestros tecnologiaCubiertaFallo;
+    @JoinColumn(name = "estado_tecnologia_fallo", referencedColumnName = "id")
+    @ManyToOne
+    private Maestros estadoTecnologiaFallo;
+    @JoinColumn(name = "tecnologia_recobrable", referencedColumnName = "id")
+    @ManyToOne
+    private Maestros tecnologiaRecobrable;
+    @JoinColumn(name = "prescripcion_formula", referencedColumnName = "id")
+    @ManyToOne
+    private Maestros prescripcionFormula;
     @JoinColumn(name = "decision_evaluador_integra", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne
     private Maestros decisionEvaluadorIntegra;
 
     public RecobrosTutela() {
@@ -686,6 +687,30 @@ public class RecobrosTutela implements Serializable {
         this.controlGestion = controlGestion;
     }
 
+    public Usuarios getEvaluador() {
+        return evaluador;
+    }
+
+    public void setEvaluador(Usuarios evaluador) {
+        this.evaluador = evaluador;
+    }
+
+    public Usuarios getMedicoAuditor() {
+        return medicoAuditor;
+    }
+
+    public void setMedicoAuditor(Usuarios medicoAuditor) {
+        this.medicoAuditor = medicoAuditor;
+    }
+
+    public Usuarios getGestor() {
+        return gestor;
+    }
+
+    public void setGestor(Usuarios gestor) {
+        this.gestor = gestor;
+    }
+
     public Maestros getGrupoRiesgo() {
         return grupoRiesgo;
     }
@@ -740,30 +765,6 @@ public class RecobrosTutela implements Serializable {
 
     public void setPrescripcionFormula(Maestros prescripcionFormula) {
         this.prescripcionFormula = prescripcionFormula;
-    }
-
-    public Usuarios getMedicoAuditor() {
-        return medicoAuditor;
-    }
-
-    public void setMedicoAuditor(Usuarios medicoAuditor) {
-        this.medicoAuditor = medicoAuditor;
-    }
-
-    public Usuarios getGestor() {
-        return gestor;
-    }
-
-    public void setGestor(Usuarios gestor) {
-        this.gestor = gestor;
-    }
-
-    public Usuarios getEvaluador() {
-        return evaluador;
-    }
-
-    public void setEvaluador(Usuarios evaluador) {
-        this.evaluador = evaluador;
     }
 
     public Maestros getDecisionEvaluadorIntegra() {
