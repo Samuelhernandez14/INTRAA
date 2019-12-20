@@ -63,6 +63,11 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
                         case "segundoApellido":
                             strQuery += "AND r.segundoApellido  LIKE '" + (String) e.getValue() + "%' ";
                             break;
+                         case "idUsuario":
+                            strQuery += " OR  r.evaluador.id = "+  e.getValue() + 
+                                        " OR r.medicoAuditor.id = "+ e.getValue()+ 
+                                        " OR r.gestor.id = "+ e.getValue()+" ";
+                            break;
                     }
                 }
             }
@@ -105,6 +110,10 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
                         case "segundoApellido":
                             strQuery += "AND r.segundoApellido LIKE '" + (String) e.getValue() + "%' ";
                             break;
+                        case "idUsuario":
+                            strQuery += " OR r.evaluador.id = " +  e.getValue()
+                                      + " OR r.medicoAuditor.id = " +  e.getValue()
+                                      + " OR r.gestor.id = " + e.getValue() + " ";
                     }
                 }
             }
@@ -313,11 +322,22 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
         obj.setFechaHoraGestionMedicoAuditor(ent.getFechaHoraGestionMedicoAuditor());
         obj.setCorreosEnviadosGestion(ent.getCorreosEnviadosGestion());
         obj.setObservaciones(ent.getObservaciones());   
-        obj.setIdEvaluador(ent.getEvaluador().getId());
-        obj.setIdGestor(ent.getGestor().getId());
-        obj.setIdMedicoAuditor(ent.getMedicoAuditor().getId());
-        obj.setIdEstado(ent.getControlGestion().getId());
-   
+        if( ent.getEvaluador() != null &&  ent.getEvaluador().getId() != null){
+           obj.setIdEvaluador(ent.getEvaluador().getId());
+        }
+        
+        if( ent.getGestor() != null &&  ent.getGestor().getId() != null){
+            obj.setIdGestor(ent.getGestor().getId());
+        }
+        
+        if(ent.getMedicoAuditor() != null &&  ent.getMedicoAuditor().getId() != null){
+            obj.setIdMedicoAuditor(ent.getMedicoAuditor().getId());
+        }
+       
+        if(ent.getControlGestion() != null &&  ent.getControlGestion().getId() != null){
+            obj.setIdEstado(ent.getControlGestion().getId());
+        }
+        
         if (ent.getGrupoRiesgo()!= null){
             obj.setGrupoRiesgo(MaestroServicio.castEntidadNegocio(ent.getGrupoRiesgo()));
         }
