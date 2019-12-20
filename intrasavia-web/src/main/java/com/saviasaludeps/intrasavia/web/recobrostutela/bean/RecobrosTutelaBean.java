@@ -426,10 +426,27 @@ public class RecobrosTutelaBean extends Url {
     public void setHashUsuariosGestor(HashMap<Integer, Usuario> hashUsuariosGestor) {
         this.hashUsuariosGestor = hashUsuariosGestor;
     }
+    
+    public String getUsuarioGestor(int id) {
+        try {
+            return hashUsuariosGestor.get(id).getNombre() + " " + hashUsuariosGestor.get(id).getUsuario();
+        } catch (Exception e) {
+            return "";
+        }
+    }
 
     public HashMap<Integer, Usuario> getHashUsuariosEvaluador() {
         return hashUsuariosEvaluador;
     }
+    
+    public String getUsuarioEvaluador(int id) {
+        try {
+            return hashUsuariosEvaluador.get(id).getNombre() + " " + hashUsuariosEvaluador.get(id).getUsuario();
+        } catch (Exception e) {
+            return "";
+        }
+    }
+    
 
     public void setHashUsuariosEvaluador(HashMap<Integer, Usuario> hashUsuariosEvaluador) {
         this.hashUsuariosEvaluador = hashUsuariosEvaluador;
@@ -443,6 +460,13 @@ public class RecobrosTutelaBean extends Url {
         this.hashUsuariosMedico = hashUsuariosMedico;
     }
     
+    public String getUsuarioMedico(int id) {
+        try {
+            return hashUsuariosMedico.get(id).getNombre() + " " + hashUsuariosMedico.get(id).getUsuario();
+        } catch (Exception e) {
+            return "";
+        }
+    }
     
     public void listar() {
         super.setAccion(ACCION_LISTAR);
