@@ -84,7 +84,16 @@ public class RecobroTutela extends Auditoria {
     private Integer idEvaluador;
     private Integer idGestor;
     private Integer idMedicoAuditor;
+    
+    public static final int ESTADO_NO_EVALUADO =  1;
+    public static final int ESTADO_EVALUADO     = 2;
+    public static final int ESTADO_EVALUADO_NO_RECOBRABLE = 3;
+    public static final int ESTADO_RECOBRO_CERRADO = 4;
+    
+    public int idEstado;
 
+
+    
     public RecobroTutela() {
     }
 
@@ -223,6 +232,14 @@ public class RecobroTutela extends Auditoria {
     public void setPrioridad(String prioridad) {
         this.prioridad = prioridad;
     }
+      public int getIdEstado() {
+        return idEstado;
+    }
+
+    public void setIdEstado(int idEstado) {
+        this.idEstado = idEstado;
+    }
+    
 
     public String getRazonSocialIpsOrigen() {
         return razonSocialIpsOrigen;
@@ -553,6 +570,32 @@ public class RecobroTutela extends Auditoria {
 
     public void setIdMedicoAuditor(Integer idMedicoAuditor) {
         this.idMedicoAuditor = idMedicoAuditor;
+    }
+    
+     public static String getEstadoRecobroStr(int tipo) {
+        String str;
+        switch (tipo) {
+            case ESTADO_NO_EVALUADO:
+                str = "No Evaluado";
+                break;
+            case ESTADO_EVALUADO:
+                str = "Evaluado";
+                break;
+            case ESTADO_EVALUADO_NO_RECOBRABLE:
+                str = "Evaluado no recobrable";
+                break;
+            case ESTADO_RECOBRO_CERRADO:
+                str = "Cerrado";
+                break;
+            default:
+                str = "Ninguno";
+                break;
+        }
+        return str;
+    }
+
+    public String getTipoAccionStr() {
+        return RecobroTutela.getEstadoRecobroStr(getIdEstado());
     }
     
     public Usuario getGestor() {
