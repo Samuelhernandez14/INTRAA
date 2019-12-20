@@ -271,6 +271,55 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
             cerrarEntityManager();
         }
     }
+    
+    @Override
+    public List<Usuario>  consultarPorPerfil(int empresaId, int idPerfil) throws Exception {
+        List<Usuario> listResult = new ArrayList();
+        String strQuery = "FROM Usuarios u "
+                + " WHERE u.empresasId.id = :empresa_id AND u.perfilesId.id = :perfil_id AND u.activo = 1"
+                + " ORDER BY nombre, usuario";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            query.setParameter("empresa_id", empresaId);
+            query.setParameter("perfil_id", idPerfil);
+            List<Usuarios> list = query.getResultList();
+            for (Usuarios obj : list) {
+                listResult.add(castEntidadNegocio(obj));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception("Consulta de registros", e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+    
+    @Override
+    public HashMap<Integer, Usuario> consultarHashPorPerfil(int empresaId, int idPerfil) throws Exception{
+     HashMap<Integer, Usuario> hashUsuarios = new HashMap();
+         String strQuery = "FROM Usuarios u "
+                + " WHERE u.empresasId.id = :empresa_id AND u.perfilesId.id = :perfil_id AND u.activo = 1"
+                + " ORDER BY nombre, usuario";
+        try{
+            Query query = getEntityManager().createQuery(strQuery);
+            query.setParameter("empresa_id", empresaId);
+            query.setParameter("perfil_id", idPerfil);
+             List<Usuarios> list = query.getResultList();
+            for (Usuarios obj : list) {
+                Usuario usu = UsuarioServicio.castEntidadNegocio(obj);
+                hashUsuarios.put(usu.getId(), usu);
+            }
+        } catch (NoResultException e) {
+            hashUsuarios = new HashMap();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return hashUsuarios;
+    }
 
     @Override
     public void restaurarContrasena(Usuario obj) throws Exception {
