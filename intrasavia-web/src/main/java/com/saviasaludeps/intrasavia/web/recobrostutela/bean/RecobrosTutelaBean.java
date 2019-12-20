@@ -9,6 +9,7 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
 import com.saviasaludeps.intrasavia.dominio.administracion.Rol;
+import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.recobrostutela.RecobroTutela;
 import com.saviasaludeps.intrasavia.web.recobrostutela.servicio.RecobrosTutelaServicioIface;
 import com.saviasaludeps.intrasavia.web.recobrostutela.servicio.RecobrosTutelaServicioImpl;
@@ -59,6 +60,13 @@ public class RecobrosTutelaBean extends Url {
     private List<Maestro> listaDecisionDelRecobro;
     private HashMap<Integer, Maestro> hashDecisionDelRecobro;
 
+    private List<Usuario> listaUsuariosGestor;
+    private HashMap<Integer, Usuario> hashUsuariosGestor;
+    private List<Usuario> listaUsuariosEvaluador;
+    private HashMap<Integer, Usuario> hashUsuariosEvaluador;
+    private List<Usuario> listaUsuariosMedico;
+    private HashMap<Integer, Usuario> hashUsuariosMedico;
+ 
    
     public RecobrosTutelaBean() {
         this.objeto = new RecobroTutela();
@@ -386,6 +394,55 @@ public class RecobrosTutelaBean extends Url {
     public void setHashDecisionDelRecobro(HashMap<Integer, Maestro> hashDecisionDelRecobro) {
         this.hashDecisionDelRecobro = hashDecisionDelRecobro;
     }
+    
+    public List<Usuario> getListaUsuariosGestor() {
+        return listaUsuariosGestor;
+    }
+
+    public void setListaUsuariosGestor(List<Usuario> listaUsuariosGestor) {
+        this.listaUsuariosGestor = listaUsuariosGestor;
+    }
+
+    public List<Usuario> getListaUsuariosEvaluador() {
+        return listaUsuariosEvaluador;
+    }
+
+    public void setListaUsuariosEvaluador(List<Usuario> listaUsuariosEvaluador) {
+        this.listaUsuariosEvaluador = listaUsuariosEvaluador;
+    }
+
+    public List<Usuario> getListaUsuariosMedico() {
+        return listaUsuariosMedico;
+    }
+
+    public void setListaUsuariosMedico(List<Usuario> listaUsuariosMedico) {
+        this.listaUsuariosMedico = listaUsuariosMedico;
+    }
+    
+    public HashMap<Integer, Usuario> getHashUsuariosGestor() {
+        return hashUsuariosGestor;
+    }
+
+    public void setHashUsuariosGestor(HashMap<Integer, Usuario> hashUsuariosGestor) {
+        this.hashUsuariosGestor = hashUsuariosGestor;
+    }
+
+    public HashMap<Integer, Usuario> getHashUsuariosEvaluador() {
+        return hashUsuariosEvaluador;
+    }
+
+    public void setHashUsuariosEvaluador(HashMap<Integer, Usuario> hashUsuariosEvaluador) {
+        this.hashUsuariosEvaluador = hashUsuariosEvaluador;
+    }
+
+    public HashMap<Integer, Usuario> getHashUsuariosMedico() {
+        return hashUsuariosMedico;
+    }
+
+    public void setHashUsuariosMedico(HashMap<Integer, Usuario> hashUsuariosMedico) {
+        this.hashUsuariosMedico = hashUsuariosMedico;
+    }
+    
     
     public void listar() {
         super.setAccion(ACCION_LISTAR);
