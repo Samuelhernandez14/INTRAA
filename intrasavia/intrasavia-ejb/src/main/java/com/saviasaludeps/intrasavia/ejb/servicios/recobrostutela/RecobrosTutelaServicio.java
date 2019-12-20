@@ -5,11 +5,9 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.recobrostutela;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.recobrostutela.RecobroTutela;
-import com.saviasaludeps.intrasavia.ejb.entidades.Maestros;
 import com.saviasaludeps.intrasavia.ejb.entidades.Perfiles;
 import com.saviasaludeps.intrasavia.ejb.entidades.RecobrosTutela;
 import com.saviasaludeps.intrasavia.ejb.servicios.administracion.MaestroServicio;
@@ -32,8 +30,7 @@ import javax.persistence.Query;
  */
 @Stateless
 @Remote(RecobroTutelaRemoto.class)
-@Local (RecobroTutelaLocal.class)
-public class RecobrosTutelaServicio extends GenericoServicio implements RecobroTutelaLocal, RecobroTutelaRemoto {
+public class RecobrosTutelaServicio extends GenericoServicio implements RecobroTutelaRemoto {
 
     
 
