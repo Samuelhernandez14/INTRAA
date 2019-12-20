@@ -492,6 +492,7 @@ public class RecobrosTutelaBean extends Url {
 
     public void guardar() {
         super.setAccion(ACCION_GUARDAR);
+        this.getObjeto().setIdEstado(RecobroTutela.ESTADO_NO_EVALUADO);
         getRecobrosTutelaServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
