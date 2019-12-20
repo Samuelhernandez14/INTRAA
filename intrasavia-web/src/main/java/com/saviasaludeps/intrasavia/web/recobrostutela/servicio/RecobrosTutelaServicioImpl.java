@@ -8,13 +8,13 @@ package com.saviasaludeps.intrasavia.web.recobrostutela.servicio;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.recobrostutela.RecobroTutela;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
+import com.saviasaludeps.intrasavia.negocio.administracion.UsuarioRemoto;
 import com.saviasaludeps.intrasavia.negocio.recobrostutelas.RecobroTutelaRemoto;
 import com.saviasaludeps.intrasavia.web.recobrostutela.bean.RecobrosTutelaBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import java.util.HashMap;
-import java.util.List;
+
 
 /**
  *
@@ -28,6 +28,10 @@ public class RecobrosTutelaServicioImpl extends AccionesBO implements RecobrosTu
     
     private MaestroRemoto getMaestroRemoto() throws Exception {
         return (MaestroRemoto) RemotoEJB.getEJBRemoto("MaestroServicio", MaestroRemoto.class.getName());
+    }
+    
+    private UsuarioRemoto getUsuarioRemoto() throws Exception {
+        return (UsuarioRemoto) RemotoEJB.getEJBRemoto("UsuarioServicio", UsuarioRemoto.class.getName());
     }
 
     @Override
@@ -170,6 +174,13 @@ public class RecobrosTutelaServicioImpl extends AccionesBO implements RecobrosTu
             bean.setHashDecisionDelEvaluador(getMaestroRemoto().consultarHashPorTipo(Maestro.DECICISION_EVALUADOR_INTEGRA));
             bean.setListaDecisionDelRecobro(getMaestroRemoto().consultarPorTipo (Maestro.DECISION_RECOBRO));
             bean.setHashDecisionDelRecobro(getMaestroRemoto().consultarHashPorTipo(Maestro.DECISION_RECOBRO));
+            bean.setListaUsuariosEvaluador(getUsuarioRemoto().consultarPorPerfil(bean.getConexion().getEmpresa().getId(), 11));
+            bean.setHashUsuariosEvaluador(getUsuarioRemoto().consultarHashPorPerfil(bean.getConexion().getEmpresa().getId(), 11));
+            bean.setListaUsuariosGestor(getUsuarioRemoto().consultarPorPerfil(bean.getConexion().getEmpresa().getId(), 10));
+            bean.setHashUsuariosGestor(getUsuarioRemoto().consultarHashPorPerfil(bean.getConexion().getEmpresa().getId(), 10));
+            bean.setListaUsuariosMedico(getUsuarioRemoto().consultarPorPerfil(bean.getConexion().getEmpresa().getId(), 12));
+            bean.setHashUsuariosMedico(getUsuarioRemoto().consultarHashPorPerfil(bean.getConexion().getEmpresa().getId(), 12));
+  
         } catch (Exception ex) {
         }
     }
