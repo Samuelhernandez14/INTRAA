@@ -501,6 +501,9 @@ public class RecobroTutela extends Auditoria {
     }
 
     public Usuario getEvaluador() {
+        if(evaluador == null){
+           evaluador = new Usuario(0);
+        }
         return evaluador;
     }
 
@@ -525,6 +528,9 @@ public class RecobroTutela extends Auditoria {
     }
 
     public Usuario getGestor() {
+        if(gestor == null){
+            gestor = new Usuario(0);
+        }
         return gestor;
     }
 
@@ -581,6 +587,9 @@ public class RecobroTutela extends Auditoria {
     }
 
     public Usuario getMedicoAuditor() {
+        if(medicoAuditor == null){
+            medicoAuditor = new Usuario(0);
+        }
         return medicoAuditor;
     }
 
