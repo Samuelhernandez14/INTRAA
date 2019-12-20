@@ -115,4 +115,22 @@ public interface UsuarioRemoto {
      * @throws Exception 
      */
     HashMap<Integer, Usuario> consultarHashTodos(int empresaId) throws Exception;
+    
+    /**
+     * 
+     * @param empresaId
+     * @param idPerfil
+     * @return
+     * @throws Exception 
+     */
+    List<Usuario> consultarPorPerfil(int empresaId, int idPerfil) throws Exception;
+    
+    /**
+     * 
+     * @param empresaId
+     * @param idPerfil
+     * @return
+     * @throws Exception 
+     */
+    HashMap<Integer, Usuario> consultarHashPorPerfil(int empresaId, int idPerfil) throws Exception;
 }
