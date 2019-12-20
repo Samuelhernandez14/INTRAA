@@ -80,6 +80,10 @@ public class RecobroTutela extends Auditoria {
     private Maestro prescripcionFormula;
     private Maestro decisionEvaluadorIntegra;
     private Usuario medicoAuditor;
+    
+    private int idEvaluador;
+    private int idGestor;
+    private int idMedicoAuditor;
 
     public RecobroTutela() {
     }
@@ -526,7 +530,31 @@ public class RecobroTutela extends Auditoria {
     public void setAmbito(Maestro ambito) {
         this.ambito = ambito;
     }
+    
+    public int getIdEvaluador() {
+        return idEvaluador;
+    }
 
+    public void setIdEvaluador(int idEvaluador) {
+        this.idEvaluador = idEvaluador;
+    }
+
+    public int getIdGestor() {
+        return idGestor;
+    }
+
+    public void setIdGestor(int idGestor) {
+        this.idGestor = idGestor;
+    }
+
+    public int getIdMedicoAuditor() {
+        return idMedicoAuditor;
+    }
+
+    public void setIdMedicoAuditor(int idMedicoAuditor) {
+        this.idMedicoAuditor = idMedicoAuditor;
+    }
+    
     public Usuario getGestor() {
         if(gestor == null){
             gestor = new Usuario(0);
