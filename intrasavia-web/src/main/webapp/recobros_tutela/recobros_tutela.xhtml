@@ -882,7 +882,45 @@
                                                  size="30" maxlength="30" required="false">
                                     </p:inputText>
                                 </p:column>
+                                
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Gestor" for="tipoGestor" />
+                                </p:column>
+                                <p:column>
+                                    <p:selectOneMenu id="tipoGestor" label="Gestor" required="true" value="#{recobrosTutelaBean.objeto.gestor.id}" 
+                                                     effect="fold" editable="fase" style="width: 170px;">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{recobrosTutelaBean.listaUsuariosGestor}" var="tipogestor" itemValue="#{tipogestor.id}" itemLabel="#{tipogestor.nombre}" />
+                                     </p:selectOneMenu>
+                                </p:column>
                             </p:row>
+                            
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Evaluador" for="tipoEvaluador" />
+                                </p:column>
+                                <p:column>
+                                    <p:selectOneMenu id="tipoEvaluador" label="Evaluador" required="true" value="#{recobrosTutelaBean.objeto.evaluador.id}" 
+                                                     effect="fold" editable="fase" style="width: 170px;">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{recobrosTutelaBean.listaUsuariosEvaluador}" var="tipoevaluador" itemValue="#{tipoevaluador.id}" itemLabel="#{tipoevaluador.nombre}" />
+                                    </p:selectOneMenu>
+                                </p:column>
+                                
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Medico" for="tipomedico" />
+                                </p:column>
+                                <p:column>
+                                    <p:selectOneMenu id="tipomedico" label="Medico" required="true" value="#{recobrosTutelaBean.objeto.medicoAuditor.id}" 
+                                                     effect="fold" editable="fase" style="width: 170px;">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{recobrosTutelaBean.listaUsuariosMedico}" var="tipomedico" itemValue="#{tipomedico.id}" itemLabel="#{tipomedico.nombre}" />
+                                    </p:selectOneMenu>
+                                </p:column>
+                            </p:row>
+                            
+                            
+                            
                             <f:facet name="footer">
                                 <p:row>
                                     <p:column colspan="4" style="text-align: center">
