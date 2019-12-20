@@ -10,6 +10,7 @@ import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.recobrostutela.RecobroTutela;
 import com.saviasaludeps.intrasavia.ejb.entidades.Perfiles;
 import com.saviasaludeps.intrasavia.ejb.entidades.RecobrosTutela;
+import com.saviasaludeps.intrasavia.ejb.entidades.Usuarios;
 import com.saviasaludeps.intrasavia.ejb.servicios.administracion.MaestroServicio;
 import com.saviasaludeps.intrasavia.ejb.servicios.administracion.UsuarioServicio;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
@@ -398,6 +399,9 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
         obj.setTecnologia(ent.getTecnologia());
         obj.setCostoTotal(ent.getCostoTotal());
         obj.setCantidadServicios(ent.getCantidadServicios());
+        obj.setEvaluador(new Usuarios(ent.getEvaluador().getId()));
+        obj.setMedicoAuditor(new Usuarios(ent.getMedicoAuditor().getId()));
+        obj.setGestor(new Usuarios(ent.getGestor().getId()));
         return obj;
     }
     
