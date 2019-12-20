@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.ejb.servicios.recobrostutela;
 import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.recobrostutela.RecobroTutela;
+import com.saviasaludeps.intrasavia.ejb.entidades.Maestros;
 import com.saviasaludeps.intrasavia.ejb.entidades.Perfiles;
 import com.saviasaludeps.intrasavia.ejb.entidades.RecobrosTutela;
 import com.saviasaludeps.intrasavia.ejb.entidades.Usuarios;
@@ -315,6 +316,7 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
         obj.setIdEvaluador(ent.getEvaluador().getId());
         obj.setIdGestor(ent.getGestor().getId());
         obj.setIdMedicoAuditor(ent.getMedicoAuditor().getId());
+        obj.setIdEstado(ent.getControlGestion().getId());
    
         if (ent.getGrupoRiesgo()!= null){
             obj.setGrupoRiesgo(MaestroServicio.castEntidadNegocio(ent.getGrupoRiesgo()));
@@ -406,6 +408,7 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
         obj.setEvaluador(new Usuarios(ent.getIdEvaluador()));
         obj.setMedicoAuditor(new Usuarios(ent.getIdMedicoAuditor()));
         obj.setGestor(new Usuarios(ent.getIdGestor()));
+        obj.setControlGestion(new Maestros(ent.getIdEstado()));
         return obj;
     }
     
