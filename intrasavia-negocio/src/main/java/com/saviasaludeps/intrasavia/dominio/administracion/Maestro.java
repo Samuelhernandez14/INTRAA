@@ -29,14 +29,15 @@ public class Maestro extends Auditoria {
 
     public static final String TIPO_AREA = "10";
 
-    public static final String RT_AMBITO = "11";
-    public static final String RT_TECNOLOGIA = "12";
-    public static final String RT_FALLO_PLATAFORMA = "13";
-    public static final String RT_ESTADO_TECNOLOGIA = "14";
-    public static final String RT_DECICISION_EVALUADOR_INTEGRA = "15";
-    public static final String RT_GRUPO_RIESGO_PACIENTE = "16";
-    public static final String RT_TECNOLOGIA_CUBIERTA_FALLO = "17";
-    public static final String RT_DECISION_RECOBRO = "18";
+    public static final String AMBITO = "11";
+    public static final String TECNOLOGIA = "12";
+    public static final String FALLO_PLATAFORMA = "13";
+    public static final String ESTADO_TECNOLOGIA = "14";
+    public static final String DECICISION_EVALUADOR_INTEGRA = "15";
+    public static final String GRUPO_RIESGO_PACIENTE = "16";
+    public static final String TECNOLOGIA_CUBIERTA_FALLO = "17";
+    public static final String DECISION_RECOBRO = "18";
+   
 
     private Integer id;
     private String tipo = "";
@@ -103,31 +104,30 @@ public class Maestro extends Auditoria {
                 _str = "Tipo Área";
                 break;
 
-            case RT_AMBITO:
-                _str = "RT Ambito";
+            case AMBITO:
+                _str = "Ambito";
                 break;
-            case RT_TECNOLOGIA:
-                _str = "RT Tecnología";
+            case TECNOLOGIA:
+                _str = "Tecnología";
                 break;
-            case RT_FALLO_PLATAFORMA:
-                _str = "RT Fallo Plataforma";
+            case FALLO_PLATAFORMA:
+                _str = "Fallo Plataforma";
                 break;
-            case RT_ESTADO_TECNOLOGIA:
-                _str = "RT Estado Tecnología";
+            case ESTADO_TECNOLOGIA:
+                _str = "Estado Tecnología";
                 break;
-            case RT_DECICISION_EVALUADOR_INTEGRA:
-                _str = "RT DeciSión Evaluador Integra";
+            case DECICISION_EVALUADOR_INTEGRA:
+                _str = "DeciSión Evaluador Integra";
                 break;
-            case RT_GRUPO_RIESGO_PACIENTE:
+            case GRUPO_RIESGO_PACIENTE:
                 _str = "Grupo Riesgo Paciente";
                 break;
-            case RT_TECNOLOGIA_CUBIERTA_FALLO:
+            case TECNOLOGIA_CUBIERTA_FALLO:
                 _str = "Tecnologúa Cubierta por Fallo";
                 break;
-            case RT_DECISION_RECOBRO:
+            case DECISION_RECOBRO:
                 _str = "Decisión Recobro";
                 break;
-
             default:
                 _str = "Ninguno";
                 break;
@@ -150,15 +150,15 @@ public class Maestro extends Auditoria {
 
         tipos.put(Maestro.getTipoStr(Maestro.TIPO_AREA), Maestro.TIPO_AREA);
 
-        tipos.put(Maestro.getTipoStr(Maestro.RT_AMBITO), Maestro.RT_AMBITO);
-        tipos.put(Maestro.getTipoStr(Maestro.RT_TECNOLOGIA), Maestro.RT_TECNOLOGIA);
-        tipos.put(Maestro.getTipoStr(Maestro.RT_FALLO_PLATAFORMA), Maestro.RT_FALLO_PLATAFORMA);
-        tipos.put(Maestro.getTipoStr(Maestro.RT_ESTADO_TECNOLOGIA), Maestro.RT_ESTADO_TECNOLOGIA);
-        tipos.put(Maestro.getTipoStr(Maestro.RT_DECICISION_EVALUADOR_INTEGRA), Maestro.RT_DECICISION_EVALUADOR_INTEGRA);
-        tipos.put(Maestro.getTipoStr(Maestro.RT_GRUPO_RIESGO_PACIENTE), Maestro.RT_GRUPO_RIESGO_PACIENTE);
-        tipos.put(Maestro.getTipoStr(Maestro.RT_TECNOLOGIA_CUBIERTA_FALLO), Maestro.RT_TECNOLOGIA_CUBIERTA_FALLO);
-        tipos.put(Maestro.getTipoStr(Maestro.RT_DECISION_RECOBRO), Maestro.RT_DECISION_RECOBRO);
-
+        tipos.put(Maestro.getTipoStr(Maestro.AMBITO), Maestro.AMBITO);
+        tipos.put(Maestro.getTipoStr(Maestro.TECNOLOGIA), Maestro.TECNOLOGIA);
+        tipos.put(Maestro.getTipoStr(Maestro.FALLO_PLATAFORMA), Maestro.FALLO_PLATAFORMA);
+        tipos.put(Maestro.getTipoStr(Maestro.ESTADO_TECNOLOGIA), Maestro.ESTADO_TECNOLOGIA);
+        tipos.put(Maestro.getTipoStr(Maestro.DECICISION_EVALUADOR_INTEGRA), Maestro.DECICISION_EVALUADOR_INTEGRA);
+        tipos.put(Maestro.getTipoStr(Maestro.GRUPO_RIESGO_PACIENTE), Maestro.GRUPO_RIESGO_PACIENTE);
+        tipos.put(Maestro.getTipoStr(Maestro.TECNOLOGIA_CUBIERTA_FALLO), Maestro.TECNOLOGIA_CUBIERTA_FALLO);
+        tipos.put(Maestro.getTipoStr(Maestro.DECISION_RECOBRO), Maestro.DECISION_RECOBRO);
+        
         return tipos;
     }
 
