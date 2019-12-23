@@ -37,6 +37,7 @@ public class Maestro extends Auditoria {
     public static final String GRUPO_RIESGO_PACIENTE = "16";
     public static final String TECNOLOGIA_CUBIERTA_FALLO = "17";
     public static final String DECISION_RECOBRO = "18";
+    public static final String PRESCRIPCION_FORMULA = "19";
    
 
     private Integer id;
@@ -103,7 +104,6 @@ public class Maestro extends Auditoria {
             case TIPO_AREA:
                 _str = "Tipo Área";
                 break;
-
             case AMBITO:
                 _str = "Ambito";
                 break;
@@ -117,17 +117,21 @@ public class Maestro extends Auditoria {
                 _str = "Estado Tecnología";
                 break;
             case DECICISION_EVALUADOR_INTEGRA:
-                _str = "DeciSión Evaluador Integra";
+                _str = "Decisión Evaluador Integra";
                 break;
             case GRUPO_RIESGO_PACIENTE:
                 _str = "Grupo Riesgo Paciente";
                 break;
             case TECNOLOGIA_CUBIERTA_FALLO:
-                _str = "Tecnologúa Cubierta por Fallo";
+                _str = "Tecnología Cubierta por Fallo";
                 break;
             case DECISION_RECOBRO:
                 _str = "Decisión Recobro";
-                break;
+                break;     
+            case PRESCRIPCION_FORMULA:
+                _str = "Prescripción Formula";
+                break;    
+                
             default:
                 _str = "Ninguno";
                 break;
@@ -158,6 +162,7 @@ public class Maestro extends Auditoria {
         tipos.put(Maestro.getTipoStr(Maestro.GRUPO_RIESGO_PACIENTE), Maestro.GRUPO_RIESGO_PACIENTE);
         tipos.put(Maestro.getTipoStr(Maestro.TECNOLOGIA_CUBIERTA_FALLO), Maestro.TECNOLOGIA_CUBIERTA_FALLO);
         tipos.put(Maestro.getTipoStr(Maestro.DECISION_RECOBRO), Maestro.DECISION_RECOBRO);
+        tipos.put(Maestro.getTipoStr(Maestro.PRESCRIPCION_FORMULA), Maestro.PRESCRIPCION_FORMULA);
         
         return tipos;
     }
