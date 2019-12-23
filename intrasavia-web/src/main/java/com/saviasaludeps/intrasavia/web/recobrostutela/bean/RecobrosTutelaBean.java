@@ -67,7 +67,13 @@ public class RecobrosTutelaBean extends Url {
     private List<Usuario> listaUsuariosMedico;
     private HashMap<Integer, Usuario> hashUsuariosMedico;
  
-   
+    private List<Maestro> listaTiposTecnologiaSolicitada;
+    private HashMap<Integer, Maestro> hashTiposTecnologiaSolicitada;
+    
+    private List<Maestro> listaTiposPrescripcionFormula;
+    private HashMap<Integer, Maestro> hashTiposPrescripcionFormula;   
+    
+
     public RecobrosTutelaBean() {
         this.objeto = new RecobroTutela();
         Modulo _mod = super.validarModulo(Modulo.ID_RECOBROS_TUTELA);
@@ -466,6 +472,38 @@ public class RecobrosTutelaBean extends Url {
         } catch (Exception e) {
             return "";
         }
+    }
+    
+    public List<Maestro> getListaTiposTecnologiaSolicitada() {
+        return listaTiposTecnologiaSolicitada;
+    }
+
+    public void setListaTiposTecnologiaSolicitada(List<Maestro> listaTiposTecnologiaSolicitada) {
+        this.listaTiposTecnologiaSolicitada = listaTiposTecnologiaSolicitada;
+    }
+
+    public HashMap<Integer, Maestro> getHashTiposTecnologiaSolicitada() {
+        return hashTiposTecnologiaSolicitada;
+    }
+
+    public void setHashTiposTecnologiaSolicitada(HashMap<Integer, Maestro> hashTiposTecnologiaSolicitada) {
+        this.hashTiposTecnologiaSolicitada = hashTiposTecnologiaSolicitada;
+    }
+    
+    public List<Maestro> getListaTiposPrescripcionFormula() {
+        return listaTiposPrescripcionFormula;
+    }
+
+    public void setListaTiposPrescripcionFormula(List<Maestro> listaTiposPrescripcionFormula) {
+        this.listaTiposPrescripcionFormula = listaTiposPrescripcionFormula;
+    }
+
+    public HashMap<Integer, Maestro> getHashTiposPrescripcionFormula() {
+        return hashTiposPrescripcionFormula;
+    }
+
+    public void setHashTiposPrescripcionFormula(HashMap<Integer, Maestro> hashTiposPrescripcionFormula) {
+        this.hashTiposPrescripcionFormula = hashTiposPrescripcionFormula;
     }
     
     public void listar() {
