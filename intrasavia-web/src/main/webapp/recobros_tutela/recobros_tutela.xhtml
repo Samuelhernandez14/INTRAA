@@ -1151,18 +1151,32 @@
                                             </p:column>
                                         </p:row>
                                         <p:row>
+                                            
+                                             <p:column styleClass="ui-widget-header">
+                                                <p:outputLabel value="Estado caso" for="estadoCaso" />
+                                            </p:column>
+                                            <p:column>       
+                                                <p:selectOneMenu id="estadoCaso" label="Estado Caso" required="true" value="#{recobrosTutelaBean.objeto.idTecnologiaSolicitada}" 
+                                                                 effect="fold" editable="fase" style="width: 170px;">
+                                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                    <f:selectItems value="#{recobrosTutelaBean.listaTiposTecnologiaSolicitada}" var="tecSolicitada" itemValue="#{tecSolicitada.id}" itemLabel="#{tecSolicitada.nombre}" itemDescription="#{tecSolicitada.descripcion}" />
+                                                </p:selectOneMenu>        
+                                            </p:column>
+                                            
                                             <p:column styleClass="ui-widget-header">
                                                 <p:outputLabel value="Tecnología Solicitada" for="tecnologiaSolicitada" />
                                             </p:column>
-                                            <p:column>
-         
+                                            <p:column>       
                                                 <p:selectOneMenu id="tecnologiaSolicitada" label="Tecnología Solicitada" required="true" value="#{recobrosTutelaBean.objeto.idTecnologiaSolicitada}" 
                                                                  effect="fold" editable="fase" style="width: 170px;">
                                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                                     <f:selectItems value="#{recobrosTutelaBean.listaTiposTecnologiaSolicitada}" var="tecSolicitada" itemValue="#{tecSolicitada.id}" itemLabel="#{tecSolicitada.nombre}" itemDescription="#{tecSolicitada.descripcion}" />
-                                                </p:selectOneMenu>
-                                                
+                                                </p:selectOneMenu>        
                                             </p:column>
+                                          
+                                        </p:row>
+                                        <p:row>
+                                            
                                             <p:column styleClass="ui-widget-header">
                                                 <p:outputLabel value="Fecha De Gestion" for="fechaGestion" />
                                             </p:column>
@@ -1172,8 +1186,7 @@
                                                             size="30" maxlength="30" >
                                                 </p:calendar>
                                             </p:column>
-                                        </p:row>
-                                        <p:row>
+
                                             <p:column styleClass="ui-widget-header">
                                                 <p:outputLabel value="Grupo De Riesgo De PTE" for="grupoRiesgo" />
                                             </p:column>
@@ -1184,6 +1197,10 @@
                                                     <f:selectItems value="#{recobrosTutelaBean.listaTiposGrupoDeRiesgo}" var="GRUPO_RIESGO_PACIENTE" itemValue="#{GRUPO_RIESGO_PACIENTE.id}" itemLabel="#{GRUPO_RIESGO_PACIENTE.nombre}" itemDescription="#{GRUPO_RIESGO_PACIENTE.descripcion}" />
                                                 </p:selectOneMenu>
                                             </p:column>
+                                          
+                                        </p:row>
+                                        <p:row>
+                                            
                                             <p:column styleClass="ui-widget-header">
                                                 <p:outputLabel value="Ambito" for="ambito" />
                                             </p:column>
@@ -1194,8 +1211,7 @@
                                                     <f:selectItems value="#{recobrosTutelaBean.listaTiposAmbito}" var="TIPO_AMBITO" itemValue="#{TIPO_AMBITO.id}" itemLabel="#{TIPO_AMBITO.nombre}" itemDescription="#{TIPO_AMBITO.descripcion}" />
                                                 </p:selectOneMenu>
                                             </p:column>
-                                        </p:row>
-                                        <p:row>
+                                            
                                             <p:column styleClass="ui-widget-header">
                                                 <p:outputLabel value="Tutela Integra" for="tutelaIntegra" />
                                             </p:column>
@@ -1203,6 +1219,9 @@
                                                 <p:inputText id="tutelaIntegra" label="Tutela Integra" value="#{recobrosTutelaBean.objeto.tutelaIntegra}" size="30" maxlength="32">
                                                 </p:inputText>
                                             </p:column>
+                                         
+                                        </p:row>
+                                        <p:row>                                           
                                             <p:column styleClass="ui-widget-header">
                                                 <p:outputLabel value="Radicado Judicial Del Fallo" for="redicadoJudicialFallo" />
                                             </p:column>
@@ -1210,8 +1229,7 @@
                                                 <p:inputText id="redicadoJudicialFallo" label="Radicado Judicial Del Fallo" value="#{recobrosTutelaBean.objeto.redicadoJudicialFallo}" size="30" maxlength="32" >
                                                 </p:inputText>
                                             </p:column>
-                                        </p:row>
-                                        <p:row>
+
                                             <p:column styleClass="ui-widget-header">
                                                 <p:outputLabel value="Fecha Del Fallo" for="fechaFallo" />
                                             </p:column>
@@ -1221,6 +1239,10 @@
                                                             size="30" maxlength="30" >
                                                 </p:calendar>
                                             </p:column>
+                                          
+                                        </p:row>
+                                        <p:row>
+                                            
                                             <p:column styleClass="ui-widget-header">
                                                 <p:outputLabel value="Resumen Fallo" for="resumenFallo" />
                                             </p:column>
@@ -1228,8 +1250,7 @@
                                                 <p:inputText id="resumenFallo" label="Resumen Fallo" value="#{recobrosTutelaBean.objeto.resumenFallo}" size="30" maxlength="32">
                                                 </p:inputText>
                                             </p:column>
-                                        </p:row>
-                                        <p:row>
+                                            
                                             <p:column styleClass="ui-widget-header">
                                                 <p:outputLabel value="Fecha Del Incidente/Sanción" for="fechaIncidente" />
                                             </p:column>
@@ -1239,6 +1260,10 @@
                                                             size="30" maxlength="30" >
                                                 </p:calendar>
                                             </p:column>
+                                          
+                                        </p:row>
+                                        <p:row>
+                                            
                                             <p:column styleClass="ui-widget-header">
                                                 <p:outputLabel value="Fallo En Plataforma" for="falloPlataforma" />
                                             </p:column>
@@ -1249,8 +1274,7 @@
                                                     <f:selectItems value="#{recobrosTutelaBean.listaTiposFallo}" var="TIPO_FALLO" itemValue="#{TIPO_FALLO.id}" itemLabel="#{TIPO_FALLO.nombre}" itemDescription="#{TIPO_FALLO.descripcion}" />
                                                 </p:selectOneMenu>
                                             </p:column>
-                                        </p:row>
-                                        <p:row>
+                                            
                                             <p:column styleClass="ui-widget-header">
                                                 <p:outputLabel value="Tecnología Cubierta Por El Fallo" for="tecnologiaCubiertaFallo" />
                                             </p:column>
@@ -1261,9 +1285,11 @@
                                                     <f:selectItems value="#{recobrosTutelaBean.listaTiposTecnologiaCubiertaFallo}" var="TECNOLOGIA_CUBIERTA_FALLO" itemValue="#{TECNOLOGIA_CUBIERTA_FALLO.id}" itemLabel="#{TECNOLOGIA_CUBIERTA_FALLO.nombre}" itemDescription="#{TECNOLOGIA_CUBIERTA_FALLO.descripcion}" />
                                                 </p:selectOneMenu>
                                             </p:column>
+                                        </p:row>
+                                        <p:row>                                          
                                             <p:column styleClass="ui-widget-header">
                                                 <p:outputLabel value="Estado De La Tecnología En El Fallo De Tutela" for="estadoTecnologiaFallo" />
-                                            </p:column>
+                                            </p:column>                                            
                                             <p:column>
                                                 <p:selectOneMenu id="estadoTecnologiaFallo" label="Estado De La Tecnología En El Fallo De Tutela" required="true" value="#{recobrosTutelaBean.objeto.idEstadoTecnologiaFallo}" 
                                                                  effect="fold" editable="fase" style="width: 170px;">
@@ -1271,8 +1297,6 @@
                                                     <f:selectItems value="#{recobrosTutelaBean.listaTiposEstadoTecnologia}" var="TIPO_ESTADO_TECNOLOGIA" itemValue="#{TIPO_ESTADO_TECNOLOGIA.id}" itemLabel="#{TIPO_ESTADO_TECNOLOGIA.nombre}" itemDescription="#{TIPO_ESTADO_TECNOLOGIA.descripcion}" />
                                                 </p:selectOneMenu>
                                             </p:column>
-                                        </p:row>
-                                        <p:row>
                                             <p:column styleClass="ui-widget-header">
                                                 <p:outputLabel value="Diagnostico Tutela" for="dxTutela" />
                                             </p:column>
