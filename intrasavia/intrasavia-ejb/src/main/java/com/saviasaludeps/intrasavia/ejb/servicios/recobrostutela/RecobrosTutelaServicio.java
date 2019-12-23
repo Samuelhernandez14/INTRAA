@@ -370,6 +370,10 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
             obj.setIdTecnologiaSolicitada(ent.getTecnologiaSolicitada().getId());
         }
         
+        if (ent.getPrescripcionFormula()!= null){
+            obj.setIdPrescripcionFormula(ent.getPrescripcionFormula().getId());
+        }
+        
         
         if (ent.getDecisionRecobro()!= null){
             obj.setDecisionRecobro(MaestroServicio.castEntidadNegocio(ent.getDecisionRecobro()));
@@ -451,6 +455,7 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
         obj.setEstadoTecnologiaFallo(new Maestros(ent.getIdEstadoTecnologiaFallo()));
         obj.setDecisionEvaluadorIntegra(new Maestros(ent.getIdDecisionEvaluadorIntegra()));
         obj.setTecnologiaSolicitada(new Maestros(ent.getIdTecnologiaSolicitada()));
+        obj.setPrescripcionFormula(new Maestros(ent.getIdPrescripcionFormula()));
         return obj;
     }
     
