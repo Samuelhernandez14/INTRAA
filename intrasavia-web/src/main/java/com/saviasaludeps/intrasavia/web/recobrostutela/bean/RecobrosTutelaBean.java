@@ -13,6 +13,7 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.recobrostutela.RecobroTutela;
 import com.saviasaludeps.intrasavia.web.recobrostutela.servicio.RecobrosTutelaServicioIface;
 import com.saviasaludeps.intrasavia.web.recobrostutela.servicio.RecobrosTutelaServicioImpl;
+import com.saviasaludeps.intrasavia.web.utilidades.ConfigGetIdPerfil;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.HashMap;
 import java.util.List;
@@ -593,5 +594,30 @@ public class RecobrosTutelaBean extends Url {
             }
         }
         generarMensajes();
+    }
+    
+    public Map< String , Integer> obtenerEstado(){
+        Map< String, Integer> tipos = getListaTiposEstadoRecobro();
+
+        if ( ConfigGetIdPerfil.ID_PERFIL_ADMINISTRADOR  != this.getConexion().getUsuario().getPerfil().getId()) {
+            if (this.getConexion().getUsuario().getPerfil().getId() == ConfigGetIdPerfil.ID_PERFIL_EVALUADOR) {
+                tipos.clear();
+                tipos.put(RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_EVALUADO), RecobroTutela.ESTADO_EVALUADO);
+                tipos.put(RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_EVALUADO_NO_RECOBRABLE), RecobroTutela.ESTADO_EVALUADO_NO_RECOBRABLE);
+            }
+            if (this.getConexion().getUsuario().getPerfil().getId() == ConfigGetIdPerfil.ID_PERFIL_MEDICO_AUDITOR) {
+                tipos.clear();
+                tipos.put(RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_EVALUADO_NO_RECOBRABLE), RecobroTutela.ESTADO_EVALUADO_NO_RECOBRABLE);
+                tipos.put(RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_RECOBRO_CERRADO), RecobroTutela.ESTADO_RECOBRO_CERRADO);
+            }
+
+            if (this.getConexion().getUsuario().getPerfil().getId() == ConfigGetIdPerfil.ID_PERFIL_GESTOR) {
+                tipos.clear();
+                tipos.put(RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_NO_EVALUADO), RecobroTutela.ESTADO_NO_EVALUADO);
+                tipos.put(RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_EVALUADO), RecobroTutela.ESTADO_EVALUADO);
+            }
+        }
+        return tipos;
+      
     }
 }
