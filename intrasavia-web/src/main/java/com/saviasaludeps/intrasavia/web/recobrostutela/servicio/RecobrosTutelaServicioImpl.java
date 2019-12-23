@@ -12,6 +12,7 @@ import com.saviasaludeps.intrasavia.negocio.administracion.UsuarioRemoto;
 import com.saviasaludeps.intrasavia.negocio.recobrostutelas.RecobroTutelaRemoto;
 import com.saviasaludeps.intrasavia.web.recobrostutela.bean.RecobrosTutelaBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
+import com.saviasaludeps.intrasavia.web.utilidades.ConfigGetIdPerfil;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 
@@ -76,8 +77,10 @@ public class RecobrosTutelaServicioImpl extends AccionesBO implements RecobrosTu
 
     private void listar(RecobrosTutelaBean bean) {
         try {
-            
-            asignarFiltrosConsulta(bean);
+            if (ConfigGetIdPerfil.ID_PERFIL_ADMINISTRADOR != bean.getConexion().getUsuario().getPerfil().getId() ) {
+                asignarFiltroPorIdUsuario(bean);
+                asignarFiltroPorEstadoRecobro(bean);
+            }
             bean.getParamConsulta().setCantidadRegistros(getRecobroTutelaRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistros(getRecobroTutelaRemoto().consultarLista(bean.getParamConsulta()));
         } catch (Exception e) {
@@ -85,10 +88,6 @@ public class RecobrosTutelaServicioImpl extends AccionesBO implements RecobrosTu
         }
     }
     
-    private void asignarFiltrosConsulta(RecobrosTutelaBean bean){
-      int idUsuario = bean.getConexion().getUsuario().getId();
-      bean.getParamConsulta().getFiltros().put("idUsuario", idUsuario ); 
-    }
 
     private void ver(RecobrosTutelaBean bean) {
         try {
@@ -181,13 +180,12 @@ public class RecobrosTutelaServicioImpl extends AccionesBO implements RecobrosTu
             bean.setHashDecisionDelEvaluador(getMaestroRemoto().consultarHashPorTipo(Maestro.DECICISION_EVALUADOR_INTEGRA));
             bean.setListaDecisionDelRecobro(getMaestroRemoto().consultarPorTipo (Maestro.DECISION_RECOBRO));
             bean.setHashDecisionDelRecobro(getMaestroRemoto().consultarHashPorTipo(Maestro.DECISION_RECOBRO));
-            bean.setListaUsuariosEvaluador(getUsuarioRemoto().consultarPorPerfil(bean.getConexion().getEmpresa().getId(), 11));
-            bean.setHashUsuariosEvaluador(getUsuarioRemoto().consultarHashPorPerfil(bean.getConexion().getEmpresa().getId(), 11));
-            bean.setListaUsuariosGestor(getUsuarioRemoto().consultarPorPerfil(bean.getConexion().getEmpresa().getId(), 10));
-            bean.setHashUsuariosGestor(getUsuarioRemoto().consultarHashPorPerfil(bean.getConexion().getEmpresa().getId(), 10));
-            bean.setListaUsuariosMedico(getUsuarioRemoto().consultarPorPerfil(bean.getConexion().getEmpresa().getId(), 12));
-            bean.setHashUsuariosMedico(getUsuarioRemoto().consultarHashPorPerfil(bean.getConexion().getEmpresa().getId(), 12));
-  
+            bean.setListaUsuariosEvaluador(getUsuarioRemoto().consultarPorPerfil(bean.getConexion().getEmpresa().getId(), ConfigGetIdPerfil.ID_PERFIL_EVALUADOR ));
+            bean.setHashUsuariosEvaluador(getUsuarioRemoto().consultarHashPorPerfil(bean.getConexion().getEmpresa().getId(), ConfigGetIdPerfil.ID_PERFIL_EVALUADOR ));
+            bean.setListaUsuariosGestor(getUsuarioRemoto().consultarPorPerfil(bean.getConexion().getEmpresa().getId(), ConfigGetIdPerfil.ID_PERFIL_GESTOR));
+            bean.setHashUsuariosGestor(getUsuarioRemoto().consultarHashPorPerfil(bean.getConexion().getEmpresa().getId(), ConfigGetIdPerfil.ID_PERFIL_GESTOR));
+            bean.setListaUsuariosMedico(getUsuarioRemoto().consultarPorPerfil(bean.getConexion().getEmpresa().getId(), ConfigGetIdPerfil.ID_PERFIL_MEDICO_AUDITOR));
+            bean.setHashUsuariosMedico(getUsuarioRemoto().consultarHashPorPerfil(bean.getConexion().getEmpresa().getId(), ConfigGetIdPerfil.ID_PERFIL_MEDICO_AUDITOR));
             bean.setListaTiposTecnologiaSolicitada(getMaestroRemoto().consultarPorTipo (Maestro.TECNOLOGIA));
             bean.setHashTiposTecnologiaSolicitada(getMaestroRemoto().consultarHashPorTipo(Maestro.TECNOLOGIA));
             bean.setListaTiposPrescripcionFormula(getMaestroRemoto().consultarPorTipo (Maestro.PRESCRIPCION_FORMULA));
@@ -195,4 +193,27 @@ public class RecobrosTutelaServicioImpl extends AccionesBO implements RecobrosTu
         } catch (Exception ex) {
         }
     }
+    
+    private void asignarFiltroPorIdUsuario(RecobrosTutelaBean bean){
+      int idUsuario = bean.getConexion().getUsuario().getId();
+      bean.getParamConsulta().getFiltros().put("idUsuario", idUsuario ); 
+    }
+    
+    private void asignarFiltroPorEstadoRecobro(RecobrosTutelaBean bean){
+      int idPerfil= bean.getConexion().getUsuario().getPerfil().getId();
+      int idEstado = 0;
+      if( ConfigGetIdPerfil.ID_PERFIL_GESTOR ==  idPerfil){
+          idEstado = RecobroTutela.ESTADO_NO_EVALUADO;
+      }
+      if( ConfigGetIdPerfil.ID_PERFIL_EVALUADOR ==  idPerfil){
+          idEstado = RecobroTutela.ESTADO_EVALUADO;
+      }
+      if( ConfigGetIdPerfil.ID_PERFIL_MEDICO_AUDITOR==  idPerfil){
+          idEstado = RecobroTutela.ESTADO_EVALUADO_NO_RECOBRABLE;
+      }
+      if(idEstado > 0 ){
+           bean.getParamConsulta().getFiltros().put("estadoRecobro", idEstado );
+      }
+    }
+    
 }
