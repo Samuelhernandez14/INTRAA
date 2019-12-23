@@ -597,7 +597,7 @@ public class RecobrosTutelaBean extends Url {
     }
     
     public Map< String , Integer> obtenerEstado(){
-        Map< String, Integer> tipos = getListaTiposEstadoRecobro();
+        Map< String, Integer> tipos =  RecobroTutela.getTiposEstadoRecobro();
 
         if ( ConfigGetIdPerfil.ID_PERFIL_ADMINISTRADOR  != this.getConexion().getUsuario().getPerfil().getId()) {
             if (this.getConexion().getUsuario().getPerfil().getId() == ConfigGetIdPerfil.ID_PERFIL_EVALUADOR) {
