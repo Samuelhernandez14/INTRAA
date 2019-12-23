@@ -9,6 +9,8 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  *
@@ -86,7 +88,6 @@ public class RecobroTutela extends Auditoria {
     private Date fechaHoraGestionQf;
     private Date fechaNacimiento;
      
-     
     public static final int ESTADO_NO_EVALUADO =  1;
     public static final int ESTADO_EVALUADO     = 2;
     public static final int ESTADO_EVALUADO_NO_RECOBRABLE = 3;
@@ -107,7 +108,6 @@ public class RecobroTutela extends Auditoria {
     private int idEstadoTecnologiaFallo;
     private int idDecisionEvaluadorIntegra;
     private int idPrescripcionFormula;
-
    
     /**
      * Evaluador
@@ -118,8 +118,6 @@ public class RecobroTutela extends Auditoria {
      */
     private Integer idMedicoAuditor;
 
-
-    
     public RecobroTutela() {
     }
 
@@ -266,7 +264,8 @@ public class RecobroTutela extends Auditoria {
     public void setPrioridad(String prioridad) {
         this.prioridad = prioridad;
     }
-      public int getIdEstado() {
+    
+    public int getIdEstado() {
         return idEstado;
     }
 
@@ -662,33 +661,7 @@ public class RecobroTutela extends Auditoria {
         this.idDecisionEvaluadorIntegra = idDecisionEvaluadorIntegra;
     }
     
-    
-     public static String getEstadoRecobroStr(int tipo) {
-        String str;
-        switch (tipo) {
-            case ESTADO_NO_EVALUADO:
-                str = "No Evaluado";
-                break;
-            case ESTADO_EVALUADO:
-                str = "Evaluado";
-                break;
-            case ESTADO_EVALUADO_NO_RECOBRABLE:
-                str = "Evaluado no recobrable";
-                break;
-            case ESTADO_RECOBRO_CERRADO:
-                str = "Cerrado";
-                break;
-            default:
-                str = "Ninguno";
-                break;
-        }
-        return str;
-    }
-
-    public String getTipoAccionStr() {
-        return RecobroTutela.getEstadoRecobroStr(getIdEstado());
-    }
-    
+        
     public Usuario getGestor() {
         if(gestor == null){
             gestor = new Usuario(0);
@@ -757,6 +730,42 @@ public class RecobroTutela extends Auditoria {
 
     public void setMedicoAuditor(Usuario medicoAuditor) {
         this.medicoAuditor = medicoAuditor;
+    }
+    
+     public static String getEstadoRecobroStr(int tipo) {
+        String str;
+        switch (tipo) {
+            case ESTADO_NO_EVALUADO:
+                str = "No Evaluado";
+                break;
+            case ESTADO_EVALUADO:
+                str = "Evaluado";
+                break;
+            case ESTADO_EVALUADO_NO_RECOBRABLE:
+                str = "Evaluado no recobrable";
+                break;
+            case ESTADO_RECOBRO_CERRADO:
+                str = "Cerrado";
+                break;
+            default:
+                str = "Ninguno";
+                break;
+        }
+        return str;
+    }
+
+    public  String getTipoEstadoStr() {
+        return RecobroTutela.getEstadoRecobroStr(getIdEstado());
+    }
+    
+    
+    public static Map< String, Integer> getTiposEstadoRecobro() {
+        Map< String, Integer> tipos = new HashMap<>();
+        tipos.put( RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_NO_EVALUADO), RecobroTutela.ESTADO_NO_EVALUADO);
+        tipos.put( RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_EVALUADO), RecobroTutela.ESTADO_EVALUADO);
+        tipos.put( RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_EVALUADO_NO_RECOBRABLE), RecobroTutela.ESTADO_EVALUADO_NO_RECOBRABLE);
+        tipos.put( RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_RECOBRO_CERRADO), RecobroTutela.ESTADO_RECOBRO_CERRADO); 
+        return tipos;
     }
 
     @Override
