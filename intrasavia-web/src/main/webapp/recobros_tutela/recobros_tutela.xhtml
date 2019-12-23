@@ -211,7 +211,7 @@
                     <h:form id="frmVer">
                         <p:panelGrid id="panelVer" style="width:980px; margin:1px 1px">
                             <h:inputHidden id="id" value="#{recobrosTutelaBean.objeto.id}" />
-
+                            
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Fecha Autorización"  />
@@ -224,46 +224,37 @@
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.autorizacion}" />
-                                </p:column>
-                            </p:row>
-                            <p:row>
+                                </p:column>                               
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Regimen" />
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.regimen}" />
-                                </p:column>
-                            </p:row>
-                            <p:row>
+                                </p:column>  
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Tipo Documento" />
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.tipoDocumento}" />
-                                </p:column>
-                                <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Documento Afiliado" />
-                                </p:column>
-                                <p:column>
-                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.documentoAfiliado}" />
-                                </p:column>
+                                </p:column>                              
                             </p:row>
+                        
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Primer Nombre" />
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.primerNombre}" />
                                 </p:column>
+                                
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Segundo Nombre" />
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.segundoNombre}" />
                                 </p:column>
-                            </p:row>
-                            <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                
+                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Primer Apellido" />
                                 </p:column>
                                 <p:column>
@@ -274,9 +265,17 @@
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.segundoApellido}" />
-                                </p:column>
+                                </p:column>                                
                             </p:row>
+                       
                             <p:row>
+                                  <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Documento Afiliado" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.documentoAfiliado}" />
+                                </p:column>
+                                
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Genero" />
                                 </p:column>
@@ -289,8 +288,7 @@
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaNacimiento}" />
                                 </p:column>
-                            </p:row>
-                            <p:row>
+                                
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Edad" />
                                 </p:column>
@@ -298,6 +296,7 @@
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.edadCal}" />
                                 </p:column>
                             </p:row>
+                            
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Municipio" />
@@ -311,8 +310,6 @@
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.region}" />
                                 </p:column>
-                            </p:row>
-                            <p:row>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Cobertura" />
                                 </p:column>
@@ -326,6 +323,7 @@
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.prioridad}" />
                                 </p:column>
                             </p:row>
+                       
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Razon Social Ips Origen" />
@@ -339,38 +337,33 @@
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.municipioIpsOrigen}" />
                                 </p:column> 
-                            </p:row>
-                            <p:row>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Region Ips Origen" />
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.regionIpsOrigen}" />
                                 </p:column>
-                            </p:row>
-                            <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Razon Social Ips Asignada" />
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.razonSocialIpsAsignada}" />
                                 </p:column> 
+                            </p:row>
+                            
+                            <p:row>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Municipio Ips Asignada" />
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.municipioIpsAsignada}" />
                                 </p:column>
-                            </p:row>
-                            <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Region Ips Asignada" />
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.regionIpsAsignada}" />
                                 </p:column>
-                            </p:row>
-                            <p:row>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Codigo Diagnostico" />
                                 </p:column>
@@ -384,6 +377,8 @@
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.diagnostico}" />
                                 </p:column>
                             </p:row>
+                           
+   
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Tecnologia" />
@@ -397,17 +392,17 @@
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.costoTotal}" />
                                 </p:column>
-                            </p:row>
-                            <p:row>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Cantidad De Servicio" />
                                 </p:column>
-                                <p:column>
+                                <p:column colspan="3">
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.cantidadServicios}" />
                                 </p:column>
                             </p:row>
+                            
+                            <p:spacer width="30"/> 
                             <p:row>
-                                <p:column styleClass="ui-widget-header" style="text-align: center;" colspan="4">
+                                <p:column styleClass="ui-widget-header" style="text-align: center;" colspan="8">
                                     GESTOR
                                 </p:column>
                             </p:row>
@@ -424,8 +419,6 @@
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.tecnologiaSolicitada}" />
                                 </p:column>
-                            </p:row>
-                            <p:row>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Grupo De Riesgo" />
                                 </p:column>
@@ -439,6 +432,7 @@
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.ambito}" />
                                 </p:column>
                             </p:row>
+                         
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Tutela Integra" />
@@ -452,9 +446,7 @@
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.redicadoJudicialFallo}" />
                                 </p:column>
-                            </p:row>
-                            <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Fecha Del Fallo" />
                                 </p:column>
                                 <p:column>
@@ -467,6 +459,7 @@
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.resumenFallo}" />
                                 </p:column>
                             </p:row>
+
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Fecha Del Incidente/Sanción" />
@@ -480,9 +473,7 @@
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.falloPlataforma}" />
                                 </p:column>
-                            </p:row>
-                            <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Tecnología Cubierta Por El Fallo" />
                                 </p:column>
                                 <p:column>
@@ -508,9 +499,7 @@
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.dxTutela}" />
                                 </p:column>
-                            </p:row>
-                            <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Prescripción Formulario" />
                                 </p:column>
                                 <p:column>
@@ -523,6 +512,7 @@
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.numeroPrescripcionMipres}" />
                                 </p:column>
                             </p:row>
+                      
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Fecha De La Prescripcion" />
@@ -536,8 +526,6 @@
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.detallePrescripcion}" />
                                 </p:column>
-                            </p:row>
-                            <p:row>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Decisión Del Evaluador" />
                                 </p:column>
@@ -564,8 +552,6 @@
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.prescripcionCubreHasta}" />
                                 </p:column>
-                            </p:row>
-                            <p:row>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Resumen Clinico" />
                                 </p:column>
@@ -578,9 +564,11 @@
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.gestor}" />
                                 </p:column>
-                            </p:row>
+                            </p:row>     
+                            <p:spacer width="30"/> 
+                            
                             <p:row>
-                                <p:column styleClass="ui-widget-header" style="text-align: center;" colspan="4">
+                                <p:column styleClass="ui-widget-header" style="text-align: center;" colspan="8">
                                     EVALUADOR
                                 </p:column>
                             </p:row>
@@ -597,9 +585,7 @@
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.evaluador}" />
                                 </p:column>
-                            </p:row>
-                            <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                   <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Indicación Invima/Unirs" />
                                 </p:column>
                                 <p:column>
@@ -612,8 +598,9 @@
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.argumentoFinal}" />
                                 </p:column>
                             </p:row>
+  
                             <p:row>
-                                <p:column colspan="4" style="text-align: center">
+                                <p:column colspan="8" style="text-align: center">
                                     <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
                                 </p:column>
                             </p:row>                      
@@ -919,8 +906,6 @@
                                 </p:column>
                             </p:row>
                             
-                            
-                            
                             <f:facet name="footer">
                                 <p:row>
                                     <p:column colspan="4" style="text-align: center">
@@ -1150,8 +1135,7 @@
                                                 GESTOR 
                                             </p:column>
                                         </p:row>
-                                        <p:row>
-                                            
+                                        <p:row>                                           
                                              <p:column styleClass="ui-widget-header">
                                                 <p:outputLabel value="Estado Recobro Tutela" for="estadoCaso" />
                                             </p:column>
