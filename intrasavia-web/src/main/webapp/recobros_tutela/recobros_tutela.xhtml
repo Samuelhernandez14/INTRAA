@@ -1159,7 +1159,7 @@
                                                 <p:selectOneMenu id="estadoCaso" label="Estado Recobro Tutela" required="true" value="#{recobrosTutelaBean.objeto.idEstado}" 
                                                                  effect="fold" editable="fase" style="width: 170px;">
                                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                                    <f:selectItems value="#{recobrosTutelaBean.listaTiposEstadoRecobro}"/>
+                                                    <f:selectItems value="#{recobrosTutelaBean.obtenerEstado()}"/>
                                                 </p:selectOneMenu>        
                                             </p:column>
                                             
