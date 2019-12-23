@@ -18,7 +18,7 @@ public class RecobroTutela extends Auditoria {
 
     
     private Integer id;
-    private Date fechaAuto;
+    
     private String autorizacion;
     private String regimen;
     private String tipoDocumento;
@@ -28,7 +28,6 @@ public class RecobroTutela extends Auditoria {
     private String primerApellido;
     private String segundoApellido;
     private String codSexo;
-    private Date fechaNacimiento;
     private String edadCal;
     private String municipio;
     private String region;
@@ -45,25 +44,22 @@ public class RecobroTutela extends Auditoria {
     private String tecnologia;
     private String costoTotal;
     private String cantidadServicios;
-    private Date fechaGestion;
+  
     private String tutelaIntegra;
     private String redicadoJudicialFallo;
-    private String fechaFallo;
     private String resumenFallo;
-    private Date fechaIncidente;
     private String dxTutela;
     private String numeroPrescripcionMipres;
-    private Date fechaPrescripcion;
     private String detallePrescripcion;
     private String entrega;
     private String tiempoCubierto;
     private Date prescripcionCubreHasta;
     private Date resumenClinico;
-    private Date fechaHoraGestionQf;
+   
     private String indicacionesInvima;
     private String argumentoFinal;
     private String registroMipres;
-    private Date fechaHoraGestionMedicoAuditor;
+    
     private String correosEnviadosGestion;
     private String observaciones;
     private Maestro grupoRiesgo;
@@ -81,16 +77,46 @@ public class RecobroTutela extends Auditoria {
     private Maestro decisionEvaluadorIntegra;
     private Usuario medicoAuditor;
     
-    private Integer idEvaluador;
-    private Integer idGestor;
-    private Integer idMedicoAuditor;
-    
+    private Date fechaGestion;
+    private Date fechaIncidente;
+    private Date fechaHoraGestionMedicoAuditor;
+    private Date fechaPrescripcion;
+    private Date fechaFallo;
+    private Date fechaAuto;
+    private Date fechaHoraGestionQf;
+    private Date fechaNacimiento;
+     
+     
     public static final int ESTADO_NO_EVALUADO =  1;
     public static final int ESTADO_EVALUADO     = 2;
     public static final int ESTADO_EVALUADO_NO_RECOBRABLE = 3;
     public static final int ESTADO_RECOBRO_CERRADO = 4;
     
     public int idEstado;
+   
+   
+    /**
+     * Gestor
+     */
+    private int idGrupoRiesgo;
+    private Integer idGestor;
+    private int idTecnologiaSolicitada;
+    private int idAmbito;
+    private int idFalloPlataforma;
+    private int idTecnologiaCubirtaFallo;
+    private int idEstadoTecnologiaFallo;
+    private int idDecisionEvaluadorIntegra;
+    private int idPrescripcionFormula;
+
+   
+    /**
+     * Evaluador
+     */
+    private Integer idEvaluador;
+    /**
+     * Medico Evaluador
+     */
+    private Integer idMedicoAuditor;
 
 
     
@@ -220,6 +246,14 @@ public class RecobroTutela extends Auditoria {
     public String getCobertura() {
         return cobertura;
     }
+    public int getIdPrescripcionFormula() {
+        return idPrescripcionFormula;
+    }
+
+    public void setIdPrescripcionFormula(int idPrescripcionFormula) {
+        this.idPrescripcionFormula = idPrescripcionFormula;
+    }
+    
 
     public void setCobertura(String cobertura) {
         this.cobertura = cobertura;
@@ -353,11 +387,11 @@ public class RecobroTutela extends Auditoria {
         this.redicadoJudicialFallo = redicadoJudicialFallo;
     }
 
-    public String getFechaFallo() {
+    public Date getFechaFallo() {
         return fechaFallo;
     }
 
-    public void setFechaFallo(String fechaFallo) {
+    public void setFechaFallo(Date fechaFallo) {
         this.fechaFallo = fechaFallo;
     }
 
@@ -571,6 +605,63 @@ public class RecobroTutela extends Auditoria {
     public void setIdMedicoAuditor(Integer idMedicoAuditor) {
         this.idMedicoAuditor = idMedicoAuditor;
     }
+    
+    public int getIdTecnologiaSolicitada() {
+        return idTecnologiaSolicitada;
+    }
+
+    public void setIdTecnologiaSolicitada(int idTecnologiaSolicitada) {
+        this.idTecnologiaSolicitada = idTecnologiaSolicitada;
+    }
+
+    public int getIdGrupoRiesgo() {
+        return idGrupoRiesgo;
+    }
+
+    public void setIdGrupoRiesgo(int idGrupoRiesgo) {
+        this.idGrupoRiesgo = idGrupoRiesgo;
+    }
+
+    public int getIdAmbito() {
+        return idAmbito;
+    }
+
+    public void setIdAmbito(int idAmbito) {
+        this.idAmbito = idAmbito;
+    }
+
+    public int getIdFalloPlataforma() {
+        return idFalloPlataforma;
+    }
+
+    public void setIdFalloPlataforma(int idFalloPlataforma) {
+        this.idFalloPlataforma = idFalloPlataforma;
+    }
+
+    public int getIdTecnologiaCubirtaFallo() {
+        return idTecnologiaCubirtaFallo;
+    }
+
+    public void setIdTecnologiaCubirtaFallo(int idTecnologiaCubirtaFallo) {
+        this.idTecnologiaCubirtaFallo = idTecnologiaCubirtaFallo;
+    }
+
+    public int getIdEstadoTecnologiaFallo() {
+        return idEstadoTecnologiaFallo;
+    }
+
+    public void setIdEstadoTecnologiaFallo(int idEstadoTecnologiaFallo) {
+        this.idEstadoTecnologiaFallo = idEstadoTecnologiaFallo;
+    }
+
+    public int getIdDecisionEvaluadorIntegra() {
+        return idDecisionEvaluadorIntegra;
+    }
+
+    public void setIdDecisionEvaluadorIntegra(int idDecisionEvaluadorIntegra) {
+        this.idDecisionEvaluadorIntegra = idDecisionEvaluadorIntegra;
+    }
+    
     
      public static String getEstadoRecobroStr(int tipo) {
         String str;
