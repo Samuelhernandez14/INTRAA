@@ -1153,13 +1153,13 @@
                                         <p:row>
                                             
                                              <p:column styleClass="ui-widget-header">
-                                                <p:outputLabel value="Estado caso" for="estadoCaso" />
+                                                <p:outputLabel value="Estado Recobro Tutela" for="estadoCaso" />
                                             </p:column>
                                             <p:column>       
-                                                <p:selectOneMenu id="estadoCaso" label="Estado Caso" required="true" value="#{recobrosTutelaBean.objeto.idTecnologiaSolicitada}" 
+                                                <p:selectOneMenu id="estadoCaso" label="Estado Recobro Tutela" required="true" value="#{recobrosTutelaBean.objeto.idEstado}" 
                                                                  effect="fold" editable="fase" style="width: 170px;">
                                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                                    <f:selectItems value="#{recobrosTutelaBean.listaTiposTecnologiaSolicitada}" var="tecSolicitada" itemValue="#{tecSolicitada.id}" itemLabel="#{tecSolicitada.nombre}" itemDescription="#{tecSolicitada.descripcion}" />
+                                                    <f:selectItems value="#{recobrosTutelaBean.listaTiposEstadoRecobro}"/>
                                                 </p:selectOneMenu>        
                                             </p:column>
                                             
