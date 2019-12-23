@@ -20,7 +20,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
@@ -63,11 +62,13 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
                         case "segundoApellido":
                             strQuery += "AND r.segundoApellido  LIKE '" + (String) e.getValue() + "%' ";
                             break;
+                            /*
                          case "idUsuario":
-                            strQuery += " OR  r.evaluador.id = "+  e.getValue() + 
-                                        " OR r.medicoAuditor.id = "+ e.getValue()+ 
-                                        " OR r.gestor.id = "+ e.getValue()+" ";
+                            strQuery += "  OR r.evaluador.id = " +  e.getValue()
+                                      + " OR r.medicoAuditor.id = " +  e.getValue()
+                                      + " OR r.gestor.id = " + e.getValue() + "  ";
                             break;
+                            */
                     }
                 }
             }
@@ -110,10 +111,12 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
                         case "segundoApellido":
                             strQuery += "AND r.segundoApellido LIKE '" + (String) e.getValue() + "%' ";
                             break;
+                        /*
                         case "idUsuario":
                             strQuery += " OR r.evaluador.id = " +  e.getValue()
                                       + " OR r.medicoAuditor.id = " +  e.getValue()
-                                      + " OR r.gestor.id = " + e.getValue() + " ";
+                                      + " OR r.gestor.id = " + e.getValue() + "  ";
+                        */
                     }
                 }
             }
@@ -304,7 +307,7 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
         obj.setFechaGestion(ent.getFechaGestion());
         obj.setTutelaIntegra(ent.getTutelaIntegra());
         obj.setRedicadoJudicialFallo(ent.getRedicadoJudicialFallo());
-        obj.setFechaFallo(ent.getFechaFallo());
+        obj.setFechaFallo( ent.getFechaFallo());
         obj.setResumenFallo(ent.getResumenFallo());
         obj.setFechaIncidente(ent.getFechaIncidente());
         obj.setDxTutela(ent.getDxTutela());
@@ -321,7 +324,32 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
         obj.setRegistroMipres(ent.getRegistroMipres());
         obj.setFechaHoraGestionMedicoAuditor(ent.getFechaHoraGestionMedicoAuditor());
         obj.setCorreosEnviadosGestion(ent.getCorreosEnviadosGestion());
-        obj.setObservaciones(ent.getObservaciones());   
+        obj.setObservaciones(ent.getObservaciones());  
+        
+        if (ent.getGrupoRiesgo()!= null){
+            obj.setIdGrupoRiesgo(ent.getGrupoRiesgo().getId());       
+        }
+        
+        if (ent.getAmbito()!= null){
+            obj.setIdAmbito(ent.getAmbito().getId());
+        }
+        
+        if (ent.getTecnologiaCubiertaFallo()!= null){
+            obj.setIdTecnologiaCubirtaFallo(ent.getTecnologiaCubiertaFallo().getId());
+        }
+        
+        if (ent.getFalloPlataforma()!= null){
+           obj.setIdFalloPlataforma(ent.getFalloPlataforma().getId());
+        }
+       
+        if (ent.getEstadoTecnologiaFallo()!= null){
+            obj.setIdEstadoTecnologiaFallo(ent.getEstadoTecnologiaFallo().getId());
+        }
+        
+        if (ent.getDecisionEvaluadorIntegra()!= null){
+            obj.setIdDecisionEvaluadorIntegra(ent.getDecisionEvaluadorIntegra().getId());
+        }
+         
         if( ent.getEvaluador() != null &&  ent.getEvaluador().getId() != null){
            obj.setIdEvaluador(ent.getEvaluador().getId());
         }
@@ -337,13 +365,12 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
         if(ent.getControlGestion() != null &&  ent.getControlGestion().getId() != null){
             obj.setIdEstado(ent.getControlGestion().getId());
         }
-        
-        if (ent.getGrupoRiesgo()!= null){
-            obj.setGrupoRiesgo(MaestroServicio.castEntidadNegocio(ent.getGrupoRiesgo()));
-        }
+              
         if (ent.getTecnologiaSolicitada()!= null){
-            obj.setTecnologiaSolicitada(MaestroServicio.castEntidadNegocio(ent.getTecnologiaSolicitada()));
+            obj.setIdTecnologiaSolicitada(ent.getTecnologiaSolicitada().getId());
         }
+        
+        
         if (ent.getDecisionRecobro()!= null){
             obj.setDecisionRecobro(MaestroServicio.castEntidadNegocio(ent.getDecisionRecobro()));
         }
@@ -353,30 +380,18 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
         if (ent.getControlGestion()!= null){
             obj.setControlGestion(MaestroServicio.castEntidadNegocio(ent.getControlGestion()));
         }
-        if (ent.getAmbito()!= null){
-            obj.setAmbito(MaestroServicio.castEntidadNegocio(ent.getAmbito()));
-        }
+       
         if (ent.getGestor()!= null){
             obj.setGestor(UsuarioServicio.castEntidadNegocio(ent.getGestor()));
         }
-        if (ent.getFalloPlataforma()!= null){
-            obj.setFalloPlataforma(MaestroServicio.castEntidadNegocio(ent.getFalloPlataforma()));
-        }
-        if (ent.getTecnologiaCubiertaFallo()!= null){
-            obj.setTecnologiaCubiertaFallo(MaestroServicio.castEntidadNegocio(ent.getTecnologiaCubiertaFallo()));
-        }
-        if (ent.getEstadoTecnologiaFallo()!= null){
-            obj.setEstadoTecnologiaFallo(MaestroServicio.castEntidadNegocio(ent.getEstadoTecnologiaFallo()));
-        }
+      
         if (ent.getTecnologiaRecobrable()!= null){
             obj.setTecnologiaRecobrable(MaestroServicio.castEntidadNegocio(ent.getTecnologiaRecobrable()));
         }
         if (ent.getPrescripcionFormula()!= null){
             obj.setPrescripcionFormula(MaestroServicio.castEntidadNegocio(ent.getPrescripcionFormula()));
         }
-        if (ent.getDecisionEvaluadorIntegra()!= null){
-            obj.setDecisionEvaluadorIntegra(MaestroServicio.castEntidadNegocio(ent.getDecisionEvaluadorIntegra()));
-        }
+        
         if (ent.getMedicoAuditor()!= null){
             obj.setMedicoAuditor(UsuarioServicio.castEntidadNegocio(ent.getMedicoAuditor()));
         }
@@ -429,6 +444,13 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
         obj.setMedicoAuditor(new Usuarios(ent.getIdMedicoAuditor()));
         obj.setGestor(new Usuarios(ent.getIdGestor()));
         obj.setControlGestion(new Maestros(ent.getIdEstado()));
+        obj.setGrupoRiesgo(new Maestros(ent.getIdGrupoRiesgo()));
+        obj.setAmbito(new Maestros(ent.getIdAmbito()));
+        obj.setTecnologiaCubiertaFallo(new Maestros(ent.getIdTecnologiaCubirtaFallo()));
+        obj.setFalloPlataforma(new Maestros(ent.getIdFalloPlataforma()));
+        obj.setEstadoTecnologiaFallo(new Maestros(ent.getIdEstadoTecnologiaFallo()));
+        obj.setDecisionEvaluadorIntegra(new Maestros(ent.getIdDecisionEvaluadorIntegra()));
+        obj.setTecnologiaSolicitada(new Maestros(ent.getIdTecnologiaSolicitada()));
         return obj;
     }
     
