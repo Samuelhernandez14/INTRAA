@@ -71,9 +71,15 @@ public class RecobrosTutelaBean extends Url {
     private HashMap<Integer, Maestro> hashTiposTecnologiaSolicitada;
     
     private List<Maestro> listaTiposPrescripcionFormula;
-    private HashMap<Integer, Maestro> hashTiposPrescripcionFormula;   
+    private HashMap<Integer, Maestro> hashTiposPrescripcionFormula;  
     
-
+    private final static Map< String , Integer> listaTiposEstadoRecobro;
+    
+    static{
+       listaTiposEstadoRecobro =  RecobroTutela.getTiposEstadoRecobro();
+    }
+    
+ 
     public RecobrosTutelaBean() {
         this.objeto = new RecobroTutela();
         Modulo _mod = super.validarModulo(Modulo.ID_RECOBROS_TUTELA);
@@ -504,6 +510,10 @@ public class RecobrosTutelaBean extends Url {
 
     public void setHashTiposPrescripcionFormula(HashMap<Integer, Maestro> hashTiposPrescripcionFormula) {
         this.hashTiposPrescripcionFormula = hashTiposPrescripcionFormula;
+    }
+    
+    public Map< String , Integer> getListaTiposEstadoRecobro() {
+        return listaTiposEstadoRecobro;
     }
     
     public void listar() {
