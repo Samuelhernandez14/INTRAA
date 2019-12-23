@@ -285,6 +285,13 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
         RecobroTutela obj = new RecobroTutela();
         obj.setId(ent.getId());
         obj.setFechaAuto(ent.getFechaAuto());
+        obj.setFechaNacimiento(ent.getFechaNacimiento());
+        obj.setFechaGestion(ent.getFechaGestion());
+        obj.setFechaFallo( ent.getFechaFallo());
+        obj.setFechaIncidente(ent.getFechaIncidente());
+        obj.setFechaPrescripcion(ent.getFechaPrescripcion());
+        obj.setFechaHoraGestionQf(ent.getFechaHoraGestionQf());
+        obj.setFechaHoraGestionMedicoAuditor(ent.getFechaHoraGestionMedicoAuditor());
         obj.setAutorizacion(ent.getAutorizacion());
         obj.setRegimen(ent.getRegimen());
         obj.setTipoDocumento(ent.getTipoDocumento());
@@ -294,7 +301,7 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
         obj.setPrimerApellido(ent.getPrimerApellido());
         obj.setSegundoApellido(ent.getSegundoApellido());
         obj.setCodSexo(ent.getCodSexo());
-        obj.setFechaNacimiento(ent.getFechaNacimiento());
+       
         obj.setMunicipio(ent.getMunicipio());
         obj.setRegion(ent.getRegion());
         obj.setCobertura(ent.getCobertura());
@@ -310,25 +317,24 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
         obj.setTecnologia(ent.getTecnologia());
         obj.setCostoTotal(ent.getCostoTotal());
         obj.setCantidadServicios(ent.getCantidadServicios());
-        obj.setFechaGestion(ent.getFechaGestion());
+       
         obj.setTutelaIntegra(ent.getTutelaIntegra());
         obj.setRedicadoJudicialFallo(ent.getRedicadoJudicialFallo());
-        obj.setFechaFallo( ent.getFechaFallo());
+       
         obj.setResumenFallo(ent.getResumenFallo());
-        obj.setFechaIncidente(ent.getFechaIncidente());
+        
         obj.setDxTutela(ent.getDxTutela());
         obj.setNumeroPrescripcionMipres(ent.getNumeroPrescripcionMipres());
-        obj.setFechaPrescripcion(ent.getFechaPrescripcion());
+      
         obj.setDetallePrescripcion(ent.getDetallePrescripcion());
         obj.setEntrega(ent.getEntrega());
         obj.setTiempoCubierto(ent.getTiempoCubierto());
         obj.setPrescripcionCubreHasta(ent.getPrescripcionCubreHasta());
         obj.setResumenClinico(ent.getResumenClinico());
-        obj.setFechaHoraGestionQf(ent.getFechaHoraGestionQf());
+        
         obj.setIndicacionesInvima(ent.getIndicacionesInvima());
         obj.setArgumentoFinal(ent.getArgumentoFinal());
         obj.setRegistroMipres(ent.getRegistroMipres());
-        obj.setFechaHoraGestionMedicoAuditor(ent.getFechaHoraGestionMedicoAuditor());
         obj.setCorreosEnviadosGestion(ent.getCorreosEnviadosGestion());
         obj.setObservaciones(ent.getObservaciones());  
         
@@ -423,8 +429,7 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
 
     private RecobrosTutela castNegocioEntidad(RecobroTutela ent) {
         RecobrosTutela obj = new RecobrosTutela();
-        obj.setId(ent.getId());
-        obj.setFechaAuto(ent.getFechaAuto());
+        obj.setId(ent.getId()); 
         obj.setAutorizacion(ent.getAutorizacion());
         obj.setRegimen(ent.getRegimen());
         obj.setTipoDocumento(ent.getTipoDocumento());
@@ -434,7 +439,12 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
         obj.setPrimerApellido(ent.getPrimerApellido());
         obj.setSegundoApellido(ent.getSegundoApellido());
         obj.setCodSexo(ent.getCodSexo());
+        obj.setFechaAuto(ent.getFechaAuto());
         obj.setFechaNacimiento(ent.getFechaNacimiento());
+        obj.setFechaGestion(ent.getFechaGestion());
+        obj.setFechaFallo(ent.getFechaFallo());
+        obj.setFechaIncidente(ent.getFechaIncidente());
+        obj.setFechaPrescripcion(ent.getFechaPrescripcion());
         obj.setMunicipio(ent.getMunicipio());
         obj.setRegion(ent.getRegion());
         obj.setCobertura(ent.getCobertura());
@@ -450,8 +460,12 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
         obj.setTecnologia(ent.getTecnologia());
         obj.setCostoTotal(ent.getCostoTotal());
         obj.setCantidadServicios(ent.getCantidadServicios());
-        obj.setEvaluador(new Usuarios(ent.getIdEvaluador()));
-        obj.setMedicoAuditor(new Usuarios(ent.getIdMedicoAuditor()));
+        if (ent.getIdEvaluador() != null) {
+            obj.setEvaluador(new Usuarios(ent.getIdEvaluador()));
+        }
+        if (ent.getIdMedicoAuditor() != null) {
+            obj.setMedicoAuditor(new Usuarios(ent.getIdMedicoAuditor()));
+        }
         obj.setGestor(new Usuarios(ent.getIdGestor()));
         obj.setControlGestion(new Maestros(ent.getIdEstado()));
         obj.setGrupoRiesgo(new Maestros(ent.getIdGrupoRiesgo()));
@@ -464,7 +478,5 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
         obj.setPrescripcionFormula(new Maestros(ent.getIdPrescripcionFormula()));
         return obj;
     }
-    
-   
 
 }
