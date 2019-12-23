@@ -62,13 +62,13 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
                         case "segundoApellido":
                             strQuery += "AND r.segundoApellido  LIKE '" + (String) e.getValue() + "%' ";
                             break;
-                            /*
+                           
                          case "idUsuario":
-                            strQuery += "  OR r.evaluador.id = " +  e.getValue()
+                            strQuery += " AND (  r.evaluador.id = " +  e.getValue()
                                       + " OR r.medicoAuditor.id = " +  e.getValue()
-                                      + " OR r.gestor.id = " + e.getValue() + "  ";
+                                      + " OR r.gestor.id = " + e.getValue() + " )  ";
                             break;
-                            */
+                            
                     }
                 }
             }
@@ -111,12 +111,12 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
                         case "segundoApellido":
                             strQuery += "AND r.segundoApellido LIKE '" + (String) e.getValue() + "%' ";
                             break;
-                        /*
+                        
                         case "idUsuario":
-                            strQuery += " OR r.evaluador.id = " +  e.getValue()
+                            strQuery += " AND ( r.evaluador.id = " +  e.getValue()
                                       + " OR r.medicoAuditor.id = " +  e.getValue()
-                                      + " OR r.gestor.id = " + e.getValue() + "  ";
-                        */
+                                      + " OR r.gestor.id = " + e.getValue() + " ) ";
+                        
                     }
                 }
             }
