@@ -76,6 +76,9 @@ public class RecobrosTutelaServicioImpl extends AccionesBO implements RecobrosTu
 
     private void listar(RecobrosTutelaBean bean) {
         try {
+            //int idUsuario =1003;
+            //int idPerfil = bean.getConexion().getUsuario().getPerfil().getId();
+           // bean.getParamConsulta().getFiltros().put("idUsuario", idUsuario ); 
             bean.getParamConsulta().setCantidadRegistros(getRecobroTutelaRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistros(getRecobroTutelaRemoto().consultarLista(bean.getParamConsulta()));
         } catch (Exception e) {
@@ -181,6 +184,10 @@ public class RecobrosTutelaServicioImpl extends AccionesBO implements RecobrosTu
             bean.setListaUsuariosMedico(getUsuarioRemoto().consultarPorPerfil(bean.getConexion().getEmpresa().getId(), 12));
             bean.setHashUsuariosMedico(getUsuarioRemoto().consultarHashPorPerfil(bean.getConexion().getEmpresa().getId(), 12));
   
+            bean.setListaTiposTecnologiaSolicitada(getMaestroRemoto().consultarPorTipo (Maestro.TECNOLOGIA));
+            bean.setHashTiposTecnologiaSolicitada(getMaestroRemoto().consultarHashPorTipo(Maestro.TECNOLOGIA));
+            bean.setListaTiposPrescripcionFormula(getMaestroRemoto().consultarPorTipo (Maestro.PRESCRIPCION_FORMULA));
+            bean.setHashTiposPrescripcionFormula(getMaestroRemoto().consultarHashPorTipo(Maestro.PRESCRIPCION_FORMULA));
         } catch (Exception ex) {
         }
     }
