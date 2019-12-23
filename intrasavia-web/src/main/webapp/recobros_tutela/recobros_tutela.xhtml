@@ -1155,8 +1155,13 @@
                                                 <p:outputLabel value="Tecnología Solicitada" for="tecnologiaSolicitada" />
                                             </p:column>
                                             <p:column>
-                                                <p:inputText id="tecnologiaSolicitada" label="Tecnología Solicitada" value="#{recobrosTutelaBean.objeto.tecnologiaSolicitada}" size="30" maxlength="32" required="true">
-                                                </p:inputText>
+         
+                                                <p:selectOneMenu id="tecnologiaSolicitada" label="Tecnología Solicitada" required="true" value="#{recobrosTutelaBean.objeto.idTecnologiaSolicitada}" 
+                                                                 effect="fold" editable="fase" style="width: 170px;">
+                                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                    <f:selectItems value="#{recobrosTutelaBean.listaTiposTecnologiaSolicitada}" var="tecSolicitada" itemValue="#{tecSolicitada.id}" itemLabel="#{tecSolicitada.nombre}" itemDescription="#{tecSolicitada.descripcion}" />
+                                                </p:selectOneMenu>
+                                                
                                             </p:column>
                                             <p:column styleClass="ui-widget-header">
                                                 <p:outputLabel value="Fecha De Gestion" for="fechaGestion" />
@@ -1164,7 +1169,7 @@
                                             <p:column>   
                                                 <p:calendar id="fechaGestion" label="Fecha De Gestion" navigator="true" pattern="yyyy-MM-dd"  
                                                             value="#{recobrosTutelaBean.objeto.fechaGestion}" 
-                                                            size="30" maxlength="30" required="true">
+                                                            size="30" maxlength="30" >
                                                 </p:calendar>
                                             </p:column>
                                         </p:row>
@@ -1173,7 +1178,7 @@
                                                 <p:outputLabel value="Grupo De Riesgo De PTE" for="grupoRiesgo" />
                                             </p:column>
                                             <p:column>
-                                                <p:selectOneMenu id="grupoRiesgo" label="Grupo De Riesgo De PTE" required="true" value="#{recobrosTutelaBean.objeto.grupoRiesgo}" 
+                                                <p:selectOneMenu id="grupoRiesgo" label="Grupo De Riesgo De PTE" required="true" value="#{recobrosTutelaBean.objeto.idGrupoRiesgo}" 
                                                                  effect="fold" editable="fase" style="width: 170px;">
                                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                                     <f:selectItems value="#{recobrosTutelaBean.listaTiposGrupoDeRiesgo}" var="GRUPO_RIESGO_PACIENTE" itemValue="#{GRUPO_RIESGO_PACIENTE.id}" itemLabel="#{GRUPO_RIESGO_PACIENTE.nombre}" itemDescription="#{GRUPO_RIESGO_PACIENTE.descripcion}" />
@@ -1183,7 +1188,7 @@
                                                 <p:outputLabel value="Ambito" for="ambito" />
                                             </p:column>
                                             <p:column>
-                                                <p:selectOneMenu id="ambito" label="Ambito" required="true" value="#{recobrosTutelaBean.objeto.ambito}" 
+                                                <p:selectOneMenu id="ambito" label="Ambito" required="true" value="#{recobrosTutelaBean.objeto.idAmbito}" 
                                                                  effect="fold" editable="fase" style="width: 170px;">
                                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                                     <f:selectItems value="#{recobrosTutelaBean.listaTiposAmbito}" var="TIPO_AMBITO" itemValue="#{TIPO_AMBITO.id}" itemLabel="#{TIPO_AMBITO.nombre}" itemDescription="#{TIPO_AMBITO.descripcion}" />
@@ -1195,14 +1200,14 @@
                                                 <p:outputLabel value="Tutela Integra" for="tutelaIntegra" />
                                             </p:column>
                                             <p:column>
-                                                <p:inputText id="tutelaIntegra" label="Tutela Integra" value="#{recobrosTutelaBean.objeto.tutelaIntegra}" size="30" maxlength="32" required="true">
+                                                <p:inputText id="tutelaIntegra" label="Tutela Integra" value="#{recobrosTutelaBean.objeto.tutelaIntegra}" size="30" maxlength="32">
                                                 </p:inputText>
                                             </p:column>
                                             <p:column styleClass="ui-widget-header">
                                                 <p:outputLabel value="Radicado Judicial Del Fallo" for="redicadoJudicialFallo" />
                                             </p:column>
                                             <p:column>
-                                                <p:inputText id="redicadoJudicialFallo" label="Radicado Judicial Del Fallo" value="#{recobrosTutelaBean.objeto.redicadoJudicialFallo}" size="30" maxlength="32" required="true">
+                                                <p:inputText id="redicadoJudicialFallo" label="Radicado Judicial Del Fallo" value="#{recobrosTutelaBean.objeto.redicadoJudicialFallo}" size="30" maxlength="32" >
                                                 </p:inputText>
                                             </p:column>
                                         </p:row>
@@ -1211,14 +1216,16 @@
                                                 <p:outputLabel value="Fecha Del Fallo" for="fechaFallo" />
                                             </p:column>
                                             <p:column>
-                                                <p:inputText id="fechaFallo" label="Fecha Del Fallo" value="#{recobrosTutelaBean.objeto.fechaFallo}" size="30" maxlength="32" required="true">
-                                                </p:inputText>
+                                                <p:calendar id="fechaFallo" label="Fecha De Fallo" navigator="true" pattern="yyyy-MM-dd"  
+                                                            value="#{recobrosTutelaBean.objeto.fechaFallo}" 
+                                                            size="30" maxlength="30" >
+                                                </p:calendar>
                                             </p:column>
                                             <p:column styleClass="ui-widget-header">
                                                 <p:outputLabel value="Resumen Fallo" for="resumenFallo" />
                                             </p:column>
                                             <p:column>
-                                                <p:inputText id="resumenFallo" label="Resumen Fallo" value="#{recobrosTutelaBean.objeto.resumenFallo}" size="30" maxlength="32" required="true">
+                                                <p:inputText id="resumenFallo" label="Resumen Fallo" value="#{recobrosTutelaBean.objeto.resumenFallo}" size="30" maxlength="32">
                                                 </p:inputText>
                                             </p:column>
                                         </p:row>
@@ -1227,14 +1234,16 @@
                                                 <p:outputLabel value="Fecha Del Incidente/Sanción" for="fechaIncidente" />
                                             </p:column>
                                             <p:column>
-                                                <p:inputText id="fechaIncidente" label="Fecha Del Incidente/Sanción" value="#{recobrosTutelaBean.objeto.fechaIncidente}" size="30" maxlength="32" required="true">
-                                                </p:inputText>
+                                                <p:calendar id="fechaIncidente" label="Fecha Del Incidente/Sanción" navigator="true" pattern="yyyy-MM-dd"  
+                                                            value="#{recobrosTutelaBean.objeto.fechaIncidente}" 
+                                                            size="30" maxlength="30" >
+                                                </p:calendar>
                                             </p:column>
                                             <p:column styleClass="ui-widget-header">
                                                 <p:outputLabel value="Fallo En Plataforma" for="falloPlataforma" />
                                             </p:column>
                                             <p:column>
-                                                <p:selectOneMenu id="falloPlataforma" label="Fallo En Plataforma" required="true" value="#{recobrosTutelaBean.objeto.falloPlataforma}" 
+                                                <p:selectOneMenu id="falloPlataforma" label="Fallo En Plataforma" required="true" value="#{recobrosTutelaBean.objeto.idFalloPlataforma}" 
                                                                  effect="fold" editable="fase" style="width: 170px;">
                                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                                     <f:selectItems value="#{recobrosTutelaBean.listaTiposFallo}" var="TIPO_FALLO" itemValue="#{TIPO_FALLO.id}" itemLabel="#{TIPO_FALLO.nombre}" itemDescription="#{TIPO_FALLO.descripcion}" />
@@ -1246,7 +1255,7 @@
                                                 <p:outputLabel value="Tecnología Cubierta Por El Fallo" for="tecnologiaCubiertaFallo" />
                                             </p:column>
                                             <p:column>
-                                                <p:selectOneMenu id="tecnologiaCubiertaFallo" label="Fallo En Plataforma" required="true" value="#{recobrosTutelaBean.objeto.tecnologiaCubiertaFallo}" 
+                                                <p:selectOneMenu id="tecnologiaCubiertaFallo" label="Fallo En Plataforma" required="true" value="#{recobrosTutelaBean.objeto.idTecnologiaCubirtaFallo}" 
                                                                  effect="fold" editable="fase" style="width: 170px;">
                                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                                     <f:selectItems value="#{recobrosTutelaBean.listaTiposTecnologiaCubiertaFallo}" var="TECNOLOGIA_CUBIERTA_FALLO" itemValue="#{TECNOLOGIA_CUBIERTA_FALLO.id}" itemLabel="#{TECNOLOGIA_CUBIERTA_FALLO.nombre}" itemDescription="#{TECNOLOGIA_CUBIERTA_FALLO.descripcion}" />
@@ -1256,7 +1265,7 @@
                                                 <p:outputLabel value="Estado De La Tecnología En El Fallo De Tutela" for="estadoTecnologiaFallo" />
                                             </p:column>
                                             <p:column>
-                                                <p:selectOneMenu id="estadoTecnologiaFallo" label="Estado De La Tecnología En El Fallo De Tutela" required="true" value="#{recobrosTutelaBean.objeto.estadoTecnologiaFallo}" 
+                                                <p:selectOneMenu id="estadoTecnologiaFallo" label="Estado De La Tecnología En El Fallo De Tutela" required="true" value="#{recobrosTutelaBean.objeto.idEstadoTecnologiaFallo}" 
                                                                  effect="fold" editable="fase" style="width: 170px;">
                                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                                     <f:selectItems value="#{recobrosTutelaBean.listaTiposEstadoTecnologia}" var="TIPO_ESTADO_TECNOLOGIA" itemValue="#{TIPO_ESTADO_TECNOLOGIA.id}" itemLabel="#{TIPO_ESTADO_TECNOLOGIA.nombre}" itemDescription="#{TIPO_ESTADO_TECNOLOGIA.descripcion}" />
@@ -1269,7 +1278,7 @@
                                             </p:column>
                                             <p:column>
                                                 <p:inputText id="dxTutela" label="Diagnostico Tutela" value="#{recobrosTutelaBean.objeto.dxTutela}" 
-                                                             size="30" maxlength="32" required="true">
+                                                             size="30" maxlength="32">
                                                 </p:inputText>
                                             </p:column>
                                         </p:row>
@@ -1278,16 +1287,18 @@
                                                 <p:outputLabel value="Prescripción Formulario" for="prescripcionFormula" />
                                             </p:column>
                                             <p:column>
-                                                <p:inputText id="prescripcionFormula" label="Prescripción Formulario" value="#{recobrosTutelaBean.objeto.prescripcionFormula}" 
-                                                             size="30" maxlength="32" required="true">
-                                                </p:inputText>
+                                                  <p:selectOneMenu id="prescripcionFormula" label="Prescripción Formulario" required="true" value="#{recobrosTutelaBean.objeto.idPrescripcionFormula}" 
+                                                                 effect="fold" editable="fase" style="width: 170px;">
+                                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                    <f:selectItems value="#{recobrosTutelaBean.listaTiposPrescripcionFormula}" var="TIPO_PRESCRIPCION" itemValue="#{TIPO_PRESCRIPCION.id}" itemLabel="#{TIPO_PRESCRIPCION.nombre}" itemDescription="#{TIPO_PRESCRIPCION.descripcion}" />
+                                                </p:selectOneMenu>
                                             </p:column>
                                             <p:column styleClass="ui-widget-header">
                                                 <p:outputLabel value="Numero Prescripcion Mipres" for="numeroPrescripcionMipres" />
                                             </p:column>
                                             <p:column>
                                                 <p:inputText id="numeroPrescripcionMipres" label="Numero Prescripcion Mipres" value="#{recobrosTutelaBean.objeto.numeroPrescripcionMipres}" 
-                                                             size="30" maxlength="32" required="true">
+                                                             size="30" maxlength="32" >
                                                 </p:inputText>
                                             </p:column>
                                         </p:row>
@@ -1295,17 +1306,18 @@
                                             <p:column styleClass="ui-widget-header">
                                                 <p:outputLabel value="Fecha De La Prescripcion" for="fechaPrescripcion" />
                                             </p:column>
-                                            <p:column>
-                                                <p:inputText id="fechaPrescripcion" label="Fecha De La Prescripcion" value="#{recobrosTutelaBean.objeto.fechaPrescripcion}" 
-                                                             size="30" maxlength="32" required="true">
-                                                </p:inputText>
+                                            <p:column>    
+                                                <p:calendar id="fechaPrescripcion" label="Fecha De La Prescripcion" navigator="true" pattern="yyyy-MM-dd"  
+                                                            value="#{recobrosTutelaBean.objeto.fechaPrescripcion}" 
+                                                            size="30" maxlength="30" >
+                                                </p:calendar>
                                             </p:column>
                                             <p:column styleClass="ui-widget-header">
                                                 <p:outputLabel value="Detalle De La Prescripcion" for="detallePrescripcion" />
                                             </p:column>
                                             <p:column>
                                                 <p:inputText id="detallePrescripcion" label="Detalle De La Prescripcion" value="#{recobrosTutelaBean.objeto.detallePrescripcion}" 
-                                                             size="30" maxlength="32" required="true">
+                                                             size="30" maxlength="32" >
                                                 </p:inputText>
                                             </p:column>
                                         </p:row>
@@ -1314,7 +1326,7 @@
                                                 <p:outputLabel value="Decision Del Evaluador" for="decisionEvaluadorIntegra" />
                                             </p:column>
                                             <p:column>
-                                                <p:selectOneMenu id="decisionEvaluadorIntegra" label="Decision Del Evaluador" required="true" value="#{recobrosTutelaBean.objeto.decisionEvaluadorIntegra}" 
+                                                <p:selectOneMenu id="decisionEvaluadorIntegra" label="Decision Del Evaluador" required="true" value="#{recobrosTutelaBean.objeto.idDecisionEvaluadorIntegra}" 
                                                                  effect="fold" editable="fase" style="width: 170px;">
                                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                                     <f:selectItems value="#{recobrosTutelaBean.listaDecisionDelEvaluador}" var="DECICISION_EVALUADOR_INTEGRA" itemValue="#{DECICISION_EVALUADOR_INTEGRA.id}" itemLabel="#{DECICISION_EVALUADOR_INTEGRA.nombre}" itemDescription="#{DECICISION_EVALUADOR_INTEGRA.descripcion}" />
@@ -1325,7 +1337,7 @@
                                             </p:column>
                                             <p:column>
                                                 <p:inputText id="entrega" label="Entrega" value="#{recobrosTutelaBean.objeto.entrega}" 
-                                                             size="30" maxlength="32" required="true">
+                                                             size="30" maxlength="32" >
                                                 </p:inputText>
                                             </p:column>
                                         </p:row>
@@ -1335,7 +1347,7 @@
                                             </p:column>
                                             <p:column>
                                                 <p:inputText id="tiempoCubierto" label="Tiempo Cubierto Por La Prescripción" value="#{recobrosTutelaBean.objeto.tiempoCubierto}" 
-                                                             size="30" maxlength="32" required="true">
+                                                             size="30" maxlength="32" >
                                                 </p:inputText>
                                             </p:column>
                                             <p:column styleClass="ui-widget-header">
@@ -1343,7 +1355,7 @@
                                             </p:column>
                                             <p:column>
                                                 <p:inputText id="prescripcionCubreHasta" label="La Prescripcion Cubre Hasta" value="#{recobrosTutelaBean.objeto.prescripcionCubreHasta}" 
-                                                             size="30" maxlength="32" required="true">
+                                                             size="30" maxlength="32" >
                                                 </p:inputText>
                                             </p:column>
                                         </p:row>
@@ -1353,15 +1365,15 @@
                                             </p:column>
                                             <p:column>
                                                 <p:inputText id="resumenClinico" label="Resumen Clinico" value="#{recobrosTutelaBean.objeto.resumenClinico}" 
-                                                             size="30" maxlength="32" required="true">
+                                                             size="30" maxlength="32" >
                                                 </p:inputText>
                                             </p:column>
                                             <p:column styleClass="ui-widget-header">
                                                 <p:outputLabel value="Gestor" for="gestor" />
                                             </p:column>
                                             <p:column>
-                                                <p:inputText id="gestor" label="Gestor" value="#{recobrosTutelaBean.objeto.gestor}" 
-                                                             size="30" maxlength="32" required="true">
+                                                <p:inputText id="gestor" label="Gestor" value="#{recobrosTutelaBean.objeto.gestor.nombre}" 
+                                                             size="30" maxlength="32" >
                                                 </p:inputText>
                                             </p:column>
                                         </p:row>
@@ -1382,7 +1394,7 @@
                                             </p:column>
                                             <p:column>
                                                 <p:inputText id="fechaHoraGestionQf" label="Fecha Y Hora De Gestión Por QF/R" value="#{recobrosTutelaBean.objeto.fechaHoraGestionQf}" 
-                                                             size="30" maxlength="32" required="true">
+                                                             size="30" maxlength="32" >
                                                 </p:inputText>
                                             </p:column>
                                             <p:column styleClass="ui-widget-header">
@@ -1390,7 +1402,7 @@
                                             </p:column>
                                             <p:column>
                                                 <p:inputText id="evaluador" label="Evaluador (R/QF)" value="#{recobrosTutelaBean.objeto.evaluador}" 
-                                                             size="30" maxlength="32" required="true">
+                                                             size="30" maxlength="32" >
                                                 </p:inputText>
                                             </p:column>
                                         </p:row>
@@ -1400,7 +1412,7 @@
                                             </p:column>
                                             <p:column>
                                                 <p:inputText id="indicacionesInvima" label="Indicación Invima/Unirs" value="#{recobrosTutelaBean.objeto.indicacionesInvima}" 
-                                                             size="30" maxlength="32" required="true">
+                                                             size="30" maxlength="32" >
                                                 </p:inputText>
                                             </p:column>
                                             <p:column styleClass="ui-widget-header">
@@ -1408,7 +1420,7 @@
                                             </p:column>
                                             <p:column>
                                                 <p:inputText id="argumentoFinal" label="Argumento Final En Mipres Recobro" value="#{recobrosTutelaBean.objeto.argumentoFinal}" 
-                                                             size="30" maxlength="32" required="true">
+                                                             size="30" maxlength="32" >
                                                 </p:inputText>
                                             </p:column>
                                         </p:row>
@@ -1429,7 +1441,7 @@
                                             </p:column>
                                             <p:column>
                                                 <p:inputText id="medicoAuditor" label="Medico Auditor Asignado" value="#{recobrosTutelaBean.objeto.medicoAuditor}" 
-                                                             size="30" maxlength="32" required="true">
+                                                             size="30" maxlength="32" >
                                                 </p:inputText>
                                             </p:column>
                                             <p:column styleClass="ui-widget-header">
@@ -1437,7 +1449,7 @@
                                             </p:column>
                                             <p:column>
                                                 <p:inputText id="registroMipres" label="Registro Mipres Rol Recobrante" value="#{recobrosTutelaBean.objeto.registroMipres}" 
-                                                             size="30" maxlength="32" required="true">
+                                                             size="30" maxlength="32" >
                                                 </p:inputText>
                                             </p:column>
                                         </p:row>
@@ -1459,7 +1471,7 @@
                                             </p:column>
                                             <p:column>
                                                 <p:inputText id="fechaHoraGestionMedicoAuditor" label="Fecha Y Hora Gestion Del Medico Auditor" value="#{recobrosTutelaBean.objeto.fechaHoraGestionMedicoAuditor}" 
-                                                             size="30" maxlength="32" required="true">
+                                                             size="30" maxlength="32">
                                                 </p:inputText>
                                             </p:column>
                                             <p:column styleClass="ui-widget-header">
@@ -1477,7 +1489,7 @@
                                             </p:column>
                                             <p:column>
                                                 <p:inputText id="controlGestion" label="Control De Gestión" value="#{recobrosTutelaBean.objeto.controlGestion}" 
-                                                             size="30" maxlength="32" required="true">
+                                                             size="30" maxlength="32" >
                                                 </p:inputText>
                                             </p:column>
                                             <p:column styleClass="ui-widget-header">
@@ -1485,7 +1497,7 @@
                                             </p:column>
                                             <p:column>
                                                 <p:inputText id="observaciones" label="Observaciones" value="#{recobrosTutelaBean.objeto.observaciones}" 
-                                                             size="30" maxlength="32" required="true">
+                                                             size="30" maxlength="32" >
                                                 </p:inputText>
                                             </p:column>
                                         </p:row>
