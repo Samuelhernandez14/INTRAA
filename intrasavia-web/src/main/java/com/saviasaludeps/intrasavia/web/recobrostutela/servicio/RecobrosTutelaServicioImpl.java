@@ -76,14 +76,18 @@ public class RecobrosTutelaServicioImpl extends AccionesBO implements RecobrosTu
 
     private void listar(RecobrosTutelaBean bean) {
         try {
-            //int idUsuario =1003;
-            //int idPerfil = bean.getConexion().getUsuario().getPerfil().getId();
-           // bean.getParamConsulta().getFiltros().put("idUsuario", idUsuario ); 
+            
+            asignarFiltrosConsulta(bean);
             bean.getParamConsulta().setCantidadRegistros(getRecobroTutelaRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistros(getRecobroTutelaRemoto().consultarLista(bean.getParamConsulta()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
+    }
+    
+    private void asignarFiltrosConsulta(RecobrosTutelaBean bean){
+      int idUsuario = bean.getConexion().getUsuario().getId();
+      bean.getParamConsulta().getFiltros().put("idUsuario", idUsuario ); 
     }
 
     private void ver(RecobrosTutelaBean bean) {
