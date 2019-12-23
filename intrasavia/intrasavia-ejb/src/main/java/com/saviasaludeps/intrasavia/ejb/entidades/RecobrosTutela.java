@@ -25,61 +25,61 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author amazo
+ * @author Admin}
  */
 @Entity
 @Table(name = "recobros_tutela")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "RecobrosTutela.findAll", query = "SELECT r FROM RecobrosTutela r"),
-    @NamedQuery(name = "RecobrosTutela.findById", query = "SELECT r FROM RecobrosTutela r WHERE r.id = :id"),
-    @NamedQuery(name = "RecobrosTutela.findByFechaAuto", query = "SELECT r FROM RecobrosTutela r WHERE r.fechaAuto = :fechaAuto"),
-    @NamedQuery(name = "RecobrosTutela.findByAutorizacion", query = "SELECT r FROM RecobrosTutela r WHERE r.autorizacion = :autorizacion"),
-    @NamedQuery(name = "RecobrosTutela.findByRegimen", query = "SELECT r FROM RecobrosTutela r WHERE r.regimen = :regimen"),
-    @NamedQuery(name = "RecobrosTutela.findByTipoDocumento", query = "SELECT r FROM RecobrosTutela r WHERE r.tipoDocumento = :tipoDocumento"),
-    @NamedQuery(name = "RecobrosTutela.findByDocumentoAfiliado", query = "SELECT r FROM RecobrosTutela r WHERE r.documentoAfiliado = :documentoAfiliado"),
-    @NamedQuery(name = "RecobrosTutela.findByPrimerNombre", query = "SELECT r FROM RecobrosTutela r WHERE r.primerNombre = :primerNombre"),
-    @NamedQuery(name = "RecobrosTutela.findBySegundoNombre", query = "SELECT r FROM RecobrosTutela r WHERE r.segundoNombre = :segundoNombre"),
-    @NamedQuery(name = "RecobrosTutela.findByPrimerApellido", query = "SELECT r FROM RecobrosTutela r WHERE r.primerApellido = :primerApellido"),
-    @NamedQuery(name = "RecobrosTutela.findBySegundoApellido", query = "SELECT r FROM RecobrosTutela r WHERE r.segundoApellido = :segundoApellido"),
-    @NamedQuery(name = "RecobrosTutela.findByCodSexo", query = "SELECT r FROM RecobrosTutela r WHERE r.codSexo = :codSexo"),
-    @NamedQuery(name = "RecobrosTutela.findByFechaNacimiento", query = "SELECT r FROM RecobrosTutela r WHERE r.fechaNacimiento = :fechaNacimiento"),
-    @NamedQuery(name = "RecobrosTutela.findByMunicipio", query = "SELECT r FROM RecobrosTutela r WHERE r.municipio = :municipio"),
-    @NamedQuery(name = "RecobrosTutela.findByRegion", query = "SELECT r FROM RecobrosTutela r WHERE r.region = :region"),
-    @NamedQuery(name = "RecobrosTutela.findByCobertura", query = "SELECT r FROM RecobrosTutela r WHERE r.cobertura = :cobertura"),
-    @NamedQuery(name = "RecobrosTutela.findByPrioridad", query = "SELECT r FROM RecobrosTutela r WHERE r.prioridad = :prioridad"),
-    @NamedQuery(name = "RecobrosTutela.findByRazonSocialIpsOrigen", query = "SELECT r FROM RecobrosTutela r WHERE r.razonSocialIpsOrigen = :razonSocialIpsOrigen"),
-    @NamedQuery(name = "RecobrosTutela.findByMunicipioIpsOrigen", query = "SELECT r FROM RecobrosTutela r WHERE r.municipioIpsOrigen = :municipioIpsOrigen"),
-    @NamedQuery(name = "RecobrosTutela.findByRegionIpsOrigen", query = "SELECT r FROM RecobrosTutela r WHERE r.regionIpsOrigen = :regionIpsOrigen"),
-    @NamedQuery(name = "RecobrosTutela.findByRazonSocialIpsAsignada", query = "SELECT r FROM RecobrosTutela r WHERE r.razonSocialIpsAsignada = :razonSocialIpsAsignada"),
-    @NamedQuery(name = "RecobrosTutela.findByMunicipioIpsAsignada", query = "SELECT r FROM RecobrosTutela r WHERE r.municipioIpsAsignada = :municipioIpsAsignada"),
-    @NamedQuery(name = "RecobrosTutela.findByRegionIpsAsignada", query = "SELECT r FROM RecobrosTutela r WHERE r.regionIpsAsignada = :regionIpsAsignada"),
-    @NamedQuery(name = "RecobrosTutela.findByCodDx", query = "SELECT r FROM RecobrosTutela r WHERE r.codDx = :codDx"),
-    @NamedQuery(name = "RecobrosTutela.findByDiagnostico", query = "SELECT r FROM RecobrosTutela r WHERE r.diagnostico = :diagnostico"),
-    @NamedQuery(name = "RecobrosTutela.findByTecnologia", query = "SELECT r FROM RecobrosTutela r WHERE r.tecnologia = :tecnologia"),
-    @NamedQuery(name = "RecobrosTutela.findByCostoTotal", query = "SELECT r FROM RecobrosTutela r WHERE r.costoTotal = :costoTotal"),
-    @NamedQuery(name = "RecobrosTutela.findByCantidadServicios", query = "SELECT r FROM RecobrosTutela r WHERE r.cantidadServicios = :cantidadServicios"),
-    @NamedQuery(name = "RecobrosTutela.findByFechaGestion", query = "SELECT r FROM RecobrosTutela r WHERE r.fechaGestion = :fechaGestion"),
-    @NamedQuery(name = "RecobrosTutela.findByTutelaIntegra", query = "SELECT r FROM RecobrosTutela r WHERE r.tutelaIntegra = :tutelaIntegra"),
-    @NamedQuery(name = "RecobrosTutela.findByRedicadoJudicialFallo", query = "SELECT r FROM RecobrosTutela r WHERE r.redicadoJudicialFallo = :redicadoJudicialFallo"),
-    @NamedQuery(name = "RecobrosTutela.findByFechaFallo", query = "SELECT r FROM RecobrosTutela r WHERE r.fechaFallo = :fechaFallo"),
-    @NamedQuery(name = "RecobrosTutela.findByResumenFallo", query = "SELECT r FROM RecobrosTutela r WHERE r.resumenFallo = :resumenFallo"),
-    @NamedQuery(name = "RecobrosTutela.findByFechaIncidente", query = "SELECT r FROM RecobrosTutela r WHERE r.fechaIncidente = :fechaIncidente"),
-    @NamedQuery(name = "RecobrosTutela.findByDxTutela", query = "SELECT r FROM RecobrosTutela r WHERE r.dxTutela = :dxTutela"),
-    @NamedQuery(name = "RecobrosTutela.findByNumeroPrescripcionMipres", query = "SELECT r FROM RecobrosTutela r WHERE r.numeroPrescripcionMipres = :numeroPrescripcionMipres"),
-    @NamedQuery(name = "RecobrosTutela.findByFechaPrescripcion", query = "SELECT r FROM RecobrosTutela r WHERE r.fechaPrescripcion = :fechaPrescripcion"),
-    @NamedQuery(name = "RecobrosTutela.findByDetallePrescripcion", query = "SELECT r FROM RecobrosTutela r WHERE r.detallePrescripcion = :detallePrescripcion"),
-    @NamedQuery(name = "RecobrosTutela.findByEntrega", query = "SELECT r FROM RecobrosTutela r WHERE r.entrega = :entrega"),
-    @NamedQuery(name = "RecobrosTutela.findByTiempoCubierto", query = "SELECT r FROM RecobrosTutela r WHERE r.tiempoCubierto = :tiempoCubierto"),
-    @NamedQuery(name = "RecobrosTutela.findByPrescripcionCubreHasta", query = "SELECT r FROM RecobrosTutela r WHERE r.prescripcionCubreHasta = :prescripcionCubreHasta"),
-    @NamedQuery(name = "RecobrosTutela.findByResumenClinico", query = "SELECT r FROM RecobrosTutela r WHERE r.resumenClinico = :resumenClinico"),
-    @NamedQuery(name = "RecobrosTutela.findByFechaHoraGestionQf", query = "SELECT r FROM RecobrosTutela r WHERE r.fechaHoraGestionQf = :fechaHoraGestionQf"),
-    @NamedQuery(name = "RecobrosTutela.findByIndicacionesInvima", query = "SELECT r FROM RecobrosTutela r WHERE r.indicacionesInvima = :indicacionesInvima"),
-    @NamedQuery(name = "RecobrosTutela.findByArgumentoFinal", query = "SELECT r FROM RecobrosTutela r WHERE r.argumentoFinal = :argumentoFinal"),
-    @NamedQuery(name = "RecobrosTutela.findByRegistroMipres", query = "SELECT r FROM RecobrosTutela r WHERE r.registroMipres = :registroMipres"),
-    @NamedQuery(name = "RecobrosTutela.findByFechaHoraGestionMedicoAuditor", query = "SELECT r FROM RecobrosTutela r WHERE r.fechaHoraGestionMedicoAuditor = :fechaHoraGestionMedicoAuditor"),
-    @NamedQuery(name = "RecobrosTutela.findByCorreosEnviadosGestion", query = "SELECT r FROM RecobrosTutela r WHERE r.correosEnviadosGestion = :correosEnviadosGestion"),
-    @NamedQuery(name = "RecobrosTutela.findByObservaciones", query = "SELECT r FROM RecobrosTutela r WHERE r.observaciones = :observaciones")})
+    @NamedQuery(name = "RecobrosTutela.findAll", query = "SELECT r FROM RecobrosTutela r")
+    , @NamedQuery(name = "RecobrosTutela.findById", query = "SELECT r FROM RecobrosTutela r WHERE r.id = :id")
+    , @NamedQuery(name = "RecobrosTutela.findByFechaAuto", query = "SELECT r FROM RecobrosTutela r WHERE r.fechaAuto = :fechaAuto")
+    , @NamedQuery(name = "RecobrosTutela.findByAutorizacion", query = "SELECT r FROM RecobrosTutela r WHERE r.autorizacion = :autorizacion")
+    , @NamedQuery(name = "RecobrosTutela.findByRegimen", query = "SELECT r FROM RecobrosTutela r WHERE r.regimen = :regimen")
+    , @NamedQuery(name = "RecobrosTutela.findByTipoDocumento", query = "SELECT r FROM RecobrosTutela r WHERE r.tipoDocumento = :tipoDocumento")
+    , @NamedQuery(name = "RecobrosTutela.findByDocumentoAfiliado", query = "SELECT r FROM RecobrosTutela r WHERE r.documentoAfiliado = :documentoAfiliado")
+    , @NamedQuery(name = "RecobrosTutela.findByPrimerNombre", query = "SELECT r FROM RecobrosTutela r WHERE r.primerNombre = :primerNombre")
+    , @NamedQuery(name = "RecobrosTutela.findBySegundoNombre", query = "SELECT r FROM RecobrosTutela r WHERE r.segundoNombre = :segundoNombre")
+    , @NamedQuery(name = "RecobrosTutela.findByPrimerApellido", query = "SELECT r FROM RecobrosTutela r WHERE r.primerApellido = :primerApellido")
+    , @NamedQuery(name = "RecobrosTutela.findBySegundoApellido", query = "SELECT r FROM RecobrosTutela r WHERE r.segundoApellido = :segundoApellido")
+    , @NamedQuery(name = "RecobrosTutela.findByCodSexo", query = "SELECT r FROM RecobrosTutela r WHERE r.codSexo = :codSexo")
+    , @NamedQuery(name = "RecobrosTutela.findByFechaNacimiento", query = "SELECT r FROM RecobrosTutela r WHERE r.fechaNacimiento = :fechaNacimiento")
+    , @NamedQuery(name = "RecobrosTutela.findByMunicipio", query = "SELECT r FROM RecobrosTutela r WHERE r.municipio = :municipio")
+    , @NamedQuery(name = "RecobrosTutela.findByRegion", query = "SELECT r FROM RecobrosTutela r WHERE r.region = :region")
+    , @NamedQuery(name = "RecobrosTutela.findByCobertura", query = "SELECT r FROM RecobrosTutela r WHERE r.cobertura = :cobertura")
+    , @NamedQuery(name = "RecobrosTutela.findByPrioridad", query = "SELECT r FROM RecobrosTutela r WHERE r.prioridad = :prioridad")
+    , @NamedQuery(name = "RecobrosTutela.findByRazonSocialIpsOrigen", query = "SELECT r FROM RecobrosTutela r WHERE r.razonSocialIpsOrigen = :razonSocialIpsOrigen")
+    , @NamedQuery(name = "RecobrosTutela.findByMunicipioIpsOrigen", query = "SELECT r FROM RecobrosTutela r WHERE r.municipioIpsOrigen = :municipioIpsOrigen")
+    , @NamedQuery(name = "RecobrosTutela.findByRegionIpsOrigen", query = "SELECT r FROM RecobrosTutela r WHERE r.regionIpsOrigen = :regionIpsOrigen")
+    , @NamedQuery(name = "RecobrosTutela.findByRazonSocialIpsAsignada", query = "SELECT r FROM RecobrosTutela r WHERE r.razonSocialIpsAsignada = :razonSocialIpsAsignada")
+    , @NamedQuery(name = "RecobrosTutela.findByMunicipioIpsAsignada", query = "SELECT r FROM RecobrosTutela r WHERE r.municipioIpsAsignada = :municipioIpsAsignada")
+    , @NamedQuery(name = "RecobrosTutela.findByRegionIpsAsignada", query = "SELECT r FROM RecobrosTutela r WHERE r.regionIpsAsignada = :regionIpsAsignada")
+    , @NamedQuery(name = "RecobrosTutela.findByCodDx", query = "SELECT r FROM RecobrosTutela r WHERE r.codDx = :codDx")
+    , @NamedQuery(name = "RecobrosTutela.findByDiagnostico", query = "SELECT r FROM RecobrosTutela r WHERE r.diagnostico = :diagnostico")
+    , @NamedQuery(name = "RecobrosTutela.findByTecnologia", query = "SELECT r FROM RecobrosTutela r WHERE r.tecnologia = :tecnologia")
+    , @NamedQuery(name = "RecobrosTutela.findByCostoTotal", query = "SELECT r FROM RecobrosTutela r WHERE r.costoTotal = :costoTotal")
+    , @NamedQuery(name = "RecobrosTutela.findByCantidadServicios", query = "SELECT r FROM RecobrosTutela r WHERE r.cantidadServicios = :cantidadServicios")
+    , @NamedQuery(name = "RecobrosTutela.findByFechaGestion", query = "SELECT r FROM RecobrosTutela r WHERE r.fechaGestion = :fechaGestion")
+    , @NamedQuery(name = "RecobrosTutela.findByTutelaIntegra", query = "SELECT r FROM RecobrosTutela r WHERE r.tutelaIntegra = :tutelaIntegra")
+    , @NamedQuery(name = "RecobrosTutela.findByRedicadoJudicialFallo", query = "SELECT r FROM RecobrosTutela r WHERE r.redicadoJudicialFallo = :redicadoJudicialFallo")
+    , @NamedQuery(name = "RecobrosTutela.findByFechaFallo", query = "SELECT r FROM RecobrosTutela r WHERE r.fechaFallo = :fechaFallo")
+    , @NamedQuery(name = "RecobrosTutela.findByResumenFallo", query = "SELECT r FROM RecobrosTutela r WHERE r.resumenFallo = :resumenFallo")
+    , @NamedQuery(name = "RecobrosTutela.findByFechaIncidente", query = "SELECT r FROM RecobrosTutela r WHERE r.fechaIncidente = :fechaIncidente")
+    , @NamedQuery(name = "RecobrosTutela.findByDxTutela", query = "SELECT r FROM RecobrosTutela r WHERE r.dxTutela = :dxTutela")
+    , @NamedQuery(name = "RecobrosTutela.findByNumeroPrescripcionMipres", query = "SELECT r FROM RecobrosTutela r WHERE r.numeroPrescripcionMipres = :numeroPrescripcionMipres")
+    , @NamedQuery(name = "RecobrosTutela.findByFechaPrescripcion", query = "SELECT r FROM RecobrosTutela r WHERE r.fechaPrescripcion = :fechaPrescripcion")
+    , @NamedQuery(name = "RecobrosTutela.findByDetallePrescripcion", query = "SELECT r FROM RecobrosTutela r WHERE r.detallePrescripcion = :detallePrescripcion")
+    , @NamedQuery(name = "RecobrosTutela.findByEntrega", query = "SELECT r FROM RecobrosTutela r WHERE r.entrega = :entrega")
+    , @NamedQuery(name = "RecobrosTutela.findByTiempoCubierto", query = "SELECT r FROM RecobrosTutela r WHERE r.tiempoCubierto = :tiempoCubierto")
+    , @NamedQuery(name = "RecobrosTutela.findByPrescripcionCubreHasta", query = "SELECT r FROM RecobrosTutela r WHERE r.prescripcionCubreHasta = :prescripcionCubreHasta")
+    , @NamedQuery(name = "RecobrosTutela.findByResumenClinico", query = "SELECT r FROM RecobrosTutela r WHERE r.resumenClinico = :resumenClinico")
+    , @NamedQuery(name = "RecobrosTutela.findByFechaHoraGestionQf", query = "SELECT r FROM RecobrosTutela r WHERE r.fechaHoraGestionQf = :fechaHoraGestionQf")
+    , @NamedQuery(name = "RecobrosTutela.findByIndicacionesInvima", query = "SELECT r FROM RecobrosTutela r WHERE r.indicacionesInvima = :indicacionesInvima")
+    , @NamedQuery(name = "RecobrosTutela.findByArgumentoFinal", query = "SELECT r FROM RecobrosTutela r WHERE r.argumentoFinal = :argumentoFinal")
+    , @NamedQuery(name = "RecobrosTutela.findByRegistroMipres", query = "SELECT r FROM RecobrosTutela r WHERE r.registroMipres = :registroMipres")
+    , @NamedQuery(name = "RecobrosTutela.findByFechaHoraGestionMedicoAuditor", query = "SELECT r FROM RecobrosTutela r WHERE r.fechaHoraGestionMedicoAuditor = :fechaHoraGestionMedicoAuditor")
+    , @NamedQuery(name = "RecobrosTutela.findByCorreosEnviadosGestion", query = "SELECT r FROM RecobrosTutela r WHERE r.correosEnviadosGestion = :correosEnviadosGestion")
+    , @NamedQuery(name = "RecobrosTutela.findByObservaciones", query = "SELECT r FROM RecobrosTutela r WHERE r.observaciones = :observaciones")})
 public class RecobrosTutela implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -175,9 +175,9 @@ public class RecobrosTutela implements Serializable {
     @Size(max = 45)
     @Column(name = "redicado_judicial_fallo")
     private String redicadoJudicialFallo;
-    @Size(max = 45)
     @Column(name = "fecha_fallo")
-    private String fechaFallo;
+    @Temporal(TemporalType.DATE)
+    private Date fechaFallo;
     @Size(max = 250)
     @Column(name = "resumen_fallo")
     private String resumenFallo;
@@ -229,24 +229,21 @@ public class RecobrosTutela implements Serializable {
     @Size(max = 250)
     @Column(name = "observaciones")
     private String observaciones;
-    @JoinColumn(name = "decision_recobro", referencedColumnName = "id")
-    @ManyToOne
-    private Maestros decisionRecobro;
     @JoinColumn(name = "tecnologia_solicitada", referencedColumnName = "id")
     @ManyToOne
     private Maestros tecnologiaSolicitada;
-    @JoinColumn(name = "control_gestion", referencedColumnName = "id")
+    @JoinColumn(name = "decision_recobro", referencedColumnName = "id")
     @ManyToOne
-    private Maestros controlGestion;
-    @JoinColumn(name = "evaluador", referencedColumnName = "id")
-    @ManyToOne
-    private Usuarios evaluador;
-    @JoinColumn(name = "medico_auditor", referencedColumnName = "id")
-    @ManyToOne
-    private Usuarios medicoAuditor;
+    private Maestros decisionRecobro;
     @JoinColumn(name = "gestor", referencedColumnName = "id")
     @ManyToOne
     private Usuarios gestor;
+    @JoinColumn(name = "medico_auditor", referencedColumnName = "id")
+    @ManyToOne
+    private Usuarios medicoAuditor;
+    @JoinColumn(name = "control_gestion", referencedColumnName = "id")
+    @ManyToOne
+    private Maestros controlGestion;
     @JoinColumn(name = "grupo_riesgo", referencedColumnName = "id")
     @ManyToOne
     private Maestros grupoRiesgo;
@@ -259,6 +256,9 @@ public class RecobrosTutela implements Serializable {
     @JoinColumn(name = "tecnologia_cubierta_fallo", referencedColumnName = "id")
     @ManyToOne
     private Maestros tecnologiaCubiertaFallo;
+    @JoinColumn(name = "evaluador", referencedColumnName = "id")
+    @ManyToOne
+    private Usuarios evaluador;
     @JoinColumn(name = "estado_tecnologia_fallo", referencedColumnName = "id")
     @ManyToOne
     private Maestros estadoTecnologiaFallo;
@@ -519,11 +519,11 @@ public class RecobrosTutela implements Serializable {
         this.redicadoJudicialFallo = redicadoJudicialFallo;
     }
 
-    public String getFechaFallo() {
+    public Date getFechaFallo() {
         return fechaFallo;
     }
 
-    public void setFechaFallo(String fechaFallo) {
+    public void setFechaFallo(Date fechaFallo) {
         this.fechaFallo = fechaFallo;
     }
 
@@ -663,14 +663,6 @@ public class RecobrosTutela implements Serializable {
         this.observaciones = observaciones;
     }
 
-    public Maestros getDecisionRecobro() {
-        return decisionRecobro;
-    }
-
-    public void setDecisionRecobro(Maestros decisionRecobro) {
-        this.decisionRecobro = decisionRecobro;
-    }
-
     public Maestros getTecnologiaSolicitada() {
         return tecnologiaSolicitada;
     }
@@ -679,20 +671,20 @@ public class RecobrosTutela implements Serializable {
         this.tecnologiaSolicitada = tecnologiaSolicitada;
     }
 
-    public Maestros getControlGestion() {
-        return controlGestion;
+    public Maestros getDecisionRecobro() {
+        return decisionRecobro;
     }
 
-    public void setControlGestion(Maestros controlGestion) {
-        this.controlGestion = controlGestion;
+    public void setDecisionRecobro(Maestros decisionRecobro) {
+        this.decisionRecobro = decisionRecobro;
     }
 
-    public Usuarios getEvaluador() {
-        return evaluador;
+    public Usuarios getGestor() {
+        return gestor;
     }
 
-    public void setEvaluador(Usuarios evaluador) {
-        this.evaluador = evaluador;
+    public void setGestor(Usuarios gestor) {
+        this.gestor = gestor;
     }
 
     public Usuarios getMedicoAuditor() {
@@ -703,12 +695,12 @@ public class RecobrosTutela implements Serializable {
         this.medicoAuditor = medicoAuditor;
     }
 
-    public Usuarios getGestor() {
-        return gestor;
+    public Maestros getControlGestion() {
+        return controlGestion;
     }
 
-    public void setGestor(Usuarios gestor) {
-        this.gestor = gestor;
+    public void setControlGestion(Maestros controlGestion) {
+        this.controlGestion = controlGestion;
     }
 
     public Maestros getGrupoRiesgo() {
@@ -741,6 +733,14 @@ public class RecobrosTutela implements Serializable {
 
     public void setTecnologiaCubiertaFallo(Maestros tecnologiaCubiertaFallo) {
         this.tecnologiaCubiertaFallo = tecnologiaCubiertaFallo;
+    }
+
+    public Usuarios getEvaluador() {
+        return evaluador;
+    }
+
+    public void setEvaluador(Usuarios evaluador) {
+        this.evaluador = evaluador;
     }
 
     public Maestros getEstadoTecnologiaFallo() {
