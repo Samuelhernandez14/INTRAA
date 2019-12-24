@@ -466,16 +466,48 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
         if (ent.getIdMedicoAuditor() != null) {
             obj.setMedicoAuditor(new Usuarios(ent.getIdMedicoAuditor()));
         }
-        obj.setGestor(new Usuarios(ent.getIdGestor()));
-        obj.setControlGestion(new Maestros(ent.getIdEstado()));
-        obj.setGrupoRiesgo(new Maestros(ent.getIdGrupoRiesgo()));
-        obj.setAmbito(new Maestros(ent.getIdAmbito()));
-        obj.setTecnologiaCubiertaFallo(new Maestros(ent.getIdTecnologiaCubirtaFallo()));
-        obj.setFalloPlataforma(new Maestros(ent.getIdFalloPlataforma()));
-        obj.setEstadoTecnologiaFallo(new Maestros(ent.getIdEstadoTecnologiaFallo()));
-        obj.setDecisionEvaluadorIntegra(new Maestros(ent.getIdDecisionEvaluadorIntegra()));
-        obj.setTecnologiaSolicitada(new Maestros(ent.getIdTecnologiaSolicitada()));
-        obj.setPrescripcionFormula(new Maestros(ent.getIdPrescripcionFormula()));
+
+        if (ent.getIdGestor() != null) {
+            obj.setGestor(new Usuarios(ent.getIdGestor()));
+        }
+
+        if (ent.getIdEstado() > 0) {
+            obj.setControlGestion(new Maestros(ent.getIdEstado()));
+        }
+
+        if (ent.getIdGrupoRiesgo() > 0) {
+            obj.setGrupoRiesgo(new Maestros(ent.getIdGrupoRiesgo()));
+        }
+
+        if (ent.getIdAmbito() > 0) {
+            obj.setAmbito(new Maestros(ent.getIdAmbito()));
+        }
+
+        if (ent.getIdTecnologiaCubirtaFallo() > 0) {
+            obj.setTecnologiaCubiertaFallo(new Maestros(ent.getIdTecnologiaCubirtaFallo()));
+        }
+
+        if (ent.getIdFalloPlataforma() > 0) {
+            obj.setFalloPlataforma(new Maestros(ent.getIdFalloPlataforma()));
+        }
+
+        if (ent.getIdEstadoTecnologiaFallo() > 0) {
+            obj.setEstadoTecnologiaFallo(new Maestros(ent.getIdEstadoTecnologiaFallo()));
+        }
+
+        if (ent.getIdDecisionEvaluadorIntegra() > 0) {
+            obj.setDecisionEvaluadorIntegra(new Maestros(ent.getIdDecisionEvaluadorIntegra()));
+        }
+
+        if (ent.getIdTecnologiaSolicitada() > 0) {
+            obj.setTecnologiaSolicitada(new Maestros(ent.getIdTecnologiaSolicitada()));
+        }
+
+        if (ent.getIdPrescripcionFormula() > 0) {
+            obj.setPrescripcionFormula(new Maestros(ent.getIdPrescripcionFormula()));
+        }
+
+        
         return obj;
     }
 
