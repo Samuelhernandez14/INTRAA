@@ -205,9 +205,9 @@ public class RecobrosTutela implements Serializable {
     @Column(name = "prescripcion_cubre_hasta")
     @Temporal(TemporalType.DATE)
     private Date prescripcionCubreHasta;
+    @Size(max = 250)
     @Column(name = "resumen_clinico")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date resumenClinico;
+    private String resumenClinico;
     @Column(name = "fecha_hora_gestion_qf")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraGestionQf;
@@ -229,21 +229,15 @@ public class RecobrosTutela implements Serializable {
     @Size(max = 250)
     @Column(name = "observaciones")
     private String observaciones;
+    @JoinColumn(name = "control_gestion", referencedColumnName = "id")
+    @ManyToOne
+    private Maestros controlGestion;
     @JoinColumn(name = "tecnologia_solicitada", referencedColumnName = "id")
     @ManyToOne
     private Maestros tecnologiaSolicitada;
     @JoinColumn(name = "decision_recobro", referencedColumnName = "id")
     @ManyToOne
     private Maestros decisionRecobro;
-    @JoinColumn(name = "gestor", referencedColumnName = "id")
-    @ManyToOne
-    private Usuarios gestor;
-    @JoinColumn(name = "medico_auditor", referencedColumnName = "id")
-    @ManyToOne
-    private Usuarios medicoAuditor;
-    @JoinColumn(name = "control_gestion", referencedColumnName = "id")
-    @ManyToOne
-    private Maestros controlGestion;
     @JoinColumn(name = "grupo_riesgo", referencedColumnName = "id")
     @ManyToOne
     private Maestros grupoRiesgo;
@@ -253,18 +247,24 @@ public class RecobrosTutela implements Serializable {
     @JoinColumn(name = "fallo_plataforma", referencedColumnName = "id")
     @ManyToOne
     private Maestros falloPlataforma;
-    @JoinColumn(name = "tecnologia_cubierta_fallo", referencedColumnName = "id")
-    @ManyToOne
-    private Maestros tecnologiaCubiertaFallo;
     @JoinColumn(name = "evaluador", referencedColumnName = "id")
     @ManyToOne
     private Usuarios evaluador;
+    @JoinColumn(name = "tecnologia_cubierta_fallo", referencedColumnName = "id")
+    @ManyToOne
+    private Maestros tecnologiaCubiertaFallo;
     @JoinColumn(name = "estado_tecnologia_fallo", referencedColumnName = "id")
     @ManyToOne
     private Maestros estadoTecnologiaFallo;
     @JoinColumn(name = "tecnologia_recobrable", referencedColumnName = "id")
     @ManyToOne
     private Maestros tecnologiaRecobrable;
+    @JoinColumn(name = "gestor", referencedColumnName = "id")
+    @ManyToOne
+    private Usuarios gestor;
+    @JoinColumn(name = "medico_auditor", referencedColumnName = "id")
+    @ManyToOne
+    private Usuarios medicoAuditor;
     @JoinColumn(name = "prescripcion_formula", referencedColumnName = "id")
     @ManyToOne
     private Maestros prescripcionFormula;
@@ -599,11 +599,11 @@ public class RecobrosTutela implements Serializable {
         this.prescripcionCubreHasta = prescripcionCubreHasta;
     }
 
-    public Date getResumenClinico() {
+    public String getResumenClinico() {
         return resumenClinico;
     }
 
-    public void setResumenClinico(Date resumenClinico) {
+    public void setResumenClinico(String resumenClinico) {
         this.resumenClinico = resumenClinico;
     }
 
@@ -663,6 +663,14 @@ public class RecobrosTutela implements Serializable {
         this.observaciones = observaciones;
     }
 
+    public Maestros getControlGestion() {
+        return controlGestion;
+    }
+
+    public void setControlGestion(Maestros controlGestion) {
+        this.controlGestion = controlGestion;
+    }
+
     public Maestros getTecnologiaSolicitada() {
         return tecnologiaSolicitada;
     }
@@ -677,30 +685,6 @@ public class RecobrosTutela implements Serializable {
 
     public void setDecisionRecobro(Maestros decisionRecobro) {
         this.decisionRecobro = decisionRecobro;
-    }
-
-    public Usuarios getGestor() {
-        return gestor;
-    }
-
-    public void setGestor(Usuarios gestor) {
-        this.gestor = gestor;
-    }
-
-    public Usuarios getMedicoAuditor() {
-        return medicoAuditor;
-    }
-
-    public void setMedicoAuditor(Usuarios medicoAuditor) {
-        this.medicoAuditor = medicoAuditor;
-    }
-
-    public Maestros getControlGestion() {
-        return controlGestion;
-    }
-
-    public void setControlGestion(Maestros controlGestion) {
-        this.controlGestion = controlGestion;
     }
 
     public Maestros getGrupoRiesgo() {
@@ -727,20 +711,20 @@ public class RecobrosTutela implements Serializable {
         this.falloPlataforma = falloPlataforma;
     }
 
-    public Maestros getTecnologiaCubiertaFallo() {
-        return tecnologiaCubiertaFallo;
-    }
-
-    public void setTecnologiaCubiertaFallo(Maestros tecnologiaCubiertaFallo) {
-        this.tecnologiaCubiertaFallo = tecnologiaCubiertaFallo;
-    }
-
     public Usuarios getEvaluador() {
         return evaluador;
     }
 
     public void setEvaluador(Usuarios evaluador) {
         this.evaluador = evaluador;
+    }
+
+    public Maestros getTecnologiaCubiertaFallo() {
+        return tecnologiaCubiertaFallo;
+    }
+
+    public void setTecnologiaCubiertaFallo(Maestros tecnologiaCubiertaFallo) {
+        this.tecnologiaCubiertaFallo = tecnologiaCubiertaFallo;
     }
 
     public Maestros getEstadoTecnologiaFallo() {
@@ -757,6 +741,22 @@ public class RecobrosTutela implements Serializable {
 
     public void setTecnologiaRecobrable(Maestros tecnologiaRecobrable) {
         this.tecnologiaRecobrable = tecnologiaRecobrable;
+    }
+
+    public Usuarios getGestor() {
+        return gestor;
+    }
+
+    public void setGestor(Usuarios gestor) {
+        this.gestor = gestor;
+    }
+
+    public Usuarios getMedicoAuditor() {
+        return medicoAuditor;
+    }
+
+    public void setMedicoAuditor(Usuarios medicoAuditor) {
+        this.medicoAuditor = medicoAuditor;
     }
 
     public Maestros getPrescripcionFormula() {
