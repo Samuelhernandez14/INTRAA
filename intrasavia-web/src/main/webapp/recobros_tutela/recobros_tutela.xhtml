@@ -359,19 +359,19 @@
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.municipioIpsAsignada}" />
                                 </p:column>
                                  <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Region Ips Asignada" />
+                                    <p:outputLabel value="Región Ips Asignada" />
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.regionIpsAsignada}" />
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Codigo Diagnostico" />
+                                    <p:outputLabel value="Código Diagnóstico" />
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.codDx}" />
                                 </p:column> 
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Diagnostico" />
+                                    <p:outputLabel value="Diagnóstico" />
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.diagnostico}" />
@@ -417,19 +417,31 @@
                                     <p:outputLabel value="Tecnología Solicitada" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.tecnologiaSolicitada}" />
+                                    <p:selectOneMenu id="tecnologiaSolicitada" label="Tecnología Solicitada" disabled="true" value="#{recobrosTutelaBean.objeto.idTecnologiaSolicitada}" 
+                                                                 effect="fold" editable="fase" style="width: 170px;">
+                                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                    <f:selectItems value="#{recobrosTutelaBean.listaTiposTecnologiaSolicitada}" var="tecSolicitada" itemValue="#{tecSolicitada.id}" itemLabel="#{tecSolicitada.nombre}" itemDescription="#{tecSolicitada.descripcion}" />
+                                    </p:selectOneMenu>    
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Grupo De Riesgo" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.grupoRiesgo}" />
+                                    <p:selectOneMenu id="grupoRiesgo" label="Grupo De Riesgo De PTE" disabled="true" value="#{recobrosTutelaBean.objeto.idGrupoRiesgo}" 
+                                                                 effect="fold" editable="fase" style="width: 170px;">
+                                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                    <f:selectItems value="#{recobrosTutelaBean.listaTiposGrupoDeRiesgo}" var="GRUPO_RIESGO_PACIENTE" itemValue="#{GRUPO_RIESGO_PACIENTE.id}" itemLabel="#{GRUPO_RIESGO_PACIENTE.nombre}" itemDescription="#{GRUPO_RIESGO_PACIENTE.descripcion}" />
+                                    </p:selectOneMenu>
                                 </p:column> 
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Ambito" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.ambito}" />
+                                    <p:selectOneMenu id="ambito" label="Ambito" disabled="true" value="#{recobrosTutelaBean.objeto.idAmbito}" 
+                                                     effect="fold" editable="fase" style="width: 170px;">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{recobrosTutelaBean.listaTiposAmbito}" var="TIPO_AMBITO" itemValue="#{TIPO_AMBITO.id}" itemLabel="#{TIPO_AMBITO.nombre}" itemDescription="#{TIPO_AMBITO.descripcion}" />
+                                    </p:selectOneMenu>
                                 </p:column>
                             </p:row>
                          
@@ -471,19 +483,31 @@
                                     <p:outputLabel value="Fallo En Plataforma" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.falloPlataforma}" />
+                                    <p:selectOneMenu id="falloPlataforma" label="Fallo En Plataforma" disabled="true" value="#{recobrosTutelaBean.objeto.idFalloPlataforma}" 
+                                                     effect="fold" editable="fase" style="width: 170px;">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{recobrosTutelaBean.listaTiposFallo}" var="TIPO_FALLO" itemValue="#{TIPO_FALLO.id}" itemLabel="#{TIPO_FALLO.nombre}" itemDescription="#{TIPO_FALLO.descripcion}" />
+                                    </p:selectOneMenu>
                                 </p:column>
                                  <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Tecnología Cubierta Por El Fallo" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.tecnologiaCubiertaFallo}" />
+                                    <p:selectOneMenu id="tecnologiaCubiertaFallo" label="Fallo En Plataforma" disabled="true" value="#{recobrosTutelaBean.objeto.idTecnologiaCubirtaFallo}" 
+                                                                 effect="fold" editable="fase" style="width: 170px;">
+                                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                    <f:selectItems value="#{recobrosTutelaBean.listaTiposTecnologiaCubiertaFallo}" var="TECNOLOGIA_CUBIERTA_FALLO" itemValue="#{TECNOLOGIA_CUBIERTA_FALLO.id}" itemLabel="#{TECNOLOGIA_CUBIERTA_FALLO.nombre}" itemDescription="#{TECNOLOGIA_CUBIERTA_FALLO.descripcion}" />
+                                       </p:selectOneMenu>
                                 </p:column> 
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Edatado De La Tecnología En El Fallo De Tutela" />
+                                    <p:outputLabel value="Estado De La Tecnología En El Fallo De Tutela" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.estadoTecnologiaFallo}" />
+                                    <p:selectOneMenu id="estadoTecnologiaFallo" label="Estado De La Tecnología En El Fallo De Tutela" disabled="true" value="#{recobrosTutelaBean.objeto.idEstadoTecnologiaFallo}" 
+                                                                 effect="fold" editable="fase" style="width: 170px;">
+                                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                    <f:selectItems value="#{recobrosTutelaBean.listaTiposEstadoTecnologia}" var="TIPO_ESTADO_TECNOLOGIA" itemValue="#{TIPO_ESTADO_TECNOLOGIA.id}" itemLabel="#{TIPO_ESTADO_TECNOLOGIA.nombre}" itemDescription="#{TIPO_ESTADO_TECNOLOGIA.descripcion}" />
+                                    </p:selectOneMenu>
                                 </p:column>
                             </p:row>
                             <p:row>
@@ -494,7 +518,7 @@
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.tecnologiaRecobrable}" />
                                 </p:column> 
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Diagnostico Tutela" />
+                                    <p:outputLabel value="Diagnóstico Tutela" />
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.dxTutela}" />
@@ -503,10 +527,14 @@
                                     <p:outputLabel value="Prescripción Formulario" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.prescripcionFormula}" />
+                                    <p:selectOneMenu id="prescripcionFormula" label="Prescripción Formulario" disabled="true" value="#{recobrosTutelaBean.objeto.idPrescripcionFormula}" 
+                                                                 effect="fold" editable="fase" style="width: 170px;">
+                                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                    <f:selectItems value="#{recobrosTutelaBean.listaTiposPrescripcionFormula}" var="TIPO_PRESCRIPCION" itemValue="#{TIPO_PRESCRIPCION.id}" itemLabel="#{TIPO_PRESCRIPCION.nombre}" itemDescription="#{TIPO_PRESCRIPCION.descripcion}" />
+                                    </p:selectOneMenu>                             
                                 </p:column> 
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Numero Prescripción Mipres" />
+                                    <p:outputLabel value="Número Prescripción Mipres" />
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.numeroPrescripcionMipres}" />
@@ -530,7 +558,11 @@
                                     <p:outputLabel value="Decisión Del Evaluador" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.decisionEvaluadorIntegra}" />
+                                    <p:selectOneMenu id="decisionEvaluadorIntegra" label="Decisión Del Evaluador" disabled="true" value="#{recobrosTutelaBean.objeto.idDecisionEvaluadorIntegra}" 
+                                                                 effect="fold" editable="fase" style="width: 170px;">
+                                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                    <f:selectItems value="#{recobrosTutelaBean.listaDecisionDelEvaluador}" var="DECICISION_EVALUADOR_INTEGRA" itemValue="#{DECICISION_EVALUADOR_INTEGRA.id}" itemLabel="#{DECICISION_EVALUADOR_INTEGRA.nombre}" itemDescription="#{DECICISION_EVALUADOR_INTEGRA.descripcion}" />
+                                     </p:selectOneMenu>
                                 </p:column> 
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Entrega Numero" />
@@ -553,7 +585,7 @@
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.prescripcionCubreHasta}" />
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Resumen Clinico" />
+                                    <p:outputLabel value="Resúmen Clinico" />
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.resumenClinico}" />
@@ -562,7 +594,11 @@
                                     <p:outputLabel value="Gestor" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.gestor}" />
+                                    <p:selectOneMenu id="tipoGestor"  label="Gestor" editable="false" value="#{recobrosTutelaBean.objeto.gestor.id}" disabled="true"
+                                                     effect="fold"  style="width: 170px;">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{recobrosTutelaBean.listaUsuariosGestor}" var="tipogestor" itemValue="#{tipogestor.id}" itemLabel="#{tipogestor.nombre}" />
+                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>     
                             <p:spacer width="30"/> 
@@ -583,7 +619,11 @@
                                     <p:outputLabel value="Evaluador (R/QF)" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.evaluador}" />
+                                    <p:selectOneMenu id="tipoEvaluador" label="Evaluador" disabled="true" value="#{recobrosTutelaBean.objeto.evaluador.id}" 
+                                                     effect="fold" editable="fase" style="width: 170px;" requiredMessage="Evaluador : Este campo es obligatorio.">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{recobrosTutelaBean.listaUsuariosEvaluador}" var="tipoevaluador" itemValue="#{tipoevaluador.id}" itemLabel="#{tipoevaluador.nombre}" />
+                                    </p:selectOneMenu>        
                                 </p:column>
                                    <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Indicación Invima/Unirs" />
@@ -786,20 +826,20 @@
                             </p:row>
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Region Ips Origen" for="regionIpsOrigen" />
+                                    <p:outputLabel value="Región Ips Origen" for="regionIpsOrigen" />
                                 </p:column>
                                 <p:column>
-                                    <p:inputText id="regionIpsOrigen" label="Region Ips Origen" value="#{recobrosTutelaBean.objeto.regionIpsOrigen}" 
+                                    <p:inputText id="regionIpsOrigen" label="Región Ips Origen" value="#{recobrosTutelaBean.objeto.regionIpsOrigen}" 
                                                  size="30" maxlength="45" required="false">
                                     </p:inputText>
                                 </p:column> 
                             </p:row>
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Razon Social Ips Asignada" for="razonSocialIpsAsignada" />
+                                    <p:outputLabel value="Razón Social Ips Asignada" for="razonSocialIpsAsignada" />
                                 </p:column>
                                 <p:column>
-                                    <p:inputText id="razonSocialIpsAsignada" label="Razon Social Ips Asignada" value="#{recobrosTutelaBean.objeto.razonSocialIpsAsignada}" 
+                                    <p:inputText id="razonSocialIpsAsignada" label="Razón Social Ips Asignada" value="#{recobrosTutelaBean.objeto.razonSocialIpsAsignada}" 
                                                  size="30" maxlength="45" required="false">
                                     </p:inputText>
                                 </p:column> 
@@ -814,20 +854,20 @@
                             </p:row>
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Region Ips Asignada" for="regionIpsAsignada" />
+                                    <p:outputLabel value="Región Ips Asignada" for="regionIpsAsignada" />
                                 </p:column>
                                 <p:column>
-                                    <p:inputText id="regionIpsAsignada" label="Region Ips Asignada" value="#{recobrosTutelaBean.objeto.regionIpsAsignada}" 
+                                    <p:inputText id="regionIpsAsignada" label="Región Ips Asignada" value="#{recobrosTutelaBean.objeto.regionIpsAsignada}" 
                                                  size="30" maxlength="45" required="false">
                                     </p:inputText>
                                 </p:column>  
                             </p:row>
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Codigo Diagnóstico" for="codDx" />
+                                    <p:outputLabel value="Código Diagnóstico" for="codDx" />
                                 </p:column>
                                 <p:column>
-                                    <p:inputText id="codDx" label="Codigo Diagnóstico" value="#{recobrosTutelaBean.objeto.codDx}" 
+                                    <p:inputText id="codDx" label="Código Diagnóstico" value="#{recobrosTutelaBean.objeto.codDx}" 
                                                  size="30" maxlength="45" required="false">
                                     </p:inputText>
                                 </p:column>
@@ -1089,7 +1129,7 @@
                                 </p:row>
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Codigo Diagnóstico" />
+                                        <p:outputLabel value="Código Diagnóstico" />
                                     </p:column>
                                     <p:column>
                                         <p:outputLabel value="#{recobrosTutelaBean.objeto.codDx}" />
