@@ -56,7 +56,7 @@ public class RecobroTutela extends Auditoria {
     private String entrega;
     private String tiempoCubierto;
     private Date prescripcionCubreHasta;
-    private Date resumenClinico;
+    private String resumenClinico;
    
     private String indicacionesInvima;
     private String argumentoFinal;
@@ -117,7 +117,9 @@ public class RecobroTutela extends Auditoria {
      * Medico Evaluador
      */
     private Integer idMedicoAuditor;
+    private int idDecisionRecobro;
 
+  
     public RecobroTutela() {
     }
 
@@ -466,11 +468,11 @@ public class RecobroTutela extends Auditoria {
         this.prescripcionCubreHasta = prescripcionCubreHasta;
     }
 
-    public Date getResumenClinico() {
+    public String getResumenClinico() {
         return resumenClinico;
     }
 
-    public void setResumenClinico(Date resumenClinico) {
+    public void setResumenClinico(String resumenClinico) {
         this.resumenClinico = resumenClinico;
     }
 
@@ -731,6 +733,15 @@ public class RecobroTutela extends Auditoria {
     public void setMedicoAuditor(Usuario medicoAuditor) {
         this.medicoAuditor = medicoAuditor;
     }
+    
+    public int getIdDecisionRecobro() {
+        return idDecisionRecobro;
+    }
+
+    public void setIdDecisionRecobro(int idDecisionRecobro) {
+        this.idDecisionRecobro = idDecisionRecobro;
+    }
+    
     
      public static String getEstadoRecobroStr(int tipo) {
         String str;
