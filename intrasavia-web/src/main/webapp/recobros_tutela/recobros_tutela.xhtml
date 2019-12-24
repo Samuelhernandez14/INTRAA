@@ -51,9 +51,9 @@
                         </f:facet>
                         <h:outputText value="#{obj.autorizacion}"/>
                     </p:column>
-                    <p:column width= "120" headerText="Regimen" sortBy="#{obj.regimen}" filterBy="#{obj.regimen}">
+                    <p:column width= "120" headerText="Régimen " sortBy="#{obj.regimen}" filterBy="#{obj.regimen}">
                         <f:facet name="filter">
-                            <p:inputText label="Regimen" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                            <p:inputText label="Régimen " maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.regimen}"/>
                     </p:column>
@@ -170,15 +170,15 @@
                         </f:facet>
                         <h:outputText value="#{obj.regionIpsAsignada}"/>
                     </p:column>
-                    <p:column width= "120" headerText="Codigo Diagnostico" sortBy="#{obj.codDx}" filterBy="#{obj.codDx}">
+                    <p:column width= "120" headerText="Codigo Diagnóstico" sortBy="#{obj.codDx}" filterBy="#{obj.codDx}">
                         <f:facet name="filter">
-                            <p:inputText label="Codigo Diagnostico" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                            <p:inputText label="Codigo Diagnóstico" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.codDx}"/>
                     </p:column>
-                    <p:column width= "120" headerText="Diagnostico" sortBy="#{obj.diagnostico}" filterBy="#{obj.diagnostico}">
+                    <p:column width= "120" headerText="Diagnóstico" sortBy="#{obj.diagnostico}" filterBy="#{obj.diagnostico}">
                         <f:facet name="filter">
-                            <p:inputText label="Diagnostico" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                            <p:inputText label="Diagnóstico" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.diagnostico}"/>
                     </p:column>
@@ -226,7 +226,7 @@
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.autorizacion}" />
                                 </p:column>                               
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Regimen" />
+                                    <p:outputLabel value="Régimen " />
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.regimen}" />
@@ -620,7 +620,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="autorizacion" label="Autorización" value="#{recobrosTutelaBean.objeto.autorizacion}" 
-                                                 size="30" maxlength="30" required="true">
+                                                 size="30" maxlength="45" required="true" requiredMessage="Autorización: Este campo es obligatorio.">
                                     </p:inputText>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -629,17 +629,17 @@
                                 <p:column>   
                                     <p:calendar id="fechaAuto" label="Fecha Autorización" navigator="true" pattern="yyyy-MM-dd"  
                                                 value="#{recobrosTutelaBean.objeto.fechaAuto}" 
-                                                size="30" maxlength="30" required="true">
+                                                size="30" maxlength="30" required="true" requiredMessage="Fecha Autorización: Este campo es obligatorio." >
                                     </p:calendar>
                                 </p:column>
                             </p:row>
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Regimen" for="regimen" />
+                                    <p:outputLabel value="Régimen " for="regimen" />
                                 </p:column>
                                 <p:column>
-                                    <p:inputText id="regimen" label="Regimen" value="#{recobrosTutelaBean.objeto.regimen}" 
-                                                 size="30" maxlength="30" required="true">
+                                    <p:inputText id="regimen" label="Régimen " value="#{recobrosTutelaBean.objeto.regimen}" 
+                                                 size="30" maxlength="45" required="true" requiredMessage="Régimen : Este campo es obligatorio.">
                                     </p:inputText>
                                 </p:column>
                             </p:row>
@@ -649,7 +649,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" required="true" value="#{recobrosTutelaBean.objeto.tipoDocumento}" 
-                                                     effect="fold" editable="fase" style="width: 170px;">
+                                                     effect="fold" editable="fase" style="width: 170px;" requiredMessage="Tipo Documento : Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{recobrosTutelaBean.listaTiposDocumento}" var="TIPO_DOCUMENTO" itemValue="#{TIPO_DOCUMENTO.id}" itemLabel="#{TIPO_DOCUMENTO.nombre}" itemDescription="#{TIPO_DOCUMENTO.descripcion}" />
                                     </p:selectOneMenu>
@@ -659,7 +659,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="documentoAfiliado" label="Documento Afiliado" value="#{recobrosTutelaBean.objeto.documentoAfiliado}" 
-                                                 size="30" maxlength="30" required="true">
+                                                 size="30" maxlength="20" required="true" requiredMessage="Documento Afiliado : Este campo es obligatorio.">
                                     </p:inputText>
                                 </p:column>
                             </p:row>
@@ -669,7 +669,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="primerNombre" label="Primer Nombre" value="#{recobrosTutelaBean.objeto.primerNombre}" 
-                                                 size="30" maxlength="30" required="true">
+                                                 size="30" maxlength="20" required="true" requiredMessage="Primer Nombre : Este campo es obligatorio.">
                                     </p:inputText>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -677,7 +677,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="segundoNombre" label="Segundo Nombre" value="#{recobrosTutelaBean.objeto.segundoNombre}" 
-                                                 size="30" maxlength="30" required="false">
+                                                 size="30" maxlength="20" required="false">
                                     </p:inputText>
                                 </p:column>
                             </p:row>
@@ -687,7 +687,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="primerApellido" label="Primer Apellido" value="#{recobrosTutelaBean.objeto.primerApellido}" 
-                                                 size="30" maxlength="30" required="true">
+                                                 size="30" maxlength="20" required="true" requiredMessage="Primer Apellido: Este campo es obligatorio.">
                                     </p:inputText>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -695,7 +695,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="segundoApellido" label="Segundo Apellido" value="#{recobrosTutelaBean.objeto.segundoApellido}" 
-                                                 size="30" maxlength="30" required="false">
+                                                 size="30" maxlength="20" required="false">
                                     </p:inputText>
                                 </p:column>
                             </p:row>
@@ -705,7 +705,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:selectOneMenu id="codSexo" label="Genero" required="true" value="#{recobrosTutelaBean.objeto.codSexo}" 
-                                                     effect="fold" editable="fase" style="width: 170px;">
+                                                     effect="fold" editable="fase" style="width: 170px;" requiredMessage="Genero: Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{recobrosTutelaBean.listaTiposGenero}" var="SEXO" itemValue="#{SEXO.id}" itemLabel="#{SEXO.nombre}" itemDescription="#{SEXO.descripcion}" />
                                     </p:selectOneMenu>
@@ -714,9 +714,9 @@
                                     <p:outputLabel value="Fecha Nacimiento" for="fechaNacimiento"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="yyyy-MM-dd"  
+                                    <p:calendar id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="yyyy-MM-dd"
                                                 value="#{recobrosTutelaBean.objeto.fechaNacimiento}" 
-                                                size="30" maxlength="30" required="true">
+                                                size="30" maxlength="30" required="true" requiredMessage="Fecha Nacimiento : Este campo es obligatorio.">
                                     </p:calendar>
                                 </p:column>
                             </p:row>
@@ -736,7 +736,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="municipio" label="Municipio" value="#{recobrosTutelaBean.objeto.municipio}" 
-                                                 size="30" maxlength="30" required="false">
+                                                 size="30" maxlength="45" required="false">
                                     </p:inputText>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -744,7 +744,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="region" label="Región" value="#{recobrosTutelaBean.objeto.region}" 
-                                                 size="30" maxlength="30" required="false">
+                                                 size="30" maxlength="45" required="false">
                                     </p:inputText>
                                 </p:column> 
                             </p:row>
@@ -754,7 +754,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="cobertura" label="Cobertura" value="#{recobrosTutelaBean.objeto.cobertura}" 
-                                                 size="30" maxlength="30" required="false" >
+                                                 size="30" maxlength="45" required="false" >
                                     </p:inputText>
                                 </p:column> 
                                 <p:column styleClass="ui-widget-header">
@@ -762,7 +762,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="prioridad" label="Prioridad" value="#{recobrosTutelaBean.objeto.prioridad}" 
-                                                 size="30" maxlength="30" required="false">
+                                                 size="30" maxlength="45" required="false">
                                     </p:inputText>
                                 </p:column> 
                             </p:row>  
@@ -772,7 +772,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="razonSocialIpsOrigen" label="Razon Social Ips Origen" value="#{recobrosTutelaBean.objeto.razonSocialIpsOrigen}" 
-                                                 size="30" maxlength="30" required="false">
+                                                 size="30" maxlength="200" required="false">
                                     </p:inputText>
                                 </p:column> 
                                 <p:column styleClass="ui-widget-header">
@@ -780,7 +780,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="municipioIpsOrigen" label="Municipio Ips Origen" value="#{recobrosTutelaBean.objeto.municipioIpsOrigen}" 
-                                                 size="30" maxlength="30" required="false">
+                                                 size="30" maxlength="45" required="false">
                                     </p:inputText>
                                 </p:column> 
                             </p:row>
@@ -790,7 +790,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="regionIpsOrigen" label="Region Ips Origen" value="#{recobrosTutelaBean.objeto.regionIpsOrigen}" 
-                                                 size="30" maxlength="30" required="false">
+                                                 size="30" maxlength="45" required="false">
                                     </p:inputText>
                                 </p:column> 
                             </p:row>
@@ -800,7 +800,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="razonSocialIpsAsignada" label="Razon Social Ips Asignada" value="#{recobrosTutelaBean.objeto.razonSocialIpsAsignada}" 
-                                                 size="30" maxlength="30" required="false">
+                                                 size="30" maxlength="45" required="false">
                                     </p:inputText>
                                 </p:column> 
                                 <p:column styleClass="ui-widget-header">
@@ -808,7 +808,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="municipioIpsAsignada" label="Municipio Ips Asignada" value="#{recobrosTutelaBean.objeto.municipioIpsAsignada}" 
-                                                 size="30" maxlength="30" required="false">
+                                                 size="30" maxlength="45" required="false">
                                     </p:inputText>
                                 </p:column> 
                             </p:row>
@@ -818,24 +818,24 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="regionIpsAsignada" label="Region Ips Asignada" value="#{recobrosTutelaBean.objeto.regionIpsAsignada}" 
-                                                 size="30" maxlength="30" required="false">
+                                                 size="30" maxlength="45" required="false">
                                     </p:inputText>
                                 </p:column>  
                             </p:row>
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Codigo Diagnostico" for="codDx" />
+                                    <p:outputLabel value="Codigo Diagnóstico" for="codDx" />
                                 </p:column>
                                 <p:column>
-                                    <p:inputText id="codDx" label="Codigo Diagnostico" value="#{recobrosTutelaBean.objeto.codDx}" 
-                                                 size="30" maxlength="30" required="false">
+                                    <p:inputText id="codDx" label="Codigo Diagnóstico" value="#{recobrosTutelaBean.objeto.codDx}" 
+                                                 size="30" maxlength="45" required="false">
                                     </p:inputText>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Diagnostico" for="diagnostico" />
+                                    <p:outputLabel value="Diagnóstico" for="diagnostico" />
                                 </p:column>
                                 <p:column>
-                                    <p:inputText id="diagnostico" label="Diagnostico" value="#{recobrosTutelaBean.objeto.diagnostico}" 
+                                    <p:inputText id="diagnostico" label="Diagnóstico" value="#{recobrosTutelaBean.objeto.diagnostico}" 
                                                  size="30" maxlength="30" required="false">
                                     </p:inputText>
                                 </p:column>
@@ -846,17 +846,16 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="tecnologia" label="Tecnologia" value="#{recobrosTutelaBean.objeto.tecnologia}" 
-                                                 size="30" maxlength="30" required="false">
+                                                 size="30" maxlength="45" required="false">
                                     </p:inputText>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Costo Total" >
+                                    <p:outputLabel value="Costo Total" for="costoTotal" >
                                     </p:outputLabel>
                                 </p:column>
                                 <p:column>
-                                    <p:inputNumber required="true" symbol="$ " id="otrosValores" label="Costo Total" value="#{recobrosTutelaBean.objeto.costoTotal}"
-                                                   decimalPlaces="2" minValue="0.00" maxValue="999999999.99" size="20" >
-                                        <p:ajax event="change" listener="#{recobrosTutelaBean.objeto.costoTotal}" />
+                                    <p:inputNumber required="true" symbol="$ " id="costoTotal" label="Costo Total" value="#{recobrosTutelaBean.objeto.costoTotal}"
+                                                   decimalPlaces="2" minValue="0.00" maxValue="9999999999.99" size="20" maxlength="45" requiredMessage="Costo Total : Este campo es obligatorio.">
                                     </p:inputNumber>
                                 </p:column>
                             </p:row>
@@ -866,7 +865,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="cantidadServicios" label="Cantidad Servicios" value="#{recobrosTutelaBean.objeto.cantidadServicios}" 
-                                                 size="30" maxlength="30" required="false">
+                                                 size="30" maxlength="45" required="false">
                                     </p:inputText>
                                 </p:column>
                                 
@@ -875,7 +874,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:selectOneMenu id="tipoGestor" label="Gestor" required="true" value="#{recobrosTutelaBean.objeto.gestor.id}" 
-                                                     effect="fold" editable="fase" style="width: 170px;">
+                                                     effect="fold" editable="fase" style="width: 170px;" requiredMessage="Gestor : Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{recobrosTutelaBean.listaUsuariosGestor}" var="tipogestor" itemValue="#{tipogestor.id}" itemLabel="#{tipogestor.nombre}" />
                                      </p:selectOneMenu>
@@ -888,24 +887,24 @@
                                 </p:column>
                                 <p:column>
                                     <p:selectOneMenu id="tipoEvaluador" label="Evaluador" required="true" value="#{recobrosTutelaBean.objeto.evaluador.id}" 
-                                                     effect="fold" editable="fase" style="width: 170px;">
+                                                     effect="fold" editable="fase" style="width: 170px;" requiredMessage="Evaluador : Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{recobrosTutelaBean.listaUsuariosEvaluador}" var="tipoevaluador" itemValue="#{tipoevaluador.id}" itemLabel="#{tipoevaluador.nombre}" />
                                     </p:selectOneMenu>
                                 </p:column>
                                 
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Medico" for="tipomedico" />
+                                    <p:outputLabel value="Médico" for="tipomedico" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="tipomedico" label="Medico" required="true" value="#{recobrosTutelaBean.objeto.medicoAuditor.id}" 
-                                                     effect="fold" editable="fase" style="width: 170px;">
+                                    <p:selectOneMenu id="tipomedico" label="Médico" required="true" value="#{recobrosTutelaBean.objeto.medicoAuditor.id}" 
+                                                     effect="fold" editable="fase" style="width: 170px;" requiredMessage="Médico : Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{recobrosTutelaBean.listaUsuariosMedico}" var="tipomedico" itemValue="#{tipomedico.id}" itemLabel="#{tipomedico.nombre}" />
                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>
-                            
+                                             
                             <f:facet name="footer">
                                 <p:row>
                                     <p:column colspan="4" style="text-align: center">
@@ -946,7 +945,7 @@
                                 </p:row>
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Regimen" />
+                                        <p:outputLabel value="Régimen " />
                                     </p:column>
                                     <p:column>
                                         <p:outputLabel value="#{recobrosTutelaBean.objeto.regimen}" />
@@ -1090,13 +1089,13 @@
                                 </p:row>
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Codigo Diagnostico" />
+                                        <p:outputLabel value="Codigo Diagnóstico" />
                                     </p:column>
                                     <p:column>
                                         <p:outputLabel value="#{recobrosTutelaBean.objeto.codDx}" />
                                     </p:column> 
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Diagnostico" />
+                                        <p:outputLabel value="Diagnóstico" />
                                     </p:column>
                                     <p:column>
                                         <p:outputLabel value="#{recobrosTutelaBean.objeto.diagnostico}" />
@@ -1282,10 +1281,10 @@
                                                 </p:selectOneMenu>
                                             </p:column>
                                             <p:column styleClass="ui-widget-header">
-                                                <p:outputLabel value="Diagnostico Tutela" for="dxTutela" />
+                                                <p:outputLabel value="Diagnóstico Tutela" for="dxTutela" />
                                             </p:column>
                                             <p:column>
-                                                <p:inputText id="dxTutela" label="Diagnostico Tutela" value="#{recobrosTutelaBean.objeto.dxTutela}" 
+                                                <p:inputText id="dxTutela" label="Diagnóstico Tutela" value="#{recobrosTutelaBean.objeto.dxTutela}" 
                                                              size="30" maxlength="32">
                                                 </p:inputText>
                                             </p:column>
