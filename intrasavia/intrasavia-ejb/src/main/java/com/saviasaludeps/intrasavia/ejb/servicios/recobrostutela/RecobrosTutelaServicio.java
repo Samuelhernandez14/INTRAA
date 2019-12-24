@@ -290,7 +290,6 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
         obj.setFechaFallo( ent.getFechaFallo());
         obj.setFechaIncidente(ent.getFechaIncidente());
         obj.setFechaPrescripcion(ent.getFechaPrescripcion());
-        obj.setFechaHoraGestionQf(ent.getFechaHoraGestionQf());
         obj.setFechaHoraGestionMedicoAuditor(ent.getFechaHoraGestionMedicoAuditor());
         obj.setAutorizacion(ent.getAutorizacion());
         obj.setRegimen(ent.getRegimen());
@@ -313,30 +312,33 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
         obj.setMunicipioIpsAsignada(ent.getMunicipioIpsAsignada());
         obj.setRegionIpsAsignada(ent.getRegionIpsAsignada());
         obj.setCodDx(ent.getCodDx());
-        obj.setDiagnostico(ent.getDiagnostico());
         obj.setTecnologia(ent.getTecnologia());
         obj.setCostoTotal(ent.getCostoTotal());
         obj.setCantidadServicios(ent.getCantidadServicios());
        
         obj.setTutelaIntegra(ent.getTutelaIntegra());
         obj.setRedicadoJudicialFallo(ent.getRedicadoJudicialFallo());
-       
-        obj.setResumenFallo(ent.getResumenFallo());
+      
+        obj.setDetallePrescripcion(ent.getDetallePrescripcion());
+        obj.setPrescripcionCubreHasta(ent.getPrescripcionCubreHasta());
         
+        obj.setCorreosEnviadosGestion(ent.getCorreosEnviadosGestion());
+        obj.setCorreosEnviadosGestion(ent.getCorreosEnviadosGestion());
+        obj.setRedicadoJudicialFallo(ent.getRedicadoJudicialFallo());
+        obj.setResumenFallo(ent.getResumenFallo());
+        obj.setDiagnostico(ent.getDiagnostico());
         obj.setDxTutela(ent.getDxTutela());
         obj.setNumeroPrescripcionMipres(ent.getNumeroPrescripcionMipres());
-      
         obj.setDetallePrescripcion(ent.getDetallePrescripcion());
         obj.setEntrega(ent.getEntrega());
         obj.setTiempoCubierto(ent.getTiempoCubierto());
-        obj.setPrescripcionCubreHasta(ent.getPrescripcionCubreHasta());
         obj.setResumenClinico(ent.getResumenClinico());
-        
+        obj.setFechaHoraGestionQf(ent.getFechaHoraGestionQf());
         obj.setIndicacionesInvima(ent.getIndicacionesInvima());
         obj.setArgumentoFinal(ent.getArgumentoFinal());
         obj.setRegistroMipres(ent.getRegistroMipres());
-        obj.setCorreosEnviadosGestion(ent.getCorreosEnviadosGestion());
-        obj.setObservaciones(ent.getObservaciones());  
+        obj.setFechaHoraGestionMedicoAuditor(ent.getFechaHoraGestionMedicoAuditor());
+        obj.setObservaciones(ent.getObservaciones());
         
         if (ent.getGrupoRiesgo()!= null){
             obj.setIdGrupoRiesgo(ent.getGrupoRiesgo().getId());       
@@ -386,10 +388,11 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
             obj.setIdPrescripcionFormula(ent.getPrescripcionFormula().getId());
         }
         
-        
         if (ent.getDecisionRecobro()!= null){
-            obj.setDecisionRecobro(MaestroServicio.castEntidadNegocio(ent.getDecisionRecobro()));
+            obj.setIdDecisionRecobro(ent.getDecisionRecobro().getId());
         }
+        
+        
         if (ent.getEvaluador()!= null){
             obj.setEvaluador(UsuarioServicio.castEntidadNegocio(ent.getEvaluador()));
         }
@@ -456,19 +459,50 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
         obj.setMunicipioIpsAsignada(ent.getMunicipioIpsAsignada());
         obj.setRegionIpsAsignada(ent.getRegionIpsAsignada());
         obj.setCodDx(ent.getCodDx());
-        obj.setDiagnostico(ent.getDiagnostico());
         obj.setTecnologia(ent.getTecnologia());
         obj.setCostoTotal(ent.getCostoTotal());
         obj.setCantidadServicios(ent.getCantidadServicios());
+        obj.setCorreosEnviadosGestion(ent.getCorreosEnviadosGestion());
+        obj.setTutelaIntegra(ent.getTutelaIntegra());
+        obj.setRedicadoJudicialFallo(ent.getRedicadoJudicialFallo());
+        obj.setResumenFallo(ent.getResumenFallo());
+        obj.setDiagnostico(ent.getDiagnostico());
+        obj.setDxTutela(ent.getDxTutela());
+        obj.setNumeroPrescripcionMipres(ent.getNumeroPrescripcionMipres());
+        obj.setDetallePrescripcion(ent.getDetallePrescripcion());
+        obj.setEntrega(ent.getEntrega());
+        obj.setTiempoCubierto(ent.getTiempoCubierto());
+        obj.setPrescripcionCubreHasta(ent.getPrescripcionCubreHasta());
+        obj.setResumenClinico(ent.getResumenClinico());
+        obj.setFechaHoraGestionQf(ent.getFechaHoraGestionQf());
+        obj.setIndicacionesInvima(ent.getIndicacionesInvima());
+        obj.setArgumentoFinal(ent.getArgumentoFinal());
+        obj.setRegistroMipres(ent.getRegistroMipres());
+        obj.setFechaHoraGestionMedicoAuditor(ent.getFechaHoraGestionMedicoAuditor());
+        obj.setObservaciones(ent.getObservaciones());
+        
         if (ent.getIdEvaluador() != null) {
             obj.setEvaluador(new Usuarios(ent.getIdEvaluador()));
         }
+        
+        if (ent.getEvaluador() != null && ent.getEvaluador().getId() != null) {
+            obj.setEvaluador(new Usuarios(ent.getEvaluador().getId()));
+        }
+        
         if (ent.getIdMedicoAuditor() != null) {
             obj.setMedicoAuditor(new Usuarios(ent.getIdMedicoAuditor()));
+        }
+        
+        if (ent.getMedicoAuditor() != null && ent.getMedicoAuditor().getId() != null) {
+            obj.setMedicoAuditor(new Usuarios(ent.getMedicoAuditor().getId()));
         }
 
         if (ent.getIdGestor() != null) {
             obj.setGestor(new Usuarios(ent.getIdGestor()));
+        }
+        
+        if (ent.getGestor() != null && ent.getGestor().getId() > 0) {
+            obj.setGestor(new Usuarios(ent.getGestor().getId()));
         }
 
         if (ent.getIdEstado() > 0) {
@@ -505,6 +539,10 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
 
         if (ent.getIdPrescripcionFormula() > 0) {
             obj.setPrescripcionFormula(new Maestros(ent.getIdPrescripcionFormula()));
+        }
+        
+        if (ent.getIdDecisionRecobro() > 0) {
+            obj.setDecisionRecobro(new Maestros(ent.getIdDecisionRecobro()));
         }
 
         
