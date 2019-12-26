@@ -75,11 +75,13 @@ public class RecobrosTutelaBean extends Url {
     private HashMap<Integer, Maestro> hashTiposPrescripcionFormula;  
     
     private final static Map< String , Integer> listaTiposEstadoRecobro;
-    
+    private final static Map<Integer, String> hashTiposHashEstadoRecobro;
+      
     static{
        listaTiposEstadoRecobro =  RecobroTutela.getTiposEstadoRecobro();
+       hashTiposHashEstadoRecobro = RecobroTutela.getTiposHashEstadoRecobro();
     }
-    
+     
     private boolean esPerfilSeccionElegible = true;
 
     public RecobrosTutelaBean() {
@@ -202,6 +204,26 @@ public class RecobrosTutelaBean extends Url {
         }catch(Exception e){
             return "";
         }
+    }
+    
+    public String getTipoEstadoRecobro(int id) {
+        try{
+            return hashTiposHashEstadoRecobro.get(id);
+        }catch(Exception e){
+            return "";
+        }
+    }
+    
+     public String getTipoGenero(int id) {
+        try{
+            return hashTiposGenero.get(id).getNombre();
+        }catch(Exception e){
+            return "";
+        }
+    }
+     
+    public Map<Integer, String> getHashTiposHashEstadoRecobro() {
+        return hashTiposHashEstadoRecobro;
     }
 
     public void setListaTiposDocumento(List<Maestro> listaTiposDocumento) {
@@ -461,7 +483,7 @@ public class RecobrosTutelaBean extends Url {
         }
     }
     
-
+  
     public void setHashUsuariosEvaluador(HashMap<Integer, Usuario> hashUsuariosEvaluador) {
         this.hashUsuariosEvaluador = hashUsuariosEvaluador;
     }
