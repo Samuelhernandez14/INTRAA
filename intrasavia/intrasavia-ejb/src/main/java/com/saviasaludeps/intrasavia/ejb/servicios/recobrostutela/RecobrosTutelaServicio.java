@@ -69,9 +69,14 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
                                     + " OR r.gestor.id = " + e.getValue() + " )  ";
                             break;
                         case "estadoRecobro":
-                            strQuery += " AND  r.controlGestion.id = " + e.getValue()+ "  ";
-                            break;   
-                            
+                            strQuery += " AND  r.controlGestion.id = " + e.getValue() + "  ";
+                            break;
+                        case "tipoDocumento":
+                            strQuery += " AND r.tipoDocumento = " + e.getValue() + "  ";
+                            break;
+                        case "controlGestion.id":
+                            strQuery += " AND r.controlGestion.id = " + e.getValue() + "  ";
+                            break;
                     }
                 }
             }
@@ -122,7 +127,12 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
                         case "estadoRecobro":
                             strQuery += " AND r.controlGestion.id = " + e.getValue()+ "  ";
                             break;  
-                        
+                        case "tipoDocumento":
+                            strQuery += " AND r.tipoDocumento = " + e.getValue() + "  ";
+                            break; 
+                        case "controlGestion.id":
+                            strQuery += " AND r.controlGestion.id = " + e.getValue() + "  ";
+                            break;
                     }
                 }
             }
@@ -132,7 +142,7 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             } else {
 
-                strQuery += "r.id ASC ";
+                strQuery += "r.id DESC ";
             }
             List<RecobrosTutela> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
