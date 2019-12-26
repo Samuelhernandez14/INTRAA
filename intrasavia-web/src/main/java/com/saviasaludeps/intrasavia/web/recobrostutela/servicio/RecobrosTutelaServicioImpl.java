@@ -15,6 +15,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.ConfigGetIdPerfil;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import com.saviasaludeps.intrasavia.web.utilidades.Util;
 
 
 /**
@@ -92,6 +93,7 @@ public class RecobrosTutelaServicioImpl extends AccionesBO implements RecobrosTu
     private void ver(RecobrosTutelaBean bean) {
         try {
             bean.setObjeto(getRecobroTutelaRemoto().consultar(bean.getObjeto().getId()));
+            bean.getObjeto().setEdadCal(Util.calcularEdad(bean.getObjeto().getFechaNacimiento()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -108,6 +110,7 @@ public class RecobrosTutelaServicioImpl extends AccionesBO implements RecobrosTu
     private void editar(RecobrosTutelaBean bean) {
         try {
             bean.setObjeto(getRecobroTutelaRemoto().consultar(bean.getObjeto().getId()));
+            bean.getObjeto().setEdadCal(Util.calcularEdad(bean.getObjeto().getFechaNacimiento()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
