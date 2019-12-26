@@ -778,6 +778,15 @@ public class RecobroTutela extends Auditoria {
         tiposEstado.put( RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_RECOBRO_CERRADO), RecobroTutela.ESTADO_RECOBRO_CERRADO); 
         return tiposEstado;
     }
+    
+     public static Map<Integer, String> getTiposHashEstadoRecobro() {
+        Map<Integer, String> tiposEstado = new HashMap<>();
+        tiposEstado.put( RecobroTutela.ESTADO_NO_EVALUADO, RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_NO_EVALUADO));
+        tiposEstado.put( RecobroTutela.ESTADO_EVALUADO, RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_EVALUADO) );
+        tiposEstado.put( RecobroTutela.ESTADO_EVALUADO_NO_RECOBRABLE, RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_EVALUADO_NO_RECOBRABLE));
+        tiposEstado.put( RecobroTutela.ESTADO_RECOBRO_CERRADO, RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_RECOBRO_CERRADO)); 
+        return tiposEstado;
+    }
 
     @Override
     public String toString() {
