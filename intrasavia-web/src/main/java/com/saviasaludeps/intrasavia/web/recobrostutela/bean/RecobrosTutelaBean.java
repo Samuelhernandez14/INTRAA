@@ -80,7 +80,8 @@ public class RecobrosTutelaBean extends Url {
        listaTiposEstadoRecobro =  RecobroTutela.getTiposEstadoRecobro();
     }
     
- 
+    private boolean esPerfilSeccionElegible = true;
+
     public RecobrosTutelaBean() {
         this.objeto = new RecobroTutela();
         Modulo _mod = super.validarModulo(Modulo.ID_RECOBROS_TUTELA);
@@ -517,6 +518,14 @@ public class RecobrosTutelaBean extends Url {
         return listaTiposEstadoRecobro;
     }
     
+    public boolean isEsPerfilSeccionElegible() {
+        return esPerfilSeccionElegible;
+    }
+
+    public void setEsPerfilSeccionElegible(boolean esPerfilSeccionElegible) {
+        this.esPerfilSeccionElegible = esPerfilSeccionElegible;
+    }
+
     public void listar() {
         super.setAccion(ACCION_LISTAR);
         procesoFinal();
@@ -554,6 +563,7 @@ public class RecobrosTutelaBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
         getRecobrosTutelaServicio().Accion(this);
+        habilitarCamposEdicionSegunPerfil();
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
         procesoFinal();
@@ -596,7 +606,7 @@ public class RecobrosTutelaBean extends Url {
         generarMensajes();
     }
     
-    public Map< String , Integer> obtenerEstado(){
+    public Map< String , Integer> obtenerEstadoRecobroTutela(){
         Map< String, Integer> tipos =  RecobroTutela.getTiposEstadoRecobro();
 
         if ( ConfigGetIdPerfil.ID_PERFIL_ADMINISTRADOR  != this.getConexion().getUsuario().getPerfil().getId()) {
@@ -619,5 +629,11 @@ public class RecobrosTutelaBean extends Url {
         }
         return tipos;
       
+    }
+    
+    public void habilitarCamposEdicionSegunPerfil(){
+        if (ConfigGetIdPerfil.ID_PERFIL_ADMINISTRADOR == this.getConexion().getUsuario().getPerfil().getId()) {
+            this.setEsPerfilSeccionElegible(false);
+        }
     }
 }
