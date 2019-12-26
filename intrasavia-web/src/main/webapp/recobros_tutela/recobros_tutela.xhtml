@@ -1324,7 +1324,7 @@
                                                 <p:outputLabel value="Tecnología Solicitada" for="tecnologiaSolicitada" />
                                             </p:column>
                                             <p:column>       
-                                                <p:selectOneMenu id="tecnologiaSolicitada" label="Tecnología Solicitada" required="true" value="#{recobrosTutelaBean.objeto.idTecnologiaSolicitada}" 
+                                                <p:selectOneMenu id="tecnologiaSolicitada" label="Tecnología Solicitada" value="#{recobrosTutelaBean.objeto.idTecnologiaSolicitada}" 
                                                                  effect="fold" editable="fase" style="width: 170px;">
                                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                                     <f:selectItems value="#{recobrosTutelaBean.listaTiposTecnologiaSolicitada}" var="tecSolicitada" itemValue="#{tecSolicitada.id}" itemLabel="#{tecSolicitada.nombre}" itemDescription="#{tecSolicitada.descripcion}" />
@@ -1338,7 +1338,7 @@
                                                 <p:outputLabel value="Grupo De Riesgo De PTE" for="grupoRiesgo" />
                                             </p:column>
                                             <p:column>
-                                                <p:selectOneMenu id="grupoRiesgo" label="Grupo De Riesgo De PTE" required="true" value="#{recobrosTutelaBean.objeto.idGrupoRiesgo}" 
+                                                <p:selectOneMenu id="grupoRiesgo" label="Grupo De Riesgo De PTE"  value="#{recobrosTutelaBean.objeto.idGrupoRiesgo}" 
                                                                  effect="fold" editable="fase" style="width: 170px;">
                                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                                     <f:selectItems value="#{recobrosTutelaBean.listaTiposGrupoDeRiesgo}" var="GRUPO_RIESGO_PACIENTE" itemValue="#{GRUPO_RIESGO_PACIENTE.id}" itemLabel="#{GRUPO_RIESGO_PACIENTE.nombre}" itemDescription="#{GRUPO_RIESGO_PACIENTE.descripcion}" />
@@ -1349,7 +1349,7 @@
                                                 <p:outputLabel value="Ambito" for="ambito" />
                                             </p:column>
                                             <p:column>
-                                                <p:selectOneMenu id="ambito" label="Ambito" required="true" value="#{recobrosTutelaBean.objeto.idAmbito}" 
+                                                <p:selectOneMenu id="ambito" label="Ambito" value="#{recobrosTutelaBean.objeto.idAmbito}" 
                                                                  effect="fold" editable="fase" style="width: 170px;">
                                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                                     <f:selectItems value="#{recobrosTutelaBean.listaTiposAmbito}" var="TIPO_AMBITO" itemValue="#{TIPO_AMBITO.id}" itemLabel="#{TIPO_AMBITO.nombre}" itemDescription="#{TIPO_AMBITO.descripcion}" />
@@ -1380,7 +1380,7 @@
                                                 <p:outputLabel value="Fecha Del Fallo" for="fechaFallo" />
                                             </p:column>
                                             <p:column>
-                                                <p:calendar id="fechaFallo" label="Fecha De Fallo" navigator="true" pattern="yyyy-MM-dd"  
+                                                <p:calendar id="fechaFallo" label="Fecha De Fallo"  pattern="yyyy-MM-dd"  
                                                             value="#{recobrosTutelaBean.objeto.fechaFallo}" 
                                                             size="30" maxlength="30" >
                                                 </p:calendar>
@@ -1410,7 +1410,7 @@
                                                 <p:outputLabel value="Fallo En Plataforma" for="falloPlataforma" />
                                             </p:column>
                                             <p:column>
-                                                <p:selectOneMenu id="falloPlataforma" label="Fallo En Plataforma" required="true" value="#{recobrosTutelaBean.objeto.idFalloPlataforma}" 
+                                                <p:selectOneMenu id="falloPlataforma" label="Fallo En Plataforma" value="#{recobrosTutelaBean.objeto.idFalloPlataforma}" 
                                                                  effect="fold" editable="fase" style="width: 170px;">
                                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                                     <f:selectItems value="#{recobrosTutelaBean.listaTiposFallo}" var="TIPO_FALLO" itemValue="#{TIPO_FALLO.id}" itemLabel="#{TIPO_FALLO.nombre}" itemDescription="#{TIPO_FALLO.descripcion}" />
@@ -1423,7 +1423,7 @@
                                                 <p:outputLabel value="Tecnología Cubierta Por El Fallo" for="tecnologiaCubiertaFallo" />
                                             </p:column>
                                             <p:column>
-                                                <p:selectOneMenu id="tecnologiaCubiertaFallo" label="Fallo En Plataforma" required="true" value="#{recobrosTutelaBean.objeto.idTecnologiaCubirtaFallo}" 
+                                                <p:selectOneMenu id="tecnologiaCubiertaFallo" label="Fallo En Plataforma"  value="#{recobrosTutelaBean.objeto.idTecnologiaCubirtaFallo}" 
                                                                  effect="fold" editable="fase" style="width: 170px;">
                                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                                     <f:selectItems value="#{recobrosTutelaBean.listaTiposTecnologiaCubiertaFallo}" var="TECNOLOGIA_CUBIERTA_FALLO" itemValue="#{TECNOLOGIA_CUBIERTA_FALLO.id}" itemLabel="#{TECNOLOGIA_CUBIERTA_FALLO.nombre}" itemDescription="#{TECNOLOGIA_CUBIERTA_FALLO.descripcion}" />
@@ -1434,7 +1434,7 @@
                                                 <p:outputLabel value="Estado De La Tecnología En El Fallo De Tutela" for="estadoTecnologiaFallo" />
                                             </p:column>                                            
                                             <p:column>
-                                                <p:selectOneMenu id="estadoTecnologiaFallo" label="Estado De La Tecnología En El Fallo De Tutela" required="true" value="#{recobrosTutelaBean.objeto.idEstadoTecnologiaFallo}" 
+                                                <p:selectOneMenu id="estadoTecnologiaFallo" label="Estado De La Tecnología En El Fallo De Tutela"  value="#{recobrosTutelaBean.objeto.idEstadoTecnologiaFallo}" 
                                                                  effect="fold" editable="fase" style="width: 170px;">
                                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                                     <f:selectItems value="#{recobrosTutelaBean.listaTiposEstadoTecnologia}" var="TIPO_ESTADO_TECNOLOGIA" itemValue="#{TIPO_ESTADO_TECNOLOGIA.id}" itemLabel="#{TIPO_ESTADO_TECNOLOGIA.nombre}" itemDescription="#{TIPO_ESTADO_TECNOLOGIA.descripcion}" />
@@ -1456,7 +1456,7 @@
                                                 <p:outputLabel value="Prescripción Formulario" for="prescripcionFormula" />
                                             </p:column>
                                             <p:column>
-                                                  <p:selectOneMenu id="prescripcionFormula" label="Prescripción Formulario" required="true" value="#{recobrosTutelaBean.objeto.idPrescripcionFormula}" 
+                                                  <p:selectOneMenu id="prescripcionFormula" label="Prescripción Formulario" value="#{recobrosTutelaBean.objeto.idPrescripcionFormula}" 
                                                                  effect="fold" editable="fase" style="width: 170px;">
                                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                                     <f:selectItems value="#{recobrosTutelaBean.listaTiposPrescripcionFormula}" var="TIPO_PRESCRIPCION" itemValue="#{TIPO_PRESCRIPCION.id}" itemLabel="#{TIPO_PRESCRIPCION.nombre}" itemDescription="#{TIPO_PRESCRIPCION.descripcion}" />
@@ -1501,7 +1501,7 @@
                                                 <p:outputLabel value="Decisión Del Evaluador" for="decisionEvaluadorIntegra" />
                                             </p:column>
                                             <p:column>
-                                                <p:selectOneMenu id="decisionEvaluadorIntegra" label="Decisión Del Evaluador" required="true" value="#{recobrosTutelaBean.objeto.idDecisionEvaluadorIntegra}" 
+                                                <p:selectOneMenu id="decisionEvaluadorIntegra" label="Decisión Del Evaluador" value="#{recobrosTutelaBean.objeto.idDecisionEvaluadorIntegra}" 
                                                                  effect="fold" editable="fase" style="width: 170px;">
                                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                                     <f:selectItems value="#{recobrosTutelaBean.listaDecisionDelEvaluador}" var="DECICISION_EVALUADOR_INTEGRA" itemValue="#{DECICISION_EVALUADOR_INTEGRA.id}" itemLabel="#{DECICISION_EVALUADOR_INTEGRA.nombre}" itemDescription="#{DECICISION_EVALUADOR_INTEGRA.descripcion}" />
@@ -1645,7 +1645,7 @@
                                                 <p:outputLabel value="Decisión De Recobro" for="decisionRecobro" />
                                             </p:column>
                                             <p:column>
-                                                <p:selectOneMenu id="decisionRecobro" label="Decisión Del Recobro" required="true" value="#{recobrosTutelaBean.objeto.idDecisionRecobro}" 
+                                                <p:selectOneMenu id="decisionRecobro" label="Decisión Del Recobro"  value="#{recobrosTutelaBean.objeto.idDecisionRecobro}" 
                                                                  effect="fold" editable="fase" style="width: 170px;">
                                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                                     <f:selectItems value="#{recobrosTutelaBean.listaDecisionDelRecobro}" var="DECISION_RECOBRO" itemValue="#{DECISION_RECOBRO.id}" itemLabel="#{DECISION_RECOBRO.nombre}" itemDescription="#{DECISION_RECOBRO.descripcion}" />
@@ -1670,7 +1670,7 @@
                                             </p:column>
                                             <p:column>
                                                 <p:inputText id="correosEnviadosGestion" label="Correos Enviados Para Gestión" value="#{recobrosTutelaBean.objeto.correosEnviadosGestion}" 
-                                                             size="30" maxlength="250" required="true">
+                                                             size="30" maxlength="250">
                                                 </p:inputText>
                                             </p:column>
                                             
