@@ -43,23 +43,31 @@
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
                         </h:outputText>
                     </p:column>
+                    
+                    <p:column width= "100" headerText="Estado Recobro" sortBy="#{obj.controlGestion.id}" filterBy="#{obj.controlGestion.id}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{recobrosTutelaBean.listaTiposEstadoRecobro}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{recobrosTutelaBean.getTipoEstadoRecobro(obj.controlGestion.id)}"/>
+                    </p:column>
                     <p:column width= "100" headerText="Autorización" sortBy="#{obj.autorizacion}" filterBy="#{obj.autorizacion}">
                         <f:facet name="filter">
                             <p:inputText label="Autorización" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.autorizacion}"/>
                     </p:column>
-                    <p:column width= "120" headerText="Régimen " sortBy="#{obj.regimen}" filterBy="#{obj.regimen}">
-                        <f:facet name="filter">
-                            <p:inputText label="Régimen " maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                        </f:facet>
-                        <h:outputText value="#{obj.regimen}"/>
-                    </p:column>
+                   
                     <p:column width= "120" headerText="Tipo Documento" sortBy="#{obj.tipoDocumento}" filterBy="#{obj.tipoDocumento}">
                         <f:facet name="filter">
-                            <p:inputText label="Tipo Documento" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{recobrosTutelaBean.listaTiposDocumento}" var="tipodoc" itemValue="#{tipodoc.id}" itemLabel="#{tipodoc.nombre}" itemDescription="#{tipodoc.descripcion}"/>
+                            </p:selectOneMenu>
                         </f:facet>
-                        <h:outputText value="#{obj.tipoDocumento}"/>
+                        <h:outputText value="#{recobrosTutelaBean.getTipoDocumento(obj.tipoDocumento)}" />
                     </p:column>                    
                     <p:column width= "120" headerText="Documento Afiliado" sortBy="#{obj.documentoAfiliado}" filterBy="#{obj.documentoAfiliado}">
                         <f:facet name="filter">
@@ -91,113 +99,7 @@
                         </f:facet>
                         <h:outputText value="#{obj.segundoApellido}"/>
                     </p:column>                    
-                    <p:column width= "120" headerText="Genero" sortBy="#{obj.codSexo}" filterBy="#{obj.codSexo}">
-                        <f:facet name="filter">
-                            <p:inputText label="Genero" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                        </f:facet>
-                        <h:outputText value="#{obj.codSexo}"/>
-                    </p:column>                    
-                    <p:column width= "120" headerText="Feacha Nacimiento" sortBy="#{obj.fechaNacimiento}" >
-                        <h:outputText value="#{obj.fechaNacimiento}">
-                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
-                        </h:outputText>
-                    </p:column>                    
-                    <p:column width= "120" headerText="Edad" sortBy="#{obj.edadCal}" filterBy="#{obj.edadCal}">
-                        <f:facet name="filter">
-                            <p:inputText label="Edad" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                        </f:facet>
-                        <h:outputText value="#{obj.edadCal}"/>
-                    </p:column>
-                    <p:column width= "120" headerText="Municipio" sortBy="#{obj.municipio}" filterBy="#{obj.municipio}">
-                        <f:facet name="filter">
-                            <p:inputText label="Municipio" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                        </f:facet>
-                        <h:outputText value="#{obj.municipio}"/>
-                    </p:column>
-                    <p:column width= "120" headerText="Región" sortBy="#{obj.region}" filterBy="#{obj.region}">
-                        <f:facet name="filter">
-                            <p:inputText label="Región" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                        </f:facet>
-                        <h:outputText value="#{obj.region}"/>
-                    </p:column>
-                    <p:column width= "120" headerText="Cobertura" sortBy="#{obj.cobertura}" filterBy="#{obj.cobertura}">
-                        <f:facet name="filter">
-                            <p:inputText label="Cobertura" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                        </f:facet>
-                        <h:outputText value="#{obj.cobertura}"/>
-                    </p:column>
-                    <p:column width= "120" headerText="Prioridad" sortBy="#{obj.prioridad}" filterBy="#{obj.prioridad}">
-                        <f:facet name="filter">
-                            <p:inputText label="Prioridad" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                        </f:facet>
-                        <h:outputText value="#{obj.prioridad}"/>
-                    </p:column>
-                    <p:column width= "120" headerText="Razón Social IPS Origen" sortBy="#{obj.razonSocialIpsOrigen}" filterBy="#{obj.razonSocialIpsOrigen}">
-                        <f:facet name="filter">
-                            <p:inputText label="Razón Social IPS Origen" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                        </f:facet>
-                        <h:outputText value="#{obj.razonSocialIpsOrigen}"/>
-                    </p:column>
-                    <p:column width= "120" headerText="Municipio IPS Origen" sortBy="#{obj.municipioIpsOrigen}" filterBy="#{obj.municipioIpsOrigen}">
-                        <f:facet name="filter">
-                            <p:inputText label="Municipio IPS Origen" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                        </f:facet>
-                        <h:outputText value="#{obj.municipioIpsOrigen}"/>
-                    </p:column>
-                    <p:column width= "120" headerText="Región IPS Origen" sortBy="#{obj.regionIpsOrigen}" filterBy="#{obj.regionIpsOrigen}">
-                        <f:facet name="filter">
-                            <p:inputText label="Región IPS Origen" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                        </f:facet>
-                        <h:outputText value="#{obj.regionIpsOrigen}"/>
-                    </p:column>
-                    <p:column width= "120" headerText="Razón Social IPS Asignada" sortBy="#{obj.razonSocialIpsAsignada}" filterBy="#{obj.razonSocialIpsAsignada}">
-                        <f:facet name="filter">
-                            <p:inputText label="Razón Social IPS Asignada" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                        </f:facet>
-                        <h:outputText value="#{obj.razonSocialIpsAsignada}"/>
-                    </p:column>
-                    <p:column width= "120" headerText="Municipio IPS Asignada" sortBy="#{obj.municipioIpsAsignada}" filterBy="#{obj.municipioIpsAsignada}">
-                        <f:facet name="filter">
-                            <p:inputText label="Municipio IPS Asignada" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                        </f:facet>
-                        <h:outputText value="#{obj.municipioIpsAsignada}"/>
-                    </p:column>
-                    <p:column width= "120" headerText="Región IPS Asignada" sortBy="#{obj.regionIpsAsignada}" filterBy="#{obj.regionIpsAsignada}">
-                        <f:facet name="filter">
-                            <p:inputText label="Región IPS Asignada" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                        </f:facet>
-                        <h:outputText value="#{obj.regionIpsAsignada}"/>
-                    </p:column>
-                    <p:column width= "120" headerText="Codigo Diagnóstico" sortBy="#{obj.codDx}" filterBy="#{obj.codDx}">
-                        <f:facet name="filter">
-                            <p:inputText label="Codigo Diagnóstico" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                        </f:facet>
-                        <h:outputText value="#{obj.codDx}"/>
-                    </p:column>
-                    <p:column width= "120" headerText="Diagnóstico" sortBy="#{obj.diagnostico}" filterBy="#{obj.diagnostico}">
-                        <f:facet name="filter">
-                            <p:inputText label="Diagnóstico" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                        </f:facet>
-                        <h:outputText value="#{obj.diagnostico}"/>
-                    </p:column>
-                    <p:column width= "120" headerText="Tecnología" sortBy="#{obj.tecnologia}" filterBy="#{obj.tecnologia}">
-                        <f:facet name="filter">
-                            <p:inputText label="Tecnología" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                        </f:facet>
-                        <h:outputText value="#{obj.tecnologia}"/>
-                    </p:column>
-                    <p:column width= "120" headerText="Costo Total" sortBy="#{obj.costoTotal}" filterBy="#{obj.costoTotal}">
-                        <f:facet name="filter">
-                            <p:inputText label="Costo Total" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                        </f:facet>
-                        <h:outputText value="#{obj.costoTotal}"/>
-                    </p:column>
-                    <p:column width= "125" headerText="Cantidad De Servicos" sortBy="#{obj.cantidadServicios}" filterBy="#{obj.cantidadServicios}">
-                        <f:facet name="filter">
-                            <p:inputText label="Cantidad De Servicios" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                        </f:facet>
-                        <h:outputText value="#{obj.cantidadServicios}"/>
-                    </p:column> 
+                                    
                 </p:dataTable>
                 <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
                     <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
@@ -232,7 +134,7 @@
                                     <p:outputLabel value="Tipo Documento" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.tipoDocumento}" />
+                                    <p:outputLabel value="#{recobrosTutelaBean.getTipoDocumento(recobrosTutelaBean.objeto.tipoDocumento)}" />
                                 </p:column>                              
                             </p:row>
                         
@@ -277,7 +179,7 @@
                                     <p:outputLabel value="Genero" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.codSexo}" />
+                                    <p:outputLabel value="#{ recobrosTutelaBean.getTipoGenero(recobrosTutelaBean.objeto.codSexo)}" />
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Fecha Nacimiento" />
@@ -1093,7 +995,7 @@
                                         <p:outputLabel value="Tipo Documento" />
                                     </p:column>
                                     <p:column>
-                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.tipoDocumento}" />
+                                        <p:outputLabel value="#{recobrosTutelaBean.getTipoDocumento(recobrosTutelaBean.objeto.tipoDocumento)}" />
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Documento Afiliado" />
@@ -1135,7 +1037,7 @@
                                         <p:outputLabel value="Genero" />
                                     </p:column>
                                     <p:column>
-                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.codSexo}" />
+                                        <p:outputLabel value="#{recobrosTutelaBean.getTipoGenero(recobrosTutelaBean.objeto.codSexo)}" />
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Fecha Nacimiento" />
