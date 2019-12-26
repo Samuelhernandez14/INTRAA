@@ -5,6 +5,11 @@
  */
 package com.saviasaludeps.intrasavia.web.utilidades;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+
 /**
  *
  * @author ripalacios
@@ -23,6 +28,38 @@ public class Util {
         output = output.replace("---", "-");
         output = output.replace("--", "-");
         return output;
+    }
+    
+    public static String calcularEdad(Date fechaNacimientoIn){
+        String edad = "";
+        Date fechaNacimiento ;
+        try {
+            if (fechaNacimientoIn != null) {
+                fechaNacimiento = new SimpleDateFormat("yyyy-MM-dd").parse(fechaNacimientoIn.toString());
+                Calendar fechaNac = Calendar.getInstance();
+                Calendar fechaAct = Calendar.getInstance();
+                fechaNac.setTime(fechaNacimiento);
+                int anio = fechaAct.get(Calendar.YEAR) - fechaNac.get(Calendar.YEAR);
+                int mes = fechaAct.get(Calendar.MONTH) - fechaNac.get(Calendar.MONTH);
+                int dia = fechaAct.get(Calendar.DATE) - fechaNac.get(Calendar.DATE);
+                if (mes < 0 || (mes == 0 && dia < 0)) {
+                    anio--;
+                }
+                if (anio == 0) {
+                    if (mes == 0) {
+                        if (dia > 0) {
+                            edad = String.valueOf(dia) + " Dias";
+                        }
+                    } else {
+                        edad = String.valueOf(mes) + " Meses";
+                    }
+                } else {
+                    edad = String.valueOf(anio) + " Años";
+                }
+            }
+        } catch (ParseException e) {
+        }
+        return edad;
     }
 
 }
