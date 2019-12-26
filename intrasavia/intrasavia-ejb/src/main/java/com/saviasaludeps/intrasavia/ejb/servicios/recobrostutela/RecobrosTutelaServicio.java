@@ -511,7 +511,7 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
             obj.setGestor(new Usuarios(ent.getIdGestor()));
         }
         
-        if (ent.getGestor() != null && ent.getGestor().getId() > 0) {
+        if (ent.getGestor() != null && ent.getGestor().getId() != null) {
             obj.setGestor(new Usuarios(ent.getGestor().getId()));
         }
 
