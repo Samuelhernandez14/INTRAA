@@ -229,6 +229,7 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
             bean.setHashCargos(getMaestroRemoto().consultarHashPorTipo(Maestro.CARGO));
             bean.setListaTiposPersona(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_PERSONA));
             bean.setHashTiposPersona(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_PERSONA));
+            bean.setListaAmbito(getMaestroRemoto().consultarPorTipo(Maestro.AMBITO));
             //CARGAR AREAS
             HashMap<Integer, Area> hashAreas = new HashMap();
             List<Area> listaAreas = getAreaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());

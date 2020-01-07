@@ -336,5 +336,9 @@ public class PersonaBean extends Url {
         }
         generarMensajes();        
     }
+
+    public void setListaAmbito(List<Maestro> consultarPorTipo) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
     
 }
