@@ -20,6 +20,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
@@ -150,6 +151,7 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
                     .getResultList();
             for (RecobrosTutela obj : list) {
                 RecobroTutela recobroTutela = castEntidadNegocio(obj);
+                asignarPermisoEdicionRegistro(paramConsulta, recobroTutela);
                 listResult.add(recobroTutela);
             }
         } catch (NoResultException e) {
@@ -161,7 +163,7 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
         }
         return listResult;
     }
-
+    
     @Override
     public RecobroTutela consultar(int id) throws Exception {
         RecobroTutela objRes = null;
@@ -557,6 +559,19 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
 
         
         return obj;
+    }
+    
+    private void asignarPermisoEdicionRegistro(ParamConsulta paramConsulta, RecobroTutela recobroTutela) {
+        Integer idUsuarioEdicion = (Integer) paramConsulta.getFiltros().get("IdUsuarioPerfilarEdicion");
+        if (idUsuarioEdicion != null) {
+            boolean esEditableRegistro = false;
+            if (Objects.equals(recobroTutela.getEvaluador().getId(), idUsuarioEdicion)
+                    || Objects.equals(recobroTutela.getMedicoAuditor().getId(), idUsuarioEdicion)
+                    || Objects.equals(recobroTutela.getGestor().getId(), idUsuarioEdicion)) {
+                esEditableRegistro = true;
+            }
+            recobroTutela.setEsEditableRegistro(esEditableRegistro);
+        }
     }
 
 }
