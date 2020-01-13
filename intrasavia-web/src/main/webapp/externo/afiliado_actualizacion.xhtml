@@ -16,80 +16,194 @@
     </h:head>
     <h:body style=" background-color: #FFFFFF; background-size: 100%; ">
         <f:view>
-            <h:form id="login">
-                <p:growl autoUpdate="true" showDetail="true" sticky="false"/>
+            <h:form id="frmAfiliadoActualizacion">
+                 <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="Funcionalidad que permite actualizar afiliado">Actualizacion Afiliado </span> 
+                    </f:facet>
+                </p:toolbar>
+                
+                <p:panelGrid id="panelActualizacionDatosAfiliado" style="margin: 20px; width: 80%;">
+      
+                <p:panelGrid id="panelDatosBusquedaAfiliado" style="margin-top: 20px; width: 100%;">
+                    <p:row>
+                        <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Tipo de Identificación" for="tipodocumento"/>
+                        </p:column>
+                        <p:column >
+                            <p:selectOneMenu id="tipodocumento" label="Tipos Identificación" value="" style="width: 200px;" effect="fold" editable="false" required="true" requiredMessage="Tipos Identificación : Este campo es obligatorio.">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{afiliadoActualizacionBean.listaTiposDocumento}" var="tipoDocumento" itemValue="#{tipoDocumento.id}" itemLabel="#{tipoDocumento.nombre}" itemDescription="#{tipoDocumento.descripcion}" />
+                            </p:selectOneMenu>
+                        </p:column>
+                         <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Número Identificación" for="numeroIdentificacion"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText label="Número Identificación" id="numeroIdentificacion" maxlength="64" required="true" requiredMessage="Número Identificación : Este campo es obligatorio."/>
+                        </p:column>
+                         <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Fecha Nacimiento" for="fechaNacimiento"/>
+                        </p:column>
+                        <p:column>
+                              <p:calendar id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="yyyy-MM-dd" yearRange="c-100:c" 
+                                                value=""
+                                                size="30" maxlength="30" required="true" requiredMessage="Fecha Nacimiento : Este campo es obligatorio.">
+                              </p:calendar>
+                        </p:column>
+                    </p:row>
+                     <p:row>
+                         <p:column colspan="6" style="text-align: center">
+                             
+                             <p:commandButton value="Buscar" type="button" onclick="buscarAfiliadoRemote()" validateClient="true"/>
+                             <p:remoteCommand name="buscarAfiliadoRemote" action ="#{afiliadoActualizacionBean.buscarAfiliadoServicio()}" update="panelDatosEncontradosAfiliado"/>
+                                            
+                             <p:commandButton  ajax="false" process="@this" value="Cancelar" immediate="true" style="margin-left: 5px;"/>
+                         </p:column>
+                     </p:row>
+                </p:panelGrid>
+                    
+                <p:panelGrid id="panelDatosEncontradosAfiliado" style="margin-top: 20px; width: 100%;">
+                    <p:row>
+                        <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Primer Nombre" for="primerNombre"/>
+                        </p:column>
+                         <p:column>
+                            <p:outputLabel value="Primer Nombre" id="primerNombre"/>
+                        </p:column>                     
+                        <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Segundo Nombre" for="segundoNombre"/>
+                        </p:column>
+                         <p:column>
+                            <p:outputLabel value="Segundo Nombre" id="segundoNombre"/>
+                        </p:column>  
+                         <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Primer Apellido" for="primerApellido"/>
+                        </p:column>
+                         <p:column>
+                            <p:outputLabel value="Primer Apellido" id="primerApellido"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Segundo Apellido" for="segundoApellido"/>
+                        </p:column>
+                         <p:column>
+                            <p:outputLabel value="Segundo Apellido" id="segundoApellido"/>
+                        </p:column>
+                        
+                        <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Fecha Nacimiento" for="fechaNacimientoIn"/>
+                        </p:column>
+                         <p:column>
+                            <p:outputLabel value="Fecha Nacimiento" id="fechaNacimientoIn"/>
+                        </p:column>
+                        
+                        <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Departamento Afiliado" for="departamentoAfiliado"/>
+                        </p:column>
+                         <p:column>
+                            <p:outputLabel value="Departamento Afiliado" id="departamentoAfiliado"/>
+                        </p:column>
+                        
+                    </p:row>
+                    <p:row>
+                        <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Municipio Afiliado" for="municipioAfiliado"/>
+                        </p:column>
+                         <p:column>
+                            <p:outputLabel value="Municipio Afiliado" id="municipioAfiliado"/>
+                        </p:column>
+                         <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Estado Afiliado" for="estadoAfiliado"/>
+                        </p:column>
+                         <p:column>
+                            <p:outputLabel value="Estado Afiliado" id="estadoAfiliado"/>
+                        </p:column>
+                    </p:row>      
+                </p:panelGrid>
+               <p:spacer></p:spacer> 
+                <p:panelGrid id="panelDatosEditablesAfiliado" style="margin-top: 20px; width: 100%;">
+                    <p:row>
+                        <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Departamento" for="departamento"/>
+                        </p:column>
+                        <p:column>
+                            <p:outputLabel value="Departamento" id="departamento"/>
+                        </p:column>                     
+                     
+                        <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Municipio" for="municipio"/>
+                        </p:column>
+                        <p:column>
+                            <p:outputLabel value="Municipio" id="municipio"/>
+                        </p:column>
 
-                <div class="cajaIngreso" style="position:relative; opacity: 0.95;">
-                    <div align="center">
-                        <div style="padding-top: 30px;">
-                            <h:graphicImage value="/resources/images/logo_aplicacion.png"/>
-                        </div>
-                        <div style="position:static; padding-top: 20px; color: #000000; font-size: 12px; width: 300px;">                            
-                            IntraSavia. Sistema de información On-Line
-                        </div>
-                        <div align="center" style="position:static; width: 260px;">
-                            <div style="padding-top: 40px;">
-                                <div style="float: right; padding-left: 10px;">
-                                    <p:inputText id="usuario" label="Usuario" required="true" value="#{loginBean.objeto.usuario.usuario}" style="width: 160px;" maxlength="12">
-                                        <f:validateLength minimum="4" maximum="12" />
-                                    </p:inputText>
-                                </div>
-                                <div style="float: right;">
-                                    <!--<p:graphicImage styleClass="ui-icon ui-icon-person"/>-->
-                                    <h:graphicImage value="/resources/images/ico_usuario.png" title="Usuario"/>
-                                </div>
-                            </div>
-                            <div style="padding-top: 40px;">
-                                <div style="float: right; padding-left: 10px;">
-                                    <p:password id="contrasena" label="Contraseña" required="true" value="#{loginBean.objeto.usuario.contrasena}" style="width: 160px;" maxlength="16">
-                                        <f:validateLength minimum="5" maximum="16" />
-                                    </p:password>
-                                </div>
-                                <div style="float: right;">
-                                    <!--<p:graphicImage styleClass="ui-icon ui-icon-key"/>-->
-                                    <h:graphicImage value="/resources/images/ico_contrasena.png" title="Contraseña"/>
-                                </div>
-                            </div>
-                            <div style="padding-top: 50px;">
-                                <p:commandButton value="Ingresar" action="#{loginBean.validarConexion}" icon="ui-icon-circle-check" />
-                            </div>
-                            <div style="padding-top: 25px;">                                
-                                <p:commandLink action="#{loginBean.restaurarEditar}" immediate="true" > Recordar Contraseña </p:commandLink>  
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!--<div style="position:absolute; bottom:10px; width:100%; right: 10px;">
-                    <div style="float: right; padding: 48px 10px 0 0; ">
-                        <a title="Savia Salud EPS" href="http://www.saviasaludeps.com/" target="_blank">
-                            <h:graphicImage value="/resources/images/logo_empresa.png"/>
-                        </a>
-                    </div>
-                </div>-->
+                        <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Zona" for="zona"/>
+                        </p:column>
+                        <p:column>
+                          zonas aqui
+                        </p:column>  
+                    </p:row>
+                    
+                     <p:row>
+                        <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Dirección" for="direccion"/>
+                        </p:column>
+                        <p:column>
+                            <p:outputLabel value="Dirección" id="direccion"/>
+                        </p:column>                     
+                     
+                        <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Teléfono" for="telefono"/>
+                        </p:column>
+                        <p:column>
+                            <p:outputLabel value="Teléfono" id="telefono"/>
+                        </p:column>
+
+                        <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Celular" for="celular"/>
+                        </p:column>
+                        <p:column>
+                            <p:outputLabel value="celular" id="celular"/>
+                        </p:column>  
+                    </p:row>
+                    
+                    <p:row>
+                        <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Correo Electrónico" for="email"/>
+                        </p:column>
+                        <p:column>
+                            <p:outputLabel value="Correo Electrónico" id="email"/>
+                        </p:column>                     
+                     
+                        <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Fecha Expedición Cédula" for="expedicionCedula"/>
+                        </p:column>
+                        <p:column>
+                            <p:outputLabel value="Fecha Expedición Cédula" id="expedicionCedula"/>
+                        </p:column>
+
+                        <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Observación" for="observacion"/>
+                        </p:column>
+                        <p:column>
+                            <p:outputLabel value="observacion" id="observacion"/>
+                        </p:column>  
+                    </p:row>
+                    <p:row>
+                         <p:column colspan="6" style="text-align: center">
+                             <p:commandButton  ajax="false" process="@this" value="Limpiar" immediate="true" style="margin-left: 5px;"/>
+                             <p:commandButton 
+                                              value="Guardar"
+                                              ajax="false" process="@this" rendered="true"/>
+                         </p:column>
+                     </p:row>   
+                </p:panelGrid>
+                                      
+                </p:panelGrid>
             </h:form>
-            <p:dialog header="Restaurar Contraseña" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
-                <h:form id="frmEditar">
-                    <h:panelGrid id="panelEditar" columns="1" style="width: 400px; text-align: center;">
-                        <h:panelGroup style="margin-top: 40px;">&nbsp;</h:panelGroup>
-                        <h:graphicImage value="/resources/images/logo_mr.png"/>
-                        <h:panelGroup style="margin-top: 40px;">&nbsp;</h:panelGroup>
-                        <p:outputLabel value="Ingrese el Usuario para Restablecer Contraseña"/>
-                        <h:panelGroup>
-                            <h:graphicImage value="/resources/images/ico_usuario.png" title="Usuario"/>
-                            <p:inputText id="usuarioEmail" label="Usuario" required="true" value="#{loginBean.objeto.usuario.usuario}" style="width: 130px; margin-left: 10px;" maxlength="16">
-                                <f:validateLength minimum="1" maximum="16" />
-                            </p:inputText>
-                        </h:panelGroup>
-                        <h:panelGroup style="margin-top: 40px;">&nbsp;</h:panelGroup>
-                        <f:facet name="footer">
-                            <p:commandButton value="Restaurar" type="button" validateClient="true" onclick="restaurarRemote()"/>
-                            <p:remoteCommand name="restaurarRemote" update="panelEditar" action="#{loginBean.restaurarModificar}" />
-                            <p:commandButton style="margin-left: 10px;" value="Cancelar" type="button" onclick="PF('dialogoEditar').hide();"/>
-                        </f:facet>
-                        <h:panelGroup style="margin-bottom: 40px;">&nbsp;</h:panelGroup>
-                    </h:panelGrid>
-                </h:form>
-            </p:dialog>
         </f:view>
     </h:body>
 </html>
