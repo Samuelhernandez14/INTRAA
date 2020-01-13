@@ -425,17 +425,31 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
             obj.setObsGlosa5(ent.getObsGlosa5());
             obj.setObsGlosa6(ent.getObsGlosa6());
             obj.setObsGlosaParcial(ent.getObsGlosaParcial());
-            obj.setObsGlosaTotal(ent.getClaseGlosa() != null ? ent.getClaseGlosa().trim() : ""
-                    + ent.getObsGlosa1() != null ? "-" + ent.getObsGlosa1().trim() : ""
-                            + ent.getObsGlosa2() != null ? "-" + ent.getObsGlosa2().trim() : ""
-                                    + ent.getObsGlosa3() != null ? "-" + ent.getObsGlosa3().trim() : ""
-                                            + ent.getObsGlosa4() != null ? "-" + ent.getObsGlosa4().trim() : ""
-                                                    + ent.getObsGlosa5() != null ? "-" + ent.getObsGlosa5().trim() : ""
-                                                            + ent.getObsGlosa6() != null ? "-" + ent.getObsGlosa6().trim() : ""
-            );
+            
+            StringBuffer ObsGlosTotal = new StringBuffer();
+            
+            concatenarObservacionGlosas(ObsGlosTotal, "  =>Clase Glosa : ", ent.getClaseGlosa(), "");
+            concatenarObservacionGlosas(ObsGlosTotal, "  =>Observación Glosa 1 : ", ent.getObsGlosa1(), "  ");
+            concatenarObservacionGlosas(ObsGlosTotal, "  =>Observación Glosa 2 : ", ent.getObsGlosa2(), "  ");
+            concatenarObservacionGlosas(ObsGlosTotal, "  =>Observación Glosa 3 : ", ent.getObsGlosa3(), "  ");
+            concatenarObservacionGlosas(ObsGlosTotal, "  =>Observación Glosa 4 : ", ent.getObsGlosa4(), "  ");
+            concatenarObservacionGlosas(ObsGlosTotal, "  =>Observación Glosa 5 : ", ent.getObsGlosa5(), "  ");
+            concatenarObservacionGlosas(ObsGlosTotal, "  =>Observación Glosa 6 : ", ent.getObsGlosa6(), "  ");
+            
+            obj.setObsGlosaTotal( ObsGlosTotal.toString() );
+            
             objList.add(obj);
         }
         return objList;
+    }
+    
+    public static void concatenarObservacionGlosas(StringBuffer bufferFinal, String seccion,
+            String valor, String separador) {
+        if ( valor != null && !"".equals(valor) ) {
+            bufferFinal.append(separador);
+            bufferFinal.append(seccion);
+            bufferFinal.append(valor);
+        }
     }
 
     public static List<CmDetalleDiagnostico> castEntidadNegocio3(List<CmDetallesDiagnosticos> entList) {
