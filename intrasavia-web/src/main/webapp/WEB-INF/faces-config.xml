@@ -479,5 +479,15 @@
             <value>#{recobrosTutelaServicio}</value>
         </managed-property>
     </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>afiliadoActualizacionBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.externo.bean.AfiliadoActualizacionBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>afiliadoActualizacionServicio</property-name>
+            <value>#{afiliadoActualizacionServicio}</value>
+        </managed-property>
+    </managed-bean>
 
 </faces-config>
