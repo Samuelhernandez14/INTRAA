@@ -78,10 +78,7 @@ public class RecobrosTutelaServicioImpl extends AccionesBO implements RecobrosTu
 
     private void listar(RecobrosTutelaBean bean) {
         try {
-            if (ConfigGetIdPerfil.ID_PERFIL_ADMINISTRADOR != bean.getConexion().getUsuario().getPerfil().getId() ) {
-                asignarFiltroPorIdUsuario(bean);
-                asignarFiltroPorEstadoRecobro(bean);
-            }
+            asignarFiltrosSegunPerfil(bean);
             bean.getParamConsulta().setCantidadRegistros(getRecobroTutelaRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistros(getRecobroTutelaRemoto().consultarLista(bean.getParamConsulta()));
         } catch (Exception e) {
@@ -217,6 +214,27 @@ public class RecobrosTutelaServicioImpl extends AccionesBO implements RecobrosTu
       if(idEstado > 0 ){
            bean.getParamConsulta().getFiltros().put("estadoRecobro", idEstado );
       }
+    }
+    
+    private void asignarFiltrosSegunPerfil(RecobrosTutelaBean bean){
+        if ( ConfigGetIdPerfil.ID_PERFIL_ADMINISTRADOR
+                != bean.getConexion().getUsuario().getPerfil().getId() ) {
+            if ( asignarFiltrosPorCargaInicial(bean) ) {
+                asignarFiltroPorIdUsuario(bean);
+                asignarFiltroPorEstadoRecobro(bean);
+            }else{
+                asignarIdPerfilarEdicionRegistro(bean);
+            }
+        }
+    }
+    
+    private boolean asignarFiltrosPorCargaInicial(RecobrosTutelaBean bean){
+        return bean.getParamConsulta().getFiltros().isEmpty();
+    }
+    
+    private void asignarIdPerfilarEdicionRegistro(RecobrosTutelaBean bean){
+       int idUsuario = bean.getConexion().getUsuario().getId();
+       bean.getParamConsulta().getFiltros().put("IdUsuarioPerfilarEdicion", idUsuario ); 
     }
     
 }

@@ -33,7 +33,7 @@
                              rowKey="#{obj.id}"  reflow="true">
                     <p:column width= "120" headerText="Acciones">
                         <p:commandButton rendered="#{recobrosTutelaBean.accionVer}" title="Ver" actionListener="#{recobrosTutelaBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{recobrosTutelaBean.accionEditar}" title="Editar" actionListener="#{recobrosTutelaBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{recobrosTutelaBean.accionEditar and obj.esEditableRegistro}" title="Editar" actionListener="#{recobrosTutelaBean.editar(obj.id)}" icon="ui-icon-pencil"/>
                         <p:commandButton rendered="#{recobrosTutelaBean.accionBorrar}" title="Borrar" action="#{recobrosTutelaBean.borrar(obj.id)}" icon="ui-icon-trash">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
@@ -669,16 +669,16 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="autorizacion" label="Autorización" value="#{recobrosTutelaBean.objeto.autorizacion}" 
-                                                 size="30" maxlength="45" required="true" requiredMessage="Autorización: Este campo es obligatorio.">
+                                                 size="30" maxlength="45" requiredMessage="Autorización: Este campo es obligatorio.">
                                     </p:inputText>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Fecha Atención" for="fechaAuto"/>
+                                    <p:outputLabel value="Fecha Autorización" for="fechaAuto"/>
                                 </p:column>
                                 <p:column>   
                                     <p:calendar id="fechaAuto" label="Fecha Autorización" navigator="true" pattern="yyyy-MM-dd"  
                                                 value="#{recobrosTutelaBean.objeto.fechaAuto}" 
-                                                size="30" maxlength="30" required="true" requiredMessage="Fecha Autorización: Este campo es obligatorio." >
+                                                size="30" maxlength="30" requiredMessage="Fecha Autorización: Este campo es obligatorio." >
                                     </p:calendar>
                                 </p:column>
                             </p:row>
@@ -763,7 +763,7 @@
                                     <p:outputLabel value="Fecha Nacimiento" for="fechaNacimiento"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="yyyy-MM-dd"
+                                    <p:calendar id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="yyyy-MM-dd" yearRange="c-100:c" 
                                                 value="#{recobrosTutelaBean.objeto.fechaNacimiento}" 
                                                 size="30" maxlength="30" required="true" requiredMessage="Fecha Nacimiento : Este campo es obligatorio.">
                                     </p:calendar>
@@ -1519,7 +1519,7 @@
                                     <p:panelGrid rendered="#{recobrosTutelaBean.accionAdicional3}">
                                         <p:row>
                                             <p:column styleClass="ui-widget-header" style="text-align: center;" colspan="10">
-                                                MEDICO AUDITOR
+                                                MÉDICO AUDITOR
                                             </p:column>
                                         </p:row>
                                         <p:row>

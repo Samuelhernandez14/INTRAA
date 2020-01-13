@@ -94,8 +94,9 @@ public class RecobroTutela extends Auditoria {
     public static final int ESTADO_RECOBRO_CERRADO = 4;
     
     public int idEstado;
-   
-   
+    
+    private boolean esEditableRegistro = true;
+    
     /**
      * Gestor
      */
@@ -742,7 +743,14 @@ public class RecobroTutela extends Auditoria {
         this.idDecisionRecobro = idDecisionRecobro;
     }
     
-    
+    public boolean isEsEditableRegistro() {
+        return esEditableRegistro;
+    }
+
+    public void setEsEditableRegistro(boolean esEditableRegistro) {
+        this.esEditableRegistro = esEditableRegistro;
+    }
+      
      public static String getEstadoRecobroStr(int tipo) {
         String str;
         switch (tipo) {
