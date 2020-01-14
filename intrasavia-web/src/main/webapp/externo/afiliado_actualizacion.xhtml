@@ -17,109 +17,103 @@
     <h:body style=" background-color: #FFFFFF; background-size: 100%; ">
         <f:view>
             <h:form id="frmAfiliadoActualizacion">
-                
                  <p:toolbar>
                     <f:facet name="left" >
                         <span title="Funcionalidad que permite actualizar afiliado">Actualizacion Afiliado </span> 
                     </f:facet>
                 </p:toolbar>
-                
+                <p:growl id="mensajeGeneral" autoUpdate="true" showSummary="false" showDetail="true" sticky="false" />
                 <p:panelGrid id="panelActualizacionDatosAfiliado" style="margin: 20px; width: 80%;">
-                 <p:messages id="messages" showDetail="true" closable="true">       
-                </p:messages>
-                <p:panelGrid id="panelDatosBusquedaAfiliado" style="margin-top: 20px; width: 100%;">
-                    <p:row>
-                        <p:column styleClass="ui-widget-header" >
-                            <p:outputLabel value="Tipo de Identificación" for="tipodocumento"/>
-                        </p:column>
-                        <p:column>
-                            <p:selectOneMenu id="tipodocumento" label="Tipos Identificación" value="" style="width: 200px;" effect="fold" editable="false" required="true" requiredMessage="Tipos Identificación : Este campo es obligatorio.">
-                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItem itemLabel="Cédula ciudadanía" itemValue="CC" />
-                                <f:selectItem itemLabel="Cédula extranjería" itemValue="CE" />
-                                <f:selectItem itemLabel="Pasaporte" itemValue="PA" />
-                                <f:selectItem itemLabel="Tarjeta de identidad" itemValue="TI" />
-                            </p:selectOneMenu>
-                        </p:column>
-                         <p:column styleClass="ui-widget-header" >
-                            <p:outputLabel value="Número Identificación" for="numeroIdentificacion"/>
-                        </p:column>
-                        <p:column>
-                            <p:inputText label="Número Identificación" id="numeroIdentificacion" maxlength="64" required="true" requiredMessage="Número Identificación : Este campo es obligatorio."/>
-                        </p:column>
-                         <p:column styleClass="ui-widget-header" >
-                            <p:outputLabel value="Fecha Nacimiento" for="fechaNacimiento"/>
-                        </p:column>
-                        <p:column>
-                              <p:calendar id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="yyyy-MM-dd" yearRange="c-100:c" 
-                                                value=""
-                                                size="30" maxlength="30" required="true" requiredMessage="Fecha Nacimiento : Este campo es obligatorio.">
-                              </p:calendar>
-                        </p:column>
-                    </p:row>
-                     <p:row>
-                         <p:column colspan="6" style="text-align: center">
-                             <p:commandButton  ajax="false" process="@this" action="#{afiliadoActualizacionBean.buscarAfiliadoServicio()}" value="Buscar." immediate="true" style="margin-left: 5px;"/>            
-                             <p:commandButton  ajax="false" process="@this" value="Cancelar" immediate="true" style="margin-left: 5px;"/>
-                         </p:column>
-                     </p:row>
-                </p:panelGrid>
-                    
+            
+                    <p:panelGrid id="panelDatosBusquedaAfiliado" style="margin-top: 20px; width: 100%;" >
+                        <p:row>
+                            <p:column styleClass="ui-widget-header" >
+                                <p:outputLabel value="Tipo de Identificación" for="tipodocumento"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="tipodocumento" value="#{afiliadoActualizacionBean.objeto.tipoDocumento}" label="Tipos Identificación"  style="width: 200px;" effect="fold" editable="false" required="true" requiredMessage="Tipos Identificación : Este campo es obligatorio.">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItems value="#{afiliadoActualizacionBean.listaTiposDocumento}" var="tipoDocumento" itemValue="#{tipoDocumento.valor}" itemLabel="#{tipoDocumento.nombre}" itemDescription="#{tipoDocumento.descripcion}" />
+                                </p:selectOneMenu>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header" >
+                                <p:outputLabel value="Número Identificación" for="numeroIdentificacion"/>
+                            </p:column>
+                            <p:column>
+                                <p:inputText value="#{afiliadoActualizacionBean.objeto.numeroDocumento}" label="Número Identificación" id="numeroIdentificacion" maxlength="64" required="true" requiredMessage="Número Identificación : Este campo es obligatorio."/>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header" >
+                                <p:outputLabel value="Fecha Nacimiento" for="fechaNacimiento"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar value="#{afiliadoActualizacionBean.objeto.fechaNacimiento}" id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="yyyy-MM-dd" yearRange="c-100:c" 
+                                            size="30" maxlength="30" required="true" requiredMessage="Fecha Nacimiento : Este campo es obligatorio.">
+                                </p:calendar>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column colspan="6" style="text-align: center">
+                                <p:commandButton  update="frmAfiliadoActualizacion"  actionListener="#{afiliadoActualizacionBean.buscarAfiliadoServicio}" value="Buscar"/>            
+                                <p:commandButton  ajax="false" update="frmAfiliadoActualizacion" value="Cancelar" immediate="true" style="margin-left: 5px;"/>
+                            </p:column>
+                        </p:row>   
+                  </p:panelGrid>
+                
                 <p:panelGrid id="panelDatosEncontradosAfiliado" style="margin-top: 20px; width: 100%;">
                     <p:row>
                         <p:column styleClass="ui-widget-header" >
                             <p:outputLabel value="Primer Nombre" for="primerNombre"/>
                         </p:column>
                          <p:column>
-                            <p:outputLabel value="Primer Nombre" id="primerNombre"/>
+                            <p:outputLabel value="#{afiliadoActualizacionBean.objeto.primerNombre}" id="primerNombre"/>
                         </p:column>                     
                         <p:column styleClass="ui-widget-header" >
                             <p:outputLabel value="Segundo Nombre" for="segundoNombre"/>
                         </p:column>
                          <p:column>
-                            <p:outputLabel value="Segundo Nombre" id="segundoNombre"/>
+                             <p:outputLabel value="#{afiliadoActualizacionBean.objeto.segundoNombre}" id="segundoNombre"/>
                         </p:column>  
                          <p:column styleClass="ui-widget-header" >
                             <p:outputLabel value="Primer Apellido" for="primerApellido"/>
                         </p:column>
                          <p:column>
-                            <p:outputLabel value="Primer Apellido" id="primerApellido"/>
+                             <p:outputLabel value="#{afiliadoActualizacionBean.objeto.primerApellido}" id="primerApellido"/>
                         </p:column>
-                    </p:row>
-                    <p:row>
+                        
                         <p:column styleClass="ui-widget-header" >
                             <p:outputLabel value="Segundo Apellido" for="segundoApellido"/>
                         </p:column>
                          <p:column>
-                            <p:outputLabel value="Segundo Apellido" id="segundoApellido"/>
+                             <p:outputLabel value="#{afiliadoActualizacionBean.objeto.segundoApellido}" id="segundoApellido"/>
                         </p:column>
-                        
+                    </p:row>
+                    <p:row>
                         <p:column styleClass="ui-widget-header" >
                             <p:outputLabel value="Fecha Nacimiento" for="fechaNacimientoIn"/>
                         </p:column>
                          <p:column>
-                            <p:outputLabel value="Fecha Nacimiento" id="fechaNacimientoIn"/>
+                              <h:outputText  id="fechaNacimientoIn"  value="#{afiliadoActualizacionBean.objeto.fechaNacimiento}" title="#{afiliadoActualizacionBean.objeto.fechaNacimiento}">
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                              </h:outputText>
                         </p:column>
                         
                         <p:column styleClass="ui-widget-header" >
                             <p:outputLabel value="Departamento Afiliado" for="departamentoAfiliado"/>
                         </p:column>
                          <p:column>
-                            <p:outputLabel value="Departamento Afiliado" id="departamentoAfiliado"/>
+                             <p:outputLabel value="#{afiliadoActualizacionBean.objeto.departamentoAfiliacion}" id="departamentoAfiliado"/>
                         </p:column>    
-                    </p:row>
-                    <p:row>
                         <p:column styleClass="ui-widget-header" >
                             <p:outputLabel value="Municipio Afiliado" for="municipioAfiliado"/>
                         </p:column>
                          <p:column>
-                            <p:outputLabel value="Municipio Afiliado" id="municipioAfiliado"/>
+                             <p:outputLabel value="#{afiliadoActualizacionBean.objeto.municipioAfiliacion}" id="municipioAfiliado"/>
                         </p:column>
                          <p:column styleClass="ui-widget-header" >
                             <p:outputLabel value="Estado Afiliado" for="estadoAfiliado"/>
                         </p:column>
                          <p:column>
-                            <p:outputLabel value="Estado Afiliado" id="estadoAfiliado"/>
+                             <p:outputLabel value="#{afiliadoActualizacionBean.objeto.estadoAfiliacion}" id="estadoAfiliado"/>
                         </p:column>
                     </p:row>      
                 </p:panelGrid>
@@ -130,7 +124,7 @@
                             <p:outputLabel value="Departamento"/>
                         </p:column>
                         <p:column>
-                             <p:selectOneMenu label="Departamento" value="" style="width: 200px;" effect="fold" editable="false">
+                             <p:selectOneMenu label="Departamento" style="width: 200px;" effect="fold" editable="false">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItem itemLabel="Antioquia" itemValue="U" />
                                 <f:selectItem itemLabel="Arauca" itemValue="R" />
@@ -142,7 +136,7 @@
                             <p:outputLabel value="Municipio" />
                         </p:column>
                         <p:column>
-                             <p:selectOneMenu label="Municipio" value="" style="width: 200px;" effect="fold" editable="false">
+                             <p:selectOneMenu label="Municipio" style="width: 200px;" effect="fold" editable="false">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItem itemLabel="Santa Fe" itemValue="U" />
                                 <f:selectItem itemLabel="Marinilla" itemValue="R" />
@@ -153,10 +147,9 @@
                             <p:outputLabel value="Zona" for="zona"/>
                         </p:column>
                         <p:column>
-                           <p:selectOneMenu id="zona" label="Zona" value="" style="width: 200px;" effect="fold" editable="false">
+                             <p:selectOneMenu id="zona" label="Zona" effect="fold" editable="false" requiredMessage="Zona: Este campo es obligatorio.">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItem itemLabel="Urbana" itemValue="U" />
-                                <f:selectItem itemLabel="Rural" itemValue="R" />
+                                <f:selectItems value="#{afiliadoActualizacionBean.listaZonas}" var="tipoZona" />
                             </p:selectOneMenu>
                         </p:column>  
                     </p:row>
@@ -166,7 +159,7 @@
                             <p:outputLabel value="Tipo de Vía"/>
                         </p:column>
                         <p:column>
-                           <p:selectOneMenu label="Tipo de Vía" value="" style="width: 200px;" effect="fold" editable="false" >
+                           <p:selectOneMenu label="Tipo de Vía" style="width: 200px;" effect="fold" editable="false" >
                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                <f:selectItem itemLabel="Avenida" itemValue="AV" />
                                <f:selectItem itemLabel="Calle" itemValue="R" />
@@ -190,7 +183,7 @@
                             <p:outputLabel value="Ord."/>
                         </p:column>
                          <p:column>
-                           <p:selectOneMenu label="Ord." value="" style="width: 200px;" effect="fold" editable="false" >
+                           <p:selectOneMenu label="Ord." style="width: 200px;" effect="fold" editable="false" >
                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                <f:selectItem itemLabel="A" itemValue="A" />
                                <f:selectItem itemLabel="B" itemValue="R" />
@@ -208,7 +201,7 @@
                             <p:outputLabel value="Bis"/>
                         </p:column>
                          <p:column>
-                           <p:selectOneMenu label="Bis." value="" style="width: 200px;" effect="fold" editable="false" >
+                           <p:selectOneMenu label="Bis." style="width: 200px;" effect="fold" editable="false" >
                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                <f:selectItem itemLabel="Bis" itemValue="A" />
                             </p:selectOneMenu>
@@ -218,7 +211,7 @@
                             <p:outputLabel value="Orientación"/>
                         </p:column>
                          <p:column>
-                           <p:selectOneMenu label="Orientación." value="" style="width: 200px;" effect="fold" editable="false" >
+                           <p:selectOneMenu label="Orientación."  style="width: 200px;" effect="fold" editable="false" >
                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                <f:selectItem itemLabel="SUR" itemValue="A" />
                                <f:selectItem itemLabel="ESTE" itemValue="A" />
@@ -239,7 +232,7 @@
                              <p:outputLabel value="Ord."/>
                          </p:column>
                          <p:column>
-                             <p:selectOneMenu label="Ord." value="" style="width: 200px;" effect="fold" editable="false" >
+                             <p:selectOneMenu label="Ord."  style="width: 200px;" effect="fold" editable="false" >
                                  <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                  <f:selectItem itemLabel="A" itemValue="A" />
                                  <f:selectItem itemLabel="B" itemValue="R" />
@@ -256,7 +249,7 @@
                             <p:outputLabel value="Bis."/>
                         </p:column>
                         <p:column>
-                           <p:selectOneMenu label="Bis." value="" style="width: 200px;" effect="fold" editable="false" >
+                           <p:selectOneMenu label="Bis." style="width: 200px;" effect="fold" editable="false" >
                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                <f:selectItem itemLabel="Bis" itemValue="A" />
                            </p:selectOneMenu>
@@ -306,7 +299,6 @@
                         </p:column>
                         <p:column>
                             <p:calendar id="expedicionCedula" label="Fecha Expedición Cédula" navigator="true" pattern="yyyy-MM-dd" yearRange="c-100:c" 
-                                                value=""
                                                 size="30" maxlength="30">
                             </p:calendar>
                         </p:column>
