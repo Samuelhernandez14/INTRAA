@@ -10,7 +10,6 @@ import com.saviasaludeps.intrasavia.web.externo.servicio.AfiliadoActualizacionSe
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
@@ -19,7 +18,7 @@ import org.primefaces.context.RequestContext;
 
 /**
  *
- * @author Fabian Coronel
+ * @author admin
  */
 @ManagedBean
 @ViewScoped
@@ -47,8 +46,8 @@ public class AfiliadoActualizacionBean extends Url {
 
     @PostConstruct
     public void postConstruct() {
-        getAfiliadoActualizacionServicio().cargaInial(this);;
-        procesoFinal();
+        //getAfiliadoActualizacionServicio().cargaInial(this);
+        //procesoFinal();
     }
 
     public AfiliadoActualizacion getObjeto() {
@@ -104,10 +103,14 @@ public class AfiliadoActualizacionBean extends Url {
     }
     
     public void buscarAfiliadoServicio(){
+        
+        System.out.println("buscarAfiliadoServicio()");
+        /*
         super.setAccion(ACCION_BUSCAR_AFILLIADO_SERVICE);
         getAfiliadoActualizacionServicio().Accion(this);
         RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion:panelDatosEncontradosAfiliado");
         procesoFinal();
+    */
     }
     
     public String getTipoDocumento(int id) {
@@ -116,6 +119,10 @@ public class AfiliadoActualizacionBean extends Url {
         }catch(Exception e){
             return "";
         }
+    }
+    
+    public void limpiarFormulario(){
+        System.out.println("limpiarFormulario()");
     }
 
 }
