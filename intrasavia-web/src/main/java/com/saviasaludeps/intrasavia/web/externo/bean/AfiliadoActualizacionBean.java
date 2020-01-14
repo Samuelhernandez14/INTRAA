@@ -10,6 +10,7 @@ import com.saviasaludeps.intrasavia.web.externo.servicio.AfiliadoActualizacionSe
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
@@ -34,22 +35,21 @@ public class AfiliadoActualizacionBean extends Url {
     
     public final static char ACCION_BUSCAR_AFILLIADO_SERVICE = '0';
     
-    //private final static Map<String, String> listaZonas;
+    private final static Map<String, String> listaZonas;
    
-    /*
+    
     static {
         listaZonas = AfiliadoActualizacion.getTipoZonas();
     }
-    */
-
+    
     public AfiliadoActualizacionBean() {
         this.objeto = new AfiliadoActualizacion();
     }
 
     @PostConstruct
     public void postConstruct() {
-        //getAfiliadoActualizacionServicio().cargaInial(this);
-        //procesoFinal();
+        getAfiliadoActualizacionServicio().cargaInial(this);
+        procesoFinal();
     }
 
     public AfiliadoActualizacion getObjeto() {
@@ -83,16 +83,14 @@ public class AfiliadoActualizacionBean extends Url {
     public void setHashTiposDocumento(HashMap<Integer, Maestro> hashTiposDocumento) {
         this.hashTiposDocumento = hashTiposDocumento;
     }
-    /*
+    
     public Map<String, String> getListaZonas() {
         return listaZonas;
     }
-    */
     
     
     private void procesoFinal() {
         if (!super.isError()) {
-            crearLog(getObjeto().toString());
             switch (getAccion()) {
                 case ACCION_BUSCAR_AFILLIADO_SERVICE:
                     RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
@@ -105,7 +103,10 @@ public class AfiliadoActualizacionBean extends Url {
     }
     
     public void buscarAfiliadoServicio(){
-         getObjeto().setPrimerNombre("Jose");
+        super.setAccion(ACCION_BUSCAR_AFILLIADO_SERVICE);
+        getAfiliadoActualizacionServicio().Accion(this);
+        RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion:panelDatosEncontradosAfiliado");
+        procesoFinal();
     }
     
     public String getTipoDocumento(int id) {
@@ -117,7 +118,14 @@ public class AfiliadoActualizacionBean extends Url {
     }
     
     public void limpiarFormulario(){
-        System.out.println("limpiarFormulario()");
+        this.getObjeto().setPrimerNombre("");
+        this.getObjeto().setPrimerApellido("");
+        this.getObjeto().setSegundoNombre("");
+        this.getObjeto().setFechaNacimiento(null);
+        this.getObjeto().setDepartamentoAfiliacion("");
+        this.getObjeto().setMunicipioAfiliacion("");
+        this.getObjeto().setEstadoAfiliacion("");
+        RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
     }
     
     public void guardarAfiliado(){
