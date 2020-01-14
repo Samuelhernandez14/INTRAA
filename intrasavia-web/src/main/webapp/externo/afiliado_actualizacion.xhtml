@@ -17,6 +17,7 @@
     <h:body style=" background-color: #FFFFFF; background-size: 100%; ">
         <f:view>
             <h:form id="frmAfiliadoActualizacion">
+                
                  <p:toolbar>
                     <f:facet name="left" >
                         <span title="Funcionalidad que permite actualizar afiliado">Actualizacion Afiliado </span> 
@@ -24,7 +25,8 @@
                 </p:toolbar>
                 
                 <p:panelGrid id="panelActualizacionDatosAfiliado" style="margin: 20px; width: 80%;">
-      
+                 <p:messages id="messages" showDetail="true" closable="true">       
+                </p:messages>
                 <p:panelGrid id="panelDatosBusquedaAfiliado" style="margin-top: 20px; width: 100%;">
                     <p:row>
                         <p:column styleClass="ui-widget-header" >
@@ -57,8 +59,7 @@
                     </p:row>
                      <p:row>
                          <p:column colspan="6" style="text-align: center">
-                             <p:commandButton value="Buscar" type="button" onclick="buscarAfiliadoRemote()" validateClient="true" />
-                             <p:remoteCommand name="buscarAfiliadoRemote" action="#{afiliadoActualizacionBean.buscarAfiliadoServicio()}" />              
+                             <p:commandButton  ajax="false" process="@this" action="#{afiliadoActualizacionBean.buscarAfiliadoServicio()}" value="Buscar." immediate="true" style="margin-left: 5px;"/>            
                              <p:commandButton  ajax="false" process="@this" value="Cancelar" immediate="true" style="margin-left: 5px;"/>
                          </p:column>
                      </p:row>
@@ -320,7 +321,7 @@
                     <p:row>
                          <p:column colspan="6" style="text-align: center">
                              <p:commandButton  ajax="false" process="@this" action="#{afiliadoActualizacionBean.limpiarFormulario()}" value="Limpiar" immediate="true" style="margin-left: 5px;"/>
-                             <p:commandButton  value="Guardar" ajax="false" process="@this" rendered="true"/>
+                             <p:commandButton  ajax="false" process="@this" action="#{afiliadoActualizacionBean.guardarAfiliado()}"   value="Guardar" immediate="true" style="margin-left: 5px;"/>
                          </p:column>
                      </p:row>   
                 </p:panelGrid>                     
