@@ -11,8 +11,10 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.HashMap;
 import java.util.List;
 import javax.annotation.PostConstruct;
+import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import javax.faces.context.FacesContext;
 import org.primefaces.context.RequestContext;
 
 
@@ -103,14 +105,7 @@ public class AfiliadoActualizacionBean extends Url {
     }
     
     public void buscarAfiliadoServicio(){
-        
-        System.out.println("buscarAfiliadoServicio()");
-        /*
-        super.setAccion(ACCION_BUSCAR_AFILLIADO_SERVICE);
-        getAfiliadoActualizacionServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion:panelDatosEncontradosAfiliado");
-        procesoFinal();
-    */
+         getObjeto().setPrimerNombre("Jose");
     }
     
     public String getTipoDocumento(int id) {
@@ -123,6 +118,10 @@ public class AfiliadoActualizacionBean extends Url {
     
     public void limpiarFormulario(){
         System.out.println("limpiarFormulario()");
+    }
+    
+    public void guardarAfiliado(){
+         FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "Info", "Guardado Con Exito"));
     }
 
 }
