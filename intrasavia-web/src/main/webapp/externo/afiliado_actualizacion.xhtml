@@ -30,10 +30,13 @@
                         <p:column styleClass="ui-widget-header" >
                             <p:outputLabel value="Tipo de Identificación" for="tipodocumento"/>
                         </p:column>
-                        <p:column >
+                        <p:column>
                             <p:selectOneMenu id="tipodocumento" label="Tipos Identificación" value="" style="width: 200px;" effect="fold" editable="false" required="true" requiredMessage="Tipos Identificación : Este campo es obligatorio.">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{afiliadoActualizacionBean.listaTiposDocumento}" var="tipoDocumento" itemValue="#{tipoDocumento.id}" itemLabel="#{tipoDocumento.nombre}" itemDescription="#{tipoDocumento.descripcion}" />
+                                <f:selectItem itemLabel="Cédula ciudadanía" itemValue="CC" />
+                                <f:selectItem itemLabel="Cédula extranjería" itemValue="CE" />
+                                <f:selectItem itemLabel="Pasaporte" itemValue="PA" />
+                                <f:selectItem itemLabel="Tarjeta de identidad" itemValue="TI" />
                             </p:selectOneMenu>
                         </p:column>
                          <p:column styleClass="ui-widget-header" >
@@ -54,10 +57,8 @@
                     </p:row>
                      <p:row>
                          <p:column colspan="6" style="text-align: center">
-                             
-                             <p:commandButton value="Buscar" type="button" onclick="buscarAfiliadoRemote()" validateClient="true"/>
-                             <p:remoteCommand name="buscarAfiliadoRemote" action ="#{afiliadoActualizacionBean.buscarAfiliadoServicio()}" update="panelDatosEncontradosAfiliado"/>
-                                            
+                             <p:commandButton value="Buscar" type="button" onclick="buscarAfiliadoRemote()" validateClient="true" />
+                             <p:remoteCommand name="buscarAfiliadoRemote" action="#{afiliadoActualizacionBean.buscarAfiliadoServicio()}" />              
                              <p:commandButton  ajax="false" process="@this" value="Cancelar" immediate="true" style="margin-left: 5px;"/>
                          </p:column>
                      </p:row>
@@ -104,8 +105,7 @@
                         </p:column>
                          <p:column>
                             <p:outputLabel value="Departamento Afiliado" id="departamentoAfiliado"/>
-                        </p:column>
-                        
+                        </p:column>    
                     </p:row>
                     <p:row>
                         <p:column styleClass="ui-widget-header" >
@@ -126,35 +126,157 @@
                 <p:panelGrid id="panelDatosEditablesAfiliado" style="margin-top: 20px; width: 100%;">
                     <p:row>
                         <p:column styleClass="ui-widget-header" >
-                            <p:outputLabel value="Departamento" for="departamento"/>
+                            <p:outputLabel value="Departamento"/>
                         </p:column>
                         <p:column>
-                            <p:outputLabel value="Departamento" id="departamento"/>
+                             <p:selectOneMenu label="Departamento" value="" style="width: 200px;" effect="fold" editable="false">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="Antioquia" itemValue="U" />
+                                <f:selectItem itemLabel="Arauca" itemValue="R" />
+                                <f:selectItem itemLabel="Atlantico" itemValue="A" />  
+                            </p:selectOneMenu>
                         </p:column>                     
                      
                         <p:column styleClass="ui-widget-header" >
-                            <p:outputLabel value="Municipio" for="municipio"/>
+                            <p:outputLabel value="Municipio" />
                         </p:column>
                         <p:column>
-                            <p:outputLabel value="Municipio" id="municipio"/>
+                             <p:selectOneMenu label="Municipio" value="" style="width: 200px;" effect="fold" editable="false">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="Santa Fe" itemValue="U" />
+                                <f:selectItem itemLabel="Marinilla" itemValue="R" />
+                            </p:selectOneMenu>
                         </p:column>
 
                         <p:column styleClass="ui-widget-header" >
                             <p:outputLabel value="Zona" for="zona"/>
                         </p:column>
                         <p:column>
-                          zonas aqui
+                           <p:selectOneMenu id="zona" label="Zona" value="" style="width: 200px;" effect="fold" editable="false">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="Urbana" itemValue="U" />
+                                <f:selectItem itemLabel="Rural" itemValue="R" />
+                            </p:selectOneMenu>
                         </p:column>  
                     </p:row>
                     
-                     <p:row>
+                    <p:row>
                         <p:column styleClass="ui-widget-header" >
-                            <p:outputLabel value="Dirección" for="direccion"/>
+                            <p:outputLabel value="Tipo de Vía"/>
                         </p:column>
                         <p:column>
-                            <p:outputLabel value="Dirección" id="direccion"/>
-                        </p:column>                     
-                     
+                           <p:selectOneMenu label="Tipo de Vía" value="" style="width: 200px;" effect="fold" editable="false" >
+                               <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                               <f:selectItem itemLabel="Avenida" itemValue="AV" />
+                               <f:selectItem itemLabel="Calle" itemValue="R" />
+                               <f:selectItem itemLabel="Calle" itemValue="R" />
+                               <f:selectItem itemLabel="Circular" itemValue="R" />
+                               <f:selectItem itemLabel="Carrera" itemValue="R" />
+                               <f:selectItem itemLabel="Diagonal" itemValue="R" />
+                               <f:selectItem itemLabel="Sin Direcci&#243;n" itemValue="R" />
+                               <f:selectItem itemLabel="Transversal" itemValue="R"/>
+                            </p:selectOneMenu>
+                        </p:column>
+                        
+                        <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Nro"/>
+                        </p:column>
+                        <p:column>
+                             <p:inputText label="Nro" id="numeroDirecion" maxlength="64" />
+                        </p:column>
+                        
+                         <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Ord."/>
+                        </p:column>
+                         <p:column>
+                           <p:selectOneMenu label="Ord." value="" style="width: 200px;" effect="fold" editable="false" >
+                               <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                               <f:selectItem itemLabel="A" itemValue="A" />
+                               <f:selectItem itemLabel="B" itemValue="R" />
+                               <f:selectItem itemLabel="C" itemValue="R" />
+                               <f:selectItem itemLabel="D" itemValue="R" />
+                               <f:selectItem itemLabel="E" itemValue="R" />
+                               <f:selectItem itemLabel="F" itemValue="R" />
+                               <f:selectItem itemLabel="G" itemValue="R" />
+                               <f:selectItem itemLabel="H" itemValue="R"/>
+                            </p:selectOneMenu>
+                        </p:column>       
+                    </p:row> 
+                    <p:row>   
+                        <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Bis"/>
+                        </p:column>
+                         <p:column>
+                           <p:selectOneMenu label="Bis." value="" style="width: 200px;" effect="fold" editable="false" >
+                               <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                               <f:selectItem itemLabel="Bis" itemValue="A" />
+                            </p:selectOneMenu>
+                        </p:column>
+                        
+                         <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Orientación"/>
+                        </p:column>
+                         <p:column>
+                           <p:selectOneMenu label="Orientación." value="" style="width: 200px;" effect="fold" editable="false" >
+                               <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                               <f:selectItem itemLabel="SUR" itemValue="A" />
+                               <f:selectItem itemLabel="ESTE" itemValue="A" />
+                               <f:selectItem itemLabel="OESTE" itemValue="A" />
+                               <f:selectItem itemLabel="NORTE" itemValue="A" />
+                            </p:selectOneMenu>
+                        </p:column>
+                        
+                        <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Placa"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText label="Placa" id="placa" maxlength="64" />
+                        </p:column>  
+                        </p:row> 
+                     <p:row>
+                         <p:column styleClass="ui-widget-header" >
+                             <p:outputLabel value="Ord."/>
+                         </p:column>
+                         <p:column>
+                             <p:selectOneMenu label="Ord." value="" style="width: 200px;" effect="fold" editable="false" >
+                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                 <f:selectItem itemLabel="A" itemValue="A" />
+                                 <f:selectItem itemLabel="B" itemValue="R" />
+                                 <f:selectItem itemLabel="C" itemValue="R" />
+                                 <f:selectItem itemLabel="D" itemValue="R" />
+                                 <f:selectItem itemLabel="E" itemValue="R" />
+                                 <f:selectItem itemLabel="F" itemValue="R" />
+                                 <f:selectItem itemLabel="G" itemValue="R" />
+                                 <f:selectItem itemLabel="H" itemValue="R"/>
+                             </p:selectOneMenu>
+                         </p:column>
+
+                       <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Bis."/>
+                        </p:column>
+                        <p:column>
+                           <p:selectOneMenu label="Bis." value="" style="width: 200px;" effect="fold" editable="false" >
+                               <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                               <f:selectItem itemLabel="Bis" itemValue="A" />
+                           </p:selectOneMenu>
+                        </p:column>
+                         
+                        <p:column styleClass="ui-widget-header" >
+                            <p:outputLabel value="Placa 2"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText label="Placa2" id="placa2" maxlength="64" />
+                        </p:column>  
+                    </p:row>
+                    
+                     <p:row>  
+                         <p:column styleClass="ui-widget-header" >
+                             <p:outputLabel value="Descripción"/>
+                         </p:column>
+                         <p:column>
+                             <p:inputText label="Descripcion" maxlength="64" />
+                         </p:column>
+                         
                         <p:column styleClass="ui-widget-header" >
                             <p:outputLabel value="Teléfono" for="telefono"/>
                         </p:column>
@@ -166,7 +288,7 @@
                             <p:outputLabel value="Celular" for="celular"/>
                         </p:column>
                         <p:column>
-                            <p:outputLabel value="celular" id="celular"/>
+                             <p:inputText label="Celular" id="celular" maxlength="64" />
                         </p:column>  
                     </p:row>
                     
@@ -175,33 +297,33 @@
                             <p:outputLabel value="Correo Electrónico" for="email"/>
                         </p:column>
                         <p:column>
-                            <p:outputLabel value="Correo Electrónico" id="email"/>
+                                <p:inputText label="Correo Electrónico" id="email" maxlength="64" />
                         </p:column>                     
                      
                         <p:column styleClass="ui-widget-header" >
                             <p:outputLabel value="Fecha Expedición Cédula" for="expedicionCedula"/>
                         </p:column>
                         <p:column>
-                            <p:outputLabel value="Fecha Expedición Cédula" id="expedicionCedula"/>
+                            <p:calendar id="expedicionCedula" label="Fecha Expedición Cédula" navigator="true" pattern="yyyy-MM-dd" yearRange="c-100:c" 
+                                                value=""
+                                                size="30" maxlength="30">
+                            </p:calendar>
                         </p:column>
 
                         <p:column styleClass="ui-widget-header" >
                             <p:outputLabel value="Observación" for="observacion"/>
                         </p:column>
                         <p:column>
-                            <p:outputLabel value="observacion" id="observacion"/>
+                            <p:inputText label="Observacion" id="observacion" maxlength="64" />
                         </p:column>  
                     </p:row>
                     <p:row>
                          <p:column colspan="6" style="text-align: center">
-                             <p:commandButton  ajax="false" process="@this" value="Limpiar" immediate="true" style="margin-left: 5px;"/>
-                             <p:commandButton 
-                                              value="Guardar"
-                                              ajax="false" process="@this" rendered="true"/>
+                             <p:commandButton  ajax="false" process="@this" action="#{afiliadoActualizacionBean.limpiarFormulario()}" value="Limpiar" immediate="true" style="margin-left: 5px;"/>
+                             <p:commandButton  value="Guardar" ajax="false" process="@this" rendered="true"/>
                          </p:column>
                      </p:row>   
-                </p:panelGrid>
-                                      
+                </p:panelGrid>                     
                 </p:panelGrid>
             </h:form>
         </f:view>
