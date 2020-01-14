@@ -5,22 +5,15 @@
  */
 package com.saviasaludeps.intrasavia.web.externo.servicio;
 
-import com.google.gson.Gson;
-import com.google.gson.JsonSyntaxException;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.web.externo.bean.AfiliadoActualizacionBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.OutputStreamWriter;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import org.primefaces.json.JSONArray;
-import org.primefaces.json.JSONObject;
+
+import com.saviasaludeps.intrasavia.dominio.webservices.Afiliado;
+import com.saviasaludeps.intrasavia.web.utilidades.UtilsRest;
+import com.saviasaludeps.intrasavia.dominio.externo.AfiliadoActualizacion;
 
 /**
  *
@@ -36,7 +29,9 @@ public class AfiliadoActualizacionServicioImpl extends AccionesBO implements Afi
     public void Accion(AfiliadoActualizacionBean bean) {
         switch (bean.getAccion()) {
             case AfiliadoActualizacionBean.ACCION_BUSCAR_AFILLIADO_SERVICE :
-                consultarUsuarioServicio( obtenerUrlConexion(), "CC", "662301");
+                Afiliado afiliado = UtilsRest.consultarUsuarioServicioGet(bean.getObjeto().getTipoDocumento(),
+                                              bean.getObjeto().getNumeroDocumento());
+                castEntidadAfiliado(afiliado, bean);
                 break;
             default:
                 break;
@@ -52,75 +47,19 @@ public class AfiliadoActualizacionServicioImpl extends AccionesBO implements Afi
         }
     }
     
-   
-    private void consultarUsuarioServicio(String httpURL, String tipoIdentificacion, String identificacion){
-        JSONObject jsonObj ;
-        JSONObject objetoAfiliado;
-        try {
-                httpURL = httpURL.trim();
-                URL url = new URL(httpURL);
-                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-                conn.setDoOutput(true);
-                conn.setRequestProperty("Content-Type", "application/json");
-                conn.setRequestProperty("Authorization", "Bearer " + obtenerTokenBasico()); 
-                conn.setRequestProperty("Connection", "Keep-Alive");
-                conn.setRequestMethod("GET");
+    private void  castEntidadAfiliado(Afiliado afiliadoService, AfiliadoActualizacionBean bean){
+       
+        AfiliadoActualizacion  afiliado = bean.getObjeto();
+        afiliado.setPrimerNombre(afiliadoService.getPrimerNombre());
+        afiliado.setSegundoNombre(afiliadoService.getSegundoNombre());
+        afiliado.setPrimerApellido(afiliadoService.getPrimerApellido());
+        afiliado.setSegundoApellido(afiliadoService.getSegundoApellido());
 
-                String jsonEntrada = "{\"tipoDocumento\":\"" + tipoIdentificacion + "\","
-                        + "\"documento\":\"" + identificacion + "\"}";
-
-                InputStreamReader read;
-
-                int len = jsonEntrada.length();
-                conn.connect();
-                OutputStreamWriter outStr = new OutputStreamWriter(conn.getOutputStream());
-                outStr.write(jsonEntrada, 0, len);
-                outStr.flush();
-
-                try {
-                    read = new InputStreamReader(conn.getInputStream(), "UTF-8");
-                } catch (IOException exception) {
-                    try{
-                        read = new InputStreamReader(conn.getErrorStream(), "UTF-8");
-                    }catch(Exception e){
-                        System.out.println("consultarUsuarioServicio()" + e.getMessage());
-                    }
-                    
-                }
-
-                //Lectura por linea
-                InputStream ins = conn.getInputStream();
-                InputStreamReader isr = new InputStreamReader(ins);
-                try (BufferedReader in = new BufferedReader(isr)) {
-                    String inputLine;
-                    if ((inputLine = in.readLine()) != null) {
-                        inputLine = inputLine.replace("},{", "}\n{");
-                        jsonObj = new JSONObject(inputLine);
-                        if (jsonObj.has("afiliados")) {
-                            boolean existeAfiliado = !jsonObj.get("afiliados").equals(JSONObject.NULL);
-                            if (existeAfiliado) {
-                                JSONArray arrayAfiliado = (JSONArray) jsonObj.get("afiliados");
-                                objetoAfiliado = arrayAfiliado.getJSONObject(0);
-                                Gson gson = new Gson();
-                                //afiliadoDto = gson.fromJson(objetoAfiliado.toString(), AfiliadoDto.class);
-                                //afiliadoDto.setAfiliado(true);
-                            }
-                      
-                        }
-                    }
-                }
-        } catch (JsonSyntaxException | IOException ex) {
-            System.out.println("consultarUsuarioServicio()" + ex.getMessage());
-        }
-
-    }
+        afiliado.setFechaNacimiento(afiliadoService.getFechaNacimiento());
+        afiliado.setDepartamentoAfiliacion(afiliadoService.getDepartamentoEs());
+        afiliado.setMunicipioAfiliacion(afiliadoService.getCiudadDescripcion());
+        afiliado.setEstadoAfiliacion(afiliadoService.getEstadoAfiliadoDescripcion());
+        
+     }
     
-    private String obtenerUrlConexion(){
-        return "http://10.250.0.99:8081/intrasavia-webservices/rest/afiliado/consultar-afiliado-largo";
-    }
-    
-    private String obtenerTokenBasico(){
-      return "cHJ1ZWJhOnBydWViYQ==";
-    }
-
 }
