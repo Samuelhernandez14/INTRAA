@@ -35,10 +35,8 @@ public class AfiliadoActualizacionServicioImpl extends AccionesBO implements Afi
     @Override
     public void Accion(AfiliadoActualizacionBean bean) {
         switch (bean.getAccion()) {
-            case 'O':
-                String url = "http://10.250.0.99:8081/intrasavia-webservices/rest/afiliado/consultar-afiliado-largo";
-                consultarUsuarioServicio( url, "", "");
-                System.out.println("com.saviasaludeps.intrasavia.web.externo.servicio.AfiliadoActualizacionServicioImpl.Accion()");
+            case AfiliadoActualizacionBean.ACCION_BUSCAR_AFILLIADO_SERVICE :
+                consultarUsuarioServicio( obtenerUrlConexion(), "CC", "662301");
                 break;
             default:
                 break;
@@ -54,7 +52,7 @@ public class AfiliadoActualizacionServicioImpl extends AccionesBO implements Afi
         }
     }
     
-    
+   
     private void consultarUsuarioServicio(String httpURL, String tipoIdentificacion, String identificacion){
         JSONObject jsonObj ;
         JSONObject objetoAfiliado;
@@ -64,6 +62,7 @@ public class AfiliadoActualizacionServicioImpl extends AccionesBO implements Afi
                 HttpURLConnection conn = (HttpURLConnection) url.openConnection();
                 conn.setDoOutput(true);
                 conn.setRequestProperty("Content-Type", "application/json");
+                conn.setRequestProperty("Authorization", "Bearer " + obtenerTokenBasico()); 
                 conn.setRequestProperty("Connection", "Keep-Alive");
                 conn.setRequestMethod("GET");
 
@@ -114,6 +113,14 @@ public class AfiliadoActualizacionServicioImpl extends AccionesBO implements Afi
             System.out.println("consultarUsuarioServicio()" + ex.getMessage());
         }
 
+    }
+    
+    private String obtenerUrlConexion(){
+        return "http://10.250.0.99:8081/intrasavia-webservices/rest/afiliado/consultar-afiliado-largo";
+    }
+    
+    private String obtenerTokenBasico(){
+      return "cHJ1ZWJhOnBydWViYQ==";
     }
 
 }
