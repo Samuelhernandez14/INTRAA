@@ -1,0 +1,94 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.web.utilidades;
+
+import com.google.gson.Gson;
+import com.google.gson.JsonSyntaxException;
+import com.saviasaludeps.intrasavia.dominio.webservices.Afiliado;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import org.primefaces.json.JSONObject;
+
+
+
+/**
+ *
+ * @author Admin}
+ */
+public class UtilsRest {
+    
+    public static final String BASIC_AUTH = "cHJ1ZWJhOnBydWViYQ==";
+    public static final String URL_AFILIADO_GET = "http://10.250.0.99:8081/intrasavia-webservices/rest/afiliado/consultar-afiliado-largo/";
+    
+   
+    public static Afiliado consultarUsuarioServicioGet(String TipoDocumento, String Documento){
+        JSONObject jsonObj ;
+        Afiliado afiliado = new Afiliado();
+        String httpURL  = URL_AFILIADO_GET.trim();
+        try {
+                URL url = new URL(httpURL + TipoDocumento + "/" + Documento);
+                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                conn.setDoOutput(true);
+                conn.setRequestProperty("Content-Type", "application/json");
+                conn.setRequestProperty("Authorization", "Bearer " + BASIC_AUTH); 
+                conn.setRequestProperty("Connection", "Keep-Alive");
+                conn.setRequestMethod("GET");
+                InputStreamReader read;
+                conn.connect();
+                try {
+                    read = new InputStreamReader(conn.getInputStream(), "UTF-8");
+                } catch (IOException exception) {
+                    try{
+                        read = new InputStreamReader(conn.getErrorStream(), "UTF-8");
+                    }catch(Exception e){
+                        System.out.println("consultarUsuarioServicio()" + e.getMessage());
+                    }
+                }
+                //Lectura por linea
+                InputStream ins = conn.getInputStream();
+                InputStreamReader isr = new InputStreamReader(ins);
+                try (BufferedReader in = new BufferedReader(isr)) {
+                    String inputLine;
+                    if ((inputLine = in.readLine()) != null) {
+                        inputLine = inputLine.replace("},{", "}\n{");
+                        jsonObj = new JSONObject(inputLine);
+                        int res = jsonObj.getInt("codigoRespuesta");
+                        JSONObject afiliadoEncontrado;
+                        if( res == 1 ){
+                            try {
+                                 afiliadoEncontrado = jsonObj.getJSONObject("afiliado");
+                                afiliado.setPrimerNombre(afiliadoEncontrado.getString("primerNombre"));
+                                afiliado.setSegundoNombre(afiliadoEncontrado.getString("segundoNombre"));
+                                afiliado.setPrimerApellido(afiliadoEncontrado.getString("primerApellido"));
+                                afiliado.setSegundoApellido(afiliadoEncontrado.getString("segundoApellido"));
+
+                                String pattern = "yyyy-MM-dd";
+                                SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
+                                Date date = simpleDateFormat.parse(afiliadoEncontrado.getString("fechaNacimiento"));
+                                afiliado.setFechaNacimiento(date);
+                                afiliado.setFechaNacimiento(date);
+                                afiliado.setDepartamentoEs(afiliadoEncontrado.getString("departamentoEs"));
+                                afiliado.setCiudadDescripcion(afiliadoEncontrado.getString("ciudadDescripcion"));
+                                afiliado.setEstadoAfiliadoDescripcion(afiliadoEncontrado.getString("estadoAfiliadoDescripcion"));
+                            } catch (Exception e) {
+
+                            }
+
+                        }
+                    }
+                }
+        } catch (JsonSyntaxException | IOException ex) {
+            System.out.println("consultarUsuarioServicio()" + ex.getMessage());
+        }
+        return afiliado;
+    }
+}
