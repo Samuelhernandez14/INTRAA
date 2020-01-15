@@ -36,7 +36,8 @@ public class AfiliadoActualizacionBean extends Url {
     public final static char ACCION_BUSCAR_AFILLIADO_SERVICE = '0';
     
     private final static Map<String, String> listaZonas;
-   
+    
+    private boolean habilitarSeccionResultados;
     
     static {
         listaZonas = AfiliadoActualizacion.getTipoZonas();
@@ -88,6 +89,13 @@ public class AfiliadoActualizacionBean extends Url {
         return listaZonas;
     }
     
+    public boolean isHabilitarSeccionResultados() {
+        return habilitarSeccionResultados;
+    }
+
+    public void setHabilitarSeccionResultados(boolean habilitarSeccionResultados) {
+        this.habilitarSeccionResultados = habilitarSeccionResultados;
+    }
     
     private void procesoFinal() {
         if (!super.isError()) {
@@ -105,7 +113,7 @@ public class AfiliadoActualizacionBean extends Url {
     public void buscarAfiliadoServicio(){
         super.setAccion(ACCION_BUSCAR_AFILLIADO_SERVICE);
         getAfiliadoActualizacionServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion:panelDatosEncontradosAfiliado");
+        RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
         procesoFinal();
     }
     
@@ -117,6 +125,14 @@ public class AfiliadoActualizacionBean extends Url {
         }
     }
     
+    public void limpiarFormularioBusqueda() {
+        this.getObjeto().setFechaNacimiento(null);
+        this.getObjeto().setNumeroDocumento("");
+        this.getObjeto().setTipoDocumento("");
+        this.setHabilitarSeccionResultados(false);
+        RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
+    }
+    
     public void limpiarFormulario(){
         this.getObjeto().setPrimerNombre("");
         this.getObjeto().setPrimerApellido("");
@@ -125,6 +141,7 @@ public class AfiliadoActualizacionBean extends Url {
         this.getObjeto().setDepartamentoAfiliacion("");
         this.getObjeto().setMunicipioAfiliacion("");
         this.getObjeto().setEstadoAfiliacion("");
+        this.setHabilitarSeccionResultados(false);
         RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
     }
     
