@@ -14,6 +14,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.dominio.webservices.Afiliado;
 import com.saviasaludeps.intrasavia.web.utilidades.UtilsRest;
 import com.saviasaludeps.intrasavia.dominio.externo.AfiliadoActualizacion;
+import java.util.Date;
 
 /**
  *
@@ -28,16 +29,37 @@ public class AfiliadoActualizacionServicioImpl extends AccionesBO implements Afi
     @Override
     public void Accion(AfiliadoActualizacionBean bean) {
         switch (bean.getAccion()) {
-            case AfiliadoActualizacionBean.ACCION_BUSCAR_AFILLIADO_SERVICE :
-                Afiliado afiliado = UtilsRest.consultarUsuarioServicioGet(bean.getObjeto().getTipoDocumento(),
-                                              bean.getObjeto().getNumeroDocumento());
-                castEntidadAfiliado(afiliado, bean);
+            case AfiliadoActualizacionBean.ACCION_BUSCAR_AFILLIADO_SERVICE:
+                consultarAfiliado(bean);
                 break;
             default:
                 break;
-            }
+        }
     }
-
+    
+    
+    private void consultarAfiliado(AfiliadoActualizacionBean bean) {
+        Afiliado afiliado = UtilsRest.consultarUsuarioServicioGet(bean.getObjeto().getTipoDocumento(),
+                bean.getObjeto().getNumeroDocumento());
+        if (validacionFechaPorHabeasData(afiliado.getFechaNacimiento(),
+                bean.getObjeto().getFechaNacimiento())) {
+            bean.setHabilitarSeccionResultados(true);
+            castEntidadAfiliado(afiliado, bean);
+        } else {
+            bean.setHabilitarSeccionResultados(false);
+            bean.addMensaje("Los datos proporcionados no arrojan resultados.");
+        }
+    }
+    
+    private boolean validacionFechaPorHabeasData(Date fechaNacEncontrada, Date FechaNacPuesta){
+        boolean esFechaValida = true;
+        if( ! fechaNacEncontrada.equals(FechaNacPuesta) ){
+            esFechaValida = false;
+        }
+        return esFechaValida;
+    }
+            
+            
     @Override
     public void cargaInial(AfiliadoActualizacionBean bean) {
         try {
