@@ -207,18 +207,8 @@
                             </p:selectOneMenu>
                         </p:column>       
                     </p:row> 
-                    <p:row>   
+                    <p:row>
                         <p:column>
-                            <p:outputLabel value="Bis"/>
-                        </p:column>
-                         <p:column styleClass="ui-widget-header" >
-                           <p:selectOneMenu label="Bis." style="width: 200px;" effect="fold" editable="false" >
-                               <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                               <f:selectItem itemLabel="Bis" itemValue="A" />
-                            </p:selectOneMenu>
-                        </p:column>
-                        
-                         <p:column>
                             <p:outputLabel value="Orientación"/>
                         </p:column>
                          <p:column styleClass="ui-widget-header" >
@@ -237,88 +227,79 @@
                         <p:column styleClass="ui-widget-header">
                             <p:inputText label="Placa" id="placa" maxlength="64" />
                         </p:column>  
+                        
+                        <p:column>
+                            <p:outputLabel value="Ord."/>
+                        </p:column>
+                        <p:column styleClass="ui-widget-header" >
+                            <p:selectOneMenu label="Ord."  style="width: 200px;" effect="fold" editable="false" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="A" itemValue="A" />
+                                <f:selectItem itemLabel="B" itemValue="R" />
+                                <f:selectItem itemLabel="C" itemValue="R" />
+                                <f:selectItem itemLabel="D" itemValue="R" />
+                                <f:selectItem itemLabel="E" itemValue="R" />
+                                <f:selectItem itemLabel="F" itemValue="R" />
+                                <f:selectItem itemLabel="G" itemValue="R" />
+                                <f:selectItem itemLabel="H" itemValue="R"/>
+                            </p:selectOneMenu>
+                        </p:column>        
                         </p:row> 
-                     <p:row>
-                         <p:column>
-                             <p:outputLabel value="Ord."/>
-                         </p:column>
-                         <p:column styleClass="ui-widget-header" >
-                             <p:selectOneMenu label="Ord."  style="width: 200px;" effect="fold" editable="false" >
-                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                 <f:selectItem itemLabel="A" itemValue="A" />
-                                 <f:selectItem itemLabel="B" itemValue="R" />
-                                 <f:selectItem itemLabel="C" itemValue="R" />
-                                 <f:selectItem itemLabel="D" itemValue="R" />
-                                 <f:selectItem itemLabel="E" itemValue="R" />
-                                 <f:selectItem itemLabel="F" itemValue="R" />
-                                 <f:selectItem itemLabel="G" itemValue="R" />
-                                 <f:selectItem itemLabel="H" itemValue="R"/>
-                             </p:selectOneMenu>
-                         </p:column>
-
-                       <p:column>
-                            <p:outputLabel value="Bis."/>
-                        </p:column>
-                        <p:column styleClass="ui-widget-header">
-                           <p:selectOneMenu label="Bis." style="width: 200px;" effect="fold" editable="false" >
-                               <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                               <f:selectItem itemLabel="Bis" itemValue="A" />
-                           </p:selectOneMenu>
-                        </p:column>
-                         
+                     <p:row>               
                         <p:column>
                             <p:outputLabel value="Placa 2"/>
                         </p:column>
                         <p:column styleClass="ui-widget-header">
                             <p:inputText label="Placa2" id="placa2" maxlength="64" />
                         </p:column>  
-                    </p:row>
-                    
-                     <p:row>  
-                         <p:column>
-                             <p:outputLabel value="Descripción"/>
-                         </p:column>
-                         <p:column styleClass="ui-widget-header">
-                             <p:inputText label="Descripcion" maxlength="64" />
-                         </p:column>
                          
+                        <p:column>
+                            <p:outputLabel value="Descripción"/>
+                        </p:column>
+                        <p:column styleClass="ui-widget-header">
+                            <p:inputText label="Descripcion" maxlength="64" />
+                        </p:column>
+
                         <p:column>
                             <p:outputLabel value="Teléfono" for="telefono"/>
                         </p:column>
                         <p:column styleClass="ui-widget-header">
                             <p:inputText label="Teléfono" id="telefono" maxlength="64" />
                         </p:column>
-
+                    </p:row>
+                    
+                     <p:row>  
                         <p:column>
                             <p:outputLabel value="Celular" for="celular"/>
                         </p:column>
                         <p:column styleClass="ui-widget-header" >
                              <p:inputText label="Celular" id="celular" maxlength="64" />
                         </p:column>  
+                         
+                         <p:column>
+                             <p:outputLabel value="Correo Electrónico" for="email"/>
+                         </p:column>
+                         <p:column styleClass="ui-widget-header">
+                             <p:inputText label="Correo Electrónico" id="email" maxlength="64" />
+                         </p:column>                     
+
+                         <p:column>
+                             <p:outputLabel value="Fecha Expedición Cédula" for="expedicionCedula"/>
+                         </p:column>
+                         <p:column styleClass="ui-widget-header">
+                             <p:calendar id="expedicionCedula" label="Fecha Expedición Cédula" navigator="true" pattern="yyyy-MM-dd" yearRange="c-100:c" 
+                                         size="30" maxlength="30">
+                             </p:calendar>
+                         </p:column>
+                         
                     </p:row>
                     
                     <p:row>
                         <p:column>
-                            <p:outputLabel value="Correo Electrónico" for="email"/>
-                        </p:column>
-                        <p:column styleClass="ui-widget-header">
-                                <p:inputText label="Correo Electrónico" id="email" maxlength="64" />
-                        </p:column>                     
-                     
-                        <p:column>
-                            <p:outputLabel value="Fecha Expedición Cédula" for="expedicionCedula"/>
-                        </p:column>
-                        <p:column styleClass="ui-widget-header">
-                            <p:calendar id="expedicionCedula" label="Fecha Expedición Cédula" navigator="true" pattern="yyyy-MM-dd" yearRange="c-100:c" 
-                                                size="30" maxlength="30">
-                            </p:calendar>
-                        </p:column>
-
-                        <p:column>
                             <p:outputLabel value="Observación" for="observacion"/>
                         </p:column>
-                        <p:column styleClass="ui-widget-header" >
-                            <p:inputText label="Observacion" id="observacion" maxlength="64" />
+                        <p:column styleClass="ui-widget-header" colspan="6" >
+                            <p:inputTextarea rows="6" cols="60" label="Observacion" id="observacion" />
                         </p:column>  
                     </p:row>
                     <p:row>
