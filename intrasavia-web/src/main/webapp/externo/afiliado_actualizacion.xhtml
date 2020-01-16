@@ -46,7 +46,10 @@
                     </f:facet>
                 </p:toolbar>
                 <p:growl id="mensajeGeneral" autoUpdate="true" showSummary="false" showDetail="true" sticky="false" />
-                
+                <p:ajaxStatus onstart="PF('statusDialog').show()" onsuccess="PF('statusDialog').hide()" />
+                <p:dialog widgetVar="statusDialog" modal="true" draggable="false" closable="false" resizable="false" showHeader="false">
+                    <p:graphicImage name="images/ajax-loader.gif" />
+                </p:dialog>
                 <p:panelGrid id="panelActualizacionDatosAfiliado" style="margin: 20px; width: 80%;">   
                     <p:panelGrid id="panelDatosBusquedaAfiliado" style="margin-top: 20px; width: 100%;" >
                         <p:row>
@@ -177,7 +180,6 @@
                             </p:selectOneMenu>
                         </p:column>  
                     </p:row>
-                    <p:panel id="basic" header="Basic" footer="Direccion" style="margin-bottom:20px">
                     <p:row>
                         <p:column>
                             <p:outputLabel value="Tipo de Vía"/>
@@ -239,7 +241,6 @@
                             </p:selectOneMenu>
                         </p:column>       
                     </p:row> 
-                    </p:panel>
                     <p:row>
                         <p:column>
                             <p:outputLabel value="Orientación"/>
@@ -357,7 +358,7 @@
                     </p:row>
                     <p:row>
                          <p:column colspan="6" style="text-align: center">
-                             <p:commandButton  action="#{afiliadoActualizacionBean.limpiarFormulario()}" value="Limpiar" style="margin-left: 5px;"/>
+                             <p:commandButton immediate="true" action="#{afiliadoActualizacionBean.limpiarFormulario()}" value="Limpiar" style="margin-left: 5px;"/>
                              <p:commandButton  action="#{afiliadoActualizacionBean.guardarAfiliado()}"   value="Guardar" style="margin-left: 5px;"/>
                          </p:column>
                      </p:row>   
