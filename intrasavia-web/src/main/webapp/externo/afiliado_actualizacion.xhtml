@@ -23,6 +23,18 @@
                 background: #04997C !important;
                 color: white;
             }
+            .ui-selectonemenu-items-wrapper,
+            .ui-autocomplete-panel
+            {
+                width:350px !important;
+            } 
+            
+            
+            .ui-autocomplete-panel .ui-autocomplete-list
+            {
+                overflow: auto !important;
+                height: 200px !important;
+            }
         </style>
     </h:head>
     <h:body style=" background-color: #FFFFFF; background-size: 100%; ">
@@ -150,14 +162,9 @@
                             <p:outputLabel value="Municipio Residencia" for="municipioResidencia" />
                         </p:column>
                         <p:column styleClass="ui-widget-header">
-                            <p:selectOneMenu id="municipioResidencia" label="Municipio" value="#{afiliadoActualizacionBean.objeto.municipioResidencia}" style="width: 200px;" effect="fold" editable="false" required="true" requiredMessage="Municipio Residencia: Este campo es obligatorio.">
-                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItem itemLabel="Abejorral" itemValue="1" />
-                                <f:selectItem itemLabel="Abriaquí" itemValue="2" />
-                                <f:selectItem itemLabel="Santa Fe" itemValue="3" />
-                                <f:selectItem itemLabel="Yolombó" itemValue="4" />
-                                <f:selectItem itemLabel="Zaragoza" itemValue="5" />
-                            </p:selectOneMenu>
+                            <p:autoComplete id="municipioResidencia" dropdown="false" value="#{afiliadoActualizacionBean.objeto.ciudadResidencia}" completeMethod="#{afiliadoActualizacionBean.completarUbicacion}"
+                                            var="ubica" itemLabel="#{afiliadoActualizacionBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterAfiliadoActualizacion" forceSelection="true" size="60" required="true" requiredMessage="Municipio Residencia: Este campo es obligatorio."> 
+                            </p:autoComplete>
                         </p:column>
 
                         <p:column>
@@ -170,7 +177,7 @@
                             </p:selectOneMenu>
                         </p:column>  
                     </p:row>
-                    
+                    <p:panel id="basic" header="Basic" footer="Direccion" style="margin-bottom:20px">
                     <p:row>
                         <p:column>
                             <p:outputLabel value="Tipo de Vía"/>
@@ -232,6 +239,7 @@
                             </p:selectOneMenu>
                         </p:column>       
                     </p:row> 
+                    </p:panel>
                     <p:row>
                         <p:column>
                             <p:outputLabel value="Orientación"/>
