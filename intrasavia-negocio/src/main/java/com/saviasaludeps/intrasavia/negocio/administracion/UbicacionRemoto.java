@@ -102,4 +102,20 @@ public interface UbicacionRemoto {
      */
     HashMap<Integer, Ubicacion> consultarMunicipios() throws Exception;
     
+     /**
+     * Método para consultar la los hijos dado un id padre especifico
+     * @param idPadre (Ubicaciones) ubicacion padre
+     * @return Ubicación padre
+     * @throws Exception 
+     */
+    List<Ubicacion> consultarHijosSegunIdPadre(int idPadre) throws Exception;
+    
+    /**
+     * Método para consultar la lista de municipios segun su idpadre
+     * @param idPadre
+     * @return
+     * @throws Exception 
+     */
+    HashMap<Integer, Ubicacion> consultarMunicipiosSegunIdPadre(int idPadre) throws Exception;
+    
 }
