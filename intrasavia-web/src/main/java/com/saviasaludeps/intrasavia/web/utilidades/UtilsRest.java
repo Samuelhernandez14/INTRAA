@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.utilidades;
 
-import com.google.gson.Gson;
+
 import com.google.gson.JsonSyntaxException;
 import com.saviasaludeps.intrasavia.dominio.webservices.Afiliado;
 import java.io.BufferedReader;
@@ -30,7 +30,8 @@ public class UtilsRest {
     public static final String URL_AFILIADO_GET = "http://10.250.0.99:8081/intrasavia-webservices/rest/afiliado/consultar-afiliado-largo/";
     
    
-    public static Afiliado consultarUsuarioServicioGet(String TipoDocumento, String Documento){
+    public static Afiliado consultarUsuarioServicioGet(String TipoDocumento, String Documento) 
+            throws JsonSyntaxException, IOException, Exception{
         JSONObject jsonObj ;
         Afiliado afiliado = new Afiliado();
         String httpURL  = URL_AFILIADO_GET.trim();
@@ -65,29 +66,40 @@ public class UtilsRest {
                         JSONObject afiliadoEncontrado;
                         if( res == 1 ){
                             try {
-                                 afiliadoEncontrado = jsonObj.getJSONObject("afiliado");
+                                afiliadoEncontrado = jsonObj.getJSONObject("afiliado");
                                 afiliado.setPrimerNombre(afiliadoEncontrado.getString("primerNombre"));
                                 afiliado.setSegundoNombre(afiliadoEncontrado.getString("segundoNombre"));
                                 afiliado.setPrimerApellido(afiliadoEncontrado.getString("primerApellido"));
                                 afiliado.setSegundoApellido(afiliadoEncontrado.getString("segundoApellido"));
+                                afiliado.setTipoDocumento(afiliadoEncontrado.getString("tipoDocumento"));
 
                                 String pattern = "yyyy-MM-dd";
                                 SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
                                 Date date = simpleDateFormat.parse(afiliadoEncontrado.getString("fechaNacimiento"));
                                 afiliado.setFechaNacimiento(date);
-                                afiliado.setFechaNacimiento(date);
                                 afiliado.setDepartamentoEs(afiliadoEncontrado.getString("departamentoEs"));
                                 afiliado.setCiudadDescripcion(afiliadoEncontrado.getString("ciudadDescripcion"));
+                                afiliado.setEstadoAfiliadoDescripcion(afiliadoEncontrado.getString("estadoAfiliadoDescripcion"));                 
+                                //afiliado.setSexoDescripcion( afiliadoEncontrado.getString("sexoDescripcion") == null ? "" : afiliadoEncontrado.getString("sexoDescripcion") );
+                                afiliado.setCodigoSexo(afiliadoEncontrado.getString("sexoCodigo"));
+                                
+                                //afiliado.setZonaDescripcion( afiliadoEncontrado.getString("zonaDescripcion") == null ? "" : afiliadoEncontrado.getString("zonaDescripcion") );
+                                afiliado.setCodigoZona(afiliadoEncontrado.getString("zonaCodigo"));
+                                
+                                afiliado.setContratoAfiliado(afiliadoEncontrado.getString("contratoAfiliado"));
+                                afiliado.setEstadoAfiliadoCodigo(afiliadoEncontrado.getInt("estadoAfiliadoCodigo"));
                                 afiliado.setEstadoAfiliadoDescripcion(afiliadoEncontrado.getString("estadoAfiliadoDescripcion"));
+                                
                             } catch (Exception e) {
-
+                                    System.out.println("consultarUsuarioServicio()" + e.getMessage());
+                                    throw e;
                             }
-
                         }
                     }
                 }
         } catch (JsonSyntaxException | IOException ex) {
-            System.out.println("consultarUsuarioServicio()" + ex.getMessage());
+             System.out.println("consultarUsuarioServicio()" + ex.getMessage());
+             throw ex;
         }
         return afiliado;
     }
