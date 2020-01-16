@@ -102,7 +102,7 @@ public class AfiliadoActualizacionServicioImpl extends AccionesBO implements Afi
     
     private boolean validacionFechaPorHabeasData(Date fechaNacEncontrada, Date FechaNacPuesta){
         boolean esFechaValida = true;
-        if( ! fechaNacEncontrada.equals(FechaNacPuesta) ){
+        if(fechaNacEncontrada == null || ! fechaNacEncontrada.equals(FechaNacPuesta) ){
             esFechaValida = false;
         }
         return esFechaValida;
