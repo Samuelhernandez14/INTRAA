@@ -37,6 +37,8 @@ public class AfiliadoActualizacionBean extends Url {
 
     public final static char ACCION_BUSCAR_AFILLIADO_SERVICE = '0';
     public final static char ACCION_GUARDAR_AFILIADO_SERVICE = 'P';
+    
+    public final static int IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO = 2;
 
     private final static Map<String, String> listaZonas;
     
@@ -44,6 +46,9 @@ public class AfiliadoActualizacionBean extends Url {
     private String userCrea = "Usuario Actualización Afiliado";
 
     private boolean habilitarSeccionResultados;
+    
+    private List<Ubicacion> ubicaciones;
+    private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
 
     static {
         listaZonas = AfiliadoActualizacion.getTipoZonas();
@@ -51,14 +56,15 @@ public class AfiliadoActualizacionBean extends Url {
 
     public AfiliadoActualizacionBean() {
         this.objeto = new AfiliadoActualizacion();
+        this.objeto.setDepartamentoResidencia( String.valueOf(IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO) );
     }
     
-    private List<Ubicacion> ubicaciones;
-    private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
-
     @PostConstruct
     public void postConstruct() {
-        getAfiliadoActualizacionServicio().cargaInial(this);
+        getAfiliadoActualizacionServicio().cargaInicial(this);
+        if (super.isError()) {
+           RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
+        }
         procesoFinal();
     }
 
@@ -189,7 +195,6 @@ public class AfiliadoActualizacionBean extends Url {
         this.getObjeto().setPrimerApellido("");
         this.getObjeto().setSegundoNombre("");
         this.getObjeto().setFechaNacimiento(null);
-        this.getObjeto().setDepartamentoAfiliacion("");
         this.getObjeto().setMunicipioAfiliacion("");
         this.getObjeto().setEstadoAfiliacion("");
         this.getObjeto().setCodigoZona("");
@@ -198,6 +203,8 @@ public class AfiliadoActualizacionBean extends Url {
         this.getObjeto().setEmail("");
         this.getObjeto().setObservacion("");
         this.setHabilitarSeccionResultados(false);
+        this.getObjeto().setFechaExpedicionDocumento(null);
+        this.getObjeto().getCiudadResidencia().setId(0);
         RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
         RequestContext.getCurrentInstance().reset("frmAfiliadoActualizacion");
     }
@@ -250,7 +257,7 @@ public class AfiliadoActualizacionBean extends Url {
             }
         }
         if (ubicacionesFiltradas.size() == 1) {
-            //getObjeto().setCiudad(ubicacionesFiltradas.get(0));
+            getObjeto().setCiudadResidencia(ubicacionesFiltradas.get(0));
         }
         return ubicacionesFiltradas;
     }
