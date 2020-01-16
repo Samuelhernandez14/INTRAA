@@ -59,8 +59,8 @@ public class AfiliadoActualizacionServicio extends GenericoServicio implements A
                         case "contratoAfiliado":
                             strQuery += " AND na.contratoAfiliado = " +  e.getValue() + " ";
                             break;
-                        case "observacion":
-                            strQuery += " AND na.observacion = " + (String) e.getValue() + " ";
+                        case "direccion":
+                            strQuery += " AND na.direccionAfiliado = '" + (String) e.getValue() + "' ";
                             break;                        
                     }
                 }
@@ -114,7 +114,9 @@ public class AfiliadoActualizacionServicio extends GenericoServicio implements A
         novedad.setEstadoAfiliacion(ent.getEstadoAfiliacion());
         novedad.setContratoAfiliado(ent.getContratoAfiliado());
         novedad.setDepartamentoResidencia(ent.getDepartamentoResidencia());
-        novedad.setMunicipioResidencia(ent.getMunicipioResidencia());
+        if( ent.getCiudadResidencia() != null &&  ent.getCiudadResidencia().getId() > 0){
+             novedad.setMunicipioResidencia(String.valueOf(ent.getCiudadResidencia().getId()));
+        }
         novedad.setZona(ent.getZona());
         novedad.setDireccionAfiliado(ent.getDireccionAfiliado());
         novedad.setTelefono(ent.getTelefono());
