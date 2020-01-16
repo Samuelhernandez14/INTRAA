@@ -5,6 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.dominio.externo;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.util.Date;
 import java.util.LinkedHashMap;
@@ -24,12 +25,12 @@ public class AfiliadoActualizacion extends Auditoria{
     private String primerNombre;
     private String segundoNombre;
     private Date fechaNacimiento;
-    private String sexo;
+    private String descripcionSexo;
     private String departamentoAfiliacion;
     private String municipioAfiliacion;
     private String estadoAfiliacion;
     private String contratoAfiliado;
-    private String departamentoResidencia;
+    private String departamentoResidencia = "2";
     private String municipioResidencia;
     private String zona;
     private String direccionAfiliado;
@@ -39,12 +40,25 @@ public class AfiliadoActualizacion extends Auditoria{
     private Date fechaExpedicionDocumento;
     private String observacion;
     private Date fechaHoraNotificacion;
-     
+    private String codigoSexo;
+    private String codigoZona;
+ 
     public static final String ZONA_URBANA = "U";
     public static final String ZONA_RURAL  = "R";
-
     
+    private String direccionVia;
+    private String direccionNro;
+    private String direccionOrd1;
+    private String direccionOrientacion;
+    private String direccionPlaca1;
+    private String direccionOrd2;
+    private String direccionPlaca2;
+    private String direccionDescripcion;
+    
+    private Ubicacion ciudad = null;
+
     public AfiliadoActualizacion() {
+           ciudad = new Ubicacion();
     }
 
     public AfiliadoActualizacion(Integer id) {
@@ -67,13 +81,6 @@ public class AfiliadoActualizacion extends Auditoria{
         this.numeroDocumento = numeroDocumento;
     }
 
-    public String getSexo() {
-        return sexo;
-    }
-
-    public void setSexo(String sexo) {
-        this.sexo = sexo;
-    }
 
     public String getDepartamentoAfiliacion() {
         return departamentoAfiliacion;
@@ -122,8 +129,81 @@ public class AfiliadoActualizacion extends Auditoria{
     public void setMunicipioResidencia(String municipioResidencia) {
         this.municipioResidencia = municipioResidencia;
     }
+    
+    public String getDireccionNro() {
+        return direccionNro;
+    }
+
+    public void setDireccionNro(String direccionNro) {
+        this.direccionNro = direccionNro;
+    }
+
+    public String getDireccionOrd1() {
+        return direccionOrd1;
+    }
+
+    public void setDireccionOrd1(String direccionOrd1) {
+        this.direccionOrd1 = direccionOrd1;
+    }
+
+    public String getDireccionOrientacion() {
+        return direccionOrientacion;
+    }
+
+    public void setDireccionOrientacion(String direccionOrientacion) {
+        this.direccionOrientacion = direccionOrientacion;
+    }
+
+    public String getDireccionPlaca1() {
+        return direccionPlaca1;
+    }
+
+    public void setDireccionPlaca1(String direccionPlaca1) {
+        this.direccionPlaca1 = direccionPlaca1;
+    }
+
+    public String getDireccionOrd2() {
+        return direccionOrd2;
+    }
+
+    public void setDireccionOrd2(String direccionOrd2) {
+        this.direccionOrd2 = direccionOrd2;
+    }
+
+    public String getDireccionPlaca2() {
+        return direccionPlaca2;
+    }
+
+    public void setDireccionPlaca2(String direccionPlaca2) {
+        this.direccionPlaca2 = direccionPlaca2;
+    }
+
+    public String getDireccionDescripcion() {
+        return direccionDescripcion;
+    }
+
+    public void setDireccionDescripcion(String direccionDescripcion) {
+        this.direccionDescripcion = direccionDescripcion;
+    }
 
     public String getDireccionAfiliado() {
+        if( direccionAfiliado == null || "".equals(direccionAfiliado) ){
+            StringBuilder strBuffer = new StringBuilder();
+            strBuffer.append(this.getDireccionVia());
+            strBuffer.append(" ");
+            strBuffer.append(this.getDireccionNro());
+            strBuffer.append(" ");
+            strBuffer.append(this.getDireccionOrd1());
+            strBuffer.append(" ");
+            strBuffer.append(this.getDireccionOrientacion());
+            strBuffer.append(" ");
+            strBuffer.append(this.getDireccionPlaca1());
+            strBuffer.append("");
+            strBuffer.append(this.getDireccionOrd2());
+            strBuffer.append(this.getDireccionPlaca2());
+            strBuffer.append(this.getDireccionDescripcion());
+            direccionAfiliado = strBuffer.toString() ;
+        }
         return direccionAfiliado;
     }
 
@@ -156,7 +236,6 @@ public class AfiliadoActualizacion extends Auditoria{
     }
     
     
-
     public Integer getId() {
         return id;
     }
@@ -205,8 +284,6 @@ public class AfiliadoActualizacion extends Auditoria{
         this.fechaNacimiento = fechaNacimiento;
     }
 
-   
-
     public String getZona() {
         return zona;
     }
@@ -240,6 +317,50 @@ public class AfiliadoActualizacion extends Auditoria{
         return AfiliadoActualizacion.getZonaStr(getZona());
     }
     
+    public String getObservacion() {
+        return observacion;
+    }
+    
+    public String getDescripcionSexo() {
+        return descripcionSexo;
+    }
+
+    public void setDescripcionSexo(String descripcionSexo) {
+        this.descripcionSexo = descripcionSexo;
+    }
+
+    public String getCodigoSexo() {
+        return codigoSexo;
+    }
+
+    public void setCodigoSexo(String codigoSexo) {
+        this.codigoSexo = codigoSexo;
+    }
+    
+     public String getCodigoZona() {
+        return codigoZona;
+    }
+
+    public void setCodigoZona(String codigoZona) {
+        this.codigoZona = codigoZona;
+    }
+    
+    public String getDireccionVia() {
+        return direccionVia;
+    }
+
+    public void setDireccionVia(String direccionVia) {
+        this.direccionVia = direccionVia;
+    }
+    
+    public Ubicacion getCiudad() {
+        return ciudad;
+    }
+
+    public void setCiudad(Ubicacion ciudad) {
+        this.ciudad = ciudad;
+    }
+       
     public static Map<String, String> getTipoZonas() {
         Map<String, String> tipos = new LinkedHashMap<>();
         tipos.put( AfiliadoActualizacion.getZonaStr(ZONA_URBANA), AfiliadoActualizacion.ZONA_URBANA);
