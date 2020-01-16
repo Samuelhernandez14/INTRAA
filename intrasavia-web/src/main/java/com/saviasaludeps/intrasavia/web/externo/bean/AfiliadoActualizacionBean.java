@@ -4,20 +4,22 @@
  * and open the template in the editor.
  */
 package com.saviasaludeps.intrasavia.web.externo.bean;
+
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.externo.AfiliadoActualizacion;
 import com.saviasaludeps.intrasavia.web.externo.servicio.AfiliadoActualizacionServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
-import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import javax.faces.context.FacesContext;
+import javax.servlet.http.HttpServletRequest;
 import org.primefaces.context.RequestContext;
-
 
 /**
  *
@@ -27,25 +29,32 @@ import org.primefaces.context.RequestContext;
 @ViewScoped
 public class AfiliadoActualizacionBean extends Url {
 
-    private AfiliadoActualizacion  objeto;
+    private AfiliadoActualizacion objeto;
     private AfiliadoActualizacionServicioIface afiliadoActualizacionServicio;
 
     private List<Maestro> listaTiposDocumento;
     private HashMap<Integer, Maestro> hashTiposDocumento;
-    
+
     public final static char ACCION_BUSCAR_AFILLIADO_SERVICE = '0';
-    
+    public final static char ACCION_GUARDAR_AFILIADO_SERVICE = 'P';
+
     private final static Map<String, String> listaZonas;
     
+    private String ipTerminalCrea;
+    private String userCrea = "Usuario Actualización Afiliado";
+
     private boolean habilitarSeccionResultados;
-    
+
     static {
         listaZonas = AfiliadoActualizacion.getTipoZonas();
     }
-    
+
     public AfiliadoActualizacionBean() {
         this.objeto = new AfiliadoActualizacion();
     }
+    
+    private List<Ubicacion> ubicaciones;
+    private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
 
     @PostConstruct
     public void postConstruct() {
@@ -60,7 +69,7 @@ public class AfiliadoActualizacionBean extends Url {
     public void setObjeto(AfiliadoActualizacion objeto) {
         this.objeto = objeto;
     }
-    
+
     public AfiliadoActualizacionServicioIface getAfiliadoActualizacionServicio() {
         return afiliadoActualizacionServicio;
     }
@@ -68,7 +77,7 @@ public class AfiliadoActualizacionBean extends Url {
     public void setAfiliadoActualizacionServicio(AfiliadoActualizacionServicioIface afiliadoActualizacionServicio) {
         this.afiliadoActualizacionServicio = afiliadoActualizacionServicio;
     }
-    
+
     public List<Maestro> getListaTiposDocumento() {
         return listaTiposDocumento;
     }
@@ -84,11 +93,11 @@ public class AfiliadoActualizacionBean extends Url {
     public void setHashTiposDocumento(HashMap<Integer, Maestro> hashTiposDocumento) {
         this.hashTiposDocumento = hashTiposDocumento;
     }
-    
+
     public Map<String, String> getListaZonas() {
         return listaZonas;
     }
-    
+
     public boolean isHabilitarSeccionResultados() {
         return habilitarSeccionResultados;
     }
@@ -97,6 +106,30 @@ public class AfiliadoActualizacionBean extends Url {
         this.habilitarSeccionResultados = habilitarSeccionResultados;
     }
     
+     public String getIpTerminalCrea() {
+        return ipTerminalCrea;
+    }
+
+    public void setIpTerminalCrea(String ipTerminalCrea) {
+        this.ipTerminalCrea = ipTerminalCrea;
+    }
+
+    public String getUserCrea() {
+        return userCrea;
+    }
+
+    public void setUserCrea(String userCrea) {
+        this.userCrea = userCrea;
+    }
+    
+    public List<Ubicacion> getUbicaciones() {
+        return ubicaciones;
+    }
+
+    public void setUbicaciones(List<Ubicacion> ubicaciones) {
+        this.ubicaciones = ubicaciones;
+    }
+
     private void procesoFinal() {
         if (!super.isError()) {
             switch (getAccion()) {
@@ -109,31 +142,49 @@ public class AfiliadoActualizacionBean extends Url {
         }
         generarMensajes();
     }
-    
-    public void buscarAfiliadoServicio(){
+
+    public void buscarAfiliadoServicio() {
         super.setAccion(ACCION_BUSCAR_AFILLIADO_SERVICE);
         getAfiliadoActualizacionServicio().Accion(this);
         RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
         procesoFinal();
     }
     
+    public void guardarAfiliado() {
+        
+        if(!validarExpedicionSiTipoDocCedula()){
+            this.addError("El documento tipo cédula debe tener fecha expedición");
+            generarMensajes();
+            return;
+        }
+        super.setAccion(ACCION_GUARDAR_AFILIADO_SERVICE);
+        this.setIpTerminalCrea( obtenerIpPeticion() );
+        getAfiliadoActualizacionServicio().Accion(this);
+        limpiarFormulario();
+        procesoFinal();
+    }
+
     public String getTipoDocumento(int id) {
-        try{
+        try {
             return hashTiposDocumento.get(id).getNombre();
-        }catch(Exception e){
+        } catch (Exception e) {
             return "";
         }
     }
-    
+
     public void limpiarFormularioBusqueda() {
-        this.getObjeto().setFechaNacimiento(null);
         this.getObjeto().setNumeroDocumento("");
         this.getObjeto().setTipoDocumento("");
+        this.getObjeto().setFechaNacimiento(null);
         this.setHabilitarSeccionResultados(false);
         RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
+        RequestContext.getCurrentInstance().reset("frmAfiliadoActualizacion");
     }
-    
-    public void limpiarFormulario(){
+
+    public void limpiarFormulario() {
+        this.getObjeto().setNumeroDocumento("");
+        this.getObjeto().setTipoDocumento("");
+        this.getObjeto().setFechaNacimiento(null);
         this.getObjeto().setPrimerNombre("");
         this.getObjeto().setPrimerApellido("");
         this.getObjeto().setSegundoNombre("");
@@ -141,12 +192,67 @@ public class AfiliadoActualizacionBean extends Url {
         this.getObjeto().setDepartamentoAfiliacion("");
         this.getObjeto().setMunicipioAfiliacion("");
         this.getObjeto().setEstadoAfiliacion("");
+        this.getObjeto().setCodigoZona("");
+        this.getObjeto().setTelefono("");
+        this.getObjeto().setCelular("");
+        this.getObjeto().setEmail("");
+        this.getObjeto().setObservacion("");
         this.setHabilitarSeccionResultados(false);
         RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
+        RequestContext.getCurrentInstance().reset("frmAfiliadoActualizacion");
+    }
+ 
+    private String obtenerIpPeticion() {
+        HttpServletRequest request = (HttpServletRequest) FacesContext.getCurrentInstance().getExternalContext().getRequest();
+        String ipAddress = request.getHeader("X-FORWARDED-FOR");
+        if (ipAddress == null) {
+            ipAddress = request.getRemoteAddr();
+        }
+        return ipAddress;
     }
     
-    public void guardarAfiliado(){
-         FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "Info", "Guardado Con Exito"));
+    private boolean validarExpedicionSiTipoDocCedula(){
+       boolean esValido = true;
+       if( this.getObjeto().getTipoDocumento().equals("CC")){
+           return this.getObjeto().getFechaExpedicionDocumento() != null ;
+       }
+       return esValido;
+    }
+    
+    public HashMap<Integer, Ubicacion> getUbicacionesRecursiva() {
+        return ubicacionesRecursiva;
+    }
+
+    public void setUbicacionesRecursiva(HashMap<Integer, Ubicacion> ubicacionesRecursiva) {
+        this.ubicacionesRecursiva = ubicacionesRecursiva;
+    }
+
+     public String getUbicacionRecursiva(int id) {
+        String ubicacionStr = "";
+        Ubicacion _municipio = ubicacionesRecursiva.get(id);
+        if (_municipio != null && _municipio.getUbicacionPadre() != null) {
+            Ubicacion _departamento = _municipio.getUbicacionPadre();
+            if (_departamento.getUbicacionPadre() != null) {
+                Ubicacion _pais = _departamento.getUbicacionPadre();
+                ubicacionStr = _pais.getNombre();
+            }
+            ubicacionStr = _departamento.getNombre() + " - " + ubicacionStr;
+            ubicacionStr = _municipio.getNombre() + " - " + ubicacionStr;
+        }        
+        return ubicacionStr;
+    }
+    
+    public List<Ubicacion> completarUbicacion(String query) {
+        List<Ubicacion> ubicacionesFiltradas = new ArrayList<>();
+        for (Ubicacion ubicacion : this.getUbicaciones()) {
+            if (ubicacion.getNombre().toLowerCase().contains(query.toLowerCase())) {
+                ubicacionesFiltradas.add(ubicacion);
+            }
+        }
+        if (ubicacionesFiltradas.size() == 1) {
+            //getObjeto().setCiudad(ubicacionesFiltradas.get(0));
+        }
+        return ubicacionesFiltradas;
     }
 
 }
