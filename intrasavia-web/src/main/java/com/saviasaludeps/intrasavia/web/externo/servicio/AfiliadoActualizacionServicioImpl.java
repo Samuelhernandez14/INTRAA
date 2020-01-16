@@ -16,8 +16,12 @@ import com.saviasaludeps.intrasavia.dominio.webservices.Afiliado;
 import com.saviasaludeps.intrasavia.web.utilidades.UtilsRest;
 import com.saviasaludeps.intrasavia.dominio.externo.AfiliadoActualizacion;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
+import com.saviasaludeps.intrasavia.web.utilidades.Validacion;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  *
@@ -44,7 +48,6 @@ public class AfiliadoActualizacionServicioImpl extends AccionesBO implements Afi
                 consultarAfiliado(bean);
                 break;
             case AfiliadoActualizacionBean.ACCION_GUARDAR_AFILIADO_SERVICE:
-                //validarExistenciaAfiliadoActualizado(bean);
                 guardarAfiliado(bean);
                 break;
             default:
@@ -52,42 +55,14 @@ public class AfiliadoActualizacionServicioImpl extends AccionesBO implements Afi
         }
     }
 
-    private void guardarAfiliado(AfiliadoActualizacionBean bean) {
-        try {
-            bean.getObjeto().setTerminalCrea(bean.getIpTerminalCrea());
-            bean.getObjeto().setUsuarioCrea(bean.getUserCrea());
-            bean.getObjeto().setFechaHoraCrea(new Date());
-            getAfiliadoActualizacionRemoto().insertar( bean.getObjeto()) ;
-            bean.addMensaje("Se creo un registro de manera exitosa");
-        } catch (Exception e) {
-            bean.addError("Error al guardar un afiliado :" + e.getMessage());
-        }
-    }
-    
-    
-    private boolean validarExistenciaAfiliadoActualizado(AfiliadoActualizacionBean bean) {
-        boolean existeAfiliadoActualizado = false;
-        try {
-            asignarParametroConsulta(bean);
-            List<AfiliadoActualizacion> afiliadoActualidado = getAfiliadoActualizacionRemoto().consultarLista(bean.getParamConsulta());
-            existeAfiliadoActualizado = afiliadoActualidado.size() > 0;
-        } catch (Exception e) {
-            bean.addError("Error al verificar existencia afiliado actualizado :" + e.getMessage());
-        }
-        return existeAfiliadoActualizado;
-    }
-    
-    private void asignarParametroConsulta(AfiliadoActualizacionBean bean){
-      bean.getParamConsulta().getFiltros().put("contratoAfiliado", bean.getObjeto().getContratoAfiliado() );
-      bean.getParamConsulta().getFiltros().put("observacion", bean.getObjeto().getObservacion() );
-    }
-    
-    
     private void consultarAfiliado(AfiliadoActualizacionBean bean) {
         try {
-            Afiliado afiliado = UtilsRest.consultarUsuarioServicioGet(bean.getObjeto().getTipoDocumento(),
-                    bean.getObjeto().getNumeroDocumento());
-            if (validacionFechaPorHabeasData(afiliado.getFechaNacimiento(),
+            Afiliado afiliado = UtilsRest.consultarUsuarioServicioGet(
+                    bean.getObjeto().getTipoDocumento(),
+                    bean.getObjeto().getNumeroDocumento()
+                  );
+            
+            if ( Validacion.validarFechaNacimientoPorHabeasData(afiliado.getFechaNacimiento(),
                     bean.getObjeto().getFechaNacimiento())) {
                 bean.setHabilitarSeccionResultados(true);
                 castEntidadAfiliado(afiliado, bean);
@@ -96,33 +71,48 @@ public class AfiliadoActualizacionServicioImpl extends AccionesBO implements Afi
                 bean.addMensaje("Los datos proporcionados no arrojan resultados.");
             }
         } catch (Exception e) {
-            bean.addError("Error consultar afiliado : "+ e.getMessage());
+            bean.addError("Error consultar afiliado : " + e.getMessage());
         }
     }
     
-    private boolean validacionFechaPorHabeasData(Date fechaNacEncontrada, Date FechaNacPuesta){
-        boolean esFechaValida = true;
-        
-        if (fechaNacEncontrada == null || FechaNacPuesta == null) {
-            esFechaValida = false;
-        } else {
-            if (!fechaNacEncontrada.equals(FechaNacPuesta)) {
-                esFechaValida = false;
+    private void guardarAfiliado(AfiliadoActualizacionBean bean) {
+        try {
+            if ( validarAusenciaAfiliadoEnDB(bean) ) {
+                bean.getObjeto().setTerminalCrea(bean.getIpTerminalCrea());
+                bean.getObjeto().setUsuarioCrea(bean.getUserCrea());
+                bean.getObjeto().setFechaHoraCrea(new Date());
+                getAfiliadoActualizacionRemoto().insertar(bean.getObjeto());
+                bean.addMensaje("Se creo un registro de manera exitosa del afiliado");
+            } else {
+                bean.addMensaje("El afiliado ya se encuentra registrado en la tabla");
             }
+           
+        } catch (Exception e) {
+            bean.addError("Error al guardar un afiliado :" + e.getMessage());
         }
-        
-        return esFechaValida;
     }
-            
-            
+    
+    private  List<AfiliadoActualizacion> consultarAfiliadoActualizado(AfiliadoActualizacionBean bean){
+        List<AfiliadoActualizacion> afiliadoActualidado = new ArrayList<>();
+        try {
+            armarParametroConsultaAfiliadoActualizado(bean);
+            afiliadoActualidado = getAfiliadoActualizacionRemoto().consultarLista(bean.getParamConsulta());
+        } catch (Exception e) {
+            bean.addError("Error al busca afiliado actualizado en DB:" + e.getMessage());
+        }
+        return afiliadoActualidado;
+    }
+    
+             
     @Override
-    public void cargaInial(AfiliadoActualizacionBean bean) {
+    public void cargaInicial(AfiliadoActualizacionBean bean) {
         try {
             bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO));
             bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_DOCUMENTO));
-            bean.setUbicaciones(getUbicacionRemoto().consultarHijos(2));
-            bean.setUbicacionesRecursiva(getUbicacionRemoto().consultarMunicipios());
-            
+            bean.setUbicaciones(getUbicacionRemoto().consultarHijosSegunIdPadre(AfiliadoActualizacionBean.
+                    IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO));
+            bean.setUbicacionesRecursiva(getUbicacionRemoto().consultarMunicipiosSegunIdPadre(AfiliadoActualizacionBean.
+                    IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO));          
         } catch (Exception ex) {
              bean.addError("Error carga inicial : "+ ex.getMessage());
         }
@@ -135,7 +125,6 @@ public class AfiliadoActualizacionServicioImpl extends AccionesBO implements Afi
         afiliado.setSegundoNombre(afiliadoService.getSegundoNombre());
         afiliado.setPrimerApellido(afiliadoService.getPrimerApellido());
         afiliado.setSegundoApellido(afiliadoService.getSegundoApellido());
-
         afiliado.setFechaNacimiento(afiliadoService.getFechaNacimiento());
         afiliado.setDepartamentoAfiliacion(afiliadoService.getDepartamentoEs());
         afiliado.setMunicipioAfiliacion(afiliadoService.getCiudadDescripcion());
@@ -147,5 +136,16 @@ public class AfiliadoActualizacionServicioImpl extends AccionesBO implements Afi
         afiliado.setCodigoSexo(afiliadoService.getCodigoSexo());
         afiliado.setDescripcionSexo(afiliadoService.getSexoDescripcion());
      }
+    
+    private boolean validarAusenciaAfiliadoEnDB(AfiliadoActualizacionBean bean) {
+        return consultarAfiliadoActualizado(bean).size() <= 0;
+    }
+
+    private void armarParametroConsultaAfiliadoActualizado(AfiliadoActualizacionBean bean) {
+        Map<String, Object> filtros = new HashMap<>();
+        bean.getParamConsulta().setFiltros(filtros);
+        bean.getParamConsulta().getFiltros().put("contratoAfiliado", bean.getObjeto().getContratoAfiliado());
+        bean.getParamConsulta().getFiltros().put("direccion", bean.getObjeto().getDireccionAfiliado());
+    }
     
 }

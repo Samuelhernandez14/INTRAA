@@ -17,6 +17,6 @@ public interface AfiliadoActualizacionServicioIface {
      * Cargar lista de Zonas
      * @param bean 
      */
-    void cargaInial(AfiliadoActualizacionBean bean);
+    void cargaInicial(AfiliadoActualizacionBean bean);
     
 }
