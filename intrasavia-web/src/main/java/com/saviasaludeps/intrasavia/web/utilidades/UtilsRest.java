@@ -12,10 +12,13 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.io.UnsupportedEncodingException;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import org.primefaces.json.JSONException;
 import org.primefaces.json.JSONObject;
 
 
@@ -35,6 +38,7 @@ public class UtilsRest {
         JSONObject jsonObj ;
         Afiliado afiliado = new Afiliado();
         String httpURL  = URL_AFILIADO_GET.trim();
+        int CODIGO_EXITO_RESPUESTA_SERVICIO = 1;
         try {
                 URL url = new URL(httpURL + TipoDocumento + "/" + Documento);
                 HttpURLConnection conn = (HttpURLConnection) url.openConnection();
@@ -50,8 +54,8 @@ public class UtilsRest {
                 } catch (IOException exception) {
                     try{
                         read = new InputStreamReader(conn.getErrorStream(), "UTF-8");
-                    }catch(Exception e){
-                        System.out.println("consultarUsuarioServicio()" + e.getMessage());
+                    }catch(UnsupportedEncodingException e){
+                      throw e;
                     }
                 }
                 //Lectura por linea
@@ -62,9 +66,9 @@ public class UtilsRest {
                     if ((inputLine = in.readLine()) != null) {
                         inputLine = inputLine.replace("},{", "}\n{");
                         jsonObj = new JSONObject(inputLine);
-                        int res = jsonObj.getInt("codigoRespuesta");
+                        int codigoRespuestaPeticion = jsonObj.getInt("codigoRespuesta");
                         JSONObject afiliadoEncontrado;
-                        if( res == 1 ){
+                        if(  codigoRespuestaPeticion  == CODIGO_EXITO_RESPUESTA_SERVICIO ){
                             try {
                                 afiliadoEncontrado = jsonObj.getJSONObject("afiliado");
                                 afiliado.setPrimerNombre(afiliadoEncontrado.getString("primerNombre"));
@@ -90,15 +94,13 @@ public class UtilsRest {
                                 afiliado.setEstadoAfiliadoCodigo(afiliadoEncontrado.getInt("estadoAfiliadoCodigo"));
                                 afiliado.setEstadoAfiliadoDescripcion(afiliadoEncontrado.getString("estadoAfiliadoDescripcion"));
                                 
-                            } catch (Exception e) {
-                                    System.out.println("consultarUsuarioServicio()" + e.getMessage());
+                            } catch (ParseException | JSONException e) {
                                     throw e;
                             }
                         }
                     }
                 }
         } catch (JsonSyntaxException | IOException ex) {
-             System.out.println("consultarUsuarioServicio()" + ex.getMessage());
              throw ex;
         }
         return afiliado;

@@ -5,6 +5,8 @@
  */
 package com.saviasaludeps.intrasavia.web.utilidades;
 
+import java.util.Date;
+
 /**
  *
  * @author raul-palacios
@@ -18,6 +20,16 @@ public class Validacion {
     	} catch (NumberFormatException nfe){
             return false;
     	}
+    }
+    
+    public static boolean validarFechaNacimientoPorHabeasData(Date fechaNacEncontrada, Date fechaNacPuesta){
+        boolean esFechaValida ;      
+        if (fechaNacEncontrada == null || fechaNacPuesta == null) {
+            esFechaValida = false;
+        } else {
+            esFechaValida = fechaNacEncontrada.equals(fechaNacPuesta);
+        }
+        return esFechaValida;
     }
     
 }
