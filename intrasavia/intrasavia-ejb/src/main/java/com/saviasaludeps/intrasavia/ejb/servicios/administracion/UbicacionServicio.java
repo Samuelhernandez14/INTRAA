@@ -281,6 +281,59 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
         }
         return listCiudades;
     }
+    
+    
+    @Override
+    public HashMap<Integer, Ubicacion> consultarMunicipiosSegunIdPadre(int idPadre) throws Exception {
+        HashMap<Integer, Ubicacion> listCiudades = new HashMap();
+        String strQuery = "FROM Ubicaciones u"
+                + " WHERE u.tipo = "+Ubicacion.TIPO_MUNICIPIO
+                + " AND u.ubicacionesId.id = " + idPadre
+                + " ORDER BY u.nombre ";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            List<Ubicaciones> list = query.getResultList();
+            for (Ubicaciones obj : list) {
+                Ubicacion _municipio = castEntidadNegocio(obj);
+                listCiudades.put(_municipio.getId(),_municipio);
+            }
+        } catch (NoResultException e) {
+            listCiudades = new HashMap();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listCiudades;
+    }
+    
+    /**
+     * Metodo que permite encontrar listado municipios dado un padre
+     * @param idPadre
+     * @return
+     * @throws java.lang.Exception
+     */
+    @Override
+    public List<Ubicacion> consultarHijosSegunIdPadre(int idPadre) throws Exception {
+        List<Ubicacion> listResult = new ArrayList();
+        String strQuery = "FROM Ubicaciones u"
+                + " WHERE u.ubicacionesId.id = " + idPadre
+                + " ORDER BY nombre ";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            List<Ubicaciones> list = query.getResultList();
+            for (Ubicaciones obj : list) {
+                listResult.add(castEntidadNegocio(obj));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
 
     public static Ubicacion castEntidadNegocio(Ubicaciones _per) {
         Ubicacion _obj = new Ubicacion();
