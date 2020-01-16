@@ -30,7 +30,7 @@ public class AfiliadoActualizacion extends Auditoria{
     private String municipioAfiliacion;
     private String estadoAfiliacion;
     private String contratoAfiliado;
-    private String departamentoResidencia = "2";
+    private String departamentoResidencia;
     private String municipioResidencia;
     private String zona;
     private String direccionAfiliado;
@@ -55,14 +55,15 @@ public class AfiliadoActualizacion extends Auditoria{
     private String direccionPlaca2;
     private String direccionDescripcion;
     
-    private Ubicacion ciudad = null;
+    private Ubicacion ciudadResidencia = null;
 
     public AfiliadoActualizacion() {
-           ciudad = new Ubicacion();
+           ciudadResidencia = new Ubicacion();
     }
 
     public AfiliadoActualizacion(Integer id) {
         this.id = id;
+        ciudadResidencia = new Ubicacion();
     }
 
     public String getTipoDocumento() {
@@ -131,6 +132,9 @@ public class AfiliadoActualizacion extends Auditoria{
     }
     
     public String getDireccionNro() {
+        if (direccionNro == null) {
+            direccionNro = "";
+        }
         return direccionNro;
     }
 
@@ -139,6 +143,9 @@ public class AfiliadoActualizacion extends Auditoria{
     }
 
     public String getDireccionOrd1() {
+        if(direccionOrd1 == null){
+         direccionOrd1 = "";
+        }
         return direccionOrd1;
     }
 
@@ -147,6 +154,9 @@ public class AfiliadoActualizacion extends Auditoria{
     }
 
     public String getDireccionOrientacion() {
+        if(direccionOrientacion == null){
+            direccionOrientacion = "";
+        }
         return direccionOrientacion;
     }
 
@@ -155,6 +165,9 @@ public class AfiliadoActualizacion extends Auditoria{
     }
 
     public String getDireccionPlaca1() {
+        if(direccionPlaca1 == null){
+           direccionPlaca1 = "";
+        }
         return direccionPlaca1;
     }
 
@@ -163,6 +176,9 @@ public class AfiliadoActualizacion extends Auditoria{
     }
 
     public String getDireccionOrd2() {
+        if(direccionOrd2 == null){
+            direccionOrd2 = "";
+        }
         return direccionOrd2;
     }
 
@@ -171,6 +187,9 @@ public class AfiliadoActualizacion extends Auditoria{
     }
 
     public String getDireccionPlaca2() {
+        if (direccionPlaca2 == null) {
+            direccionPlaca2 = "";
+        }
         return direccionPlaca2;
     }
 
@@ -179,6 +198,9 @@ public class AfiliadoActualizacion extends Auditoria{
     }
 
     public String getDireccionDescripcion() {
+        if (direccionDescripcion == null) {
+            direccionDescripcion = "";
+        }
         return direccionDescripcion;
     }
 
@@ -198,9 +220,11 @@ public class AfiliadoActualizacion extends Auditoria{
             strBuffer.append(this.getDireccionOrientacion());
             strBuffer.append(" ");
             strBuffer.append(this.getDireccionPlaca1());
-            strBuffer.append("");
+            strBuffer.append(" ");
             strBuffer.append(this.getDireccionOrd2());
+            strBuffer.append(" ");
             strBuffer.append(this.getDireccionPlaca2());
+            strBuffer.append(" ");
             strBuffer.append(this.getDireccionDescripcion());
             direccionAfiliado = strBuffer.toString() ;
         }
@@ -346,20 +370,25 @@ public class AfiliadoActualizacion extends Auditoria{
     }
     
     public String getDireccionVia() {
+        if(direccionVia == null){
+            direccionVia = "";
+        }
         return direccionVia;
     }
 
     public void setDireccionVia(String direccionVia) {
         this.direccionVia = direccionVia;
     }
-    
-    public Ubicacion getCiudad() {
-        return ciudad;
+
+    public Ubicacion getCiudadResidencia() {
+        return ciudadResidencia;
     }
 
-    public void setCiudad(Ubicacion ciudad) {
-        this.ciudad = ciudad;
+    public void setCiudadResidencia(Ubicacion ciudadResidencia) {
+        this.ciudadResidencia = ciudadResidencia;
     }
+    
+    
        
     public static Map<String, String> getTipoZonas() {
         Map<String, String> tipos = new LinkedHashMap<>();
