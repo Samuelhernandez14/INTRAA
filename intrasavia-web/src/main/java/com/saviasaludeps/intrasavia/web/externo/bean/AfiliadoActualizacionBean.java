@@ -67,7 +67,8 @@ public class AfiliadoActualizacionBean extends Url {
     public void postConstruct() {
         getAfiliadoActualizacionServicio().cargaInicial(this);
         if (super.isError()) {
-           RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
+          RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
+          RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
         }
         procesoFinal();
     }
@@ -154,6 +155,7 @@ public class AfiliadoActualizacionBean extends Url {
             switch (getAccion()) {
                 case ACCION_BUSCAR_AFILLIADO_SERVICE:
                     RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
+                    RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
                     break;
                 case Url.ACCION_LISTAR:
                     break;
@@ -166,6 +168,7 @@ public class AfiliadoActualizacionBean extends Url {
         super.setAccion(ACCION_BUSCAR_AFILLIADO_SERVICE);
         getAfiliadoActualizacionServicio().Accion(this);
         RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
+        RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
         procesoFinal();
     }
     
@@ -205,6 +208,8 @@ public class AfiliadoActualizacionBean extends Url {
         this.setHabilitarSeccionResultados(false);
         RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
         RequestContext.getCurrentInstance().reset("frmAfiliadoActualizacion");
+        RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
+        RequestContext.getCurrentInstance().reset("frmBusquedaAfiliado");
     }
 
     public void limpiarFormulario() {
@@ -228,6 +233,8 @@ public class AfiliadoActualizacionBean extends Url {
         this.getObjeto().getCiudadResidencia().setId(0);
         RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
         RequestContext.getCurrentInstance().reset("frmAfiliadoActualizacion");
+        RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
+        RequestContext.getCurrentInstance().reset("frmBusquedaAfiliado");
     }
  
     private String obtenerIpPeticion() {
@@ -279,6 +286,8 @@ public class AfiliadoActualizacionBean extends Url {
         }
         RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
         RequestContext.getCurrentInstance().reset("frmAfiliadoActualizacion");
+        RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
+        RequestContext.getCurrentInstance().reset("frmBusquedaAfiliado");
     }
     
     private void cambiarEstadoCamposSinDireccion(boolean tipoHabilitacion){
