@@ -182,158 +182,163 @@
                                 </p:column>  
                             </p:row>
                             <p:row>
-                                <p:column>
-                                    <p:outputLabel value="Tipo de Vía"/>
-                                </p:column>
-                                <p:column styleClass="ui-widget-header">
-                                    <p:selectOneMenu label="Tipo de Vía" effect="fold" editable="false" value="#{afiliadoActualizacionBean.objeto.direccionVia}" >
-                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                        <f:selectItem itemLabel="Avenida" itemValue="AV" />
-                                        <f:selectItem itemLabel="Calle" itemValue="CL" />
-                                        <f:selectItem itemLabel="Circular" itemValue="CQ" />
-                                        <f:selectItem itemLabel="Carrera" itemValue="CR" />
-                                        <f:selectItem itemLabel="Diagonal" itemValue="DG" />
-                                        <f:selectItem itemLabel="Sin Direcci&#243;n" itemValue="SD" />
-                                        <f:selectItem itemLabel="Transversal" itemValue="TR"/>
-                                        <p:ajax event="change"  listener="#{afiliadoActualizacionBean.cambiarExigenciaDatosSegunVia}"></p:ajax>
-                                    </p:selectOneMenu>
-                                </p:column>                    
-                                <p:column>
-                                    <p:outputLabel value="Nro"/>
-                                </p:column>
-                                <p:column styleClass="ui-widget-header">
-                                    <p:inputText label="Nro" value="#{afiliadoActualizacionBean.objeto.direccionNro}" id="numeroDirecion" maxlength="64" disabled="#{afiliadoActualizacionBean.estaHabilitadoCampo}" />
-                                </p:column>
+                                <p:column colspan="6">
+                                    <p:panel id="basic" header="Dirección" footer="Dirección" style="margin-bottom:20px">
+                                        <p:panelGrid style="width: 100%;" >
+                                            <p:row>
+                                                <p:column>
+                                                    <p:outputLabel value="Tipo de Vía"/>
+                                                </p:column>
+                                                <p:column styleClass="ui-widget-header">
+                                                    <p:selectOneMenu label="Tipo de Vía" effect="fold" editable="false" value="#{afiliadoActualizacionBean.objeto.direccionVia}" >
+                                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                        <f:selectItem itemLabel="Avenida" itemValue="AV" />
+                                                        <f:selectItem itemLabel="Calle" itemValue="CL" />
+                                                        <f:selectItem itemLabel="Circular" itemValue="CQ" />
+                                                        <f:selectItem itemLabel="Carrera" itemValue="CR" />
+                                                        <f:selectItem itemLabel="Diagonal" itemValue="DG" />
+                                                        <f:selectItem itemLabel="Sin Direcci&#243;n" itemValue="SD" />
+                                                        <f:selectItem itemLabel="Transversal" itemValue="TR"/>
+                                                        <p:ajax event="change"  listener="#{afiliadoActualizacionBean.cambiarExigenciaDatosSegunVia}"></p:ajax>
+                                                    </p:selectOneMenu>
+                                                </p:column>                    
+                                                <p:column>
+                                                    <p:outputLabel value="Nro"/>
+                                                </p:column>
+                                                <p:column styleClass="ui-widget-header">
+                                                    <p:inputText label="Nro" value="#{afiliadoActualizacionBean.objeto.direccionNro}" id="numeroDirecion" maxlength="64" disabled="#{afiliadoActualizacionBean.estaHabilitadoCampo}" />
+                                                </p:column>
 
-                                <p:column>
-                                    <p:outputLabel value="Ord."/>
-                                </p:column>
-                                <p:column styleClass="ui-widget-header">
-                                    <p:selectOneMenu value="#{afiliadoActualizacionBean.objeto.direccionOrd1}" label="Ord." effect="fold" editable="false" disabled="#{afiliadoActualizacionBean.estaHabilitadoCampo}" >
-                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                        <f:selectItem itemLabel="A" itemValue="A" />
-                                        <f:selectItem itemLabel="AA" itemValue="AA" />
-                                        <f:selectItem itemLabel="AB" itemValue="AB" />
-                                        <f:selectItem itemLabel="AC" itemValue="AC" />
-                                        <f:selectItem itemLabel="AE" itemValue="AE" />
-                                        <f:selectItem itemLabel="AF" itemValue="AF" />
-                                        <f:selectItem itemLabel="B" itemValue="B" />   
-                                        <f:selectItem itemLabel="BB" itemValue="BB" />
-                                        <f:selectItem itemLabel="BC" itemValue="BC" />
-                                        <f:selectItem itemLabel="C" itemValue="C" />
-                                        <f:selectItem itemLabel="CC" itemValue="CC" />
-                                        <f:selectItem itemLabel="CCC" itemValue="CCC" />
-                                        <f:selectItem itemLabel="D" itemValue="D" />
-                                        <f:selectItem itemLabel="DA" itemValue="DA" />
-                                        <f:selectItem itemLabel="DD" itemValue="DD" />
-                                        <f:selectItem itemLabel="E" itemValue="E" />
-                                        <f:selectItem itemLabel="EE" itemValue="EE" />
-                                        <f:selectItem itemLabel="F" itemValue="F" />
-                                        <f:selectItem itemLabel="FF" itemValue="FF" />
-                                        <f:selectItem itemLabel="G" itemValue="G" />
-                                        <f:selectItem itemLabel="GG" itemValue="GG" />
-                                        <f:selectItem itemLabel="H" itemValue="H" />
-                                        <f:selectItem itemLabel="HA" itemValue="HA" />
-                                        <f:selectItem itemLabel="HB" itemValue="HB" />
-                                        <f:selectItem itemLabel="HC" itemValue="HC" />   
-                                        <f:selectItem itemLabel="HD" itemValue="HD" />
-                                        <f:selectItem itemLabel="HE" itemValue="HE" />
-                                        <f:selectItem itemLabel="HF" itemValue="HF" />
-                                        <f:selectItem itemLabel="HG" itemValue="HG" />
-                                    </p:selectOneMenu>
-                                </p:column>       
-                            </p:row> 
-                            <p:row>
-                                <p:column>
-                                    <p:outputLabel value="Orientación"/>
-                                </p:column>
-                                <p:column styleClass="ui-widget-header" >
-                                    <p:selectOneMenu  value="#{afiliadoActualizacionBean.objeto.direccionOrientacion}" label="Orientación." effect="fold" editable="false" disabled="#{afiliadoActualizacionBean.estaHabilitadoCampo}"  >
-                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                        <f:selectItem itemLabel="SUR" itemValue="SUR" />
-                                        <f:selectItem itemLabel="ESTE" itemValue="ESTE" />
-                                        <f:selectItem itemLabel="OESTE" itemValue="OESTE" />
-                                        <f:selectItem itemLabel="NORTE" itemValue="NORTE" />
-                                    </p:selectOneMenu>
-                                </p:column>
+                                                <p:column>
+                                                    <p:outputLabel value="Ord."/>
+                                                </p:column>
+                                                <p:column styleClass="ui-widget-header">
+                                                    <p:selectOneMenu value="#{afiliadoActualizacionBean.objeto.direccionOrd1}" label="Ord." effect="fold" editable="false" disabled="#{afiliadoActualizacionBean.estaHabilitadoCampo}" >
+                                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                        <f:selectItem itemLabel="A" itemValue="A" />
+                                                        <f:selectItem itemLabel="AA" itemValue="AA" />
+                                                        <f:selectItem itemLabel="AB" itemValue="AB" />
+                                                        <f:selectItem itemLabel="AC" itemValue="AC" />
+                                                        <f:selectItem itemLabel="AE" itemValue="AE" />
+                                                        <f:selectItem itemLabel="AF" itemValue="AF" />
+                                                        <f:selectItem itemLabel="B" itemValue="B" />   
+                                                        <f:selectItem itemLabel="BB" itemValue="BB" />
+                                                        <f:selectItem itemLabel="BC" itemValue="BC" />
+                                                        <f:selectItem itemLabel="C" itemValue="C" />
+                                                        <f:selectItem itemLabel="CC" itemValue="CC" />
+                                                        <f:selectItem itemLabel="CCC" itemValue="CCC" />
+                                                        <f:selectItem itemLabel="D" itemValue="D" />
+                                                        <f:selectItem itemLabel="DA" itemValue="DA" />
+                                                        <f:selectItem itemLabel="DD" itemValue="DD" />
+                                                        <f:selectItem itemLabel="E" itemValue="E" />
+                                                        <f:selectItem itemLabel="EE" itemValue="EE" />
+                                                        <f:selectItem itemLabel="F" itemValue="F" />
+                                                        <f:selectItem itemLabel="FF" itemValue="FF" />
+                                                        <f:selectItem itemLabel="G" itemValue="G" />
+                                                        <f:selectItem itemLabel="GG" itemValue="GG" />
+                                                        <f:selectItem itemLabel="H" itemValue="H" />
+                                                        <f:selectItem itemLabel="HA" itemValue="HA" />
+                                                        <f:selectItem itemLabel="HB" itemValue="HB" />
+                                                        <f:selectItem itemLabel="HC" itemValue="HC" />   
+                                                        <f:selectItem itemLabel="HD" itemValue="HD" />
+                                                        <f:selectItem itemLabel="HE" itemValue="HE" />
+                                                        <f:selectItem itemLabel="HF" itemValue="HF" />
+                                                        <f:selectItem itemLabel="HG" itemValue="HG" />
+                                                    </p:selectOneMenu>
+                                                </p:column>
+                                                <p:column>
+                                                    <p:outputLabel value="Orientación"/>
+                                                </p:column>
+                                                <p:column styleClass="ui-widget-header" >
+                                                    <p:selectOneMenu  value="#{afiliadoActualizacionBean.objeto.direccionOrientacion}" label="Orientación." effect="fold" editable="false" disabled="#{afiliadoActualizacionBean.estaHabilitadoCampo}"  >
+                                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                        <f:selectItem itemLabel="SUR" itemValue="SUR" />
+                                                        <f:selectItem itemLabel="ESTE" itemValue="ESTE" />
+                                                        <f:selectItem itemLabel="OESTE" itemValue="OESTE" />
+                                                        <f:selectItem itemLabel="NORTE" itemValue="NORTE" />
+                                                    </p:selectOneMenu>
+                                                </p:column>
 
-                                <p:column >
-                                    <p:outputLabel value="Placa"/>
-                                </p:column>
-                                <p:column styleClass="ui-widget-header">
-                                    <p:inputText value="#{afiliadoActualizacionBean.objeto.direccionPlaca1}" label="Placa" id="placa" maxlength="64" disabled="#{afiliadoActualizacionBean.estaHabilitadoCampo}" />
-                                </p:column>  
+                                            </p:row>
+                                            <p:row>
+                                                <p:column >
+                                                    <p:outputLabel value="Placa"/>
+                                                </p:column>
+                                                <p:column styleClass="ui-widget-header">
+                                                    <p:inputText value="#{afiliadoActualizacionBean.objeto.direccionPlaca1}" label="Placa" id="placa" maxlength="64" disabled="#{afiliadoActualizacionBean.estaHabilitadoCampo}" />
+                                                </p:column>  
 
-                                <p:column>
-                                    <p:outputLabel value="Ord."/>
-                                </p:column>
-                                <p:column styleClass="ui-widget-header" >
-                                    <p:selectOneMenu value="#{afiliadoActualizacionBean.objeto.direccionOrd2}" label="Ord."  effect="fold" editable="false" disabled="#{afiliadoActualizacionBean.estaHabilitadoCampo}"  >
-                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                        <f:selectItem itemLabel="A" itemValue="A" />
-                                        <f:selectItem itemLabel="AA" itemValue="AA" />
-                                        <f:selectItem itemLabel="AB" itemValue="AB" />
-                                        <f:selectItem itemLabel="AC" itemValue="AC" />
-                                        <f:selectItem itemLabel="AE" itemValue="AE" />
-                                        <f:selectItem itemLabel="AF" itemValue="AF" />
-                                        <f:selectItem itemLabel="B" itemValue="B" />   
-                                        <f:selectItem itemLabel="BB" itemValue="BB" />
-                                        <f:selectItem itemLabel="BC" itemValue="BC" />
-                                        <f:selectItem itemLabel="C" itemValue="C" />
-                                        <f:selectItem itemLabel="CC" itemValue="CC" />
-                                        <f:selectItem itemLabel="CCC" itemValue="CCC" />
-                                        <f:selectItem itemLabel="D" itemValue="D" />
-                                        <f:selectItem itemLabel="DA" itemValue="DA" />
-                                        <f:selectItem itemLabel="DD" itemValue="DD" />
-                                        <f:selectItem itemLabel="E" itemValue="E" />
-                                        <f:selectItem itemLabel="EE" itemValue="EE" />
-                                        <f:selectItem itemLabel="F" itemValue="F" />
-                                        <f:selectItem itemLabel="FF" itemValue="FF" />
-                                        <f:selectItem itemLabel="G" itemValue="G" />
-                                        <f:selectItem itemLabel="GG" itemValue="GG" />
-                                        <f:selectItem itemLabel="H" itemValue="H" />
-                                        <f:selectItem itemLabel="HA" itemValue="HA" />
-                                        <f:selectItem itemLabel="HB" itemValue="HB" />
-                                        <f:selectItem itemLabel="HC" itemValue="HC" />   
-                                        <f:selectItem itemLabel="HD" itemValue="HD" />
-                                        <f:selectItem itemLabel="HE" itemValue="HE" />
-                                        <f:selectItem itemLabel="HF" itemValue="HF" />
-                                        <f:selectItem itemLabel="HG" itemValue="HG" />
-                                    </p:selectOneMenu>
-                                </p:column>        
-                            </p:row> 
-                            <p:row>               
-                                <p:column>
-                                    <p:outputLabel value="Placa 2"/>
-                                </p:column>
-                                <p:column styleClass="ui-widget-header">
-                                    <p:inputText value="#{afiliadoActualizacionBean.objeto.direccionPlaca2}" label="Placa2" id="placa2" maxlength="64" disabled="#{afiliadoActualizacionBean.estaHabilitadoCampo}" />
-                                </p:column>  
-
-                                <p:column>
-                                    <p:outputLabel value="Descripción"/>
-                                </p:column>
-                                <p:column styleClass="ui-widget-header">
-                                    <p:inputText  value="#{afiliadoActualizacionBean.objeto.direccionDescripcion}"  label="Descripcion" maxlength="64" />
-                                </p:column>
-
+                                                <p:column>
+                                                    <p:outputLabel value="Ord."/>
+                                                </p:column>
+                                                <p:column styleClass="ui-widget-header" >
+                                                    <p:selectOneMenu value="#{afiliadoActualizacionBean.objeto.direccionOrd2}" label="Ord."  effect="fold" editable="false" disabled="#{afiliadoActualizacionBean.estaHabilitadoCampo}"  >
+                                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                        <f:selectItem itemLabel="A" itemValue="A" />
+                                                        <f:selectItem itemLabel="AA" itemValue="AA" />
+                                                        <f:selectItem itemLabel="AB" itemValue="AB" />
+                                                        <f:selectItem itemLabel="AC" itemValue="AC" />
+                                                        <f:selectItem itemLabel="AE" itemValue="AE" />
+                                                        <f:selectItem itemLabel="AF" itemValue="AF" />
+                                                        <f:selectItem itemLabel="B" itemValue="B" />   
+                                                        <f:selectItem itemLabel="BB" itemValue="BB" />
+                                                        <f:selectItem itemLabel="BC" itemValue="BC" />
+                                                        <f:selectItem itemLabel="C" itemValue="C" />
+                                                        <f:selectItem itemLabel="CC" itemValue="CC" />
+                                                        <f:selectItem itemLabel="CCC" itemValue="CCC" />
+                                                        <f:selectItem itemLabel="D" itemValue="D" />
+                                                        <f:selectItem itemLabel="DA" itemValue="DA" />
+                                                        <f:selectItem itemLabel="DD" itemValue="DD" />
+                                                        <f:selectItem itemLabel="E" itemValue="E" />
+                                                        <f:selectItem itemLabel="EE" itemValue="EE" />
+                                                        <f:selectItem itemLabel="F" itemValue="F" />
+                                                        <f:selectItem itemLabel="FF" itemValue="FF" />
+                                                        <f:selectItem itemLabel="G" itemValue="G" />
+                                                        <f:selectItem itemLabel="GG" itemValue="GG" />
+                                                        <f:selectItem itemLabel="H" itemValue="H" />
+                                                        <f:selectItem itemLabel="HA" itemValue="HA" />
+                                                        <f:selectItem itemLabel="HB" itemValue="HB" />
+                                                        <f:selectItem itemLabel="HC" itemValue="HC" />   
+                                                        <f:selectItem itemLabel="HD" itemValue="HD" />
+                                                        <f:selectItem itemLabel="HE" itemValue="HE" />
+                                                        <f:selectItem itemLabel="HF" itemValue="HF" />
+                                                        <f:selectItem itemLabel="HG" itemValue="HG" />
+                                                    </p:selectOneMenu>
+                                                </p:column> 
+                                                <p:column>
+                                                    <p:outputLabel value="Placa 2"/>
+                                                </p:column>
+                                                <p:column styleClass="ui-widget-header">
+                                                    <p:inputText value="#{afiliadoActualizacionBean.objeto.direccionPlaca2}" label="Placa2" id="placa2" maxlength="64" disabled="#{afiliadoActualizacionBean.estaHabilitadoCampo}" />
+                                                </p:column> 
+                                                <p:column>
+                                                    <p:outputLabel value="Descripción"/>
+                                                </p:column>
+                                                <p:column styleClass="ui-widget-header">
+                                                    <p:inputText  value="#{afiliadoActualizacionBean.objeto.direccionDescripcion}"  label="Descripcion" maxlength="64" />
+                                                </p:column>
+                                            </p:row>
+                                        </p:panelGrid>
+                                     </p:panel>
+                                 </p:column>
+                             </p:row> 
+                            <p:row>    
                                 <p:column>
                                     <p:outputLabel value="Teléfono" for="telefono"/>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:inputText value="#{afiliadoActualizacionBean.objeto.telefono}" label="Teléfono" id="telefono" maxlength="7" />
                                 </p:column>
-                            </p:row>
-
-                            <p:row>  
-                                <p:column>
+                                 <p:column>
                                     <p:outputLabel value="Celular" for="celular"/>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header" >
                                     <p:inputText value="#{afiliadoActualizacionBean.objeto.celular}" label="Celular" id="celular" maxlength="10"/>
-                                </p:column>  
+                                </p:column> 
+                            </p:row>
 
+                            <p:row>  
                                 <p:column>
                                     <p:outputLabel value="Correo Electrónico" for="email"/>
                                 </p:column>
@@ -351,7 +356,6 @@
                                                 size="30" maxlength="30">
                                     </p:calendar>
                                 </p:column>
-
                             </p:row>
 
                             <p:row>
