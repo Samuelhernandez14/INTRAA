@@ -51,7 +51,7 @@
                     <p:graphicImage name="images/ajax-loader.gif" />
                 </p:dialog>
                 <p:panelGrid id="panelActualizacionDatosAfiliado" style="margin: 20px; width: 80%;">   
-                    <p:panelGrid id="panelDatosBusquedaAfiliado" style="margin-top: 20px; width: 100%;" >
+                    <p:panelGrid id="panelDatosBusquedaAfiliado" style="margin-top: 20px; width: 100%;">
                         <p:row>
                             <p:column>
                                 <div style="padding: 2px 0 0 5px;">
@@ -62,7 +62,7 @@
                                 <p:outputLabel value="Tipo de Identificación" for="tipodocumento"/>
                             </p:column>
                             <p:column styleClass="ui-widget-header">
-                                <p:selectOneMenu id="tipodocumento" value="#{afiliadoActualizacionBean.objeto.tipoDocumento}" label="Tipos Identificación"  style="width: 200px;" effect="fold" editable="false" required="true" requiredMessage="Tipos Identificación : Este campo es obligatorio.">
+                                <p:selectOneMenu id="tipodocumento" value="#{afiliadoActualizacionBean.objeto.tipoDocumento}" label="Tipos Identificación"   effect="fold" editable="false" required="true" requiredMessage="Tipos Identificación : Este campo es obligatorio.">
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                     <f:selectItems value="#{afiliadoActualizacionBean.listaTiposDocumento}" var="tipoDocumento" itemValue="#{tipoDocumento.valor}" itemLabel="#{tipoDocumento.nombre}" itemDescription="#{tipoDocumento.descripcion}" />
                                 </p:selectOneMenu>
@@ -156,7 +156,7 @@
                             <p:outputLabel value="Departamento Residencia" for="departamentoResidencia"/>
                         </p:column>
                         <p:column styleClass="ui-widget-header">
-                            <p:selectOneMenu id="departamentoResidencia" label="Departamento" value="#{afiliadoActualizacionBean.objeto.departamentoResidencia}" style="width: 200px;" effect="fold"  disabled="true" editable="false" required="true" requiredMessage="Departamento Residencia: Este campo es obligatorio.">
+                            <p:selectOneMenu id="departamentoResidencia" label="Departamento" value="#{afiliadoActualizacionBean.objeto.departamentoResidencia}" effect="fold"  disabled="true" editable="false" required="true" requiredMessage="Departamento Residencia: Este campo es obligatorio.">
                                 <f:selectItem itemLabel="Antioquia" itemValue="2" />
                             </p:selectOneMenu>
                         </p:column>                     
@@ -185,7 +185,7 @@
                             <p:outputLabel value="Tipo de Vía"/>
                         </p:column>
                         <p:column styleClass="ui-widget-header">
-                            <p:selectOneMenu label="Tipo de Vía" style="width: 200px;" effect="fold" editable="false" value="#{afiliadoActualizacionBean.objeto.direccionVia}" >
+                            <p:selectOneMenu label="Tipo de Vía" effect="fold" editable="false" value="#{afiliadoActualizacionBean.objeto.direccionVia}" >
                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                <f:selectItem itemLabel="Avenida" itemValue="AV" />
                                <f:selectItem itemLabel="Calle" itemValue="R" />
@@ -209,7 +209,7 @@
                             <p:outputLabel value="Ord."/>
                         </p:column>
                          <p:column styleClass="ui-widget-header">
-                             <p:selectOneMenu value="#{afiliadoActualizacionBean.objeto.direccionOrd1}" label="Ord." style="width: 200px;" effect="fold" editable="false" >
+                             <p:selectOneMenu value="#{afiliadoActualizacionBean.objeto.direccionOrd1}" label="Ord." effect="fold" editable="false" >
                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                <f:selectItem itemLabel="A" itemValue="A" />
                                <f:selectItem itemLabel="B" itemValue="B" />
@@ -246,7 +246,7 @@
                             <p:outputLabel value="Orientación"/>
                         </p:column>
                          <p:column styleClass="ui-widget-header" >
-                             <p:selectOneMenu  value="#{afiliadoActualizacionBean.objeto.direccionOrientacion}" label="Orientación."  style="width: 200px;" effect="fold" editable="false" >
+                             <p:selectOneMenu  value="#{afiliadoActualizacionBean.objeto.direccionOrientacion}" label="Orientación." effect="fold" editable="false" >
                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                <f:selectItem itemLabel="SUR" itemValue="A" />
                                <f:selectItem itemLabel="ESTE" itemValue="A" />
@@ -266,7 +266,7 @@
                             <p:outputLabel value="Ord."/>
                         </p:column>
                         <p:column styleClass="ui-widget-header" >
-                            <p:selectOneMenu value="#{afiliadoActualizacionBean.objeto.direccionOrd2}" label="Ord."  style="width: 200px;" effect="fold" editable="false" >
+                            <p:selectOneMenu value="#{afiliadoActualizacionBean.objeto.direccionOrd2}" label="Ord."  effect="fold" editable="false" >
                                <f:selectItem itemLabel="A" itemValue="A" />
                                <f:selectItem itemLabel="B" itemValue="B" />
                                <f:selectItem itemLabel="C" itemValue="C" />
