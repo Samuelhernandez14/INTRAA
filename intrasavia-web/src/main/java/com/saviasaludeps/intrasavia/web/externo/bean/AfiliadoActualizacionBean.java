@@ -167,6 +167,7 @@ public class AfiliadoActualizacionBean extends Url {
     public void buscarAfiliadoServicio() {
         super.setAccion(ACCION_BUSCAR_AFILLIADO_SERVICE);
         getAfiliadoActualizacionServicio().Accion(this);
+        limpiarFormularioDatosInsertar();
         RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
         RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
         procesoFinal();
@@ -216,6 +217,7 @@ public class AfiliadoActualizacionBean extends Url {
         this.getObjeto().setNumeroDocumento("");
         this.getObjeto().setTipoDocumento("");
         this.getObjeto().setFechaNacimiento(null);
+        limpiarDatosEncontrados();
         limpiarFormularioDatosInsertar();
         this.setHabilitarSeccionResultados(false);
         RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
@@ -224,18 +226,27 @@ public class AfiliadoActualizacionBean extends Url {
         RequestContext.getCurrentInstance().reset("frmBusquedaAfiliado");
     }
     
-    public void limpiarFormularioDatosInsertar(){
+    public void limpiarDatosEncontrados(){
         this.getObjeto().setPrimerNombre("");
         this.getObjeto().setPrimerApellido("");
         this.getObjeto().setSegundoNombre("");
         this.getObjeto().setMunicipioAfiliacion("");
-        this.getObjeto().setEstadoAfiliacion("");
+        this.getObjeto().setEstadoAfiliacion(""); 
+    }
+    public void limpiarFormularioDatosInsertar(){
+        this.getObjeto().setDireccionVia("");
+        this.getObjeto().setDireccionNro("");
+        this.getObjeto().setDireccionOrd1("");
+        this.getObjeto().setDireccionOrientacion("");
+        this.getObjeto().setDireccionPlaca1("");
+        this.getObjeto().setDireccionOrd2("");
+        this.getObjeto().setDireccionPlaca2("");
+        this.getObjeto().setDireccionDescripcion("");
         this.getObjeto().setCodigoZona("");
         this.getObjeto().setTelefono("");
         this.getObjeto().setCelular("");
         this.getObjeto().setEmail("");
-        this.getObjeto().setObservacion("");
-        this.getObjeto().setDireccionVia("");
+        this.getObjeto().setObservacion("");   
         this.getObjeto().setFechaExpedicionDocumento(null);
         this.getObjeto().getCiudadResidencia().setId(0);
     }
