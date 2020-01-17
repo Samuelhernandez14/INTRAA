@@ -216,10 +216,18 @@ public class AfiliadoActualizacionBean extends Url {
         this.getObjeto().setNumeroDocumento("");
         this.getObjeto().setTipoDocumento("");
         this.getObjeto().setFechaNacimiento(null);
+        limpiarFormularioDatosInsertar();
+        this.setHabilitarSeccionResultados(false);
+        RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
+        RequestContext.getCurrentInstance().reset("frmAfiliadoActualizacion");
+        RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
+        RequestContext.getCurrentInstance().reset("frmBusquedaAfiliado");
+    }
+    
+    public void limpiarFormularioDatosInsertar(){
         this.getObjeto().setPrimerNombre("");
         this.getObjeto().setPrimerApellido("");
         this.getObjeto().setSegundoNombre("");
-        this.getObjeto().setFechaNacimiento(null);
         this.getObjeto().setMunicipioAfiliacion("");
         this.getObjeto().setEstadoAfiliacion("");
         this.getObjeto().setCodigoZona("");
@@ -228,13 +236,8 @@ public class AfiliadoActualizacionBean extends Url {
         this.getObjeto().setEmail("");
         this.getObjeto().setObservacion("");
         this.getObjeto().setDireccionVia("");
-        this.setHabilitarSeccionResultados(false);
         this.getObjeto().setFechaExpedicionDocumento(null);
         this.getObjeto().getCiudadResidencia().setId(0);
-        RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
-        RequestContext.getCurrentInstance().reset("frmAfiliadoActualizacion");
-        RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
-        RequestContext.getCurrentInstance().reset("frmBusquedaAfiliado");
     }
  
     private String obtenerIpPeticion() {
