@@ -49,6 +49,10 @@ public class AfiliadoActualizacionBean extends Url {
     
     private List<Ubicacion> ubicaciones;
     private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
+    
+    private boolean estaHabilitadoCampo = false;
+
+  
 
     static {
         listaZonas = AfiliadoActualizacion.getTipoZonas();
@@ -136,6 +140,15 @@ public class AfiliadoActualizacionBean extends Url {
         this.ubicaciones = ubicaciones;
     }
 
+    public boolean isEstaHabilitadoCampo() {
+        return estaHabilitadoCampo;
+    }
+
+    public void setEstaHabilitadoCampo(boolean estaHabilitadoCampo) {
+        this.estaHabilitadoCampo = estaHabilitadoCampo;
+    }
+    
+    
     private void procesoFinal() {
         if (!super.isError()) {
             switch (getAccion()) {
@@ -159,10 +172,17 @@ public class AfiliadoActualizacionBean extends Url {
     public void guardarAfiliado() {
         
         if(!validarExpedicionSiTipoDocCedula()){
-            this.addError("El documento tipo cédula debe tener fecha expedición");
+            this.addError("El documento tipo cédula debe tener fecha expedición.");
             generarMensajes();
             return;
         }
+        
+        if (!validarReglaViaDiferenteSinDireccion()) {
+            this.addError("Para este tipo de via ingrese los campos (Nro y Placa).");
+            generarMensajes();
+            return;
+        }
+        
         super.setAccion(ACCION_GUARDAR_AFILIADO_SERVICE);
         this.setIpTerminalCrea( obtenerIpPeticion() );
         getAfiliadoActualizacionServicio().Accion(this);
@@ -202,6 +222,7 @@ public class AfiliadoActualizacionBean extends Url {
         this.getObjeto().setCelular("");
         this.getObjeto().setEmail("");
         this.getObjeto().setObservacion("");
+        this.getObjeto().setDireccionVia("");
         this.setHabilitarSeccionResultados(false);
         this.getObjeto().setFechaExpedicionDocumento(null);
         this.getObjeto().getCiudadResidencia().setId(0);
@@ -226,6 +247,16 @@ public class AfiliadoActualizacionBean extends Url {
        return esValido;
     }
     
+    private boolean validarReglaViaDiferenteSinDireccion(){
+       boolean esValido = true;
+       if( !this.getObjeto().getDireccionVia().equals("SD") &&  
+           !this.getObjeto().getDireccionVia().equals("")){
+           return !"".equals(this.getObjeto().getDireccionNro()) && 
+                  !"".equals(this.getObjeto().getDireccionPlaca1());
+       }
+       return esValido;
+    }
+    
     public HashMap<Integer, Ubicacion> getUbicacionesRecursiva() {
         return ubicacionesRecursiva;
     }
@@ -234,16 +265,37 @@ public class AfiliadoActualizacionBean extends Url {
         this.ubicacionesRecursiva = ubicacionesRecursiva;
     }
 
-     public String getUbicacionRecursiva(int id) {
+    public void cambiarExigenciaDatosSegunVia(){
+        String tipoVia = this.getObjeto().getDireccionVia();
+        if (!"".equals(tipoVia)) {
+            if (tipoVia.equalsIgnoreCase("SD")) {
+                cambiarEstadoCamposSinDireccion(true);
+            }else{
+                cambiarEstadoCamposSinDireccion(false);
+            }
+
+        } else {
+            cambiarEstadoCamposSinDireccion(false);
+        }
+        RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
+        RequestContext.getCurrentInstance().reset("frmAfiliadoActualizacion");
+    }
+    
+    private void cambiarEstadoCamposSinDireccion(boolean tipoHabilitacion){
+        setEstaHabilitadoCampo(tipoHabilitacion);
+    }
+    
+    
+    public String getUbicacionRecursiva(int id) {
         String ubicacionStr = "";
         Ubicacion _municipio = ubicacionesRecursiva.get(id);
         if (_municipio != null && _municipio.getUbicacionPadre() != null) {
             Ubicacion _departamento = _municipio.getUbicacionPadre();
             if (_departamento.getUbicacionPadre() != null) {
                 Ubicacion _pais = _departamento.getUbicacionPadre();
-                ubicacionStr = _pais.getNombre();
+               // ubicacionStr = _pais.getNombre();
             }
-            ubicacionStr = _departamento.getNombre() + " - " + ubicacionStr;
+            ubicacionStr = _departamento.getNombre();
             ubicacionStr = _municipio.getNombre() + " - " + ubicacionStr;
         }        
         return ubicacionStr;
