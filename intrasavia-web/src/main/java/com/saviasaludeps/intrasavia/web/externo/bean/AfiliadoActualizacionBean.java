@@ -312,10 +312,8 @@ public class AfiliadoActualizacionBean extends Url {
         } else {
             cambiarEstadoCamposSinDireccion(false);
         }
-        RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
-        RequestContext.getCurrentInstance().reset("frmAfiliadoActualizacion");
-        RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
-        RequestContext.getCurrentInstance().reset("frmBusquedaAfiliado");
+        RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion:contentPanelDireccion");
+        RequestContext.getCurrentInstance().reset("frmAfiliadoActualizacion:contentPanelDireccion");
     }
     
     private void cambiarEstadoCamposSinDireccion(boolean tipoHabilitacion){
