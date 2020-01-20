@@ -123,6 +123,7 @@ public class AfiliadoActualizacionServicio extends GenericoServicio implements A
         novedad.setCelular(ent.getCelular());
         novedad.setEmail(ent.getEmail());
         novedad.setObservacion(ent.getObservacion());
+        novedad.setFechaExpedicionDocumento(ent.getFechaExpedicionDocumento());
         novedad.setFechaHoraNotificacion(ent.getFechaHoraNotificacion());
         novedad.setTerminalCrea(ent.getTerminalCrea());
         novedad.setUsuarioCrea(ent.getUsuarioCrea());
