@@ -43,7 +43,7 @@ public class AfiliadoActualizacionBean extends Url {
     private final static Map<String, String> listaZonas;
     
     private String ipTerminalCrea;
-    private String userCrea = "Usuario Actualización Afiliado";
+    private String userCrea = "ActualizacionWeb";
 
     private boolean habilitarSeccionResultados;
     
@@ -176,7 +176,7 @@ public class AfiliadoActualizacionBean extends Url {
     public void guardarAfiliado() {
         
         if(!validarExpedicionSiTipoDocCedula()){
-            this.addError("El documento tipo cédula debe tener fecha expedición.");
+            this.addError("El documento tipo cédula debe tener Fecha Expedición Cédula.");
             generarMensajes();
             return;
         }
@@ -186,7 +186,13 @@ public class AfiliadoActualizacionBean extends Url {
             generarMensajes();
             return;
         }
-        
+             
+        if (!validarLongitudDireccion()) {
+            this.addError("El tipo de vía o dirección del afiliado es obligatoria.");
+            generarMensajes();
+            return;
+        }
+              
         super.setAccion(ACCION_GUARDAR_AFILIADO_SERVICE);
         this.setIpTerminalCrea( obtenerIpPeticion() );
         getAfiliadoActualizacionServicio().Accion(this);
@@ -274,6 +280,14 @@ public class AfiliadoActualizacionBean extends Url {
            !this.getObjeto().getDireccionVia().equals("")){
            return !"".equals(this.getObjeto().getDireccionNro()) && 
                   !"".equals(this.getObjeto().getDireccionPlaca1());
+       }
+       return esValido;
+    }
+    
+    private boolean validarLongitudDireccion(){
+       boolean esValido = true;
+       if( this.getObjeto().getDireccionVia().trim().length() <= 0){
+           esValido = false;
        }
        return esValido;
     }
