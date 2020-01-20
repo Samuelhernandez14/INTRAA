@@ -30,6 +30,7 @@ import org.primefaces.json.JSONObject;
 public class UtilsRest {
     
     public static final String BASIC_AUTH = "cHJ1ZWJhOnBydWViYQ==";
+    //url de pruebas
     //public static final String URL_AFILIADO_GET = "http://10.250.0.119/intrasavia-webservices/rest/afiliado/consultar-afiliado-largo/";
     public static final String URL_AFILIADO_GET = "http://localhost:8080/intrasavia-webservices/rest/afiliado/consultar-afiliado-largo/";
     
