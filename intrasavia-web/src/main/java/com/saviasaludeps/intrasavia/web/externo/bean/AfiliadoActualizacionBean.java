@@ -192,6 +192,13 @@ public class AfiliadoActualizacionBean extends Url {
             generarMensajes();
             return;
         }
+        
+        if (!validarExistenciaUnTelefono()) {
+            this.addError("Ingrese el Teléfono o Celular");
+            generarMensajes();
+            return;
+         }
+   
               
         super.setAccion(ACCION_GUARDAR_AFILIADO_SERVICE);
         this.setIpTerminalCrea( obtenerIpPeticion() );
@@ -287,6 +294,16 @@ public class AfiliadoActualizacionBean extends Url {
     private boolean validarLongitudDireccion(){
        boolean esValido = true;
        if( this.getObjeto().getDireccionVia().trim().length() <= 0){
+           esValido = false;
+       }
+       return esValido;
+    }
+    
+    private boolean validarExistenciaUnTelefono(){
+       boolean esValido = true;
+       
+       if( (this.getObjeto().getTelefono() == null || this.getObjeto().getTelefono() == "") && 
+           this.getObjeto().getCelular() == null   || this.getObjeto().getCelular()  == ""){
            esValido = false;
        }
        return esValido;
