@@ -6,12 +6,11 @@
 package com.saviasaludeps.intrasavia.web.historico.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
-import com.saviasaludeps.intrasavia.web.gestion.bean.*;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliado;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoAnexo;
-import com.saviasaludeps.intrasavia.dominio.historico.CrAccion;
+import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoNovedades;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
@@ -61,7 +60,9 @@ public class AfiliadoBean extends Url {
     private HashMap<String, Maestro> hashTiposDocumento;
     private List<Maestro> listaTiposGenero;
     private HashMap<String, Maestro> hashTiposGenero;
-
+    
+    private List<AfAfiliadoNovedades> listaHistorialNovedad;
+           
     public AfiliadoBean() {
         this.objeto = new AfAfiliado();
         Modulo mod = super.validarModulo(Modulo.ID_AFILIADOS);
@@ -274,6 +275,14 @@ public class AfiliadoBean extends Url {
         this.objetoFilter = objetoFilter;
     }
     
+    public List<AfAfiliadoNovedades> getListaHistorialNovedad() {
+        return listaHistorialNovedad;
+    }
+
+    public void setListaHistorialNovedad(List<AfAfiliadoNovedades> listaHistorialNovedad) {
+        this.listaHistorialNovedad = listaHistorialNovedad;
+    }
+    
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getAfiliadoServicio().Accion(this);
@@ -298,6 +307,15 @@ public class AfiliadoBean extends Url {
         } else {
             addMensaje("No hay información archivos anexos");
         } 
+        procesoFinal();
+    }
+    
+    public void verHistorialNovedades(int _id) {
+        getObjeto().setId(_id);
+        super.setAccion(ACCION_ADICIONAL_2);
+        getAfiliadoServicio().Accion(this);
+        RequestContext.getCurrentInstance().update("frmVerHistorialNovedades");
+        RequestContext.getCurrentInstance().execute("PF('dialogoHistoarialNovedades').show()");
         procesoFinal();
     }
     

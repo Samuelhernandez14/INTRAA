@@ -429,6 +429,7 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
             StringBuffer ObsGlosTotal = new StringBuffer();
             
             concatenarObservacionGlosas(ObsGlosTotal, "  =>Clase Glosa : ", ent.getClaseGlosa(), "");
+            concatenarObservacionGlosas(ObsGlosTotal, "  =>Observación Glosa : ", ent.getObsGlosa(), "  ");
             concatenarObservacionGlosas(ObsGlosTotal, "  =>Observación Glosa 1 : ", ent.getObsGlosa1(), "  ");
             concatenarObservacionGlosas(ObsGlosTotal, "  =>Observación Glosa 2 : ", ent.getObsGlosa2(), "  ");
             concatenarObservacionGlosas(ObsGlosTotal, "  =>Observación Glosa 3 : ", ent.getObsGlosa3(), "  ");

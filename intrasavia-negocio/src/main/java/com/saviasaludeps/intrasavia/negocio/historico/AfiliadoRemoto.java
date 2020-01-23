@@ -7,7 +7,7 @@ package com.saviasaludeps.intrasavia.negocio.historico;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliado;
-import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliado;
+import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoNovedades;
 import java.util.List;
 
 /**
@@ -70,4 +70,12 @@ public interface AfiliadoRemoto {
      * @throws Exception 
      */
     List<AfAfiliado> consultarTodos(int empresaId) throws Exception;
+
+    /**
+     * Método que permite obtener el historial de novedades 
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    public List<AfAfiliadoNovedades> consultarHistorialNovedad(ParamConsulta paramConsulta) throws Exception;
 }
