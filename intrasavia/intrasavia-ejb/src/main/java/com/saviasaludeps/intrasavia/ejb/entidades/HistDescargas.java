@@ -26,33 +26,25 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "hist_descargas")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "HistDescargas.findAll", query = "SELECT h FROM HistDescargas h"),
-    @NamedQuery(name = "HistDescargas.findById", query = "SELECT h FROM HistDescargas h WHERE h.id = :id"),
-    @NamedQuery(name = "HistDescargas.findByTipo", query = "SELECT h FROM HistDescargas h WHERE h.tipo = :tipo"),
-    @NamedQuery(name = "HistDescargas.findByEstado", query = "SELECT h FROM HistDescargas h WHERE h.estado = :estado"),
-    @NamedQuery(name = "HistDescargas.findByFechaHoraSolicitud", query = "SELECT h FROM HistDescargas h WHERE h.fechaHoraSolicitud = :fechaHoraSolicitud"),
-    @NamedQuery(name = "HistDescargas.findByFechaHoraInicio", query = "SELECT h FROM HistDescargas h WHERE h.fechaHoraInicio = :fechaHoraInicio"),
-    @NamedQuery(name = "HistDescargas.findByResgistrosTotal", query = "SELECT h FROM HistDescargas h WHERE h.resgistrosTotal = :resgistrosTotal"),
-    @NamedQuery(name = "HistDescargas.findByRegistrosProceso", query = "SELECT h FROM HistDescargas h WHERE h.registrosProceso = :registrosProceso"),
-    @NamedQuery(name = "HistDescargas.findByMensaje", query = "SELECT h FROM HistDescargas h WHERE h.mensaje = :mensaje")})
+    @NamedQuery(name = "HistDescargas.findAll", query = "SELECT h FROM HistDescargas h")
+    , @NamedQuery(name = "HistDescargas.findById", query = "SELECT h FROM HistDescargas h WHERE h.id = :id")
+    , @NamedQuery(name = "HistDescargas.findByTipo", query = "SELECT h FROM HistDescargas h WHERE h.tipo = :tipo")
+    , @NamedQuery(name = "HistDescargas.findByEstado", query = "SELECT h FROM HistDescargas h WHERE h.estado = :estado")
+    , @NamedQuery(name = "HistDescargas.findByFechaHoraSolicitud", query = "SELECT h FROM HistDescargas h WHERE h.fechaHoraSolicitud = :fechaHoraSolicitud")
+    , @NamedQuery(name = "HistDescargas.findByFechaHoraInicio", query = "SELECT h FROM HistDescargas h WHERE h.fechaHoraInicio = :fechaHoraInicio")
+    , @NamedQuery(name = "HistDescargas.findByResgistrosTotal", query = "SELECT h FROM HistDescargas h WHERE h.resgistrosTotal = :resgistrosTotal")
+    , @NamedQuery(name = "HistDescargas.findByRegistrosProceso", query = "SELECT h FROM HistDescargas h WHERE h.registrosProceso = :registrosProceso")
+    , @NamedQuery(name = "HistDescargas.findByMensaje", query = "SELECT h FROM HistDescargas h WHERE h.mensaje = :mensaje")
+    , @NamedQuery(name = "HistDescargas.findByRuta", query = "SELECT h FROM HistDescargas h WHERE h.ruta = :ruta")
+    , @NamedQuery(name = "HistDescargas.findByFiltros", query = "SELECT h FROM HistDescargas h WHERE h.filtros = :filtros")
+    , @NamedQuery(name = "HistDescargas.findByNombre", query = "SELECT h FROM HistDescargas h WHERE h.nombre = :nombre")})
 public class HistDescargas implements Serializable {
-
-    @Size(max = 128)
-    @Column(name = "nombre")
-    private String nombre;
-
-    @Size(max = 128)
-    @Column(name = "ruta")
-    private String ruta;
-    @Size(max = 128)
-    @Column(name = "filtros")
-    private String filtros;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -85,6 +77,15 @@ public class HistDescargas implements Serializable {
     @Size(max = 128)
     @Column(name = "mensaje")
     private String mensaje;
+    @Size(max = 128)
+    @Column(name = "ruta")
+    private String ruta;
+    @Size(max = 128)
+    @Column(name = "filtros")
+    private String filtros;
+    @Size(max = 128)
+    @Column(name = "nombre")
+    private String nombre;
     @JoinColumn(name = "usuarios_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Usuarios usuariosId;
@@ -168,6 +169,30 @@ public class HistDescargas implements Serializable {
         this.mensaje = mensaje;
     }
 
+    public String getRuta() {
+        return ruta;
+    }
+
+    public void setRuta(String ruta) {
+        this.ruta = ruta;
+    }
+
+    public String getFiltros() {
+        return filtros;
+    }
+
+    public void setFiltros(String filtros) {
+        this.filtros = filtros;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
     public Usuarios getUsuariosId() {
         return usuariosId;
     }
@@ -199,30 +224,6 @@ public class HistDescargas implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.HistDescargas[ id=" + id + " ]";
-    }
-
-    public String getRuta() {
-        return ruta;
-    }
-
-    public void setRuta(String ruta) {
-        this.ruta = ruta;
-    }
-
-    public String getFiltros() {
-        return filtros;
-    }
-
-    public void setFiltros(String filtros) {
-        this.filtros = filtros;
-    }
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
     }
     
 }

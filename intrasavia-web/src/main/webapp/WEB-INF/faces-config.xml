@@ -489,5 +489,15 @@
             <value>#{afiliadoActualizacionServicio}</value>
         </managed-property>
     </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>somosUsuarioBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.interno.bean.SomosUsuarioBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>somosUsuarioServicio</property-name>
+            <value>#{somosUsuarioServicio}</value>
+        </managed-property>
+    </managed-bean>
 
 </faces-config>

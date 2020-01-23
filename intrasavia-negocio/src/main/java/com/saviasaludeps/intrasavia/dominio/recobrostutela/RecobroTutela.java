@@ -64,19 +64,19 @@ public class RecobroTutela extends Auditoria {
     
     private String correosEnviadosGestion;
     private String observaciones;
-    private Maestro grupoRiesgo;
-    private Maestro tecnologiaSolicitada;
-    private Maestro decisionRecobro;
+    private Integer grupoRiesgo;
+    private Integer tecnologiaSolicitada;
+    private Integer decisionRecobro;
     private Usuario evaluador;
-    private Maestro controlGestion;
-    private Maestro ambito;
+    private Integer controlGestion;
+    private Integer ambito;
     private Usuario gestor;
-    private Maestro falloPlataforma;
-    private Maestro tecnologiaCubiertaFallo;
-    private Maestro estadoTecnologiaFallo;
-    private Maestro tecnologiaRecobrable;
-    private Maestro prescripcionFormula;
-    private Maestro decisionEvaluadorIntegra;
+    private Integer falloPlataforma;
+    private Integer tecnologiaCubiertaFallo;
+    private Integer estadoTecnologiaFallo;
+    private Integer tecnologiaRecobrable;
+    private Integer prescripcionFormula;
+    private Integer decisionEvaluadorIntegra;
     private Usuario medicoAuditor;
     
     private Date fechaGestion;
@@ -533,30 +533,6 @@ public class RecobroTutela extends Auditoria {
         this.observaciones = observaciones;
     }
 
-    public Maestro getGrupoRiesgo() {
-        return grupoRiesgo;
-    }
-
-    public void setGrupoRiesgo(Maestro grupoRiesgo) {
-        this.grupoRiesgo = grupoRiesgo;
-    }
-
-    public Maestro getTecnologiaSolicitada() {
-        return tecnologiaSolicitada;
-    }
-
-    public void setTecnologiaSolicitada(Maestro tecnologiaSolicitada) {
-        this.tecnologiaSolicitada = tecnologiaSolicitada;
-    }
-
-    public Maestro getDecisionRecobro() {
-        return decisionRecobro;
-    }
-
-    public void setDecisionRecobro(Maestro decisionRecobro) {
-        this.decisionRecobro = decisionRecobro;
-    }
-
     public Usuario getEvaluador() {
         if(evaluador == null){
            evaluador = new Usuario(0);
@@ -566,22 +542,6 @@ public class RecobroTutela extends Auditoria {
 
     public void setEvaluador(Usuario evaluador) {
         this.evaluador = evaluador;
-    }
-
-    public Maestro getControlGestion() {
-        return controlGestion;
-    }
-
-    public void setControlGestion(Maestro controlGestion) {
-        this.controlGestion = controlGestion;
-    }
-
-    public Maestro getAmbito() {
-        return ambito;
-    }
-
-    public void setAmbito(Maestro ambito) {
-        this.ambito = ambito;
     }
     
     public Integer getIdEvaluador() {
@@ -676,51 +636,91 @@ public class RecobroTutela extends Auditoria {
         this.gestor = gestor;
     }
 
-    public Maestro getFalloPlataforma() {
+    public Integer getGrupoRiesgo() {
+        return grupoRiesgo;
+    }
+
+    public void setGrupoRiesgo(Integer grupoRiesgo) {
+        this.grupoRiesgo = grupoRiesgo;
+    }
+
+    public Integer getTecnologiaSolicitada() {
+        return tecnologiaSolicitada;
+    }
+
+    public void setTecnologiaSolicitada(Integer tecnologiaSolicitada) {
+        this.tecnologiaSolicitada = tecnologiaSolicitada;
+    }
+
+    public Integer getDecisionRecobro() {
+        return decisionRecobro;
+    }
+
+    public void setDecisionRecobro(Integer decisionRecobro) {
+        this.decisionRecobro = decisionRecobro;
+    }
+
+    public Integer getControlGestion() {
+        return controlGestion;
+    }
+
+    public void setControlGestion(Integer controlGestion) {
+        this.controlGestion = controlGestion;
+    }
+
+    public Integer getAmbito() {
+        return ambito;
+    }
+
+    public void setAmbito(Integer ambito) {
+        this.ambito = ambito;
+    }
+
+    public Integer getFalloPlataforma() {
         return falloPlataforma;
     }
 
-    public void setFalloPlataforma(Maestro falloPlataforma) {
+    public void setFalloPlataforma(Integer falloPlataforma) {
         this.falloPlataforma = falloPlataforma;
     }
 
-    public Maestro getTecnologiaCubiertaFallo() {
+    public Integer getTecnologiaCubiertaFallo() {
         return tecnologiaCubiertaFallo;
     }
 
-    public void setTecnologiaCubiertaFallo(Maestro tecnologiaCubiertaFallo) {
+    public void setTecnologiaCubiertaFallo(Integer tecnologiaCubiertaFallo) {
         this.tecnologiaCubiertaFallo = tecnologiaCubiertaFallo;
     }
 
-    public Maestro getEstadoTecnologiaFallo() {
+    public Integer getEstadoTecnologiaFallo() {
         return estadoTecnologiaFallo;
     }
 
-    public void setEstadoTecnologiaFallo(Maestro estadoTecnologiaFallo) {
+    public void setEstadoTecnologiaFallo(Integer estadoTecnologiaFallo) {
         this.estadoTecnologiaFallo = estadoTecnologiaFallo;
     }
 
-    public Maestro getTecnologiaRecobrable() {
+    public Integer getTecnologiaRecobrable() {
         return tecnologiaRecobrable;
     }
 
-    public void setTecnologiaRecobrable(Maestro tecnologiaRecobrable) {
+    public void setTecnologiaRecobrable(Integer tecnologiaRecobrable) {
         this.tecnologiaRecobrable = tecnologiaRecobrable;
     }
 
-    public Maestro getPrescripcionFormula() {
+    public Integer getPrescripcionFormula() {
         return prescripcionFormula;
     }
 
-    public void setPrescripcionFormula(Maestro prescripcionFormula) {
+    public void setPrescripcionFormula(Integer prescripcionFormula) {
         this.prescripcionFormula = prescripcionFormula;
     }
 
-    public Maestro getDecisionEvaluadorIntegra() {
+    public Integer getDecisionEvaluadorIntegra() {
         return decisionEvaluadorIntegra;
     }
 
-    public void setDecisionEvaluadorIntegra(Maestro decisionEvaluadorIntegra) {
+    public void setDecisionEvaluadorIntegra(Integer decisionEvaluadorIntegra) {
         this.decisionEvaluadorIntegra = decisionEvaluadorIntegra;
     }
 
