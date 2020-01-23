@@ -34,6 +34,7 @@
                         </f:facet>    
                         <p:commandButton rendered="#{afiliadoBean.accionVer}" title="Ver" actionListener="#{afiliadoBean.ver(obj.id)}" icon="ui-icon-search"/>
                         <p:commandButton rendered="#{afiliadoBean.accionAdicional1}" title="Archivos anexos" actionListener="#{afiliadoBean.verArchivosAnexos(obj.id)}" icon="ui-icon-lightbulb"/>
+                        <p:commandButton rendered="#{afiliadoBean.accionAdicional2}" title="Historial Novedades" actionListener="#{afiliadoBean.verHistorialNovedades(obj.id)}" icon="ui-icon-calendar"/>
                     </p:column>
 
                     <p:column width="120" headerText="Contrato" sortBy="#{obj.contratoAfil}" filterBy="#{obj.contratoAfil}">
@@ -206,7 +207,7 @@
 
                                 <p:outputLabel style="font-weight: bold" value="Victima ley 1448"/>
                                 <p:outputLabel value="#{afiliadoBean.objeto.victimaLey1448}"/>
-
+                                
                             </p:panelGrid>
                             <p:repeat value="#{afiliadoBean.objeto.afAfiliadoDatoAdicional}" var="obj">
                                 <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
@@ -334,7 +335,9 @@
                                     </h:outputText>
 
                                     <p:outputLabel style="font-weight: bold" value="Vigencia"/>
-                                    <p:outputLabel value="no found"/>
+                                    <h:outputText value="#{obj.fecFinaliza}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                    </h:outputText>
 
                                     <p:outputLabel style="font-weight: bold" value="Observación"/>
                                     <p:outputLabel value="#{obj.obsPortabilidad}"/>
@@ -401,6 +404,49 @@
                     </div>
                 </h:form>
             </p:dialog>
+            
+              <p:dialog header="Historial Novedades" widgetVar="dialogoHistoarialNovedades" appendTo="@(body)" width="90%" modal="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmVerHistorialNovedades">
+                        <p:dataTable var="novedad" value="#{afiliadoBean.listaHistorialNovedad}" widgetVar="historialNovedad"
+                                     emptyMessage="No se encontraron historial de novedades">                       
+                            <p:column filterBy="#{novedad.nomNovedad}" headerText="Nombre Novedad" filterMatchMode="contains">
+                                <h:outputText value="#{novedad.nomNovedad}"/>
+                            </p:column>
+                            
+                            <p:column filterBy="#{novedad.estNovedad}" headerText="Estado" filterMatchMode="contains">
+                                <h:outputText value="#{novedad.estNovedad}"/>
+                            </p:column>
+
+                            <p:column filterBy="#{novedad.fecNovedad}" headerText="Fecha Novedad" filterMatchMode="contains">
+                                <h:outputText value="#{novedad.fecNovedad}">
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </h:outputText>
+                            </p:column>
+
+                            <p:column filterBy="#{novedad.fecAfiliacion}" headerText="Fecha Afiliaciòn" filterMatchMode="contains">
+                                <h:outputText value="#{novedad.fecAfiliacion}">
+                                       <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </h:outputText>
+                            </p:column>
+                            
+                            <p:column filterBy="#{novedad.antiguoValor}" headerText="Antiguo Valor" filterMatchMode="contains">
+                                <h:outputText value="#{novedad.antiguoValor}"/>
+                            </p:column>
+                            
+                            <p:column filterBy="#{novedad.nuevoValor}" headerText="Nuevo Valor" filterMatchMode="contains">
+                                <h:outputText value="#{novedad.nuevoValor}"/>
+                            </p:column>
+                            
+                            <p:column filterBy="#{novedad.obsNovedad}" headerText="Observaciòn" filterMatchMode="contains">
+                                <h:outputText value="#{novedad.obsNovedad}"/>
+                            </p:column>
+
+                        </p:dataTable>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+            
         </center>
     </ui:define>
 </ui:composition>
