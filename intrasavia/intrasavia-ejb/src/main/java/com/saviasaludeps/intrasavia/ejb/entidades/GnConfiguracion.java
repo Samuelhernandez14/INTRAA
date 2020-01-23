@@ -19,16 +19,16 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author rpalacios
  */
 @Entity
 @Table(name = "gn_configuracion")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "GnConfiguracion.findAll", query = "SELECT g FROM GnConfiguracion g"),
-    @NamedQuery(name = "GnConfiguracion.findById", query = "SELECT g FROM GnConfiguracion g WHERE g.id = :id"),
-    @NamedQuery(name = "GnConfiguracion.findByNombre", query = "SELECT g FROM GnConfiguracion g WHERE g.nombre = :nombre"),
-    @NamedQuery(name = "GnConfiguracion.findByValor", query = "SELECT g FROM GnConfiguracion g WHERE g.valor = :valor")})
+    @NamedQuery(name = "GnConfiguracion.findAll", query = "SELECT g FROM GnConfiguracion g")
+    , @NamedQuery(name = "GnConfiguracion.findById", query = "SELECT g FROM GnConfiguracion g WHERE g.id = :id")
+    , @NamedQuery(name = "GnConfiguracion.findByNombre", query = "SELECT g FROM GnConfiguracion g WHERE g.nombre = :nombre")
+    , @NamedQuery(name = "GnConfiguracion.findByValor", query = "SELECT g FROM GnConfiguracion g WHERE g.valor = :valor")})
 public class GnConfiguracion implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -37,10 +37,10 @@ public class GnConfiguracion implements Serializable {
     @NotNull
     @Column(name = "id")
     private Integer id;
-    @Size(max = 50)
+    @Size(max = 45)
     @Column(name = "nombre")
     private String nombre;
-    @Size(max = 254)
+    @Size(max = 45)
     @Column(name = "valor")
     private String valor;
 

@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author jgramirez
+ * @author rpalacios
  */
 @Entity
 @Table(name = "usuarios")
@@ -57,16 +57,6 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Usuarios.findByTerminalModifica", query = "SELECT u FROM Usuarios u WHERE u.terminalModifica = :terminalModifica")
     , @NamedQuery(name = "Usuarios.findByFechaHoraModifica", query = "SELECT u FROM Usuarios u WHERE u.fechaHoraModifica = :fechaHoraModifica")})
 public class Usuarios implements Serializable {
-
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "evaluador")
-    private List<RecobrosTutela> recobrosTutelaList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gestor")
-    private List<RecobrosTutela> recobrosTutelaList1;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "medicoAuditor")
-    private List<RecobrosTutela> recobrosTutelaList2;
-
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId")
-    private List<HistDescargas> histDescargasList;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -160,6 +150,14 @@ public class Usuarios implements Serializable {
     private ZonasHorarias zonasHorariasId;
     @OneToMany(mappedBy = "usuariosId")
     private List<Personas> personasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId")
+    private List<HistDescargas> histDescargasList;
+    @OneToMany(mappedBy = "gestor")
+    private List<RecobrosTutela> recobrosTutelaList;
+    @OneToMany(mappedBy = "evaluador")
+    private List<RecobrosTutela> recobrosTutelaList1;
+    @OneToMany(mappedBy = "medicoAuditor")
+    private List<RecobrosTutela> recobrosTutelaList2;
 
     public Usuarios() {
     }
@@ -382,31 +380,6 @@ public class Usuarios implements Serializable {
         this.personasList = personasList;
     }
 
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (id != null ? id.hashCode() : 0);
-        return hash;
-    }
-
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof Usuarios)) {
-            return false;
-        }
-        Usuarios other = (Usuarios) object;
-        if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public String toString() {
-        return "com.saviasaludeps.intrasavia.ejb.entidades.Usuarios[ id=" + id + " ]";
-    }
-
     @XmlTransient
     public List<HistDescargas> getHistDescargasList() {
         return histDescargasList;
@@ -441,6 +414,31 @@ public class Usuarios implements Serializable {
 
     public void setRecobrosTutelaList2(List<RecobrosTutela> recobrosTutelaList2) {
         this.recobrosTutelaList2 = recobrosTutelaList2;
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 0;
+        hash += (id != null ? id.hashCode() : 0);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        // TODO: Warning - this method won't work in the case the id fields are not set
+        if (!(object instanceof Usuarios)) {
+            return false;
+        }
+        Usuarios other = (Usuarios) object;
+        if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return "com.saviasaludeps.intrasavia.ejb.entidades.Usuarios[ id=" + id + " ]";
     }
     
 }

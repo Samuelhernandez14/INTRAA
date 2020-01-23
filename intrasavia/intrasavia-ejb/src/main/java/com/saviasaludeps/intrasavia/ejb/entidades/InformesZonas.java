@@ -21,7 +21,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author jgramirez
+ * @author rpalacios
  */
 @Entity
 @Table(name = "informes_zonas")

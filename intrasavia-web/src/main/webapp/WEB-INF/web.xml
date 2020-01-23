@@ -60,11 +60,11 @@
     </filter-mapping>
     <filter-mapping>
         <filter-name>SessionValidator</filter-name>
-        <url-pattern>/registro/*</url-pattern>
+        <url-pattern>/facturacion/*</url-pattern>
     </filter-mapping>
     <filter-mapping>
         <filter-name>SessionValidator</filter-name>
-        <url-pattern>/servicio/*</url-pattern>
+        <url-pattern>/financiero/*</url-pattern>
     </filter-mapping>
     <filter-mapping>
         <filter-name>SessionValidator</filter-name>
@@ -72,16 +72,33 @@
     </filter-mapping>
     <filter-mapping>
         <filter-name>SessionValidator</filter-name>
-        <url-pattern>/reporteador/*</url-pattern>
+        <url-pattern>/historico/*</url-pattern>
     </filter-mapping>
     <filter-mapping>
         <filter-name>SessionValidator</filter-name>
-        <url-pattern>/integracion/*</url-pattern>
+        <url-pattern>/interno/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>SessionValidator</filter-name>
+        <url-pattern>/pqrsf/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>SessionValidator</filter-name>
+        <url-pattern>/recobros_tutela/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>SessionValidator</filter-name>
+        <url-pattern>/registro/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>SessionValidator</filter-name>
+        <url-pattern>/reporteador/*</url-pattern>
     </filter-mapping>
     <filter-mapping>
         <filter-name>SessionValidator</filter-name>
         <url-pattern>/tutela/*</url-pattern>
     </filter-mapping>
+    
     <session-config>
         <session-timeout>
             30

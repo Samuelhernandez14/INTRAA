@@ -51,7 +51,7 @@
                                 <f:selectItems value="#{recobrosTutelaBean.listaTiposEstadoRecobro}"/>
                             </p:selectOneMenu>
                         </f:facet>
-                        <h:outputText value="#{recobrosTutelaBean.getTipoEstadoRecobro(obj.controlGestion.id)}"/>
+                        <h:outputText value="#{recobrosTutelaBean.getTipoEstadoRecobro(obj.controlGestion)}"/>
                     </p:column>
                     <p:column width= "100" headerText="Autorización" sortBy="#{obj.autorizacion}" filterBy="#{obj.autorizacion}">
                         <f:facet name="filter">

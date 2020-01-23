@@ -31,7 +31,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author jgramirez
+ * @author rpalacios
  */
 @Entity
 @Table(name = "fi_ordenes")
@@ -111,6 +111,8 @@ public class FiOrdenes implements Serializable {
     @NotNull
     @Column(name = "valor_descuento")
     private BigDecimal valorDescuento;
+    @Basic(optional = false)
+    @NotNull
     @Column(name = "valor_adicional")
     private BigDecimal valorAdicional;
     @Basic(optional = false)
@@ -225,12 +227,13 @@ public class FiOrdenes implements Serializable {
         this.id = id;
     }
 
-    public FiOrdenes(Integer id, int maeTipoOrden, Date fechaOrden, BigDecimal subTotalSinIva, BigDecimal valorDescuento, BigDecimal subTotal, int porcentajeImpuestoConsumo, BigDecimal valorImpuestoConsumo, int porcentajeRetefuente, BigDecimal valorRetefuente, BigDecimal valorIva, BigDecimal total, BigDecimal anticipo, int plazo, int estado, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public FiOrdenes(Integer id, int maeTipoOrden, Date fechaOrden, BigDecimal subTotalSinIva, BigDecimal valorDescuento, BigDecimal valorAdicional, BigDecimal subTotal, int porcentajeImpuestoConsumo, BigDecimal valorImpuestoConsumo, int porcentajeRetefuente, BigDecimal valorRetefuente, BigDecimal valorIva, BigDecimal total, BigDecimal anticipo, int plazo, int estado, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.maeTipoOrden = maeTipoOrden;
         this.fechaOrden = fechaOrden;
         this.subTotalSinIva = subTotalSinIva;
         this.valorDescuento = valorDescuento;
+        this.valorAdicional = valorAdicional;
         this.subTotal = subTotal;
         this.porcentajeImpuestoConsumo = porcentajeImpuestoConsumo;
         this.valorImpuestoConsumo = valorImpuestoConsumo;

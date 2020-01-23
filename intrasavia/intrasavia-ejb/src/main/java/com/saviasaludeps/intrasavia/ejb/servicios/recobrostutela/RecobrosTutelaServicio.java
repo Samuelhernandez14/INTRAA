@@ -8,11 +8,9 @@ package com.saviasaludeps.intrasavia.ejb.servicios.recobrostutela;
 import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.recobrostutela.RecobroTutela;
-import com.saviasaludeps.intrasavia.ejb.entidades.Maestros;
 import com.saviasaludeps.intrasavia.ejb.entidades.Perfiles;
 import com.saviasaludeps.intrasavia.ejb.entidades.RecobrosTutela;
 import com.saviasaludeps.intrasavia.ejb.entidades.Usuarios;
-import com.saviasaludeps.intrasavia.ejb.servicios.administracion.MaestroServicio;
 import com.saviasaludeps.intrasavia.ejb.servicios.administracion.UsuarioServicio;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.recobrostutelas.RecobroTutelaRemoto;
@@ -353,27 +351,27 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
         obj.setObservaciones(ent.getObservaciones());
         
         if (ent.getGrupoRiesgo()!= null){
-            obj.setIdGrupoRiesgo(ent.getGrupoRiesgo().getId());       
+            obj.setIdGrupoRiesgo(ent.getGrupoRiesgo());       
         }
         
         if (ent.getAmbito()!= null){
-            obj.setIdAmbito(ent.getAmbito().getId());
+            obj.setIdAmbito(ent.getAmbito());
         }
         
         if (ent.getTecnologiaCubiertaFallo()!= null){
-            obj.setIdTecnologiaCubirtaFallo(ent.getTecnologiaCubiertaFallo().getId());
+            obj.setIdTecnologiaCubirtaFallo(ent.getTecnologiaCubiertaFallo());
         }
         
         if (ent.getFalloPlataforma()!= null){
-           obj.setIdFalloPlataforma(ent.getFalloPlataforma().getId());
+           obj.setIdFalloPlataforma(ent.getFalloPlataforma());
         }
        
         if (ent.getEstadoTecnologiaFallo()!= null){
-            obj.setIdEstadoTecnologiaFallo(ent.getEstadoTecnologiaFallo().getId());
+            obj.setIdEstadoTecnologiaFallo(ent.getEstadoTecnologiaFallo());
         }
         
         if (ent.getDecisionEvaluadorIntegra()!= null){
-            obj.setIdDecisionEvaluadorIntegra(ent.getDecisionEvaluadorIntegra().getId());
+            obj.setIdDecisionEvaluadorIntegra(ent.getDecisionEvaluadorIntegra());
         }
          
         if( ent.getEvaluador() != null &&  ent.getEvaluador().getId() != null){
@@ -388,20 +386,20 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
             obj.setIdMedicoAuditor(ent.getMedicoAuditor().getId());
         }
        
-        if(ent.getControlGestion() != null &&  ent.getControlGestion().getId() != null){
-            obj.setIdEstado(ent.getControlGestion().getId());
+        if(ent.getControlGestion() != null &&  ent.getControlGestion() != null){
+            obj.setIdEstado(ent.getControlGestion());
         }
               
         if (ent.getTecnologiaSolicitada()!= null){
-            obj.setIdTecnologiaSolicitada(ent.getTecnologiaSolicitada().getId());
+            obj.setIdTecnologiaSolicitada(ent.getTecnologiaSolicitada());
         }
         
         if (ent.getPrescripcionFormula()!= null){
-            obj.setIdPrescripcionFormula(ent.getPrescripcionFormula().getId());
+            obj.setIdPrescripcionFormula(ent.getPrescripcionFormula());
         }
         
         if (ent.getDecisionRecobro()!= null){
-            obj.setIdDecisionRecobro(ent.getDecisionRecobro().getId());
+            obj.setIdDecisionRecobro(ent.getDecisionRecobro());
         }
         
         
@@ -409,7 +407,7 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
             obj.setEvaluador(UsuarioServicio.castEntidadNegocio(ent.getEvaluador()));
         }
         if (ent.getControlGestion()!= null){
-            obj.setControlGestion(MaestroServicio.castEntidadNegocio(ent.getControlGestion()));
+            obj.setControlGestion(ent.getControlGestion());
         }
        
         if (ent.getGestor()!= null){
@@ -417,10 +415,10 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
         }
       
         if (ent.getTecnologiaRecobrable()!= null){
-            obj.setTecnologiaRecobrable(MaestroServicio.castEntidadNegocio(ent.getTecnologiaRecobrable()));
+            obj.setTecnologiaRecobrable(ent.getTecnologiaRecobrable());
         }
         if (ent.getPrescripcionFormula()!= null){
-            obj.setPrescripcionFormula(MaestroServicio.castEntidadNegocio(ent.getPrescripcionFormula()));
+            obj.setPrescripcionFormula(ent.getPrescripcionFormula());
         }
         
         if (ent.getMedicoAuditor()!= null){
@@ -518,43 +516,43 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
         }
 
         if (ent.getIdEstado() > 0) {
-            obj.setControlGestion(new Maestros(ent.getIdEstado()));
+            obj.setControlGestion(ent.getIdEstado());
         }
 
         if (ent.getIdGrupoRiesgo() > 0) {
-            obj.setGrupoRiesgo(new Maestros(ent.getIdGrupoRiesgo()));
+            obj.setGrupoRiesgo(ent.getIdGrupoRiesgo());
         }
 
         if (ent.getIdAmbito() > 0) {
-            obj.setAmbito(new Maestros(ent.getIdAmbito()));
+            obj.setAmbito(ent.getIdAmbito());
         }
 
         if (ent.getIdTecnologiaCubirtaFallo() > 0) {
-            obj.setTecnologiaCubiertaFallo(new Maestros(ent.getIdTecnologiaCubirtaFallo()));
+            obj.setTecnologiaCubiertaFallo(ent.getIdTecnologiaCubirtaFallo());
         }
 
         if (ent.getIdFalloPlataforma() > 0) {
-            obj.setFalloPlataforma(new Maestros(ent.getIdFalloPlataforma()));
+            obj.setFalloPlataforma(ent.getIdFalloPlataforma());
         }
 
         if (ent.getIdEstadoTecnologiaFallo() > 0) {
-            obj.setEstadoTecnologiaFallo(new Maestros(ent.getIdEstadoTecnologiaFallo()));
+            obj.setEstadoTecnologiaFallo(ent.getIdEstadoTecnologiaFallo());
         }
 
         if (ent.getIdDecisionEvaluadorIntegra() > 0) {
-            obj.setDecisionEvaluadorIntegra(new Maestros(ent.getIdDecisionEvaluadorIntegra()));
+            obj.setDecisionEvaluadorIntegra(ent.getIdDecisionEvaluadorIntegra());
         }
 
         if (ent.getIdTecnologiaSolicitada() > 0) {
-            obj.setTecnologiaSolicitada(new Maestros(ent.getIdTecnologiaSolicitada()));
+            obj.setTecnologiaSolicitada(ent.getIdTecnologiaSolicitada());
         }
 
         if (ent.getIdPrescripcionFormula() > 0) {
-            obj.setPrescripcionFormula(new Maestros(ent.getIdPrescripcionFormula()));
+            obj.setPrescripcionFormula(ent.getIdPrescripcionFormula());
         }
         
         if (ent.getIdDecisionRecobro() > 0) {
-            obj.setDecisionRecobro(new Maestros(ent.getIdDecisionRecobro()));
+            obj.setDecisionRecobro(ent.getIdDecisionRecobro());
         }
 
         
