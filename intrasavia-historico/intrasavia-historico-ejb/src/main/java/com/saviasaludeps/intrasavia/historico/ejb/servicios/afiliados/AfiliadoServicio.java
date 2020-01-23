@@ -11,6 +11,7 @@ import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoAltoCosto;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoAnexo;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoContributivo;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoDatoAdicional;
+import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoNovedades;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoPlan;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoPortabilidad;
 import com.saviasaludeps.intrasavia.dominio.historico.CoIpsSede;
@@ -26,6 +27,7 @@ import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliadosAltoCosto
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliadosAnexos;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliadosContributivo;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliadosDatosAdicionales;
+import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliadosNovedades;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliadosPlan;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliadosPortabilidad;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.CoIpsSedes;
@@ -217,6 +219,43 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
             cerrarEntityManager();
         }
         return objRes;
+    }
+    
+    
+    @Override
+    public List<AfAfiliadoNovedades>  consultarHistorialNovedad(ParamConsulta paramConsulta) throws java.lang.Exception {
+        List<AfAfiliadoNovedades> listResult = new ArrayList();
+        String strQuery = "FROM AfAfiliados a "
+                + "WHERE 1 = 1 ";
+        
+         if (paramConsulta.getFiltros() != null) {
+            for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+               switch ((String) e.getKey()) {
+               case "idAfiliado":
+                            strQuery += " AND a.idAfiliado = " + e.getValue() + " ";
+                            break;
+               }
+            }
+         }
+        List<AfAfiliados> list = getEntityManager().createQuery(strQuery)
+                .setFirstResult(paramConsulta.getPrimerRegistro())
+                .setMaxResults(paramConsulta.getRegistrosPagina())
+                .getResultList();
+        for (AfAfiliados afiliado : list) {
+            for ( AfAfiliadosNovedades afiliadoNovedadEntidad: afiliado.getAfAfiliadosNovedadesList()) {
+              AfAfiliadoNovedades novedad = new AfAfiliadoNovedades();
+              String nombreNovedad =  afiliadoNovedadEntidad.getIdMaNovedadesAfiliaciones().getNomNovedad();
+              novedad.setNomNovedad(nombreNovedad);
+              novedad.setEstNovedad(afiliadoNovedadEntidad.getEstNovedad());
+              novedad.setFecNovedad(afiliadoNovedadEntidad.getFecNovedad());
+              novedad.setFecAfiliacion(afiliadoNovedadEntidad.getFecAfiliacion());
+              novedad.setAntiguoValor(afiliadoNovedadEntidad.getAntiguoValor());
+              novedad.setNuevoValor(afiliadoNovedadEntidad.getNuevoValor());
+              novedad.setObsNovedad(afiliadoNovedadEntidad.getObsNovedad());
+              listResult.add(novedad);
+            }
+        }
+        return listResult;
     }
 
     @Override
@@ -433,6 +472,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
             obj.setProrroga(ent.getProrroga());
             obj.setFecSolicitud(ent.getFecSolicitud());
             obj.setFecIngreso(ent.getFecIngreso());
+            obj.setFecFinaliza(ent.getFecFinaliza());
             obj.setObsPortabilidad(ent.getObsPortabilidad());
             obj.setCodMunicipioPortabilidad(ent.getCodMunicipioPortabilidad());
             obj.setMedioComunicacion(ent.getMedioComunicacion());
