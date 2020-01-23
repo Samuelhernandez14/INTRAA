@@ -314,8 +314,10 @@ public class AfiliadoBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_ADICIONAL_2);
         getAfiliadoServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVerHistorialNovedades");
-        RequestContext.getCurrentInstance().execute("PF('dialogoHistoarialNovedades').show()");
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().update("frmVerHistorialNovedades");
+            RequestContext.getCurrentInstance().execute("PF('dialogoHistoarialNovedades').show()");
+        }
         procesoFinal();
     }
     
