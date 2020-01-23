@@ -226,17 +226,8 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
     public List<AfAfiliadoNovedades>  consultarHistorialNovedad(ParamConsulta paramConsulta) throws java.lang.Exception {
         List<AfAfiliadoNovedades> listResult = new ArrayList();
         String strQuery = "FROM AfAfiliados a "
-                + "WHERE 1 = 1 ";
+                + "WHERE a.idAfiliado = " + paramConsulta.getParametroConsulta1() + " ";
         
-         if (paramConsulta.getFiltros() != null) {
-            for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
-               switch ((String) e.getKey()) {
-               case "idAfiliado":
-                            strQuery += " AND a.idAfiliado = " + e.getValue() + " ";
-                            break;
-               }
-            }
-         }
         List<AfAfiliados> list = getEntityManager().createQuery(strQuery)
                 .setFirstResult(paramConsulta.getPrimerRegistro())
                 .setMaxResults(paramConsulta.getRegistrosPagina())
@@ -244,7 +235,9 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
         for (AfAfiliados afiliado : list) {
             for ( AfAfiliadosNovedades afiliadoNovedadEntidad: afiliado.getAfAfiliadosNovedadesList()) {
               AfAfiliadoNovedades novedad = new AfAfiliadoNovedades();
-              String nombreNovedad =  afiliadoNovedadEntidad.getIdMaNovedadesAfiliaciones().getNomNovedad();
+     
+              String nombreNovedad = afiliadoNovedadEntidad.getIdMaNovedadesAfiliaciones() != null ?
+                                     afiliadoNovedadEntidad.getIdMaNovedadesAfiliaciones().getNomNovedad() : "";
               novedad.setNomNovedad(nombreNovedad);
               novedad.setEstNovedad(afiliadoNovedadEntidad.getEstNovedad());
               novedad.setFecNovedad(afiliadoNovedadEntidad.getFecNovedad());
