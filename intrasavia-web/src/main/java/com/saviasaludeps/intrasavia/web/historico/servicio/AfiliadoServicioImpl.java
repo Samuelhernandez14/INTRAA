@@ -13,6 +13,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.web.historico.bean.AfiliadoBean;
+import java.util.HashMap;
 
 /**
  *
@@ -57,6 +58,7 @@ public class AfiliadoServicioImpl extends AccionesBO implements AfiliadoServicio
                     ver(bean);
                     break;
                 case Url.ACCION_ADICIONAL_2:
+                    verHistorialNovedades(bean);
                     break;
                 case Url.ACCION_ADICIONAL_3:
                     break;
@@ -85,7 +87,16 @@ public class AfiliadoServicioImpl extends AccionesBO implements AfiliadoServicio
             bean.addError(e.getMessage());
         }
     }
-
+    
+     private void verHistorialNovedades(AfiliadoBean bean) {
+        try {
+            asignarFiltroConsultaHistorialNovedad( bean );
+            bean.setListaHistorialNovedad(getAfiliadoRemotoHistorico().consultarHistorialNovedad(bean.getParamConsulta()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+     
     private void crear(AfiliadoBean bean) {
         try {
             bean.setObjeto(new AfAfiliado());
@@ -159,6 +170,10 @@ public class AfiliadoServicioImpl extends AccionesBO implements AfiliadoServicio
         } catch (Exception ex) {
         }
     }
-
+    
+    private void asignarFiltroConsultaHistorialNovedad(AfiliadoBean bean) {
+        bean.getParamConsulta().setFiltros(new HashMap<>());
+        bean.getParamConsulta().getFiltros().put("idAfiliado", bean.getObjeto().getId());
+    }
 
 }
