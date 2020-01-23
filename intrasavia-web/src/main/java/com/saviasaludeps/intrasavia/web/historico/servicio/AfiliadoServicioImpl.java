@@ -90,7 +90,7 @@ public class AfiliadoServicioImpl extends AccionesBO implements AfiliadoServicio
     
      private void verHistorialNovedades(AfiliadoBean bean) {
         try {
-            asignarFiltroConsultaHistorialNovedad( bean );
+            asignarParametroConsultaHistorialNovedad( bean );
             bean.setListaHistorialNovedad(getAfiliadoRemotoHistorico().consultarHistorialNovedad(bean.getParamConsulta()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -171,9 +171,8 @@ public class AfiliadoServicioImpl extends AccionesBO implements AfiliadoServicio
         }
     }
     
-    private void asignarFiltroConsultaHistorialNovedad(AfiliadoBean bean) {
-        bean.getParamConsulta().setFiltros(new HashMap<>());
-        bean.getParamConsulta().getFiltros().put("idAfiliado", bean.getObjeto().getId());
+    private void asignarParametroConsultaHistorialNovedad(AfiliadoBean bean) {
+        bean.getParamConsulta().setParametroConsulta1(bean.getObjeto().getId());
     }
 
 }
