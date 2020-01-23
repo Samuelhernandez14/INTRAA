@@ -23,6 +23,7 @@ public class AfAfiliadoPortabilidad extends Auditoria{
     private Integer prorroga;
     private Date fecSolicitud;
     private Date fecIngreso;
+    private Date fecFinaliza;
     private String obsPortabilidad;
     private String codMunicipioPortabilidad;
     private String medioComunicacion;
@@ -32,7 +33,7 @@ public class AfAfiliadoPortabilidad extends Auditoria{
     private String email;
     private String acudiente;
     private AfAfiliado afiliado;
-
+   
     public AfAfiliadoPortabilidad() {
     }
 
@@ -202,6 +203,15 @@ public class AfAfiliadoPortabilidad extends Auditoria{
     public void setAfiliado(AfAfiliado afiliado) {
         this.afiliado = afiliado;
     }
+    
+    public Date getFecFinaliza() {
+        return fecFinaliza;
+    }
+
+    public void setFecFinaliza(Date fecFinaliza) {
+        this.fecFinaliza = fecFinaliza;
+    }
+
 
     @Override
     public String toString() {
