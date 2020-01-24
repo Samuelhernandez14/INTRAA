@@ -337,15 +337,19 @@
                                 <h:outputText value="#{obj.servicio.nomServicio}"/>
                             </p:column>
 
-                            <p:column width="120"  filterBy="#{obj.valorContratado}" headerText="Valor base"   filterMatchMode="contains">
-                                <h:outputText value="#{obj.valorContratado}"/>
+                            <p:column width="120"  filterBy="#{obj.valorBase}" headerText="Valor Base"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.valorBase}"/>
                             </p:column>
 
-                            <p:column width="120"  filterBy="#{obj.porcVariacion}" headerText="Porcentaje variación"   filterMatchMode="contains">
+                            <p:column width="120"  filterBy="#{obj.porcVariacion}" headerText="Porcentaje Variación"   filterMatchMode="contains">
                                 <h:outputText value="#{obj.porcVariacion}"/>
                             </p:column>
 
-                            <p:column width="120"  filterBy="#{obj.valorTotal}" headerText="Valor contratado"   filterMatchMode="contains">
+                            <p:column width="120"  filterBy="#{obj.valorContratado}" headerText="Valor Contratado"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.valorContratado}"/>
+                            </p:column>
+                            
+                            <p:column width="120"  filterBy="#{obj.valorTotal}" headerText="Valor Total" filterMatchMode="contains">
                                 <h:outputText value="#{obj.valorTotal}"/>
                             </p:column>
 
@@ -353,7 +357,7 @@
                                 <h:outputText value="#{obj.obsServicio}"/>
                             </p:column>
 
-                            <p:column width="120"  filterBy="#{obj.estado}" headerText="Estado de servicio"   filterMatchMode="contains">
+                            <p:column width="120"  filterBy="#{obj.estado}" headerText="Estado de servicio" filterMatchMode="contains">
                                 <h:outputText value="#{obj.estado}"/>
                             </p:column>
                         </p:dataTable>
