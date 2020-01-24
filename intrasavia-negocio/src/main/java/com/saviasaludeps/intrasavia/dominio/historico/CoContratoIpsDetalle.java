@@ -32,6 +32,7 @@ public class CoContratoIpsDetalle extends Auditoria{
     private CoContratoIps contratoIps;
     private MaManualTarifario manualTarifario;
     private MaServicio servicio;
+    private Long valorBase;
 
     public CoContratoIpsDetalle() {
     }
@@ -193,6 +194,14 @@ public class CoContratoIpsDetalle extends Auditoria{
 
     public void setValorTotal(Long valorTotal) {
         this.valorTotal = valorTotal;
+    }
+    
+    public Long getValorBase() {
+        return valorBase;
+    }
+
+    public void setValorBase(Long valorBase) {
+        this.valorBase = valorBase;
     }
     
     @Override
