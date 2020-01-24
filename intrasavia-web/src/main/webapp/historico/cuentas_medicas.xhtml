@@ -48,7 +48,7 @@
                             <h:outputText value="Acciones"/>
                         </f:facet>
                         <p:commandButton rendered="#{cuentaMedicaBean.accionVer}" title="Detalle de la factura" actionListener="#{cuentaMedicaBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{cuentaMedicaBean.accionAdicional1}" title="Respuestas a glosas" actionListener="#{cuentaMedicaBean.verRespuesta(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{cuentaMedicaBean.accionAdicional1}" title="Respuestas a glosas" actionListener="#{cuentaMedicaBean.verRespuesta(obj.id)}" icon="ui-icon-lightbulb"/>
                     </p:column>
 
                     <p:column width="200" headerText="Numero de radicado" sortBy="#{obj.numRadica}" filterBy="#{obj.numRadica}">
