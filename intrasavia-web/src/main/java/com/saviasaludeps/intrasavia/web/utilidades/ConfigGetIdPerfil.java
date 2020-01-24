@@ -11,7 +11,7 @@ package com.saviasaludeps.intrasavia.web.utilidades;
  */
 public class ConfigGetIdPerfil {
     public static final int ID_PERFIL_ADMINISTRADOR  = 1;
-    public static final int ID_PERFIL_GESTOR         = 10;
-    public static final int ID_PERFIL_EVALUADOR      = 11;
-    public static final int ID_PERFIL_MEDICO_AUDITOR = 12;
+    public static final int ID_PERFIL_GESTOR         = 23;
+    public static final int ID_PERFIL_EVALUADOR      = 22;
+    public static final int ID_PERFIL_MEDICO_AUDITOR = 24;
 }
