@@ -673,6 +673,7 @@ public class ContratoIpsServicio extends GenericoServicio implements ContratoIps
             obj.setFecInicial(ent.getFecInicial());
             obj.setFecFinal(ent.getFecFinal());
             obj.setPeriodoTarifa(ent.getPeriodoTarifa());
+            obj.setValorBase( ent.getValorBase() );
             obj.setValorContratado(ent.getValorContratado());
             obj.setPorcVariacion(ent.getPorcVariacion());
             obj.setObsServicio(ent.getObsServicio());
