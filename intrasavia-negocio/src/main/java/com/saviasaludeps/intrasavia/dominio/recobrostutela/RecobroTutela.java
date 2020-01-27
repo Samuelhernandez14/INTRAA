@@ -5,11 +5,13 @@
  */
 package com.saviasaludeps.intrasavia.dominio.recobrostutela;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -89,9 +91,9 @@ public class RecobroTutela extends Auditoria {
     private Date fechaNacimiento;
      
     public static final int ESTADO_NO_EVALUADO =  1;
-    public static final int ESTADO_EVALUADO     = 2;
-    public static final int ESTADO_EVALUADO_NO_RECOBRABLE = 3;
-    public static final int ESTADO_RECOBRO_CERRADO = 4;
+    public static final int ESTADO_GESTIONADO_POR_GESTOR     = 2;
+    public static final int ESTADO_GESTIONADO_POR_EVALUADOR = 3;
+    public static final int ESTADO_GESTIONADO_POR_MEDICO = 4;
     
     public int idEstado;
     
@@ -757,14 +759,14 @@ public class RecobroTutela extends Auditoria {
             case ESTADO_NO_EVALUADO:
                 str = "No Evaluado";
                 break;
-            case ESTADO_EVALUADO:
-                str = "Evaluado";
+            case ESTADO_GESTIONADO_POR_GESTOR:
+                str = "Gestionado Por Gestor";
                 break;
-            case ESTADO_EVALUADO_NO_RECOBRABLE:
-                str = "Evaluado no recobrable";
+            case ESTADO_GESTIONADO_POR_EVALUADOR:
+                str = "Gestionado Por Evaluador";
                 break;
-            case ESTADO_RECOBRO_CERRADO:
-                str = "Cerrado";
+            case ESTADO_GESTIONADO_POR_MEDICO:
+                str = "Gestionado Por Médico";
                 break;
             default:
                 str = "Ninguno";
@@ -780,19 +782,20 @@ public class RecobroTutela extends Auditoria {
     
     public static Map< String, Integer> getTiposEstadoRecobro() {
         Map< String, Integer> tiposEstado = new HashMap<>();
-        tiposEstado.put( RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_NO_EVALUADO), RecobroTutela.ESTADO_NO_EVALUADO);
-        tiposEstado.put( RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_EVALUADO), RecobroTutela.ESTADO_EVALUADO);
-        tiposEstado.put( RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_EVALUADO_NO_RECOBRABLE), RecobroTutela.ESTADO_EVALUADO_NO_RECOBRABLE);
-        tiposEstado.put( RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_RECOBRO_CERRADO), RecobroTutela.ESTADO_RECOBRO_CERRADO); 
+        tiposEstado.put(RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_GESTIONADO_POR_GESTOR), RecobroTutela.ESTADO_GESTIONADO_POR_GESTOR);
+        tiposEstado.put(RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_GESTIONADO_POR_MEDICO), RecobroTutela.ESTADO_GESTIONADO_POR_MEDICO); 
+        tiposEstado.put(RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_GESTIONADO_POR_EVALUADOR), RecobroTutela.ESTADO_GESTIONADO_POR_EVALUADOR); 
+        tiposEstado.put(RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_NO_EVALUADO), RecobroTutela.ESTADO_NO_EVALUADO);
         return tiposEstado;
     }
     
      public static Map<Integer, String> getTiposHashEstadoRecobro() {
         Map<Integer, String> tiposEstado = new HashMap<>();
-        tiposEstado.put( RecobroTutela.ESTADO_NO_EVALUADO, RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_NO_EVALUADO));
-        tiposEstado.put( RecobroTutela.ESTADO_EVALUADO, RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_EVALUADO) );
-        tiposEstado.put( RecobroTutela.ESTADO_EVALUADO_NO_RECOBRABLE, RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_EVALUADO_NO_RECOBRABLE));
-        tiposEstado.put( RecobroTutela.ESTADO_RECOBRO_CERRADO, RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_RECOBRO_CERRADO)); 
+        tiposEstado.put(RecobroTutela.ESTADO_GESTIONADO_POR_GESTOR, RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_GESTIONADO_POR_GESTOR) );
+        tiposEstado.put(RecobroTutela.ESTADO_GESTIONADO_POR_MEDICO, RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_GESTIONADO_POR_MEDICO));
+        tiposEstado.put(RecobroTutela.ESTADO_GESTIONADO_POR_EVALUADOR, RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_GESTIONADO_POR_EVALUADOR));
+        tiposEstado.put(RecobroTutela.ESTADO_NO_EVALUADO, RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_NO_EVALUADO));
+
         return tiposEstado;
     }
 

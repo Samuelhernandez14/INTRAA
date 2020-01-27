@@ -68,13 +68,13 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
                                     + " OR r.gestor.id = " + e.getValue() + " )  ";
                             break;
                         case "estadoRecobro":
-                            strQuery += " AND  r.controlGestion.id = " + e.getValue() + "  ";
+                            strQuery += " AND  r.controlGestion = " + e.getValue() + "  ";
                             break;
                         case "tipoDocumento":
                             strQuery += " AND r.tipoDocumento = " + e.getValue() + "  ";
                             break;
                         case "controlGestion.id":
-                            strQuery += " AND r.controlGestion.id = " + e.getValue() + "  ";
+                            strQuery += " AND r.controlGestion = " + e.getValue() + "  ";
                             break;
                     }
                 }
@@ -124,13 +124,13 @@ public class RecobrosTutelaServicio extends GenericoServicio implements RecobroT
                                     + " OR r.gestor.id = " + e.getValue() + " ) ";
                              break; 
                         case "estadoRecobro":
-                            strQuery += " AND r.controlGestion.id = " + e.getValue()+ "  ";
+                            strQuery += " AND r.controlGestion = " + e.getValue()+ "  ";
                             break;  
                         case "tipoDocumento":
                             strQuery += " AND r.tipoDocumento = " + e.getValue() + "  ";
                             break; 
                         case "controlGestion.id":
-                            strQuery += " AND r.controlGestion.id = " + e.getValue() + "  ";
+                            strQuery += " AND r.controlGestion = " + e.getValue() + "  ";
                             break;
                     }
                 }

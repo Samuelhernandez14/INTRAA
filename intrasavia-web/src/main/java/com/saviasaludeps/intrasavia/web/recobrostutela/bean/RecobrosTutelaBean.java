@@ -631,22 +631,32 @@ public class RecobrosTutelaBean extends Url {
     public Map< String , Integer> obtenerEstadoRecobroTutela(){
         Map< String, Integer> tipos =  RecobroTutela.getTiposEstadoRecobro();
 
-        if ( ConfigGetIdPerfil.ID_PERFIL_ADMINISTRADOR  != this.getConexion().getUsuario().getPerfil().getId()) {
-            if (this.getConexion().getUsuario().getPerfil().getId() == ConfigGetIdPerfil.ID_PERFIL_EVALUADOR) {
+        Integer idPerfilUsuarioAutenticado = this.getConexion().getUsuario().getPerfil().getId();
+        
+        if ( ConfigGetIdPerfil.ID_PERFIL_ADMINISTRADOR  != idPerfilUsuarioAutenticado ) {
+            
+            if ( ConfigGetIdPerfil.ID_PERFIL_GESTOR == idPerfilUsuarioAutenticado ) {
                 tipos.clear();
-                tipos.put(RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_EVALUADO), RecobroTutela.ESTADO_EVALUADO);
-                tipos.put(RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_EVALUADO_NO_RECOBRABLE), RecobroTutela.ESTADO_EVALUADO_NO_RECOBRABLE);
-            }
-            if (this.getConexion().getUsuario().getPerfil().getId() == ConfigGetIdPerfil.ID_PERFIL_MEDICO_AUDITOR) {
-                tipos.clear();
-                tipos.put(RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_EVALUADO_NO_RECOBRABLE), RecobroTutela.ESTADO_EVALUADO_NO_RECOBRABLE);
-                tipos.put(RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_RECOBRO_CERRADO), RecobroTutela.ESTADO_RECOBRO_CERRADO);
+                tipos.put(RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_NO_EVALUADO),
+                        RecobroTutela.ESTADO_NO_EVALUADO);
+                tipos.put(RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_GESTIONADO_POR_GESTOR),
+                        RecobroTutela.ESTADO_GESTIONADO_POR_GESTOR);
             }
 
-            if (this.getConexion().getUsuario().getPerfil().getId() == ConfigGetIdPerfil.ID_PERFIL_GESTOR) {
+            if ( ConfigGetIdPerfil.ID_PERFIL_EVALUADOR == idPerfilUsuarioAutenticado ) {
                 tipos.clear();
-                tipos.put(RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_NO_EVALUADO), RecobroTutela.ESTADO_NO_EVALUADO);
-                tipos.put(RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_EVALUADO), RecobroTutela.ESTADO_EVALUADO);
+                tipos.put(RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_GESTIONADO_POR_GESTOR), 
+                        RecobroTutela.ESTADO_GESTIONADO_POR_GESTOR);
+                tipos.put(RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_GESTIONADO_POR_EVALUADOR), 
+                        RecobroTutela.ESTADO_GESTIONADO_POR_EVALUADOR);
+            }
+            
+            if ( ConfigGetIdPerfil.ID_PERFIL_MEDICO_AUDITOR == idPerfilUsuarioAutenticado ) {
+                tipos.clear();
+                tipos.put(RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_GESTIONADO_POR_EVALUADOR), 
+                        RecobroTutela.ESTADO_GESTIONADO_POR_EVALUADOR);
+                tipos.put(RecobroTutela.getEstadoRecobroStr(RecobroTutela.ESTADO_GESTIONADO_POR_MEDICO), 
+                        RecobroTutela.ESTADO_GESTIONADO_POR_MEDICO);
             }
         }
         return tipos;
@@ -654,8 +664,9 @@ public class RecobrosTutelaBean extends Url {
     }
     
     public void habilitarCamposEdicionSegunPerfil(){
-        if (ConfigGetIdPerfil.ID_PERFIL_ADMINISTRADOR == this.getConexion().getUsuario().getPerfil().getId()) {
-            this.setEsPerfilSeccionElegible(false);
+        Integer idPerfilUsuarioAutenticado = this.getConexion().getUsuario().getPerfil().getId();
+        if ( ConfigGetIdPerfil.ID_PERFIL_ADMINISTRADOR == idPerfilUsuarioAutenticado) {
+             this.setEsPerfilSeccionElegible(false);
         }
     }
 }

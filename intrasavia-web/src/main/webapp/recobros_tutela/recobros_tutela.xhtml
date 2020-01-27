@@ -40,7 +40,7 @@
                     </p:column>
                     <p:column width= "120" headerText="Feacha Autorización" sortBy="#{obj.fechaAuto}" >
                         <h:outputText value="#{obj.fechaAuto}">
-                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                            <f:convertDateTime type="date" pattern="MM/dd/yyyy HH:mm:ss" timeZone="America/Bogota"/>
                         </h:outputText>
                     </p:column>
                     
@@ -113,10 +113,12 @@
                             <h:inputHidden id="id" value="#{recobrosTutelaBean.objeto.id}" />    
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Fecha Autorización"  />
+                                    <p:outputLabel value="Fecha Autorización (mm/dd/aaaa)"  />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaAuto}" />
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaAuto}">
+                                        <f:convertDateTime type="date" pattern="MM/dd/yyyy" timeZone="America/Bogota"/>
+                                    </p:outputLabel>    
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Autorización" />
@@ -185,10 +187,12 @@
                                     <p:outputLabel value="#{ recobrosTutelaBean.getTipoGenero(recobrosTutelaBean.objeto.codSexo)}" />
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Fecha Nacimiento" />
+                                    <p:outputLabel value="Fecha Nacimiento (mm/dd/aaaa)" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaNacimiento}" />
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaNacimiento}" >
+                                        <f:convertDateTime type="date" pattern="MM/dd/yyyy" timeZone="America/Bogota"/>
+                                    </p:outputLabel>
                                 </p:column>
                                 
                                 <p:column styleClass="ui-widget-header">
@@ -348,10 +352,12 @@
                                 </p:column>
                                 
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Fecha De Gestión" />
+                                    <p:outputLabel value="Fecha De Gestión (mm/dd/aaaa)" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaGestion}" />
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaGestion}" >
+                                        <f:convertDateTime type="date" pattern="MM/dd/yyyy" timeZone="America/Bogota"/>
+                                    </p:outputLabel>
                                 </p:column> 
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Tecnología Solicitada" />
@@ -403,10 +409,12 @@
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.redicadoJudicialFallo}" />
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Fecha Del Fallo" />
+                                    <p:outputLabel value="Fecha Del Fallo (mm/dd/aaaa)" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaFallo}" />
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaFallo}" >
+                                    <f:convertDateTime type="date" pattern="MM/dd/yyyy" timeZone="America/Bogota"/>
+                                    </p:outputLabel>
                                 </p:column> 
                                 
                                 <p:column styleClass="ui-widget-header">
@@ -418,10 +426,12 @@
                             </p:row>
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Fecha Del Incidente/Sanción" />
+                                    <p:outputLabel value="Fecha Del Incidente/Sanción (mm/dd/aaaa)" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaIncidente}" />
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaIncidente}" >
+                                        <f:convertDateTime type="date" pattern="MM/dd/yyyy" timeZone="America/Bogota"/>
+                                    </p:outputLabel>   
                                 </p:column> 
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Fallo En Plataforma" />
@@ -487,10 +497,12 @@
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.numeroPrescripcionMipres}" />
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Fecha De La Prescripcion" />
+                                    <p:outputLabel value="Fecha De La Prescripcion (mm/dd/aaaa)" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaPrescripcion}" />
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaPrescripcion}" >
+                                        <f:convertDateTime type="date" pattern="MM/dd/yyyy" timeZone="America/Bogota"/>
+                                    </p:outputLabel>
                                 </p:column> 
                             </p:row>   
                             <p:row>
@@ -560,7 +572,9 @@
                                     <p:outputLabel value="Fecha Y Hora De Gestión Por QF/R" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaHoraGestionQf}" />
+                                    <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaHoraGestionQf}" >
+                                        <f:convertDateTime type="date" pattern="MM/dd/yyyy  HH:mm:ss" timeZone="America/Bogota"/>
+                                    </p:outputLabel>
                                 </p:column>
                                 
                                 <p:column styleClass="ui-widget-header">
@@ -627,7 +641,7 @@
                                     <p:outputLabel value="Fecha Y Hora Gestión Del Médico Auditor"  />
                                 </p:column>
                                 <p:column>
-                                    <p:calendar id="fechaHoraGestionMedicoAuditor" label="Fecha Y Hora Gestión Del Médico Auditor" navigator="true" pattern="yyyy-MM-dd HH:mm:ss"   
+                                    <p:calendar id="fechaHoraGestionMedicoAuditor" label="Fecha Y Hora Gestión Del Médico Auditor" navigator="true" pattern="MM/dd/yyyy HH:mm:ss"   
                                                 value="#{recobrosTutelaBean.objeto.fechaHoraGestionMedicoAuditor}" 
                                                 size="30" maxlength="30" disabled="true">
                                     </p:calendar> 
@@ -673,12 +687,12 @@
                                     </p:inputText>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Fecha Autorización" for="fechaAuto"/>
+                                    <p:outputLabel value="Fecha Autorización (mm/dd/aaaa)" for="fechaAuto"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaAuto" label="Fecha Autorización" navigator="true" pattern="yyyy-MM-dd"  
+                                    <p:calendar id="fechaAuto" label="Fecha Autorización" navigator="true" pattern="MM/dd/yyyy"  
                                                 value="#{recobrosTutelaBean.objeto.fechaAuto}" 
-                                                size="30" maxlength="30" requiredMessage="Fecha Autorización: Este campo es obligatorio." >
+                                                size="30" maxlength="10" requiredMessage="Fecha Autorización: Este campo es obligatorio." >
                                     </p:calendar>
                                 </p:column>
                             </p:row>
@@ -760,12 +774,12 @@
                                     </p:selectOneMenu>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Fecha Nacimiento" for="fechaNacimiento"/>
+                                    <p:outputLabel value="Fecha Nacimiento (mm/dd/aaaa)" for="fechaNacimiento"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="yyyy-MM-dd" yearRange="c-100:c" 
+                                    <p:calendar id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="MM/dd/yyyy" yearRange="c-100:c" 
                                                 value="#{recobrosTutelaBean.objeto.fechaNacimiento}" 
-                                                size="30" maxlength="30" required="true" requiredMessage="Fecha Nacimiento : Este campo es obligatorio.">
+                                                size="30" maxlength="10" required="true" requiredMessage="Fecha Nacimiento : Este campo es obligatorio.">
                                     </p:calendar>
                                 </p:column>
                             </p:row>
@@ -893,7 +907,7 @@
                                     </p:outputLabel>
                                 </p:column>
                                 <p:column>
-                                    <p:inputNumber required="true" symbol="$ " id="costoTotal" label="Costo Total" value="#{recobrosTutelaBean.objeto.costoTotal}"
+                                    <p:inputNumber symbol="$ " id="costoTotal" label="Costo Total" value="#{recobrosTutelaBean.objeto.costoTotal}"
                                                    decimalPlaces="2" minValue="0.00" maxValue="9999999999.99" size="20" maxlength="45" requiredMessage="Costo Total : Este campo es obligatorio.">
                                     </p:inputNumber>
                                 </p:column>
@@ -970,10 +984,12 @@
                                 <p:panelGrid  id="panelgeneral" style="width:980px; margin:1px 1px">
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Autorización"  />
+                                        <p:outputLabel value="Fecha Autorización (mm/dd/aaaa)"  />
                                     </p:column>
                                     <p:column>
-                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaAuto}" />
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaAuto}" >
+                                            <f:convertDateTime type="date" pattern="MM/dd/yyyy" timeZone="America/Bogota"/>
+                                        </p:outputLabel>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Autorización" />
@@ -1040,10 +1056,12 @@
                                         <p:outputLabel value="#{recobrosTutelaBean.getTipoGenero(recobrosTutelaBean.objeto.codSexo)}" />
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Nacimiento" />
+                                        <p:outputLabel value="Fecha Nacimiento (mm/dd/aaaa)" />
                                     </p:column>
                                     <p:column>
-                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaNacimiento}" />
+                                        <p:outputLabel value="#{recobrosTutelaBean.objeto.fechaNacimiento}" >
+                                            <f:convertDateTime type="date" pattern="MM/dd/yyyy" timeZone="America/Bogota"/>
+                                        </p:outputLabel>
                                     </p:column>
                                 </p:row>
                                 <p:row>
@@ -1217,12 +1235,12 @@
                                         <p:row>
                                             
                                             <p:column styleClass="ui-widget-header">
-                                                <p:outputLabel value="Fecha De Gestion" for="fechaGestion" />
+                                                <p:outputLabel value="Fecha De Gestion (mm/dd/aaaa)" for="fechaGestion" />
                                             </p:column>
                                             <p:column>   
-                                                <p:calendar id="fechaGestion" label="Fecha De Gestion" navigator="true" pattern="yyyy-MM-dd"  
+                                                <p:calendar id="fechaGestion" label="Fecha De Gestion" navigator="true" pattern="MM/dd/yyyy"  
                                                             value="#{recobrosTutelaBean.objeto.fechaGestion}" 
-                                                            size="30" maxlength="30" >
+                                                            size="30" maxlength="10" >
                                                 </p:calendar>
                                             </p:column>
                                             
@@ -1283,12 +1301,12 @@
                                         </p:row>
                                         <p:row>
                                              <p:column styleClass="ui-widget-header">
-                                                <p:outputLabel value="Fecha Del Fallo" for="fechaFallo" />
+                                                <p:outputLabel value="Fecha Del Fallo (mm/dd/aaaa)" for="fechaFallo" />
                                             </p:column>
                                             <p:column>
-                                                <p:calendar id="fechaFallo" label="Fecha De Fallo"  pattern="yyyy-MM-dd"  
+                                                <p:calendar id="fechaFallo" label="Fecha De Fallo"  pattern="MM/dd/yyyy"  
                                                             value="#{recobrosTutelaBean.objeto.fechaFallo}" 
-                                                            size="30" maxlength="30" >
+                                                            size="30" maxlength="10" >
                                                 </p:calendar>
                                             </p:column>
                                             
@@ -1306,9 +1324,9 @@
                                                 <p:outputLabel value="Fecha Del Incidente/Sanción" for="fechaIncidente" />
                                             </p:column>
                                             <p:column>
-                                                <p:calendar id="fechaIncidente" label="Fecha Del Incidente/Sanción" navigator="true" pattern="yyyy-MM-dd"  
+                                                <p:calendar id="fechaIncidente" label="Fecha Del Incidente/Sanción" navigator="true" pattern="MM/dd/yyyy"  
                                                             value="#{recobrosTutelaBean.objeto.fechaIncidente}" 
-                                                            size="30" maxlength="30" >
+                                                            size="30" maxlength="10" >
                                                 </p:calendar>
                                             </p:column>
                                             
@@ -1382,12 +1400,12 @@
                                             </p:column>
                                             
                                             <p:column styleClass="ui-widget-header">
-                                                <p:outputLabel value="Fecha De La Prescripción" for="fechaPrescripcion" />
+                                                <p:outputLabel value="Fecha De La Prescripción (mm/dd/aaaa)" for="fechaPrescripcion" />
                                             </p:column>
                                             <p:column>    
-                                                <p:calendar id="fechaPrescripcion" label="Fecha De La Prescripción" navigator="true" pattern="yyyy-MM-dd"  
+                                                <p:calendar id="fechaPrescripcion" label="Fecha De La Prescripción" navigator="true" pattern="MM/dd/yyyy"  
                                                             value="#{recobrosTutelaBean.objeto.fechaPrescripcion}" 
-                                                            size="30" maxlength="30" >
+                                                            size="30" maxlength="10" >
                                                 </p:calendar>
                                             </p:column>
                                            
@@ -1442,7 +1460,7 @@
                                                 <p:outputLabel value="La Prescripción Cubre Hasta" for="prescripcionCubreHasta" />
                                             </p:column>
                                             <p:column>
-                                                <p:calendar id="prescripcionCubreHasta" label="La Prescripcion Cubre Hasta" navigator="true" pattern="yyyy-MM-dd"  
+                                                <p:calendar id="prescripcionCubreHasta" label="La Prescripcion Cubre Hasta" navigator="true" pattern="MM/dd/yyyy"  
                                                             value="#{recobrosTutelaBean.objeto.prescripcionCubreHasta}" 
                                                             size="30" maxlength="30" >
                                                 </p:calendar>                                            
@@ -1490,7 +1508,7 @@
                                                 <p:outputLabel value="Fecha Y Hora De Gestión Por QF/R" for="fechaHoraGestionQf" />
                                             </p:column>
                                             <p:column>
-                                                <p:calendar id="fechaHoraGestionQf" label="Fecha Y Hora De Gestión Por QF/R" navigator="true"  pattern="yyyy-MM-dd HH:mm:ss"  
+                                                <p:calendar id="fechaHoraGestionQf" label="Fecha Y Hora De Gestión Por QF/R" navigator="true"  pattern="MM/dd/yyyy HH:mm:ss"  
                                                             value="#{recobrosTutelaBean.objeto.fechaHoraGestionQf}" 
                                                             size="30" maxlength="30" >
                                                 </p:calendar>  
@@ -1568,7 +1586,7 @@
                                                 <p:outputLabel value="Fecha Y Hora Gestión Del Médico Auditor" for="fechaHoraGestionMedicoAuditor" />
                                             </p:column>
                                             <p:column>
-                                                <p:calendar id="fechaHoraGestionMedicoAuditor" label="Fecha Y Hora Gestión Del Médico Auditor" navigator="true" pattern="yyyy-MM-dd HH:mm:ss"   
+                                                <p:calendar id="fechaHoraGestionMedicoAuditor" label="Fecha Y Hora Gestión Del Médico Auditor" navigator="true" pattern="MM/dd/yyyy HH:mm:ss"   
                                                             value="#{recobrosTutelaBean.objeto.fechaHoraGestionMedicoAuditor}" 
                                                             size="30" maxlength="30" >
                                                 </p:calendar> 
