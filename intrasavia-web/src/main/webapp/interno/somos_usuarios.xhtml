@@ -130,12 +130,12 @@
                                 <h:outputText value="#{operacion.menu}" />
                             </p:column>
                             <p:column headerText="Activo">
-                                <h:outputText value="#{operacion.activo}" />
+                                <h:outputText value="#{operacion.activoStr}" />
                             </p:column>
-                            <p:column headerText="Activo">
+                            <p:column headerText="F.H. Activo">
                                 <h:outputText value="#{operacion.fechaHoraActivo}" />
                             </p:column>
-                            <p:column headerText="Inactivo">
+                            <p:column headerText="F.H. Inactivo">
                                 <h:outputText value="#{operacion.fechaHoraInactivo}" />
                             </p:column>
                         </p:dataTable>
@@ -159,7 +159,7 @@
                             <f:facet name="header">
                                 Accesos
                             </f:facet>
-                            <p:column headerText="Inactivo">
+                            <p:column headerText="Fecha Hora Acceso">
                                 <h:outputText value="#{acceso.fechaHoraAcceso}" />
                             </p:column>
                         </p:dataTable>

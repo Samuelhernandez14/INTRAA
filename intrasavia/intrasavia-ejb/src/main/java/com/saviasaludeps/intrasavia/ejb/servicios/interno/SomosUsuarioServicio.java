@@ -154,7 +154,8 @@ public class SomosUsuarioServicio extends GenericoServicio implements SomosUsuar
         List<SomosOperacion> listResult = new ArrayList();
         try {
             String strQuery = "FROM SomosUsuariosOperaciones suo "
-                    + "WHERE suo.somosUsuariosId.id = :usuariosId ";
+                    + "WHERE suo.somosUsuariosId.id = :usuariosId "
+                    + "ORDER BY suo.activo DESC, suo.fechaHoraActivo DESC";
             Query query = getEntityManager().createQuery(strQuery);
             query.setParameter("usuariosId", usuarioId);
             for (SomosUsuariosOperaciones per2 : (List<SomosUsuariosOperaciones>) query.getResultList()) {
@@ -175,7 +176,8 @@ public class SomosUsuarioServicio extends GenericoServicio implements SomosUsuar
         List<SomosAcceso> listResult = new ArrayList();
         try {
             String strQuery = "FROM SomosAccesos sa "
-                    + "WHERE sa.somosUsuariosId.id = :usuariosId ";
+                    + "WHERE sa.somosUsuariosId.id = :usuariosId "
+                    + "ORDER BY sa.fechaHoraAcceso DESC";
             Query query = getEntityManager().createQuery(strQuery);
             query.setParameter("usuariosId", usuarioId);
             for (SomosAccesos per : (List<SomosAccesos>) query.getResultList()) {
@@ -212,6 +214,7 @@ public class SomosUsuarioServicio extends GenericoServicio implements SomosUsuar
         obj.setMenu(per.getSomosOperacionesId().getMenu());
         obj.setPadre(per.getSomosOperacionesId().getPadre());
         obj.setFechaHoraCrea(per.getSomosOperacionesId().getFechaHoraCrea());
+        obj.setActivo(per.getActivo());
         obj.setFechaHoraActivo(per.getFechaHoraActivo());
         obj.setFechaHoraInactivo(per.getFechaHoraInactivo());
         return obj;

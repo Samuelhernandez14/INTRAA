@@ -61,12 +61,12 @@ public class SomosUsuarios implements Serializable {
     @Size(min = 1, max = 512)
     @Column(name = "nombre")
     private String nombre;
-    @Size(max = 128)
+    @Size(max = 256)
     @Column(name = "tipo_usuario")
     private String tipoUsuario;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 16)
+    @Size(min = 1, max = 32)
     @Column(name = "tipo_documento")
     private String tipoDocumento;
     @Basic(optional = false)
@@ -81,9 +81,9 @@ public class SomosUsuarios implements Serializable {
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraUltimoAcceso;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "somosUsuariosId")
-    private List<SomosUsuariosOperaciones> somosUsuariosOperacionesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "somosUsuariosId")
     private List<SomosAccesos> somosAccesosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "somosUsuariosId")
+    private List<SomosUsuariosOperaciones> somosUsuariosOperacionesList;
 
     public SomosUsuarios() {
     }
@@ -165,21 +165,21 @@ public class SomosUsuarios implements Serializable {
     }
 
     @XmlTransient
-    public List<SomosUsuariosOperaciones> getSomosUsuariosOperacionesList() {
-        return somosUsuariosOperacionesList;
-    }
-
-    public void setSomosUsuariosOperacionesList(List<SomosUsuariosOperaciones> somosUsuariosOperacionesList) {
-        this.somosUsuariosOperacionesList = somosUsuariosOperacionesList;
-    }
-
-    @XmlTransient
     public List<SomosAccesos> getSomosAccesosList() {
         return somosAccesosList;
     }
 
     public void setSomosAccesosList(List<SomosAccesos> somosAccesosList) {
         this.somosAccesosList = somosAccesosList;
+    }
+
+    @XmlTransient
+    public List<SomosUsuariosOperaciones> getSomosUsuariosOperacionesList() {
+        return somosUsuariosOperacionesList;
+    }
+
+    public void setSomosUsuariosOperacionesList(List<SomosUsuariosOperaciones> somosUsuariosOperacionesList) {
+        this.somosUsuariosOperacionesList = somosUsuariosOperacionesList;
     }
 
     @Override

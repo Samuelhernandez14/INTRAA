@@ -98,6 +98,10 @@ public class SomosOperacion implements Serializable {
     public boolean isActivo() {
         return activo;
     }
+    
+    public String getActivoStr() {
+        return (activo)?"SI":"NO";
+    }
 
     public void setActivo(boolean activo) {
         this.activo = activo;

@@ -51,13 +51,13 @@ public class SomosOperaciones implements Serializable {
     private Integer id;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 256)
+    @Size(min = 1, max = 512)
     @Column(name = "operacion")
     private String operacion;
-    @Size(max = 128)
+    @Size(max = 256)
     @Column(name = "rol")
     private String rol;
-    @Size(max = 128)
+    @Size(max = 256)
     @Column(name = "menu")
     private String menu;
     @Size(max = 128)
