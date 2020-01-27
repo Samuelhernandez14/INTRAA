@@ -25,7 +25,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rpalacios
+ * @author Admin}
  */
 @Entity
 @Table(name = "recobros_tutela")
@@ -234,7 +234,7 @@ public class RecobrosTutela implements Serializable {
     @Column(name = "prescripcion_cubre_hasta")
     @Temporal(TemporalType.DATE)
     private Date prescripcionCubreHasta;
-    @Size(max = 250)
+    @Size(max = 1500)
     @Column(name = "resumen_clinico")
     private String resumenClinico;
     @Column(name = "fecha_hora_gestion_qf")
@@ -243,7 +243,7 @@ public class RecobrosTutela implements Serializable {
     @Size(max = 45)
     @Column(name = "indicaciones_invima")
     private String indicacionesInvima;
-    @Size(max = 45)
+    @Size(max = 1500)
     @Column(name = "argumento_final")
     private String argumentoFinal;
     @Size(max = 45)
@@ -259,7 +259,7 @@ public class RecobrosTutela implements Serializable {
     private String correosEnviadosGestion;
     @Column(name = "control_gestion")
     private Integer controlGestion;
-    @Size(max = 250)
+    @Size(max = 1500)
     @Column(name = "observaciones")
     private String observaciones;
     @JoinColumn(name = "gestor", referencedColumnName = "id")
