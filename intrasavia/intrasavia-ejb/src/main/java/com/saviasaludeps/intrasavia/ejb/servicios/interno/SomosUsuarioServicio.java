@@ -6,8 +6,10 @@
 package com.saviasaludeps.intrasavia.ejb.servicios.interno;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.interno.SomosAcceso;
 import com.saviasaludeps.intrasavia.dominio.interno.SomosOperacion;
 import com.saviasaludeps.intrasavia.dominio.interno.SomosUsuario;
+import com.saviasaludeps.intrasavia.ejb.entidades.SomosAccesos;
 import com.saviasaludeps.intrasavia.ejb.entidades.SomosUsuarios;
 import com.saviasaludeps.intrasavia.ejb.entidades.SomosUsuariosOperaciones;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
@@ -132,7 +134,7 @@ public class SomosUsuarioServicio extends GenericoServicio implements SomosUsuar
                 Query query = getEntityManager().createQuery(strQuery);
                 query.setParameter("usuariosId", objRes.getId());
                 List<SomosOperacion> listaOperaciones = new ArrayList();
-                for (SomosUsuariosOperaciones per2 : (List<SomosUsuariosOperaciones>)query.getResultList()) {
+                for (SomosUsuariosOperaciones per2 : (List<SomosUsuariosOperaciones>) query.getResultList()) {
                     listaOperaciones.add(castEntidadNegocio(per2));
                 }
                 objRes.setListaOperaciones(listaOperaciones);
@@ -145,6 +147,48 @@ public class SomosUsuarioServicio extends GenericoServicio implements SomosUsuar
             cerrarEntityManager();
         }
         return objRes;
+    }
+
+    @Override
+    public List<SomosOperacion> consultarOperaciones(int usuarioId) throws Exception {
+        List<SomosOperacion> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM SomosUsuariosOperaciones suo "
+                    + "WHERE suo.somosUsuariosId.id = :usuariosId ";
+            Query query = getEntityManager().createQuery(strQuery);
+            query.setParameter("usuariosId", usuarioId);
+            for (SomosUsuariosOperaciones per2 : (List<SomosUsuariosOperaciones>) query.getResultList()) {
+                listResult.add(castEntidadNegocio(per2));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+    
+    @Override
+    public List<SomosAcceso> consultarAccesos(int usuarioId) throws Exception {
+        List<SomosAcceso> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM SomosAccesos sa "
+                    + "WHERE sa.somosUsuariosId.id = :usuariosId ";
+            Query query = getEntityManager().createQuery(strQuery);
+            query.setParameter("usuariosId", usuarioId);
+            for (SomosAccesos per : (List<SomosAccesos>) query.getResultList()) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
     }
 
     public static SomosUsuario castEntidadNegocio(SomosUsuarios per) {
@@ -170,6 +214,13 @@ public class SomosUsuarioServicio extends GenericoServicio implements SomosUsuar
         obj.setFechaHoraCrea(per.getSomosOperacionesId().getFechaHoraCrea());
         obj.setFechaHoraActivo(per.getFechaHoraActivo());
         obj.setFechaHoraInactivo(per.getFechaHoraInactivo());
+        return obj;
+    }
+    
+    public static SomosAcceso castEntidadNegocio(SomosAccesos per) {
+        SomosAcceso obj = new SomosAcceso();
+        obj.setId(per.getId());
+        obj.setFechaHoraAcceso(per.getFechaHoraAcceso());
         return obj;
     }
 

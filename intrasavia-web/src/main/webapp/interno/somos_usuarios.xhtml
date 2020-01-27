@@ -70,6 +70,8 @@
                             <h:outputText value="Acciones"/>
                         </f:facet>    
                         <p:commandButton rendered="#{somosUsuarioBean.accionVer}" title="Ver" actionListener="#{somosUsuarioBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{somosUsuarioBean.accionAdicional1}" title="Ver Operaciones" actionListener="#{somosUsuarioBean.verOperaciones(obj.id)}" icon="ui-icon-script"/>
+                        <p:commandButton rendered="#{somosUsuarioBean.accionAdicional2}" title="Ver Accesos" actionListener="#{somosUsuarioBean.verAccesos(obj.id)}" icon="ui-icon-contact"/>
                     </p:column>
 
                 </p:dataTable>
@@ -77,99 +79,161 @@
 
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
                 <h:form id="frmVer">
-                    <p:panelGrid id="panelVer" style="width: 550px;">
-                        
+                    <p:panelGrid columns="4" id="panelVer" style="width: 550px;">
+                        <p:outputLabel value="Usuario" style="font-weight:bold"/>
+                        <p:outputLabel value="#{somosUsuarioBean.objeto.usuario}" />
+                        <p:outputLabel value="Tipo" style="font-weight:bold"/>
+                        <p:outputLabel value="#{somosUsuarioBean.objeto.tipoUsuario}" />
+                        <p:outputLabel value="Tipo Documento" style="font-weight:bold"/>
+                        <p:outputLabel value="#{somosUsuarioBean.objeto.tipoDocumento}" />
+                        <p:outputLabel value="Documento" style="font-weight:bold"/>
+                        <p:outputLabel value="#{somosUsuarioBean.objeto.documento}" />
+                        <p:outputLabel value="Nombre" style="font-weight:bold"/>
+                        <p:outputLabel value="#{somosUsuarioBean.objeto.nombre}" />
+                        <p:outputLabel value="Último Acceso" style="font-weight:bold"/>
+                        <p:outputLabel value="#{somosUsuarioBean.objeto.fechaHoraUltimoAcceso}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                        </p:outputLabel>
+                        <p:outputLabel value="Registro" style="font-weight:bold"/>
+                        <p:outputLabel value="#{somosUsuarioBean.objeto.fechaHoraRegistro}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                        </p:outputLabel>
+                        <f:facet name="footer">
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Usuario" style="font-weight:bold"/>
-                                </p:column>
-                                <p:column>
-                                    <h:outputText value="#{somosUsuarioBean.objeto.usuario}" />
-                                </p:column>
-                                <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Tipo" style="font-weight:bold"/>
-                                </p:column>
-                                <p:column>
-                                    <h:outputText value="#{somosUsuarioBean.objeto.tipoUsuario}" />
+                                <p:column colspan="4" style="text-align: center">
+                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
                                 </p:column>
                             </p:row>
-                            <p:row>
-                                <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Tipo Documento" style="font-weight:bold"/>
-                                </p:column>
-                                <p:column>
-                                    <h:outputText value="#{somosUsuarioBean.objeto.tipoDocumento}" />
-                                </p:column>
-                                <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Documento" style="font-weight:bold"/>
-                                </p:column>
-                                <p:column>
-                                    <h:outputText value="#{somosUsuarioBean.objeto.documento}" />
-                                </p:column>
-                            </p:row>
-                            <p:row>
-                                <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Nombre" style="font-weight:bold"/>
-                                </p:column>
-                                <p:column colspan="3">
-                                    <h:outputText value="#{somosUsuarioBean.objeto.nombre}" />
-                                </p:column>
-                            </p:row>
-                            <p:row>
-                                <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Último Acceso" style="font-weight:bold"/>
-                                </p:column>
-                                <p:column>
-                                    <p:outputLabel value="#{somosUsuarioBean.objeto.fechaHoraUltimoAcceso}">
-                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
-                                    </p:outputLabel>
-                                </p:column>
-                                <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Registro" style="font-weight:bold"/>
-                                </p:column>
-                                <p:column>
-                                    <p:outputLabel value="#{somosUsuarioBean.objeto.fechaHoraRegistro}">
-                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
-                                    </p:outputLabel>
-                                </p:column>
-                            </p:row>
-                        
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
 
+            <p:dialog header="Ver Operaciones" widgetVar="dialogoVerOperaciones" appendTo="@(body)" modal="true">
+                <h:form id="frmVerOperaciones">
+                    
 
                         <p:dataTable id="detalles" widgetVar="operaciones" var="operacion" value="#{somosUsuarioBean.objeto.listaOperaciones}" scrollable="true"  style="margin-bottom:20px">
                             <f:facet name="header">
                                 Operaciones
                             </f:facet>
-
                             <p:column headerText="Operación">
                                 <h:outputText value="#{operacion.operacion}" />
                             </p:column>
-
                             <p:column headerText="Rol">
                                 <h:outputText value="#{operacion.rol}" />
                             </p:column>
-
                             <p:column headerText="Menú">
                                 <h:outputText value="#{operacion.padre}" />
                             </p:column>
-
                             <p:column headerText="Sub-Menú">
                                 <h:outputText value="#{operacion.menu}" />
                             </p:column>
-
                             <p:column headerText="Activo">
                                 <h:outputText value="#{operacion.activo}" />
                             </p:column>
-
                             <p:column headerText="Activo">
                                 <h:outputText value="#{operacion.fechaHoraActivo}" />
                             </p:column>
-
                             <p:column headerText="Inactivo">
                                 <h:outputText value="#{operacion.fechaHoraInactivo}" />
                             </p:column>
-
                         </p:dataTable>
+
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVerOperaciones').hide()" immediate="true"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    
+                </h:form>
+            </p:dialog>
+
+            <p:dialog header="Ver Accesos" widgetVar="dialogoVerAccesos" appendTo="@(body)" modal="true">
+                <h:form id="frmVerAccesos">
+                    
+
+                        <p:dataTable id="detalles" widgetVar="Accesos" var="acceso" value="#{somosUsuarioBean.objeto.listaAccesos}" scrollable="true"  style="margin-bottom:20px">
+                            <f:facet name="header">
+                                Accesos
+                            </f:facet>
+                            <p:column headerText="Inactivo">
+                                <h:outputText value="#{acceso.fechaHoraAcceso}" />
+                            </p:column>
+                        </p:dataTable>
+
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVerAccesos').hide()" immediate="true"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                        
+                    
+                </h:form>
+            </p:dialog>
+
+            <p:dialog header="Ver2" widgetVar="dialogoVer2" appendTo="@(body)" modal="true">
+                <h:form id="frmVer2">
+                    <p:panelGrid id="panelVer2" style="width: 550px;">
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Usuario" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText value="#{somosUsuarioBean.objeto.usuario}" />
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Tipo" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText value="#{somosUsuarioBean.objeto.tipoUsuario}" />
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Tipo Documento" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText value="#{somosUsuarioBean.objeto.tipoDocumento}" />
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Documento" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText value="#{somosUsuarioBean.objeto.documento}" />
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nombre" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <h:outputText value="#{somosUsuarioBean.objeto.nombre}" />
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Último Acceso" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{somosUsuarioBean.objeto.fechaHoraUltimoAcceso}">
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                </p:outputLabel>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Registro" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{somosUsuarioBean.objeto.fechaHoraRegistro}">
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                </p:outputLabel>
+                            </p:column>
+                        </p:row>
+
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
