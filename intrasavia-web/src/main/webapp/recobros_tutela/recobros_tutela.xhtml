@@ -775,7 +775,7 @@
                                 <p:column>   
                                     <p:calendar id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="MM/dd/yyyy" yearRange="c-100:c" 
                                                 value="#{recobrosTutelaBean.objeto.fechaNacimiento}" 
-                                                size="30" maxlength="10" required="true" requiredMessage="Fecha Nacimiento : Este campo es obligatorio." maxdate="calwidget.today()" widgetVar="calwidget">
+                                                size="30"  maxlength="10" required="true" requiredMessage="Fecha Nacimiento : Este campo es obligatorio." maxdate="calwidget.today()" widgetVar="calwidget">
                                     </p:calendar>
                                 </p:column>
                             </p:row>
@@ -1467,7 +1467,7 @@
                                                 <p:outputLabel value="Resumen Clínico" for="resumenClinico" />
                                             </p:column>
                                             <p:column colspan="3">
-                                                 <p:inputTextarea id="resumenClinico" label="Resúmen Clínico" value="#{recobrosTutelaBean.objeto.resumenClinico}"  rows="6" cols="90" maxlength="1500"/>
+                                                 <p:inputTextarea id="resumenClinico" label="Resúmen Clínico" value="#{recobrosTutelaBean.objeto.resumenClinico}"  rows="6" style="width: 100%;" maxlength="1500"/>
                                             </p:column>
                                         </p:row>
                                     </p:panelGrid>
@@ -1523,7 +1523,7 @@
                                                 <p:outputLabel value="Argumento Final" for="argumentoFinal" />
                                             </p:column>
                                             <p:column colspan="3">
-                                                 <p:inputTextarea id="argumentoFinal" label="Argumento Final" value="#{recobrosTutelaBean.objeto.argumentoFinal}"  rows="6" cols="90" maxlength="1500"/>
+                                                 <p:inputTextarea id="argumentoFinal" label="Argumento Final" value="#{recobrosTutelaBean.objeto.argumentoFinal}"  rows="6" style="width: 100%;" maxlength="1500"/>
                                             </p:column>
                                         </p:row>
                                     </p:panelGrid>
@@ -1598,7 +1598,7 @@
                                                 <p:outputLabel value="Observaciones" for="observaciones" />
                                             </p:column>
                                             <p:column colspan="3">
-                                                 <p:inputTextarea id="observaciones" label="Observaciones"  value="#{recobrosTutelaBean.objeto.observaciones}"  rows="6" cols="90" maxlength="1500"/>
+                                                 <p:inputTextarea id="observaciones" label="Observaciones"  value="#{recobrosTutelaBean.objeto.observaciones}"  rows="6" style="width: 100%;" maxlength="1500"/>
                                             </p:column>
                                         </p:row>
                                     </p:panelGrid>
