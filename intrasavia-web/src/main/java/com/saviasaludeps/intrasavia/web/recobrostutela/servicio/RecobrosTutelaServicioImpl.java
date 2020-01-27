@@ -200,16 +200,16 @@ public class RecobrosTutelaServicioImpl extends AccionesBO implements RecobrosTu
     }
     
     private void asignarFiltroPorEstadoRecobro(RecobrosTutelaBean bean){
-      int idPerfil= bean.getConexion().getUsuario().getPerfil().getId();
+      int idPerfilUsuarioAutenticado = bean.getConexion().getUsuario().getPerfil().getId();
       int idEstado = 0;
-      if( ConfigGetIdPerfil.ID_PERFIL_GESTOR ==  idPerfil){
+      if( ConfigGetIdPerfil.ID_PERFIL_GESTOR ==  idPerfilUsuarioAutenticado){
           idEstado = RecobroTutela.ESTADO_NO_EVALUADO;
       }
-      if( ConfigGetIdPerfil.ID_PERFIL_EVALUADOR ==  idPerfil){
-          idEstado = RecobroTutela.ESTADO_EVALUADO;
+      if( ConfigGetIdPerfil.ID_PERFIL_EVALUADOR ==  idPerfilUsuarioAutenticado){
+          idEstado = RecobroTutela.ESTADO_GESTIONADO_POR_GESTOR;
       }
-      if( ConfigGetIdPerfil.ID_PERFIL_MEDICO_AUDITOR==  idPerfil){
-          idEstado = RecobroTutela.ESTADO_EVALUADO_NO_RECOBRABLE;
+      if( ConfigGetIdPerfil.ID_PERFIL_MEDICO_AUDITOR==  idPerfilUsuarioAutenticado){
+          idEstado = RecobroTutela.ESTADO_GESTIONADO_POR_EVALUADOR;
       }
       if(idEstado > 0 ){
            bean.getParamConsulta().getFiltros().put("estadoRecobro", idEstado );
