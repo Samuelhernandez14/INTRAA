@@ -549,7 +549,7 @@
                                     <p:outputLabel value="Resúmen Clinico" />
                                 </p:column>
                                 <p:column colspan="5">
-                                    <p:inputTextarea disabled="true" id="resumenClinico" label="Resúmen Clínico" value="#{recobrosTutelaBean.objeto.resumenClinico}"  rows="6" cols="90"/>
+                                    <p:inputTextarea disabled="true" id="resumenClinico" label="Resúmen Clínico" value="#{recobrosTutelaBean.objeto.resumenClinico}"  rows="6" style="width: 100%"/>
                                 </p:column> 
                             </p:row>
                             
@@ -593,7 +593,7 @@
                                     <p:outputLabel value="Argumento Final" />
                                 </p:column>
                                  <p:column colspan="5">
-                                    <p:inputTextarea disabled="true"  label="Argumento Final" value="#{recobrosTutelaBean.objeto.argumentoFinal}"  rows="6" cols="90" />
+                                    <p:inputTextarea disabled="true"  label="Argumento Final" value="#{recobrosTutelaBean.objeto.argumentoFinal}"  rows="6" style="width: 100%" />
                                 </p:column> 
                             </p:row>                           
                              <p:row>
@@ -616,21 +616,11 @@
                                     </p:selectOneMenu>        
                                 </p:column>                                      
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Argumento Final En Mipres Recobro"  />
-                                </p:column>
-                                <p:column>
-                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.argumentoFinal}" />
-                                </p:column>
-                                
-                                <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Registro Mipres Rol Recobrante"  />
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{recobrosTutelaBean.objeto.registroMipres}" />
                                 </p:column>
-                            </p:row>
-                         
-                            <p:row>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Decisión De Recobro" />
                                 </p:column>
@@ -641,6 +631,9 @@
                                         <f:selectItems value="#{recobrosTutelaBean.listaDecisionDelRecobro}" var="DECISION_RECOBRO" itemValue="#{DECISION_RECOBRO.id}" itemLabel="#{DECISION_RECOBRO.nombre}" itemDescription="#{DECISION_RECOBRO.descripcion}" />
                                     </p:selectOneMenu>
                                 </p:column>
+                            </p:row>
+                         
+                            <p:row>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Fecha Y Hora Gestión Del Médico Auditor"  />
                                 </p:column>
@@ -662,7 +655,7 @@
                                     <p:outputLabel value="Observaciones" />
                                 </p:column>
                                 <p:column colspan="5">
-                                     <p:inputTextarea disabled="true" label="Observaciones" value="#{recobrosTutelaBean.objeto.observaciones}"  rows="6" cols="90"/>
+                                    <p:inputTextarea disabled="true" label="Observaciones" value="#{recobrosTutelaBean.objeto.observaciones}"  rows="6"  style="width: 100%"/>
                                 </p:column>
                             </p:row>
                             <p:row>
