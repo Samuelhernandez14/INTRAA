@@ -5,6 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.interno.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.interno.SomosUsuario;
 import com.saviasaludeps.intrasavia.externo.negocio.integra.SomosUsuarioRemoto;
 import com.saviasaludeps.intrasavia.web.interno.bean.SomosUsuarioBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
@@ -42,6 +43,12 @@ public class SomosUsuarioServicioImpl extends AccionesBO implements SomosUsuario
                     break;
                 case Url.ACCION_BORRAR:
                     break;
+                case Url.ACCION_ADICIONAL_1:
+                    verOperaciones(bean);
+                    break;
+                case Url.ACCION_ADICIONAL_2:
+                    verAccesos(bean);
+                    break;
                 default:
                     break;
             }
@@ -63,6 +70,26 @@ public class SomosUsuarioServicioImpl extends AccionesBO implements SomosUsuario
     private void ver(SomosUsuarioBean bean) {
         try {
             bean.setObjeto(getSomosUsuarioRemoto().consultar(bean.getObjeto().getId()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void verOperaciones(SomosUsuarioBean bean) {
+        try {
+            SomosUsuario obj = getSomosUsuarioRemoto().consultar(bean.getObjeto().getId());
+            obj.setListaOperaciones(getSomosUsuarioRemoto().consultarOperaciones(obj.getId()));
+            bean.setObjeto(obj);
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void verAccesos(SomosUsuarioBean bean) {
+        try {
+            SomosUsuario obj = getSomosUsuarioRemoto().consultar(bean.getObjeto().getId());
+            obj.setListaAccesos(getSomosUsuarioRemoto().consultarAccesos(obj.getId()));
+            bean.setObjeto(obj);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

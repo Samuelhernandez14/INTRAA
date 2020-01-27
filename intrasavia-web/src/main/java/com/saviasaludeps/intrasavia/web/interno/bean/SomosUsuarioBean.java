@@ -119,12 +119,30 @@ public class SomosUsuarioBean extends Url {
         procesoFinal();
     }
 
-    public void ver(int _id) {
-        getObjeto().setId(_id);
+    public void ver(int id) {
+        getObjeto().setId(id);
         super.setAccion(ACCION_VER);
         getSomosUsuarioServicio().Accion(this);
         RequestContext.getCurrentInstance().update("frmVer:panelVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        procesoFinal();
+    }
+
+    public void verOperaciones(int id) {
+        getObjeto().setId(id);
+        super.setAccion(ACCION_ADICIONAL_1);
+        getSomosUsuarioServicio().Accion(this);
+        RequestContext.getCurrentInstance().update("frmVerOperaciones");
+        RequestContext.getCurrentInstance().execute("PF('dialogoVerOperaciones').show()");
+        procesoFinal();
+    }
+    
+    public void verAccesos(int id) {
+        getObjeto().setId(id);
+        super.setAccion(ACCION_ADICIONAL_2);
+        getSomosUsuarioServicio().Accion(this);
+        RequestContext.getCurrentInstance().update("frmVerAccesos");
+        RequestContext.getCurrentInstance().execute("PF('dialogoVerAccesos').show()");
         procesoFinal();
     }
 

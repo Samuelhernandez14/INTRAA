@@ -6,6 +6,8 @@
 package com.saviasaludeps.intrasavia.externo.negocio.integra;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.interno.SomosAcceso;
+import com.saviasaludeps.intrasavia.dominio.interno.SomosOperacion;
 import com.saviasaludeps.intrasavia.dominio.interno.SomosUsuario;
 import java.util.List;
 
@@ -20,5 +22,9 @@ public interface SomosUsuarioRemoto {
     List<SomosUsuario> consultarLista(ParamConsulta paramConsulta) throws Exception;
     
     SomosUsuario consultar(int id) throws Exception;
+    
+    List<SomosOperacion> consultarOperaciones(int usuarioId) throws Exception;
+    
+    List<SomosAcceso> consultarAccesos(int usuarioId) throws Exception;
     
 }
