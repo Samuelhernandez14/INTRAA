@@ -24,42 +24,42 @@
                              rowsPerPageTemplate="5,10,30,50,100" 
                              emptyMessage="No se encontraron registros">
 
-                    <p:column headerText="Usuario" filterBy="#{obj.usuario}">
+                    <p:column headerText="Usuario" filterBy="#{obj.usuario}" sortBy="#{obj.usuario}">
                         <f:facet name="filter">
                             <p:inputText label="Usuario" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.usuario}" />
                     </p:column>
-                    <p:column headerText="Tipo Usuario" filterBy="#{obj.tipoUsuario}">
+                    <p:column headerText="Tipo Usuario" filterBy="#{obj.tipoUsuario}" sortBy="#{obj.tipoUsuario}">
                         <f:facet name="filter">
                             <p:inputText label="Tipo Usuario" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.tipoUsuario}" title="#{obj.tipoUsuario}" />
                     </p:column>
-                    <p:column headerText="Tipo Documento" filterBy="#{obj.tipoDocumento}">
+                    <p:column headerText="Tipo Documento" filterBy="#{obj.tipoDocumento}" sortBy="#{obj.tipoDocumento}">
                         <f:facet name="filter">
                             <p:inputText label="Tipo Documento" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.tipoDocumento}" title="#{obj.tipoDocumento}" />
                     </p:column>
-                    <p:column headerText="Documento" filterBy="#{obj.documento}">
+                    <p:column headerText="Documento" filterBy="#{obj.documento}" sortBy="#{obj.documento}">
                         <f:facet name="filter">
                             <p:inputText label="Documento" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.documento}" title="#{obj.documento}" />
                     </p:column>
-                    <p:column headerText="Nombre" filterBy="#{obj.nombre}">
+                    <p:column headerText="Nombre" filterBy="#{obj.nombre}" sortBy="#{obj.nombre}">
                         <f:facet name="filter">
                             <p:inputText label="Nombre" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.nombre}" title="#{obj.nombre}" />
                     </p:column>
-                    <p:column headerText="Último Acceso">
+                    <p:column headerText="Último Acceso" sortBy="#{obj.fechaHoraUltimoAcceso}">
                         <h:outputText value="#{obj.fechaHoraUltimoAcceso}" title="#{obj.fechaHoraUltimoAcceso}">
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
                         </h:outputText>
                     </p:column>
-                    <p:column headerText="Registro">
+                    <p:column headerText="Registro" sortBy="#{obj.fechaHoraRegistro}">
                         <h:outputText value="#{obj.fechaHoraRegistro}" title="#{obj.fechaHoraRegistro}">
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
                         </h:outputText>
