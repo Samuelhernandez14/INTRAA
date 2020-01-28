@@ -9,6 +9,7 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.interno.SomosUsuario;
 import com.saviasaludeps.intrasavia.web.interno.servicio.SomosUsuarioServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
@@ -30,6 +31,9 @@ public class SomosUsuarioBean extends Url {
     private SomosUsuario objeto;
     private List<SomosUsuario> registros;
     private LazyDataModel<SomosUsuario> lazySomosUsuario;
+    
+    private List<String> listaTiposDocumento = new ArrayList();
+    private List<String> listaTiposUsuario = new ArrayList();
 
     public SomosUsuarioBean() {
         this.objeto = new SomosUsuario();
@@ -104,6 +108,22 @@ public class SomosUsuarioBean extends Url {
 
     public void setLazySomosUsuario(LazyDataModel<SomosUsuario> lazySomosUsuario) {
         this.lazySomosUsuario = lazySomosUsuario;
+    }
+
+    public List<String> getListaTiposDocumento() {
+        return listaTiposDocumento;
+    }
+
+    public void setListaTiposDocumento(List<String> listaTiposDocumento) {
+        this.listaTiposDocumento = listaTiposDocumento;
+    }
+
+    public List<String> getListaTiposUsuario() {
+        return listaTiposUsuario;
+    }
+
+    public void setListaTiposUsuario(List<String> listaTiposUsuario) {
+        this.listaTiposUsuario = listaTiposUsuario;
     }
 
     public SomosUsuarioServicioIface getSomosUsuarioServicio() {

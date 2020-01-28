@@ -192,6 +192,46 @@ public class SomosUsuarioServicio extends GenericoServicio implements SomosUsuar
         }
         return listResult;
     }
+    
+    @Override
+    public List<String> consultarTiposUsuario() throws Exception {
+        List<String> listResult = new ArrayList();
+        try {
+            String strQuery = "SELECT DISTINCT su.tipoUsuario FROM SomosUsuarios su "
+                    + "ORDER BY su.tipoUsuario";
+            List<String> list = getEntityManager().createQuery(strQuery).getResultList();
+            for (String str : list) {
+                listResult.add(str);
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+    
+    @Override
+    public List<String> consultarTiposDocumeto() throws Exception {
+        List<String> listResult = new ArrayList();
+        try {
+            String strQuery = "SELECT DISTINCT su.tipoDocumento FROM SomosUsuarios su "
+                    + "ORDER BY su.tipoDocumento";
+            List<String> list = getEntityManager().createQuery(strQuery).getResultList();
+            for (String str : list) {
+                listResult.add(str);
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
 
     public static SomosUsuario castEntidadNegocio(SomosUsuarios per) {
         SomosUsuario obj = new SomosUsuario();

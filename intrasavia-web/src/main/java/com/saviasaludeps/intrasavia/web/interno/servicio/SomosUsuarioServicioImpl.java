@@ -98,7 +98,8 @@ public class SomosUsuarioServicioImpl extends AccionesBO implements SomosUsuario
     @Override
     public void cargaInicial(SomosUsuarioBean bean) {
         try {
-            
+            bean.setListaTiposDocumento(getSomosUsuarioRemoto().consultarTiposDocumeto());
+            bean.setListaTiposUsuario(getSomosUsuarioRemoto().consultarTiposUsuario());
         } catch (Exception ex) {
 
         }

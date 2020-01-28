@@ -27,4 +27,8 @@ public interface SomosUsuarioRemoto {
     
     List<SomosAcceso> consultarAccesos(int usuarioId) throws Exception;
     
+    List<String> consultarTiposUsuario() throws Exception;
+    
+    List<String> consultarTiposDocumeto() throws Exception;
+    
 }
