@@ -679,7 +679,8 @@ public class ContratoIpsServicio extends GenericoServicio implements ContratoIps
             obj.setObsServicio(ent.getObsServicio());
             obj.setEstado(ent.getEstado());
             try {
-                Long res = ent.getValorContratado() * ent.getPorcVariacion().longValue();
+                Long res = ent.getValorContratado() * ent.getPorcVariacion().longValue() ;
+                res = res != 0 ? res / 100 : res;
                 obj.setValorTotal(ent.getValorContratado() + res);
             } catch (Exception e) {
                 obj.setValorTotal(new Long(0));
