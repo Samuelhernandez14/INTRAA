@@ -111,68 +111,72 @@
 
             <p:dialog header="Ver Operaciones" widgetVar="dialogoVerOperaciones" appendTo="@(body)" modal="true">
                 <h:form id="frmVerOperaciones">
-                    
 
-                        <p:dataTable id="detalles" widgetVar="operaciones" var="operacion" value="#{somosUsuarioBean.objeto.listaOperaciones}" scrollable="true"  style="margin-bottom:20px">
-                            <f:facet name="header">
-                                Operaciones
-                            </f:facet>
-                            <p:column headerText="Operación">
-                                <h:outputText value="#{operacion.operacion}" />
-                            </p:column>
-                            <p:column headerText="Rol">
-                                <h:outputText value="#{operacion.rol}" />
-                            </p:column>
-                            <p:column headerText="Menú">
-                                <h:outputText value="#{operacion.padre}" />
-                            </p:column>
-                            <p:column headerText="Sub-Menú">
-                                <h:outputText value="#{operacion.menu}" />
-                            </p:column>
-                            <p:column headerText="Activo">
-                                <h:outputText value="#{operacion.activoStr}" />
-                            </p:column>
-                            <p:column headerText="F.H. Activo">
-                                <h:outputText value="#{operacion.fechaHoraActivo}" />
-                            </p:column>
-                            <p:column headerText="F.H. Inactivo">
-                                <h:outputText value="#{operacion.fechaHoraInactivo}" />
-                            </p:column>
-                        </p:dataTable>
 
-                        <f:facet name="footer">
-                            <p:row>
-                                <p:column colspan="4" style="text-align: center">
-                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVerOperaciones').hide()" immediate="true"/>
-                                </p:column>
-                            </p:row>
+                    <p:dataTable id="detalles" widgetVar="operaciones" var="operacion" value="#{somosUsuarioBean.objeto.listaOperaciones}" scrollable="true"  style="margin-bottom:20px">
+                        <f:facet name="header">
+                            Operaciones
                         </f:facet>
-                    
+                        <p:column headerText="Operación" filterBy="#{operacion.operacion}" sortBy="#{operacion.operacion}">
+                            <h:outputText value="#{operacion.operacion}" />
+                        </p:column>
+                        <p:column headerText="Rol" filterBy="#{operacion.rol}" sortBy="#{operacion.rol}">
+                            <h:outputText value="#{operacion.rol}" />
+                        </p:column>
+                        <p:column headerText="Menú" filterBy="#{operacion.padre}" sortBy="#{operacion.padre}">
+                            <h:outputText value="#{operacion.padre}" />
+                        </p:column>
+                        <p:column headerText="Sub-Menú" filterBy="#{operacion.menu}" sortBy="#{operacion.menu}">
+                            <h:outputText value="#{operacion.menu}" />
+                        </p:column>
+                        <p:column headerText="Activo" filterBy="#{operacion.activo}" sortBy="#{operacion.activo}">
+                            <h:outputText value="#{operacion.activoStr}" />
+                        </p:column>
+                        <p:column headerText="F.H. Activo" filterBy="#{operacion.fechaHoraActivo}" sortBy="#{operacion.fechaHoraActivo}">
+                            <h:outputText value="#{operacion.fechaHoraActivo}">
+                                <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                            </h:outputText>
+                        </p:column>
+                        <p:column headerText="F.H. Inactivo" filterBy="#{operacion.fechaHoraInactivo}" sortBy="#{operacion.fechaHoraInactivo}">
+                            <h:outputText value="#{operacion.fechaHoraInactivo}">
+                                <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                            </h:outputText>
+                        </p:column>
+                    </p:dataTable>
+
+                    <f:facet name="footer">
+                        <p:row>
+                            <p:column colspan="4" style="text-align: center">
+                                <p:commandButton value="Salir" type="button" onclick="PF('dialogoVerOperaciones').hide()" immediate="true"/>
+                            </p:column>
+                        </p:row>
+                    </f:facet>
+
                 </h:form>
             </p:dialog>
 
             <p:dialog header="Ver Accesos" widgetVar="dialogoVerAccesos" appendTo="@(body)" modal="true">
                 <h:form id="frmVerAccesos">
-                    
 
-                        <p:dataTable id="detalles" widgetVar="Accesos" var="acceso" value="#{somosUsuarioBean.objeto.listaAccesos}" scrollable="true"  style="margin-bottom:20px">
-                            <f:facet name="header">
-                                Accesos
-                            </f:facet>
-                            <p:column headerText="Fecha Hora Acceso">
-                                <h:outputText value="#{acceso.fechaHoraAcceso}" />
-                            </p:column>
-                        </p:dataTable>
-
-                        <f:facet name="footer">
-                            <p:row>
-                                <p:column colspan="4" style="text-align: center">
-                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVerAccesos').hide()" immediate="true"/>
-                                </p:column>
-                            </p:row>
+                    <p:dataTable id="detalles" widgetVar="Accesos" var="acceso" value="#{somosUsuarioBean.objeto.listaAccesos}" scrollable="true"  style="margin-bottom:20px">
+                        <f:facet name="header">
+                            Accesos
                         </f:facet>
-                        
-                    
+                        <p:column headerText="Fecha Hora Acceso" filterBy="#{acceso.fechaHoraAcceso}" sortBy="#{acceso.fechaHoraAcceso}">
+                            <h:outputText value="#{acceso.fechaHoraAcceso}">
+                                <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                            </h:outputText>
+                        </p:column>
+                    </p:dataTable>
+
+                    <f:facet name="footer">
+                        <p:row>
+                            <p:column colspan="4" style="text-align: center">
+                                <p:commandButton value="Salir" type="button" onclick="PF('dialogoVerAccesos').hide()" immediate="true"/>
+                            </p:column>
+                        </p:row>
+                    </f:facet>
+
                 </h:form>
             </p:dialog>
 
