@@ -141,7 +141,7 @@
                         <h:outputText value="#{obj.contacto.municipio.nomMunicipio}" />
                     </p:column>
 
-                    <p:column width="200" headerText="Persona que reporta" sortBy="#{obj.contacto.vinculo} - #{obj.contacto.nomQuienReporta}" filterBy="#{obj.contacto.vinculo} - #{obj.contacto.nomQuienReporta}">
+                    <p:column width="200" headerText="Persona que reporta" sortBy="#{obj.contacto.nomQuienReporta}" filterBy="#{obj.contacto.nomQuienReporta}">
                         <f:facet name="filter">
                             <p:inputText label="Persona que reporta" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
