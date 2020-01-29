@@ -113,7 +113,7 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
                             strQuery += "AND c.codServicio LIKE '" + (String) e.getValue() + "%' ";
                             break;
                         case "descrServicio":
-                            strQuery += "AND c.descrServicio LIKE '" + (String) e.getValue() + "%' ";
+                            strQuery += "AND c.descrServicio LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "cantidadAut":
                             strQuery += "AND c.cantidadAut LIKE '" + (String) e.getValue() + "%' ";
@@ -199,7 +199,7 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
                             strQuery += "AND c.codServicio LIKE '" + (String) e.getValue() + "%' ";
                             break;
                         case "descrServicio":
-                            strQuery += "AND c.descrServicio LIKE '" + (String) e.getValue() + "%' ";
+                            strQuery += "AND c.descrServicio LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "cantidadAut":
                             strQuery += "AND c.cantidadAut LIKE '" + (String) e.getValue() + "%' ";
