@@ -62,6 +62,12 @@ public class PqrsfServicio extends GenericoServicio implements PqrsfLocal, Pqrsf
                         case "radicado":
                             strQuery += "AND c.radicado LIKE '" + (String) e.getValue() + "%' ";
                             break;
+                        case "afiliado.documento":
+                            strQuery += "AND p.documento LIKE  '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "numeroRadicado":
+                            strQuery += "AND c.radicado LIKE '" + (String) e.getValue() + "%' ";
+                            break;
                     }
                 }
             }
@@ -143,6 +149,12 @@ public class PqrsfServicio extends GenericoServicio implements PqrsfLocal, Pqrsf
                             strQuery += "AND c.id LIKE '" + (String) e.getValue() + "%' ";
                             break;
                         case "radicado":
+                            strQuery += "AND c.radicado LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "afiliado.documento":
+                            strQuery += "AND p.documento LIKE  '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "numeroRadicado":
                             strQuery += "AND c.radicado LIKE '" + (String) e.getValue() + "%' ";
                             break;
                     }
