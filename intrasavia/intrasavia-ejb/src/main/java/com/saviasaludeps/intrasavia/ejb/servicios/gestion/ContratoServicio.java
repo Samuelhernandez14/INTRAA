@@ -97,7 +97,7 @@ public class ContratoServicio extends GenericoServicio implements ContratoLocal,
             }
             strQuery += "ORDER BY ";
             if (paramConsulta.getOrden() != null) {
-                strQuery += "s." + paramConsulta.getOrden() + " "
+                strQuery += "c." + paramConsulta.getOrden() + " "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             } else {
                 strQuery += "c.fechaInicio DESC";
