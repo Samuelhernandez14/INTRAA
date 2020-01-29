@@ -35,25 +35,28 @@ public class RolServicio extends GenericoServicio implements RolRemoto {
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(u) FROM Roles u "
+            String strQuery = "SELECT COUNT(r) FROM Roles r "
                     + "WHERE 1 = 1 ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "usuario":
-                            strQuery += "AND u.usuario LIKE '" + (String) e.getValue() + "%' ";
+                            strQuery += "AND r.usuario LIKE '" + (String) e.getValue() + "%' ";
                             break;
                         case "correoElectronico":
-                            strQuery += "AND u.correoElectronico LIKE '" + (String) e.getValue() + "%' ";
+                            strQuery += "AND r.correoElectronico LIKE '" + (String) e.getValue() + "%' ";
                             break;
                         case "nombre":
-                            strQuery += "AND u.nombre LIKE '" + (String) e.getValue() + "%' ";
+                            strQuery += "AND r.nombre LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "activo":
-                            strQuery += "AND u.activo = " + (String) e.getValue() + " ";
+                            strQuery += "AND r.activo = " + (String) e.getValue() + " ";
                             break;
                         case "perfil.id":
                             strQuery += "AND p.id = " + (String) e.getValue() + " ";
+                            break;                 
+                        case "descripcion":
+                            strQuery += "AND r.descripcion LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                     }
                 }
@@ -80,26 +83,29 @@ public class RolServicio extends GenericoServicio implements RolRemoto {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "usuario":
-                            strQuery += "AND u.usuario LIKE '" + (String) e.getValue() + "%' ";
+                            strQuery += "AND r.usuario LIKE '" + (String) e.getValue() + "%' ";
                             break;
                         case "correoElectronico":
-                            strQuery += "AND u.correoElectronico LIKE '" + (String) e.getValue() + "%' ";
+                            strQuery += "AND r.correoElectronico LIKE '" + (String) e.getValue() + "%' ";
                             break;
                         case "nombre":
-                            strQuery += "AND u.nombre LIKE '" + (String) e.getValue() + "%' ";
+                            strQuery += "AND r.nombre LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "activo":
-                            strQuery += "AND u.activo = " + (String) e.getValue() + " ";
+                            strQuery += "AND r.activo = " + (String) e.getValue() + " ";
                             break;
                         case "perfil.id":
                             strQuery += "AND p.id = " + (String) e.getValue() + " ";
+                            break;
+                        case "descripcion":
+                            strQuery += "AND r.descripcion LIKE  '%" + (String) e.getValue() + "%' ";
                             break;
                     }
                 }
             }
             strQuery += "ORDER BY ";
             if (paramConsulta.getOrden() != null) {
-                strQuery += "u." + paramConsulta.getOrden() + " "
+                strQuery += "r." + paramConsulta.getOrden() + " "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             } else {
 
