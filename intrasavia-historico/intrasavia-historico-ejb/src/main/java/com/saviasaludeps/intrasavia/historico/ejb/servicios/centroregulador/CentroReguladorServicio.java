@@ -112,6 +112,9 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
                         case "contacto.nomUsuario":
                             strQuery += "AND c.idContacto.nomUsuario LIKE '" + (String) e.getValue() + "%' ";
                             break;
+                        case "contacto.nomQuienReporta":
+                            strQuery += " AND c.idContacto.nomQuienReporta LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
                     }
                 }
             }
@@ -174,6 +177,9 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
                             break;
                         case "contacto.nomUsuario":
                             strQuery += "AND c.idContacto.nomUsuario LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+                        case "contacto.nomQuienReporta":
+                            strQuery += " AND c.idContacto.nomQuienReporta LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                     }
                 }
