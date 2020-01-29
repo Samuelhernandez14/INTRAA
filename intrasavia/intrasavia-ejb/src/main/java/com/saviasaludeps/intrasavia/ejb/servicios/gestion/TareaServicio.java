@@ -72,6 +72,9 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                         case "avance":
                             strQuery += "AND t.avance = " + (String) e.getValue() + " ";
                             break;
+                        case "recurrencia":
+                            strQuery += " AND t.recurrencia = " + (String) e.getValue() + " ";
+                            break;
                     }
                 }
             }
@@ -130,6 +133,9 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                             break;
                         case "avance":
                             strQuery += "AND t.avance = " + (String) e.getValue() + " ";
+                            break;
+                        case "recurrencia":
+                            strQuery += " AND t.recurrencia = " + (String) e.getValue() + " ";
                             break;
                     }
                 }
