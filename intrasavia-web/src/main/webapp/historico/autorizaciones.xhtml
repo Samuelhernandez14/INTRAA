@@ -286,7 +286,7 @@
                                     <h:outputText value="#{obj.tipoAnexo.nomTipoAnexo}" />
                                 </p:column>
 
-                                <p:column  headerText="Ruta del anexo">
+                                <p:column  headerText="Adjunto">
                                     <p:commandButton rendered="#{autorizacionBean.accionAdicional2}" value="Descargar" title="Descargar" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
                                         <p:fileDownload value="#{autorizacionBean.descargarAdjunto(obj.rutAnexo, obj.nomAnexo)}" />
                                     </p:commandButton>
