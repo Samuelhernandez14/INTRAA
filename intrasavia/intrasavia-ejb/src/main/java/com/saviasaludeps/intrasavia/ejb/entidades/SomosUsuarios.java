@@ -28,7 +28,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author Admin}
  */
 @Entity
 @Table(name = "somos_usuarios")
@@ -41,6 +41,9 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "SomosUsuarios.findByTipoUsuario", query = "SELECT s FROM SomosUsuarios s WHERE s.tipoUsuario = :tipoUsuario")
     , @NamedQuery(name = "SomosUsuarios.findByTipoDocumento", query = "SELECT s FROM SomosUsuarios s WHERE s.tipoDocumento = :tipoDocumento")
     , @NamedQuery(name = "SomosUsuarios.findByDocumento", query = "SELECT s FROM SomosUsuarios s WHERE s.documento = :documento")
+    , @NamedQuery(name = "SomosUsuarios.findByActivo", query = "SELECT s FROM SomosUsuarios s WHERE s.activo = :activo")
+    , @NamedQuery(name = "SomosUsuarios.findByFechaHoraActivo", query = "SELECT s FROM SomosUsuarios s WHERE s.fechaHoraActivo = :fechaHoraActivo")
+    , @NamedQuery(name = "SomosUsuarios.findByFechaHoraInactivo", query = "SELECT s FROM SomosUsuarios s WHERE s.fechaHoraInactivo = :fechaHoraInactivo")
     , @NamedQuery(name = "SomosUsuarios.findByFechaHoraRegistro", query = "SELECT s FROM SomosUsuarios s WHERE s.fechaHoraRegistro = :fechaHoraRegistro")
     , @NamedQuery(name = "SomosUsuarios.findByFechaHoraUltimoAcceso", query = "SELECT s FROM SomosUsuarios s WHERE s.fechaHoraUltimoAcceso = :fechaHoraUltimoAcceso")})
 public class SomosUsuarios implements Serializable {
@@ -74,6 +77,14 @@ public class SomosUsuarios implements Serializable {
     @Size(min = 1, max = 32)
     @Column(name = "documento")
     private String documento;
+    @Column(name = "activo")
+    private Boolean activo;
+    @Column(name = "fecha_hora_activo")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaHoraActivo;
+    @Column(name = "fecha_hora_inactivo")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaHoraInactivo;
     @Column(name = "fecha_hora_registro")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraRegistro;
@@ -146,6 +157,30 @@ public class SomosUsuarios implements Serializable {
 
     public void setDocumento(String documento) {
         this.documento = documento;
+    }
+
+    public Boolean getActivo() {
+        return activo;
+    }
+
+    public void setActivo(Boolean activo) {
+        this.activo = activo;
+    }
+
+    public Date getFechaHoraActivo() {
+        return fechaHoraActivo;
+    }
+
+    public void setFechaHoraActivo(Date fechaHoraActivo) {
+        this.fechaHoraActivo = fechaHoraActivo;
+    }
+
+    public Date getFechaHoraInactivo() {
+        return fechaHoraInactivo;
+    }
+
+    public void setFechaHoraInactivo(Date fechaHoraInactivo) {
+        this.fechaHoraInactivo = fechaHoraInactivo;
     }
 
     public Date getFechaHoraRegistro() {
