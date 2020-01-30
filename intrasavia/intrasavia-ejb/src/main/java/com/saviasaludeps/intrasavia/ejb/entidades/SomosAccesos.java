@@ -25,7 +25,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rpalacios
+ * @author Admin}
  */
 @Entity
 @Table(name = "somos_accesos")
@@ -33,7 +33,8 @@ import javax.xml.bind.annotation.XmlRootElement;
 @NamedQueries({
     @NamedQuery(name = "SomosAccesos.findAll", query = "SELECT s FROM SomosAccesos s")
     , @NamedQuery(name = "SomosAccesos.findById", query = "SELECT s FROM SomosAccesos s WHERE s.id = :id")
-    , @NamedQuery(name = "SomosAccesos.findByFechaHoraAcceso", query = "SELECT s FROM SomosAccesos s WHERE s.fechaHoraAcceso = :fechaHoraAcceso")})
+    , @NamedQuery(name = "SomosAccesos.findByFechaHoraAcceso", query = "SELECT s FROM SomosAccesos s WHERE s.fechaHoraAcceso = :fechaHoraAcceso")
+    , @NamedQuery(name = "SomosAccesos.findByTipo", query = "SELECT s FROM SomosAccesos s WHERE s.tipo = :tipo")})
 public class SomosAccesos implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -47,6 +48,10 @@ public class SomosAccesos implements Serializable {
     @Column(name = "fecha_hora_acceso")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraAcceso;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "tipo")
+    private int tipo;
     @JoinColumn(name = "somos_usuarios_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private SomosUsuarios somosUsuariosId;
@@ -58,9 +63,10 @@ public class SomosAccesos implements Serializable {
         this.id = id;
     }
 
-    public SomosAccesos(Integer id, Date fechaHoraAcceso) {
+    public SomosAccesos(Integer id, Date fechaHoraAcceso, int tipo) {
         this.id = id;
         this.fechaHoraAcceso = fechaHoraAcceso;
+        this.tipo = tipo;
     }
 
     public Integer getId() {
@@ -77,6 +83,14 @@ public class SomosAccesos implements Serializable {
 
     public void setFechaHoraAcceso(Date fechaHoraAcceso) {
         this.fechaHoraAcceso = fechaHoraAcceso;
+    }
+
+    public int getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(int tipo) {
+        this.tipo = tipo;
     }
 
     public SomosUsuarios getSomosUsuariosId() {
