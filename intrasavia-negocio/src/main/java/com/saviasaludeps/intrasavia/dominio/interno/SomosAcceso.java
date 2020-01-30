@@ -14,7 +14,12 @@ import java.util.Date;
  */
 public class SomosAcceso implements Serializable {
 
+    public static final int TIPO_ACCESOS = 0;
+    public static final int TIPO_ACTIVO = 1;
+    public static final int TIPO_INACTIVO = 2;
+
     private Integer id;
+    private int tipo;
     private SomosUsuario somosUsuariosId;
     private Date fechaHoraAcceso;
 
@@ -27,6 +32,27 @@ public class SomosAcceso implements Serializable {
 
     public Integer getId() {
         return id;
+    }
+
+    public int getTipo() {
+        return tipo;
+    }
+
+    public String getTipoStr() {
+        switch (tipo) {
+            case TIPO_ACCESOS:
+                return "Acceso";
+            case TIPO_ACTIVO:
+                return "Activo";
+            case TIPO_INACTIVO:
+                return "Inactivo";
+            default:
+                return "";
+        }
+    }
+
+    public void setTipo(int tipo) {
+        this.tipo = tipo;
     }
 
     public void setId(Integer id) {
@@ -48,5 +74,5 @@ public class SomosAcceso implements Serializable {
     public void setFechaHoraAcceso(Date fechaHoraAcceso) {
         this.fechaHoraAcceso = fechaHoraAcceso;
     }
-    
+
 }

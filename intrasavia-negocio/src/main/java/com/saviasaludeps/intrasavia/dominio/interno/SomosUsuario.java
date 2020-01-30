@@ -14,13 +14,14 @@ import java.util.List;
  * @author rpalacios
  */
 public class SomosUsuario implements Serializable {
-    
-    private Integer id;    
+
+    private Integer id;
     private String usuario;
     private String nombre;
     private String tipoUsuario;
     private String tipoDocumento;
     private String documento;
+    private boolean activo;
     private Date fechaHoraRegistro;
     private Date fechaHoraUltimoAcceso;
     private List<SomosAcceso> listaAccesos;
@@ -81,6 +82,18 @@ public class SomosUsuario implements Serializable {
         this.documento = documento;
     }
 
+    public boolean isActivo() {
+        return activo;
+    }
+
+    public String getActivoStr() {
+        return (activo) ? "SI" : "NO";
+    }
+
+    public void setActivo(boolean activo) {
+        this.activo = activo;
+    }
+
     public Date getFechaHoraRegistro() {
         return fechaHoraRegistro;
     }
@@ -117,5 +130,5 @@ public class SomosUsuario implements Serializable {
     public String toString() {
         return "SomosUsuario{" + "id=" + id + ", usuario=" + usuario + ", nombre=" + nombre + ", tipoDocumento=" + tipoDocumento + ", documento=" + documento + ", fechaHoraRegistro=" + fechaHoraRegistro + ", fechaHoraUltimoAcceso=" + fechaHoraUltimoAcceso + '}';
     }
-    
+
 }

@@ -57,6 +57,9 @@ public class SomosUsuarioServicio extends GenericoServicio implements SomosUsuar
                         case "nombre":
                             strQuery += "AND su.nombre LIKE '%" + e.getValue() + "%' ";
                             break;
+                        case "activo":
+                            strQuery += "AND su.activo = " + e.getValue() + " ";
+                            break;
                     }
                 }
             }
@@ -95,6 +98,9 @@ public class SomosUsuarioServicio extends GenericoServicio implements SomosUsuar
                             break;
                         case "nombre":
                             strQuery += "AND su.nombre LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "activo":
+                            strQuery += "AND su.activo = " + e.getValue() + " ";
                             break;
                     }
                 }

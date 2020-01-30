@@ -60,6 +60,16 @@
                         </f:facet>
                         <h:outputText value="#{obj.nombre}" title="#{obj.nombre}" />
                     </p:column>
+                        <p:column headerText="Activo" filterBy="#{operacion.activo}" sortBy="#{operacion.activo}">
+                            <f:facet name="filter">
+                                <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItem itemLabel="SI" itemValue="#{true}" />
+                                    <f:selectItem itemLabel="NO" itemValue="#{false}" />
+                                </p:selectOneMenu>
+                            </f:facet>
+                            <h:outputText value="#{obj.activoStr}" />
+                        </p:column>
                     <p:column headerText="Último Acceso" sortBy="#{obj.fechaHoraUltimoAcceso}">
                         <h:outputText value="#{obj.fechaHoraUltimoAcceso}" title="#{obj.fechaHoraUltimoAcceso}">
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
@@ -77,7 +87,7 @@
                         </f:facet>    
                         <p:commandButton rendered="#{somosUsuarioBean.accionVer}" title="Ver" actionListener="#{somosUsuarioBean.ver(obj.id)}" icon="ui-icon-search"/>
                         <p:commandButton rendered="#{somosUsuarioBean.accionAdicional1}" title="Ver Operaciones" actionListener="#{somosUsuarioBean.verOperaciones(obj.id)}" icon="ui-icon-script"/>
-                        <p:commandButton rendered="#{somosUsuarioBean.accionAdicional2}" title="Ver Accesos" actionListener="#{somosUsuarioBean.verAccesos(obj.id)}" icon="ui-icon-contact"/>
+                        <p:commandButton rendered="#{somosUsuarioBean.accionAdicional2}" title="Ver Transacciones" actionListener="#{somosUsuarioBean.verAccesos(obj.id)}" icon="ui-icon-contact"/>
                     </p:column>
 
                 </p:dataTable>
@@ -137,12 +147,12 @@
                         </p:column>
                         <p:column headerText="Activo" filterBy="#{operacion.activo}" sortBy="#{operacion.activo}">
                             <f:facet name="filter">
-                            <p:selectOneMenu onchange="PF('operaciones').filter()" style="width: 85%;" >
-                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItem itemLabel="SI" itemValue="#{true}" />
-                                <f:selectItem itemLabel="NO" itemValue="#{false}" />
-                            </p:selectOneMenu>
-                        </f:facet>
+                                <p:selectOneMenu onchange="PF('operaciones').filter()" style="width: 85%;" >
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItem itemLabel="SI" itemValue="#{true}" />
+                                    <f:selectItem itemLabel="NO" itemValue="#{false}" />
+                                </p:selectOneMenu>
+                            </f:facet>
                             <h:outputText value="#{operacion.activoStr}" />
                         </p:column>
                         <p:column headerText="F.H. Activo" filterBy="#{operacion.fechaHoraActivo}" sortBy="#{operacion.fechaHoraActivo}">
@@ -168,14 +178,25 @@
                 </h:form>
             </p:dialog>
 
-            <p:dialog header="Ver Accesos" widgetVar="dialogoVerAccesos" appendTo="@(body)" modal="true">
+            <p:dialog header="Ver Transacciones" widgetVar="dialogoVerAccesos" appendTo="@(body)" modal="true">
                 <h:form id="frmVerAccesos">
 
-                    <p:dataTable id="detalles" widgetVar="Accesos" var="acceso" value="#{somosUsuarioBean.objeto.listaAccesos}" scrollable="true"  style="margin-bottom:20px">
+                    <p:dataTable id="accesos" widgetVar="accesos" var="acceso" value="#{somosUsuarioBean.objeto.listaAccesos}" scrollable="true"  style="margin-bottom:20px">
                         <f:facet name="header">
-                            Accesos
+                            Transacciones
                         </f:facet>
-                        <p:column headerText="Fecha Hora Acceso" filterBy="#{acceso.fechaHoraAcceso}" sortBy="#{acceso.fechaHoraAcceso}">
+                        <p:column headerText="Tipo Transacción" filterBy="#{acceso.tipoS}" sortBy="#{acceso.tipoStr}">
+                            <f:facet name="filter">
+                                <p:selectOneMenu onchange="PF('accesos').filter()" style="width: 85%;" >
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItem itemLabel="Acceso" itemValue="0" />
+                                    <f:selectItem itemLabel="Activo" itemValue="1" />
+                                    <f:selectItem itemLabel="Inactivo" itemValue="2" />
+                                </p:selectOneMenu>
+                            </f:facet>
+                            <h:outputText value="#{acceso.tipoStr}"/>
+                        </p:column>
+                        <p:column headerText="Fecha Hora" filterBy="#{acceso.fechaHoraAcceso}" sortBy="#{acceso.fechaHoraAcceso}">
                             <h:outputText value="#{acceso.fechaHoraAcceso}">
                                 <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
                             </h:outputText>
