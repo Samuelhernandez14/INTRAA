@@ -185,7 +185,7 @@
                         <f:facet name="header">
                             Transacciones
                         </f:facet>
-                        <p:column headerText="Tipo Transacción" filterBy="#{acceso.tipoS}" sortBy="#{acceso.tipoStr}">
+                        <p:column headerText="Tipo Transacción" filterBy="#{acceso.tipo}" sortBy="#{acceso.tipo}">
                             <f:facet name="filter">
                                 <p:selectOneMenu onchange="PF('accesos').filter()" style="width: 85%;" >
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />

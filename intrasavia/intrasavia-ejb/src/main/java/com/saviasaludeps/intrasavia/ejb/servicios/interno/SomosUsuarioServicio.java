@@ -247,6 +247,7 @@ public class SomosUsuarioServicio extends GenericoServicio implements SomosUsuar
         obj.setTipoDocumento(per.getTipoDocumento());
         obj.setDocumento(per.getDocumento());
         obj.setNombre(per.getNombre());
+        obj.setActivo(per.getActivo());
         obj.setFechaHoraUltimoAcceso(per.getFechaHoraUltimoAcceso());
         obj.setFechaHoraRegistro(per.getFechaHoraRegistro());
         return obj;
@@ -269,6 +270,7 @@ public class SomosUsuarioServicio extends GenericoServicio implements SomosUsuar
     public static SomosAcceso castEntidadNegocio(SomosAccesos per) {
         SomosAcceso obj = new SomosAcceso();
         obj.setId(per.getId());
+        obj.setTipo(per.getTipo());
         obj.setFechaHoraAcceso(per.getFechaHoraAcceso());
         return obj;
     }
