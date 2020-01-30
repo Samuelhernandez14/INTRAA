@@ -133,8 +133,8 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
                         case "ordenPaga":
                             strQuery += "AND c.ordenPaga LIKE '" + (String) e.getValue() + "%' ";
                             break;
-                        case "nombreSolicitante":
-                            strQuery += "AND c.nombreSolicitante LIKE '" + (String) e.getValue() + "%' ";
+                        case "usuarioAutoriza":
+                            strQuery += "AND c.usuarioAutoriza LIKE '" + (String) e.getValue() + "%' ";
                             break;
                         case "notaAuditor":
                             strQuery += "AND c.notaAuditor LIKE '" + (String) e.getValue() + "%' ";
@@ -219,8 +219,8 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
                         case "ordenPaga":
                             strQuery += "AND c.ordenPaga LIKE '" + (String) e.getValue() + "%' ";
                             break;
-                        case "nombreSolicitante":
-                            strQuery += "AND c.nombreSolicitante LIKE '" + (String) e.getValue() + "%' ";
+                        case "usuarioAutoriza":
+                            strQuery += "AND c.usuarioAutoriza LIKE '" + (String) e.getValue() + "%' ";
                             break;
                         case "notaAuditor":
                             strQuery += "AND c.notaAuditor LIKE '" + (String) e.getValue() + "%' ";
