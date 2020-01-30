@@ -226,14 +226,14 @@
                         <h:outputText value="#{obj.ordenPaga}" />
                     </p:column>
 
-                    <p:column width="120" headerText="Nombre del autorizador" sortBy="#{obj.nombreSolicitante}" filterBy="#{obj.nombreSolicitante}">
+                    <p:column width="120" headerText="Nombre del autorizador" sortBy="#{obj.usuarioAutoriza}" filterBy="#{obj.usuarioAutoriza}">
                         <f:facet name="filter">
                             <p:inputText label="Nombre del autorizador" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
                                         return false;
                                     }"  onchange="PF('tablaWidget').filter()" />
                         </f:facet>
-                        <h:outputText value="#{obj.nombreSolicitante}" />
+                        <h:outputText value="#{obj.usuarioAutoriza}" />
                     </p:column>
 
                     <p:column width="120" headerText="Notas de auditoria" sortBy="#{obj.notaAuditor}" filterBy="#{obj.notaAuditor}">
