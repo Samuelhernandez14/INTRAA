@@ -12,6 +12,18 @@
                 <p:toolbar>
                     <f:facet name="left" >
                         <span title="#{somosUsuarioBean.modulo.descripcion}">#{somosUsuarioBean.modulo.nombre}</span>
+                        <p:spacer width="30"/>                        
+                        <p:outputLabel value="Desde"/>
+                        <p:spacer width="5"/>
+                        <p:calendar id="fInicial" value="#{somosUsuarioBean.paramConsulta.parametroConsulta1}" style="width: 115px;" pattern="yyyy-MM-dd HH:mm">
+                            <p:ajax event="dateSelect" update="tablaRegistros"/>
+                        </p:calendar>
+                        <p:spacer width="10"/>                        
+                        <p:outputLabel value="Hasta"/>
+                        <p:spacer width="5"/>
+                        <p:calendar id="fFinal" value="#{somosUsuarioBean.paramConsulta.parametroConsulta2}" style="width: 115px;" pattern="yyyy-MM-dd HH:mm">
+                            <p:ajax event="dateSelect" update="tablaRegistros"/>
+                        </p:calendar>
                     </f:facet>
                     <f:facet name="right">
                         <p:commandButton rendered="#{somosUsuarioBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{somosUsuarioBean.refrescar}" icon="ui-icon-refresh"/>

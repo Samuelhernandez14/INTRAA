@@ -25,9 +25,10 @@ import java.sql.SQLException;
 @Stateless
 @Remote(AfiliadoRemoto.class)
 @Local(AfiliadoLocal.class)
-public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal, AfiliadoRemoto {    
-    
-     public Afiliado consultarAfiliado(String tipoDocumento, String numeroDocumento, BaseDatos baseDatos) throws Exception {
+public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal, AfiliadoRemoto {
+
+    @Override
+    public Afiliado consultarAfiliado(String tipoDocumento, String numeroDocumento, BaseDatos baseDatos) throws Exception {
         Afiliado afiliado = null;
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -68,7 +69,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
                     + "FROM v_afiliados "
                     + "WHERE tipo_documento_afiliado = '" + tipoDocumento + "' "
                     + "AND documento_afiliado = '" + numeroDocumento + "' "
-//                    + "AND (estado_afiliado = 'AC' OR estado_afiliado = 'RE' OR estado_afiliado = 'SU' OR estado_afiliado = '4') "
+                    //                    + "AND (estado_afiliado = 'AC' OR estado_afiliado = 'RE' OR estado_afiliado = 'SU' OR estado_afiliado = '4') "
                     + "AND (estado_afiliado = '1' OR estado_afiliado = '2' OR estado_afiliado = '3 ' OR estado_afiliado = '4') "
                     + "ORDER BY estado_afiliado ASC";
             pstmt = conn.prepareStatement(sql);
@@ -91,7 +92,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
                 try {
                     afiliado.setFechaNacimiento(rs.getDate("fechanacimiento"));
                 } catch (Exception e) {
-
+                    
                 }
                 afiliado.setDireccion(rs.getString("direccion_afiliado"));
                 afiliado.setTelefono(rs.getString("telefono"));
@@ -113,7 +114,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
                 try {
                     afiliado.setFechaCarnetizado(rs.getDate("fechacarnetizado"));
                 } catch (Exception e) {
-
+                    
                 }
 //                afiliado.setMunicipioContrato(rs.getString(""));
 //                afiliado.setCabezaFamiliaTipoDocumento(rs.getString(""));
@@ -122,17 +123,17 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
                 try {
                     afiliado.setFechaAfilSGSS(rs.getDate("fechaafilsgss"));
                 } catch (Exception e) {
-
+                    
                 }
                 try {
                     afiliado.setFechaAfiliadoAdministradora(rs.getDate("fechaafiliadoadministradora"));
                 } catch (Exception e) {
-
+                    
                 }
                 try {
                     afiliado.setFechaRetiro(rs.getDate("fecha_retiro"));
                 } catch (Exception e) {
-
+                    
                 }
 //                afiliado.setDiscapacidadTipo(rs.getString(""));
 //                afiliado.setEmail2(rs.getString(""));
@@ -161,7 +162,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
 //                    default:
 //                        break;
 //                }
-                   switch (rs.getString("estado_afiliado")) {
+                switch (rs.getString("estado_afiliado")) {
                     case "1":
                         afiliado.setEstadoAfiliadoCodigo(1);
                         afiliado.setEstadoAfiliadoDescripcion("ACTIVO");
@@ -188,7 +189,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
 //                afiliado.setParentescoCodigo(rs.getInt(""));
                 afiliado.setModeloLiquidacion(rs.getString("descr_liquidacion"));
                 int intRegimen = 2;
-                if(rs.getString("regimen").equals("Subsidiado")){
+                if (rs.getString("regimen").equals("Subsidiado")) {
                     intRegimen = 1;
                 }
                 afiliado.setPlanCodigo(intRegimen);
@@ -199,12 +200,12 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal,
                 try {
                     afiliado.setFechaRegistroSistema(rs.getDate("fecharegistrosistema"));
                 } catch (Exception e) {
-
+                    
                 }
                 try {
                     afiliado.setFechaActivacion(rs.getDate("fechaactivacion"));
                 } catch (Exception e) {
-
+                    
                 }
 //                afiliado.setEpsCodigo(rs.getString(""));
 //                afiliado.setRegionalCodigo(rs.getInt(""));

@@ -15,6 +15,7 @@ import com.saviasaludeps.intrasavia.ejb.entidades.SomosUsuariosOperaciones;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.externo.negocio.integra.SomosUsuarioRemoto;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import javax.ejb.Local;
@@ -22,6 +23,7 @@ import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
 import javax.persistence.Query;
+import javax.persistence.TemporalType;
 
 /**
  *
@@ -39,6 +41,14 @@ public class SomosUsuarioServicio extends GenericoServicio implements SomosUsuar
             String strQuery = "SELECT COUNT(su) "
                     + "FROM SomosUsuarios su "
                     + "WHERE 1 = 1 ";
+            if (paramConsulta.getParametroConsulta1() != null
+                    && paramConsulta.getParametroConsulta2() != null) {
+                strQuery += "AND su.fechaHoraUltimoAcceso BETWEEN :fh_inicio AND :fh_fin ";
+            } else if (paramConsulta.getParametroConsulta1() != null) {
+                strQuery += "AND su.fechaHoraUltimoAcceso >= :fh_inicio ";
+            } else if (paramConsulta.getParametroConsulta2() != null) {
+                strQuery += "AND su.fechaHoraUltimoAcceso <= :fh_fin ";
+            }
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -64,6 +74,15 @@ public class SomosUsuarioServicio extends GenericoServicio implements SomosUsuar
                 }
             }
             Query query = getEntityManager().createQuery(strQuery);
+            if (paramConsulta.getParametroConsulta1() != null
+                    && paramConsulta.getParametroConsulta2() != null) {
+                query.setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
+                query.setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
+            } else if (paramConsulta.getParametroConsulta1() != null) {
+                query.setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
+            } else if (paramConsulta.getParametroConsulta2() != null) {
+                query.setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
+            }
             cant = (int) (long) query.getSingleResult();
         } catch (NoResultException e) {
             cant = 0;
@@ -81,6 +100,14 @@ public class SomosUsuarioServicio extends GenericoServicio implements SomosUsuar
         try {
             String strQuery = "FROM SomosUsuarios su "
                     + "WHERE 1 = 1 ";
+            if (paramConsulta.getParametroConsulta1() != null
+                    && paramConsulta.getParametroConsulta2() != null) {
+                strQuery += "AND s.fechaHoraUltimoAcceso BETWEEN :fh_inicio AND :fh_fin ";
+            } else if (paramConsulta.getParametroConsulta1() != null) {
+                strQuery += "AND s.fechaHoraUltimoAcceso >= :fh_inicio ";
+            } else if (paramConsulta.getParametroConsulta2() != null) {
+                strQuery += "AND s.fechaHoraUltimoAcceso <= :fh_fin ";
+            }
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -113,12 +140,28 @@ public class SomosUsuarioServicio extends GenericoServicio implements SomosUsuar
                 strQuery += "su.fechaHoraRegistro ASC";
             }
             Query query = getEntityManager().createQuery(strQuery);
-            query.setFirstResult(paramConsulta.getPrimerRegistro());
-            query.setMaxResults(paramConsulta.getRegistrosPagina());
-            List<SomosUsuarios> list = query.getResultList();
+            if (paramConsulta.getParametroConsulta1() != null
+                    && paramConsulta.getParametroConsulta2() != null) {
+                query.setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
+                query.setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
+            } else if (paramConsulta.getParametroConsulta1() != null) {
+                query.setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
+            } else if (paramConsulta.getParametroConsulta2() != null) {
+                query.setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
+            }
+            List<SomosUsuarios> list = query
+                    .setFirstResult(paramConsulta.getPrimerRegistro())
+                    .setMaxResults(paramConsulta.getRegistrosPagina())
+                    .getResultList();
             for (SomosUsuarios per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
+//            query.setFirstResult(paramConsulta.getPrimerRegistro());
+//            query.setMaxResults(paramConsulta.getRegistrosPagina());
+//            List<SomosUsuarios> list = query.getResultList();
+//            for (SomosUsuarios per : list) {
+//                listResult.add(castEntidadNegocio(per));
+//            }
         } catch (NoResultException e) {
             listResult = new ArrayList();
         } catch (Exception e) {
@@ -176,7 +219,7 @@ public class SomosUsuarioServicio extends GenericoServicio implements SomosUsuar
         }
         return listResult;
     }
-    
+
     @Override
     public List<SomosAcceso> consultarAccesos(int usuarioId) throws Exception {
         List<SomosAcceso> listResult = new ArrayList();
@@ -198,7 +241,7 @@ public class SomosUsuarioServicio extends GenericoServicio implements SomosUsuar
         }
         return listResult;
     }
-    
+
     @Override
     public List<String> consultarTiposUsuario() throws Exception {
         List<String> listResult = new ArrayList();
@@ -218,7 +261,7 @@ public class SomosUsuarioServicio extends GenericoServicio implements SomosUsuar
         }
         return listResult;
     }
-    
+
     @Override
     public List<String> consultarTiposDocumeto() throws Exception {
         List<String> listResult = new ArrayList();
@@ -266,7 +309,7 @@ public class SomosUsuarioServicio extends GenericoServicio implements SomosUsuar
         obj.setFechaHoraInactivo(per.getFechaHoraInactivo());
         return obj;
     }
-    
+
     public static SomosAcceso castEntidadNegocio(SomosAccesos per) {
         SomosAcceso obj = new SomosAcceso();
         obj.setId(per.getId());
