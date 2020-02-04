@@ -286,12 +286,8 @@
                                 <h:outputText value="#{obj.servicio.nomServicio}" />
                             </p:column>
 
-                            <p:column width="120" filterBy="#{obj.grupoTerapeutico}" headerText="Grupo terapéutico"   filterMatchMode="contains">
-                                <h:outputText value="#{obj.grupoTerapeutico}" />
-                            </p:column>
-
-                            <p:column width="120" filterBy="#{obj.cantAutorizar}" headerText="Cantidad a autorizar"   filterMatchMode="contains">
-                                <h:outputText value="#{obj.cantAutorizar}" />
+                            <p:column width="120" filterBy="#{obj.canAutorizar}" headerText="Cantidad a autorizar"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.canAutorizar}" />
                             </p:column>
 
                             <p:column width="120" filterBy="#{obj.usuarioSistema.nomUsuarioSistema}" headerText="Nombre de usuario"   filterMatchMode="contains">
@@ -310,10 +306,6 @@
 
                             <p:column width="120" filterBy="#{obj.causaNoEntrega}" headerText="Causa no entrega"   filterMatchMode="contains">
                                 <h:outputText value="#{obj.causaNoEntrega}" />
-                            </p:column>
-
-                            <p:column width="120" filterBy="#{obj.canAutorizada1}" headerText="Cantidad autorizada"   filterMatchMode="contains">
-                                <h:outputText value="#{obj.canAutorizada1}" />
                             </p:column>
 
                             <p:column width="120" filterBy="#{obj.numPrescripcionAsociada}" headerText="Número de prescripción asociada"   filterMatchMode="contains">
@@ -359,8 +351,8 @@
                                     <h:outputText value="#{obj.servicio.nomServicio}" />
                                 </p:column>
 
-                                <p:column width="120" filterBy="#{obj.cantAutorizar}" headerText="Cantidad a autorizar"   filterMatchMode="contains">
-                                    <h:outputText value="#{obj.cantAutorizar}" />
+                                <p:column width="120" filterBy="#{obj.canAutorizar}" headerText="Cantidad a autorizar"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.canAutorizar}" />
                                 </p:column>
 
                                 <p:column width="120" filterBy="#{obj.usuarioSistema.nomUsuarioSistema}" headerText="Nombre de usuario"   filterMatchMode="contains">
@@ -409,6 +401,10 @@
                                 <p:column width="120" filterBy="#{obj.consecutivoOrden}" headerText="Consecutivo orden"   filterMatchMode="contains">
                                     <h:outputText value="#{obj.consecutivoOrden}"/>
                                 </p:column>
+                                
+                                <p:column width="300" filterBy="#{obj.analisis}" headerText="Análisis"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.analisis}" />
+                                </p:column>
 
                                 <p:column width="120" filterBy="#{obj.conceptoEvaluacion}" headerText="Concepto evaluación"   filterMatchMode="contains">
                                     <h:outputText value="#{obj.conceptoEvaluacion}" />
@@ -422,8 +418,8 @@
                                     <h:outputText value="#{obj.servicio.nomServicio}" />
                                 </p:column>
 
-                                <p:column width="120" filterBy="#{obj.cantAutorizar}" headerText="Cantidad  a autorizar"   filterMatchMode="contains">
-                                    <h:outputText value="#{obj.cantAutorizar}" />
+                                <p:column width="120" filterBy="#{obj.canAutorizar}" headerText="Cantidad  a autorizar"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.canAutorizar}" />
                                 </p:column>
 
                                 <p:column width="120" filterBy="#{obj.usuarioSistema.nomUsuarioSistema}" headerText="Nombre de usuario"   filterMatchMode="contains">
