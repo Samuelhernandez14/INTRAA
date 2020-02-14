@@ -776,7 +776,7 @@ public class ContratoIpsServicio extends GenericoServicio implements ContratoIps
 
         List<CoContratoIpsServicioHabilitado> objlist = new ArrayList();
         for (CoContratosIpsServiciosHabilitados ent : entList) {
-            if (ent.getIdMaServicioHabilitado() != null) {
+            //if (ent.getIdMaServicioHabilitado() != null) {
                 CoContratoIpsServicioHabilitado obj = new CoContratoIpsServicioHabilitado();
                 obj.setId(ent.getIdServiciosHabilitados());
                 obj.setCodServicio(ent.getCodServicio());
@@ -785,11 +785,14 @@ public class ContratoIpsServicio extends GenericoServicio implements ContratoIps
                 obj.setRegional(ent.getRegional());
                 obj.setModeloContratado(ent.getModeloContratado());
                 obj.setComplejidad(ent.getComplejidad());
+                //Codigo comentado por desarrollador de contrato desde 2019.
 //                obj.setIdMaServicioHabilitado(new MaServicioHabilitado(ent.getIdMaServicioHabilitado().getIdServicioHabilitado(), ent.getIdMaServicioHabilitado().getNomServicioHabilitado()));
                 objlist.add(obj);
+            /*
             } else {
                 System.out.println("error");
-            }
+             }
+             */
         }
         return objlist;
     }
