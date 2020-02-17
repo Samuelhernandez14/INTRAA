@@ -499,5 +499,15 @@
             <value>#{somosUsuarioServicio}</value>
         </managed-property>
     </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>relacionContratoBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.historico.bean.RelacionContratoBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>relacionContratoServicio</property-name>
+            <value>#{relacionContratoServicio}</value>
+        </managed-property>
+    </managed-bean>
 
 </faces-config>
