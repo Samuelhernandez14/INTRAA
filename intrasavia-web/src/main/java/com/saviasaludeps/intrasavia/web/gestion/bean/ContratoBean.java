@@ -250,6 +250,13 @@ public class ContratoBean extends Url {
         getContratoServicio().Accion(this);
         procesoFinal();
     }
+    
+    public void listarAdjuntos() {
+        super.setAccion(Url.ACCION_ADICIONAL_1);
+        super.setDoAccion(Url.ACCION_LISTAR);
+        getContratoServicio().Accion(this);
+        procesoFinal();
+    }
 
     private void procesoFinal() {
         if (!super.isError()) {
