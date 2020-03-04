@@ -5,41 +5,31 @@
  */
 package com.saviasaludeps.intrasavia.web.utilidades;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.util.Properties;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import com.saviasaludeps.intrasavia.negocio.administracion.ConfiguracionRemoto;
+import java.util.HashMap;
 
 /**
  *
  * @author raul-palacios
  */
 public class PropApl {
+    
+    private ConfiguracionRemoto getConfiguracionRemoto() throws Exception {
+        return (ConfiguracionRemoto) RemotoEJB.getEJBRemoto("ConfiguracionServicio", ConfiguracionRemoto.class.getName());
+    }
 
     private static PropApl propAplInstance = null;
-    private Properties dbProps = null;
+    private HashMap <Integer, String> hashConfiguraciones = new HashMap();
+    
+    public static final int RUTA_HISTORICOS = 1;
+    public static final int RUTA_ADJUNTOS_CONTRATOS = 2;
 
     public PropApl() {
-        InputStream is = ClassLoader.getSystemResourceAsStream("config/apl.properties");
-//        InputStream is = getClass().getResourceAsStream("apl.properties");
-        dbProps = new Properties();
         try {
-            dbProps.load(is);
-        }catch (IOException ex) {
-            Logger.getLogger(PropApl.class.getName()).log(Level.SEVERE, null, ex);
+            hashConfiguraciones = getConfiguracionRemoto().consultarHash();
+        } catch (Exception ex) {
+            hashConfiguraciones = new HashMap();
         }
-//        try {
-//            String path = new java.io.File(".").getCanonicalPath();
-//            String path2 = System.getProperty("user.dir");
-//            Properties p = new Properties();
-//            p.load(new FileReader(path + "/apl.properties"));
-//            System.out.println("uno=" + p.getProperty("uno"));
-//        } catch (FileNotFoundException ex) {
-//            Logger.getLogger(PropApl.class.getName()).log(Level.SEVERE, null, ex);
-//        } catch (IOException ex) {
-//            Logger.getLogger(PropApl.class.getName()).log(Level.SEVERE, null, ex);
-//        }
     }
 
     public static PropApl getInstance() {
@@ -48,27 +38,9 @@ public class PropApl {
         }
         return propAplInstance;
     }
-
-    public String get(String param) {
-        String str = "";
-        if (dbProps != null) {
-            str = dbProps.getProperty(param);
-            if (str == null) {
-                str = "";
-            }
-        }
-        return str;
-    }
-
-    public int getNumberValue(String param) {
-        int value = 0;
-        try {
-            value = Integer.parseInt(get(param));
-        } catch (NumberFormatException nf) {
-        } catch (Exception e) {
-        }
-
-        return value;
+    
+    public String get(int id){
+        return hashConfiguraciones.get(id);
     }
 
 }
