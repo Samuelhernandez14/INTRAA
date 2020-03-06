@@ -92,7 +92,7 @@ public class GpAgrupadores implements Serializable {
     @ManyToOne
     private GpAgrupadores gpAgrupadoresId;
     @JoinColumn(name = "gp_proyectos_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne
     private GpProyectos gpProyectosId;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpAgrupadoresId")
     private List<GpTareas> gpTareasList;

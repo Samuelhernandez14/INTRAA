@@ -31,9 +31,20 @@
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{tareaBean.listaProyectos}" var="proyecto" itemValue="#{proyecto.id}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
+                                <p:ajax listener="#{tareaBean.cargarAgrupaciones(1)}" update="agrupadorFiltro" />
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{obj.proyecto.nombre}" title="#{obj.proyecto.descripcion}"/>
+                    </p:column>
+                    
+                    <p:column headerText="Agrupador Padre" filterBy="#{obj.agrupador.id}" >
+                        <f:facet name="filter">
+                            <p:selectOneMenu id="agrupadorFiltro" onchange="PF('tablaWidget').filter()" style="width: 88%;">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{tareaBean.listaAgrupadoresFiltro}" var="agrupador" itemValue="#{agrupador.id}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.agrupador.nombre}" title="#{obj.agrupador.nombre}"/>
                     </p:column>
 
                     <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
@@ -118,13 +129,13 @@
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
                 <h:form id="frmVer">
                     <p:panelGrid id="panelVer">
-
+                        
                         <p:row>
                             <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Proyecto"/>
+                                <p:outputLabel value="Agrupador"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:outputLabel value="#{tareaBean.objeto.proyecto.nombre}" title="#{tareaBean.objeto.proyecto.descripcion}" />
+                                <p:outputLabel value="#{tareaBean.objeto.agrupador.nombre}" title="#{tareaBean.objeto.agrupador.nombre}" />
                             </p:column>                            
                         </p:row>
 
@@ -240,9 +251,23 @@
                                 <p:selectOneMenu id="proyecto" label="Proyecto" value="#{tareaBean.objeto.proyecto}" converter="proyectoConverterTarea" effect="fold" editable="fase" required="true" style="width:400px;">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{tareaBean.listaProyectos}" var="proyecto" itemValue="#{proyecto}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
+                                    <p:ajax listener="#{tareaBean.cargarAgrupaciones(2)}" update="agrupadorCreacion" />
                                 </p:selectOneMenu>
                             </p:column>                            
                         </p:row>
+                        
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Agrupador" for="agrupadorCreacion"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectOneMenu id="agrupadorCreacion" label="Agrupador" value="#{tareaBean.objeto.agrupador}" converter="agrupadorConverterTarea"  effect="fold" editable="fase" required="true" style="width:400px;" rendered="true" requiredMessage="Agrupador : Este campo es obligatorio." >  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{tareaBean.listaAgrupadores}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
+                                </p:selectOneMenu>
+                            </p:column>                            
+                        </p:row>
+                   
 
                         <p:row>
                             <p:column styleClass="ui-widget-header">
@@ -366,7 +391,6 @@
                 <h:form id="frmEditar">
                     <p:panelGrid id="panelEditar">
                         <h:inputHidden id="id" value="#{tareaBean.objeto.id}" />
-
                         <p:row>
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Proyecto" for="proyecto"/>
@@ -375,6 +399,32 @@
                                 <p:selectOneMenu id="proyecto" label="Proyecto" value="#{tareaBean.objeto.proyecto}" converter="proyectoConverterTarea" effect="fold" editable="fase" required="true" style="width:400px;">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{tareaBean.listaProyectos}" var="proyecto" itemValue="#{proyecto}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
+                                    <p:ajax listener="#{tareaBean.cargarAgrupaciones(2)}" update="agrupadorModificacion" />
+                                </p:selectOneMenu>
+                            </p:column>                            
+                        </p:row>
+                        
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Agrupador" for="agrupadorModificacion"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectOneMenu id="agrupadorModificacion" label="Agrupador" value="#{tareaBean.objeto.agrupador}" converter="agrupadorConverterTarea"  effect="fold" editable="fase" required="true" style="width:400px;" requiredMessage="Agrupador : Este campo es obligatorio.">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{tareaBean.listaAgrupadores}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
+                                    <p:ajax listener="#{tareaBean.cargarAgrupacionesHijo()}" update="agrupadorModificarHijo" />
+                                </p:selectOneMenu>
+                            </p:column>                            
+                        </p:row>
+                        
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Agrupador Hijo" for="agrupadorModificarHijo"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectOneMenu id="agrupadorModificarHijo" label="Agrupador Hijo" value="#{tareaBean.objeto.agrupadorHijo}" converter="agrupadorHijoConverterTarea"  effect="fold" editable="fase" style="width:400px;" >  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{tareaBean.listaAgrupadoresHijo}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
                                 </p:selectOneMenu>
                             </p:column>                            
                         </p:row>

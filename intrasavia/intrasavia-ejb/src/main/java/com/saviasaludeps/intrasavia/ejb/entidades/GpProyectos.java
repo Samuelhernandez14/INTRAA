@@ -10,7 +10,6 @@ import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.Basic;
-import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -45,6 +44,7 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "GpProyectos.findByFechaFin", query = "SELECT g FROM GpProyectos g WHERE g.fechaFin = :fechaFin")
     , @NamedQuery(name = "GpProyectos.findByFechaInicioReal", query = "SELECT g FROM GpProyectos g WHERE g.fechaInicioReal = :fechaInicioReal")
     , @NamedQuery(name = "GpProyectos.findByFechaFinReal", query = "SELECT g FROM GpProyectos g WHERE g.fechaFinReal = :fechaFinReal")
+    , @NamedQuery(name = "GpProyectos.findByAvance", query = "SELECT g FROM GpProyectos g WHERE g.avance = :avance")
     , @NamedQuery(name = "GpProyectos.findByCosto", query = "SELECT g FROM GpProyectos g WHERE g.costo = :costo")
     , @NamedQuery(name = "GpProyectos.findByEstado", query = "SELECT g FROM GpProyectos g WHERE g.estado = :estado")
     , @NamedQuery(name = "GpProyectos.findByUsuarioCrea", query = "SELECT g FROM GpProyectos g WHERE g.usuarioCrea = :usuarioCrea")
@@ -85,6 +85,10 @@ public class GpProyectos implements Serializable {
     @Column(name = "fecha_fin_real")
     @Temporal(TemporalType.DATE)
     private Date fechaFinReal;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "avance")
+    private int avance;
     // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
     @Basic(optional = false)
     @NotNull
@@ -118,7 +122,7 @@ public class GpProyectos implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpProyectosId")
+    @OneToMany(mappedBy = "gpProyectosId")
     private List<GpAgrupadores> gpAgrupadoresList;
     @JoinColumn(name = "areas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
@@ -127,7 +131,7 @@ public class GpProyectos implements Serializable {
     @ManyToOne(optional = false)
     private Empresas empresasId;
     @JoinColumn(name = "pc_contratos_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne
     private PcContratos pcContratosId;
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
@@ -146,11 +150,12 @@ public class GpProyectos implements Serializable {
         this.id = id;
     }
 
-    public GpProyectos(Integer id, String nombre, String descripcion, Date fechaInicio, BigDecimal costo, int estado, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public GpProyectos(Integer id, String nombre, String descripcion, Date fechaInicio, int avance, BigDecimal costo, int estado, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.fechaInicio = fechaInicio;
+        this.avance = avance;
         this.costo = costo;
         this.estado = estado;
         this.usuarioCrea = usuarioCrea;
@@ -212,6 +217,14 @@ public class GpProyectos implements Serializable {
 
     public void setFechaFinReal(Date fechaFinReal) {
         this.fechaFinReal = fechaFinReal;
+    }
+
+    public int getAvance() {
+        return avance;
+    }
+
+    public void setAvance(int avance) {
+        this.avance = avance;
     }
 
     public BigDecimal getCosto() {

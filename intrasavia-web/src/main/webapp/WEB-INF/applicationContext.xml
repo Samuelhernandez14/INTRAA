@@ -125,6 +125,9 @@
     <bean id="relacionContratoServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.RelacionContratoServicioImpl">
     </bean>
     
+    <bean id="agrupadorServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.AgrupadorServicioImpl">
+    </bean>
+    
     <!--bean id="propertyConfigurer"
           class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"
           p:location="/WEB-INF/jdbc.properties" />

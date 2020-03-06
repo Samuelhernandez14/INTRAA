@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.web.gestion.servicio;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
+import com.saviasaludeps.intrasavia.negocio.gestion.AgrupadorRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
@@ -15,6 +16,7 @@ import com.saviasaludeps.intrasavia.negocio.gestion.TareaRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.gestion.bean.TareaBean;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
@@ -34,6 +36,10 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
 
     private PersonaRemoto getPersonaRemoto() throws Exception {
         return (PersonaRemoto) RemotoEJB.getEJBRemoto("PersonaServicio", PersonaRemoto.class.getName());
+    }
+    
+    private AgrupadorRemoto getAgrupadorRemoto() throws Exception {
+        return (AgrupadorRemoto) RemotoEJB.getEJBRemoto("AgrupadorServicio", AgrupadorRemoto.class.getName());
     }
 
     @Override
@@ -61,11 +67,13 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 case Url.ACCION_BORRAR:
                     borrar(bean);
                     break;
-                case Url.ACCION_ADICIONAL_1:
+                case Url.ACCION_ADICIONAL_1:              
                     break;
                 case Url.ACCION_ADICIONAL_2:
+                    consultarAgrupacionesPorProyecto(bean);
                     break;
                 case Url.ACCION_ADICIONAL_3:
+                    consultarAgrupacionesHijo(bean);
                     break;
                 default:
                     break;
@@ -155,7 +163,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
 
         }
     }
-
+    
     @Override
     public void cargaInial(TareaBean bean) {
         try {
@@ -176,6 +184,37 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             bean.setListaPersonas(listaPersonas);
             bean.setHashPersonas(hashPersonas);
         } catch (Exception ex) {
+            bean.addError(ex.getMessage());
+        }
+    }
+    
+    private void consultarAgrupacionesPorProyecto(TareaBean bean){
+        try {
+            Integer idProyecto = 0;
+            if (bean.getTipoBusquedaAgrupacion() == TareaBean.BUSQUEDA_AGRUPACION_FILTRO) {
+                if (bean.getParamConsulta().getFiltros().get("proyecto.id") != null) {
+                    idProyecto = Integer.parseInt((String) bean.getParamConsulta().getFiltros().get("proyecto.id"));
+                    bean.setListaAgrupadoresFiltro(getAgrupadorRemoto().consultarTodos(idProyecto, null));
+                } else {
+                    bean.setListaAgrupadoresFiltro(new ArrayList<>());
+                }
+            }
+            if (bean.getTipoBusquedaAgrupacion() == TareaBean.BUSQUEDA_AGRUPACION_MODIFICACION) {
+                idProyecto = bean.getObjeto().getProyecto().getId();
+                bean.setListaAgrupadores(getAgrupadorRemoto().consultarTodos(idProyecto, null));
+            }
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    
+    }
+    
+    private void consultarAgrupacionesHijo(TareaBean bean){
+        try {
+            Integer idAgrupadorPadre = bean.getObjeto().getAgrupador().getId();
+            bean.setListaAgrupadoresHijo(getAgrupadorRemoto().consultarHijos(idAgrupadorPadre));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
         }
     }
 
