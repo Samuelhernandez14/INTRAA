@@ -11,6 +11,7 @@ import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.web.gestion.servicio.ContratoServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.HashMap;
 import java.util.List;
@@ -247,6 +248,13 @@ public class ContratoBean extends Url {
     public void borrar(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_BORRAR);
+        getContratoServicio().Accion(this);
+        procesoFinal();
+    }
+    
+    public void listarAdjuntos() {
+        super.setAccion(Url.ACCION_ADICIONAL_1);
+        super.setDoAccion(Url.ACCION_LISTAR);
         getContratoServicio().Accion(this);
         procesoFinal();
     }

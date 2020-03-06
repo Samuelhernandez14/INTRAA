@@ -44,7 +44,6 @@ import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaUsuariosSistema;
 import com.saviasaludeps.intrasavia.historico.ejb.servicios.autorizacion.AutorizacionServicio;
 import static com.saviasaludeps.intrasavia.historico.ejb.servicios.centroregulador.CentroReguladorServicio.castEntidadNegocio;
 import com.saviasaludeps.intrasavia.historico.ejb.utilidades.RemotoEJB;
-import com.saviasaludeps.intrasavia.negocio.administracion.GnConfiguracionObjRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.HistDescargasRemoto;
 import java.util.ArrayList;
 import java.util.List;
@@ -64,6 +63,7 @@ import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
+import com.saviasaludeps.intrasavia.negocio.administracion.ConfiguracionRemoto;
 
 /**
  *
@@ -877,8 +877,8 @@ public class ContratoIpsServicio extends GenericoServicio implements ContratoIps
         return (HistDescargasRemoto) RemotoEJB.getEJBRemoto("HistDescargasServicio", HistDescargasRemoto.class.getName());
     }
 
-    private GnConfiguracionObjRemoto getGnConfiguracionObjRemoto() throws Exception {
-        return (GnConfiguracionObjRemoto) RemotoEJB.getEJBRemoto("ConfiguracionServicio", GnConfiguracionObjRemoto.class.getName());
+    private ConfiguracionRemoto getGnConfiguracionObjRemoto() throws Exception {
+        return (ConfiguracionRemoto) RemotoEJB.getEJBRemoto("ConfiguracionServicio", ConfiguracionRemoto.class.getName());
     }
 
     public void extracionRun(ParamConsulta paramConsulta) throws java.lang.Exception {
