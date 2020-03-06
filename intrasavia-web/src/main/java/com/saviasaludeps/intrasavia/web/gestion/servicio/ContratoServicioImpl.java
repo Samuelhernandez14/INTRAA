@@ -74,7 +74,20 @@ public class ContratoServicioImpl extends AccionesBO implements ContratoServicio
                     borrar(bean);
                     break;
                 case Url.ACCION_ADICIONAL_1:
-                    break;
+                    switch (bean.getDoAccion()) {
+                        case ACCION_LISTAR:
+                            //Listar adjuntos
+                            
+                            break;
+                        case ACCION_CREAR:
+                            //Crear Adjuntos
+                            
+                            break;
+                        case ACCION_BORRAR:
+                            //Borrar adjuntos
+                            
+                            break;
+                    }
                 case Url.ACCION_ADICIONAL_2:
                     break;
                 case Url.ACCION_ADICIONAL_3:
