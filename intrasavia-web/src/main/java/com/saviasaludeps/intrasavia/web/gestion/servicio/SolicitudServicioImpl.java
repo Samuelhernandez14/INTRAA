@@ -5,23 +5,18 @@
  */
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
-import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
+import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
-import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
-import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
-import com.saviasaludeps.intrasavia.negocio.gestion.ContratoRemoto;
-import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
+import com.saviasaludeps.intrasavia.dominio.registro.Sistema;
+import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.SolicitudRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
-import com.saviasaludeps.intrasavia.negocio.registro.ProveedorRemoto;
+import com.saviasaludeps.intrasavia.negocio.registro.SistemaRemoto;
 import com.saviasaludeps.intrasavia.web.gestion.bean.SolicitudBean;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
@@ -31,29 +26,22 @@ import java.util.List;
  */
 public class SolicitudServicioImpl extends AccionesBO implements SolicitudServicioIface {
 
-    private ProyectoRemoto getProyectoRemoto() throws Exception {
-        return (ProyectoRemoto) RemotoEJB.getEJBRemoto("ProyectoServicio", ProyectoRemoto.class.getName());
-    }
-
-    private ProveedorRemoto getProveedorRemoto() throws Exception {
-        return (ProveedorRemoto) RemotoEJB.getEJBRemoto("ProveedorServicio", ProveedorRemoto.class.getName());
-    }
-
     private PersonaRemoto getPersonaRemoto() throws Exception {
         return (PersonaRemoto) RemotoEJB.getEJBRemoto("PersonaServicio", PersonaRemoto.class.getName());
-    }
-    
-    private ContratoRemoto getContratoRemoto() throws Exception {
-        return (ContratoRemoto) com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB.getEJBRemoto("ContratoServicio", ContratoRemoto.class.getName());
-    }
-
-    private AreaRemoto getAreaRemoto() throws Exception {
-        return (AreaRemoto) com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB.getEJBRemoto("AreaServicio", AreaRemoto.class.getName());
     }
     
     private SolicitudRemoto getSolicitudRemoto() throws Exception {
         return (SolicitudRemoto) RemotoEJB.getEJBRemoto("SolicitudServicio", SolicitudRemoto.class.getName());
     }
+    
+    private MaestroRemoto getMaestroRemoto() throws Exception {
+        return (MaestroRemoto) RemotoEJB.getEJBRemoto("MaestroServicio", MaestroRemoto.class.getName());
+    }
+    
+    private SistemaRemoto getSistemaRemoto() throws Exception {
+        return (SistemaRemoto) RemotoEJB.getEJBRemoto("SistemaServicio", SistemaRemoto.class.getName());
+    }
+	
 
     @Override
     public void Accion(SolicitudBean bean) {
@@ -179,35 +167,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
     @Override
     public void cargaInial(SolicitudBean bean) {
         try {
-            //CARGAR PROVEEDORES
-            HashMap<Integer, Proveedor> hashProveedores = new HashMap();
-            List<Proveedor> listaProveedores = getProveedorRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
-            for (Proveedor proveedor : listaProveedores) {
-                hashProveedores.put(proveedor.getId(), proveedor);
-            }
-            bean.setListaProveedores(listaProveedores);
-            bean.setHashProveedores(hashProveedores);
-            //CARGAR CONTRATOS
-            HashMap<Integer, Contrato> hashContratos = new HashMap();
-            List<Contrato> listaContratos = getContratoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId());
-            for (Contrato area : listaContratos) {
-                hashContratos.put(area.getId(), area);
-            }
-            bean.setListaContratos(listaContratos);
-            bean.setHashContratos(hashContratos);
-            //CARGAR AREAS
-            HashMap<Integer, Area> hashAreas = new HashMap();
-            List<Area> listaAreas = new ArrayList();
-            if(bean.getParamConsulta().getAreaId() == null){
-                listaAreas = getAreaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
-            }else{
-                listaAreas.add(getAreaRemoto().consultar(bean.getParamConsulta().getAreaId()));
-            }
-            for (Area area : listaAreas) {
-                hashAreas.put(area.getId(), area);
-            }
-            bean.setListaAreas(listaAreas);
-            bean.setHashAreas(hashAreas);
+           
             //CARGAR PERSONAS
             HashMap<Integer, Persona> hashPersonas = new HashMap();
             List<Persona> listaPersonas = getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
@@ -216,6 +176,19 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             }
             bean.setListaPersonas(listaPersonas);
             bean.setHashPersonas(hashPersonas);
+            //carga estadoSolicitudGestion
+            bean.setListaTipoEstadoSolicitud(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_ESTADO_SOLICITUD));
+            bean.setHashTipoEstadoSolicitud(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_ESTADO_SOLICITUD));  
+            
+    
+            HashMap<Integer, Sistema> hashSistemas = new HashMap();
+            List<Sistema> listaSistemas = getSistemaRemoto().consultarTodos(bean.getConexion().getEmpresa().getId());
+            for (Sistema sistema : listaSistemas) {
+                hashSistemas.put(sistema.getId(), sistema);
+            }
+            bean.setHashSistemas(hashSistemas);
+            bean.setListaSistemas(listaSistemas);
+            
         } catch (Exception ex) {
         }
     }

@@ -5,12 +5,11 @@
  */
 package com.saviasaludeps.intrasavia.web.gestion.bean;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
-import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
 import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
-import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
-import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
+import com.saviasaludeps.intrasavia.dominio.registro.Sistema;
 import com.saviasaludeps.intrasavia.web.gestion.servicio.SolicitudServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.HashMap;
@@ -35,13 +34,20 @@ public class SolicitudBean extends Url {
     private Solicitud objeto;
     private List<Solicitud> registros;
     private LazyDataModel<Solicitud> lazySolicitud;
+    
+    private List<Sistema> listaSistemas;
+    private HashMap<Integer, Sistema> hashSistemas;
+    private final static Map<String, Integer> listaTiposSolicitud;
+    private final static Map<String, Integer> listaPrioridades;
 
-    private List<Contrato> listaContratos;
-    private HashMap<Integer, Contrato> hashContratos;
-    private List<Area> listaAreas;
-    private HashMap<Integer, Area> hashAreas;
-    private List<Proveedor> listaProveedores;
-    private HashMap<Integer, Proveedor> hashProveedores;
+    static {
+        listaTiposSolicitud = Solicitud.getTipos();
+        listaPrioridades = Solicitud.getPrioridades();
+    }
+ 
+    private List<Maestro> listaTipoEstadoSolicitud;
+    private HashMap<Integer, Maestro> hashTipoEstadoSolicitud;
+
     private List<Persona> listaPersonas;
     private HashMap<Integer, Persona> hashPersonas;
 
@@ -119,55 +125,22 @@ public class SolicitudBean extends Url {
         this.lazySolicitud = lazySolicitud;
     }
 
-
-    public List<Contrato> getListaContratos() {
-        return listaContratos;
+    public List<Sistema> getListaSistemas() {
+        return listaSistemas;
     }
 
-    public void setListaContratos(List<Contrato> listaContratos) {
-        this.listaContratos = listaContratos;
+    public void setListaSistemas(List<Sistema> listaSistemas) {
+        this.listaSistemas = listaSistemas;
     }
 
-    public HashMap<Integer, Contrato> getHashContratos() {
-        return hashContratos;
+    public HashMap<Integer, Sistema> getHashSistemas() {
+        return hashSistemas;
     }
 
-    public void setHashContratos(HashMap<Integer, Contrato> hashContratos) {
-        this.hashContratos = hashContratos;
+    public void setHashSistemas(HashMap<Integer, Sistema> hashSistemas) {
+        this.hashSistemas = hashSistemas;
     }
-
-    public List<Area> getListaAreas() {
-        return listaAreas;
-    }
-
-    public void setListaAreas(List<Area> listaAreas) {
-        this.listaAreas = listaAreas;
-    }
-
-    public HashMap<Integer, Area> getHashAreas() {
-        return hashAreas;
-    }
-
-    public void setHashAreas(HashMap<Integer, Area> hashAreas) {
-        this.hashAreas = hashAreas;
-    }
-
-    public List<Proveedor> getListaProveedores() {
-        return listaProveedores;
-    }
-
-    public void setListaProveedores(List<Proveedor> listaProveedores) {
-        this.listaProveedores = listaProveedores;
-    }
-
-    public HashMap<Integer, Proveedor> getHashProveedores() {
-        return hashProveedores;
-    }
-
-    public void setHashProveedores(HashMap<Integer, Proveedor> hashProveedores) {
-        this.hashProveedores = hashProveedores;
-    }
-
+  
     public List<Persona> getListaPersonas() {
         return listaPersonas;
     }
@@ -192,6 +165,47 @@ public class SolicitudBean extends Url {
         this.solicitudServicio = solicitudServicio;
     }
 
+    
+    public  Map<String, Integer> getListaTiposSolicitud() {
+        return listaTiposSolicitud;
+    }
+
+    public List<Maestro> getListaTipoEstadoSolicitud() {
+        return listaTipoEstadoSolicitud;
+    }
+
+    public void setListaTipoEstadoSolicitud(List<Maestro> listaTipoEstadoSolicitud) {
+        this.listaTipoEstadoSolicitud = listaTipoEstadoSolicitud;
+    }
+
+    public HashMap<Integer, Maestro> getHashTipoEstadoSolicitud() {
+        return hashTipoEstadoSolicitud;
+    }
+
+    public void setHashTipoEstadoSolicitud(HashMap<Integer, Maestro> hashTipoEstadoSolicitud) {
+        this.hashTipoEstadoSolicitud = hashTipoEstadoSolicitud;
+    }
+
+    public String getTipoEstadoSolicitud(int id) {
+        try {
+            return hashTipoEstadoSolicitud.get(id).getNombre();
+        } catch (Exception e) {
+            return "";
+        }
+    }
+    
+    public String getNombreSistema(int id) {
+        try {
+            return hashSistemas.get(id).getNombre();
+        } catch (Exception e) {
+            return "";
+        }
+    }
+    
+    public Map<String, Integer> getListaPrioridades() {
+        return listaPrioridades;
+    }
+    
     
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
@@ -229,6 +243,27 @@ public class SolicitudBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
         getSolicitudServicio().Accion(this);
+      
+        if (getObjeto().getPersonaSolicitante() != null) {
+            getObjeto().setPersonaSolicitante(getHashPersonas().get(getObjeto().getPersonaSolicitante().getId()));
+        }
+
+        if (getObjeto().getPersonaDirectivo() != null) {
+            getObjeto().setPersonaDirectivo(getHashPersonas().get(getObjeto().getPersonaDirectivo().getId()));
+        }
+
+        if (getObjeto().getPersonaSistema() != null) {
+            getObjeto().setPersonaSistema(getHashPersonas().get(getObjeto().getPersonaSistema().getId()));
+        }
+
+        if (getObjeto().getPersonaAsignada() != null) {
+            getObjeto().setPersonaAsignada(getHashPersonas().get(getObjeto().getPersonaAsignada().getId()));
+        }
+        
+        if (getObjeto().getSistemas() != null) {
+            getObjeto().setSistemas(getHashSistemas().get(getObjeto().getSistemas().getId()));
+        }
+        
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");

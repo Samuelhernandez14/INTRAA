@@ -10,7 +10,9 @@ import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Sistema;
 import java.io.Serializable;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Solicitud extends Auditoria implements Serializable  {
 
@@ -25,9 +27,6 @@ public class Solicitud extends Auditoria implements Serializable  {
     private int prioridad;
     private int maeEstado;
     private int orden;
-    private String usuarioCrear;
-    private String terminalCrea;
-    private Date fechaHoraCrea;
     private String usuarioModifica;
     private String terminalModifica;
     private Date fechaHoraModifica;
@@ -35,10 +34,21 @@ public class Solicitud extends Auditoria implements Serializable  {
     private Persona personaSolicitante;
     private Persona personaSistema;
     private Persona personaDirectivo;
-    private Sistema sistemasId;
+    private Sistema sistemas;
     private String criteriosAceptacion;
     private List<SolicitudAdjuntos> listaSolicitudAdjuntos;
     private List<SolicitudHistoricos> listaSolicitudHistoricos;
+    
+    private String datosCreacion;
+    private String datosModificacion;
+    
+    public static final int TIPO_SOLICITUD_MEJORA = 1;
+    public static final int TIPO_SOLICITUD_NORMATIVO = 2;
+    public static final int TIPO_SOLICITUD_NUEVO= 3;
+    
+    public static final int PRIORIDAD_BAJA  = 1;
+    public static final int PRIORIDAD_MEDIA = 2;
+    public static final int PRIORIDAD_ALTA  = 3;
 
     public Solicitud() {
     }
@@ -57,9 +67,6 @@ public class Solicitud extends Auditoria implements Serializable  {
         this.prioridad = prioridad;
         this.maeEstado = maeEstado;
         this.orden = orden;
-        this.usuarioCrear = usuarioCrear;
-        this.terminalCrea = terminalCrea;
-        this.fechaHoraCrea = fechaHoraCrea;
     }
 
     public Integer getId() {
@@ -150,53 +157,7 @@ public class Solicitud extends Auditoria implements Serializable  {
         this.orden = orden;
     }
 
-    public String getUsuarioCrear() {
-        return usuarioCrear;
-    }
 
-    public void setUsuarioCrear(String usuarioCrear) {
-        this.usuarioCrear = usuarioCrear;
-    }
-
-    public String getTerminalCrea() {
-        return terminalCrea;
-    }
-
-    public void setTerminalCrea(String terminalCrea) {
-        this.terminalCrea = terminalCrea;
-    }
-
-    public Date getFechaHoraCrea() {
-        return fechaHoraCrea;
-    }
-
-    public void setFechaHoraCrea(Date fechaHoraCrea) {
-        this.fechaHoraCrea = fechaHoraCrea;
-    }
-
-    public String getUsuarioModifica() {
-        return usuarioModifica;
-    }
-
-    public void setUsuarioModifica(String usuarioModifica) {
-        this.usuarioModifica = usuarioModifica;
-    }
-
-    public String getTerminalModifica() {
-        return terminalModifica;
-    }
-
-    public void setTerminalModifica(String terminalModifica) {
-        this.terminalModifica = terminalModifica;
-    }
-
-    public Date getFechaHoraModifica() {
-        return fechaHoraModifica;
-    }
-
-    public void setFechaHoraModifica(Date fechaHoraModifica) {
-        this.fechaHoraModifica = fechaHoraModifica;
-    }
 
     public Persona getPersonaAsignada() {
         return personaAsignada;
@@ -230,12 +191,12 @@ public class Solicitud extends Auditoria implements Serializable  {
         this.personaDirectivo = personaDirectivo;
     }
 
-    public Sistema getSistemasId() {
-        return sistemasId;
+    public Sistema getSistemas() {
+        return sistemas;
     }
 
-    public void setSistemasId(Sistema sistemasId) {
-        this.sistemasId = sistemasId;
+    public void setSistemas(Sistema sistemas) {
+        this.sistemas = sistemas;
     }
 
     public List<SolicitudAdjuntos> getListaSolicitudAdjuntos() {
@@ -252,7 +213,99 @@ public class Solicitud extends Auditoria implements Serializable  {
 
     public void setListaSolicitudHistoricos(List<SolicitudHistoricos> listaSolicitudHistoricos) {
         this.listaSolicitudHistoricos = listaSolicitudHistoricos;
-    }  
+    } 
+    
+    public String getTipoStr() {
+        return Solicitud.getTipoStr(getTipo());
+    }
+    
+    public String getPrioridadStr() {
+        return Solicitud.getPrioridadStr(getTipo());
+    }
+    
+    public static Map<String, Integer> getTipos() {
+        Map<String, Integer> tipos = new HashMap<>();
+        tipos.put(Solicitud.getTipoStr(Solicitud.TIPO_SOLICITUD_MEJORA), Solicitud.TIPO_SOLICITUD_MEJORA);
+        tipos.put(Solicitud.getTipoStr(Solicitud.TIPO_SOLICITUD_NORMATIVO), Solicitud.TIPO_SOLICITUD_NORMATIVO);
+        tipos.put(Solicitud.getTipoStr(Solicitud.TIPO_SOLICITUD_NUEVO), Solicitud.TIPO_SOLICITUD_NUEVO);
+        
+        return tipos;
+    }
+    
+     public static Map<String, Integer> getPrioridades() {
+        Map<String, Integer> tipos = new HashMap<>();
+        tipos.put(Solicitud.getPrioridadStr(PRIORIDAD_BAJA),  Solicitud.PRIORIDAD_BAJA);
+        tipos.put(Solicitud.getPrioridadStr(PRIORIDAD_MEDIA), Solicitud.PRIORIDAD_MEDIA);
+        tipos.put(Solicitud.getPrioridadStr(PRIORIDAD_ALTA),  Solicitud.PRIORIDAD_ALTA);
+        
+        return tipos;
+    }
+
+    public static String getTipoStr(int tipo) {
+        String _str;
+        switch (tipo) {
+            case TIPO_SOLICITUD_MEJORA:
+                _str = "Mejora";
+                break;
+            case TIPO_SOLICITUD_NORMATIVO:
+                _str = "Normativo";
+                break;
+            case TIPO_SOLICITUD_NUEVO:
+                _str = "Nuevo";
+                break;  
+                
+            default:
+                _str = "Ninguno";
+                break;
+        }
+        return _str;
+    }
+    
+    public static String getPrioridadStr(int tipo) {
+        String _str;
+        switch (tipo) {
+            case PRIORIDAD_BAJA:
+                _str = "Baja";
+                break;
+            case PRIORIDAD_MEDIA:
+                _str = "Media";
+                break;
+            case PRIORIDAD_ALTA:
+                _str = "Alta";
+                break;  
+                
+            default:
+                _str = "Ninguno";
+                break;
+        }
+        return _str;
+    }
+
+    public String getDatosCreacion() {
+         datosCreacion = "El usuario " + this.getUsuarioCrea() + " el dia " + this.getFechaHoraCrea()
+                + " desde la terminal " + this.getTerminalCrea() + " realizó la creación del registro.";
+        return datosCreacion;
+    }
+
+    public void setDatosCreacion(String datosCreacion) {
+        this.datosCreacion = datosCreacion;
+    }
+
+    public String getDatosModificacion() {
+        if( !"".equals(this.getUsuarioModifica()) && this.getUsuarioModifica() != null ){
+            datosModificacion = "El usuario "+ this.getUsuarioModifica()+" el dia "+this.getFechaHoraModifica()+
+            " desde la terminal "+ this.getTerminalModifica()+" realizó la modificación del registro.";
+        }
+        return datosModificacion;
+    }
+
+    public void setDatosModificacion(String datosModificacion) {
+        this.datosModificacion = datosModificacion;
+    }
+
+    
+    
+    
 
     @Override
     public int hashCode() {
@@ -276,7 +329,7 @@ public class Solicitud extends Auditoria implements Serializable  {
 
     @Override
     public String toString() {
-        return "Solicitud{" + "id=" + id + ", nombre=" + nombre + ", tipo=" + tipo + ", que=" + que + ", para=" + para + ", como=" + como + ", procesosAfectados=" + procesosAfectados + ", prioridad=" + prioridad + ", maeEstado=" + maeEstado + ", orden=" + orden + ", usuarioCrear=" + usuarioCrear + ", terminalCrea=" + terminalCrea + ", fechaHoraCrea=" + fechaHoraCrea + ", usuarioModifica=" + usuarioModifica + ", terminalModifica=" + terminalModifica + ", fechaHoraModifica=" + fechaHoraModifica + ", personaAsignada=" + personaAsignada + ", personaSolicitante=" + personaSolicitante + ", personaSistema=" + personaSistema + ", personaDirectivo=" + personaDirectivo + ", sistemasId=" + sistemasId + ", criteriosAceptacion=" + criteriosAceptacion + ", listaSolicitudAdjuntos=" + listaSolicitudAdjuntos + ", listaSolicitudHistoricos=" + listaSolicitudHistoricos + '}';
+        return "Solicitud{" + "id=" + id + ", nombre=" + nombre + ", tipo=" + tipo + ", que=" + que + ", para=" + para + ", como=" + como + ", procesosAfectados=" + procesosAfectados + ", prioridad=" + prioridad + ", maeEstado=" + maeEstado + ", orden=" + orden + ", usuarioModifica=" + usuarioModifica + ", terminalModifica=" + terminalModifica + ", fechaHoraModifica=" + fechaHoraModifica + ", personaAsignada=" + personaAsignada + ", personaSolicitante=" + personaSolicitante + ", personaSistema=" + personaSistema + ", personaDirectivo=" + personaDirectivo + ", sistemas=" + sistemas + ", criteriosAceptacion=" + criteriosAceptacion + ", listaSolicitudAdjuntos=" + listaSolicitudAdjuntos + ", listaSolicitudHistoricos=" + listaSolicitudHistoricos + ", datosCreacion=" + datosCreacion + ", datosModificacion=" + datosModificacion + '}';
     }
 
 }
