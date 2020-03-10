@@ -7,7 +7,7 @@ package com.saviasaludeps.intrasavia.web.historico.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
-import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
+import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
 import com.saviasaludeps.intrasavia.dominio.historico.AcAuditoria;
 import com.saviasaludeps.intrasavia.dominio.historico.AcAuditoriaAtencione;
 import com.saviasaludeps.intrasavia.dominio.historico.AcAuditoriaCambioUbicacion;

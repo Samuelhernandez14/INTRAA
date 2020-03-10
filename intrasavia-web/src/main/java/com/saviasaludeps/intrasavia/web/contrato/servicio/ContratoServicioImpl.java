@@ -3,9 +3,10 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.saviasaludeps.intrasavia.web.gestion.servicio;
+package com.saviasaludeps.intrasavia.web.contrato.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
+import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
+import com.saviasaludeps.intrasavia.dominio.contrato.ContratoAdjunto;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
@@ -17,9 +18,19 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.ProveedorRemoto;
-import com.saviasaludeps.intrasavia.web.gestion.bean.ContratoBean;
+import com.saviasaludeps.intrasavia.web.contrato.bean.ContratoBean;
+import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import org.apache.commons.io.IOUtils;
+
+
 
 /**
  *
@@ -75,17 +86,109 @@ public class ContratoServicioImpl extends AccionesBO implements ContratoServicio
                     break;
                 case Url.ACCION_ADICIONAL_1:
                     switch (bean.getDoAccion()) {
-                        case ACCION_LISTAR:
-                            //Listar adjuntos
+                        case ACCION_LISTAR: {
+                            try {
+                                //Listar adjuntos
+                                bean.setListaContratoAdjuntos(getContratoRemoto().consultarContratoAdjuntos(bean.getObjeto().getId()));
+                            } catch (Exception ex) {
+                                Logger.getLogger(ContratoServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+                                bean.addError(ex.getMessage());
+                            }
+                        }
+                        break;
+                        case ACCION_CREAR: {
                             
-                            break;
-                        case ACCION_CREAR:
+                        }
+                        break;
+                        case ACCION_GUARDAR:
+                            //Crear Adjunto
                             //Crear Adjuntos
+                            String ruta = PropApl.getInstance().get(PropApl.RUTA_ADJUNTOS_CONTRATOS);
                             
+                            if (ruta == null || ruta.isEmpty()) {
+                                bean.addError("No esta configurada la ruta para los adjuntos de contratos");
+                                return;
+                            }
+                            
+                            try {
+                                 
+                                
+                                
+                                StringBuilder nombreDestino = new StringBuilder();
+                                nombreDestino.append(bean.getObjeto().getId());
+                                nombreDestino.append("_");
+                                switch (bean.getTipoAdjunto()) {
+                                    case 0:
+                                        nombreDestino.append("Completo");
+                                        break;
+                                    case 2:
+                                        nombreDestino.append("ACO");
+                                        break;
+                                    case 3:
+                                        nombreDestino.append("Contrato");
+                                        break;
+                                    case 4:
+                                        nombreDestino.append("Acta_Inicio");
+                                        break;
+                                    case 5:
+                                        nombreDestino.append("Acta_Suspención");
+                                        break;
+                                    case 6:
+                                        nombreDestino.append("Acta_Cierre");
+                                        break;
+                                }
+                                nombreDestino.append("_");
+                                Calendar fechaActual = Calendar.getInstance();
+                                nombreDestino.append(fechaActual.get(Calendar.YEAR));
+                                nombreDestino.append(fechaActual.get(Calendar.MONTH));
+                                nombreDestino.append(fechaActual.get(Calendar.DAY_OF_MONTH));
+                                nombreDestino.append(fechaActual.get(Calendar.HOUR_OF_DAY));
+                                nombreDestino.append(fechaActual.get(Calendar.MINUTE));
+                                nombreDestino.append(fechaActual.get(Calendar.SECOND));
+                                nombreDestino.append(fechaActual.get(Calendar.MILLISECOND));
+                                nombreDestino.append(".pdf");
+                                
+                                File archivoPdf = new File(ruta, nombreDestino.toString());
+                                
+                                OutputStream destino = new FileOutputStream(archivoPdf);
+                                
+                                IOUtils.copy(bean.getArchivoOrigen(), destino);
+                                IOUtils.closeQuietly(bean.getArchivoOrigen());
+                                IOUtils.closeQuietly(destino);    
+                            
+                            
+                            //Guardar Adjuntos
+                                
+                                ContratoAdjunto con = new ContratoAdjunto(); 
+                                con.setContrato(new Contrato());
+                                con.getContrato().setId(bean.getObjeto().getId());
+                                con.setTipoAdjunto(bean.getTipoAdjunto());
+                                con.setAdjunto(archivoPdf.getPath());
+                                bean.auditoriaGuardar(con);
+                                
+                                getContratoRemoto().insertarContratoAdjunto(con);
+                                bean.setArchivo(null);
+                                bean.setTipoAdjunto(null);
+                                bean.addMensaje("Se creo un registro de manera exitosa");
+                                try {
+                                    bean.setListaContratoAdjuntos(getContratoRemoto().consultarContratoAdjuntos(bean.getObjeto().getId()));
+                                } catch (Exception ex) {
+                                    Logger.getLogger(ContratoServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+                                }
+                            } catch (Exception ex) {
+                                Logger.getLogger(ContratoServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+                                bean.addError(ex.getMessage());
+                            }
                             break;
                         case ACCION_BORRAR:
                             //Borrar adjuntos
-                            
+                            borrarAdjunto(bean);
+                            try {
+                                bean.setListaContratoAdjuntos(getContratoRemoto().consultarContratoAdjuntos(bean.getObjeto().getId()));
+                            } catch (Exception ex) {
+                                Logger.getLogger(ContratoServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+                            }
+
                             break;
                     }
                 case Url.ACCION_ADICIONAL_2:
@@ -157,6 +260,15 @@ public class ContratoServicioImpl extends AccionesBO implements ContratoServicio
     private void borrar(ContratoBean bean) {
         try {
             bean.setObjeto(getContratoRemoto().eliminar(bean.getObjeto().getId()));
+            bean.addMensaje("Se eliminó un registro de manera exitosa");
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void borrarAdjunto(ContratoBean bean) {
+        try {
+            bean.setObjectoAdjunto(getContratoRemoto().eliminarContratoAdjunto(bean.getObjectoAdjunto().getId()));
             bean.addMensaje("Se eliminó un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());

@@ -3,25 +3,35 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.saviasaludeps.intrasavia.web.gestion.bean;
+package com.saviasaludeps.intrasavia.web.contrato.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
-import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
+import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
+import com.saviasaludeps.intrasavia.dominio.contrato.ContratoAdjunto;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
-import com.saviasaludeps.intrasavia.web.gestion.servicio.ContratoServicioIface;
-import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
+import com.saviasaludeps.intrasavia.web.contrato.servicio.ContratoServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import org.primefaces.context.RequestContext;
+import org.primefaces.event.FileUploadEvent;
+import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
+import org.primefaces.model.StreamedContent;
+import org.primefaces.model.UploadedFile;
 
 /**
  *
@@ -42,6 +52,12 @@ public class ContratoBean extends Url {
     private HashMap<Integer, Proveedor> hashProveedores;
     private List<Persona> listaPersonas;
     private HashMap<Integer, Persona> hashPersonas;
+    private List<ContratoAdjunto> listaContratoAdjuntos;
+    private UploadedFile archivo;
+    private Integer tipoAdjunto;
+    private ContratoAdjunto objectoAdjunto;   
+    private InputStream archivoOrigen;
+    
 
     public ContratoBean() {
         this.objeto = new Contrato();
@@ -182,6 +198,46 @@ public class ContratoBean extends Url {
         this.vendedorServicio = vendedorServicio;
     }
 
+    public List<ContratoAdjunto> getListaContratoAdjuntos() {
+        return listaContratoAdjuntos;
+    }
+
+    public void setListaContratoAdjuntos(List<ContratoAdjunto> listaContratoAdjuntos) {
+        this.listaContratoAdjuntos = listaContratoAdjuntos;
+    }
+
+    public UploadedFile getArchivo() {
+        return archivo;
+    }
+
+    public void setArchivo(UploadedFile archivo) {
+        this.archivo = archivo;
+    }
+
+    public Integer getTipoAdjunto() {
+        return tipoAdjunto;
+    }
+
+    public void setTipoAdjunto(Integer tipoAdjunto) {
+        this.tipoAdjunto = tipoAdjunto;
+    }
+
+    public ContratoAdjunto getObjectoAdjunto() {
+        return objectoAdjunto;
+    }
+
+    public void setObjectoAdjunto(ContratoAdjunto objectoAdjunto) {
+        this.objectoAdjunto = objectoAdjunto;
+    }
+    
+    public InputStream getArchivoOrigen() {
+        return archivoOrigen;
+    }
+
+    public void setArchivoOrigen(InputStream archivoOrigen) {
+        this.archivoOrigen = archivoOrigen;
+    }
+    
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getContratoServicio().Accion(this);
@@ -252,10 +308,50 @@ public class ContratoBean extends Url {
         procesoFinal();
     }
     
-    public void listarAdjuntos() {
+    public void listarAdjuntos(Integer _id) {
+        getObjeto().setId(_id);
         super.setAccion(Url.ACCION_ADICIONAL_1);
         super.setDoAccion(Url.ACCION_LISTAR);
         getContratoServicio().Accion(this);
+        procesoFinal();
+    }
+    
+    public StreamedContent verPdfAdjunto(String urlPdf) throws IOException {
+        InputStream salida = new FileInputStream(urlPdf);
+        String nombreArchivo = new File(urlPdf).getName();
+        StreamedContent pdf = new DefaultStreamedContent(salida, "application/pdf", nombreArchivo);
+        return pdf;
+    }
+    
+    public void cargarArchivo(FileUploadEvent event) throws IOException {
+        archivo = event.getFile();
+        
+        try {
+            archivoOrigen = archivo.getInputstream();
+        } catch (IOException ex) {
+            Logger.getLogger(ContratoBean.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+    
+    public void borrarAdjunto(int _id) {
+        setObjectoAdjunto(new ContratoAdjunto());
+        getObjectoAdjunto().setId(_id);
+        super.setAccion(Url.ACCION_ADICIONAL_1);
+        super.setDoAccion(Url.ACCION_BORRAR);
+        getContratoServicio().Accion(this);
+        procesoFinal();
+    }
+    
+    public void guardarAdjunto() {
+        super.setAccion(Url.ACCION_ADICIONAL_1);
+        super.setDoAccion(Url.ACCION_GUARDAR);
+        getContratoServicio().Accion(this);
+        procesoFinal();
+    }
+    
+    public void abrirAdjunto() {
+        super.setAccion(Url.ACCION_ADICIONAL_1);
+        super.setDoAccion(Url.ACCION_VER);
         procesoFinal();
     }
 
@@ -268,12 +364,39 @@ public class ContratoBean extends Url {
                 case Url.ACCION_BORRAR:
                     RequestContext.getCurrentInstance().update("frmContratos");
                     break;
-                case Url.ACCION_LISTAR:
+                case Url.ACCION_LISTAR:                    
+                    break;
+                case Url.ACCION_ADICIONAL_1:
+                    switch (getDoAccion()) {
+                        case Url.ACCION_LISTAR:
+                            RequestContext.getCurrentInstance().update("frmAdjuntos");
+                            break;
+                        case Url.ACCION_BORRAR:
+                            RequestContext.getCurrentInstance().update("frmAdjuntos");
+                            break;
+                        case Url.ACCION_GUARDAR:
+                            RequestContext.getCurrentInstance().update("frmAdjuntos");
+                            RequestContext.getCurrentInstance().update("dlgAdjuntarContrato");                            
+                            RequestContext.getCurrentInstance().execute("PF('dlgAdjuntarWV').hide();");
+                            RequestContext.getCurrentInstance().execute("PF('archivoSubir').reset();");
+                            break;
+                        case Url.ACCION_VER:
+                            setArchivo(null);
+                            setTipoAdjunto(null);
+                            RequestContext.getCurrentInstance().execute("PF('dlgAdjuntarWV').show();");
+                            RequestContext.getCurrentInstance().execute("PF('archivoSubir').reset();");
+                            RequestContext.getCurrentInstance().update("frmAdjuntar");                            
+                            break;
+                    }
                     break;
             }
 
         }
         generarMensajes();
-    }
+    }    
+   
+    
+    
+    
 
 }

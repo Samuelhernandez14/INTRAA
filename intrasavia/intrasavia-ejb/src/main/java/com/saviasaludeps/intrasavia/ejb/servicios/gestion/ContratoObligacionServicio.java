@@ -6,7 +6,7 @@
 package com.saviasaludeps.intrasavia.ejb.servicios.gestion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
+import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
 import com.saviasaludeps.intrasavia.dominio.gestion.ContratoObligacion;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.ejb.entidades.PcContratoObligaciones;

@@ -6,7 +6,8 @@
 package com.saviasaludeps.intrasavia.negocio.gestion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
+import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
+import com.saviasaludeps.intrasavia.dominio.contrato.ContratoAdjunto;
 import java.util.List;
 
 /**
@@ -69,5 +70,17 @@ public interface ContratoRemoto {
      * @throws Exception 
      */
     List<Contrato> consultarTodos(int empresaId) throws Exception;
+    
+    /**
+     * Consulta los adjuntos por Contrato
+     * @param pcContratosId
+     * @return
+     * @throws Exception 
+     */
+    List<ContratoAdjunto> consultarContratoAdjuntos(int pcContratosId) throws Exception;
+    
+    int insertarContratoAdjunto(ContratoAdjunto obj) throws Exception;
+    
+    ContratoAdjunto eliminarContratoAdjunto(int id) throws Exception;
     
 }
