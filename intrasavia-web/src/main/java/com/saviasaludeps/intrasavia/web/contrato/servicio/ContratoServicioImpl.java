@@ -140,8 +140,8 @@ public class ContratoServicioImpl extends AccionesBO implements ContratoServicio
                                 nombreDestino.append("_");
                                 Calendar fechaActual = Calendar.getInstance();
                                 nombreDestino.append(fechaActual.get(Calendar.YEAR));
-                                nombreDestino.append(fechaActual.get(Calendar.MONTH) < 9 ? "0" : "");
-                                nombreDestino.append(fechaActual.get(Calendar.MONTH));
+                                nombreDestino.append(fechaActual.get(Calendar.MONTH) + 1 < 9 ? "0" : "");
+                                nombreDestino.append(fechaActual.get(Calendar.MONTH) + 1);
                                 nombreDestino.append(fechaActual.get(Calendar.DAY_OF_MONTH) < 9 ? "0" : "");
                                 nombreDestino.append(fechaActual.get(Calendar.DAY_OF_MONTH));
                                 nombreDestino.append(fechaActual.get(Calendar.HOUR_OF_DAY));
