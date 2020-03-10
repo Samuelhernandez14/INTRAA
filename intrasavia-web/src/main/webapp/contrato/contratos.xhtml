@@ -427,7 +427,7 @@
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
-            <p:dialog header="Adjuntos Contrato" widgetVar="dialogoAdjuntar" appendTo="@(body)" modal="true">
+            <p:dialog header="Adjuntos Contrato" widgetVar="dialogoAdjuntar" appendTo="@(body)" modal="true" width="80%">
                 <h:form id="frmAdjuntos">
                     <div align="right">
                         
@@ -473,15 +473,17 @@
                             <h:outputText value="#{adj.nombreAdjunto}" />
                         </p:column>
 
-                        <p:column width="35">
+                        <p:column width="70">
+                            <f:facet name="header">
+                                <h:outputText value="Acciones"/>
+                            </f:facet>
                             <p:commandButton title="Descargar"
                                              id="cmbDescargar"
                                              ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" 
                                              icon="ui-icon-arrowthickstop-1-s">
                                 <p:fileDownload value="#{contratoBean.verPdfAdjunto(adj.adjunto)}" />
                             </p:commandButton>
-                        </p:column>
-                        <p:column width="35">
+                        
                             <p:commandButton icon="ui-icon-trash"
                                              title="Borrar"
                                              action="#{contratoBean.borrarAdjunto(adj.id)}">
