@@ -63,7 +63,7 @@
     <bean id="feFacturaServicio" class="com.saviasaludeps.intrasavia.web.facturacion.servicio.FeFacturaServicioImpl">
     </bean>
     
-    <bean id="contratoServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.ContratoServicioImpl">
+    <bean id="contratoServicio" class="com.saviasaludeps.intrasavia.web.contrato.servicio.ContratoServicioImpl">
     </bean>
     
     <bean id="recursoServicio" class="com.saviasaludeps.intrasavia.web.interno.servicio.RecursoServicioImpl">
