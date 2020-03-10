@@ -484,9 +484,15 @@
                         <p:column width="35">
                             <p:commandButton icon="ui-icon-trash"
                                              title="Borrar"
-                                             action="#{contratoBean.borrarAdjunto(adj.id)}"/>
+                                             action="#{contratoBean.borrarAdjunto(adj.id)}">
+                                <p:confirm header="Confirmation" message="Está seguro que desea eliminar?" icon="pi pi-exclamation-triangle" />
+                            </p:commandButton>
                         </p:column>
                     </p:dataTable>
+                    <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                        <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
+                        <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
+                    </p:confirmDialog>
                 </h:form>
             </p:dialog>
             
