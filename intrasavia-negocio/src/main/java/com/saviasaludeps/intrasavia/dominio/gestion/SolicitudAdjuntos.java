@@ -20,7 +20,7 @@ public class SolicitudAdjuntos extends Auditoria implements Serializable {
     private String usuarioCrea;
     private String terminalCrea;
     private Date fechaHoraCrea;
-    private SolicitudHistoricos solicitudHistoricos;
+    private SolicitudHistorico solicitudHistoricos;
     private Solicitud solicitud;
 
     public SolicitudAdjuntos() {
@@ -96,11 +96,11 @@ public class SolicitudAdjuntos extends Auditoria implements Serializable {
         this.fechaHoraCrea = fechaHoraCrea;
     }
 
-    public SolicitudHistoricos getSolicitudHistoricos() {
+    public SolicitudHistorico getSolicitudHistoricos() {
         return solicitudHistoricos;
     }
 
-    public void setSolicitudHistoricos(SolicitudHistoricos solicitudHistoricos) {
+    public void setSolicitudHistoricos(SolicitudHistorico solicitudHistoricos) {
         this.solicitudHistoricos = solicitudHistoricos;
     }
 

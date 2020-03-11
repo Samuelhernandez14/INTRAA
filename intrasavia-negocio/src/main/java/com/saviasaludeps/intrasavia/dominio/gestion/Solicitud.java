@@ -37,7 +37,8 @@ public class Solicitud extends Auditoria implements Serializable  {
     private Sistema sistemas;
     private String criteriosAceptacion;
     private List<SolicitudAdjuntos> listaSolicitudAdjuntos;
-    private List<SolicitudHistoricos> listaSolicitudHistoricos;
+    private List<SolicitudHistorico> listaSolicitudHistoricos;
+    private boolean habilitarAutorizacion;
     
     private String datosCreacion;
     private String datosModificacion;
@@ -207,11 +208,11 @@ public class Solicitud extends Auditoria implements Serializable  {
         this.listaSolicitudAdjuntos = listaSolicitudAdjuntos;
     }
 
-    public List<SolicitudHistoricos> getListaSolicitudHistoricos() {
+    public List<SolicitudHistorico> getListaSolicitudHistoricos() {
         return listaSolicitudHistoricos;
     }
 
-    public void setListaSolicitudHistoricos(List<SolicitudHistoricos> listaSolicitudHistoricos) {
+    public void setListaSolicitudHistoricos(List<SolicitudHistorico> listaSolicitudHistoricos) {
         this.listaSolicitudHistoricos = listaSolicitudHistoricos;
     } 
     
@@ -221,6 +222,14 @@ public class Solicitud extends Auditoria implements Serializable  {
     
     public String getPrioridadStr() {
         return Solicitud.getPrioridadStr(getTipo());
+    }
+
+    public boolean isHabilitarAutorizacion() {
+        return habilitarAutorizacion;
+    }
+
+    public void setHabilitarAutorizacion(boolean habilitarAutorizacion) {
+        this.habilitarAutorizacion = habilitarAutorizacion;
     }
     
     public static Map<String, Integer> getTipos() {

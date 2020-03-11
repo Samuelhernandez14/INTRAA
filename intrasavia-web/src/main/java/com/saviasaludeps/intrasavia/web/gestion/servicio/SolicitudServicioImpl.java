@@ -17,6 +17,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.SistemaRemoto;
 import com.saviasaludeps.intrasavia.web.gestion.bean.SolicitudBean;
+import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
 import java.util.HashMap;
 import java.util.List;
 
@@ -46,7 +47,6 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
     @Override
     public void Accion(SolicitudBean bean) {
         if (super.ValidarSesion(bean)) {
-            //bean.getObjeto().setEmpresa(bean.getConexion().getEmpresa());
             switch (bean.getAccion()) {
                 case Url.ACCION_LISTAR:
                     listar(bean);
@@ -86,7 +86,13 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
 
     private void listar(SolicitudBean bean) {
         try {
-            bean.getParamConsulta().setCantidadRegistros(getSolicitudRemoto().consultarCantidadLista(bean.getParamConsulta()));
+            Integer idEstadoValidoAutorizar = PropApl.getInstance().get(PropApl.ID_ESTADO_PERMITIDO_ACTUALIZAR) != null ?
+                                              Integer.parseInt(PropApl.getInstance().get(PropApl.ID_ESTADO_PERMITIDO_ACTUALIZAR)): null;
+            if( idEstadoValidoAutorizar == null){
+                bean.addError("Por favor verifique la existencia de parámetro permitido actualizar solicitud.");
+            }
+            bean.getParamConsulta().setParametroConsulta3(idEstadoValidoAutorizar);
+            bean.getParamConsulta().setCantidadRegistros(getSolicitudRemoto().consultarCantidadLista(bean.getParamConsulta()));   
             bean.setRegistros(getSolicitudRemoto().consultarLista(bean.getParamConsulta()));
         } catch (Exception e) {
             bean.addError(e.getMessage());

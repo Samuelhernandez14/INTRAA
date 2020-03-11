@@ -13,7 +13,7 @@ import java.util.Date;
 import java.util.List;
 
 
-public class SolicitudHistoricos extends Auditoria implements Serializable {
+public class SolicitudHistorico extends Auditoria implements Serializable {
 
     private static final long serialVersionUID = 1L;
     private Integer id;
@@ -26,14 +26,14 @@ public class SolicitudHistoricos extends Auditoria implements Serializable {
     private Solicitud solicitud;
     private Persona persona;
 
-    public SolicitudHistoricos() {
+    public SolicitudHistorico() {
     }
 
-    public SolicitudHistoricos(Integer id) {
+    public SolicitudHistorico(Integer id) {
         this.id = id;
     }
 
-    public SolicitudHistoricos(Integer id, String tipo, String descripcion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public SolicitudHistorico(Integer id, String tipo, String descripcion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.tipo = tipo;
         this.descripcion = descripcion;
@@ -66,29 +66,6 @@ public class SolicitudHistoricos extends Auditoria implements Serializable {
         this.descripcion = descripcion;
     }
 
-    public String getUsuarioCrea() {
-        return usuarioCrea;
-    }
-
-    public void setUsuarioCrea(String usuarioCrea) {
-        this.usuarioCrea = usuarioCrea;
-    }
-
-    public String getTerminalCrea() {
-        return terminalCrea;
-    }
-
-    public void setTerminalCrea(String terminalCrea) {
-        this.terminalCrea = terminalCrea;
-    }
-
-    public Date getFechaHoraCrea() {
-        return fechaHoraCrea;
-    }
-
-    public void setFechaHoraCrea(Date fechaHoraCrea) {
-        this.fechaHoraCrea = fechaHoraCrea;
-    }
 
     public List<SolicitudAdjuntos> getListaSolicitudAdjuntos() {
         if (listaSolicitudAdjuntos == null) {
@@ -127,10 +104,10 @@ public class SolicitudHistoricos extends Auditoria implements Serializable {
     @Override
     public boolean equals(Object object) {
         // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof SolicitudHistoricos)) {
+        if (!(object instanceof SolicitudHistorico)) {
             return false;
         }
-        SolicitudHistoricos other = (SolicitudHistoricos) object;
+        SolicitudHistorico other = (SolicitudHistorico) object;
         if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
             return false;
         }
@@ -139,7 +116,7 @@ public class SolicitudHistoricos extends Auditoria implements Serializable {
 
     @Override
     public String toString() {
-        return "SolicitudHistoricos{" + "id=" + id + ", tipo=" + tipo + ", descripcion=" + descripcion + ", usuarioCrea=" + usuarioCrea + ", terminalCrea=" + terminalCrea + ", fechaHoraCrea=" + fechaHoraCrea + ", listaSolicitudAdjuntos=" + listaSolicitudAdjuntos + ", solicitud=" + solicitud + ", persona=" + persona + '}';
+        return "SolicitudHistorico{" + "id=" + id + ", tipo=" + tipo + ", descripcion=" + descripcion + ", usuarioCrea=" + usuarioCrea + ", terminalCrea=" + terminalCrea + ", fechaHoraCrea=" + fechaHoraCrea + ", listaSolicitudAdjuntos=" + listaSolicitudAdjuntos + ", solicitud=" + solicitud + ", persona=" + persona + '}';
     }
 
    

@@ -16,9 +16,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
+import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import javax.faces.component.UIComponent;
+import javax.faces.context.FacesContext;
+import org.primefaces.component.datatable.DataTable;
 import org.primefaces.context.RequestContext;
+import org.primefaces.event.ReorderEvent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 
@@ -59,6 +64,17 @@ public class SolicitudBean extends Url {
         } else {
             super.setModulo(mod);
             super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
+            Integer idPersona = null;
+            if (super.getConexion().getUsuario().getPersona() != null) {
+                idPersona = super.getConexion().getUsuario().getPersona().getId();
+            }
+            if (super.isAccionAdicional1()) {
+                super.getParamConsulta().setParametroConsulta1(null);
+            } else {
+                super.getParamConsulta().setParametroConsulta1(idPersona);
+            }
+            super.getParamConsulta().setParametroConsulta2(idPersona);
+            
             lazySolicitud = new LazyDataModel<Solicitud>() {
 
                 private List<Solicitud> solicitudes;
@@ -210,6 +226,7 @@ public class SolicitudBean extends Url {
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getSolicitudServicio().Accion(this);
+        procesoFinal();
     }
 
     public void ver(int _id) {
@@ -278,7 +295,27 @@ public class SolicitudBean extends Url {
         }
         procesoFinal();
     }
+    
+    public void actualizarEstado() {
+        super.setAccion(ACCION_MODIFICAR);
+        getSolicitudServicio().Accion(this);
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().execute("PF('dialogoActualizarEstado').hide();");
+        }
+        procesoFinal();
+    }
 
+    
+    public void verSolicitarAutorizar(int _id) {
+        getObjeto().setId(_id);
+        super.setAccion(ACCION_VER);
+        getSolicitudServicio().Accion(this);
+        RequestContext.getCurrentInstance().update("frmActualizarEstado:panelActualizarEstado");
+        RequestContext.getCurrentInstance().execute("PF('dialogoActualizarEstado').show()");
+        procesoFinal();
+    }
+     
+     
     public void borrar(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_BORRAR);
@@ -301,6 +338,22 @@ public class SolicitudBean extends Url {
 
         }
         generarMensajes();
+    }
+    
+    public boolean habilitarEdicionPersona(){
+       return !this.isAccionAdicional2();
+    }
+    
+    public void onRowReorder(ReorderEvent event) {
+        FacesMessage msg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Row Moved", "From: " + event.getFromIndex() + ", To:" + event.getToIndex());
+        FacesContext.getCurrentInstance().addMessage(null, msg);
+        
+         DataTable table = (DataTable) event.getSource();
+
+     
+        for (int i = 0; i < table.getColumns().size(); i++) {
+            UIComponent colComponentDestination = (UIComponent) table.getColumns().get(i);
+        }
     }
 
 }
