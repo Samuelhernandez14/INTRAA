@@ -6,7 +6,7 @@
 package com.saviasaludeps.intrasavia.negocio.gestion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
+import com.saviasaludeps.intrasavia.dominio.gestion.SolicitudHistorico;
 import java.util.List;
 
 /**
@@ -30,7 +30,7 @@ public interface SolicitudHistoricoRemoto {
      * @return
      * @throws Exception 
      */
-    List<Solicitud> consultarLista(ParamConsulta paramConsulta) throws Exception;
+    List<SolicitudHistorico> consultarLista(ParamConsulta paramConsulta) throws Exception;
     
     /**
      * Consultar
@@ -39,7 +39,7 @@ public interface SolicitudHistoricoRemoto {
      * @throws Exception 
      */
 
-    Solicitud consultar(int id) throws Exception;
+    SolicitudHistorico consultar(int id) throws Exception;
     
     /**
      * Método para crear una nuevo registro
@@ -47,14 +47,14 @@ public interface SolicitudHistoricoRemoto {
      * @return (int) id del registro generado
      * @throws java.lang.Exception
      */
-    int insertar(Solicitud obj) throws Exception;
+    int insertar(SolicitudHistorico obj) throws Exception;
     
     /**
      * Método para actualizar la información de un registro
      * @param obj (Solicitud)
      * @throws java.lang.Exception
      */
-    void actualizar(Solicitud obj) throws Exception;
+    void actualizar(SolicitudHistorico obj) throws Exception;
     
     /**
      * Método para eliminar un registro
@@ -62,7 +62,7 @@ public interface SolicitudHistoricoRemoto {
      * @return (Solicitud) La persistencia del objeto eliminado
      * @throws java.lang.Exception
      */
-    Solicitud eliminar(int id) throws Exception;
+    SolicitudHistorico eliminar(int id) throws Exception;
     
     /**
      * Consultar todos los Proyectos por empresa y usuario si lo tiene
@@ -71,6 +71,6 @@ public interface SolicitudHistoricoRemoto {
      * @return
      * @throws Exception 
      */
-    List<Solicitud> consultarTodos(int empresaId, Integer usuarioId) throws Exception;
+    List<SolicitudHistorico> consultarTodos(int empresaId, Integer usuarioId) throws Exception;
     
 }

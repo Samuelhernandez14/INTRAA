@@ -38,6 +38,7 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "GpSolicitudHistoricos.findAll", query = "SELECT g FROM GpSolicitudHistoricos g")
     , @NamedQuery(name = "GpSolicitudHistoricos.findById", query = "SELECT g FROM GpSolicitudHistoricos g WHERE g.id = :id")
     , @NamedQuery(name = "GpSolicitudHistoricos.findByTipo", query = "SELECT g FROM GpSolicitudHistoricos g WHERE g.tipo = :tipo")
+    , @NamedQuery(name = "GpSolicitudHistoricos.findByMaeEstado", query = "SELECT g FROM GpSolicitudHistoricos g WHERE g.maeEstado = :maeEstado")
     , @NamedQuery(name = "GpSolicitudHistoricos.findByDescripcion", query = "SELECT g FROM GpSolicitudHistoricos g WHERE g.descripcion = :descripcion")
     , @NamedQuery(name = "GpSolicitudHistoricos.findByUsuarioCrea", query = "SELECT g FROM GpSolicitudHistoricos g WHERE g.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "GpSolicitudHistoricos.findByTerminalCrea", query = "SELECT g FROM GpSolicitudHistoricos g WHERE g.terminalCrea = :terminalCrea")
@@ -55,6 +56,10 @@ public class GpSolicitudHistoricos implements Serializable {
     @Size(min = 1, max = 45)
     @Column(name = "tipo")
     private String tipo;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "mae_estado")
+    private int maeEstado;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 4098)
@@ -91,9 +96,10 @@ public class GpSolicitudHistoricos implements Serializable {
         this.id = id;
     }
 
-    public GpSolicitudHistoricos(Integer id, String tipo, String descripcion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public GpSolicitudHistoricos(Integer id, String tipo, int maeEstado, String descripcion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.tipo = tipo;
+        this.maeEstado = maeEstado;
         this.descripcion = descripcion;
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
@@ -114,6 +120,14 @@ public class GpSolicitudHistoricos implements Serializable {
 
     public void setTipo(String tipo) {
         this.tipo = tipo;
+    }
+
+    public int getMaeEstado() {
+        return maeEstado;
+    }
+
+    public void setMaeEstado(int maeEstado) {
+        this.maeEstado = maeEstado;
     }
 
     public String getDescripcion() {

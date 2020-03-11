@@ -69,6 +69,64 @@ public class Solicitud extends Auditoria implements Serializable  {
         this.maeEstado = maeEstado;
         this.orden = orden;
     }
+    
+     public static Map<String, Integer> getTipos() {
+        Map<String, Integer> tipos = new HashMap<>();
+        tipos.put(Solicitud.getTipoStr(Solicitud.TIPO_SOLICITUD_MEJORA), Solicitud.TIPO_SOLICITUD_MEJORA);
+        tipos.put(Solicitud.getTipoStr(Solicitud.TIPO_SOLICITUD_NORMATIVO), Solicitud.TIPO_SOLICITUD_NORMATIVO);
+        tipos.put(Solicitud.getTipoStr(Solicitud.TIPO_SOLICITUD_NUEVO), Solicitud.TIPO_SOLICITUD_NUEVO);
+        
+        return tipos;
+    }
+    
+     public static Map<String, Integer> getPrioridades() {
+        Map<String, Integer> tipos = new HashMap<>();
+        tipos.put(Solicitud.getPrioridadStr(PRIORIDAD_BAJA),  Solicitud.PRIORIDAD_BAJA);
+        tipos.put(Solicitud.getPrioridadStr(PRIORIDAD_MEDIA), Solicitud.PRIORIDAD_MEDIA);
+        tipos.put(Solicitud.getPrioridadStr(PRIORIDAD_ALTA),  Solicitud.PRIORIDAD_ALTA);
+        
+        return tipos;
+    }
+
+    public static String getTipoStr(int tipo) {
+        String _str;
+        switch (tipo) {
+            case TIPO_SOLICITUD_MEJORA:
+                _str = "Mejora";
+                break;
+            case TIPO_SOLICITUD_NORMATIVO:
+                _str = "Normativo";
+                break;
+            case TIPO_SOLICITUD_NUEVO:
+                _str = "Nuevo";
+                break;  
+                
+            default:
+                _str = "Ninguno";
+                break;
+        }
+        return _str;
+    }
+    
+    public static String getPrioridadStr(int tipo) {
+        String _str;
+        switch (tipo) {
+            case PRIORIDAD_BAJA:
+                _str = "Baja";
+                break;
+            case PRIORIDAD_MEDIA:
+                _str = "Media";
+                break;
+            case PRIORIDAD_ALTA:
+                _str = "Alta";
+                break;  
+                
+            default:
+                _str = "Ninguno";
+                break;
+        }
+        return _str;
+    }
 
     public Integer getId() {
         return id;
@@ -232,63 +290,7 @@ public class Solicitud extends Auditoria implements Serializable  {
         this.habilitarAutorizacion = habilitarAutorizacion;
     }
     
-    public static Map<String, Integer> getTipos() {
-        Map<String, Integer> tipos = new HashMap<>();
-        tipos.put(Solicitud.getTipoStr(Solicitud.TIPO_SOLICITUD_MEJORA), Solicitud.TIPO_SOLICITUD_MEJORA);
-        tipos.put(Solicitud.getTipoStr(Solicitud.TIPO_SOLICITUD_NORMATIVO), Solicitud.TIPO_SOLICITUD_NORMATIVO);
-        tipos.put(Solicitud.getTipoStr(Solicitud.TIPO_SOLICITUD_NUEVO), Solicitud.TIPO_SOLICITUD_NUEVO);
-        
-        return tipos;
-    }
-    
-     public static Map<String, Integer> getPrioridades() {
-        Map<String, Integer> tipos = new HashMap<>();
-        tipos.put(Solicitud.getPrioridadStr(PRIORIDAD_BAJA),  Solicitud.PRIORIDAD_BAJA);
-        tipos.put(Solicitud.getPrioridadStr(PRIORIDAD_MEDIA), Solicitud.PRIORIDAD_MEDIA);
-        tipos.put(Solicitud.getPrioridadStr(PRIORIDAD_ALTA),  Solicitud.PRIORIDAD_ALTA);
-        
-        return tipos;
-    }
-
-    public static String getTipoStr(int tipo) {
-        String _str;
-        switch (tipo) {
-            case TIPO_SOLICITUD_MEJORA:
-                _str = "Mejora";
-                break;
-            case TIPO_SOLICITUD_NORMATIVO:
-                _str = "Normativo";
-                break;
-            case TIPO_SOLICITUD_NUEVO:
-                _str = "Nuevo";
-                break;  
-                
-            default:
-                _str = "Ninguno";
-                break;
-        }
-        return _str;
-    }
-    
-    public static String getPrioridadStr(int tipo) {
-        String _str;
-        switch (tipo) {
-            case PRIORIDAD_BAJA:
-                _str = "Baja";
-                break;
-            case PRIORIDAD_MEDIA:
-                _str = "Media";
-                break;
-            case PRIORIDAD_ALTA:
-                _str = "Alta";
-                break;  
-                
-            default:
-                _str = "Ninguno";
-                break;
-        }
-        return _str;
-    }
+   
 
     public String getDatosCreacion() {
          datosCreacion = "El usuario " + this.getUsuarioCrea() + " el dia " + this.getFechaHoraCrea()

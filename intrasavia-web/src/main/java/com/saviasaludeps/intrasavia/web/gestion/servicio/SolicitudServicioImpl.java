@@ -7,9 +7,11 @@ package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
+import com.saviasaludeps.intrasavia.dominio.gestion.SolicitudHistorico;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Sistema;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
+import com.saviasaludeps.intrasavia.negocio.gestion.SolicitudHistoricoRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.SolicitudRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
@@ -41,6 +43,10 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
     
     private SistemaRemoto getSistemaRemoto() throws Exception {
         return (SistemaRemoto) RemotoEJB.getEJBRemoto("SistemaServicio", SistemaRemoto.class.getName());
+    }
+    
+     private SolicitudHistoricoRemoto getSolicitudHistoricoRemoto() throws Exception {
+        return (SolicitudHistoricoRemoto) RemotoEJB.getEJBRemoto("SistemaHistoricoServicio", SolicitudHistoricoRemoto.class.getName());
     }
 	
 
@@ -126,7 +132,9 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
     private void guardar(SolicitudBean bean) {
         try {
             bean.auditoriaGuardar(bean.getObjeto());
-            getSolicitudRemoto().insertar(bean.getObjeto());
+            int idSolicitud = getSolicitudRemoto().insertar(bean.getObjeto());
+           // SolicitudHistorico solicitudHistorico = castEntidadSolicitadHistorico(bean, idSolicitud);
+           // getSolicitudHistoricoRemoto().insertar(solicitudHistorico);
             bean.addMensaje("Se creo un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -137,6 +145,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
         try {
             bean.auditoriaModificar(bean.getObjeto());
             getSolicitudRemoto().actualizar(bean.getObjeto());
+            //SolicitudHistorico solicitudHistorico = castEntidadSolicitadHistorico(bean, idSolicitud);
             bean.addMensaje("Se actualizó un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -197,6 +206,16 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             
         } catch (Exception ex) {
         }
+    }
+    
+    private SolicitudHistorico castEntidadSolicitadHistorico(SolicitudBean bean, int idSolicitud) {
+        SolicitudHistorico solicitudHistorico = new SolicitudHistorico();
+        solicitudHistorico.setSolicitud(new Solicitud(idSolicitud));
+        solicitudHistorico.setPersona(new Persona(bean.getObjeto().getPersonaSolicitante().getId()));
+        solicitudHistorico.setTipo(SolicitudHistorico.TIPO_HISTORICO_CREACION);
+        solicitudHistorico.setMaeEstado(bean.getObjeto().getMaeEstado());
+        solicitudHistorico.setDescripcion("Creacion Solicitud");
+        return solicitudHistorico;
     }
 
 }

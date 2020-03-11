@@ -8,9 +8,6 @@ package com.saviasaludeps.intrasavia.dominio.gestion;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
 
 
 public class SolicitudHistorico extends Auditoria implements Serializable {
@@ -18,30 +15,14 @@ public class SolicitudHistorico extends Auditoria implements Serializable {
     private static final long serialVersionUID = 1L;
     private Integer id;
     private String tipo;
+    private int maeEstado;
     private String descripcion;
-    private String usuarioCrea;
-    private String terminalCrea;
-    private Date fechaHoraCrea;
-    private List<SolicitudAdjuntos> listaSolicitudAdjuntos;
     private Solicitud solicitud;
     private Persona persona;
-
-    public SolicitudHistorico() {
-    }
-
-    public SolicitudHistorico(Integer id) {
-        this.id = id;
-    }
-
-    public SolicitudHistorico(Integer id, String tipo, String descripcion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
-        this.id = id;
-        this.tipo = tipo;
-        this.descripcion = descripcion;
-        this.usuarioCrea = usuarioCrea;
-        this.terminalCrea = terminalCrea;
-        this.fechaHoraCrea = fechaHoraCrea;
-    }
-
+    
+    public static String TIPO_HISTORICO_CREACION      = "1";
+    public static String TIPO_HISTORICO_ACTUALIZACION = "2";
+ 
     public Integer getId() {
         return id;
     }
@@ -58,24 +39,20 @@ public class SolicitudHistorico extends Auditoria implements Serializable {
         this.tipo = tipo;
     }
 
+    public int getMaeEstado() {
+        return maeEstado;
+    }
+
+    public void setMaeEstado(int maeEstado) {
+        this.maeEstado = maeEstado;
+    }
+
     public String getDescripcion() {
         return descripcion;
     }
 
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
-    }
-
-
-    public List<SolicitudAdjuntos> getListaSolicitudAdjuntos() {
-        if (listaSolicitudAdjuntos == null) {
-            listaSolicitudAdjuntos = new ArrayList<>();
-        }
-        return listaSolicitudAdjuntos;
-    }
-
-    public void setListaSolicitudAdjuntos(List<SolicitudAdjuntos> listaSolicitudAdjuntos) {
-        this.listaSolicitudAdjuntos = listaSolicitudAdjuntos;
     }
 
     public Solicitud getSolicitud() {
@@ -93,32 +70,10 @@ public class SolicitudHistorico extends Auditoria implements Serializable {
     public void setPersona(Persona persona) {
         this.persona = persona;
     }
-
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (id != null ? id.hashCode() : 0);
-        return hash;
-    }
-
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof SolicitudHistorico)) {
-            return false;
-        }
-        SolicitudHistorico other = (SolicitudHistorico) object;
-        if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
-            return false;
-        }
-        return true;
-    }
-
+    
     @Override
     public String toString() {
-        return "SolicitudHistorico{" + "id=" + id + ", tipo=" + tipo + ", descripcion=" + descripcion + ", usuarioCrea=" + usuarioCrea + ", terminalCrea=" + terminalCrea + ", fechaHoraCrea=" + fechaHoraCrea + ", listaSolicitudAdjuntos=" + listaSolicitudAdjuntos + ", solicitud=" + solicitud + ", persona=" + persona + '}';
+        return "SolicitudHistorico{" + "id=" + id + ", tipo=" + tipo + ", maeEstado=" + maeEstado + ", descripcion=" + descripcion + ", solicitud=" + solicitud + '}';
     }
-
-   
-    
+ 
 }
