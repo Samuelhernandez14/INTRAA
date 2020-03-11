@@ -20,6 +20,7 @@ import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.ProveedorRemoto;
 import com.saviasaludeps.intrasavia.web.contrato.bean.ContratoBean;
 import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
+import com.saviasaludeps.intrasavia.web.utilidades.Util;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
@@ -115,7 +116,8 @@ public class ContratoServicioImpl extends AccionesBO implements ContratoServicio
                                 
                                 
                                 StringBuilder nombreDestino = new StringBuilder();
-                                nombreDestino.append(bean.getObjeto().getId());
+                                
+                                nombreDestino.append(Util.reemplazarCaracteresEspeciales(getContratoRemoto().consultar(bean.getObjeto().getId()).getNumero().trim()));
                                 nombreDestino.append("_");
                                 switch (bean.getTipoAdjunto()) {
                                     case 0:

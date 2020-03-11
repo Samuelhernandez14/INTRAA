@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.web.utilidades;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
 
@@ -28,6 +29,20 @@ public class Util {
         output = output.replace("---", "-");
         output = output.replace("--", "-");
         return output;
+    }
+    
+    public static String reemplazarCaracteresEspeciales(String palabra) {
+        String[] caracteresMalos = {" ","ñ","|","à","á","À","Á","è","é","È","É","ì","í","Ì","Í","ò","ó","Ò","Ó","ù","ú","Ù","Ú","\b","/",":","<","*","?",">"};
+        String[] caracteresBuenos = {"-","n","","a","a","A","A","e","e","E","E","i","i","I","I","o","o","O","O","u","u","U","U","","","","","","",""};
+
+        for (String letraMala : caracteresMalos) {
+            if(palabra.contains(letraMala)){
+                palabra = palabra.replace(letraMala,caracteresBuenos[Arrays.asList(caracteresMalos).indexOf(letraMala)]);
+            }
+        }
+
+        return palabra;
+
     }
     
     public static String calcularEdad(Date fechaNacimientoIn){

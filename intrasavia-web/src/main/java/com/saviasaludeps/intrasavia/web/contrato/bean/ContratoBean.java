@@ -15,6 +15,7 @@ import com.saviasaludeps.intrasavia.web.contrato.servicio.ContratoServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.HashMap;
@@ -316,10 +317,21 @@ public class ContratoBean extends Url {
         procesoFinal();
     }
     
-    public StreamedContent verPdfAdjunto(String urlPdf) throws IOException {
-        InputStream salida = new FileInputStream(urlPdf);
-        String nombreArchivo = new File(urlPdf).getName();
-        StreamedContent pdf = new DefaultStreamedContent(salida, "application/pdf", nombreArchivo);
+    public StreamedContent verPdfAdjunto(String urlPdf) {
+        super.setAccion(Url.ACCION_ADICIONAL_1);
+        super.setDoAccion(Url.ACCION_LISTAR);
+        InputStream salida = null;
+        StreamedContent pdf = null;
+        try {
+            salida = new FileInputStream(urlPdf);
+            String nombreArchivo = new File(urlPdf).getName();
+            pdf = new DefaultStreamedContent(salida, "application/pdf", nombreArchivo);
+            
+        } catch (FileNotFoundException ex) {
+            Logger.getLogger(ContratoBean.class.getName()).log(Level.SEVERE, null, ex);
+            addError("No se encontro el archivo especificado.");
+            procesoFinal();
+        }         
         return pdf;
     }
     
