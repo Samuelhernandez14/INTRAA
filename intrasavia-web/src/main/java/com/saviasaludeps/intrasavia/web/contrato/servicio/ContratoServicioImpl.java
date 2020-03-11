@@ -91,6 +91,7 @@ public class ContratoServicioImpl extends AccionesBO implements ContratoServicio
                             try {
                                 //Listar adjuntos
                                 bean.setListaContratoAdjuntos(getContratoRemoto().consultarContratoAdjuntos(bean.getObjeto().getId()));
+                                bean.setObjeto(getContratoRemoto().consultar(bean.getObjeto().getId()));
                             } catch (Exception ex) {
                                 Logger.getLogger(ContratoServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
                                 bean.addError(ex.getMessage());
@@ -133,7 +134,7 @@ public class ContratoServicioImpl extends AccionesBO implements ContratoServicio
                                         nombreDestino.append("Acta_Inicio");
                                         break;
                                     case 5:
-                                        nombreDestino.append("Acta_Suspención");
+                                        nombreDestino.append("Acta_Suspencion");
                                         break;
                                     case 6:
                                         nombreDestino.append("Acta_Cierre");
@@ -146,6 +147,7 @@ public class ContratoServicioImpl extends AccionesBO implements ContratoServicio
                                 nombreDestino.append(fechaActual.get(Calendar.MONTH) + 1);
                                 nombreDestino.append(fechaActual.get(Calendar.DAY_OF_MONTH) < 10 ? "0" : "");
                                 nombreDestino.append(fechaActual.get(Calendar.DAY_OF_MONTH));
+                                nombreDestino.append(fechaActual.get(Calendar.HOUR_OF_DAY) < 10 ? "0" : "");
                                 nombreDestino.append(fechaActual.get(Calendar.HOUR_OF_DAY));
                                 nombreDestino.append(fechaActual.get(Calendar.MINUTE) < 10 ? "0" : "");
                                 nombreDestino.append(fechaActual.get(Calendar.MINUTE));
