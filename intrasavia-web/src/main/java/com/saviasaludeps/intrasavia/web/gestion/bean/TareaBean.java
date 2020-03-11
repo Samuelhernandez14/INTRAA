@@ -61,17 +61,13 @@ public class TareaBean extends Url {
         this.seleccion = seleccion;
     }
     
-    
-
  
     public static final int BUSQUEDA_AGRUPACION_FILTRO = 1;
     public static final int BUSQUEDA_AGRUPACION_MODIFICACION = 2;
     
     private int tipoBusquedaAgrupacion;
-
- 
-    
-    
+    private int tipoBusquedaAgrupacionHijo;
+  
     public TareaBean() {
         this.objeto = new Tarea();
         Modulo mod = super.validarModulo(Modulo.ID_TAREAS);
@@ -86,7 +82,7 @@ public class TareaBean extends Url {
                 super.getParamConsulta().setUsuarioId(super.getConexion().getUsuario().getId());
             }
             lazyTarea = new LazyDataModel<Tarea>() {
-                private List<Tarea> vendedores;
+                private List<Tarea> tareas;
                 @Override
                 public List<Tarea> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
@@ -95,9 +91,9 @@ public class TareaBean extends Url {
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
                     getParamConsulta().setFiltros(filtros);
                     refrescar();
-                    vendedores = getRegistros();
+                    tareas = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
-                    return vendedores;
+                    return tareas;
                 }
 
                 @Override
@@ -108,7 +104,7 @@ public class TareaBean extends Url {
                 @Override
                 public Tarea getRowData(String vendedorId) {
                     Integer id = Integer.valueOf(vendedorId);
-                    for (Tarea vendedor : vendedores) {
+                    for (Tarea vendedor : tareas) {
                         if (id.equals(vendedor.getId())) {
                             return vendedor;
                         }
@@ -252,6 +248,14 @@ public class TareaBean extends Url {
         this.tipoBusquedaAgrupacion = tipoBusquedaAgrupacion;
     }
 
+    public int getTipoBusquedaAgrupacionHijo() {
+        return tipoBusquedaAgrupacionHijo;
+    }
+
+    public void setTipoBusquedaAgrupacionHijo(int tipoBusquedaAgrupacionHijo) {
+        this.tipoBusquedaAgrupacionHijo = tipoBusquedaAgrupacionHijo;
+    }
+    
     public HashMap<Integer, Agrupador> getHashAgrupadores() {
 
         return hashAgrupadores;
@@ -383,8 +387,9 @@ public class TareaBean extends Url {
         generarMensajes();
     }
     
-    public void cargarAgrupacionesHijo( ) {
-        super.setAccion(ACCION_ADICIONAL_3);
+    public void cargarAgrupacionesHijo( int tipoBusqueda ) {
+        this.setTipoBusquedaAgrupacionHijo(tipoBusqueda );
+        super.setAccion(ACCION_ADICIONAL_3);  
         getTareaServicio().Accion(this);
         generarMensajes();
     }

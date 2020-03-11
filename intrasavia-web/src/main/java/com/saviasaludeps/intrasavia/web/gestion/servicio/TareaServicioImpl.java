@@ -202,6 +202,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             if (bean.getTipoBusquedaAgrupacion() == TareaBean.BUSQUEDA_AGRUPACION_MODIFICACION) {
                 idProyecto = bean.getObjeto().getProyecto().getId();
                 bean.setListaAgrupadores(getAgrupadorRemoto().consultarTodos(idProyecto, null));
+                bean.setListaAgrupadoresHijo(getAgrupadorRemoto().consultarHijos(bean.getObjeto().getAgrupador().getId()));
             }
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -211,8 +212,19 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
     
     private void consultarAgrupacionesHijo(TareaBean bean){
         try {
-            Integer idAgrupadorPadre = bean.getObjeto().getAgrupador().getId();
-            bean.setListaAgrupadoresHijo(getAgrupadorRemoto().consultarHijos(idAgrupadorPadre));
+            Integer idAgrupadorPadre = 0;
+            if (bean.getTipoBusquedaAgrupacionHijo() == TareaBean.BUSQUEDA_AGRUPACION_FILTRO) {
+                if (bean.getParamConsulta().getFiltros().get("agrupador.id") != null) {
+                    idAgrupadorPadre = Integer.parseInt((String) bean.getParamConsulta().getFiltros().get("agrupador.id"));
+                    bean.setListaAgrupadoresFiltroHijo(getAgrupadorRemoto().consultarHijos(idAgrupadorPadre));
+                }
+            }
+
+            if (bean.getTipoBusquedaAgrupacionHijo() == TareaBean.BUSQUEDA_AGRUPACION_MODIFICACION) {
+                idAgrupadorPadre = bean.getObjeto().getAgrupador().getId();
+                bean.setListaAgrupadoresHijo(getAgrupadorRemoto().consultarHijos(idAgrupadorPadre));
+            }
+           
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

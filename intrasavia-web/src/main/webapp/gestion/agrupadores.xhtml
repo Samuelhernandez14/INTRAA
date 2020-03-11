@@ -141,7 +141,7 @@
                                 <p:selectOneMenu id="proyecto" label="Proyecto" value="#{agrupadorBean.objeto.proyecto}" converter="proyectoConverterAgrupador" effect="fold" editable="fase" required="true"  requiredMessage="Proyecto : Este campo es obligatorio." style="width:400px;">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{agrupadorBean.listaProyectos}" var="proyecto" itemValue="#{proyecto}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
-                                    <p:ajax listener="#{agrupadorBean.cargarAgrupacionesPadre}" update="agrupadorPadre,selectCategoriasAgrupadores" />
+                                    <p:ajax listener="#{agrupadorBean.cargarAgrupacionesPadre}" update="agrupadorPadre" />
                                 </p:selectOneMenu>
                             </p:column>                            
                         </p:row>
@@ -157,18 +157,7 @@
                                 </p:selectOneMenu>
                             </p:column>                            
                         </p:row>
-                        
-                       <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Categorias"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:multiSelectListbox id="selectCategoriasAgrupadores" value="#{agrupadorBean.seleccion}" effect="slide" header="Proyectos" showHeaders="true" required="true" converter="agrupadorSelectConverterAgrupador" >
-                                    <f:selectItems  value="#{agrupadorBean.categoriasAgrupadores}" />
-                                </p:multiSelectListbox>
-                            </p:column>                            
-                        </p:row>
-                        
+                     
                         <p:row>
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Nombre" for="nombre" />
