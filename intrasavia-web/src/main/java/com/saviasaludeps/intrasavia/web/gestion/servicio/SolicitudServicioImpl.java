@@ -46,7 +46,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
     }
     
      private SolicitudHistoricoRemoto getSolicitudHistoricoRemoto() throws Exception {
-        return (SolicitudHistoricoRemoto) RemotoEJB.getEJBRemoto("SistemaHistoricoServicio", SolicitudHistoricoRemoto.class.getName());
+        return (SolicitudHistoricoRemoto) RemotoEJB.getEJBRemoto("SolicitudHistoricoServicio", SolicitudHistoricoRemoto.class.getName());
     }
 	
 
@@ -116,6 +116,14 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
     private void crear(SolicitudBean bean) {
         try {
             bean.setObjeto(new Solicitud());
+            Integer idEstadoValidoAutorizar = PropApl.getInstance().get(PropApl.ID_ESTADO_PERMITIDO_ACTUALIZAR) != null ?
+                                              Integer.parseInt(PropApl.getInstance().get(PropApl.ID_ESTADO_PERMITIDO_ACTUALIZAR)): null;
+            if( idEstadoValidoAutorizar == null){
+                bean.addError("Por favor verifique la existencia de parámetro permitido actualizar solicitud.");
+            }
+            
+            bean.getObjeto().setMaeEstado(idEstadoValidoAutorizar);
+            
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -133,8 +141,11 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
         try {
             bean.auditoriaGuardar(bean.getObjeto());
             int idSolicitud = getSolicitudRemoto().insertar(bean.getObjeto());
-           // SolicitudHistorico solicitudHistorico = castEntidadSolicitadHistorico(bean, idSolicitud);
-           // getSolicitudHistoricoRemoto().insertar(solicitudHistorico);
+            
+            asignacionDatosSolicitudHistorico(bean, idSolicitud);
+            bean.auditoriaGuardar(bean.getObjeto().getSolicitudHistorico());
+            bean.getObjeto().getSolicitudHistorico().setTipo(SolicitudHistorico.TIPO_HISTORICO_CREACION);
+            getSolicitudHistoricoRemoto().insertar(bean.getObjeto().getSolicitudHistorico());
             bean.addMensaje("Se creo un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -145,7 +156,11 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
         try {
             bean.auditoriaModificar(bean.getObjeto());
             getSolicitudRemoto().actualizar(bean.getObjeto());
-            //SolicitudHistorico solicitudHistorico = castEntidadSolicitadHistorico(bean, idSolicitud);
+            
+            asignacionDatosSolicitudHistorico(bean, bean.getObjeto().getId());
+            bean.auditoriaGuardar(bean.getObjeto().getSolicitudHistorico());
+            bean.getObjeto().getSolicitudHistorico().setTipo(SolicitudHistorico.TIPO_HISTORICO_ACTUALIZACION);
+            getSolicitudHistoricoRemoto().actualizar(bean.getObjeto().getSolicitudHistorico());
             bean.addMensaje("Se actualizó un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -208,14 +223,15 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
         }
     }
     
-    private SolicitudHistorico castEntidadSolicitadHistorico(SolicitudBean bean, int idSolicitud) {
-        SolicitudHistorico solicitudHistorico = new SolicitudHistorico();
+    private void asignacionDatosSolicitudHistorico(SolicitudBean bean, int idSolicitud) {
+        SolicitudHistorico solicitudHistorico = bean.getObjeto().getSolicitudHistorico();
         solicitudHistorico.setSolicitud(new Solicitud(idSolicitud));
         solicitudHistorico.setPersona(new Persona(bean.getObjeto().getPersonaSolicitante().getId()));
-        solicitudHistorico.setTipo(SolicitudHistorico.TIPO_HISTORICO_CREACION);
         solicitudHistorico.setMaeEstado(bean.getObjeto().getMaeEstado());
-        solicitudHistorico.setDescripcion("Creacion Solicitud");
-        return solicitudHistorico;
+        String descripcion = (solicitudHistorico.getDescripcion() == "" || 
+                             solicitudHistorico.getDescripcion() == null ) ? "Modificación Estado" : 
+                             solicitudHistorico.getDescripcion() ;
+        solicitudHistorico.setDescripcion(descripcion);
     }
 
 }

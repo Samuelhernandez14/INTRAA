@@ -346,25 +346,16 @@
 
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Estado"/>
+                                    <p:outputLabel value="Estado Solicitud" for="estadoActualizacion"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                       <p:selectOneMenu id="estadoModificacion" label="Estado Solicitud" value="#{solicitudBean.objeto.maeEstado}"  effect="fold" editable="fase" style="width:400px;" required="true" requiredMessage="Estado Solicitud: Este campo es obligatorio.">  
+                                       <p:selectOneMenu id="estadoActualizacion" label="Estado Solicitud" value="#{solicitudBean.objeto.maeEstado}"  effect="fold" editable="fase" style="width:400px;" required="true" requiredMessage="Estado Solicitud: Este campo es obligatorio.">  
                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                            <f:selectItems value="#{solicitudBean.listaTipoEstadoSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud.id}" itemLabel="#{tipoSolicitud.nombre}" itemDescription="#{tipoSolicitud.descripcion}"/>
                                        </p:selectOneMenu>
                                 </p:column>                              
                             </p:row>
                             
-                            <p:row>
-                                <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Orden"/>
-                                </p:column>
-                                <p:column colspan="3">
-                                    <p:outputLabel value="#{solicitudBean.objeto.orden}" title="#{solicitudBean.objeto.orden}" />
-                                </p:column>                            
-                            </p:row>
-
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Tipo Solicitud"/>
@@ -380,6 +371,15 @@
                                 </p:column>
                                 <p:column colspan="3">
                                     <p:outputLabel value="#{solicitudBean.objeto.nombre}" title="#{solicitudBean.objeto.nombre}" />
+                                </p:column>                            
+                            </p:row>
+                            
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Descripción Cambio Estado" for="descripcionCambio"/>
+                                </p:column>
+                                <p:column colspan="3">
+                                    <p:inputTextarea id="descripcionCambio" label="Descripción Cambio Estado" value="#{solicitudBean.objeto.solicitudHistorico.descripcion}"  rows="6" style="width: 100%" required="true" requiredMessage="Descripción Cambio Estado: Este campo es obligatorio."/>
                                 </p:column>                            
                             </p:row>
 
@@ -542,7 +542,7 @@
                                     <p:outputLabel value="Estado Solicitud" for="estadoCreacion"/>
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="estadoCreacion" label="Estado Solicitud" value="#{solicitudBean.objeto.maeEstado}"  effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Estado: Este campo es obligatorio.">  
+                                    <p:selectOneMenu disabled="true" id="estadoCreacion" label="Estado Solicitud" value="#{solicitudBean.objeto.maeEstado}"  effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Estado: Este campo es obligatorio.">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaTipoEstadoSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud.id}" itemLabel="#{tipoSolicitud.nombre}" itemDescription="#{tipoSolicitud.descripcion}"/>
                                     </p:selectOneMenu>

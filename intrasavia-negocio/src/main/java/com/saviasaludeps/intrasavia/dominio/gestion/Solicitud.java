@@ -43,6 +43,8 @@ public class Solicitud extends Auditoria implements Serializable  {
     private String datosCreacion;
     private String datosModificacion;
     
+    private SolicitudHistorico solicitudHistorico;
+    
     public static final int TIPO_SOLICITUD_MEJORA = 1;
     public static final int TIPO_SOLICITUD_NORMATIVO = 2;
     public static final int TIPO_SOLICITUD_NUEVO= 3;
@@ -50,6 +52,7 @@ public class Solicitud extends Auditoria implements Serializable  {
     public static final int PRIORIDAD_BAJA  = 1;
     public static final int PRIORIDAD_MEDIA = 2;
     public static final int PRIORIDAD_ALTA  = 3;
+    
 
     public Solicitud() {
     }
@@ -127,6 +130,19 @@ public class Solicitud extends Auditoria implements Serializable  {
         }
         return _str;
     }
+
+    public SolicitudHistorico getSolicitudHistorico() {
+        if (solicitudHistorico == null) {
+            solicitudHistorico = new SolicitudHistorico();
+        }
+        return solicitudHistorico;
+    }
+
+    public void setSolicitudHistorico(SolicitudHistorico solicitudHistorico) {
+        this.solicitudHistorico = solicitudHistorico;
+    }
+    
+    
 
     public Integer getId() {
         return id;

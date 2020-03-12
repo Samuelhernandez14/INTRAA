@@ -311,6 +311,7 @@ public class SolicitudBean extends Url {
         super.setAccion(ACCION_VER);
         getSolicitudServicio().Accion(this);
         RequestContext.getCurrentInstance().update("frmActualizarEstado:panelActualizarEstado");
+        RequestContext.getCurrentInstance().reset("frmActualizarEstado:panelActualizarEstado");
         RequestContext.getCurrentInstance().execute("PF('dialogoActualizarEstado').show()");
         procesoFinal();
     }
