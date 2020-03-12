@@ -167,10 +167,11 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
     public void actualizarEntrega(CmRevAutorizacion obj, CmRevEntrega objEntrega) throws Exception {
         try {
             CmRevAutorizaciones per = castNegocioEntidad(obj);
-            int id = (int) getEntityManager().merge(per).getId();
-            obj.setId(id);
             CmRevEntregas perEntrega = castNegocioEntidad(objEntrega);
-            getEntityManager().merge(perEntrega).getId();
+            perEntrega.setCmRevAutorizacionesId(per);
+            int id = (int) getEntityManager().merge(perEntrega).getId();
+            objEntrega.setId(id);
+            getEntityManager().merge(per);
         } catch (NoResultException e) {
 
         } catch (Exception e) {
@@ -188,7 +189,25 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
     public static CmRevAutorizacion castEntidadNegocio(CmRevAutorizaciones per) {
         CmRevAutorizacion obj = new CmRevAutorizacion();
         obj.setId(per.getId());
-        
+        obj.setAfiliadoDocumento(per.getAfiliadoDocumento());
+        obj.setAfiliadoNombresApellidos(per.getAfiliadoNombresApellidos());
+        obj.setAfiliadoTipoDocumento(per.getAfiliadoTipoDocumento());
+        obj.setAmbito(per.getAmbito());
+        obj.setCantidadPermitida(per.getCantidadPermitida());
+        obj.setCantidadRecibida(per.getCantidadRecibida());
+        obj.setCausa(per.getCausa());
+        obj.setDiagnostico(per.getDiagnostico());
+        obj.setFechaAutorizacion(per.getFechaAutorizacion());
+        obj.setFechaSolicitud(per.getFechaSolicitud());
+        obj.setIpsContrato(per.getIpsContrato());
+        obj.setIpsHabilitacion(per.getIpsHabilitacion());
+        obj.setIpsNit(per.getIpsNit());
+        obj.setIpsRazonSocial(per.getIpsRazonSocial());
+        obj.setIpsSede(per.getIpsSede());
+        obj.setIpsTipoContrato(per.getIpsTipoContrato());
+        obj.setNua(per.getNua());
+        obj.setRegimen(per.getRegimen());
+        obj.setUbicacion(per.getUbicacion());
         return obj;
     }
 
@@ -200,7 +219,25 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
     public static CmRevAutorizaciones castNegocioEntidad(CmRevAutorizacion obj) {
         CmRevAutorizaciones per = new CmRevAutorizaciones();
         per.setId(obj.getId());
-        
+        per.setAfiliadoDocumento(obj.getAfiliadoDocumento());
+        per.setAfiliadoNombresApellidos(obj.getAfiliadoNombresApellidos());
+        per.setAfiliadoTipoDocumento(obj.getAfiliadoTipoDocumento());
+        per.setAmbito(obj.getAmbito());
+        per.setCantidadPermitida(obj.getCantidadPermitida());
+        per.setCantidadRecibida(obj.getCantidadRecibida());
+        per.setCausa(obj.getCausa());
+        per.setDiagnostico(obj.getDiagnostico());
+        per.setFechaAutorizacion(obj.getFechaAutorizacion());
+        per.setFechaSolicitud(obj.getFechaSolicitud());
+        per.setIpsContrato(obj.getIpsContrato());
+        per.setIpsHabilitacion(obj.getIpsHabilitacion());
+        per.setIpsNit(obj.getIpsNit());
+        per.setIpsRazonSocial(obj.getIpsRazonSocial());
+        per.setIpsSede(obj.getIpsSede());
+        per.setIpsTipoContrato(obj.getIpsTipoContrato());
+        per.setNua(obj.getNua());
+        per.setRegimen(obj.getRegimen());
+        per.setUbicacion(obj.getUbicacion());
         return per;
     }
     
@@ -212,8 +249,29 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
     public static CmRevTecnologia castEntidadNegocio(CmRevTecnologias per) {
         CmRevTecnologia obj = new CmRevTecnologia();
         obj.setId(per.getId());
-        
+        obj.setCmRevAutorizacion(new CmRevAutorizacion(per.getCmRevAutorizacionesId().getId()));
+        obj.setCantidadAprobada(per.getCantidadAprobada());
+        obj.setCantidadSolicitada(per.getCantidadSolicitada());
+        obj.setDuracionTratamiento(per.getDuracionTratamiento());
+        obj.setServicioCodigo(per.getServicioCodigo());
+        obj.setServiciosNombre(per.getServiciosNombre());
+        obj.setTecnologiaCodigo(per.getTecnologiaCodigo());
+        obj.setTecnologiaNombre(per.getTecnologiaNombre());
         return obj;
+    }
+
+    public static CmRevTecnologias castNegocioEntidad(CmRevTecnologia obj){
+        CmRevTecnologias per = new CmRevTecnologias();
+        per.setId(obj.getId());
+        per.setCmRevAutorizacionesId(new CmRevAutorizaciones(obj.getCmRevAutorizacion().getId()));
+        per.setCantidadAprobada(obj.getCantidadAprobada());
+        per.setCantidadSolicitada(obj.getCantidadSolicitada());
+        per.setDuracionTratamiento(obj.getDuracionTratamiento());
+        per.setServicioCodigo(obj.getServicioCodigo());
+        per.setServiciosNombre(obj.getServiciosNombre());
+        per.setTecnologiaCodigo(obj.getTecnologiaCodigo());
+        per.setTecnologiaNombre(obj.getTecnologiaNombre());
+        return per;
     }
     
     /**
@@ -224,6 +282,13 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
     public static CmRevEntrega castEntidadNegocio(CmRevEntregas per) {
         CmRevEntrega obj = new CmRevEntrega();
         obj.setId(per.getId());
+        obj.setCmRevAutorizacion(new CmRevAutorizacion(per.getCmRevAutorizacionesId().getId()));
+        obj.setEntrega(per.getEntrega());
+        obj.setFactura(per.getFactura());
+        //Auditoria
+        obj.setUsuarioCrea(per.getUsuarioCrea());
+        obj.setTerminalCrea(per.getTerminalCrea());
+        obj.setFechaHoraCrea(per.getFechaHoraCrea());
         
         return obj;
     }
@@ -241,5 +306,4 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
         
         return per;
     }
-
 }

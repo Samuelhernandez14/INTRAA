@@ -97,26 +97,58 @@
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
                 <h:form id="frmVer">
                     <p:panelGrid id="panelVer" style="width: 550px;">
-                        
+                        <p:row>                            
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="IPS NIT" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{cmRevAutorizacionBean.objeto.ipsNit}"/>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="IPS Razon Social" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{cmRevAutorizacionBean.objeto.ipsRazonSocial}"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>                            
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Afilidado Documento" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{cmRevAutorizacionBean.objeto.afiliadoDocumento}"/>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="NUA" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{cmRevAutorizacionBean.objeto.nua}"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>                            
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Afiliado Nombre" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{cmRevAutorizacionBean.objeto.afiliadoNombresApellidos}"/>
+                            </p:column>
+                        </p:row>
                         <p:row>
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Fecha Solicitud" style="font-weight:bold"/>
                             </p:column>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Fecha Autorización" style="font-weight:bold"/>
-                            </p:column>
+                            <p:outputLabel value="#{cmRevAutorizacionBean.objeto.fechaSolicitud}">
+                                <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                             </p:outputLabel>
                         </p:row>
                         <p:row>
-                            <p:column>
-                                <p:outputLabel value="#{cmRevAutorizacionBean.objeto.fechaSolicitud}">
-                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
-                                </p:outputLabel>
-                                <p:outputLabel value="#{cmRevAutorizacionBean.objeto.fechaAutorizacion}">
-                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
-                                </p:outputLabel>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Autorizacion" style="font-weight:bold"/>
                             </p:column>
+                            <p:outputLabel value="#{cmRevAutorizacionBean.objeto.fechaAutorizacion}">
+                                <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                             </p:outputLabel>
                         </p:row>
-                        
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
@@ -131,7 +163,6 @@
             <p:dialog header="Entregar" widgetVar="dialogoEntregar" appendTo="@(body)" modal="true">
                 <h:form id="frmEntregar">
                     <p:panelGrid id="panelEntregar">
-
                         <p:row>
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="NUA"/>
@@ -171,7 +202,6 @@
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
-            
         </center>
     </ui:define>
 </ui:composition>

@@ -85,6 +85,8 @@ public class CmRevAutorizacionServicioImpl extends AccionesBO implements CmRevAu
                     bean.setEntrega(new CmRevEntrega());
                     break;
                 case Url.ACCION_GUARDAR:
+                    bean.auditoriaGuardar(bean.getEntrega());
+                    bean.getObjeto().setCantidadRecibida(bean.getObjeto().getCantidadRecibida()+1);
                     getCmValidacionRemoto().actualizarEntrega(bean.getObjeto(), bean.getEntrega());
                     break;
             }

@@ -19,13 +19,14 @@ import org.primefaces.context.RequestContext;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import com.saviasaludeps.intrasavia.web.cuentamedica.validacion.servicio.CmRevAutorizacionServicioIface;
+
 /**
  *
  * @author rpalacic (SystemTech Integral)
  */
 @ManagedBean
 @ViewScoped
-public class CmRevAutorizacionBean extends Url implements Serializable{
+public class CmRevAutorizacionBean extends Url implements Serializable {
 
     private CmRevAutorizacionServicioIface cmRevAutorizacionServicio;
     private CmRevAutorizacion objeto;
@@ -83,7 +84,6 @@ public class CmRevAutorizacionBean extends Url implements Serializable{
         getCmRevAutorizacionServicio().cargaInial(this);
         listar();
     }
-    
 
     public CmRevAutorizacion getObjeto() {
         return objeto;
@@ -135,7 +135,7 @@ public class CmRevAutorizacionBean extends Url implements Serializable{
         getCmRevAutorizacionServicio().Accion(this);
         procesoFinal();
     }
-    
+
     public void ver(int id) {
         getObjeto().setId(id);
         super.setAccion(ACCION_VER);
@@ -155,15 +155,17 @@ public class CmRevAutorizacionBean extends Url implements Serializable{
     }
 
     public void guardarEntrega() {
-        super.setAccion(ACCION_ADICIONAL_1);
-        super.setDoAccion(ACCION_GUARDAR);
-        getCmRevAutorizacionServicio().Accion(this);
+        if (getObjeto().getCantidadPermitida() > getObjeto().getCantidadRecibida()) {
+            super.setAccion(ACCION_ADICIONAL_1);
+            super.setDoAccion(ACCION_GUARDAR);
+            getCmRevAutorizacionServicio().Accion(this);
+        }
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoEntregar').hide();");
         }
         procesoFinal();
     }
-    
+
     public void borrarEntrega(int id) {
         super.setAccion(ACCION_ADICIONAL_2);
         getCmRevAutorizacionServicio().Accion(this);
