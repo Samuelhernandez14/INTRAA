@@ -3,7 +3,6 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-
 package com.saviasaludeps.intrasavia.ejb.entidades;
 
 import java.io.Serializable;
@@ -27,7 +26,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Admin}
+ * @author rpalacios
  */
 @Entity
 @Table(name = "maestros")
@@ -247,5 +246,5 @@ public class Maestros implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.Maestros[ id=" + id + " ]";
     }
-
+    
 }

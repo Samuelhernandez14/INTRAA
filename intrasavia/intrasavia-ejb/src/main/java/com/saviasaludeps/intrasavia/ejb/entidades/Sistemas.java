@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Admin}
+ * @author rpalacios
  */
 @Entity
 @Table(name = "sistemas")
@@ -95,6 +95,8 @@ public class Sistemas implements Serializable {
     private List<GpProyectos> gpProyectosList;
     @OneToMany(mappedBy = "sistemasId")
     private List<Proyectos> proyectosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "sistemasId")
+    private List<GpSolicitudes> gpSolicitudesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "sistemasId")
     private List<IntRecursos> intRecursosList;
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
@@ -216,6 +218,15 @@ public class Sistemas implements Serializable {
 
     public void setProyectosList(List<Proyectos> proyectosList) {
         this.proyectosList = proyectosList;
+    }
+
+    @XmlTransient
+    public List<GpSolicitudes> getGpSolicitudesList() {
+        return gpSolicitudesList;
+    }
+
+    public void setGpSolicitudesList(List<GpSolicitudes> gpSolicitudesList) {
+        this.gpSolicitudesList = gpSolicitudesList;
     }
 
     @XmlTransient

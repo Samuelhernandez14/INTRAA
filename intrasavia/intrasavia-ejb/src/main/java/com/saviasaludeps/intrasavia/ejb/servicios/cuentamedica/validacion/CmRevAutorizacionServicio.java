@@ -1,0 +1,245 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.validacion;
+
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.validacion.CmRevAutorizacion;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.validacion.CmRevEntrega;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.validacion.CmRevTecnologia;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmRevAutorizaciones;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmRevEntregas;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmRevTecnologias;
+import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import javax.ejb.Local;
+import javax.ejb.Remote;
+import javax.ejb.Stateless;
+import javax.persistence.NoResultException;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.validacion.CmRevAutorizacionRemoto;
+
+/**
+ *
+ * @author raul-palacios
+ */
+@Stateless
+@Remote(CmRevAutorizacionRemoto.class)
+@Local(CmRevAutorizacionLocal.class)
+public class CmRevAutorizacionServicio extends GenericoServicio implements CmRevAutorizacionLocal, CmRevAutorizacionRemoto {
+
+    @Override
+    public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
+        int cant = 0;
+        try {
+            String strQuery = "SELECT COUNT(a) FROM CmRevAutorizaciones a "
+//                    + "WHERE a.empresasId.id = :empresa_id "
+                    + "WHERE 1 = 1 ";
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "ipsNit":
+                            strQuery += "AND a.ipsNit LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "ipsRazonSocial":
+                            strQuery += "AND a.ipsRazonSocial LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "afiliadoDocumento":
+                            strQuery += "AND a.afiliadoDocumento LIKE '%" + (String) e.getValue() + "%' ";
+                            break;                           
+                        case "afiliadoNombresApellidos":
+                            strQuery += "AND a.afiliadoNombresApellidos LIKE '%" + (String) e.getValue() + "%' ";
+                            break;                            
+                        case "nua":
+                            strQuery += "AND a.nua LIKE '%" + (String) e.getValue() + "%' ";
+                            break;                            
+                        case "fechaSolicitud":
+                            strQuery += "AND a.fechaSolicitud LIKE '%" + (String) e.getValue() + "%' ";
+                            break;                            
+                        case "fechaAutorizacion":
+                            strQuery += "AND a.fechaAutorizacion LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                    }
+                }
+            }
+            cant = (int) (long) getEntityManager().createQuery(strQuery)
+//                    .setParameter("empresa_id", paramConsulta.getEmpresaId())
+                    .getSingleResult();
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cant;
+    }
+
+    @Override
+    public List<CmRevAutorizacion> consultarLista(ParamConsulta paramConsulta) throws Exception {
+        List<CmRevAutorizacion> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM CmRevAutorizaciones a "
+//                    + "WHERE a.empresasId.id = :empresa_id "
+                    + "WHERE 1 = 1 ";
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "ipsNit":
+                            strQuery += "AND a.ipsNit LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "ipsRazonSocial":
+                            strQuery += "AND a.ipsRazonSocial LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "afiliadoDocumento":
+                            strQuery += "AND a.afiliadoDocumento LIKE '%" + (String) e.getValue() + "%' ";
+                            break;                           
+                        case "afiliadoNombresApellidos":
+                            strQuery += "AND a.afiliadoNombresApellidos LIKE '%" + (String) e.getValue() + "%' ";
+                            break;                            
+                        case "nua":
+                            strQuery += "AND a.nua LIKE '%" + (String) e.getValue() + "%' ";
+                            break;                            
+                        case "fechaSolicitud":
+                            strQuery += "AND a.fechaSolicitud LIKE '%" + (String) e.getValue() + "%' ";
+                            break;                            
+                        case "fechaAutorizacion":
+                            strQuery += "AND a.fechaAutorizacion LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                    }
+                }
+            }
+            strQuery += "ORDER BY ";
+            if (paramConsulta.getOrden() != null) {
+                strQuery += "a." + paramConsulta.getOrden() + " "
+                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+            } else {
+                strQuery += "a.fechaAutorizacion DESC";
+            }
+            List<CmRevAutorizaciones> list = getEntityManager().createQuery(strQuery)
+                    .setFirstResult(paramConsulta.getPrimerRegistro())
+                    .setMaxResults(paramConsulta.getRegistrosPagina())
+//                    .setParameter("empresa_id", paramConsulta.getEmpresaId())
+                    .getResultList();
+            for (CmRevAutorizaciones per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+    
+    @Override
+    public CmRevAutorizacion consultar(int id) throws Exception {
+        CmRevAutorizacion objRes = null;
+        try {
+            CmRevAutorizaciones per = (CmRevAutorizaciones) getEntityManager().find(CmRevAutorizaciones.class, id);
+            objRes = castEntidadNegocio(per);
+            List<CmRevEntrega> listaEnt = new ArrayList();
+            for (CmRevEntregas perEnt : per.getCmRevEntregasList()) {
+                listaEnt.add(castEntidadNegocio(perEnt));
+            }
+            objRes.setListacmRevEntregas(listaEnt);
+            List<CmRevTecnologia> listaTec = new ArrayList();
+            for (CmRevTecnologias perTec : per.getCmRevTecnologiasList()) {
+                listaTec.add(castEntidadNegocio(perTec));
+            }
+            objRes.setListaRevTecnologias(listaTec);
+        } catch (NoResultException e) {
+            objRes = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return objRes;
+    }
+
+    @Override
+    public void actualizarEntrega(CmRevAutorizacion obj, CmRevEntrega objEntrega) throws Exception {
+        try {
+            CmRevAutorizaciones per = castNegocioEntidad(obj);
+            int id = (int) getEntityManager().merge(per).getId();
+            obj.setId(id);
+            CmRevEntregas perEntrega = castNegocioEntidad(objEntrega);
+            getEntityManager().merge(perEntrega).getId();
+        } catch (NoResultException e) {
+
+        } catch (Exception e) {
+            Exception(ACTUALIZAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+    }
+
+    /**
+     * Cast de Autorizaciones
+     * @param per
+     * @return 
+     */
+    public static CmRevAutorizacion castEntidadNegocio(CmRevAutorizaciones per) {
+        CmRevAutorizacion obj = new CmRevAutorizacion();
+        obj.setId(per.getId());
+        
+        return obj;
+    }
+
+    /**
+     * Cast de autorizaciones
+     * @param obj
+     * @return 
+     */
+    public static CmRevAutorizaciones castNegocioEntidad(CmRevAutorizacion obj) {
+        CmRevAutorizaciones per = new CmRevAutorizaciones();
+        per.setId(obj.getId());
+        
+        return per;
+    }
+    
+    /**
+     * Cast de Tecnologisas
+     * @param per
+     * @return 
+     */
+    public static CmRevTecnologia castEntidadNegocio(CmRevTecnologias per) {
+        CmRevTecnologia obj = new CmRevTecnologia();
+        obj.setId(per.getId());
+        
+        return obj;
+    }
+    
+    /**
+     * Cast de Entregas
+     * @param per
+     * @return 
+     */
+    public static CmRevEntrega castEntidadNegocio(CmRevEntregas per) {
+        CmRevEntrega obj = new CmRevEntrega();
+        obj.setId(per.getId());
+        
+        return obj;
+    }
+    
+    public static CmRevEntregas castNegocioEntidad(CmRevEntrega obj) {
+        CmRevEntregas per = new CmRevEntregas();
+        per.setId(obj.getId());
+        per.setCmRevAutorizacionesId(new CmRevAutorizaciones(obj.getCmRevAutorizacion().getId()));
+        per.setEntrega(obj.getEntrega());
+        per.setFactura(obj.getFactura());
+        //Auditoria
+        per.setUsuarioCrea(obj.getUsuarioCrea());
+        per.setTerminalCrea(obj.getTerminalCrea());
+        per.setFechaHoraCrea(obj.getFechaHoraCrea());
+        
+        return per;
+    }
+
+}

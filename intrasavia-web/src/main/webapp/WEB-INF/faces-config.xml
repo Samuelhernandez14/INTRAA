@@ -509,5 +509,15 @@
             <value>#{relacionContratoServicio}</value>
         </managed-property>
     </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>cmRevAutorizacionBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.cuentamedica.validacion.bean.CmRevAutorizacionBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>cmRevAutorizacionServicio</property-name>
+            <value>#{cmRevAutorizacionServicio}</value>
+        </managed-property>
+    </managed-bean>
 
 </faces-config>
