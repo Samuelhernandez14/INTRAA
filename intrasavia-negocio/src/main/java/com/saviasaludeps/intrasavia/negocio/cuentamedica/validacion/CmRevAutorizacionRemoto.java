@@ -41,11 +41,18 @@ public interface CmRevAutorizacionRemoto {
     CmRevAutorizacion consultar(int id) throws Exception;
     
     /**
-     * Método para actualizar la entrega y el estado de la Autorizacion
+     * 
      * @param obj
      * @param objEntrega
      * @throws Exception 
      */
     void actualizarEntrega(CmRevAutorizacion obj, CmRevEntrega objEntrega) throws Exception;
+    
+    /**
+     * Método para actualizar la entrega y el estado de la Autorizacion
+     * @param obj
+     * @throws Exception 
+     */
+    void borrarUltimaEntrega(CmRevAutorizacion obj) throws Exception;
     
 }

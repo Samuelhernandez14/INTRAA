@@ -21,6 +21,7 @@ import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.validacion.CmRevAutorizacionRemoto;
+import javax.persistence.Query;
 
 /**
  *
@@ -36,7 +37,7 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
         int cant = 0;
         try {
             String strQuery = "SELECT COUNT(a) FROM CmRevAutorizaciones a "
-//                    + "WHERE a.empresasId.id = :empresa_id "
+                    //                    + "WHERE a.empresasId.id = :empresa_id "
                     + "WHERE 1 = 1 ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -49,16 +50,16 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
                             break;
                         case "afiliadoDocumento":
                             strQuery += "AND a.afiliadoDocumento LIKE '%" + (String) e.getValue() + "%' ";
-                            break;                           
+                            break;
                         case "afiliadoNombresApellidos":
                             strQuery += "AND a.afiliadoNombresApellidos LIKE '%" + (String) e.getValue() + "%' ";
-                            break;                            
+                            break;
                         case "nua":
                             strQuery += "AND a.nua LIKE '%" + (String) e.getValue() + "%' ";
-                            break;                            
+                            break;
                         case "fechaSolicitud":
                             strQuery += "AND a.fechaSolicitud LIKE '%" + (String) e.getValue() + "%' ";
-                            break;                            
+                            break;
                         case "fechaAutorizacion":
                             strQuery += "AND a.fechaAutorizacion LIKE '%" + (String) e.getValue() + "%' ";
                             break;
@@ -66,7 +67,7 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
                 }
             }
             cant = (int) (long) getEntityManager().createQuery(strQuery)
-//                    .setParameter("empresa_id", paramConsulta.getEmpresaId())
+                    //                    .setParameter("empresa_id", paramConsulta.getEmpresaId())
                     .getSingleResult();
         } catch (NoResultException e) {
             cant = 0;
@@ -83,7 +84,7 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
         List<CmRevAutorizacion> listResult = new ArrayList();
         try {
             String strQuery = "FROM CmRevAutorizaciones a "
-//                    + "WHERE a.empresasId.id = :empresa_id "
+                    //                    + "WHERE a.empresasId.id = :empresa_id "
                     + "WHERE 1 = 1 ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -96,16 +97,16 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
                             break;
                         case "afiliadoDocumento":
                             strQuery += "AND a.afiliadoDocumento LIKE '%" + (String) e.getValue() + "%' ";
-                            break;                           
+                            break;
                         case "afiliadoNombresApellidos":
                             strQuery += "AND a.afiliadoNombresApellidos LIKE '%" + (String) e.getValue() + "%' ";
-                            break;                            
+                            break;
                         case "nua":
                             strQuery += "AND a.nua LIKE '%" + (String) e.getValue() + "%' ";
-                            break;                            
+                            break;
                         case "fechaSolicitud":
                             strQuery += "AND a.fechaSolicitud LIKE '%" + (String) e.getValue() + "%' ";
-                            break;                            
+                            break;
                         case "fechaAutorizacion":
                             strQuery += "AND a.fechaAutorizacion LIKE '%" + (String) e.getValue() + "%' ";
                             break;
@@ -122,7 +123,6 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
             List<CmRevAutorizaciones> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
-//                    .setParameter("empresa_id", paramConsulta.getEmpresaId())
                     .getResultList();
             for (CmRevAutorizaciones per : list) {
                 listResult.add(castEntidadNegocio(per));
@@ -136,7 +136,7 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
         }
         return listResult;
     }
-    
+
     @Override
     public CmRevAutorizacion consultar(int id) throws Exception {
         CmRevAutorizacion objRes = null;
@@ -166,12 +166,17 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
     @Override
     public void actualizarEntrega(CmRevAutorizacion obj, CmRevEntrega objEntrega) throws Exception {
         try {
-            CmRevAutorizaciones per = castNegocioEntidad(obj);
+            objEntrega.setCmRevAutorizacion(obj);
             CmRevEntregas perEntrega = castNegocioEntidad(objEntrega);
-            perEntrega.setCmRevAutorizacionesId(per);
-            int id = (int) getEntityManager().merge(perEntrega).getId();
-            objEntrega.setId(id);
-            getEntityManager().merge(per);
+            int idEntr = (int) getEntityManager().merge(perEntrega).getId();
+            objEntrega.setId(idEntr);
+            String hql = "UPDATE CmRevAutorizaciones SET"
+                    + " cantidadRecibida = :cantidadRecibida"
+                    + " WHERE id = :id";
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("cantidadRecibida", obj.getCantidadRecibida());
+            query.setParameter("id", obj.getId());
+            query.executeUpdate();
         } catch (NoResultException e) {
 
         } catch (Exception e) {
@@ -181,10 +186,38 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
         }
     }
 
+    @Override
+    public void borrarUltimaEntrega(CmRevAutorizacion obj) throws Exception {
+        try {
+            CmRevAutorizaciones per = (CmRevAutorizaciones) getEntityManager().find(CmRevAutorizaciones.class, obj.getId());
+            per.setCantidadRecibida(obj.getCantidadRecibida());
+            if (per.getCmRevEntregasList().isEmpty()) {
+                throw new Exception("No hay Entrega para borrar");
+            } else {
+                CmRevEntregas entrega = per.getCmRevEntregasList().get(per.getCmRevEntregasList().size() - 1);
+                getEntityManager().remove(entrega);
+                String hql = "UPDATE CmRevAutorizaciones SET"
+                        + " cantidadRecibida = :cantidadRecibida"
+                        + "  WHERE id = :id";
+                Query query = getEntityManager().createQuery(hql);
+                query.setParameter("cantidadRecibida", obj.getCantidadRecibida());
+                query.setParameter("id", obj.getId());
+                query.executeUpdate();
+            }
+        } catch (NoResultException e) {
+
+        } catch (Exception e) {
+            Exception(ELIMINAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+    }
+
     /**
      * Cast de Autorizaciones
+     *
      * @param per
-     * @return 
+     * @return
      */
     public static CmRevAutorizacion castEntidadNegocio(CmRevAutorizaciones per) {
         CmRevAutorizacion obj = new CmRevAutorizacion();
@@ -213,8 +246,9 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
 
     /**
      * Cast de autorizaciones
+     *
      * @param obj
-     * @return 
+     * @return
      */
     public static CmRevAutorizaciones castNegocioEntidad(CmRevAutorizacion obj) {
         CmRevAutorizaciones per = new CmRevAutorizaciones();
@@ -240,11 +274,12 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
         per.setUbicacion(obj.getUbicacion());
         return per;
     }
-    
+
     /**
      * Cast de Tecnologisas
+     *
      * @param per
-     * @return 
+     * @return
      */
     public static CmRevTecnologia castEntidadNegocio(CmRevTecnologias per) {
         CmRevTecnologia obj = new CmRevTecnologia();
@@ -260,7 +295,7 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
         return obj;
     }
 
-    public static CmRevTecnologias castNegocioEntidad(CmRevTecnologia obj){
+    public static CmRevTecnologias castNegocioEntidad(CmRevTecnologia obj) {
         CmRevTecnologias per = new CmRevTecnologias();
         per.setId(obj.getId());
         per.setCmRevAutorizacionesId(new CmRevAutorizaciones(obj.getCmRevAutorizacion().getId()));
@@ -273,11 +308,12 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
         per.setTecnologiaNombre(obj.getTecnologiaNombre());
         return per;
     }
-    
+
     /**
      * Cast de Entregas
+     *
      * @param per
-     * @return 
+     * @return
      */
     public static CmRevEntrega castEntidadNegocio(CmRevEntregas per) {
         CmRevEntrega obj = new CmRevEntrega();
@@ -289,21 +325,23 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
         obj.setUsuarioCrea(per.getUsuarioCrea());
         obj.setTerminalCrea(per.getTerminalCrea());
         obj.setFechaHoraCrea(per.getFechaHoraCrea());
-        
+
         return obj;
     }
-    
+
     public static CmRevEntregas castNegocioEntidad(CmRevEntrega obj) {
         CmRevEntregas per = new CmRevEntregas();
         per.setId(obj.getId());
-        per.setCmRevAutorizacionesId(new CmRevAutorizaciones(obj.getCmRevAutorizacion().getId()));
+        if (obj.getCmRevAutorizacion() != null) {
+            per.setCmRevAutorizacionesId(new CmRevAutorizaciones(obj.getCmRevAutorizacion().getId()));
+        }
         per.setEntrega(obj.getEntrega());
         per.setFactura(obj.getFactura());
         //Auditoria
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setTerminalCrea(obj.getTerminalCrea());
         per.setFechaHoraCrea(obj.getFechaHoraCrea());
-        
+
         return per;
     }
 }

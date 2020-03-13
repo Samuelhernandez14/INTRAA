@@ -86,20 +86,23 @@ public class CmRevAutorizacionServicioImpl extends AccionesBO implements CmRevAu
                     break;
                 case Url.ACCION_GUARDAR:
                     bean.auditoriaGuardar(bean.getEntrega());
-                    bean.getObjeto().setCantidadRecibida(bean.getObjeto().getCantidadRecibida()+1);
+                    bean.getObjeto().setCantidadRecibida(bean.getObjeto().getCantidadRecibida() + 1);
+                    bean.getEntrega().setEntrega(bean.getObjeto().getCantidadRecibida());
                     getCmValidacionRemoto().actualizarEntrega(bean.getObjeto(), bean.getEntrega());
                     break;
             }
             bean.setObjeto(getCmValidacionRemoto().consultar(bean.getObjeto().getId()));
         } catch (Exception e) {
+            bean.getObjeto().setCantidadRecibida(bean.getObjeto().getCantidadRecibida() - 1);
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void borrarEntrega(CmRevAutorizacionBean bean) {
         try {
             bean.setObjeto(getCmValidacionRemoto().consultar(bean.getObjeto().getId()));
-            getCmValidacionRemoto().actualizarEntrega(bean.getObjeto(), bean.getEntrega());
+            bean.getObjeto().setCantidadRecibida(bean.getObjeto().getCantidadRecibida() - 1);
+            getCmValidacionRemoto().borrarUltimaEntrega(bean.getObjeto());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -126,7 +129,7 @@ public class CmRevAutorizacionServicioImpl extends AccionesBO implements CmRevAu
     @Override
     public void cargaInial(CmRevAutorizacionBean bean) {
         try {
-            
+
         } catch (Exception ex) {
         }
     }

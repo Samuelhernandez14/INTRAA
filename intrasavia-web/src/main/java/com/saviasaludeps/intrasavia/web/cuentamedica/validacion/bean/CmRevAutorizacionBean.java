@@ -146,6 +146,7 @@ public class CmRevAutorizacionBean extends Url implements Serializable {
     }
 
     public void crearEntrega(int id) {
+        getObjeto().setId(id);
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_CREAR);
         getCmRevAutorizacionServicio().Accion(this);
@@ -159,6 +160,8 @@ public class CmRevAutorizacionBean extends Url implements Serializable {
             super.setAccion(ACCION_ADICIONAL_1);
             super.setDoAccion(ACCION_GUARDAR);
             getCmRevAutorizacionServicio().Accion(this);
+        }else{
+            addError("Ha superado la cantidad de entregas permitida");
         }
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoEntregar').hide();");
@@ -167,10 +170,9 @@ public class CmRevAutorizacionBean extends Url implements Serializable {
     }
 
     public void borrarEntrega(int id) {
+        getObjeto().setId(id);
         super.setAccion(ACCION_ADICIONAL_2);
         getCmRevAutorizacionServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmEntregar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEntregar').show()");
         procesoFinal();
     }
 
@@ -181,6 +183,8 @@ public class CmRevAutorizacionBean extends Url implements Serializable {
                 case Url.ACCION_GUARDAR:
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
+                case Url.ACCION_ADICIONAL_1:
+                case Url.ACCION_ADICIONAL_2:
                     RequestContext.getCurrentInstance().update("frmAutorizaciones");
                     break;
                 case Url.ACCION_LISTAR:
