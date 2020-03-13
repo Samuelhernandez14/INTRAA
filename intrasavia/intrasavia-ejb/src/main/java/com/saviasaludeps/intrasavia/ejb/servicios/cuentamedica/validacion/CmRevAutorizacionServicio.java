@@ -191,6 +191,9 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
         try {
             CmRevAutorizaciones per = (CmRevAutorizaciones) getEntityManager().find(CmRevAutorizaciones.class, obj.getId());
             per.setCantidadRecibida(obj.getCantidadRecibida());
+            if(per.getDiagnostico() == null || per.getDiagnostico().equals("")){
+                per.setDiagnostico("Sin diagnostico");
+            }
             if (per.getCantidadRecibida() <= 0 || per.getCmRevEntregasList().isEmpty()) {
                 throw new Exception("No hay Entrega para borrar");
             }
