@@ -10,6 +10,7 @@ import java.io.Serializable;
 public class CmRevTecnologia implements Serializable {
 
     private Integer id;
+    private String ambito;
     private String tecnologiaCodigo;
     private String tecnologiaNombre;
     private String servicioCodigo;
@@ -32,6 +33,14 @@ public class CmRevTecnologia implements Serializable {
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public String getAmbito() {
+        return ambito;
+    }
+
+    public void setAmbito(String ambito) {
+        this.ambito = ambito;
     }
 
     public String getTecnologiaCodigo() {
@@ -100,7 +109,7 @@ public class CmRevTecnologia implements Serializable {
 
     @Override
     public String toString() {
-        return "CmRevTecnologia{" + "id=" + id + ", tecnologiaCodigo=" + tecnologiaCodigo + ", tecnologiaNombre=" + tecnologiaNombre + ", servicioCodigo=" + servicioCodigo + ", serviciosNombre=" + serviciosNombre + ", cantidadSolicitada=" + cantidadSolicitada + ", cantidadAprobada=" + cantidadAprobada + ", duracionTratamiento=" + duracionTratamiento + ", cmRevAutorizacion=" + cmRevAutorizacion + '}';
+        return "CmRevTecnologia{" + "id=" + id + ", ambito=" + ambito + ", tecnologiaCodigo=" + tecnologiaCodigo + ", tecnologiaNombre=" + tecnologiaNombre + ", servicioCodigo=" + servicioCodigo + ", serviciosNombre=" + serviciosNombre + ", cantidadSolicitada=" + cantidadSolicitada + ", cantidadAprobada=" + cantidadAprobada + ", duracionTratamiento=" + duracionTratamiento + ", cmRevAutorizacion=" + cmRevAutorizacion + '}';
     }
     
 }

@@ -220,7 +220,7 @@
                                     <p:outputLabel value="Ambito" style="font-weight:bold"/>
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{cmRevAutorizacionBean.objeto.ambito}"/>
+                                    <p:outputLabel value="--"/>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Ubicación" style="font-weight:bold"/>
@@ -248,6 +248,9 @@
                             <f:facet name="header">
                                 TECNOLOGÍAS
                             </f:facet>
+                            <p:column headerText="Ambito">
+                                <h:outputText value="#{tecnologia.ambito}" />
+                            </p:column>
                             <p:column headerText="Tecnología Codigo">
                                 <h:outputText value="#{tecnologia.tecnologiaCodigo}" />
                             </p:column>

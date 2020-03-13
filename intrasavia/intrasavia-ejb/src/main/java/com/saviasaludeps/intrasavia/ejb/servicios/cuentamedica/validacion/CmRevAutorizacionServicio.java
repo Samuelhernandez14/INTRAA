@@ -225,7 +225,6 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
         obj.setAfiliadoDocumento(per.getAfiliadoDocumento());
         obj.setAfiliadoNombresApellidos(per.getAfiliadoNombresApellidos());
         obj.setAfiliadoTipoDocumento(per.getAfiliadoTipoDocumento());
-        obj.setAmbito(per.getAmbito());
         obj.setCantidadPermitida(per.getCantidadPermitida());
         obj.setCantidadRecibida(per.getCantidadRecibida());
         obj.setCausa(per.getCausa());
@@ -256,7 +255,6 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
         per.setAfiliadoDocumento(obj.getAfiliadoDocumento());
         per.setAfiliadoNombresApellidos(obj.getAfiliadoNombresApellidos());
         per.setAfiliadoTipoDocumento(obj.getAfiliadoTipoDocumento());
-        per.setAmbito(obj.getAmbito());
         per.setCantidadPermitida(obj.getCantidadPermitida());
         per.setCantidadRecibida(obj.getCantidadRecibida());
         per.setCausa(obj.getCausa());
@@ -284,6 +282,7 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
     public static CmRevTecnologia castEntidadNegocio(CmRevTecnologias per) {
         CmRevTecnologia obj = new CmRevTecnologia();
         obj.setId(per.getId());
+        obj.setAmbito(per.getAmbito());
         obj.setCmRevAutorizacion(new CmRevAutorizacion(per.getCmRevAutorizacionesId().getId()));
         obj.setCantidadAprobada(per.getCantidadAprobada());
         obj.setCantidadSolicitada(per.getCantidadSolicitada());
@@ -298,6 +297,7 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
     public static CmRevTecnologias castNegocioEntidad(CmRevTecnologia obj) {
         CmRevTecnologias per = new CmRevTecnologias();
         per.setId(obj.getId());
+        per.setAmbito(obj.getAmbito());
         per.setCmRevAutorizacionesId(new CmRevAutorizaciones(obj.getCmRevAutorizacion().getId()));
         per.setCantidadAprobada(obj.getCantidadAprobada());
         per.setCantidadSolicitada(obj.getCantidadSolicitada());

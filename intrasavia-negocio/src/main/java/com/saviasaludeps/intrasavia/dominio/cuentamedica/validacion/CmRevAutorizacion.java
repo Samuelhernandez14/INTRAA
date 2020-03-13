@@ -30,7 +30,7 @@ public class CmRevAutorizacion implements Serializable {
     private Date fechaAutorizacion;
     private String regimen;
     private String causa;
-    private String ambito;
+//    private String ambito;
     private String ubicacion;
     private String diagnostico;
     private int cantidadPermitida;
@@ -165,13 +165,13 @@ public class CmRevAutorizacion implements Serializable {
         this.causa = causa;
     }
 
-    public String getAmbito() {
-        return ambito;
-    }
-
-    public void setAmbito(String ambito) {
-        this.ambito = ambito;
-    }
+//    public String getAmbito() {
+//        return ambito;
+//    }
+//
+//    public void setAmbito(String ambito) {
+//        this.ambito = ambito;
+//    }
 
     public String getUbicacion() {
         return ubicacion;
@@ -223,7 +223,7 @@ public class CmRevAutorizacion implements Serializable {
 
     @Override
     public String toString() {
-        return "CmRevFactura{" + "id=" + id + ", ipsNit=" + ipsNit + ", ipsRazonSocial=" + ipsRazonSocial + ", ipsSede=" + ipsSede + ", ipsHabilitacion=" + ipsHabilitacion + ", ipsTipoContrato=" + ipsTipoContrato + ", ipsContrato=" + ipsContrato + ", afiliadoTipoDocumento=" + afiliadoTipoDocumento + ", afiliadoDocumento=" + afiliadoDocumento + ", afiliadoNombresApellidos=" + afiliadoNombresApellidos + ", nua=" + nua + ", fechaSolicitud=" + fechaSolicitud + ", fechaAutorizacion=" + fechaAutorizacion + ", regimen=" + regimen + ", causa=" + causa + ", ambito=" + ambito + ", ubicacion=" + ubicacion + ", diagnostico=" + diagnostico + ", cantidadPermitida=" + cantidadPermitida + ", cantidadRecibida=" + cantidadRecibida + '}';
+        return "CmRevFactura{" + "id=" + id + ", ipsNit=" + ipsNit + ", ipsRazonSocial=" + ipsRazonSocial + ", ipsSede=" + ipsSede + ", ipsHabilitacion=" + ipsHabilitacion + ", ipsTipoContrato=" + ipsTipoContrato + ", ipsContrato=" + ipsContrato + ", afiliadoTipoDocumento=" + afiliadoTipoDocumento + ", afiliadoDocumento=" + afiliadoDocumento + ", afiliadoNombresApellidos=" + afiliadoNombresApellidos + ", nua=" + nua + ", fechaSolicitud=" + fechaSolicitud + ", fechaAutorizacion=" + fechaAutorizacion + ", regimen=" + regimen + ", causa=" + causa + ", ubicacion=" + ubicacion + ", diagnostico=" + diagnostico + ", cantidadPermitida=" + cantidadPermitida + ", cantidadRecibida=" + cantidadRecibida + '}';
     }
     
 }
