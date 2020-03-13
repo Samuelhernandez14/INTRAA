@@ -45,17 +45,19 @@ public class SolicitudBean extends Url {
     private final static Map<String, Integer> listaTiposSolicitud;
     private final static Map<String, Integer> listaPrioridades;
 
+    private List<Maestro> listaTipoEstadoSolicitud;
+    private HashMap<Integer, Maestro> hashTipoEstadoSolicitud;
+    
+    private List<Maestro> listaTipoEstadoSolicitudEdicion;
+
+    private List<Persona> listaPersonas;
+    private HashMap<Integer, Persona> hashPersonas;
+    
     static {
         listaTiposSolicitud = Solicitud.getTipos();
         listaPrioridades = Solicitud.getPrioridades();
     }
  
-    private List<Maestro> listaTipoEstadoSolicitud;
-    private HashMap<Integer, Maestro> hashTipoEstadoSolicitud;
-
-    private List<Persona> listaPersonas;
-    private HashMap<Integer, Persona> hashPersonas;
-
     public SolicitudBean() {
         this.objeto = new Solicitud();
         Modulo mod = super.validarModulo(Modulo.ID_SOLICITUDES);
@@ -194,6 +196,14 @@ public class SolicitudBean extends Url {
         this.listaTipoEstadoSolicitud = listaTipoEstadoSolicitud;
     }
 
+    public List<Maestro> getListaTipoEstadoSolicitudEdicion() {
+        return listaTipoEstadoSolicitudEdicion;
+    }
+
+    public void setListaTipoEstadoSolicitudEdicion(List<Maestro> listaTipoEstadoSolicitudEdicion) {
+        this.listaTipoEstadoSolicitudEdicion = listaTipoEstadoSolicitudEdicion;
+    }
+
     public HashMap<Integer, Maestro> getHashTipoEstadoSolicitud() {
         return hashTipoEstadoSolicitud;
     }
@@ -221,7 +231,7 @@ public class SolicitudBean extends Url {
     public Map<String, Integer> getListaPrioridades() {
         return listaPrioridades;
     }
-    
+
     
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
@@ -310,6 +320,9 @@ public class SolicitudBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getSolicitudServicio().Accion(this);
+        
+        this.setListaTipoEstadoSolicitudEdicion( this.getListaTipoEstadoSolicitud() );
+    
         RequestContext.getCurrentInstance().update("frmActualizarEstado:panelActualizarEstado");
         RequestContext.getCurrentInstance().reset("frmActualizarEstado:panelActualizarEstado");
         RequestContext.getCurrentInstance().execute("PF('dialogoActualizarEstado').show()");
@@ -336,7 +349,6 @@ public class SolicitudBean extends Url {
                 case Url.ACCION_LISTAR:
                     break;
             }
-
         }
         generarMensajes();
     }
@@ -345,13 +357,14 @@ public class SolicitudBean extends Url {
        return !this.isAccionAdicional2();
     }
     
+    public boolean habilitarEdicionEstado(){
+       return this.isAccionAdicional2();
+    }
+    
     public void onRowReorder(ReorderEvent event) {
         FacesMessage msg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Row Moved", "From: " + event.getFromIndex() + ", To:" + event.getToIndex());
-        FacesContext.getCurrentInstance().addMessage(null, msg);
-        
-         DataTable table = (DataTable) event.getSource();
-
-     
+        FacesContext.getCurrentInstance().addMessage(null, msg); 
+        DataTable table = (DataTable) event.getSource();
         for (int i = 0; i < table.getColumns().size(); i++) {
             UIComponent colComponentDestination = (UIComponent) table.getColumns().get(i);
         }

@@ -14,6 +14,7 @@ import com.saviasaludeps.intrasavia.ejb.entidades.GpSolicitudes;
 import com.saviasaludeps.intrasavia.ejb.entidades.Personas;
 import com.saviasaludeps.intrasavia.ejb.entidades.Sistemas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
+import com.saviasaludeps.intrasavia.ejb.utilidades.Util;
 import com.saviasaludeps.intrasavia.negocio.gestion.SolicitudRemoto;
 import java.util.ArrayList;
 import java.util.List;
@@ -75,10 +76,11 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                             strQuery += "AND s.tipo = " + e.getValue() + " ";
                             break;
                         case "personaSolicitante.id":
-                            strQuery += "AND s.solicitantePersonasId.id = " + e.getValue() + " ";
+                            strQuery += "AND s.solicitantePersonasId.id =" + e.getValue() + " ";
                             break;
                         case "maeEstado":
-                            strQuery += "AND s.maeEstado = " + e.getValue() + " ";
+                            String cadena = Util.convertirArrayToString((String[]) e.getValue(), ",");
+                            strQuery += "AND s.maeEstado IN ( " + cadena + ") ";
                             break;
                         case "personaAsignada.id":
                             strQuery += "AND s.asignadoPersonasId.id = " + e.getValue() + " ";
@@ -149,7 +151,8 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                             strQuery += "AND s.solicitantePersonasId.id = " + e.getValue() + " ";
                             break;
                         case "maeEstado":
-                            strQuery += "AND s.maeEstado = " + e.getValue() + " ";
+                            String cadena = Util.convertirArrayToString((String[]) e.getValue(), ",");
+                            strQuery += "AND s.maeEstado IN ( " + cadena + ") ";
                             break;
                         case "personaAsignada.id":
                             strQuery += "AND s.asignadoPersonasId.id = " + e.getValue() + " ";
@@ -284,6 +287,30 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
         }
         return listResult;
     }
+    
+     @Override
+    public int consultarCantidadPorSistemas(int idSistema) throws Exception {
+        int cant = 0;
+        try {        
+            String strQuery = "SELECT COUNT(s) FROM GpSolicitudes s "
+                    + "WHERE s.sistemasId.id = :sistemas_id ";
+  
+            strQuery += "ORDER BY s.fechaHoraCrea ASC";
+                   
+            Query query = getEntityManager().createQuery(strQuery);
+            query.setParameter("sistemas_id", idSistema);
+      
+            cant = (int) (long) query.getSingleResult();
+          
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cant;
+    }
 
     public static Solicitud castEntidadNegocio(GpSolicitudes per) {
         Solicitud obj = new Solicitud();
@@ -374,12 +401,15 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
     private void habilitarAutorizacionSolicitud(Solicitud solicitud,  ParamConsulta paramConsulta) {
         boolean habilitarAutorizacion = false;
         Integer idPersonaAutenticada =  (Integer) paramConsulta.getParametroConsulta2();
-        Integer idEstadoValidoAutorizar =  (Integer) paramConsulta.getParametroConsulta3();
-        if ( Objects.equals(solicitud.getPersonaDirectivo().getId(), idPersonaAutenticada) && 
-             Objects.equals(solicitud.getMaeEstado(), idEstadoValidoAutorizar)) {
+        //Integer idEstadoValidoAutorizar =  (Integer) paramConsulta.getParametroConsulta3();
+   
+        if ( Objects.equals(solicitud.getPersonaDirectivo().getId(), idPersonaAutenticada) || 
+             Objects.equals(solicitud.getPersonaSistema().getId(), idPersonaAutenticada)   ||
+             Objects.equals(solicitud.getPersonaAsignada().getId(), idPersonaAutenticada) ) {
             habilitarAutorizacion = true;
         }
+        
         solicitud.setHabilitarAutorizacion(habilitarAutorizacion);
     }
-
+    
 }

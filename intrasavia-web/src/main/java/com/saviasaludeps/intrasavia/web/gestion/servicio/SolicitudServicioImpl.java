@@ -6,10 +6,12 @@
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.MaestroAccion;
 import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
 import com.saviasaludeps.intrasavia.dominio.gestion.SolicitudHistorico;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Sistema;
+import com.saviasaludeps.intrasavia.negocio.administracion.MaestroAccionRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.SolicitudHistoricoRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.SolicitudRemoto;
@@ -20,8 +22,10 @@ import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.SistemaRemoto;
 import com.saviasaludeps.intrasavia.web.gestion.bean.SolicitudBean;
 import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Objects;
 
 /**
  *
@@ -45,8 +49,12 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
         return (SistemaRemoto) RemotoEJB.getEJBRemoto("SistemaServicio", SistemaRemoto.class.getName());
     }
     
-     private SolicitudHistoricoRemoto getSolicitudHistoricoRemoto() throws Exception {
+    private SolicitudHistoricoRemoto getSolicitudHistoricoRemoto() throws Exception {
         return (SolicitudHistoricoRemoto) RemotoEJB.getEJBRemoto("SolicitudHistoricoServicio", SolicitudHistoricoRemoto.class.getName());
+    }
+    
+    private MaestroAccionRemoto getMaestroAccionRemoto() throws Exception {
+        return (MaestroAccionRemoto) RemotoEJB.getEJBRemoto("MaestroAccionServicio", MaestroAccionRemoto.class.getName());
     }
 	
 
@@ -92,22 +100,68 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
 
     private void listar(SolicitudBean bean) {
         try {
-            Integer idEstadoValidoAutorizar = PropApl.getInstance().get(PropApl.ID_ESTADO_PERMITIDO_ACTUALIZAR) != null ?
-                                              Integer.parseInt(PropApl.getInstance().get(PropApl.ID_ESTADO_PERMITIDO_ACTUALIZAR)): null;
-            if( idEstadoValidoAutorizar == null){
-                bean.addError("Por favor verifique la existencia de parámetro permitido actualizar solicitud.");
-            }
-            bean.getParamConsulta().setParametroConsulta3(idEstadoValidoAutorizar);
+            bean.getParamConsulta().setParametroConsulta3( consultarIdEstadoCreado(bean) );
             bean.getParamConsulta().setCantidadRegistros(getSolicitudRemoto().consultarCantidadLista(bean.getParamConsulta()));   
             bean.setRegistros(getSolicitudRemoto().consultarLista(bean.getParamConsulta()));
+            
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
-
+    
     private void ver(SolicitudBean bean) {
         try {
             bean.setObjeto(getSolicitudRemoto().consultar(bean.getObjeto().getId()));
+            Integer idPersona = bean.getConexion().getUsuario().getPersona() != null ?
+                                bean.getConexion().getUsuario().getPersona().getId() : 0;
+
+            asignacionGrupoEstadosPermitidos(bean.getObjeto(), idPersona);
+            asignarListaEstadosPorPerfil(bean);
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void asignacionGrupoEstadosPermitidos( Solicitud solicitud, Integer idPersonaAutenticada ){
+       if (Objects.equals(solicitud.getPersonaDirectivo().getId(), idPersonaAutenticada)) {
+            solicitud.getListaGrupo().add(Solicitud.GRUPO_PENDIENTE);
+        }
+        if (Objects.equals(solicitud.getPersonaSistema().getId(), idPersonaAutenticada)) {
+            solicitud.getListaGrupo().add(Solicitud.GRUPO_PROCESO);
+            solicitud.getListaGrupo().add(Solicitud.GRUPO_FINALIZADO);
+        }
+        if (Objects.equals(solicitud.getPersonaAsignada().getId(), idPersonaAutenticada)) {
+            solicitud.getListaGrupo().add(Solicitud.GRUPO_PROCESO);
+            solicitud.getListaGrupo().add(Solicitud.GRUPO_FINALIZADO);
+        }
+    }
+    
+    private void asignarListaEstadosPorPerfil(SolicitudBean bean) {
+        try {
+            List<Maestro> listaEstadosAsignar = new ArrayList<>();
+            List<Integer> listaEstadosPermitidos = new ArrayList<>();
+            List<MaestroAccion> listaAccionGrupo = getMaestroAccionRemoto().consultarTodos();
+            
+            for ( Integer idGrupo : bean.getObjeto().getListaGrupo() ) {
+                for ( MaestroAccion  maestro : listaAccionGrupo ) {
+                    if( maestro.getIdGrupo() == idGrupo ){
+                       listaEstadosPermitidos.add(Integer.parseInt(maestro.getMaestrosTipo()));
+                    }
+                }
+            }
+
+            for (Maestro maestro : bean.getListaTipoEstadoSolicitud()) {
+                for (Integer idEstadoValido : listaEstadosPermitidos) {
+                   if( maestro.getId() == idEstadoValido){
+                      listaEstadosAsignar.add(maestro);
+                   }
+                }
+            }
+            
+            listaEstadosAsignar = listaEstadosAsignar.isEmpty() ?
+                                  bean.getListaTipoEstadoSolicitud() : listaEstadosAsignar;
+
+            bean.setListaTipoEstadoSolicitudEdicion(listaEstadosAsignar);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -116,14 +170,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
     private void crear(SolicitudBean bean) {
         try {
             bean.setObjeto(new Solicitud());
-            Integer idEstadoValidoAutorizar = PropApl.getInstance().get(PropApl.ID_ESTADO_PERMITIDO_ACTUALIZAR) != null ?
-                                              Integer.parseInt(PropApl.getInstance().get(PropApl.ID_ESTADO_PERMITIDO_ACTUALIZAR)): null;
-            if( idEstadoValidoAutorizar == null){
-                bean.addError("Por favor verifique la existencia de parámetro permitido actualizar solicitud.");
-            }
-            
-            bean.getObjeto().setMaeEstado(idEstadoValidoAutorizar);
-            
+            bean.getObjeto().setMaeEstado( consultarIdEstadoCreado(bean) );  
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -140,6 +187,8 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
     private void guardar(SolicitudBean bean) {
         try {
             bean.auditoriaGuardar(bean.getObjeto());
+            int orden = getSolicitudRemoto().consultarCantidadPorSistemas( bean.getObjeto().getSistemas().getId() ) + 1;
+            bean.getObjeto().setOrden(orden);
             int idSolicitud = getSolicitudRemoto().insertar(bean.getObjeto());
             
             asignacionDatosSolicitudHistorico(bean, idSolicitud);
@@ -232,6 +281,19 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
                              solicitudHistorico.getDescripcion() == null ) ? "Modificación Estado" : 
                              solicitudHistorico.getDescripcion() ;
         solicitudHistorico.setDescripcion(descripcion);
+    }
+    
+    private Integer consultarIdEstadoCreado(SolicitudBean bean) {
+        Integer idEstadoValidoAutorizar = PropApl.getInstance().get(PropApl.ID_ESTADO_PERMITIDO_ACTUALIZAR) != null
+                ? Integer.parseInt(PropApl.getInstance().get(PropApl.ID_ESTADO_PERMITIDO_ACTUALIZAR)) : null;
+        if (idEstadoValidoAutorizar == null) {
+            bean.addError("Por favor verifique la existencia de parámetro permitido actualizar solicitud.");
+        }
+        return idEstadoValidoAutorizar;
+    }
+    
+    private void cambiarOrdenEstadoTerminado(){
+ 
     }
 
 }

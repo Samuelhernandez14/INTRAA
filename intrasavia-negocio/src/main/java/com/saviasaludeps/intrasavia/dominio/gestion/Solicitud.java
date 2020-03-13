@@ -9,6 +9,7 @@ import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Sistema;
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -53,6 +54,11 @@ public class Solicitud extends Auditoria implements Serializable  {
     public static final int PRIORIDAD_MEDIA = 2;
     public static final int PRIORIDAD_ALTA  = 3;
     
+    public static final int GRUPO_PENDIENTE  = 1;
+    public static final int GRUPO_PROCESO    = 2;
+    public static final int GRUPO_FINALIZADO = 3;
+    
+    public List<Integer> listaGrupo;
 
     public Solicitud() {
     }
@@ -305,9 +311,18 @@ public class Solicitud extends Auditoria implements Serializable  {
     public void setHabilitarAutorizacion(boolean habilitarAutorizacion) {
         this.habilitarAutorizacion = habilitarAutorizacion;
     }
-    
-   
 
+    public List<Integer> getListaGrupo() {
+        if(listaGrupo == null){
+            listaGrupo = new ArrayList<>();
+        }
+        return listaGrupo;
+    }
+
+    public void setListaGrupo(List<Integer> listaGrupo) {
+        this.listaGrupo = listaGrupo;
+    }
+    
     public String getDatosCreacion() {
          datosCreacion = "El usuario " + this.getUsuarioCrea() + " el dia " + this.getFechaHoraCrea()
                 + " desde la terminal " + this.getTerminalCrea() + " realizó la creación del registro.";
@@ -330,10 +345,8 @@ public class Solicitud extends Auditoria implements Serializable  {
         this.datosModificacion = datosModificacion;
     }
 
-    
-    
-    
 
+    
     @Override
     public int hashCode() {
         int hash = 0;

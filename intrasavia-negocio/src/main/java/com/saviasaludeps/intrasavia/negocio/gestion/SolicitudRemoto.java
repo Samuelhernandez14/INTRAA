@@ -72,5 +72,13 @@ public interface SolicitudRemoto {
      * @throws Exception 
      */
     List<Solicitud> consultarTodos(int empresaId, Integer usuarioId) throws Exception;
+
+    /**
+     * Consultar cantidad de solicitud por sistemas
+     * @param idSistema
+     * @return
+     * @throws Exception 
+     */
+    int consultarCantidadPorSistemas(int idSistema) throws Exception;
     
 }
