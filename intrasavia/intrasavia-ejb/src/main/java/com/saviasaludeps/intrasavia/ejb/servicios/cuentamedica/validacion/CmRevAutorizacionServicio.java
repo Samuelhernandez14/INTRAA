@@ -191,19 +191,18 @@ public class CmRevAutorizacionServicio extends GenericoServicio implements CmRev
         try {
             CmRevAutorizaciones per = (CmRevAutorizaciones) getEntityManager().find(CmRevAutorizaciones.class, obj.getId());
             per.setCantidadRecibida(obj.getCantidadRecibida());
-            if (per.getCmRevEntregasList().isEmpty()) {
+            if (per.getCantidadRecibida() <= 0 || per.getCmRevEntregasList().isEmpty()) {
                 throw new Exception("No hay Entrega para borrar");
-            } else {
-                CmRevEntregas entrega = per.getCmRevEntregasList().get(per.getCmRevEntregasList().size() - 1);
-                getEntityManager().remove(entrega);
-                String hql = "UPDATE CmRevAutorizaciones SET"
-                        + " cantidadRecibida = :cantidadRecibida"
-                        + "  WHERE id = :id";
-                Query query = getEntityManager().createQuery(hql);
-                query.setParameter("cantidadRecibida", obj.getCantidadRecibida());
-                query.setParameter("id", obj.getId());
-                query.executeUpdate();
             }
+            CmRevEntregas entrega = per.getCmRevEntregasList().get(per.getCmRevEntregasList().size() - 1);
+            getEntityManager().remove(entrega);
+            String hql = "UPDATE CmRevAutorizaciones SET"
+                    + " cantidadRecibida = :cantidadRecibida"
+                    + "  WHERE id = :id";
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("cantidadRecibida", obj.getCantidadRecibida());
+            query.setParameter("id", obj.getId());
+            query.executeUpdate();
         } catch (NoResultException e) {
 
         } catch (Exception e) {
