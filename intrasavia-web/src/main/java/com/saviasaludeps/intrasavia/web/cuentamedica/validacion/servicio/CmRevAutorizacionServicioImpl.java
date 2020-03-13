@@ -104,6 +104,7 @@ public class CmRevAutorizacionServicioImpl extends AccionesBO implements CmRevAu
             bean.getObjeto().setCantidadRecibida(bean.getObjeto().getCantidadRecibida() - 1);
             getCmValidacionRemoto().borrarUltimaEntrega(bean.getObjeto());
         } catch (Exception e) {
+            bean.getObjeto().setCantidadRecibida(bean.getObjeto().getCantidadRecibida() + 1);
             bean.addError(e.getMessage());
         }
     }
