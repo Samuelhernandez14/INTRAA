@@ -80,7 +80,7 @@ public class CmRevAutorizaciones implements Serializable {
     private String ipsSede;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 16)
+    @Size(min = 1, max = 64)
     @Column(name = "ips_habilitacion")
     private String ipsHabilitacion;
     @Basic(optional = false)
@@ -90,17 +90,17 @@ public class CmRevAutorizaciones implements Serializable {
     private String ipsTipoContrato;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 16)
+    @Size(min = 1, max = 32)
     @Column(name = "ips_contrato")
     private String ipsContrato;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 16)
+    @Size(min = 1, max = 32)
     @Column(name = "afiliado_tipo_documento")
     private String afiliadoTipoDocumento;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 16)
+    @Size(min = 1, max = 32)
     @Column(name = "afiliado_documento")
     private String afiliadoDocumento;
     @Basic(optional = false)
@@ -110,7 +110,7 @@ public class CmRevAutorizaciones implements Serializable {
     private String afiliadoNombresApellidos;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 16)
+    @Size(min = 1, max = 32)
     @Column(name = "nua")
     private String nua;
     @Basic(optional = false)
@@ -131,9 +131,7 @@ public class CmRevAutorizaciones implements Serializable {
     @Size(max = 64)
     @Column(name = "causa")
     private String causa;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 32)
+    @Size(max = 32)
     @Column(name = "ambito")
     private String ambito;
     @Basic(optional = false)
@@ -155,9 +153,9 @@ public class CmRevAutorizaciones implements Serializable {
     @Column(name = "cantidad_recibida")
     private int cantidadRecibida;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmRevAutorizacionesId")
-    private List<CmRevEntregas> cmRevEntregasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmRevAutorizacionesId")
     private List<CmRevTecnologias> cmRevTecnologiasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmRevAutorizacionesId")
+    private List<CmRevEntregas> cmRevEntregasList;
 
     public CmRevAutorizaciones() {
     }
@@ -166,7 +164,7 @@ public class CmRevAutorizaciones implements Serializable {
         this.id = id;
     }
 
-    public CmRevAutorizaciones(Integer id, String ipsNit, String ipsRazonSocial, String ipsSede, String ipsHabilitacion, String ipsTipoContrato, String ipsContrato, String afiliadoTipoDocumento, String afiliadoDocumento, String afiliadoNombresApellidos, String nua, Date fechaSolicitud, Date fechaAutorizacion, String regimen, String ambito, String ubicacion, String diagnostico, int cantidadPermitida, int cantidadRecibida) {
+    public CmRevAutorizaciones(Integer id, String ipsNit, String ipsRazonSocial, String ipsSede, String ipsHabilitacion, String ipsTipoContrato, String ipsContrato, String afiliadoTipoDocumento, String afiliadoDocumento, String afiliadoNombresApellidos, String nua, Date fechaSolicitud, Date fechaAutorizacion, String regimen, String ubicacion, String diagnostico, int cantidadPermitida, int cantidadRecibida) {
         this.id = id;
         this.ipsNit = ipsNit;
         this.ipsRazonSocial = ipsRazonSocial;
@@ -181,7 +179,6 @@ public class CmRevAutorizaciones implements Serializable {
         this.fechaSolicitud = fechaSolicitud;
         this.fechaAutorizacion = fechaAutorizacion;
         this.regimen = regimen;
-        this.ambito = ambito;
         this.ubicacion = ubicacion;
         this.diagnostico = diagnostico;
         this.cantidadPermitida = cantidadPermitida;
@@ -349,21 +346,21 @@ public class CmRevAutorizaciones implements Serializable {
     }
 
     @XmlTransient
-    public List<CmRevEntregas> getCmRevEntregasList() {
-        return cmRevEntregasList;
-    }
-
-    public void setCmRevEntregasList(List<CmRevEntregas> cmRevEntregasList) {
-        this.cmRevEntregasList = cmRevEntregasList;
-    }
-
-    @XmlTransient
     public List<CmRevTecnologias> getCmRevTecnologiasList() {
         return cmRevTecnologiasList;
     }
 
     public void setCmRevTecnologiasList(List<CmRevTecnologias> cmRevTecnologiasList) {
         this.cmRevTecnologiasList = cmRevTecnologiasList;
+    }
+
+    @XmlTransient
+    public List<CmRevEntregas> getCmRevEntregasList() {
+        return cmRevEntregasList;
+    }
+
+    public void setCmRevEntregasList(List<CmRevEntregas> cmRevEntregasList) {
+        this.cmRevEntregasList = cmRevEntregasList;
     }
 
     @Override

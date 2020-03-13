@@ -33,6 +33,7 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MaestroAcciones.findAll", query = "SELECT m FROM MaestroAcciones m")
     , @NamedQuery(name = "MaestroAcciones.findById", query = "SELECT m FROM MaestroAcciones m WHERE m.id = :id")
     , @NamedQuery(name = "MaestroAcciones.findByMaestrosTipo", query = "SELECT m FROM MaestroAcciones m WHERE m.maestrosTipo = :maestrosTipo")
+    , @NamedQuery(name = "MaestroAcciones.findByGrupoId", query = "SELECT m FROM MaestroAcciones m WHERE m.grupoId = :grupoId")
     , @NamedQuery(name = "MaestroAcciones.findByNombre", query = "SELECT m FROM MaestroAcciones m WHERE m.nombre = :nombre")
     , @NamedQuery(name = "MaestroAcciones.findByDescripcion", query = "SELECT m FROM MaestroAcciones m WHERE m.descripcion = :descripcion")})
 public class MaestroAcciones implements Serializable {
@@ -45,9 +46,11 @@ public class MaestroAcciones implements Serializable {
     private Integer id;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 2)
+    @Size(min = 1, max = 4)
     @Column(name = "maestros_tipo")
     private String maestrosTipo;
+    @Column(name = "grupo_id")
+    private Integer grupoId;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 45)
@@ -86,6 +89,14 @@ public class MaestroAcciones implements Serializable {
 
     public void setMaestrosTipo(String maestrosTipo) {
         this.maestrosTipo = maestrosTipo;
+    }
+
+    public Integer getGrupoId() {
+        return grupoId;
+    }
+
+    public void setGrupoId(Integer grupoId) {
+        this.grupoId = grupoId;
     }
 
     public String getNombre() {

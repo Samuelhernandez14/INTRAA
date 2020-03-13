@@ -31,6 +31,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 @NamedQueries({
     @NamedQuery(name = "CmRevTecnologias.findAll", query = "SELECT c FROM CmRevTecnologias c")
     , @NamedQuery(name = "CmRevTecnologias.findById", query = "SELECT c FROM CmRevTecnologias c WHERE c.id = :id")
+    , @NamedQuery(name = "CmRevTecnologias.findByAmbito", query = "SELECT c FROM CmRevTecnologias c WHERE c.ambito = :ambito")
     , @NamedQuery(name = "CmRevTecnologias.findByTecnologiaCodigo", query = "SELECT c FROM CmRevTecnologias c WHERE c.tecnologiaCodigo = :tecnologiaCodigo")
     , @NamedQuery(name = "CmRevTecnologias.findByTecnologiaNombre", query = "SELECT c FROM CmRevTecnologias c WHERE c.tecnologiaNombre = :tecnologiaNombre")
     , @NamedQuery(name = "CmRevTecnologias.findByServicioCodigo", query = "SELECT c FROM CmRevTecnologias c WHERE c.servicioCodigo = :servicioCodigo")
@@ -46,24 +47,19 @@ public class CmRevTecnologias implements Serializable {
     @Basic(optional = false)
     @Column(name = "id")
     private Integer id;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 16)
+    @Size(max = 64)
+    @Column(name = "ambito")
+    private String ambito;
+    @Size(max = 16)
     @Column(name = "tecnologia_codigo")
     private String tecnologiaCodigo;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 128)
+    @Size(max = 256)
     @Column(name = "tecnologia_nombre")
     private String tecnologiaNombre;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 16)
+    @Size(max = 16)
     @Column(name = "servicio_codigo")
     private String servicioCodigo;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 128)
+    @Size(max = 128)
     @Column(name = "servicios_nombre")
     private String serviciosNombre;
     @Basic(optional = false)
@@ -89,12 +85,8 @@ public class CmRevTecnologias implements Serializable {
         this.id = id;
     }
 
-    public CmRevTecnologias(Integer id, String tecnologiaCodigo, String tecnologiaNombre, String servicioCodigo, String serviciosNombre, int cantidadSolicitada, int cantidadAprobada, int duracionTratamiento) {
+    public CmRevTecnologias(Integer id, int cantidadSolicitada, int cantidadAprobada, int duracionTratamiento) {
         this.id = id;
-        this.tecnologiaCodigo = tecnologiaCodigo;
-        this.tecnologiaNombre = tecnologiaNombre;
-        this.servicioCodigo = servicioCodigo;
-        this.serviciosNombre = serviciosNombre;
         this.cantidadSolicitada = cantidadSolicitada;
         this.cantidadAprobada = cantidadAprobada;
         this.duracionTratamiento = duracionTratamiento;
@@ -106,6 +98,14 @@ public class CmRevTecnologias implements Serializable {
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public String getAmbito() {
+        return ambito;
+    }
+
+    public void setAmbito(String ambito) {
+        this.ambito = ambito;
     }
 
     public String getTecnologiaCodigo() {
