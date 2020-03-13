@@ -422,7 +422,7 @@
     
     <managed-bean>
         <managed-bean-name>contratoBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.gestion.bean.ContratoBean</managed-bean-class>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.contrato.bean.ContratoBean</managed-bean-class>
         <managed-bean-scope>view</managed-bean-scope>
         <managed-property>
             <property-name>contratoServicio</property-name>
@@ -520,5 +520,539 @@
         </managed-property>
     </managed-bean>
     
+
+</faces-config>
+=======
+<?xml version='1.0' encoding='UTF-8'?>
+<faces-config version="2.2"
+              xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-facesconfig_2_2.xsd">
+
+    <application>
+        <locale-config>
+            <supported-locale>es_ES</supported-locale>
+        </locale-config>
+        <el-resolver>
+            org.springframework.web.jsf.el.SpringBeanFacesELResolver
+        </el-resolver>
+    </application>
+    
+    <managed-bean>
+        <managed-bean-name>pruebaBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.conexion.bean.PruebaBean</managed-bean-class>
+        <managed-bean-scope>request</managed-bean-scope>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>loginBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.conexion.bean.LoginBean</managed-bean-class>
+        <managed-bean-scope>request</managed-bean-scope>
+        <managed-property>
+            <property-name>conexionServicio</property-name>
+            <value>#{conexionServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>homeBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.conexion.bean.HomeBean</managed-bean-class>
+        <managed-bean-scope>request</managed-bean-scope>
+        <managed-property>
+            <property-name>conexionServicio</property-name>
+            <value>#{conexionServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>contrasenaBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.conexion.bean.ContrasenaBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>conexionServicio</property-name>
+            <value>#{conexionServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>empresaBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.administracion.bean.EmpresaBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>empresaServicio</property-name>
+            <value>#{empresaServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>logBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.administracion.bean.LogBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>logServicio</property-name>
+            <value>#{logServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>maestroBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.administracion.bean.MaestroBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>maestroServicio</property-name>
+            <value>#{maestroServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>moduloBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.administracion.bean.ModuloBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>moduloServicio</property-name>
+            <value>#{moduloServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>perfilBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.administracion.bean.PerfilBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>perfilServicio</property-name>
+            <value>#{perfilServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>ubicacionBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.administracion.bean.UbicacionBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>ubicacionServicio</property-name>
+            <value>#{ubicacionServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>usuarioBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.administracion.bean.UsuarioBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>usuarioServicio</property-name>
+            <value>#{usuarioServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>calendarioBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.administracion.bean.CalendarioBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>calendarioServicio</property-name>
+            <value>#{calendarioServicio}</value>
+        </managed-property>
+    </managed-bean>
+ 
+    <managed-bean>
+        <managed-bean-name>sedeBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.registro.bean.SedeBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>sedeServicio</property-name>
+            <value>#{sedeServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>zonaBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.registro.bean.ZonaBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>zonaServicio</property-name>
+            <value>#{zonaServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>baseDatosBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.reporteador.bean.BaseDatosBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>baseDatosServicio</property-name>
+            <value>#{baseDatosServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>informeBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.reporteador.bean.InformeBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>informeServicio</property-name>
+            <value>#{informeServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>visualizacionBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.reporteador.bean.VisualizacionBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>visualizacionServicio</property-name>
+            <value>#{visualizacionServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>proveedorBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.registro.bean.ProveedorBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>proveedorServicio</property-name>
+            <value>#{proveedorServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>areaBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.registro.bean.AreaBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>areaServicio</property-name>
+            <value>#{areaServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>personaBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.registro.bean.PersonaBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>personaServicio</property-name>
+            <value>#{personaServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>sistemaBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.registro.bean.SistemaBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>sistemaServicio</property-name>
+            <value>#{sistemaServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>proyectoBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.gestion.bean.ProyectoBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>proyectoServicio</property-name>
+            <value>#{proyectoServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>tareaBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.gestion.bean.TareaBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>tareaServicio</property-name>
+            <value>#{tareaServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>recobroBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.historico.bean.RecobroBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>recobroServicio</property-name>
+            <value>#{recobroServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>mipresBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.historico.bean.MipresBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>mipresServicio</property-name>
+            <value>#{mipresServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>mipresTutelasBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.historico.bean.MipresTutelasBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>mipresTutelasServicio</property-name>
+            <value>#{mipresTutelasServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>ctcBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.historico.bean.CtcBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>ctcServicio</property-name>
+            <value>#{ctcServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>ctcMedicamentosBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.historico.bean.CtcMedicamentosBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>ctcMedicamentosServicio</property-name>
+            <value>#{ctcMedicamentosServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>auditoriaConcurrenteBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.historico.bean.AuditoriaConcurrenteBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>auditoriaConcurrenteServicio</property-name>
+            <value>#{auditoriaConcurrenteServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>centroReguladorBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.historico.bean.CentroReguladorBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>centroReguladorServicio</property-name>
+            <value>#{centroReguladorServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>autorizacionBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.historico.bean.AutorizacionBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>autorizacionServicio</property-name>
+            <value>#{autorizacionServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    
+    <managed-bean>
+        <managed-bean-name>contratoIpsBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.historico.bean.ContratoIpsBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>contratoIpsServicio</property-name>
+            <value>#{contratoIpsServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>afiliadoBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.historico.bean.AfiliadoBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>afiliadoServicio</property-name>
+            <value>#{afiliadoServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>contratoIpsBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.historico.bean.ContratoIpsBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>contratoIpsServicio</property-name>
+            <value>#{contratoIpsServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>cuentaMedicaBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.historico.bean.CuentaMedicaBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>cuentaMedicaServicio</property-name>
+            <value>#{cuentaMedicaServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>pqrsfBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.pqrsf.bean.PqrsfBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>pqrsfServicio</property-name>
+            <value>#{pqrsfServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>actividadBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.gestion.bean.ActividadBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>actividadServicio</property-name>
+            <value>#{actividadServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>gestionActividadBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.gestion.bean.GestionActividadBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>gestionActividadServicio</property-name>
+            <value>#{gestionActividadServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>gestionProyectoBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.gestion.bean.GestionProyectoBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>gestionProyectoServicio</property-name>
+            <value>#{gestionProyectoServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>feProveedorBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.facturacion.bean.FeProveedorBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>feProveedorServicio</property-name>
+            <value>#{feProveedorServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>feFacturaBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.facturacion.bean.FeFacturaBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>feFacturaServicio</property-name>
+            <value>#{feFacturaServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>contratoBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.contrato.bean.ContratoBean</managed-bean-class>
+    
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>contratoServicio</property-name>
+            <value>#{contratoServicio}</value>
+        </managed-property></managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>recursoBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.interno.bean.RecursoBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>recursoServicio</property-name>
+            <value>#{recursoServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>tutelaBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.tutela.bean.TutelaBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>tutelaServicio</property-name>
+            <value>#{tutelaServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>ordenBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.financiero.bean.OrdenBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>ordenServicio</property-name>
+            <value>#{ordenServicio}</value>
+        </managed-property>
+    </managed-bean>
+        
+    <managed-bean>
+        <managed-bean-name>rolBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.administracion.bean.RolBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>rolServicio</property-name>
+            <value>#{rolServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>recobrosTutelaBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.recobrostutela.bean.RecobrosTutelaBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>recobrosTutelaServicio</property-name>
+            <value>#{recobrosTutelaServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>afiliadoActualizacionBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.externo.bean.AfiliadoActualizacionBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>afiliadoActualizacionServicio</property-name>
+            <value>#{afiliadoActualizacionServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>somosUsuarioBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.interno.bean.SomosUsuarioBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>somosUsuarioServicio</property-name>
+            <value>#{somosUsuarioServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>relacionContratoBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.historico.bean.RelacionContratoBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>relacionContratoServicio</property-name>
+            <value>#{relacionContratoServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>cmRevAutorizacionBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.cuentamedica.validacion.bean.CmRevAutorizacionBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>cmRevAutorizacionServicio</property-name>
+            <value>#{cmRevAutorizacionServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>cmRevAutorizacionBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.cuentamedica.validacion.bean.CmRevAutorizacionBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>cmRevAutorizacionServicio</property-name>
+            <value>#{cmRevAutorizacionServicio}</value>
+        </managed-property>
+    </managed-bean>
 
 </faces-config>

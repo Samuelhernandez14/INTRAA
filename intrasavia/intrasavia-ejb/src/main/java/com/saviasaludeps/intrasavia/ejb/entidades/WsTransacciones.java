@@ -27,7 +27,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Admin}
+ * @author rpalacios
  */
 @Entity
 @Table(name = "ws_transacciones")

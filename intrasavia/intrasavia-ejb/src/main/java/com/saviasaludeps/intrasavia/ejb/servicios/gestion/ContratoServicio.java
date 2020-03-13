@@ -7,15 +7,18 @@ package com.saviasaludeps.intrasavia.ejb.servicios.gestion;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
+import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
+import com.saviasaludeps.intrasavia.dominio.contrato.ContratoAdjunto;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.ejb.entidades.PcContratos;
 import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
+import com.saviasaludeps.intrasavia.ejb.entidades.PcContratoAdjuntos;
 import com.saviasaludeps.intrasavia.ejb.entidades.Personas;
 import com.saviasaludeps.intrasavia.ejb.entidades.Proveedores;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.gestion.ContratoRemoto;
+import java.io.File;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -253,5 +256,102 @@ public class ContratoServicio extends GenericoServicio implements ContratoLocal,
         per.setFechaHoraModifica(obj.getFechaHoraModifica());
         return per;
     }
+    
+    @Override
+    public List<ContratoAdjunto> consultarContratoAdjuntos(int pcContratosId) throws Exception {
+        List<ContratoAdjunto> listResult = new ArrayList<>();
+        
+        try {
+        String strQuery = "SELECT ca FROM PcContratoAdjuntos ca "
+                    + "WHERE ca.pcContratosId.id = :id "
+                    + "ORDER BY ca.fechaHoraCrea ";
+        
+        List<PcContratoAdjuntos> contratoAdjuntos = getEntityManager().createQuery(strQuery)
+                .setParameter("id", pcContratosId)
+                .getResultList();
+        
+            for (PcContratoAdjuntos pcContratoAdjuntos : contratoAdjuntos) {
+                listResult.add(castEntidadNegocioAdjunto(pcContratoAdjuntos));
+            }
+        
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        
+        return listResult;
+    }
+    
+    public static ContratoAdjunto castEntidadNegocioAdjunto(PcContratoAdjuntos pcContratoAdjuntos) {
+        ContratoAdjunto contratoAdjuntos = new ContratoAdjunto();
+        
+        contratoAdjuntos.setId(pcContratoAdjuntos.getId());
+        contratoAdjuntos.setContrato(new Contrato(pcContratoAdjuntos.getId()));
+        contratoAdjuntos.setTipoAdjunto(pcContratoAdjuntos.getTipoAdjunto());
+        contratoAdjuntos.setAdjunto(pcContratoAdjuntos.getAdjunto());
+        String nombreArchivo = new File(pcContratoAdjuntos.getAdjunto()).getName();
+        contratoAdjuntos.setNombreAdjunto(nombreArchivo);
+        //Auditoria
+        contratoAdjuntos.setUsuarioCrea(pcContratoAdjuntos.getUsuarioCrea());
+        contratoAdjuntos.setTerminalCrea(pcContratoAdjuntos.getTerminalCrea());
+        contratoAdjuntos.setFechaHoraCrea(pcContratoAdjuntos.getFechaHoraCrea());       
+        
+        return contratoAdjuntos;
+    } 
 
+    
+    @Override
+    public int insertarContratoAdjunto(ContratoAdjunto obj) throws Exception {
+        int _id = 0;
+        
+        try {
+            _id = (int) getEntityManager().merge(castNegocioEntidadAdjunto(obj)).getId();
+            obj.setId(_id);
+        } catch (NoResultException e) {
+            _id = 0;
+        } catch (Exception e) {
+            Exception(INSERTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        
+        return _id;
+    }
+    
+    
+    public static PcContratoAdjuntos castNegocioEntidadAdjunto(ContratoAdjunto contratoAdjunto) {
+        PcContratoAdjuntos pcContratoAdjuntos = new PcContratoAdjuntos();
+        
+        pcContratoAdjuntos.setTipoAdjunto(contratoAdjunto.getTipoAdjunto());
+        pcContratoAdjuntos.setPcContratosId(new PcContratos(contratoAdjunto.getContrato().getId()));
+        pcContratoAdjuntos.setAdjunto(contratoAdjunto.getAdjunto());
+        //Auditoria
+        pcContratoAdjuntos.setUsuarioCrea(contratoAdjunto.getUsuarioCrea());
+        pcContratoAdjuntos.setTerminalCrea(contratoAdjunto.getTerminalCrea());
+        pcContratoAdjuntos.setFechaHoraCrea(contratoAdjunto.getFechaHoraCrea());
+        
+        return pcContratoAdjuntos;
+    }
+    
+    @Override
+    public ContratoAdjunto eliminarContratoAdjunto(int id) throws Exception {
+        ContratoAdjunto obj = null;
+        try {
+            PcContratoAdjuntos ent = getEntityManager().find(PcContratoAdjuntos.class, id);
+            if (ent != null) {
+                obj = castEntidadNegocioAdjunto(ent);
+                getEntityManager().remove(ent);
+            }
+        } catch (NoResultException e) {
+            obj = null;
+        } catch (Exception e) {
+            Exception(ELIMINAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return obj;
+    }
 }

@@ -3,10 +3,13 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.saviasaludeps.intrasavia.dominio.gestion;
+package com.saviasaludeps.intrasavia.dominio.contrato;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import com.saviasaludeps.intrasavia.dominio.gestion.ContratoObligacion;
+import com.saviasaludeps.intrasavia.dominio.gestion.ContratoPago;
+import com.saviasaludeps.intrasavia.dominio.gestion.ContratoSupervision;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import java.util.Date;

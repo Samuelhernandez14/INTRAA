@@ -6,7 +6,7 @@
 package com.saviasaludeps.intrasavia.web.historico.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
-import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
+import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
 import com.saviasaludeps.intrasavia.dominio.historico.CmCuentaMedica;
 import com.saviasaludeps.intrasavia.dominio.historico.CmCuentaMedicaDetalle;
 import com.saviasaludeps.intrasavia.dominio.historico.CmRespuestaGlosa;
