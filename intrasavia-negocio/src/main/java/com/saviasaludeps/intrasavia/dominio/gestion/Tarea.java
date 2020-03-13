@@ -45,6 +45,8 @@ public class Tarea extends Auditoria {
     private int avance;
     private List<Actividad> listaActividades;
     private Persona persona;
+    private Agrupador agrupador;
+    private Agrupador agrupadorHijo;
 
     public Tarea() {
     }
@@ -243,9 +245,31 @@ public class Tarea extends Auditoria {
         this.persona = persona;
     }
 
-    @Override
-    public String toString() {
-        return "Tarea{" + "id=" + id + ", proyecto=" + proyecto + ", estado=" + estado + ", nombre=" + nombre + ", descripcion=" + descripcion + ", recurrencia=" + recurrencia + ", priorizacion=" + priorizacion + ", maeEstado=" + maeEstado + ", fechaInicio=" + fechaInicio + ", fechaFin=" + fechaFin + ", fechaInicioReal=" + fechaInicioReal + ", fechaFinReal=" + fechaFinReal + ", avance=" + avance + ", listaActividades=" + listaActividades + ", persona=" + persona + '}';
+    public Agrupador getAgrupadorHijo() {
+        if (agrupadorHijo == null) {
+            agrupadorHijo = new Agrupador();
+        }
+        return agrupadorHijo;
     }
 
+    public void setAgrupadorHijo(Agrupador agrupadorHijo) {
+        this.agrupadorHijo = agrupadorHijo;
+    }
+    
+    public Agrupador getAgrupador() {
+        if (agrupador == null) {
+            agrupador = new Agrupador();
+        }
+        return agrupador;
+    }
+
+    public void setAgrupador(Agrupador agrupador) {
+        this.agrupador = agrupador;
+    }
+
+    @Override
+    public String toString() {
+        return "Tarea{" + "id=" + id + ", proyecto=" + proyecto + ", tipo=" + tipo + ", estado=" + estado + ", nombre=" + nombre + ", descripcion=" + descripcion + ", recurrencia=" + recurrencia + ", priorizacion=" + priorizacion + ", maeEstado=" + maeEstado + ", fechaInicio=" + fechaInicio + ", fechaFin=" + fechaFin + ", fechaInicioReal=" + fechaInicioReal + ", fechaFinReal=" + fechaFinReal + ", avance=" + avance + ", listaActividades=" + listaActividades + ", persona=" + persona + ", agrupador=" + agrupador + '}';
+    }
+   
 }

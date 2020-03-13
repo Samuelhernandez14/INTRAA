@@ -62,6 +62,7 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Personas.findByFechaHoraModifica", query = "SELECT p FROM Personas p WHERE p.fechaHoraModifica = :fechaHoraModifica")})
 public class Personas implements Serializable {
 
+    
     private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

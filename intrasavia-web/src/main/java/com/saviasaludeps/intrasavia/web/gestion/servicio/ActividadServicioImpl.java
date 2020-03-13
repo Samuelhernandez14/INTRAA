@@ -185,6 +185,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             }
             bean.setListaTareas(listaTareas);
             bean.setHashTareas(hashTareas);
+            bean.setListaTareasFiltro(listaTareas);
             //CARGAR PERSONAS
             HashMap<Integer, Persona> hashPersonasUsuario = new HashMap();
             HashMap<Integer, Persona> hashPersonas = new HashMap();

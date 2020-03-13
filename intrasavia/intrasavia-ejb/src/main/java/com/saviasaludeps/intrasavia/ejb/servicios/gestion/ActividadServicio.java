@@ -11,8 +11,9 @@ import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.ejb.entidades.Actividades;
+import com.saviasaludeps.intrasavia.ejb.entidades.GpActividades;
+import com.saviasaludeps.intrasavia.ejb.entidades.GpTareas;
 import com.saviasaludeps.intrasavia.ejb.entidades.Personas;
-import com.saviasaludeps.intrasavia.ejb.entidades.Tareas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.gestion.ActividadRemoto;
 import java.util.ArrayList;
@@ -37,7 +38,7 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(a) FROM Actividades a "
+            String strQuery = "SELECT COUNT(a) FROM GpActividades a "
                     + "WHERE 1 = 1 ";
             if (paramConsulta.getUsuarioId() != null) {
                 strQuery += "AND a.personasId.usuariosId.id = :usuario_id ";
@@ -49,7 +50,7 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
                             strQuery += "AND a.tareasId.proyectosId.id = " + (String) e.getValue() + " ";
                             break;
                         case "tarea.id":
-                            strQuery += "AND a.tareasId.id = " + e.getValue() + " ";
+                            strQuery += "AND a.gpTareasId.id = " + e.getValue() + " ";
                             break;
                         case "persona.id":
                             strQuery += "AND a.personasId.id = " + e.getValue() + " ";
@@ -76,7 +77,7 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
     public List<Actividad> consultarLista(ParamConsulta paramConsulta) throws Exception {
         List<Actividad> listResult = new ArrayList();
         try {
-            String strQuery = "FROM Actividades a "
+            String strQuery = "FROM GpActividades a "
                     + "WHERE 1 = 1 ";
             if (paramConsulta.getUsuarioId() != null) {
                 strQuery += "AND a.personasId.usuariosId.id = :usuario_id ";
@@ -88,7 +89,7 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
                             strQuery += "AND a.tareasId.proyectosId.id = " + (String) e.getValue() + " ";
                             break;
                         case "tarea.id":
-                            strQuery += "AND a.tareasId.id = " + e.getValue() + " ";
+                            strQuery += "AND a.gpTareasId.id = " + e.getValue() + " ";
                             break;
                         case "persona.id":
                             strQuery += "AND a.personasId.id = " + e.getValue() + " ";
@@ -107,11 +108,11 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
             if (paramConsulta.getUsuarioId() != null) {
                 query.setParameter("usuario_id", paramConsulta.getUsuarioId());
             }
-            List<Actividades> list = query
+            List<GpActividades> list = query
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .getResultList();
-            for (Actividades per : list) {
+            for (GpActividades per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -128,7 +129,7 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
     public Actividad consultar(int id) throws Exception {
         Actividad objRes = null;
         try {
-            objRes = castEntidadNegocio((Actividades) getEntityManager().find(Actividades.class, id));
+            objRes = castEntidadNegocio((GpActividades) getEntityManager().find(GpActividades.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -172,7 +173,7 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
     public Actividad eliminar(int id) throws Exception {
         Actividad obj = null;
         try {
-            Actividades ent = getEntityManager().find(Actividades.class, id);
+            GpActividades ent = getEntityManager().find(GpActividades.class, id);
             if (ent != null) {
                 obj = castEntidadNegocio(ent);
                 getEntityManager().remove(ent);
@@ -191,7 +192,7 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
     public List<Actividad> consultarTodas(int proyectoId) throws Exception {
         List<Actividad> listResult = new ArrayList();
         try {
-            String strQuery = "FROM Actividades a "
+            String strQuery = "FROM GpActividades a "
                     + "WHERE a.proyectosId.id = :proyecto_id "
                     + "ORDER BY a.nombre ASC";
             List<Actividades> list = getEntityManager().createQuery(strQuery)
@@ -231,11 +232,35 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
         return obj;
     }
+    
+    public static Actividad castEntidadNegocio(GpActividades per) {
+        Actividad obj = new Actividad();
+        obj.setId(per.getId());
+        Proyecto proyecto = new Proyecto();
+        //Proyecto proyecto = new Proyecto(per.getGpTareasId().get .getProyectosId().getId(), per.getTareasId().getProyectosId().getNombre(), per.getTareasId().getProyectosId().getDescripcion());
+        Tarea tarea = new Tarea(per.getGpTareasId().getId(), per.getGpTareasId().getNombre(), per.getGpTareasId().getDescripcion());
 
-    public static Actividades castNegocioEntidad(Actividad obj) {
-        Actividades per = new Actividades();
+        obj.setProyecto(proyecto);
+        obj.setTarea(tarea);
+        obj.setPersona(new Persona(per.getPersonasId().getId(), per.getPersonasId().getNombreCompleto()));
+        obj.setFechaHora(per.getFechaHora());
+        obj.setTiempo(per.getTiempo());
+        obj.setDescripcion(per.getDescripcion());
+        //Auditoría
+        obj.setUsuarioCrea(per.getUsuarioCrea());
+        obj.setTerminalCrea(per.getTerminalCrea());
+        obj.setFechaHoraCrea(per.getFechaHoraCrea());
+        obj.setUsuarioModifica(per.getUsuarioModifica());
+        obj.setTerminalModifica(per.getTerminalModifica());
+        obj.setFechaHoraModifica(per.getFechaHoraModifica());
+        return obj;
+    }
+
+    public static GpActividades castNegocioEntidad(Actividad obj) {
+        GpActividades per = new GpActividades();
         per.setId(obj.getId());
-        per.setTareasId(new Tareas(obj.getTarea().getId()));
+        per.setGpTareasId(new GpTareas(obj.getTarea().getId()));
+        //per.setTareasId(new Tareas(obj.getTarea().getId()));
         per.setPersonasId(new Personas(obj.getPersona().getId()));
         per.setFechaHora(obj.getFechaHora());
         per.setTiempo(obj.getTiempo());
@@ -249,5 +274,5 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
         per.setFechaHoraModifica(obj.getFechaHoraModifica());
         return per;
     }
-
+    
 }
