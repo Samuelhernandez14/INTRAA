@@ -242,6 +242,26 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
             cerrarEntityManager();
         }
     }
+    
+     @Override
+    public void actualizarOrden(Solicitud obj) throws Exception {
+        try {
+            
+            String hql = "UPDATE GpSolicitudes SET"
+                    + " orden =:inOrden "
+                    + " WHERE id =:id";
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("inOrden", obj.getOrden());
+            query.setParameter("id", obj.getId());
+            query.executeUpdate();
+        } catch (NoResultException e) {
+
+        } catch (Exception e) {
+            Exception(ACTUALIZAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+    }
 
     @Override
     public Solicitud eliminar(int id) throws Exception {

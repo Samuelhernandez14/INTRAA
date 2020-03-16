@@ -15,13 +15,10 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import javax.annotation.PostConstruct;
-import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import javax.faces.component.UIComponent;
-import javax.faces.context.FacesContext;
-import org.primefaces.component.datatable.DataTable;
 import org.primefaces.context.RequestContext;
 import org.primefaces.event.ReorderEvent;
 import org.primefaces.model.LazyDataModel;
@@ -366,31 +363,32 @@ public class SolicitudBean extends Url {
         String sistemaId = (String) getParamConsulta().getFiltros().get("sistemas.id");
         
         if (sistemaId == null || sistemaId == "") {
-            this.addError("Para realizar el reorden el filtro sistema debe ser utilizado.");
+            this.addError("Para cambiar el orden el filtro sistema debe ser utilizado.");
             generarMensajes();
+            RequestContext.getCurrentInstance().update("frmSolicitudes");
         } else {
             if (solicitudMovida != null && solicitudCambiada != null) {
                 int ordeSolicitudMovida = solicitudMovida.getOrden();
                 int ordeSolicitudCambiada = solicitudCambiada.getOrden();
 
-                solicitudMovida.setOrden(ordeSolicitudCambiada);
-                this.setObjeto(solicitudMovida);
-                super.setAccion(ACCION_ADICIONAL_3);
-                getSolicitudServicio().Accion(this);
-
-                solicitudCambiada.setOrden(ordeSolicitudMovida);
-                this.setObjeto(solicitudCambiada);
-                super.setAccion(ACCION_ADICIONAL_3);
-                getSolicitudServicio().Accion(this);
-                RequestContext.getCurrentInstance().update("frmSolicitudes");
+                if (Objects.equals(ordeSolicitudMovida, Solicitud.ORDENAMIENTO_FINAL)
+                        || Objects.equals(ordeSolicitudCambiada, Solicitud.ORDENAMIENTO_FINAL)) {
+                    this.addError("El reordenamiento no aplicará con solicitudes terminadas");
+                    generarMensajes();
+                } else {
+                    solicitudMovida.setOrden(ordeSolicitudCambiada);
+                    this.setObjeto(solicitudMovida);
+                    super.setAccion(ACCION_ADICIONAL_3);
+                    getSolicitudServicio().Accion(this);
+                    solicitudCambiada.setOrden(ordeSolicitudMovida);
+                    this.setObjeto(solicitudCambiada);
+                    super.setAccion(ACCION_ADICIONAL_3);
+                    getSolicitudServicio().Accion(this);
+                }
+             
             }
         }
-       
-
-
-        //FacesMessage msg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Row Moved", "From: " + event.getFromIndex() + ", To:" + event.getToIndex());
-        //FacesContext.getCurrentInstance().addMessage(null, msg);
-
+        RequestContext.getCurrentInstance().update("frmSolicitudes");
     }
 
 }

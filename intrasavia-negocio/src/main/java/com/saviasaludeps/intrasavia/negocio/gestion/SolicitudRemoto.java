@@ -80,5 +80,12 @@ public interface SolicitudRemoto {
      * @throws Exception 
      */
     int consultarCantidadPorSistemas(int idSistema) throws Exception;
+
+    /**
+     * Metodo que permite modificar orden de solicitud
+     * @param obj
+     * @throws Exception 
+     */
+    void actualizarOrden(Solicitud obj) throws Exception;
     
 }

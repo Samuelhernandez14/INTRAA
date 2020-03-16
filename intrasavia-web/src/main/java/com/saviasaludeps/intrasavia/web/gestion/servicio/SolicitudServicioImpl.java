@@ -221,7 +221,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
     private void modificarOrdenamiento(SolicitudBean bean) {
         try {
             bean.auditoriaModificar(bean.getObjeto());
-            getSolicitudRemoto().actualizar(bean.getObjeto());
+            getSolicitudRemoto().actualizarOrden(bean.getObjeto());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
