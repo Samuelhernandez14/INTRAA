@@ -85,6 +85,9 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                         case "personaAsignada.id":
                             strQuery += "AND s.asignadoPersonasId.id = " + e.getValue() + " ";
                             break;
+                        case "orden":
+                            strQuery += "AND s.orden = " + e.getValue() + " ";
+                            break;
                     }
                 }
             }
@@ -156,7 +159,10 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                             break;
                         case "personaAsignada.id":
                             strQuery += "AND s.asignadoPersonasId.id = " + e.getValue() + " ";
-                            break; 
+                            break;
+                        case "orden":
+                            strQuery += "AND s.orden = " + e.getValue() + " ";
+                            break;
                     }
                 }
             }
@@ -165,7 +171,7 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                 strQuery += "s." + paramConsulta.getOrden() + " "
                         + (paramConsulta.isAscendente() ? "DESC" : "ASC");
             } else {
-                strQuery += " s.fechaHoraCrea DESC";
+                strQuery += " s.sistemasId.nombre ASC, s.orden ASC, s.fechaHoraCrea DESC";
             }
             
             Query query = getEntityManager().createQuery(strQuery);

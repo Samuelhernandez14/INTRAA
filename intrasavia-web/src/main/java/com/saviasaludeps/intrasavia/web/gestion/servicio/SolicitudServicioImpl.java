@@ -83,11 +83,12 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
                 case Url.ACCION_BORRAR:
                     borrar(bean);
                     break;
-                case Url.ACCION_ADICIONAL_1:
+                case Url.ACCION_ADICIONAL_1:                
                     break;
                 case Url.ACCION_ADICIONAL_2:
                     break;
                 case Url.ACCION_ADICIONAL_3:
+                    modificarOrdenamiento(bean);
                     break;
                 default:
                     break;
@@ -142,17 +143,17 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             List<Integer> listaEstadosPermitidos = new ArrayList<>();
             List<MaestroAccion> listaAccionGrupo = getMaestroAccionRemoto().consultarTodos();
             
-            for ( Integer idGrupo : bean.getObjeto().getListaGrupo() ) {
-                for ( MaestroAccion  maestro : listaAccionGrupo ) {
-                    if( maestro.getIdGrupo() == idGrupo ){
-                       listaEstadosPermitidos.add(Integer.parseInt(maestro.getMaestrosTipo()));
+            for ( Integer idGrupoAsignado : bean.getObjeto().getListaGrupo() ) {
+                for ( MaestroAccion  accionGrupo : listaAccionGrupo ) {
+                    if( Objects.equals(accionGrupo.getIdGrupo(), idGrupoAsignado) ){
+                       listaEstadosPermitidos.add(Integer.parseInt(accionGrupo.getMaestrosTipo()));
                     }
                 }
             }
 
             for (Maestro maestro : bean.getListaTipoEstadoSolicitud()) {
                 for (Integer idEstadoValido : listaEstadosPermitidos) {
-                   if( maestro.getId() == idEstadoValido){
+                   if( Objects.equals(maestro.getId(), idEstadoValido)){
                       listaEstadosAsignar.add(maestro);
                    }
                 }
@@ -204,6 +205,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
     private void modificar(SolicitudBean bean) {
         try {
             bean.auditoriaModificar(bean.getObjeto());
+            verificarAsignarOrdenamientoFinal(bean.getObjeto(), bean);
             getSolicitudRemoto().actualizar(bean.getObjeto());
             
             asignacionDatosSolicitudHistorico(bean, bean.getObjeto().getId());
@@ -215,7 +217,16 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             bean.addError(e.getMessage());
         }
     }
-
+    
+    private void modificarOrdenamiento(SolicitudBean bean) {
+        try {
+            bean.auditoriaModificar(bean.getObjeto());
+            getSolicitudRemoto().actualizar(bean.getObjeto());
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
     private void borrar(SolicitudBean bean) {
         try {
             bean.setObjeto(getSolicitudRemoto().eliminar(bean.getObjeto().getId()));
@@ -292,8 +303,16 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
         return idEstadoValidoAutorizar;
     }
     
-    private void cambiarOrdenEstadoTerminado(){
- 
+    public void verificarAsignarOrdenamientoFinal(Solicitud solicitud, SolicitudBean bean) {
+        try {
+            List<MaestroAccion> lista = getMaestroAccionRemoto().
+                    consultarPorTipoMaestro(solicitud.getMaeEstado());
+            if (!lista.isEmpty() && lista.get(0).getIdGrupo() == Solicitud.GRUPO_FINALIZADO) {
+                solicitud.setOrden(Solicitud.ORDENAMIENTO_FINAL);
+            }
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
     }
 
 }

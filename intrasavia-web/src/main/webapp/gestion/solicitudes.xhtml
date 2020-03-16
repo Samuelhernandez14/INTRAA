@@ -94,6 +94,10 @@
                         <h:outputText value="#{solicitudBean.getTipoEstadoSolicitud(obj.maeEstado)}" title="#{solicitudBean.getTipoEstadoSolicitud(obj.maeEstado)}"/>
                     </p:column>
                     
+                    <p:column headerText="Orden" sortBy="#{obj.orden}">                        
+                        <h:outputText value="#{obj.orden}" title="Orden: #{obj.fechaHoraCrea}"/>
+                    </p:column>
+                    
                     <p:column headerText="Fecha Creación" sortBy="#{obj.fechaHoraCrea}">                        
                         <h:outputText value="#{obj.fechaHoraCrea}" title="Registro: #{obj.fechaHoraCrea}">
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
@@ -432,7 +436,7 @@
                                     <p:column colspan="4" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
                                             <p:commandButton value="Cambiar Estado" type="button" onclick="cambiarEstadoRemote()" validateClient="true"/>
-                                            <p:remoteCommand name="cambiarEstadoRemote" action="#{solicitudBean.actualizarEstado}" update="panelActualizarEstado" />
+                                            <p:remoteCommand name="cambiarEstadoRemote" action="#{solicitudBean.modificarEstado}" update="panelActualizarEstado" />
                                             <p:commandButton value="Salir" type="button" onclick="PF('dialogoActualizarEstado').hide()" immediate="true"/>
                                         </h:panelGroup>
                                     </p:column>

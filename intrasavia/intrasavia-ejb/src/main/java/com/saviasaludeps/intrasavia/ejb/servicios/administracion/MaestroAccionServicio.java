@@ -129,7 +129,7 @@ public class MaestroAccionServicio extends GenericoServicio implements MaestroAc
             strQuery += "ORDER BY mc.id DESC";
                    
             Query query = getEntityManager().createQuery(strQuery).
-                    setParameter("tipoMaestro", tipoMaestro);
+                    setParameter("tipoMaestro", String.valueOf(tipoMaestro));
             
             List<MaestroAcciones> list = query.getResultList();
             for (MaestroAcciones per : list) {

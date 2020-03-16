@@ -306,7 +306,7 @@ public class SolicitudBean extends Url {
         procesoFinal();
     }
     
-    public void actualizarEstado() {
+    public void modificarEstado() {
         super.setAccion(ACCION_MODIFICAR);
         getSolicitudServicio().Accion(this);
         if (!super.isError()) {
@@ -320,8 +320,6 @@ public class SolicitudBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getSolicitudServicio().Accion(this);
-        
-        this.setListaTipoEstadoSolicitudEdicion( this.getListaTipoEstadoSolicitud() );
     
         RequestContext.getCurrentInstance().update("frmActualizarEstado:panelActualizarEstado");
         RequestContext.getCurrentInstance().reset("frmActualizarEstado:panelActualizarEstado");
@@ -362,12 +360,37 @@ public class SolicitudBean extends Url {
     }
     
     public void onRowReorder(ReorderEvent event) {
-        FacesMessage msg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Row Moved", "From: " + event.getFromIndex() + ", To:" + event.getToIndex());
-        FacesContext.getCurrentInstance().addMessage(null, msg); 
-        DataTable table = (DataTable) event.getSource();
-        for (int i = 0; i < table.getColumns().size(); i++) {
-            UIComponent colComponentDestination = (UIComponent) table.getColumns().get(i);
+
+        Solicitud solicitudMovida = registros.get(event.getFromIndex());
+        Solicitud solicitudCambiada = registros.get(event.getToIndex());
+        String sistemaId = (String) getParamConsulta().getFiltros().get("sistemas.id");
+        
+        if (sistemaId == null || sistemaId == "") {
+            this.addError("Para realizar el reorden el filtro sistema debe ser utilizado.");
+            generarMensajes();
+        } else {
+            if (solicitudMovida != null && solicitudCambiada != null) {
+                int ordeSolicitudMovida = solicitudMovida.getOrden();
+                int ordeSolicitudCambiada = solicitudCambiada.getOrden();
+
+                solicitudMovida.setOrden(ordeSolicitudCambiada);
+                this.setObjeto(solicitudMovida);
+                super.setAccion(ACCION_ADICIONAL_3);
+                getSolicitudServicio().Accion(this);
+
+                solicitudCambiada.setOrden(ordeSolicitudMovida);
+                this.setObjeto(solicitudCambiada);
+                super.setAccion(ACCION_ADICIONAL_3);
+                getSolicitudServicio().Accion(this);
+                RequestContext.getCurrentInstance().update("frmSolicitudes");
+            }
         }
+       
+
+
+        //FacesMessage msg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Row Moved", "From: " + event.getFromIndex() + ", To:" + event.getToIndex());
+        //FacesContext.getCurrentInstance().addMessage(null, msg);
+
     }
 
 }

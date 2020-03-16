@@ -58,6 +58,8 @@ public class Solicitud extends Auditoria implements Serializable  {
     public static final int GRUPO_PROCESO    = 2;
     public static final int GRUPO_FINALIZADO = 3;
     
+    public static final int ORDENAMIENTO_FINAL = 999;
+    
     public List<Integer> listaGrupo;
 
     public Solicitud() {
