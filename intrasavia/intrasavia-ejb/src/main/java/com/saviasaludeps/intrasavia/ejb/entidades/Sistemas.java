@@ -49,6 +49,9 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Sistemas.findByFechaHoraModifica", query = "SELECT s FROM Sistemas s WHERE s.fechaHoraModifica = :fechaHoraModifica")})
 public class Sistemas implements Serializable {
 
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "sistemasId")
+    private List<GpSolicitudes> gpSolicitudesList;
+
     private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -277,6 +280,15 @@ public class Sistemas implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.Sistemas[ id=" + id + " ]";
+    }
+
+    @XmlTransient
+    public List<GpSolicitudes> getGpSolicitudesList() {
+        return gpSolicitudesList;
+    }
+
+    public void setGpSolicitudesList(List<GpSolicitudes> gpSolicitudesList) {
+        this.gpSolicitudesList = gpSolicitudesList;
     }
     
 }

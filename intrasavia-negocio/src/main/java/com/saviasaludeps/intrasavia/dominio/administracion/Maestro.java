@@ -38,7 +38,7 @@ public class Maestro extends Auditoria {
     public static final String TECNOLOGIA_CUBIERTA_FALLO = "17";
     public static final String DECISION_RECOBRO = "18";
     public static final String PRESCRIPCION_FORMULA = "19";
-   
+    public static final String TIPO_ESTADO_SOLICITUD = "20";
 
     private Integer id;
     private String tipo = "";
@@ -130,7 +130,10 @@ public class Maestro extends Auditoria {
                 break;     
             case PRESCRIPCION_FORMULA:
                 _str = "Prescripción Formula";
-                break;    
+                break;
+            case TIPO_ESTADO_SOLICITUD:
+                _str = "Tipo Estado Solicitud";
+                break;
                 
             default:
                 _str = "Ninguno";
@@ -163,6 +166,7 @@ public class Maestro extends Auditoria {
         tipos.put(Maestro.getTipoStr(Maestro.TECNOLOGIA_CUBIERTA_FALLO), Maestro.TECNOLOGIA_CUBIERTA_FALLO);
         tipos.put(Maestro.getTipoStr(Maestro.DECISION_RECOBRO), Maestro.DECISION_RECOBRO);
         tipos.put(Maestro.getTipoStr(Maestro.PRESCRIPCION_FORMULA), Maestro.PRESCRIPCION_FORMULA);
+        tipos.put(Maestro.getTipoStr(Maestro.TIPO_ESTADO_SOLICITUD), Maestro.TIPO_ESTADO_SOLICITUD);
         
         return tipos;
     }

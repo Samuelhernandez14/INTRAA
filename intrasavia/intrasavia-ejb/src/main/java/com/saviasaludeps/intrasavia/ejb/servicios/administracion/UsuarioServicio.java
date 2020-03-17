@@ -10,12 +10,14 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
 import com.saviasaludeps.intrasavia.dominio.administracion.Rol;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.negocio.administracion.UsuarioRemoto;
 import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
 import com.saviasaludeps.intrasavia.ejb.entidades.Perfiles;
 import com.saviasaludeps.intrasavia.ejb.entidades.Roles;
 import com.saviasaludeps.intrasavia.ejb.entidades.Usuarios;
 import com.saviasaludeps.intrasavia.ejb.mensajes.Correo;
+import com.saviasaludeps.intrasavia.ejb.servicios.registro.PersonaServicio;
 import com.saviasaludeps.intrasavia.ejb.utilidades.Encrypt;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import java.util.ArrayList;
@@ -430,6 +432,11 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
           obj.setRol(RolServicio.castEntidadNegocio2(per.getRolesId()));
         }
         obj.setFechaUltimoIngreso(per.getFechaUltimoIngreso());
+        
+        if(!per.getPersonasList().isEmpty()){
+            Persona persona = PersonaServicio.castEntidadNegocio( per.getPersonasList().get(0) );
+            obj.setPersona(persona);
+        }
         //Auditoría
         obj.setUsuarioCrea(per.getUsuarioCrea());
         obj.setTerminalCrea(per.getTerminalCrea());

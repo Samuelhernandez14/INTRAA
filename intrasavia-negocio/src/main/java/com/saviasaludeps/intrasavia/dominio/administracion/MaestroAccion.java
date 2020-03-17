@@ -20,6 +20,7 @@ public class MaestroAccion implements Serializable{
     private String maestrosTipo;
     private String nombre;
     private String descripcion;
+    private Integer idGrupo;
 
     public Integer getId() {
         return id;
@@ -52,5 +53,15 @@ public class MaestroAccion implements Serializable{
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
     }
+
+    public Integer getIdGrupo() {
+        return idGrupo;
+    }
+
+    public void setIdGrupo(Integer idGrupo) {
+        this.idGrupo = idGrupo;
+    }
+    
+    
     
 }

@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.dominio.administracion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import java.util.Date;
 
 /**
@@ -43,6 +44,7 @@ public class Usuario extends Auditoria {
     private String encabezado = "";
     private String mensaje = "";
     private Rol rol;
+    private Persona persona;
 
     public Integer getId() {
         return id;
@@ -203,7 +205,16 @@ public class Usuario extends Auditoria {
     public void setRol(Rol rol) {
         this.rol = rol;
     }
-  
+
+    public Persona getPersona() {
+        return persona;
+    }
+
+    public void setPersona(Persona persona) {
+        this.persona = persona;
+    }
+    
+ 
     @Override
     public String toString() {
         return "Usuario{" + "id=" + id + ", empresa=" + empresa + ", perfil=" + perfil + ", usuario=" + usuario + ", nombre=" + nombre + ", correoElectronico=" + correoElectronico + ", celular=" + celular + ", telefono=" + telefono + ", activo=" + getActivoStr() + '}';
