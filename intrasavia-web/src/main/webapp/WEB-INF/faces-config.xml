@@ -14,12 +14,6 @@
     </application>
     
     <managed-bean>
-        <managed-bean-name>pruebaBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.conexion.bean.PruebaBean</managed-bean-class>
-        <managed-bean-scope>request</managed-bean-scope>
-    </managed-bean>
-    
-    <managed-bean>
         <managed-bean-name>loginBean</managed-bean-name>
         <managed-bean-class>com.saviasaludeps.intrasavia.web.conexion.bean.LoginBean</managed-bean-class>
         <managed-bean-scope>request</managed-bean-scope>
@@ -423,12 +417,12 @@
     <managed-bean>
         <managed-bean-name>contratoBean</managed-bean-name>
         <managed-bean-class>com.saviasaludeps.intrasavia.web.contrato.bean.ContratoBean</managed-bean-class>
-    
         <managed-bean-scope>view</managed-bean-scope>
         <managed-property>
             <property-name>contratoServicio</property-name>
             <value>#{contratoServicio}</value>
-        </managed-property></managed-bean>
+        </managed-property>
+    </managed-bean>
     
     <managed-bean>
         <managed-bean-name>recursoBean</managed-bean-name>
@@ -510,6 +504,16 @@
         </managed-property>
     </managed-bean>
     
+    <managed-bean>
+        <managed-bean-name>agrupadorBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.gestion.bean.AgrupadorBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>agrupadorServicio</property-name>
+            <value>#{agrupadorServicio}</value>
+        </managed-property>
+    </managed-bean>
+        
     <managed-bean>
         <managed-bean-name>cmRevAutorizacionBean</managed-bean-name>
         <managed-bean-class>com.saviasaludeps.intrasavia.web.cuentamedica.validacion.bean.CmRevAutorizacionBean</managed-bean-class>
