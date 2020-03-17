@@ -124,6 +124,9 @@
     
     <bean id="relacionContratoServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.RelacionContratoServicioImpl">
     </bean>
+
+    <bean id="solicitudServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.SolicitudServicioImpl">
+    </bean>
     
     <bean id="agrupadorServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.AgrupadorServicioImpl">
     </bean>

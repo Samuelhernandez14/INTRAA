@@ -523,5 +523,15 @@
             <value>#{cmRevAutorizacionServicio}</value>
         </managed-property>
     </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>solicitudBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.gestion.bean.SolicitudBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>solicitudServicio</property-name>
+            <value>#{solicitudServicio}</value>
+        </managed-property>
+    </managed-bean>
 
 </faces-config>
