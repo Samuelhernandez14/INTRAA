@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Admin}
+ * @author rpalacios
  */
 @Entity
 @Table(name = "personas")
@@ -62,6 +62,7 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Personas.findByFechaHoraModifica", query = "SELECT p FROM Personas p WHERE p.fechaHoraModifica = :fechaHoraModifica")})
 public class Personas implements Serializable {
 
+<<<<<<< intrasavia/intrasavia-ejb/src/main/java/com/saviasaludeps/intrasavia/ejb/entidades/Personas.java
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "asignadoPersonasId")
     private List<GpSolicitudes> gpSolicitudesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "solicitantePersonasId")
@@ -73,6 +74,9 @@ public class Personas implements Serializable {
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<GpSolicitudHistoricos> gpSolicitudHistoricosList;
 
+=======
+    
+>>>>>>> intrasavia/intrasavia-ejb/src/main/java/com/saviasaludeps/intrasavia/ejb/entidades/Personas.java
     private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -197,6 +201,8 @@ public class Personas implements Serializable {
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<PcContratoSupervisores> pcContratoSupervisoresList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
+    private List<GpSolicitudHistoricos> gpSolicitudHistoricosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<Actividades> actividadesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<Proyectos> proyectosList;
@@ -204,6 +210,14 @@ public class Personas implements Serializable {
     private List<GpTareas> gpTareasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<PcContratos> pcContratosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asignadoPersonasId")
+    private List<GpSolicitudes> gpSolicitudesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "solicitantePersonasId")
+    private List<GpSolicitudes> gpSolicitudesList1;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "sistemaPersonasId")
+    private List<GpSolicitudes> gpSolicitudesList2;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "directivoPersonasId")
+    private List<GpSolicitudes> gpSolicitudesList3;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<IntRecursos> intRecursosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
@@ -536,6 +550,15 @@ public class Personas implements Serializable {
     }
 
     @XmlTransient
+    public List<GpSolicitudHistoricos> getGpSolicitudHistoricosList() {
+        return gpSolicitudHistoricosList;
+    }
+
+    public void setGpSolicitudHistoricosList(List<GpSolicitudHistoricos> gpSolicitudHistoricosList) {
+        this.gpSolicitudHistoricosList = gpSolicitudHistoricosList;
+    }
+
+    @XmlTransient
     public List<Actividades> getActividadesList() {
         return actividadesList;
     }
@@ -569,6 +592,42 @@ public class Personas implements Serializable {
 
     public void setPcContratosList(List<PcContratos> pcContratosList) {
         this.pcContratosList = pcContratosList;
+    }
+
+    @XmlTransient
+    public List<GpSolicitudes> getGpSolicitudesList() {
+        return gpSolicitudesList;
+    }
+
+    public void setGpSolicitudesList(List<GpSolicitudes> gpSolicitudesList) {
+        this.gpSolicitudesList = gpSolicitudesList;
+    }
+
+    @XmlTransient
+    public List<GpSolicitudes> getGpSolicitudesList1() {
+        return gpSolicitudesList1;
+    }
+
+    public void setGpSolicitudesList1(List<GpSolicitudes> gpSolicitudesList1) {
+        this.gpSolicitudesList1 = gpSolicitudesList1;
+    }
+
+    @XmlTransient
+    public List<GpSolicitudes> getGpSolicitudesList2() {
+        return gpSolicitudesList2;
+    }
+
+    public void setGpSolicitudesList2(List<GpSolicitudes> gpSolicitudesList2) {
+        this.gpSolicitudesList2 = gpSolicitudesList2;
+    }
+
+    @XmlTransient
+    public List<GpSolicitudes> getGpSolicitudesList3() {
+        return gpSolicitudesList3;
+    }
+
+    public void setGpSolicitudesList3(List<GpSolicitudes> gpSolicitudesList3) {
+        this.gpSolicitudesList3 = gpSolicitudesList3;
     }
 
     @XmlTransient

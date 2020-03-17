@@ -5,10 +5,10 @@
  * @author ripalacios
  * @since 06-11-2018
  */
-package com.saviasaludeps.intrasavia.web.gestion.converter;
+package com.saviasaludeps.intrasavia.web.contrato.converter;
 
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
-import com.saviasaludeps.intrasavia.web.gestion.bean.ContratoBean;
+import com.saviasaludeps.intrasavia.web.contrato.bean.ContratoBean;
 
 import java.util.Map;
 import javax.faces.component.UIComponent;

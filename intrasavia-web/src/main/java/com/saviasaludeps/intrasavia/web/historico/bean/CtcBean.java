@@ -7,7 +7,7 @@ package com.saviasaludeps.intrasavia.web.historico.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
-import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
+import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
 import com.saviasaludeps.intrasavia.dominio.historico.CtCtcProcedimiento;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;

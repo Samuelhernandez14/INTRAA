@@ -7,7 +7,7 @@
  */
 package com.saviasaludeps.intrasavia.web.gestion.converter;
 
-import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
+import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
 import com.saviasaludeps.intrasavia.web.gestion.bean.ProyectoBean;
 
 import java.util.Map;

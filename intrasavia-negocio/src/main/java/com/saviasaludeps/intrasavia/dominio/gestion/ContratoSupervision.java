@@ -5,6 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.dominio.gestion;
 
+import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import java.util.Date;

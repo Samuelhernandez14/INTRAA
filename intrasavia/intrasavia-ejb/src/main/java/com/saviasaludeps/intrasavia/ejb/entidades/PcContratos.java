@@ -31,7 +31,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Admin}
+ * @author rpalacios
  */
 @Entity
 @Table(name = "pc_contratos")
@@ -128,7 +128,7 @@ public class PcContratos implements Serializable {
     private List<PcContratoAdjuntos> pcContratoAdjuntosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
     private List<PcContratoSupervisiones> pcContratoSupervisionesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
+    @OneToMany(mappedBy = "pcContratosId")
     private List<GpProyectos> gpProyectosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
     private List<PcContratoObligaciones> pcContratoObligacionesList;

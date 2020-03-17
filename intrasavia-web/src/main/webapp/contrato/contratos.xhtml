@@ -92,6 +92,13 @@
                         <p:commandButton rendered="#{contratoBean.accionBorrar}" title="Borrar" action="#{contratoBean.borrar(obj.id)}" icon="ui-icon-trash">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
+                        <p:commandButton rendered="#{contratoBean.accionAdicional1}" 
+                                         title="Adjuntos" 
+                                         action="#{contratoBean.listarAdjuntos(obj.id)}" 
+                                         icon=" ui-icon-document"
+                                         oncomplete="PF('dialogoAdjuntar').show()"
+                                         update="frmAdjuntos"/>
+
                     </p:column>
 
                 </p:dataTable>
@@ -420,6 +427,123 @@
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
-        </center>
-    </ui:define>
+            <p:dialog header="Adjuntos Contrato" widgetVar="dialogoAdjuntar" appendTo="@(body)" modal="true" width="80%">
+                <h:form id="frmAdjuntos">
+                    <div align="right">
+                        
+                    </div>
+                    <p:spacer width="0" height="20"/>
+                    <p:toolbar>
+                    <f:facet name="left" >
+                        <p:outputLabel title="#{contratoBean.modulo.descripcion}" value="Contrato N° #{contratoBean.objeto.numero}"/>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton title="Adjuntar"
+                                         icon="ui-icon-plus"
+                                         action="#{contratoBean.abrirAdjunto()}"/>
+                    </f:facet>
+                </p:toolbar>
+                    <p:dataTable var="adj" value="#{contratoBean.listaContratoAdjuntos}" paginator="true" rows="#{contratoBean.tamanoPagina}" 
+                                 emptyMessage="No se encontraron registros"
+                                 currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                 paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                 rowsPerPageTemplate="5,10,30,50,100" id="tablaAdjuntos"
+                                 widgetVar="tablaAdjuntosWidget"
+                                 rowKey="#{adj.id}" reflow="true">
+
+                        <p:column headerText="Tipo Adjunto" sortBy="#{adj.tipoAdjunto}" filterBy="#{adj.tipoAdjunto}" width="35%">
+                            <f:facet name="filter">
+                                <p:selectOneMenu onchange="PF('tablaAdjuntosWidget').filter()" >
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItem itemLabel="Completo" itemValue="0" />
+                                    <f:selectItem itemLabel="ACO" itemValue="2" />
+                                    <f:selectItem itemLabel="Contrato" itemValue="3" />
+                                    <f:selectItem itemLabel="Acta de Inicio" itemValue="4" />
+                                    <f:selectItem itemLabel="Acta Suspención" itemValue="5" />
+                                    <f:selectItem itemLabel="Acta de Cierre" itemValue="6" />
+                                </p:selectOneMenu>
+                            </f:facet>
+                            <h:outputText value="#{adj.tipoAdjuntoStr}" />
+                        </p:column>
+
+                        <p:column headerText="Adjunto" sortBy="#{adj.nombreAdjunto}" filterBy="#{adj.nombreAdjunto}">
+                            <f:facet name="filter">
+                                <p:inputText label="Adjunto" maxlength="16" style="width: 95%;" onchange="PF('tablaAdjuntosWidget').filter()"/>
+                            </f:facet>
+                            <h:outputText value="#{adj.nombreAdjunto}" />
+                        </p:column>
+
+                        <p:column width="70">
+                            <f:facet name="header">
+                                <h:outputText value="Acciones"/>
+                            </f:facet>
+                            <p:commandButton title="Descargar"
+                                             id="cmbDescargar"
+                                             ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" 
+                                             icon="ui-icon-arrowthickstop-1-s">
+                                <p:fileDownload value="#{contratoBean.verPdfAdjunto(adj.adjunto)}" />
+                            </p:commandButton>
+                        
+                            <p:commandButton icon="ui-icon-trash"
+                                             title="Borrar"
+                                             action="#{contratoBean.borrarAdjunto(adj.id)}">
+                                <p:confirm header="Confirmation" message="Está seguro que desea eliminar?" icon="pi pi-exclamation-triangle" />
+                            </p:commandButton>
+                        </p:column>
+                    </p:dataTable>
+                    <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                        <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
+                        <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
+                    </p:confirmDialog>
+                </h:form>
+            </p:dialog>
+            
+            <p:dialog header="Ver Adjunto" 
+                      id="dlgAdjuntarContrato"
+                      widgetVar="dlgAdjuntarWV" 
+                      appendTo="@(body)"
+                      width="687"
+                      modal="true">
+                <h:form enctype="multipart/form-data" id="frmAdjuntar">
+                    <h:panelGrid columns="2">
+
+                        <p:outputLabel value="Tipo adjunto" />
+
+                        <p:selectOneMenu value="#{contratoBean.tipoAdjunto}" required="true" requiredMessage="Debe seleccionar una opción">
+                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                            <f:selectItem itemLabel="Completo" itemValue="0" />
+                            <f:selectItem itemLabel="ACO" itemValue="2" />
+                            <f:selectItem itemLabel="Contrato" itemValue="3" />
+                            <f:selectItem itemLabel="Acta de Inicio" itemValue="4" />
+                            <f:selectItem itemLabel="Acta Suspención" itemValue="5" />
+                            <f:selectItem itemLabel="Acta de Cierre" itemValue="6" />
+                        </p:selectOneMenu>
+                        
+                        <p:outputLabel value="Cargar adjunto: " />
+                        
+                        <p:fileUpload mode="advanced"
+                                      value="#{contratoBean.archivo}"
+                                      fileUploadListener="#{contratoBean.cargarArchivo}"
+                                      multiple="true"
+                                      fileLimit="1"
+                                      invalidFileMessage="Tipo inválido de archivo"
+                                      fileLimitMessage="Máximo número de archivos excedido."
+                                      uploadLabel="Subir"  cancelLabel="Cancelar" label="Agregar Adjunto"
+                                      allowTypes="/(\.|\/)(pdf|PDF)$/"
+                                      widgetVar="archivoSubir"/>
+                    </h:panelGrid>
+                    
+                    <div align="right">
+                        <p:commandButton value="Guardar" process="@form" action="#{contratoBean.guardarAdjunto()}" />
+                    </div>
+                </h:form>
+            </p:dialog>
+            <script type="text/javascript">
+                PrimeFaces.widget.FileUpload.prototype.reset = function() {
+                    this.clearMessages();
+                    return this.init(this.cfg);
+                };
+            </script>
+        </center>  
+    </ui:define>      
 </ui:composition>

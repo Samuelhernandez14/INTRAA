@@ -1,5 +1,5 @@
 /**
- * Clase que convierte la selección de un objeto tipo Personas
+ * Clase que convierte la selección de un objeto tipo Proyectos
  * a areapara el caso del componente SelectOneMenu de PrimeFaces.
  *
  * @author ripalacios
@@ -7,8 +7,8 @@
  */
 package com.saviasaludeps.intrasavia.web.gestion.converter;
 
-import com.saviasaludeps.intrasavia.dominio.registro.Persona;
-import com.saviasaludeps.intrasavia.web.gestion.bean.ContratoBean;
+import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
+import com.saviasaludeps.intrasavia.web.gestion.bean.AgrupadorBean;
 
 import java.util.Map;
 import javax.faces.component.UIComponent;
@@ -16,17 +16,17 @@ import javax.faces.context.FacesContext;
 import javax.faces.convert.Converter;
 import javax.faces.convert.FacesConverter;
 
-@FacesConverter("personaConverterContrato")
-public class PersonaConverterContrato implements Converter {
+@FacesConverter("proyectoConverterAgrupador")
+public class ProyectoConverterAgrupador implements Converter {
 
     @Override
-    public Persona getAsObject(FacesContext context, UIComponent component, String value) {
-        Persona obj = null;
+    public Proyecto getAsObject(FacesContext context, UIComponent component, String value) {
+        Proyecto obj = null;
         if (value != null && value.trim().length() > 0) {
             try {
                 Map<String, Object> viewMap = FacesContext.getCurrentInstance().getViewRoot().getViewMap();
-                ContratoBean service = (ContratoBean) viewMap.get("contratoBean");
-                for (Persona objRec : service.getListaPersonas()) {
+                AgrupadorBean service = (AgrupadorBean) viewMap.get("agrupadorBean");
+                for (Proyecto objRec : service.getListaProyectos()) {
                     if (Integer.parseInt(value) == objRec.getId()) {
                         obj = objRec;
                         break;
@@ -44,7 +44,7 @@ public class PersonaConverterContrato implements Converter {
     @Override
     public String getAsString(FacesContext context, UIComponent component, Object value) {
         if (value != null) {
-            return String.valueOf(((Persona) value).getId());
+            return String.valueOf(((Proyecto) value).getId());
         } else {
             return null;
         }

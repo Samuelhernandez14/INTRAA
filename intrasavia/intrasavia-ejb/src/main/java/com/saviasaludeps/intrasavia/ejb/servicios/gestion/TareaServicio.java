@@ -7,12 +7,14 @@ package com.saviasaludeps.intrasavia.ejb.servicios.gestion;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
+import com.saviasaludeps.intrasavia.ejb.entidades.GpAgrupadores;
+import com.saviasaludeps.intrasavia.ejb.entidades.GpProyectos;
+import com.saviasaludeps.intrasavia.ejb.entidades.GpTareas;
 import com.saviasaludeps.intrasavia.ejb.entidades.Personas;
-import com.saviasaludeps.intrasavia.ejb.entidades.Proyectos;
-import com.saviasaludeps.intrasavia.ejb.entidades.Tareas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.gestion.TareaRemoto;
 import java.util.ArrayList;
@@ -38,15 +40,17 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
     public int consultarCantidadLista(ParamConsulta paramConsulta, boolean soloActivos) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(t) FROM Tareas t ";
+            String strQuery = "SELECT COUNT(t) FROM GpTareas t ";
             if (soloActivos) {
                 strQuery += "WHERE estado = " + Tarea.ESTADO_EN_PROCESO + " ";
             } else {
                 strQuery += "WHERE 1 = 1 ";
             }
+            /*
             if (paramConsulta.getPadreId() != null) {
                 strQuery += "AND t.proyectosId.id = :proyecto_id ";
-            }
+            }*/
+            
             if (paramConsulta.getUsuarioId() != null) {
                 strQuery += "AND (t.proyectosId.personasId.usuariosId.id = :usuario_id "
                         + "OR t.personasId.usuariosId.id = :usuario_id) ";
@@ -55,7 +59,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "proyecto.id":
-                            strQuery += "AND t.proyectosId.id = " + e.getValue() + " ";
+                           // strQuery += "AND t.proyectosId.id = " + e.getValue() + " ";
                             break;
                         case "persona.id":
                             strQuery += "AND t.personasId.id = " + e.getValue() + " ";
@@ -75,13 +79,23 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                         case "recurrencia":
                             strQuery += " AND t.recurrencia = " + (String) e.getValue() + " ";
                             break;
+                        case "agrupador.id":
+                            String agrupadorHijo = (String) paramConsulta.getFiltros().get("agrupadorHijo.id");
+                            if (agrupadorHijo == null) {
+                                strQuery += " AND t.gpAgrupadoresId.id = " + e.getValue() + " ";
+                            }
+                            break;
+                        case "agrupadorHijo.id":
+                            strQuery += " AND t.gpAgrupadoresId.id = " + e.getValue() + " ";
+                            break;
                     }
                 }
             }
             Query query = getEntityManager().createQuery(strQuery);
+            /*
             if (paramConsulta.getPadreId() != null) {
                 query.setParameter("proyecto_id", paramConsulta.getPadreId());
-            }
+            }*/
             if (paramConsulta.getUsuarioId() != null) {
                 query.setParameter("usuario_id", (int) paramConsulta.getUsuarioId());
             }
@@ -100,15 +114,16 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
     public List<Tarea> consultarLista(ParamConsulta paramConsulta, boolean soloActivos) throws Exception {
         List<Tarea> listResult = new ArrayList();
         try {
-            String strQuery = "FROM Tareas t ";
+            String strQuery = "FROM GpTareas t ";
             if (soloActivos) {
                 strQuery += "WHERE estado = " + Tarea.ESTADO_EN_PROCESO + " ";
             } else {
                 strQuery += "WHERE 1 = 1 ";
             }
+            /*
             if (paramConsulta.getPadreId() != null) {
                 strQuery += "AND t.proyectosId.id = :proyecto_id ";
-            }
+            }*/
             if (paramConsulta.getUsuarioId() != null) {
                 strQuery += "AND (t.proyectosId.personasId.usuariosId.id = :usuario_id "
                         + "OR t.personasId.usuariosId.id = :usuario_id) ";
@@ -117,7 +132,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "proyecto.id":
-                            strQuery += "AND t.proyectosId.id = " + e.getValue() + " ";
+                           // strQuery += "AND t.proyectosId.id = " + e.getValue() + " ";
                             break;
                         case "persona.id":
                             strQuery += "AND t.personasId.id = " + e.getValue() + " ";
@@ -137,6 +152,15 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                         case "recurrencia":
                             strQuery += " AND t.recurrencia = " + (String) e.getValue() + " ";
                             break;
+                        case "agrupador.id":
+                            String agrupadorHijo = (String) paramConsulta.getFiltros().get("agrupadorHijo.id");
+                            if (agrupadorHijo == null) {
+                                strQuery += " AND t.gpAgrupadoresId.id = " + e.getValue() + " ";
+                            }
+                            break;
+                        case "agrupadorHijo.id":
+                            strQuery += " AND t.gpAgrupadoresId.id = " + e.getValue() + " ";
+                            break;
                     }
                 }
             }
@@ -150,14 +174,14 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
             Query query = getEntityManager().createQuery(strQuery);
             query.setFirstResult(paramConsulta.getPrimerRegistro());
             query.setMaxResults(paramConsulta.getRegistrosPagina());
-            if (paramConsulta.getPadreId() != null) {
+            /* if (paramConsulta.getPadreId() != null) {
                 query.setParameter("proyecto_id", paramConsulta.getPadreId());
-            }
+            }*/
             if (paramConsulta.getUsuarioId() != null) {
                 query.setParameter("usuario_id", (int) paramConsulta.getUsuarioId());
             }
-            List<Tareas> list = query.getResultList();
-            for (Tareas per : list) {
+            List<GpTareas> list = query.getResultList();
+            for (GpTareas per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -174,7 +198,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
     public Tarea consultar(int id) throws Exception {
         Tarea objRes = null;
         try {
-            objRes = castEntidadNegocio((Tareas) getEntityManager().find(Tareas.class, id));
+            objRes = castEntidadNegocio((GpTareas) getEntityManager().find(GpTareas.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -218,7 +242,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
     public Tarea eliminar(int id) throws Exception {
         Tarea obj = null;
         try {
-            Tareas ent = getEntityManager().find(Tareas.class, id);
+            GpTareas ent = getEntityManager().find(GpTareas.class, id);
             if (ent != null) {
                 obj = castEntidadNegocio(ent);
                 getEntityManager().remove(ent);
@@ -237,25 +261,26 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
     public List<Tarea> consultarTodas(Integer proyectoId, Integer usuarioId) throws Exception {
         List<Tarea> listResult = new ArrayList();
         try {
-            String strQuery = "FROM Tareas t "
+            String strQuery = "FROM GpTareas t "
                     + "WHERE 1 = 1 ";
+            /*
             if (proyectoId != null) {
                 strQuery += "AND t.proyectosId.id = :proyecto_id ";
-            }
+            }*/
             if (usuarioId != null) {
                 strQuery += "AND (t.personasId.usuariosId.id = :usuario_id "
                         + "OR t.proyectosId.personasId.usuariosId.id = :usuario_id) ";
             }
             strQuery += "ORDER BY t.nombre ASC";
             Query query = getEntityManager().createQuery(strQuery);
-            if (proyectoId != null) {
+            /*if (proyectoId != null) {
                 query.setParameter("proyecto_id", proyectoId);
-            }
+            }*/
             if (usuarioId != null) {
                 query.setParameter("usuario_id", usuarioId);
             }
-            List<Tareas> list = query.getResultList();
-            for (Tareas per : list) {
+            List<GpTareas> list = query.getResultList();
+            for (GpTareas per : list) {
                 Tarea obj = castEntidadNegocio(per);
                 try {
                     if (!Objects.equals(per.getPersonasId().getUsuariosId().getId(), usuarioId)) {
@@ -277,15 +302,15 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
         return listResult;
     }
 
-    public static Tarea castEntidadNegocio(Tareas per) {
+    public static Tarea castEntidadNegocio(GpTareas per) {
         Tarea obj = new Tarea();
         obj.setId(per.getId());
-        obj.setProyecto(new Proyecto(per.getProyectosId().getId(), per.getProyectosId().getNombre(), per.getProyectosId().getDescripcion()));
         Persona persona = new Persona(per.getPersonasId().getId(), per.getPersonasId().getNombreCompleto());
         if (per.getPersonasId().getUsuariosId() != null) {
             Usuario usuario = new Usuario(per.getPersonasId().getUsuariosId().getId());
             persona.setUsuario(usuario);
         }
+        
         obj.setPersona(persona);
         obj.setRecurrencia(per.getRecurrencia());
         obj.setNombre(per.getNombre());
@@ -305,13 +330,50 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
         obj.setUsuarioModifica(per.getUsuarioModifica());
         obj.setTerminalModifica(per.getTerminalModifica());
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
+        
+        asignarAgrupadoresArbol(obj, per);
+                  
         return obj;
     }
+    
+    
+    public static void asignarAgrupadoresArbol(Tarea obj, GpTareas per){
+        Agrupador agrupador = new Agrupador();
+        Agrupador agrupadorHijo = new Agrupador();
+        Proyecto proyecto = new Proyecto();
+        if ( per.getGpAgrupadoresId() != null ) {
+            if( per.getGpAgrupadoresId().getGpProyectosId() != null ){
+              agrupador  = castAgrupador(per.getGpAgrupadoresId());
+              proyecto = castProyecto(per.getGpAgrupadoresId().getGpProyectosId() );
+            }
+            if( per.getGpAgrupadoresId().getGpAgrupadoresId()!= null ){
+              agrupadorHijo  = castAgrupador(per.getGpAgrupadoresId());
+              agrupador  = castAgrupador(per.getGpAgrupadoresId().getGpAgrupadoresId());
+              proyecto = castProyecto(per.getGpAgrupadoresId().getGpAgrupadoresId().getGpProyectosId() );
+            }
+        }
+        obj.setAgrupador(agrupador);
+        obj.setAgrupadorHijo(agrupadorHijo);
+        obj.setProyecto(proyecto);
+    }
+    
+    public static Agrupador castAgrupador(GpAgrupadores gpAgrupadores) {
+        Agrupador agrupador = new Agrupador();
+        agrupador.setId(gpAgrupadores.getId());
+        agrupador.setNombre(gpAgrupadores.getNombre());
+        agrupador.setDescripcion(gpAgrupadores.getDescripcion());
+        return agrupador;
+    }
+    
+    public static Proyecto castProyecto( GpProyectos gpProyecto) {
+        Proyecto proyecto = new Proyecto(gpProyecto.getId());
+        return proyecto;
+    }
 
-    public static Tareas castNegocioEntidad(Tarea obj) {
-        Tareas per = new Tareas();
+    public static GpTareas castNegocioEntidad(Tarea obj) {
+        GpTareas per = new GpTareas();
         per.setId(obj.getId());
-        per.setProyectosId(new Proyectos(obj.getProyecto().getId()));
+        //per.setProyectosId(new Proyectos(obj.getProyecto().getId()));
         per.setPersonasId(new Personas(obj.getPersona().getId()));
         per.setRecurrencia(obj.getRecurrencia());
         per.setNombre(obj.getNombre());
@@ -331,7 +393,14 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
         per.setUsuarioModifica(obj.getUsuarioModifica());
         per.setTerminalModifica(obj.getTerminalModifica());
         per.setFechaHoraModifica(obj.getFechaHoraModifica());
+        
+        if( obj.getAgrupador() != null ){
+          Integer idAgrupador = (obj.getAgrupadorHijo() != null && obj.getAgrupadorHijo().getId() != null) ? 
+                                 obj.getAgrupadorHijo().getId() : obj.getAgrupador().getId();
+          per.setGpAgrupadoresId(new GpAgrupadores(idAgrupador));
+        }
+       
         return per;
     }
-
+    
 }

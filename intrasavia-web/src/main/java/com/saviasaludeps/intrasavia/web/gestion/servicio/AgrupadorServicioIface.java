@@ -4,20 +4,21 @@
  */
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
-import com.saviasaludeps.intrasavia.web.gestion.bean.ContratoBean;
+import com.saviasaludeps.intrasavia.web.gestion.bean.AgrupadorBean;
+
 
 /**
  *
  * @author raul-palacios
  */
-public interface ContratoServicioIface {
+public interface AgrupadorServicioIface {
     
-    void Accion(ContratoBean bean);
+    void Accion(AgrupadorBean bean);
     
     /**
      * Cargar lista de Zonas
      * @param bean 
      */
-    void cargaInial(ContratoBean bean);
+    void cargaInial(AgrupadorBean bean);
     
 }

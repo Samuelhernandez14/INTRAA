@@ -63,7 +63,7 @@
     <bean id="feFacturaServicio" class="com.saviasaludeps.intrasavia.web.facturacion.servicio.FeFacturaServicioImpl">
     </bean>
     
-    <bean id="contratoServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.ContratoServicioImpl">
+    <bean id="contratoServicio" class="com.saviasaludeps.intrasavia.web.contrato.servicio.ContratoServicioImpl">
     </bean>
     
     <bean id="recursoServicio" class="com.saviasaludeps.intrasavia.web.interno.servicio.RecursoServicioImpl">
@@ -125,7 +125,10 @@
     <bean id="relacionContratoServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.RelacionContratoServicioImpl">
     </bean>
     
-    <bean id="solicitudServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.SolicitudServicioImpl">
+    <bean id="agrupadorServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.AgrupadorServicioImpl">
+    </bean>
+    
+    <bean id="cmRevAutorizacionServicio" class="com.saviasaludeps.intrasavia.web.cuentamedica.validacion.servicio.CmRevAutorizacionServicioImpl">
     </bean>
     
     <!--bean id="propertyConfigurer"

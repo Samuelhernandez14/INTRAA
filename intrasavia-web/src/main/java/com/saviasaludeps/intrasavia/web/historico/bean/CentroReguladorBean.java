@@ -8,7 +8,7 @@ package com.saviasaludeps.intrasavia.web.historico.bean;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.web.gestion.bean.*;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
-import com.saviasaludeps.intrasavia.dominio.gestion.Contrato;
+import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
 import com.saviasaludeps.intrasavia.dominio.historico.CrAccion;
 import com.saviasaludeps.intrasavia.dominio.historico.CrContactoAnexo;
 import com.saviasaludeps.intrasavia.dominio.historico.CrContactoDatoClinico;
