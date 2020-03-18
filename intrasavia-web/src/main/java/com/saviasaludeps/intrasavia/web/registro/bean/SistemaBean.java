@@ -210,7 +210,10 @@ public class SistemaBean extends Url {
     public void editar(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
-        getSistemaServicio().Accion(this);
+        getSistemaServicio().Accion(this);  
+        if(getObjeto().getPersona() != null){
+           getObjeto().setPersona( this.getHashPersonas().get(getObjeto().getPersona().getId()) );
+        }
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
