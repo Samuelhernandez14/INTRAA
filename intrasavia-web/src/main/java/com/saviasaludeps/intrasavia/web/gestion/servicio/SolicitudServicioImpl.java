@@ -171,7 +171,10 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
     private void crear(SolicitudBean bean) {
         try {
             bean.setObjeto(new Solicitud());
-            bean.getObjeto().setMaeEstado( consultarIdEstadoCreado(bean) );      
+            Integer idEstado = consultarIdEstadoCreado(bean);
+            if (idEstado != null) {
+                bean.getObjeto().setMaeEstado(idEstado);
+            }
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -298,7 +301,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
         Integer idEstadoValidoAutorizar = PropApl.getInstance().get(PropApl.ID_ESTADO_PERMITIDO_ACTUALIZAR) != null
                 ? Integer.parseInt(PropApl.getInstance().get(PropApl.ID_ESTADO_PERMITIDO_ACTUALIZAR)) : null;
         if (idEstadoValidoAutorizar == null) {
-            bean.addError("Por favor verifique la existencia de parámetro permitido actualizar solicitud.");
+            bean.addError("Por favor verifique la existencia de parámetro id_permitido_actualizar de la tabla gn_configuracion.");
         }
         return idEstadoValidoAutorizar;
     }
