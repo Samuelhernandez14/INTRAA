@@ -171,7 +171,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
     private void crear(SolicitudBean bean) {
         try {
             bean.setObjeto(new Solicitud());
-            bean.getObjeto().setMaeEstado( consultarIdEstadoCreado(bean) );  
+            bean.getObjeto().setMaeEstado( consultarIdEstadoCreado(bean) );      
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

@@ -460,6 +460,7 @@
                                     <p:selectOneMenu id="solicitanteCreacion" label="Persona Solicitante" value="#{solicitudBean.objeto.personaSolicitante}" converter="personaConverterSolicitante" effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Persona Solicitante: Este campo es obligatorio.">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
+                                        <p:ajax listener="#{solicitudBean.autoCompletarJefeSistema()}" update="jefeSolCreacion" />
                                     </p:selectOneMenu>
                                 </p:column>    
                                 
@@ -482,6 +483,7 @@
                                     <p:selectOneMenu id="sistemaCreacion" label="Sistema" value="#{solicitudBean.objeto.sistemas}" converter="sistemaConverterSolicitante" effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Sistema: Este campo es obligatorio.">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaSistemas}" var="sistema" itemValue="#{sistema}" itemLabel="#{sistema.nombre}" itemDescription="#{sistema.nombre}"/>
+                                        <p:ajax listener="#{solicitudBean.autoCompletarResponsableSistema()}" update="responsableCreacion,asignadoSistemaCreacion" />
                                     </p:selectOneMenu>
                                 </p:column>    
                                  <p:column styleClass="ui-widget-header">
@@ -611,6 +613,7 @@
                                 <p:selectOneMenu id="solicitanteModificacion" label="Persona Solicitante" value="#{solicitudBean.objeto.personaSolicitante}" converter="personaConverterSolicitante" effect="fold" editable="fase" style="width:300px;" disabled="#{solicitudBean.habilitarEdicionPersona()}" required="true" requiredMessage="Persona Solicitante: Este campo es obligatorio.">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
+                                    <p:ajax listener="#{solicitudBean.autoCompletarJefeSistema()}" update="jefeSolModificacion" />
                                 </p:selectOneMenu>
                             </p:column>  
                              <p:column styleClass="ui-widget-header">
@@ -632,6 +635,7 @@
                                 <p:selectOneMenu id="sistemaModificacion" label="Sistema" value="#{solicitudBean.objeto.sistemas}" converter="sistemaConverterSolicitante" effect="fold" editable="false" style="width:300px;" disabled="true" required="true" requiredMessage="Sistema: Este campo es obligatorio." >  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{solicitudBean.listaSistemas}" var="sistema" itemValue="#{sistema}" itemLabel="#{sistema.nombre}" itemDescription="#{sistema.nombre}"/>
+                                    <p:ajax listener="#{solicitudBean.autoCompletarResponsableSistema()}" update="responsableModificacion,asignadoSistemaModificacion" />
                                 </p:selectOneMenu>
                             </p:column>  
                             <p:column styleClass="ui-widget-header">

@@ -248,8 +248,13 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
         obj.setUsuarioAsignado(per.getUsuarioAsignado());
         if(obj.isUsuarioAsignado()){
             obj.setUsuario(new Usuario(per.getUsuariosId().getId()));
-        }        
-        obj.setArea(new Area(per.getAreasId().getId(), per.getAreasId().getNombre(), per.getAreasId().getDescripcion()));
+        }
+        Area area = new Area(per.getAreasId().getId(), per.getAreasId().getNombre(), per.getAreasId().getDescripcion());
+        Integer idPersonaArea = ( per.getAreasId().getPersonasId() != null &&
+                                  per.getAreasId().getPersonasId().getId() != null) ?  
+                                  per.getAreasId().getPersonasId().getId() : null ;
+        area.setPersona(new Persona(idPersonaArea));
+        obj.setArea(area);
         obj.setMaeCargo(per.getMaeCargo());
         //Auditoría
         obj.setUsuarioCrea(per.getUsuarioCrea());

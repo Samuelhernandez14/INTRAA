@@ -248,6 +248,23 @@ public class SolicitudBean extends Url {
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getSolicitudServicio().Accion(this);
+
+        Integer idPersona = this.getConexion().getUsuario().getPersona() != null
+                ? this.getConexion().getUsuario().getPersona().getId() : 0;
+        
+        if (idPersona  > 0) {
+            getObjeto().setPersonaSolicitante(getHashPersonas().get(idPersona));
+        }
+    
+        if ( this.getConexion().getUsuario().getPersona() != null && 
+             this.getConexion().getUsuario().getPersona().getArea() != null && 
+             this.getConexion().getUsuario().getPersona().getArea().getPersona() != null
+                ) {
+            Integer idPersonaDirectivoArea =  this.getConexion().getUsuario().getPersona().getArea().getPersona().getId();
+            getObjeto().setPersonaDirectivo(getHashPersonas().get(idPersonaDirectivoArea));
+        }
+        
+         
         RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
         RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
@@ -389,6 +406,32 @@ public class SolicitudBean extends Url {
             }
         }
         RequestContext.getCurrentInstance().update("frmSolicitudes");
+    }
+    
+    public void autoCompletarResponsableSistema() {
+        Integer idPersonaAsignada = this.getObjeto().getSistemas().getPersona() != null &&
+                                    this.getObjeto().getSistemas().getPersona().getId() != null ?
+                                    this.getObjeto().getSistemas().getPersona().getId() : null ;
+        if (idPersonaAsignada != null) {
+            getObjeto().setPersonaAsignada(getHashPersonas().get(idPersonaAsignada));
+            getObjeto().setPersonaSistema(getHashPersonas().get(idPersonaAsignada));
+        } else {
+            getObjeto().setPersonaAsignada(new Persona());
+            getObjeto().setPersonaSistema(new Persona());
+        }
+    }
+    
+    public void autoCompletarJefeSistema() {
+        Integer idPersonaAsignada = (getObjeto().getPersonaSolicitante() != null &&
+                                    getObjeto().getPersonaSolicitante().getArea() != null &&   
+                                    getObjeto().getPersonaSolicitante().getArea().getPersona() != null)?
+                                    getObjeto().getPersonaSolicitante().getArea().getPersona().getId() : null;
+                getObjeto().getPersonaSolicitante().getArea().getPersona().getId();
+        if (idPersonaAsignada != null) {
+            getObjeto().setPersonaDirectivo(getHashPersonas().get(idPersonaAsignada));
+        }else{
+            getObjeto().setPersonaDirectivo(null);
+        }
     }
 
 }
