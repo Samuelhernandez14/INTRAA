@@ -1,0 +1,82 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.negocio.solicitud;
+
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsZona;
+import java.util.HashMap;
+import java.util.List;
+
+/**
+ *
+ * @author rpalacic
+ */
+public interface GsZonaRemoto {
+    
+    /**
+     * Consulta de cantidad de registros en una lista
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception;
+    
+    /**
+     * Consultar lista de registros
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    List<GsZona> consultarLista(ParamConsulta paramConsulta) throws Exception;
+    
+    /**
+     * Método para consultar un registro por ID
+     * @param id
+     * @return (Sedes) cargado
+     * @throws java.lang.Exception
+     */
+    GsZona consultar(int id) throws Exception;
+    
+    /**
+     * Método para crear una nuevo registro
+     * @param obj (Sedes)
+     * @return (int) id del registro generado
+     * @throws java.lang.Exception
+     */
+    int insertar(GsZona obj) throws Exception;
+    
+    /**
+     * Método para actualizar la información de un registro
+     * @param obj (Sedes)
+     * @throws java.lang.Exception
+     */
+    void actualizar(GsZona obj) throws Exception;
+    
+    /**
+     * Método para eliminar un registro
+     * @param id
+     * @return (Sedes) La persistencia del objeto eliminado
+     * @throws java.lang.Exception
+     */
+    GsZona eliminar(int id) throws Exception;
+    
+    /**
+     * Consultar todas las Sedes de una empresa y retornarlas en List
+     * @param empresaId
+     * @return
+     * @throws Exception 
+     */
+    List<GsZona> consultarTodas(Integer empresaId) throws Exception;
+    
+    /**
+     * Consultar todas las Sedes de una empresa y retornarlas en Hash
+     * @param empresaId
+     * @return
+     * @throws Exception 
+     */
+    HashMap<Integer, GsZona> consultarTodasHash(Integer empresaId) throws Exception;
+    
+}

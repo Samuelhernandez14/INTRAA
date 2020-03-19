@@ -1,0 +1,71 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.dominio.solicitud;
+
+import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
+import java.io.Serializable;
+
+public class GsGestion implements Serializable{
+
+    private Integer id;
+    private int estado;
+    private String descripcion;
+    private GsSolicitud gsSolicitud;
+    private Usuario usuario;
+
+    public GsGestion() {
+    }
+
+    public GsGestion(Integer id) {
+        this.id = id;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public int getEstado() {
+        return estado;
+    }
+
+    public void setEstado(int estado) {
+        this.estado = estado;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
+    public GsSolicitud getGsSolicitud() {
+        return gsSolicitud;
+    }
+
+    public void setGsSolicitud(GsSolicitud gsSolicitud) {
+        this.gsSolicitud = gsSolicitud;
+    }
+
+    public Usuario getUsuario() {
+        return usuario;
+    }
+
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
+    }
+
+    @Override
+    public String toString() {
+        return "GsGestion{" + "id=" + id + ", estado=" + estado + ", descripcion=" + descripcion + ", gsSolicitud=" + gsSolicitud + ", usuario=" + usuario + '}';
+    }
+
+}

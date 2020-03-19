@@ -23,6 +23,12 @@ public class Usuario extends Auditoria {
     public Usuario(Integer id) {
         this.id = id;
     }
+    
+    public Usuario(Integer id, String usuario, String nombre) {
+        this.id = id;
+        this.usuario = usuario;
+        this.nombre = nombre;
+    }
 
     private Integer id;
     private Empresa empresa = null;

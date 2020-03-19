@@ -1,0 +1,173 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.dominio.solicitud;
+
+import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
+import java.io.Serializable;
+import java.util.Date;
+import java.util.List;
+
+public class GsAfiliado implements Serializable {
+
+    private Integer id;
+    private String documentoTipo;
+    private String documentoNumero;
+    private Date documentoFechaExpedicion;
+    private String primerNombre;
+    private String segundoNombre;
+    private String primerApellido;
+    private String segundoApellido;
+    private Date fechaNacimiento;
+    private String sexo;
+    private String residenciaDireccion;
+    private String residenciaObservacion;
+    private Integer residenciaZonaTipo;
+    private List<GsSolicitud> listaGsSolicitudes;
+    private Ubicacion residenciaUbicacion;
+
+    public GsAfiliado() {
+    }
+
+    public GsAfiliado(Integer id) {
+        this.id = id;
+    }
+
+    public GsAfiliado(Integer id, String documentoTipo, String documentoNumero, String primerNombre, String segundoNombre, String primerApellido, String segundoApellido) {
+        this.id = id;
+        this.documentoTipo = documentoTipo;
+        this.documentoNumero = documentoNumero;
+        this.primerNombre = primerNombre;
+        this.segundoNombre = segundoNombre;
+        this.primerApellido = primerApellido;
+        this.segundoApellido = segundoApellido;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public String getDocumentoTipo() {
+        return documentoTipo;
+    }
+
+    public void setDocumentoTipo(String documentoTipo) {
+        this.documentoTipo = documentoTipo;
+    }
+
+    public String getDocumentoNumero() {
+        return documentoNumero;
+    }
+
+    public void setDocumentoNumero(String documentoNumero) {
+        this.documentoNumero = documentoNumero;
+    }
+
+    public Date getDocumentoFechaExpedicion() {
+        return documentoFechaExpedicion;
+    }
+
+    public void setDocumentoFechaExpedicion(Date documentoFechaExpedicion) {
+        this.documentoFechaExpedicion = documentoFechaExpedicion;
+    }
+
+    public String getPrimerNombre() {
+        return primerNombre;
+    }
+
+    public void setPrimerNombre(String primerNombre) {
+        this.primerNombre = primerNombre;
+    }
+
+    public String getSegundoNombre() {
+        return segundoNombre;
+    }
+
+    public void setSegundoNombre(String segundoNombre) {
+        this.segundoNombre = segundoNombre;
+    }
+
+    public String getPrimerApellido() {
+        return primerApellido;
+    }
+
+    public void setPrimerApellido(String primerApellido) {
+        this.primerApellido = primerApellido;
+    }
+
+    public String getSegundoApellido() {
+        return segundoApellido;
+    }
+
+    public void setSegundoApellido(String segundoApellido) {
+        this.segundoApellido = segundoApellido;
+    }
+
+    public Date getFechaNacimiento() {
+        return fechaNacimiento;
+    }
+
+    public void setFechaNacimiento(Date fechaNacimiento) {
+        this.fechaNacimiento = fechaNacimiento;
+    }
+
+    public String getSexo() {
+        return sexo;
+    }
+
+    public void setSexo(String sexo) {
+        this.sexo = sexo;
+    }
+
+    public String getResidenciaDireccion() {
+        return residenciaDireccion;
+    }
+
+    public void setResidenciaDireccion(String residenciaDireccion) {
+        this.residenciaDireccion = residenciaDireccion;
+    }
+
+    public String getResidenciaObservacion() {
+        return residenciaObservacion;
+    }
+
+    public void setResidenciaObservacion(String residenciaObservacion) {
+        this.residenciaObservacion = residenciaObservacion;
+    }
+
+    public Integer getResidenciaZonaTipo() {
+        return residenciaZonaTipo;
+    }
+
+    public void setResidenciaZonaTipo(Integer residenciaZonaTipo) {
+        this.residenciaZonaTipo = residenciaZonaTipo;
+    }
+
+    public List<GsSolicitud> getListaGsSolicitudes() {
+        return listaGsSolicitudes;
+    }
+
+    public void setListaGsSolicitudes(List<GsSolicitud> listaGsSolicitudes) {
+        this.listaGsSolicitudes = listaGsSolicitudes;
+    }
+
+    public Ubicacion getResidenciaUbicacion() {
+        return residenciaUbicacion;
+    }
+
+    public void setResidenciaUbicacion(Ubicacion residenciaUbicacion) {
+        this.residenciaUbicacion = residenciaUbicacion;
+    }
+
+    @Override
+    public String toString() {
+        return "GsAfiliado{" + "id=" + id + ", documentoTipo=" + documentoTipo + ", documentoNumero=" + documentoNumero + ", documentoFechaExpedicion=" + documentoFechaExpedicion + ", primerNombre=" + primerNombre + ", segundoNombre=" + segundoNombre + ", primerApellido=" + primerApellido + ", segundoApellido=" + segundoApellido + ", fechaNacimiento=" + fechaNacimiento + ", sexo=" + sexo + ", residenciaDireccion=" + residenciaDireccion + ", residenciaObservacion=" + residenciaObservacion + ", residenciaZonaTipo=" + residenciaZonaTipo + ", listaGsSolicitudes=" + listaGsSolicitudes + ", residenciaUbicacion=" + residenciaUbicacion + '}';
+    }
+    
+}

@@ -112,6 +112,10 @@ public class GsSolicitudes implements Serializable {
     @Column(name = "usuario_finaliza")
     private String usuarioFinaliza;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gsSolicitudesId")
+    private List<GsAdjuntos> gsAdjuntosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gsSolicitudesId")
+    private List<GsGestiones> gsGestionesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gsSolicitudesId")
     private List<GsNotificaciones> gsNotificacionesList;
     @JoinColumn(name = "gs_afiliados_id", referencedColumnName = "id")
     @ManyToOne
@@ -122,10 +126,6 @@ public class GsSolicitudes implements Serializable {
     @JoinColumn(name = "usuarios_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Usuarios usuariosId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gsSolicitudesId")
-    private List<GsAdjuntos> gsAdjuntosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gsSolicitudesId")
-    private List<GsGestiones> gsGestionesList;
 
     public GsSolicitudes() {
     }
@@ -271,6 +271,24 @@ public class GsSolicitudes implements Serializable {
     }
 
     @XmlTransient
+    public List<GsAdjuntos> getGsAdjuntosList() {
+        return gsAdjuntosList;
+    }
+
+    public void setGsAdjuntosList(List<GsAdjuntos> gsAdjuntosList) {
+        this.gsAdjuntosList = gsAdjuntosList;
+    }
+
+    @XmlTransient
+    public List<GsGestiones> getGsGestionesList() {
+        return gsGestionesList;
+    }
+
+    public void setGsGestionesList(List<GsGestiones> gsGestionesList) {
+        this.gsGestionesList = gsGestionesList;
+    }
+
+    @XmlTransient
     public List<GsNotificaciones> getGsNotificacionesList() {
         return gsNotificacionesList;
     }
@@ -301,24 +319,6 @@ public class GsSolicitudes implements Serializable {
 
     public void setUsuariosId(Usuarios usuariosId) {
         this.usuariosId = usuariosId;
-    }
-
-    @XmlTransient
-    public List<GsAdjuntos> getGsAdjuntosList() {
-        return gsAdjuntosList;
-    }
-
-    public void setGsAdjuntosList(List<GsAdjuntos> gsAdjuntosList) {
-        this.gsAdjuntosList = gsAdjuntosList;
-    }
-
-    @XmlTransient
-    public List<GsGestiones> getGsGestionesList() {
-        return gsGestionesList;
-    }
-
-    public void setGsGestionesList(List<GsGestiones> gsGestionesList) {
-        this.gsGestionesList = gsGestionesList;
     }
 
     @Override
