@@ -88,6 +88,9 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                         case "orden":
                             strQuery += "AND s.orden = " + e.getValue() + " ";
                             break;
+                        case "prioridad":
+                            strQuery += "AND s.prioridad = " + e.getValue() + " ";
+                            break;
                     }
                 }
             }
@@ -162,6 +165,9 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                             break;
                         case "orden":
                             strQuery += "AND s.orden = " + e.getValue() + " ";
+                            break;
+                        case "prioridad":
+                            strQuery += "AND s.prioridad = " + e.getValue() + " ";
                             break;
                     }
                 }
