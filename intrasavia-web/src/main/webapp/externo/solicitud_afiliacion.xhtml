@@ -1,0 +1,196 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <f:facet name="first">
+            <h:outputStylesheet name="css/default.css"/>
+            <h:outputStylesheet name="css/cssLayout.css"/>
+            <h:outputStylesheet name="css/inicio.css"/>
+            <meta content='text/html; charset=UTF-8' http-equiv="Content-Type"/>
+            <link rel="icon" type="image/x-icon" href="/intrasavia/resources/images/icono.png"/>
+            <title>Solicitud Afiliacion</title>
+        </f:facet>
+        <style type="text/css">
+            #frmBusquedaAfiliado .ui-toolbar.ui-widget-header, 
+            #frmSolicitudAfiliado .ui-toolbar.ui-widget-header,
+            #toolbarTituloModulo.ui-toolbar.ui-widget-header{
+                background-color: #99D1C7 !important;
+                background-image: none !important;
+            }
+            
+            #frmBusquedaAfiliado .ui-button, 
+            #frmSolicitudAfiliado .ui-button {
+                background: #04997C !important;
+                color: white;
+            }
+            .ui-selectonemenu-items-wrapper,
+            .ui-autocomplete-panel
+            {
+                width:350px !important;
+            } 
+            
+            
+            .ui-autocomplete-panel .ui-autocomplete-list
+            {
+                overflow: auto !important;
+                height: 200px !important;
+            }
+        </style>
+    </h:head>
+    <h:body style=" background-color: #FFFFFF; background-size: 100%; ">
+        <f:view>
+               <p:toolbar id="toolbarTituloModulo">
+                     <f:facet id="tituloSeccion" name="left">
+                        <span title="Funcionalidad que permite solicitud afiliado">Solicitud Afiliación </span> 
+                    </f:facet>
+                </p:toolbar>
+                <p:growl id="mensajeGeneral" autoUpdate="true" showSummary="false" showDetail="true" sticky="false" />
+                <p:ajaxStatus onstart="PF('statusDialog').show()" onsuccess="PF('statusDialog').hide()" />
+                <p:dialog widgetVar="statusDialog" modal="true" draggable="false" closable="false" resizable="false" showHeader="false">
+                    <p:graphicImage name="images/ajax-loader.gif" />
+                </p:dialog>
+                <p:panelGrid id="panelActualizacionDatosAfiliado" style="width: 80%;" >   
+                    <p:panelGrid id="panelDatosLogo" style="width: 100%;" class="ui-fluid">                   
+                        <p:row>
+                            <p:column  style="text-align: left" >
+                                <div style="padding: 2px 0 0 5px;">
+                                    <h:graphicImage value="/resources/images/logo_actualiza_datos.png" style="height: 150px; width: 150px" title="Actualización Afiliado" />
+                                </div>
+                            </p:column>
+                        </p:row>
+                    </p:panelGrid>
+                    <h:form id="frmBusquedaAfiliado">
+                        <p:panelGrid columns="6" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid" style="margin-top: 20px">      
+                        
+                                    <p:outputLabel value="Tipo de Identificación" for="tipodocumento" styleClass="ui-widget-header"/>
+                               
+                                    <p:selectOneMenu id="tipodocumento" value="#{solicitudAfiliacionBean.objeto.tipoDocumento}" label="Tipos Identificación"   effect="fold" editable="false" required="true" requiredMessage="Tipos Identificación : Este campo es obligatorio.">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{solicitudAfiliacionBean.listaTiposDocumento}" var="tipoDocumento" itemValue="#{tipoDocumento.valor}" itemLabel="#{tipoDocumento.nombre}" itemDescription="#{tipoDocumento.descripcion}" />
+                                    </p:selectOneMenu>
+                         
+                                    <p:outputLabel value="Número Identificación" for="numeroIdentificacion" styleClass="ui-widget-header"/>
+                            
+                                    <p:inputText value="#{solicitudAfiliacionBean.objeto.numeroDocumento}" label="Número Identificación" id="numeroIdentificacion" maxlength="64" required="true" requiredMessage="Número Identificación : Este campo es obligatorio."/>
+                            
+                                    <p:outputLabel value="Fecha Nacimiento" for="fechaNacimiento" styleClass="ui-widget-header"/>
+                            
+                                    <p:calendar value="#{solicitudAfiliacionBean.objeto.fechaNacimiento}" id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="yyyy-MM-dd" yearRange="c-100:c" 
+                                                size="30" maxlength="30" required="true" requiredMessage="Fecha Nacimiento : Este campo es obligatorio.">
+                                    </p:calendar>
+                                    
+                        </p:panelGrid>
+
+                        <p:panelGrid id="panelDatosBusquedaAfiliadoBotones" style="width: 100%;">
+                            <p:row>
+                                <p:column colspan="7" style="text-align: center">
+                                    <p:commandButton  update="frmSolicitudAfiliado" ajax="false" actionListener="#{solicitudAfiliacionBean.buscarAfiliadoServicio}" value="Buscar"/>       
+                                    <p:commandButton  update="frmSolicitudAfiliado" value="Cancelar" immediate="true" style="margin-left: 5px;" actionListener="#{solicitudAfiliacionBean.limpiarFormularioBusqueda()}" />
+                                </p:column>
+                            </p:row> 
+                        </p:panelGrid>
+                    </h:form>
+                    <h:form id="frmSolicitudAfiliado">  
+                        <p:panelGrid  columns="4" id="panelDatosEncontradosAfiliado" style="margin-top: 20px; width: 100%;" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" rendered="#{solicitudAfiliacionBean.habilitarSeccionResultados}">
+                           
+                             <p:outputLabel value="Nombres" for="nombres" rendered="#{solicitudAfiliacionBean.objeto.primerNombre != null}"/>
+                             <p:outputLabel value="#{solicitudAfiliacionBean.objeto.primerNombre} #{solicitudAfiliacionBean.objeto.segundoNombre}" id="nombres" rendered="#{solicitudAfiliacionBean.objeto.primerNombre  != null}"/>
+                             <p:outputLabel value="Apellidos" for="apellidos" rendered="#{solicitudAfiliacionBean.objeto.segundoApellido != null}"/>
+                             <p:outputLabel value="#{solicitudAfiliacionBean.objeto.primerApellido} #{solicitudAfiliacionBean.objeto.segundoApellido}" id="apellidos" rendered="#{solicitudAfiliacionBean.objeto.segundoApellido  != null}"/>
+
+                          
+                              <p:outputLabel value="Municipio Residencia" for="municipioResidencia2" />
+                              <p:autoComplete id="municipioResidencia2" dropdown="false" value="#{solicitudAfiliacionBean.objeto.ciudadResidencia}" completeMethod="#{afiliadoActualizacionBean.completarUbicacion}"
+                                            var="ubica" itemLabel="#{solicitudAfiliacionBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterAfiliadoActualizacion" forceSelection="true" size="60" required="true" requiredMessage="Municipio Residencia: Este campo es obligatorio."> 
+                              </p:autoComplete>
+                              <p:outputLabel value="Zona" for="zonaAfiliado"/>
+                              <p:selectOneMenu id="zonaAfiliado" label="Zona" value="#{solicitudAfiliacionBean.objeto.zona}" effect="fold" editable="false" rendered="true">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItems value="#{solicitudAfiliacionBean.listaZonas}" var="tipoZona" />
+                              </p:selectOneMenu>
+                         
+         
+                             <p:outputLabel value="Tipo de Vía"/>
+                             <p:selectOneMenu label="Tipo de Vía" effect="fold" editable="false" value="#{afiliadoActualizacionBean.objeto.direccionVia}" >
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItem itemLabel="Avenida" itemValue="AV" />
+                                    <f:selectItem itemLabel="Calle" itemValue="CL" />
+                                    <f:selectItem itemLabel="Circular" itemValue="CQ" />
+                                    <f:selectItem itemLabel="Carrera" itemValue="CR" />
+                                    <f:selectItem itemLabel="Diagonal" itemValue="DG" />
+                                    <f:selectItem itemLabel="Sin Direcci&#243;n" itemValue="SD" />
+                                    <f:selectItem itemLabel="Transversal" itemValue="TR"/>
+                                    <p:ajax event="change"  listener="#{solicitudAfiliacionBean.cambiarExigenciaDatosSegunVia}"></p:ajax>
+                               </p:selectOneMenu>              
+                             <p:outputLabel value="Nro"/>
+                             <p:inputText label="Nro" value="#{solicitudAfiliacionBean.objeto.direccionNro}" id="numeroDirecionSolicitud" maxlength="25" disabled="#{afiliadoActualizacionBean.estaHabilitadoCampo}" />
+
+                            <p:outputLabel value="Placa"/>
+                            <p:inputText value="#{solicitudAfiliacionBean.objeto.direccionPlaca1}" label="Placa" id="placaSolicitud" maxlength="25" disabled="#{afiliadoActualizacionBean.estaHabilitadoCampo}" />
+                            <p:outputLabel value="Descripción"/>
+                            <p:inputText  value="#{solicitudAfiliacionBean.objeto.direccionDescripcion}"  label="Descripcion" maxlength="35" />
+
+
+                            <p:outputLabel value="Telefono" for="telefonoi" />
+                            <p:inputNumber  id="telefonoi" label="telefono" value="#{solicitudAfiliacionBean.objeto.telefono}" maxlength="7" decimalPlaces="0" thousandSeparator=" " maxValue="9999999"></p:inputNumber>
+                            <p:outputLabel value="Deseo Recibir Notificaciones Mediante:"/>
+                            <p:column>
+                            <p:selectBooleanCheckbox value="#{solicitudAfiliacionBean.objeto.esSmsNotificacion}" itemLabel="SMS"/>
+                            <p:selectBooleanCheckbox value="#{solicitudAfiliacionBean.objeto.esCorreoNotificacion}" itemLabel="Correo"/>
+                            </p:column>
+
+                            <p:outputLabel value="Celular" for="celulari" />
+                            <p:inputNumber  id="celulari" label="Celular" value="#{solicitudAfiliacionBean.objeto.celular}" maxlength="10" decimalPlaces="0" thousandSeparator=" " maxValue="9999999999"></p:inputNumber> 
+                            <p:outputLabel value="Correo Electrónico" for="emaili"/>
+                            <p:inputText value="#{solicitudAfiliacionBean.objeto.email}" label="Correo Electrónico" id="emaili" maxlength="150">
+                                <f:validator validatorId="validarCorreo"/>
+                            </p:inputText>
+
+                           <p:outputLabel value="Anexo Documento"/>
+                            <p:column>
+                                        <p:fileUpload id="inptAnexoDocumento" label="Agregar Documento" uploadLabel="Subir"  cancelLabel="Cancelar"  
+                                                      fileLimitMessage="Máximo número de archivos excedido, los permitidos son: 1" 
+                                                      invalidFileMessage="Tipo inválido de archivo"   
+                                                      fileUploadListener="#{solicitudAfiliacionBean.handleFileUploadDocumento}" 
+                                                      mode="advanced" 
+                                                      dragDropSupport="true" auto="false" 
+                                                      multiple="true"
+                                                      fileLimit="1"
+                                                      allowTypes="/(\.|\/)(pdf|jpe?g|png)$/"/>  
+                           </p:column>
+                         
+                            
+                            <p:outputLabel value="Anexo Certificados"/>
+                            <p:column>
+                                 <p:fileUpload id="inptAnexoCertificados" label="Agregar Certificados" uploadLabel="Subir"  cancelLabel="Cancelar"  
+                                               fileLimitMessage="Máximo número de archivos excedido, los permitidos son: 3" 
+                                               invalidFileMessage="Tipo inválido de archivo" 
+                                               fileUploadListener="#{solicitudAfiliacionBean.handleFileUploadDocumentoCertificador}" 
+                                               mode="advanced" 
+                                               dragDropSupport="true" auto="false" 
+                                               multiple="true"
+                                               fileLimit="3"
+                                               allowTypes="/(\.|\/)(pdf|jpe?g|png)$/"/>  
+                          </p:column>
+
+                            
+                        </p:panelGrid>
+                        <p:spacer></p:spacer> 
+             
+                        <p:panelGrid id="panelDatosEditablesAfiliadoBotones" rendered="#{solicitudAfiliacionBean.habilitarSeccionResultados}" style="width: 100%;">
+                            <p:row>
+                                <p:column colspan="6" style="text-align: center">
+                                    <p:commandButton immediate="true" action="#{solicitudAfiliacionBean.limpiarFormulario()}" value="Limpiar" style="margin-left: 5px;"/>
+                                    <p:commandButton ajax="false" action="#{solicitudAfiliacionBean.guardarAfiliado()}"   value="Guardar" style="margin-left: 5px;" />
+                                </p:column>
+                            </p:row> 
+                        </p:panelGrid>
+                    </h:form>
+                </p:panelGrid>
+        </f:view>
+    </h:body>
+</html>
+
