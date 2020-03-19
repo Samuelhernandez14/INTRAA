@@ -74,7 +74,7 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                             break;
                         case "tipo":
                             strQuery += "AND s.tipo = " + e.getValue() + " ";
-                            break;
+                            break;                          
                         case "personaSolicitante.id":
                             strQuery += "AND s.solicitantePersonasId.id =" + e.getValue() + " ";
                             break;
@@ -87,6 +87,9 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                             break;
                         case "orden":
                             strQuery += "AND s.orden = " + e.getValue() + " ";
+                            break;
+                        case "prioridad":
+                            strQuery += "AND s.prioridad = " + e.getValue() + " ";
                             break;
                     }
                 }
@@ -130,19 +133,19 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "nombre":
-                            strQuery += "AND p.nombre LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND s.nombre LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "area.id":
-                            strQuery += "AND p.areasId.id = " + e.getValue() + " ";
+                            strQuery += "AND s.areasId.id = " + e.getValue() + " ";
                             break;
                         case "persona.id":
-                            strQuery += "AND p.personasId.id = " + e.getValue() + " ";
+                            strQuery += "AND s.personasId.id = " + e.getValue() + " ";
                             break;
                         case "proveedor.id":
-                            strQuery += "AND p.proveedoresId.id = " + e.getValue() + " ";
+                            strQuery += "AND s.proveedoresId.id = " + e.getValue() + " ";
                             break;
                         case "contrato":
-                            strQuery += "AND p.contrato = " + e.getValue() + " ";
+                            strQuery += "AND s.contrato = " + e.getValue() + " ";
                             break;
                         case "sistemas.id":
                             strQuery += "AND s.sistemasId.id = " + e.getValue() + " ";
@@ -162,6 +165,9 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                             break;
                         case "orden":
                             strQuery += "AND s.orden = " + e.getValue() + " ";
+                            break;
+                        case "prioridad":
+                            strQuery += "AND s.prioridad = " + e.getValue() + " ";
                             break;
                     }
                 }

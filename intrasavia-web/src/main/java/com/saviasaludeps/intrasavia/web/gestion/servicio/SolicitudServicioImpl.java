@@ -146,7 +146,10 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             for ( Integer idGrupoAsignado : bean.getObjeto().getListaGrupo() ) {
                 for ( MaestroAccion  accionGrupo : listaAccionGrupo ) {
                     if( Objects.equals(accionGrupo.getIdGrupo(), idGrupoAsignado) ){
-                       listaEstadosPermitidos.add(Integer.parseInt(accionGrupo.getMaestrosTipo()));
+                       int idEstado = Integer.parseInt(accionGrupo.getMaestrosTipo());
+                       if( ! listaEstadosPermitidos.contains(idEstado) ){
+                          listaEstadosPermitidos.add(idEstado);
+                       }
                     }
                 }
             }
