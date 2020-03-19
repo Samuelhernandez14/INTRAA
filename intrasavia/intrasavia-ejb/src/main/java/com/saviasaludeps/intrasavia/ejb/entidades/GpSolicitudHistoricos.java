@@ -29,7 +29,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Admin}
+ * @author rpalacios
  */
 @Entity
 @Table(name = "gp_solicitud_historicos")

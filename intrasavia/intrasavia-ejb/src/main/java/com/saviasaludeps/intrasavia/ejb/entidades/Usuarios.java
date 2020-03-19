@@ -20,6 +20,7 @@ import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.OneToMany;
+import javax.persistence.OneToOne;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
@@ -148,6 +149,8 @@ public class Usuarios implements Serializable {
     @JoinColumn(name = "zonas_horarias_id", referencedColumnName = "id")
     @ManyToOne
     private ZonasHorarias zonasHorariasId;
+    @OneToOne(cascade = CascadeType.ALL, mappedBy = "usuariosId")
+    private GsZonaUsuarios gsZonaUsuarios;
     @OneToMany(mappedBy = "usuariosId")
     private List<Personas> personasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId")
@@ -158,6 +161,10 @@ public class Usuarios implements Serializable {
     private List<RecobrosTutela> recobrosTutelaList1;
     @OneToMany(mappedBy = "medicoAuditor")
     private List<RecobrosTutela> recobrosTutelaList2;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId")
+    private List<GsSolicitudes> gsSolicitudesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId")
+    private List<GsGestiones> gsGestionesList;
 
     public Usuarios() {
     }
@@ -371,6 +378,14 @@ public class Usuarios implements Serializable {
         this.zonasHorariasId = zonasHorariasId;
     }
 
+    public GsZonaUsuarios getGsZonaUsuarios() {
+        return gsZonaUsuarios;
+    }
+
+    public void setGsZonaUsuarios(GsZonaUsuarios gsZonaUsuarios) {
+        this.gsZonaUsuarios = gsZonaUsuarios;
+    }
+
     @XmlTransient
     public List<Personas> getPersonasList() {
         return personasList;
@@ -414,6 +429,24 @@ public class Usuarios implements Serializable {
 
     public void setRecobrosTutelaList2(List<RecobrosTutela> recobrosTutelaList2) {
         this.recobrosTutelaList2 = recobrosTutelaList2;
+    }
+
+    @XmlTransient
+    public List<GsSolicitudes> getGsSolicitudesList() {
+        return gsSolicitudesList;
+    }
+
+    public void setGsSolicitudesList(List<GsSolicitudes> gsSolicitudesList) {
+        this.gsSolicitudesList = gsSolicitudesList;
+    }
+
+    @XmlTransient
+    public List<GsGestiones> getGsGestionesList() {
+        return gsGestionesList;
+    }
+
+    public void setGsGestionesList(List<GsGestiones> gsGestionesList) {
+        this.gsGestionesList = gsGestionesList;
     }
 
     @Override

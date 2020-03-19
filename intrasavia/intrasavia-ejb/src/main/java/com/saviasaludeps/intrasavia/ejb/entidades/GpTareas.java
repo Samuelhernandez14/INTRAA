@@ -134,14 +134,14 @@ public class GpTareas implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasId")
+    private List<GpActividades> gpActividadesList;
     @JoinColumn(name = "gp_agrupadores_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private GpAgrupadores gpAgrupadoresId;
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Personas personasId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasId")
-    private List<GpActividades> gpActividadesList;
 
     public GpTareas() {
     }
@@ -317,6 +317,15 @@ public class GpTareas implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
+    @XmlTransient
+    public List<GpActividades> getGpActividadesList() {
+        return gpActividadesList;
+    }
+
+    public void setGpActividadesList(List<GpActividades> gpActividadesList) {
+        this.gpActividadesList = gpActividadesList;
+    }
+
     public GpAgrupadores getGpAgrupadoresId() {
         return gpAgrupadoresId;
     }
@@ -331,15 +340,6 @@ public class GpTareas implements Serializable {
 
     public void setPersonasId(Personas personasId) {
         this.personasId = personasId;
-    }
-
-    @XmlTransient
-    public List<GpActividades> getGpActividadesList() {
-        return gpActividadesList;
-    }
-
-    public void setGpActividadesList(List<GpActividades> gpActividadesList) {
-        this.gpActividadesList = gpActividadesList;
     }
 
     @Override

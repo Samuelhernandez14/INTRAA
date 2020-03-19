@@ -50,16 +50,16 @@ public class CmRevTecnologias implements Serializable {
     @Size(max = 64)
     @Column(name = "ambito")
     private String ambito;
-    @Size(max = 16)
+    @Size(max = 32)
     @Column(name = "tecnologia_codigo")
     private String tecnologiaCodigo;
     @Size(max = 256)
     @Column(name = "tecnologia_nombre")
     private String tecnologiaNombre;
-    @Size(max = 16)
+    @Size(max = 32)
     @Column(name = "servicio_codigo")
     private String servicioCodigo;
-    @Size(max = 128)
+    @Size(max = 256)
     @Column(name = "servicios_nombre")
     private String serviciosNombre;
     @Basic(optional = false)

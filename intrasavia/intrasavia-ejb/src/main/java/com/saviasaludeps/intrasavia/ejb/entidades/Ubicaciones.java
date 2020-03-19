@@ -117,6 +117,10 @@ public class Ubicaciones implements Serializable {
     @OneToMany(mappedBy = "ubicacionesId")
     private List<FeProveedores> feProveedoresList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
+    private List<GsZonas> gsZonasList;
+    @OneToMany(mappedBy = "residenciaUbicacionesId")
+    private List<GsAfiliados> gsAfiliadosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
     private List<Empresas> empresasList;
     @OneToMany(mappedBy = "ubicacionesId")
     private List<Ubicaciones> ubicacionesList;
@@ -288,6 +292,24 @@ public class Ubicaciones implements Serializable {
 
     public void setFeProveedoresList(List<FeProveedores> feProveedoresList) {
         this.feProveedoresList = feProveedoresList;
+    }
+
+    @XmlTransient
+    public List<GsZonas> getGsZonasList() {
+        return gsZonasList;
+    }
+
+    public void setGsZonasList(List<GsZonas> gsZonasList) {
+        this.gsZonasList = gsZonasList;
+    }
+
+    @XmlTransient
+    public List<GsAfiliados> getGsAfiliadosList() {
+        return gsAfiliadosList;
+    }
+
+    public void setGsAfiliadosList(List<GsAfiliados> gsAfiliadosList) {
+        this.gsAfiliadosList = gsAfiliadosList;
     }
 
     @XmlTransient
