@@ -533,5 +533,15 @@
             <value>#{solicitudServicio}</value>
         </managed-property>
     </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>solicitudAfiliacionBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.externo.bean.SolicitudAfiliacionBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>solicitudAfiliacionServicio</property-name>
+            <value>#{solicitudAfiliacionServicio}</value>
+        </managed-property>
+    </managed-bean>
 
 </faces-config>

@@ -134,6 +134,9 @@
     <bean id="cmRevAutorizacionServicio" class="com.saviasaludeps.intrasavia.web.cuentamedica.validacion.servicio.CmRevAutorizacionServicioImpl">
     </bean>
     
+    <bean id="solicitudAfiliacionServicio" class="com.saviasaludeps.intrasavia.web.externo.servicio.SolicitudAfiliacionServicioImpl">
+    </bean>
+    
     <!--bean id="propertyConfigurer"
           class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"
           p:location="/WEB-INF/jdbc.properties" />
