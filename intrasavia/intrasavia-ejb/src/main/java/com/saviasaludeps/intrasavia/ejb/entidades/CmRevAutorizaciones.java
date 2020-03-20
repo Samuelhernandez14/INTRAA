@@ -131,7 +131,7 @@ public class CmRevAutorizaciones implements Serializable {
     @Size(max = 64)
     @Column(name = "causa")
     private String causa;
-    @Size(max = 32)
+    @Size(max = 64)
     @Column(name = "ambito")
     private String ambito;
     @Basic(optional = false)

@@ -13,6 +13,18 @@ import java.util.List;
 
 public class GsSolicitud implements Serializable {
 
+    public static final int TIPO_SOLICITUD_AFILIACION = 1;
+    public static final int TIPO_SOLICITUD_DESAFILIACION = 2;
+    public static final int TIPO_SOLICITUD_MOVILIDAD = 3;
+    public static final int TIPO_SOLICITUD_PORTABILIDAD = 4;
+    public static final int TIPO_SOLICITUD_AUTORIZACION = 5;
+    public static final int TIPO_SOLICITUD_MIPRES = 6;
+    
+    public static final int ESTADO_REGISTRADO = 0;
+    public static final int ESTADO_GESTION = 1;
+    public static final int ESTADO_RESUELTO = 2;
+    public static final int ESTADO_RECHAZADO = 3;
+    
     private Integer id;
     private int tipo;
     private String nombre;
@@ -278,5 +290,5 @@ public class GsSolicitud implements Serializable {
     public String toString() {
         return "GsSolicitud{" + "id=" + id + ", tipo=" + tipo + ", nombre=" + nombre + ", descripcion=" + descripcion + ", observacion=" + observacion + ", estado=" + estado + ", notificacion=" + notificacion + ", contactoTelefono=" + contactoTelefono + ", contactoCelular=" + contactoCelular + ", contactoCorreoElectronico=" + contactoCorreoElectronico + ", respuestaReferencia=" + respuestaReferencia + ", fechaHoraCrea=" + fechaHoraCrea + ", fechaHoraAtiende=" + fechaHoraAtiende + ", usuarioAtiende=" + usuarioAtiende + ", fechaHoraFinaliza=" + fechaHoraFinaliza + ", usuarioFinaliza=" + usuarioFinaliza + ", listaGsNotificacion=" + listaGsNotificacion + ", gsAfiliado=" + gsAfiliado + ", gsZona=" + gsZona + ", usuario=" + usuario + ", listaGsAdjuntos=" + listaGsAdjuntos + ", listaGsGestiones=" + listaGsGestiones + '}';
     }
-    
+
 }

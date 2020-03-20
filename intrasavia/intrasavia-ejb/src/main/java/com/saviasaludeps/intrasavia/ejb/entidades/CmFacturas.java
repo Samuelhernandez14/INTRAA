@@ -1,0 +1,404 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.ejb.entidades;
+
+import java.io.Serializable;
+import java.util.Date;
+import java.util.List;
+import javax.persistence.Basic;
+import javax.persistence.CascadeType;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.NamedQueries;
+import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
+import javax.persistence.Table;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
+import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlTransient;
+
+/**
+ *
+ * @author rpalacios
+ */
+@Entity
+@Table(name = "cm_facturas")
+@XmlRootElement
+@NamedQueries({
+    @NamedQuery(name = "CmFacturas.findAll", query = "SELECT c FROM CmFacturas c")
+    , @NamedQuery(name = "CmFacturas.findById", query = "SELECT c FROM CmFacturas c WHERE c.id = :id")
+    , @NamedQuery(name = "CmFacturas.findByNumeroRadicado", query = "SELECT c FROM CmFacturas c WHERE c.numeroRadicado = :numeroRadicado")
+    , @NamedQuery(name = "CmFacturas.findByNit", query = "SELECT c FROM CmFacturas c WHERE c.nit = :nit")
+    , @NamedQuery(name = "CmFacturas.findByIps", query = "SELECT c FROM CmFacturas c WHERE c.ips = :ips")
+    , @NamedQuery(name = "CmFacturas.findByNumeroFacturado", query = "SELECT c FROM CmFacturas c WHERE c.numeroFacturado = :numeroFacturado")
+    , @NamedQuery(name = "CmFacturas.findByFechaRadicacion", query = "SELECT c FROM CmFacturas c WHERE c.fechaRadicacion = :fechaRadicacion")
+    , @NamedQuery(name = "CmFacturas.findByFechaPrestacion", query = "SELECT c FROM CmFacturas c WHERE c.fechaPrestacion = :fechaPrestacion")
+    , @NamedQuery(name = "CmFacturas.findByTipoContrato", query = "SELECT c FROM CmFacturas c WHERE c.tipoContrato = :tipoContrato")
+    , @NamedQuery(name = "CmFacturas.findByRegimen", query = "SELECT c FROM CmFacturas c WHERE c.regimen = :regimen")
+    , @NamedQuery(name = "CmFacturas.findByValorFactura", query = "SELECT c FROM CmFacturas c WHERE c.valorFactura = :valorFactura")
+    , @NamedQuery(name = "CmFacturas.findByEstadoFactura", query = "SELECT c FROM CmFacturas c WHERE c.estadoFactura = :estadoFactura")
+    , @NamedQuery(name = "CmFacturas.findByMultiusuario", query = "SELECT c FROM CmFacturas c WHERE c.multiusuario = :multiusuario")
+    , @NamedQuery(name = "CmFacturas.findByValorInicialGlosa", query = "SELECT c FROM CmFacturas c WHERE c.valorInicialGlosa = :valorInicialGlosa")
+    , @NamedQuery(name = "CmFacturas.findByUsuarioCrea", query = "SELECT c FROM CmFacturas c WHERE c.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "CmFacturas.findByTerminalCrea", query = "SELECT c FROM CmFacturas c WHERE c.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "CmFacturas.findByFechaHoraCrea", query = "SELECT c FROM CmFacturas c WHERE c.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "CmFacturas.findByUsuarioModifica", query = "SELECT c FROM CmFacturas c WHERE c.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "CmFacturas.findByTerminalModifica", query = "SELECT c FROM CmFacturas c WHERE c.terminalModifica = :terminalModifica")
+    , @NamedQuery(name = "CmFacturas.findByFechaHoraModifica", query = "SELECT c FROM CmFacturas c WHERE c.fechaHoraModifica = :fechaHoraModifica")})
+public class CmFacturas implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Basic(optional = false)
+    @Column(name = "id")
+    private Integer id;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "numero_radicado")
+    private int numeroRadicado;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 13)
+    @Column(name = "nit")
+    private String nit;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 200)
+    @Column(name = "ips")
+    private String ips;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 28)
+    @Column(name = "numero_facturado")
+    private String numeroFacturado;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "fecha_radicacion")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaRadicacion;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "fecha_prestacion")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaPrestacion;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 20)
+    @Column(name = "tipo_contrato")
+    private String tipoContrato;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 20)
+    @Column(name = "regimen")
+    private String regimen;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "valor_factura")
+    private short valorFactura;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 20)
+    @Column(name = "estado_factura")
+    private String estadoFactura;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "multiusuario")
+    private boolean multiusuario;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "valor_inicial_glosa")
+    private short valorInicialGlosa;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 45)
+    @Column(name = "usuario_crea")
+    private String usuarioCrea;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 45)
+    @Column(name = "terminal_crea")
+    private String terminalCrea;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "fecha_hora_crea")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaHoraCrea;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 45)
+    @Column(name = "usuario_modifica")
+    private String usuarioModifica;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 45)
+    @Column(name = "terminal_modifica")
+    private String terminalModifica;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "fecha_hora_modifica")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaHoraModifica;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmFacturasId")
+    private List<CmGlosaRespuestas> cmGlosaRespuestasList;
+    @JoinColumn(name = "cm_conciliaciones_id", referencedColumnName = "id")
+    @ManyToOne(optional = false)
+    private CmConciliaciones cmConciliacionesId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmFacturasId")
+    private List<CmGlosas> cmGlosasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmFacturasId")
+    private List<CmDetalles> cmDetallesList;
+
+    public CmFacturas() {
+    }
+
+    public CmFacturas(Integer id) {
+        this.id = id;
+    }
+
+    public CmFacturas(Integer id, int numeroRadicado, String nit, String ips, String numeroFacturado, Date fechaRadicacion, Date fechaPrestacion, String tipoContrato, String regimen, short valorFactura, String estadoFactura, boolean multiusuario, short valorInicialGlosa, String usuarioCrea, String terminalCrea, Date fechaHoraCrea, String usuarioModifica, String terminalModifica, Date fechaHoraModifica) {
+        this.id = id;
+        this.numeroRadicado = numeroRadicado;
+        this.nit = nit;
+        this.ips = ips;
+        this.numeroFacturado = numeroFacturado;
+        this.fechaRadicacion = fechaRadicacion;
+        this.fechaPrestacion = fechaPrestacion;
+        this.tipoContrato = tipoContrato;
+        this.regimen = regimen;
+        this.valorFactura = valorFactura;
+        this.estadoFactura = estadoFactura;
+        this.multiusuario = multiusuario;
+        this.valorInicialGlosa = valorInicialGlosa;
+        this.usuarioCrea = usuarioCrea;
+        this.terminalCrea = terminalCrea;
+        this.fechaHoraCrea = fechaHoraCrea;
+        this.usuarioModifica = usuarioModifica;
+        this.terminalModifica = terminalModifica;
+        this.fechaHoraModifica = fechaHoraModifica;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public int getNumeroRadicado() {
+        return numeroRadicado;
+    }
+
+    public void setNumeroRadicado(int numeroRadicado) {
+        this.numeroRadicado = numeroRadicado;
+    }
+
+    public String getNit() {
+        return nit;
+    }
+
+    public void setNit(String nit) {
+        this.nit = nit;
+    }
+
+    public String getIps() {
+        return ips;
+    }
+
+    public void setIps(String ips) {
+        this.ips = ips;
+    }
+
+    public String getNumeroFacturado() {
+        return numeroFacturado;
+    }
+
+    public void setNumeroFacturado(String numeroFacturado) {
+        this.numeroFacturado = numeroFacturado;
+    }
+
+    public Date getFechaRadicacion() {
+        return fechaRadicacion;
+    }
+
+    public void setFechaRadicacion(Date fechaRadicacion) {
+        this.fechaRadicacion = fechaRadicacion;
+    }
+
+    public Date getFechaPrestacion() {
+        return fechaPrestacion;
+    }
+
+    public void setFechaPrestacion(Date fechaPrestacion) {
+        this.fechaPrestacion = fechaPrestacion;
+    }
+
+    public String getTipoContrato() {
+        return tipoContrato;
+    }
+
+    public void setTipoContrato(String tipoContrato) {
+        this.tipoContrato = tipoContrato;
+    }
+
+    public String getRegimen() {
+        return regimen;
+    }
+
+    public void setRegimen(String regimen) {
+        this.regimen = regimen;
+    }
+
+    public short getValorFactura() {
+        return valorFactura;
+    }
+
+    public void setValorFactura(short valorFactura) {
+        this.valorFactura = valorFactura;
+    }
+
+    public String getEstadoFactura() {
+        return estadoFactura;
+    }
+
+    public void setEstadoFactura(String estadoFactura) {
+        this.estadoFactura = estadoFactura;
+    }
+
+    public boolean getMultiusuario() {
+        return multiusuario;
+    }
+
+    public void setMultiusuario(boolean multiusuario) {
+        this.multiusuario = multiusuario;
+    }
+
+    public short getValorInicialGlosa() {
+        return valorInicialGlosa;
+    }
+
+    public void setValorInicialGlosa(short valorInicialGlosa) {
+        this.valorInicialGlosa = valorInicialGlosa;
+    }
+
+    public String getUsuarioCrea() {
+        return usuarioCrea;
+    }
+
+    public void setUsuarioCrea(String usuarioCrea) {
+        this.usuarioCrea = usuarioCrea;
+    }
+
+    public String getTerminalCrea() {
+        return terminalCrea;
+    }
+
+    public void setTerminalCrea(String terminalCrea) {
+        this.terminalCrea = terminalCrea;
+    }
+
+    public Date getFechaHoraCrea() {
+        return fechaHoraCrea;
+    }
+
+    public void setFechaHoraCrea(Date fechaHoraCrea) {
+        this.fechaHoraCrea = fechaHoraCrea;
+    }
+
+    public String getUsuarioModifica() {
+        return usuarioModifica;
+    }
+
+    public void setUsuarioModifica(String usuarioModifica) {
+        this.usuarioModifica = usuarioModifica;
+    }
+
+    public String getTerminalModifica() {
+        return terminalModifica;
+    }
+
+    public void setTerminalModifica(String terminalModifica) {
+        this.terminalModifica = terminalModifica;
+    }
+
+    public Date getFechaHoraModifica() {
+        return fechaHoraModifica;
+    }
+
+    public void setFechaHoraModifica(Date fechaHoraModifica) {
+        this.fechaHoraModifica = fechaHoraModifica;
+    }
+
+    @XmlTransient
+    public List<CmGlosaRespuestas> getCmGlosaRespuestasList() {
+        return cmGlosaRespuestasList;
+    }
+
+    public void setCmGlosaRespuestasList(List<CmGlosaRespuestas> cmGlosaRespuestasList) {
+        this.cmGlosaRespuestasList = cmGlosaRespuestasList;
+    }
+
+    public CmConciliaciones getCmConciliacionesId() {
+        return cmConciliacionesId;
+    }
+
+    public void setCmConciliacionesId(CmConciliaciones cmConciliacionesId) {
+        this.cmConciliacionesId = cmConciliacionesId;
+    }
+
+    @XmlTransient
+    public List<CmGlosas> getCmGlosasList() {
+        return cmGlosasList;
+    }
+
+    public void setCmGlosasList(List<CmGlosas> cmGlosasList) {
+        this.cmGlosasList = cmGlosasList;
+    }
+
+    @XmlTransient
+    public List<CmDetalles> getCmDetallesList() {
+        return cmDetallesList;
+    }
+
+    public void setCmDetallesList(List<CmDetalles> cmDetallesList) {
+        this.cmDetallesList = cmDetallesList;
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 0;
+        hash += (id != null ? id.hashCode() : 0);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        // TODO: Warning - this method won't work in the case the id fields are not set
+        if (!(object instanceof CmFacturas)) {
+            return false;
+        }
+        CmFacturas other = (CmFacturas) object;
+        if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return "com.saviasaludeps.intrasavia.ejb.entidades.CmFacturas[ id=" + id + " ]";
+    }
+    
+}
