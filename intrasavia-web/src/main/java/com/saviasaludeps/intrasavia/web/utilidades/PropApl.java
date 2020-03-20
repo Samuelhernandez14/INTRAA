@@ -24,6 +24,7 @@ public class PropApl {
     public static final int RUTA_HISTORICOS = 1;
     public static final int RUTA_ADJUNTOS_CONTRATOS = 2;
     public static final int ID_ESTADO_PERMITIDO_ACTUALIZAR = 3;
+    public static final int RUTA_ADJUNTOS_SOLICITUDES = 4;
 
     public PropApl() {
         try {
