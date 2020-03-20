@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.dominio.solicitud;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
+import java.io.InputStream;
 import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
@@ -31,6 +32,12 @@ public class GsSolicitud implements Serializable {
     private GsAfiliado gsAfiliado;
     private GsZona gsZona;
     private Usuario usuario;
+    private Boolean tramiteInterno;
+    private InputStream adjuntoDocumento;
+    private InputStream adjuntoHistoriaClinica;
+    private InputStream adjuntoFormula;
+    private Boolean enviarMensaje;
+    private Boolean enviarCorreo;
     private List<GsNotificacion> listaGsNotificacion;
     private List<GsAdjunto> listaGsAdjuntos;
     private List<GsGestion> listaGsGestiones;
@@ -217,6 +224,55 @@ public class GsSolicitud implements Serializable {
     public void setListaGsGestiones(List<GsGestion> listaGsGestiones) {
         this.listaGsGestiones = listaGsGestiones;
     }
+
+    public Boolean getTramiteInterno() {
+        return tramiteInterno;
+    }
+
+    public void setTramiteInterno(Boolean tramiteInterno) {
+        this.tramiteInterno = tramiteInterno;
+    }
+
+    public InputStream getAdjuntoDocumento() {
+        return adjuntoDocumento;
+    }
+
+    public void setAdjuntoDocumento(InputStream adjuntoDocumento) {
+        this.adjuntoDocumento = adjuntoDocumento;
+    }
+
+    public InputStream getAdjuntoHistoriaClinica() {
+        return adjuntoHistoriaClinica;
+    }
+
+    public void setAdjuntoHistoriaClinica(InputStream adjuntoHistoriaClinica) {
+        this.adjuntoHistoriaClinica = adjuntoHistoriaClinica;
+    }
+
+    public InputStream getAdjuntoFormula() {
+        return adjuntoFormula;
+    }
+
+    public void setAdjuntoFormula(InputStream adjuntoFormula) {
+        this.adjuntoFormula = adjuntoFormula;
+    }
+
+    public Boolean getEnviarMensaje() {
+        return enviarMensaje;
+    }
+
+    public void setEnviarMensaje(Boolean enviarMensaje) {
+        this.enviarMensaje = enviarMensaje;
+    }
+
+    public Boolean getEnviarCorreo() {
+        return enviarCorreo;
+    }
+
+    public void setEnviarCorreo(Boolean enviarCorreo) {
+        this.enviarCorreo = enviarCorreo;
+    }
+    
 
     @Override
     public String toString() {

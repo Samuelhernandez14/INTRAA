@@ -1,0 +1,235 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <f:facet name="first">
+            <h:outputStylesheet name="css/default.css"/>
+            <h:outputStylesheet name="css/cssLayout.css"/>
+            <h:outputStylesheet name="css/inicio.css"/>
+            <meta content='text/html; charset=UTF-8' http-equiv="Content-Type"/>
+            <link rel="icon" type="image/x-icon" href="/intrasavia/resources/images/icono.png"/>
+            <title>IntraSavia</title>
+        </f:facet>
+        <style type="text/css">
+            #frmBusquedaAfiliado .ui-toolbar.ui-widget-header, 
+            #frmSolicitudAutorizacion .ui-toolbar.ui-widget-header,
+            #toolbarTituloModulo.ui-toolbar.ui-widget-header{
+                background-color: #99D1C7 !important;
+                background-image: none !important;
+            }
+
+            #frmBusquedaAfiliado .ui-button, 
+            #frmSolicitudAutorizacion .ui-button {
+                background: #04997C !important;
+                color: white;
+            }
+            .ui-selectonemenu-items-wrapper,
+            .ui-autocomplete-panel
+            {
+                width:350px !important;
+            } 
+
+
+            .ui-autocomplete-panel .ui-autocomplete-list
+            {
+                overflow: auto !important;
+                height: 200px !important;
+            }
+        </style>
+    </h:head>
+    <h:body style=" background-color: #FFFFFF; background-size: 100%; ">
+        <f:view>
+            <p:toolbar id="toolbarTituloModulo">
+                <f:facet id="tituloSeccion" name="left">
+                    <span title="Solicitud de Autorización">Solicitud de Autorización </span> 
+                </f:facet>
+            </p:toolbar>
+            <p:growl id="mensajeGeneral" autoUpdate="true" showSummary="false" showDetail="true" sticky="false" />
+            <p:ajaxStatus onstart="PF('statusDialog').show()" onsuccess="PF('statusDialog').hide()" />
+            <p:dialog widgetVar="statusDialog" modal="true" draggable="false" closable="false" resizable="false" showHeader="false">
+                <p:graphicImage name="images/ajax-loader.gif" />
+            </p:dialog>
+            <p:panelGrid id="panelSolicitudAutorizaion" style="width: 80%;" >   
+                <p:panelGrid id="panelDatosLogo" style="width: 100%;" class="ui-fluid">                   
+                    <p:row>
+                        <p:column  style="text-align: left" >
+                            <div style="padding: 2px 0 0 5px;">
+                                <h:graphicImage value="/resources/images/logo_actualiza_datos.png" style="height: 150px; width: 150px" title="Actualización Afiliado" />
+                            </div>
+                        </p:column>
+                    </p:row>
+                </p:panelGrid>
+                <h:form id="frmBusquedaAfiliado">
+                    <p:panelGrid id="panelDatosBusquedaAfiliado" 
+                                 columns="6" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4"
+                                 layout="grid" styleClass="ui-panelgrid-blank ui-fluid">        
+
+                        
+                            <p:outputLabel value="Tipo de Identificación" for="tipodocumento"/>
+                            <p:selectOneMenu id="tipodocumento" value="#{solicitudAutorizacionBean.objeto.gsAfiliado.documentoNumero}" label="Tipos Identificación"   effect="fold" editable="false" required="true" requiredMessage="Tipos Identificación : Este campo es obligatorio.">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{solicitudAutorizacionBean.listaTiposDocumento}" var="tipoDocumento" itemValue="#{tipoDocumento.valor}" itemLabel="#{tipoDocumento.nombre}" itemDescription="#{tipoDocumento.descripcion}" />
+                            </p:selectOneMenu>
+                            <p:outputLabel value="Número Identificación" for="numeroIdentificacion"/>
+                            <p:inputText value="#{solicitudAutorizacionBean.objeto.gsAfiliado.documentoNumero}" label="Número Identificación" id="numeroIdentificacion" maxlength="64" required="true" requiredMessage="Número Identificación : Este campo es obligatorio."/>
+                        
+                            <p:outputLabel value="Fecha Nacimiento" for="fechaNacimiento"/>
+                        
+                            <p:calendar value="#{solicitudAutorizacionBean.objeto.gsAfiliado.fechaNacimiento}" id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="yyyy-MM-dd" yearRange="c-100:c" 
+                                        size="30" maxlength="30" required="true" requiredMessage="Fecha Nacimiento : Este campo es obligatorio.">
+                            </p:calendar>
+                        
+                    </p:panelGrid>
+
+                    <p:panelGrid id="panelDatosBusquedaAfiliadoBotones" style="width: 100%;">
+                        <p:row>
+                            <p:column colspan="7" style="text-align: center">
+                                <p:commandButton  update="frmSolicitudAutorizacion" ajax="false" actionListener="#{solicitudAutorizacionBean.buscarAfiliadoServicio}" value="Buscar"/>       
+                                <p:commandButton  update="frmSolicitudAutorizacion" value="Cancelar" immediate="true" style="margin-left: 5px;" actionListener="#{solicitudAutorizacionBean.limpiarFormularioBusqueda()}" />
+                            </p:column>
+                        </p:row> 
+                    </p:panelGrid>
+                </h:form>
+
+                <h:form id="frmSolicitudAutorizacion">
+                    <p:panelGrid id="panelDatosEncontradosAfiliado" style="margin-top: 20px; width: 100%;" 
+                                 rendered="#{solicitudAutorizacionBean.habilitarSeccionResultados}"
+                                 columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4">
+                        <p:column>
+                            <p:outputLabel value="Nombres"/>
+                        </p:column>
+
+
+                        <p:column>
+                            <p:outputLabel value="#{solicitudAutorizacionBean.objeto.gsAfiliado.primerNombre} #{solicitudAutorizacionBean.objeto.gsAfiliado.segundoNombre}" id="primerNombre"/>
+                        </p:column>
+
+                        <p:column>
+                            <p:outputLabel value="Apellidos"/>
+                        </p:column>
+
+                        <p:column>
+                            <p:outputLabel value="#{solicitudAutorizacionBean.objeto.gsAfiliado.primerApellido} #{solicitudAutorizacionBean.objeto.gsAfiliado.segundoApellido}" id="primerApellido"/>
+                        </p:column>
+
+                        <p:column>
+                            <p:outputLabel value="Telefono"/>
+                        </p:column>
+
+                        <p:column>
+                            <p:inputText value="#{solicitudAutorizacionBean.objeto.contactoTelefono}" required="true" 
+                                         requiredMessage="Por favor ingrese un número de teléfono" />
+                        </p:column>
+
+                        <p:column>
+                            <p:outputLabel value="Deseo Recibir Notificaciones Mediante: "/>
+                        </p:column>
+
+                        <p:column>
+                            <p:selectBooleanCheckbox value="#{solicitudAutorizacionBean.objeto.enviarMensaje}" itemLabel="SMS">
+                                <p:ajax event="change" update="txtCelular"/>
+                            </p:selectBooleanCheckbox>
+                            <p:selectBooleanCheckbox value="#{solicitudAutorizacionBean.objeto.enviarCorreo}" itemLabel="Correo">
+                                <p:ajax event="change" update="txtCorreo"/>
+                            </p:selectBooleanCheckbox>
+                        </p:column>
+
+
+                        <p:column>
+                            <p:outputLabel value="Celular"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputNumber value="#{solicitudAutorizacionBean.objeto.contactoCelular}" 
+                                           required="#{solicitudAutorizacionBean.objeto.enviarMensaje}" 
+                                           requiredMessage="Celular : Este campo es obligatorio." 
+                                           id="txtCelular"/>
+                        </p:column>
+                        <p:column>
+                            <p:outputLabel value="Correo"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText value="#{solicitudAutorizacionBean.objeto.contactoCorreoElectronico}" 
+                                         required="#{solicitudAutorizacionBean.objeto.enviarCorreo}" 
+                                         requiredMessage="Correo Electrónico : Este campo es obligatorio." 
+                                         id="txtCorreo">
+                                <f:validator validatorId="validarCorreo"/>
+                            </p:inputText>
+                        </p:column>
+
+
+
+                        <p:column>
+                            <p:outputLabel value="Tramite Interno"/>
+                        </p:column>
+                        <p:column>
+                            <p:selectBooleanButton id="value1" value="#{solicitudAutorizacionBean.objeto.tramiteInterno}" onLabel="Si" offLabel="No" style="width:60px" />
+                        </p:column>
+                        <p:column></p:column>
+                        <p:column></p:column>
+
+
+
+                        <p:column>
+                            <p:outputLabel value="Documento Identidad"/>
+                        </p:column>
+                        <p:column>
+                            <p:fileUpload mode="advanced"
+                                          value="#{solicitudAutorizacionBean.archivoDocumento}"
+                                          fileUploadListener="#{solicitudAutorizacionBean.cargarArchivoDocumento}"
+                                          multiple="true"
+                                          auto="true"
+                                          fileLimit="1"
+                                          invalidFileMessage="Tipo inválido de archivo"
+                                          fileLimitMessage="Máximo número de archivos excedido."
+                                          uploadLabel="Subir"  cancelLabel="Cancelar" label="Agregar Adjunto"
+                                          allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/"
+                                          widgetVar="subirDocumento"/>
+                        </p:column>
+                        <p:column>
+                            <p:outputLabel value="Historia Clinica"/>
+                        </p:column>
+                        <p:column>
+                            <p:fileUpload mode="advanced"
+                                          value="#{solicitudAutorizacionBean.archivoHistoriaClini}"
+                                          fileUploadListener="#{solicitudAutorizacionBean.cargarArchivoHistoria}"
+                                          multiple="true"
+                                          auto="true"
+                                          fileLimit="1"
+                                          invalidFileMessage="Tipo inválido de archivo"
+                                          fileLimitMessage="Máximo número de archivos excedido."
+                                          uploadLabel="Subir"  cancelLabel="Cancelar" label="Agregar Adjunto"
+                                          allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/"
+                                          widgetVar="subirHistoria"/>
+                        </p:column>
+
+
+
+                        <p:row>
+                            <p:column>
+                                <p:outputLabel value="Formula"/>
+                            </p:column>
+                            <p:column>
+                                <p:fileUpload mode="advanced"
+                                              value="#{solicitudAutorizacionBean.archivoFormula}"
+                                              fileUploadListener="#{solicitudAutorizacionBean.cargarArchivoFormula}"
+                                              multiple="true"
+                                              auto="true"
+                                              fileLimit="1"
+                                              invalidFileMessage="Tipo inválido de archivo"
+                                              fileLimitMessage="Máximo número de archivos excedido."
+                                              uploadLabel="Subir"  cancelLabel="Cancelar" label="Agregar Adjunto"
+                                              allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/"
+                                              widgetVar="subirFormula"/>
+                            </p:column>
+                        </p:row>
+                    </p:panelGrid>
+                    <p:spacer></p:spacer>
+                </h:form>
+            </p:panelGrid>
+        </f:view>
+    </h:body>
+</html>
+

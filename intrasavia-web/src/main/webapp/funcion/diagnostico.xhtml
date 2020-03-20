@@ -1,0 +1,230 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:b="http://bootsfaces.net/ui"
+                xmlns:pe="http://primefaces.org/ui/extensions" >
+    <ui:define name="bodyJR">
+        <center>
+            <h:form id="frmDiagnostico">
+                <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="#{diagnosticoBean.modulo.descripcion}">#{diagnosticoBean.modulo.nombre}</span>
+                    </f:facet>
+                </p:toolbar>
+                <p:dataTable var="obj" value="#{diagnosticoBean.lazyDiagnosticos}" paginator="true" rows="#{diagnosticoBean.tamanoPagina}"
+                             emptyMessage="No se encontraron registros"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" 
+                             widgetVar="tablaWidget"
+                             rowKey="#{obj.codigoCIE4}" reflow="true"
+                             scrollable="true" 
+                             scrollWidth="100%" lazy="true">
+                    <p:column headerText="Capitulo" width="80" sortBy="#{obj.capitulo}" filterBy="#{obj.capitulo}">
+                        <f:facet name="filter">
+                            <p:inputText label="Capitulo" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.capitulo}" title="#{obj.capitulo}"/>
+                    </p:column>
+
+                    <p:column headerText="Nombre Capitulo" width="250" sortBy="#{obj.nombreCapitulo}" filterBy="#{obj.nombreCapitulo}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nombre Capitulo" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.nombreCapitulo}" title="#{obj.nombreCapitulo}"/>
+                    </p:column>
+
+                    <p:column headerText="Código CIE3" width="100" sortBy="#{obj.codigoCIE3}" filterBy="#{obj.codigoCIE3}">
+                        <f:facet name="filter">
+                            <p:inputText label="Código CIE3" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.codigoCIE3}" title="#{obj.codigoCIE3}"/>
+                    </p:column>
+
+                    <p:column headerText="Descripción CIE3" width="250" sortBy="#{obj.descripcionCIE3}" filterBy="#{obj.descripcionCIE3}">
+                        <f:facet name="filter">
+                            <p:inputText label="Descripción CIE3" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.descripcionCIE3}" title="#{obj.descripcionCIE3}"/>
+                    </p:column>
+
+                    <p:column headerText="Código CIE4" width="100" sortBy="#{obj.codigoCIE4}" filterBy="#{obj.codigoCIE4}">
+                        <f:facet name="filter">
+                            <p:inputText label="Código CIE4" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.codigoCIE4}" title="#{obj.codigoCIE4}"/>
+                    </p:column>
+
+                    <p:column headerText="Descripción CIE4" width="250" sortBy="#{obj.descripcionCIE4}" filterBy="#{obj.descripcionCIE4}">
+                        <f:facet name="filter">
+                            <p:inputText label="Descripción CIE4" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.descripcionCIE4}" title="#{obj.descripcionCIE4}"/>
+                    </p:column>
+
+                    <p:column headerText="Género" width="100" sortBy="#{obj.sexo}" filterBy="#{obj.sexo}">
+                        <f:facet name="filter">
+                            <p:inputText label="Género" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.sexo}" title="#{obj.sexo}"/>
+                    </p:column>
+
+                    <p:column headerText="Edad Inferior" width="100" sortBy="#{obj.edadInferior}" filterBy="#{obj.edadInferior}">
+                        <f:facet name="filter">
+                            <p:inputText label="Edad Inferior" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.edadInferior}" title="#{obj.edadInferior}"/>
+                    </p:column>
+
+                    <p:column headerText="Edad Superior" width="100" sortBy="#{obj.edadSuperior}" filterBy="#{obj.edadInferior}">
+                        <f:facet name="filter">
+                            <p:inputText label="Edad Superior" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.edadSuperior}" title="#{obj.edadSuperior}"/>
+                    </p:column>
+
+                    <p:column headerText="Alto Costo" width="100" sortBy="#{obj.altoCosto}" filterBy="#{obj.altoCosto}">
+                        <f:facet name="filter">
+                            <p:inputText label="Alto Costo" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.altoCostoString}" />
+                    </p:column>
+
+                    <p:column width="70" headerText="Acciones">                        
+                        <p:commandButton title="Editar" 
+                                         actionListener="#{diagnosticoBean.editar(obj)}" 
+                                         icon="ui-icon-pencil"/>
+                    </p:column>
+
+                </p:dataTable>
+            </h:form>
+
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" id="dlgEditar">
+                <h:form id="frmEditar">
+                    <p:panelGrid id="panelVer">
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Capitulo" />
+                            </p:column>
+
+                            <p:column>
+                                <p:inputText value="#{diagnosticoBean.objeto.capitulo}"  disabled="true"/>
+                            </p:column>
+
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nombre Capitulo" />
+                            </p:column>
+
+                            <p:column>
+                                <p:inputText value="#{diagnosticoBean.objeto.nombreCapitulo}" disabled="true"/>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Código CIE3" />
+                            </p:column>
+
+                            <p:column>
+                                <p:inputText value="#{diagnosticoBean.objeto.codigoCIE3}" disabled="true"/>
+                            </p:column>
+
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Descripción CIE3" />
+                            </p:column>
+
+                            <p:column>
+                                <p:inputText value="#{diagnosticoBean.objeto.descripcionCIE3}" disabled="true"/>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Código CIE4" />
+                            </p:column>
+
+                            <p:column>
+                                <p:inputText value="#{diagnosticoBean.objeto.codigoCIE4}" disabled="true"/>
+                            </p:column>
+
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Descripción CIE4" />
+                            </p:column>
+
+                            <p:column>
+                                <p:inputText value="#{diagnosticoBean.objeto.descripcionCIE4}" disabled="true"/>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Edad Inferior" />
+                            </p:column>
+
+                            <p:column>
+                                <p:inputText value="#{diagnosticoBean.objeto.edadInferior}" />
+                            </p:column>
+
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Edad Superior" />
+                            </p:column>
+
+                            <p:column>
+                                <p:inputText value="#{diagnosticoBean.objeto.edadSuperior}" />
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Género" />
+                            </p:column>
+
+                            <p:column>
+                                <p:selectOneMenu id="console" value="#{diagnosticoBean.objeto.sexo}" style="width:125px">
+                                    <f:selectItem itemLabel="Select One" itemValue="" />
+                                    <f:selectItem itemLabel="Mixto" itemValue="MIXTO" />
+                                    <f:selectItem itemLabel="Femenino" itemValue="FEMENINO" />
+                                    <f:selectItem itemLabel="Masculino" itemValue="MASCULINO" />                                    
+                                </p:selectOneMenu>
+                            </p:column>
+                            
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Alto Costo" />
+                            </p:column>
+
+                            <p:column>
+                                <p:selectBooleanCheckbox value="#{diagnosticoBean.objeto.altoCosto}" />
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Salud Oral" />
+                            </p:column>
+
+                            <p:column>
+                                <p:selectBooleanCheckbox value="#{diagnosticoBean.objeto.saludOral}" />
+                            </p:column>
+                            
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Oncológico" />
+                            </p:column>
+
+                            <p:column>
+                                <p:selectBooleanCheckbox value="#{diagnosticoBean.objeto.oncologico}"  />
+                            </p:column>
+                        </p:row>
+                    </p:panelGrid>
+                    <div align="right">
+                        <p:commandButton value="Actualizar" action="#{diagnosticoBean.actualizar()}"/>
+                    </div>
+                </h:form>
+            </p:dialog>
+        </center>
+    </ui:define>
+</ui:composition>
