@@ -8,7 +8,8 @@ package com.saviasaludeps.intrasavia.web.externo.bean;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.externo.AfiliadoActualizacion;
-import com.saviasaludeps.intrasavia.dominio.externo.SolicitudAfiliacion;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsAfiliado;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
 import com.saviasaludeps.intrasavia.web.externo.servicio.SolicitudAfiliacionServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.IOException;
@@ -36,7 +37,7 @@ import org.primefaces.event.FileUploadEvent;
 @ViewScoped
 public class SolicitudAfiliacionBean extends Url {
 
-    private SolicitudAfiliacion objeto;
+    private GsSolicitud objeto;
     private SolicitudAfiliacionServicioIface solicitudAfiliacionServicio;
 
     private List<Maestro> listaTiposDocumento;
@@ -59,15 +60,17 @@ public class SolicitudAfiliacionBean extends Url {
     
     private boolean estaHabilitadoCampo = false;
 
-  
+    private boolean notificacionSMS;
+    private boolean notificacionCorreo;
 
     static {
         listaZonas = AfiliadoActualizacion.getTipoZonas();
     }
 
     public SolicitudAfiliacionBean() {
-        this.objeto = new SolicitudAfiliacion();
-        this.objeto.setDepartamentoResidencia( String.valueOf(IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO) );
+        this.objeto = new GsSolicitud();
+        this.objeto.setGsAfiliado(new GsAfiliado());
+        //this.objeto.setDepartamentoResidencia( String.valueOf(IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO) );
     }
     
     @PostConstruct
@@ -80,11 +83,11 @@ public class SolicitudAfiliacionBean extends Url {
         procesoFinal();
     }
 
-    public SolicitudAfiliacion getObjeto() {
+    public GsSolicitud getObjeto() {
         return objeto;
     }
 
-    public void setObjeto(SolicitudAfiliacion objeto) {
+    public void setObjeto(GsSolicitud objeto) {
         this.objeto = objeto;
     }
 
@@ -156,9 +159,35 @@ public class SolicitudAfiliacionBean extends Url {
     public void setSolicitudAfiliacionServicio(SolicitudAfiliacionServicioIface solicitudAfiliacionServicio) {
         this.solicitudAfiliacionServicio = solicitudAfiliacionServicio;
     }
+
+  
+
+    public void setNotificacionSMS(boolean notificacionSMS) {
+        this.notificacionSMS = notificacionSMS;
+    }
     
-    
-    
+    public boolean getNotificacionSMS() {
+        return notificacionSMS;
+    }
+
+    public boolean getNotificacionCorreo() {
+        return notificacionCorreo;
+    }
+
+    public void setNotificacionCorreo(boolean notificacionCorreo) {
+        this.notificacionCorreo = notificacionCorreo;
+    }
+
+    public boolean isNotificacionSMS() {
+        return notificacionSMS;
+    }
+
+    public boolean isNotificacionCorreo() {
+        return notificacionCorreo;
+    }
+
+ 
+   
     private void procesoFinal() {
         if (!super.isError()) {
             switch (getAccion()) {
@@ -183,7 +212,7 @@ public class SolicitudAfiliacionBean extends Url {
     }
     
     public void guardarAfiliado() {
-        
+        /*
         if(!validarExpedicionSiTipoDocCedula()){
             this.addError("El documento tipo cédula debe tener Fecha Expedición Cédula.");
             generarMensajes();
@@ -201,22 +230,22 @@ public class SolicitudAfiliacionBean extends Url {
             generarMensajes();
             return;
         }
-        
+       
         if (!validarExistenciaUnTelefono()) {
             this.addError("Ingrese el Teléfono o Celular");
             generarMensajes();
             return;
          }
-        
+         */
         
         if (!validarNotificacionSMS()) {
-            this.addError("La notificacion SMS requiere Celular");
+            this.addError("La notificación SMS requiere Celular");
             generarMensajes();
             return;
         }
         
         if (!validarNotificacionCorreo()) {
-            this.addError("La notificacion Correo require Correo Electronico");
+            this.addError("La notificación de correo require Correo Electrónico");
             generarMensajes();
             return;
          }
@@ -237,9 +266,9 @@ public class SolicitudAfiliacionBean extends Url {
     }
 
     public void limpiarFormularioBusqueda() {
-        this.getObjeto().setNumeroDocumento("");
-        this.getObjeto().setTipoDocumento("");
-        this.getObjeto().setFechaNacimiento(null);
+        this.getObjeto().getGsAfiliado().setDocumentoNumero("");
+        this.getObjeto().getGsAfiliado().setDocumentoTipo("");
+        this.getObjeto().getGsAfiliado().setFechaNacimiento(null);
         this.setHabilitarSeccionResultados(false);
         RequestContext.getCurrentInstance().update("frmSolicitudAfiliado");
         RequestContext.getCurrentInstance().reset("frmSolicitudAfiliado");
@@ -248,12 +277,14 @@ public class SolicitudAfiliacionBean extends Url {
     }
 
     public void limpiarFormulario() {
-        this.getObjeto().setNumeroDocumento("");
-        this.getObjeto().setTipoDocumento("");
-        this.getObjeto().setFechaNacimiento(null);
+        this.getObjeto().getGsAfiliado().setDocumentoNumero("");
+        this.getObjeto().getGsAfiliado().setDocumentoTipo("");
+        this.getObjeto().getGsAfiliado().setFechaNacimiento(null);
         limpiarDatosEncontrados();
         limpiarFormularioDatosInsertar();
         this.setHabilitarSeccionResultados(false);
+        this.setNotificacionCorreo(false);
+        this.setNotificacionSMS(false);
         RequestContext.getCurrentInstance().update("frmSolicitudAfiliado");
         RequestContext.getCurrentInstance().reset("frmSolicitudAfiliado");
         RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
@@ -261,13 +292,15 @@ public class SolicitudAfiliacionBean extends Url {
     }
     
     public void limpiarDatosEncontrados(){
-        this.getObjeto().setPrimerNombre("");
-        this.getObjeto().setPrimerApellido("");
-        this.getObjeto().setSegundoNombre("");
-        this.getObjeto().setMunicipioAfiliacion("");
-        this.getObjeto().setEstadoAfiliacion(""); 
+        this.getObjeto().getGsAfiliado().setPrimerNombre(null);
+        this.getObjeto().getGsAfiliado().setSegundoNombre(null);
+        this.getObjeto().getGsAfiliado().setPrimerApellido(null);
+        this.getObjeto().getGsAfiliado().setSegundoNombre(null);
+        //this.getObjeto().setMunicipioAfiliacion("");
+        //this.getObjeto().setEstadoAfiliacion(""); 
     }
     public void limpiarFormularioDatosInsertar(){
+        /*
         this.getObjeto().setDireccionVia("");
         this.getObjeto().setDireccionNro("");
         this.getObjeto().setDireccionOrd1("");
@@ -283,8 +316,9 @@ public class SolicitudAfiliacionBean extends Url {
         this.getObjeto().setObservacion("");   
         this.getObjeto().setFechaExpedicionDocumento(null);
         this.getObjeto().getCiudadResidencia().setId(0);
+         */
     }
- 
+
     private String obtenerIpPeticion() {
         HttpServletRequest request = (HttpServletRequest) FacesContext.getCurrentInstance().getExternalContext().getRequest();
         String ipAddress = request.getHeader("X-FORWARDED-FOR");
@@ -296,56 +330,60 @@ public class SolicitudAfiliacionBean extends Url {
     
     private boolean validarExpedicionSiTipoDocCedula(){
        boolean esValido = true;
-       if( this.getObjeto().getTipoDocumento().equals("CC")){
-           return this.getObjeto().getFechaExpedicionDocumento() != null ;
+       if( this.getObjeto().getGsAfiliado().getDocumentoTipo().equals("CC")){
+           return this.getObjeto().getGsAfiliado().getDocumentoFechaExpedicion() != null ;
        }
        return esValido;
     }
     
     private boolean validarReglaViaDiferenteSinDireccion(){
        boolean esValido = true;
+       /*
        if( !this.getObjeto().getDireccionVia().equals("SD") &&  
            !this.getObjeto().getDireccionVia().equals("")){
            return !"".equals(this.getObjeto().getDireccionNro()) && 
                   !"".equals(this.getObjeto().getDireccionPlaca1());
-       }
+       }*/
        return esValido;
     }
     
     private boolean validarLongitudDireccion(){
        boolean esValido = true;
+       /*
        if( this.getObjeto().getDireccionVia().trim().length() <= 0){
            esValido = false;
        }
+       */
        return esValido;
     }
     
     private boolean validarExistenciaUnTelefono(){
        boolean esValido = true;
-       
+       /*
        if( (this.getObjeto().getTelefono() == null || this.getObjeto().getTelefono() == "") && 
            this.getObjeto().getCelular() == null   || this.getObjeto().getCelular()  == ""){
            esValido = false;
-       }
+       }*/
        return esValido;
     }
     
     private boolean validarNotificacionSMS(){
-       boolean esValido = true;
-       if(this.getObjeto().isEsSmsNotificacion()){
-            esValido = !this.getObjeto().getCelular().isEmpty();
-       }
-      
-       return esValido;
+        boolean esValido = true;
+        if (this.getNotificacionSMS()) {
+            esValido = ! (this.getObjeto().getContactoCelular() == null || 
+                         this.getObjeto().getContactoCelular().equals("")
+                        );
+        }
+        return esValido;
     }
     
      private boolean validarNotificacionCorreo(){
-       boolean esValido = true;
-       if(this.getObjeto().isEsCorreoNotificacion()){
-            esValido = !this.getObjeto().getEmail().isEmpty();
-       }
-      
-       return esValido;
+         boolean esValido = true;
+         if (this.getNotificacionCorreo()) {
+             esValido = !(this.getObjeto().getContactoCorreoElectronico() == null || 
+                          this.getObjeto().getContactoCorreoElectronico().equals(""));
+         }
+         return esValido;
     }
     
     public HashMap<Integer, Ubicacion> getUbicacionesRecursiva() {
@@ -357,7 +395,7 @@ public class SolicitudAfiliacionBean extends Url {
     }
 
     public void cambiarExigenciaDatosSegunVia(){
-        String tipoVia = this.getObjeto().getDireccionVia();
+        String tipoVia ="";
         if (!"".equals(tipoVia)) {
             if (tipoVia.equalsIgnoreCase("SD")) {
                 cambiarEstadoCamposSinDireccion(true);
@@ -400,7 +438,7 @@ public class SolicitudAfiliacionBean extends Url {
             }
         }
         if (ubicacionesFiltradas.size() == 1) {
-            getObjeto().setCiudadResidencia(ubicacionesFiltradas.get(0));
+            getObjeto().getGsAfiliado().setResidenciaUbicacion(ubicacionesFiltradas.get(0));
         }
         return ubicacionesFiltradas;
     }
