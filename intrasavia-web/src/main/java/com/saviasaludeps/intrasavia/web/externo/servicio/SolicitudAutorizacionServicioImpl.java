@@ -6,6 +6,9 @@
 package com.saviasaludeps.intrasavia.web.externo.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsAdjunto;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsAfiliado;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.externo.AfiliadoActualizacionRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
@@ -13,17 +16,16 @@ import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 
 import com.saviasaludeps.intrasavia.dominio.webservices.Afiliado;
 import com.saviasaludeps.intrasavia.web.utilidades.UtilsRest;
-import com.saviasaludeps.intrasavia.dominio.externo.AfiliadoActualizacion;
-import com.saviasaludeps.intrasavia.dominio.externo.SolicitudAutorizacion;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsZona;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
+import com.saviasaludeps.intrasavia.negocio.solicitud.GsSolicitudRemoto;
 import com.saviasaludeps.intrasavia.web.externo.bean.SolicitudAutorizacionBean;
+import com.saviasaludeps.intrasavia.web.utilidades.Util;
 import com.saviasaludeps.intrasavia.web.utilidades.Validacion;
-import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  *
@@ -35,8 +37,8 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
         return (MaestroRemoto) RemotoEJB.getEJBRemoto("MaestroServicio", MaestroRemoto.class.getName());
     }
     
-    private AfiliadoActualizacionRemoto getAfiliadoActualizacionRemoto() throws Exception {
-        return (AfiliadoActualizacionRemoto) RemotoEJB.getEJBRemoto("AfiliadoActualizacionServicio", AfiliadoActualizacionRemoto.class.getName());
+    private GsSolicitudRemoto getGsSolicitudRemoto() throws Exception {
+        return (GsSolicitudRemoto) RemotoEJB.getEJBRemoto("GsSolicitudServicio", GsSolicitudRemoto.class.getName());
     }
      
     private UbicacionRemoto getUbicacionRemoto() throws Exception {
@@ -48,6 +50,9 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
         switch (bean.getAccion()) {
             case SolicitudAutorizacionBean.ACCION_BUSCAR_AFILLIADO_SERVICE:
                 consultarAfiliado(bean);
+                break;
+            case SolicitudAutorizacionBean.ACCION_GUARDAR:
+                guardarSolicitud(bean);
                 break;
 //            case SolicitudAutorizacionBean.ACCION_GUARDAR_AFILIADO_SERVICE:
 //                guardarAfiliado(bean);
@@ -74,6 +79,57 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
             }
         } catch (Exception e) {
             bean.addError("Error consultar afiliado : " + e.getMessage());
+        }
+    }
+    
+    private void guardarSolicitud(SolicitudAutorizacionBean bean) {
+//        bean.getObjeto().setContactoTelefono("");
+//        bean.getObjeto().setContactoCelular("");
+//        bean.getObjeto().setContactoCorreoElectronico("");
+//        bean.getObjeto().setAdjuntoDocumento(null);
+//        bean.getObjeto().setAdjuntoHistoriaClinica(null);
+        bean.getObjeto().setNombre("");
+        bean.getObjeto().setDescripcion("");
+        bean.getObjeto().setObservacion("");
+//        bean.getObjeto().setEstado(0);
+//        bean.getObjeto().setNotificacion(0); --no se
+//        bean.getObjeto().setRespuestaReferencia(""); no se
+        bean.getObjeto().setFechaHoraCrea(new Date());
+        bean.getObjeto().setFechaHoraAtiende(null);
+        bean.getObjeto().setUsuarioAtiende(null);
+//        bean.getObjeto().setFechaHoraFinaliza(null);
+//        bean.getObjeto().setUsuarioFinaliza("");
+        bean.getObjeto().setGsZona(null);
+//        bean.getObjeto().setGsAfiliado(new GsAfiliado());
+//        bean.getObjeto().setUsuario(bean.get); -- no se 
+//        bean.getObjeto().setTramiteInterno(false);
+//        bean.getObjeto().setAdjuntoDocumento(null);
+//        bean.getObjeto().setAdjuntoHistoriaClinica(null);
+//        bean.getObjeto().setAdjuntoFormula(null);
+//        bean.getObjeto().setEnviarMensaje(false);
+//        bean.getObjeto().setEnviarCorreo(false);
+//        GsAfiliado;
+        
+//        GsAdjunto;
+        try {
+            Integer idSolicitud = getGsSolicitudRemoto().insertar(bean.getObjeto());
+            
+            StringBuilder nombreDestino = new StringBuilder();
+            
+            nombreDestino.append(bean.getObjeto().getTipo());
+            nombreDestino.append("_");
+            nombreDestino.append(bean.getObjeto().getGsAfiliado().getDocumentoNumero());
+            nombreDestino.append("_");
+//            nombreDestino.append(Util.reemplazarCaracteresEspeciales(getContratoRemoto().consultar(bean.getObjeto().getId()).getNumero().trim()));
+            
+            if (idSolicitud != null && idSolicitud != 0) {
+                bean.addMensaje("El registro se guardo correctamente");
+            } else {
+                bean.addError("Error al guardar.");
+            }
+            
+        } catch (Exception ex) {
+            Logger.getLogger(SolicitudAutorizacionServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
     
@@ -123,19 +179,20 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
     private void  castEntidadAfiliado(Afiliado afiliadoService, SolicitudAutorizacionBean bean) {
        
         GsSolicitud autorizacion = bean.getObjeto();
-//        autorizacion.setPrimerNombre(afiliadoService.getPrimerNombre());
-//        autorizacion.setSegundoNombre(afiliadoService.getSegundoNombre());
-//        autorizacion.setPrimerApellido(afiliadoService.getPrimerApellido());
-//        autorizacion.setSegundoApellido(afiliadoService.getSegundoApellido());
-//        autorizacion.setFechaNacimiento(afiliadoService.getFechaNacimiento());
-//        autorizacion.setDepartamentoAfiliacion(afiliadoService.getDepartamentoEs());
+        autorizacion.getGsAfiliado().setPrimerNombre(afiliadoService.getPrimerNombre());
+        autorizacion.getGsAfiliado().setSegundoNombre(afiliadoService.getSegundoNombre());
+        autorizacion.getGsAfiliado().setPrimerApellido(afiliadoService.getPrimerApellido());
+        autorizacion.getGsAfiliado().setSegundoApellido(afiliadoService.getSegundoApellido());
+        autorizacion.getGsAfiliado().setFechaNacimiento(afiliadoService.getFechaNacimiento());
+//        autorizacion.set setDepartamentoAfiliacion(afiliadoService.getDepartamentoEs());
 //        autorizacion.setMunicipioAfiliacion(afiliadoService.getCiudadDescripcion());
 //        autorizacion.setEstadoAfiliacion(afiliadoService.getEstadoAfiliadoDescripcion());
+//        autorizacion.getGsAfiliado().set setContratoAfiliado(afiliadoService.getContratoAfiliado());
+        autorizacion.setGsZona(new GsZona());
+        autorizacion.getGsZona().setDescripcion(afiliadoService.getZonaDescripcion());
+//        autorizacion.s setCodigoZona(afiliadoService.getCodigoZona());
 //        autorizacion.setContratoAfiliado(afiliadoService.getContratoAfiliado());
-//        autorizacion.setZona(afiliadoService.getZonaDescripcion());
-//        autorizacion.setCodigoZona(afiliadoService.getCodigoZona());
-//        autorizacion.setContratoAfiliado(afiliadoService.getContratoAfiliado());
-//        autorizacion.setCodigoSexo(afiliadoService.getCodigoSexo());
+        autorizacion.getGsAfiliado().setSexo(afiliadoService.getSexoDescripcion());
 //        autorizacion.setDescripcionSexo(afiliadoService.getSexoDescripcion());
      }
     

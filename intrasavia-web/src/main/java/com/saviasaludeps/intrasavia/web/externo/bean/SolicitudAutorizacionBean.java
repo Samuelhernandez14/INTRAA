@@ -7,15 +7,15 @@ package com.saviasaludeps.intrasavia.web.externo.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
-import com.saviasaludeps.intrasavia.dominio.externo.SolicitudAutorizacion;
+import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAfiliado;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsZona;
 import com.saviasaludeps.intrasavia.web.contrato.bean.ContratoBean;
 import com.saviasaludeps.intrasavia.web.externo.servicio.SolicitudAutorizacionServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -37,8 +37,7 @@ import org.primefaces.model.UploadedFile;
 @ManagedBean
 @ViewScoped
 public class SolicitudAutorizacionBean extends Url {
-    
-    
+
     private GsSolicitud objeto;
     private SolicitudAutorizacionServicioIface solicitudAutorizacionServicio;
 
@@ -47,43 +46,43 @@ public class SolicitudAutorizacionBean extends Url {
 
     public final static char ACCION_BUSCAR_AFILLIADO_SERVICE = '0';
     public final static char ACCION_GUARDAR_AFILIADO_SERVICE = 'P';
-    
-    public final static int IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO = 2;
 
-    private final static Map<String, String> listaZonas;
+    public final static int IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO = 2;
     
+    private final static int IDENTIFICADOR_SOLICITUD_AUTORIZACION = 5;
+
+//    private final static Map<String, String> listaZonas;
+
     private String ipTerminalCrea;
     private String userCrea = "ActualizacionWeb";
 
     private boolean habilitarSeccionResultados;
-    
+
     private List<Ubicacion> ubicaciones;
     private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
-    
+
     private boolean estaHabilitadoCampo = false;
-    
+
     private UploadedFile archivoDocumento;
     private UploadedFile archivoHistoriaClini;
     private UploadedFile archivoFormula;
 
-  
-
-    static {
-        listaZonas = SolicitudAutorizacion.getTipoZonas();
-    }
+//    static {
+//        listaZonas = SolicitudAutorizacion.getTipoZonas();
+//    }
 
     public SolicitudAutorizacionBean() {
         this.objeto = new GsSolicitud();
         this.objeto.setGsAfiliado(new GsAfiliado());
 //        this.objeto.setDepartamentoResidencia( String.valueOf(IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO) );
     }
-    
+
     @PostConstruct
     public void postConstruct() {
         getSolicitudAutorizacionServicio().cargaInicial(this);
         if (super.isError()) {
-          RequestContext.getCurrentInstance().update("frmSolicitudAutorizacion");
-          RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
+            RequestContext.getCurrentInstance().update("frmSolicitudAutorizacion");
+            RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
         }
         procesoFinal();
     }
@@ -103,8 +102,7 @@ public class SolicitudAutorizacionBean extends Url {
     public void setSolicitudAutorizacionServicio(SolicitudAutorizacionServicioIface solicitudAutorizacionServicio) {
         this.solicitudAutorizacionServicio = solicitudAutorizacionServicio;
     }
-    
-    
+
     public List<Maestro> getListaTiposDocumento() {
         return listaTiposDocumento;
     }
@@ -121,9 +119,9 @@ public class SolicitudAutorizacionBean extends Url {
         this.hashTiposDocumento = hashTiposDocumento;
     }
 
-    public Map<String, String> getListaZonas() {
-        return listaZonas;
-    }
+//    public Map<String, String> getListaZonas() {
+//        return listaZonas;
+//    }
 
     public boolean isHabilitarSeccionResultados() {
         return habilitarSeccionResultados;
@@ -132,8 +130,8 @@ public class SolicitudAutorizacionBean extends Url {
     public void setHabilitarSeccionResultados(boolean habilitarSeccionResultados) {
         this.habilitarSeccionResultados = habilitarSeccionResultados;
     }
-    
-     public String getIpTerminalCrea() {
+
+    public String getIpTerminalCrea() {
         return ipTerminalCrea;
     }
 
@@ -148,7 +146,7 @@ public class SolicitudAutorizacionBean extends Url {
     public void setUserCrea(String userCrea) {
         this.userCrea = userCrea;
     }
-    
+
     public List<Ubicacion> getUbicaciones() {
         return ubicaciones;
     }
@@ -188,10 +186,7 @@ public class SolicitudAutorizacionBean extends Url {
     public void setArchivoFormula(UploadedFile archivoFormula) {
         this.archivoFormula = archivoFormula;
     }
-    
-    
-    
-    
+
     private void procesoFinal() {
         if (!super.isError()) {
             switch (getAccion()) {
@@ -214,15 +209,14 @@ public class SolicitudAutorizacionBean extends Url {
         RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
         procesoFinal();
     }
-    
+
     public void guardarAfiliado() {
-        
-        if(!validarExpedicionSiTipoDocCedula()){
-            this.addError("El documento tipo cédula debe tener Fecha Expedición Cédula.");
-            generarMensajes();
-            return;
-        }
-        
+
+//        if(!validarExpedicionSiTipoDocCedula()){
+//            this.addError("El documento tipo cédula debe tener Fecha Expedición Cédula.");
+//            generarMensajes();
+//            return;
+//        }
 //        if (!validarReglaViaDiferenteSinDireccion()) {
 //            this.addError("Para este tipo de via ingrese los campos (Nro y Placa).");
 //            generarMensajes();
@@ -234,16 +228,45 @@ public class SolicitudAutorizacionBean extends Url {
 //            generarMensajes();
 //            return;
 //        }
-        
         if (!validarExistenciaUnTelefono()) {
-            this.addError("Ingrese el Teléfono o Celular");
+            this.addError("Ingrese el número de teléfono");
             generarMensajes();
             return;
-         }
-   
-              
-        super.setAccion(ACCION_GUARDAR_AFILIADO_SERVICE);
-        this.setIpTerminalCrea( obtenerIpPeticion() );
+        }
+        
+        if (!validarRecibirNotificacionesCelular()) {
+            this.addError("Ingrese el número de celular");
+            generarMensajes();
+            return;
+        }
+        
+        if (!validarRecibirNotificacionesCorreo()) {
+            this.addError("Ingrese el correo electronico");
+            generarMensajes();
+            return;
+        }
+        
+        if (!validarDocumento()) {
+            this.addError("Adjunte el documento de identidad");
+            generarMensajes();
+            return;
+        }
+        
+        if (!validarHistoriaClinica()) {
+            this.addError("Adjunte la historia clinica");
+            generarMensajes();
+            return;
+        }
+        
+        if (!validarFormulaMedica()) {
+            this.addError("Adjunte la fórmula médica");
+            generarMensajes();
+            return;
+        }
+        
+
+        super.setAccion(ACCION_GUARDAR);
+        this.setIpTerminalCrea(obtenerIpPeticion());
         getSolicitudAutorizacionServicio().Accion(this);
         limpiarFormulario();
         procesoFinal();
@@ -280,32 +303,45 @@ public class SolicitudAutorizacionBean extends Url {
         RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
         RequestContext.getCurrentInstance().reset("frmBusquedaAfiliado");
     }
-    
-    public void limpiarDatosEncontrados(){
+
+    public void limpiarDatosEncontrados() {
         this.getObjeto().getGsAfiliado().setPrimerNombre("");
         this.getObjeto().getGsAfiliado().setPrimerApellido("");
         this.getObjeto().getGsAfiliado().setSegundoNombre("");
     }
-    
-    
-    public void limpiarFormularioDatosInsertar(){
-//        this.getObjeto().setDireccionVia("");
-//        this.getObjeto().setDireccionNro("");
-//        this.getObjeto().setDireccionOrd1("");
-//        this.getObjeto().setDireccionOrientacion("");
-//        this.getObjeto().setDireccionPlaca1("");
-//        this.getObjeto().setDireccionOrd2("");
-//        this.getObjeto().setDireccionPlaca2("");
-//        this.getObjeto().setDireccionDescripcion("");
-//        this.getObjeto().setCodigoZona("");
-//        this.getObjeto().setTelefono("");
-//        this.getObjeto().setCelular("");
-//        this.getObjeto().setEmail("");
-//        this.getObjeto().setObservacion("");   
-//        this.getObjeto().setFechaExpedicionDocumento(null);
-//        this.getObjeto().getCiudadResidencia().setId(0);
+
+    public void limpiarFormularioDatosInsertar() {
+        this.getObjeto().setContactoTelefono("");
+        this.getObjeto().setContactoCelular("");
+        this.getObjeto().setContactoCorreoElectronico("");
+        this.getObjeto().setAdjuntoDocumento(null);
+        this.getObjeto().setAdjuntoHistoriaClinica(null);
+        this.getObjeto().setNombre("");
+        this.getObjeto().setDescripcion("");
+        this.getObjeto().setObservacion("");
+        this.getObjeto().setEstado(IDENTIFICADOR_SOLICITUD_AUTORIZACION);
+        this.getObjeto().setNotificacion(0);
+        this.getObjeto().setContactoTelefono("");
+        this.getObjeto().setContactoCelular("");
+        this.getObjeto().setContactoCorreoElectronico("");
+        this.getObjeto().setRespuestaReferencia("");
+        this.getObjeto().setFechaHoraCrea(null);
+        this.getObjeto().setFechaHoraAtiende(null);
+        this.getObjeto().setUsuarioAtiende("");
+        this.getObjeto().setFechaHoraFinaliza(null);
+        this.getObjeto().setUsuarioFinaliza("");
+        this.getObjeto().setGsZona(new GsZona());
+        this.getObjeto().setGsAfiliado(new GsAfiliado());
+        this.getObjeto().setUsuario(new Usuario());
+        this.getObjeto().setTramiteInterno(false);
+        this.getObjeto().setAdjuntoDocumento(null);
+        this.getObjeto().setAdjuntoHistoriaClinica(null);
+        this.getObjeto().setAdjuntoFormula(null);
+        this.getObjeto().setEnviarMensaje(false);
+        this.getObjeto().setEnviarCorreo(false);
+        
     }
- 
+
     private String obtenerIpPeticion() {
         HttpServletRequest request = (HttpServletRequest) FacesContext.getCurrentInstance().getExternalContext().getRequest();
         String ipAddress = request.getHeader("X-FORWARDED-FOR");
@@ -314,15 +350,15 @@ public class SolicitudAutorizacionBean extends Url {
         }
         return ipAddress;
     }
-    
-    private boolean validarExpedicionSiTipoDocCedula(){
-       boolean esValido = true;
-       if( this.getObjeto().getGsAfiliado().getDocumentoTipo().equals("CC")){
-           return this.getObjeto().getGsAfiliado().getDocumentoFechaExpedicion() != null ;
-       }
-       return esValido;
-    }
-    
+
+//    private boolean validarExpedicionSiTipoDocCedula() {
+//        boolean esValido = true;
+//        if (this.getObjeto().getGsAfiliado().getDocumentoTipo().equals("CC")) {
+//            return this.getObjeto().getGsAfiliado().getDocumentoFechaExpedicion() != null;
+//        }
+//        return esValido;
+//    }
+
 //    private boolean validarReglaViaDiferenteSinDireccion(){
 //       boolean esValido = true;
 //       if( !this.getObjeto().getDireccionVia().equals("SD") &&  
@@ -332,7 +368,6 @@ public class SolicitudAutorizacionBean extends Url {
 //       }
 //       return esValido;
 //    }
-    
 //    private boolean validarLongitudDireccion(){
 //       boolean esValido = true;
 //       if( this.getObjeto().getDireccionVia().trim().length() <= 0){
@@ -340,17 +375,69 @@ public class SolicitudAutorizacionBean extends Url {
 //       }
 //       return esValido;
 //    }
-    
-    private boolean validarExistenciaUnTelefono(){
-       boolean esValido = true;
-       
-       if( (this.getObjeto().getContactoTelefono() == null || this.getObjeto().getContactoTelefono().equals("")) && 
-           this.getObjeto().getContactoCelular() == null   || this.getObjeto().getContactoCelular().equals("")){
-           esValido = false;
-       }
-       return esValido;
+    private boolean validarExistenciaUnTelefono() {
+        boolean esValido = true;
+
+        if ((this.getObjeto().getContactoTelefono() == null || this.getObjeto().getContactoTelefono().trim().equals(""))) {
+            esValido = false;
+        }
+        return esValido;
+    }
+
+    public boolean validarRecibirNotificacionesCelular() {
+        boolean esValido = true;
+
+        if (!this.objeto.getTramiteInterno()) {
+            if (this.objeto.getContactoCorreoElectronico()== null || this.objeto.getContactoCorreoElectronico().trim().equals("")) {
+                esValido = false;
+            }
+        }
+
+        return esValido;
     }
     
+    public boolean validarDocumento() {
+        boolean esValido = true;
+        
+        if (archivoDocumento == null || archivoDocumento.getFileName() == null) {
+            esValido = false;
+        }
+        
+        return esValido;
+    }
+    
+    public boolean validarHistoriaClinica() {
+        boolean esValido = true;
+        
+        if (archivoHistoriaClini == null || archivoHistoriaClini.getFileName() == null) {
+            esValido = false;
+        }
+        
+        return esValido;
+    }
+    
+    public boolean validarFormulaMedica() {
+        boolean esValido = true;
+        
+        if (archivoFormula == null || archivoFormula.getFileName() == null) {
+            esValido = false;
+        }
+        
+        return esValido;
+    }
+    
+    public boolean validarRecibirNotificacionesCorreo() {
+        boolean esValido = true;
+
+        if (!this.objeto.getTramiteInterno()) {
+            if (this.objeto.getContactoCelular() == null || this.objeto.getContactoCelular().trim().equals("")) {
+                esValido = false;
+            }
+        }
+
+        return esValido;
+    }
+
     public HashMap<Integer, Ubicacion> getUbicacionesRecursiva() {
         return ubicacionesRecursiva;
     }
@@ -374,12 +461,10 @@ public class SolicitudAutorizacionBean extends Url {
 //        RequestContext.getCurrentInstance().update("frmSolicitudAutorizacion:contentPanelDireccion");
 //        RequestContext.getCurrentInstance().reset("frmSolicitudAutorizacion:contentPanelDireccion");
 //    }
-    
-    private void cambiarEstadoCamposSinDireccion(boolean tipoHabilitacion){
+    private void cambiarEstadoCamposSinDireccion(boolean tipoHabilitacion) {
         setEstaHabilitadoCampo(tipoHabilitacion);
     }
-    
-    
+
     public String getUbicacionRecursiva(int id) {
         String ubicacionStr = "";
         Ubicacion _municipio = ubicacionesRecursiva.get(id);
@@ -387,14 +472,14 @@ public class SolicitudAutorizacionBean extends Url {
             Ubicacion _departamento = _municipio.getUbicacionPadre();
             if (_departamento.getUbicacionPadre() != null) {
                 Ubicacion _pais = _departamento.getUbicacionPadre();
-               // ubicacionStr = _pais.getNombre();
+                // ubicacionStr = _pais.getNombre();
             }
             ubicacionStr = _departamento.getNombre();
             ubicacionStr = _municipio.getNombre() + " - " + ubicacionStr;
-        }        
+        }
         return ubicacionStr;
     }
-    
+
     public List<Ubicacion> completarUbicacion(String query) {
         List<Ubicacion> ubicacionesFiltradas = new ArrayList<>();
         for (Ubicacion ubicacion : this.getUbicaciones()) {
@@ -407,30 +492,30 @@ public class SolicitudAutorizacionBean extends Url {
         }
         return ubicacionesFiltradas;
     }
-    
+
     public void cargarArchivoDocumento(FileUploadEvent event) throws IOException {
         archivoDocumento = event.getFile();
-        
+
         try {
             getObjeto().setAdjuntoDocumento(archivoDocumento.getInputstream());
         } catch (IOException ex) {
             Logger.getLogger(ContratoBean.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
-    
+
     public void cargarArchivoHistoria(FileUploadEvent event) throws IOException {
         archivoHistoriaClini = event.getFile();
-        
+
         try {
             getObjeto().setAdjuntoHistoriaClinica(archivoHistoriaClini.getInputstream());
         } catch (IOException ex) {
             Logger.getLogger(ContratoBean.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
-    
+
     public void cargarArchivoFormula(FileUploadEvent event) throws IOException {
         archivoFormula = event.getFile();
-        
+
         try {
             getObjeto().setAdjuntoFormula(archivoFormula.getInputstream());
         } catch (IOException ex) {

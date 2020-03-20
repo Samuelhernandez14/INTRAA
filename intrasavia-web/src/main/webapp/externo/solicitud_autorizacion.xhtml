@@ -67,21 +67,21 @@
                                  columns="6" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4"
                                  layout="grid" styleClass="ui-panelgrid-blank ui-fluid">        
 
-                        
-                            <p:outputLabel value="Tipo de Identificación" for="tipodocumento"/>
-                            <p:selectOneMenu id="tipodocumento" value="#{solicitudAutorizacionBean.objeto.gsAfiliado.documentoNumero}" label="Tipos Identificación"   effect="fold" editable="false" required="true" requiredMessage="Tipos Identificación : Este campo es obligatorio.">
-                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{solicitudAutorizacionBean.listaTiposDocumento}" var="tipoDocumento" itemValue="#{tipoDocumento.valor}" itemLabel="#{tipoDocumento.nombre}" itemDescription="#{tipoDocumento.descripcion}" />
-                            </p:selectOneMenu>
-                            <p:outputLabel value="Número Identificación" for="numeroIdentificacion"/>
-                            <p:inputText value="#{solicitudAutorizacionBean.objeto.gsAfiliado.documentoNumero}" label="Número Identificación" id="numeroIdentificacion" maxlength="64" required="true" requiredMessage="Número Identificación : Este campo es obligatorio."/>
-                        
-                            <p:outputLabel value="Fecha Nacimiento" for="fechaNacimiento"/>
-                        
-                            <p:calendar value="#{solicitudAutorizacionBean.objeto.gsAfiliado.fechaNacimiento}" id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="yyyy-MM-dd" yearRange="c-100:c" 
-                                        size="30" maxlength="30" required="true" requiredMessage="Fecha Nacimiento : Este campo es obligatorio.">
-                            </p:calendar>
-                        
+
+                        <p:outputLabel value="Tipo de Identificación" for="tipodocumento"/>
+                        <p:selectOneMenu id="tipodocumento" value="#{solicitudAutorizacionBean.objeto.gsAfiliado.documentoTipo}" label="Tipos Identificación"   effect="fold" editable="false" required="true" requiredMessage="Tipos Identificación : Este campo es obligatorio.">
+                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                            <f:selectItems value="#{solicitudAutorizacionBean.listaTiposDocumento}" var="tipoDocumento" itemValue="#{tipoDocumento.valor}" itemLabel="#{tipoDocumento.nombre}" itemDescription="#{tipoDocumento.descripcion}" />
+                        </p:selectOneMenu>
+                        <p:outputLabel value="Número Identificación" for="numeroIdentificacion"/>
+                        <p:inputText value="#{solicitudAutorizacionBean.objeto.gsAfiliado.documentoNumero}" label="Número Identificación" id="numeroIdentificacion" maxlength="64" required="true" requiredMessage="Número Identificación : Este campo es obligatorio."/>
+
+                        <p:outputLabel value="Fecha Nacimiento" for="fechaNacimiento"/>
+
+                        <p:calendar value="#{solicitudAutorizacionBean.objeto.gsAfiliado.fechaNacimiento}" id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="yyyy-MM-dd" yearRange="c-100:c" 
+                                    size="30" maxlength="30" required="true" requiredMessage="Fecha Nacimiento : Este campo es obligatorio.">
+                        </p:calendar>
+
                     </p:panelGrid>
 
                     <p:panelGrid id="panelDatosBusquedaAfiliadoBotones" style="width: 100%;">
@@ -207,26 +207,34 @@
 
 
 
-                        <p:row>
-                            <p:column>
-                                <p:outputLabel value="Formula"/>
-                            </p:column>
-                            <p:column>
-                                <p:fileUpload mode="advanced"
-                                              value="#{solicitudAutorizacionBean.archivoFormula}"
-                                              fileUploadListener="#{solicitudAutorizacionBean.cargarArchivoFormula}"
-                                              multiple="true"
-                                              auto="true"
-                                              fileLimit="1"
-                                              invalidFileMessage="Tipo inválido de archivo"
-                                              fileLimitMessage="Máximo número de archivos excedido."
-                                              uploadLabel="Subir"  cancelLabel="Cancelar" label="Agregar Adjunto"
-                                              allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/"
-                                              widgetVar="subirFormula"/>
-                            </p:column>
-                        </p:row>
+
+                        <p:column>
+                            <p:outputLabel value="Formula"/>
+                        </p:column>
+                        <p:column>
+                            <p:fileUpload mode="advanced"
+                                          value="#{solicitudAutorizacionBean.archivoFormula}"
+                                          fileUploadListener="#{solicitudAutorizacionBean.cargarArchivoFormula}"
+                                          multiple="true"
+                                          auto="true"
+                                          fileLimit="1"
+                                          invalidFileMessage="Tipo inválido de archivo"
+                                          fileLimitMessage="Máximo número de archivos excedido."
+                                          uploadLabel="Subir"  cancelLabel="Cancelar" label="Agregar Adjunto"
+                                          allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/"
+                                          widgetVar="subirFormula"/>
+                        </p:column>
+
                     </p:panelGrid>
                     <p:spacer></p:spacer>
+                    <p:panelGrid id="panelDatosEditablesAfiliadoBotones" rendered="#{solicitudAutorizacionBean.habilitarSeccionResultados}" style="width: 100%;">
+                        <p:row>
+                            <p:column colspan="6" style="text-align: center">
+                                <p:commandButton immediate="true" action="#{solicitudAutorizacionBean.limpiarFormulario()}" value="Limpiar" style="margin-left: 5px;"/>
+                                <p:commandButton ajax="false" action="#{solicitudAutorizacionBean.guardarAfiliado()}"   value="Guardar" style="margin-left: 5px;" />
+                            </p:column>
+                        </p:row> 
+                    </p:panelGrid>
                 </h:form>
             </p:panelGrid>
         </f:view>
