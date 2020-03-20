@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.web.externo.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.externo.AfiliadoActualizacionRemoto;
 import com.saviasaludeps.intrasavia.web.externo.bean.AfiliadoActualizacionBean;
@@ -15,8 +16,11 @@ import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.dominio.webservices.Afiliado;
 import com.saviasaludeps.intrasavia.web.utilidades.UtilsRest;
 import com.saviasaludeps.intrasavia.dominio.externo.AfiliadoActualizacion;
-import com.saviasaludeps.intrasavia.dominio.externo.SolicitudAfiliacion;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsAfiliado;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
+import com.saviasaludeps.intrasavia.negocio.solicitud.GsAfiliadoRemoto;
+import com.saviasaludeps.intrasavia.negocio.solicitud.GsSolicitudRemoto;
 import com.saviasaludeps.intrasavia.web.externo.bean.SolicitudAfiliacionBean;
 import com.saviasaludeps.intrasavia.web.utilidades.Validacion;
 import java.util.ArrayList;
@@ -42,6 +46,15 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
     private UbicacionRemoto getUbicacionRemoto() throws Exception {
         return (UbicacionRemoto) RemotoEJB.getEJBRemoto("UbicacionServicio", UbicacionRemoto.class.getName());
     }
+    
+    private GsSolicitudRemoto getGsSolicitudRemoto() throws Exception {
+        return (GsSolicitudRemoto) RemotoEJB.getEJBRemoto("GsSolicitudServicio", GsSolicitudRemoto.class.getName());
+    }
+    
+     private GsAfiliadoRemoto getGsAfiliadoRemoto() throws Exception {
+        return (GsAfiliadoRemoto) RemotoEJB.getEJBRemoto("GsAfiliadoServicio", GsAfiliadoRemoto.class.getName());
+    }
+    
 
     @Override
     public void Accion(SolicitudAfiliacionBean bean) {
@@ -60,12 +73,12 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
     private void consultarAfiliado(SolicitudAfiliacionBean bean) {
         try {
             Afiliado afiliado = UtilsRest.consultarUsuarioServicioGet(
-                    bean.getObjeto().getTipoDocumento(),
-                    bean.getObjeto().getNumeroDocumento()
+                    bean.getObjeto().getGsAfiliado().getDocumentoTipo(),
+                    bean.getObjeto().getGsAfiliado().getDocumentoNumero()
                   );
             
             if ( Validacion.validarFechaNacimientoPorHabeasData(afiliado.getFechaNacimiento(),
-                    bean.getObjeto().getFechaNacimiento())) {
+                    bean.getObjeto().getGsAfiliado().getFechaNacimiento())) {
                 castEntidadAfiliado(afiliado, bean);
             }
             bean.setHabilitarSeccionResultados(true);
@@ -76,15 +89,30 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
     
     private void guardarAfiliado(SolicitudAfiliacionBean bean) {
         try {
-            if ( validarAusenciaAfiliadoEnDB(bean) ) {
-                bean.getObjeto().setTerminalCrea(bean.getIpTerminalCrea());
-                bean.getObjeto().setUsuarioCrea(bean.getUserCrea());
-                bean.getObjeto().setFechaHoraCrea(new Date());
-               // getAfiliadoActualizacionRemoto().insertar(bean.getObjeto());
+            //if ( validarAusenciaAfiliadoEnDB(bean) ) {
+                
+                GsAfiliado afiliado  = bean.getObjeto().getGsAfiliado();
+                GsSolicitud solitud =  bean.getObjeto();
+                int idAfiliado =  getGsAfiliadoRemoto().insertar(afiliado);
+            
+  
+                solitud.setGsAfiliado(new GsAfiliado(idAfiliado));
+                solitud.setUsuario(new Usuario(2));
+                solitud.setTipo(GsSolicitud.TIPO_SOLICITUD_AFILIACION);
+                solitud.setEstado(GsSolicitud.ESTADO_REGISTRADO);
+                verificarTipoNotificacion(bean);
+
+                solitud.setFechaHoraCrea(new Date());
+                getGsSolicitudRemoto().insertar(solitud);
+                
+                //  bean.getObjeto().setTerminalCrea(bean.getIpTerminalCrea());
+               //   bean.getObjeto().setUsuarioCrea(bean.getUserCrea());
+               //   bean.getObjeto().setFechaHoraCrea(new Date());
+               //getAfiliadoActualizacionRemoto().insertar(bean.getObjeto());
                 bean.addMensaje("Se creo un registro de manera exitosa del afiliado");
-            } else {
-                bean.addMensaje("El afiliado ya se encuentra registrado en la tabla");
-            }
+            //} else {
+            //    bean.addMensaje("El afiliado ya se encuentra registrado en la tabla");
+            //}
            
         } catch (Exception e) {
             bean.addError("Error al guardar un afiliado :" + e.getMessage());
@@ -102,6 +130,27 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
         return afiliadoActualidado;
     }
     
+    private void verificarTipoNotificacion(SolicitudAfiliacionBean bean) {
+        GsSolicitud solicitud = bean.getObjeto();
+        int tipoNotificacion = 0;
+        if (bean.getNotificacionCorreo() && bean.getNotificacionSMS()) {
+            tipoNotificacion = GsSolicitud.TIPO_NOTIFICACION_AMBOS;
+        }
+
+        if (!bean.getNotificacionCorreo() && !bean.getNotificacionSMS()) {
+            tipoNotificacion = GsSolicitud.TIPO_NOTIFICACION_NINGUNA;
+        }
+
+        if (bean.getNotificacionCorreo() && !bean.getNotificacionSMS()) {
+            tipoNotificacion = GsSolicitud.TIPO_NOTIFICACION_EMAIL;
+        }
+
+        if (!bean.getNotificacionCorreo() && bean.getNotificacionSMS()) {
+            tipoNotificacion = GsSolicitud.TIPO_NOTIFICACION_SMS;
+        }
+        solicitud.setNotificacion(tipoNotificacion);
+    }
+
              
     @Override
     public void cargaInicial(SolicitudAfiliacionBean bean) {
@@ -119,6 +168,7 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
     
     private void  castEntidadAfiliado(Afiliado afiliadoService, SolicitudAfiliacionBean bean){
        
+        /*
         SolicitudAfiliacion  afiliado = bean.getObjeto();
         afiliado.setPrimerNombre(afiliadoService.getPrimerNombre());
         afiliado.setSegundoNombre(afiliadoService.getSegundoNombre());
@@ -134,6 +184,16 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
         afiliado.setContratoAfiliado(afiliadoService.getContratoAfiliado());
         afiliado.setCodigoSexo(afiliadoService.getCodigoSexo());
         afiliado.setDescripcionSexo(afiliadoService.getSexoDescripcion());
+        */
+        
+        GsAfiliado afiliado = bean.getObjeto().getGsAfiliado();
+        afiliado.setPrimerNombre(afiliadoService.getPrimerNombre());
+        afiliado.setSegundoNombre(afiliadoService.getSegundoNombre());
+        afiliado.setPrimerApellido(afiliadoService.getPrimerApellido());
+        afiliado.setSegundoApellido(afiliadoService.getSegundoApellido());
+        afiliado.setFechaNacimiento(afiliadoService.getFechaNacimiento());
+
+        
      }
     
     private boolean validarAusenciaAfiliadoEnDB(SolicitudAfiliacionBean bean) {
@@ -143,8 +203,8 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
     private void armarParametroConsultaAfiliadoActualizado(SolicitudAfiliacionBean bean) {
         Map<String, Object> filtros = new HashMap<>();
         bean.getParamConsulta().setFiltros(filtros);
-        bean.getParamConsulta().getFiltros().put("contratoAfiliado", bean.getObjeto().getContratoAfiliado());
-        bean.getParamConsulta().getFiltros().put("direccion", bean.getObjeto().getDireccionAfiliado());
+       // bean.getParamConsulta().getFiltros().put("contratoAfiliado", bean.getObjeto().getContratoAfiliado());
+       // bean.getParamConsulta().getFiltros().put("direccion", bean.getObjeto().getDireccionAfiliado());
     }
     
 }
