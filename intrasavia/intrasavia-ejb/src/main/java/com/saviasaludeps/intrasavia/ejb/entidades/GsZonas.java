@@ -91,7 +91,7 @@ public class GsZonas implements Serializable {
     @JoinColumn(name = "ubicaciones_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Ubicaciones ubicacionesId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gsZonasId")
+    @OneToMany(mappedBy = "gsZonasId")
     private List<GsSolicitudes> gsSolicitudesList;
 
     public GsZonas() {

@@ -9,6 +9,14 @@ import java.io.Serializable;
 import java.util.Date;
 
 public class GsNotificacion implements Serializable {
+    
+    public static final int TIPO_CORREO = 0;
+    public static final int TIPO_SMS = 1;
+    
+    public static final int ESTADO_CREADO = 0;
+    public static final int ESTADO_ENVIADO = 1;
+    public static final int ESTADO_FALLIDO = 2;
+    public static final int ESTADO_CANCELADO = 3;
 
     private Integer id;
     private int tipo;

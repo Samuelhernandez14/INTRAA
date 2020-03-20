@@ -36,6 +36,7 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "GsZonaUsuarios.findAll", query = "SELECT g FROM GsZonaUsuarios g")
     , @NamedQuery(name = "GsZonaUsuarios.findById", query = "SELECT g FROM GsZonaUsuarios g WHERE g.id = :id")
     , @NamedQuery(name = "GsZonaUsuarios.findByMaeSala", query = "SELECT g FROM GsZonaUsuarios g WHERE g.maeSala = :maeSala")
+    , @NamedQuery(name = "GsZonaUsuarios.findByActivo", query = "SELECT g FROM GsZonaUsuarios g WHERE g.activo = :activo")
     , @NamedQuery(name = "GsZonaUsuarios.findByGestiones", query = "SELECT g FROM GsZonaUsuarios g WHERE g.gestiones = :gestiones")
     , @NamedQuery(name = "GsZonaUsuarios.findByUsuarioCrea", query = "SELECT g FROM GsZonaUsuarios g WHERE g.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "GsZonaUsuarios.findByTerminalCrea", query = "SELECT g FROM GsZonaUsuarios g WHERE g.terminalCrea = :terminalCrea")
@@ -55,6 +56,10 @@ public class GsZonaUsuarios implements Serializable {
     @NotNull
     @Column(name = "mae_sala")
     private int maeSala;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "activo")
+    private boolean activo;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 16)
@@ -98,9 +103,10 @@ public class GsZonaUsuarios implements Serializable {
         this.id = id;
     }
 
-    public GsZonaUsuarios(Integer id, int maeSala, String gestiones, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public GsZonaUsuarios(Integer id, int maeSala, boolean activo, String gestiones, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.maeSala = maeSala;
+        this.activo = activo;
         this.gestiones = gestiones;
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
@@ -121,6 +127,14 @@ public class GsZonaUsuarios implements Serializable {
 
     public void setMaeSala(int maeSala) {
         this.maeSala = maeSala;
+    }
+
+    public boolean getActivo() {
+        return activo;
+    }
+
+    public void setActivo(boolean activo) {
+        this.activo = activo;
     }
 
     public String getGestiones() {

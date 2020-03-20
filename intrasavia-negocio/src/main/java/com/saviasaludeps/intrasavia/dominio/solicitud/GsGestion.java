@@ -10,6 +10,11 @@ import java.io.Serializable;
 
 public class GsGestion implements Serializable{
 
+    public static final int ESTADO_REGISTRADO = 0;
+    public static final int ESTADO_GESTION = 1;
+    public static final int ESTADO_RESUELTO = 2;
+    public static final int ESTADO_RECHAZADO = 3;
+    
     private Integer id;
     private int estado;
     private String descripcion;

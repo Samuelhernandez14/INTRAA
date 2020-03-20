@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.ejb.entidades;
 
 import java.io.Serializable;
+import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -17,6 +18,8 @@ import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.Table;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
@@ -32,7 +35,10 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "GsGestiones.findAll", query = "SELECT g FROM GsGestiones g")
     , @NamedQuery(name = "GsGestiones.findById", query = "SELECT g FROM GsGestiones g WHERE g.id = :id")
     , @NamedQuery(name = "GsGestiones.findByEstado", query = "SELECT g FROM GsGestiones g WHERE g.estado = :estado")
-    , @NamedQuery(name = "GsGestiones.findByDescripcion", query = "SELECT g FROM GsGestiones g WHERE g.descripcion = :descripcion")})
+    , @NamedQuery(name = "GsGestiones.findByDescripcion", query = "SELECT g FROM GsGestiones g WHERE g.descripcion = :descripcion")
+    , @NamedQuery(name = "GsGestiones.findByUsuarioCrea", query = "SELECT g FROM GsGestiones g WHERE g.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "GsGestiones.findByTerminalCrea", query = "SELECT g FROM GsGestiones g WHERE g.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "GsGestiones.findByFechaHoraCrea", query = "SELECT g FROM GsGestiones g WHERE g.fechaHoraCrea = :fechaHoraCrea")})
 public class GsGestiones implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -48,6 +54,21 @@ public class GsGestiones implements Serializable {
     @Size(max = 1024)
     @Column(name = "descripcion")
     private String descripcion;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 128)
+    @Column(name = "usuario_crea")
+    private String usuarioCrea;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 16)
+    @Column(name = "terminal_crea")
+    private String terminalCrea;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "fecha_hora_crea")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaHoraCrea;
     @JoinColumn(name = "gs_solicitudes_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private GsSolicitudes gsSolicitudesId;
@@ -62,9 +83,12 @@ public class GsGestiones implements Serializable {
         this.id = id;
     }
 
-    public GsGestiones(Integer id, int estado) {
+    public GsGestiones(Integer id, int estado, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.estado = estado;
+        this.usuarioCrea = usuarioCrea;
+        this.terminalCrea = terminalCrea;
+        this.fechaHoraCrea = fechaHoraCrea;
     }
 
     public Integer getId() {
@@ -89,6 +113,30 @@ public class GsGestiones implements Serializable {
 
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
+    }
+
+    public String getUsuarioCrea() {
+        return usuarioCrea;
+    }
+
+    public void setUsuarioCrea(String usuarioCrea) {
+        this.usuarioCrea = usuarioCrea;
+    }
+
+    public String getTerminalCrea() {
+        return terminalCrea;
+    }
+
+    public void setTerminalCrea(String terminalCrea) {
+        this.terminalCrea = terminalCrea;
+    }
+
+    public Date getFechaHoraCrea() {
+        return fechaHoraCrea;
+    }
+
+    public void setFechaHoraCrea(Date fechaHoraCrea) {
+        this.fechaHoraCrea = fechaHoraCrea;
     }
 
     public GsSolicitudes getGsSolicitudesId() {
