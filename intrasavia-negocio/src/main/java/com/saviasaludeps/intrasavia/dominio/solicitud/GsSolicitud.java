@@ -25,6 +25,11 @@ public class GsSolicitud implements Serializable {
     public static final int ESTADO_RESUELTO = 2;
     public static final int ESTADO_RECHAZADO = 3;
     
+    public static final int TIPO_NOTIFICACION_NINGUNA = 0;
+    public static final int TIPO_NOTIFICACION_EMAIL   = 1;
+    public static final int TIPO_NOTIFICACION_SMS     = 2;
+    public static final int TIPO_NOTIFICACION_AMBOS   = 3;
+    
     private Integer id;
     private int tipo;
     private String nombre;
@@ -53,7 +58,7 @@ public class GsSolicitud implements Serializable {
     private List<GsNotificacion> listaGsNotificacion;
     private List<GsAdjunto> listaGsAdjuntos;
     private List<GsGestion> listaGsGestiones;
-
+    
     public GsSolicitud() {
     }
 
