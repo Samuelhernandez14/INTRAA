@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.dominio.solicitud;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import java.io.InputStream;
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -227,6 +228,9 @@ public class GsSolicitud implements Serializable {
     }
 
     public List<GsAdjunto> getListaGsAdjuntos() {
+        if(listaGsAdjuntos == null){
+           listaGsAdjuntos = new ArrayList<>();
+        }
         return listaGsAdjuntos;
     }
 
@@ -289,8 +293,8 @@ public class GsSolicitud implements Serializable {
     public void setEnviarCorreo(Boolean enviarCorreo) {
         this.enviarCorreo = enviarCorreo;
     }
-    
 
+  
     @Override
     public String toString() {
         return "GsSolicitud{" + "id=" + id + ", tipo=" + tipo + ", nombre=" + nombre + ", descripcion=" + descripcion + ", observacion=" + observacion + ", estado=" + estado + ", notificacion=" + notificacion + ", contactoTelefono=" + contactoTelefono + ", contactoCelular=" + contactoCelular + ", contactoCorreoElectronico=" + contactoCorreoElectronico + ", respuestaReferencia=" + respuestaReferencia + ", fechaHoraCrea=" + fechaHoraCrea + ", fechaHoraAtiende=" + fechaHoraAtiende + ", usuarioAtiende=" + usuarioAtiende + ", fechaHoraFinaliza=" + fechaHoraFinaliza + ", usuarioFinaliza=" + usuarioFinaliza + ", listaGsNotificacion=" + listaGsNotificacion + ", gsAfiliado=" + gsAfiliado + ", gsZona=" + gsZona + ", usuario=" + usuario + ", listaGsAdjuntos=" + listaGsAdjuntos + ", listaGsGestiones=" + listaGsGestiones + '}';
