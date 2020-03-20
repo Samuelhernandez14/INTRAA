@@ -555,12 +555,12 @@
     </managed-bean>
     
     <managed-bean>
-        <managed-bean-name>solicitudAutorizacionBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.externo.bean.SolicitudAutorizacionBean</managed-bean-class>
+        <managed-bean-name>gsZonaBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.solicitud.bean.GsZonaBean</managed-bean-class>
         <managed-bean-scope>view</managed-bean-scope>
         <managed-property>
-            <property-name>solicitudAutorizacionServicio</property-name>
-            <value>#{solicitudAutorizacionServicio}</value>
+            <property-name>gsZonaServicio</property-name>
+            <value>#{gsZonaServicio}</value>
         </managed-property>
     </managed-bean>
 

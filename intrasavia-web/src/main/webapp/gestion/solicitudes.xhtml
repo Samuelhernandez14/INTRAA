@@ -11,14 +11,14 @@
             <h:form id="frmSolicitudes">
                 <p:toolbar>
                     <f:facet name="left" >
-                        <span title="#{gsZonaBean.modulo.descripcion}">#{gsZonaBean.modulo.nombre}</span>
+                        <span title="#{solicitudBean.modulo.descripcion}">#{solicitudBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{gsZonaBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{gsZonaBean.refrescar()}" icon="ui-icon-refresh"/>
-                        <p:commandButton rendered="#{gsZonaBean.accionCrear}" title="Crear" actionListener="#{gsZonaBean.crear()}" icon="ui-icon-document"/>
+                        <p:commandButton rendered="#{solicitudBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{solicitudBean.refrescar()}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{solicitudBean.accionCrear}" title="Crear" actionListener="#{solicitudBean.crear()}" icon="ui-icon-document"/>
                     </f:facet>
                 </p:toolbar>
-                <p:dataTable var="obj" value="#{gsZonaBean.lazyProyecto}" paginator="true" rows="#{gsZonaBean.tamanoPagina}" 
+                <p:dataTable var="obj" value="#{solicitudBean.lazyProyecto}" paginator="true" rows="#{solicitudBean.tamanoPagina}" 
                              emptyMessage="No se encontraron registros"
                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
@@ -26,13 +26,13 @@
                              widgetVar="tablaWidget"
                              rowKey="#{obj.id}" reflow="true" draggableRows="true">
                     
-                    <p:ajax event="rowReorder" listener="#{gsZonaBean.onRowReorder}" />
+                    <p:ajax event="rowReorder" listener="#{solicitudBean.onRowReorder}" />
                     
                     <p:column headerText="Quien Solicita" filterBy="#{obj.personaSolicitante.id}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{gsZonaBean.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
+                                <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
                             </p:selectOneMenu>
                         </f:facet>
                          <h:outputText value="#{obj.personaSolicitante.nombreCompleto}" title="#{obj.personaSolicitante.nombreCompleto}"/>
@@ -49,17 +49,17 @@
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{gsZonaBean.listaSistemas}" var="sistemas" itemValue="#{sistemas.id}" itemLabel="#{sistemas.nombre}" itemDescription="#{sistemas.descripcion}"/>
+                                <f:selectItems value="#{solicitudBean.listaSistemas}" var="sistemas" itemValue="#{sistemas.id}" itemLabel="#{sistemas.nombre}" itemDescription="#{sistemas.descripcion}"/>
                             </p:selectOneMenu>
                         </f:facet>
-                        <h:outputText value="#{gsZonaBean.getNombreSistema(obj.sistemas.id)}" title="#{obj.sistemas.id}"/>
+                        <h:outputText value="#{solicitudBean.getNombreSistema(obj.sistemas.id)}" title="#{obj.sistemas.id}"/>
                     </p:column>
 
                     <p:column headerText="Tipo" filterBy="#{obj.tipo}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{gsZonaBean.listaTiposSolicitud}" />
+                                <f:selectItems value="#{solicitudBean.listaTiposSolicitud}" />
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{obj.getTipoStr()}" title="#{obj.getTipoStr()}}"/>
@@ -69,7 +69,7 @@
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{gsZonaBean.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
+                                <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{obj.personaAsignada.nombreCompleto}" title="#{obj.personaAsignada.nombreCompleto}"/>
@@ -79,7 +79,7 @@
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{gsZonaBean.getListaPrioridades()}" />
+                                <f:selectItems value="#{solicitudBean.getListaPrioridades()}" />
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{obj.getPrioridadStr()}" title="#{obj.getPrioridadStr()}"/>
@@ -88,10 +88,10 @@
                     <p:column headerText="" filterBy="#{obj.maeEstado}">
                         <f:facet name="filter">
                             <p:selectCheckboxMenu label="Estado Solicitud" onchange="PF('tablaWidget').filter()" scrollHeight="150" styleClass="custom-filter">
-                                <f:selectItems value="#{gsZonaBean.listaTipoEstadoSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud.id}" itemLabel="#{tipoSolicitud.nombre}" itemDescription="#{tipoSolicitud.descripcion}" />
+                                <f:selectItems value="#{solicitudBean.listaTipoEstadoSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud.id}" itemLabel="#{tipoSolicitud.nombre}" itemDescription="#{tipoSolicitud.descripcion}" />
                             </p:selectCheckboxMenu>
                         </f:facet>
-                        <h:outputText value="#{gsZonaBean.getTipoEstadoSolicitud(obj.maeEstado)}" title="#{gsZonaBean.getTipoEstadoSolicitud(obj.maeEstado)}"/>
+                        <h:outputText value="#{solicitudBean.getTipoEstadoSolicitud(obj.maeEstado)}" title="#{solicitudBean.getTipoEstadoSolicitud(obj.maeEstado)}"/>
                     </p:column>
                     
                     <p:column headerText="Orden" sortBy="#{obj.orden}">                        
@@ -108,10 +108,10 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{gsZonaBean.accionVer}" title="Ver" actionListener="#{gsZonaBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{gsZonaBean.accionEditar}" title="Editar" actionListener="#{gsZonaBean.editar(obj.id)}" icon="ui-icon-pencil"/>
-                        <p:commandButton rendered="#{gsZonaBean.accionBorrar}" title="Borrar" action="#{gsZonaBean.borrar(obj.id)}" icon="ui-icon-trash">
-                        <p:commandButton rendered="#{obj.habilitarAutorizacion}" title="Autorizar" actionListener="#{gsZonaBean.verSolicitarAutorizar(obj.id)}" icon="ui-icon-check"/>
+                        <p:commandButton rendered="#{solicitudBean.accionVer}" title="Ver" actionListener="#{solicitudBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{solicitudBean.accionEditar}" title="Editar" actionListener="#{solicitudBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{solicitudBean.accionBorrar}" title="Borrar" action="#{solicitudBean.borrar(obj.id)}" icon="ui-icon-trash">
+                        <p:commandButton rendered="#{obj.habilitarAutorizacion}" title="Autorizar" actionListener="#{solicitudBean.verSolicitarAutorizar(obj.id)}" icon="ui-icon-check"/>
                         <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>
@@ -132,7 +132,7 @@
                                     <p:outputLabel value="Solicitante"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:outputLabel value="#{gsZonaBean.objeto.personaSolicitante.nombreCompleto}" title="#{gsZonaBean.objeto.personaSolicitante.nombreCompleto}" />
+                                    <p:outputLabel value="#{solicitudBean.objeto.personaSolicitante.nombreCompleto}" title="#{solicitudBean.objeto.personaSolicitante.nombreCompleto}" />
                                 </p:column>                            
                             </p:row>
 
@@ -141,7 +141,7 @@
                                     <p:outputLabel value="Jefe Solicitante"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:outputLabel value="#{gsZonaBean.objeto.personaDirectivo.nombreCompleto}" title="#{gsZonaBean.objeto.personaDirectivo.nombreCompleto}" />
+                                    <p:outputLabel value="#{solicitudBean.objeto.personaDirectivo.nombreCompleto}" title="#{solicitudBean.objeto.personaDirectivo.nombreCompleto}" />
                                 </p:column>                            
                             </p:row>
 
@@ -150,7 +150,7 @@
                                     <p:outputLabel value="Sistema"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:outputLabel value="#{gsZonaBean.objeto.sistemas.nombre}" title="#{gsZonaBean.objeto.sistemas.nombre}" />
+                                    <p:outputLabel value="#{solicitudBean.objeto.sistemas.nombre}" title="#{solicitudBean.objeto.sistemas.nombre}" />
                                 </p:column>                            
                             </p:row>
                             
@@ -159,7 +159,7 @@
                                     <p:outputLabel value="Responsable del Sistema"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:outputLabel value="#{gsZonaBean.objeto.personaSistema.nombreCompleto}" title="#{gsZonaBean.objeto.personaSistema.nombreCompleto}" />
+                                    <p:outputLabel value="#{solicitudBean.objeto.personaSistema.nombreCompleto}" title="#{solicitudBean.objeto.personaSistema.nombreCompleto}" />
                                 </p:column>                            
                             </p:row>
                             
@@ -168,7 +168,7 @@
                                     <p:outputLabel value="Persona Asignada"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:outputLabel value="#{gsZonaBean.objeto.personaAsignada.nombreCompleto}" title="#{gsZonaBean.objeto.personaAsignada.nombreCompleto}" />
+                                    <p:outputLabel value="#{solicitudBean.objeto.personaAsignada.nombreCompleto}" title="#{solicitudBean.objeto.personaAsignada.nombreCompleto}" />
                                 </p:column>                            
                             </p:row>
 
@@ -177,7 +177,7 @@
                                     <p:outputLabel value="Prioridad"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:outputLabel value="#{gsZonaBean.objeto.getPrioridadStr()}" title="#{gsZonaBean.objeto.getPrioridadStr()}" />
+                                    <p:outputLabel value="#{solicitudBean.objeto.getPrioridadStr()}" title="#{solicitudBean.objeto.getPrioridadStr()}" />
                                 </p:column>                            
                             </p:row>
 
@@ -186,7 +186,7 @@
                                     <p:outputLabel value="Estado"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:outputLabel value="#{gsZonaBean.getTipoEstadoSolicitud(gsZonaBean.objeto.maeEstado)}" title="#{gsZonaBean.getTipoEstadoSolicitud(gsZonaBean.objeto.maeEstado)}" />
+                                    <p:outputLabel value="#{solicitudBean.getTipoEstadoSolicitud(solicitudBean.objeto.maeEstado)}" title="#{solicitudBean.getTipoEstadoSolicitud(solicitudBean.objeto.maeEstado)}" />
                                 </p:column>                            
                             </p:row>
                             
@@ -195,7 +195,7 @@
                                     <p:outputLabel value="Orden"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:outputLabel value="#{gsZonaBean.objeto.orden}" title="#{gsZonaBean.objeto.orden}" />
+                                    <p:outputLabel value="#{solicitudBean.objeto.orden}" title="#{solicitudBean.objeto.orden}" />
                                 </p:column>                            
                             </p:row>
 
@@ -204,7 +204,7 @@
                                     <p:outputLabel value="Tipo Solicitud"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:outputLabel value="#{gsZonaBean.objeto.tipoStr}" title="#{gsZonaBean.objeto.tipoStr}" />
+                                    <p:outputLabel value="#{solicitudBean.objeto.tipoStr}" title="#{solicitudBean.objeto.tipoStr}" />
                                 </p:column>                            
                             </p:row>
 
@@ -213,7 +213,7 @@
                                     <p:outputLabel value="Nombre Solicitud"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:outputLabel value="#{gsZonaBean.objeto.nombre}" title="#{gsZonaBean.objeto.nombre}" />
+                                    <p:outputLabel value="#{solicitudBean.objeto.nombre}" title="#{solicitudBean.objeto.nombre}" />
                                 </p:column>                            
                             </p:row>
 
@@ -222,7 +222,7 @@
                                     <p:outputLabel value="Que" />
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:inputTextarea disabled="true" label="Que" value="#{gsZonaBean.objeto.que}"  rows="6" style="width: 100%"/>
+                                    <p:inputTextarea disabled="true" label="Que" value="#{solicitudBean.objeto.que}"  rows="6" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -231,7 +231,7 @@
                                     <p:outputLabel value="Para" />
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:inputTextarea disabled="true" label="Para" value="#{gsZonaBean.objeto.para}"  rows="6" style="width: 100%"/>
+                                    <p:inputTextarea disabled="true" label="Para" value="#{solicitudBean.objeto.para}"  rows="6" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -240,7 +240,7 @@
                                     <p:outputLabel value="Como" />
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:inputTextarea disabled="true" label="Como" value="#{gsZonaBean.objeto.como}"  rows="6" style="width: 100%"/>
+                                    <p:inputTextarea disabled="true" label="Como" value="#{solicitudBean.objeto.como}"  rows="6" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -249,7 +249,7 @@
                                     <p:outputLabel value="Criterios de aceptación" />
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:inputTextarea disabled="true" label="Criterios de aceptación" value="#{gsZonaBean.objeto.criteriosAceptacion}"  rows="6" style="width: 100%"/>
+                                    <p:inputTextarea disabled="true" label="Criterios de aceptación" value="#{solicitudBean.objeto.criteriosAceptacion}"  rows="6" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -258,19 +258,19 @@
                                     <p:outputLabel value="Procesos Afectados" />
                                 </p:column>
                                 <p:column colspan="3">
-                                     <p:inputTextarea disabled="true" label="Procesos Afectados" value="#{gsZonaBean.objeto.procesosAfectados}"  rows="6" style="width: 100%"/>
+                                     <p:inputTextarea disabled="true" label="Procesos Afectados" value="#{solicitudBean.objeto.procesosAfectados}"  rows="6" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
                             <p:row>
                                 <p:column  colspan="4">
-                                    <h:outputText value="#{gsZonaBean.objeto.datosCreacion}" />
+                                    <h:outputText value="#{solicitudBean.objeto.datosCreacion}" />
                                 </p:column>
                             </p:row>
 
-                            <p:row rendered="#{gsZonaBean.objeto.datosModificacion != ''}">
+                            <p:row rendered="#{solicitudBean.objeto.datosModificacion != ''}">
                                 <p:column colspan="6">
-                                    <h:outputText value="#{gsZonaBean.objeto.datosModificacion}" />
+                                    <h:outputText value="#{solicitudBean.objeto.datosModificacion}" />
                                 </p:column>
                             </p:row>
 
@@ -298,7 +298,7 @@
                                     <p:outputLabel value="Solicitante"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:outputLabel value="#{gsZonaBean.objeto.personaSolicitante.nombreCompleto}" title="#{gsZonaBean.objeto.personaSolicitante.nombreCompleto}" />
+                                    <p:outputLabel value="#{solicitudBean.objeto.personaSolicitante.nombreCompleto}" title="#{solicitudBean.objeto.personaSolicitante.nombreCompleto}" />
                                 </p:column>                            
                             </p:row>
 
@@ -307,7 +307,7 @@
                                     <p:outputLabel value="Jefe Solicitante"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:outputLabel value="#{gsZonaBean.objeto.personaDirectivo.nombreCompleto}" title="#{gsZonaBean.objeto.personaDirectivo.nombreCompleto}" />
+                                    <p:outputLabel value="#{solicitudBean.objeto.personaDirectivo.nombreCompleto}" title="#{solicitudBean.objeto.personaDirectivo.nombreCompleto}" />
                                 </p:column>                            
                             </p:row>
 
@@ -316,7 +316,7 @@
                                     <p:outputLabel value="Sistema"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:outputLabel value="#{gsZonaBean.objeto.sistemas.nombre}" title="#{gsZonaBean.objeto.sistemas.nombre}" />
+                                    <p:outputLabel value="#{solicitudBean.objeto.sistemas.nombre}" title="#{solicitudBean.objeto.sistemas.nombre}" />
                                 </p:column>                            
                             </p:row>
                             
@@ -325,7 +325,7 @@
                                     <p:outputLabel value="Responsable del Sistema"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:outputLabel value="#{gsZonaBean.objeto.personaSistema.nombreCompleto}" title="#{gsZonaBean.objeto.personaSistema.nombreCompleto}" />
+                                    <p:outputLabel value="#{solicitudBean.objeto.personaSistema.nombreCompleto}" title="#{solicitudBean.objeto.personaSistema.nombreCompleto}" />
                                 </p:column>                            
                             </p:row>
                             
@@ -334,7 +334,7 @@
                                     <p:outputLabel value="Persona Asignada"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:outputLabel value="#{gsZonaBean.objeto.personaAsignada.nombreCompleto}" title="#{gsZonaBean.objeto.personaAsignada.nombreCompleto}" />
+                                    <p:outputLabel value="#{solicitudBean.objeto.personaAsignada.nombreCompleto}" title="#{solicitudBean.objeto.personaAsignada.nombreCompleto}" />
                                 </p:column>                            
                             </p:row>
 
@@ -343,7 +343,7 @@
                                     <p:outputLabel value="Prioridad"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:outputLabel value="#{gsZonaBean.objeto.getPrioridadStr()}" title="#{gsZonaBean.objeto.getPrioridadStr()}" />
+                                    <p:outputLabel value="#{solicitudBean.objeto.getPrioridadStr()}" title="#{solicitudBean.objeto.getPrioridadStr()}" />
                                 </p:column>                            
                             </p:row>
 
@@ -352,9 +352,9 @@
                                     <p:outputLabel value="Estado Solicitud" for="estadoActualizacion"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                       <p:selectOneMenu id="estadoActualizacion" label="Estado Solicitud" value="#{gsZonaBean.objeto.maeEstado}"  effect="fold" editable="fase" style="width:400px;" required="true" requiredMessage="Estado Solicitud: Este campo es obligatorio.">  
+                                       <p:selectOneMenu id="estadoActualizacion" label="Estado Solicitud" value="#{solicitudBean.objeto.maeEstado}"  effect="fold" editable="fase" style="width:400px;" required="true" requiredMessage="Estado Solicitud: Este campo es obligatorio.">  
                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                           <f:selectItems value="#{gsZonaBean.listaTipoEstadoSolicitudEdicion}" var="tipoSolicitud" itemValue="#{tipoSolicitud.id}" itemLabel="#{tipoSolicitud.nombre}" itemDescription="#{tipoSolicitud.descripcion}"/>
+                                           <f:selectItems value="#{solicitudBean.listaTipoEstadoSolicitudEdicion}" var="tipoSolicitud" itemValue="#{tipoSolicitud.id}" itemLabel="#{tipoSolicitud.nombre}" itemDescription="#{tipoSolicitud.descripcion}"/>
                                        </p:selectOneMenu>
                                 </p:column>                              
                             </p:row>
@@ -364,7 +364,7 @@
                                     <p:outputLabel value="Tipo Solicitud"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:outputLabel value="#{gsZonaBean.objeto.tipoStr}" title="#{gsZonaBean.objeto.tipoStr}" />
+                                    <p:outputLabel value="#{solicitudBean.objeto.tipoStr}" title="#{solicitudBean.objeto.tipoStr}" />
                                 </p:column>                            
                             </p:row>
 
@@ -373,7 +373,7 @@
                                     <p:outputLabel value="Nombre Solicitud"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:outputLabel value="#{gsZonaBean.objeto.nombre}" title="#{gsZonaBean.objeto.nombre}" />
+                                    <p:outputLabel value="#{solicitudBean.objeto.nombre}" title="#{solicitudBean.objeto.nombre}" />
                                 </p:column>                            
                             </p:row>
                             
@@ -382,7 +382,7 @@
                                     <p:outputLabel value="Descripción Cambio Estado" for="descripcionCambio"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:inputTextarea id="descripcionCambio" label="Descripción Cambio Estado" value="#{gsZonaBean.objeto.solicitudHistorico.descripcion}"  rows="6" style="width: 100%" required="true" requiredMessage="Descripción Cambio Estado: Este campo es obligatorio."/>
+                                    <p:inputTextarea id="descripcionCambio" label="Descripción Cambio Estado" value="#{solicitudBean.objeto.solicitudHistorico.descripcion}"  rows="6" style="width: 100%" required="true" requiredMessage="Descripción Cambio Estado: Este campo es obligatorio."/>
                                 </p:column>                            
                             </p:row>
 
@@ -391,7 +391,7 @@
                                     <p:outputLabel value="Que" />
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:inputTextarea disabled="true" label="Que" value="#{gsZonaBean.objeto.que}"  rows="6" style="width: 100%"/>
+                                    <p:inputTextarea disabled="true" label="Que" value="#{solicitudBean.objeto.que}"  rows="6" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -400,7 +400,7 @@
                                     <p:outputLabel value="Para" />
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:inputTextarea disabled="true" label="Para" value="#{gsZonaBean.objeto.para}"  rows="6" style="width: 100%"/>
+                                    <p:inputTextarea disabled="true" label="Para" value="#{solicitudBean.objeto.para}"  rows="6" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -409,7 +409,7 @@
                                     <p:outputLabel value="Como" />
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:inputTextarea disabled="true" label="Como" value="#{gsZonaBean.objeto.como}"  rows="6" style="width: 100%"/>
+                                    <p:inputTextarea disabled="true" label="Como" value="#{solicitudBean.objeto.como}"  rows="6" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -418,7 +418,7 @@
                                     <p:outputLabel value="Criterios de aceptación" />
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:inputTextarea disabled="true" label="Criterios de aceptación" value="#{gsZonaBean.objeto.criteriosAceptacion}"  rows="6" style="width: 100%"/>
+                                    <p:inputTextarea disabled="true" label="Criterios de aceptación" value="#{solicitudBean.objeto.criteriosAceptacion}"  rows="6" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -427,7 +427,7 @@
                                     <p:outputLabel value="Procesos Afectados" />
                                 </p:column>
                                 <p:column colspan="3">
-                                     <p:inputTextarea disabled="true" label="Procesos Afectados" value="#{gsZonaBean.objeto.procesosAfectados}"  rows="6" style="width: 100%"/>
+                                     <p:inputTextarea disabled="true" label="Procesos Afectados" value="#{solicitudBean.objeto.procesosAfectados}"  rows="6" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -436,7 +436,7 @@
                                     <p:column colspan="4" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
                                             <p:commandButton value="Cambiar Estado" type="button" onclick="cambiarEstadoRemote()" validateClient="true"/>
-                                            <p:remoteCommand name="cambiarEstadoRemote" action="#{gsZonaBean.modificarEstado}" update="panelActualizarEstado" />
+                                            <p:remoteCommand name="cambiarEstadoRemote" action="#{solicitudBean.modificarEstado}" update="panelActualizarEstado" />
                                             <p:commandButton value="Salir" type="button" onclick="PF('dialogoActualizarEstado').hide()" immediate="true"/>
                                         </h:panelGroup>
                                     </p:column>
@@ -457,10 +457,10 @@
                                     <p:outputLabel value="Persona Solicitante" for="solicitanteCreacion"/>
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="solicitanteCreacion" label="Persona Solicitante" value="#{gsZonaBean.objeto.personaSolicitante}" converter="personaConverterSolicitante" effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Persona Solicitante: Este campo es obligatorio.">  
+                                    <p:selectOneMenu id="solicitanteCreacion" label="Persona Solicitante" value="#{solicitudBean.objeto.personaSolicitante}" converter="personaConverterSolicitante" effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Persona Solicitante: Este campo es obligatorio.">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                        <f:selectItems value="#{gsZonaBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
-                                        <p:ajax listener="#{gsZonaBean.autoCompletarJefeSistema()}" update="jefeSolCreacion" />
+                                        <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
+                                        <p:ajax listener="#{solicitudBean.autoCompletarJefeSistema()}" update="jefeSolCreacion" />
                                     </p:selectOneMenu>
                                 </p:column>    
                                 
@@ -468,9 +468,9 @@
                                     <p:outputLabel value="Jefe Solicitante" for="jefeSolCreacion"/>
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="jefeSolCreacion" label="Jefe Solicitante" value="#{gsZonaBean.objeto.personaDirectivo}" converter="personaConverterSolicitante" effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Jefe Solicitante: Este campo es obligatorio.">  
+                                    <p:selectOneMenu id="jefeSolCreacion" label="Jefe Solicitante" value="#{solicitudBean.objeto.personaDirectivo}" converter="personaConverterSolicitante" effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Jefe Solicitante: Este campo es obligatorio.">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                        <f:selectItems value="#{gsZonaBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
+                                        <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
                                     </p:selectOneMenu>
                                 </p:column>                                  
                             </p:row>
@@ -480,19 +480,19 @@
                                     <p:outputLabel value="Sistema" for="sistemaCreacion"/>
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="sistemaCreacion" label="Sistema" value="#{gsZonaBean.objeto.sistemas}" converter="sistemaConverterSolicitante" effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Sistema: Este campo es obligatorio.">  
+                                    <p:selectOneMenu id="sistemaCreacion" label="Sistema" value="#{solicitudBean.objeto.sistemas}" converter="sistemaConverterSolicitante" effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Sistema: Este campo es obligatorio.">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                        <f:selectItems value="#{gsZonaBean.listaSistemas}" var="sistema" itemValue="#{sistema}" itemLabel="#{sistema.nombre}" itemDescription="#{sistema.nombre}"/>
-                                        <p:ajax listener="#{gsZonaBean.autoCompletarResponsableSistema()}" update="responsableCreacion,asignadoSistemaCreacion" />
+                                        <f:selectItems value="#{solicitudBean.listaSistemas}" var="sistema" itemValue="#{sistema}" itemLabel="#{sistema.nombre}" itemDescription="#{sistema.nombre}"/>
+                                        <p:ajax listener="#{solicitudBean.autoCompletarResponsableSistema()}" update="responsableCreacion,asignadoSistemaCreacion" />
                                     </p:selectOneMenu>
                                 </p:column>    
                                  <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Responsable Sistema" for="responsableCreacion"/>
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="responsableCreacion" label="Responsable Sistema" value="#{gsZonaBean.objeto.personaSistema}" converter="personaConverterSolicitante" effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Responsable Sistema: Este campo es obligatorio.">  
+                                    <p:selectOneMenu id="responsableCreacion" label="Responsable Sistema" value="#{solicitudBean.objeto.personaSistema}" converter="personaConverterSolicitante" effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Responsable Sistema: Este campo es obligatorio.">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                        <f:selectItems value="#{gsZonaBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
+                                        <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
                                     </p:selectOneMenu>
                                 </p:column>  
                             </p:row>
@@ -503,18 +503,18 @@
                                     <p:outputLabel value="Persona Asignada" for="asignadoSistemaCreacion"/>
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="asignadoSistemaCreacion" label="Persona Asignada" value="#{gsZonaBean.objeto.personaAsignada}" converter="personaConverterSolicitante" effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Persona Asignada: Este campo es obligatorio.">  
+                                    <p:selectOneMenu id="asignadoSistemaCreacion" label="Persona Asignada" value="#{solicitudBean.objeto.personaAsignada}" converter="personaConverterSolicitante" effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Persona Asignada: Este campo es obligatorio.">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                        <f:selectItems value="#{gsZonaBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
+                                        <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
                                     </p:selectOneMenu>
                                 </p:column>   
                                  <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Prioridad" for="prioridadCreacion"/>
                                 </p:column>
                                 <p:column>                          
-                                    <p:selectOneMenu id="prioridadCreacion" label="Prioridadd" value="#{gsZonaBean.objeto.prioridad}"  effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Prioridad: Este campo es obligatorio.">  
+                                    <p:selectOneMenu id="prioridadCreacion" label="Prioridadd" value="#{solicitudBean.objeto.prioridad}"  effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Prioridad: Este campo es obligatorio.">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                        <f:selectItems value="#{gsZonaBean.listaPrioridades}" var="prioridad" itemValue="#{prioridad}"/>
+                                        <f:selectItems value="#{solicitudBean.listaPrioridades}" var="prioridad" itemValue="#{prioridad}"/>
                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>
@@ -524,16 +524,16 @@
                                     <p:outputLabel value="Nombre Solicitud" for="nombre" />
                                 </p:column>
                                 <p:column>
-                                    <p:inputText id="nombre" label="Nombre Solicitud" value="#{gsZonaBean.objeto.nombre}" size="30" maxlength="45" required="true" requiredMessage="Nombre Solicitud: Este campo es obligatorio.">
+                                    <p:inputText id="nombre" label="Nombre Solicitud" value="#{solicitudBean.objeto.nombre}" size="30" maxlength="45" required="true" requiredMessage="Nombre Solicitud: Este campo es obligatorio.">
                                     </p:inputText>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Tipo Solicitud" for="tipoSolicitudCreacion"/>
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="tipoSolicitudCreacion" label="Tipo Solicitud" value="#{gsZonaBean.objeto.tipo}"  effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Tipo Solicitud: Este campo es obligatorio.">  
+                                    <p:selectOneMenu id="tipoSolicitudCreacion" label="Tipo Solicitud" value="#{solicitudBean.objeto.tipo}"  effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Tipo Solicitud: Este campo es obligatorio.">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                        <f:selectItems value="#{gsZonaBean.listaTiposSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud}"/>
+                                        <f:selectItems value="#{solicitudBean.listaTiposSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud}"/>
                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>
@@ -543,7 +543,7 @@
                                     <p:outputLabel value="Que" for="queCreacion"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:inputTextarea id="queCreacion" label="Que" value="#{gsZonaBean.objeto.que}" maxlength="2048" cols="100" required="true" requiredMessage="Que: Este campo es obligatorio."/>
+                                    <p:inputTextarea id="queCreacion" label="Que" value="#{solicitudBean.objeto.que}" maxlength="2048" cols="100" required="true" requiredMessage="Que: Este campo es obligatorio."/>
                                 </p:column>
                             </p:row>
 
@@ -552,7 +552,7 @@
                                     <p:outputLabel value="Para" for="paraCreacion"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:inputTextarea id="paraCreacion" label="Para" value="#{gsZonaBean.objeto.para}" maxlength="2048" cols="100" required="true" requiredMessage="Para: Este campo es obligatorio."/>
+                                    <p:inputTextarea id="paraCreacion" label="Para" value="#{solicitudBean.objeto.para}" maxlength="2048" cols="100" required="true" requiredMessage="Para: Este campo es obligatorio."/>
                                 </p:column>
                             </p:row>
 
@@ -561,7 +561,7 @@
                                     <p:outputLabel value="Como" for="comoCreacion"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:inputTextarea id="comoCreacion" label="Como" value="#{gsZonaBean.objeto.como}" maxlength="4096" cols="100" required="true" requiredMessage="Como: Este campo es obligatorio." />
+                                    <p:inputTextarea id="comoCreacion" label="Como" value="#{solicitudBean.objeto.como}" maxlength="4096" cols="100" required="true" requiredMessage="Como: Este campo es obligatorio." />
                                 </p:column>
                             </p:row>
 
@@ -570,7 +570,7 @@
                                     <p:outputLabel value="Criterios Aceptación" for="criteriosCreacion"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:inputTextarea id="criteriosCreacion" label="Criterios Aceptación" value="#{gsZonaBean.objeto.criteriosAceptacion}" maxlength="2048" cols="100"/>
+                                    <p:inputTextarea id="criteriosCreacion" label="Criterios Aceptación" value="#{solicitudBean.objeto.criteriosAceptacion}" maxlength="2048" cols="100"/>
                                 </p:column>
                             </p:row>
 
@@ -579,7 +579,7 @@
                                     <p:outputLabel value="Procesos Afectados" for="procesoAfectadosCreacion"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:inputTextarea id="procesoAfectadosCreacion" label="Procesos Afectados" value="#{gsZonaBean.objeto.procesosAfectados}" maxlength="1024" cols="100"/>
+                                    <p:inputTextarea id="procesoAfectadosCreacion" label="Procesos Afectados" value="#{solicitudBean.objeto.procesosAfectados}" maxlength="1024" cols="100"/>
                                 </p:column>
                             </p:row>
 
@@ -588,7 +588,7 @@
                                     <p:column colspan="4" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
                                             <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
-                                            <p:remoteCommand name="guardarRemote" action ="#{gsZonaBean.guardar}" update="panelCrear"/>
+                                            <p:remoteCommand name="guardarRemote" action ="#{solicitudBean.guardar}" update="panelCrear"/>
                                             <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
                                         </h:panelGroup>
                                     </p:column>
@@ -610,19 +610,19 @@
                                 <p:outputLabel value="Persona Solicitante" for="solicitanteModificacion"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="solicitanteModificacion" label="Persona Solicitante" value="#{gsZonaBean.objeto.personaSolicitante}" converter="personaConverterSolicitante" effect="fold" editable="fase" style="width:300px;" disabled="#{gsZonaBean.habilitarEdicionPersona()}" required="true" requiredMessage="Persona Solicitante: Este campo es obligatorio.">  
+                                <p:selectOneMenu id="solicitanteModificacion" label="Persona Solicitante" value="#{solicitudBean.objeto.personaSolicitante}" converter="personaConverterSolicitante" effect="fold" editable="fase" style="width:300px;" disabled="#{solicitudBean.habilitarEdicionPersona()}" required="true" requiredMessage="Persona Solicitante: Este campo es obligatorio.">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                    <f:selectItems value="#{gsZonaBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
-                                    <p:ajax listener="#{gsZonaBean.autoCompletarJefeSistema()}" update="jefeSolModificacion" />
+                                    <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
+                                    <p:ajax listener="#{solicitudBean.autoCompletarJefeSistema()}" update="jefeSolModificacion" />
                                 </p:selectOneMenu>
                             </p:column>  
                              <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Jefe Solicitante" for="jefeSolModificacion"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="jefeSolModificacion" label="Jefe Solicitante" value="#{gsZonaBean.objeto.personaDirectivo}" converter="personaConverterSolicitante" disabled="#{gsZonaBean.habilitarEdicionPersona()}" effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Jefe Solicitante: Este campo es obligatorio.">  
+                                <p:selectOneMenu id="jefeSolModificacion" label="Jefe Solicitante" value="#{solicitudBean.objeto.personaDirectivo}" converter="personaConverterSolicitante" disabled="#{solicitudBean.habilitarEdicionPersona()}" effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Jefe Solicitante: Este campo es obligatorio.">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                    <f:selectItems value="#{gsZonaBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
+                                    <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
                                 </p:selectOneMenu>
                             </p:column>  
                         </p:row>
@@ -632,19 +632,19 @@
                                 <p:outputLabel value="Sistema" for="sistemaModificacion"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="sistemaModificacion" label="Sistema" value="#{gsZonaBean.objeto.sistemas}" converter="sistemaConverterSolicitante" effect="fold" editable="false" style="width:300px;" disabled="true" required="true" requiredMessage="Sistema: Este campo es obligatorio." >  
+                                <p:selectOneMenu id="sistemaModificacion" label="Sistema" value="#{solicitudBean.objeto.sistemas}" converter="sistemaConverterSolicitante" effect="fold" editable="false" style="width:300px;" disabled="true" required="true" requiredMessage="Sistema: Este campo es obligatorio." >  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                    <f:selectItems value="#{gsZonaBean.listaSistemas}" var="sistema" itemValue="#{sistema}" itemLabel="#{sistema.nombre}" itemDescription="#{sistema.nombre}"/>
-                                    <p:ajax listener="#{gsZonaBean.autoCompletarResponsableSistema()}" update="responsableModificacion,asignadoSistemaModificacion" />
+                                    <f:selectItems value="#{solicitudBean.listaSistemas}" var="sistema" itemValue="#{sistema}" itemLabel="#{sistema.nombre}" itemDescription="#{sistema.nombre}"/>
+                                    <p:ajax listener="#{solicitudBean.autoCompletarResponsableSistema()}" update="responsableModificacion,asignadoSistemaModificacion" />
                                 </p:selectOneMenu>
                             </p:column>  
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Responsable Sistema" for="responsableModificacion"/>
                             </p:column>
                             <p:column >
-                                <p:selectOneMenu id="responsableModificacion" label="Responsable Sistema" value="#{gsZonaBean.objeto.personaSistema}" converter="personaConverterSolicitante" effect="fold" disabled="#{gsZonaBean.habilitarEdicionPersona()}"  editable="fase" style="width:300px;" required="true" requiredMessage="Responsable Sistema: Este campo es obligatorio.">  
+                                <p:selectOneMenu id="responsableModificacion" label="Responsable Sistema" value="#{solicitudBean.objeto.personaSistema}" converter="personaConverterSolicitante" effect="fold" disabled="#{solicitudBean.habilitarEdicionPersona()}"  editable="fase" style="width:300px;" required="true" requiredMessage="Responsable Sistema: Este campo es obligatorio.">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                    <f:selectItems value="#{gsZonaBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
+                                    <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
                                 </p:selectOneMenu>
                             </p:column>  
                         </p:row>
@@ -654,18 +654,18 @@
                                 <p:outputLabel value="Persona Asignada" for="asignadoSistemaModificacion"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="asignadoSistemaModificacion" label="Persona Asignada" value="#{gsZonaBean.objeto.personaAsignada}" disabled="#{gsZonaBean.habilitarEdicionPersona()}"  converter="personaConverterSolicitante" effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Persona Asignada: Este campo es obligatorio.">  
+                                <p:selectOneMenu id="asignadoSistemaModificacion" label="Persona Asignada" value="#{solicitudBean.objeto.personaAsignada}" disabled="#{solicitudBean.habilitarEdicionPersona()}"  converter="personaConverterSolicitante" effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Persona Asignada: Este campo es obligatorio.">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                    <f:selectItems value="#{gsZonaBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
+                                    <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
                                 </p:selectOneMenu>
                             </p:column>   
                               <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Prioridad" for="prioridadModificacion"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="prioridadModificacion" label="Prioridad" value="#{gsZonaBean.objeto.prioridad}"  effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Prioridad: Este campo es obligatorio.">  
+                                <p:selectOneMenu id="prioridadModificacion" label="Prioridad" value="#{solicitudBean.objeto.prioridad}"  effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Prioridad: Este campo es obligatorio.">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                        <f:selectItems value="#{gsZonaBean.listaPrioridades}" var="prioridad" itemValue="#{prioridad}"/>
+                                        <f:selectItems value="#{solicitudBean.listaPrioridades}" var="prioridad" itemValue="#{prioridad}"/>
                                </p:selectOneMenu>
                             </p:column>
                         </p:row>
@@ -675,27 +675,27 @@
                                 <p:outputLabel value="Nombre Solicitud" for="nombreModificacion" />
                             </p:column>
                             <p:column>
-                                <p:inputText id="nombreModificacion" label="Nombre Solicitud" value="#{gsZonaBean.objeto.nombre}" size="30" maxlength="45" required="true" requiredMessage="Nombre Solicitud: Este campo es obligatorio.">
+                                <p:inputText id="nombreModificacion" label="Nombre Solicitud" value="#{solicitudBean.objeto.nombre}" size="30" maxlength="45" required="true" requiredMessage="Nombre Solicitud: Este campo es obligatorio.">
                                 </p:inputText>
                             </p:column>
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Tipo Solicitud" for="tipoSolicitudModificacion"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="tipoSolicitudModificacion" label="Tipo Solicitud" value="#{gsZonaBean.objeto.tipo}"  effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Tipo Solicitud: Este campo es obligatorio.">  
+                                <p:selectOneMenu id="tipoSolicitudModificacion" label="Tipo Solicitud" value="#{solicitudBean.objeto.tipo}"  effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Tipo Solicitud: Este campo es obligatorio.">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                    <f:selectItems value="#{gsZonaBean.listaTiposSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud}"/>
+                                    <f:selectItems value="#{solicitudBean.listaTiposSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud}"/>
                                 </p:selectOneMenu>
                             </p:column>
                         </p:row>
-                        <p:row rendered="#{gsZonaBean.habilitarEdicionEstado()}">                        
+                        <p:row rendered="#{solicitudBean.habilitarEdicionEstado()}">                        
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Estado Solicitud" for="estadoModificacion"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="estadoModificacion" label="Estado Solicitud" value="#{gsZonaBean.objeto.maeEstado}"  effect="fold" editable="fase" style="width:400px;" required="true" requiredMessage="Estado Solicitud: Este campo es obligatorio.">  
+                                <p:selectOneMenu id="estadoModificacion" label="Estado Solicitud" value="#{solicitudBean.objeto.maeEstado}"  effect="fold" editable="fase" style="width:400px;" required="true" requiredMessage="Estado Solicitud: Este campo es obligatorio.">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                    <f:selectItems value="#{gsZonaBean.listaTipoEstadoSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud.id}" itemLabel="#{tipoSolicitud.nombre}" itemDescription="#{tipoSolicitud.descripcion}"/>
+                                    <f:selectItems value="#{solicitudBean.listaTipoEstadoSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud.id}" itemLabel="#{tipoSolicitud.nombre}" itemDescription="#{tipoSolicitud.descripcion}"/>
                                 </p:selectOneMenu>
                             </p:column>                             
                         </p:row>
@@ -705,7 +705,7 @@
                                 <p:outputLabel value="Que" for="queModificacion"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:inputTextarea id="queModificacion" label="Que" value="#{gsZonaBean.objeto.que}" maxlength="2048"  cols="100" required="true" requiredMessage="Que: Este campo es obligatorio."/>
+                                <p:inputTextarea id="queModificacion" label="Que" value="#{solicitudBean.objeto.que}" maxlength="2048"  cols="100" required="true" requiredMessage="Que: Este campo es obligatorio."/>
                             </p:column>
                         </p:row>
                         
@@ -714,7 +714,7 @@
                                 <p:outputLabel value="Para" for="paraModificacion"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:inputTextarea id="paraModificacion" label="Para" value="#{gsZonaBean.objeto.para}" maxlength="2048"  cols="100" required="true" requiredMessage="Para: Este campo es obligatorio."/>
+                                <p:inputTextarea id="paraModificacion" label="Para" value="#{solicitudBean.objeto.para}" maxlength="2048"  cols="100" required="true" requiredMessage="Para: Este campo es obligatorio."/>
                             </p:column>
                         </p:row>
                         
@@ -723,7 +723,7 @@
                                 <p:outputLabel value="Como" for="comoModificacion"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:inputTextarea id="comoModificacion" label="Como" value="#{gsZonaBean.objeto.como}" maxlength="4096"  cols="100" required="true" requiredMessage="Como: Este campo es obligatorio."/>
+                                <p:inputTextarea id="comoModificacion" label="Como" value="#{solicitudBean.objeto.como}" maxlength="4096"  cols="100" required="true" requiredMessage="Como: Este campo es obligatorio."/>
                             </p:column>
                         </p:row>
                         
@@ -732,7 +732,7 @@
                                 <p:outputLabel value="Criterios Aceptación" for="criteriosModificacion"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:inputTextarea id="criteriosModificacion" label="Criterios Aceptación" value="#{gsZonaBean.objeto.criteriosAceptacion}" maxlength="2048"  cols="100"/>
+                                <p:inputTextarea id="criteriosModificacion" label="Criterios Aceptación" value="#{solicitudBean.objeto.criteriosAceptacion}" maxlength="2048"  cols="100"/>
                             </p:column>
                         </p:row>
                         
@@ -741,7 +741,7 @@
                                 <p:outputLabel value="Procesos Afectados" for="procesoAfectadosModificacion"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:inputTextarea id="procesoAfectadosModificacion" label="Procesos Afectados" value="#{gsZonaBean.objeto.procesosAfectados}" maxlength="1024"  cols="100"/>
+                                <p:inputTextarea id="procesoAfectadosModificacion" label="Procesos Afectados" value="#{solicitudBean.objeto.procesosAfectados}" maxlength="1024"  cols="100"/>
                             </p:column>
                         </p:row>
 
@@ -751,7 +751,7 @@
                                 <p:column colspan="4" style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
                                         <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
-                                        <p:remoteCommand name="modificarRemote" action="#{gsZonaBean.modificar}" update="panelEditar" />
+                                        <p:remoteCommand name="modificarRemote" action="#{solicitudBean.modificar}" update="panelEditar" />
                                         <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
                                     </h:panelGroup>
                                 </p:column>

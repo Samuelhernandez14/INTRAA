@@ -41,7 +41,7 @@ public class GsZonaBean extends Url {
 
     public GsZonaBean() {
         this.objeto = new GsZona();
-        Modulo _mod = super.validarModulo(Modulo.ID_SEDES);
+        Modulo _mod = super.validarModulo(Modulo.ID_SOLICITUD_ZONAS);
         super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
         if (_mod == null) {
             super.redireccionar("/simsa/home.faces");
@@ -140,6 +140,11 @@ public class GsZonaBean extends Url {
         super.setAccion(ACCION_LISTAR);
         procesoFinal();
     }
+    
+    public void refrescar() {
+        super.setAccion(Url.ACCION_LISTAR);
+        getGsZonaServicio().Accion(this);
+    }
 
     public void ver(int _id) {
         getObjeto().setId(_id);
@@ -192,11 +197,6 @@ public class GsZonaBean extends Url {
         super.setAccion(ACCION_BORRAR);
         getGsZonaServicio().Accion(this);
         procesoFinal();
-    }
-    
-    public void refrescar() {
-        super.setAccion(Url.ACCION_LISTAR);
-        getGsZonaServicio().Accion(this);
     }
 
     private void procesoFinal() {

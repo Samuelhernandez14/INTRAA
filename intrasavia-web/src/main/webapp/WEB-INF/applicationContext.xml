@@ -137,10 +137,7 @@
     <bean id="solicitudAfiliacionServicio" class="com.saviasaludeps.intrasavia.web.externo.servicio.SolicitudAfiliacionServicioImpl">
     </bean>
     
-    <bean id="diagnosticoServicio" class="com.saviasaludeps.intrasavia.web.funcion.servicio.DiagnosticoServicioImpl">
-    </bean>
-    
-    <bean id="solicitudAutorizacionServicio" class="com.saviasaludeps.intrasavia.web.externo.servicio.SolicitudAutorizacionServicioImpl">
+    <bean id="gsZonaServicio" class="com.saviasaludeps.intrasavia.web.solicitud.servicio.GsZonaServicioImpl">
     </bean>
     
     <!--bean id="propertyConfigurer"
