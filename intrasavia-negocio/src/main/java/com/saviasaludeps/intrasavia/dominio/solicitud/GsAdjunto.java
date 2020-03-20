@@ -5,10 +5,10 @@
  */
 package com.saviasaludeps.intrasavia.dominio.solicitud;
 
-import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.io.InputStream;
+import java.io.Serializable;
 
-public class GsAdjunto extends Auditoria{
+public class GsAdjunto implements Serializable{
 
     private Integer id;
     private int tipo;
