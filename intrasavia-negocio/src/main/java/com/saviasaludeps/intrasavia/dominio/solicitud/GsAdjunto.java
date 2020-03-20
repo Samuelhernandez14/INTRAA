@@ -17,6 +17,7 @@ public class GsAdjunto extends Auditoria{
     private String archivo;
     private GsSolicitud gsSolicitud;
     private InputStream adjuntoStream;
+    private String extensionAdjunto;
     
     
     public static final int TIPO_ADJUNTO_DOCUMENTO        = 1;
@@ -88,7 +89,14 @@ public class GsAdjunto extends Auditoria{
     public void setAdjuntoStream(InputStream adjuntoStream) {
         this.adjuntoStream = adjuntoStream;
     }
-    
+
+    public String getExtensionAdjunto() {
+        return extensionAdjunto;
+    }
+
+    public void setExtensionAdjunto(String extensionAdjunto) {
+        this.extensionAdjunto = extensionAdjunto;
+    }
 
     @Override
     public String toString() {
