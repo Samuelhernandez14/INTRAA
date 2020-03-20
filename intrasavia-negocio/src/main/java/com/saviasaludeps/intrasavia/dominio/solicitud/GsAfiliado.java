@@ -27,7 +27,12 @@ public class GsAfiliado implements Serializable {
     private Integer residenciaZonaTipo;
     private List<GsSolicitud> listaGsSolicitudes;
     private Ubicacion residenciaUbicacion;
-
+    private String departamentoResidencia;
+    private String viaDireccion;
+    private String numeroDireccion;
+    private String placaDireccion;
+    private String descripcionDireccion;
+    
     public GsAfiliado() {
     }
 
@@ -164,6 +169,49 @@ public class GsAfiliado implements Serializable {
     public void setResidenciaUbicacion(Ubicacion residenciaUbicacion) {
         this.residenciaUbicacion = residenciaUbicacion;
     }
+
+    public String getDepartamentoResidencia() {
+        return departamentoResidencia;
+    }
+
+    public void setDepartamentoResidencia(String departamentoResidencia) {
+        this.departamentoResidencia = departamentoResidencia;
+    }
+
+    public String getViaDireccion() {
+        return viaDireccion;
+    }
+
+    public void setViaDireccion(String viaDireccion) {
+        this.viaDireccion = viaDireccion;
+    }
+
+    public String getNumeroDireccion() {
+        return numeroDireccion;
+    }
+
+    public void setNumeroDireccion(String numeroDireccion) {
+        this.numeroDireccion = numeroDireccion;
+    }
+
+    public String getPlacaDireccion() {
+        return placaDireccion;
+    }
+
+    public void setPlacaDireccion(String placaDireccion) {
+        this.placaDireccion = placaDireccion;
+    }
+
+    public String getDescripcionDireccion() {
+        return descripcionDireccion;
+    }
+
+    public void setDescripcionDireccion(String descripcionDireccion) {
+        this.descripcionDireccion = descripcionDireccion;
+    }
+    
+    
+    
 
     @Override
     public String toString() {
