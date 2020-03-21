@@ -31,6 +31,8 @@ public class GsSolicitud implements Serializable {
     public static final int TIPO_NOTIFICACION_SMS     = 2;
     public static final int TIPO_NOTIFICACION_AMBOS   = 3;
     
+    public static final int USUARIO_ID_DEFECTO   = 2;
+    
     private Integer id;
     private int tipo;
     private String nombre;
