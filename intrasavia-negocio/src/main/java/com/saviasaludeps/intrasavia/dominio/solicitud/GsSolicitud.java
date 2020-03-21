@@ -6,7 +6,9 @@
 package com.saviasaludeps.intrasavia.dominio.solicitud;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
+import java.io.InputStream;
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -23,6 +25,13 @@ public class GsSolicitud implements Serializable {
     public static final int ESTADO_GESTION = 1;
     public static final int ESTADO_RESUELTO = 2;
     public static final int ESTADO_RECHAZADO = 3;
+    
+    public static final int TIPO_NOTIFICACION_NINGUNA = 0;
+    public static final int TIPO_NOTIFICACION_EMAIL   = 1;
+    public static final int TIPO_NOTIFICACION_SMS     = 2;
+    public static final int TIPO_NOTIFICACION_AMBOS   = 3;
+    
+    public static final int USUARIO_ID_DEFECTO   = 2;
     
     private Integer id;
     private int tipo;
@@ -43,10 +52,16 @@ public class GsSolicitud implements Serializable {
     private GsAfiliado gsAfiliado;
     private GsZona gsZona;
     private Usuario usuario;
+    private Boolean tramiteInterno;
+    private InputStream adjuntoDocumento;
+    private InputStream adjuntoHistoriaClinica;
+    private InputStream adjuntoFormula;
+    private Boolean enviarMensaje;
+    private Boolean enviarCorreo;
     private List<GsNotificacion> listaGsNotificacion;
     private List<GsAdjunto> listaGsAdjuntos;
     private List<GsGestion> listaGsGestiones;
-
+    
     public GsSolicitud() {
     }
 
@@ -215,6 +230,9 @@ public class GsSolicitud implements Serializable {
     }
 
     public List<GsAdjunto> getListaGsAdjuntos() {
+        if(listaGsAdjuntos == null){
+           listaGsAdjuntos = new ArrayList<>();
+        }
         return listaGsAdjuntos;
     }
 
@@ -230,6 +248,55 @@ public class GsSolicitud implements Serializable {
         this.listaGsGestiones = listaGsGestiones;
     }
 
+    public Boolean getTramiteInterno() {
+        return tramiteInterno;
+    }
+
+    public void setTramiteInterno(Boolean tramiteInterno) {
+        this.tramiteInterno = tramiteInterno;
+    }
+
+    public InputStream getAdjuntoDocumento() {
+        return adjuntoDocumento;
+    }
+
+    public void setAdjuntoDocumento(InputStream adjuntoDocumento) {
+        this.adjuntoDocumento = adjuntoDocumento;
+    }
+
+    public InputStream getAdjuntoHistoriaClinica() {
+        return adjuntoHistoriaClinica;
+    }
+
+    public void setAdjuntoHistoriaClinica(InputStream adjuntoHistoriaClinica) {
+        this.adjuntoHistoriaClinica = adjuntoHistoriaClinica;
+    }
+
+    public InputStream getAdjuntoFormula() {
+        return adjuntoFormula;
+    }
+
+    public void setAdjuntoFormula(InputStream adjuntoFormula) {
+        this.adjuntoFormula = adjuntoFormula;
+    }
+
+    public Boolean getEnviarMensaje() {
+        return enviarMensaje;
+    }
+
+    public void setEnviarMensaje(Boolean enviarMensaje) {
+        this.enviarMensaje = enviarMensaje;
+    }
+
+    public Boolean getEnviarCorreo() {
+        return enviarCorreo;
+    }
+
+    public void setEnviarCorreo(Boolean enviarCorreo) {
+        this.enviarCorreo = enviarCorreo;
+    }
+
+  
     @Override
     public String toString() {
         return "GsSolicitud{" + "id=" + id + ", tipo=" + tipo + ", nombre=" + nombre + ", descripcion=" + descripcion + ", observacion=" + observacion + ", estado=" + estado + ", notificacion=" + notificacion + ", contactoTelefono=" + contactoTelefono + ", contactoCelular=" + contactoCelular + ", contactoCorreoElectronico=" + contactoCorreoElectronico + ", respuestaReferencia=" + respuestaReferencia + ", fechaHoraCrea=" + fechaHoraCrea + ", fechaHoraAtiende=" + fechaHoraAtiende + ", usuarioAtiende=" + usuarioAtiende + ", fechaHoraFinaliza=" + fechaHoraFinaliza + ", usuarioFinaliza=" + usuarioFinaliza + ", listaGsNotificacion=" + listaGsNotificacion + ", gsAfiliado=" + gsAfiliado + ", gsZona=" + gsZona + ", usuario=" + usuario + ", listaGsAdjuntos=" + listaGsAdjuntos + ", listaGsGestiones=" + listaGsGestiones + '}';

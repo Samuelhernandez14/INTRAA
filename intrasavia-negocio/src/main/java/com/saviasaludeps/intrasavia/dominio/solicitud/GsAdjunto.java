@@ -5,9 +5,10 @@
  */
 package com.saviasaludeps.intrasavia.dominio.solicitud;
 
-import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import java.io.InputStream;
+import java.io.Serializable;
 
-public class GsAdjunto extends Auditoria{
+public class GsAdjunto implements Serializable{
 
     private Integer id;
     private int tipo;
@@ -15,6 +16,16 @@ public class GsAdjunto extends Auditoria{
     private String ruta;
     private String archivo;
     private GsSolicitud gsSolicitud;
+    private transient InputStream adjuntoStream;
+    private String extensionAdjunto;
+    
+    
+    public static final int TIPO_ADJUNTO_DOCUMENTO        = 1;
+    public static final int TIPO_ADJUNTO_CERTIFICADO      = 2;
+    public static final int TIPO_ADJUNTO_HISTORIA_CLINICA = 3;
+    public static final int TIPO_ADJUNTO_ORDEN_SERVICIO   = 4;
+    
+
 
     public GsAdjunto() {
     }
@@ -69,6 +80,23 @@ public class GsAdjunto extends Auditoria{
 
     public void setGsSolicitud(GsSolicitud gsSolicitud) {
         this.gsSolicitud = gsSolicitud;
+    }
+  
+    public InputStream getAdjuntoStream() {
+        return adjuntoStream;
+    }
+
+    public void setAdjuntoStream(InputStream adjuntoStream) {
+        this.adjuntoStream = adjuntoStream;
+    }
+    
+
+    public String getExtensionAdjunto() {
+        return extensionAdjunto;
+    }
+
+    public void setExtensionAdjunto(String extensionAdjunto) {
+        this.extensionAdjunto = extensionAdjunto;
     }
 
     @Override

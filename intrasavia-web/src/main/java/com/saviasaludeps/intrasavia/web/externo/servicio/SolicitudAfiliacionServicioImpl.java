@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.web.externo.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.externo.AfiliadoActualizacionRemoto;
 import com.saviasaludeps.intrasavia.web.externo.bean.AfiliadoActualizacionBean;
@@ -15,15 +16,31 @@ import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.dominio.webservices.Afiliado;
 import com.saviasaludeps.intrasavia.web.utilidades.UtilsRest;
 import com.saviasaludeps.intrasavia.dominio.externo.AfiliadoActualizacion;
-import com.saviasaludeps.intrasavia.dominio.externo.SolicitudAfiliacion;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsAdjunto;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsAfiliado;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
+import com.saviasaludeps.intrasavia.negocio.solicitud.GsAdjuntoRemoto;
+import com.saviasaludeps.intrasavia.negocio.solicitud.GsAfiliadoRemoto;
+import com.saviasaludeps.intrasavia.negocio.solicitud.GsSolicitudRemoto;
 import com.saviasaludeps.intrasavia.web.externo.bean.SolicitudAfiliacionBean;
+import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
 import com.saviasaludeps.intrasavia.web.utilidades.Validacion;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import org.apache.commons.io.IOUtils;
 
 /**
  *
@@ -42,6 +59,20 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
     private UbicacionRemoto getUbicacionRemoto() throws Exception {
         return (UbicacionRemoto) RemotoEJB.getEJBRemoto("UbicacionServicio", UbicacionRemoto.class.getName());
     }
+    
+    private GsSolicitudRemoto getGsSolicitudRemoto() throws Exception {
+        return (GsSolicitudRemoto) RemotoEJB.getEJBRemoto("GsSolicitudServicio", GsSolicitudRemoto.class.getName());
+    }
+    
+     private GsAfiliadoRemoto getGsAfiliadoRemoto() throws Exception {
+        return (GsAfiliadoRemoto) RemotoEJB.getEJBRemoto("GsAfiliadoServicio", GsAfiliadoRemoto.class.getName());
+    }
+    
+     
+       private GsAdjuntoRemoto getGsAdjuntoRemoto() throws Exception {
+        return (GsAdjuntoRemoto) RemotoEJB.getEJBRemoto("GsAdjuntoServicio", GsAdjuntoRemoto.class.getName());
+    }
+    
 
     @Override
     public void Accion(SolicitudAfiliacionBean bean) {
@@ -60,12 +91,12 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
     private void consultarAfiliado(SolicitudAfiliacionBean bean) {
         try {
             Afiliado afiliado = UtilsRest.consultarUsuarioServicioGet(
-                    bean.getObjeto().getTipoDocumento(),
-                    bean.getObjeto().getNumeroDocumento()
+                    bean.getObjeto().getGsAfiliado().getDocumentoTipo(),
+                    bean.getObjeto().getGsAfiliado().getDocumentoNumero()
                   );
             
             if ( Validacion.validarFechaNacimientoPorHabeasData(afiliado.getFechaNacimiento(),
-                    bean.getObjeto().getFechaNacimiento())) {
+                    bean.getObjeto().getGsAfiliado().getFechaNacimiento())) {
                 castEntidadAfiliado(afiliado, bean);
             }
             bean.setHabilitarSeccionResultados(true);
@@ -76,19 +107,95 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
     
     private void guardarAfiliado(SolicitudAfiliacionBean bean) {
         try {
-            if ( validarAusenciaAfiliadoEnDB(bean) ) {
-                bean.getObjeto().setTerminalCrea(bean.getIpTerminalCrea());
-                bean.getObjeto().setUsuarioCrea(bean.getUserCrea());
-                bean.getObjeto().setFechaHoraCrea(new Date());
-               // getAfiliadoActualizacionRemoto().insertar(bean.getObjeto());
-                bean.addMensaje("Se creo un registro de manera exitosa del afiliado");
-            } else {
-                bean.addMensaje("El afiliado ya se encuentra registrado en la tabla");
+                 
+            String rutaDescarga = PropApl.getInstance().get(PropApl.RUTA_ADJUNTOS_SOLICITUDES); 
+            
+            if(rutaDescarga == null || rutaDescarga == ""){
+              bean.addError("Error configure la ruta adjunto de solicitudes en tabla parametros");
+              return;
             }
+            
+            GsAfiliado afiliado = bean.getObjeto().getGsAfiliado();
+            GsSolicitud solitud = bean.getObjeto();
+            int idAfiliado = getGsAfiliadoRemoto().insertar(afiliado);
+
+            solitud.setGsAfiliado(new GsAfiliado(idAfiliado));
+            solitud.setUsuario(new Usuario(GsSolicitud.USUARIO_ID_DEFECTO));
+            solitud.setTipo(GsSolicitud.TIPO_SOLICITUD_AFILIACION);
+            solitud.setEstado(GsSolicitud.ESTADO_REGISTRADO);
+            verificarTipoNotificacion(bean);
+
+            solitud.setFechaHoraCrea(new Date());
+            int idSolicitud = getGsSolicitudRemoto().insertar(solitud);
+            StringBuilder sbuilder = new StringBuilder();
+            
+            int indiceCertificados = 1;
+            for (GsAdjunto gsAdjunto : bean.getObjeto().getListaGsAdjuntos()) {
+                String prefijoCertificados = ( gsAdjunto.getTipo() == GsAdjunto.TIPO_ADJUNTO_CERTIFICADO) ?
+                                               "_" + indiceCertificados + "_" :"";
+                String nombre = generarNombreArchivo(afiliado.getDocumentoNumero(), idSolicitud, gsAdjunto, prefijoCertificados );
+                gsAdjunto.setNombre(nombre);
+                gsAdjunto.setGsSolicitud(new GsSolicitud(idSolicitud));
+                gsAdjunto.setRuta(rutaDescarga);
+                boolean esGuardado = guardarAdjuntoEnSistema(rutaDescarga, nombre, gsAdjunto.getAdjuntoStream());
+                if (esGuardado) {
+                    getGsAdjuntoRemoto().insertar(gsAdjunto);
+                }else{
+                    sbuilder.append("El archivo ");
+                    sbuilder.append(gsAdjunto.getArchivo());
+                    sbuilder.append(" no se pudo guardar en disco");
+                }
+               
+                if (gsAdjunto.getTipo() == GsAdjunto.TIPO_ADJUNTO_CERTIFICADO) {
+                    indiceCertificados++;
+                }
+            }
+
+            if(sbuilder.length() > 0){
+              bean.addError(sbuilder.toString());
+            }
+            bean.addMensaje("Se creo un registro de manera exitosa del afiliado");
+
            
         } catch (Exception e) {
             bean.addError("Error al guardar un afiliado :" + e.getMessage());
         }
+    }
+    
+    
+    private String generarNombreArchivo(String numeroDocumento , int  idSolitud ,
+                                        GsAdjunto adjunto, String indice){
+       SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmm");
+       String nombre = numeroDocumento + "_" +
+                       idSolitud + "_" +adjunto.getTipo() + "_" + indice + sdf.format(new Date()) + 
+                       adjunto.getExtensionAdjunto();
+       return nombre;
+    }
+    
+    
+    private boolean guardarAdjuntoEnSistema(String ruta, String nombre, InputStream adjuntoStream) {
+        boolean esArchivoGuardado = false;
+        OutputStream destino = null;
+        try {
+            File archivo = new File(ruta, nombre);
+            destino = new FileOutputStream(archivo);
+            IOUtils.copy(adjuntoStream, destino);
+            IOUtils.closeQuietly(adjuntoStream);
+            IOUtils.closeQuietly(destino);
+            esArchivoGuardado = true;
+        } catch (FileNotFoundException ex) {
+            Logger.getLogger(SolicitudAfiliacionServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+        } catch (IOException ex) {
+            Logger.getLogger(SolicitudAfiliacionServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            try {
+                destino.close();
+            } catch (IOException ex) {
+                Logger.getLogger(SolicitudAfiliacionServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+        
+        return esArchivoGuardado;
     }
     
     private  List<AfiliadoActualizacion> consultarAfiliadoActualizado(SolicitudAfiliacionBean bean){
@@ -102,6 +209,27 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
         return afiliadoActualidado;
     }
     
+    private void verificarTipoNotificacion(SolicitudAfiliacionBean bean) {
+        GsSolicitud solicitud = bean.getObjeto();
+        int tipoNotificacion = 0;
+        if (bean.getNotificacionCorreo() && bean.getNotificacionSMS()) {
+            tipoNotificacion = GsSolicitud.TIPO_NOTIFICACION_AMBOS;
+        }
+
+        if (!bean.getNotificacionCorreo() && !bean.getNotificacionSMS()) {
+            tipoNotificacion = GsSolicitud.TIPO_NOTIFICACION_NINGUNA;
+        }
+
+        if (bean.getNotificacionCorreo() && !bean.getNotificacionSMS()) {
+            tipoNotificacion = GsSolicitud.TIPO_NOTIFICACION_EMAIL;
+        }
+
+        if (!bean.getNotificacionCorreo() && bean.getNotificacionSMS()) {
+            tipoNotificacion = GsSolicitud.TIPO_NOTIFICACION_SMS;
+        }
+        solicitud.setNotificacion(tipoNotificacion);
+    }
+
              
     @Override
     public void cargaInicial(SolicitudAfiliacionBean bean) {
@@ -119,6 +247,7 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
     
     private void  castEntidadAfiliado(Afiliado afiliadoService, SolicitudAfiliacionBean bean){
        
+        /*
         SolicitudAfiliacion  afiliado = bean.getObjeto();
         afiliado.setPrimerNombre(afiliadoService.getPrimerNombre());
         afiliado.setSegundoNombre(afiliadoService.getSegundoNombre());
@@ -134,6 +263,16 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
         afiliado.setContratoAfiliado(afiliadoService.getContratoAfiliado());
         afiliado.setCodigoSexo(afiliadoService.getCodigoSexo());
         afiliado.setDescripcionSexo(afiliadoService.getSexoDescripcion());
+        */
+        
+        GsAfiliado afiliado = bean.getObjeto().getGsAfiliado();
+        afiliado.setPrimerNombre(afiliadoService.getPrimerNombre());
+        afiliado.setSegundoNombre(afiliadoService.getSegundoNombre());
+        afiliado.setPrimerApellido(afiliadoService.getPrimerApellido());
+        afiliado.setSegundoApellido(afiliadoService.getSegundoApellido());
+        afiliado.setFechaNacimiento(afiliadoService.getFechaNacimiento());
+
+        
      }
     
     private boolean validarAusenciaAfiliadoEnDB(SolicitudAfiliacionBean bean) {
@@ -143,8 +282,8 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
     private void armarParametroConsultaAfiliadoActualizado(SolicitudAfiliacionBean bean) {
         Map<String, Object> filtros = new HashMap<>();
         bean.getParamConsulta().setFiltros(filtros);
-        bean.getParamConsulta().getFiltros().put("contratoAfiliado", bean.getObjeto().getContratoAfiliado());
-        bean.getParamConsulta().getFiltros().put("direccion", bean.getObjeto().getDireccionAfiliado());
+       // bean.getParamConsulta().getFiltros().put("contratoAfiliado", bean.getObjeto().getContratoAfiliado());
+       // bean.getParamConsulta().getFiltros().put("direccion", bean.getObjeto().getDireccionAfiliado());
     }
     
 }
