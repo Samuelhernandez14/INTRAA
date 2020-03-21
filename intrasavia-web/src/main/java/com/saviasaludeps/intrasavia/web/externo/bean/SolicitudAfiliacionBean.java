@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.web.externo.bean;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.externo.AfiliadoActualizacion;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsAdjunto;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAfiliado;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
 import com.saviasaludeps.intrasavia.web.externo.servicio.SolicitudAfiliacionServicioIface;
@@ -237,6 +238,12 @@ public class SolicitudAfiliacionBean extends Url {
             return;
          }
          */
+      
+        if (!validarExistenciaAdjunto(this.getObjeto().getListaGsAdjuntos())) {
+            this.addError("Se debe anexar el soporte de un documento ");
+            generarMensajes();
+            return;
+        }
         
         if (!validarNotificacionSMS()) {
             this.addError("La notificación SMS requiere Celular");
@@ -266,8 +273,8 @@ public class SolicitudAfiliacionBean extends Url {
     }
 
     public void limpiarFormularioBusqueda() {
-        this.getObjeto().getGsAfiliado().setDocumentoNumero("");
-        this.getObjeto().getGsAfiliado().setDocumentoTipo("");
+        this.getObjeto().getGsAfiliado().setDocumentoNumero(null);
+        this.getObjeto().getGsAfiliado().setDocumentoTipo(null);
         this.getObjeto().getGsAfiliado().setFechaNacimiento(null);
         this.setHabilitarSeccionResultados(false);
         RequestContext.getCurrentInstance().update("frmSolicitudAfiliado");
@@ -277,14 +284,16 @@ public class SolicitudAfiliacionBean extends Url {
     }
 
     public void limpiarFormulario() {
-        this.getObjeto().getGsAfiliado().setDocumentoNumero("");
-        this.getObjeto().getGsAfiliado().setDocumentoTipo("");
+        this.getObjeto().getGsAfiliado().setDocumentoNumero(null);
+        this.getObjeto().getGsAfiliado().setDocumentoTipo(null);
         this.getObjeto().getGsAfiliado().setFechaNacimiento(null);
         limpiarDatosEncontrados();
         limpiarFormularioDatosInsertar();
         this.setHabilitarSeccionResultados(false);
         this.setNotificacionCorreo(false);
         this.setNotificacionSMS(false);
+        this.getObjeto().setAdjuntoDocumento(null);
+        this.getObjeto().setListaGsAdjuntos(new ArrayList<>());
         RequestContext.getCurrentInstance().update("frmSolicitudAfiliado");
         RequestContext.getCurrentInstance().reset("frmSolicitudAfiliado");
         RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
@@ -347,16 +356,17 @@ public class SolicitudAfiliacionBean extends Url {
        return esValido;
     }
     
-    private boolean validarLongitudDireccion(){
-       boolean esValido = true;
-       /*
-       if( this.getObjeto().getDireccionVia().trim().length() <= 0){
-           esValido = false;
-       }
-       */
-       return esValido;
+    private boolean validarExistenciaAdjunto(List<GsAdjunto> adjuntos) {
+        boolean esValido = true;
+        if (adjuntos.isEmpty()) {
+            return false;
+        }
+        if (adjuntos.get(0) == null) {
+            esValido = false;
+        }
+        return esValido;
     }
-    
+
     private boolean validarExistenciaUnTelefono(){
        boolean esValido = true;
        /*
@@ -446,36 +456,78 @@ public class SolicitudAfiliacionBean extends Url {
     
     public void handleFileUploadDocumento(FileUploadEvent event) throws IOException {
         try {
-
-            String file = FilenameUtils.getName(event.getFile().getFileName());
-            int i = file.lastIndexOf(".");
-            String ext = file.substring(i, file.length());
-            SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
-            String nombre = "documento_";
-            String filename = nombre + sdf.format(new Date()) + "_" + (1) + ext;
-            InputStream input = event.getFile().getInputstream();
-
-        } catch (IOException e) {
-            this.addError("Error al cargar archivo adjunto caso : " + e.getMessage());
+              InputStream input = event.getFile().getInputstream();
+              String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
+              int indiceExtension = nombreAdjunto.lastIndexOf(".");
+              String extension = nombreAdjunto.substring(indiceExtension, nombreAdjunto.length());
+              GsAdjunto ajunto = new GsAdjunto();
+              ajunto.setArchivo(nombreAdjunto);
+              ajunto.setAdjuntoStream(input);
+              ajunto.setTipo(GsAdjunto.TIPO_ADJUNTO_DOCUMENTO);
+              ajunto.setExtensionAdjunto(extension);
+              this.getObjeto().getListaGsAdjuntos().add(0, ajunto);
+        } catch (Exception e) {
+            this.addError("Error al cargar archivo documento : " + e.getMessage());
             generarMensajes();
         }
     }
     
-     public void handleFileUploadDocumentoCertificador(FileUploadEvent event) throws IOException {
+     public void handleFileUploadDocumentoCertificador1(FileUploadEvent event) throws IOException {
         try {
 
-            String file = FilenameUtils.getName(event.getFile().getFileName());
-            int i = file.lastIndexOf(".");
-            String ext = file.substring(i, file.length());
-            SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
-            String nombre = "documento_";
-            String filename = nombre + sdf.format(new Date()) + "_" + (1) + ext;
-            InputStream input = event.getFile().getInputstream();
+              InputStream input = event.getFile().getInputstream();
+              String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
+              int indiceExtension = nombreAdjunto.lastIndexOf(".");
+              String extension = nombreAdjunto.substring(indiceExtension, nombreAdjunto.length());
+              GsAdjunto ajunto = new GsAdjunto();
+              ajunto.setArchivo(nombreAdjunto);
+              ajunto.setAdjuntoStream(input);
+              ajunto.setTipo(GsAdjunto.TIPO_ADJUNTO_CERTIFICADO);
+              ajunto.setExtensionAdjunto(extension);
+              this.getObjeto().getListaGsAdjuntos().add(1, ajunto);
 
-        } catch (IOException e) {
-            this.addError("Error al cargar archivo adjunto caso : " + e.getMessage());
+        } catch (Exception e) {
+            this.addError("Error al cargar adjunto certificado 1: " + e.getMessage());
             generarMensajes();
         }
     }
+     
+     public void handleFileUploadDocumentoCertificador2(FileUploadEvent event) throws IOException {
+        try {
+              InputStream input = event.getFile().getInputstream();
+              String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
+              int indiceExtension = nombreAdjunto.lastIndexOf(".");
+              String extension = nombreAdjunto.substring(indiceExtension, nombreAdjunto.length());
+              GsAdjunto ajunto = new GsAdjunto();
+              ajunto.setArchivo(nombreAdjunto);
+              ajunto.setAdjuntoStream(input);
+              ajunto.setTipo(GsAdjunto.TIPO_ADJUNTO_CERTIFICADO);
+              ajunto.setExtensionAdjunto(extension);
+              this.getObjeto().getListaGsAdjuntos().add(2, ajunto);
+        } catch (Exception e) {
+            this.addError("Error al cargar adjunto certificado 2: " + e.getMessage());
+            generarMensajes();
+        }
+    }
+     
+    public void handleFileUploadDocumentoCertificador3(FileUploadEvent event) throws IOException {
+        try {
+            InputStream input = event.getFile().getInputstream();
+            String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
+            int indiceExtension = nombreAdjunto.lastIndexOf(".");
+            String extension = nombreAdjunto.substring(indiceExtension, nombreAdjunto.length());
+            GsAdjunto ajunto = new GsAdjunto();
+            ajunto.setArchivo(nombreAdjunto);
+            ajunto.setAdjuntoStream(input);
+            ajunto.setTipo(GsAdjunto.TIPO_ADJUNTO_CERTIFICADO);
+            ajunto.setExtensionAdjunto(extension);
+            this.getObjeto().getListaGsAdjuntos().add(3, ajunto);
+        } catch (Exception e) {
+            this.addError("Error al cargar adjunto certificado 3 : " + e.getMessage());
+            generarMensajes();
+        }
+    }
+     
+    
 
 }
