@@ -16,7 +16,7 @@ public class GsAdjunto implements Serializable{
     private String ruta;
     private String archivo;
     private GsSolicitud gsSolicitud;
-    private InputStream adjuntoStream;
+    private transient InputStream adjuntoStream;
     private String extensionAdjunto;
     
     
@@ -81,7 +81,7 @@ public class GsAdjunto implements Serializable{
     public void setGsSolicitud(GsSolicitud gsSolicitud) {
         this.gsSolicitud = gsSolicitud;
     }
-
+  
     public InputStream getAdjuntoStream() {
         return adjuntoStream;
     }
@@ -89,6 +89,7 @@ public class GsAdjunto implements Serializable{
     public void setAdjuntoStream(InputStream adjuntoStream) {
         this.adjuntoStream = adjuntoStream;
     }
+    
 
     public String getExtensionAdjunto() {
         return extensionAdjunto;
