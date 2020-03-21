@@ -6,10 +6,14 @@
 package com.saviasaludeps.intrasavia.ejb.servicios.solicitud;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
+import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsZona;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsZonaUsuario;
+import com.saviasaludeps.intrasavia.ejb.entidades.GsZonaUsuarios;
 import com.saviasaludeps.intrasavia.ejb.entidades.GsZonas;
 import com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones;
+import com.saviasaludeps.intrasavia.ejb.entidades.Usuarios;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsZonaRemoto;
 import java.util.ArrayList;
@@ -27,28 +31,27 @@ import javax.persistence.NoResultException;
 @Stateless
 @Remote(GsZonaRemoto.class)
 public class GsZonaServicio extends GenericoServicio implements GsZonaRemoto {
-    
+
     @Override
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(s) FROM GsZonas s "
-                    + "WHERE s.empresasId.id = :empresa_id ";
+            String strQuery = "SELECT COUNT(z) FROM GsZonas z "
+                    + "WHERE 1 = 1 ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "nombre":
-                            strQuery += "AND s.nombre LIKE '" + (String) e.getValue() + "%' ";
+                            strQuery += "AND z.nombre LIKE '" + (String) e.getValue() + "%' ";
                             break;
                         case "ubicacion.id":
                             Ubicacion ubi = (Ubicacion) e.getValue();
-                            strQuery += "AND s.ubicacionesId.id = " + ubi.getId() + " ";
+                            strQuery += "AND z.ubicacionesId.id = " + ubi.getId() + " ";
                             break;
                     }
                 }
             }
             cant = (int) (long) getEntityManager().createQuery(strQuery)
-                    .setParameter("empresa_id", paramConsulta.getEmpresaId())
                     .getSingleResult();
         } catch (NoResultException e) {
             cant = 0;
@@ -64,32 +67,31 @@ public class GsZonaServicio extends GenericoServicio implements GsZonaRemoto {
     public List<GsZona> consultarLista(ParamConsulta paramConsulta) throws Exception {
         List<GsZona> listResult = new ArrayList();
         try {
-            String strQuery = "FROM GsZonas s "
-                    + "WHERE s.empresasId.id = :empresa_id ";
+            String strQuery = "FROM GsZonas z "
+                    + "WHERE 1 = 1 ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "nombre":
-                            strQuery += "AND s.nombre LIKE '" + (String) e.getValue() + "%' ";
+                            strQuery += "AND z.nombre LIKE '" + (String) e.getValue() + "%' ";
                             break;
                         case "ubicacion.id":
                             Ubicacion ubi = (Ubicacion) e.getValue();
-                            strQuery += "AND s.ubicacionesId.id = " + ubi.getId() + " ";
+                            strQuery += "AND z.ubicacionesId.id = " + ubi.getId() + " ";
                             break;
                     }
                 }
             }
             strQuery += "ORDER BY ";
             if (paramConsulta.getOrden() != null) {
-                strQuery += "s." + paramConsulta.getOrden() + " "
+                strQuery += "z." + paramConsulta.getOrden() + " "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             } else {
-                strQuery += "s.nombre ASC";
+                strQuery += "z.nombre ASC";
             }
             List<GsZonas> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
-                    .setParameter("empresa_id", paramConsulta.getEmpresaId())
                     .getResultList();
             for (GsZonas per : list) {
                 listResult.add(castEntidadNegocio(per));
@@ -103,7 +105,7 @@ public class GsZonaServicio extends GenericoServicio implements GsZonaRemoto {
         }
         return listResult;
     }
-    
+
     @Override
     public GsZona consultar(int id) throws Exception {
         GsZona objRes = null;
@@ -136,14 +138,11 @@ public class GsZonaServicio extends GenericoServicio implements GsZonaRemoto {
     }
 
     @Override
-    public void actualizar(GsZona obj) throws Exception{
-        try{
-//            getEntityManager().getTransaction().begin();
-//            getEntityManager().persist(castNegocioEntidad(obj));
-//            getEntityManager().getTransaction().commit();
+    public void actualizar(GsZona obj) throws Exception {
+        try {
             getEntityManager().merge(castNegocioEntidad(obj));
         } catch (NoResultException e) {
-            
+
         } catch (Exception e) {
             Exception(ACTUALIZAR, e);
         } finally {
@@ -169,16 +168,14 @@ public class GsZonaServicio extends GenericoServicio implements GsZonaRemoto {
         }
         return obj;
     }
-    
+
     @Override
-    public List<GsZona> consultarTodas(Integer empresaId) throws Exception {
+    public List<GsZona> consultarTodas() throws Exception {
         List<GsZona> listResult = new ArrayList();
         try {
-            String strQuery = "FROM GsZonas s "
-                    + "WHERE s.empresasId.id = :empresa_id ";
-            strQuery += "ORDER BY s.nombre ASC";
+            String strQuery = "FROM GsZonas z ";
+            strQuery += "ORDER BY z.nombre ASC";
             List<GsZonas> list = getEntityManager().createQuery(strQuery)
-                    .setParameter("empresa_id", empresaId)
                     .getResultList();
             for (GsZonas per : list) {
                 listResult.add(castEntidadNegocio(per));
@@ -192,16 +189,14 @@ public class GsZonaServicio extends GenericoServicio implements GsZonaRemoto {
         }
         return listResult;
     }
-    
+
     @Override
-    public HashMap<Integer, GsZona> consultarTodasHash(Integer empresaId) throws Exception {
+    public HashMap<Integer, GsZona> consultarTodasHash() throws Exception {
         HashMap<Integer, GsZona> hashResult = new HashMap();
         try {
-            String strQuery = "FROM GsZonas s "
-                    + "WHERE s.empresasId.id = :empresa_id ";
-            strQuery += "ORDER BY s.nombre ASC";
+            String strQuery = "FROM GsZonas z ";
+            strQuery += "ORDER BY z.nombre ASC";
             List<GsZonas> list = getEntityManager().createQuery(strQuery)
-                    .setParameter("empresa_id", empresaId)
                     .getResultList();
             for (GsZonas per : list) {
                 GsZona obj = castEntidadNegocio(per);
@@ -217,7 +212,93 @@ public class GsZonaServicio extends GenericoServicio implements GsZonaRemoto {
         return hashResult;
     }
 
-    public static GsZona castEntidadNegocio(GsZonas per){
+    @Override
+    public List<GsZonaUsuario> consultarUsuarios(Integer zonaId) throws Exception {
+        List<GsZonaUsuario> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM GsZonaUsuarios z "
+                    + "WHERE z.gsZonasId.id = :zonaId";
+            strQuery += "ORDER BY z.fechaHoraCrea ASC";
+            List<GsZonaUsuarios> list = getEntityManager().createQuery(strQuery)
+                    .setParameter("zonaId", zonaId)
+                    .getResultList();
+            for (GsZonaUsuarios per : list) {
+                listResult.add(castEntidadNegocioUsuario(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    @Override
+    public GsZonaUsuario consultarUsuario(int id) throws Exception {
+        GsZonaUsuario objRes = null;
+        try {
+            objRes = castEntidadNegocioUsuario((GsZonaUsuarios) getEntityManager().find(GsZonaUsuarios.class, id));
+        } catch (NoResultException e) {
+            objRes = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return objRes;
+    }
+
+    @Override
+    public int insertarUsuario(GsZonaUsuario obj) throws Exception {
+        int _id = 0;
+        try {
+            _id = (int) getEntityManager().merge(castNegocioEntidadUsuario(obj)).getId();
+            obj.setId(_id);
+        } catch (NoResultException e) {
+            _id = 0;
+        } catch (Exception e) {
+            Exception(INSERTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return _id;
+    }
+
+    @Override
+    public void actualizarUsuario(GsZonaUsuario obj) throws Exception {
+        try {
+            getEntityManager().merge(castNegocioEntidadUsuario(obj));
+        } catch (NoResultException e) {
+
+        } catch (Exception e) {
+            Exception(ACTUALIZAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+    }
+
+    @Override
+    public GsZonaUsuario eliminarUsuario(int id) throws Exception {
+        GsZonaUsuario obj = null;
+        try {
+            GsZonaUsuarios ent = getEntityManager().find(GsZonaUsuarios.class, id);
+            if (ent != null) {
+                obj = castEntidadNegocioUsuario(ent);
+                getEntityManager().remove(ent);
+            }
+        } catch (NoResultException e) {
+            obj = null;
+        } catch (Exception e) {
+            Exception(ELIMINAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return obj;
+    }
+
+    public static GsZona castEntidadNegocio(GsZonas per) {
         GsZona obj = new GsZona();
         obj.setId(per.getId());
         obj.setNombre(per.getNombre());
@@ -231,8 +312,9 @@ public class GsZonaServicio extends GenericoServicio implements GsZonaRemoto {
         obj.setTerminalModifica(per.getTerminalModifica());
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
         return obj;
-    }    
-    public static GsZonas castNegocioEntidad(GsZona obj){
+    }
+
+    public static GsZonas castNegocioEntidad(GsZona obj) {
         GsZonas per = new GsZonas();
         per.setId(obj.getId());
         per.setNombre(obj.getNombre());
@@ -241,11 +323,51 @@ public class GsZonaServicio extends GenericoServicio implements GsZonaRemoto {
         //Auditoria
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setTerminalCrea(obj.getTerminalCrea());
-        per.setFechaHoraCrea(obj.getFechaHoraCrea());        
+        per.setFechaHoraCrea(obj.getFechaHoraCrea());
         per.setUsuarioModifica(obj.getUsuarioModifica());
         per.setTerminalModifica(obj.getTerminalModifica());
         per.setFechaHoraModifica(obj.getFechaHoraModifica());
         return per;
     }
-    
+
+    public static GsZonaUsuario castEntidadNegocioUsuario(GsZonaUsuarios per) {
+        GsZonaUsuario obj = new GsZonaUsuario();
+        obj.setId(per.getId());
+        obj.setGsZona(new GsZona(per.getGsZonasId().getId()));
+        obj.setUsuario(
+                new Usuario(
+                        per.getUsuariosId().getId(),
+                        per.getUsuariosId().getUsuario(),
+                        per.getUsuariosId().getNombre()
+                )
+        );
+        obj.setActivo(per.getActivo());
+        obj.setGestiones(per.getGestiones());
+        //Auditoría
+        obj.setUsuarioCrea(per.getUsuarioCrea());
+        obj.setTerminalCrea(per.getTerminalCrea());
+        obj.setFechaHoraCrea(per.getFechaHoraCrea());
+        obj.setUsuarioModifica(per.getUsuarioModifica());
+        obj.setTerminalModifica(per.getTerminalModifica());
+        obj.setFechaHoraModifica(per.getFechaHoraModifica());
+        return obj;
+    }
+
+    public static GsZonaUsuarios castNegocioEntidadUsuario(GsZonaUsuario obj) {
+        GsZonaUsuarios per = new GsZonaUsuarios();
+        per.setId(obj.getId());
+        per.setGsZonasId(new GsZonas(obj.getGsZona().getId()));
+        per.setUsuariosId(new Usuarios(obj.getUsuario().getId()));
+        per.setActivo(obj.getActivo());
+        per.setGestiones(obj.getGestiones());
+        //Auditoria
+        per.setUsuarioCrea(obj.getUsuarioCrea());
+        per.setTerminalCrea(obj.getTerminalCrea());
+        per.setFechaHoraCrea(obj.getFechaHoraCrea());
+        per.setUsuarioModifica(obj.getUsuarioModifica());
+        per.setTerminalModifica(obj.getTerminalModifica());
+        per.setFechaHoraModifica(obj.getFechaHoraModifica());
+        return per;
+    }
+
 }

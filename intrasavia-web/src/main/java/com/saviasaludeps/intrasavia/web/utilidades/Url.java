@@ -99,16 +99,16 @@ public class Url {
             case ACCION_BORRAR:
                 str = "Borrar";
                 break;
-            case ACCION_ADICIONAL_1:
-                str = "ReporteOrdenCompra";
-                break;
+//            case ACCION_ADICIONAL_1:
+//                str = "ReporteOrdenCompra";
+//                break;
         }
         return str;
     }
 
-    public static String getAccionStr(char _accion) {
+    public static String getAccionStr(char accion) {
         String str = "Listar";
-        switch (_accion) {
+        switch (accion) {
             case ACCION_VER:
                 str = "Ver";
                 break;
@@ -127,9 +127,9 @@ public class Url {
             case ACCION_BORRAR:
                 str = "Borrar";
                 break;
-            case ACCION_ADICIONAL_1:
-                str = "ReporteOrdenCompra";
-                break;
+//            case ACCION_ADICIONAL_1:
+//                str = "ReporteOrdenCompra";
+//                break;
         }
         return str;
     }

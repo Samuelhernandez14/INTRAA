@@ -8,7 +8,8 @@
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
         <center>
-            <h:form id="frmSedes">
+
+            <h:form id="frmZonas">
                 <p:toolbar>
                     <f:facet name="left" >
                         <span title="#{gsZonaBean.modulo.descripcion}">#{gsZonaBean.modulo.nombre}</span>
@@ -36,7 +37,7 @@
                     <p:column headerText="Ubicación" filterBy="#{obj.ubicacion.id}">
                         <f:facet name="filter">
                             <p:autoComplete onchange="PF('tablaWidget').filter()" dropdown="false" completeMethod="#{gsZonaBean.completarUbicacion}"
-                                            var="ubica" itemLabel="#{gsZonaBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterSede" forceSelection="true" style="width: 95%;"> 
+                                            var="ubica" itemLabel="#{gsZonaBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterGsZona" forceSelection="true" style="width: 95%;"> 
                             </p:autoComplete>
                         </f:facet>
                         <h:outputText value="#{gsZonaBean.getUbicacionRecursiva(obj.ubicacion.id)}"/>
@@ -58,6 +59,7 @@
                     <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
                 </p:confirmDialog>
             </h:form>
+
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
                 <h:form id="frmVer">
                     <p:panelGrid id="panelVer" style="width: 550px;">
@@ -95,6 +97,7 @@
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
+
             <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
                 <h:form id="frmCrear">
                     <p:panelGrid id="panelCrear">
@@ -121,7 +124,7 @@
                             </p:column>
                             <p:column colspan="3">
                                 <p:autoComplete id="ubicacion" dropdown="false" value="#{gsZonaBean.objeto.ubicacion}" completeMethod="#{gsZonaBean.completarUbicacion}"
-                                                var="ubica" itemLabel="#{gsZonaBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterSede" forceSelection="true" size="60"> 
+                                                var="ubica" itemLabel="#{gsZonaBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterGsZona" forceSelection="true" size="60"> 
                                 </p:autoComplete>
                             </p:column>
                         </p:row>
@@ -137,6 +140,7 @@
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
+
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
                 <h:form id="frmEditar">
                     <p:panelGrid id="panelEditar">
@@ -163,10 +167,67 @@
                             </p:column>
                             <p:column colspan="3">
                                 <p:autoComplete id="ubicacion" dropdown="false" value="#{gsZonaBean.objeto.ubicacion}" completeMethod="#{gsZonaBean.completarUbicacion}"
-                                                var="ubica" itemLabel="#{gsZonaBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterSede" forceSelection="true" size="60"> 
+                                                var="ubica" itemLabel="#{gsZonaBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterGsZona" forceSelection="true" size="60"> 
                                 </p:autoComplete>
                             </p:column>
                         </p:row>
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
+                                    <p:remoteCommand name="modificarRemote" action="#{gsZonaBean.modificar}" update="panelEditar" />
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
+                <h:form id="frmEditar">
+                    <p:panelGrid id="panelEditar">
+                        <p:toolbar>
+                            <f:facet name="left" >
+                                <span title="#{gsZonaBean.modulo.descripcion}">#{gsZonaBean.modulo.nombre}</span>
+                            </f:facet>
+                            <f:facet name="right">
+                                <p:commandButton rendered="#{gsZonaBean.accionAdicional1}" title="Crear" actionListener="#{gsZonaBean.crear}" icon="ui-icon-document"/>
+                            </f:facet>
+                        </p:toolbar>
+                        <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="zona" value="#{gsZonaBean.objeto.listaGsZonaUsuarios}" rowKey="#{zona.id}"
+                                     rows="#{gsZonaBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                                     currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                     paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                     rowsPerPageTemplate="5,10,30,50,100" 
+                                     emptyMessage="No se encontraron registros">
+                            <p:column headerText="Usuario" sortBy="#{zona.usuario.usuario}" filterBy="#{zona.usuario.usuario}">
+                                <h:outputText value="#{obj.nombre}"/>
+                            </p:column>
+                            <p:column headerText="Nombre Usuario" sortBy="#{zona.usuario.nombre}" filterBy="#{zona.usuario.nombre}">
+                                <h:outputText value="#{obj.nombre}"/>
+                            </p:column>
+                            <p:column headerText="Descripción" >
+                                <h:outputText title="#{obj.descripcion}" value="#{obj.descripcion}"/>
+                            </p:column>
+                            <p:column headerText="Ubicación" filterBy="#{obj.ubicacion.id}">
+                                <f:facet name="filter">
+                                    <p:autoComplete onchange="PF('tablaWidget').filter()" dropdown="false" completeMethod="#{gsZonaBean.completarUbicacion}"
+                                                    var="ubica" itemLabel="#{gsZonaBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterGsZona" forceSelection="true" style="width: 95%;"> 
+                                    </p:autoComplete>
+                                </f:facet>
+                                <h:outputText value="#{gsZonaBean.getUbicacionRecursiva(obj.ubicacion.id)}"/>
+                            </p:column>
+                            <p:column style="text-align: center;">
+                                <f:facet name="header">
+                                    <h:outputText value="Acciones"/>
+                                </f:facet>    
+                                <p:commandButton rendered="#{gsZonaBean.accionAdicional1}" title="Editar" actionListener="#{gsZonaBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                                <p:commandButton rendered="#{gsZonaBean.accionAdicional1}" title="Borrar" action="#{gsZonaBean.borrar(obj.id)}" icon="ui-icon-trash">
+                                    <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                                </p:commandButton>
+                            </p:column>
+                        </p:dataTable>
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">

@@ -132,7 +132,7 @@ public class CmRevAutorizacionBean extends Url implements Serializable {
 
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
-        getCmRevAutorizacionServicio().Accion(this);
+//        getCmRevAutorizacionServicio().Accion(this);
         procesoFinal();
     }
 

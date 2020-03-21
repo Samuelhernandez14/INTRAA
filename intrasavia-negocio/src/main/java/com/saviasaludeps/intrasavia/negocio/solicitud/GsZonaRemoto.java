@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.negocio.solicitud;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsZona;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsZonaUsuario;
 import java.util.HashMap;
 import java.util.List;
 
@@ -65,18 +66,57 @@ public interface GsZonaRemoto {
     
     /**
      * Consultar todas las Sedes de una empresa y retornarlas en List
-     * @param empresaId
      * @return
      * @throws Exception 
      */
-    List<GsZona> consultarTodas(Integer empresaId) throws Exception;
+    List<GsZona> consultarTodas() throws Exception;
     
     /**
      * Consultar todas las Sedes de una empresa y retornarlas en Hash
-     * @param empresaId
      * @return
      * @throws Exception 
      */
-    HashMap<Integer, GsZona> consultarTodasHash(Integer empresaId) throws Exception;
+    HashMap<Integer, GsZona> consultarTodasHash() throws Exception;
+    
+    /**
+     * Consulta Usuarios por zonas
+     * @param zonaId
+     * @return
+     * @throws Exception 
+     */
+    List<GsZonaUsuario> consultarUsuarios(Integer zonaId) throws Exception;
+    
+    /**
+     * Consultar ZonaUsuario
+     * @param id
+     * @return
+     * @throws Exception 
+     */
+    GsZonaUsuario consultarUsuario(int id) throws Exception;
+    
+    /**
+     * 
+     * @param obj
+     * @return
+     * @throws Exception 
+     */
+    int insertarUsuario(GsZonaUsuario obj) throws Exception;
+    
+    /**
+     * 
+     * @param obj
+     * @throws Exception 
+     */
+    void actualizarUsuario(GsZonaUsuario obj) throws Exception;
+    
+    /**
+     * 
+     * @param id
+     * @return
+     * @throws Exception 
+     */
+    GsZonaUsuario eliminarUsuario(int id) throws Exception;
+    
+    
     
 }

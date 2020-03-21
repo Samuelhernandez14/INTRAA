@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.web.solicitud.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsZona;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsZonaUsuario;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsZonaRemoto;
 import com.saviasaludeps.intrasavia.web.solicitud.bean.GsZonaBean;
@@ -52,6 +53,9 @@ public class GsZonaServicioImpl extends AccionesBO implements GsZonaServicioIfac
                     break;
                 case Url.ACCION_BORRAR:
                     borrar(bean);
+                    break;
+                case Url.ACCION_ADICIONAL_1:
+                    usuarios(bean);
                     break;
                 default:
                     break;
@@ -117,6 +121,58 @@ public class GsZonaServicioImpl extends AccionesBO implements GsZonaServicioIfac
 
     private void borrar(GsZonaBean bean) {
         try {
+            bean.setObjeto(getGsZonaRemoto().eliminar(bean.getObjeto().getId()));
+            bean.addMensaje("Se eliminó un registro de manera exitosa");
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void usuarios(GsZonaBean bean) {
+        try {
+            switch (bean.getDoAccion()) {
+                case ACCION_LISTAR:
+                    try {
+                        GsZona gsZona = getGsZonaRemoto().consultar(bean.getObjeto().getId());
+                        gsZona.setListaGsZonaUsuarios(getGsZonaRemoto().consultarUsuarios(bean.getObjeto().getId()));
+                        bean.setObjeto(gsZona);
+                    } catch (Exception e) {
+                        bean.addError(e.getMessage());
+                    }
+                    break;
+                case ACCION_CREAR:
+                    bean.setZonaUsuario(new GsZonaUsuario());
+                    break;
+                case ACCION_GUARDAR:
+                    try {
+                        bean.auditoriaGuardar(bean.getZonaUsuario());
+                        bean.getObjeto().setId(getGsZonaRemoto().insertarUsuario(bean.getZonaUsuario()));
+                        bean.addMensaje("Se creo un registro de manera exitosa");
+                    } catch (Exception e) {
+                        bean.addError(e.getMessage());
+                    }
+                    break;
+                case ACCION_EDITAR:
+                    try {
+                        bean.setZonaUsuario(getGsZonaRemoto().consultarUsuario(bean.getZonaUsuario().getId()));
+                    } catch (Exception e) {
+                        bean.addError(e.getMessage());
+                    }
+                    break;
+                case ACCION_MODIFICAR:
+                    bean.auditoriaModificar(bean.getZonaUsuario());
+                    getGsZonaRemoto().actualizarUsuario(bean.getZonaUsuario());
+                    bean.addMensaje("Se actualizó el registro de manera exitosa");
+                    break;
+                case ACCION_BORRAR:
+                    try {
+                        bean.setZonaUsuario(getGsZonaRemoto().eliminarUsuario(bean.getZonaUsuario().getId()));
+                        bean.addMensaje("Se eliminó un registro de manera exitosa");
+                    } catch (Exception e) {
+                        bean.addError(e.getMessage());
+                    }
+                    break;
+            }
             bean.setObjeto(getGsZonaRemoto().eliminar(bean.getObjeto().getId()));
             bean.addMensaje("Se eliminó un registro de manera exitosa");
         } catch (Exception e) {
