@@ -6,19 +6,14 @@
 package com.saviasaludeps.intrasavia.ejb.servicios.solicitud;
 
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAdjunto;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
-import com.saviasaludeps.intrasavia.dominio.solicitud.GsAfiliado;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
 import com.saviasaludeps.intrasavia.ejb.entidades.GsAdjuntos;
-import com.saviasaludeps.intrasavia.ejb.entidades.GsAfiliados;
 import com.saviasaludeps.intrasavia.ejb.entidades.GsSolicitudes;
-import com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsAdjuntoRemoto;
-import com.saviasaludeps.intrasavia.negocio.solicitud.GsAfiliadoRemoto;
 
 import java.util.ArrayList;
 import java.util.List;
