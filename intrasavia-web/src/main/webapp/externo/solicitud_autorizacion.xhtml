@@ -120,8 +120,12 @@
                         </p:column>
 
                         <p:column>
-                            <p:inputText value="#{solicitudAutorizacionBean.objeto.contactoTelefono}" required="true" 
-                                         requiredMessage="Por favor ingrese un número de teléfono" />
+                            <p:inputNumber value="#{solicitudAutorizacionBean.objeto.contactoTelefono}" 
+                                           required="true"
+                                           thousandSeparator=""
+                                           decimalPlaces="0"
+                                           decimalSeparator=""
+                                           requiredMessage="Por favor ingrese un número de teléfono" />
                         </p:column>
 
                         <p:column>
@@ -145,6 +149,9 @@
                             <p:inputNumber value="#{solicitudAutorizacionBean.objeto.contactoCelular}" 
                                            required="#{solicitudAutorizacionBean.objeto.enviarMensaje}" 
                                            requiredMessage="Celular : Este campo es obligatorio." 
+                                           thousandSeparator=""
+                                           decimalPlaces="0"
+                                           decimalSeparator=""
                                            id="txtCelular"/>
                         </p:column>
                         <p:column>

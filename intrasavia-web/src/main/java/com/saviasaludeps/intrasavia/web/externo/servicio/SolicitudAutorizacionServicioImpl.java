@@ -113,7 +113,24 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
                 bean.addError("Error al guardar el afiliado.");
                 return;
             }
-            GsSolicitud gsSolicitud = bean.getObjeto();
+            GsSolicitud gsSolicitud = new GsSolicitud();
+            gsSolicitud.setContactoCelular(bean.getObjeto().getContactoCelular());
+            gsSolicitud.setContactoCorreoElectronico(bean.getObjeto().getContactoCorreoElectronico());
+            gsSolicitud.setContactoTelefono(bean.getObjeto().getContactoTelefono());
+            gsSolicitud.setDescripcion(bean.getObjeto().getDescripcion());
+            gsSolicitud.setEnviarCorreo(bean.getObjeto().getEnviarCorreo());
+            gsSolicitud.setEnviarMensaje(bean.getObjeto().getEnviarMensaje());
+            gsSolicitud.setFechaHoraAtiende(bean.getObjeto().getFechaHoraAtiende());
+            gsSolicitud.setFechaHoraFinaliza(bean.getObjeto().getFechaHoraFinaliza());
+            gsSolicitud.setListaGsAdjuntos(bean.getObjeto().getListaGsAdjuntos());
+            gsSolicitud.setListaGsGestiones(bean.getObjeto().getListaGsGestiones());
+            gsSolicitud.setListaGsNotificacion(bean.getObjeto().getListaGsNotificacion());
+            gsSolicitud.setNombre(bean.getObjeto().getNombre());
+            gsSolicitud.setObservacion(bean.getObjeto().getObservacion());
+            gsSolicitud.setRespuestaReferencia(bean.getObjeto().getRespuestaReferencia());
+            gsSolicitud.setTramiteInterno(bean.getObjeto().getTramiteInterno());
+            gsSolicitud.setUsuarioAtiende(bean.getObjeto().getUsuarioAtiende());
+            gsSolicitud.setUsuarioFinaliza(bean.getObjeto().getUsuarioFinaliza());
 
             gsSolicitud.setGsAfiliado(new GsAfiliado());
             gsSolicitud.getGsAfiliado().setId(idAfiliado);
@@ -190,6 +207,8 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
         nombreDestino.append(fechaActual.get(Calendar.SECOND) < 10 ? "0" : "");
         nombreDestino.append(fechaActual.get(Calendar.SECOND));
         nombreDestino.append(fechaActual.get(Calendar.MILLISECOND));
+        nombreDestino.append(".");
+        nombreDestino.append(adjunto.getExtensionAdjunto());
 
         return Util.reemplazarCaracteresEspeciales(nombreDestino.toString());
     }

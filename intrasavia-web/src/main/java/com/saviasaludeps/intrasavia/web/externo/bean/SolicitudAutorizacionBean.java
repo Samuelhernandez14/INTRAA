@@ -15,6 +15,7 @@ import com.saviasaludeps.intrasavia.dominio.solicitud.GsZona;
 import com.saviasaludeps.intrasavia.web.contrato.bean.ContratoBean;
 import com.saviasaludeps.intrasavia.web.externo.servicio.SolicitudAutorizacionServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import com.saviasaludeps.intrasavia.web.utilidades.Util;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -242,7 +243,6 @@ public class SolicitudAutorizacionBean extends Url {
             generarMensajes();
             return;
         }
-        
 
         super.setAccion(ACCION_GUARDAR);
         this.setIpTerminalCrea(obtenerIpPeticion());
