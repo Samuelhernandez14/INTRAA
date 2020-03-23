@@ -38,6 +38,9 @@ public class GsAfiliado implements Serializable {
     private String placaDireccion;
     private String descripcionDireccion;
     
+    private String atencionUbicacionNombre;
+    private String residenciaUbicacionNombre;
+    
     public GsAfiliado() {
     }
 
@@ -283,8 +286,25 @@ public class GsAfiliado implements Serializable {
     public void setAtencionUbicacion(Ubicacion atencionUbicacion) {
         this.atencionUbicacion = atencionUbicacion;
     }
+
+    public String getAtencionUbicacionNombre() {
+        return atencionUbicacionNombre;
+    }
+
+    public void setAtencionUbicacionNombre(String atencionUbicacionNombre) {
+        this.atencionUbicacionNombre = atencionUbicacionNombre;
+    }
+
+    public String getResidenciaUbicacionNombre() {
+        return residenciaUbicacionNombre;
+    }
+
+    public void setResidenciaUbicacionNombre(String residenciaUbicacionNombre) {
+        this.residenciaUbicacionNombre = residenciaUbicacionNombre;
+    }
     
 
+    
     @Override
     public String toString() {
         return "GsAfiliado{" + "id=" + id + ", documentoTipo=" + documentoTipo + ", documentoNumero=" + documentoNumero + ", documentoFechaExpedicion=" + documentoFechaExpedicion + ", primerNombre=" + primerNombre + ", segundoNombre=" + segundoNombre + ", primerApellido=" + primerApellido + ", segundoApellido=" + segundoApellido + ", fechaNacimiento=" + fechaNacimiento + ", sexo=" + sexo + ", residenciaDireccion=" + residenciaDireccion + ", residenciaObservacion=" + residenciaObservacion + ", residenciaZonaTipo=" + residenciaZonaTipo + ", listaGsSolicitudes=" + listaGsSolicitudes + ", residenciaUbicacion=" + residenciaUbicacion + '}';
