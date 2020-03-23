@@ -24,7 +24,7 @@ public class GsAfiliado implements Serializable {
     private String sexo;
     private String residenciaDireccion;
     private String residenciaObservacion;
-    private Integer residenciaZonaTipo;
+    private String residenciaZonaTipo;
     private List<GsSolicitud> listaGsSolicitudes;
     private Ubicacion residenciaUbicacion;
     private String departamentoResidencia;
@@ -156,11 +156,11 @@ public class GsAfiliado implements Serializable {
         this.residenciaObservacion = residenciaObservacion;
     }
 
-    public Integer getResidenciaZonaTipo() {
+    public String getResidenciaZonaTipo() {
         return residenciaZonaTipo;
     }
 
-    public void setResidenciaZonaTipo(Integer residenciaZonaTipo) {
+    public void setResidenciaZonaTipo(String residenciaZonaTipo) {
         this.residenciaZonaTipo = residenciaZonaTipo;
     }
 

@@ -90,8 +90,9 @@ public class GsAfiliados implements Serializable {
     @Size(max = 256)
     @Column(name = "residencia_direccion")
     private String residenciaDireccion;
+    @Size(max = 16)
     @Column(name = "residencia_zona_tipo")
-    private Integer residenciaZonaTipo;
+    private String residenciaZonaTipo;
     @Size(max = 512)
     @Column(name = "atencion_ubicacion_nombre")
     private String atencionUbicacionNombre;
@@ -207,11 +208,11 @@ public class GsAfiliados implements Serializable {
         this.residenciaDireccion = residenciaDireccion;
     }
 
-    public Integer getResidenciaZonaTipo() {
+    public String getResidenciaZonaTipo() {
         return residenciaZonaTipo;
     }
 
-    public void setResidenciaZonaTipo(Integer residenciaZonaTipo) {
+    public void setResidenciaZonaTipo(String residenciaZonaTipo) {
         this.residenciaZonaTipo = residenciaZonaTipo;
     }
 
