@@ -198,7 +198,7 @@ public class GsAdjuntoServicio extends GenericoServicio implements GsAdjuntoLoca
         } catch (NoResultException e) {
             id = 0;
         } catch (Exception e) {
-            Exception(INSERTAR, e, "Error al insertar un afiliado en solicitudes");
+            Exception(INSERTAR, e, "Error al insertar "+caso.getArchivo() +" como adjunto en solicitudes." );
         } finally {
             cerrarEntityManager();
         }
