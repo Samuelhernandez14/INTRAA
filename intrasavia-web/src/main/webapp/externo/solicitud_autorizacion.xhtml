@@ -97,7 +97,7 @@
                 <h:form id="frmSolicitudAutorizacion">
                     <p:panelGrid id="panelDatosEncontradosAfiliado" style="margin-top: 20px; width: 100%;" 
                                  rendered="#{solicitudAutorizacionBean.habilitarSeccionResultados}"
-                                 columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4">
+                                 columns="4" columnClasses="ui-md-2,ui-md-4,ui-md-2,ui-md-4">
                         <p:column>
                             <p:outputLabel value="Nombres"/>
                         </p:column>
@@ -232,6 +232,16 @@
                                           widgetVar="subirFormula"/>
                         </p:column>
 
+                    </p:panelGrid>
+                    <p:panelGrid id="panelObservacion" style="margin-top: 20px; width: 100%;" 
+                                 rendered="#{solicitudAutorizacionBean.habilitarSeccionResultados}"
+                                 columns="2" columnClasses="ui-md-2,ui-md-10">
+                        <p:column>
+                            <p:outputLabel value="Observación" for="observacion"/>
+                        </p:column>
+                        <p:column styleClass="ui-widget-header"  >
+                            <p:inputTextarea value="#{solicitudAutorizacionBean.objeto.observacion}" rows="6" cols="60" label="Observacion" id="observacion" maxlength="1000"/>
+                        </p:column>  
                     </p:panelGrid>
                     <p:spacer></p:spacer>
                     <p:panelGrid id="panelDatosEditablesAfiliadoBotones" rendered="#{solicitudAutorizacionBean.habilitarSeccionResultados}" style="width: 100%;">
