@@ -120,7 +120,7 @@ public class GsSolicitudes implements Serializable {
     @ManyToOne
     private GsZonas gsZonasId;
     @JoinColumn(name = "usuarios_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne
     private Usuarios usuariosId;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gsSolicitudesId")
     private List<GsAdjuntos> gsAdjuntosList;

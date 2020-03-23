@@ -161,7 +161,7 @@ public class Usuarios implements Serializable {
     private List<RecobrosTutela> recobrosTutelaList1;
     @OneToMany(mappedBy = "medicoAuditor")
     private List<RecobrosTutela> recobrosTutelaList2;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId")
+    @OneToMany(mappedBy = "usuariosId")
     private List<GsSolicitudes> gsSolicitudesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId")
     private List<GsGestiones> gsGestionesList;

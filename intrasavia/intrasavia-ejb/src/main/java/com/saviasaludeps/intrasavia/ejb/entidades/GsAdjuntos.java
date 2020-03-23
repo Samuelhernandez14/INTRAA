@@ -59,7 +59,7 @@ public class GsAdjuntos implements Serializable {
     private String ruta;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 32)
+    @Size(min = 1, max = 64)
     @Column(name = "archivo")
     private String archivo;
     @JoinColumn(name = "gs_solicitudes_id", referencedColumnName = "id")

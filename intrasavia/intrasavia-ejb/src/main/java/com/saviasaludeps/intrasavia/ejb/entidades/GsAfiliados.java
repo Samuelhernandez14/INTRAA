@@ -45,8 +45,10 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "GsAfiliados.findBySegundoApellido", query = "SELECT g FROM GsAfiliados g WHERE g.segundoApellido = :segundoApellido")
     , @NamedQuery(name = "GsAfiliados.findByFechaNacimiento", query = "SELECT g FROM GsAfiliados g WHERE g.fechaNacimiento = :fechaNacimiento")
     , @NamedQuery(name = "GsAfiliados.findBySexo", query = "SELECT g FROM GsAfiliados g WHERE g.sexo = :sexo")
+    , @NamedQuery(name = "GsAfiliados.findByResidenciaUbicacionNombre", query = "SELECT g FROM GsAfiliados g WHERE g.residenciaUbicacionNombre = :residenciaUbicacionNombre")
     , @NamedQuery(name = "GsAfiliados.findByResidenciaDireccion", query = "SELECT g FROM GsAfiliados g WHERE g.residenciaDireccion = :residenciaDireccion")
-    , @NamedQuery(name = "GsAfiliados.findByResidenciaZonaTipo", query = "SELECT g FROM GsAfiliados g WHERE g.residenciaZonaTipo = :residenciaZonaTipo")})
+    , @NamedQuery(name = "GsAfiliados.findByResidenciaZonaTipo", query = "SELECT g FROM GsAfiliados g WHERE g.residenciaZonaTipo = :residenciaZonaTipo")
+    , @NamedQuery(name = "GsAfiliados.findByAtencionUbicacionNombre", query = "SELECT g FROM GsAfiliados g WHERE g.atencionUbicacionNombre = :atencionUbicacionNombre")})
 public class GsAfiliados implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -82,16 +84,25 @@ public class GsAfiliados implements Serializable {
     @Size(max = 16)
     @Column(name = "sexo")
     private String sexo;
+    @Size(max = 512)
+    @Column(name = "residencia_ubicacion_nombre")
+    private String residenciaUbicacionNombre;
     @Size(max = 256)
     @Column(name = "residencia_direccion")
     private String residenciaDireccion;
     @Column(name = "residencia_zona_tipo")
     private Integer residenciaZonaTipo;
+    @Size(max = 512)
+    @Column(name = "atencion_ubicacion_nombre")
+    private String atencionUbicacionNombre;
     @OneToMany(mappedBy = "gsAfiliadosId")
     private List<GsSolicitudes> gsSolicitudesList;
     @JoinColumn(name = "residencia_ubicaciones_id", referencedColumnName = "id")
     @ManyToOne
     private Ubicaciones residenciaUbicacionesId;
+    @JoinColumn(name = "atencion_ubicaciones_id", referencedColumnName = "id")
+    @ManyToOne
+    private Ubicaciones atencionUbicacionesId;
 
     public GsAfiliados() {
     }
@@ -180,6 +191,14 @@ public class GsAfiliados implements Serializable {
         this.sexo = sexo;
     }
 
+    public String getResidenciaUbicacionNombre() {
+        return residenciaUbicacionNombre;
+    }
+
+    public void setResidenciaUbicacionNombre(String residenciaUbicacionNombre) {
+        this.residenciaUbicacionNombre = residenciaUbicacionNombre;
+    }
+
     public String getResidenciaDireccion() {
         return residenciaDireccion;
     }
@@ -194,6 +213,14 @@ public class GsAfiliados implements Serializable {
 
     public void setResidenciaZonaTipo(Integer residenciaZonaTipo) {
         this.residenciaZonaTipo = residenciaZonaTipo;
+    }
+
+    public String getAtencionUbicacionNombre() {
+        return atencionUbicacionNombre;
+    }
+
+    public void setAtencionUbicacionNombre(String atencionUbicacionNombre) {
+        this.atencionUbicacionNombre = atencionUbicacionNombre;
     }
 
     @XmlTransient
@@ -211,6 +238,14 @@ public class GsAfiliados implements Serializable {
 
     public void setResidenciaUbicacionesId(Ubicaciones residenciaUbicacionesId) {
         this.residenciaUbicacionesId = residenciaUbicacionesId;
+    }
+
+    public Ubicaciones getAtencionUbicacionesId() {
+        return atencionUbicacionesId;
+    }
+
+    public void setAtencionUbicacionesId(Ubicaciones atencionUbicacionesId) {
+        this.atencionUbicacionesId = atencionUbicacionesId;
     }
 
     @Override
