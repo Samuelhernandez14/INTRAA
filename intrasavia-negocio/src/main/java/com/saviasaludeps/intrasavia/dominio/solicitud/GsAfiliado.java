@@ -27,9 +27,14 @@ public class GsAfiliado implements Serializable {
     private String residenciaZonaTipo;
     private List<GsSolicitud> listaGsSolicitudes;
     private Ubicacion residenciaUbicacion;
+    private Ubicacion atencionUbicacion;
     private String departamentoResidencia;
+    
     private String viaDireccion;
     private String numeroDireccion;
+    private String orden1Direccion;
+    private String orden2Direccion;
+    private String orientacionDireccion;
     private String placaDireccion;
     private String descripcionDireccion;
     
@@ -136,7 +141,13 @@ public class GsAfiliado implements Serializable {
         strBuffer.append(" ");
         strBuffer.append(this.getNumeroDireccion());
         strBuffer.append(" ");
+        strBuffer.append(this.getOrden1Direccion());
+        strBuffer.append(" ");
+        strBuffer.append(this.getOrientacionDireccion());
+        strBuffer.append(" ");
         strBuffer.append(this.getPlacaDireccion());
+        strBuffer.append(" ");
+        strBuffer.append(this.getOrden2Direccion());
         strBuffer.append(" ");
         strBuffer.append(this.getDescripcionDireccion());
         strBuffer.append(" ");
@@ -231,6 +242,48 @@ public class GsAfiliado implements Serializable {
     public void setDescripcionDireccion(String descripcionDireccion) {
         this.descripcionDireccion = descripcionDireccion;
     }
+
+    public String getOrden1Direccion() {
+        if(orden1Direccion == null){
+            orden1Direccion = "";
+        }
+        return orden1Direccion;
+    }
+
+    public void setOrden1Direccion(String orden1Direccion) {
+        this.orden1Direccion = orden1Direccion;
+    }
+
+    public String getOrientacionDireccion() {
+        if(orientacionDireccion == null){
+            orientacionDireccion = "";
+        }
+        return orientacionDireccion;
+    }
+
+    public void setOrientacionDireccion(String orientacionDireccion) {
+        this.orientacionDireccion = orientacionDireccion;
+    }
+
+    public String getOrden2Direccion() {
+        if(orden2Direccion == null){
+            orden2Direccion = "";
+        }
+        return orden2Direccion;
+    }
+
+    public void setOrden2Direccion(String orden2Direccion) {
+        this.orden2Direccion = orden2Direccion;
+    }
+
+    public Ubicacion getAtencionUbicacion() {
+        return atencionUbicacion;
+    }
+
+    public void setAtencionUbicacion(Ubicacion atencionUbicacion) {
+        this.atencionUbicacion = atencionUbicacion;
+    }
+    
 
     @Override
     public String toString() {
