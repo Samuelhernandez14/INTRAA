@@ -6,19 +6,14 @@
 package com.saviasaludeps.intrasavia.ejb.servicios.solicitud;
 
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAdjunto;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
-import com.saviasaludeps.intrasavia.dominio.solicitud.GsAfiliado;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
 import com.saviasaludeps.intrasavia.ejb.entidades.GsAdjuntos;
-import com.saviasaludeps.intrasavia.ejb.entidades.GsAfiliados;
 import com.saviasaludeps.intrasavia.ejb.entidades.GsSolicitudes;
-import com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsAdjuntoRemoto;
-import com.saviasaludeps.intrasavia.negocio.solicitud.GsAfiliadoRemoto;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -203,7 +198,7 @@ public class GsAdjuntoServicio extends GenericoServicio implements GsAdjuntoLoca
         } catch (NoResultException e) {
             id = 0;
         } catch (Exception e) {
-            Exception(INSERTAR, e, "Error al insertar un afiliado en solicitudes");
+            Exception(INSERTAR, e, "Error al insertar "+caso.getArchivo() +" como adjunto en solicitudes." );
         } finally {
             cerrarEntityManager();
         }
@@ -275,10 +270,10 @@ public class GsAdjuntoServicio extends GenericoServicio implements GsAdjuntoLoca
         GsAdjuntos per = new GsAdjuntos();
         per.setId(obj.getId());
         per.setGsSolicitudesId(new GsSolicitudes(obj.getGsSolicitud().getId()));
-        per.setTipo(per.getTipo());
-        per.setNombre(per.getNombre());
-        per.setTipo(per.getTipo());
-        per.setArchivo(per.getArchivo());
+        per.setTipo(obj.getTipo());
+        per.setNombre(obj.getNombre());
+        per.setRuta(obj.getRuta());
+        per.setArchivo(obj.getArchivo());
         return per;
     }
 

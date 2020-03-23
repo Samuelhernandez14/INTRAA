@@ -131,6 +131,16 @@ public class GsAfiliado implements Serializable {
     }
 
     public String getResidenciaDireccion() {
+        StringBuilder strBuffer = new StringBuilder();
+        strBuffer.append(this.getViaDireccion());
+        strBuffer.append(" ");
+        strBuffer.append(this.getNumeroDireccion());
+        strBuffer.append(" ");
+        strBuffer.append(this.getPlacaDireccion());
+        strBuffer.append(" ");
+        strBuffer.append(this.getDescripcionDireccion());
+        strBuffer.append(" ");
+        residenciaDireccion = strBuffer.toString();
         return residenciaDireccion;
     }
 
@@ -179,6 +189,9 @@ public class GsAfiliado implements Serializable {
     }
 
     public String getViaDireccion() {
+         if(viaDireccion == null){
+            viaDireccion = "";
+        }
         return viaDireccion;
     }
 
@@ -187,6 +200,9 @@ public class GsAfiliado implements Serializable {
     }
 
     public String getNumeroDireccion() {
+        if(numeroDireccion == null){
+            numeroDireccion = "";
+        }
         return numeroDireccion;
     }
 
@@ -195,6 +211,9 @@ public class GsAfiliado implements Serializable {
     }
 
     public String getPlacaDireccion() {
+        if(placaDireccion == null){
+            placaDireccion = "";
+        }
         return placaDireccion;
     }
 
@@ -203,15 +222,15 @@ public class GsAfiliado implements Serializable {
     }
 
     public String getDescripcionDireccion() {
+        if(descripcionDireccion == null){
+            descripcionDireccion = "";
+        }
         return descripcionDireccion;
     }
 
     public void setDescripcionDireccion(String descripcionDireccion) {
         this.descripcionDireccion = descripcionDireccion;
     }
-    
-    
-    
 
     @Override
     public String toString() {

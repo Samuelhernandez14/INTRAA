@@ -102,17 +102,16 @@
                              <p:outputLabel value="#{solicitudAfiliacionBean.objeto.gsAfiliado.primerApellido} #{solicitudAfiliacionBean.objeto.gsAfiliado.segundoApellido}" id="apellidos" rendered="#{solicitudAfiliacionBean.objeto.gsAfiliado.segundoApellido  != null}"/>
 
                           
-                              <p:outputLabel value="Municipio Residencia" for="municipioResidencia2" />
-                              <p:autoComplete id="municipioResidencia2" dropdown="false" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.residenciaUbicacion}" completeMethod="#{solicitudAfiliacionBean.completarUbicacion}"
-                                            var="ubica" itemLabel="#{solicitudAfiliacionBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterSolicitudAfiliacion" forceSelection="true" size="60" required="true" requiredMessage="Municipio Residencia: Este campo es obligatorio."> 
-                              </p:autoComplete>
-                              <p:outputLabel value="Zona" for="zonaAfiliado"/>
-                              <p:selectOneMenu id="zonaAfiliado" label="Zona"  effect="fold" editable="false" rendered="true">
-                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                    <f:selectItems value="#{solicitudAfiliacionBean.listaZonas}" var="tipoZona" />
-                              </p:selectOneMenu>
-                         
-         
+                             <p:outputLabel value="Municipio Residencia" for="municipioResidencia2" />
+                             <p:column>
+                                 <p:autoComplete id="municipioResidencia2" dropdown="false" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.residenciaUbicacion}" completeMethod="#{solicitudAfiliacionBean.completarUbicacion}" 
+                                                 var="ubica" itemLabel="#{solicitudAfiliacionBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterSolicitudAfiliacion" forceSelection="true" size="60" required="true" requiredMessage="Municipio Residencia: Este campo es obligatorio."> 
+                                 </p:autoComplete> 
+                             </p:column>
+                              <p:outputLabel value="" />
+                              <p:outputLabel value="" />
+                            
+                                 
                              <p:outputLabel value="Tipo de Vía"/>
                              <p:selectOneMenu label="Tipo de Vía" effect="fold" editable="false" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.viaDireccion}" >
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />

@@ -13,6 +13,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 public class GsSolicitud implements Serializable {
 
@@ -58,9 +59,6 @@ public class GsSolicitud implements Serializable {
     private GsZona gsZona;
     private Usuario usuario;
     private Boolean tramiteInterno;
-    private InputStream adjuntoDocumento;
-    private InputStream adjuntoHistoriaClinica;
-    private InputStream adjuntoFormula;
     private Boolean enviarMensaje;
     private Boolean enviarCorreo;
 
@@ -334,30 +332,6 @@ public class GsSolicitud implements Serializable {
 
     public void setTramiteInterno(Boolean tramiteInterno) {
         this.tramiteInterno = tramiteInterno;
-    }
-
-    public InputStream getAdjuntoDocumento() {
-        return adjuntoDocumento;
-    }
-
-    public void setAdjuntoDocumento(InputStream adjuntoDocumento) {
-        this.adjuntoDocumento = adjuntoDocumento;
-    }
-
-    public InputStream getAdjuntoHistoriaClinica() {
-        return adjuntoHistoriaClinica;
-    }
-
-    public void setAdjuntoHistoriaClinica(InputStream adjuntoHistoriaClinica) {
-        this.adjuntoHistoriaClinica = adjuntoHistoriaClinica;
-    }
-
-    public InputStream getAdjuntoFormula() {
-        return adjuntoFormula;
-    }
-
-    public void setAdjuntoFormula(InputStream adjuntoFormula) {
-        this.adjuntoFormula = adjuntoFormula;
     }
 
     public Boolean getEnviarMensaje() {

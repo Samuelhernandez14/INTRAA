@@ -207,7 +207,7 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
         } catch (NoResultException e) {
             id = 0;
         } catch (Exception e) {
-            Exception(INSERTAR, e, "Error al insertar un caso en gestión casos");
+            Exception(INSERTAR, e, "Error al insertar la solicitud");
         } finally {
             cerrarEntityManager();
         }

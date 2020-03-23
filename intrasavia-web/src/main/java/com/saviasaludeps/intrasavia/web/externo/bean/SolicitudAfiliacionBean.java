@@ -292,7 +292,6 @@ public class SolicitudAfiliacionBean extends Url {
         this.setHabilitarSeccionResultados(false);
         this.setNotificacionCorreo(false);
         this.setNotificacionSMS(false);
-        this.getObjeto().setAdjuntoDocumento(null);
         this.getObjeto().setListaGsAdjuntos(new ArrayList<>());
         RequestContext.getCurrentInstance().update("frmSolicitudAfiliado");
         RequestContext.getCurrentInstance().reset("frmSolicitudAfiliado");
