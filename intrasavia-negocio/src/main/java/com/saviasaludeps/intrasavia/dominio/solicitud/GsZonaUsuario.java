@@ -8,14 +8,14 @@ package com.saviasaludeps.intrasavia.dominio.solicitud;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 
-public class GsZonaUsuario extends Auditoria{
+public class GsZonaUsuario extends Auditoria {
 
     private Integer id;
     private int maeSala;
     private String gestiones;
     private GsZona gsZona;
     private Usuario usuario;
-    private Boolean activo;
+    private boolean activo;
 
     public GsZonaUsuario() {
     }
@@ -64,11 +64,15 @@ public class GsZonaUsuario extends Auditoria{
         this.usuario = usuario;
     }
 
-    public Boolean getActivo() {
+    public String getActivoStr() {
+        return (activo) ? "Activo" : "Inactivo";
+    }
+
+    public boolean isActivo() {
         return activo;
     }
 
-    public void setActivo(Boolean activo) {
+    public void setActivo(boolean activo) {
         this.activo = activo;
     }
 
@@ -76,5 +80,5 @@ public class GsZonaUsuario extends Auditoria{
     public String toString() {
         return "GsZonaUsuario{" + "id=" + id + ", maeSala=" + maeSala + ", gestiones=" + gestiones + ", gsZona=" + gsZona + ", usuario=" + usuario + ", activo=" + activo + '}';
     }
-    
+
 }

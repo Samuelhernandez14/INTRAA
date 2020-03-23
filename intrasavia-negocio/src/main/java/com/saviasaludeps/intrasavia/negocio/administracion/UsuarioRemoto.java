@@ -133,4 +133,15 @@ public interface UsuarioRemoto {
      * @throws Exception 
      */
     HashMap<Integer, Usuario> consultarHashPorPerfil(int empresaId, int idPerfil) throws Exception;
+    
+    /**
+     * Método para consulta segmentada de usuarios según parámetros
+     * @param empresaId Id de la empresa a la que pertenece
+     * @param tipo 0->Usuario | 2->Nombre | 2->Usuario (Nombre)
+     * @param tamano tamaño minimo que requiere para ser consultado
+     * @param cadena cadena de consulta para el where
+     * @return
+     * @throws Exception 
+     */
+    List<Usuario> consultarSegmentado(int empresaId, int tipo, int tamano, String cadena) throws Exception;
 }

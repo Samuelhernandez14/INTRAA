@@ -1,0 +1,144 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.web.solicitud.servicio;
+
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
+import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
+import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
+import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import com.saviasaludeps.intrasavia.negocio.solicitud.GsSolicitudRemoto;
+import com.saviasaludeps.intrasavia.web.solicitud.bean.GsSolicitudBean;
+
+/**
+ *
+ * @author raul-palacios
+ */
+public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudServicioIface {
+
+    private GsSolicitudRemoto getGsSolicitudRemoto() throws Exception {
+        return (GsSolicitudRemoto) RemotoEJB.getEJBRemoto("GsSolicitudServicio", GsSolicitudRemoto.class.getName());
+    }
+
+    @Override
+    public void Accion(GsSolicitudBean bean) {
+        if (super.ValidarSesion(bean)) {
+            switch (bean.getAccion()) {
+                case Url.ACCION_LISTAR:
+                    listar(bean);
+                    break;
+                case Url.ACCION_VER:
+                    ver(bean);
+                    break;
+                case Url.ACCION_CREAR:
+                    crear(bean);
+                    break;
+                case Url.ACCION_GUARDAR:
+                    guardar(bean);
+                    break;
+                case Url.ACCION_EDITAR:
+                    editar(bean);
+                    break;
+                case Url.ACCION_MODIFICAR:
+                    modificar(bean);
+                    break;
+                case Url.ACCION_BORRAR:
+                    borrar(bean);
+                    break;
+                case Url.ACCION_ADICIONAL_1:
+                    break;
+                case Url.ACCION_ADICIONAL_2:
+                    break;
+                case Url.ACCION_ADICIONAL_3:
+                    break;
+                default:
+                    break;
+            }
+            cargas(bean);
+        } else {
+            System.err.println("Sesion inactiva");
+        }
+    }
+
+    private void listar(GsSolicitudBean bean) {
+        try {
+            bean.getParamConsulta().setCantidadRegistros(getGsSolicitudRemoto().consultarCantidadLista(bean.getParamConsulta()));
+            bean.setRegistros(getGsSolicitudRemoto().consultarLista(bean.getParamConsulta()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void ver(GsSolicitudBean bean) {
+        try {
+            bean.setObjeto(getGsSolicitudRemoto().consultar(bean.getObjeto().getId()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void crear(GsSolicitudBean bean) {
+        try {
+            bean.setObjeto(new GsSolicitud());
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void editar(GsSolicitudBean bean) {
+        try {
+            bean.setObjeto(getGsSolicitudRemoto().consultar(bean.getObjeto().getId()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void guardar(GsSolicitudBean bean) {
+        try {
+//            bean.auditoriaGuardar(bean.getObjeto());
+            bean.getObjeto().setId(getGsSolicitudRemoto().insertar(bean.getObjeto()));
+            bean.addMensaje("Se creo un registro de manera exitosa");
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void modificar(GsSolicitudBean bean) {
+        try {
+//            bean.auditoriaModificar(bean.getObjeto());
+            getGsSolicitudRemoto().actualizar(bean.getObjeto());
+            bean.addMensaje("Se actualizó un registro de manera exitosa");
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void borrar(GsSolicitudBean bean) {
+        try {
+            bean.setObjeto(getGsSolicitudRemoto().eliminar(bean.getObjeto().getId()));
+            bean.addMensaje("Se eliminó un registro de manera exitosa");
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void cargas(GsSolicitudBean bean) {
+        try {
+            
+        } catch (Exception ex) {
+            bean.addError(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void cargaInial(GsSolicitudBean bean) {
+        try {
+            
+        } catch (Exception ex) {
+            bean.addError(ex.getMessage());
+        }
+    }
+
+}

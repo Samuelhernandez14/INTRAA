@@ -7,7 +7,6 @@ package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
-import com.saviasaludeps.intrasavia.dominio.administracion.Rol;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
@@ -197,7 +196,7 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
             cerrarEntityManager();
         }
     }
-    
+
     @Override
     public void registroConexion(Usuario obj) throws Exception {
         try {
@@ -273,9 +272,9 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
             cerrarEntityManager();
         }
     }
-    
+
     @Override
-    public List<Usuario>  consultarPorPerfil(int empresaId, int idPerfil) throws Exception {
+    public List<Usuario> consultarPorPerfil(int empresaId, int idPerfil) throws Exception {
         List<Usuario> listResult = new ArrayList();
         String strQuery = "FROM Usuarios u "
                 + " WHERE u.empresasId.id = :empresa_id AND u.perfilesId.id = :perfil_id AND u.activo = 1"
@@ -297,18 +296,18 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         }
         return listResult;
     }
-    
+
     @Override
-    public HashMap<Integer, Usuario> consultarHashPorPerfil(int empresaId, int idPerfil) throws Exception{
-     HashMap<Integer, Usuario> hashUsuarios = new HashMap();
-         String strQuery = "FROM Usuarios u "
+    public HashMap<Integer, Usuario> consultarHashPorPerfil(int empresaId, int idPerfil) throws Exception {
+        HashMap<Integer, Usuario> hashUsuarios = new HashMap();
+        String strQuery = "FROM Usuarios u "
                 + " WHERE u.empresasId.id = :empresa_id AND u.perfilesId.id = :perfil_id AND u.activo = 1"
                 + " ORDER BY nombre, usuario";
-        try{
+        try {
             Query query = getEntityManager().createQuery(strQuery);
             query.setParameter("empresa_id", empresaId);
             query.setParameter("perfil_id", idPerfil);
-             List<Usuarios> list = query.getResultList();
+            List<Usuarios> list = query.getResultList();
             for (Usuarios obj : list) {
                 Usuario usu = UsuarioServicio.castEntidadNegocio(obj);
                 hashUsuarios.put(usu.getId(), usu);
@@ -366,7 +365,7 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         }
         return listResult;
     }
-    
+
     @Override
     public Usuario consultarPorUsuario(String usuario) throws Exception {
         Usuario obj = null;
@@ -385,19 +384,19 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         }
         return obj;
     }
-    
+
     @Override
-    public HashMap<Integer, Usuario> consultarHashTodos(int empresaId) throws Exception{
+    public HashMap<Integer, Usuario> consultarHashTodos(int empresaId) throws Exception {
         HashMap<Integer, Usuario> hashUsuarios = new HashMap();
         String strQuery = "FROM Usuarios u"
                 + " LEFT JOIN u.perfilesId p"
                 + " WHERE u.empresasId.id = :empresa_id";
-        try{
+        try {
             Query query = getEntityManager().createQuery(strQuery);
             query.setParameter("empresa_id", empresaId);
             List<Object> list = query.getResultList();
             for (Object obj : list) {
-                Usuario usu = UsuarioServicio.castEntidadNegocio((Usuarios)((Object[]) obj)[0]);
+                Usuario usu = UsuarioServicio.castEntidadNegocio((Usuarios) ((Object[]) obj)[0]);
                 usu.setPerfil(PerfilServicio.castEntidadNegocio((Perfiles) ((Object[]) obj)[1]));
                 hashUsuarios.put(usu.getId(), usu);
             }
@@ -409,6 +408,47 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
             cerrarEntityManager();
         }
         return hashUsuarios;
+    }
+
+    @Override
+    public List<Usuario> consultarSegmentado(int empresaId, int tipo, int tamano, String cadena) throws Exception {
+        List<Usuario> listResult = new ArrayList();
+        if (cadena != null && cadena.length() > tamano) {
+            String strQuery = "FROM Usuarios u"
+                    + " WHERE u.empresasId.id = :empresa_id";
+            switch (tipo) {
+                case 0:
+                    strQuery += " AND u.usuario LIKE '%" + cadena + "%' "
+                            + " ORDER BY u.usuario, u.nombre";
+                    break;
+                case 1:
+                    strQuery += " AND u.nombre LIKE '%" + cadena + "%' "
+                            + " ORDER BY u.nombre, u.usuario";
+                    break;
+                case 2:
+//                    strQuery += " AND concat(u.usuario , ' (' , u.nombre , ')') LIKE '%" + cadena + "%' "
+                    strQuery += " AND (u.usuario LIKE '%" + cadena + "%' OR u.nombre LIKE '%" + cadena + "%')"
+                            + " ORDER BY u.usuario, u.nombre";
+                    break;
+                default:
+                    break;
+            }
+            try {
+                Query query = getEntityManager().createQuery(strQuery);
+                query.setParameter("empresa_id", empresaId);
+                List<Usuarios> list = query.getResultList();
+                for (Usuarios obj : list) {
+                    listResult.add(castEntidadNegocio(obj));
+                }
+            } catch (NoResultException e) {
+                listResult = new ArrayList();
+            } catch (Exception e) {
+                Exception("Consulta de registros", e);
+            } finally {
+                cerrarEntityManager();
+            }
+        }
+        return listResult;
     }
 
     public static Usuario castEntidadNegocio(Usuarios per) {
@@ -423,18 +463,18 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         obj.setActivo(per.getActivo());
         obj.setFechaInicio(per.getFechaInicio());
         obj.setFechaFin(per.getFechaFin());
-        if(per.getPerfilesId() != null){
-           obj.setPerfil(new Perfil(per.getPerfilesId().getId())); 
-        }else{
-            obj.setPerfil(new Perfil(0)); 
+        if (per.getPerfilesId() != null) {
+            obj.setPerfil(new Perfil(per.getPerfilesId().getId()));
+        } else {
+            obj.setPerfil(new Perfil(0));
         }
-        if(per.getRolesId() != null){
-          obj.setRol(RolServicio.castEntidadNegocio2(per.getRolesId()));
+        if (per.getRolesId() != null) {
+            obj.setRol(RolServicio.castEntidadNegocio2(per.getRolesId()));
         }
         obj.setFechaUltimoIngreso(per.getFechaUltimoIngreso());
-        
-        if(!per.getPersonasList().isEmpty()){
-            Persona persona = PersonaServicio.castEntidadNegocio( per.getPersonasList().get(0) );
+
+        if (!per.getPersonasList().isEmpty()) {
+            Persona persona = PersonaServicio.castEntidadNegocio(per.getPersonasList().get(0));
             obj.setPersona(persona);
         }
         //Auditoría
@@ -460,7 +500,7 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         per.setFechaInicio(obj.getFechaInicio());
         per.setFechaFin(obj.getFechaFin());
         per.setPerfilesId(PerfilServicio.castNegocioEntidad(obj.getPerfil()));
-        if(obj.getRol() != null){
+        if (obj.getRol() != null) {
             per.setRolesId(new Roles(obj.getRol().getId()));
         }
         per.setContrasena(Encrypt.sha512(obj.getContrasena()));

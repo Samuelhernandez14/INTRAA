@@ -9,11 +9,13 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsZona;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsZonaUsuario;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
+import com.saviasaludeps.intrasavia.negocio.administracion.UsuarioRemoto;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsZonaRemoto;
 import com.saviasaludeps.intrasavia.web.solicitud.bean.GsZonaBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.util.ArrayList;
 
 /**
  *
@@ -27,6 +29,10 @@ public class GsZonaServicioImpl extends AccionesBO implements GsZonaServicioIfac
 
     private UbicacionRemoto getUbicacionRemoto() throws Exception {
         return (UbicacionRemoto) RemotoEJB.getEJBRemoto("UbicacionServicio", UbicacionRemoto.class.getName());
+    }
+    
+    private UsuarioRemoto getUsuarioRemoto() throws Exception {
+        return (UsuarioRemoto) RemotoEJB.getEJBRemoto("UsuarioServicio", UsuarioRemoto.class.getName());
     }
 
     @Override
@@ -141,7 +147,11 @@ public class GsZonaServicioImpl extends AccionesBO implements GsZonaServicioIfac
                     }
                     break;
                 case ACCION_CREAR:
-                    bean.setZonaUsuario(new GsZonaUsuario());
+                    GsZonaUsuario gsZonaUsuario = new GsZonaUsuario();
+                    gsZonaUsuario.setGsZona(bean.getObjeto());
+                    gsZonaUsuario.setActivo(true);
+                    gsZonaUsuario.setGestiones("1100000000000000");
+                    bean.setZonaUsuario(gsZonaUsuario);
                     break;
                 case ACCION_GUARDAR:
                     try {
@@ -173,8 +183,6 @@ public class GsZonaServicioImpl extends AccionesBO implements GsZonaServicioIfac
                     }
                     break;
             }
-            bean.setObjeto(getGsZonaRemoto().eliminar(bean.getObjeto().getId()));
-            bean.addMensaje("Se eliminó un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -194,22 +202,35 @@ public class GsZonaServicioImpl extends AccionesBO implements GsZonaServicioIfac
     private void cargas(GsZonaBean bean) {
         try {
             switch (bean.getAccion()) {
-                case Url.ACCION_LISTAR:
-                    bean.setUbicacionesRecursiva(getUbicacionRemoto().consultarMunicipios());
-                    bean.setUbicaciones(getUbicacionRemoto().consultarPorTipo(Ubicacion.TIPO_MUNICIPIO));
-                    break;
+                case Url.ACCION_LISTAR:break;
                 case Url.ACCION_VER:
                     break;
                 case Url.ACCION_CREAR:
-                case Url.ACCION_EDITAR:
-                    bean.setUbicacionesRecursiva(getUbicacionRemoto().consultarMunicipios());
-                    bean.setUbicaciones(getUbicacionRemoto().consultarPorTipo(Ubicacion.TIPO_MUNICIPIO));
-                    break;
+                case Url.ACCION_EDITAR:break;
                 default:
                     break;
             }
         } catch (Exception ex) {
 
+        }
+    }
+
+    @Override
+    public void cargaInicial(GsZonaBean bean) {
+        try {
+            bean.setUbicacionesRecursiva(getUbicacionRemoto().consultarMunicipios());
+            bean.setUbicaciones(getUbicacionRemoto().consultarPorTipo(Ubicacion.TIPO_MUNICIPIO));
+        } catch (Exception ex) {
+
+        }
+    }
+    
+    @Override
+    public void consultaUsuariosCarga(GsZonaBean bean, String query) {
+        try {
+            bean.setUsuarios(getUsuarioRemoto().consultarSegmentado(bean.getConexion().getEmpresa().getId(), 2, 4, query));
+        } catch (Exception ex) {
+            bean.setUsuarios(new ArrayList());
         }
     }
 

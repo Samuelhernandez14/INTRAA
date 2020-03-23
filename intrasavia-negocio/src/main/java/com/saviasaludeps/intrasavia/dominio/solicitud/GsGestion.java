@@ -40,6 +40,21 @@ public class GsGestion implements Serializable{
         return estado;
     }
 
+    public String getEstadoStr() {
+        switch (estado) {
+            case ESTADO_REGISTRADO:
+                return "Registrado";
+            case ESTADO_GESTION:
+                return "En Gestión";
+            case ESTADO_RESUELTO:
+                return "Resuelto";
+            case ESTADO_RECHAZADO:
+                return "Rechazado";
+            default:
+                return "";
+        }
+    }
+
     public void setEstado(int estado) {
         this.estado = estado;
     }

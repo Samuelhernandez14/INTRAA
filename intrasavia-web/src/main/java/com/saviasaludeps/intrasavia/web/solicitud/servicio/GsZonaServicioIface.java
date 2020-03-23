@@ -14,7 +14,17 @@ import com.saviasaludeps.intrasavia.web.solicitud.bean.GsZonaBean;
  */
 public interface GsZonaServicioIface {
 
+    /**
+     * 
+     * @param bean 
+     */
     void Accion(GsZonaBean bean);
+    
+    /**
+     * 
+     * @param bean 
+     */
+    void cargaInicial(GsZonaBean bean);
     
     /**
      * 
@@ -22,5 +32,12 @@ public interface GsZonaServicioIface {
      * @return 
      */
     GsZona consultar(int id);
+    
+    /**
+     * 
+     * @param bean
+     * @param query  
+     */
+    void consultaUsuariosCarga(GsZonaBean bean, String query);
     
 }

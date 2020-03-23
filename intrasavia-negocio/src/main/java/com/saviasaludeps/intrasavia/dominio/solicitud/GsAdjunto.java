@@ -8,7 +8,7 @@ package com.saviasaludeps.intrasavia.dominio.solicitud;
 import java.io.InputStream;
 import java.io.Serializable;
 
-public class GsAdjunto implements Serializable{
+public class GsAdjunto implements Serializable {
 
     private Integer id;
     private int tipo;
@@ -18,14 +18,11 @@ public class GsAdjunto implements Serializable{
     private GsSolicitud gsSolicitud;
     private transient InputStream adjuntoStream;
     private String extensionAdjunto;
-    
-    
-    public static final int TIPO_ADJUNTO_DOCUMENTO        = 1;
-    public static final int TIPO_ADJUNTO_CERTIFICADO      = 2;
-    public static final int TIPO_ADJUNTO_HISTORIA_CLINICA = 3;
-    public static final int TIPO_ADJUNTO_ORDEN_SERVICIO   = 4;
-    
 
+    public static final int TIPO_ADJUNTO_DOCUMENTO = 1;
+    public static final int TIPO_ADJUNTO_CERTIFICADO = 2;
+    public static final int TIPO_ADJUNTO_HISTORIA_CLINICA = 3;
+    public static final int TIPO_ADJUNTO_ORDEN_SERVICIO = 4;
 
     public GsAdjunto() {
     }
@@ -44,6 +41,21 @@ public class GsAdjunto implements Serializable{
 
     public int getTipo() {
         return tipo;
+    }
+
+    public String getTipoStr() {
+        switch (tipo) {
+            case TIPO_ADJUNTO_DOCUMENTO:
+                return "Documento";
+            case TIPO_ADJUNTO_CERTIFICADO:
+                return "Certificado";
+            case TIPO_ADJUNTO_HISTORIA_CLINICA:
+                return "Historia Clínica";
+            case TIPO_ADJUNTO_ORDEN_SERVICIO:
+                return "Orden Servicio";
+            default:
+                return "";
+        }
     }
 
     public void setTipo(int tipo) {
@@ -81,7 +93,7 @@ public class GsAdjunto implements Serializable{
     public void setGsSolicitud(GsSolicitud gsSolicitud) {
         this.gsSolicitud = gsSolicitud;
     }
-  
+
     public InputStream getAdjuntoStream() {
         return adjuntoStream;
     }
@@ -89,7 +101,6 @@ public class GsAdjunto implements Serializable{
     public void setAdjuntoStream(InputStream adjuntoStream) {
         this.adjuntoStream = adjuntoStream;
     }
-    
 
     public String getExtensionAdjunto() {
         return extensionAdjunto;
@@ -103,5 +114,5 @@ public class GsAdjunto implements Serializable{
     public String toString() {
         return "GsAdjunto{" + "id=" + id + ", tipo=" + tipo + ", nombre=" + nombre + ", ruta=" + ruta + ", archivo=" + archivo + ", gsSolicitud=" + gsSolicitud + '}';
     }
-    
+
 }

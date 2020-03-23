@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.web.solicitud.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
+import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsZona;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsZonaUsuario;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -40,13 +41,15 @@ public class GsZonaBean extends Url {
 
     private List<Ubicacion> ubicaciones;
     private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
+    
+    private List<Usuario> usuarios;
 
     public GsZonaBean() {
         this.objeto = new GsZona();
         Modulo _mod = super.validarModulo(Modulo.ID_SOLICITUD_ZONAS);
         super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
         if (_mod == null) {
-            super.redireccionar("/simsa/home.faces");
+            super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(_mod);
             lazyGsZona = new LazyDataModel<GsZona>() {
@@ -88,7 +91,16 @@ public class GsZonaBean extends Url {
 
     @PostConstruct
     public void postConstruct() {
+        getGsZonaServicio().cargaInicial(this);
         listar();
+    }
+
+    public GsZonaServicioIface getGsZonaServicio() {
+        return gsZonaServicio;
+    }
+
+    public void setGsZonaServicio(GsZonaServicioIface gsZonaServicio) {
+        this.gsZonaServicio = gsZonaServicio;
     }
 
     public GsZona getObjeto() {
@@ -139,12 +151,12 @@ public class GsZonaBean extends Url {
         this.ubicacionesRecursiva = ubicacionesRecursiva;
     }
 
-    public GsZonaServicioIface getGsZonaServicio() {
-        return gsZonaServicio;
+    public List<Usuario> getUsuarios() {
+        return usuarios;
     }
 
-    public void setGsZonaServicio(GsZonaServicioIface gsZonaServicio) {
-        this.gsZonaServicio = gsZonaServicio;
+    public void setUsuarios(List<Usuario> usuarios) {
+        this.usuarios = usuarios;
     }
 
     public void listar() {
@@ -184,8 +196,8 @@ public class GsZonaBean extends Url {
         procesoFinal();
     }
 
-    public void editar(int _id) {
-        getObjeto().setId(_id);
+    public void editar(int id) {
+        getObjeto().setId(id);
         super.setAccion(ACCION_EDITAR);
         getGsZonaServicio().Accion(this);
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
@@ -203,8 +215,8 @@ public class GsZonaBean extends Url {
         procesoFinal();
     }
 
-    public void borrar(int _id) {
-        getObjeto().setId(_id);
+    public void borrar(int id) {
+        getObjeto().setId(id);
         super.setAccion(ACCION_BORRAR);
         getGsZonaServicio().Accion(this);
         procesoFinal();
@@ -213,8 +225,12 @@ public class GsZonaBean extends Url {
     public void listarUsuarios(int id) {
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_LISTAR);
-        objeto = getGsZonaServicio().consultar(id);
+        getObjeto().setId(id);
+//        objeto = getGsZonaServicio().consultar(id);
         getGsZonaServicio().Accion(this);
+        RequestContext.getCurrentInstance().reset("frmZonaUsuarios");
+        RequestContext.getCurrentInstance().update("frmZonaUsuarios");
+        RequestContext.getCurrentInstance().execute("PF('dialogoZonaUsuarios').show()");
         procesoFinal();
     }
 
@@ -222,9 +238,9 @@ public class GsZonaBean extends Url {
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_CREAR);
         getGsZonaServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+        RequestContext.getCurrentInstance().reset("frmZonaUsuarioCrear:panelZonaUsuarioCrear");
+        RequestContext.getCurrentInstance().update("frmZonaUsuarioCrear:panelZonaUsuarioCrear");
+        RequestContext.getCurrentInstance().execute("PF('dialogoZonaUsuarioCrear').show()");
         procesoFinal();
     }
 
@@ -233,7 +249,7 @@ public class GsZonaBean extends Url {
         super.setDoAccion(ACCION_GUARDAR);
         getGsZonaServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
+            RequestContext.getCurrentInstance().execute("PF('dialogoZonaUsuarioCrear').hide();");
         }
         procesoFinal();
     }
@@ -241,11 +257,11 @@ public class GsZonaBean extends Url {
     public void editarUsuario(int id) {
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_EDITAR);
-        getZonaUsuario().setId(id);
+        setZonaUsuario(new GsZonaUsuario(id));
         getGsZonaServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+        RequestContext.getCurrentInstance().reset("frmZonaUsuarioEditar:panelZonaUsuarioEditar");
+        RequestContext.getCurrentInstance().update("frmZonaUsuarioEditar:panelZonaUsuarioEditar");
+        RequestContext.getCurrentInstance().execute("PF('dialogoZonaUsuarioEditar').show()");
         procesoFinal();
     }
 
@@ -254,7 +270,7 @@ public class GsZonaBean extends Url {
         super.setDoAccion(ACCION_MODIFICAR);
         getGsZonaServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+            RequestContext.getCurrentInstance().execute("PF('dialogoZonaUsuarioEditar').hide();");
         }
         procesoFinal();
     }
@@ -262,14 +278,13 @@ public class GsZonaBean extends Url {
     public void borrarUsuario(int id) {
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_BORRAR);
-        getZonaUsuario().setId(id);
+        setZonaUsuario(new GsZonaUsuario(id));
         getGsZonaServicio().Accion(this);
         procesoFinal();
     }
 
     private void procesoFinal() {
         if (!super.isError()) {
-
             switch (getAccion()) {
                 case Url.ACCION_GUARDAR:
                 case Url.ACCION_MODIFICAR:
@@ -328,6 +343,11 @@ public class GsZonaBean extends Url {
             getObjeto().setUbicacion(ubicacionesFiltradas.get(0));
         }
         return ubicacionesFiltradas;
+    }
+    
+    public List<Usuario> completarUsuario(String query) {
+        getGsZonaServicio().consultaUsuariosCarga(this, query);
+        return getUsuarios();
     }
 
     public String fechaActual() {

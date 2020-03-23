@@ -1,0 +1,234 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.web.solicitud.bean;
+
+import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsAdjunto;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
+import com.saviasaludeps.intrasavia.web.solicitud.servicio.GsSolicitudServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.OutputStream;
+import java.util.List;
+import java.util.Map;
+import javax.annotation.PostConstruct;
+import javax.faces.bean.ManagedBean;
+import javax.faces.bean.ViewScoped;
+import javax.faces.context.ExternalContext;
+import javax.faces.context.FacesContext;
+import org.primefaces.context.RequestContext;
+import org.primefaces.model.LazyDataModel;
+import org.primefaces.model.SortOrder;
+
+/**
+ *
+ * @author rpalacic (SystemTech Integral)
+ */
+@ManagedBean
+@ViewScoped
+public final class GsSolicitudBean extends Url {
+
+    private GsSolicitudServicioIface gsSolicitudServicio;
+    private GsSolicitud objeto;
+    private List<GsSolicitud> registros;
+    private LazyDataModel<GsSolicitud> lazyRegistro;
+
+    public GsSolicitudBean() {
+        this.objeto = new GsSolicitud();
+        Modulo mod = super.validarModulo(Modulo.ID_SOLICITUD_SOLICITUDES);
+        super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
+        if (mod == null) {
+            super.redireccionar("/intrasavia/home.faces");
+        } else {
+            super.setModulo(mod);
+            lazyRegistro = new LazyDataModel<GsSolicitud>() {
+
+                private List<GsSolicitud> lista;
+
+                @Override
+                public List<GsSolicitud> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                    getParamConsulta().setPrimerRegistro(primerRegistro);
+                    getParamConsulta().setRegistrosPagina(registrosPagina);
+                    getParamConsulta().setOrden(orden);
+                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setFiltros(filtros);
+                    refrescar();
+                    lista = getRegistros();
+                    setRowCount(getParamConsulta().getCantidadRegistros());
+                    return lista;
+                }
+
+                @Override
+                public Object getRowKey(GsSolicitud caso) {
+                    return caso.getId();
+                }
+
+                @Override
+                public GsSolicitud getRowData(String personaId) {
+                    Integer id = Integer.valueOf(personaId);
+                    for (GsSolicitud gsSolicitud : lista) {
+                        if (id.equals(gsSolicitud.getId())) {
+                            return gsSolicitud;
+                        }
+                    }
+                    return null;
+                }
+            };
+        }
+    }
+
+    @PostConstruct
+    public void postConstruct() {
+        getGsSolicitudServicio().cargaInial(this);
+        listar();
+    }
+
+    public GsSolicitudServicioIface getGsSolicitudServicio() {
+        return gsSolicitudServicio;
+    }
+
+    public void setGsSolicitudServicio(GsSolicitudServicioIface gsSolicitudServicio) {
+        this.gsSolicitudServicio = gsSolicitudServicio;
+    }
+
+    public GsSolicitud getObjeto() {
+        return objeto;
+    }
+
+    public void setObjeto(GsSolicitud objeto) {
+        this.objeto = objeto;
+    }
+
+    public LazyDataModel<GsSolicitud> getLazyRegistro() {
+        return lazyRegistro;
+    }
+
+    public void setLazyRegistro(LazyDataModel<GsSolicitud> lazyRegistro) {
+        this.lazyRegistro = lazyRegistro;
+    }
+
+    public List<GsSolicitud> getRegistros() {
+        return registros;
+    }
+
+    public void setRegistros(List<GsSolicitud> registros) {
+        this.registros = registros;
+    }
+
+    public void listar() {
+        super.setAccion(Url.ACCION_LISTAR);
+        procesoFinal();
+    }
+
+    public void refrescar() {
+        super.setAccion(Url.ACCION_LISTAR);
+        getGsSolicitudServicio().Accion(this);
+    }
+
+    public void ver(int _id) {
+        getObjeto().setId(_id);
+        super.setAccion(ACCION_VER);
+        getGsSolicitudServicio().Accion(this);
+        RequestContext.getCurrentInstance().update("frmVer:panelVer");
+        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        procesoFinal();
+    }
+
+    public void crear() {
+        super.setAccion(ACCION_CREAR);
+        getGsSolicitudServicio().Accion(this);
+        RequestContext.getCurrentInstance().reset("frmCrear");
+        RequestContext.getCurrentInstance().update("frmCrear");
+        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+        procesoFinal();
+    }
+
+    public void guardar() {
+        super.setAccion(ACCION_GUARDAR);
+        getGsSolicitudServicio().Accion(this);
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
+        }
+    }
+
+    public void editar(int id) {
+        getObjeto().setId(id);
+        super.setAccion(ACCION_EDITAR);
+        getGsSolicitudServicio().Accion(this);
+        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
+        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
+        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+        procesoFinal();
+    }
+
+    public void modificar() {
+        super.setAccion(ACCION_MODIFICAR);
+        getGsSolicitudServicio().Accion(this);
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+        }
+        procesoFinal();
+    }
+
+    public void borrar(int id) {
+        getObjeto().setId(id);
+        super.setAccion(ACCION_BORRAR);
+        getGsSolicitudServicio().Accion(this);
+        procesoFinal();
+    }
+
+    private void procesoFinal() {
+        if (!super.isError()) {
+            switch (getAccion()) {
+                case Url.ACCION_GUARDAR:
+                case Url.ACCION_MODIFICAR:
+                case Url.ACCION_BORRAR:
+                case Url.ACCION_CREAR:
+                case Url.ACCION_EDITAR:
+                    crearLog(getObjeto().toString());
+                    RequestContext.getCurrentInstance().update("frmZonas");
+                    break;
+                case Url.ACCION_LISTAR:
+                    crearLog(getObjeto().toString());
+                    break;
+            }
+        }
+        generarMensajes();
+    }
+    
+    public void descargarAdjunto(GsAdjunto adjunto) {
+        String rutaCompleta = adjunto.getRuta() + File.separator + adjunto.getArchivo();
+        try {
+            File file = new File(rutaCompleta);
+            byte[] exportContent = new byte[(int) file.length()];
+            FileInputStream fis = new FileInputStream(file);;
+            fis.read(exportContent);
+            int i = rutaCompleta.lastIndexOf(".");
+            String ext = rutaCompleta.substring(i, rutaCompleta.length());
+            FacesContext fc = FacesContext.getCurrentInstance();
+            ExternalContext ec = fc.getExternalContext();
+            ec.responseReset();
+            ec.setResponseContentLength(exportContent.length);
+            String attachmentName = "attachment; filename=\"" + adjunto.getNombre() + "\"";
+            ec.setResponseHeader("Content-Disposition", attachmentName);
+            if (ext.equalsIgnoreCase(".pdf")) {
+                ec.setResponseContentType("application/pdf");
+            } else if (ext.equalsIgnoreCase(".jpg")) {
+                ec.setResponseContentType("image/jpg");
+            } else {
+                throw new Exception();
+            }
+            OutputStream output = ec.getResponseOutputStream();
+            output.write(exportContent);
+            output.close();
+            fc.responseComplete();
+        } catch (Exception e) {
+
+        }
+    }
+
+}

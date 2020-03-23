@@ -8,6 +8,8 @@ package com.saviasaludeps.intrasavia.dominio.solicitud;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import java.io.InputStream;
 import java.io.Serializable;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -16,23 +18,26 @@ public class GsSolicitud implements Serializable {
 
     public static final int TIPO_SOLICITUD_AFILIACION = 1;
     public static final int TIPO_SOLICITUD_DESAFILIACION = 2;
-    public static final int TIPO_SOLICITUD_MOVILIDAD = 3;
+    public static final int TIPO_SOLICITUD_ACTUALIZACION_DATOS = 3;
     public static final int TIPO_SOLICITUD_PORTABILIDAD = 4;
-    public static final int TIPO_SOLICITUD_AUTORIZACION = 5;
-    public static final int TIPO_SOLICITUD_MIPRES = 6;
-    
+    public static final int TIPO_SOLICITUD_MOVILIDAD = 5;
+    public static final int TIPO_SOLICITUD_INCAPACIDAD = 6;
+    public static final int TIPO_SOLICITUD_REGISTRO_EMPLEADOR = 7;
+    public static final int TIPO_SOLICITUD_AUTORIZACION = 10;
+    public static final int TIPO_SOLICITUD_MIPRES = 11;
+
     public static final int ESTADO_REGISTRADO = 0;
     public static final int ESTADO_GESTION = 1;
     public static final int ESTADO_RESUELTO = 2;
     public static final int ESTADO_RECHAZADO = 3;
-    
+
     public static final int TIPO_NOTIFICACION_NINGUNA = 0;
-    public static final int TIPO_NOTIFICACION_EMAIL   = 1;
-    public static final int TIPO_NOTIFICACION_SMS     = 2;
-    public static final int TIPO_NOTIFICACION_AMBOS   = 3;
-    
-    public static final int USUARIO_ID_DEFECTO   = 2;
-    
+    public static final int TIPO_NOTIFICACION_EMAIL = 1;
+    public static final int TIPO_NOTIFICACION_SMS = 2;
+    public static final int TIPO_NOTIFICACION_AMBOS = 3;
+
+    public static final int USUARIO_ID_DEFECTO = 2;
+
     private Integer id;
     private int tipo;
     private String nombre;
@@ -58,10 +63,14 @@ public class GsSolicitud implements Serializable {
     private InputStream adjuntoFormula;
     private Boolean enviarMensaje;
     private Boolean enviarCorreo;
+
+    private Integer diasVencimiento;
+    private String colorVencimiento;
+
     private List<GsNotificacion> listaGsNotificacion;
     private List<GsAdjunto> listaGsAdjuntos;
     private List<GsGestion> listaGsGestiones;
-    
+
     public GsSolicitud() {
     }
 
@@ -79,6 +88,17 @@ public class GsSolicitud implements Serializable {
 
     public int getTipo() {
         return tipo;
+    }
+
+    public String getTipoStr() {
+        switch (tipo) {
+            case TIPO_SOLICITUD_AFILIACION:
+                return "Afiliacion";
+            case TIPO_SOLICITUD_AUTORIZACION:
+                return "Autorizacion";
+            default:
+                return "";
+        }
     }
 
     public void setTipo(int tipo) {
@@ -111,6 +131,21 @@ public class GsSolicitud implements Serializable {
 
     public int getEstado() {
         return estado;
+    }
+
+    public String getEstadoStr() {
+        switch (estado) {
+            case ESTADO_REGISTRADO:
+                return "Registrado";
+            case ESTADO_GESTION:
+                return "En Gestión";
+            case ESTADO_RESUELTO:
+                return "Resuelto";
+            case ESTADO_RECHAZADO:
+                return "Rechazado";
+            default:
+                return "";
+        }
     }
 
     public void setEstado(int estado) {
@@ -229,9 +264,54 @@ public class GsSolicitud implements Serializable {
         this.listaGsNotificacion = listaGsNotificacion;
     }
 
+    public Integer getDiasVencimiento() throws ParseException {
+        if (getFechaHoraCrea() != null) {
+            diasVencimiento = diasEntreFechas(getFechaHoraCrea().toString(), new Date());
+        }
+        return diasVencimiento;
+    }
+
+    private static int diasEntreFechas(String fechaInicial, Date fechaFinal) throws ParseException {
+        Date newFechaInicial = new SimpleDateFormat("yyyy-MM-dd").parse(fechaInicial);
+        int dias = (int) ((fechaFinal.getTime() - newFechaInicial.getTime()) / 86400000);
+        return dias;
+    }
+
+    public void setDiasVencimiento(Integer diasVencimiento) {
+        this.diasVencimiento = diasVencimiento;
+    }
+
+    public String getColorVencimiento() {
+        establecerColorVencimiento();
+        return colorVencimiento;
+    }
+
+    public void setColorVencimiento(String colorVencimiento) {
+        this.colorVencimiento = colorVencimiento;
+    }
+
+    private void establecerColorVencimiento() {
+        try {
+            SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
+            String strFechaActal = simpleDateFormat.format(new Date());
+            Date newDateVencimiento = new SimpleDateFormat("yyyy-MM-dd").parse(getFechaHoraCrea().toString());
+            Date newDateActual = new SimpleDateFormat("yyyy-MM-dd").parse(strFechaActal);
+            int posicion = newDateVencimiento.compareTo(newDateActual);
+            if (posicion < 0) {
+                colorVencimiento = "red";
+            } else if (posicion == 0) {
+                colorVencimiento = "yellow";
+            } else {
+                colorVencimiento = "green";
+            }
+        } catch (Exception e) {
+
+        }
+    }
+
     public List<GsAdjunto> getListaGsAdjuntos() {
-        if(listaGsAdjuntos == null){
-           listaGsAdjuntos = new ArrayList<>();
+        if (listaGsAdjuntos == null) {
+            listaGsAdjuntos = new ArrayList<>();
         }
         return listaGsAdjuntos;
     }
@@ -296,7 +376,6 @@ public class GsSolicitud implements Serializable {
         this.enviarCorreo = enviarCorreo;
     }
 
-  
     @Override
     public String toString() {
         return "GsSolicitud{" + "id=" + id + ", tipo=" + tipo + ", nombre=" + nombre + ", descripcion=" + descripcion + ", observacion=" + observacion + ", estado=" + estado + ", notificacion=" + notificacion + ", contactoTelefono=" + contactoTelefono + ", contactoCelular=" + contactoCelular + ", contactoCorreoElectronico=" + contactoCorreoElectronico + ", respuestaReferencia=" + respuestaReferencia + ", fechaHoraCrea=" + fechaHoraCrea + ", fechaHoraAtiende=" + fechaHoraAtiende + ", usuarioAtiende=" + usuarioAtiende + ", fechaHoraFinaliza=" + fechaHoraFinaliza + ", usuarioFinaliza=" + usuarioFinaliza + ", listaGsNotificacion=" + listaGsNotificacion + ", gsAfiliado=" + gsAfiliado + ", gsZona=" + gsZona + ", usuario=" + usuario + ", listaGsAdjuntos=" + listaGsAdjuntos + ", listaGsGestiones=" + listaGsGestiones + '}';

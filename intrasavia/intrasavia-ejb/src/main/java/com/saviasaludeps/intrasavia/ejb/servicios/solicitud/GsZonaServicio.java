@@ -174,7 +174,7 @@ public class GsZonaServicio extends GenericoServicio implements GsZonaRemoto {
         List<GsZona> listResult = new ArrayList();
         try {
             String strQuery = "FROM GsZonas z ";
-            strQuery += "ORDER BY z.nombre ASC";
+            strQuery += "ORDER BY z.nombre ASC ";
             List<GsZonas> list = getEntityManager().createQuery(strQuery)
                     .getResultList();
             for (GsZonas per : list) {
@@ -195,7 +195,7 @@ public class GsZonaServicio extends GenericoServicio implements GsZonaRemoto {
         HashMap<Integer, GsZona> hashResult = new HashMap();
         try {
             String strQuery = "FROM GsZonas z ";
-            strQuery += "ORDER BY z.nombre ASC";
+            strQuery += "ORDER BY z.nombre ASC ";
             List<GsZonas> list = getEntityManager().createQuery(strQuery)
                     .getResultList();
             for (GsZonas per : list) {
@@ -217,8 +217,8 @@ public class GsZonaServicio extends GenericoServicio implements GsZonaRemoto {
         List<GsZonaUsuario> listResult = new ArrayList();
         try {
             String strQuery = "FROM GsZonaUsuarios z "
-                    + "WHERE z.gsZonasId.id = :zonaId";
-            strQuery += "ORDER BY z.fechaHoraCrea ASC";
+                    + "WHERE z.gsZonasId.id = :zonaId ";
+            strQuery += "ORDER BY z.fechaHoraCrea ASC ";
             List<GsZonaUsuarios> list = getEntityManager().createQuery(strQuery)
                     .setParameter("zonaId", zonaId)
                     .getResultList();
@@ -358,7 +358,7 @@ public class GsZonaServicio extends GenericoServicio implements GsZonaRemoto {
         per.setId(obj.getId());
         per.setGsZonasId(new GsZonas(obj.getGsZona().getId()));
         per.setUsuariosId(new Usuarios(obj.getUsuario().getId()));
-        per.setActivo(obj.getActivo());
+        per.setActivo(obj.isActivo());
         per.setGestiones(obj.getGestiones());
         //Auditoria
         per.setUsuarioCrea(obj.getUsuarioCrea());

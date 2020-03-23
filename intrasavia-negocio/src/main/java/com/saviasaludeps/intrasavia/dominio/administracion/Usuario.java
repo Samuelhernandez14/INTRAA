@@ -91,6 +91,18 @@ public class Usuario extends Auditoria {
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
+    
+    public String getUsuarioNombre() {
+        if((usuario != null && !usuario.equals("")) && (nombre != null && !nombre.equals(""))){
+            return usuario + " (" + nombre + ")";
+        }else if(usuario != null && !usuario.equals("")){
+            return " (" + nombre + ")";
+        }else if(nombre != null && !nombre.equals("")){
+            return usuario;
+        }else{
+            return "";
+        }        
+    }
 
     public String getCorreoElectronico() {
         return correoElectronico;

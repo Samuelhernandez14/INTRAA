@@ -5,7 +5,6 @@
  */
 package com.saviasaludeps.intrasavia.web.solicitud.converter;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
-import com.saviasaludeps.intrasavia.web.registro.bean.SedeBean;
 import com.saviasaludeps.intrasavia.web.solicitud.bean.GsZonaBean;
 import java.util.Map;
 import javax.faces.component.UIComponent;
