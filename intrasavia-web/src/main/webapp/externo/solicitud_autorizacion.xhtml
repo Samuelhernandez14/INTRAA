@@ -38,6 +38,13 @@
                 overflow: auto !important;
                 height: 200px !important;
             }
+            
+            .ui-panelgrid .ui-panelgrid-cell {
+                border-width: 1px;
+                border-style: none;
+                border-color: inherit;
+                padding: 4px 10px;
+            }
         </style>
     </h:head>
     <h:body style=" background-color: #FFFFFF; background-size: 100%; ">
@@ -64,8 +71,8 @@
                 </p:panelGrid>
                 <h:form id="frmBusquedaAfiliado">
                     <p:panelGrid id="panelDatosBusquedaAfiliado" 
-                                 columns="6" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4"
-                                 layout="grid" styleClass="ui-panelgrid-blank ui-fluid">        
+                                 columns="6" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4"
+                                 layout="grid" styleClass="ui-fluid">        
 
 
                         <p:outputLabel value="Tipo de Identificación" for="tipodocumento"/>
@@ -83,7 +90,7 @@
                         </p:calendar>
 
                     </p:panelGrid>
-
+                    <p:spacer></p:spacer>
                     <p:panelGrid id="panelDatosBusquedaAfiliadoBotones" style="width: 100%;">
                         <p:row>
                             <p:column colspan="7" style="text-align: center">
@@ -97,12 +104,11 @@
                 <h:form id="frmSolicitudAutorizacion">
                     <p:panelGrid id="panelDatosEncontradosAfiliado" style="margin-top: 20px; width: 100%;" 
                                  rendered="#{solicitudAutorizacionBean.habilitarSeccionResultados}"
-                                 columns="4" columnClasses="ui-md-2,ui-md-4,ui-md-2,ui-md-4">
-                        <p:column>
+                                 columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4">
+                        <p:column style="    border-style: none !important;">
                             <p:outputLabel value="Nombres"/>
                         </p:column>
-
-
+                        
                         <p:column>
                             <p:outputLabel value="#{solicitudAutorizacionBean.objeto.gsAfiliado.primerNombre} #{solicitudAutorizacionBean.objeto.gsAfiliado.segundoNombre}" id="primerNombre"/>
                         </p:column>
@@ -240,7 +246,11 @@
                             <p:outputLabel value="Observación" for="observacion"/>
                         </p:column>
                         <p:column styleClass="ui-widget-header"  >
-                            <p:inputTextarea value="#{solicitudAutorizacionBean.objeto.observacion}" rows="6" cols="60" label="Observacion" id="observacion" maxlength="1000"/>
+                            <p:inputTextarea value="#{solicitudAutorizacionBean.objeto.observacion}" 
+                                             style="width: 99%;"
+                                             label="Observacion" 
+                                             id="observacion" 
+                                             maxlength="1000"/>
                         </p:column>  
                     </p:panelGrid>
                     <p:spacer></p:spacer>
