@@ -69,7 +69,7 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
     }
     
      
-       private GsAdjuntoRemoto getGsAdjuntoRemoto() throws Exception {
+    private GsAdjuntoRemoto getGsAdjuntoRemoto() throws Exception {
         return (GsAdjuntoRemoto) RemotoEJB.getEJBRemoto("GsAdjuntoServicio", GsAdjuntoRemoto.class.getName());
     }
     
@@ -90,10 +90,16 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
 
     private void consultarAfiliado(SolicitudAfiliacionBean bean) {
         try {
-            Afiliado afiliado = UtilsRest.consultarUsuarioServicioGet(
+            String httpURL = PropApl.getInstance().get(PropApl.RUTA_SERVICIO_TOKEN);
+            String usuario = PropApl.getInstance().get(PropApl.USUARIO_CONSUMO_SERVICIO_TOKEN);
+            String contrasena = PropApl.getInstance().get(PropApl.PASSWORD_CONSUMO_SERVICIO_TOKEN);
+            String httpURlAfiliado = PropApl.getInstance().get(PropApl.RUTA_SERVICIO_CONSUMO_AFILIADO);
+            
+            String token = UtilsRest.consumoTokenIntersavia(httpURL, usuario, contrasena);
+            
+            Afiliado afiliado = UtilsRest.consumeAfiliadoIntersavia(httpURlAfiliado, token, 
                     bean.getObjeto().getGsAfiliado().getDocumentoTipo(),
-                    bean.getObjeto().getGsAfiliado().getDocumentoNumero()
-                  );
+                    bean.getObjeto().getGsAfiliado().getDocumentoNumero());
             
             if ( Validacion.validarFechaNacimientoPorHabeasData(afiliado.getFechaNacimiento(),
                     bean.getObjeto().getGsAfiliado().getFechaNacimiento())) {
@@ -122,6 +128,7 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
             solitud.setGsAfiliado(new GsAfiliado(idAfiliado));
             solitud.setUsuario(new Usuario(GsSolicitud.USUARIO_ID_DEFECTO));
             solitud.setTipo(GsSolicitud.TIPO_SOLICITUD_AFILIACION);
+            solitud.setNombre(solitud.getTipoStr());
             solitud.setEstado(GsSolicitud.ESTADO_REGISTRADO);
             verificarTipoNotificacion(bean);
 
@@ -252,12 +259,9 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
         afiliado.setPrimerApellido(afiliadoService.getPrimerApellido());
         afiliado.setSegundoApellido(afiliadoService.getSegundoApellido());
         afiliado.setFechaNacimiento(afiliadoService.getFechaNacimiento());
-        afiliado.setSexo(afiliadoService.getCodigoSexo());
+        afiliado.setSexo(afiliadoService.getSexoDescripcion());
      }
     
-    private boolean validarAusenciaAfiliadoEnDB(SolicitudAfiliacionBean bean) {
-        return consultarAfiliadoActualizado(bean).size() <= 0;
-    }
 
     private void armarParametroConsultaAfiliadoActualizado(SolicitudAfiliacionBean bean) {
         Map<String, Object> filtros = new HashMap<>();
