@@ -286,7 +286,12 @@ public class GsAfiliadoServicio extends GenericoServicio implements GsAfiliadoLo
         per.setFechaNacimiento(obj.getFechaNacimiento());
         per.setSexo(obj.getSexo());
         if (obj.getResidenciaUbicacion() != null) {
+            per.setResidenciaUbicacionNombre(obj.getResidenciaUbicacion().getNombre());
             per.setResidenciaUbicacionesId(new Ubicaciones(obj.getResidenciaUbicacion().getId()));
+        }
+        if (obj.getAtencionUbicacion() !=  null) {
+            per.setAtencionUbicacionNombre(obj.getAtencionUbicacion().getNombre());
+            per.setAtencionUbicacionesId(new Ubicaciones(obj.getAtencionUbicacion().getId()));
         }
         per.setResidenciaDireccion(obj.getResidenciaDireccion());
         per.setResidenciaZonaTipo(obj.getResidenciaZonaTipo());
