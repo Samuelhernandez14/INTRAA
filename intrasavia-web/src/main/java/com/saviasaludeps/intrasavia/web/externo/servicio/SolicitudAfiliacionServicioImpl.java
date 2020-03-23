@@ -246,33 +246,13 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
     }
     
     private void  castEntidadAfiliado(Afiliado afiliadoService, SolicitudAfiliacionBean bean){
-       
-        /*
-        SolicitudAfiliacion  afiliado = bean.getObjeto();
-        afiliado.setPrimerNombre(afiliadoService.getPrimerNombre());
-        afiliado.setSegundoNombre(afiliadoService.getSegundoNombre());
-        afiliado.setPrimerApellido(afiliadoService.getPrimerApellido());
-        afiliado.setSegundoApellido(afiliadoService.getSegundoApellido());
-        afiliado.setFechaNacimiento(afiliadoService.getFechaNacimiento());
-        afiliado.setDepartamentoAfiliacion(afiliadoService.getDepartamentoEs());
-        afiliado.setMunicipioAfiliacion(afiliadoService.getCiudadDescripcion());
-        afiliado.setEstadoAfiliacion(afiliadoService.getEstadoAfiliadoDescripcion());
-        afiliado.setContratoAfiliado(afiliadoService.getContratoAfiliado());
-        afiliado.setZona(afiliadoService.getZonaDescripcion());
-        afiliado.setCodigoZona(afiliadoService.getCodigoZona());
-        afiliado.setContratoAfiliado(afiliadoService.getContratoAfiliado());
-        afiliado.setCodigoSexo(afiliadoService.getCodigoSexo());
-        afiliado.setDescripcionSexo(afiliadoService.getSexoDescripcion());
-        */
-        
         GsAfiliado afiliado = bean.getObjeto().getGsAfiliado();
         afiliado.setPrimerNombre(afiliadoService.getPrimerNombre());
         afiliado.setSegundoNombre(afiliadoService.getSegundoNombre());
         afiliado.setPrimerApellido(afiliadoService.getPrimerApellido());
         afiliado.setSegundoApellido(afiliadoService.getSegundoApellido());
         afiliado.setFechaNacimiento(afiliadoService.getFechaNacimiento());
-
-        
+        afiliado.setSexo(afiliadoService.getCodigoSexo());
      }
     
     private boolean validarAusenciaAfiliadoEnDB(SolicitudAfiliacionBean bean) {
