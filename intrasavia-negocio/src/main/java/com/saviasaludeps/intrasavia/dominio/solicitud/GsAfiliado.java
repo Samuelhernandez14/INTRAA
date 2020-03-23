@@ -32,6 +32,7 @@ public class GsAfiliado implements Serializable {
     private String numeroDireccion;
     private String placaDireccion;
     private String descripcionDireccion;
+    private String totalDireccion;
     
     public GsAfiliado() {
     }
@@ -179,6 +180,9 @@ public class GsAfiliado implements Serializable {
     }
 
     public String getViaDireccion() {
+         if(viaDireccion == null){
+            viaDireccion = "";
+        }
         return viaDireccion;
     }
 
@@ -187,6 +191,9 @@ public class GsAfiliado implements Serializable {
     }
 
     public String getNumeroDireccion() {
+        if(numeroDireccion == null){
+            numeroDireccion = "";
+        }
         return numeroDireccion;
     }
 
@@ -195,6 +202,9 @@ public class GsAfiliado implements Serializable {
     }
 
     public String getPlacaDireccion() {
+        if(placaDireccion == null){
+            placaDireccion = "";
+        }
         return placaDireccion;
     }
 
@@ -203,12 +213,37 @@ public class GsAfiliado implements Serializable {
     }
 
     public String getDescripcionDireccion() {
+        if(descripcionDireccion == null){
+            descripcionDireccion = "";
+        }
         return descripcionDireccion;
     }
 
     public void setDescripcionDireccion(String descripcionDireccion) {
         this.descripcionDireccion = descripcionDireccion;
     }
+
+    public String getTotalDireccion() {
+        
+           StringBuilder strBuffer = new StringBuilder();
+            strBuffer.append(this.getViaDireccion());
+            strBuffer.append(" ");
+            strBuffer.append(this.getNumeroDireccion());
+            strBuffer.append(" ");
+            strBuffer.append(this.getPlacaDireccion());
+            strBuffer.append(" ");
+            strBuffer.append(this.getDescripcionDireccion());
+            strBuffer.append(" ");
+            totalDireccion = strBuffer.toString() ;
+        
+        return totalDireccion;
+    }
+
+    public void setTotalDireccion(String totalDireccion) {
+        this.totalDireccion = totalDireccion;
+    }
+
+  
     
     
     
