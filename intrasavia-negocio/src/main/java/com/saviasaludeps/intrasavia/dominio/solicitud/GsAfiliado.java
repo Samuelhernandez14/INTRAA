@@ -8,7 +8,9 @@ package com.saviasaludeps.intrasavia.dominio.solicitud;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import java.io.Serializable;
 import java.util.Date;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class GsAfiliado implements Serializable {
 
@@ -40,6 +42,9 @@ public class GsAfiliado implements Serializable {
     
     private String atencionUbicacionNombre;
     private String residenciaUbicacionNombre;
+    
+    public static final String ZONA_URBANA = "U";
+    public static final String ZONA_RURAL  = "R";
     
     public GsAfiliado() {
     }
@@ -138,6 +143,30 @@ public class GsAfiliado implements Serializable {
         this.sexo = sexo;
     }
 
+    
+    public static Map<String, String> getTipoZonas() {
+        Map<String, String> tipos = new LinkedHashMap<>();
+        tipos.put( GsAfiliado.getZonaStr(ZONA_URBANA), GsAfiliado.ZONA_URBANA);
+        tipos.put( GsAfiliado.getZonaStr(ZONA_RURAL), GsAfiliado.ZONA_RURAL);
+        return tipos;
+    }
+    
+    public static String getZonaStr(String tipoEstado) {
+        String str;
+        switch (tipoEstado) {
+            case ZONA_URBANA:
+                str = "Urbana";
+                break;
+            case ZONA_RURAL:
+                str = "Rural";
+                break;
+            default:
+                str = "Ninguno";
+                break;
+        }
+        return str;
+    }
+    
     public String getResidenciaDireccion() {
         StringBuilder strBuffer = new StringBuilder();
         strBuffer.append(this.getViaDireccion());
