@@ -270,10 +270,10 @@ public class GsAdjuntoServicio extends GenericoServicio implements GsAdjuntoLoca
         GsAdjuntos per = new GsAdjuntos();
         per.setId(obj.getId());
         per.setGsSolicitudesId(new GsSolicitudes(obj.getGsSolicitud().getId()));
-        per.setTipo(per.getTipo());
-        per.setNombre(per.getNombre());
-        per.setTipo(per.getTipo());
-        per.setArchivo(per.getArchivo());
+        per.setTipo(obj.getTipo());
+        per.setNombre(obj.getNombre());
+        per.setTipo(obj.getTipo());
+        per.setArchivo(obj.getArchivo());
         return per;
     }
 
