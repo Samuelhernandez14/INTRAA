@@ -134,7 +134,7 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
                 String prefijoCertificados = ( gsAdjunto.getTipo() == GsAdjunto.TIPO_ADJUNTO_CERTIFICADO) ?
                                                "_" + indiceCertificados + "_" :"";
                 String nombre = generarNombreArchivo(afiliado.getDocumentoNumero(), idSolicitud, gsAdjunto, prefijoCertificados );
-                gsAdjunto.setNombre(nombre);
+                gsAdjunto.setArchivo(nombre);
                 gsAdjunto.setGsSolicitud(new GsSolicitud(idSolicitud));
                 gsAdjunto.setRuta(rutaDescarga);
                 boolean esGuardado = guardarAdjuntoEnSistema(rutaDescarga, nombre, gsAdjunto.getAdjuntoStream());
