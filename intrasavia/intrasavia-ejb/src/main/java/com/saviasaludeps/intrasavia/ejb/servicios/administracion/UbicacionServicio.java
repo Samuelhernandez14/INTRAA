@@ -334,6 +334,31 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
         }
         return listResult;
     }
+    
+    @Override
+    public Ubicacion consultarMunicipiosPorPrefijo(String departamentoPrefijo, String municipioPrefijo) throws Exception {
+        Ubicacion municipio = null;
+        String strQuery = "FROM Ubicaciones u"
+                + " WHERE u.tipo = "+Ubicacion.TIPO_MUNICIPIO
+                + " AND u.prefijo = '" + municipioPrefijo + "'"
+                + " AND u.ubicacionesId.prefijo = '" + departamentoPrefijo + "'"
+                + " ORDER BY u.nombre ";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            List<Ubicaciones> list = query.getResultList();
+            for (Ubicaciones obj : list) {
+                municipio = castEntidadNegocio(obj);
+                break;
+            }
+        } catch (NoResultException e) {
+            municipio = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return municipio;
+    }
 
     public static Ubicacion castEntidadNegocio(Ubicaciones _per) {
         Ubicacion _obj = new Ubicacion();
