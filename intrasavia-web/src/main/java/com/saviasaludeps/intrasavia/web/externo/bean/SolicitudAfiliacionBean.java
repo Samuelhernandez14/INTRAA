@@ -65,7 +65,7 @@ public class SolicitudAfiliacionBean extends Url {
     private boolean notificacionCorreo;
 
     static {
-        listaZonas = AfiliadoActualizacion.getTipoZonas();
+        listaZonas = GsAfiliado.getTipoZonas();
     }
 
     public SolicitudAfiliacionBean() {
