@@ -117,5 +117,14 @@ public interface UbicacionRemoto {
      * @throws Exception 
      */
     HashMap<Integer, Ubicacion> consultarMunicipiosSegunIdPadre(int idPadre) throws Exception;
+
+    /**
+     * Metodo que permite actualizar Municipo por prefijo
+     * @param departamentoPrefijo
+     * @param municipioPrefijo
+     * @return
+     * @throws Exception 
+     */
+    Ubicacion consultarMunicipiosPorPrefijo(String departamentoPrefijo, String municipioPrefijo) throws Exception;
     
 }
