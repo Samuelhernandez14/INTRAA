@@ -331,7 +331,7 @@
                                     <f:facet name="header">
                                         <h:outputText value="Acciones"/>
                                     </f:facet>    
-                                    <p:commandButton title="Ver" actionListener="#{gsSolicitudBean.verSeguimiento(seguimientoIn.id,seguimientoIn.pos )}" icon="ui-icon-search"/>
+                                    
                                 </p:column>
                             </p:dataTable>
                         </p:panel> 
@@ -371,7 +371,7 @@
                                     <p:column colspan="4" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
                                             <p:commandButton value="Guardar" type="button" onclick="modificarGestionRemote()" validateClient="true"/>
-                                            <p:remoteCommand name="modificarGestionRemote" action="#{gsSolicitudBean.modificarGestion}" update="frmGestion" />
+                                            <p:remoteCommand name="modificarGestionRemote" action="#{gsSolicitudBean.modificar}" update="frmGestion" />
                                             <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoGestion').hide()" immediate="true" style="margin-left: 5px;"/>                                           
                                         </h:panelGroup>
                                     </p:column>
@@ -396,17 +396,14 @@
                                 <p:outputLabel value="Estado Seguimiento" for="estadoSeguimiento" />
                             </p:column>
                             <p:column>                                
-                                <p:selectOneMenu id="estadoSeguimiento" label="Estado" value="#{gsSolicitudBean.seguimientoProcesar.maeSolicitudEstado}" disabled="#{gsSolicitudBean.seguimientoProcesar.desHabilitarSelectEstado}"  required="true" requiredMessage="Estado Seguimiento: Este campo es obligatorio." >                                    
-                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />    
-                                    <f:selectItems value="#{gsSolicitudBean.filtroTiposSeguimientosAceptados()}" var="tipEst" itemValue="#{tipEst.id}" itemLabel="#{tipEst.nombre}" itemDescription="#{tipEst.descripcion}"/>                                    
-                                </p:selectOneMenu>
+                                
                             </p:column>
 
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Observación" for="observacionSeg" />
                             </p:column>
                             <p:column>
-                                <p:inputTextarea id="observacionSeg" label="Observación" value="#{gsSolicitudBean.seguimientoProcesar.observacion}" cols="80" maxlength="2048"/>
+                                
                             </p:column>    
                         </p:row>
                     </p:panelGrid>
@@ -415,8 +412,6 @@
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                        <p:commandButton value="Adicionar" type="button" onclick="adicionarSeguimientoRemote()" validateClient="true"/>
-                                        <p:remoteCommand name="adicionarSeguimientoRemote" action ="#{gsSolicitudBean.adicionarSeguimiento}" update="tablaAnexosSeguimiento"/>
                                         <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrearSeguimiento').hide()" immediate="true" style="margin-left: 5px;"/>                            
                                     </h:panelGroup>
                                 </p:column>
