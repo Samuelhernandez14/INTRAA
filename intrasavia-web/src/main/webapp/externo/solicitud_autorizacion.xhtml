@@ -94,7 +94,7 @@
                     <p:panelGrid id="panelDatosBusquedaAfiliadoBotones" style="width: 100%;">
                         <p:row>
                             <p:column colspan="7" style="text-align: center">
-                                <p:commandButton  update="frmSolicitudAutorizacion" ajax="false" actionListener="#{solicitudAutorizacionBean.buscarAfiliadoServicio}" value="Buscar"/>       
+                                <p:commandButton  update="frmSolicitudAutorizacion" actionListener="#{solicitudAutorizacionBean.buscarAfiliadoServicio}" value="Buscar"/>       
                                 <p:commandButton  update="frmSolicitudAutorizacion" value="Cancelar" immediate="true" style="margin-left: 5px;" actionListener="#{solicitudAutorizacionBean.limpiarFormularioBusqueda()}" />
                             </p:column>
                         </p:row> 
@@ -258,7 +258,7 @@
                         <p:row>
                             <p:column colspan="6" style="text-align: center">
                                 <p:commandButton immediate="true" action="#{solicitudAutorizacionBean.limpiarFormulario()}" value="Limpiar" style="margin-left: 5px;"/>
-                                <p:commandButton ajax="false" action="#{solicitudAutorizacionBean.guardarAfiliado()}"   value="Guardar" style="margin-left: 5px;" />
+                                <p:commandButton action="#{solicitudAutorizacionBean.guardarAfiliado()}"   value="Guardar" style="margin-left: 5px;" />
                             </p:column>
                         </p:row> 
                     </p:panelGrid>

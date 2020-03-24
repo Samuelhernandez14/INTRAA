@@ -336,7 +336,7 @@ public class SolicitudAutorizacionBean extends Url {
     public boolean validarRecibirNotificacionesCelular() {
         boolean esValido = true;
 
-        if (!this.objeto.getTramiteInterno()) {
+        if (!this.objeto.getTramiteInterno() && this.objeto.getEnviarMensaje()) {
             if (this.objeto.getContactoCorreoElectronico()== null || this.objeto.getContactoCorreoElectronico().trim().equals("")) {
                 esValido = false;
             }
@@ -378,7 +378,7 @@ public class SolicitudAutorizacionBean extends Url {
     public boolean validarRecibirNotificacionesCorreo() {
         boolean esValido = true;
 
-        if (!this.objeto.getTramiteInterno()) {
+        if (!this.objeto.getTramiteInterno() && this.objeto.getEnviarCorreo()) {
             if (this.objeto.getContactoCelular() == null || this.objeto.getContactoCelular().trim().equals("")) {
                 esValido = false;
             }
