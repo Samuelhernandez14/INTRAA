@@ -296,15 +296,19 @@ public class SolicitudAfiliacionBean extends Url {
         this.getObjeto().setListaGsAdjuntos(new ArrayList<>());
         RequestContext.getCurrentInstance().update("frmSolicitudAfiliado");
         RequestContext.getCurrentInstance().reset("frmSolicitudAfiliado");
-        RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
-        RequestContext.getCurrentInstance().reset("frmBusquedaAfiliado");
+        RequestContext.getCurrentInstance().update("frmSolicitudAfiliado:panelDatosEncontradosAfiliado");
+        RequestContext.getCurrentInstance().reset("frmSolicitudAfiliado:panelDatosEncontradosAfiliado");
+        RequestContext.getCurrentInstance().update("frmSolicitudAfiliado:panelDatosDireccion");
+        RequestContext.getCurrentInstance().reset("frmSolicitudAfiliado:panelDatosDireccion");
+        RequestContext.getCurrentInstance().update("frmSolicitudAfiliado:panelDatosEncontradosAfiliado2");
+        RequestContext.getCurrentInstance().reset("frmSolicitudAfiliado:panelDatosEncontradosAfiliado2");
     }
     
     public void limpiarDatosEncontrados(){
         this.getObjeto().getGsAfiliado().setPrimerNombre(null);
         this.getObjeto().getGsAfiliado().setSegundoNombre(null);
         this.getObjeto().getGsAfiliado().setPrimerApellido(null);
-        this.getObjeto().getGsAfiliado().setSegundoNombre(null);
+        this.getObjeto().getGsAfiliado().setSegundoApellido(null);
         this.getObjeto().getGsAfiliado().setSexo("");
     }
     public void limpiarFormularioDatosInsertar(){
