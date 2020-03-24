@@ -18,7 +18,9 @@ import com.saviasaludeps.intrasavia.web.utilidades.UtilsRest;
 import com.saviasaludeps.intrasavia.dominio.externo.AfiliadoActualizacion;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAdjunto;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAfiliado;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsAsignacionUsuario;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsZona;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsAdjuntoRemoto;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsAfiliadoRemoto;
@@ -131,7 +133,14 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
             solitud.setNombre(solitud.getTipoStr());
             solitud.setEstado(GsSolicitud.ESTADO_REGISTRADO);
             verificarTipoNotificacion(bean);
-
+            
+            GsAsignacionUsuario asignacion = getGsSolicitudRemoto().proximaAsignacion(GsSolicitud.TIPO_SOLICITUD_AFILIACION, afiliado.getAtencionUbicacion().getId());
+             
+            if(asignacion != null){
+                solitud.setUsuario(new Usuario(asignacion.getUsuarioId()));
+                solitud.setGsZona(new GsZona(asignacion.getZonasId()));
+            }
+            
             solitud.setFechaHoraCrea(new Date());
             int idSolicitud = getGsSolicitudRemoto().insertar(solitud);
             StringBuilder sbuilder = new StringBuilder();
