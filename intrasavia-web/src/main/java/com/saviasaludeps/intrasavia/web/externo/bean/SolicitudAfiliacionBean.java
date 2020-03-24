@@ -296,12 +296,12 @@ public class SolicitudAfiliacionBean extends Url {
         this.getObjeto().setListaGsAdjuntos(new ArrayList<>());
         RequestContext.getCurrentInstance().update("frmSolicitudAfiliado");
         RequestContext.getCurrentInstance().reset("frmSolicitudAfiliado");
-        RequestContext.getCurrentInstance().update("panelDatosEncontradosAfiliado");
-        RequestContext.getCurrentInstance().reset("panelDatosEncontradosAfiliado");
-        RequestContext.getCurrentInstance().update("panelDatosDireccion");
-        RequestContext.getCurrentInstance().reset("panelDatosDireccion");
-        RequestContext.getCurrentInstance().update("panelDatosEncontradosAfiliado2");
-        RequestContext.getCurrentInstance().reset("panelDatosEncontradosAfiliado2");
+        RequestContext.getCurrentInstance().update("frmSolicitudAfiliado:panelDatosEncontradosAfiliado");
+        RequestContext.getCurrentInstance().reset("frmSolicitudAfiliado:panelDatosEncontradosAfiliado");
+        RequestContext.getCurrentInstance().update("frmSolicitudAfiliado:panelDatosDireccion");
+        RequestContext.getCurrentInstance().reset("frmSolicitudAfiliado:panelDatosDireccion");
+        RequestContext.getCurrentInstance().update("frmSolicitudAfiliado:panelDatosEncontradosAfiliado2");
+        RequestContext.getCurrentInstance().reset("frmSolicitudAfiliado:panelDatosEncontradosAfiliado2");
     }
     
     public void limpiarDatosEncontrados(){
