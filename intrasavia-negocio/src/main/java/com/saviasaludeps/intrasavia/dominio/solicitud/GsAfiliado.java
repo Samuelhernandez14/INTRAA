@@ -39,6 +39,7 @@ public class GsAfiliado implements Serializable {
     private String orientacionDireccion;
     private String placaDireccion;
     private String descripcionDireccion;
+    private String observacionDireccion;
     
     private String atencionUbicacionNombre;
     private String residenciaUbicacionNombre;
@@ -186,8 +187,22 @@ public class GsAfiliado implements Serializable {
         strBuffer.append(" ");
         strBuffer.append(this.getDescripcionDireccion());
         strBuffer.append(" ");
+        strBuffer.append(this.getObservacionDireccion());
+        strBuffer.append(" ");
         return strBuffer.toString();
     }
+
+    public String getObservacionDireccion() {
+        if(observacionDireccion == null){
+            observacionDireccion = "";
+        }
+        return observacionDireccion;
+    }
+
+    public void setObservacionDireccion(String observacionDireccion) {
+        this.observacionDireccion = observacionDireccion;
+    }
+    
     
     public String getResidenciaDireccion() {
         return residenciaDireccion;
