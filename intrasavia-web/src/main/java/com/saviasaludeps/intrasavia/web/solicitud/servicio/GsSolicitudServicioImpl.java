@@ -15,6 +15,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsSolicitudRemoto;
 import com.saviasaludeps.intrasavia.web.solicitud.bean.GsSolicitudBean;
+import java.util.Date;
 
 /**
  *
@@ -158,6 +159,12 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
     private void gestionListar(GsSolicitudBean bean) {
         try {
             GsSolicitud solicitud = getGsSolicitudRemoto().consultar(bean.getObjeto().getId());
+            if(solicitud.getEstado() == GsSolicitud.ESTADO_REGISTRADO){
+                solicitud.setFechaHoraAtiende(new Date());
+                solicitud.setUsuarioAtiende(bean.getConexion().getUsuario().getNombre());
+                solicitud.setEstado(GsSolicitud.ESTADO_GESTION);
+                getGsSolicitudRemoto().actualizar(solicitud);
+            }
             solicitud.setListaGsAdjuntos(getGsAdjuntoRemoto().consultarPorSolicitud(solicitud.getId()));
             solicitud.setListaGsGestiones(getGsGestionRemoto().consultarPorSolicitud(solicitud.getId()));
             bean.setObjeto(solicitud);
@@ -178,6 +185,14 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
         try {
             bean.auditoriaGuardar(bean.getGsGestion());
             bean.getObjeto().setId(getGsGestionRemoto().insertar(bean.getGsGestion()));
+            if(bean.getGsGestion().getEstado() == GsGestion.ESTADO_RECHAZADO 
+                    || bean.getGsGestion().getEstado() == GsGestion.ESTADO_RESUELTO){
+                GsSolicitud solicitud = bean.getObjeto();
+                solicitud.setFechaHoraFinaliza(new Date());
+                solicitud.setUsuarioFinaliza(bean.getConexion().getUsuario().getNombre());
+                solicitud.setEstado(bean.getGsGestion().getEstado());
+                getGsSolicitudRemoto().actualizar(solicitud);
+            }
             bean.addMensaje("Se creo un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
