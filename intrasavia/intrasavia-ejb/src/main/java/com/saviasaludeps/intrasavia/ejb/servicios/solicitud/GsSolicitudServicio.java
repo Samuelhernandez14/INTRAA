@@ -8,7 +8,6 @@ package com.saviasaludeps.intrasavia.ejb.servicios.solicitud;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.dominio.pqrsf.Afiliado;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAfiliado;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAsignacionUsuario;
@@ -477,43 +476,46 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
                 listaUsuarios = new ArrayList();
             }
             //Consulta Asignación Usuario
-            String strQuery = "FROM GsAsignacionUsuarios"
+            String strQuery4 = "FROM GsAsignacionUsuarios"
                     + " WHERE tipoSolicitud = :tipoSolicitud"
                     + " AND ubicacionesId = :ubicacionesId";
+            GsAsignacionUsuarios perUsu = null;
             try {
-                Query query = getEntityManager().createQuery(strQuery);
-                query.setParameter("tipoSolicitud", tipoSolicitud);
-                query.setParameter("ubicacionesId", ubicacionId);
-                GsAsignacionUsuarios per = (GsAsignacionUsuarios) query.getSingleResult();
-                if (listaUsuarios.isEmpty()) {
-
-                    for (int i = 0; i < listaUsuarios.size(); i++) {
-                        GsZonaUsuarios usu = listaUsuarios.get(i);
-                        if (usu.getUsuariosId().getId() == per.getUbicacionesId()) {
-                            if (i == listaUsuarios.size() - 1) {//El último
-                                usu = listaUsuarios.get(0);
-                            } else {
-                                usu = listaUsuarios.get(i + 1);
-                            }
-                            per.setZonasId(usu.getGsZonasId().getId());
-                            per.setUsuarioId(usu.getUsuariosId().getId());
-                            break;
-                        }
-                    }
-                    objRes = new GsAsignacionUsuario();
-                    objRes.setId(per.getId());
-                    objRes.setTipoSolicitud(per.getTipoSolicitud());
-                    objRes.setUbicacionesId(per.getUbicacionesId());
-                    objRes.setZonasId(per.getZonasId());
-                    objRes.setUsuarioId(per.getUsuarioId());
-                    getEntityManager().merge(per).getId();
-                }
+                Query query4 = getEntityManager().createQuery(strQuery4);
+                query4.setParameter("tipoSolicitud", tipoSolicitud);
+                query4.setParameter("ubicacionesId", ubicacionId);
+                perUsu = (GsAsignacionUsuarios) query4.getSingleResult();
             } catch (NoResultException e) {
-                objRes = null;
+                perUsu = new GsAsignacionUsuarios();
+                perUsu.setTipoSolicitud(tipoSolicitud);
+                perUsu.setUbicacionesId(ubicacionId);
             } catch (Exception e) {
-                objRes = null;
-            } finally {
-                cerrarEntityManager();
+                perUsu = new GsAsignacionUsuarios();
+                perUsu.setTipoSolicitud(tipoSolicitud);
+                perUsu.setUbicacionesId(ubicacionId);
+            }
+
+            if (listaUsuarios.isEmpty()) {
+                for (int i = 0; i < listaUsuarios.size(); i++) {
+                    GsZonaUsuarios usu = listaUsuarios.get(i);
+                    if (usu.getUsuariosId().getId() == perUsu.getUbicacionesId()) {
+                        if (i == listaUsuarios.size() - 1) {//El último
+                            usu = listaUsuarios.get(0);
+                        } else {
+                            usu = listaUsuarios.get(i + 1);
+                        }
+                        perUsu.setZonasId(usu.getGsZonasId().getId());
+                        perUsu.setUsuarioId(usu.getUsuariosId().getId());
+                        break;
+                    }
+                }
+                objRes = new GsAsignacionUsuario();
+                objRes.setId(perUsu.getId());
+                objRes.setTipoSolicitud(perUsu.getTipoSolicitud());
+                objRes.setUbicacionesId(perUsu.getUbicacionesId());
+                objRes.setZonasId(perUsu.getZonasId());
+                objRes.setUsuarioId(perUsu.getUsuarioId());
+                getEntityManager().merge(perUsu).getId();
             }
         }
         return objRes;

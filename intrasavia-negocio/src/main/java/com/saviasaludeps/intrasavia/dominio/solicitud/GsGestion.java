@@ -6,9 +6,9 @@
 package com.saviasaludeps.intrasavia.dominio.solicitud;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
-import java.io.Serializable;
+import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 
-public class GsGestion implements Serializable{
+public class GsGestion extends Auditoria{
 
     public static final int ESTADO_REGISTRADO = 0;
     public static final int ESTADO_GESTION = 1;
