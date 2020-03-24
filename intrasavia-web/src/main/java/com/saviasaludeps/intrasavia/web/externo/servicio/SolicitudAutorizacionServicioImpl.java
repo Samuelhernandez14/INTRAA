@@ -87,7 +87,8 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
                     bean.getObjeto().getGsAfiliado().getDocumentoTipo(),
                     bean.getObjeto().getGsAfiliado().getDocumentoNumero());
             if (Validacion.validarFechaNacimientoPorHabeasData(afiliado.getFechaNacimiento(),
-                    bean.getObjeto().getGsAfiliado().getFechaNacimiento())) {
+                    bean.getObjeto().getGsAfiliado().getFechaNacimiento())
+                    && afiliado.getEstadoAfiliadoDescripcion().equals("ACTIVO")) {
                 bean.setHabilitarSeccionResultados(true);
                 castEntidadAfiliado(afiliado, bean);
             } else {
@@ -183,6 +184,8 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
         nombreDestino.append("_");
         nombreDestino.append(idSolicitud);
         nombreDestino.append("_");
+        nombreDestino.append(GsSolicitud.TIPO_SOLICITUD_AUTORIZACION);
+        nombreDestino.append("_");
         nombreDestino.append(adjunto.getTipo());
         nombreDestino.append("_");
         Calendar fechaActual = Calendar.getInstance();
@@ -247,6 +250,7 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
             autorizacion.getGsAfiliado().setResidenciaUbicacion(getUbicacionRemoto().consultarMunicipiosPorPrefijo(afiliadoService.getPrefijoDepartamento(),
                     afiliadoService.getPrefijoMunicipio()));
             autorizacion.getGsAfiliado().getResidenciaUbicacion().setId(Integer.SIZE);
+            autorizacion.getGsAfiliado().setResidenciaDireccion(afiliadoService.getDireccion());
         } catch (Exception ex) {
             Logger.getLogger(SolicitudAutorizacionServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
         }
