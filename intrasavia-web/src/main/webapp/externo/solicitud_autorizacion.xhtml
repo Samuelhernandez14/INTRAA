@@ -45,7 +45,12 @@
                 border-color: inherit;
                 padding: 4px 10px;
             }
-        </style>
+            
+            .texto-adjuntos {
+                font-style: italic;
+                font-weight: bold;
+            }
+        </style>            
     </h:head>
     <h:body style=" background-color: #FFFFFF; background-size: 100%; ">
         <f:view>
@@ -204,7 +209,14 @@
                                           fileLimitMessage="Máximo número de archivos excedido."
                                           uploadLabel="Subir"  cancelLabel="Cancelar" label="Agregar Adjunto"
                                           allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/"
-                                          widgetVar="subirDocumento"/>
+                                          widgetVar="subirDocumento"
+                                          update="lblDocumento cmdDocumento"/>
+                            <p:outputLabel id="lblDocumento" styleClass="texto-adjuntos" value="#{solicitudAutorizacionBean.nombreDocumento}"/>
+                            <p:spacer width="10"/>
+                            <p:commandButton id="cmdDocumento" icon="ui-icon-close" action="#{solicitudAutorizacionBean.borrarArchivoDocumento()}"
+                                             disabled="#{!solicitudAutorizacionBean.mostrarBorrarDocumento}"
+                                             rendered="false"
+                                             update="lblDocumento cmdDocumento"/>
                         </p:column>
                         <p:column>
                             <p:outputLabel value="Historia Clinica"/>
@@ -220,7 +232,15 @@
                                           fileLimitMessage="Máximo número de archivos excedido."
                                           uploadLabel="Subir"  cancelLabel="Cancelar" label="Agregar Adjunto"
                                           allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/"
-                                          widgetVar="subirHistoria"/>
+                                          widgetVar="subirHistoria"
+                                          update="lblHistoria cmdHistoria"/>
+                            <p:row>
+                                <p:outputLabel id="lblHistoria" styleClass="texto-adjuntos" value="#{solicitudAutorizacionBean.nombreHistoriaClini}"/>
+                                <p:spacer width="10"/>
+                                <p:commandButton id="cmdHistoria" icon="ui-icon-close" action="#{solicitudAutorizacionBean.borrarArchivoHistoria()}"
+                                                 disabled="#{!solicitudAutorizacionBean.mostrarBorrarHistoriaClini}"
+                                                 rendered="false" update="lblHistoria cmdHistoria"/>
+                            </p:row>
                         </p:column>
 
 
@@ -240,7 +260,14 @@
                                           fileLimitMessage="Máximo número de archivos excedido."
                                           uploadLabel="Subir"  cancelLabel="Cancelar" label="Agregar Adjunto"
                                           allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/"
-                                          widgetVar="subirFormula"/>
+                                          widgetVar="subirFormula"
+                                          update="lblFormula cmdFormula"/>
+                            <p:outputLabel id="lblFormula" styleClass="texto-adjuntos" value="#{solicitudAutorizacionBean.nombreFormula}"/>
+                            <p:spacer width="10"/>
+                            <p:commandButton id="cmdFormula" icon="ui-icon-close" 
+                                             action="#{solicitudAutorizacionBean.borrarArchivoFormula()}" 
+                                             disabled="#{!solicitudAutorizacionBean.mostrarBorrarFormula}"
+                                             rendered="false" update="lblFormula cmdFormula"/>
                         </p:column>
 
                     </p:panelGrid>
