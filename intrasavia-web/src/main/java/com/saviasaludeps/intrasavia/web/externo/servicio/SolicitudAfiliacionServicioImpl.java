@@ -183,8 +183,8 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
     private String generarNombreArchivo(String numeroDocumento , int  idSolitud ,
                                         GsAdjunto adjunto, String indice){
        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmm");
-       String nombre = numeroDocumento + "_" +
-                       idSolitud + "_" +adjunto.getTipo() + "_" + indice + sdf.format(new Date()) + 
+       String nombre = numeroDocumento + "_" +idSolitud + "_" + 
+                       GsSolicitud.TIPO_SOLICITUD_AFILIACION + "_" +adjunto.getTipo() + "_" + indice + sdf.format(new Date()) + 
                        adjunto.getExtensionAdjunto();
        return nombre;
     }
