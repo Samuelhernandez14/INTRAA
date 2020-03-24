@@ -220,7 +220,7 @@ public class Url {
     public boolean isAccionVer() {
         return getModulo().getPrivilegios().contains(String.valueOf(ACCION_VER));
     }
-    
+
     public boolean isAccionVerReporte() {
         return getModulo().getPrivilegios().contains(String.valueOf(ACCION_VER));
     }
@@ -467,13 +467,13 @@ public class Url {
     }
 
     public void auditoriaGuardar(Auditoria au) {
-        au.setUsuarioCrea(getConexion().getUsuario().getUsuario());
+        au.setUsuarioCrea(getConexion().getUsuario().getUsuario() + " (" + getConexion().getUsuario().getNombre() + ")");
         au.setTerminalCrea(getConexion().getIp());
         au.setFechaHoraCrea(new Date());
     }
 
     public void auditoriaModificar(Auditoria au) {
-        au.setUsuarioModifica(getConexion().getUsuario().getCorreoElectronico());
+        au.setUsuarioModifica(getConexion().getUsuario().getUsuario() + " (" + getConexion().getUsuario().getNombre() + ")");
         au.setTerminalModifica(getConexion().getIp());
         au.setFechaHoraModifica(new Date());
     }
