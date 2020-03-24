@@ -112,15 +112,6 @@
                         <p:outputLabel value="Apellidos" for="apellidos" rendered="#{solicitudAfiliacionBean.objeto.gsAfiliado.segundoApellido != null}"/>
                         <p:outputLabel value="#{solicitudAfiliacionBean.objeto.gsAfiliado.primerApellido} #{solicitudAfiliacionBean.objeto.gsAfiliado.segundoApellido}" id="apellidos" rendered="#{solicitudAfiliacionBean.objeto.gsAfiliado.segundoApellido  != null}" style="width: 50%"/>
 
-                        <p:outputLabel value="Fecha Expedición Documento" for="fechaExpedicion"/>
-                        <p:calendar value="#{solicitudAfiliacionBean.objeto.gsAfiliado.documentoFechaExpedicion}" id="fechaExpedicion" label="Fecha Expedición Documento" navigator="true" pattern="yyyy-MM-dd" yearRange="c-100:c" 
-                                    size="30" maxlength="30" maxdate="#{solicitudAfiliacionBean.fechaMaxima}" autocomplete="false"></p:calendar>   
-                        <p:outputLabel value="Zona" for="zona"/>
-                        <p:selectOneMenu id="zona" label="Zona" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.residenciaZonaTipo}" effect="fold" editable="false" rendered="true" required="true" requiredMessage="Zona: Este campo es obligatorio.">
-                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                            <f:selectItems value="#{solicitudAfiliacionBean.listaZonas}" var="tipoZona" />
-                        </p:selectOneMenu>
-
                         <p:outputLabel value="Municipio Residencia" for="municipioResidencia2" />
                         <p:column>
                             <p:autoComplete id="municipioResidencia2" dropdown="false" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.residenciaUbicacion}" completeMethod="#{solicitudAfiliacionBean.completarUbicacion}" 
@@ -133,107 +124,114 @@
                                             var="ubica" itemLabel="#{solicitudAfiliacionBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterSolicitudAfiliacion" forceSelection="true" size="60" required="true" requiredMessage="Municipio Atención: Este campo es obligatorio."> 
                             </p:autoComplete> 
                         </p:column>
+                        
+                        <p:outputLabel value="Zona" for="zona"/>
+                        <p:selectOneMenu id="zona" label="Zona" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.residenciaZonaTipo}" effect="fold" editable="false" rendered="true" required="true" requiredMessage="Zona: Este campo es obligatorio.">
+                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                            <f:selectItems value="#{solicitudAfiliacionBean.listaZonas}" var="tipoZona" />
+                        </p:selectOneMenu>
                     </p:panelGrid>
-                    <p:panelGrid columns="10" id="panelDatosDireccion" 
-                                 style="margin-top: 20px; width: 100%;" layout="grid" styleClass=" ui-fluid" 
+                    <p:panelGrid columns="11" id="panelDatosDireccion" 
+                                 style="margin-top: 20px; width: 80%;" layout="grid" styleClass=" ui-fluid" 
                                  columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-6,ui-g-12 ui-md-2,
                                  ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-2,ui-g-12 ui-md-1,ui-g-12 ui-md-6
-                                 ,ui-g-12 ui-md-1,ui-g-12 ui-md-4" 
+                                 ,ui-g-12 ui-md-1,ui-g-12 ui-md-4,ui-g-12 ui-md-4" 
                                  rendered="#{solicitudAfiliacionBean.habilitarSeccionResultados}">
 
-                        <p:outputLabel value="Dirección"/>
+                            <p:outputLabel value="Dirección"/>
 
-                        <p:selectOneMenu label="" effect="fold" editable="false" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.viaDireccion}" style="margin-right: 10px;" >                  
-                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                            <f:selectItem itemLabel="Sin Direcci&#243;n" itemValue="SD" />
-                            <f:selectItem itemLabel="Avenida" itemValue="AV" />
-                            <f:selectItem itemLabel="Calle" itemValue="CL" />
-                            <f:selectItem itemLabel="Circular" itemValue="CQ" />
-                            <f:selectItem itemLabel="Carrera" itemValue="CR" />
-                            <f:selectItem itemLabel="Diagonal" itemValue="DG" />
-                            <f:selectItem itemLabel="Transversal" itemValue="TR"/>
-                        </p:selectOneMenu>   
-                        <p:inputText label="" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.numeroDireccion}" id="numeroDirecionSolicitud" maxlength="4" style="width: 50px;" />
-                        <p:selectOneMenu label="" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.orden1Direccion}"  effect="fold" editable="false"  >
-                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                            <f:selectItem itemLabel="A" itemValue="A" />
-                            <f:selectItem itemLabel="AA" itemValue="AA" />
-                            <f:selectItem itemLabel="AB" itemValue="AB" />
-                            <f:selectItem itemLabel="AC" itemValue="AC" />
-                            <f:selectItem itemLabel="AE" itemValue="AE" />
-                            <f:selectItem itemLabel="AF" itemValue="AF" />
-                            <f:selectItem itemLabel="B" itemValue="B" />   
-                            <f:selectItem itemLabel="BB" itemValue="BB" />
-                            <f:selectItem itemLabel="BC" itemValue="BC" />
-                            <f:selectItem itemLabel="C" itemValue="C" />
-                            <f:selectItem itemLabel="CC" itemValue="CC" />
-                            <f:selectItem itemLabel="CCC" itemValue="CCC" />
-                            <f:selectItem itemLabel="D" itemValue="D" />
-                            <f:selectItem itemLabel="DA" itemValue="DA" />
-                            <f:selectItem itemLabel="DD" itemValue="DD" />
-                            <f:selectItem itemLabel="E" itemValue="E" />
-                            <f:selectItem itemLabel="EE" itemValue="EE" />
-                            <f:selectItem itemLabel="F" itemValue="F" />
-                            <f:selectItem itemLabel="FF" itemValue="FF" />
-                            <f:selectItem itemLabel="G" itemValue="G" />
-                            <f:selectItem itemLabel="GG" itemValue="GG" />
-                            <f:selectItem itemLabel="H" itemValue="H" />
-                            <f:selectItem itemLabel="HA" itemValue="HA" />
-                            <f:selectItem itemLabel="HB" itemValue="HB" />
-                            <f:selectItem itemLabel="HC" itemValue="HC" />   
-                            <f:selectItem itemLabel="HD" itemValue="HD" />
-                            <f:selectItem itemLabel="HE" itemValue="HE" />
-                            <f:selectItem itemLabel="HF" itemValue="HF" />
-                            <f:selectItem itemLabel="HG" itemValue="HG" />
-                        </p:selectOneMenu>
-
-
-                        <p:selectOneMenu  label="" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.orientacionDireccion}" effect="fold" editable="false" style="margin-right: 10px; width: 100px;">
-                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                            <f:selectItem itemLabel="SUR" itemValue="SUR" />
-                            <f:selectItem itemLabel="ESTE" itemValue="ESTE" />
-                            <f:selectItem itemLabel="OESTE" itemValue="OESTE" />
-                            <f:selectItem itemLabel="NORTE" itemValue="NORTE" />
-                        </p:selectOneMenu>
-                        <p:outputLabel  value="#" />
-                        <p:inputText value="#{solicitudAfiliacionBean.objeto.gsAfiliado.placaDireccion}"  id="placaSolicitud" maxlength="5" style="width: 50px; margin: 0 10px;" />
+                            <p:selectOneMenu label="" effect="fold" editable="false" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.viaDireccion}" style="margin-right: 10px; width: 127px;" >                  
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="Sin Direcci&#243;n" itemValue="SD" />
+                                <f:selectItem itemLabel="Avenida" itemValue="AV" />
+                                <f:selectItem itemLabel="Calle" itemValue="CL" />
+                                <f:selectItem itemLabel="Circular" itemValue="CQ" />
+                                <f:selectItem itemLabel="Carrera" itemValue="CR" />
+                                <f:selectItem itemLabel="Diagonal" itemValue="DG" />
+                                <f:selectItem itemLabel="Transversal" itemValue="TR"/>
+                            </p:selectOneMenu>   
+                            <p:inputText label="" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.numeroDireccion}" id="numeroDirecionSolicitud" maxlength="4" style="width: 50px;" />
+                            <p:selectOneMenu label="" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.orden1Direccion}"  effect="fold" editable="false" style="width: 64px;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="A" itemValue="A" />
+                                <f:selectItem itemLabel="AA" itemValue="AA" />
+                                <f:selectItem itemLabel="AB" itemValue="AB" />
+                                <f:selectItem itemLabel="AC" itemValue="AC" />
+                                <f:selectItem itemLabel="AE" itemValue="AE" />
+                                <f:selectItem itemLabel="AF" itemValue="AF" />
+                                <f:selectItem itemLabel="B" itemValue="B" />   
+                                <f:selectItem itemLabel="BB" itemValue="BB" />
+                                <f:selectItem itemLabel="BC" itemValue="BC" />
+                                <f:selectItem itemLabel="C" itemValue="C" />
+                                <f:selectItem itemLabel="CC" itemValue="CC" />
+                                <f:selectItem itemLabel="CCC" itemValue="CCC" />
+                                <f:selectItem itemLabel="D" itemValue="D" />
+                                <f:selectItem itemLabel="DA" itemValue="DA" />
+                                <f:selectItem itemLabel="DD" itemValue="DD" />
+                                <f:selectItem itemLabel="E" itemValue="E" />
+                                <f:selectItem itemLabel="EE" itemValue="EE" />
+                                <f:selectItem itemLabel="F" itemValue="F" />
+                                <f:selectItem itemLabel="FF" itemValue="FF" />
+                                <f:selectItem itemLabel="G" itemValue="G" />
+                                <f:selectItem itemLabel="GG" itemValue="GG" />
+                                <f:selectItem itemLabel="H" itemValue="H" />
+                                <f:selectItem itemLabel="HA" itemValue="HA" />
+                                <f:selectItem itemLabel="HB" itemValue="HB" />
+                                <f:selectItem itemLabel="HC" itemValue="HC" />   
+                                <f:selectItem itemLabel="HD" itemValue="HD" />
+                                <f:selectItem itemLabel="HE" itemValue="HE" />
+                                <f:selectItem itemLabel="HF" itemValue="HF" />
+                                <f:selectItem itemLabel="HG" itemValue="HG" />
+                            </p:selectOneMenu>
 
 
-                        <p:selectOneMenu label="" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.orden2Direccion}"  effect="fold" editable="false" style="margin-right: 10px;">
-                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                            <f:selectItem itemLabel="A" itemValue="A" />
-                            <f:selectItem itemLabel="AA" itemValue="AA" />
-                            <f:selectItem itemLabel="AB" itemValue="AB" />
-                            <f:selectItem itemLabel="AC" itemValue="AC" />
-                            <f:selectItem itemLabel="AE" itemValue="AE" />
-                            <f:selectItem itemLabel="AF" itemValue="AF" />
-                            <f:selectItem itemLabel="B" itemValue="B" />   
-                            <f:selectItem itemLabel="BB" itemValue="BB" />
-                            <f:selectItem itemLabel="BC" itemValue="BC" />
-                            <f:selectItem itemLabel="C" itemValue="C" />
-                            <f:selectItem itemLabel="CC" itemValue="CC" />
-                            <f:selectItem itemLabel="CCC" itemValue="CCC" />
-                            <f:selectItem itemLabel="D" itemValue="D" />
-                            <f:selectItem itemLabel="DA" itemValue="DA" />
-                            <f:selectItem itemLabel="DD" itemValue="DD" />
-                            <f:selectItem itemLabel="E" itemValue="E" />
-                            <f:selectItem itemLabel="EE" itemValue="EE" />
-                            <f:selectItem itemLabel="F" itemValue="F" />
-                            <f:selectItem itemLabel="FF" itemValue="FF" />
-                            <f:selectItem itemLabel="G" itemValue="G" />
-                            <f:selectItem itemLabel="GG" itemValue="GG" />
-                            <f:selectItem itemLabel="H" itemValue="H" />
-                            <f:selectItem itemLabel="HA" itemValue="HA" />
-                            <f:selectItem itemLabel="HB" itemValue="HB" />
-                            <f:selectItem itemLabel="HC" itemValue="HC" />   
-                            <f:selectItem itemLabel="HD" itemValue="HD" />
-                            <f:selectItem itemLabel="HE" itemValue="HE" />
-                            <f:selectItem itemLabel="HF" itemValue="HF" />
-                            <f:selectItem itemLabel="HG" itemValue="HG" />
-                        </p:selectOneMenu>
-                        <p:outputLabel  value="-" />
-                        <p:inputText  label="Descripcion" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.descripcionDireccion}"   maxlength="35" style="margin: 0 5px;" />
+                            <p:selectOneMenu  label="" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.orientacionDireccion}" effect="fold" editable="false" style="margin-right: 10px; width: 100px;">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="SUR" itemValue="SUR" />
+                                <f:selectItem itemLabel="ESTE" itemValue="ESTE" />
+                                <f:selectItem itemLabel="OESTE" itemValue="OESTE" />
+                                <f:selectItem itemLabel="NORTE" itemValue="NORTE" />
+                            </p:selectOneMenu>
+                            <p:outputLabel  value="#" />
+                            <p:inputText value="#{solicitudAfiliacionBean.objeto.gsAfiliado.placaDireccion}"  id="placaSolicitud" maxlength="5" style="width: 50px; margin: 0 10px;" />
 
+
+                            <p:selectOneMenu label="" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.orden2Direccion}"  effect="fold" editable="false" style="margin-right: 10px;width: 64px;">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="A" itemValue="A" />
+                                <f:selectItem itemLabel="AA" itemValue="AA" />
+                                <f:selectItem itemLabel="AB" itemValue="AB" />
+                                <f:selectItem itemLabel="AC" itemValue="AC" />
+                                <f:selectItem itemLabel="AE" itemValue="AE" />
+                                <f:selectItem itemLabel="AF" itemValue="AF" />
+                                <f:selectItem itemLabel="B" itemValue="B" />   
+                                <f:selectItem itemLabel="BB" itemValue="BB" />
+                                <f:selectItem itemLabel="BC" itemValue="BC" />
+                                <f:selectItem itemLabel="C" itemValue="C" />
+                                <f:selectItem itemLabel="CC" itemValue="CC" />
+                                <f:selectItem itemLabel="CCC" itemValue="CCC" />
+                                <f:selectItem itemLabel="D" itemValue="D" />
+                                <f:selectItem itemLabel="DA" itemValue="DA" />
+                                <f:selectItem itemLabel="DD" itemValue="DD" />
+                                <f:selectItem itemLabel="E" itemValue="E" />
+                                <f:selectItem itemLabel="EE" itemValue="EE" />
+                                <f:selectItem itemLabel="F" itemValue="F" />
+                                <f:selectItem itemLabel="FF" itemValue="FF" />
+                                <f:selectItem itemLabel="G" itemValue="G" />
+                                <f:selectItem itemLabel="GG" itemValue="GG" />
+                                <f:selectItem itemLabel="H" itemValue="H" />
+                                <f:selectItem itemLabel="HA" itemValue="HA" />
+                                <f:selectItem itemLabel="HB" itemValue="HB" />
+                                <f:selectItem itemLabel="HC" itemValue="HC" />   
+                                <f:selectItem itemLabel="HD" itemValue="HD" />
+                                <f:selectItem itemLabel="HE" itemValue="HE" />
+                                <f:selectItem itemLabel="HF" itemValue="HF" />
+                                <f:selectItem itemLabel="HG" itemValue="HG" />
+                            </p:selectOneMenu>
+                            <p:outputLabel  value="-" />
+                            <p:inputText  label="Descripcion" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.descripcionDireccion}"   maxlength="35" style="margin: 0 5px;" />
+                            <p:inputText  label="Observacion" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.observacionDireccion}"   maxlength="35" style="margin: 0 5px;width: 233px;" />
+                        
                     </p:panelGrid>
                     <p:panelGrid  columns="4" id="panelDatosEncontradosAfiliado2" style="margin-top: 20px; width: 100%;" layout="grid" styleClass=" ui-fluid" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" rendered="#{solicitudAfiliacionBean.habilitarSeccionResultados}">
 
@@ -261,14 +259,14 @@
                         <p:outputLabel value="Anexo Documento"/>
                         <p:column>
                             <p:fileUpload  id="inptAnexoDocumento" label="Agregar Documento" uploadLabel="Subir"  cancelLabel="Cancelar"  
-                                          fileLimitMessage="Máximo número de archivos excedido, los permitidos son: 1" 
-                                          invalidFileMessage="Tipo inválido de archivo"   
-                                          fileUploadListener="#{solicitudAfiliacionBean.handleFileUploadDocumento}" 
-                                          mode="advanced" 
-                                          dragDropSupport="true" auto="true" 
-                                          multiple="true"
-                                          fileLimit="1"
-                                          allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/" required="true" requiredMessage="Se debe agregar un anexo en el campo Anexo Documento."/>  
+                                           fileLimitMessage="Máximo número de archivos excedido, los permitidos son: 1" 
+                                           invalidFileMessage="Tipo inválido de archivo"   
+                                           fileUploadListener="#{solicitudAfiliacionBean.handleFileUploadDocumento}" 
+                                           mode="advanced" 
+                                           dragDropSupport="true" auto="true" 
+                                           multiple="true"
+                                           fileLimit="1"
+                                           allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/" required="true" requiredMessage="Se debe agregar un anexo en el campo Anexo Documento."/>  
                         </p:column>
 
 

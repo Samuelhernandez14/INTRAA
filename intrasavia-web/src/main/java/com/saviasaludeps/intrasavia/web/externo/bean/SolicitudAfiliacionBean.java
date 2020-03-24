@@ -225,12 +225,6 @@ public class SolicitudAfiliacionBean extends Url {
     }
     
     public void guardarAfiliado() {
-        
-       if(!validarExpedicionSiTipoDocCedula()){
-            this.addError("El documento tipo cédula debe tener fecha expedición cédula.");
-            generarMensajes();
-            return;
-        }
        
         if (!validarExistenciaTipoDocumento()) {
             this.addError("El Tipo de documento no debe ser vacío.");

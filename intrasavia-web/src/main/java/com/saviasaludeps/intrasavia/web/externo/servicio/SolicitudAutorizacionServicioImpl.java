@@ -87,8 +87,7 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
                     bean.getObjeto().getGsAfiliado().getDocumentoTipo(),
                     bean.getObjeto().getGsAfiliado().getDocumentoNumero());
             if (Validacion.validarFechaNacimientoPorHabeasData(afiliado.getFechaNacimiento(),
-                    bean.getObjeto().getGsAfiliado().getFechaNacimiento())
-                    && afiliado.getEstadoAfiliadoDescripcion().equals("ACTIVO")) {
+                    bean.getObjeto().getGsAfiliado().getFechaNacimiento())) {
                 bean.setHabilitarSeccionResultados(true);
                 castEntidadAfiliado(afiliado, bean);
             } else {
