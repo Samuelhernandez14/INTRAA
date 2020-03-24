@@ -90,7 +90,7 @@
                         <p:outputLabel value="Fecha Nacimiento" for="fechaNacimiento" styleClass="ui-widget-header"/>
 
                         <p:calendar value="#{solicitudAfiliacionBean.objeto.gsAfiliado.fechaNacimiento}" id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="yyyy-MM-dd" yearRange="c-100:c" 
-                                    size="30" maxlength="30" required="true" requiredMessage="Fecha Nacimiento : Este campo es obligatorio.">
+                                    size="30" maxlength="30" required="true" requiredMessage="Fecha Nacimiento : Este campo es obligatorio." maxdate="#{solicitudAfiliacionBean.fechaMaxima}">
                         </p:calendar>
 
                     </p:panelGrid>
