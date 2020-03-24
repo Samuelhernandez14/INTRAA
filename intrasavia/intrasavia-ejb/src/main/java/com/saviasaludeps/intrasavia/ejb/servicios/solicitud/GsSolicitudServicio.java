@@ -465,10 +465,9 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
             List<GsZonaUsuarios> listaUsuarios = new ArrayList();
             try {
                 String strQuery3 = "FROM GsZonaUsuarios AS zu "
-                        + " INNER JOIN zu.gsZonasId z "
-                        + " WHERE z.ubicacionesId.id = :ubicacionesId";
+                        + " WHERE zu.gsZonasId.id = :zonasId";
                 listaUsuarios = getEntityManager().createQuery(strQuery3)
-                        .setParameter("ubicacionesId", zonas.getUbicacionesId().getId())
+                        .setParameter("zonasId", zonas.getId())
                         .getResultList();
             } catch (NoResultException e) {
                 listaUsuarios = new ArrayList();
@@ -486,27 +485,31 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
                 query4.setParameter("ubicacionesId", ubicacionId);
                 perUsu = (GsAsignacionUsuarios) query4.getSingleResult();
             } catch (NoResultException e) {
-                perUsu = new GsAsignacionUsuarios();
-                perUsu.setTipoSolicitud(tipoSolicitud);
-                perUsu.setUbicacionesId(ubicacionId);
+                perUsu = null;
             } catch (Exception e) {
-                perUsu = new GsAsignacionUsuarios();
-                perUsu.setTipoSolicitud(tipoSolicitud);
-                perUsu.setUbicacionesId(ubicacionId);
+                perUsu = null;
             }
-
-            if (listaUsuarios.isEmpty()) {
-                for (int i = 0; i < listaUsuarios.size(); i++) {
-                    GsZonaUsuarios usu = listaUsuarios.get(i);
-                    if (usu.getUsuariosId().getId() == perUsu.getUbicacionesId()) {
-                        if (i == listaUsuarios.size() - 1) {//El último
-                            usu = listaUsuarios.get(0);
-                        } else {
-                            usu = listaUsuarios.get(i + 1);
+            if (!listaUsuarios.isEmpty()) {
+                if (perUsu == null) {
+                    perUsu = new GsAsignacionUsuarios();
+                    perUsu.setTipoSolicitud(tipoSolicitud);
+                    perUsu.setUbicacionesId(ubicacionId);
+                    GsZonaUsuarios usu = listaUsuarios.get(0);
+                    perUsu.setZonasId(usu.getGsZonasId().getId());
+                    perUsu.setUsuarioId(usu.getUsuariosId().getId());
+                } else {
+                    for (int i = 0; i < listaUsuarios.size(); i++) {
+                        GsZonaUsuarios usu = listaUsuarios.get(i);
+                        if (usu.getUsuariosId().getId() == perUsu.getUbicacionesId()) {
+                            if (i == listaUsuarios.size() - 1) {//El último
+                                usu = listaUsuarios.get(0);
+                            } else {
+                                usu = listaUsuarios.get(i + 1);
+                            }
+                            perUsu.setZonasId(usu.getGsZonasId().getId());
+                            perUsu.setUsuarioId(usu.getUsuariosId().getId());
+                            break;
                         }
-                        perUsu.setZonasId(usu.getGsZonasId().getId());
-                        perUsu.setUsuarioId(usu.getUsuariosId().getId());
-                        break;
                     }
                 }
                 objRes = new GsAsignacionUsuario();
