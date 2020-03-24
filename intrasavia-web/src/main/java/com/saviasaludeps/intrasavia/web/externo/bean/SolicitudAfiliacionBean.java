@@ -63,6 +63,8 @@ public class SolicitudAfiliacionBean extends Url {
 
     private boolean notificacionSMS;
     private boolean notificacionCorreo;
+    
+    private Date fechaMaxima;
 
     static {
         listaZonas = GsAfiliado.getTipoZonas();
@@ -71,6 +73,7 @@ public class SolicitudAfiliacionBean extends Url {
     public SolicitudAfiliacionBean() {
         this.objeto = new GsSolicitud();
         this.objeto.setGsAfiliado(new GsAfiliado());
+        this.fechaMaxima = new Date();
         //this.objeto.setDepartamentoResidencia( String.valueOf(IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO) );
     }
     
@@ -202,6 +205,14 @@ public class SolicitudAfiliacionBean extends Url {
         }
         generarMensajes();
     }
+    
+    public Date getFechaMaxima() {
+        return fechaMaxima;
+    }
+
+    public void setFechaMaxima(Date fechaMaxima) {
+        this.fechaMaxima = fechaMaxima;
+    }
 
     public void buscarAfiliadoServicio() {
         limpiarDatosEncontrados();
@@ -214,12 +225,6 @@ public class SolicitudAfiliacionBean extends Url {
     }
     
     public void guardarAfiliado() {
-        
-       if(!validarExpedicionSiTipoDocCedula()){
-            this.addError("El documento tipo cédula debe tener fecha expedición cédula.");
-            generarMensajes();
-            return;
-        }
        
         if (!validarExistenciaTipoDocumento()) {
             this.addError("El Tipo de documento no debe ser vacío.");

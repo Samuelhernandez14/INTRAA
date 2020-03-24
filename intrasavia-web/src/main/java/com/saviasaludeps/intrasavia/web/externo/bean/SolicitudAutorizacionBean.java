@@ -16,6 +16,7 @@ import com.saviasaludeps.intrasavia.web.externo.servicio.SolicitudAutorizacionSe
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.logging.Level;
@@ -64,12 +65,15 @@ public class SolicitudAutorizacionBean extends Url {
     private UploadedFile archivoDocumento;
     private UploadedFile archivoHistoriaClini;
     private UploadedFile archivoFormula;
+    
+    private Date fechaMaxima;
 
 //    static {
 //        listaZonas = SolicitudAutorizacion.getTipoZonas();
 //    }
 
     public SolicitudAutorizacionBean() {
+        this.fechaMaxima = new Date();
         this.objeto = new GsSolicitud();
         this.objeto.setGsAfiliado(new GsAfiliado());
         this.objeto.setListaGsAdjuntos(new ArrayList<>());
@@ -181,6 +185,16 @@ public class SolicitudAutorizacionBean extends Url {
         this.archivoFormula = archivoFormula;
     }
 
+    public Date getFechaMaxima() {
+        return fechaMaxima;
+    }
+
+    public void setFechaMaxima(Date fechaMaxima) {
+        this.fechaMaxima = fechaMaxima;
+    }
+    
+    
+
     private void procesoFinal() {
         if (!super.isError()) {
             switch (getAccion()) {
@@ -206,38 +220,39 @@ public class SolicitudAutorizacionBean extends Url {
 
     public void guardarAfiliado() {
         
+        boolean mostrarMensaje = false;
+        
         if (!validarExistenciaUnTelefono()) {
+            mostrarMensaje = true;
             this.addError("Ingrese el número de teléfono");
-            generarMensajes();
-            return;
         }
         
         if (!validarRecibirNotificacionesCelular()) {
+            mostrarMensaje = true;
             this.addError("Ingrese el número de celular");
-            generarMensajes();
-            return;
         }
         
         if (!validarRecibirNotificacionesCorreo()) {
+            mostrarMensaje = true;
             this.addError("Ingrese el correo electronico");
-            generarMensajes();
-            return;
         }
         
         if (!validarDocumento()) {
+            mostrarMensaje = true;
             this.addError("Adjunte el documento de identidad");
-            generarMensajes();
-            return;
         }
         
         if (!validarHistoriaClinica()) {
+            mostrarMensaje = true;
             this.addError("Adjunte la historia clinica");
-            generarMensajes();
-            return;
         }
         
         if (!validarFormulaMedica()) {
+            mostrarMensaje = true;
             this.addError("Adjunte la fórmula médica");
+        }
+        
+        if (mostrarMensaje) {
             generarMensajes();
             return;
         }
