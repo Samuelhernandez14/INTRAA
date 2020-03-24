@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.web.solicitud.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
+import com.saviasaludeps.intrasavia.negocio.solicitud.GsAdjuntoRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -21,6 +22,10 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
 
     private GsSolicitudRemoto getGsSolicitudRemoto() throws Exception {
         return (GsSolicitudRemoto) RemotoEJB.getEJBRemoto("GsSolicitudServicio", GsSolicitudRemoto.class.getName());
+    }
+    
+    private GsAdjuntoRemoto getGsAdjuntoRemoto() throws Exception {
+        return (GsAdjuntoRemoto) RemotoEJB.getEJBRemoto("GsAdjuntoServicio", GsAdjuntoRemoto.class.getName());
     }
     
     private UbicacionRemoto getUbicacionRemoto() throws Exception {
@@ -78,7 +83,9 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
 
     private void ver(GsSolicitudBean bean) {
         try {
-            bean.setObjeto(getGsSolicitudRemoto().consultar(bean.getObjeto().getId()));
+            GsSolicitud solicitud = getGsSolicitudRemoto().consultar(bean.getObjeto().getId());
+            solicitud.setListaGsAdjuntos(getGsAdjuntoRemoto().consultarPorSolicitud(solicitud.getId()));
+            bean.setObjeto(solicitud);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

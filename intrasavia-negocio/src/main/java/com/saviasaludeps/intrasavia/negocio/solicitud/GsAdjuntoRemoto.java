@@ -5,7 +5,6 @@
  */
 package com.saviasaludeps.intrasavia.negocio.solicitud;
 
-import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAdjunto;
 import java.util.List;
 
@@ -14,29 +13,6 @@ import java.util.List;
  * @author rpalacic
  */
 public interface GsAdjuntoRemoto {
-    
-//    /**
-//     * Método para consultar todos los registros
-//     * @return 
-//     * @throws java.lang.Exception 
-//     */
-//    List<Persona> consultarTodos() throws Exception;
-    
-    /**
-     * Consulta de cantidad de registros en una lista
-     * @param paramConsulta
-     * @return
-     * @throws Exception 
-     */
-    int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception;
-    
-    /**
-     * Consultar lista de registros
-     * @param paramConsulta
-     * @return
-     * @throws Exception 
-     */
-    List<GsAdjunto> consultarLista(ParamConsulta paramConsulta) throws Exception;
     
     /**
      * Método para consultar un registro por ID
@@ -68,14 +44,15 @@ public interface GsAdjuntoRemoto {
      * @throws java.lang.Exception
      */
     GsAdjunto eliminar(int id) throws Exception;
+    
     /**
      * Metodo que permite consultar casos por una seria de filtros entre ellos
      * (tipo documento, documeto, idcaso)
-     * @param paramConsulta
+     * @param solicitudId
      * @return
      * @throws Exception 
      */
-    public List<GsAdjunto> consultarPorFiltros(ParamConsulta paramConsulta) throws Exception;
+    public List<GsAdjunto> consultarPorSolicitud(int solicitudId) throws Exception;
     
     
 }

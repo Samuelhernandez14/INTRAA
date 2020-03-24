@@ -33,149 +33,15 @@ import javax.persistence.NoResultException;
 public class GsAdjuntoServicio extends GenericoServicio implements GsAdjuntoLocal, GsAdjuntoRemoto {
 
     @Override
-    public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
-        int cant = 0;
-        try {
-            String strQuery = "SELECT COUNT(c) FROM GsAfiliados c "
-                    + " WHERE c.empresasId.id = :empresaid  ";
-            boolean consultaConFechas = false;
-            if (paramConsulta.getParametroConsulta1() != null
-                    && paramConsulta.getParametroConsulta2() != null) {
-                strQuery += " AND c.fechaHoraCrea BETWEEN :fh_inicio AND :fh_fin ";
-                consultaConFechas = true;
-            }
-            if (paramConsulta.getFiltros() != null) {
-                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
-                    switch ((String) e.getKey()) {
-
-                        case "id":
-                            strQuery += "AND c.id LIKE '%" + e.getValue() + "%' ";
-                            break;
-                    }
-                }
-            }
-            if (paramConsulta.getParametroConsulta3() != null && paramConsulta.getFiltros().isEmpty()) {
-                strQuery += "AND c.responsableUsuariosId.id = " + (int) paramConsulta.getParametroConsulta3() + " ";
-            }
-            if (consultaConFechas) {
-//                Calendar calIni = GenericoServicio.addHourToParam1(paramConsulta.getParametroConsulta1());
-//                Calendar calFin = GenericoServicio.addHourToParam2(paramConsulta.getParametroConsulta2());
-                cant = (int) (long) getEntityManager().createQuery(strQuery)
-                        //                        .setParameter("fh_inicio", (calIni), TemporalType.TIMESTAMP)
-                        //                        .setParameter("fh_fin", (calFin), TemporalType.TIMESTAMP)
-                        .getSingleResult();
-            } else {
-                cant = (int) (long) getEntityManager().createQuery(strQuery)
-                        .setParameter("empresaid", paramConsulta.getEmpresaId())
-                        .getSingleResult();
-            }
-
-        } catch (NoResultException e) {
-            cant = 0;
-        } catch (Exception e) {
-            Exception(CONSULTAR_TODOS, e);
-        } finally {
-            cerrarEntityManager();
-        }
-        return cant;
-    }
-
-    @Override
-    public List<GsAdjunto> consultarLista(ParamConsulta paramConsulta) throws Exception {
+    public List<GsAdjunto> consultarPorSolicitud(int solicitudId) throws Exception {
         List<GsAdjunto> listResult = new ArrayList();
         try {
-            String strQuery = "FROM GsAfiliados c "
-                    + " WHERE c.empresasId.id = :empresaid ";
-            boolean consultaConFechas = false;
-            if (paramConsulta.getParametroConsulta1() != null
-                    && paramConsulta.getParametroConsulta2() != null) {
-                strQuery += " AND c.fechaHoraCrea BETWEEN :fh_inicio AND :fh_fin ";
-                consultaConFechas = true;
-            }
-            if (paramConsulta.getFiltros() != null) {
-                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
-                    switch ((String) e.getKey()) {
-                        case "id":
-                            strQuery += "AND c.id LIKE '%" + e.getValue() + "%' ";
-                            break;
-                    }
-                }
-            }
-            if (paramConsulta.getParametroConsulta3() != null && paramConsulta.getFiltros().isEmpty()) {
-                strQuery += "AND c.responsableUsuariosId.id = " + (int) paramConsulta.getParametroConsulta3() + " ";
-            }
-            strQuery += "ORDER BY ";
-            if (paramConsulta.getOrden() != null) {
-                strQuery += "c." + paramConsulta.getOrden() + " "
-                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
-            } else {
-                strQuery += "c.fechaHoraCrea DESC";
-            }
-            List<GsAdjuntos> list;
-            if (consultaConFechas) {
-//                Calendar calIni = GenericoServicio.addHourToParam1(paramConsulta.getParametroConsulta1());
-//                Calendar calFin = GenericoServicio.addHourToParam2(paramConsulta.getParametroConsulta2());
-                list = getEntityManager().createQuery(strQuery)
-                        .setFirstResult(paramConsulta.getPrimerRegistro())
-                        .setMaxResults(paramConsulta.getRegistrosPagina())
-                        //                        .setParameter("fh_inicio", (calIni), TemporalType.TIMESTAMP)
-                        //                        .setParameter("fh_fin", (calFin), TemporalType.TIMESTAMP)
-                        .getResultList();
-            } else {
-                list = getEntityManager().createQuery(strQuery)
-                        .setFirstResult(paramConsulta.getPrimerRegistro())
-                        .setMaxResults(paramConsulta.getRegistrosPagina())
-                        .setParameter("empresaid", paramConsulta.getEmpresaId())
-                        .getResultList();
-            }
-            for (GsAdjuntos casoNegocion : list) {
-                listResult.add(castEntidadNegocio(casoNegocion));
-            }
-        } catch (NoResultException e) {
-            listResult = new ArrayList();
-        } catch (Exception e) {
-            Exception(CONSULTAR_TODOS, e);
-        } finally {
-            cerrarEntityManager();
-        }
-        return listResult;
-    }
-
-    @Override
-    public List<GsAdjunto> consultarPorFiltros(ParamConsulta paramConsulta) throws Exception {
-        List<GsAdjunto> listResult = new ArrayList();
-        try {
-            String strQuery = "FROM GsAfiliados c "
-                    + " WHERE 1 = 1 ";
-
-            if (paramConsulta.getFiltros() != null) {
-                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
-                    switch ((String) e.getKey()) {
-                        case "tipoDocumento":
-                            strQuery += " AND c.personasId.maeTipoDocumento= " + e.getValue() + " ";
-                            break;
-                        case "documento":
-                            strQuery += " AND c.personasId.documento = " + e.getValue() + " ";
-                            break;
-                        case "idGsSolicitud":
-                            strQuery += " AND c.id = " + e.getValue() + " ";
-                            break;
-                    }
-                }
-            }
-
-            strQuery += "ORDER BY ";
-            if (paramConsulta.getOrden() != null) {
-                strQuery += "c." + paramConsulta.getOrden() + " "
-                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
-            } else {
-                strQuery += "c.fechaHoraCrea DESC";
-            }
+            String strQuery = "FROM GsAdjuntos a "
+                    + " WHERE a.gsSolicitudesId.id = :solicitudId ";
+            strQuery += "ORDER BY id ASC";
             List<GsAdjuntos> list = getEntityManager().createQuery(strQuery)
-                    .setFirstResult(paramConsulta.getPrimerRegistro())
-                    .setMaxResults(paramConsulta.getRegistrosPagina())
+                    .setParameter("solicitudId", solicitudId)
                     .getResultList();
-
             for (GsAdjuntos casoNegocion : list) {
                 listResult.add(castEntidadNegocio(casoNegocion));
             }
