@@ -46,8 +46,8 @@ public class GsAfiliado implements Serializable {
     private String prefijoMunicipio;
     private String prefijoDepartamento;
     
-    public static final String ZONA_URBANA = "U";
-    public static final String ZONA_RURAL  = "R";
+    public static final String ZONA_URBANA = "Urbana";
+    public static final String ZONA_RURAL  = "Rural";
     
     public GsAfiliado() {
     }

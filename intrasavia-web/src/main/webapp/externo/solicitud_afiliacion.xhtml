@@ -85,7 +85,7 @@
 
                         <p:outputLabel value="Número Identificación" for="numeroIdentificacion" styleClass="ui-widget-header"/>
 
-                        <p:inputText value="#{solicitudAfiliacionBean.objeto.gsAfiliado.documentoNumero}" label="Número Identificación" id="numeroIdentificacion" maxlength="64" required="true" requiredMessage="Número Identificación : Este campo es obligatorio."/>
+                        <p:inputText value="#{solicitudAfiliacionBean.objeto.gsAfiliado.documentoNumero}" label="Número Identificación" id="numeroIdentificacion" maxlength="16" required="true" requiredMessage="Número Identificación : Este campo es obligatorio."/>
 
                         <p:outputLabel value="Fecha Nacimiento" for="fechaNacimiento" styleClass="ui-widget-header"/>
 
@@ -108,7 +108,7 @@
                     <p:panelGrid  columns="4" id="panelDatosEncontradosAfiliado" style="margin-top: 20px; width: 100%;" layout="grid" styleClass="ui-fluid" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" rendered="#{solicitudAfiliacionBean.habilitarSeccionResultados}">
 
                         <p:outputLabel value="Nombres" for="nombres" rendered="#{solicitudAfiliacionBean.objeto.gsAfiliado.primerNombre != null}" />
-                        <p:outputLabel value="#{solicitudAfiliacionBean.objeto.gsAfiliado.primerNombre} #{solicitudAfiliacionBean.objeto.gsAfiliado.segundoNombre}" id="nombres" rendered="#{solicitudAfiliacionBean.objeto.gsAfiliado.primerNombre  != null}" style="width: 50%; color: red;"/>
+                        <p:outputLabel value="#{solicitudAfiliacionBean.objeto.gsAfiliado.primerNombre} #{solicitudAfiliacionBean.objeto.gsAfiliado.segundoNombre}" id="nombres" rendered="#{solicitudAfiliacionBean.objeto.gsAfiliado.primerNombre  != null}" style="width: 50%;"/>
                         <p:outputLabel value="Apellidos" for="apellidos" rendered="#{solicitudAfiliacionBean.objeto.gsAfiliado.segundoApellido != null}"/>
                         <p:outputLabel value="#{solicitudAfiliacionBean.objeto.gsAfiliado.primerApellido} #{solicitudAfiliacionBean.objeto.gsAfiliado.segundoApellido}" id="apellidos" rendered="#{solicitudAfiliacionBean.objeto.gsAfiliado.segundoApellido  != null}" style="width: 50%"/>
 
@@ -153,7 +153,7 @@
                             <f:selectItem itemLabel="Sin Direcci&#243;n" itemValue="SD" />
                             <f:selectItem itemLabel="Transversal" itemValue="TR"/>
                         </p:selectOneMenu>   
-                        <p:inputText label="" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.numeroDireccion}" id="numeroDirecionSolicitud" maxlength="3" style="width: 50px;" />
+                        <p:inputText label="" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.numeroDireccion}" id="numeroDirecionSolicitud" maxlength="4" style="width: 50px;" />
                         <p:selectOneMenu label="" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.orden1Direccion}"  effect="fold" editable="false"  >
                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                             <f:selectItem itemLabel="A" itemValue="A" />
@@ -239,7 +239,7 @@
 
 
                         <p:outputLabel value="Telefono" for="telefonoi" />
-                        <p:inputNumber  id="telefonoi" label="telefono" value="#{solicitudAfiliacionBean.objeto.contactoTelefono}" maxlength="7" decimalPlaces="0" thousandSeparator=" " maxValue="9999999"></p:inputNumber>
+                        <p:inputNumber  id="telefonoi" label="telefono" value="#{solicitudAfiliacionBean.objeto.contactoTelefono}" maxlength="16" decimalPlaces="0" thousandSeparator=" " maxValue="9999999"></p:inputNumber>
                         <p:outputLabel value="Deseo Recibir Notificaciones Mediante:"/>
                         <p:column>
                             <p:selectBooleanCheckbox value="#{solicitudAfiliacionBean.notificacionSMS}" itemLabel="SMS"/>
@@ -247,14 +247,14 @@
                         </p:column>
 
                         <p:outputLabel value="Celular" for="celulari" />
-                        <p:inputNumber  id="celulari" label="Celular" value="#{solicitudAfiliacionBean.objeto.contactoCelular}" maxlength="10" decimalPlaces="0" thousandSeparator=" " maxValue="9999999999"></p:inputNumber> 
+                        <p:inputNumber  id="celulari" label="Celular" value="#{solicitudAfiliacionBean.objeto.contactoCelular}" maxlength="16" decimalPlaces="0" thousandSeparator=" " maxValue="9999999999"></p:inputNumber> 
                         <p:outputLabel value="Correo Electrónico" for="emaili"/>
                         <p:inputText value="#{solicitudAfiliacionBean.objeto.contactoCorreoElectronico}" label="Correo Electrónico" id="emaili" maxlength="150">
                             <f:validator validatorId="validarCorreo"/>
                         </p:inputText>
 
                         <p:outputLabel value="Observación Solicitud"/>
-                        <p:inputText  value="#{solicitudAfiliacionBean.objeto.observacion}"  label="Observación Solicitud" maxlength="350" />
+                        <p:inputText  value="#{solicitudAfiliacionBean.objeto.observacion}"  label="Observación Solicitud" maxlength="512" />
                         <p:outputLabel  value="" />
                         <p:outputLabel  value="" />
 
@@ -268,7 +268,7 @@
                                           dragDropSupport="true" auto="true" 
                                           multiple="true"
                                           fileLimit="1"
-                                          allowTypes="/(\.|\/)(pdf|jpe?g|png)$/"/>  
+                                          allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/"/>  
                         </p:column>
 
 
@@ -282,20 +282,20 @@
                                           dragDropSupport="true" auto="true" 
                                           multiple="true"
                                           fileLimit="1"
-                                          allowTypes="/(\.|\/)(pdf|jpe?g|png)$/"/>  
+                                          allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/"/>  
                         </p:column>
 
                         <p:outputLabel value="Anexo Certificado2"/>
                         <p:column colspan="3">
                             <p:fileUpload id="inptAnexoCertificados2" label="Agregar Certificados" uploadLabel="Subir"  cancelLabel="Cancelar"  
-                                          fileLimitMessage="Máximo número de archivos excedido, los permitidos son: 3" 
+                                          fileLimitMessage="Máximo número de archivos excedido, los permitidos son: 1" 
                                           invalidFileMessage="Tipo inválido de archivo" 
                                           fileUploadListener="#{solicitudAfiliacionBean.handleFileUploadDocumentoCertificador2}" 
                                           mode="advanced" 
                                           dragDropSupport="true" auto="true" 
                                           multiple="true"
                                           fileLimit="1"
-                                          allowTypes="/(\.|\/)(pdf|jpe?g|png)$/"/>  
+                                          allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/"/>  
                         </p:column>
 
                         <p:outputLabel value="Anexo Certificado3"/>
@@ -308,7 +308,7 @@
                                           dragDropSupport="true" auto="true" 
                                           multiple="true"
                                           fileLimit="1"
-                                          allowTypes="/(\.|\/)(pdf|jpe?g|png)$/"/>  
+                                          allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/"/>  
                         </p:column>
 
 
