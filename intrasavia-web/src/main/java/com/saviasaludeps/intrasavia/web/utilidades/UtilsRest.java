@@ -194,6 +194,10 @@ public class UtilsRest {
                 try (BufferedReader in = new BufferedReader(isr)) {
                     String inputLine;
                     if ((inputLine = in.readLine()) != null) {
+                        if (inputLine.contains("},{")) {
+                            int i = inputLine.indexOf("},{");
+                            inputLine = inputLine.substring(0, i).concat("}]}");
+                        }
                         inputLine = inputLine.replace("},{", "}\n{");
                         jsonObj = new JSONObject(inputLine);
                         if (jsonObj.has("afiliados")) {
