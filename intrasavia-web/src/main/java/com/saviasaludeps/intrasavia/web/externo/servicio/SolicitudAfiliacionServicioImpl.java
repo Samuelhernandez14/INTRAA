@@ -171,7 +171,7 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
             if(sbuilder.length() > 0){
               bean.addError(sbuilder.toString());
             }
-            bean.addMensaje("Se creo un registro de manera exitosa del afiliado con el identificador de radicado: " + idSolicitud);
+            bean.addMensaje("Se creo el registro de manera exitosa con el identificador de radicado: " + idSolicitud);
 
            
         } catch (Exception e) {
