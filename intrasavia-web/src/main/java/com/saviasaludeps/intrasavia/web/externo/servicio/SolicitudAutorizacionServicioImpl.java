@@ -6,11 +6,11 @@
 package com.saviasaludeps.intrasavia.web.externo.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAdjunto;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAfiliado;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
-import com.saviasaludeps.intrasavia.negocio.externo.AfiliadoActualizacionRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 
@@ -22,7 +22,6 @@ import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsAdjuntoRemoto;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsAfiliadoRemoto;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsSolicitudRemoto;
-import com.saviasaludeps.intrasavia.web.externo.bean.SolicitudAfiliacionBean;
 import com.saviasaludeps.intrasavia.web.externo.bean.SolicitudAutorizacionBean;
 import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
 import com.saviasaludeps.intrasavia.web.utilidades.Util;
@@ -78,10 +77,16 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
 
     private void consultarAfiliado(SolicitudAutorizacionBean bean) {
         try {
-            Afiliado afiliado = UtilsRest.consultarUsuarioServicioGet(
+            String httpURL = PropApl.getInstance().get(PropApl.RUTA_SERVICIO_TOKEN);
+            String usuario = PropApl.getInstance().get(PropApl.USUARIO_CONSUMO_SERVICIO_TOKEN);
+            String contrasena = PropApl.getInstance().get(PropApl.PASSWORD_CONSUMO_SERVICIO_TOKEN);
+            String httpURlAfiliado = PropApl.getInstance().get(PropApl.RUTA_SERVICIO_CONSUMO_AFILIADO);
+            
+            String token = UtilsRest.consumoTokenIntersavia(httpURL, usuario, contrasena);
+            
+            Afiliado afiliado = UtilsRest.consumeAfiliadoIntersavia(httpURlAfiliado, token, 
                     bean.getObjeto().getGsAfiliado().getDocumentoTipo(),
-                    bean.getObjeto().getGsAfiliado().getDocumentoNumero()
-            );
+                    bean.getObjeto().getGsAfiliado().getDocumentoNumero());
 
             if (Validacion.validarFechaNacimientoPorHabeasData(afiliado.getFechaNacimiento(),
                     bean.getObjeto().getGsAfiliado().getFechaNacimiento())) {
@@ -125,7 +130,6 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
             gsSolicitud.setListaGsAdjuntos(bean.getObjeto().getListaGsAdjuntos());
             gsSolicitud.setListaGsGestiones(bean.getObjeto().getListaGsGestiones());
             gsSolicitud.setListaGsNotificacion(bean.getObjeto().getListaGsNotificacion());
-            gsSolicitud.setNombre(bean.getObjeto().getNombre());
             gsSolicitud.setObservacion(bean.getObjeto().getObservacion());
             gsSolicitud.setRespuestaReferencia(bean.getObjeto().getRespuestaReferencia());
             gsSolicitud.setTramiteInterno(bean.getObjeto().getTramiteInterno());
@@ -136,7 +140,8 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
             gsSolicitud.getGsAfiliado().setId(idAfiliado);
             gsSolicitud.setUsuario(new Usuario(GsSolicitud.USUARIO_ID_DEFECTO));
             gsSolicitud.setGsZona(null);
-            gsSolicitud.setTipo(SolicitudAutorizacionBean.IDENTIFICADOR_SOLICITUD_AUTORIZACION);
+            gsSolicitud.setTipo(GsSolicitud.TIPO_SOLICITUD_AUTORIZACION);
+            gsSolicitud.setNombre(gsSolicitud.getTipoStr());
             gsSolicitud.setEstado(GsSolicitud.ESTADO_REGISTRADO);
             gsSolicitud.setNotificacion(verificarTipoNotificacion(bean.getObjeto().getEnviarCorreo(), bean.getObjeto().getEnviarMensaje()));
 
@@ -151,14 +156,14 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
 
             boolean guardoAdjunto = true;
             for (GsAdjunto gsAdjunto : bean.getObjeto().getListaGsAdjuntos()) {
-                gsAdjunto.setNombre(generarNombreArchivo(gsAdjunto,
+                gsAdjunto.setArchivo(generarNombreArchivo(gsAdjunto,
                         bean.getObjeto().getGsAfiliado().getDocumentoNumero(),
                         idSolicitud));
 
                 gsAdjunto.setRuta(ruta);
                 gsAdjunto.setGsSolicitud(new GsSolicitud(idSolicitud));
 
-                File archivo = new File(ruta, gsAdjunto.getNombre());
+                File archivo = new File(ruta, gsAdjunto.getArchivo());
 
                 OutputStream destino = new FileOutputStream(archivo);
 
@@ -207,7 +212,6 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
         nombreDestino.append(fechaActual.get(Calendar.SECOND) < 10 ? "0" : "");
         nombreDestino.append(fechaActual.get(Calendar.SECOND));
         nombreDestino.append(fechaActual.get(Calendar.MILLISECOND));
-        nombreDestino.append(".");
         nombreDestino.append(adjunto.getExtensionAdjunto());
 
         return Util.reemplazarCaracteresEspeciales(nombreDestino.toString());
@@ -248,22 +252,23 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
 
     private void castEntidadAfiliado(Afiliado afiliadoService, SolicitudAutorizacionBean bean) {
 
-        GsSolicitud autorizacion = bean.getObjeto();
-        autorizacion.getGsAfiliado().setPrimerNombre(afiliadoService.getPrimerNombre());
-        autorizacion.getGsAfiliado().setSegundoNombre(afiliadoService.getSegundoNombre());
-        autorizacion.getGsAfiliado().setPrimerApellido(afiliadoService.getPrimerApellido());
-        autorizacion.getGsAfiliado().setSegundoApellido(afiliadoService.getSegundoApellido());
-        autorizacion.getGsAfiliado().setFechaNacimiento(afiliadoService.getFechaNacimiento());
-//        autorizacion.set setDepartamentoAfiliacion(afiliadoService.getDepartamentoEs());
-//        autorizacion.setMunicipioAfiliacion(afiliadoService.getCiudadDescripcion());
-//        autorizacion.setEstadoAfiliacion(afiliadoService.getEstadoAfiliadoDescripcion());
-//        autorizacion.getGsAfiliado().set setContratoAfiliado(afiliadoService.getContratoAfiliado());
-        autorizacion.setGsZona(new GsZona());
-        autorizacion.getGsZona().setDescripcion(afiliadoService.getZonaDescripcion());
-//        autorizacion.s setCodigoZona(afiliadoService.getCodigoZona());
-//        autorizacion.setContratoAfiliado(afiliadoService.getContratoAfiliado());
-        autorizacion.getGsAfiliado().setSexo(afiliadoService.getSexoDescripcion());
-//        autorizacion.setDescripcionSexo(afiliadoService.getSexoDescripcion());
+        try {
+            GsSolicitud autorizacion = bean.getObjeto();
+            autorizacion.getGsAfiliado().setPrimerNombre(afiliadoService.getPrimerNombre());
+            autorizacion.getGsAfiliado().setSegundoNombre(afiliadoService.getSegundoNombre());
+            autorizacion.getGsAfiliado().setPrimerApellido(afiliadoService.getPrimerApellido());
+            autorizacion.getGsAfiliado().setSegundoApellido(afiliadoService.getSegundoApellido());
+            autorizacion.getGsAfiliado().setFechaNacimiento(afiliadoService.getFechaNacimiento());
+            autorizacion.setGsZona(new GsZona());
+            autorizacion.getGsZona().setDescripcion(afiliadoService.getZonaDescripcion());
+            autorizacion.getGsAfiliado().setSexo(afiliadoService.getSexoDescripcion());
+            
+            autorizacion.getGsAfiliado().setResidenciaUbicacion(getUbicacionRemoto().consultarMunicipiosPorPrefijo(afiliadoService.getPrefijoDepartamento(),
+                    afiliadoService.getPrefijoMunicipio()));
+            autorizacion.getGsAfiliado().getResidenciaUbicacion().setId(Integer.SIZE);
+        } catch (Exception ex) {
+            Logger.getLogger(SolicitudAutorizacionServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+        }
     }
 
 //    private boolean validarAusenciaAfiliadoEnDB(SolicitudAutorizacionBean bean) {

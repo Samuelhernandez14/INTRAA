@@ -11,11 +11,9 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAdjunto;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAfiliado;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
-import com.saviasaludeps.intrasavia.dominio.solicitud.GsZona;
 import com.saviasaludeps.intrasavia.web.contrato.bean.ContratoBean;
 import com.saviasaludeps.intrasavia.web.externo.servicio.SolicitudAutorizacionServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import com.saviasaludeps.intrasavia.web.utilidades.Util;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -432,6 +430,7 @@ public class SolicitudAutorizacionBean extends Url {
             GsAdjunto adjuntoDocumento = new GsAdjunto();
             adjuntoDocumento.setAdjuntoStream(archivoDocumento.getInputstream());
             String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
+            adjuntoDocumento.setNombre(nombreAdjunto);
             int indiceExtension = nombreAdjunto.lastIndexOf(".");
             adjuntoDocumento.setExtensionAdjunto(nombreAdjunto.substring(indiceExtension, nombreAdjunto.length()));
             adjuntoDocumento.setTipo(GsAdjunto.TIPO_ADJUNTO_DOCUMENTO);
@@ -449,6 +448,7 @@ public class SolicitudAutorizacionBean extends Url {
             GsAdjunto adjuntoHistClin = new GsAdjunto();
             adjuntoHistClin.setAdjuntoStream(archivoHistoriaClini.getInputstream());
             String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
+            adjuntoHistClin.setNombre(nombreAdjunto);
             int indiceExtension = nombreAdjunto.lastIndexOf(".");
             adjuntoHistClin.setExtensionAdjunto(nombreAdjunto.substring(indiceExtension, nombreAdjunto.length()));
             adjuntoHistClin.setTipo(GsAdjunto.TIPO_ADJUNTO_HISTORIA_CLINICA);
@@ -465,6 +465,7 @@ public class SolicitudAutorizacionBean extends Url {
             GsAdjunto adjuntoFormula = new GsAdjunto();
             adjuntoFormula.setAdjuntoStream(archivoFormula.getInputstream());
             String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
+            adjuntoFormula.setNombre(nombreAdjunto);
             int indiceExtension = nombreAdjunto.lastIndexOf(".");
             adjuntoFormula.setExtensionAdjunto(nombreAdjunto.substring(indiceExtension, nombreAdjunto.length()));
             adjuntoFormula.setTipo(GsAdjunto.TIPO_ADJUNTO_ORDEN_SERVICIO);

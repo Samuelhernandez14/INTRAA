@@ -132,6 +132,8 @@ public class Afiliado extends Auditoria {
     private String departamentoEs;
     private String victima;
     private boolean consecutivoHistoria;
+    private String prefijoMunicipio;
+    private String prefijoDepartamento;
 
     public String getContratoAfiliado() {
         return contratoAfiliado;
@@ -1042,5 +1044,20 @@ public class Afiliado extends Auditoria {
     public void setConsecutivoHistoria(boolean consecutivoHistoria) {
         this.consecutivoHistoria = consecutivoHistoria;
     }
-    
+
+    public String getPrefijoMunicipio() {
+        return prefijoMunicipio;
+    }
+
+    public void setPrefijoMunicipio(String prefijoMunicipio) {
+        this.prefijoMunicipio = prefijoMunicipio;
+    }
+
+    public String getPrefijoDepartamento() {
+        return prefijoDepartamento;
+    }
+
+    public void setPrefijoDepartamento(String prefijoDepartamento) {
+        this.prefijoDepartamento = prefijoDepartamento;
+    }    
 }

@@ -65,7 +65,7 @@ public class SolicitudAfiliacionBean extends Url {
     private boolean notificacionCorreo;
 
     static {
-        listaZonas = AfiliadoActualizacion.getTipoZonas();
+        listaZonas = GsAfiliado.getTipoZonas();
     }
 
     public SolicitudAfiliacionBean() {
@@ -204,46 +204,41 @@ public class SolicitudAfiliacionBean extends Url {
     }
 
     public void buscarAfiliadoServicio() {
+        limpiarDatosEncontrados();
+        limpiarFormularioDatosInsertar();
         super.setAccion(ACCION_BUSCAR_AFILLIADO_SERVICE);
         getSolicitudAfiliacionServicio().Accion(this);
-        limpiarFormularioDatosInsertar();
         RequestContext.getCurrentInstance().update("frmSolicitudAfiliado");
         RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
         procesoFinal();
     }
     
     public void guardarAfiliado() {
-        /*
-        if(!validarExpedicionSiTipoDocCedula()){
-            this.addError("El documento tipo cédula debe tener Fecha Expedición Cédula.");
-            generarMensajes();
-            return;
-        }
         
-        if (!validarReglaViaDiferenteSinDireccion()) {
-            this.addError("Para este tipo de via ingrese los campos (Nro y Placa).");
-            generarMensajes();
-            return;
-        }
-             
-        if (!validarLongitudDireccion()) {
-            this.addError("El tipo de vía o dirección del afiliado es obligatoria.");
+       if(!validarExpedicionSiTipoDocCedula()){
+            this.addError("El documento tipo cédula debe tener fecha expedición cédula.");
             generarMensajes();
             return;
         }
        
-        if (!validarExistenciaUnTelefono()) {
-            this.addError("Ingrese el Teléfono o Celular");
-            generarMensajes();
-            return;
-         }
-         */
-      
-        if (!validarExistenciaAdjunto(this.getObjeto().getListaGsAdjuntos())) {
-            this.addError("Se debe anexar el soporte de un documento ");
+        if (!validarExistenciaTipoDocumento()) {
+            this.addError("El Tipo de documento no debe ser vacío.");
             generarMensajes();
             return;
         }
+             
+        if (!validarExistenciaNumeroDocumento()) {
+            this.addError("El Número de documento no debe ser vacío.");
+            generarMensajes();
+            return;
+        }
+       
+        if (!validarExistenciaFechaNacimiento()) {
+            this.addError("La fecha de nacimiento no debe ser vacia.");
+            generarMensajes();
+            return;
+         }
+        
         
         if (!validarNotificacionSMS()) {
             this.addError("La notificación SMS requiere Celular");
@@ -256,6 +251,12 @@ public class SolicitudAfiliacionBean extends Url {
             generarMensajes();
             return;
          }
+        
+         if (!validarExistenciaAdjunto(this.getObjeto().getListaGsAdjuntos())) {
+            this.addError("Se debe agregar un anexo en el campo Anexo Documento.");
+            generarMensajes();
+            return;
+        }
                
         super.setAccion(ACCION_GUARDAR_AFILIADO_SERVICE);
         this.setIpTerminalCrea( obtenerIpPeticion() );
@@ -295,36 +296,40 @@ public class SolicitudAfiliacionBean extends Url {
         this.getObjeto().setListaGsAdjuntos(new ArrayList<>());
         RequestContext.getCurrentInstance().update("frmSolicitudAfiliado");
         RequestContext.getCurrentInstance().reset("frmSolicitudAfiliado");
-        RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
-        RequestContext.getCurrentInstance().reset("frmBusquedaAfiliado");
+        RequestContext.getCurrentInstance().update("frmSolicitudAfiliado:panelDatosEncontradosAfiliado");
+        RequestContext.getCurrentInstance().reset("frmSolicitudAfiliado:panelDatosEncontradosAfiliado");
+        RequestContext.getCurrentInstance().update("frmSolicitudAfiliado:panelDatosDireccion");
+        RequestContext.getCurrentInstance().reset("frmSolicitudAfiliado:panelDatosDireccion");
+        RequestContext.getCurrentInstance().update("frmSolicitudAfiliado:panelDatosEncontradosAfiliado2");
+        RequestContext.getCurrentInstance().reset("frmSolicitudAfiliado:panelDatosEncontradosAfiliado2");
     }
     
     public void limpiarDatosEncontrados(){
         this.getObjeto().getGsAfiliado().setPrimerNombre(null);
         this.getObjeto().getGsAfiliado().setSegundoNombre(null);
         this.getObjeto().getGsAfiliado().setPrimerApellido(null);
-        this.getObjeto().getGsAfiliado().setSegundoNombre(null);
-        //this.getObjeto().setMunicipioAfiliacion("");
-        //this.getObjeto().setEstadoAfiliacion(""); 
+        this.getObjeto().getGsAfiliado().setSegundoApellido(null);
+        this.getObjeto().getGsAfiliado().setSexo("");
     }
     public void limpiarFormularioDatosInsertar(){
-        /*
-        this.getObjeto().setDireccionVia("");
-        this.getObjeto().setDireccionNro("");
-        this.getObjeto().setDireccionOrd1("");
-        this.getObjeto().setDireccionOrientacion("");
-        this.getObjeto().setDireccionPlaca1("");
-        this.getObjeto().setDireccionOrd2("");
-        this.getObjeto().setDireccionPlaca2("");
-        this.getObjeto().setDireccionDescripcion("");
-        this.getObjeto().setCodigoZona("");
-        this.getObjeto().setTelefono("");
-        this.getObjeto().setCelular("");
-        this.getObjeto().setEmail("");
-        this.getObjeto().setObservacion("");   
-        this.getObjeto().setFechaExpedicionDocumento(null);
-        this.getObjeto().getCiudadResidencia().setId(0);
-         */
+        this.getObjeto().getGsAfiliado().setDocumentoFechaExpedicion(null);
+        this.getObjeto().getGsAfiliado().setResidenciaUbicacion(null);
+        this.getObjeto().getGsAfiliado().setAtencionUbicacion(null);
+        this.getObjeto().getGsAfiliado().setViaDireccion("");
+        this.getObjeto().getGsAfiliado().setNumeroDireccion("");
+        this.getObjeto().getGsAfiliado().setOrden1Direccion("");
+        this.getObjeto().getGsAfiliado().setOrientacionDireccion("");
+        this.getObjeto().getGsAfiliado().setOrden2Direccion("");
+        this.getObjeto().getGsAfiliado().setPlacaDireccion("");
+        this.getObjeto().getGsAfiliado().setDescripcionDireccion("");
+        this.getObjeto().getGsAfiliado().setResidenciaDireccion("");
+        this.getObjeto().setContactoCelular("");
+        this.getObjeto().setContactoCorreoElectronico("");
+        this.getObjeto().setContactoTelefono("");
+        this.setNotificacionCorreo(false);
+        this.setNotificacionSMS(false);
+        this.getObjeto().setObservacion("");
+        this.getObjeto().setListaGsAdjuntos(new ArrayList<>());
     }
 
     private String obtenerIpPeticion() {
@@ -343,36 +348,44 @@ public class SolicitudAfiliacionBean extends Url {
        }
        return esValido;
     }
-    
-    private boolean validarReglaViaDiferenteSinDireccion(){
-       boolean esValido = true;
-       /*
-       if( !this.getObjeto().getDireccionVia().equals("SD") &&  
-           !this.getObjeto().getDireccionVia().equals("")){
-           return !"".equals(this.getObjeto().getDireccionNro()) && 
-                  !"".equals(this.getObjeto().getDireccionPlaca1());
-       }*/
-       return esValido;
-    }
-    
-    private boolean validarExistenciaAdjunto(List<GsAdjunto> adjuntos) {
-        boolean esValido = true;
+        
+     private boolean validarExistenciaAdjunto(List<GsAdjunto> adjuntos) {
+        boolean esValido = false;
         if (adjuntos.isEmpty()) {
             return false;
         }
-        if (adjuntos.get(0) == null) {
-            esValido = false;
+        
+        for (GsAdjunto adjunto : adjuntos) {
+            if(adjunto.getTipo() == GsAdjunto.TIPO_ADJUNTO_DOCUMENTO){
+              esValido = true;
+            }
         }
         return esValido;
     }
 
-    private boolean validarExistenciaUnTelefono(){
+    private boolean validarExistenciaTipoDocumento(){
        boolean esValido = true;
-       /*
-       if( (this.getObjeto().getTelefono() == null || this.getObjeto().getTelefono() == "") && 
-           this.getObjeto().getCelular() == null   || this.getObjeto().getCelular()  == ""){
+       if( this.getObjeto().getGsAfiliado().getDocumentoTipo() == null || 
+           this.getObjeto().getGsAfiliado().getDocumentoTipo() == ""){ 
            esValido = false;
-       }*/
+       }
+       return esValido;
+    }
+    
+      private boolean validarExistenciaNumeroDocumento(){
+       boolean esValido = true;
+       if( (this.getObjeto().getGsAfiliado().getDocumentoNumero() == null || 
+            this.getObjeto().getGsAfiliado().getDocumentoNumero() == "")){
+           esValido = false;
+       }
+       return esValido;
+    }
+    
+    private boolean validarExistenciaFechaNacimiento(){
+       boolean esValido = true;
+       if( this.getObjeto().getGsAfiliado().getFechaNacimiento() == null ){
+           esValido = false;
+       }
        return esValido;
     }
     
@@ -460,11 +473,11 @@ public class SolicitudAfiliacionBean extends Url {
               int indiceExtension = nombreAdjunto.lastIndexOf(".");
               String extension = nombreAdjunto.substring(indiceExtension, nombreAdjunto.length());
               GsAdjunto ajunto = new GsAdjunto();
-              ajunto.setArchivo(nombreAdjunto);
+              ajunto.setNombre(nombreAdjunto);
               ajunto.setAdjuntoStream(input);
               ajunto.setTipo(GsAdjunto.TIPO_ADJUNTO_DOCUMENTO);
               ajunto.setExtensionAdjunto(extension);
-              this.getObjeto().getListaGsAdjuntos().add(0, ajunto);
+              this.getObjeto().getListaGsAdjuntos().add(ajunto);
         } catch (Exception e) {
             this.addError("Error al cargar archivo documento : " + e.getMessage());
             generarMensajes();
@@ -479,12 +492,11 @@ public class SolicitudAfiliacionBean extends Url {
               int indiceExtension = nombreAdjunto.lastIndexOf(".");
               String extension = nombreAdjunto.substring(indiceExtension, nombreAdjunto.length());
               GsAdjunto ajunto = new GsAdjunto();
-              ajunto.setArchivo(nombreAdjunto);
+              ajunto.setNombre(nombreAdjunto);
               ajunto.setAdjuntoStream(input);
               ajunto.setTipo(GsAdjunto.TIPO_ADJUNTO_CERTIFICADO);
               ajunto.setExtensionAdjunto(extension);
-              this.getObjeto().getListaGsAdjuntos().add(1, ajunto);
-
+              this.getObjeto().getListaGsAdjuntos().add(ajunto);
         } catch (Exception e) {
             this.addError("Error al cargar adjunto certificado 1: " + e.getMessage());
             generarMensajes();
@@ -498,11 +510,11 @@ public class SolicitudAfiliacionBean extends Url {
               int indiceExtension = nombreAdjunto.lastIndexOf(".");
               String extension = nombreAdjunto.substring(indiceExtension, nombreAdjunto.length());
               GsAdjunto ajunto = new GsAdjunto();
-              ajunto.setArchivo(nombreAdjunto);
+              ajunto.setNombre(nombreAdjunto);
               ajunto.setAdjuntoStream(input);
               ajunto.setTipo(GsAdjunto.TIPO_ADJUNTO_CERTIFICADO);
               ajunto.setExtensionAdjunto(extension);
-              this.getObjeto().getListaGsAdjuntos().add(2, ajunto);
+              this.getObjeto().getListaGsAdjuntos().add(ajunto);
         } catch (Exception e) {
             this.addError("Error al cargar adjunto certificado 2: " + e.getMessage());
             generarMensajes();
@@ -516,11 +528,11 @@ public class SolicitudAfiliacionBean extends Url {
             int indiceExtension = nombreAdjunto.lastIndexOf(".");
             String extension = nombreAdjunto.substring(indiceExtension, nombreAdjunto.length());
             GsAdjunto ajunto = new GsAdjunto();
-            ajunto.setArchivo(nombreAdjunto);
+            ajunto.setNombre(nombreAdjunto);
             ajunto.setAdjuntoStream(input);
             ajunto.setTipo(GsAdjunto.TIPO_ADJUNTO_CERTIFICADO);
             ajunto.setExtensionAdjunto(extension);
-            this.getObjeto().getListaGsAdjuntos().add(3, ajunto);
+            this.getObjeto().getListaGsAdjuntos().add(ajunto);
         } catch (Exception e) {
             this.addError("Error al cargar adjunto certificado 3 : " + e.getMessage());
             generarMensajes();

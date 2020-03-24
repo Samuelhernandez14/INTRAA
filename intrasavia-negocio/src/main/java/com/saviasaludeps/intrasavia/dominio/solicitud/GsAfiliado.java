@@ -8,7 +8,9 @@ package com.saviasaludeps.intrasavia.dominio.solicitud;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import java.io.Serializable;
 import java.util.Date;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class GsAfiliado implements Serializable {
 
@@ -27,11 +29,22 @@ public class GsAfiliado implements Serializable {
     private String residenciaZonaTipo;
     private List<GsSolicitud> listaGsSolicitudes;
     private Ubicacion residenciaUbicacion;
+    private Ubicacion atencionUbicacion;
     private String departamentoResidencia;
+    
     private String viaDireccion;
     private String numeroDireccion;
+    private String orden1Direccion;
+    private String orden2Direccion;
+    private String orientacionDireccion;
     private String placaDireccion;
     private String descripcionDireccion;
+    
+    private String atencionUbicacionNombre;
+    private String residenciaUbicacionNombre;
+    
+    public static final String ZONA_URBANA = "U";
+    public static final String ZONA_RURAL  = "R";
     
     public GsAfiliado() {
     }
@@ -130,13 +143,43 @@ public class GsAfiliado implements Serializable {
         this.sexo = sexo;
     }
 
+    
+    public static Map<String, String> getTipoZonas() {
+        Map<String, String> tipos = new LinkedHashMap<>();
+        tipos.put( GsAfiliado.getZonaStr(ZONA_URBANA), GsAfiliado.ZONA_URBANA);
+        tipos.put( GsAfiliado.getZonaStr(ZONA_RURAL), GsAfiliado.ZONA_RURAL);
+        return tipos;
+    }
+    
+    public static String getZonaStr(String tipoEstado) {
+        String str;
+        switch (tipoEstado) {
+            case ZONA_URBANA:
+                str = "Urbana";
+                break;
+            case ZONA_RURAL:
+                str = "Rural";
+                break;
+            default:
+                str = "Ninguno";
+                break;
+        }
+        return str;
+    }
+    
     public String getResidenciaDireccion() {
         StringBuilder strBuffer = new StringBuilder();
         strBuffer.append(this.getViaDireccion());
         strBuffer.append(" ");
         strBuffer.append(this.getNumeroDireccion());
         strBuffer.append(" ");
+        strBuffer.append(this.getOrden1Direccion());
+        strBuffer.append(" ");
+        strBuffer.append(this.getOrientacionDireccion());
+        strBuffer.append(" ");
         strBuffer.append(this.getPlacaDireccion());
+        strBuffer.append(" ");
+        strBuffer.append(this.getOrden2Direccion());
         strBuffer.append(" ");
         strBuffer.append(this.getDescripcionDireccion());
         strBuffer.append(" ");
@@ -232,6 +275,65 @@ public class GsAfiliado implements Serializable {
         this.descripcionDireccion = descripcionDireccion;
     }
 
+    public String getOrden1Direccion() {
+        if(orden1Direccion == null){
+            orden1Direccion = "";
+        }
+        return orden1Direccion;
+    }
+
+    public void setOrden1Direccion(String orden1Direccion) {
+        this.orden1Direccion = orden1Direccion;
+    }
+
+    public String getOrientacionDireccion() {
+        if(orientacionDireccion == null){
+            orientacionDireccion = "";
+        }
+        return orientacionDireccion;
+    }
+
+    public void setOrientacionDireccion(String orientacionDireccion) {
+        this.orientacionDireccion = orientacionDireccion;
+    }
+
+    public String getOrden2Direccion() {
+        if(orden2Direccion == null){
+            orden2Direccion = "";
+        }
+        return orden2Direccion;
+    }
+
+    public void setOrden2Direccion(String orden2Direccion) {
+        this.orden2Direccion = orden2Direccion;
+    }
+
+    public Ubicacion getAtencionUbicacion() {
+        return atencionUbicacion;
+    }
+
+    public void setAtencionUbicacion(Ubicacion atencionUbicacion) {
+        this.atencionUbicacion = atencionUbicacion;
+    }
+
+    public String getAtencionUbicacionNombre() {
+        return atencionUbicacionNombre;
+    }
+
+    public void setAtencionUbicacionNombre(String atencionUbicacionNombre) {
+        this.atencionUbicacionNombre = atencionUbicacionNombre;
+    }
+
+    public String getResidenciaUbicacionNombre() {
+        return residenciaUbicacionNombre;
+    }
+
+    public void setResidenciaUbicacionNombre(String residenciaUbicacionNombre) {
+        this.residenciaUbicacionNombre = residenciaUbicacionNombre;
+    }
+    
+
+    
     @Override
     public String toString() {
         return "GsAfiliado{" + "id=" + id + ", documentoTipo=" + documentoTipo + ", documentoNumero=" + documentoNumero + ", documentoFechaExpedicion=" + documentoFechaExpedicion + ", primerNombre=" + primerNombre + ", segundoNombre=" + segundoNombre + ", primerApellido=" + primerApellido + ", segundoApellido=" + segundoApellido + ", fechaNacimiento=" + fechaNacimiento + ", sexo=" + sexo + ", residenciaDireccion=" + residenciaDireccion + ", residenciaObservacion=" + residenciaObservacion + ", residenciaZonaTipo=" + residenciaZonaTipo + ", listaGsSolicitudes=" + listaGsSolicitudes + ", residenciaUbicacion=" + residenciaUbicacion + '}';

@@ -25,6 +25,10 @@ public class PropApl {
     public static final int RUTA_ADJUNTOS_CONTRATOS = 2;
     public static final int ID_ESTADO_PERMITIDO_ACTUALIZAR = 3;
     public static final int RUTA_ADJUNTOS_SOLICITUDES = 4;
+    public static final int RUTA_SERVICIO_TOKEN = 5;
+    public static final int RUTA_SERVICIO_CONSUMO_AFILIADO = 6;
+    public static final int USUARIO_CONSUMO_SERVICIO_TOKEN = 7;
+    public static final int PASSWORD_CONSUMO_SERVICIO_TOKEN = 8;
 
     public PropApl() {
         try {
