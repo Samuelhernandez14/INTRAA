@@ -114,7 +114,7 @@
 
                         <p:outputLabel value="Fecha Expedición Documento" for="fechaExpedicion"/>
                         <p:calendar value="#{solicitudAfiliacionBean.objeto.gsAfiliado.documentoFechaExpedicion}" id="fechaExpedicion" label="Fecha Expedición Documento" navigator="true" pattern="yyyy-MM-dd" yearRange="c-100:c" 
-                                    size="30" maxlength="30"></p:calendar>   
+                                    size="30" maxlength="30" maxdate="#{solicitudAfiliacionBean.fechaMaxima}" autocomplete="false"></p:calendar>   
                         <p:outputLabel value="Zona" for="zona"/>
                         <p:selectOneMenu id="zona" label="Zona" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.residenciaZonaTipo}" effect="fold" editable="false" rendered="true" required="true" requiredMessage="Zona: Este campo es obligatorio.">
                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
@@ -143,14 +143,14 @@
 
                         <p:outputLabel value="Dirección"/>
 
-                        <p:selectOneMenu label="" effect="fold" editable="false" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.viaDireccion}" style="margin-right: 10px;" >
+                        <p:selectOneMenu label="" effect="fold" editable="false" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.viaDireccion}" style="margin-right: 10px;" >                  
                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                            <f:selectItem itemLabel="Sin Direcci&#243;n" itemValue="SD" />
                             <f:selectItem itemLabel="Avenida" itemValue="AV" />
                             <f:selectItem itemLabel="Calle" itemValue="CL" />
                             <f:selectItem itemLabel="Circular" itemValue="CQ" />
                             <f:selectItem itemLabel="Carrera" itemValue="CR" />
                             <f:selectItem itemLabel="Diagonal" itemValue="DG" />
-                            <f:selectItem itemLabel="Sin Direcci&#243;n" itemValue="SD" />
                             <f:selectItem itemLabel="Transversal" itemValue="TR"/>
                         </p:selectOneMenu>   
                         <p:inputText label="" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.numeroDireccion}" id="numeroDirecionSolicitud" maxlength="4" style="width: 50px;" />
@@ -260,7 +260,7 @@
 
                         <p:outputLabel value="Anexo Documento"/>
                         <p:column>
-                            <p:fileUpload id="inptAnexoDocumento" label="Agregar Documento" uploadLabel="Subir"  cancelLabel="Cancelar"  
+                            <p:fileUpload  id="inptAnexoDocumento" label="Agregar Documento" uploadLabel="Subir"  cancelLabel="Cancelar"  
                                           fileLimitMessage="Máximo número de archivos excedido, los permitidos son: 1" 
                                           invalidFileMessage="Tipo inválido de archivo"   
                                           fileUploadListener="#{solicitudAfiliacionBean.handleFileUploadDocumento}" 
@@ -268,7 +268,7 @@
                                           dragDropSupport="true" auto="true" 
                                           multiple="true"
                                           fileLimit="1"
-                                          allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/"/>  
+                                          allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/" required="true" requiredMessage="Se debe agregar un anexo en el campo Anexo Documento."/>  
                         </p:column>
 
 
