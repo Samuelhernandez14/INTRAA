@@ -85,8 +85,17 @@
 
                         <p:outputLabel value="Fecha Nacimiento" for="fechaNacimiento"/>
 
-                        <p:calendar value="#{solicitudAutorizacionBean.objeto.gsAfiliado.fechaNacimiento}" id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="yyyy-MM-dd" yearRange="c-100:c" 
-                                    size="30" maxlength="30" required="true" requiredMessage="Fecha Nacimiento : Este campo es obligatorio.">
+                        <p:calendar value="#{solicitudAutorizacionBean.objeto.gsAfiliado.fechaNacimiento}" 
+                                    id="fechaNacimiento" 
+                                    label="Fecha Nacimiento" 
+                                    navigator="true" 
+                                    pattern="yyyy-MM-dd" 
+                                    yearRange="c-100:c" 
+                                    size="30" 
+                                    maxlength="30" 
+                                    required="true" 
+                                    requiredMessage="Fecha Nacimiento : Este campo es obligatorio."
+                                    maxdate="#{solicitudAutorizacionBean.fechaMaxima}">
                         </p:calendar>
 
                     </p:panelGrid>
@@ -127,7 +136,6 @@
 
                         <p:column>
                             <p:inputNumber value="#{solicitudAutorizacionBean.objeto.contactoTelefono}" 
-                                           required="true"
                                            thousandSeparator=""
                                            maxlength="16"
                                            decimalPlaces="0"
@@ -153,9 +161,7 @@
                             <p:outputLabel value="Celular"/>
                         </p:column>
                         <p:column>
-                            <p:inputNumber value="#{solicitudAutorizacionBean.objeto.contactoCelular}" 
-                                           required="#{solicitudAutorizacionBean.objeto.enviarMensaje}" 
-                                           requiredMessage="Celular : Este campo es obligatorio."
+                            <p:inputNumber value="#{solicitudAutorizacionBean.objeto.contactoCelular}"
                                            maxlength="16"
                                            thousandSeparator=""
                                            decimalPlaces="0"
@@ -166,9 +172,7 @@
                             <p:outputLabel value="Correo"/>
                         </p:column>
                         <p:column>
-                            <p:inputText value="#{solicitudAutorizacionBean.objeto.contactoCorreoElectronico}" 
-                                         required="#{solicitudAutorizacionBean.objeto.enviarCorreo}" 
-                                         requiredMessage="Correo Electrónico : Este campo es obligatorio." 
+                            <p:inputText value="#{solicitudAutorizacionBean.objeto.contactoCorreoElectronico}"
                                          id="txtCorreo">
                                 <f:validator validatorId="validarCorreo"/>
                             </p:inputText>
@@ -192,6 +196,7 @@
                         </p:column>
                         <p:column>
                             <p:fileUpload mode="advanced"
+                                          skinSimple="true"
                                           value="#{solicitudAutorizacionBean.archivoDocumento}"
                                           fileUploadListener="#{solicitudAutorizacionBean.cargarArchivoDocumento}"
                                           multiple="true"

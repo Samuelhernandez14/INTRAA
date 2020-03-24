@@ -216,6 +216,8 @@ public class UtilsRest {
                                     afiliado.setSexoDescripcion(afiliadoEncontrado.getString("sexoAfiliado"));
                                     afiliado.setPrefijoMunicipio(afiliadoEncontrado.getString("codMunicipioAfiliacion"));
                                     afiliado.setPrefijoDepartamento(afiliadoEncontrado.getString("codDepartamentoAfiliacion"));
+                                    afiliado.setDireccion(afiliadoEncontrado.getString("direccion"));
+                                    afiliado.setEstadoAfiliadoDescripcion(afiliadoEncontrado.getString("estadoAfiliacion"));
 
                                     String pattern = "yyyy-MM-dd";
                                     SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
