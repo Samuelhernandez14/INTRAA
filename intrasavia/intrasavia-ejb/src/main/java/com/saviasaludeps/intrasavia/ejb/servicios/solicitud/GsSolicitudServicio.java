@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.ejb.servicios.solicitud;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.pqrsf.Afiliado;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAfiliado;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAsignacionUsuario;
@@ -21,6 +22,7 @@ import com.saviasaludeps.intrasavia.ejb.entidades.GsZonas;
 import com.saviasaludeps.intrasavia.ejb.entidades.Usuarios;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsSolicitudRemoto;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import javax.ejb.Local;
@@ -28,6 +30,7 @@ import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
 import javax.persistence.Query;
+import javax.persistence.TemporalType;
 
 /**
  *
@@ -42,39 +45,70 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(c) FROM GsSolicitudes c "
-                    + " WHERE 1 = 1  ";
-            boolean consultaConFechas = false;
+            String strQuery = "SELECT COUNT(s) FROM GsSolicitudes s ";
+            if (paramConsulta.getParametroConsulta3() != null) {//Usuario Asignado
+                strQuery += " WHERE s.usuariosId.id = :usuarioId ";
+            } else {
+                strQuery += " WHERE 1 = 1 ";
+            }
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
-                strQuery += " AND c.fechaHoraCrea BETWEEN :fh_inicio AND :fh_fin ";
-                consultaConFechas = true;
+                strQuery += " AND s.fechaHoraCrea BETWEEN :fhInicio AND :fhFin ";
+            } else if (paramConsulta.getParametroConsulta1() != null) {
+                strQuery += " AND s.fechaHoraCrea >= :fhInicio ";
+            } else if (paramConsulta.getParametroConsulta2() != null) {
+                strQuery += " AND s.fechaHoraCrea <= :fhFin ";
             }
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
-
                         case "id":
-                            strQuery += "AND c.id LIKE '%" + e.getValue() + "%' ";
+                            strQuery += " AND s.id LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "tipo":
+                            strQuery += " AND s.tipo = " + e.getValue() + " ";
+                            break;
+                        case "gsAfiliado.documentoTipo":
+                            strQuery += " AND s.gsAfiliadosId.documentoTipo LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "gsAfiliado.documentoNumero":
+                            strQuery += " AND s.gsAfiliadosId.documentoNumero LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "gsAfiliado.primerNombre":
+                            strQuery += " AND s.gsAfiliadosId.primerNombre LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "gsAfiliado.segundoNombre":
+                            strQuery += " AND s.gsAfiliadosId.segundoNombre LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "gsAfiliado.primerApellido":
+                            strQuery += " AND s.gsAfiliadosId.primerApellido LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "gsAfiliado.segundoApellido":
+                            strQuery += " AND s.gsAfiliadosId.segundoApellido LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "estado":
+                            strQuery += " AND s.estado = " + e.getValue() + " ";
+                            break;
+                        case "usuarioAtiende":
+                            strQuery += " AND s.usuarioAtiende LIKE '%" + e.getValue() + "%' ";
                             break;
                     }
                 }
             }
-            if (paramConsulta.getParametroConsulta3() != null && paramConsulta.getFiltros().isEmpty()) {
-                strQuery += "AND c.responsableUsuariosId.id = " + (int) paramConsulta.getParametroConsulta3() + " ";
+            Query query = getEntityManager().createQuery(strQuery);
+            if (paramConsulta.getParametroConsulta3() != null) {//Usuario Asignado
+                query.setParameter("usuarioId", paramConsulta.getParametroConsulta3());
             }
-            if (consultaConFechas) {
-//                Calendar calIni = GenericoServicio.addHourToParam1(paramConsulta.getParametroConsulta1());
-//                Calendar calFin = GenericoServicio.addHourToParam2(paramConsulta.getParametroConsulta2());
-                cant = (int) (long) getEntityManager().createQuery(strQuery)
-                        //                        .setParameter("fh_inicio", (calIni), TemporalType.TIMESTAMP)
-                        //                        .setParameter("fh_fin", (calFin), TemporalType.TIMESTAMP)
-                        .getSingleResult();
-            } else {
-                cant = (int) (long) getEntityManager().createQuery(strQuery)
-                        .getSingleResult();
+            if (paramConsulta.getParametroConsulta1() != null
+                    && paramConsulta.getParametroConsulta2() != null) {
+                query.setParameter("fhInicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
+                query.setParameter("fhFin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
+            } else if (paramConsulta.getParametroConsulta1() != null) {
+                query.setParameter("fhInicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
+            } else if (paramConsulta.getParametroConsulta2() != null) {
+                query.setParameter("fhFin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
             }
-
+            cant = (int) (long) query.getSingleResult();
         } catch (NoResultException e) {
             cant = 0;
         } catch (Exception e) {
@@ -89,51 +123,83 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
     public List<GsSolicitud> consultarLista(ParamConsulta paramConsulta) throws Exception {
         List<GsSolicitud> listResult = new ArrayList();
         try {
-            String strQuery = "FROM GsSolicitudes c "
-                    + " WHERE 1 = 1 ";
-            boolean consultaConFechas = false;
+            String strQuery = "FROM GsSolicitudes s ";
+            if (paramConsulta.getParametroConsulta3() != null) {//Usuario Asignado
+                strQuery += " WHERE s.usuariosId.id = :usuarioId ";
+            } else {
+                strQuery += " WHERE 1 = 1 ";
+            }
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
-                strQuery += " AND c.fechaHoraCrea BETWEEN :fh_inicio AND :fh_fin ";
-                consultaConFechas = true;
+                strQuery += " AND s.fechaHoraCrea BETWEEN :fhInicio AND :fhFin ";
+            } else if (paramConsulta.getParametroConsulta1() != null) {
+                strQuery += " AND s.fechaHoraCrea >= :fhInicio ";
+            } else if (paramConsulta.getParametroConsulta2() != null) {
+                strQuery += " AND s.fechaHoraCrea <= :fhFin ";
             }
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "id":
-                            strQuery += "AND c.id LIKE '%" + e.getValue() + "%' ";
+                            strQuery += " AND s.id LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "tipo":
+                            strQuery += " AND s.tipo = " + e.getValue() + " ";
+                            break;
+                        case "gsAfiliado.documentoTipo":
+                            strQuery += " AND s.gsAfiliadosId.documentoTipo LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "gsAfiliado.documentoNumero":
+                            strQuery += " AND s.gsAfiliadosId.documentoNumero LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "gsAfiliado.primerNombre":
+                            strQuery += " AND s.gsAfiliadosId.primerNombre LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "gsAfiliado.segundoNombre":
+                            strQuery += " AND s.gsAfiliadosId.segundoNombre LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "gsAfiliado.primerApellido":
+                            strQuery += " AND s.gsAfiliadosId.primerApellido LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "gsAfiliado.segundoApellido":
+                            strQuery += " AND s.gsAfiliadosId.segundoApellido LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "estado":
+                            strQuery += " AND s.estado = " + e.getValue() + " ";
+                            break;
+                        case "usuarioAtiende":
+                            strQuery += " AND s.usuarioAtiende LIKE '%" + e.getValue() + "%' ";
                             break;
                     }
                 }
             }
-            if (paramConsulta.getParametroConsulta3() != null && paramConsulta.getFiltros().isEmpty()) {
-                strQuery += "AND c.responsableUsuariosId.id = " + (int) paramConsulta.getParametroConsulta3() + " ";
-            }
-            strQuery += "ORDER BY ";
+            strQuery += " ORDER BY ";
             if (paramConsulta.getOrden() != null) {
-                strQuery += "c." + paramConsulta.getOrden() + " "
+
+                strQuery += " s." + paramConsulta.getOrden().replace("gsAfiliado", "gsAfiliadosId") + " "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             } else {
-                strQuery += "c.fechaHoraCrea DESC";
+                strQuery += " s.fechaHoraCrea DESC";
             }
-            List<GsSolicitudes> list;
-            if (consultaConFechas) {
-//                Calendar calIni = GenericoServicio.addHourToParam1(paramConsulta.getParametroConsulta1());
-//                Calendar calFin = GenericoServicio.addHourToParam2(paramConsulta.getParametroConsulta2());
-                list = getEntityManager().createQuery(strQuery)
-                        .setFirstResult(paramConsulta.getPrimerRegistro())
-                        .setMaxResults(paramConsulta.getRegistrosPagina())
-                        //                        .setParameter("fh_inicio", (calIni), TemporalType.TIMESTAMP)
-                        //                        .setParameter("fh_fin", (calFin), TemporalType.TIMESTAMP)
-                        .getResultList();
-            } else {
-                list = getEntityManager().createQuery(strQuery)
-                        .setFirstResult(paramConsulta.getPrimerRegistro())
-                        .setMaxResults(paramConsulta.getRegistrosPagina())
-                        .getResultList();
+            Query query = getEntityManager().createQuery(strQuery);
+            if (paramConsulta.getParametroConsulta3() != null) {//Usuario Asignado
+                query.setParameter("usuarioId", paramConsulta.getParametroConsulta3());
             }
-            for (GsSolicitudes casoNegocion : list) {
-                listResult.add(castEntidadNegocioLista(casoNegocion));
+            if (paramConsulta.getParametroConsulta1() != null
+                    && paramConsulta.getParametroConsulta2() != null) {
+                query.setParameter("fhInicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
+                query.setParameter("fhFin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
+            } else if (paramConsulta.getParametroConsulta1() != null) {
+                query.setParameter("fhInicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
+            } else if (paramConsulta.getParametroConsulta2() != null) {
+                query.setParameter("fhFin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
+            }
+            List<GsSolicitudes> list = query
+                    .setFirstResult(paramConsulta.getPrimerRegistro())
+                    .setMaxResults(paramConsulta.getRegistrosPagina())
+                    .getResultList();
+            for (GsSolicitudes per : list) {
+                listResult.add(castEntidadNegocioLista(per));
             }
         } catch (NoResultException e) {
             listResult = new ArrayList();
@@ -146,59 +212,27 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
     }
 
     @Override
-    public List<GsSolicitud> consultarPorFiltros(ParamConsulta paramConsulta) throws Exception {
-        List<GsSolicitud> listResult = new ArrayList();
+    public GsSolicitud consultar(int id) throws Exception {
+        GsSolicitud obj = null;
         try {
-            String strQuery = "FROM GsSolicitudes c "
-                    + " WHERE 1 = 1 ";
-
-            if (paramConsulta.getFiltros() != null) {
-                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
-                    switch ((String) e.getKey()) {
-                        case "tipoDocumento":
-                            strQuery += " AND c.personasId.maeTipoDocumento= " + e.getValue() + " ";
-                            break;
-                        case "documento":
-                            strQuery += " AND c.personasId.documento = " + e.getValue() + " ";
-                            break;
-                        case "idGsSolicitud":
-                            strQuery += " AND c.id = " + e.getValue() + " ";
-                            break;
-                    }
-                }
-            }
-
-            strQuery += "ORDER BY ";
-            if (paramConsulta.getOrden() != null) {
-                strQuery += "c." + paramConsulta.getOrden() + " "
-                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
-            } else {
-                strQuery += "c.fechaHoraCrea DESC";
-            }
-            List<GsSolicitudes> list = getEntityManager().createQuery(strQuery)
-                    .setFirstResult(paramConsulta.getPrimerRegistro())
-                    .setMaxResults(paramConsulta.getRegistrosPagina())
-                    .getResultList();
-
-            for (GsSolicitudes casoNegocion : list) {
-                listResult.add(castEntidadNegocio(casoNegocion));
-            }
+            GsSolicitudes per = (GsSolicitudes) getEntityManager().find(GsSolicitudes.class, id);
+            obj = castEntidadNegocio(per);
         } catch (NoResultException e) {
-            listResult = new ArrayList();
+            obj = null;
         } catch (Exception e) {
             Exception(CONSULTAR, e);
         } finally {
             cerrarEntityManager();
         }
-        return listResult;
+        return obj;
     }
 
     @Override
-    public int insertar(GsSolicitud caso) throws Exception {
+    public int insertar(GsSolicitud obj) throws Exception {
         int id = 0;
         try {
-            id = (int) getEntityManager().merge(castNegocioEntidad(caso)).getId();
-            caso.setId(id);
+            id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
+            obj.setId(id);
         } catch (NoResultException e) {
             id = 0;
         } catch (Exception e) {
@@ -212,8 +246,7 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
     @Override
     public void actualizar(GsSolicitud obj) throws Exception {
         try {
-            int id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
-            obj.setId(id);
+            obj.setId((int) getEntityManager().merge(castNegocioEntidad(obj)).getId());
         } catch (NoResultException e) {
 
         } catch (Exception e) {
@@ -227,10 +260,10 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
     public GsSolicitud eliminar(int id) throws Exception {
         GsSolicitud obj = null;
         try {
-            GsSolicitudes ent = getEntityManager().find(GsSolicitudes.class, id);
-            if (ent != null) {
-                obj = castEntidadNegocio(ent);
-                getEntityManager().remove(ent);
+            GsSolicitudes per = getEntityManager().find(GsSolicitudes.class, id);
+            if (per != null) {
+                obj = castEntidadNegocio(per);
+                getEntityManager().remove(per);
             }
         } catch (NoResultException e) {
             obj = null;
@@ -240,22 +273,6 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
             cerrarEntityManager();
         }
         return obj;
-    }
-
-    @Override
-    public GsSolicitud consultar(int id) throws Exception {
-        GsSolicitud objRes = null;
-        try {
-            GsSolicitudes casoNegocio = (GsSolicitudes) getEntityManager().find(GsSolicitudes.class, id);
-            objRes = castEntidadNegocio(casoNegocio);
-        } catch (NoResultException e) {
-            objRes = null;
-        } catch (Exception e) {
-            Exception(CONSULTAR, e);
-        } finally {
-            cerrarEntityManager();
-        }
-        return objRes;
     }
 
     public static GsSolicitud castEntidadNegocioLista(GsSolicitudes per) {
@@ -322,17 +339,26 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
         obj.setId(per.getId());
         //Afiliado
         if (per.getGsAfiliadosId() != null) {
-            obj.setGsAfiliado(
-                    new GsAfiliado(
-                            per.getGsAfiliadosId().getId(),
-                            per.getGsAfiliadosId().getDocumentoTipo(),
-                            per.getGsAfiliadosId().getDocumentoNumero(),
-                            per.getGsAfiliadosId().getPrimerNombre(),
-                            per.getGsAfiliadosId().getSegundoNombre(),
-                            per.getGsAfiliadosId().getPrimerApellido(),
-                            per.getGsAfiliadosId().getSegundoApellido()
-                    )
-            );
+            GsAfiliado afiliado = new GsAfiliado();
+            afiliado.setId(per.getGsAfiliadosId().getId());
+            afiliado.setDocumentoTipo(per.getGsAfiliadosId().getDocumentoTipo());
+            afiliado.setDocumentoNumero(per.getGsAfiliadosId().getDocumentoNumero());
+            afiliado.setPrimerNombre(per.getGsAfiliadosId().getPrimerNombre());
+            afiliado.setSegundoNombre(per.getGsAfiliadosId().getSegundoNombre());
+            afiliado.setPrimerApellido(per.getGsAfiliadosId().getPrimerApellido());
+            afiliado.setSegundoApellido(per.getGsAfiliadosId().getSegundoApellido());
+            afiliado.setFechaNacimiento(per.getGsAfiliadosId().getFechaNacimiento());
+            afiliado.setSexo(per.getGsAfiliadosId().getSexo());
+            if (per.getGsAfiliadosId().getResidenciaUbicacionesId() != null) {
+                afiliado.setResidenciaUbicacion(new Ubicacion(per.getGsAfiliadosId().getResidenciaUbicacionesId().getId()));
+            }
+            afiliado.setResidenciaUbicacionNombre(per.getGsAfiliadosId().getResidenciaUbicacionNombre());
+            afiliado.setResidenciaDireccion(per.getGsAfiliadosId().getResidenciaDireccion());
+            if (per.getGsAfiliadosId().getAtencionUbicacionesId() != null) {
+                afiliado.setAtencionUbicacion(new Ubicacion(per.getGsAfiliadosId().getAtencionUbicacionesId().getId()));
+            }
+            afiliado.setAtencionUbicacionNombre(per.getGsAfiliadosId().getAtencionUbicacionNombre());
+            obj.setGsAfiliado(afiliado);
         } else {
             obj.setGsAfiliado(new GsAfiliado());
         }
@@ -376,29 +402,6 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
         return obj;
     }
 
-//    public static Sedes castNegocioEntidad(Sede sedeEntidad) {
-//        if (sedeEntidad != null) {
-//            Empresa empresa = sedeEntidad.getEmpresa() == null ? new Empresa() : sedeEntidad.getEmpresa();
-//            sedeEntidad.setEmpresa(empresa);
-//        }
-//        return (sedeEntidad != null) ? SedeServicio.castNegocioEntidad(sedeEntidad) : new Sedes();
-//    }
-//    public static Usuario castEntidadNegocio(Usuarios usuarioNegocio) {
-//        return (usuarioNegocio != null) ? UsuarioServicio.castEntidadNegocio(usuarioNegocio) : new Usuario();
-//    }
-//    public static Usuarios castNegocioEntidad(Usuario usuarioEntidad) {
-//        if (usuarioEntidad != null) {
-//            Empresa emp = usuarioEntidad.getEmpresa() != null ? usuarioEntidad.getEmpresa() : new Empresa();
-//            usuarioEntidad.setEmpresa(emp);
-//        }
-//        return (usuarioEntidad != null) ? UsuarioServicio.castNegocioEntidad(usuarioEntidad) : new Usuarios();
-//    }
-//    public static Ubicacion castEntidadNegocio(Ubicaciones ubicacionNegiocio) {
-//        return (ubicacionNegiocio != null) ? UbicacionServicio.castEntidadNegocio(ubicacionNegiocio) : new Ubicacion();
-//    }
-//    public static Ubicaciones castNegocioEntidad(Ubicacion ubicacionEntidad) {
-//        return (ubicacionEntidad != null) ? UbicacionServicio.castNegocioEntidad(ubicacionEntidad) : new Ubicaciones();
-//    }
     public static GsSolicitudes castNegocioEntidad(GsSolicitud obj) {
         GsSolicitudes per = new GsSolicitudes();
         per.setId(obj.getId());
@@ -436,7 +439,7 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
     public GsAsignacionUsuario proximaAsignacion(int tipoSolicitud, int ubicacionId) throws Exception {
         GsAsignacionUsuario objRes = null;
         //Consulta Zona
-        GsZonas zonas = null;
+        GsZonas zonas;
         try {
             String strQuery1 = "FROM GsZonas z "
                     + " WHERE z.ubicacionesId.id = :ubicacionesId";
@@ -483,7 +486,7 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
                 query.setParameter("ubicacionesId", ubicacionId);
                 GsAsignacionUsuarios per = (GsAsignacionUsuarios) query.getSingleResult();
                 if (listaUsuarios.isEmpty()) {
-                    
+
                     for (int i = 0; i < listaUsuarios.size(); i++) {
                         GsZonaUsuarios usu = listaUsuarios.get(i);
                         if (usu.getUsuariosId().getId() == per.getUbicacionesId()) {

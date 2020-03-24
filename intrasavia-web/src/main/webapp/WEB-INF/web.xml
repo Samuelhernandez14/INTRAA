@@ -60,11 +60,23 @@
     </filter-mapping>
     <filter-mapping>
         <filter-name>SessionValidator</filter-name>
+        <url-pattern>/contrato/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>SessionValidator</filter-name>
+        <url-pattern>/cuenta_medica/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>SessionValidator</filter-name>
         <url-pattern>/facturacion/*</url-pattern>
     </filter-mapping>
     <filter-mapping>
         <filter-name>SessionValidator</filter-name>
         <url-pattern>/financiero/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>SessionValidator</filter-name>
+        <url-pattern>/funcion/*</url-pattern>
     </filter-mapping>
     <filter-mapping>
         <filter-name>SessionValidator</filter-name>
@@ -93,6 +105,10 @@
     <filter-mapping>
         <filter-name>SessionValidator</filter-name>
         <url-pattern>/reporteador/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>SessionValidator</filter-name>
+        <url-pattern>/solicitud/*</url-pattern>
     </filter-mapping>
     <filter-mapping>
         <filter-name>SessionValidator</filter-name>

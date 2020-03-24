@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.web.solicitud.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
+import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -20,6 +21,10 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
 
     private GsSolicitudRemoto getGsSolicitudRemoto() throws Exception {
         return (GsSolicitudRemoto) RemotoEJB.getEJBRemoto("GsSolicitudServicio", GsSolicitudRemoto.class.getName());
+    }
+    
+    private UbicacionRemoto getUbicacionRemoto() throws Exception {
+        return (UbicacionRemoto) RemotoEJB.getEJBRemoto("UbicacionServicio", UbicacionRemoto.class.getName());
     }
 
     @Override
@@ -135,7 +140,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
     @Override
     public void cargaInial(GsSolicitudBean bean) {
         try {
-            
+            bean.setUbicacionesRecursiva(getUbicacionRemoto().consultarMunicipios());
         } catch (Exception ex) {
             bean.addError(ex.getMessage());
         }

@@ -124,6 +124,7 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
             }
             
             GsAfiliado afiliado = bean.getObjeto().getGsAfiliado();
+            afiliado.setResidenciaDireccion(afiliado.getResidenciaDireccionGenerar());
             GsSolicitud solitud = bean.getObjeto();
             int idAfiliado = getGsAfiliadoRemoto().insertar(afiliado);
 

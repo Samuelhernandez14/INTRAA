@@ -82,13 +82,10 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
             String usuario = PropApl.getInstance().get(PropApl.USUARIO_CONSUMO_SERVICIO_TOKEN);
             String contrasena = PropApl.getInstance().get(PropApl.PASSWORD_CONSUMO_SERVICIO_TOKEN);
             String httpURlAfiliado = PropApl.getInstance().get(PropApl.RUTA_SERVICIO_CONSUMO_AFILIADO);
-            
             String token = UtilsRest.consumoTokenIntersavia(httpURL, usuario, contrasena);
-            
-            Afiliado afiliado = UtilsRest.consumeAfiliadoIntersavia(httpURlAfiliado, token, 
+            Afiliado afiliado = UtilsRest.consumeAfiliadoIntersavia(httpURlAfiliado, token,
                     bean.getObjeto().getGsAfiliado().getDocumentoTipo(),
                     bean.getObjeto().getGsAfiliado().getDocumentoNumero());
-
             if (Validacion.validarFechaNacimientoPorHabeasData(afiliado.getFechaNacimiento(),
                     bean.getObjeto().getGsAfiliado().getFechaNacimiento())) {
                 bean.setHabilitarSeccionResultados(true);
@@ -103,18 +100,13 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
     }
 
     private void guardarSolicitud(SolicitudAutorizacionBean bean) {
-
         try {
-
             String ruta = PropApl.getInstance().get(PropApl.RUTA_ADJUNTOS_SOLICITUDES);
-
             if (ruta == null || ruta.isEmpty()) {
                 bean.addError("No esta configurada la ruta para los adjuntos de contratos");
                 return;
             }
-
             int idAfiliado = getGsAfiliadoRemoto().insertar(bean.getObjeto().getGsAfiliado());
-
             if (idAfiliado == 0) {
                 bean.addError("Error al guardar el afiliado.");
                 return;
@@ -136,65 +128,49 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
             gsSolicitud.setTramiteInterno(bean.getObjeto().getTramiteInterno());
             gsSolicitud.setUsuarioAtiende(bean.getObjeto().getUsuarioAtiende());
             gsSolicitud.setUsuarioFinaliza(bean.getObjeto().getUsuarioFinaliza());
-            
             Ubicacion ubicacion = getUbicacionRemoto().consultarMunicipiosPorPrefijo(bean.getObjeto().getGsAfiliado().getPrefijoDepartamento(), bean.getObjeto().getGsAfiliado().getPrefijoMunicipio());
             GsAsignacionUsuario gsAsignacionUsuario = getGsSolicitudRemoto().proximaAsignacion(GsSolicitud.TIPO_SOLICITUD_AUTORIZACION, ubicacion.getId());
-            
             gsSolicitud.setGsAfiliado(new GsAfiliado());
             gsSolicitud.getGsAfiliado().setId(idAfiliado);
             if (gsAsignacionUsuario == null) {
                 gsSolicitud.setUsuario(new Usuario(GsSolicitud.USUARIO_ID_DEFECTO));
                 gsSolicitud.setGsZona(null);
-
             } else {
                 gsSolicitud.setUsuario(new Usuario(gsAsignacionUsuario.getUsuarioId()));
                 gsSolicitud.setGsZona(new GsZona(gsAsignacionUsuario.getZonasId()));
             }
-            
             gsSolicitud.setTipo(GsSolicitud.TIPO_SOLICITUD_AUTORIZACION);
             gsSolicitud.setNombre(gsSolicitud.getTipoStr());
             gsSolicitud.setEstado(GsSolicitud.ESTADO_REGISTRADO);
             gsSolicitud.setNotificacion(verificarTipoNotificacion(bean.getObjeto().getEnviarCorreo(), bean.getObjeto().getEnviarMensaje()));
-
             gsSolicitud.setFechaHoraCrea(new Date());
-
             Integer idSolicitud = getGsSolicitudRemoto().insertar(gsSolicitud);
-
             if (idSolicitud == 0) {
                 bean.addError("Error al guardar la solicitud.");
                 return;
             }
-
             boolean guardoAdjunto = true;
             for (GsAdjunto gsAdjunto : bean.getObjeto().getListaGsAdjuntos()) {
                 gsAdjunto.setArchivo(generarNombreArchivo(gsAdjunto,
                         bean.getObjeto().getGsAfiliado().getDocumentoNumero(),
                         idSolicitud));
-
                 gsAdjunto.setRuta(ruta);
                 gsAdjunto.setGsSolicitud(new GsSolicitud(idSolicitud));
-
                 File archivo = new File(ruta, gsAdjunto.getArchivo());
-
                 OutputStream destino = new FileOutputStream(archivo);
-
                 IOUtils.copy(gsAdjunto.getAdjuntoStream(), destino);
                 IOUtils.closeQuietly(gsAdjunto.getAdjuntoStream());
                 IOUtils.closeQuietly(destino);
-                
                 int idAdjunto = getGsAdjuntoRemoto().insertar(gsAdjunto);
-                
                 if (idAdjunto == 0) {
                     bean.addError("Error al guardar el afiliado.");
                     guardoAdjunto = false;
                     return;
                 }
             }
-            
             if (idAfiliado != 0 && idSolicitud != 0 && guardoAdjunto) {
                 bean.addMensaje("El registro de guardo correctamente.");
             }
-
         } catch (Exception ex) {
             Logger.getLogger(SolicitudAutorizacionServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
             bean.addError("Se presento un error al momento de guardar.");
@@ -202,7 +178,6 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
     }
 
     private String generarNombreArchivo(GsAdjunto adjunto, String documentoNumero, int idSolicitud) {
-
         StringBuilder nombreDestino = new StringBuilder();
         nombreDestino.append(documentoNumero);
         nombreDestino.append("_");
@@ -224,7 +199,6 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
         nombreDestino.append(fechaActual.get(Calendar.SECOND));
         nombreDestino.append(fechaActual.get(Calendar.MILLISECOND));
         nombreDestino.append(adjunto.getExtensionAdjunto());
-
         return Util.reemplazarCaracteresEspeciales(nombreDestino.toString());
     }
 
@@ -233,19 +207,15 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
         if (enviarCorreo && enviarMensaje) {
             tipoNotificacion = GsSolicitud.TIPO_NOTIFICACION_AMBOS;
         }
-
         if (!enviarCorreo && !enviarMensaje) {
             tipoNotificacion = GsSolicitud.TIPO_NOTIFICACION_NINGUNA;
         }
-
         if (enviarCorreo && !enviarMensaje) {
             tipoNotificacion = GsSolicitud.TIPO_NOTIFICACION_EMAIL;
         }
-
         if (!enviarCorreo && enviarMensaje) {
             tipoNotificacion = GsSolicitud.TIPO_NOTIFICACION_SMS;
         }
-
         return tipoNotificacion;
     }
 
@@ -262,7 +232,6 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
     }
 
     private void castEntidadAfiliado(Afiliado afiliadoService, SolicitudAutorizacionBean bean) {
-
         try {
             GsSolicitud autorizacion = bean.getObjeto();
             autorizacion.getGsAfiliado().setPrimerNombre(afiliadoService.getPrimerNombre());
@@ -275,7 +244,6 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
             autorizacion.getGsAfiliado().setSexo(afiliadoService.getSexoDescripcion());
             autorizacion.getGsAfiliado().setPrefijoDepartamento(afiliadoService.getPrefijoDepartamento());
             autorizacion.getGsAfiliado().setPrefijoMunicipio(afiliadoService.getPrefijoMunicipio());
-            
             autorizacion.getGsAfiliado().setResidenciaUbicacion(getUbicacionRemoto().consultarMunicipiosPorPrefijo(afiliadoService.getPrefijoDepartamento(),
                     afiliadoService.getPrefijoMunicipio()));
             autorizacion.getGsAfiliado().getResidenciaUbicacion().setId(Integer.SIZE);
@@ -283,14 +251,5 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
             Logger.getLogger(SolicitudAutorizacionServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
-
-//    private boolean validarAusenciaAfiliadoEnDB(SolicitudAutorizacionBean bean) {
-//        return consultarAfiliadoActualizado(bean).size() <= 0;
-//    }
-//    private void armarParametroConsultaAfiliadoActualizado(SolicitudAutorizacionBean bean) {
-//        Map<String, Object> filtros = new HashMap<>();
-//        bean.getParamConsulta().setFiltros(filtros);
-//        bean.getParamConsulta().getFiltros().put("contratoAfiliado", bean.getObjeto().getContratoAfiliado());
-//        bean.getParamConsulta().getFiltros().put("direccion", bean.getObjeto().getDireccionAfiliado());
-//    }
+    
 }

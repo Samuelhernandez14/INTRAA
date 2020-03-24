@@ -34,8 +34,8 @@
             {
                 width:350px !important;
             } 
-            
-            
+
+
             .ui-autocomplete-panel .ui-autocomplete-list
             {
                 overflow: auto !important;
@@ -86,8 +86,8 @@
                         </f:facet>
                         <h:outputText value="#{obj.id}"/>
                     </p:column>
-                    
-                    <p:column headerText="Solicitud" sortBy="#{obj.id}" filterBy="#{obj.id}">
+
+                    <p:column headerText="Tipo" sortBy="#{obj.tipo}" filterBy="#{obj.tipo}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
@@ -150,7 +150,7 @@
                                 <f:selectItem itemLabel="Rechazado" itemValue="3" />
                             </p:selectOneMenu>
                         </f:facet>
-                        <h:outputText value="#{obj.estado}"/>
+                        <h:outputText value="#{obj.estadoStr}"/>
                     </p:column>
 
                     <p:column headerText="Responsable" sortBy="#{obj.usuarioAtiende}" filterBy="#{obj.usuarioAtiende}">
@@ -194,18 +194,85 @@
                     <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
                 </p:confirmDialog>
             </h:form>
-            
+
             <p:dialog header="Ver" id="dialogoVer" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVer">
-                        <p:panel id="pPersona" header="INFORMACIÓN PERSONA" style="margin-bottom:10px;">
-                            <p:panelGrid id="panelPersona" style="width:100%;margin:10px 0px;"> 
-                                
+                        <p:panel id="pAfiliado" header="Afiliado" style="margin-bottom:10px;">
+                            <p:panelGrid id="panelPersona" style="width:100%;margin:10px 0px;">
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Tipo Documento"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{gsSolicitudBean.objeto.gsAfiliado.documentoTipo}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Número Documento"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{gsSolicitudBean.objeto.gsAfiliado.documentoNumero}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Nombres"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{gsSolicitudBean.objeto.gsAfiliado.primerNombre} #{gsSolicitudBean.objeto.gsAfiliado.segundoNombre}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Apellidos"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{gsSolicitudBean.objeto.gsAfiliado.primerApellido} #{gsSolicitudBean.objeto.gsAfiliado.segundoApellido}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha Nacimiento"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{gsSolicitudBean.objeto.gsAfiliado.fechaNacimiento}">
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                        </h:outputText>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Sexo"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{gsSolicitudBean.objeto.gsAfiliado.sexo}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Lugar Residencia" style="font-weight:bold"/>
+                                    </p:column>
+                                    <p:column colspan="3">
+                                        <p:outputLabel value="#{gsSolicitudBean.getUbicacionRecursiva(gsSolicitudBean.objeto.gsAfiliado.residenciaUbicacion.id)}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Dirección" style="font-weight:bold"/>
+                                    </p:column>
+                                    <p:column colspan="3">
+                                        <p:outputLabel value="#{gsSolicitudBean.objeto.gsAfiliado.residenciaDireccion}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Lugar Atención" style="font-weight:bold"/>
+                                    </p:column>
+                                    <p:column colspan="3">
+                                        <p:outputLabel value="#{gsSolicitudBean.getUbicacionRecursiva(gsSolicitudBean.objeto.gsAfiliado.atencionUbicacion.id)}"/>
+                                    </p:column>
+                                </p:row>
                             </p:panelGrid>
                         </p:panel>
 
-                        <p:panel id="pCaso" header="INFORMACiÓN CASO" style="margin-bottom:10px;">
-                            <p:panelGrid id="panelCaso" style="width:100%;margin:10px 0px">
+                        <p:panel id="pSolicitud" header="Solicitud" style="margin-bottom:10px;">
+                            <p:panelGrid id="panelSolicitud" style="width:100%;margin:10px 0px">
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Número Solicitud"  />
@@ -241,7 +308,9 @@
                                         <p:outputLabel value="Fecha Hora Creación"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{gsSolicitudBean.objeto.fechaHoraCrea}"/>
+                                        <h:outputText value="#{gsSolicitudBean.objeto.fechaHoraCrea}">
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                        </h:outputText>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Nombre Atiende"  />
@@ -256,7 +325,9 @@
                                         <p:outputLabel value="Fecha Hora Atiende"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{gsSolicitudBean.objeto.fechaHoraAtiende}"/>
+                                        <h:outputText value="#{gsSolicitudBean.objeto.fechaHoraAtiende}">
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                        </h:outputText>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Nombre Atiende"  />
@@ -271,7 +342,9 @@
                                         <p:outputLabel value="Fecha Hora Finaliza"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{gsSolicitudBean.objeto.fechaHoraFinaliza}"/>
+                                        <h:outputText value="#{gsSolicitudBean.objeto.fechaHoraFinaliza}">
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                        </h:outputText>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Nombre Finaliza"  />
@@ -292,8 +365,41 @@
                             </p:panelGrid>
                         </p:panel>
 
-                        <p:panel id="pAdjunto" header="ADJUNTOS" style="margin-bottom:10px;">
-                            <p:dataTable  id="tablaSolicitudAdjuntos" var="adjunto" value="#{gsSolicitudBean.objeto.listaGsAdjuntos}" widgetVar="tablaSolicitudAdjuntos" scrollable="true" emptyMessage="No se encontraron regsitros">                                                           
+                        <p:panel id="pContacto" header="Contacto" style="margin-bottom:10px;">
+                            <p:panelGrid id="panelContacto" style="width:100%;margin:10px 0px;">
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Tipo Notificación"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{gsSolicitudBean.objeto.notificacionStr}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Teléfono"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{gsSolicitudBean.objeto.contactoTelefono}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Correo"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{gsSolicitudBean.objeto.contactoCorreoElectronico}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Ceular"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{gsSolicitudBean.objeto.contactoCelular}"/>
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>
+                        </p:panel>
+
+                        <p:panel id="pAdjunto" header="Adjuntos" style="margin-bottom:10px;">
+                            <p:dataTable  id="tablaAdjuntos" var="adjunto" value="#{gsSolicitudBean.objeto.listaGsAdjuntos}" widgetVar="tablaWidgetAdjuntos" scrollable="true" emptyMessage="No se encontraron regsitros">                                                           
                                 <p:column headerText="Tipo">
                                     <h:outputText value="#{adjunto.tipoStr}" />
                                 </p:column>
@@ -310,9 +416,9 @@
                                 </p:column>
                             </p:dataTable>
                         </p:panel>
-                        
-                        <p:panel id="pGestion" header="GESTIONES" style="margin-bottom:10px;">
-                            <p:dataTable id="gestiones" widgetVar="gestiones" var="gestionIn" value="#{gsSolicitudBean.objeto.listaGsGestiones}" scrollable="true" emptyMessage="No se encontraron regsitros">
+
+                        <p:panel id="pGestion" header="Gestiones" style="margin-bottom:10px;">
+                            <p:dataTable id="tablaGestiones" var="gestionIn" value="#{gsSolicitudBean.objeto.listaGsGestiones}" widgetVar="tablaWidgetGestiones" scrollable="true" emptyMessage="No se encontraron regsitros">
                                 <p:column headerText="Estado">
                                     <f:facet name="filter">
                                         <p:inputText label="Estado"/>
@@ -326,15 +432,10 @@
                                     </f:facet>
                                     <h:outputText value="#{gestionIn.descripcion}"/>
                                 </p:column>
-                                
-                                <p:column style="text-align: center;">
-                                    <f:facet name="header">
-                                        <h:outputText value="Acciones"/>
-                                    </f:facet>    
-                                </p:column>
+
                             </p:dataTable>
                         </p:panel> 
-                        
+
                         <p:panelGrid  style="width:100%;margin:10px 0px">
                             <f:facet name="footer">
                                 <p:row>
@@ -349,26 +450,44 @@
                     </h:form>
                 </p:scrollPanel> 
             </p:dialog>
-            
+
             <!--EDITAR-->
             <p:dialog header="Editar"  widgetVar="dialogoEditar" appendTo="@(body)" modal="true" width="90%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmEditar">
-                        
+
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-            
+
             <p:dialog header="Gestion"  widgetVar="dialogoGestion" appendTo="@(body)" modal="true" width="90%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmGestion">
-                                                 
-                        <p:spacer></p:spacer>           
+                        <p:panelGrid id="panelGestion" style="width:100%;margin:10px 0px" > 
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Estado" for="estado" />
+                                </p:column>
+                                <p:column>                                
+                                    <p:selectOneMenu id="estado" label="Estado" value="" required="true" requiredMessage="Estado Seguimiento: Este campo es obligatorio." >                                    
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />    
+                                    </p:selectOneMenu>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Descripción" for="descripcion" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputTextarea id="descripcion" label="Descripción" value="" cols="80" maxlength="1024"/>
+                                </p:column>    
+                            </p:row>
+                        </p:panelGrid>
                         <p:panelGrid  style="width:100%;margin:10px 0px">
                             <f:facet name="footer">
                                 <p:row>
                                     <p:column colspan="4" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                            <p:commandButton value="Guardar" type="button" onclick="guardarGestionRemote()" validateClient="true"/>
+                                            <p:remoteCommand name="guardarGestionRemote" action="#{gsSolicitudBean.guardarGestion}" update="frmGestion" />
                                             <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoGestion').hide()" immediate="true" style="margin-left: 5px;"/>                                           
                                         </h:panelGroup>
                                     </p:column>
@@ -377,42 +496,6 @@
                         </p:panelGrid>
                     </h:form>
                 </p:scrollPanel> 
-            </p:dialog>
-            
-            <p:dialog header="Agregar Seguimiento" widgetVar="dialogoCrearSeguimiento" appendTo="@(body)" modal="true" width="80%" > 
-                <h:form id="frmCrearSeguimiento">
-                    <p:panelGrid id="panelCrearSeguimiento" style="width:100%;margin:10px 0px" >
-                        <p:row>
-                            <p:column colspan="4"> 
-                                Seguimiento
-                            </p:column>
-                        </p:row> 
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Estado Seguimiento" for="estadoSeguimiento" />
-                            </p:column>
-                            <p:column>
-                            </p:column>
-
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Observación" for="observacionSeg" />
-                            </p:column>
-                            <p:column>
-                            </p:column>    
-                        </p:row>
-                    </p:panelGrid>
-                    <p:panelGrid style="width:100%;margin:10px 0px">
-                        <f:facet name="footer">
-                            <p:row>
-                                <p:column colspan="4" style="text-align: center">
-                                    <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrearSeguimiento').hide()" immediate="true" style="margin-left: 5px;"/>                            
-                                    </h:panelGroup>
-                                </p:column>
-                            </p:row>
-                        </f:facet>
-                    </p:panelGrid>
-                </h:form>
             </p:dialog>
 
         </center>

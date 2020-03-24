@@ -10,7 +10,6 @@ import com.saviasaludeps.intrasavia.dominio.contrato.ContratoAdjunto;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
-import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ContratoRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
@@ -30,8 +29,6 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.commons.io.IOUtils;
-
-
 
 /**
  *
@@ -53,10 +50,6 @@ public class ContratoServicioImpl extends AccionesBO implements ContratoServicio
 
     private AreaRemoto getAreaRemoto() throws Exception {
         return (AreaRemoto) com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB.getEJBRemoto("AreaServicio", AreaRemoto.class.getName());
-    }
-
-    private MaestroRemoto getMaestroRemoto() throws Exception {
-        return (MaestroRemoto) RemotoEJB.getEJBRemoto("MaestroServicio", MaestroRemoto.class.getName());
     }
 
     @Override
@@ -87,7 +80,7 @@ public class ContratoServicioImpl extends AccionesBO implements ContratoServicio
                     break;
                 case Url.ACCION_ADICIONAL_1:
                     switch (bean.getDoAccion()) {
-                        case ACCION_LISTAR: {
+                        case ACCION_LISTAR:
                             try {
                                 //Listar adjuntos
                                 bean.setListaContratoAdjuntos(getContratoRemoto().consultarContratoAdjuntos(bean.getObjeto().getId()));
@@ -96,28 +89,19 @@ public class ContratoServicioImpl extends AccionesBO implements ContratoServicio
                                 Logger.getLogger(ContratoServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
                                 bean.addError(ex.getMessage());
                             }
-                        }
-                        break;
-                        case ACCION_CREAR: {
-                            
-                        }
-                        break;
+                            break;
+                        case ACCION_CREAR:
+
+                            break;
                         case ACCION_GUARDAR:
                             //Crear Adjunto
-                            //Crear Adjuntos
                             String ruta = PropApl.getInstance().get(PropApl.RUTA_ADJUNTOS_CONTRATOS);
-                            
                             if (ruta == null || ruta.isEmpty()) {
                                 bean.addError("No esta configurada la ruta para los adjuntos de contratos");
                                 return;
                             }
-                            
                             try {
-                                 
-                                
-                                
                                 StringBuilder nombreDestino = new StringBuilder();
-                                
                                 nombreDestino.append(Util.reemplazarCaracteresEspeciales(getContratoRemoto().consultar(bean.getObjeto().getId()).getNumero().trim()));
                                 nombreDestino.append("_");
                                 switch (bean.getTipoAdjunto()) {
@@ -155,25 +139,18 @@ public class ContratoServicioImpl extends AccionesBO implements ContratoServicio
                                 nombreDestino.append(fechaActual.get(Calendar.SECOND));
                                 nombreDestino.append(fechaActual.get(Calendar.MILLISECOND));
                                 nombreDestino.append(".pdf");
-                                
                                 File archivoPdf = new File(ruta, nombreDestino.toString());
-                                
                                 OutputStream destino = new FileOutputStream(archivoPdf);
-                                
                                 IOUtils.copy(bean.getArchivoOrigen(), destino);
                                 IOUtils.closeQuietly(bean.getArchivoOrigen());
-                                IOUtils.closeQuietly(destino);    
-                            
-                            
-                            //Guardar Adjuntos
-                                
-                                ContratoAdjunto con = new ContratoAdjunto(); 
+                                IOUtils.closeQuietly(destino);
+                                //Guardar Adjuntos                                
+                                ContratoAdjunto con = new ContratoAdjunto();
                                 con.setContrato(new Contrato());
                                 con.getContrato().setId(bean.getObjeto().getId());
                                 con.setTipoAdjunto(bean.getTipoAdjunto());
                                 con.setAdjunto(archivoPdf.getPath());
                                 bean.auditoriaGuardar(con);
-                                
                                 getContratoRemoto().insertarContratoAdjunto(con);
                                 bean.setArchivo(null);
                                 bean.setTipoAdjunto(null);
@@ -196,7 +173,6 @@ public class ContratoServicioImpl extends AccionesBO implements ContratoServicio
                             } catch (Exception ex) {
                                 Logger.getLogger(ContratoServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
                             }
-
                             break;
                     }
                 case Url.ACCION_ADICIONAL_2:
@@ -273,7 +249,7 @@ public class ContratoServicioImpl extends AccionesBO implements ContratoServicio
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void borrarAdjunto(ContratoBean bean) {
         try {
             bean.setObjectoAdjunto(getContratoRemoto().eliminarContratoAdjunto(bean.getObjectoAdjunto().getId()));

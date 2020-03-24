@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.web.solicitud.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAdjunto;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
 import com.saviasaludeps.intrasavia.web.solicitud.servicio.GsSolicitudServicioIface;
@@ -13,6 +14,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.OutputStream;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
@@ -36,6 +38,9 @@ public final class GsSolicitudBean extends Url {
     private GsSolicitud objeto;
     private List<GsSolicitud> registros;
     private LazyDataModel<GsSolicitud> lazyRegistro;
+    
+    
+    private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
 
     public GsSolicitudBean() {
         this.objeto = new GsSolicitud();
@@ -119,6 +124,14 @@ public final class GsSolicitudBean extends Url {
         this.registros = registros;
     }
 
+    public HashMap<Integer, Ubicacion> getUbicacionesRecursiva() {
+        return ubicacionesRecursiva;
+    }
+
+    public void setUbicacionesRecursiva(HashMap<Integer, Ubicacion> ubicacionesRecursiva) {
+        this.ubicacionesRecursiva = ubicacionesRecursiva;
+    }
+
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
         procesoFinal();
@@ -133,7 +146,7 @@ public final class GsSolicitudBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getGsSolicitudServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer:panelVer");
+        RequestContext.getCurrentInstance().update("frmVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
         procesoFinal();
     }
@@ -178,6 +191,15 @@ public final class GsSolicitudBean extends Url {
         getObjeto().setId(id);
         super.setAccion(ACCION_BORRAR);
         getGsSolicitudServicio().Accion(this);
+        procesoFinal();
+    }
+    
+    public void guardarGestion() {
+        super.setAccion(ACCION_ADICIONAL_1);
+        getGsSolicitudServicio().Accion(this);
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().execute("PF('dialogoGestion').hide();");
+        }
         procesoFinal();
     }
 
@@ -229,6 +251,21 @@ public final class GsSolicitudBean extends Url {
         } catch (Exception e) {
 
         }
+    }
+    
+    public String getUbicacionRecursiva(int id) {
+        String ubicacionStr = "";
+        Ubicacion _municipio = ubicacionesRecursiva.get(id);
+        if (_municipio != null && _municipio.getUbicacionPadre() != null) {
+            Ubicacion _departamento = _municipio.getUbicacionPadre();
+            if (_departamento.getUbicacionPadre() != null) {
+                Ubicacion _pais = _departamento.getUbicacionPadre();
+                ubicacionStr = _pais.getNombre();
+            }
+            ubicacionStr = _departamento.getNombre() + " - " + ubicacionStr;
+            ubicacionStr = _municipio.getNombre() + " - " + ubicacionStr;
+        }
+        return ubicacionStr;
     }
 
 }

@@ -565,6 +565,16 @@
     </managed-bean>
     
     <managed-bean>
+        <managed-bean-name>gsSolicitudBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.solicitud.bean.GsSolicitudBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>gsSolicitudServicio</property-name>
+            <value>#{gsSolicitudServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
         <managed-bean-name>solicitudAutorizacionBean</managed-bean-name>
         <managed-bean-class>com.saviasaludeps.intrasavia.web.externo.bean.SolicitudAutorizacionBean</managed-bean-class>
         <managed-bean-scope>view</managed-bean-scope>

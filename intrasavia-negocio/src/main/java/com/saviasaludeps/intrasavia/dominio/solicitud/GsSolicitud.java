@@ -151,6 +151,21 @@ public class GsSolicitud implements Serializable {
     public int getNotificacion() {
         return notificacion;
     }
+    
+    public String getNotificacionStr() {
+        switch (notificacion) {
+            case TIPO_NOTIFICACION_NINGUNA:
+                return "Ninguna";
+            case TIPO_NOTIFICACION_EMAIL:
+                return "Correo";
+            case TIPO_NOTIFICACION_SMS:
+                return "SMS";
+            case TIPO_NOTIFICACION_AMBOS:
+                return "Correo - SMS";
+            default:
+                return "";
+        }
+    }
 
     public void setNotificacion(int notificacion) {
         this.notificacion = notificacion;

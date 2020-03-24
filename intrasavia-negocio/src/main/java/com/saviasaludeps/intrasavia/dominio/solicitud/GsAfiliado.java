@@ -170,7 +170,7 @@ public class GsAfiliado implements Serializable {
         return str;
     }
     
-    public String getResidenciaDireccion() {
+    public String getResidenciaDireccionGenerar() {
         StringBuilder strBuffer = new StringBuilder();
         strBuffer.append(this.getViaDireccion());
         strBuffer.append(" ");
@@ -186,7 +186,10 @@ public class GsAfiliado implements Serializable {
         strBuffer.append(" ");
         strBuffer.append(this.getDescripcionDireccion());
         strBuffer.append(" ");
-        residenciaDireccion = strBuffer.toString();
+        return strBuffer.toString();
+    }
+    
+    public String getResidenciaDireccion() {
         return residenciaDireccion;
     }
 

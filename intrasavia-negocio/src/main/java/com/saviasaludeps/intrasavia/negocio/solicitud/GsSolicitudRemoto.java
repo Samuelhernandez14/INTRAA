@@ -16,13 +16,6 @@ import java.util.List;
  */
 public interface GsSolicitudRemoto {
     
-//    /**
-//     * Método para consultar todos los registros
-//     * @return 
-//     * @throws java.lang.Exception 
-//     */
-//    List<Persona> consultarTodos() throws Exception;
-    
     /**
      * Consulta de cantidad de registros en una lista
      * @param paramConsulta
@@ -69,14 +62,6 @@ public interface GsSolicitudRemoto {
      * @throws java.lang.Exception
      */
     GsSolicitud eliminar(int id) throws Exception;
-    /**
-     * Metodo que permite consultar casos por una seria de filtros entre ellos
-     * (tipo documento, documeto, idcaso)
-     * @param paramConsulta
-     * @return
-     * @throws Exception 
-     */
-    public List<GsSolicitud> consultarPorFiltros(ParamConsulta paramConsulta) throws Exception;
     
     /**
      * Generación próximo 
