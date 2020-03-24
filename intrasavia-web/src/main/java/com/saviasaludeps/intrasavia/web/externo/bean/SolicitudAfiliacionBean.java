@@ -261,6 +261,7 @@ public class SolicitudAfiliacionBean extends Url {
         super.setAccion(ACCION_GUARDAR_AFILIADO_SERVICE);
         this.setIpTerminalCrea( obtenerIpPeticion() );
         getSolicitudAfiliacionServicio().Accion(this);
+        limpiarFormularioBusqueda();
         limpiarFormulario();
         procesoFinal();
     }
@@ -323,6 +324,9 @@ public class SolicitudAfiliacionBean extends Url {
         this.getObjeto().getGsAfiliado().setPlacaDireccion("");
         this.getObjeto().getGsAfiliado().setDescripcionDireccion("");
         this.getObjeto().getGsAfiliado().setResidenciaDireccion("");
+        this.getObjeto().getGsAfiliado().setResidenciaZonaTipo("");
+        this.getObjeto().getGsAfiliado().setAtencionUbicacionNombre("");
+        this.getObjeto().getGsAfiliado().setResidenciaUbicacionNombre("");
         this.getObjeto().setContactoCelular("");
         this.getObjeto().setContactoCorreoElectronico("");
         this.getObjeto().setContactoTelefono("");

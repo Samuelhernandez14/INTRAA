@@ -129,6 +129,7 @@
                             <p:inputNumber value="#{solicitudAutorizacionBean.objeto.contactoTelefono}" 
                                            required="true"
                                            thousandSeparator=""
+                                           maxlength="16"
                                            decimalPlaces="0"
                                            decimalSeparator=""
                                            requiredMessage="Por favor ingrese un número de teléfono" />
@@ -154,7 +155,8 @@
                         <p:column>
                             <p:inputNumber value="#{solicitudAutorizacionBean.objeto.contactoCelular}" 
                                            required="#{solicitudAutorizacionBean.objeto.enviarMensaje}" 
-                                           requiredMessage="Celular : Este campo es obligatorio." 
+                                           requiredMessage="Celular : Este campo es obligatorio."
+                                           maxlength="16"
                                            thousandSeparator=""
                                            decimalPlaces="0"
                                            decimalSeparator=""
