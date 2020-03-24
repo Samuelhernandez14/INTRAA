@@ -157,7 +157,7 @@
                         <f:facet name="filter">
                             <p:inputText label="Responsable" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
-                        <h:outputText value="#{obj.usuarioAtiende}" title="#{obj.usuarioAtiende}"/>
+                        <h:outputText value="#{obj.usuario.usuario} (#{obj.usuario.nombre})"/>
                     </p:column>
 
                     <p:column headerText="F.H. Crea" sortBy="#{obj.fechaHoraCrea}"> 
@@ -182,7 +182,7 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{gsSolicitudBean.accionAdicional2}" title="Gestionar" actionListener="#{gsSolicitudBean.gestionar(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{gsSolicitudBean.accionAdicional2}" title="Gestionar" actionListener="#{gsSolicitudBean.gestionar(obj.id)}" icon="ui-icon-script"/>
                         <p:commandButton rendered="#{gsSolicitudBean.accionVer}" title="Ver" actionListener="#{gsSolicitudBean.ver(obj.id)}" icon="ui-icon-search"/>
                         <p:commandButton rendered="#{gsSolicitudBean.accionEditar}" title="Editar" actionListener="#{gsSolicitudBean.editar(obj.id)}" icon="ui-icon-pencil"/>
                         <p:commandButton rendered="#{gsSolicitudBean.accionBorrar}" title="Borrar" action="#{gsSolicitudBean.borrar(obj.id)}" icon="ui-icon-trash">
@@ -196,7 +196,7 @@
                 </p:confirmDialog>
             </h:form>
 
-            <p:dialog header="Ver" id="dialogoVer" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
+            <p:dialog header="Ver" id="dialogoVer" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVer">
                         <p:panel id="pAfiliado" header="Afiliado" style="margin-bottom:10px;">
@@ -459,8 +459,8 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-            
-            <p:dialog header="Gestionar" id="dialogoGestionar" widgetVar="dialogoGestionar" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
+
+            <p:dialog header="Gestionar" id="dialogoGestionar" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmGestionar">
                         <p:panel id="pAfiliado" header="Afiliado" style="margin-bottom:10px;">
@@ -683,19 +683,29 @@
                         </p:panel>
 
                         <p:panel id="pGestion" header="Gestiones" style="margin-bottom:10px;">
-                            <p:dataTable id="tablaGestiones" var="gestionIn" value="#{gsSolicitudBean.objeto.listaGsGestiones}" widgetVar="tablaWidgetGestiones" scrollable="true" emptyMessage="No se encontraron regsitros">
+                            <p:commandButton rendered="#{gsSolicitudBean.accionCrear}" title="Crear" actionListener="#{gsSolicitudBean.crear()}" icon="ui-icon-document"/>
+
+                            <p:toolbar>
+                                <f:facet name="left" >
+                                    
+                                </f:facet>
+                                <f:facet name="right">
+                                    <p:commandButton rendered="#{gsSolicitudBean.accionAdicional2}" title="Crear Gestión" actionListener="#{gsSolicitudBean.crearGestion()}" icon="ui-icon-document"/>
+                                </f:facet>
+                            </p:toolbar>
+                            <p:dataTable id="tablaGestiones" var="gestion" value="#{gsSolicitudBean.objeto.listaGsGestiones}" widgetVar="tablaWidgetGestiones" scrollable="true" emptyMessage="No se encontraron regsitros">
                                 <p:column headerText="Estado">
                                     <f:facet name="filter">
                                         <p:inputText label="Estado"/>
                                     </f:facet>
-                                    <h:outputText value="#{gestionIn.estadoStr}"/>
+                                    <h:outputText value="#{gestion.estadoStr}"/>
                                 </p:column>
 
                                 <p:column headerText="Descripción">
                                     <f:facet name="filter">
                                         <p:inputText label="Descripción" />
                                     </f:facet>
-                                    <h:outputText value="#{gestionIn.descripcion}"/>
+                                    <h:outputText value="#{gestion.descripcion}"/>
                                 </p:column>
 
                             </p:dataTable>
@@ -706,7 +716,7 @@
                                 <p:row>
                                     <p:column style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center;">
-                                            <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
+                                            <p:commandButton value="Salir" type="button" onclick="PF('dialogoGestionar').hide()" immediate="true"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -716,10 +726,10 @@
                 </p:scrollPanel> 
             </p:dialog>
 
-            <p:dialog header="Gestion"  widgetVar="dialogoGestion" appendTo="@(body)" modal="true" width="90%" dynamic="true">
+            <p:dialog header="Crear Gestion"  widgetVar="dialogoCrearGestion" appendTo="@(body)" modal="true" width="90%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
-                    <h:form id="frmGestion">
-                        <p:panelGrid id="panelGestion" style="width:100%;margin:10px 0px" >
+                    <h:form id="frmCrearGestion">
+                        <p:panelGrid id="panelCrearGestion" style="width:100%;margin:10px 0px" >
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Estado" for="estado" />
@@ -743,8 +753,8 @@
                                     <p:column colspan="4" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
                                             <p:commandButton value="Guardar" type="button" onclick="guardarGestionRemote()" validateClient="true"/>
-                                            <p:remoteCommand name="guardarGestionRemote" action="#{gsSolicitudBean.guardarGestion}" update="frmGestion" />
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoGestion').hide()" immediate="true" style="margin-left: 5px;"/>                                           
+                                            <p:remoteCommand name="guardarGestionRemote" action="#{gsSolicitudBean.guardarGestion}" update="frmGestionar" />
+                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrearGestion').hide()" immediate="true" style="margin-left: 5px;"/>                                           
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>

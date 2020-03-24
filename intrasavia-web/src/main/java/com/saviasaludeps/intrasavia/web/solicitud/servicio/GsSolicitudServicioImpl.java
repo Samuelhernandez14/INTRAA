@@ -5,9 +5,11 @@
  */
 package com.saviasaludeps.intrasavia.web.solicitud.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsGestion;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsAdjuntoRemoto;
+import com.saviasaludeps.intrasavia.negocio.solicitud.GsGestionRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -26,6 +28,10 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
 
     private GsAdjuntoRemoto getGsAdjuntoRemoto() throws Exception {
         return (GsAdjuntoRemoto) RemotoEJB.getEJBRemoto("GsAdjuntoServicio", GsAdjuntoRemoto.class.getName());
+    }
+
+    private GsGestionRemoto getGsGestionRemoto() throws Exception {
+        return (GsGestionRemoto) RemotoEJB.getEJBRemoto("GsGestionServicio", GsGestionRemoto.class.getName());
     }
 
     private UbicacionRemoto getUbicacionRemoto() throws Exception {
@@ -61,7 +67,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
 
                     break;
                 case Url.ACCION_ADICIONAL_2:
-                    switch (bean.getAccion()) {
+                    switch (bean.getDoAccion()) {
                         case Url.ACCION_LISTAR:
                             gestionListar(bean);
                             break;
@@ -97,6 +103,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
         try {
             GsSolicitud solicitud = getGsSolicitudRemoto().consultar(bean.getObjeto().getId());
             solicitud.setListaGsAdjuntos(getGsAdjuntoRemoto().consultarPorSolicitud(solicitud.getId()));
+            solicitud.setListaGsGestiones(getGsGestionRemoto().consultarPorSolicitud(solicitud.getId()));
             bean.setObjeto(solicitud);
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -152,6 +159,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
         try {
             GsSolicitud solicitud = getGsSolicitudRemoto().consultar(bean.getObjeto().getId());
             solicitud.setListaGsAdjuntos(getGsAdjuntoRemoto().consultarPorSolicitud(solicitud.getId()));
+            solicitud.setListaGsGestiones(getGsGestionRemoto().consultarPorSolicitud(solicitud.getId()));
             bean.setObjeto(solicitud);
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -160,7 +168,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
 
     private void gestionCrear(GsSolicitudBean bean) {
         try {
-            bean.setObjeto(new GsSolicitud());
+            bean.setGsGestion(new GsGestion());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -168,8 +176,8 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
 
     private void gestionGuardar(GsSolicitudBean bean) {
         try {
-//            bean.auditoriaGuardar(bean.getObjeto());
-            bean.getObjeto().setId(getGsSolicitudRemoto().insertar(bean.getObjeto()));
+            bean.auditoriaGuardar(bean.getGsGestion());
+            bean.getObjeto().setId(getGsGestionRemoto().insertar(bean.getGsGestion()));
             bean.addMensaje("Se creo un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
