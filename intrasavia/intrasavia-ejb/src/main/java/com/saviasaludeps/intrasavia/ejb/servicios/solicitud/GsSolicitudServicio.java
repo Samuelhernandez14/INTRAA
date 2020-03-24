@@ -5,24 +5,20 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.solicitud;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
-import com.saviasaludeps.intrasavia.dominio.registro.Sede;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAfiliado;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsAsignacionUsuario;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsZona;
 import com.saviasaludeps.intrasavia.ejb.entidades.GsAfiliados;
+import com.saviasaludeps.intrasavia.ejb.entidades.GsAsignacionUsuarios;
 import com.saviasaludeps.intrasavia.ejb.entidades.GsSolicitudes;
+import com.saviasaludeps.intrasavia.ejb.entidades.GsZonaUsuarios;
 import com.saviasaludeps.intrasavia.ejb.entidades.GsZonas;
-import com.saviasaludeps.intrasavia.ejb.entidades.Sedes;
-import com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones;
 import com.saviasaludeps.intrasavia.ejb.entidades.Usuarios;
-import com.saviasaludeps.intrasavia.ejb.servicios.administracion.UbicacionServicio;
-import com.saviasaludeps.intrasavia.ejb.servicios.administracion.UsuarioServicio;
-import com.saviasaludeps.intrasavia.ejb.servicios.registro.SedeServicio;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsSolicitudRemoto;
 import java.util.ArrayList;
 import java.util.List;
@@ -31,6 +27,7 @@ import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
+import javax.persistence.Query;
 
 /**
  *
@@ -46,7 +43,7 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
         int cant = 0;
         try {
             String strQuery = "SELECT COUNT(c) FROM GsSolicitudes c "
-                    + " WHERE c.empresasId.id = :empresaid  ";
+                    + " WHERE 1 = 1  ";
             boolean consultaConFechas = false;
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
@@ -75,7 +72,6 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
                         .getSingleResult();
             } else {
                 cant = (int) (long) getEntityManager().createQuery(strQuery)
-                        .setParameter("empresaid", paramConsulta.getEmpresaId())
                         .getSingleResult();
             }
 
@@ -94,7 +90,7 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
         List<GsSolicitud> listResult = new ArrayList();
         try {
             String strQuery = "FROM GsSolicitudes c "
-                    + " WHERE c.empresasId.id = :empresaid ";
+                    + " WHERE 1 = 1 ";
             boolean consultaConFechas = false;
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
@@ -134,7 +130,6 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
                 list = getEntityManager().createQuery(strQuery)
                         .setFirstResult(paramConsulta.getPrimerRegistro())
                         .setMaxResults(paramConsulta.getRegistrosPagina())
-                        .setParameter("empresaid", paramConsulta.getEmpresaId())
                         .getResultList();
             }
             for (GsSolicitudes casoNegocion : list) {
@@ -381,34 +376,29 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
         return obj;
     }
 
-    public static Sedes castNegocioEntidad(Sede sedeEntidad) {
-        if (sedeEntidad != null) {
-            Empresa empresa = sedeEntidad.getEmpresa() == null ? new Empresa() : sedeEntidad.getEmpresa();
-            sedeEntidad.setEmpresa(empresa);
-        }
-        return (sedeEntidad != null) ? SedeServicio.castNegocioEntidad(sedeEntidad) : new Sedes();
-    }
-
-    public static Usuario castEntidadNegocio(Usuarios usuarioNegocio) {
-        return (usuarioNegocio != null) ? UsuarioServicio.castEntidadNegocio(usuarioNegocio) : new Usuario();
-    }
-
-    public static Usuarios castNegocioEntidad(Usuario usuarioEntidad) {
-        if (usuarioEntidad != null) {
-            Empresa emp = usuarioEntidad.getEmpresa() != null ? usuarioEntidad.getEmpresa() : new Empresa();
-            usuarioEntidad.setEmpresa(emp);
-        }
-        return (usuarioEntidad != null) ? UsuarioServicio.castNegocioEntidad(usuarioEntidad) : new Usuarios();
-    }
-
-    public static Ubicacion castEntidadNegocio(Ubicaciones ubicacionNegiocio) {
-        return (ubicacionNegiocio != null) ? UbicacionServicio.castEntidadNegocio(ubicacionNegiocio) : new Ubicacion();
-    }
-
-    public static Ubicaciones castNegocioEntidad(Ubicacion ubicacionEntidad) {
-        return (ubicacionEntidad != null) ? UbicacionServicio.castNegocioEntidad(ubicacionEntidad) : new Ubicaciones();
-    }
-
+//    public static Sedes castNegocioEntidad(Sede sedeEntidad) {
+//        if (sedeEntidad != null) {
+//            Empresa empresa = sedeEntidad.getEmpresa() == null ? new Empresa() : sedeEntidad.getEmpresa();
+//            sedeEntidad.setEmpresa(empresa);
+//        }
+//        return (sedeEntidad != null) ? SedeServicio.castNegocioEntidad(sedeEntidad) : new Sedes();
+//    }
+//    public static Usuario castEntidadNegocio(Usuarios usuarioNegocio) {
+//        return (usuarioNegocio != null) ? UsuarioServicio.castEntidadNegocio(usuarioNegocio) : new Usuario();
+//    }
+//    public static Usuarios castNegocioEntidad(Usuario usuarioEntidad) {
+//        if (usuarioEntidad != null) {
+//            Empresa emp = usuarioEntidad.getEmpresa() != null ? usuarioEntidad.getEmpresa() : new Empresa();
+//            usuarioEntidad.setEmpresa(emp);
+//        }
+//        return (usuarioEntidad != null) ? UsuarioServicio.castNegocioEntidad(usuarioEntidad) : new Usuarios();
+//    }
+//    public static Ubicacion castEntidadNegocio(Ubicaciones ubicacionNegiocio) {
+//        return (ubicacionNegiocio != null) ? UbicacionServicio.castEntidadNegocio(ubicacionNegiocio) : new Ubicacion();
+//    }
+//    public static Ubicaciones castNegocioEntidad(Ubicacion ubicacionEntidad) {
+//        return (ubicacionEntidad != null) ? UbicacionServicio.castNegocioEntidad(ubicacionEntidad) : new Ubicaciones();
+//    }
     public static GsSolicitudes castNegocioEntidad(GsSolicitud obj) {
         GsSolicitudes per = new GsSolicitudes();
         per.setId(obj.getId());
@@ -440,6 +430,89 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
         per.setUsuarioFinaliza(obj.getUsuarioFinaliza());
         per.setFechaHoraFinaliza(obj.getFechaHoraFinaliza());
         return per;
+    }
+
+    @Override
+    public GsAsignacionUsuario proximaAsignacion(int tipoSolicitud, int ubicacionId) throws Exception {
+        GsAsignacionUsuario objRes = null;
+        //Consulta Zona
+        GsZonas zonas = null;
+        try {
+            String strQuery1 = "FROM zu.gsZonasId z "
+                    + " WHERE z.ubicacionesId.id = :ubicacionesId";
+            Query query1 = getEntityManager().createQuery(strQuery1);
+            query1.setParameter("ubicacionesId", ubicacionId);
+            zonas = (GsZonas) query1.getSingleResult();
+        } catch (NoResultException e) {
+            //Consultar solo la zona por defecto
+            try {
+                String strQuery2 = "FROM zu.gsZonasId z "
+                        + " WHERE z.porDefecto = TRUE";
+                Query query2 = getEntityManager().createQuery(strQuery2);
+                zonas = (GsZonas) query2.getSingleResult();
+            } catch (NoResultException ex) {
+                zonas = null;
+            } catch (Exception ex) {
+                zonas = null;
+            }
+        } catch (Exception e) {
+            zonas = null;
+        }
+        //Consultar Lista de Usuarios
+        if (zonas != null) {
+            List<GsZonaUsuarios> listaUsuarios = new ArrayList();
+            try {
+                String strQuery3 = "FROM GsZonaUsuarios AS zu "
+                        + " INNER JOIN zu.gsZonasId z "
+                        + " WHERE z.ubicacionesId.id = :ubicacionesId";
+                listaUsuarios = getEntityManager().createQuery(strQuery3)
+                        .setParameter("ubicacionesId", zonas.getUbicacionesId().getId())
+                        .getResultList();
+            } catch (NoResultException e) {
+                listaUsuarios = new ArrayList();
+            } catch (Exception e) {
+                listaUsuarios = new ArrayList();
+            }
+            //Consulta Asignación Usuario
+            String strQuery = "FROM GsAsignacionUsuarios"
+                    + " WHERE tipoSolicitud = :tipoSolicitud"
+                    + " AND ubicacionesId = :ubicacionesId";
+            try {
+                Query query = getEntityManager().createQuery(strQuery);
+                query.setParameter("tipoSolicitud", tipoSolicitud);
+                query.setParameter("ubicacionesId", ubicacionId);
+                GsAsignacionUsuarios per = (GsAsignacionUsuarios) query.getSingleResult();
+                if (listaUsuarios.isEmpty()) {
+                    
+                    for (int i = 0; i < listaUsuarios.size(); i++) {
+                        GsZonaUsuarios usu = listaUsuarios.get(i);
+                        if (usu.getUsuariosId().getId() == per.getUbicacionesId()) {
+                            if (i == listaUsuarios.size() - 1) {//El último
+                                usu = listaUsuarios.get(0);
+                            } else {
+                                usu = listaUsuarios.get(i + 1);
+                            }
+                            per.setZonasId(usu.getGsZonasId().getId());
+                            per.setUsuarioId(usu.getUsuariosId().getId());
+                            break;
+                        }
+                    }
+                    objRes.setId(per.getId());
+                    objRes.setTipoSolicitud(per.getTipoSolicitud());
+                    objRes.setUbicacionesId(per.getUbicacionesId());
+                    objRes.setZonasId(per.getZonasId());
+                    objRes.setUsuarioId(per.getUsuarioId());
+                    getEntityManager().merge(per).getId();
+                }
+            } catch (NoResultException e) {
+                objRes = null;
+            } catch (Exception e) {
+                objRes = null;
+            } finally {
+                cerrarEntityManager();
+            }
+        }
+        return objRes;
     }
 
 }

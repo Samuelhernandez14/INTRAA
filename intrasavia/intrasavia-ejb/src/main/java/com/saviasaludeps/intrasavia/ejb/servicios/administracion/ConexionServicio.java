@@ -5,9 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 
-//import java.util.ArrayList;
 import java.util.List;
-//import com.saviasaludeps.intrasavia.administracion.dominio.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.administracion.Login;
 import com.saviasaludeps.intrasavia.negocio.administracion.ConexionRemoto;

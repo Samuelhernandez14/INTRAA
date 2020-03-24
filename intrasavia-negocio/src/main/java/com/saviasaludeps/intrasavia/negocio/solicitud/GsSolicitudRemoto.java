@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.negocio.solicitud;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsAsignacionUsuario;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
 import java.util.List;
 
@@ -76,6 +77,15 @@ public interface GsSolicitudRemoto {
      * @throws Exception 
      */
     public List<GsSolicitud> consultarPorFiltros(ParamConsulta paramConsulta) throws Exception;
+    
+    /**
+     * Generación próximo 
+     * @param tipoSolicitud
+     * @param ubicacionId
+     * @return
+     * @throws Exception 
+     */
+    GsAsignacionUsuario proximaAsignacion(int tipoSolicitud, int ubicacionId) throws Exception;
     
     
 }

@@ -277,7 +277,9 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
     public List<Usuario> consultarPorPerfil(int empresaId, int idPerfil) throws Exception {
         List<Usuario> listResult = new ArrayList();
         String strQuery = "FROM Usuarios u "
-                + " WHERE u.empresasId.id = :empresa_id AND u.perfilesId.id = :perfil_id AND u.activo = 1"
+                + " WHERE u.empresasId.id = :empresa_id"
+                + " AND u.perfilesId.id = :perfil_id"
+                + " AND u.activo = 1"
                 + " ORDER BY nombre, usuario";
         try {
             Query query = getEntityManager().createQuery(strQuery);
@@ -301,7 +303,9 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
     public HashMap<Integer, Usuario> consultarHashPorPerfil(int empresaId, int idPerfil) throws Exception {
         HashMap<Integer, Usuario> hashUsuarios = new HashMap();
         String strQuery = "FROM Usuarios u "
-                + " WHERE u.empresasId.id = :empresa_id AND u.perfilesId.id = :perfil_id AND u.activo = 1"
+                + " WHERE u.empresasId.id = :empresa_id"
+                + " AND u.perfilesId.id = :perfil_id"
+                + " AND u.activo = 1"
                 + " ORDER BY nombre, usuario";
         try {
             Query query = getEntityManager().createQuery(strQuery);

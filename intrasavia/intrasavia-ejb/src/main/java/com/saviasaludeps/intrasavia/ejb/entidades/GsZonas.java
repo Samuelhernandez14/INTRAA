@@ -40,6 +40,7 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "GsZonas.findById", query = "SELECT g FROM GsZonas g WHERE g.id = :id")
     , @NamedQuery(name = "GsZonas.findByNombre", query = "SELECT g FROM GsZonas g WHERE g.nombre = :nombre")
     , @NamedQuery(name = "GsZonas.findByDescripcion", query = "SELECT g FROM GsZonas g WHERE g.descripcion = :descripcion")
+    , @NamedQuery(name = "GsZonas.findByPorDefecto", query = "SELECT g FROM GsZonas g WHERE g.porDefecto = :porDefecto")
     , @NamedQuery(name = "GsZonas.findByUsuarioCrea", query = "SELECT g FROM GsZonas g WHERE g.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "GsZonas.findByTerminalCrea", query = "SELECT g FROM GsZonas g WHERE g.terminalCrea = :terminalCrea")
     , @NamedQuery(name = "GsZonas.findByFechaHoraCrea", query = "SELECT g FROM GsZonas g WHERE g.fechaHoraCrea = :fechaHoraCrea")
@@ -62,6 +63,8 @@ public class GsZonas implements Serializable {
     @Size(max = 512)
     @Column(name = "descripcion")
     private String descripcion;
+    @Column(name = "por_defecto")
+    private Boolean porDefecto;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -131,6 +134,14 @@ public class GsZonas implements Serializable {
 
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
+    }
+
+    public Boolean getPorDefecto() {
+        return porDefecto;
+    }
+
+    public void setPorDefecto(Boolean porDefecto) {
+        this.porDefecto = porDefecto;
     }
 
     public String getUsuarioCrea() {
