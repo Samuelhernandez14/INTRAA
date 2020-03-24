@@ -43,6 +43,9 @@ public class GsAfiliado implements Serializable {
     private String atencionUbicacionNombre;
     private String residenciaUbicacionNombre;
     
+    private String prefijoMunicipio;
+    private String prefijoDepartamento;
+    
     public static final String ZONA_URBANA = "U";
     public static final String ZONA_RURAL  = "R";
     
@@ -331,7 +334,22 @@ public class GsAfiliado implements Serializable {
     public void setResidenciaUbicacionNombre(String residenciaUbicacionNombre) {
         this.residenciaUbicacionNombre = residenciaUbicacionNombre;
     }
-    
+
+    public String getPrefijoMunicipio() {
+        return prefijoMunicipio;
+    }
+
+    public void setPrefijoMunicipio(String prefijoMunicipio) {
+        this.prefijoMunicipio = prefijoMunicipio;
+    }
+
+    public String getPrefijoDepartamento() {
+        return prefijoDepartamento;
+    }
+
+    public void setPrefijoDepartamento(String prefijoDepartamento) {
+        this.prefijoDepartamento = prefijoDepartamento;
+    }
 
     
     @Override

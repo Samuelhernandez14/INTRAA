@@ -438,7 +438,7 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
         //Consulta Zona
         GsZonas zonas = null;
         try {
-            String strQuery1 = "FROM zu.gsZonasId z "
+            String strQuery1 = "FROM GsZonas z "
                     + " WHERE z.ubicacionesId.id = :ubicacionesId";
             Query query1 = getEntityManager().createQuery(strQuery1);
             query1.setParameter("ubicacionesId", ubicacionId);
@@ -446,7 +446,7 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
         } catch (NoResultException e) {
             //Consultar solo la zona por defecto
             try {
-                String strQuery2 = "FROM zu.gsZonasId z "
+                String strQuery2 = "FROM GsZonas z "
                         + " WHERE z.porDefecto = TRUE";
                 Query query2 = getEntityManager().createQuery(strQuery2);
                 zonas = (GsZonas) query2.getSingleResult();
@@ -497,6 +497,7 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
                             break;
                         }
                     }
+                    objRes = new GsAsignacionUsuario();
                     objRes.setId(per.getId());
                     objRes.setTipoSolicitud(per.getTipoSolicitud());
                     objRes.setUbicacionesId(per.getUbicacionesId());

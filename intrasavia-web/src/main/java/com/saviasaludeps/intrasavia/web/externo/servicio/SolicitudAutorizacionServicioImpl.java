@@ -10,6 +10,7 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAdjunto;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAfiliado;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsAsignacionUsuario;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
@@ -135,11 +136,21 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
             gsSolicitud.setTramiteInterno(bean.getObjeto().getTramiteInterno());
             gsSolicitud.setUsuarioAtiende(bean.getObjeto().getUsuarioAtiende());
             gsSolicitud.setUsuarioFinaliza(bean.getObjeto().getUsuarioFinaliza());
-
+            
+            Ubicacion ubicacion = getUbicacionRemoto().consultarMunicipiosPorPrefijo(bean.getObjeto().getGsAfiliado().getPrefijoDepartamento(), bean.getObjeto().getGsAfiliado().getPrefijoMunicipio());
+            GsAsignacionUsuario gsAsignacionUsuario = getGsSolicitudRemoto().proximaAsignacion(GsSolicitud.TIPO_SOLICITUD_AUTORIZACION, ubicacion.getId());
+            
             gsSolicitud.setGsAfiliado(new GsAfiliado());
             gsSolicitud.getGsAfiliado().setId(idAfiliado);
-            gsSolicitud.setUsuario(new Usuario(GsSolicitud.USUARIO_ID_DEFECTO));
-            gsSolicitud.setGsZona(null);
+            if (gsAsignacionUsuario == null) {
+                gsSolicitud.setUsuario(new Usuario(GsSolicitud.USUARIO_ID_DEFECTO));
+                gsSolicitud.setGsZona(null);
+
+            } else {
+                gsSolicitud.setUsuario(new Usuario(gsAsignacionUsuario.getUsuarioId()));
+                gsSolicitud.setGsZona(new GsZona(gsAsignacionUsuario.getZonasId()));
+            }
+            
             gsSolicitud.setTipo(GsSolicitud.TIPO_SOLICITUD_AUTORIZACION);
             gsSolicitud.setNombre(gsSolicitud.getTipoStr());
             gsSolicitud.setEstado(GsSolicitud.ESTADO_REGISTRADO);
@@ -262,6 +273,8 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
             autorizacion.setGsZona(new GsZona());
             autorizacion.getGsZona().setDescripcion(afiliadoService.getZonaDescripcion());
             autorizacion.getGsAfiliado().setSexo(afiliadoService.getSexoDescripcion());
+            autorizacion.getGsAfiliado().setPrefijoDepartamento(afiliadoService.getPrefijoDepartamento());
+            autorizacion.getGsAfiliado().setPrefijoMunicipio(afiliadoService.getPrefijoMunicipio());
             
             autorizacion.getGsAfiliado().setResidenciaUbicacion(getUbicacionRemoto().consultarMunicipiosPorPrefijo(afiliadoService.getPrefijoDepartamento(),
                     afiliadoService.getPrefijoMunicipio()));
