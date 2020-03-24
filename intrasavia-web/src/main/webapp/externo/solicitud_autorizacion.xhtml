@@ -149,10 +149,8 @@
 
                         <p:column>
                             <p:selectBooleanCheckbox value="#{solicitudAutorizacionBean.objeto.enviarMensaje}" itemLabel="SMS">
-                                <p:ajax event="change" update="txtCelular"/>
                             </p:selectBooleanCheckbox>
-                            <p:selectBooleanCheckbox value="#{solicitudAutorizacionBean.objeto.enviarCorreo}" itemLabel="Correo">
-                                <p:ajax event="change" update="txtCorreo"/>
+                            <p:selectBooleanCheckbox value="#{solicitudAutorizacionBean.objeto.enviarCorreo}" itemLabel="Correo">            
                             </p:selectBooleanCheckbox>
                         </p:column>
 
