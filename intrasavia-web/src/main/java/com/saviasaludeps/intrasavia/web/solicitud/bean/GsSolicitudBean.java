@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.web.solicitud.bean;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAdjunto;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsGestion;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
 import com.saviasaludeps.intrasavia.web.solicitud.servicio.GsSolicitudServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -39,7 +40,7 @@ public final class GsSolicitudBean extends Url {
     private List<GsSolicitud> registros;
     private LazyDataModel<GsSolicitud> lazyRegistro;
     
-    
+    private GsGestion gsGestion;
     private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
 
     public GsSolicitudBean() {
@@ -124,6 +125,14 @@ public final class GsSolicitudBean extends Url {
         this.registros = registros;
     }
 
+    public GsGestion getGsGestion() {
+        return gsGestion;
+    }
+
+    public void setGsGestion(GsGestion gsGestion) {
+        this.gsGestion = gsGestion;
+    }
+
     public HashMap<Integer, Ubicacion> getUbicacionesRecursiva() {
         return ubicacionesRecursiva;
     }
@@ -186,20 +195,42 @@ public final class GsSolicitudBean extends Url {
         }
         procesoFinal();
     }
+    
+    public void gestionar(int id) {
+        super.setAccion(ACCION_ADICIONAL_2);
+        super.setDoAccion(ACCION_LISTAR);
+        getObjeto().setId(id);
+        getGsSolicitudServicio().Accion(this);
+        RequestContext.getCurrentInstance().reset("frmGestionar");
+        RequestContext.getCurrentInstance().update("frmGestionar");
+        RequestContext.getCurrentInstance().execute("PF('dialogoGestionar').show()");
+        procesoFinal();
+    }
+    
+    public void crearGestion() {
+        super.setAccion(ACCION_ADICIONAL_2);
+        super.setDoAccion(ACCION_CREAR);
+        getGsSolicitudServicio().Accion(this);
+        RequestContext.getCurrentInstance().reset("frmCrearGestion");
+        RequestContext.getCurrentInstance().update("frmCrearGestion");
+        RequestContext.getCurrentInstance().execute("PF('dialogoCrearGestion').show()");
+        procesoFinal();
+    }
+
+    public void guardarGestion() {
+        super.setAccion(ACCION_ADICIONAL_2);
+        super.setDoAccion(ACCION_GUARDAR);
+        getGsSolicitudServicio().Accion(this);
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().execute("PF('dialogoCrearGestion').hide();");
+        }
+        procesoFinal();
+    }
 
     public void borrar(int id) {
         getObjeto().setId(id);
         super.setAccion(ACCION_BORRAR);
         getGsSolicitudServicio().Accion(this);
-        procesoFinal();
-    }
-    
-    public void guardarGestion() {
-        super.setAccion(ACCION_ADICIONAL_1);
-        getGsSolicitudServicio().Accion(this);
-        if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoGestion').hide();");
-        }
         procesoFinal();
     }
 
@@ -223,11 +254,11 @@ public final class GsSolicitudBean extends Url {
     }
     
     public void descargarAdjunto(GsAdjunto adjunto) {
-        String rutaCompleta = adjunto.getRuta() + File.separator + adjunto.getArchivo();
+        String rutaCompleta = adjunto.getRuta() + adjunto.getArchivo();
         try {
             File file = new File(rutaCompleta);
             byte[] exportContent = new byte[(int) file.length()];
-            FileInputStream fis = new FileInputStream(file);;
+            FileInputStream fis = new FileInputStream(file);
             fis.read(exportContent);
             int i = rutaCompleta.lastIndexOf(".");
             String ext = rutaCompleta.substring(i, rutaCompleta.length());
