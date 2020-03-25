@@ -437,6 +437,14 @@ public class SolicitudAfiliacionBean extends Url {
         this.setNotificacionCorreo(false);
         this.setNotificacionSMS(false);
         this.getObjeto().setObservacion("");
+        this.setMostrarBorrarDocumento(false);
+        this.setMostrarBorrarCertificado1(false);
+        this.setMostrarBorrarCertificado2(false);
+        this.setMostrarBorrarCertificado3(false);
+        this.setNombreDocumento("");
+        this.setNombreCertificado1("");
+        this.setNombreCertificado2("");
+        this.setNombreCertificado3("");
         this.getObjeto().setListaGsAdjuntos(new ArrayList<>());
     }
 
