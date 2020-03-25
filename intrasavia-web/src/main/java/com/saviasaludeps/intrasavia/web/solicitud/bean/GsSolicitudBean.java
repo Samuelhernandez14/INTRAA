@@ -162,6 +162,7 @@ public final class GsSolicitudBean extends Url {
     }
 
     public void crear() {
+        
         super.setAccion(ACCION_CREAR);
         getGsSolicitudServicio().Accion(this);
         RequestContext.getCurrentInstance().reset("frmCrear");
@@ -209,14 +210,31 @@ public final class GsSolicitudBean extends Url {
     }
     
     public void crearGestion() {
-        super.setAccion(ACCION_ADICIONAL_2);
-        super.setDoAccion(ACCION_CREAR);
-        getGsSolicitudServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrearGestion");
-        RequestContext.getCurrentInstance().update("frmCrearGestion");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrearGestion').show()");
-        //RequestContext.getCurrentInstance().update("frmCrearGestion");
-        procesoFinal();
+        
+        // 2020-03-25 jyperez se adiciona validación de registros de gestión para verificar si se tiene un regisotr resuelto o rechazado.
+        // esto para evitar que se vuelva a generar un registro
+        int activarGestion = 0;
+        if (objeto.getListaGsGestiones() != null) {
+            for(GsGestion gs: objeto.getListaGsGestiones()) {
+                if (gs.getEstado() == GsGestion.ESTADO_RESUELTO || gs.getEstado() == GsGestion.ESTADO_RECHAZADO) {
+                    activarGestion = 1;
+                }
+            }
+        }
+        if (activarGestion != 0) {
+            this.addMensaje("La solicitud se encuentra gestionada");
+            gestionar(objeto.getId());
+        }
+        else {
+            super.setAccion(ACCION_ADICIONAL_2);
+            super.setDoAccion(ACCION_CREAR);
+            getGsSolicitudServicio().Accion(this);
+            RequestContext.getCurrentInstance().reset("frmCrearGestion");
+            RequestContext.getCurrentInstance().update("frmCrearGestion");
+            RequestContext.getCurrentInstance().execute("PF('dialogoCrearGestion').show()");
+            //RequestContext.getCurrentInstance().update("frmCrearGestion");
+            procesoFinal();
+        }
     }
 
     public void guardarGestion() {
@@ -286,7 +304,10 @@ public final class GsSolicitudBean extends Url {
             output.close();
             fc.responseComplete();
         } catch (Exception e) {
-
+            //2020-03-25 jyperez se adiciona mensaje para mostrar errores
+            this.addMensaje("Ocurrio un error al descargar el archivo");
+            gestionar(objeto.getId());
+            
         }
     }
     
