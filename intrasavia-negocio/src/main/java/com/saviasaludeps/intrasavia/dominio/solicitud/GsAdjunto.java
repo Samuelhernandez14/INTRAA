@@ -18,6 +18,7 @@ public class GsAdjunto implements Serializable {
     private GsSolicitud gsSolicitud;
     private transient InputStream adjuntoStream;
     private String extensionAdjunto;
+    private int indice;
 
     public static final int TIPO_ADJUNTO_DOCUMENTO = 1;
     public static final int TIPO_ADJUNTO_CERTIFICADO = 2;
@@ -109,6 +110,16 @@ public class GsAdjunto implements Serializable {
     public void setExtensionAdjunto(String extensionAdjunto) {
         this.extensionAdjunto = extensionAdjunto;
     }
+
+    public int getIndice() {
+        return indice;
+    }
+
+    public void setIndice(int indice) {
+        this.indice = indice;
+    }
+    
+    
 
     @Override
     public String toString() {

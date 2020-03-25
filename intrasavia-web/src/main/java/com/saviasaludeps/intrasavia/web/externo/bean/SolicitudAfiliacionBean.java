@@ -68,6 +68,16 @@ public class SolicitudAfiliacionBean extends Url {
    private String nombreCertificado1;
    private String nombreCertificado2;
    private String nombreCertificado3;
+   
+    private boolean mostrarBorrarDocumento;
+    private boolean mostrarBorrarCertificado1;
+    private boolean mostrarBorrarCertificado2;
+    private boolean mostrarBorrarCertificado3;
+    
+    private int tipoAdjuntoDocumento;
+    private int tipoAdjuntoCertificado;
+
+    
 
     static {
         listaZonas = GsAfiliado.getTipoZonas();
@@ -224,6 +234,58 @@ public class SolicitudAfiliacionBean extends Url {
     public void setNombreCertificado3(String nombreCertificado3) {
         this.nombreCertificado3 = nombreCertificado3;
     }
+
+    public boolean isMostrarBorrarDocumento() {
+        return mostrarBorrarDocumento;
+    }
+
+    public void setMostrarBorrarDocumento(boolean mostrarBorrarDocumento) {
+        this.mostrarBorrarDocumento = mostrarBorrarDocumento;
+    }
+
+    public boolean isMostrarBorrarCertificado1() {
+        return mostrarBorrarCertificado1;
+    }
+
+    public void setMostrarBorrarCertificado1(boolean mostrarBorrarCertificado1) {
+        this.mostrarBorrarCertificado1 = mostrarBorrarCertificado1;
+    }
+
+    public boolean isMostrarBorrarCertificado2() {
+        return mostrarBorrarCertificado2;
+    }
+
+    public void setMostrarBorrarCertificado2(boolean mostrarBorrarCertificado2) {
+        this.mostrarBorrarCertificado2 = mostrarBorrarCertificado2;
+    }
+
+    public boolean isMostrarBorrarCertificado3() {
+        return mostrarBorrarCertificado3;
+    }
+
+    public void setMostrarBorrarCertificado3(boolean mostrarBorrarCertificado3) {
+        this.mostrarBorrarCertificado3 = mostrarBorrarCertificado3;
+    }
+
+    public int getTipoAdjuntoDocumento() {
+        tipoAdjuntoDocumento = GsAdjunto.TIPO_ADJUNTO_DOCUMENTO;
+        return tipoAdjuntoDocumento;
+    }
+
+    public void setTipoAdjuntoDocumento(int tipoAdjuntoDocumento) {
+        this.tipoAdjuntoDocumento = tipoAdjuntoDocumento;
+    }
+
+    public int getTipoAdjuntoCertificado() {
+        tipoAdjuntoCertificado = GsAdjunto.TIPO_ADJUNTO_CERTIFICADO;
+        return tipoAdjuntoCertificado;
+    }
+
+    public void setTipoAdjuntoCertificado(int tipoAdjuntoCertificado) {
+        this.tipoAdjuntoCertificado = tipoAdjuntoCertificado;
+    }
+    
+    
      
     private void procesoFinal() {
         if (!super.isError()) {
@@ -514,6 +576,7 @@ public class SolicitudAfiliacionBean extends Url {
     
     public void handleFileUploadDocumento(FileUploadEvent event) throws IOException {
         try {
+              borrarAdjunto(GsAdjunto.TIPO_ADJUNTO_DOCUMENTO, 1);
               InputStream input = event.getFile().getInputstream();
               String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
               int indiceExtension = nombreAdjunto.lastIndexOf(".");
@@ -523,6 +586,8 @@ public class SolicitudAfiliacionBean extends Url {
               ajunto.setAdjuntoStream(input);
               ajunto.setTipo(GsAdjunto.TIPO_ADJUNTO_DOCUMENTO);
               ajunto.setExtensionAdjunto(extension);
+              ajunto.setIndice(1);
+              this.mostrarBorrarDocumento = true;
               this.getObjeto().getListaGsAdjuntos().add(ajunto);
               this.setNombreDocumento("Documento Anexado: " + nombreAdjunto);
               
@@ -534,7 +599,7 @@ public class SolicitudAfiliacionBean extends Url {
     
      public void handleFileUploadDocumentoCertificador1(FileUploadEvent event) throws IOException {
         try {
-
+              borrarAdjunto(GsAdjunto.TIPO_ADJUNTO_CERTIFICADO, 1);
               InputStream input = event.getFile().getInputstream();
               String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
               int indiceExtension = nombreAdjunto.lastIndexOf(".");
@@ -544,6 +609,8 @@ public class SolicitudAfiliacionBean extends Url {
               ajunto.setAdjuntoStream(input);
               ajunto.setTipo(GsAdjunto.TIPO_ADJUNTO_CERTIFICADO);
               ajunto.setExtensionAdjunto(extension);
+              ajunto.setIndice(1);
+              this.mostrarBorrarCertificado1= true;
               this.getObjeto().getListaGsAdjuntos().add(ajunto);
               this.setNombreCertificado1("Certificado 1 Anexado : " + nombreAdjunto);
         } catch (Exception e) {
@@ -554,6 +621,7 @@ public class SolicitudAfiliacionBean extends Url {
      
      public void handleFileUploadDocumentoCertificador2(FileUploadEvent event) throws IOException {
         try {
+              borrarAdjunto(GsAdjunto.TIPO_ADJUNTO_CERTIFICADO, 2);
               InputStream input = event.getFile().getInputstream();
               String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
               int indiceExtension = nombreAdjunto.lastIndexOf(".");
@@ -563,6 +631,8 @@ public class SolicitudAfiliacionBean extends Url {
               ajunto.setAdjuntoStream(input);
               ajunto.setTipo(GsAdjunto.TIPO_ADJUNTO_CERTIFICADO);
               ajunto.setExtensionAdjunto(extension);
+              ajunto.setIndice(2);
+              this.mostrarBorrarCertificado2= true;
               this.getObjeto().getListaGsAdjuntos().add(ajunto);
               this.setNombreCertificado2("Certificado 2 Anexado: " + nombreAdjunto);
         } catch (Exception e) {
@@ -573,6 +643,7 @@ public class SolicitudAfiliacionBean extends Url {
      
     public void handleFileUploadDocumentoCertificador3(FileUploadEvent event) throws IOException {
         try {
+            borrarAdjunto(GsAdjunto.TIPO_ADJUNTO_CERTIFICADO, 3);
             InputStream input = event.getFile().getInputstream();
             String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
             int indiceExtension = nombreAdjunto.lastIndexOf(".");
@@ -582,6 +653,8 @@ public class SolicitudAfiliacionBean extends Url {
             ajunto.setAdjuntoStream(input);
             ajunto.setTipo(GsAdjunto.TIPO_ADJUNTO_CERTIFICADO);
             ajunto.setExtensionAdjunto(extension);
+            ajunto.setIndice(3);
+            this.mostrarBorrarCertificado3 = true;
             this.getObjeto().getListaGsAdjuntos().add(ajunto);
             this.setNombreCertificado3("Certificado Anexado 3 : " + nombreAdjunto);
         } catch (Exception e) {
@@ -590,6 +663,42 @@ public class SolicitudAfiliacionBean extends Url {
         }
     }
      
-    
+        public void borrarAdjunto( int tipoAdjunto, int indice) {
+        if ( !this.objeto.getListaGsAdjuntos().isEmpty() ) {
+            GsAdjunto adjuntoBorrar = null;
+            for (GsAdjunto adjunto : this.objeto.getListaGsAdjuntos()) {
+                if ( tipoAdjunto  == adjunto.getTipo() && adjunto.getIndice() == indice) {
+                    adjuntoBorrar = adjunto;
+                    break;
+                }
+            }
+            
+            if(adjuntoBorrar != null){
+                this.objeto.getListaGsAdjuntos().remove(adjuntoBorrar);
+            }
+
+            if(GsAdjunto.TIPO_ADJUNTO_DOCUMENTO == tipoAdjunto){
+              this.setNombreDocumento("");
+              this.mostrarBorrarDocumento = false;
+            }
+            
+            if (GsAdjunto.TIPO_ADJUNTO_CERTIFICADO == tipoAdjunto) {
+                if (indice == 1) {
+                    this.mostrarBorrarCertificado1 = false;
+                    this.nombreCertificado1 = "";
+                }
+
+                if (indice == 2) {
+                    this.mostrarBorrarCertificado2 = false;
+                    this.nombreCertificado2 = "";
+                }
+
+                if (indice == 3) {
+                    this.mostrarBorrarCertificado3 = false;
+                    this.nombreCertificado3 = "";
+                }
+            }
+        }
+    }
 
 }
