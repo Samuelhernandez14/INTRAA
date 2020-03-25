@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.annotation.PostConstruct;
+import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import javax.faces.context.FacesContext;
@@ -69,6 +70,7 @@ public class SolicitudAutorizacionBean extends Url {
     private String nombreDocumento;
     private String nombreHistoriaClini;
     private String nombreFormula;
+    private String mensajeRadicado;
     
     private boolean mostrarBorrarDocumento;
     private boolean mostrarBorrarHistoriaClini;
@@ -284,7 +286,14 @@ public class SolicitudAutorizacionBean extends Url {
     public void setTipoAdjuntoFormula(int tipoAdjuntoFormula) {
         this.tipoAdjuntoFormula = tipoAdjuntoFormula;
     }
-    
+
+    public String getMensajeRadicado() {
+        return mensajeRadicado;
+    }
+
+    public void setMensajeRadicado(String mensajeRadicado) {
+        this.mensajeRadicado = mensajeRadicado;
+    }    
 
     private void procesoFinal() {
         if (!super.isError()) {
@@ -302,6 +311,8 @@ public class SolicitudAutorizacionBean extends Url {
                     mostrarBorrarDocumento = false;
                     mostrarBorrarFormula = false;
                     mostrarBorrarHistoriaClini = false;
+                    RequestContext.getCurrentInstance().execute("abrirMensaje('mensajeRadi');");
+                    RequestContext.getCurrentInstance().update("frmSolicitudAutorizacion:txtMensaje");
                     break;
             }
         }
@@ -359,6 +370,7 @@ public class SolicitudAutorizacionBean extends Url {
         super.setAccion(ACCION_GUARDAR);
         this.setIpTerminalCrea(obtenerIpPeticion());
         getSolicitudAutorizacionServicio().Accion(this);
+        mensajeRadicado = "La solicitud se radicó exitosamente con el número: " + this.getMensajes().get(0).substring(this.getMensajes().get(0).indexOf(":") + 1, this.getMensajes().get(0).length());
         limpiarFormulario();
         procesoFinal();
     }
