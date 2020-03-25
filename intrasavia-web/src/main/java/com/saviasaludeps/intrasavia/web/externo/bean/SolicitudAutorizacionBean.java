@@ -456,7 +456,7 @@ public class SolicitudAutorizacionBean extends Url {
         boolean esValido = true;
 
         if (!this.objeto.getTramiteInterno() && this.objeto.getEnviarMensaje()) {
-            if (this.objeto.getContactoCorreoElectronico() == null || this.objeto.getContactoCorreoElectronico().trim().equals("")) {
+            if (this.objeto.getContactoCelular() == null || this.objeto.getContactoCelular().trim().equals("")) {
                 esValido = false;
             }
         }
@@ -502,7 +502,7 @@ public class SolicitudAutorizacionBean extends Url {
         boolean esValido = true;
 
         if (!this.objeto.getTramiteInterno() && this.objeto.getEnviarCorreo()) {
-            if (this.objeto.getContactoCelular() == null || this.objeto.getContactoCelular().trim().equals("")) {
+            if (this.objeto.getContactoCorreoElectronico() == null || this.objeto.getContactoCorreoElectronico().trim().equals("")) {
                 esValido = false;
             }
         }
