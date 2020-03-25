@@ -37,7 +37,7 @@ public class GnConfiguracion implements Serializable {
     @NotNull
     @Column(name = "id")
     private Integer id;
-    @Size(max = 45)
+    @Size(max = 64)
     @Column(name = "nombre")
     private String nombre;
     @Size(max = 256)

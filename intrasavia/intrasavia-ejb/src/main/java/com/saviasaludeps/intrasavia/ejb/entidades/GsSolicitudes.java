@@ -47,6 +47,7 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "GsSolicitudes.findByContactoTelefono", query = "SELECT g FROM GsSolicitudes g WHERE g.contactoTelefono = :contactoTelefono")
     , @NamedQuery(name = "GsSolicitudes.findByContactoCelular", query = "SELECT g FROM GsSolicitudes g WHERE g.contactoCelular = :contactoCelular")
     , @NamedQuery(name = "GsSolicitudes.findByContactoCorreoElectronico", query = "SELECT g FROM GsSolicitudes g WHERE g.contactoCorreoElectronico = :contactoCorreoElectronico")
+    , @NamedQuery(name = "GsSolicitudes.findByTramiteInterno", query = "SELECT g FROM GsSolicitudes g WHERE g.tramiteInterno = :tramiteInterno")
     , @NamedQuery(name = "GsSolicitudes.findByRespuestaReferencia", query = "SELECT g FROM GsSolicitudes g WHERE g.respuestaReferencia = :respuestaReferencia")
     , @NamedQuery(name = "GsSolicitudes.findByFechaHoraCrea", query = "SELECT g FROM GsSolicitudes g WHERE g.fechaHoraCrea = :fechaHoraCrea")
     , @NamedQuery(name = "GsSolicitudes.findByFechaHoraAtiende", query = "SELECT g FROM GsSolicitudes g WHERE g.fechaHoraAtiende = :fechaHoraAtiende")
@@ -91,6 +92,9 @@ public class GsSolicitudes implements Serializable {
     @Size(max = 256)
     @Column(name = "contacto_correo_electronico")
     private String contactoCorreoElectronico;
+    @Size(max = 256)
+    @Column(name = "tramite_interno")
+    private String tramiteInterno;
     @Size(max = 128)
     @Column(name = "respuesta_referencia")
     private String respuestaReferencia;
@@ -220,6 +224,14 @@ public class GsSolicitudes implements Serializable {
 
     public void setContactoCorreoElectronico(String contactoCorreoElectronico) {
         this.contactoCorreoElectronico = contactoCorreoElectronico;
+    }
+
+    public String getTramiteInterno() {
+        return tramiteInterno;
+    }
+
+    public void setTramiteInterno(String tramiteInterno) {
+        this.tramiteInterno = tramiteInterno;
     }
 
     public String getRespuestaReferencia() {
