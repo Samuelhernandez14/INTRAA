@@ -202,21 +202,22 @@
                                           skinSimple="true"
                                           value="#{solicitudAutorizacionBean.archivoDocumento}"
                                           fileUploadListener="#{solicitudAutorizacionBean.cargarArchivoDocumento}"
-                                          multiple="true"
+                                          multiple="false"
                                           auto="true"
-                                          fileLimit="1"
                                           invalidFileMessage="Tipo inválido de archivo"
                                           fileLimitMessage="Máximo número de archivos excedido."
                                           uploadLabel="Subir"  cancelLabel="Cancelar" label="Agregar Adjunto"
                                           allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/"
                                           widgetVar="subirDocumento"
                                           update="lblDocumento cmdDocumento"/>
-                            <p:outputLabel id="lblDocumento" styleClass="texto-adjuntos" value="#{solicitudAutorizacionBean.nombreDocumento}"/>
-                            <p:spacer width="10"/>
-                            <p:commandButton id="cmdDocumento" icon="ui-icon-close" action="#{solicitudAutorizacionBean.borrarArchivoDocumento()}"
-                                             disabled="#{!solicitudAutorizacionBean.mostrarBorrarDocumento}"
-                                             rendered="false"
-                                             update="lblDocumento cmdDocumento"/>
+                            <p:row>
+                                <p:outputLabel id="lblDocumento" styleClass="texto-adjuntos" value="#{solicitudAutorizacionBean.nombreDocumento}"/>
+                                <p:spacer width="10" height="0"/>
+                                <p:commandButton id="cmdDocumento" icon="ui-icon-close" 
+                                                 action="#{solicitudAutorizacionBean.borrarArchivo(solicitudAutorizacionBean.tipoAdjuntoDocumento)}"
+                                                 style="#{solicitudAutorizacionBean.mostrarBorrarDocumento ?  'display: initial;' : 'display: none;'}"
+                                                 update="lblDocumento cmdDocumento"/>
+                            </p:row>
                         </p:column>
                         <p:column>
                             <p:outputLabel value="Historia Clinica"/>
@@ -225,9 +226,8 @@
                             <p:fileUpload mode="advanced"
                                           value="#{solicitudAutorizacionBean.archivoHistoriaClini}"
                                           fileUploadListener="#{solicitudAutorizacionBean.cargarArchivoHistoria}"
-                                          multiple="true"
+                                          multiple="false"
                                           auto="true"
-                                          fileLimit="1"
                                           invalidFileMessage="Tipo inválido de archivo"
                                           fileLimitMessage="Máximo número de archivos excedido."
                                           uploadLabel="Subir"  cancelLabel="Cancelar" label="Agregar Adjunto"
@@ -236,10 +236,11 @@
                                           update="lblHistoria cmdHistoria"/>
                             <p:row>
                                 <p:outputLabel id="lblHistoria" styleClass="texto-adjuntos" value="#{solicitudAutorizacionBean.nombreHistoriaClini}"/>
-                                <p:spacer width="10"/>
-                                <p:commandButton id="cmdHistoria" icon="ui-icon-close" action="#{solicitudAutorizacionBean.borrarArchivoHistoria()}"
-                                                 disabled="#{!solicitudAutorizacionBean.mostrarBorrarHistoriaClini}"
-                                                 rendered="false" update="lblHistoria cmdHistoria"/>
+                                <p:spacer width="10" height="0"/>
+                                <p:commandButton id="cmdHistoria" icon="ui-icon-close" 
+                                                 action="#{solicitudAutorizacionBean.borrarArchivo(solicitudAutorizacionBean.tipoAdjuntoHistoria)}"
+                                                 style="#{solicitudAutorizacionBean.mostrarBorrarHistoriaClini ?  'display: initial;' : 'display: none;'}"
+                                                 update="lblHistoria cmdHistoria"/>
                             </p:row>
                         </p:column>
 
@@ -253,21 +254,22 @@
                             <p:fileUpload mode="advanced"
                                           value="#{solicitudAutorizacionBean.archivoFormula}"
                                           fileUploadListener="#{solicitudAutorizacionBean.cargarArchivoFormula}"
-                                          multiple="true"
+                                          multiple="false"
                                           auto="true"
-                                          fileLimit="1"
                                           invalidFileMessage="Tipo inválido de archivo"
                                           fileLimitMessage="Máximo número de archivos excedido."
                                           uploadLabel="Subir"  cancelLabel="Cancelar" label="Agregar Adjunto"
                                           allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/"
                                           widgetVar="subirFormula"
                                           update="lblFormula cmdFormula"/>
-                            <p:outputLabel id="lblFormula" styleClass="texto-adjuntos" value="#{solicitudAutorizacionBean.nombreFormula}"/>
-                            <p:spacer width="10"/>
-                            <p:commandButton id="cmdFormula" icon="ui-icon-close" 
-                                             action="#{solicitudAutorizacionBean.borrarArchivoFormula()}" 
-                                             disabled="#{!solicitudAutorizacionBean.mostrarBorrarFormula}"
-                                             rendered="false" update="lblFormula cmdFormula"/>
+                            <p:row>
+                                <p:outputLabel id="lblFormula" styleClass="texto-adjuntos" value="#{solicitudAutorizacionBean.nombreFormula}"/>
+                                <p:spacer width="10" height="0"/>
+                                <p:commandButton id="cmdFormula" icon="ui-icon-close" 
+                                                 action="#{solicitudAutorizacionBean.borrarArchivo(solicitudAutorizacionBean.tipoAdjuntoFormula)}" 
+                                                 style="#{solicitudAutorizacionBean.mostrarBorrarFormula ? 'display: initial;' : 'display: none;'}"
+                                                 update="lblFormula cmdFormula"/>
+                            </p:row>
                         </p:column>
 
                     </p:panelGrid>
