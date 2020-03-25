@@ -116,15 +116,15 @@
                                  layout="grid" styleClass="ui-fluid">        
 
 
-                        <p:outputLabel value="Tipo de Identificación" for="tipodocumento"/>
+                        <p:outputLabel value="Tipo de identificación" for="tipodocumento"/>
                         <p:selectOneMenu id="tipodocumento" value="#{solicitudAutorizacionBean.objeto.gsAfiliado.documentoTipo}" label="Tipos Identificación"   effect="fold" editable="false" required="true" requiredMessage="Tipos Identificación : Este campo es obligatorio.">
                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                             <f:selectItems value="#{solicitudAutorizacionBean.listaTiposDocumento}" var="tipoDocumento" itemValue="#{tipoDocumento.valor}" itemLabel="#{tipoDocumento.nombre}" itemDescription="#{tipoDocumento.descripcion}" />
                         </p:selectOneMenu>
-                        <p:outputLabel value="Número Identificación" for="numeroIdentificacion"/>
+                        <p:outputLabel value="Número de identificación" for="numeroIdentificacion"/>
                         <p:inputText value="#{solicitudAutorizacionBean.objeto.gsAfiliado.documentoNumero}" label="Número Identificación" id="numeroIdentificacion" maxlength="64" required="true" requiredMessage="Número Identificación : Este campo es obligatorio."/>
 
-                        <p:outputLabel value="Fecha Nacimiento" for="fechaNacimiento"/>
+                        <p:outputLabel value="Fecha de nacimiento" for="fechaNacimiento"/>
 
                         <p:calendar value="#{solicitudAutorizacionBean.objeto.gsAfiliado.fechaNacimiento}" 
                                     id="fechaNacimiento" 
@@ -146,7 +146,7 @@
                             <p:column colspan="7" style="text-align: center">
                                 <p:commandButton  update="frmSolicitudAutorizacion" 
                                                   actionListener="#{solicitudAutorizacionBean.buscarAfiliadoServicio}" 
-                                                  value="Buscar"
+                                                  value="Enviar"
                                                   oncomplete="cerrarMensaje('mensajeRadi');"/>       
                                 <p:commandButton  update="frmSolicitudAutorizacion" 
                                                   value="Cancelar" 
@@ -187,43 +187,38 @@
                         </p:column>
 
                         <p:column>
-                            <p:outputLabel value="Telefono"/>
+                            <p:outputLabel value="Teléfono *"/>
                         </p:column>
 
                         <p:column>
-                            <p:inputNumber value="#{solicitudAutorizacionBean.objeto.contactoTelefono}" 
-                                           thousandSeparator=""
-                                           maxlength="16"
-                                           decimalPlaces="0"
-                                           decimalSeparator=""
-                                           requiredMessage="Por favor ingrese un número de teléfono" />
+                            <p:inputMask mask="999-9999" 
+                                         value="#{solicitudAutorizacionBean.objeto.contactoTelefono}" 
+                                         maxlength="7" />
                         </p:column>
 
                         <p:column>
-                            <p:outputLabel value="Deseo Recibir Notificaciones Mediante: "/>
+                            <p:outputLabel value="Deseo recibir notificaciones mediante: "/>
                         </p:column>
 
                         <p:column>
-                            <p:selectBooleanCheckbox value="#{solicitudAutorizacionBean.objeto.enviarMensaje}" itemLabel="SMS">
+                            <p:selectBooleanCheckbox value="#{solicitudAutorizacionBean.objeto.enviarMensaje}" itemLabel="Mensaje de texto">
                             </p:selectBooleanCheckbox>
-                            <p:selectBooleanCheckbox value="#{solicitudAutorizacionBean.objeto.enviarCorreo}" itemLabel="Correo">            
+                            <p:selectBooleanCheckbox value="#{solicitudAutorizacionBean.objeto.enviarCorreo}" itemLabel="Correo electrónico">            
                             </p:selectBooleanCheckbox>
                         </p:column>
 
 
                         <p:column>
-                            <p:outputLabel value="Celular"/>
+                            <p:outputLabel value="Celular *"/>
                         </p:column>
                         <p:column>
-                            <p:inputNumber value="#{solicitudAutorizacionBean.objeto.contactoCelular}"
-                                           maxlength="16"
-                                           thousandSeparator=""
-                                           decimalPlaces="0"
-                                           decimalSeparator=""
-                                           id="txtCelular"/>
+                            <p:inputMask value="#{solicitudAutorizacionBean.objeto.contactoCelular}" 
+                                         mask="(999) 999-9999"
+                                         maxlength="10"
+                                         id="txtCelular"/>
                         </p:column>
                         <p:column>
-                            <p:outputLabel value="Correo"/>
+                            <p:outputLabel value="Correo electrónico *"/>
                         </p:column>
                         <p:column>
                             <p:inputText value="#{solicitudAutorizacionBean.objeto.contactoCorreoElectronico}"
@@ -235,10 +230,29 @@
 
 
                         <p:column>
-                            <p:outputLabel value="Tramite Interno"/>
+                            <p:outputLabel value="Tramite interno"/>
                         </p:column>
-                        <p:column>
-                            <p:selectBooleanButton id="value1" value="#{solicitudAutorizacionBean.objeto.tramiteInterno}" onLabel="Si" offLabel="No" style="width:60px" />
+                        <p:column>                            
+                            <p:selectOneMenu label="" effect="fold" editable="false" value="#{solicitudAutorizacionBean.objeto.tramiteInterno}" style="margin-right: 10px; width: 282px;" >
+                                <f:selectItem itemLabel="NO APLICA" itemValue="NO APLICA" />
+                                <f:selectItem itemLabel="Metrosalud" itemValue="Metrosalud" />
+                                <f:selectItem itemLabel="La María" itemValue="La María" />
+                                <f:selectItem itemLabel="Instituto del Corazón" itemValue="Instituto del Corazón" />
+                                <f:selectItem itemLabel="Emmsa" itemValue="Emmsa" />
+                                <f:selectItem itemLabel="Bellosalud" itemValue="Bellosalud" />
+                                <f:selectItem itemLabel="San Rafael de Itagüí" itemValue="San Rafael de Itagüí"/>
+                                <f:selectItem itemLabel="San Juan de Dios de Rionegro" itemValue="San Juan de Dios de Rionegro" />
+                                <f:selectItem itemLabel="San Juan de Dios de la Ceja" itemValue="San Juan de Dios de la Ceja" />
+                                <f:selectItem itemLabel="ESE Hospital Santa Margarita de Copacabana" itemValue="ESE Hospital Santa Margarita de Copacabana" />
+                                <f:selectItem itemLabel="ESE Hospital de la Estrella" itemValue="ESE Hospital de la Estrella" />
+                                <f:selectItem itemLabel="ESE de Caldas" itemValue="ESE de Caldas" />
+                                <f:selectItem itemLabel="Sta fe de Antioquia" itemValue="Sta fe de Antioquia" />
+                                <f:selectItem itemLabel="Center Vision" itemValue="Center Vision" />
+                                <f:selectItem itemLabel="Ese de Yarumal" itemValue="Ese de Yarumal"/>
+                                <f:selectItem itemLabel="César Uribe Piedrahita" itemValue="César Uribe Piedrahita"/>
+                                <f:selectItem itemLabel="Medicancer" itemValue="LMedicancer"/>
+                            </p:selectOneMenu>
+                            
                         </p:column>
                         <p:column></p:column>
                         <p:column></p:column>
@@ -246,7 +260,7 @@
 
 
                         <p:column>
-                            <p:outputLabel value="Documento Identidad"/>
+                            <p:outputLabel value="Documento identidad"/>
                         </p:column>
                         <p:column>
                             <p:fileUpload mode="advanced"
@@ -271,7 +285,7 @@
                             </p:row>
                         </p:column>
                         <p:column>
-                            <p:outputLabel value="Historia Clinica"/>
+                            <p:outputLabel value="Historia clínica"/>
                         </p:column>
                         <p:column>
                             <p:fileUpload mode="advanced"
@@ -299,7 +313,7 @@
 
 
                         <p:column>
-                            <p:outputLabel value="Formula"/>
+                            <p:outputLabel value="Fórmula"/>
                         </p:column>
                         <p:column>
                             <p:fileUpload mode="advanced"

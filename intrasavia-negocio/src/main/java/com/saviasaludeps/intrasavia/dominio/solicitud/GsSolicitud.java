@@ -56,7 +56,7 @@ public class GsSolicitud implements Serializable {
     private GsAfiliado gsAfiliado;
     private GsZona gsZona;
     private Usuario usuario;
-    private Boolean tramiteInterno;
+    private String tramiteInterno;
     private Boolean enviarMensaje;
     private Boolean enviarCorreo;
 
@@ -339,11 +339,11 @@ public class GsSolicitud implements Serializable {
         this.listaGsGestiones = listaGsGestiones;
     }
 
-    public Boolean getTramiteInterno() {
+    public String getTramiteInterno() {
         return tramiteInterno;
     }
 
-    public void setTramiteInterno(Boolean tramiteInterno) {
+    public void setTramiteInterno(String tramiteInterno) {
         this.tramiteInterno = tramiteInterno;
     }
 

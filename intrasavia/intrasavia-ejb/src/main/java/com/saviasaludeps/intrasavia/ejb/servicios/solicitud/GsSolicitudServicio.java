@@ -392,6 +392,7 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
         obj.setContactoCelular(per.getContactoCelular());
         obj.setContactoCorreoElectronico(per.getContactoCorreoElectronico());
         obj.setRespuestaReferencia(per.getRespuestaReferencia());
+        obj.setTramiteInterno(per.getTramiteInterno());
         //Auditoría
         obj.setFechaHoraCrea(per.getFechaHoraCrea());
         obj.setUsuarioAtiende(per.getUsuarioAtiende());
@@ -424,6 +425,7 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
         per.setContactoTelefono(obj.getContactoTelefono());
         per.setContactoCelular(obj.getContactoCelular());
         per.setContactoCorreoElectronico(obj.getContactoCorreoElectronico());
+        per.setTramiteInterno(obj.getTramiteInterno());
         per.setRespuestaReferencia(obj.getRespuestaReferencia());
         //Auditoría
         per.setFechaHoraCrea(obj.getFechaHoraCrea());
