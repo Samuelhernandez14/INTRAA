@@ -49,6 +49,8 @@
                 border-color: inherit;
                 padding: 4px 10px;
             }
+            
+            .texto-adjuntos{ font-style: italic; font-weight: bold; }
         </style>
     </h:head>
     <h:body style=" background-color: #FFFFFF; background-size: 100%; ">
@@ -266,7 +268,9 @@
                                            dragDropSupport="true" auto="true" 
                                            multiple="true"
                                            fileLimit="1"
+                                           update="nombreDocumento"
                                            allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/" required="true" requiredMessage="Se debe agregar un anexo en el campo Anexo Documento."/>  
+                                <p:outputLabel styleClass="texto-adjuntos" id="nombreDocumento" value="#{solicitudAfiliacionBean.nombreDocumento}"/>
                         </p:column>
 
 
@@ -280,7 +284,9 @@
                                           dragDropSupport="true" auto="true" 
                                           multiple="true"
                                           fileLimit="1"
+                                          update="nombreCertificado1"
                                           allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/"/>  
+                            <p:outputLabel styleClass="texto-adjuntos" id="nombreCertificado1" value="#{solicitudAfiliacionBean.nombreCertificado1}"/>
                         </p:column>
 
                         <p:outputLabel value="Anexo Certificado2"/>
@@ -293,7 +299,9 @@
                                           dragDropSupport="true" auto="true" 
                                           multiple="true"
                                           fileLimit="1"
+                                          update="nombreCertificado2"
                                           allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/"/>  
+                            <p:outputLabel styleClass="texto-adjuntos" id="nombreCertificado2" value="#{solicitudAfiliacionBean.nombreCertificado2}"/>
                         </p:column>
 
                         <p:outputLabel value="Anexo Certificado3"/>
@@ -306,7 +314,9 @@
                                           dragDropSupport="true" auto="true" 
                                           multiple="true"
                                           fileLimit="1"
+                                          update="nombreCertificado3"
                                           allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/"/>  
+                        <p:outputLabel styleClass="texto-adjuntos" id="nombreCertificado3" value="#{solicitudAfiliacionBean.nombreCertificado3}"/>
                         </p:column>
 
 
