@@ -434,7 +434,7 @@ public class SolicitudAutorizacionBean extends Url {
 //        this.getObjeto().setGsZona(new GsZona());
 //        this.getObjeto().setGsAfiliado(new GsAfiliado());
         this.getObjeto().setUsuario(new Usuario());
-        this.getObjeto().setTramiteInterno(false);
+        this.getObjeto().setTramiteInterno("No");
         this.getObjeto().setListaGsAdjuntos(new ArrayList<>());
         this.getObjeto().setEnviarMensaje(false);
         this.getObjeto().setEnviarCorreo(false);
@@ -467,11 +467,11 @@ public class SolicitudAutorizacionBean extends Url {
     public boolean validarRecibirNotificacionesCelular() {
         boolean esValido = true;
 
-        if (!this.objeto.getTramiteInterno() && this.objeto.getEnviarMensaje()) {
+//        if (!this.objeto.getTramiteInterno() && this.objeto.getEnviarMensaje()) {
             if (this.objeto.getContactoCelular() == null || this.objeto.getContactoCelular().trim().equals("")) {
                 esValido = false;
             }
-        }
+//        }
 
         return esValido;
     }
@@ -489,11 +489,11 @@ public class SolicitudAutorizacionBean extends Url {
     public boolean validarHistoriaClinica() {
         boolean esValido = true;
 
-        if (!objeto.getTramiteInterno()) {
+//        if (!objeto.getTramiteInterno()) {
             if (archivoHistoriaClini == null || archivoHistoriaClini.getFileName() == null) {
                 esValido = false;
             }
-        }
+//        }
 
         return esValido;
     }
@@ -501,11 +501,11 @@ public class SolicitudAutorizacionBean extends Url {
     public boolean validarFormulaMedica() {
         boolean esValido = true;
 
-        if (!objeto.getTramiteInterno()) {
+//        if (!objeto.getTramiteInterno()) {
             if (archivoFormula == null || archivoFormula.getFileName() == null) {
                 esValido = false;
             }
-        }
+//        }
 
         return esValido;
     }
@@ -513,11 +513,11 @@ public class SolicitudAutorizacionBean extends Url {
     public boolean validarRecibirNotificacionesCorreo() {
         boolean esValido = true;
 
-        if (!this.objeto.getTramiteInterno() && this.objeto.getEnviarCorreo()) {
+//        if (!this.objeto.getTramiteInterno() && this.objeto.getEnviarCorreo()) {
             if (this.objeto.getContactoCorreoElectronico() == null || this.objeto.getContactoCorreoElectronico().trim().equals("")) {
                 esValido = false;
             }
-        }
+//        }
 
         return esValido;
     }
