@@ -231,7 +231,7 @@ public class GsZonaBean extends Url {
         RequestContext.getCurrentInstance().reset("frmZonaUsuarios");
         RequestContext.getCurrentInstance().update("frmZonaUsuarios");
         RequestContext.getCurrentInstance().execute("PF('dialogoZonaUsuarios').show()");
-        procesoFinal();
+        //procesoFinal();
     }
 
     public void crearUsuario() {
@@ -250,8 +250,11 @@ public class GsZonaBean extends Url {
         getGsZonaServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoZonaUsuarioCrear').hide();");
+            //2020-03-25 jyperez adicionamos la actualización de la lista nuevamente
+            listarUsuarios(getObjeto().getId());
+        } else {
+            procesoFinal();
         }
-        procesoFinal();
     }
 
     public void editarUsuario(int id) {
@@ -271,8 +274,11 @@ public class GsZonaBean extends Url {
         getGsZonaServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoZonaUsuarioEditar').hide();");
+            //2020-03-25 jyperez adicionamos la actualización de la lista nuevamente
+            listarUsuarios(getObjeto().getId());
+        }else {
+            procesoFinal();
         }
-        procesoFinal();
     }
 
     public void borrarUsuario(int id) {
@@ -301,13 +307,16 @@ public class GsZonaBean extends Url {
                     switch (getDoAccion()) {
                         case Url.ACCION_GUARDAR:
                         case Url.ACCION_MODIFICAR:
-                        case Url.ACCION_BORRAR:
                         case Url.ACCION_CREAR:
                         case Url.ACCION_EDITAR:
                             RequestContext.getCurrentInstance().update("frmZonaUsuarios");
                             crearLog(getAccionStr(getDoAccion()) + " ZonaUsuario", getZonaUsuario().toString());
                             break;
                         case Url.ACCION_LISTAR:
+                            crearLog(getAccionStr(getDoAccion()) + " ZonaUsuario", getZonaUsuario().toString());
+                            break;
+                        case Url.ACCION_BORRAR:
+                            listarUsuarios(objeto.getId());
                             crearLog(getAccionStr(getDoAccion()) + " ZonaUsuario", getZonaUsuario().toString());
                             break;
                     }
