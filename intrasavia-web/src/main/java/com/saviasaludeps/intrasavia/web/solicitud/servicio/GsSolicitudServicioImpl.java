@@ -131,6 +131,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
     }
 
     private void guardar(GsSolicitudBean bean) {
+        //2020-03-25 jyperez
         try {
 //            bean.auditoriaGuardar(bean.getObjeto());
             bean.getObjeto().setId(getGsSolicitudRemoto().insertar(bean.getObjeto()));
@@ -187,7 +188,9 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
     private void gestionGuardar(GsSolicitudBean bean) {
         try {
             bean.auditoriaGuardar(bean.getGsGestion());
-            bean.getObjeto().setId(getGsGestionRemoto().insertar(bean.getGsGestion()));
+            bean.getGsGestion().setUsuario(bean.getObjeto().getUsuario());
+            bean.getGsGestion().setGsSolicitud(new GsSolicitud(bean.getObjeto().getId()));
+            bean.getGsGestion().setId(getGsGestionRemoto().insertar(bean.getGsGestion()));
             if (bean.getGsGestion().getEstado() == GsGestion.ESTADO_RECHAZADO
                     || bean.getGsGestion().getEstado() == GsGestion.ESTADO_RESUELTO) {
                 GsSolicitud solicitud = bean.getObjeto();

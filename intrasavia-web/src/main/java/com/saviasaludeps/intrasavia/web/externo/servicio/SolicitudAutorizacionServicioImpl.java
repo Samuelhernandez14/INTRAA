@@ -178,7 +178,7 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
             asignarNotificaciones(bean, idSolicitud);
             
             if (idAfiliado != 0 && idSolicitud != 0 && guardoAdjunto) {
-                bean.addMensaje("El registro de guardo correctamente con el identificador de radicado: ".concat(idSolicitud.toString()));
+                bean.addMensaje("El registro se guardo correctamente con el identificador de radicado: ".concat(idSolicitud.toString()));
             }
         } catch (Exception ex) {
             Logger.getLogger(SolicitudAutorizacionServicioImpl.class.getName()).log(Level.SEVERE, null, ex);

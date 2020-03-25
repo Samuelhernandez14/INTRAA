@@ -156,7 +156,7 @@ public class GsZonaServicioImpl extends AccionesBO implements GsZonaServicioIfac
                 case ACCION_GUARDAR:
                     try {
                         bean.auditoriaGuardar(bean.getZonaUsuario());
-                        bean.getObjeto().setId(getGsZonaRemoto().insertarUsuario(bean.getZonaUsuario()));
+                        bean.getZonaUsuario().setId(getGsZonaRemoto().insertarUsuario(bean.getZonaUsuario()));
                         bean.addMensaje("Se creo un registro de manera exitosa");
                     } catch (Exception e) {
                         bean.addError(e.getMessage());
