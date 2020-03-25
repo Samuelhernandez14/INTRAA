@@ -93,6 +93,9 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
 
     private void listar(GsSolicitudBean bean) {
         try {
+            if (!bean.isAccionAdicional2()) {
+                bean.getParamConsulta().setParametroConsulta2(bean.getConexion().getUsuario().getId());
+            }
             bean.getParamConsulta().setCantidadRegistros(getGsSolicitudRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistros(getGsSolicitudRemoto().consultarLista(bean.getParamConsulta()));
         } catch (Exception e) {
@@ -155,11 +158,11 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void gestionListar(GsSolicitudBean bean) {
         try {
             GsSolicitud solicitud = getGsSolicitudRemoto().consultar(bean.getObjeto().getId());
-            if(solicitud.getEstado() == GsSolicitud.ESTADO_REGISTRADO){
+            if (solicitud.getEstado() == GsSolicitud.ESTADO_REGISTRADO) {
                 solicitud.setFechaHoraAtiende(new Date());
                 solicitud.setUsuarioAtiende(bean.getConexion().getUsuario().getNombre());
                 solicitud.setEstado(GsSolicitud.ESTADO_GESTION);
@@ -185,8 +188,8 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
         try {
             bean.auditoriaGuardar(bean.getGsGestion());
             bean.getObjeto().setId(getGsGestionRemoto().insertar(bean.getGsGestion()));
-            if(bean.getGsGestion().getEstado() == GsGestion.ESTADO_RECHAZADO 
-                    || bean.getGsGestion().getEstado() == GsGestion.ESTADO_RESUELTO){
+            if (bean.getGsGestion().getEstado() == GsGestion.ESTADO_RECHAZADO
+                    || bean.getGsGestion().getEstado() == GsGestion.ESTADO_RESUELTO) {
                 GsSolicitud solicitud = bean.getObjeto();
                 solicitud.setFechaHoraFinaliza(new Date());
                 solicitud.setUsuarioFinaliza(bean.getConexion().getUsuario().getNombre());
