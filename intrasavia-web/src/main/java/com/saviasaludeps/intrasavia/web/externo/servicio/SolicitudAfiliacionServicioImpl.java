@@ -151,7 +151,7 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
             int indiceCertificados = 1;
             for (GsAdjunto gsAdjunto : bean.getObjeto().getListaGsAdjuntos()) {
                 String prefijoCertificados = ( gsAdjunto.getTipo() == GsAdjunto.TIPO_ADJUNTO_CERTIFICADO) ?
-                                               "_" + indiceCertificados + "_" :"";
+                                               indiceCertificados + "_" :"";
                 String nombre = generarNombreArchivo(afiliado.getDocumentoNumero(), idSolicitud, gsAdjunto, prefijoCertificados );
                 gsAdjunto.setArchivo(nombre);
                 gsAdjunto.setGsSolicitud(new GsSolicitud(idSolicitud));
@@ -275,7 +275,8 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
                 notificacion.setTipo(GsNotificacion.TIPO_SMS);
                 notificacion.setEstado(GsNotificacion.ESTADO_CREADO);
                 notificacion.setGsSolicitudesId(new GsSolicitud(idSolicitud));
-                notificacion.setDetalle("Notificacion de SMS solicitud : " + idSolicitud);
+                notificacion.setEncabezado("Notificación Afiliación ");
+                notificacion.setDetalle("Se ha reportado nueva solicitud  :  " + idSolicitud);
                 getGsNotificacionRemoto().insertar(notificacion);
             }
             if (bean.getNotificacionCorreo()) {
@@ -283,7 +284,8 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
                 notificacion.setTipo(GsNotificacion.TIPO_CORREO);
                 notificacion.setEstado(GsNotificacion.ESTADO_CREADO);
                 notificacion.setGsSolicitudesId(new GsSolicitud(idSolicitud));
-                notificacion.setDetalle("Notificacion de Correo solicitud : " + idSolicitud);
+                notificacion.setEncabezado("Notificación Afiliación");
+                notificacion.setDetalle("Se ha reportado nueva solicitud : " + idSolicitud);
                 getGsNotificacionRemoto().insertar(notificacion);
             }
         } catch (Exception ex) {

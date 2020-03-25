@@ -273,7 +273,8 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
                 notificacion.setTipo(GsNotificacion.TIPO_SMS);
                 notificacion.setEstado(GsNotificacion.ESTADO_CREADO);
                 notificacion.setGsSolicitudesId(new GsSolicitud(idSolicitud));
-                notificacion.setDetalle("Notificacion de SMS solicitud : " + idSolicitud);
+                notificacion.setEncabezado("Notificacion Actualización");
+                notificacion.setDetalle("Se ha reportado nueva actualización solicitud : " + idSolicitud);
                 getGsNotificacionRemoto().insertar(notificacion);
             }
             if (bean.getObjeto().getEnviarCorreo()) {
@@ -281,7 +282,8 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
                 notificacion.setTipo(GsNotificacion.TIPO_CORREO);
                 notificacion.setEstado(GsNotificacion.ESTADO_CREADO);
                 notificacion.setGsSolicitudesId(new GsSolicitud(idSolicitud));
-                notificacion.setDetalle("Notificacion de Correo solicitud : " + idSolicitud);
+                notificacion.setEncabezado("Notificación Actualización");
+                notificacion.setDetalle("Se ha reportado nueva actualización solicitud : " + idSolicitud);
                 getGsNotificacionRemoto().insertar(notificacion);
             }
         } catch (Exception ex) {
