@@ -213,7 +213,8 @@
                             <p:row>
                                 <p:outputLabel id="lblDocumento" styleClass="texto-adjuntos" value="#{solicitudAutorizacionBean.nombreDocumento}"/>
                                 <p:spacer width="10" height="0"/>
-                                <p:commandButton id="cmdDocumento" icon="ui-icon-close" action="#{solicitudAutorizacionBean.borrarArchivoDocumento()}"
+                                <p:commandButton id="cmdDocumento" icon="ui-icon-close" 
+                                                 action="#{solicitudAutorizacionBean.borrarArchivo(solicitudAutorizacionBean.tipoAdjuntoDocumento)}"
                                                  style="#{solicitudAutorizacionBean.mostrarBorrarDocumento ?  'display: initial;' : 'display: none;'}"
                                                  update="lblDocumento cmdDocumento"/>
                             </p:row>
@@ -236,7 +237,8 @@
                             <p:row>
                                 <p:outputLabel id="lblHistoria" styleClass="texto-adjuntos" value="#{solicitudAutorizacionBean.nombreHistoriaClini}"/>
                                 <p:spacer width="10" height="0"/>
-                                <p:commandButton id="cmdHistoria" icon="ui-icon-close" action="#{solicitudAutorizacionBean.borrarArchivoHistoria()}"
+                                <p:commandButton id="cmdHistoria" icon="ui-icon-close" 
+                                                 action="#{solicitudAutorizacionBean.borrarArchivo(solicitudAutorizacionBean.tipoAdjuntoHistoria)}"
                                                  style="#{solicitudAutorizacionBean.mostrarBorrarHistoriaClini ?  'display: initial;' : 'display: none;'}"
                                                  update="lblHistoria cmdHistoria"/>
                             </p:row>
@@ -264,7 +266,7 @@
                                 <p:outputLabel id="lblFormula" styleClass="texto-adjuntos" value="#{solicitudAutorizacionBean.nombreFormula}"/>
                                 <p:spacer width="10" height="0"/>
                                 <p:commandButton id="cmdFormula" icon="ui-icon-close" 
-                                                 action="#{solicitudAutorizacionBean.borrarArchivoFormula()}" 
+                                                 action="#{solicitudAutorizacionBean.borrarArchivo(solicitudAutorizacionBean.tipoAdjuntoFormula)}" 
                                                  style="#{solicitudAutorizacionBean.mostrarBorrarFormula ? 'display: initial;' : 'display: none;'}"
                                                  update="lblFormula cmdFormula"/>
                             </p:row>
