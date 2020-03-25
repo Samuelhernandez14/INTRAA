@@ -7,7 +7,6 @@ package com.saviasaludeps.intrasavia.web.externo.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
-import com.saviasaludeps.intrasavia.dominio.externo.AfiliadoActualizacion;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAdjunto;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAfiliado;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
@@ -15,7 +14,6 @@ import com.saviasaludeps.intrasavia.web.externo.servicio.SolicitudAfiliacionServ
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.IOException;
 import java.io.InputStream;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -65,6 +63,11 @@ public class SolicitudAfiliacionBean extends Url {
     private boolean notificacionCorreo;
     
     private Date fechaMaxima;
+    
+   private String nombreDocumento;
+   private String nombreCertificado1;
+   private String nombreCertificado2;
+   private String nombreCertificado3;
 
     static {
         listaZonas = GsAfiliado.getTipoZonas();
@@ -190,8 +193,38 @@ public class SolicitudAfiliacionBean extends Url {
         return notificacionCorreo;
     }
 
- 
-   
+    public String getNombreDocumento() {
+        return nombreDocumento;
+    }
+
+    public void setNombreDocumento(String nombreDocumento) {
+        this.nombreDocumento = nombreDocumento;
+    }
+
+    public String getNombreCertificado1() {
+        return nombreCertificado1;
+    }
+
+    public void setNombreCertificado1(String nombreCertificado1) {
+        this.nombreCertificado1 = nombreCertificado1;
+    }
+
+    public String getNombreCertificado2() {
+        return nombreCertificado2;
+    }
+
+    public void setNombreCertificado2(String nombreCertificado2) {
+        this.nombreCertificado2 = nombreCertificado2;
+    }
+
+    public String getNombreCertificado3() {
+        return nombreCertificado3;
+    }
+
+    public void setNombreCertificado3(String nombreCertificado3) {
+        this.nombreCertificado3 = nombreCertificado3;
+    }
+     
     private void procesoFinal() {
         if (!super.isError()) {
             switch (getAccion()) {
@@ -332,6 +365,10 @@ public class SolicitudAfiliacionBean extends Url {
         this.getObjeto().getGsAfiliado().setResidenciaZonaTipo("");
         this.getObjeto().getGsAfiliado().setAtencionUbicacionNombre("");
         this.getObjeto().getGsAfiliado().setResidenciaUbicacionNombre("");
+        this.setNombreDocumento("");
+        this.setNombreCertificado1("");
+        this.setNombreCertificado2("");
+        this.setNombreCertificado3("");
         this.getObjeto().setContactoCelular("");
         this.getObjeto().setContactoCorreoElectronico("");
         this.getObjeto().setContactoTelefono("");
@@ -487,6 +524,8 @@ public class SolicitudAfiliacionBean extends Url {
               ajunto.setTipo(GsAdjunto.TIPO_ADJUNTO_DOCUMENTO);
               ajunto.setExtensionAdjunto(extension);
               this.getObjeto().getListaGsAdjuntos().add(ajunto);
+              this.setNombreDocumento("Documento Anexado: " + nombreAdjunto);
+              
         } catch (Exception e) {
             this.addError("Error al cargar archivo documento : " + e.getMessage());
             generarMensajes();
@@ -506,6 +545,7 @@ public class SolicitudAfiliacionBean extends Url {
               ajunto.setTipo(GsAdjunto.TIPO_ADJUNTO_CERTIFICADO);
               ajunto.setExtensionAdjunto(extension);
               this.getObjeto().getListaGsAdjuntos().add(ajunto);
+              this.setNombreCertificado1("Certificado 1 Anexado : " + nombreAdjunto);
         } catch (Exception e) {
             this.addError("Error al cargar adjunto certificado 1: " + e.getMessage());
             generarMensajes();
@@ -524,6 +564,7 @@ public class SolicitudAfiliacionBean extends Url {
               ajunto.setTipo(GsAdjunto.TIPO_ADJUNTO_CERTIFICADO);
               ajunto.setExtensionAdjunto(extension);
               this.getObjeto().getListaGsAdjuntos().add(ajunto);
+              this.setNombreCertificado2("Certificado 2 Anexado: " + nombreAdjunto);
         } catch (Exception e) {
             this.addError("Error al cargar adjunto certificado 2: " + e.getMessage());
             generarMensajes();
@@ -542,6 +583,7 @@ public class SolicitudAfiliacionBean extends Url {
             ajunto.setTipo(GsAdjunto.TIPO_ADJUNTO_CERTIFICADO);
             ajunto.setExtensionAdjunto(extension);
             this.getObjeto().getListaGsAdjuntos().add(ajunto);
+            this.setNombreCertificado3("Certificado Anexado 3 : " + nombreAdjunto);
         } catch (Exception e) {
             this.addError("Error al cargar adjunto certificado 3 : " + e.getMessage());
             generarMensajes();
