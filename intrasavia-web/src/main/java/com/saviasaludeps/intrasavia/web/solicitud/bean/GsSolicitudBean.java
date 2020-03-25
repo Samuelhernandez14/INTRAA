@@ -45,6 +45,7 @@ public final class GsSolicitudBean extends Url {
 
     public GsSolicitudBean() {
         this.objeto = new GsSolicitud();
+        gsGestion = new GsGestion();
         Modulo mod = super.validarModulo(Modulo.ID_SOLICITUD_SOLICITUDES);
         super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
         if (mod == null) {
@@ -214,17 +215,22 @@ public final class GsSolicitudBean extends Url {
         RequestContext.getCurrentInstance().reset("frmCrearGestion");
         RequestContext.getCurrentInstance().update("frmCrearGestion");
         RequestContext.getCurrentInstance().execute("PF('dialogoCrearGestion').show()");
+        //RequestContext.getCurrentInstance().update("frmCrearGestion");
         procesoFinal();
     }
 
     public void guardarGestion() {
+        // 2020-03-25 jyperez
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_GUARDAR);
         getGsSolicitudServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoCrearGestion').hide();");
+            // hacemos llamado a la función que invoca la carga del formulario anterior.
+            gestionar(objeto.getId());
+        }else{
+            procesoFinal();
         }
-        procesoFinal();
     }
 
     public void borrar(int id) {
@@ -243,7 +249,7 @@ public final class GsSolicitudBean extends Url {
                 case Url.ACCION_CREAR:
                 case Url.ACCION_EDITAR:
                     crearLog(getObjeto().toString());
-                    RequestContext.getCurrentInstance().update("frmZonas");
+                    //RequestContext.getCurrentInstance().update("frmZonas");
                     break;
                 case Url.ACCION_LISTAR:
                     crearLog(getObjeto().toString());
