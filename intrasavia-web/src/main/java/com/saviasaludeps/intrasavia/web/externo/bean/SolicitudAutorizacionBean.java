@@ -295,6 +295,14 @@ public class SolicitudAutorizacionBean extends Url {
                     break;
                 case Url.ACCION_LISTAR:
                     break;
+                case Url.ACCION_GUARDAR:
+                    nombreDocumento = "";
+                    nombreFormula = "";
+                    nombreHistoriaClini = "";
+                    mostrarBorrarDocumento = false;
+                    mostrarBorrarFormula = false;
+                    mostrarBorrarHistoriaClini = false;
+                    break;
             }
         }
         generarMensajes();
@@ -415,10 +423,15 @@ public class SolicitudAutorizacionBean extends Url {
 //        this.getObjeto().setGsAfiliado(new GsAfiliado());
         this.getObjeto().setUsuario(new Usuario());
         this.getObjeto().setTramiteInterno(false);
-        this.objeto.setListaGsAdjuntos(new ArrayList<>());
+        this.getObjeto().setListaGsAdjuntos(new ArrayList<>());
         this.getObjeto().setEnviarMensaje(false);
         this.getObjeto().setEnviarCorreo(false);
-
+        nombreDocumento = "";
+        nombreFormula = "";
+        nombreHistoriaClini = "";
+        mostrarBorrarDocumento = false;
+        mostrarBorrarFormula = false;
+        mostrarBorrarHistoriaClini = false;
     }
 
     private String obtenerIpPeticion() {
@@ -555,7 +568,7 @@ public class SolicitudAutorizacionBean extends Url {
     }
 
     public void cargarArchivoHistoria(FileUploadEvent event) throws IOException {
-        borrarArchivo(tipoAdjuntoFormula);
+        borrarArchivo(tipoAdjuntoHistoria);
         archivoHistoriaClini = event.getFile();
 
         try {
@@ -575,7 +588,7 @@ public class SolicitudAutorizacionBean extends Url {
     }
     
     public void cargarArchivoFormula(FileUploadEvent event) throws IOException {
-        borrarArchivo(tipoAdjuntoHistoria);
+        borrarArchivo(tipoAdjuntoFormula);
         archivoFormula = event.getFile();
 
         try {
