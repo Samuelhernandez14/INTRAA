@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.ejb.servicios.solicitud;
 
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsNotificacion;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
 import com.saviasaludeps.intrasavia.ejb.entidades.GsNotificaciones;
 import com.saviasaludeps.intrasavia.ejb.entidades.GsSolicitudes;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
@@ -76,21 +77,26 @@ public class GsNotificacionServicio extends GenericoServicio implements GsNotifi
     public static GsNotificaciones castNegocioEntidad(GsNotificacion obj) {
         GsNotificaciones per = new GsNotificaciones();
         per.setId(obj.getId());
-        per.setGsSolicitudesId(new GsSolicitudes());
-        per.getGsSolicitudesId().setId(obj.getGsSolicitudesId().getId());
-        per.setDetalle(obj.getDetalle());
+        per.setGsSolicitudesId(new GsSolicitudes(obj.getGsSolicitudesId().getId()));
+        per.setTipo(obj.getTipo());
         per.setEncabezado(obj.getEncabezado());
+        per.setDetalle(obj.getDetalle());
         per.setEstado(obj.getEstado());
         per.setFechaHoraCrea(obj.getFechaHoraCrea());
         per.setFechaHoraModifica(obj.getFechaHoraModifica());
-        per.setTipo(obj.getTipo());
-        
         return per;
     }
     
     public static GsNotificacion castEntidadNegocio(GsNotificaciones obj) {
         GsNotificacion gsNotificacion = new GsNotificacion();
-        
+        gsNotificacion.setId(obj.getId());
+        gsNotificacion.setGsSolicitudesId(new GsSolicitud(obj.getGsSolicitudesId().getId()));
+        gsNotificacion.setTipo(obj.getTipo());
+        gsNotificacion.setEncabezado(obj.getEncabezado());
+        gsNotificacion.setDetalle(obj.getDetalle());
+        gsNotificacion.setEstado(obj.getEstado());
+        gsNotificacion.setFechaHoraCrea(obj.getFechaHoraCrea());
+        gsNotificacion.setFechaHoraModifica(obj.getFechaHoraModifica());
         return gsNotificacion;
     }
 }

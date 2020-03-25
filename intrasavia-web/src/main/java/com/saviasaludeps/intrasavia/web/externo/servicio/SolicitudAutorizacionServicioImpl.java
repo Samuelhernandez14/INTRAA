@@ -11,6 +11,7 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAdjunto;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAfiliado;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAsignacionUsuario;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsNotificacion;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
@@ -22,6 +23,7 @@ import com.saviasaludeps.intrasavia.dominio.solicitud.GsZona;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsAdjuntoRemoto;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsAfiliadoRemoto;
+import com.saviasaludeps.intrasavia.negocio.solicitud.GsNotificacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsSolicitudRemoto;
 import com.saviasaludeps.intrasavia.web.externo.bean.SolicitudAutorizacionBean;
 import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
@@ -60,6 +62,10 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
 
     private UbicacionRemoto getUbicacionRemoto() throws Exception {
         return (UbicacionRemoto) RemotoEJB.getEJBRemoto("UbicacionServicio", UbicacionRemoto.class.getName());
+    }
+    
+    private GsNotificacionRemoto getGsNotificacionRemoto() throws Exception {
+        return (GsNotificacionRemoto) RemotoEJB.getEJBRemoto("GsNotificacionServicio", GsNotificacionRemoto.class.getName());
     }
 
     @Override
@@ -168,6 +174,9 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
                     return;
                 }
             }
+            
+            asignarNotificaciones(bean, idSolicitud);
+            
             if (idAfiliado != 0 && idSolicitud != 0 && guardoAdjunto) {
                 bean.addMensaje("El registro se guardo correctamente con el identificador de radicado: ".concat(idSolicitud.toString()));
             }
@@ -252,6 +261,32 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
             autorizacion.getGsAfiliado().setResidenciaDireccion(afiliadoService.getDireccion());
         } catch (Exception ex) {
             Logger.getLogger(SolicitudAutorizacionServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+    
+    private void asignarNotificaciones(SolicitudAutorizacionBean bean, int idSolicitud){
+        GsNotificacion notificacion = new GsNotificacion();
+        notificacion.setFechaHoraCrea(new Date());
+        try {
+            if (bean.getObjeto().getEnviarMensaje()) {
+                notificacion.setId(null);
+                notificacion.setTipo(GsNotificacion.TIPO_SMS);
+                notificacion.setEstado(GsNotificacion.ESTADO_CREADO);
+                notificacion.setGsSolicitudesId(new GsSolicitud(idSolicitud));
+                notificacion.setDetalle("Notificacion de SMS solicitud : " + idSolicitud);
+                getGsNotificacionRemoto().insertar(notificacion);
+            }
+            if (bean.getObjeto().getEnviarCorreo()) {
+                notificacion.setId(null);
+                notificacion.setTipo(GsNotificacion.TIPO_CORREO);
+                notificacion.setEstado(GsNotificacion.ESTADO_CREADO);
+                notificacion.setGsSolicitudesId(new GsSolicitud(idSolicitud));
+                notificacion.setDetalle("Notificacion de Correo solicitud : " + idSolicitud);
+                getGsNotificacionRemoto().insertar(notificacion);
+            }
+        } catch (Exception ex) {
+            bean.addError("Error al insertar notificaciones " + ex.getMessage());
+            Logger.getLogger(SolicitudAfiliacionServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
     
