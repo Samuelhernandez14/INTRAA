@@ -457,13 +457,6 @@ public class SolicitudAfiliacionBean extends Url {
         return ipAddress;
     }
     
-    private boolean validarExpedicionSiTipoDocCedula(){
-       boolean esValido = true;
-       if( this.getObjeto().getGsAfiliado().getDocumentoTipo().equals("CC")){
-           return this.getObjeto().getGsAfiliado().getDocumentoFechaExpedicion() != null ;
-       }
-       return esValido;
-    }
         
      private boolean validarExistenciaAdjunto(List<GsAdjunto> adjuntos) {
         boolean esValido = false;
