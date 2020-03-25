@@ -500,7 +500,7 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
                 } else {
                     for (int i = 0; i < listaUsuarios.size(); i++) {
                         GsZonaUsuarios usu = listaUsuarios.get(i);
-                        if (usu.getUsuariosId().getId() == perUsu.getUbicacionesId()) {
+                        if (usu.getUsuariosId().getId() == perUsu.getUsuarioId()) {
                             if (i == listaUsuarios.size() - 1) {//El último
                                 usu = listaUsuarios.get(0);
                             } else {
