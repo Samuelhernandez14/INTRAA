@@ -76,7 +76,8 @@ public class SolicitudAfiliacionBean extends Url {
     
     private int tipoAdjuntoDocumento;
     private int tipoAdjuntoCertificado;
-
+    
+    private String mensajeRadicado;
     
 
     static {
@@ -284,8 +285,14 @@ public class SolicitudAfiliacionBean extends Url {
     public void setTipoAdjuntoCertificado(int tipoAdjuntoCertificado) {
         this.tipoAdjuntoCertificado = tipoAdjuntoCertificado;
     }
-    
-    
+
+    public String getMensajeRadicado() {
+        return mensajeRadicado;
+    }
+
+    public void setMensajeRadicado(String mensajeRadicado) {
+        this.mensajeRadicado = mensajeRadicado;
+    }
      
     private void procesoFinal() {
         if (!super.isError()) {
@@ -293,6 +300,8 @@ public class SolicitudAfiliacionBean extends Url {
                 case ACCION_BUSCAR_AFILLIADO_SERVICE:
                     RequestContext.getCurrentInstance().update("frmSolicitudAfiliado");
                     RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
+                    RequestContext.getCurrentInstance().execute("abrirMensaje('mensajeRadi');");
+                    RequestContext.getCurrentInstance().update("frmSolicitudAfiliado:txtMensaje");
                     break;
                 case Url.ACCION_LISTAR:
                     break;
@@ -361,6 +370,7 @@ public class SolicitudAfiliacionBean extends Url {
         super.setAccion(ACCION_GUARDAR_AFILIADO_SERVICE);
         this.setIpTerminalCrea( obtenerIpPeticion() );
         getSolicitudAfiliacionServicio().Accion(this);
+        mensajeRadicado = "La solicitud se radicó exitosamente con el número: " + this.getMensajes().get(0).substring(this.getMensajes().get(0).indexOf(":") + 1, this.getMensajes().get(0).length());
         limpiarFormularioBusqueda();
         limpiarFormulario();
         procesoFinal();

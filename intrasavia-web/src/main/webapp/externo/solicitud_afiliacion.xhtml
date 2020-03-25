@@ -51,7 +51,44 @@
             }
             
             .texto-adjuntos{ font-style: italic; font-weight: bold; }
+            
+            .mensaje-radicado {
+                background: #08c;
+                opacity: 0.9;
+                width: 500px; 
+                height: 50px; 
+                color: #FFFFFF; 
+                text-align: center;
+                border-radius: 5px 5px 5px 5px;
+                -moz-border-radius: 5px 5px 5px 5px;
+                -webkit-border-radius: 5px 5px 5px 5px;
+                border: 0px solid #fff5ff;
+            }
+
+            .texto-radicado {
+                padding: 18px;
+                display: block;
+            }
+            
+            .boton {
+                float: right;
+            }
         </style>
+        
+        <script type="text/javascript">
+            
+            window.onload=function() {
+		cerrarMensaje('mensajeRadi');
+            }
+                
+            var cerrarMensaje = mensaje => {
+                document.getElementById(mensaje).style.display = "none";
+            }
+            
+            var abrirMensaje = mensaje => {
+                document.getElementById(mensaje).style.display = "block";
+            }
+        </script>
     </h:head>
     <h:body style=" background-color: #FFFFFF; background-size: 100%; ">
         <f:view>
@@ -100,13 +137,20 @@
                     <p:panelGrid id="panelDatosBusquedaAfiliadoBotones" style="width: 100%;">
                         <p:row>
                             <p:column colspan="7" style="text-align: center">
-                                <p:commandButton  update="frmSolicitudAfiliado" actionListener="#{solicitudAfiliacionBean.buscarAfiliadoServicio}" value="Buscar"/>       
-                                <p:commandButton  update="frmSolicitudAfiliado" value="Cancelar" immediate="true" style="margin-left: 5px;" actionListener="#{solicitudAfiliacionBean.limpiarFormularioBusqueda()}" />
+                                <p:commandButton  update="frmSolicitudAfiliado" actionListener="#{solicitudAfiliacionBean.buscarAfiliadoServicio}" value="Buscar" oncomplete="cerrarMensaje('mensajeRadi');"/>       
+                                <p:commandButton  update="frmSolicitudAfiliado" oncomplete="cerrarMensaje('mensajeRadi');" value="Cancelar" immediate="true" style="margin-left: 5px;" actionListener="#{solicitudAfiliacionBean.limpiarFormularioBusqueda()}" />
                             </p:column>
                         </p:row> 
                     </p:panelGrid>
                 </h:form>
-                <h:form id="frmSolicitudAfiliado">  
+                <h:form id="frmSolicitudAfiliado">
+                    <p:spacer width="0" height="10"/>
+                    <div id="divPadre" align="center" style="width: 100%; z-index: 0;position: absolute;">                        
+                        <div id="mensajeRadi" align="center" class="mensaje-radicado">
+                            <span class="boton ui-button-icon-left ui-icon ui-c ui-icon-closethick" onclick="cerrarMensaje('mensajeRadi')"></span>
+                            <p:outputLabel id="txtMensaje" class="texto-radicado" value="#{solicitudAfiliacionBean.mensajeRadicado}"/>
+                        </div>
+                    </div>
                     <p:panelGrid  columns="4" id="panelDatosEncontradosAfiliado" style="margin-top: 20px; width: 100%;" layout="grid" styleClass="ui-fluid" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" rendered="#{solicitudAfiliacionBean.habilitarSeccionResultados}">
 
                         <p:outputLabel value="Nombres" for="nombres" rendered="#{solicitudAfiliacionBean.objeto.gsAfiliado.primerNombre != null}" />

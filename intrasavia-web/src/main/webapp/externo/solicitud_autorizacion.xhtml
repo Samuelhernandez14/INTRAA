@@ -38,19 +38,55 @@
                 overflow: auto !important;
                 height: 200px !important;
             }
-            
+
             .ui-panelgrid .ui-panelgrid-cell {
                 border-width: 1px;
                 border-style: none;
                 border-color: inherit;
                 padding: 4px 10px;
             }
-            
+
             .texto-adjuntos {
                 font-style: italic;
                 font-weight: bold;
             }
-        </style>            
+
+            .mensaje-radicado {
+                background: #08c;
+                opacity: 0.9;
+                width: 500px; 
+                height: 50px; 
+                color: #FFFFFF; 
+                text-align: center;
+                border-radius: 5px 5px 5px 5px;
+                -moz-border-radius: 5px 5px 5px 5px;
+                -webkit-border-radius: 5px 5px 5px 5px;
+                border: 0px solid #fff5ff;
+            }
+
+            .texto-radicado {
+                padding: 18px;
+                display: block;
+            }
+            
+            .boton {
+                float: right;
+            }
+        </style>
+        <script type="text/javascript">
+            
+            window.onload=function() {
+		cerrarMensaje('mensajeRadi');
+            }
+                
+            var cerrarMensaje = mensaje => {
+                document.getElementById(mensaje).style.display = "none";
+            }
+            
+            var abrirMensaje = mensaje => {
+                document.getElementById(mensaje).style.display = "block";
+            }
+        </script>
     </h:head>
     <h:body style=" background-color: #FFFFFF; background-size: 100%; ">
         <f:view>
@@ -108,21 +144,36 @@
                     <p:panelGrid id="panelDatosBusquedaAfiliadoBotones" style="width: 100%;">
                         <p:row>
                             <p:column colspan="7" style="text-align: center">
-                                <p:commandButton  update="frmSolicitudAutorizacion" actionListener="#{solicitudAutorizacionBean.buscarAfiliadoServicio}" value="Buscar"/>       
-                                <p:commandButton  update="frmSolicitudAutorizacion" value="Cancelar" immediate="true" style="margin-left: 5px;" actionListener="#{solicitudAutorizacionBean.limpiarFormularioBusqueda()}" />
+                                <p:commandButton  update="frmSolicitudAutorizacion" 
+                                                  actionListener="#{solicitudAutorizacionBean.buscarAfiliadoServicio}" 
+                                                  value="Buscar"
+                                                  oncomplete="cerrarMensaje('mensajeRadi');"/>       
+                                <p:commandButton  update="frmSolicitudAutorizacion" 
+                                                  value="Cancelar" 
+                                                  immediate="true" 
+                                                  style="margin-left: 5px;"
+                                                  oncomplete="cerrarMensaje('mensajeRadi');"
+                                                  actionListener="#{solicitudAutorizacionBean.limpiarFormularioBusqueda()}" />
                             </p:column>
                         </p:row> 
                     </p:panelGrid>
                 </h:form>
 
                 <h:form id="frmSolicitudAutorizacion">
+                    <p:spacer width="0" height="10"/>
+                    <div id="divPadre" align="center" style="width: 100%; z-index: 0;position: absolute;">                        
+                        <div id="mensajeRadi" align="center" class="mensaje-radicado">
+                            <span class="boton ui-button-icon-left ui-icon ui-c ui-icon-closethick" onclick="cerrarMensaje('mensajeRadi')"></span>
+                            <p:outputLabel id="txtMensaje" class="texto-radicado" value="#{solicitudAutorizacionBean.mensajeRadicado}"/>
+                        </div>
+                    </div>
                     <p:panelGrid id="panelDatosEncontradosAfiliado" style="margin-top: 20px; width: 100%;" 
                                  rendered="#{solicitudAutorizacionBean.habilitarSeccionResultados}"
                                  columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4">
                         <p:column style="    border-style: none !important;">
                             <p:outputLabel value="Nombres"/>
                         </p:column>
-                        
+
                         <p:column>
                             <p:outputLabel value="#{solicitudAutorizacionBean.objeto.gsAfiliado.primerNombre} #{solicitudAutorizacionBean.objeto.gsAfiliado.segundoNombre}" id="primerNombre"/>
                         </p:column>
@@ -292,7 +343,9 @@
                         <p:row>
                             <p:column colspan="6" style="text-align: center">
                                 <p:commandButton immediate="true" action="#{solicitudAutorizacionBean.limpiarFormulario()}" value="Limpiar" style="margin-left: 5px;"/>
-                                <p:commandButton action="#{solicitudAutorizacionBean.guardarAfiliado()}"   value="Guardar" style="margin-left: 5px;" />
+                                <p:commandButton action="#{solicitudAutorizacionBean.guardarAfiliado()}"   
+                                                 value="Guardar" 
+                                                 style="margin-left: 5px;"/>
                             </p:column>
                         </p:row> 
                     </p:panelGrid>
