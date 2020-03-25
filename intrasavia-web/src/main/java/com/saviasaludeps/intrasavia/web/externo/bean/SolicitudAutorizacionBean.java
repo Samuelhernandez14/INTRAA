@@ -73,6 +73,10 @@ public class SolicitudAutorizacionBean extends Url {
     private boolean mostrarBorrarDocumento;
     private boolean mostrarBorrarHistoriaClini;
     private boolean mostrarBorrarFormula;
+    
+    private int tipoAdjuntoDocumento;
+    private int tipoAdjuntoHistoria;
+    private int tipoAdjuntoFormula;
 
     private Date fechaMaxima;
 
@@ -96,6 +100,9 @@ public class SolicitudAutorizacionBean extends Url {
         mostrarBorrarDocumento = false;
         mostrarBorrarFormula = false;
         mostrarBorrarHistoriaClini = false;
+        getTipoAdjuntoDocumento();
+        getTipoAdjuntoHistoria();
+        getTipoAdjuntoFormula();
         procesoFinal();
     }
 
@@ -250,7 +257,33 @@ public class SolicitudAutorizacionBean extends Url {
     public void setMostrarBorrarFormula(boolean mostrarBorrarFormula) {
         this.mostrarBorrarFormula = mostrarBorrarFormula;
     }
-    
+
+    public int getTipoAdjuntoDocumento() {
+        tipoAdjuntoDocumento = GsAdjunto.TIPO_ADJUNTO_DOCUMENTO;
+        return tipoAdjuntoDocumento;
+    }
+
+    public void setTipoAdjuntoDocumento(int tipoAdjuntoDocumento) {
+        this.tipoAdjuntoDocumento = tipoAdjuntoDocumento;
+    }
+
+    public int getTipoAdjuntoHistoria() {
+        tipoAdjuntoHistoria = GsAdjunto.TIPO_ADJUNTO_HISTORIA_CLINICA;
+        return tipoAdjuntoHistoria;
+    }
+
+    public void setTipoAdjuntoHistoria(int tipoAdjuntoHistoria) {
+        this.tipoAdjuntoHistoria = tipoAdjuntoHistoria;
+    }
+
+    public int getTipoAdjuntoFormula() {
+        tipoAdjuntoFormula = GsAdjunto.TIPO_ADJUNTO_ORDEN_SERVICIO;
+        return tipoAdjuntoFormula;
+    }
+
+    public void setTipoAdjuntoFormula(int tipoAdjuntoFormula) {
+        this.tipoAdjuntoFormula = tipoAdjuntoFormula;
+    }
     
 
     private void procesoFinal() {
@@ -261,6 +294,14 @@ public class SolicitudAutorizacionBean extends Url {
                     RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
                     break;
                 case Url.ACCION_LISTAR:
+                    break;
+                case Url.ACCION_GUARDAR:
+                    nombreDocumento = "";
+                    nombreFormula = "";
+                    nombreHistoriaClini = "";
+                    mostrarBorrarDocumento = false;
+                    mostrarBorrarFormula = false;
+                    mostrarBorrarHistoriaClini = false;
                     break;
             }
         }
@@ -382,10 +423,15 @@ public class SolicitudAutorizacionBean extends Url {
 //        this.getObjeto().setGsAfiliado(new GsAfiliado());
         this.getObjeto().setUsuario(new Usuario());
         this.getObjeto().setTramiteInterno(false);
-        this.objeto.setListaGsAdjuntos(new ArrayList<>());
+        this.getObjeto().setListaGsAdjuntos(new ArrayList<>());
         this.getObjeto().setEnviarMensaje(false);
         this.getObjeto().setEnviarCorreo(false);
-
+        nombreDocumento = "";
+        nombreFormula = "";
+        nombreHistoriaClini = "";
+        mostrarBorrarDocumento = false;
+        mostrarBorrarFormula = false;
+        mostrarBorrarHistoriaClini = false;
     }
 
     private String obtenerIpPeticion() {
@@ -410,7 +456,7 @@ public class SolicitudAutorizacionBean extends Url {
         boolean esValido = true;
 
         if (!this.objeto.getTramiteInterno() && this.objeto.getEnviarMensaje()) {
-            if (this.objeto.getContactoCorreoElectronico() == null || this.objeto.getContactoCorreoElectronico().trim().equals("")) {
+            if (this.objeto.getContactoCelular() == null || this.objeto.getContactoCelular().trim().equals("")) {
                 esValido = false;
             }
         }
@@ -456,7 +502,7 @@ public class SolicitudAutorizacionBean extends Url {
         boolean esValido = true;
 
         if (!this.objeto.getTramiteInterno() && this.objeto.getEnviarCorreo()) {
-            if (this.objeto.getContactoCelular() == null || this.objeto.getContactoCelular().trim().equals("")) {
+            if (this.objeto.getContactoCorreoElectronico() == null || this.objeto.getContactoCorreoElectronico().trim().equals("")) {
                 esValido = false;
             }
         }
@@ -501,14 +547,14 @@ public class SolicitudAutorizacionBean extends Url {
     }
 
     public void cargarArchivoDocumento(FileUploadEvent event) throws IOException {
-        borrarArchivoDocumento();
+        borrarArchivo(tipoAdjuntoDocumento);
         archivoDocumento = event.getFile();
 
         try {
             GsAdjunto adjuntoDocumento = new GsAdjunto();
             adjuntoDocumento.setAdjuntoStream(archivoDocumento.getInputstream());
             String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
-            nombreDocumento = nombreAdjunto;
+            nombreDocumento = "Adjunto: ".concat(nombreAdjunto);
             adjuntoDocumento.setNombre(nombreAdjunto);
             int indiceExtension = nombreAdjunto.lastIndexOf(".");
             adjuntoDocumento.setExtensionAdjunto(nombreAdjunto.substring(indiceExtension, nombreAdjunto.length()));
@@ -522,13 +568,14 @@ public class SolicitudAutorizacionBean extends Url {
     }
 
     public void cargarArchivoHistoria(FileUploadEvent event) throws IOException {
+        borrarArchivo(tipoAdjuntoHistoria);
         archivoHistoriaClini = event.getFile();
 
         try {
             GsAdjunto adjuntoHistClin = new GsAdjunto();
             adjuntoHistClin.setAdjuntoStream(archivoHistoriaClini.getInputstream());
             String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
-            nombreHistoriaClini = nombreAdjunto;
+            nombreHistoriaClini = "Adjunto: ".concat(nombreAdjunto);
             adjuntoHistClin.setNombre(nombreAdjunto);
             int indiceExtension = nombreAdjunto.lastIndexOf(".");
             adjuntoHistClin.setExtensionAdjunto(nombreAdjunto.substring(indiceExtension, nombreAdjunto.length()));
@@ -539,58 +586,16 @@ public class SolicitudAutorizacionBean extends Url {
             Logger.getLogger(ContratoBean.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
-
-    public void borrarArchivoDocumento() {
-        this.objeto.getListaGsAdjuntos();
-        GsAdjunto adjuntoBorrar = null;
-        for (GsAdjunto adjunto : this.objeto.getListaGsAdjuntos()) {
-            if (GsAdjunto.TIPO_ADJUNTO_DOCUMENTO == adjunto.getTipo()) {
-                adjuntoBorrar = adjunto;
-            }
-        }
-        this.objeto.getListaGsAdjuntos().remove(adjuntoBorrar);
-//        RequestContext.getCurrentInstance().execute("PF('subirDocumento').reset();");
-        nombreDocumento = "";
-        mostrarBorrarDocumento = false;
-    }
-
-    public void borrarArchivoHistoria() {
-        this.objeto.getListaGsAdjuntos();
-        GsAdjunto adjuntoBorrar = null;
-        for (GsAdjunto adjunto : this.objeto.getListaGsAdjuntos()) {
-            if (GsAdjunto.TIPO_ADJUNTO_HISTORIA_CLINICA == adjunto.getTipo()) {
-                adjuntoBorrar = adjunto;
-            }
-        }
-        this.objeto.getListaGsAdjuntos().remove(adjuntoBorrar);
-        RequestContext.getCurrentInstance().execute("PF('subirHistoria').reset();");
-        archivoHistoriaClini = null;
-        nombreHistoriaClini = "";
-        mostrarBorrarHistoriaClini = false;
-    }
-
-    public void borrarArchivoFormula() {
-        this.objeto.getListaGsAdjuntos();
-        GsAdjunto adjuntoBorrar = null;
-        for (GsAdjunto adjunto : this.objeto.getListaGsAdjuntos()) {
-            if (GsAdjunto.TIPO_ADJUNTO_ORDEN_SERVICIO == adjunto.getTipo()) {
-                adjuntoBorrar = adjunto;
-            }
-        }
-        this.objeto.getListaGsAdjuntos().remove(adjuntoBorrar);
-        RequestContext.getCurrentInstance().execute("PF('subirFormula').reset();");
-        nombreFormula = "";
-        mostrarBorrarFormula = false;
-    }
-
+    
     public void cargarArchivoFormula(FileUploadEvent event) throws IOException {
+        borrarArchivo(tipoAdjuntoFormula);
         archivoFormula = event.getFile();
 
         try {
             GsAdjunto adjuntoFormula = new GsAdjunto();
             adjuntoFormula.setAdjuntoStream(archivoFormula.getInputstream());
             String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
-            nombreFormula = nombreAdjunto;
+            nombreFormula = "Adjunto: ".concat(nombreAdjunto);
             adjuntoFormula.setNombre(nombreAdjunto);
             int indiceExtension = nombreAdjunto.lastIndexOf(".");
             adjuntoFormula.setExtensionAdjunto(nombreAdjunto.substring(indiceExtension, nombreAdjunto.length()));
@@ -599,6 +604,39 @@ public class SolicitudAutorizacionBean extends Url {
             mostrarBorrarFormula = true;
         } catch (IOException ex) {
             Logger.getLogger(ContratoBean.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+    
+    public void borrarArchivo(int tipoAdjunto) {
+        if (!this.objeto.getListaGsAdjuntos().isEmpty()) {
+            GsAdjunto adjuntoBorrar = null;
+            for (GsAdjunto adjunto : this.objeto.getListaGsAdjuntos()) {
+                if (tipoAdjunto == adjunto.getTipo()) {
+                    adjuntoBorrar = adjunto;
+                    break;
+                }
+            }
+            
+            if (adjuntoBorrar != null) {
+                this.objeto.getListaGsAdjuntos().remove(adjuntoBorrar);
+            }
+            
+            switch (tipoAdjunto) {
+                case GsAdjunto.TIPO_ADJUNTO_DOCUMENTO:
+                    nombreDocumento = "";
+                    mostrarBorrarDocumento = false;
+                    break;
+                case GsAdjunto.TIPO_ADJUNTO_HISTORIA_CLINICA:
+                    nombreHistoriaClini = "";
+                    mostrarBorrarHistoriaClini = false;
+                    break;
+                case GsAdjunto.TIPO_ADJUNTO_ORDEN_SERVICIO:
+                    nombreFormula = "";
+                    mostrarBorrarFormula = false;
+                    break;
+                default:
+                    break;
+            }
         }
     }
 }

@@ -70,7 +70,7 @@
                     <p:row>
                         <p:column  style="text-align: left" >
                             <div style="padding: 2px 0 0 5px;">
-                                <h:graphicImage value="/resources/images/logo_actualiza_datos.png" style="height: 150px; width: 150px" title="Actualización Afiliado" />
+                                <h:graphicImage value="/resources/images/logo_savia_formulario.png" style="height: 82px; width: 165px" title="Actualización Afiliado" />
                             </div>
                         </p:column>
                     </p:row>
@@ -266,11 +266,16 @@
                                            fileUploadListener="#{solicitudAfiliacionBean.handleFileUploadDocumento}" 
                                            mode="advanced" 
                                            dragDropSupport="true" auto="true" 
-                                           multiple="true"
-                                           fileLimit="1"
-                                           update="nombreDocumento"
+                                           multiple="false"
+                                           update="nombreDocumento cmdnombreDocumento"
                                            allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/" required="true" requiredMessage="Se debe agregar un anexo en el campo Anexo Documento."/>  
+                            <p:row>
                                 <p:outputLabel styleClass="texto-adjuntos" id="nombreDocumento" value="#{solicitudAfiliacionBean.nombreDocumento}"/>
+                                 <p:spacer width="10" height="0"/>
+                                 <p:commandButton id="cmdnombreDocumento" icon="ui-icon-close" action="#{solicitudAfiliacionBean.borrarAdjunto( solicitudAfiliacionBean.tipoAdjuntoDocumento, 1)}"
+                                                 style="#{solicitudAfiliacionBean.mostrarBorrarDocumento?  'display: initial;' : 'display: none;'} width: 30px"
+                                                 update="nombreDocumento cmdnombreDocumento"  immediate="true" />
+                            </p:row>
                         </p:column>
 
 
@@ -282,11 +287,16 @@
                                           fileUploadListener="#{solicitudAfiliacionBean.handleFileUploadDocumentoCertificador1}" 
                                           mode="advanced" 
                                           dragDropSupport="true" auto="true" 
-                                          multiple="true"
-                                          fileLimit="1"
-                                          update="nombreCertificado1"
+                                          multiple="false"
+                                          update="nombreCertificado1 cmdCertificado1"
                                           allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/"/>  
+                            <p:row>
                             <p:outputLabel styleClass="texto-adjuntos" id="nombreCertificado1" value="#{solicitudAfiliacionBean.nombreCertificado1}"/>
+                            <p:spacer width="10" height="0"/>
+                            <p:commandButton id="cmdCertificado1" icon="ui-icon-close" action="#{solicitudAfiliacionBean.borrarAdjunto( solicitudAfiliacionBean.tipoAdjuntoCertificado, 1 )}"
+                                             style="#{solicitudAfiliacionBean.mostrarBorrarCertificado1 ?  'display: initial;' : 'display: none;'} width: 30px"
+                                                 update="nombreCertificado1 cmdCertificado1"  immediate="true" />
+                            </p:row>
                         </p:column>
 
                         <p:outputLabel value="Anexo Certificado2"/>
@@ -297,11 +307,16 @@
                                           fileUploadListener="#{solicitudAfiliacionBean.handleFileUploadDocumentoCertificador2}" 
                                           mode="advanced" 
                                           dragDropSupport="true" auto="true" 
-                                          multiple="true"
-                                          fileLimit="1"
-                                          update="nombreCertificado2"
+                                          multiple="false"
+                                          update="nombreCertificado2 cmdCertificado2"
                                           allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/"/>  
+                            <p:row>
                             <p:outputLabel styleClass="texto-adjuntos" id="nombreCertificado2" value="#{solicitudAfiliacionBean.nombreCertificado2}"/>
+                            <p:spacer width="10" height="0"/>
+                            <p:commandButton id="cmdCertificado2" icon="ui-icon-close" action="#{solicitudAfiliacionBean.borrarAdjunto( solicitudAfiliacionBean.tipoAdjuntoCertificado, 2 )}"
+                                             style="#{solicitudAfiliacionBean.mostrarBorrarCertificado2?  'display: initial;' : 'display: none;'} width: 30px"
+                                                 update="nombreCertificado2 cmdCertificado2"  immediate="true" />
+                            </p:row>
                         </p:column>
 
                         <p:outputLabel value="Anexo Certificado3"/>
@@ -312,11 +327,16 @@
                                           fileUploadListener="#{solicitudAfiliacionBean.handleFileUploadDocumentoCertificador3}" 
                                           mode="advanced" 
                                           dragDropSupport="true" auto="true" 
-                                          multiple="true"
-                                          fileLimit="1"
-                                          update="nombreCertificado3"
+                                          multiple="false"
+                                          update="nombreCertificado3 cmdCertificado3"
                                           allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/"/>  
+                        <p:row>
                         <p:outputLabel styleClass="texto-adjuntos" id="nombreCertificado3" value="#{solicitudAfiliacionBean.nombreCertificado3}"/>
+                        <p:spacer width="10" height="0"/>
+                        <p:commandButton id="cmdCertificado3" icon="ui-icon-close" action="#{solicitudAfiliacionBean.borrarAdjunto( solicitudAfiliacionBean.tipoAdjuntoCertificado, 3 )}"
+                                         style="#{solicitudAfiliacionBean.mostrarBorrarCertificado3 ?  'display: initial;' : 'display: none;'} width: 30px"
+                                         update="nombreCertificado3 cmdCertificado3"  immediate="true" />
+                        </p:row>
                         </p:column>
 
 
