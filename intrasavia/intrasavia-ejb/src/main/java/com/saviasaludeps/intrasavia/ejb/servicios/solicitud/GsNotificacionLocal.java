@@ -5,7 +5,6 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.solicitud;
 
-import com.saviasaludeps.intrasavia.dominio.solicitud.GsNotificacion;
 
 /**
  *
@@ -13,9 +12,4 @@ import com.saviasaludeps.intrasavia.dominio.solicitud.GsNotificacion;
  */
 public interface GsNotificacionLocal {
     
-    int insertar(GsNotificacion notificacion) throws Exception;
-    
-    void actualizar(GsNotificacion obj) throws Exception;
-    
-    GsNotificacion eliminar(int id) throws Exception;
 }
