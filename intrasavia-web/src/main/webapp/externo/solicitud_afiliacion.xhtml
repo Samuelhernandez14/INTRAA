@@ -272,9 +272,9 @@
                             <p:row>
                                 <p:outputLabel styleClass="texto-adjuntos" id="nombreDocumento" value="#{solicitudAfiliacionBean.nombreDocumento}"/>
                                  <p:spacer width="10" height="0"/>
-                                <p:commandButton id="cmdnombreDocumento" icon="ui-icon-close" action="#{solicitudAutorizacionBean.borrarArchivoHistoria()}"
+                                 <p:commandButton id="cmdnombreDocumento" icon="ui-icon-close" action="#{solicitudAfiliacionBean.borrarAdjunto( solicitudAfiliacionBean.tipoAdjuntoDocumento, 1)}"
                                                  style="#{solicitudAfiliacionBean.mostrarBorrarDocumento?  'display: initial;' : 'display: none;'} width: 30px"
-                                                 update="nombreDocumento cmdnombreDocumento"/>
+                                                 update="nombreDocumento cmdnombreDocumento"  immediate="true" />
                             </p:row>
                         </p:column>
 
@@ -293,9 +293,9 @@
                             <p:row>
                             <p:outputLabel styleClass="texto-adjuntos" id="nombreCertificado1" value="#{solicitudAfiliacionBean.nombreCertificado1}"/>
                             <p:spacer width="10" height="0"/>
-                            <p:commandButton id="cmdCertificado1" icon="ui-icon-close" action="#{solicitudAfiliacionBean.borrarAdjunto( solicitudAfiliacionBean.tipoAdjuntoDocumento, 1 )}"
+                            <p:commandButton id="cmdCertificado1" icon="ui-icon-close" action="#{solicitudAfiliacionBean.borrarAdjunto( solicitudAfiliacionBean.tipoAdjuntoCertificado, 1 )}"
                                              style="#{solicitudAfiliacionBean.mostrarBorrarCertificado1 ?  'display: initial;' : 'display: none;'} width: 30px"
-                                                 update="nombreCertificado1 cmdCertificado1"/>
+                                                 update="nombreCertificado1 cmdCertificado1"  immediate="true" />
                             </p:row>
                         </p:column>
 
@@ -315,7 +315,7 @@
                             <p:spacer width="10" height="0"/>
                             <p:commandButton id="cmdCertificado2" icon="ui-icon-close" action="#{solicitudAfiliacionBean.borrarAdjunto( solicitudAfiliacionBean.tipoAdjuntoCertificado, 2 )}"
                                              style="#{solicitudAfiliacionBean.mostrarBorrarCertificado2?  'display: initial;' : 'display: none;'} width: 30px"
-                                                 update="nombreCertificado2 cmdCertificado2"/>
+                                                 update="nombreCertificado2 cmdCertificado2"  immediate="true" />
                             </p:row>
                         </p:column>
 
@@ -335,7 +335,7 @@
                         <p:spacer width="10" height="0"/>
                         <p:commandButton id="cmdCertificado3" icon="ui-icon-close" action="#{solicitudAfiliacionBean.borrarAdjunto( solicitudAfiliacionBean.tipoAdjuntoCertificado, 3 )}"
                                          style="#{solicitudAfiliacionBean.mostrarBorrarCertificado3 ?  'display: initial;' : 'display: none;'} width: 30px"
-                                                 update="nombreCertificado3 cmdCertificado2"/>
+                                         update="nombreCertificado3 cmdCertificado2"  immediate="true" />
                         </p:row>
                         </p:column>
 
