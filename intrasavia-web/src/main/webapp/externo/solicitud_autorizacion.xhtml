@@ -167,9 +167,12 @@
                             <p:outputLabel id="txtMensaje" class="texto-radicado" value="#{solicitudAutorizacionBean.mensajeRadicado}"/>
                         </div>
                     </div>
-                    <p:panelGrid id="panelDatosEncontradosAfiliado" style="margin-top: 20px; width: 100%;" 
-                                 rendered="#{solicitudAutorizacionBean.habilitarSeccionResultados}"
-                                 columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4">
+                    <p:panelGrid  columns="4" id="panelDatosEncontradosAfiliado" 
+                                  style="margin-top: 20px; width: 100%;" 
+                                  layout="grid" 
+                                  styleClass="ui-fluid" 
+                                  columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" 
+                                  rendered="#{solicitudAutorizacionBean.habilitarSeccionResultados}">
                         <p:column style="    border-style: none !important;">
                             <p:outputLabel value="Nombres"/>
                         </p:column>
@@ -276,7 +279,7 @@
                                 <p:spacer width="10" height="0"/>
                                 <p:commandButton id="cmdDocumento" icon="ui-icon-close" 
                                                  action="#{solicitudAutorizacionBean.borrarArchivo(solicitudAutorizacionBean.tipoAdjuntoDocumento)}"
-                                                 style="#{solicitudAutorizacionBean.mostrarBorrarDocumento ?  'display: initial;' : 'display: none;'}"
+                                                 style="#{solicitudAutorizacionBean.mostrarBorrarDocumento ?  'display: initial;' : 'display: none;'} width: 30px"
                                                  update="lblDocumento cmdDocumento"/>
                             </p:row>
                         </p:column>
@@ -300,7 +303,7 @@
                                 <p:spacer width="10" height="0"/>
                                 <p:commandButton id="cmdHistoria" icon="ui-icon-close" 
                                                  action="#{solicitudAutorizacionBean.borrarArchivo(solicitudAutorizacionBean.tipoAdjuntoHistoria)}"
-                                                 style="#{solicitudAutorizacionBean.mostrarBorrarHistoriaClini ?  'display: initial;' : 'display: none;'}"
+                                                 style="#{solicitudAutorizacionBean.mostrarBorrarHistoriaClini ?  'display: initial;' : 'display: none;'} width: 30px"
                                                  update="lblHistoria cmdHistoria"/>
                             </p:row>
                         </p:column>
@@ -328,7 +331,7 @@
                                 <p:spacer width="10" height="0"/>
                                 <p:commandButton id="cmdFormula" icon="ui-icon-close" 
                                                  action="#{solicitudAutorizacionBean.borrarArchivo(solicitudAutorizacionBean.tipoAdjuntoFormula)}" 
-                                                 style="#{solicitudAutorizacionBean.mostrarBorrarFormula ? 'display: initial;' : 'display: none;'}"
+                                                 style="#{solicitudAutorizacionBean.mostrarBorrarFormula ? 'display: initial;' : 'display: none;'} width: 30px"
                                                  update="lblFormula cmdFormula"/>
                             </p:row>
                         </p:column>
