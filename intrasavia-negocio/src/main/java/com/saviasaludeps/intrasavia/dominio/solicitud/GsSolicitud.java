@@ -309,7 +309,8 @@ public class GsSolicitud implements Serializable {
         } catch (ParseException e) {
 
         }
-        return colorVencimiento;
+//        return colorVencimiento;
+        return "";
     }
 
     public void setColorVencimiento(String colorVencimiento) {
