@@ -362,7 +362,13 @@
                                     <p:column>
                                         <h:outputText value="#{gsSolicitudBean.objeto.gsZona.nombre}"/>
                                     </p:column>
-                                </p:row>                                
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Trámite Interno"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{gsSolicitudBean.objeto.tramiteInterno}"/>
+                                    </p:column>
+                                </p:row>
                             </p:panelGrid>
                         </p:panel>
 
@@ -625,6 +631,12 @@
                                     </p:column>
                                     <p:column>
                                         <h:outputText value="#{gsSolicitudBean.objeto.gsZona.nombre}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Trámite Interno"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{gsSolicitudBean.objeto.tramiteInterno}"/>
                                     </p:column>
                                 </p:row>                                
                             </p:panelGrid>
