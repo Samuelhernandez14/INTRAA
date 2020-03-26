@@ -296,6 +296,8 @@ public final class GsSolicitudBean extends Url {
                 ec.setResponseContentType("application/pdf");
             } else if (ext.equalsIgnoreCase(".jpg")) {
                 ec.setResponseContentType("image/jpg");
+            } else if (ext.equalsIgnoreCase(".png")) {
+                ec.setResponseContentType("image/png");
             } else {
                 throw new Exception();
             }
