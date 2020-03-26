@@ -156,7 +156,7 @@ public class PerfilServicioImpl extends AccionesBO implements PerfilServicioIfac
     private void modificarPermisos(PerfilBean bean){
         try{
             getPermisoRemoto().actualizar(bean.getObjetoPermiso());
-            bean.addError("Perfiles modificados exitosamente");
+            bean.addMensaje("Perfiles modificados de manera exitosa");
         }catch(Exception e){
             bean.addError(e.getMessage());
         }

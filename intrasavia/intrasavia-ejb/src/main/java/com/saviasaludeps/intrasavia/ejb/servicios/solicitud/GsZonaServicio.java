@@ -343,6 +343,16 @@ public class GsZonaServicio extends GenericoServicio implements GsZonaRemoto {
         );
         obj.setActivo(per.getActivo());
         obj.setGestiones(per.getGestiones());
+        obj.setGestion01(per.getGestion01());
+        obj.setGestion02(per.getGestion02());
+        obj.setGestion03(per.getGestion03());
+        obj.setGestion04(per.getGestion04());
+        obj.setGestion05(per.getGestion05());
+        obj.setGestion06(per.getGestion06());
+        obj.setGestion07(per.getGestion07());
+        obj.setGestion08(per.getGestion08());
+        obj.setGestion09(per.getGestion09());
+        obj.setGestion10(per.getGestion10());
         //Auditoría
         obj.setUsuarioCrea(per.getUsuarioCrea());
         obj.setTerminalCrea(per.getTerminalCrea());
@@ -360,6 +370,16 @@ public class GsZonaServicio extends GenericoServicio implements GsZonaRemoto {
         per.setUsuariosId(new Usuarios(obj.getUsuario().getId()));
         per.setActivo(obj.isActivo());
         per.setGestiones(obj.getGestiones());
+        per.setGestion01(obj.isGestion01());
+        per.setGestion02(obj.isGestion02());
+        per.setGestion03(obj.isGestion03());
+        per.setGestion04(obj.isGestion04());
+        per.setGestion05(obj.isGestion05());
+        per.setGestion06(obj.isGestion06());
+        per.setGestion07(obj.isGestion07());
+        per.setGestion08(obj.isGestion08());
+        per.setGestion09(obj.isGestion09());
+        per.setGestion10(obj.isGestion10());
         //Auditoria
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setTerminalCrea(obj.getTerminalCrea());

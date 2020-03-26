@@ -157,7 +157,7 @@
                         <f:facet name="filter">
                             <p:inputText label="Responsable" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
-                        <h:outputText value="#{obj.usuario.usuario} (#{obj.usuario.nombre})"/>
+                        <h:outputText value="#{obj.usuario.usuarioNombre})"/>
                     </p:column>
 
                     <p:column headerText="F.H. Crea" sortBy="#{obj.fechaHoraCrea}"> 
@@ -419,21 +419,21 @@
                         </p:panel>
 
                         <p:panel id="pGestion" header="Gestiones" style="margin-bottom:10px;">
-                            <p:dataTable id="tablaGestiones" var="gestionIn" value="#{gsSolicitudBean.objeto.listaGsGestiones}" widgetVar="tablaWidgetGestiones" scrollable="true" emptyMessage="No se encontraron regsitros">
+                            <p:dataTable id="tablaGestiones" var="gestion" value="#{gsSolicitudBean.objeto.listaGsGestiones}" widgetVar="tablaWidgetGestiones" scrollable="true" emptyMessage="No se encontraron regsitros">
                                 <p:column headerText="Estado">
-                                    <f:facet name="filter">
-                                        <p:inputText label="Estado"/>
-                                    </f:facet>
-                                    <h:outputText value="#{gestionIn.estadoStr}"/>
+                                    <h:outputText value="#{gestion.estadoStr}"/>
                                 </p:column>
-
+                                <p:column headerText="Usuario">
+                                    <h:outputText value="#{gestion.usuario.usuarioNombre})"/>
+                                </p:column>
+                                <p:column headerText="Fecha Hora">
+                                    <h:outputText value="#{gestion.fechaHoraCrea}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
                                 <p:column headerText="Descripción">
-                                    <f:facet name="filter">
-                                        <p:inputText label="Descripción" />
-                                    </f:facet>
-                                    <h:outputText value="#{gestionIn.descripcion}"/>
+                                    <h:outputText value="#{gestion.descripcion}"/>
                                 </p:column>
-
                             </p:dataTable>
                         </p:panel>
 
@@ -684,7 +684,6 @@
 
                         <p:panel id="pGestion" header="Gestiones" style="margin-bottom:10px;">
                             <p:commandButton rendered="#{gsSolicitudBean.accionCrear}" title="Crear" actionListener="#{gsSolicitudBean.crear()}" icon="ui-icon-document"/>
-
                             <p:toolbar>
                                 <f:facet name="left" >
 
@@ -695,19 +694,19 @@
                             </p:toolbar>
                             <p:dataTable id="tablaGestiones" var="gestion" value="#{gsSolicitudBean.objeto.listaGsGestiones}" widgetVar="tablaWidgetGestiones" scrollable="true" emptyMessage="No se encontraron regsitros">
                                 <p:column headerText="Estado">
-                                    <f:facet name="filter">
-                                        <p:inputText label="Estado"/>
-                                    </f:facet>
                                     <h:outputText value="#{gestion.estadoStr}"/>
                                 </p:column>
-
+                                <p:column headerText="Usuario">
+                                    <h:outputText value="#{gestion.usuario.usuarioNombre})"/>
+                                </p:column>
+                                <p:column headerText="Fecha Hora">
+                                    <h:outputText value="#{gestion.fechaHoraCrea}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
                                 <p:column headerText="Descripción">
-                                    <f:facet name="filter">
-                                        <p:inputText label="Descripción" />
-                                    </f:facet>
                                     <h:outputText value="#{gestion.descripcion}"/>
                                 </p:column>
-
                             </p:dataTable>
                         </p:panel>
 

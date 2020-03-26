@@ -39,7 +39,7 @@ public final class GsSolicitudBean extends Url {
     private GsSolicitud objeto;
     private List<GsSolicitud> registros;
     private LazyDataModel<GsSolicitud> lazyRegistro;
-    
+
     private GsGestion gsGestion;
     private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
 
@@ -162,7 +162,7 @@ public final class GsSolicitudBean extends Url {
     }
 
     public void crear() {
-        
+
         super.setAccion(ACCION_CREAR);
         getGsSolicitudServicio().Accion(this);
         RequestContext.getCurrentInstance().reset("frmCrear");
@@ -197,7 +197,14 @@ public final class GsSolicitudBean extends Url {
         }
         procesoFinal();
     }
-    
+
+    public void borrar(int id) {
+        getObjeto().setId(id);
+        super.setAccion(ACCION_BORRAR);
+        getGsSolicitudServicio().Accion(this);
+        procesoFinal();
+    }
+
     public void gestionar(int id) {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_LISTAR);
@@ -208,53 +215,38 @@ public final class GsSolicitudBean extends Url {
         RequestContext.getCurrentInstance().execute("PF('dialogoGestionar').show()");
         procesoFinal();
     }
-    
+
     public void crearGestion() {
-        
-        // 2020-03-25 jyperez se adiciona validación de registros de gestión para verificar si se tiene un regisotr resuelto o rechazado.
-        // esto para evitar que se vuelva a generar un registro
         int activarGestion = 0;
         if (objeto.getListaGsGestiones() != null) {
-            for(GsGestion gs: objeto.getListaGsGestiones()) {
+            for (GsGestion gs : objeto.getListaGsGestiones()) {
                 if (gs.getEstado() == GsGestion.ESTADO_RESUELTO || gs.getEstado() == GsGestion.ESTADO_RECHAZADO) {
                     activarGestion = 1;
                 }
             }
         }
         if (activarGestion != 0) {
-            this.addMensaje("La solicitud se encuentra gestionada");
-            gestionar(objeto.getId());
-        }
-        else {
+            this.addError("La solicitud ya finalizo su gestión");
+        } else {
             super.setAccion(ACCION_ADICIONAL_2);
             super.setDoAccion(ACCION_CREAR);
             getGsSolicitudServicio().Accion(this);
             RequestContext.getCurrentInstance().reset("frmCrearGestion");
             RequestContext.getCurrentInstance().update("frmCrearGestion");
             RequestContext.getCurrentInstance().execute("PF('dialogoCrearGestion').show()");
-            //RequestContext.getCurrentInstance().update("frmCrearGestion");
-            procesoFinal();
         }
+        procesoFinal();
     }
 
     public void guardarGestion() {
-        // 2020-03-25 jyperez
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_GUARDAR);
         getGsSolicitudServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoCrearGestion').hide();");
-            // hacemos llamado a la función que invoca la carga del formulario anterior.
-            gestionar(objeto.getId());
-        }else{
-            procesoFinal();
+            RequestContext.getCurrentInstance().reset("frmGestionar");
+            RequestContext.getCurrentInstance().update("frmGestionar");
         }
-    }
-
-    public void borrar(int id) {
-        getObjeto().setId(id);
-        super.setAccion(ACCION_BORRAR);
-        getGsSolicitudServicio().Accion(this);
         procesoFinal();
     }
 
@@ -267,16 +259,29 @@ public final class GsSolicitudBean extends Url {
                 case Url.ACCION_CREAR:
                 case Url.ACCION_EDITAR:
                     crearLog(getObjeto().toString());
-                    //RequestContext.getCurrentInstance().update("frmZonas");
+                    RequestContext.getCurrentInstance().update("frmSolicitudes");
                     break;
                 case Url.ACCION_LISTAR:
                     crearLog(getObjeto().toString());
+                    break;
+                case Url.ACCION_ADICIONAL_2:
+                    switch (getDoAccion()) {
+                        case Url.ACCION_LISTAR:
+                            RequestContext.getCurrentInstance().update("frmSolicitudes");
+                            break;
+                        case Url.ACCION_CREAR:
+                            RequestContext.getCurrentInstance().update("frmSolicitudes");
+                            break;
+                        case Url.ACCION_GUARDAR:
+                            RequestContext.getCurrentInstance().update("frmSolicitudes");
+                            break;
+                    }
                     break;
             }
         }
         generarMensajes();
     }
-    
+
     public void descargarAdjunto(GsAdjunto adjunto) {
         String rutaCompleta = adjunto.getRuta() + adjunto.getArchivo();
         try {
@@ -306,13 +311,12 @@ public final class GsSolicitudBean extends Url {
             output.close();
             fc.responseComplete();
         } catch (Exception e) {
-            //2020-03-25 jyperez se adiciona mensaje para mostrar errores
-            this.addMensaje("Ocurrio un error al descargar el archivo");
+            this.addError("Ocurrio un error al intentar descargar el archivo");
             gestionar(objeto.getId());
-            
         }
+        procesoFinal();
     }
-    
+
     public String getUbicacionRecursiva(int id) {
         String ubicacionStr = "";
         Ubicacion _municipio = ubicacionesRecursiva.get(id);

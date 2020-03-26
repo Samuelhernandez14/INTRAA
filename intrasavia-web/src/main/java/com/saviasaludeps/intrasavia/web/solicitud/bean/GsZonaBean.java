@@ -41,7 +41,7 @@ public class GsZonaBean extends Url {
 
     private List<Ubicacion> ubicaciones;
     private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
-    
+
     private List<Usuario> usuarios;
 
     public GsZonaBean() {
@@ -250,8 +250,8 @@ public class GsZonaBean extends Url {
         getGsZonaServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoZonaUsuarioCrear').hide();");
-            //2020-03-25 jyperez adicionamos la actualización de la lista nuevamente
-            listarUsuarios(getObjeto().getId());
+            RequestContext.getCurrentInstance().reset("frmZonaUsuarios");
+            RequestContext.getCurrentInstance().update("frmZonaUsuarios");
         } else {
             procesoFinal();
         }
@@ -274,9 +274,9 @@ public class GsZonaBean extends Url {
         getGsZonaServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoZonaUsuarioEditar').hide();");
-            //2020-03-25 jyperez adicionamos la actualización de la lista nuevamente
-            listarUsuarios(getObjeto().getId());
-        }else {
+            RequestContext.getCurrentInstance().reset("frmZonaUsuarios");
+            RequestContext.getCurrentInstance().update("frmZonaUsuarios");
+        } else {
             procesoFinal();
         }
     }
@@ -286,6 +286,8 @@ public class GsZonaBean extends Url {
         super.setDoAccion(ACCION_BORRAR);
         setZonaUsuario(new GsZonaUsuario(id));
         getGsZonaServicio().Accion(this);
+        RequestContext.getCurrentInstance().reset("frmZonaUsuarios");
+        RequestContext.getCurrentInstance().update("frmZonaUsuarios");
         procesoFinal();
     }
 
@@ -316,7 +318,6 @@ public class GsZonaBean extends Url {
                             crearLog(getAccionStr(getDoAccion()) + " ZonaUsuario", getZonaUsuario().toString());
                             break;
                         case Url.ACCION_BORRAR:
-                            listarUsuarios(objeto.getId());
                             crearLog(getAccionStr(getDoAccion()) + " ZonaUsuario", getZonaUsuario().toString());
                             break;
                     }
@@ -353,7 +354,7 @@ public class GsZonaBean extends Url {
         }
         return ubicacionesFiltradas;
     }
-    
+
     public List<Usuario> completarUsuario(String query) {
         getGsZonaServicio().consultaUsuariosCarga(this, query);
         return getUsuarios();

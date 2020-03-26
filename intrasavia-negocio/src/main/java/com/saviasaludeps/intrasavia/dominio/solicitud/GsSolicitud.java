@@ -293,15 +293,6 @@ public class GsSolicitud implements Serializable {
     }
 
     public String getColorVencimiento() {
-        establecerColorVencimiento();
-        return colorVencimiento;
-    }
-
-    public void setColorVencimiento(String colorVencimiento) {
-        this.colorVencimiento = colorVencimiento;
-    }
-
-    private void establecerColorVencimiento() {
         try {
             SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
             String strFechaActal = simpleDateFormat.format(new Date());
@@ -315,9 +306,14 @@ public class GsSolicitud implements Serializable {
             } else {
                 colorVencimiento = "green";
             }
-        } catch (Exception e) {
+        } catch (ParseException e) {
 
         }
+        return colorVencimiento;
+    }
+
+    public void setColorVencimiento(String colorVencimiento) {
+        this.colorVencimiento = colorVencimiento;
     }
 
     public List<GsAdjunto> getListaGsAdjuntos() {

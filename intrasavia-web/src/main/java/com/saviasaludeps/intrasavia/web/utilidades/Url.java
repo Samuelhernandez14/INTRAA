@@ -421,7 +421,7 @@ public class Url {
                             ip,
                             ip,
                             emp.getNit() + " - " + emp.getNombreComercial(),
-                            usu.getUsuario() + " - " + usu.getNombre(),
+                            usu.getUsuarioNombre(),
                             usu.getEmpresa().getNit() + " - " + usu.getEmpresa().getNombreComercial()
                     )
             );
@@ -450,7 +450,7 @@ public class Url {
                             ip,
                             ip,
                             emp.getNit() + " - " + emp.getNombreComercial(),
-                            usu.getUsuario() + " - " + usu.getNombre(),
+                            usu.getUsuarioNombre(),
                             usu.getEmpresa().getNit() + " - " + usu.getEmpresa().getNombreComercial()
                     )
             );

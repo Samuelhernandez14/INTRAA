@@ -30,7 +30,7 @@ public class GsZonaServicioImpl extends AccionesBO implements GsZonaServicioIfac
     private UbicacionRemoto getUbicacionRemoto() throws Exception {
         return (UbicacionRemoto) RemotoEJB.getEJBRemoto("UbicacionServicio", UbicacionRemoto.class.getName());
     }
-    
+
     private UsuarioRemoto getUsuarioRemoto() throws Exception {
         return (UsuarioRemoto) RemotoEJB.getEJBRemoto("UsuarioServicio", UsuarioRemoto.class.getName());
     }
@@ -158,6 +158,7 @@ public class GsZonaServicioImpl extends AccionesBO implements GsZonaServicioIfac
                         bean.auditoriaGuardar(bean.getZonaUsuario());
                         bean.getZonaUsuario().setId(getGsZonaRemoto().insertarUsuario(bean.getZonaUsuario()));
                         bean.addMensaje("Se creo un registro de manera exitosa");
+                        bean.getObjeto().setListaGsZonaUsuarios(getGsZonaRemoto().consultarUsuarios(bean.getObjeto().getId()));
                     } catch (Exception e) {
                         bean.addError(e.getMessage());
                     }
@@ -173,10 +174,12 @@ public class GsZonaServicioImpl extends AccionesBO implements GsZonaServicioIfac
                     bean.auditoriaModificar(bean.getZonaUsuario());
                     getGsZonaRemoto().actualizarUsuario(bean.getZonaUsuario());
                     bean.addMensaje("Se actualizó el registro de manera exitosa");
+                    bean.getObjeto().setListaGsZonaUsuarios(getGsZonaRemoto().consultarUsuarios(bean.getObjeto().getId()));
                     break;
                 case ACCION_BORRAR:
                     try {
                         bean.setZonaUsuario(getGsZonaRemoto().eliminarUsuario(bean.getZonaUsuario().getId()));
+                        bean.getObjeto().setListaGsZonaUsuarios(getGsZonaRemoto().consultarUsuarios(bean.getObjeto().getId()));
                         bean.addMensaje("Se eliminó un registro de manera exitosa");
                     } catch (Exception e) {
                         bean.addError(e.getMessage());
@@ -202,11 +205,13 @@ public class GsZonaServicioImpl extends AccionesBO implements GsZonaServicioIfac
     private void cargas(GsZonaBean bean) {
         try {
             switch (bean.getAccion()) {
-                case Url.ACCION_LISTAR:break;
+                case Url.ACCION_LISTAR:
+                    break;
                 case Url.ACCION_VER:
                     break;
                 case Url.ACCION_CREAR:
-                case Url.ACCION_EDITAR:break;
+                case Url.ACCION_EDITAR:
+                    break;
                 default:
                     break;
             }
@@ -224,7 +229,7 @@ public class GsZonaServicioImpl extends AccionesBO implements GsZonaServicioIfac
 
         }
     }
-    
+
     @Override
     public void consultaUsuariosCarga(GsZonaBean bean, String query) {
         try {

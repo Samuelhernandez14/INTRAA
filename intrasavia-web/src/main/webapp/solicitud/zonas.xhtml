@@ -192,7 +192,7 @@
 
                             <p:toolbar>
                                 <f:facet name="left" >
-                                    <span title="#{gsZonaBean.modulo.descripcion}">#{gsZonaBean.modulo.nombre}</span>
+                                    <span title="#{gsZonaBean.objeto.descripcion}">Zona Usuario: #{gsZonaBean.objeto.nombre}</span>
                                 </f:facet>
                                 <f:facet name="right">
                                     <p:commandButton rendered="#{gsZonaBean.accionAdicional1}" title="Crear" actionListener="#{gsZonaBean.crearUsuario}" icon="ui-icon-document"/>
@@ -200,22 +200,19 @@
                             </p:toolbar>
                         </p:panelGrid>
                         <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="usuario" value="#{gsZonaBean.objeto.listaGsZonaUsuarios}" rowKey="#{usuario.id}"
-                                     rows="#{gsZonaBean.tamanoPagina}" paginator="true" reflow="true"
-                                     currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
-                                     paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                                     rowsPerPageTemplate="5,10,30,50,100" 
+                                     rows="#{gsZonaBean.tamanoPagina}" reflow="true"
                                      emptyMessage="No se encontraron registros">
-                            <p:column headerText="Usuario" sortBy="#{usuario.usuario.usuario}" filterBy="#{usuario.usuario.usuario}">
+                            <p:column headerText="Usuario">
                                 <h:outputText value="#{usuario.usuario.usuario}"/>
                             </p:column>
-                            <p:column headerText="Nombre Usuario" sortBy="#{usuario.usuario.nombre}" filterBy="#{usuario.usuario.nombre}">
+                            <p:column headerText="Nombre Usuario">
                                 <h:outputText value="#{usuario.usuario.nombre}"/>
                             </p:column>
-                            <p:column headerText="Activo" sortBy="#{usuario.activo}" filterBy="#{usuario.activo}">
+                            <p:column headerText="Activo">
                                 <h:outputText value="#{usuario.activoStr}"/>
                             </p:column>
                             <p:column headerText="Gestiones">
-                                <h:outputText value="#{usuario.gestiones}"/>
+                                <h:outputText value="#{usuario.gestionesStr}"/>
                             </p:column>
                             <p:column style="text-align: center;">
                                 <f:facet name="header">
@@ -235,7 +232,7 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-            
+
             <p:dialog header="Crear Usuario" widgetVar="dialogoZonaUsuarioCrear" appendTo="@(body)" modal="true">
                 <h:form id="frmZonaUsuarioCrear">
                     <p:panelGrid id="panelZonaUsuarioCrear">
@@ -254,7 +251,16 @@
                                 <p:outputLabel value="Activo" style="font-weight:bold" for="activo" />
                             </p:column>
                             <p:column colspan="3">
-                                <p:inputSwitch id="activo" value="#{gsZonaBean.zonaUsuario.activo}" onLabel="Activo" offLabel="Inactivo" required="true" />
+                                <p:selectBooleanButton id="activo" value="#{gsZonaBean.zonaUsuario.activo}" onLabel="SI" offLabel="NO" onIcon="pi pi-check" offIcon="pi pi-times" rendered="true"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Gestiones" style="font-weight:bold" />
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectBooleanButton value="#{gsZonaBean.zonaUsuario.gestion01}" onLabel="#{gsZonaBean.zonaUsuario.getGestionNombre(0)}" offLabel="#{gsZonaBean.zonaUsuario.getGestionNombre(0)}" onIcon="pi pi-check" offIcon="pi pi-times"/>
+                                <p:selectBooleanButton value="#{gsZonaBean.zonaUsuario.gestion02}" onLabel="#{gsZonaBean.zonaUsuario.getGestionNombre(1)}" offLabel="#{gsZonaBean.zonaUsuario.getGestionNombre(1)}" onIcon="pi pi-check" offIcon="pi pi-times"/>
                             </p:column>
                         </p:row>
                         <f:facet name="footer">
@@ -286,7 +292,16 @@
                                 <p:outputLabel value="Activo" style="font-weight:bold" for="activo" />
                             </p:column>
                             <p:column colspan="3">
-                                <p:inputSwitch id="activo" value="#{gsZonaBean.zonaUsuario.activo}" onLabel="Activo" offLabel="Inactivo" required="true" />
+                                <p:selectBooleanButton id="activo" value="#{gsZonaBean.zonaUsuario.activo}" onLabel="SI" offLabel="NO" onIcon="pi pi-check" offIcon="pi pi-times" required="true"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Gestiones" style="font-weight:bold" />
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectBooleanButton value="#{gsZonaBean.zonaUsuario.gestion01}" onLabel="#{gsZonaBean.zonaUsuario.getGestionNombre(0)}" offLabel="#{gsZonaBean.zonaUsuario.getGestionNombre(0)}" onIcon="pi pi-check" offIcon="pi pi-times"/>
+                                <p:selectBooleanButton value="#{gsZonaBean.zonaUsuario.gestion02}" onLabel="#{gsZonaBean.zonaUsuario.getGestionNombre(1)}" offLabel="#{gsZonaBean.zonaUsuario.getGestionNombre(1)}" onIcon="pi pi-check" offIcon="pi pi-times"/>
                             </p:column>
                         </p:row>
                         <f:facet name="footer">

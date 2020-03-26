@@ -137,7 +137,6 @@ public class GsGestionServicio extends GenericoServicio implements GsGestionLoca
         return obj;
     }
 
-
     public static GsGestiones castNegocioEntidad(GsGestion obj) {
         GsGestiones per = new GsGestiones();
         per.setId(obj.getId());

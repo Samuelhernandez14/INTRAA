@@ -464,7 +464,7 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
         }
         //Consultar Lista de Usuarios
         if (zonas != null) {
-            List<GsZonaUsuarios> listaUsuarios = new ArrayList();
+            List<GsZonaUsuarios> listaUsuarios;
             try {
                 String strQuery3 = "FROM GsZonaUsuarios AS zu "
                         + " WHERE zu.gsZonasId.id = :zonasId";
@@ -480,7 +480,7 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
             String strQuery4 = "FROM GsAsignacionUsuarios"
                     + " WHERE tipoSolicitud = :tipoSolicitud"
                     + " AND ubicacionesId = :ubicacionesId";
-            GsAsignacionUsuarios perUsu = null;
+            GsAsignacionUsuarios perUsu;
             try {
                 Query query4 = getEntityManager().createQuery(strQuery4);
                 query4.setParameter("tipoSolicitud", tipoSolicitud);
