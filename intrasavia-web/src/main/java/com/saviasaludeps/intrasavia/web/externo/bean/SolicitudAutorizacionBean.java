@@ -434,7 +434,7 @@ public class SolicitudAutorizacionBean extends Url {
 //        this.getObjeto().setGsZona(new GsZona());
 //        this.getObjeto().setGsAfiliado(new GsAfiliado());
         this.getObjeto().setUsuario(new Usuario());
-        this.getObjeto().setTramiteInterno("No");
+        this.getObjeto().setTramiteInterno("NO APLICA");
         this.getObjeto().setListaGsAdjuntos(new ArrayList<>());
         this.getObjeto().setEnviarMensaje(false);
         this.getObjeto().setEnviarCorreo(false);
