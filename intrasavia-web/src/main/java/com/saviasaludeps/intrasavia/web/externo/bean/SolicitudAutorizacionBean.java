@@ -481,35 +481,40 @@ public class SolicitudAutorizacionBean extends Url {
     }
 
     public boolean validarDocumento() {
-        boolean esValido = true;
+        boolean esValido = false;
 
-        if (archivoDocumento == null || archivoDocumento.getFileName() == null) {
-            esValido = false;
+        for (GsAdjunto adjunto : this.objeto.getListaGsAdjuntos()) {
+            if (adjunto.getTipo() == GsAdjunto.TIPO_ADJUNTO_DOCUMENTO) {
+                esValido = true;
+                break;
+            }
+        }
+        
+        return esValido;
+    }
+
+    public boolean validarHistoriaClinica() {
+        boolean esValido = false;
+
+        for (GsAdjunto adjunto : this.objeto.getListaGsAdjuntos()) {
+            if (adjunto.getTipo() == GsAdjunto.TIPO_ADJUNTO_HISTORIA_CLINICA) {
+                esValido = true;
+                break;
+            }
         }
 
         return esValido;
     }
 
-    public boolean validarHistoriaClinica() {
-        boolean esValido = true;
-
-//        if (!objeto.getTramiteInterno()) {
-            if (archivoHistoriaClini == null || archivoHistoriaClini.getFileName() == null) {
-                esValido = false;
-            }
-//        }
-
-        return esValido;
-    }
-
     public boolean validarFormulaMedica() {
-        boolean esValido = true;
+        boolean esValido = false;
 
-//        if (!objeto.getTramiteInterno()) {
-            if (archivoFormula == null || archivoFormula.getFileName() == null) {
-                esValido = false;
+        for (GsAdjunto adjunto : this.objeto.getListaGsAdjuntos()) {
+            if (adjunto.getTipo() == GsAdjunto.TIPO_ADJUNTO_ORDEN_SERVICIO) {
+                esValido = true;
+                break;
             }
-//        }
+        }
 
         return esValido;
     }
