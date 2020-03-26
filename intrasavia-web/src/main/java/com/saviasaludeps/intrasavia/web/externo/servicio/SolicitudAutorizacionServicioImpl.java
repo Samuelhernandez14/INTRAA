@@ -30,6 +30,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
 import com.saviasaludeps.intrasavia.web.utilidades.Util;
 import com.saviasaludeps.intrasavia.web.utilidades.Validacion;
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
 import java.util.Calendar;
@@ -180,6 +181,9 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
             if (idAfiliado != 0 && idSolicitud != 0 && guardoAdjunto) {
                 bean.addMensaje("El registro se guardo correctamente con el identificador de radicado: ".concat(idSolicitud.toString()));
             }
+        } catch(FileNotFoundException ex) {
+            Logger.getLogger(SolicitudAutorizacionServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+            bean.addError("Error al subir un adjunto. " + ex.getMessage());
         } catch (Exception ex) {
             Logger.getLogger(SolicitudAutorizacionServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
             bean.addError("Se presento un error al momento de guardar.");

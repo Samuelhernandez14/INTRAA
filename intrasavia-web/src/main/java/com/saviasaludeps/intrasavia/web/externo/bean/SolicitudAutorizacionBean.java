@@ -370,9 +370,13 @@ public class SolicitudAutorizacionBean extends Url {
         super.setAccion(ACCION_GUARDAR);
         this.setIpTerminalCrea(obtenerIpPeticion());
         getSolicitudAutorizacionServicio().Accion(this);
-        mensajeRadicado = "La solicitud se radicó exitosamente con el número: " + this.getMensajes().get(0).substring(this.getMensajes().get(0).indexOf(":") + 1, this.getMensajes().get(0).length());
+        if (!super.isError()) {
+            mensajeRadicado = "La solicitud se radicó exitosamente con el número: " + this.getMensajes().get(0).substring(this.getMensajes().get(0).indexOf(":") + 1, this.getMensajes().get(0).length());
+        } else {
+            RequestContext.getCurrentInstance().execute("cerrarMensaje('mensajeRadi');");
+        }
         limpiarFormulario();
-        procesoFinal();
+        procesoFinal();        
     }
 
     public String getTipoDocumento(int id) {
