@@ -167,6 +167,12 @@
                             <p:outputLabel id="txtMensaje" class="texto-radicado" value="#{solicitudAutorizacionBean.mensajeRadicado}"/>
                         </div>
                     </div>
+                    <p:panelGrid  columns="4" id="panelDatosEncontradosAfiliado" 
+                                  style="margin-top: 20px; width: 100%;" 
+                                  layout="grid" 
+                                  styleClass="ui-fluid" 
+                                  columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" 
+                                  rendered="#{solicitudAutorizacionBean.habilitarSeccionResultados}">
                     <p:panelGrid id="panelDatosEncontradosAfiliado" style="margin-top: 20px; width: 100%;" 
                                  rendered="#{solicitudAutorizacionBean.habilitarSeccionResultados}"
                                  columns="2" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4">
@@ -276,7 +282,7 @@
                                 <p:spacer width="10" height="0"/>
                                 <p:commandButton id="cmdDocumento" icon="ui-icon-close" 
                                                  action="#{solicitudAutorizacionBean.borrarArchivo(solicitudAutorizacionBean.tipoAdjuntoDocumento)}"
-                                                 style="#{solicitudAutorizacionBean.mostrarBorrarDocumento ?  'display: initial;' : 'display: none;'}"
+                                                 style="#{solicitudAutorizacionBean.mostrarBorrarDocumento ?  'display: initial;' : 'display: none;'} width: 30px"
                                                  update="lblDocumento cmdDocumento"/>
                             </p:row>
                         </p:column>
@@ -300,7 +306,7 @@
                                 <p:spacer width="10" height="0"/>
                                 <p:commandButton id="cmdHistoria" icon="ui-icon-close" 
                                                  action="#{solicitudAutorizacionBean.borrarArchivo(solicitudAutorizacionBean.tipoAdjuntoHistoria)}"
-                                                 style="#{solicitudAutorizacionBean.mostrarBorrarHistoriaClini ?  'display: initial;' : 'display: none;'}"
+                                                 style="#{solicitudAutorizacionBean.mostrarBorrarHistoriaClini ?  'display: initial;' : 'display: none;'} width: 30px"
                                                  update="lblHistoria cmdHistoria"/>
                             </p:row>
                         </p:column>
@@ -328,7 +334,7 @@
                                 <p:spacer width="10" height="0"/>
                                 <p:commandButton id="cmdFormula" icon="ui-icon-close" 
                                                  action="#{solicitudAutorizacionBean.borrarArchivo(solicitudAutorizacionBean.tipoAdjuntoFormula)}" 
-                                                 style="#{solicitudAutorizacionBean.mostrarBorrarFormula ? 'display: initial;' : 'display: none;'}"
+                                                 style="#{solicitudAutorizacionBean.mostrarBorrarFormula ? 'display: initial;' : 'display: none;'} width: 30px"
                                                  update="lblFormula cmdFormula"/>
                             </p:row>
                         </p:column>
@@ -352,7 +358,7 @@
                     <p:panelGrid id="panelDatosEditablesAfiliadoBotones" rendered="#{solicitudAutorizacionBean.habilitarSeccionResultados}" style="width: 100%;">
                         <p:row>
                             <p:column colspan="6" style="text-align: center">
-                                <p:commandButton immediate="true" action="#{solicitudAutorizacionBean.limpiarFormulario()}" value="Limpiar" style="margin-left: 5px;"/>
+                                <p:commandButton immediate="true" oncomplete="cerrarMensaje('mensajeRadi');" action="#{solicitudAutorizacionBean.limpiarFormulario()}" value="Limpiar" style="margin-left: 5px;"/>
                                 <p:commandButton action="#{solicitudAutorizacionBean.guardarAfiliado()}"   
                                                  value="Guardar" 
                                                  style="margin-left: 5px;"/>
