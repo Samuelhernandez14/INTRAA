@@ -28,9 +28,9 @@ public class GsZonaUsuario extends Auditoria {
     private boolean gestion10 = false;
 
     String arregloGestiones[] = {
+        "",
         "Afiliación",
         "Autorización",
-        "",
         "",
         "",
         "",
@@ -70,34 +70,34 @@ public class GsZonaUsuario extends Auditoria {
     public String getGestionesStr() {
         String str = "";
         if(isGestion01()){
-            str += "" + arregloGestiones[0];
+            str += "" + arregloGestiones[1];
         }
         if(isGestion02()){
-            str += ((str.isEmpty())?"":" - ") + arregloGestiones[1];
-        }
-        if(isGestion03()){
             str += ((str.isEmpty())?"":" - ") + arregloGestiones[2];
         }
-        if(isGestion04()){
+        if(isGestion03()){
             str += ((str.isEmpty())?"":" - ") + arregloGestiones[3];
         }
-        if(isGestion05()){
+        if(isGestion04()){
             str += ((str.isEmpty())?"":" - ") + arregloGestiones[4];
         }
-        if(isGestion06()){
+        if(isGestion05()){
             str += ((str.isEmpty())?"":" - ") + arregloGestiones[5];
         }
-        if(isGestion07()){
+        if(isGestion06()){
             str += ((str.isEmpty())?"":" - ") + arregloGestiones[6];
         }
-        if(isGestion08()){
+        if(isGestion07()){
             str += ((str.isEmpty())?"":" - ") + arregloGestiones[7];
         }
-        if(isGestion09()){
+        if(isGestion08()){
             str += ((str.isEmpty())?"":" - ") + arregloGestiones[8];
         }
-        if(isGestion10()){
+        if(isGestion09()){
             str += ((str.isEmpty())?"":" - ") + arregloGestiones[9];
+        }
+        if(isGestion10()){
+            str += ((str.isEmpty())?"":" - ") + arregloGestiones[10];
         }
         return str;
     }
