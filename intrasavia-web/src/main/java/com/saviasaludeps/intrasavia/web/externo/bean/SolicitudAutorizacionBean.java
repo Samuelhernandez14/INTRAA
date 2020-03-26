@@ -330,7 +330,7 @@ public class SolicitudAutorizacionBean extends Url {
 
     public void guardarAfiliado() {
 
-        boolean mostrarMensaje = false;
+        boolean mostrarMensaje = false; 
 
         if (!validarExistenciaUnTelefono()) {
             mostrarMensaje = true;
