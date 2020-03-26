@@ -30,14 +30,15 @@ public class GsZonaUsuario extends Auditoria {
     String arregloGestiones[] = {
         "",
         "Afiliación",
-        "Autorización",
         "",
         "",
         "",
         "",
         "",
         "",
-        ""
+        "",
+        "",
+        "Autorización"
     };
 
     public GsZonaUsuario() {
