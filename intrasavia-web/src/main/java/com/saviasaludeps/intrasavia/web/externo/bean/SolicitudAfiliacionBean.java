@@ -298,6 +298,7 @@ public class SolicitudAfiliacionBean extends Url {
         if (!super.isError()) {
             switch (getAccion()) {
                 case ACCION_BUSCAR_AFILLIADO_SERVICE:
+                case ACCION_GUARDAR_AFILIADO_SERVICE:
                     RequestContext.getCurrentInstance().update("frmSolicitudAfiliado");
                     RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
                     RequestContext.getCurrentInstance().execute("abrirMensaje('mensajeRadi');");
@@ -371,7 +372,13 @@ public class SolicitudAfiliacionBean extends Url {
         super.setAccion(ACCION_GUARDAR_AFILIADO_SERVICE);
         this.setIpTerminalCrea( obtenerIpPeticion() );
         getSolicitudAfiliacionServicio().Accion(this);
-        mensajeRadicado = "La solicitud se radicó exitosamente con el número: " + this.getMensajes().get(0).substring(this.getMensajes().get(0).indexOf(":") + 1, this.getMensajes().get(0).length());
+        if (!super.isError()) {
+             mensajeRadicado = "La solicitud se radicó exitosamente con el número: "
+                    + this.getMensajes().get(0).substring(this.getMensajes().get(0).indexOf(":") + 1,
+                            this.getMensajes().get(0).length());
+        } else {
+            RequestContext.getCurrentInstance().execute("cerrarMensaje('mensajeRadi');");
+        }
         limpiarFormularioBusqueda();
         limpiarFormulario();
         procesoFinal();

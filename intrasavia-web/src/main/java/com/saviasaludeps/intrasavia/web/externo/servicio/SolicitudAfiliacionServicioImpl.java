@@ -156,7 +156,7 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
                 gsAdjunto.setArchivo(nombre);
                 gsAdjunto.setGsSolicitud(new GsSolicitud(idSolicitud));
                 gsAdjunto.setRuta(rutaDescarga);
-                boolean esGuardado = guardarAdjuntoEnSistema(rutaDescarga, nombre, gsAdjunto.getAdjuntoStream());
+                boolean esGuardado = guardarAdjuntoEnSistema(rutaDescarga, nombre, gsAdjunto.getAdjuntoStream(), bean);
                 if (esGuardado) {
                     getGsAdjuntoRemoto().insertar(gsAdjunto);
                 }else{
@@ -194,7 +194,7 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
     }
     
     
-    private boolean guardarAdjuntoEnSistema(String ruta, String nombre, InputStream adjuntoStream) {
+    private boolean guardarAdjuntoEnSistema(String ruta, String nombre, InputStream adjuntoStream, SolicitudAfiliacionBean bean) {
         boolean esArchivoGuardado = false;
         OutputStream destino = null;
         try {
@@ -205,8 +205,10 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
             IOUtils.closeQuietly(destino);
             esArchivoGuardado = true;
         } catch (FileNotFoundException ex) {
+            bean.addError("Error al subir un adjunto " + ex.getMessage());
             Logger.getLogger(SolicitudAfiliacionServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
         } catch (IOException ex) {
+            bean.addError("Error al subir un adjunto " + ex.getMessage());
             Logger.getLogger(SolicitudAfiliacionServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {
