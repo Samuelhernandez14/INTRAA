@@ -469,11 +469,10 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
                 String strQuery3 = "FROM GsZonaUsuarios AS zu "
                         + " WHERE zu.gsZonasId.id = :zonasId";
                 if(tipoSolicitud == GsSolicitud.TIPO_SOLICITUD_AFILIACION){
-                    
+                    strQuery3 += " AND zu.gestion01 = 1";
                 }else if(tipoSolicitud == GsSolicitud.TIPO_SOLICITUD_AUTORIZACION){
-                    
-                }
-                strQuery3 += "";
+                    strQuery3 += " AND zu.gestion10 = 1";
+                }                
                 listaUsuarios = getEntityManager().createQuery(strQuery3)
                         .setParameter("zonasId", zonas.getId())
                         .getResultList();
