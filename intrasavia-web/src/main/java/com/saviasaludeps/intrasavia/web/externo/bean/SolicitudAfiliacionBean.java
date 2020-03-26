@@ -319,6 +319,7 @@ public class SolicitudAfiliacionBean extends Url {
     }
 
     public void buscarAfiliadoServicio() {
+        this.setMensajeRadicado("");
         limpiarDatosEncontrados();
         limpiarFormularioDatosInsertar();
         super.setAccion(ACCION_BUSCAR_AFILLIADO_SERVICE);

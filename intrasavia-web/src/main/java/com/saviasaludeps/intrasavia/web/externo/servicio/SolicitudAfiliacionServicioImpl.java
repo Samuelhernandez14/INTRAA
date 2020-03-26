@@ -277,7 +277,7 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
                 notificacion.setGsSolicitudesId(new GsSolicitud(idSolicitud));
                 notificacion.setEncabezado("Notificación Afiliación ");
                 notificacion.setDetalle("Se ha reportado nueva solicitud  :  " + idSolicitud);
-                getGsNotificacionRemoto().insertar(notificacion);
+                    getGsNotificacionRemoto().insertar(notificacion);
             }
             if (bean.getNotificacionCorreo()) {
                 notificacion.setId(null);
