@@ -19,6 +19,7 @@ import com.saviasaludeps.intrasavia.ejb.entidades.GsSolicitudes;
 import com.saviasaludeps.intrasavia.ejb.entidades.GsZonaUsuarios;
 import com.saviasaludeps.intrasavia.ejb.entidades.GsZonas;
 import com.saviasaludeps.intrasavia.ejb.entidades.Usuarios;
+import com.saviasaludeps.intrasavia.ejb.servicios.administracion.UbicacionServicio;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsSolicitudRemoto;
 import java.util.ArrayList;
 import java.util.Date;
@@ -88,8 +89,9 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
                         case "estado":
                             strQuery += " AND s.estado = " + e.getValue() + " ";
                             break;
-                        case "usuarioAtiende":
-                            strQuery += " AND s.usuarioAtiende LIKE '%" + e.getValue() + "%' ";
+                        case "usuario.nombre":
+                            strQuery += " AND (s.usuariosId.usuario LIKE '%" + e.getValue() + "%' "
+                                    + " OR s.usuariosId.nombre LIKE '%" + e.getValue() + "%') ";
                             break;
                     }
                 }
@@ -166,8 +168,9 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
                         case "estado":
                             strQuery += " AND s.estado = " + e.getValue() + " ";
                             break;
-                        case "usuarioAtiende":
-                            strQuery += " AND s.usuarioAtiende LIKE '%" + e.getValue() + "%' ";
+                        case "usuario.nombre":
+                            strQuery += " AND (s.usuariosId.usuario LIKE '%" + e.getValue() + "%' "
+                                    + " OR s.usuariosId.nombre LIKE '%" + e.getValue() + "%') ";
                             break;
                     }
                 }
@@ -279,17 +282,22 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
         obj.setId(per.getId());
         //Afiliado
         if (per.getGsAfiliadosId() != null) {
-            obj.setGsAfiliado(
-                    new GsAfiliado(
-                            per.getGsAfiliadosId().getId(),
-                            per.getGsAfiliadosId().getDocumentoTipo(),
-                            per.getGsAfiliadosId().getDocumentoNumero(),
-                            per.getGsAfiliadosId().getPrimerNombre(),
-                            per.getGsAfiliadosId().getSegundoNombre(),
-                            per.getGsAfiliadosId().getPrimerApellido(),
-                            per.getGsAfiliadosId().getSegundoApellido()
-                    )
+            GsAfiliado afil = new GsAfiliado(
+                    per.getGsAfiliadosId().getId(),
+                    per.getGsAfiliadosId().getDocumentoTipo(),
+                    per.getGsAfiliadosId().getDocumentoNumero(),
+                    per.getGsAfiliadosId().getPrimerNombre(),
+                    per.getGsAfiliadosId().getSegundoNombre(),
+                    per.getGsAfiliadosId().getPrimerApellido(),
+                    per.getGsAfiliadosId().getSegundoApellido()
             );
+//            if (per.getGsAfiliadosId().getResidenciaUbicacionesId() != null) {
+//                afil.setResidenciaUbicacion(UbicacionServicio.castEntidadNegocio(per.getGsAfiliadosId().getResidenciaUbicacionesId()));
+//            }
+//            if (per.getGsAfiliadosId().getAtencionUbicacionesId() != null) {
+//                afil.setAtencionUbicacion(UbicacionServicio.castEntidadNegocio(per.getGsAfiliadosId().getAtencionUbicacionesId()));
+//            }
+            obj.setGsAfiliado(afil);
         } else {
             obj.setGsAfiliado(new GsAfiliado());
         }
@@ -468,11 +476,11 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
             try {
                 String strQuery3 = "FROM GsZonaUsuarios AS zu "
                         + " WHERE zu.gsZonasId.id = :zonasId";
-                if(tipoSolicitud == GsSolicitud.TIPO_SOLICITUD_AFILIACION){
+                if (tipoSolicitud == GsSolicitud.TIPO_SOLICITUD_AFILIACION) {
                     strQuery3 += " AND zu.gestion01 = 1";
-                }else if(tipoSolicitud == GsSolicitud.TIPO_SOLICITUD_AUTORIZACION){
+                } else if (tipoSolicitud == GsSolicitud.TIPO_SOLICITUD_AUTORIZACION) {
                     strQuery3 += " AND zu.gestion10 = 1";
-                }                
+                }
                 listaUsuarios = getEntityManager().createQuery(strQuery3)
                         .setParameter("zonasId", zonas.getId())
                         .getResultList();
