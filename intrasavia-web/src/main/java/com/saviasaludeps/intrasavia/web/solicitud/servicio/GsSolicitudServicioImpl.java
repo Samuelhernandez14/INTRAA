@@ -93,7 +93,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
     
     private void listar(GsSolicitudBean bean) {
         try {
-            if (!bean.isAccionAdicional2()) {
+            if (!bean.isAccionAdicional1()) {
                 bean.getParamConsulta().setParametroConsulta3(bean.getConexion().getUsuario().getId());
             }
             bean.getParamConsulta().setCantidadRegistros(getGsSolicitudRemoto().consultarCantidadLista(bean.getParamConsulta()));

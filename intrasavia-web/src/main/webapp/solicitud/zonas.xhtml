@@ -19,12 +19,15 @@
                         <p:commandButton rendered="#{gsZonaBean.accionCrear}" title="Crear" actionListener="#{gsZonaBean.crear}" icon="ui-icon-document"/>
                     </f:facet>
                 </p:toolbar>
-                <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{gsZonaBean.lazyGsZona}" rowKey="#{obj.id}"
-                             rows="#{gsZonaBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                <p:dataTable var="obj" value="#{gsZonaBean.lazyGsZona}" paginator="true" rows="#{gsZonaBean.tamanoPagina}" 
+                             emptyMessage="No se encontraron registros"
                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                             rowsPerPageTemplate="5,10,30,50,100" 
-                             emptyMessage="No se encontraron registros">
+                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                             widgetVar="tablaWidget"
+                             scrollable="true"
+                             scrollWidth="100%"
+                             rowKey="#{obj.id}" reflow="true">
                     <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
                         <f:facet name="filter">
                             <p:inputText label="Nombre" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
