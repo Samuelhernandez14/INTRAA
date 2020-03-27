@@ -261,7 +261,6 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
             autorizacion.getGsAfiliado().setPrefijoMunicipio(afiliadoService.getPrefijoMunicipio());
             autorizacion.getGsAfiliado().setResidenciaUbicacion(getUbicacionRemoto().consultarMunicipiosPorPrefijo(afiliadoService.getPrefijoDepartamento(),
                     afiliadoService.getPrefijoMunicipio()));
-            autorizacion.getGsAfiliado().getResidenciaUbicacion().setId(Integer.SIZE);
             autorizacion.getGsAfiliado().setResidenciaDireccion(afiliadoService.getDireccion());
         } catch (Exception ex) {
             Logger.getLogger(SolicitudAutorizacionServicioImpl.class.getName()).log(Level.SEVERE, null, ex);

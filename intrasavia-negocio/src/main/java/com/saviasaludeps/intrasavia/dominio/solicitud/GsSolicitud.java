@@ -11,7 +11,9 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class GsSolicitud implements Serializable {
 
@@ -86,15 +88,47 @@ public class GsSolicitud implements Serializable {
         return tipo;
     }
 
-    public String getTipoStr() {
-        switch (tipo) {
-            case TIPO_SOLICITUD_AFILIACION:
-                return "Afiliacion";
-            case TIPO_SOLICITUD_AUTORIZACION:
-                return "Autorizacion";
-            default:
+    public String getTipoStr() { 
+          return GsSolicitud.getTipoStr(getTipo());
+    }
+    
+     public static String getTipoStr(int tipo) {
+         switch (tipo) {
+             case TIPO_SOLICITUD_AFILIACION:
+                 return "Afiliación";
+             case TIPO_SOLICITUD_AUTORIZACION:
+                 return "Autorización";
+             case TIPO_SOLICITUD_DESAFILIACION:
+                 return "Desafiliación";
+             case TIPO_SOLICITUD_ACTUALIZACION_DATOS:
+                 return "Actualización de datos";
+             case TIPO_SOLICITUD_PORTABILIDAD:
+                 return "Portabilidad";
+             case TIPO_SOLICITUD_MOVILIDAD:
+                 return "Movilidad";
+             case TIPO_SOLICITUD_INCAPACIDAD:
+                 return "Incapacidad";
+             case TIPO_SOLICITUD_REGISTRO_EMPLEADOR:
+                 return "Registro Empleador";
+             case TIPO_SOLICITUD_MIPRES:
+                 return "Mipres";
+             default:
                 return "";
         }
+    }
+    
+    public static Map<String, Integer> getTipos() {
+        Map<String, Integer> tipos = new HashMap<>();
+        tipos.put(GsSolicitud.getTipoStr(GsSolicitud.TIPO_SOLICITUD_AFILIACION), GsSolicitud.TIPO_SOLICITUD_AFILIACION);
+        tipos.put(GsSolicitud.getTipoStr(GsSolicitud.TIPO_SOLICITUD_AUTORIZACION), GsSolicitud.TIPO_SOLICITUD_AUTORIZACION);
+        tipos.put(GsSolicitud.getTipoStr(GsSolicitud.TIPO_SOLICITUD_DESAFILIACION), GsSolicitud.TIPO_SOLICITUD_DESAFILIACION);
+        tipos.put(GsSolicitud.getTipoStr(GsSolicitud.TIPO_SOLICITUD_ACTUALIZACION_DATOS), GsSolicitud.TIPO_SOLICITUD_ACTUALIZACION_DATOS);
+        tipos.put(GsSolicitud.getTipoStr(GsSolicitud.TIPO_SOLICITUD_PORTABILIDAD), GsSolicitud.TIPO_SOLICITUD_PORTABILIDAD);
+        tipos.put(GsSolicitud.getTipoStr(GsSolicitud.TIPO_SOLICITUD_MOVILIDAD), GsSolicitud.TIPO_SOLICITUD_MOVILIDAD);
+        tipos.put(GsSolicitud.getTipoStr(GsSolicitud.TIPO_SOLICITUD_INCAPACIDAD), GsSolicitud.TIPO_SOLICITUD_INCAPACIDAD);
+        tipos.put(GsSolicitud.getTipoStr(GsSolicitud.TIPO_SOLICITUD_REGISTRO_EMPLEADOR), GsSolicitud.TIPO_SOLICITUD_REGISTRO_EMPLEADOR);
+        tipos.put(GsSolicitud.getTipoStr(GsSolicitud.TIPO_SOLICITUD_MIPRES), GsSolicitud.TIPO_SOLICITUD_MIPRES);
+        return tipos;
     }
 
     public void setTipo(int tipo) {
@@ -129,7 +163,12 @@ public class GsSolicitud implements Serializable {
         return estado;
     }
 
-    public String getEstadoStr() {
+    
+    public String getEstadoStr() { 
+          return GsSolicitud.getTipoStr(getEstado());
+    }
+     
+    public static String getEstadoStr(int estado) {
         switch (estado) {
             case ESTADO_REGISTRADO:
                 return "Registrado";
@@ -143,6 +182,15 @@ public class GsSolicitud implements Serializable {
                 return "";
         }
     }
+     
+     public static Map<String, Integer> getTipoEstado() {
+        Map<String, Integer> tipos = new HashMap<>();
+        tipos.put(GsSolicitud.getEstadoStr(GsSolicitud.ESTADO_REGISTRADO), GsSolicitud.ESTADO_REGISTRADO);
+        tipos.put(GsSolicitud.getEstadoStr(GsSolicitud.ESTADO_GESTION), GsSolicitud.ESTADO_GESTION);
+        tipos.put(GsSolicitud.getEstadoStr(GsSolicitud.ESTADO_RESUELTO), GsSolicitud.ESTADO_RESUELTO);
+        tipos.put(GsSolicitud.getEstadoStr(GsSolicitud.ESTADO_RECHAZADO), GsSolicitud.ESTADO_RECHAZADO);
+        return tipos;
+    }
 
     public void setEstado(int estado) {
         this.estado = estado;
@@ -152,7 +200,11 @@ public class GsSolicitud implements Serializable {
         return notificacion;
     }
     
-    public String getNotificacionStr() {
+    public String getNotificacionStr() { 
+          return GsSolicitud.getNotificacionStr(getNotificacion());
+    }
+    
+    public static String getNotificacionStr(int notificacion) {
         switch (notificacion) {
             case TIPO_NOTIFICACION_NINGUNA:
                 return "Ninguna";
@@ -165,6 +217,15 @@ public class GsSolicitud implements Serializable {
             default:
                 return "";
         }
+    }
+    
+    public static Map<String, Integer> getTipoNotificacion() {
+        Map<String, Integer> tipos = new HashMap<>();
+        tipos.put(GsSolicitud.getNotificacionStr(GsSolicitud.TIPO_NOTIFICACION_NINGUNA), GsSolicitud.TIPO_NOTIFICACION_NINGUNA);
+        tipos.put(GsSolicitud.getNotificacionStr(GsSolicitud.TIPO_NOTIFICACION_EMAIL), GsSolicitud.TIPO_NOTIFICACION_EMAIL);
+        tipos.put(GsSolicitud.getNotificacionStr(GsSolicitud.TIPO_NOTIFICACION_SMS), GsSolicitud.TIPO_NOTIFICACION_SMS);
+        tipos.put(GsSolicitud.getNotificacionStr(GsSolicitud.TIPO_NOTIFICACION_AMBOS), GsSolicitud.TIPO_NOTIFICACION_AMBOS);
+        return tipos;
     }
 
     public void setNotificacion(int notificacion) {

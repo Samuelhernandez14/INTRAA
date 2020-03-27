@@ -19,7 +19,6 @@ import com.saviasaludeps.intrasavia.ejb.entidades.GsSolicitudes;
 import com.saviasaludeps.intrasavia.ejb.entidades.GsZonaUsuarios;
 import com.saviasaludeps.intrasavia.ejb.entidades.GsZonas;
 import com.saviasaludeps.intrasavia.ejb.entidades.Usuarios;
-import com.saviasaludeps.intrasavia.ejb.servicios.administracion.UbicacionServicio;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsSolicitudRemoto;
 import java.util.ArrayList;
 import java.util.Date;
@@ -45,7 +44,7 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(s) FROM GsSolicitudes s ";
+            String strQuery = "SELECT COUNT(s) FROM GsSolicitudes s ";         
             if (paramConsulta.getParametroConsulta3() != null) {//Usuario Asignado
                 strQuery += " WHERE s.usuariosId.id = :usuarioId ";
             } else {
@@ -59,6 +58,11 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
             } else if (paramConsulta.getParametroConsulta2() != null) {
                 strQuery += " AND s.fechaHoraCrea <= :fhFin ";
             }
+            
+            if (paramConsulta.getParametroConsulta4() != null) {//consulta de solicitud externo
+                strQuery += " AND s.gsAfiliadosId.fechaNacimiento = :fhNacimiento ";
+            }
+               
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -93,13 +97,16 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
                             strQuery += " AND (s.usuariosId.usuario LIKE '%" + e.getValue() + "%' "
                                     + " OR s.usuariosId.nombre LIKE '%" + e.getValue() + "%') ";
                             break;
+                         case "gsAfiliado.documentoNumeroConsulta":
+                            strQuery += " AND s.gsAfiliadosId.documentoNumero = " + e.getValue() + " ";
+                            break;
                     }
                 }
             }
             Query query = getEntityManager().createQuery(strQuery);
             if (paramConsulta.getParametroConsulta3() != null) {//Usuario Asignado
                 query.setParameter("usuarioId", paramConsulta.getParametroConsulta3());
-            }
+            }          
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
                 query.setParameter("fhInicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
@@ -109,6 +116,11 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
             } else if (paramConsulta.getParametroConsulta2() != null) {
                 query.setParameter("fhFin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
             }
+            
+            if (paramConsulta.getParametroConsulta4() != null) {//Usuario Asignado
+                query.setParameter("fhNacimiento", ((Date) paramConsulta.getParametroConsulta4()), TemporalType.TIMESTAMP);
+            }
+                       
             cant = (int) (long) query.getSingleResult();
         } catch (NoResultException e) {
             cant = 0;
@@ -124,7 +136,7 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
     public List<GsSolicitud> consultarLista(ParamConsulta paramConsulta) throws Exception {
         List<GsSolicitud> listResult = new ArrayList();
         try {
-            String strQuery = "FROM GsSolicitudes s ";
+            String strQuery = "FROM GsSolicitudes s ";          
             if (paramConsulta.getParametroConsulta3() != null) {//Usuario Asignado
                 strQuery += " WHERE s.usuariosId.id = :usuarioId ";
             } else {
@@ -138,6 +150,12 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
             } else if (paramConsulta.getParametroConsulta2() != null) {
                 strQuery += " AND s.fechaHoraCrea <= :fhFin ";
             }
+            
+                       
+            if (paramConsulta.getParametroConsulta4() != null) {//consulta de solicitud externo
+                strQuery += " AND s.gsAfiliadosId.fechaNacimiento = :fhNacimiento ";
+            }
+            
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -172,13 +190,19 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
                             strQuery += " AND (s.usuariosId.usuario LIKE '%" + e.getValue() + "%' "
                                     + " OR s.usuariosId.nombre LIKE '%" + e.getValue() + "%') ";
                             break;
+                        case "gsAfiliado.documentoNumeroConsulta":
+                            strQuery += " AND s.gsAfiliadosId.documentoNumero = " + e.getValue() + " ";
+                            break;
                     }
                 }
             }
             strQuery += " ORDER BY ";
             if (paramConsulta.getOrden() != null) {
+                
+                String order = paramConsulta.getOrden().replace("gsAfiliado", "gsAfiliadosId").
+                                                        replace("gsZona", "gsZonasId");
 
-                strQuery += " s." + paramConsulta.getOrden().replace("gsAfiliado", "gsAfiliadosId") + " "
+                strQuery += " s." + order + " "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             } else {
                 strQuery += " s.fechaHoraCrea DESC";
@@ -196,6 +220,11 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
             } else if (paramConsulta.getParametroConsulta2() != null) {
                 query.setParameter("fhFin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
             }
+            
+            if (paramConsulta.getParametroConsulta4() != null) {//Usuario Asignado
+                query.setParameter("fhNacimiento",((Date) paramConsulta.getParametroConsulta4()), TemporalType.TIMESTAMP);
+            }
+            
             List<GsSolicitudes> list = query
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())

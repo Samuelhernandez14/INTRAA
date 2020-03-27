@@ -150,6 +150,9 @@
     <bean id="diagnosticoServicio" class="com.saviasaludeps.intrasavia.web.funcion.servicio.DiagnosticoServicioImpl">
     </bean>
     
+    <bean id="solicitudConsultaServicio" class="com.saviasaludeps.intrasavia.web.externo.servicio.SolicitudConsultaServicioImpl">
+    </bean>
+    
     <!--bean id="propertyConfigurer"
           class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"
           p:location="/WEB-INF/jdbc.properties" />
