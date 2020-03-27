@@ -196,14 +196,14 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
     private void gestionGuardar(GsSolicitudBean bean) {
         try {
             bean.auditoriaGuardar(bean.getGsGestion());
-            bean.getGsGestion().setUsuario(bean.getObjeto().getUsuario());
+            bean.getGsGestion().setUsuario(bean.getConexion().getUsuario());
             bean.getGsGestion().setGsSolicitud(new GsSolicitud(bean.getObjeto().getId()));
             bean.getGsGestion().setId(getGsGestionRemoto().insertar(bean.getGsGestion()));
             if (bean.getGsGestion().getEstado() == GsGestion.ESTADO_RECHAZADO
                     || bean.getGsGestion().getEstado() == GsGestion.ESTADO_RESUELTO) {
                 GsSolicitud solicitud = bean.getObjeto();
                 solicitud.setFechaHoraFinaliza(new Date());
-                solicitud.setUsuarioFinaliza(bean.getConexion().getUsuario().getNombre());
+                solicitud.setUsuarioFinaliza(bean.getConexion().getUsuario().getUsuarioNombre());
                 solicitud.setEstado(bean.getGsGestion().getEstado());
                 getGsSolicitudRemoto().actualizar(solicitud);
             }
