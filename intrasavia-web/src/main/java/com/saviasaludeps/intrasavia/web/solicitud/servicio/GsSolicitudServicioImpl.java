@@ -205,6 +205,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
                 solicitud.setFechaHoraFinaliza(new Date());
                 solicitud.setUsuarioFinaliza(bean.getConexion().getUsuario().getUsuarioNombre());
                 solicitud.setEstado(bean.getGsGestion().getEstado());
+                solicitud.setDescripcion(bean.getGsGestion().getDescripcion());
                 getGsSolicitudRemoto().actualizar(solicitud);
             }
             bean.addMensaje("Se creo un registro de manera exitosa");

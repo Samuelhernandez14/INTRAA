@@ -11,7 +11,7 @@
             <h:outputStylesheet name="css/inicio.css"/>
             <meta content='text/html; charset=UTF-8' http-equiv="Content-Type"/>
             <link rel="icon" type="image/x-icon" href="/intrasavia/resources/images/icono.png"/>
-            <title>Solicitud de Afiliacion</title>
+            <title>Consulta Solicitudes</title>
         </f:facet>
         <style type="text/css">
             #frmBusquedaSolicitud .ui-toolbar.ui-widget-header, 
@@ -164,6 +164,9 @@
                         </p:column>
                         <p:column headerText="Tipo de notificación">
                             <h:outputText value="#{obj.notificacionStr}" />
+                        </p:column>
+                        <p:column headerText="Descripción">
+                            <h:outputText value="#{obj.descripcion}" />
                         </p:column>
 
                     </p:dataTable>
