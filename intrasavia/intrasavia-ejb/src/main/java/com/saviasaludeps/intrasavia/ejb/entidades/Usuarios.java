@@ -20,7 +20,6 @@ import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.OneToMany;
-import javax.persistence.OneToOne;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
@@ -149,8 +148,10 @@ public class Usuarios implements Serializable {
     @JoinColumn(name = "zonas_horarias_id", referencedColumnName = "id")
     @ManyToOne
     private ZonasHorarias zonasHorariasId;
-    @OneToOne(cascade = CascadeType.ALL, mappedBy = "usuariosId")
-    private GsZonaUsuarios gsZonaUsuarios;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId")
+    private List<RolesUsuario> rolesUsuarioList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId")
+    private List<GsZonaUsuarios> gsZonaUsuariosList;
     @OneToMany(mappedBy = "usuariosId")
     private List<Personas> personasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId")
@@ -378,12 +379,22 @@ public class Usuarios implements Serializable {
         this.zonasHorariasId = zonasHorariasId;
     }
 
-    public GsZonaUsuarios getGsZonaUsuarios() {
-        return gsZonaUsuarios;
+    @XmlTransient
+    public List<RolesUsuario> getRolesUsuarioList() {
+        return rolesUsuarioList;
     }
 
-    public void setGsZonaUsuarios(GsZonaUsuarios gsZonaUsuarios) {
-        this.gsZonaUsuarios = gsZonaUsuarios;
+    public void setRolesUsuarioList(List<RolesUsuario> rolesUsuarioList) {
+        this.rolesUsuarioList = rolesUsuarioList;
+    }
+
+    @XmlTransient
+    public List<GsZonaUsuarios> getGsZonaUsuariosList() {
+        return gsZonaUsuariosList;
+    }
+
+    public void setGsZonaUsuariosList(List<GsZonaUsuarios> gsZonaUsuariosList) {
+        this.gsZonaUsuariosList = gsZonaUsuariosList;
     }
 
     @XmlTransient

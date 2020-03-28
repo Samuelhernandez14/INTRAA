@@ -253,11 +253,14 @@ public final class GsSolicitudBean extends Url {
     private void procesoFinal() {
         if (!super.isError()) {
             switch (getAccion()) {
+                case Url.ACCION_VER:
+                case Url.ACCION_CREAR:
+                case Url.ACCION_EDITAR:
+                    crearLog(getObjeto().toString());
+                    break;
                 case Url.ACCION_GUARDAR:
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
-                case Url.ACCION_CREAR:
-                case Url.ACCION_EDITAR:
                     crearLog(getObjeto().toString());
                     RequestContext.getCurrentInstance().update("frmSolicitudes");
                     break;
@@ -267,15 +270,16 @@ public final class GsSolicitudBean extends Url {
                 case Url.ACCION_ADICIONAL_2:
                     switch (getDoAccion()) {
                         case Url.ACCION_LISTAR:
-                            RequestContext.getCurrentInstance().update("frmSolicitudes");
+                            crearLog("Gestionar", "Lista de Registro");
                             break;
                         case Url.ACCION_CREAR:
-                            RequestContext.getCurrentInstance().update("frmSolicitudes");
+                            crearLog("Crear Gestión", "Creación de Registro");
                             break;
                         case Url.ACCION_GUARDAR:
-                            RequestContext.getCurrentInstance().update("frmSolicitudes");
+                            crearLog("Guardar Gestión", getGsGestion().toString());
                             break;
                     }
+                    RequestContext.getCurrentInstance().update("frmSolicitudes");
                     break;
             }
         }

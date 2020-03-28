@@ -17,7 +17,6 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
-import javax.persistence.OneToOne;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
@@ -143,7 +142,7 @@ public class GsZonaUsuarios implements Serializable {
     @ManyToOne(optional = false)
     private GsZonas gsZonasId;
     @JoinColumn(name = "usuarios_id", referencedColumnName = "id")
-    @OneToOne(optional = false)
+    @ManyToOne(optional = false)
     private Usuarios usuariosId;
 
     public GsZonaUsuarios() {

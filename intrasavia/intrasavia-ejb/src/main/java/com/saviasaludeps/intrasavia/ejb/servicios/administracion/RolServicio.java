@@ -260,7 +260,7 @@ public class RolServicio extends GenericoServicio implements RolRemoto {
             javax.persistence.Query query = getEntityManager().createQuery(strQuery);
             List<Roles> list = query.getResultList();
             for (Roles obj : list) {
-                listResult.add(castEntidadNegocio2(obj));
+                listResult.add(castEntidadNegocioLista(obj));
             }
         } catch (NoResultException e) {
             listResult = new ArrayList();
@@ -296,12 +296,20 @@ public class RolServicio extends GenericoServicio implements RolRemoto {
         return obj;
     }
     
-    public static Rol castEntidadNegocio2(Roles ent) {
+    public static Rol castEntidadNegocioLista(Roles ent) {
         Rol obj = new Rol();
         obj.setId(ent.getId());
         obj.setNombre(ent.getNombre());
         obj.setDescripcion(ent.getDescripcion());
+        obj.setActivo(ent.getActivo());
         obj.setRolesPerfilesList(castEntidadNegocio(ent.getRolesPerfilesList()));
+        //Auditoría
+        obj.setUsuarioCrea(ent.getUsuarioCrea());
+        obj.setTerminalCrea(ent.getTerminalCrea());
+        obj.setFechaHoraCrea(ent.getFechaHoraCrea());
+        obj.setUsuarioModifica(ent.getUsuarioModifica());
+        obj.setTerminalModifica(ent.getTerminalModifica());
+        obj.setFechaHoraModifica(ent.getFechaHoraModifica());
         return obj;
     }
     

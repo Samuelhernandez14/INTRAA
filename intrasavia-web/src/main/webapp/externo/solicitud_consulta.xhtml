@@ -137,56 +137,35 @@
                                  paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                                  rowsPerPageTemplate="5,10,15,20,50,100" lazy="true"
                                  widgetVar="tablaWidget"
-                                 rowKey="#{obj.id}" reflow="true">
-                        <p:column headerText="Estado" sortBy="#{obj.estado}" filterBy="#{obj.estado}">
-                            <f:facet name="filter">
-                                <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
-                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                    <f:selectItems value="#{solicitudConsultaBean.listaTiposEstado}" var="estado"/>
-                                </p:selectOneMenu>
-                            </f:facet>
+                                 rowKey="#{obj.id}" reflow="true">                    
+                        <p:column headerText="Radicado" filterBy="#{obj.id}" sortBy="#{obj.id}">
+                            <h:outputText value="#{obj.id}" title="#{obj.id}"/>
+                        </p:column>         
+                        <p:column headerText="Tipo de solicitud" >
+                            <h:outputText value="#{solicitudConsultaBean.getTipoSolicitud(obj.tipo)}" title="#{solicitudConsultaBean.getTipoSolicitud(obj.tipo)}"/>
+                        </p:column>
+                        <p:column headerText="Estado">
                             <h:outputText value="#{solicitudConsultaBean.getTipoEstado(obj.estado)}" />
                         </p:column>
-                        <p:column headerText="Solicitud" sortBy="#{obj.id}">
-                            <h:outputText value="#{obj.id}" title="#{obj.id}"/>
+                        <p:column headerText="Fecha de registro" sortBy="#{obj.fechaHoraCrea}">
+                            <h:outputText value="#{obj.fechaHoraCrea}" title="#{obj.fechaHoraCrea}">
+                                <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                            </h:outputText>
                         </p:column>
-                        
-                        <p:column headerText="Tipo de solicitud" sortBy="#{obj.tipo}" filterBy="#{obj.tipo}">
-                        <f:facet name="filter">
-                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
-                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{solicitudConsultaBean.listaTipoSolicitud}" />
-                            </p:selectOneMenu>
-                        </f:facet>
-                        <h:outputText value="#{solicitudConsultaBean.getTipoSolicitud(obj.tipo)}" title="#{solicitudConsultaBean.getTipoSolicitud(obj.tipo)}"/>
-                       </p:column>
-                        
-                        <p:column headerText="Fecha de creación" sortBy="#{obj.fechaHoraCrea}">
-                        <h:outputText value="#{obj.fechaHoraCrea}" title="#{obj.fechaHoraCrea}">
-                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
-                        </h:outputText>
-                       </p:column>
-                        
+                        <p:column headerText="Fecha de atención" sortBy="#{obj.fechaHoraFinaliza}">
+                            <h:outputText value="#{obj.fechaHoraAtiende}" title="#{obj.fechaHoraAtiende}">
+                                <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                            </h:outputText>
+                        </p:column>
                         <p:column headerText="Fecha de finalización" sortBy="#{obj.fechaHoraFinaliza}">
-                        <h:outputText value="#{obj.fechaHoraFinaliza}" title="#{obj.fechaHoraFinaliza} - #{obj.fechaHoraFinaliza}">
-                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
-                        </h:outputText>
-                       </p:column>
-                        
-                        <p:column headerText="Zona" sortBy="#{obj.gsZona.id}">
-                            <h:outputText value="#{obj.gsZona.nombre}" title="#{obj.gsZona.nombre}"/>
+                            <h:outputText value="#{obj.fechaHoraFinaliza}" title="#{obj.fechaHoraFinaliza}">
+                                <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                            </h:outputText>
                         </p:column>
-                        
-                        <p:column headerText="Tipo de notificación" sortBy="#{obj.notificacion}">
-                            <f:facet name="filter">
-                                <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
-                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                    <f:selectItems value="#{solicitudConsultaBean.listaTiposNotificacion}" var="notificacion"/>
-                                </p:selectOneMenu>
-                            </f:facet>
-                            <h:outputText value="#{solicitudConsultaBean.getTipoNotificacion(obj.notificacion)}" />
+                        <p:column headerText="Tipo de notificación">
+                            <h:outputText value="#{obj.notificacionStr}" />
                         </p:column>
-                        
+
                     </p:dataTable>
                 </h:form>
             </p:panelGrid>

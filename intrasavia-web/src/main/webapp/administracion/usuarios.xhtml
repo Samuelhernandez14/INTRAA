@@ -42,11 +42,6 @@
                         </f:facet>
                         <h:outputText value="#{obj.correoElectronico}"/>
                     </p:column>
-                    <p:column headerText="Ultimo Ingreso" sortBy="#{obj.fechaUltimoIngreso}">
-                        <h:outputText value="#{obj.fechaUltimoIngreso}">
-                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
-                        </h:outputText>
-                    </p:column>
                     <p:column headerText="Activo" filterBy="#{obj.activo}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" >
@@ -66,8 +61,22 @@
                         </f:facet>
                         <h:outputText value="#{obj.perfil.nombre}" title="#{obj.perfil.descripcion}"/>
                     </p:column>
+                    <p:column headerText="Rol" filterBy="#{obj.rol.id}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" effect="fold">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{usuarioBean.rolesList}" var="rol" itemValue="#{rol.id}" itemLabel="#{rol.nombre}" itemDescription="#{rol.descripcion}" />
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.rol.nombre}" title="#{obj.rol.descripcion}"/>
+                    </p:column>
                     <p:column headerText="F.H. Crea" sortBy="#{obj.fechaHoraCrea}">                        
                         <h:outputText value="#{obj.fechaHoraCrea}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+                    <p:column headerText="F.H. Ingreso" sortBy="#{obj.fechaUltimoIngreso}">                        
+                        <h:outputText value="#{obj.fechaUltimoIngreso}">
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
                         </h:outputText>
                     </p:column>
@@ -110,26 +119,24 @@
                         </p:row>
                         <p:row>
                             <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Ultimo Ingreso" style="font-weight:bold"/>
+                                <p:outputLabel value="Nombre" style="font-weight:bold"/>
                             </p:column>
-                            <p:column>
-                                <p:outputLabel value="#{usuarioBean.objeto.fechaUltimoIngreso}">
-                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
-                                </p:outputLabel>
+                            <p:column colspan="3">
+                                <p:outputLabel value="#{usuarioBean.objeto.nombre}"/>
                             </p:column>
+                        </p:row>
+                        <p:row>
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Perfil" style="font-weight:bold"/>
                             </p:column>
                             <p:column>
                                 <p:outputLabel value="#{usuarioBean.objeto.perfil.nombre}"/>
                             </p:column>
-                        </p:row>
-                        <p:row>                            
                             <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Nombre" style="font-weight:bold"/>
+                                <p:outputLabel value="Rol" style="font-weight:bold"/>
                             </p:column>
-                            <p:column colspan="3">
-                                <p:outputLabel value="#{usuarioBean.objeto.nombre}"/>
+                            <p:column>
+                                <p:outputLabel value="#{usuarioBean.objeto.rol.nombre}"/>
                             </p:column>
                         </p:row>
                         <p:row>
@@ -156,10 +163,20 @@
                         </p:row>
                         <p:row>
                             <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Rol" style="font-weight:bold"/>
+                                <p:outputLabel value="Creación" style="font-weight:bold"/>
                             </p:column>
                             <p:column>
-                                <p:outputLabel value="#{usuarioBean.objeto.rol.nombre}"/>
+                                <p:outputLabel value="#{usuarioBean.objeto.fechaHoraCrea}">
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                </p:outputLabel>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Ultimo Ingreso" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{usuarioBean.objeto.fechaUltimoIngreso}">
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                </p:outputLabel>
                             </p:column>
                         </p:row>
                         <!--<p:row>                            
@@ -210,13 +227,14 @@
                         </p:row>
                         <p:row>
                             <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Ultimo Ingreso" style="font-weight:bold"/>
+                                <p:outputLabel value="Nombre" for="nombre"/>
                             </p:column>
-                            <p:column>
-                                <p:outputLabel value="#{usuarioBean.objeto.fechaUltimoIngreso}">
-                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
-                                </p:outputLabel>
+                            <p:column colspan="3">
+                                <p:inputText id="nombre" label="Nombre" value="#{usuarioBean.objeto.nombre}" size="60" maxlength="128" required="true">
+                                </p:inputText>
                             </p:column>
+                        </p:row>
+                        <p:row>
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Perfil" for="perfil"/>
                             </p:column>
@@ -226,14 +244,14 @@
                                     <f:selectItems value="#{usuarioBean.perfilesList}" var="perf" itemValue="#{perf.id}" itemLabel="#{perf.nombre}" itemDescription="#{perf.descripcion}" />
                                 </p:selectOneMenu>
                             </p:column>
-                        </p:row>
-                        <p:row>
                             <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Nombre" for="nombre"/>
+                                <p:outputLabel value="Rol" for="rol"/>
                             </p:column>
-                            <p:column colspan="3">
-                                <p:inputText id="nombre" label="Nombre" value="#{usuarioBean.objeto.nombre}" size="60" maxlength="128" required="true">
-                                </p:inputText>
+                            <p:column>
+                                <p:selectOneMenu id="rol" label="Rol" value="#{usuarioBean.objeto.rol.id}" style="width: 200px;" effect="fold" editable="false" required="true">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItems value="#{usuarioBean.rolesList}" var="rol" itemValue="#{rol.id}" itemLabel="#{rol.nombre}" itemDescription="#{rol.descripcion}" />
+                                </p:selectOneMenu>
                             </p:column>
                         </p:row>
                         <p:row>
@@ -264,13 +282,20 @@
                         </p:row>
                         <p:row>
                             <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Rol" for="rol"/>
+                                <p:outputLabel value="Creación" style="font-weight:bold"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="rol" label="Rol" value="#{usuarioBean.objeto.rol.id}" style="width: 200px;" effect="fold" editable="false" required="true">
-                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                    <f:selectItems value="#{usuarioBean.rolesList}" var="rol" itemValue="#{rol.id}" itemLabel="#{rol.nombre}" itemDescription="#{rol.descripcion}" />
-                                </p:selectOneMenu>
+                                <p:outputLabel value="#{usuarioBean.objeto.fechaHoraCrea}">
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                </p:outputLabel>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Ultimo Ingreso" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{usuarioBean.objeto.fechaUltimoIngreso}">
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                </p:outputLabel>
                             </p:column>
                         </p:row>
                         <!--<p:row>
@@ -343,13 +368,14 @@
                         </p:row>
                         <p:row>
                             <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Ultimo Ingreso" style="font-weight:bold"/>
+                                <p:outputLabel value="Nombre" for="nombre"/>
                             </p:column>
-                            <p:column>
-                                <p:outputLabel value="#{usuarioBean.objeto.fechaUltimoIngreso}">
-                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
-                                </p:outputLabel>
+                            <p:column colspan="3">
+                                <p:inputText id="nombre" label="Nombre" value="#{usuarioBean.objeto.nombre}" size="60" maxlength="128" required="true">
+                                </p:inputText>
                             </p:column>
+                        </p:row>
+                        <p:row>
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Perfil" for="perfil"/>
                             </p:column>
@@ -359,14 +385,14 @@
                                     <f:selectItems value="#{usuarioBean.perfilesList}" var="perf" itemValue="#{perf.id}" itemLabel="#{perf.nombre}" itemDescription="#{perf.descripcion}" />
                                 </p:selectOneMenu>
                             </p:column>
-                        </p:row>
-                        <p:row>
                             <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Nombre" for="nombre"/>
+                                <p:outputLabel value="Rol" for="rol"/>
                             </p:column>
-                            <p:column colspan="3">
-                                <p:inputText id="nombre" label="Nombre" value="#{usuarioBean.objeto.nombre}" size="60" maxlength="128" required="true">
-                                </p:inputText>
+                            <p:column>
+                                <p:selectOneMenu id="rol" label="Rol" value="#{usuarioBean.objeto.rol.id}" style="width: 200px;" effect="fold" editable="false">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItems value="#{usuarioBean.rolesList}" var="rol" itemValue="#{rol.id}" itemLabel="#{rol.nombre}" itemDescription="#{rol.descripcion}" />
+                                </p:selectOneMenu>
                             </p:column>
                         </p:row>
                         <p:row>
@@ -397,13 +423,20 @@
                         </p:row>
                         <p:row>
                             <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Rol" for="rol"/>
+                                <p:outputLabel value="Creación" style="font-weight:bold"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="rol" label="Rol" value="#{usuarioBean.objeto.rol.id}" style="width: 200px;" effect="fold" editable="false">
-                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                    <f:selectItems value="#{usuarioBean.rolesList}" var="rol" itemValue="#{rol.id}" itemLabel="#{rol.nombre}" itemDescription="#{rol.descripcion}" />
-                                </p:selectOneMenu>
+                                <p:outputLabel value="#{usuarioBean.objeto.fechaHoraCrea}">
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                </p:outputLabel>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Ultimo Ingreso" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{usuarioBean.objeto.fechaUltimoIngreso}">
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                </p:outputLabel>
                             </p:column>
                         </p:row>
                         <!--<p:row>

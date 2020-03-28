@@ -294,11 +294,14 @@ public class GsZonaBean extends Url {
     private void procesoFinal() {
         if (!super.isError()) {
             switch (getAccion()) {
+                case Url.ACCION_VER:
+                case Url.ACCION_CREAR:
+                case Url.ACCION_EDITAR:
+                    crearLog(getObjeto().toString());
+                    break;
                 case Url.ACCION_GUARDAR:
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
-                case Url.ACCION_CREAR:
-                case Url.ACCION_EDITAR:
                     crearLog(getObjeto().toString());
                     RequestContext.getCurrentInstance().update("frmZonas");
                     break;

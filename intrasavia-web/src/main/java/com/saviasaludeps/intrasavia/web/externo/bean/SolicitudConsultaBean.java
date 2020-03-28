@@ -39,29 +39,15 @@ public class SolicitudConsultaBean extends Url {
     private HashMap<Integer, Maestro> hashTiposDocumento;
 
     public final static char ACCION_BUSCAR_SOLICITUDES_SERVICE = '0';
-    private final static Map<String, String> listaZonas;
 
     private boolean habilitarSeccionResultados;
     
     private List<Ubicacion> ubicaciones;
     private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
     
-
-
-    private final static Map<String, Integer> listaTipoSolicitud;
-    private final static Map<String, Integer> listaTiposNotificacion;
-    private final static Map<String, Integer> listaTiposEstado;
-    
     public boolean mostrarTablaSolicitudes;
     
     private Date fechaMaxima;
-    
-    static {
-        listaZonas = GsAfiliado.getTipoZonas();
-        listaTipoSolicitud = GsSolicitud.getTipos();
-        listaTiposNotificacion = GsSolicitud.getTipoNotificacion();
-        listaTiposEstado =  GsSolicitud.getTipoEstado();
-    }
 
     public SolicitudConsultaBean() {
         this.objeto = new GsSolicitud();
@@ -145,22 +131,6 @@ public class SolicitudConsultaBean extends Url {
         this.hashTiposDocumento = hashTiposDocumento;
     }
 
-    public Map<String, String> getListaZonas() {
-        return listaZonas;
-    }
-
-    public  Map<String, Integer> getListaTipoSolicitud() {
-        return listaTipoSolicitud;
-    }
-
-    public  Map<String, Integer> getListaTiposNotificacion() {
-        return listaTiposNotificacion;
-    }
-
-    public  Map<String, Integer> getListaTiposEstado() {
-        return listaTiposEstado;
-    }
-
     public boolean isHabilitarSeccionResultados() {
         return habilitarSeccionResultados;
     }
@@ -208,16 +178,7 @@ public class SolicitudConsultaBean extends Url {
             return "";
         }
     }
-    
-    public String getTipoNotificacion(Integer id){
-     try{
-           return GsSolicitud.getNotificacionStr(id);
-        }catch(Exception e){
-            return "";
-        }
-    }
-
-
+     
     public LazyDataModel<GsSolicitud> getLazySolicitud() {
         return lazySolicitud;
     }

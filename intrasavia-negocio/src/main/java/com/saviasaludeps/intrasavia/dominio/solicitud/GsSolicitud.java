@@ -200,11 +200,7 @@ public class GsSolicitud implements Serializable {
         return notificacion;
     }
     
-    public String getNotificacionStr() { 
-          return GsSolicitud.getNotificacionStr(getNotificacion());
-    }
-    
-    public static String getNotificacionStr(int notificacion) {
+    public String getNotificacionStr() {
         switch (notificacion) {
             case TIPO_NOTIFICACION_NINGUNA:
                 return "Ninguna";
@@ -217,15 +213,6 @@ public class GsSolicitud implements Serializable {
             default:
                 return "";
         }
-    }
-    
-    public static Map<String, Integer> getTipoNotificacion() {
-        Map<String, Integer> tipos = new HashMap<>();
-        tipos.put(GsSolicitud.getNotificacionStr(GsSolicitud.TIPO_NOTIFICACION_NINGUNA), GsSolicitud.TIPO_NOTIFICACION_NINGUNA);
-        tipos.put(GsSolicitud.getNotificacionStr(GsSolicitud.TIPO_NOTIFICACION_EMAIL), GsSolicitud.TIPO_NOTIFICACION_EMAIL);
-        tipos.put(GsSolicitud.getNotificacionStr(GsSolicitud.TIPO_NOTIFICACION_SMS), GsSolicitud.TIPO_NOTIFICACION_SMS);
-        tipos.put(GsSolicitud.getNotificacionStr(GsSolicitud.TIPO_NOTIFICACION_AMBOS), GsSolicitud.TIPO_NOTIFICACION_AMBOS);
-        return tipos;
     }
 
     public void setNotificacion(int notificacion) {

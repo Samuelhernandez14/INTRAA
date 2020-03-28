@@ -117,11 +117,11 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
     }
 
     @Override
-    public int insertar(Perfil _obj) throws Exception {
+    public int insertar(Perfil obj) throws Exception {
         int _id = 0;
         try {
-            _id = (int) getEntityManager().merge(castNegocioEntidad(_obj)).getId();
-            _obj.setId(_id);
+            _id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
+            obj.setId(_id);
         } catch (NoResultException e) {
             _id = 0;
         } catch (Exception e) {
@@ -133,9 +133,9 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
     }
 
     @Override
-    public void actualizar(Perfil _obj) throws Exception {
+    public void actualizar(Perfil obj) throws Exception {
         try {
-            getEntityManager().merge(castNegocioEntidad(_obj));
+            getEntityManager().merge(castNegocioEntidad(obj));
         } catch (NoResultException e) {
 
         } catch (Exception e) {
@@ -147,21 +147,21 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
 
     @Override
     public Perfil eliminar(int id) throws Exception {
-        Perfil _obj = null;
+        Perfil obj = null;
         try {
-            Perfiles _per = getEntityManager().find(Perfiles.class, id);
-            if (_per != null) {
-                _obj = castEntidadNegocio(_per);
-                getEntityManager().remove(_per);
+            Perfiles per = getEntityManager().find(Perfiles.class, id);
+            if (per != null) {
+                obj = castEntidadNegocio(per);
+                getEntityManager().remove(per);
             }
         } catch (NoResultException e) {
-            _obj = null;
+            obj = null;
         } catch (Exception e) {
             Exception(ELIMINAR, e);
         } finally {
             cerrarEntityManager();
         }
-        return _obj;
+        return obj;
     }
 
     @Override
@@ -171,8 +171,8 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
         try {
             javax.persistence.Query query = getEntityManager().createQuery(strQuery);
             List<Perfiles> list = query.getResultList();
-            for (Perfiles _obj : list) {
-                listResult.add(castEntidadNegocio(_obj));
+            for (Perfiles obj : list) {
+                listResult.add(castEntidadNegocio(obj));
             }
         } catch (NoResultException e) {
             listResult = new ArrayList();
@@ -184,40 +184,40 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
         return listResult;
     }
 
-    public static Perfil castEntidadNegocio(Perfiles _per) {
-        Perfil _obj = new Perfil();
-        if (_per != null) {
-            _obj.setId(_per.getId());
-            _obj.setNombre(_per.getNombre());
-            _obj.setDescripcion(_per.getDescripcion());
-            _obj.setActivo(_per.getActivo());
+    public static Perfil castEntidadNegocio(Perfiles per) {
+        Perfil obj = new Perfil();
+        if (per != null) {
+            obj.setId(per.getId());
+            obj.setNombre(per.getNombre());
+            obj.setDescripcion(per.getDescripcion());
+            obj.setActivo(per.getActivo());
             //Auditoria
-            _obj.setUsuarioCrea(_per.getUsuarioCrea());
-            _obj.setTerminalCrea(_per.getTerminalCrea());
-            _obj.setFechaHoraCrea(_per.getFechaHoraCrea());
-            _obj.setUsuarioModifica(_per.getUsuarioModifica());
-            _obj.setTerminalModifica(_per.getTerminalModifica());
-            _obj.setFechaHoraModifica(_per.getFechaHoraModifica());
+            obj.setUsuarioCrea(per.getUsuarioCrea());
+            obj.setTerminalCrea(per.getTerminalCrea());
+            obj.setFechaHoraCrea(per.getFechaHoraCrea());
+            obj.setUsuarioModifica(per.getUsuarioModifica());
+            obj.setTerminalModifica(per.getTerminalModifica());
+            obj.setFechaHoraModifica(per.getFechaHoraModifica());
         } else {
-            _obj.setId(0);
+            obj.setId(0);
         }
-        return _obj;
+        return obj;
     }
 
-    public static Perfiles castNegocioEntidad(Perfil _obj) {
-        Perfiles _per = new Perfiles();
-        _per.setId(_obj.getId());
-        _per.setNombre(_obj.getNombre());
-        _per.setDescripcion(_obj.getDescripcion());
-        _per.setActivo(_obj.isActivo());
+    public static Perfiles castNegocioEntidad(Perfil obj) {
+        Perfiles per = new Perfiles();
+        per.setId(obj.getId());
+        per.setNombre(obj.getNombre());
+        per.setDescripcion(obj.getDescripcion());
+        per.setActivo(obj.isActivo());
         //Auditoria
-        _per.setUsuarioCrea(_obj.getUsuarioCrea());
-        _per.setTerminalCrea(_obj.getTerminalCrea());
-        _per.setFechaHoraCrea(_obj.getFechaHoraCrea());
-        _per.setUsuarioModifica(_obj.getUsuarioModifica());
-        _per.setTerminalModifica(_obj.getTerminalModifica());
-        _per.setFechaHoraModifica(_obj.getFechaHoraModifica());
-        return _per;
+        per.setUsuarioCrea(obj.getUsuarioCrea());
+        per.setTerminalCrea(obj.getTerminalCrea());
+        per.setFechaHoraCrea(obj.getFechaHoraCrea());
+        per.setUsuarioModifica(obj.getUsuarioModifica());
+        per.setTerminalModifica(obj.getTerminalModifica());
+        per.setFechaHoraModifica(obj.getFechaHoraModifica());
+        return per;
     }
 
 }

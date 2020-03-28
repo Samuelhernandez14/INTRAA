@@ -12,5 +12,9 @@ import com.saviasaludeps.intrasavia.web.administracion.bean.UsuarioBean;
  * @author raul-palacios
  */
 public interface UsuarioServicioIface {
+
     void Accion(UsuarioBean bean);
+    
+    void cargasInicial(UsuarioBean bean);
+    
 }

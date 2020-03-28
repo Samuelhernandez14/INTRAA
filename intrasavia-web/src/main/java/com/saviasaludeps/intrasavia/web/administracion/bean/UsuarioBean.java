@@ -85,6 +85,7 @@ public class UsuarioBean extends Url{
     
     @PostConstruct
     public void postConstruct() {
+        getUsuarioServicio().cargasInicial(this);
         listar();
     }
 
@@ -147,6 +148,11 @@ public class UsuarioBean extends Url{
         super.setAccion(ACCION_LISTAR);
         procesoFinal();
     }
+
+    public void refrescar() {
+        super.setAccion(Url.ACCION_LISTAR);
+        getUsuarioServicio().Accion(this);
+    }
     
     public void ver(int _id){
         getObjeto().setId(_id);
@@ -197,11 +203,6 @@ public class UsuarioBean extends Url{
         super.setAccion(ACCION_BORRAR);
         getUsuarioServicio().Accion(this);
         procesoFinal();
-    }    
-
-    public void refrescar() {
-        super.setAccion(Url.ACCION_LISTAR);
-        getUsuarioServicio().Accion(this);
     }
     
     public void restaurarContrasena(int _id){
@@ -213,14 +214,15 @@ public class UsuarioBean extends Url{
     }
     
     private void procesoFinal() {
-        if (!super.isError()) {            
+        if (!super.isError()) {
             switch (getAccion()) {
+                case Url.ACCION_CREAR:
+                case Url.ACCION_EDITAR:
+                    break;
                 case Url.ACCION_GUARDAR:
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
                 case Url.ACCION_LISTAR:
-                case Url.ACCION_CREAR:
-                case Url.ACCION_EDITAR:
                     crearLog(getObjeto().toString());
                     RequestContext.getCurrentInstance().update("frmUsuarios");
                     break;
@@ -228,7 +230,6 @@ public class UsuarioBean extends Url{
                     crearLog("Restauración de Contraseña", getObjeto().toString());
                     break;
             }
-            refrescar();
         }
         generarMensajes();        
     }

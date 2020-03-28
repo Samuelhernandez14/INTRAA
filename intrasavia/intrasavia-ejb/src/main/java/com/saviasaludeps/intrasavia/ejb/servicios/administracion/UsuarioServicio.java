@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
+import com.saviasaludeps.intrasavia.dominio.administracion.Rol;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
@@ -42,7 +43,6 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         int cant = 0;
         try {
             String strQuery = "SELECT COUNT(u) FROM Usuarios u "
-                    + "LEFT JOIN u.perfilesId p "
                     + "WHERE u.empresasId.id = :empresa_id ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -60,7 +60,10 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
                             strQuery += "AND u.activo = " + (String) e.getValue() + " ";
                             break;
                         case "perfil.id":
-                            strQuery += "AND p.id = " + (String) e.getValue() + " ";
+                            strQuery += "AND u.perfilesId.id = " + (String) e.getValue() + " ";
+                            break;
+                        case "rol.id":
+                            strQuery += "AND u.rolesId.id = " + (String) e.getValue() + " ";
                             break;
                     }
                 }
@@ -83,7 +86,6 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         List<Usuario> listResult = new ArrayList();
         try {
             String strQuery = "FROM Usuarios u "
-                    + "LEFT JOIN u.perfilesId p "
                     + "WHERE u.empresasId.id = :empresa_id ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -101,7 +103,10 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
                             strQuery += "AND u.activo = " + (String) e.getValue() + " ";
                             break;
                         case "perfil.id":
-                            strQuery += "AND p.id = " + (String) e.getValue() + " ";
+                            strQuery += "AND u.perfilesId.id = " + (String) e.getValue() + " ";
+                            break;
+                        case "rol.id":
+                            strQuery += "AND u.rolesId.id = " + (String) e.getValue() + " ";
                             break;
                     }
                 }
@@ -118,10 +123,8 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .setParameter("empresa_id", paramConsulta.getEmpresaId())
                     .getResultList();
-            for (Object obj : list) {
-                Usuario usu = UsuarioServicio.castEntidadNegocio((Usuarios) ((Object[]) obj)[0]);
-                usu.setPerfil(PerfilServicio.castEntidadNegocio((Perfiles) ((Object[]) obj)[1]));
-                listResult.add(usu);
+            for (Usuarios per : list) {
+                listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
             listResult = new ArrayList();
@@ -430,7 +433,6 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
                             + " ORDER BY u.nombre, u.usuario";
                     break;
                 case 2:
-//                    strQuery += " AND concat(u.usuario , ' (' , u.nombre , ')') LIKE '%" + cadena + "%' "
                     strQuery += " AND (u.usuario LIKE '%" + cadena + "%' OR u.nombre LIKE '%" + cadena + "%')"
                             + " ORDER BY u.usuario, u.nombre";
                     break;
@@ -468,15 +470,30 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         obj.setFechaInicio(per.getFechaInicio());
         obj.setFechaFin(per.getFechaFin());
         if (per.getPerfilesId() != null) {
-            obj.setPerfil(new Perfil(per.getPerfilesId().getId()));
+            obj.setPerfil(
+                new Perfil(
+                        per.getPerfilesId().getId(),
+                        per.getPerfilesId().getNombre(),
+                        per.getPerfilesId().getDescripcion(),
+                        per.getPerfilesId().getActivo()
+                )
+            );
         } else {
             obj.setPerfil(new Perfil(0));
         }
         if (per.getRolesId() != null) {
-            obj.setRol(RolServicio.castEntidadNegocio2(per.getRolesId()));
+            obj.setRol(
+                new Rol(
+                        per.getRolesId().getId(),
+                        per.getRolesId().getNombre(),
+                        per.getRolesId().getDescripcion(),
+                        per.getRolesId().getActivo()
+                )
+            );
+        } else {
+            obj.setRol(new Rol(0));
         }
         obj.setFechaUltimoIngreso(per.getFechaUltimoIngreso());
-
         if (!per.getPersonasList().isEmpty()) {
             Persona persona = PersonaServicio.castEntidadNegocio(per.getPersonasList().get(0));
             obj.setPersona(persona);
@@ -504,6 +521,9 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         per.setFechaInicio(obj.getFechaInicio());
         per.setFechaFin(obj.getFechaFin());
         per.setPerfilesId(PerfilServicio.castNegocioEntidad(obj.getPerfil()));
+        if (obj.getPerfil() != null) {
+            per.setPerfilesId(new Perfiles(obj.getPerfil().getId()));
+        }
         if (obj.getRol() != null) {
             per.setRolesId(new Roles(obj.getRol().getId()));
         }

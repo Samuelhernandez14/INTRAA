@@ -92,6 +92,8 @@ public class Roles implements Serializable {
     @OneToMany(mappedBy = "rolesId")
     private List<Usuarios> usuariosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "rolesId")
+    private List<RolesUsuario> rolesUsuarioList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "rolesId")
     private List<RolesPerfiles> rolesPerfilesList;
 
     public Roles() {
@@ -197,6 +199,15 @@ public class Roles implements Serializable {
 
     public void setUsuariosList(List<Usuarios> usuariosList) {
         this.usuariosList = usuariosList;
+    }
+
+    @XmlTransient
+    public List<RolesUsuario> getRolesUsuarioList() {
+        return rolesUsuarioList;
+    }
+
+    public void setRolesUsuarioList(List<RolesUsuario> rolesUsuarioList) {
+        this.rolesUsuarioList = rolesUsuarioList;
     }
 
     @XmlTransient

@@ -28,6 +28,13 @@ public class Rol extends Auditoria {
         this.id = id;
     }
 
+    public Rol(Integer id, String nombre, String descripcion, boolean activo) {
+        this.id = id;
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.activo = activo;
+    }
+
     public Integer getId() {
         return id;
     }

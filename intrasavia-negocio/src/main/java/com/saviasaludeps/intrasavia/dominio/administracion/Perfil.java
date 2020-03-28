@@ -6,7 +6,6 @@
 package com.saviasaludeps.intrasavia.dominio.administracion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -21,20 +20,19 @@ public class Perfil extends Auditoria {
     public Perfil(Integer id) {
         this.id = id;
     }
-    
-    public Perfil(Perfil p) {
-        this.id = p.id;
-        this.nombre = p.nombre;
-        this.descripcion = p.descripcion;
-        this.activo = p.activo;
-        this.modulos = p.modulos;
+
+    public Perfil(Integer id, String nombre, String descripcion, boolean activo) {
+        this.id = id;
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.activo = activo;
     }
     
     private Integer id;
-    private String nombre = "";
-    private String descripcion = "";
-    private boolean activo = true;
-    private List<Modulo> modulos = new ArrayList();
+    private String nombre;
+    private String descripcion;
+    private boolean activo;
+    private List<Modulo> modulos;
     private List<RolPerfil> rolesPerfilesList;
     
     public Integer getId() {

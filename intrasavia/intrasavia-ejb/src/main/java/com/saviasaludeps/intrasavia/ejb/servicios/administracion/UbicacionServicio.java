@@ -360,45 +360,45 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
         return municipio;
     }
 
-    public static Ubicacion castEntidadNegocio(Ubicaciones _per) {
-        Ubicacion _obj = new Ubicacion();
-        _obj.setId(_per.getId());
-        Ubicaciones padre = (Ubicaciones) _per.getUbicacionesId();
+    public static Ubicacion castEntidadNegocio(Ubicaciones per) {
+        Ubicacion obj = new Ubicacion();
+        obj.setId(per.getId());
+        Ubicaciones padre = (Ubicaciones) per.getUbicacionesId();
         try {
             if (padre != null && padre.getId() != null && padre.getId() != 0) {
-                _obj.setUbicacionPadre(castEntidadNegocio(padre));
+                obj.setUbicacionPadre(castEntidadNegocio(padre));
             }
         } catch (Exception e) {
-            _obj.setUbicacionPadre(null);
+            obj.setUbicacionPadre(null);
         }
-        _obj.setTipo(_per.getTipo());
-        _obj.setNombre(_per.getNombre());
-        _obj.setDescripcion(_per.getDescripcion());
+        obj.setTipo(per.getTipo());
+        obj.setNombre(per.getNombre());
+        obj.setDescripcion(per.getDescripcion());
         //Auditoría
-        _obj.setUsuarioCrea(_per.getUsuarioCrea());
-        _obj.setTerminalCrea(_per.getTerminalCrea());
-        _obj.setFechaHoraCrea(_per.getFechaHoraCrea());
-        _obj.setUsuarioModifica(_per.getUsuarioModifica());
-        _obj.setTerminalModifica(_per.getTerminalModifica());
-        _obj.setFechaHoraModifica(_per.getFechaHoraModifica());
-        return _obj;
+        obj.setUsuarioCrea(per.getUsuarioCrea());
+        obj.setTerminalCrea(per.getTerminalCrea());
+        obj.setFechaHoraCrea(per.getFechaHoraCrea());
+        obj.setUsuarioModifica(per.getUsuarioModifica());
+        obj.setTerminalModifica(per.getTerminalModifica());
+        obj.setFechaHoraModifica(per.getFechaHoraModifica());
+        return obj;
     }
 
-    public static Ubicaciones castNegocioEntidad(Ubicacion _obj) {
-        Ubicaciones _per = new Ubicaciones();
-        _per.setId(_obj.getId());
-        _per.setUbicacionesId(_obj.getUbicacionPadre() != null ? castNegocioEntidad(_obj.getUbicacionPadre()) : null);
-        _per.setTipo(_obj.getTipo());
-        _per.setNombre(_obj.getNombre());
-        _per.setDescripcion(_obj.getDescripcion());
+    public static Ubicaciones castNegocioEntidad(Ubicacion obj) {
+        Ubicaciones per = new Ubicaciones();
+        per.setId(obj.getId());
+        per.setUbicacionesId(obj.getUbicacionPadre() != null ? castNegocioEntidad(obj.getUbicacionPadre()) : null);
+        per.setTipo(obj.getTipo());
+        per.setNombre(obj.getNombre());
+        per.setDescripcion(obj.getDescripcion());
         //Auditoria
-        _per.setUsuarioCrea(_obj.getUsuarioCrea());
-        _per.setTerminalCrea(_obj.getTerminalCrea());
-        _per.setFechaHoraCrea(_obj.getFechaHoraCrea());        
-        _per.setUsuarioModifica(_obj.getUsuarioModifica());
-        _per.setTerminalModifica(_obj.getTerminalModifica());
-        _per.setFechaHoraModifica(_obj.getFechaHoraModifica());
-        return _per;
+        per.setUsuarioCrea(obj.getUsuarioCrea());
+        per.setTerminalCrea(obj.getTerminalCrea());
+        per.setFechaHoraCrea(obj.getFechaHoraCrea());        
+        per.setUsuarioModifica(obj.getUsuarioModifica());
+        per.setTerminalModifica(obj.getTerminalModifica());
+        per.setFechaHoraModifica(obj.getFechaHoraModifica());
+        return per;
     }
 
 }

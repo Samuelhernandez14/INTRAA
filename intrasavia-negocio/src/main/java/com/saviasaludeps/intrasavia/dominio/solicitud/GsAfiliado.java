@@ -147,7 +147,6 @@ public class GsAfiliado implements Serializable {
         this.sexo = sexo;
     }
 
-    
     public static Map<String, String> getTipoZonas() {
         Map<String, String> tipos = new LinkedHashMap<>();
         tipos.put( GsAfiliado.getZonaStr(ZONA_URBANA), GsAfiliado.ZONA_URBANA);
