@@ -162,22 +162,6 @@ public class SolicitudConsultaBean extends Url {
     public void setMostrarTablaSolicitudes(boolean mostrarTablaSolicitudes) {
         this.mostrarTablaSolicitudes = mostrarTablaSolicitudes;
     }
-
-    public String getTipoEstado(Integer id){
-     try{
-          return GsSolicitud.getEstadoStr(id);
-        }catch(Exception e){
-            return "";
-        }
-    }
-      
-     public String getTipoSolicitud(int id) {
-        try{
-           return GsSolicitud.getTipoStr(id);
-        }catch(Exception e){
-            return "";
-        }
-    }
      
     public LazyDataModel<GsSolicitud> getLazySolicitud() {
         return lazySolicitud;

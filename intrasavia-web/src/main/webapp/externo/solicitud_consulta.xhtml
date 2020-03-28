@@ -142,10 +142,10 @@
                             <h:outputText value="#{obj.id}" title="#{obj.id}"/>
                         </p:column>         
                         <p:column headerText="Tipo de solicitud" >
-                            <h:outputText value="#{solicitudConsultaBean.getTipoSolicitud(obj.tipo)}" title="#{solicitudConsultaBean.getTipoSolicitud(obj.tipo)}"/>
+                            <h:outputText value="#{obj.tipo}" title="#{obj.tipoStr}"/>
                         </p:column>
                         <p:column headerText="Estado">
-                            <h:outputText value="#{solicitudConsultaBean.getTipoEstado(obj.estado)}" />
+                            <h:outputText value="#{obj.estadoStr}" />
                         </p:column>
                         <p:column headerText="Fecha de registro" sortBy="#{obj.fechaHoraCrea}">
                             <h:outputText value="#{obj.fechaHoraCrea}" title="#{obj.fechaHoraCrea}">
