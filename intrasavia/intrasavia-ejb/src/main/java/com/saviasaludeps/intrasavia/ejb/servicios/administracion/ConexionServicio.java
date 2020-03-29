@@ -61,8 +61,12 @@ public class ConexionServicio extends GenericoServicio implements ConexionRemoto
             List<Object> list = query.getResultList();
             if (list != null && list.size() > 0) {
                 usu = UsuarioServicio.castEntidadNegocio((Usuarios) ((Object[]) list.get(0))[0]);
-                usu.setPerfil(PerfilServicio.castEntidadNegocio((Perfiles) ((Object[]) list.get(0))[1]));
-                usu.setRol(RolServicio.castEntidadNegocio((Roles) ((Object[]) list.get(0))[2]));
+                if (((Object[]) list.get(0))[1] != null) {
+                    usu.setPerfil(PerfilServicio.castEntidadNegocio((Perfiles) ((Object[]) list.get(0))[1]));
+                }
+                if (((Object[]) list.get(0))[2] != null) {
+                    usu.setRol(RolServicio.castEntidadNegocio((Roles) ((Object[]) list.get(0))[2]));
+                }
                 usu.setEmpresa(EmpresaServicio.castEntidadNegocio((Empresas) ((Object[]) list.get(0))[3]));
             } else {
                 usu = null;
@@ -74,7 +78,7 @@ public class ConexionServicio extends GenericoServicio implements ConexionRemoto
         } finally {
             cerrarEntityManager();
         }
-        
+
         return usu;
     }
 
