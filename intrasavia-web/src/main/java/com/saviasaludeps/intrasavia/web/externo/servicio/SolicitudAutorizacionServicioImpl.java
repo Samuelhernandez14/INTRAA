@@ -21,7 +21,6 @@ import com.saviasaludeps.intrasavia.dominio.solicitud.GsZona;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsAdjuntoRemoto;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsAfiliadoRemoto;
-import com.saviasaludeps.intrasavia.negocio.solicitud.GsNotificacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsSolicitudRemoto;
 import com.saviasaludeps.intrasavia.web.externo.bean.SolicitudAutorizacionBean;
 import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
@@ -219,31 +218,4 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
         return gsAfiliado;
     }
 
-//    private void crearNotificaciones(SolicitudAutorizacionBean bean, int idSolicitud) {
-//        GsNotificacion notificacion = new GsNotificacion();
-//        notificacion.setFechaHoraCrea(new Date());
-//        try {
-//            if (bean.getObjeto().getEnviarMensaje()) {
-//                notificacion.setId(null);
-//                notificacion.setTipo(GsNotificacion.TIPO_SMS);
-//                notificacion.setEstado(GsNotificacion.ESTADO_CREADO);
-//                notificacion.setGsSolicitudesId(new GsSolicitud(idSolicitud));
-//                notificacion.setEncabezado("Notificacion Actualización");
-//                notificacion.setDetalle("Se ha reportado nueva actualización solicitud : " + idSolicitud);
-//                getGsNotificacionRemoto().insertar(notificacion);
-//            }
-//            if (bean.getObjeto().getEnviarCorreo()) {
-//                notificacion.setId(null);
-//                notificacion.setTipo(GsNotificacion.TIPO_CORREO);
-//                notificacion.setEstado(GsNotificacion.ESTADO_CREADO);
-//                notificacion.setGsSolicitudesId(new GsSolicitud(idSolicitud));
-//                notificacion.setEncabezado("Notificación Actualización");
-//                notificacion.setDetalle("Se ha reportado nueva actualización solicitud : " + idSolicitud);
-//                getGsNotificacionRemoto().insertar(notificacion);
-//            }
-//        } catch (Exception ex) {
-//            bean.addError("Error al insertar notificaciones " + ex.getMessage());
-//            Logger.getLogger(SolicitudAfiliacionServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
-//        }
-//    }
 }

@@ -294,18 +294,19 @@ public class SolicitudAutorizacionBean extends Url {
 
     public void guardar() {
         boolean mostrarMensaje = false;
+        if (!validarDocumento()) {
+            mostrarMensaje = true;
+            this.addError("Adjunte la fórmula médica");
+        }
         if (!validarHistoriaClinica()) {
             mostrarMensaje = true;
             this.addError("Adjunte la historia clinica");
-        }
-        if (!validarFormulaMedica()) {
-            mostrarMensaje = true;
-            this.addError("Adjunte la fórmula médica");
         }
         if (mostrarMensaje) {
             generarMensajes();
             return;
         }
+        getObjeto().setId(null);
         super.setAccion(ACCION_GUARDAR);
         getSolicitudAutorizacionServicio().Accion(this);
         if (!super.isError()) {
