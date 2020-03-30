@@ -113,27 +113,26 @@
                 <h:form id="frmBusquedaAfiliado">
                     <p:panelGrid id="panelDatosBusquedaAfiliado" 
                                  columns="6" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4"
-                                 layout="grid" styleClass="ui-fluid">        
-
+                                 layout="grid" styleClass="ui-fluid">
 
                         <p:outputLabel value="Tipo de identificación" for="tipodocumento"/>
-                        <p:selectOneMenu id="tipodocumento" value="#{solicitudAutorizacionBean.objeto.gsAfiliado.documentoTipo}" label="Tipos Identificación"   effect="fold" editable="false" required="true" requiredMessage="Tipos Identificación : Este campo es obligatorio.">
+                        <p:selectOneMenu id="tipodocumento" label="Tipos identificación" value="#{solicitudAutorizacionBean.afiliado.documentoTipo}" effect="fold" editable="false" required="true" requiredMessage="Tipos Identificación : Este campo es obligatorio.">
                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                             <f:selectItems value="#{solicitudAutorizacionBean.listaTiposDocumento}" var="tipoDocumento" itemValue="#{tipoDocumento.valor}" itemLabel="#{tipoDocumento.nombre}" itemDescription="#{tipoDocumento.descripcion}" />
                         </p:selectOneMenu>
+                        
                         <p:outputLabel value="Número de identificación" for="numeroIdentificacion"/>
-                        <p:inputText value="#{solicitudAutorizacionBean.objeto.gsAfiliado.documentoNumero}" label="Número Identificación" id="numeroIdentificacion" maxlength="64" required="true" requiredMessage="Número Identificación : Este campo es obligatorio."/>
-
+                        <p:inputText id="numeroIdentificacion" label="Número Identificación" value="#{solicitudAutorizacionBean.afiliado.documentoNumero}" maxlength="16" required="true" requiredMessage="Número Identificación : Este campo es obligatorio."/>
+                        
                         <p:outputLabel value="Fecha de nacimiento" for="fechaNacimiento"/>
-
-                        <p:calendar value="#{solicitudAutorizacionBean.objeto.gsAfiliado.fechaNacimiento}" 
+                        <p:calendar value="#{solicitudAutorizacionBean.afiliado.fechaNacimiento}" 
                                     id="fechaNacimiento" 
                                     label="Fecha Nacimiento" 
                                     navigator="true" 
                                     pattern="yyyy-MM-dd" 
                                     yearRange="c-100:c" 
                                     size="30" 
-                                    maxlength="30" 
+                                    maxlength="10" 
                                     required="true" 
                                     requiredMessage="Fecha Nacimiento : Este campo es obligatorio."
                                     maxdate="#{solicitudAutorizacionBean.fechaMaxima}">
@@ -176,64 +175,49 @@
                         <p:column style="    border-style: none !important;">
                             <p:outputLabel value="Nombres"/>
                         </p:column>
-
                         <p:column>
-                            <p:outputLabel value="#{solicitudAutorizacionBean.objeto.gsAfiliado.primerNombre} #{solicitudAutorizacionBean.objeto.gsAfiliado.segundoNombre}" id="primerNombre"/>
+                            <p:outputLabel value="#{solicitudAutorizacionBean.afiliado.primerNombre} #{solicitudAutorizacionBean.afiliado.segundoNombre}" id="primerNombre"/>
                         </p:column>
-
                         <p:column>
                             <p:outputLabel value="Apellidos"/>
                         </p:column>
-
                         <p:column>
-                            <p:outputLabel value="#{solicitudAutorizacionBean.objeto.gsAfiliado.primerApellido} #{solicitudAutorizacionBean.objeto.gsAfiliado.segundoApellido}" id="primerApellido"/>
+                            <p:outputLabel value="#{solicitudAutorizacionBean.afiliado.primerApellido} #{solicitudAutorizacionBean.afiliado.segundoApellido}" id="primerApellido"/>
                         </p:column>
-
                         <p:column>
-                            <p:outputLabel value="Teléfono *"/>
+                            <p:outputLabel value="Teléfono" for="telefono"/>
                         </p:column>
-
                         <p:column>
-                            <p:inputMask mask="999-9999" 
-                                         value="#{solicitudAutorizacionBean.objeto.contactoTelefono}" 
-                                         maxlength="7" />
+                            <p:inputMask id="telefono" label="Teléfono" mask="999-9999" value="#{solicitudAutorizacionBean.objeto.contactoTelefono}" maxlength="7" required="true" requiredMessage="Teléfono: Este campo es obligatorio."/>
                         </p:column>
-
                         <p:column>
                             <p:outputLabel value="Deseo recibir notificaciones mediante: "/>
                         </p:column>
-
                         <p:column>
                             <p:selectBooleanCheckbox value="#{solicitudAutorizacionBean.objeto.enviarMensaje}" itemLabel="Mensaje de texto">
                             </p:selectBooleanCheckbox>
                             <p:selectBooleanCheckbox value="#{solicitudAutorizacionBean.objeto.enviarCorreo}" itemLabel="Correo electrónico">            
                             </p:selectBooleanCheckbox>
                         </p:column>
-
-
                         <p:column>
-                            <p:outputLabel value="Celular *"/>
+                            <p:outputLabel value="Celular" for="celular"/>
                         </p:column>
                         <p:column>
-                            <p:inputMask value="#{solicitudAutorizacionBean.objeto.contactoCelular}" 
-                                         mask="(999) 999-9999"
-                                         maxlength="10"
-                                         id="txtCelular"/>
+                            <p:inputMask id="celular" label="Celular" value="#{solicitudAutorizacionBean.objeto.contactoCelular}" mask="(999) 999-9999" maxlength="10" required="true" requiredMessage="Celular: Este campo es obligatorio."/>
                         </p:column>
                         <p:column>
-                            <p:outputLabel value="Correo electrónico *"/>
+                            <p:outputLabel value="Correo electrónico" for="correoElectronico"/>
                         </p:column>
                         <p:column>
-                            <p:inputText value="#{solicitudAutorizacionBean.objeto.contactoCorreoElectronico}"
-                                         id="txtCorreo">
+                            <p:inputText id="correoElectronico" label="Correo electrónico" value="#{solicitudAutorizacionBean.objeto.contactoCorreoElectronico}" required="true" requiredMessage="Correo electrónico: Este campo es obligatorio.">
                                 <f:validator validatorId="validarCorreo"/>
                             </p:inputText>
                         </p:column>
                         <p:column>
-                            <p:outputLabel value="Tramite interno"/>
+                            <p:outputLabel value="Tramite interno" for="tramiteInterno"/>
                         </p:column>
                         <p:column>                            
-                            <p:selectOneMenu label="" effect="fold" editable="false" value="#{solicitudAutorizacionBean.objeto.tramiteInterno}" style="margin-right: 10px; width: 282px;" >
+                            <p:selectOneMenu id="tramiteInterno" label="Tramite interno" effect="fold" editable="false" value="#{solicitudAutorizacionBean.objeto.tramiteInterno}" style="margin-right: 10px; width: 282px;" >
                                 <f:selectItem itemLabel="NO APLICA" itemValue="NO APLICA" />
                                 <f:selectItem itemLabel="Metrosalud" itemValue="Metrosalud" />
                                 <f:selectItem itemLabel="La María" itemValue="La María" />
@@ -252,14 +236,11 @@
                         </p:column>
                         <p:column></p:column>
                         <p:column></p:column>
-
-
-
                         <p:column>
-                            <p:outputLabel value="Documento identidad"/>
+                            <p:outputLabel value="Documento identidad" for="adjuntoDocumento"/>
                         </p:column>
                         <p:column>
-                            <p:fileUpload mode="advanced"
+                            <p:fileUpload id="adjuntoDocumento" label="Adjunto documento identidad" mode="advanced"
                                           skinSimple="true"
                                           value="#{solicitudAutorizacionBean.archivoDocumento}"
                                           fileUploadListener="#{solicitudAutorizacionBean.cargarArchivoDocumento}"
@@ -267,10 +248,11 @@
                                           auto="true"
                                           invalidFileMessage="Tipo inválido de archivo"
                                           fileLimitMessage="Máximo número de archivos excedido."
-                                          uploadLabel="Subir"  cancelLabel="Cancelar" label="Agregar Adjunto"
+                                          uploadLabel="Subir"  cancelLabel="Cancelar"
                                           allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/"
                                           widgetVar="subirDocumento"
-                                          update="lblDocumento cmdDocumento"/>
+                                          update="lblDocumento cmdDocumento"
+                                          required="true"/>
                             <p:row>
                                 <p:outputLabel id="lblDocumento" styleClass="texto-adjuntos" value="#{solicitudAutorizacionBean.nombreDocumento}"/>
                                 <p:spacer width="10" height="0"/>
@@ -281,20 +263,21 @@
                             </p:row>
                         </p:column>
                         <p:column>
-                            <p:outputLabel value="Historia clínica"/>
+                            <p:outputLabel value="Historia clínica" for="adjuntoHistoria"/>
                         </p:column>
                         <p:column>
-                            <p:fileUpload mode="advanced"
+                            <p:fileUpload id="adjuntoHistoria" label="Adjunto história clínica" mode="advanced"
                                           value="#{solicitudAutorizacionBean.archivoHistoriaClini}"
                                           fileUploadListener="#{solicitudAutorizacionBean.cargarArchivoHistoria}"
                                           multiple="false"
                                           auto="true"
                                           invalidFileMessage="Tipo inválido de archivo"
                                           fileLimitMessage="Máximo número de archivos excedido."
-                                          uploadLabel="Subir"  cancelLabel="Cancelar" label="Agregar Adjunto"
+                                          uploadLabel="Subir"  cancelLabel="Cancelar"
                                           allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/"
                                           widgetVar="subirHistoria"
-                                          update="lblHistoria cmdHistoria"/>
+                                          update="lblHistoria cmdHistoria"
+                                          required="true"/>
                             <p:row>
                                 <p:outputLabel id="lblHistoria" styleClass="texto-adjuntos" value="#{solicitudAutorizacionBean.nombreHistoriaClini}"/>
                                 <p:spacer width="10" height="0"/>
@@ -304,22 +287,18 @@
                                                  update="lblHistoria cmdHistoria"/>
                             </p:row>
                         </p:column>
-
-
-
-
                         <p:column>
-                            <p:outputLabel value="Fórmula"/>
+                            <p:outputLabel value="Fórmula" for="adjuntoFormula"/>
                         </p:column>
                         <p:column>
-                            <p:fileUpload mode="advanced"
+                            <p:fileUpload id="adjuntoFormula" label="Adjunto formula médica" mode="advanced"
                                           value="#{solicitudAutorizacionBean.archivoFormula}"
                                           fileUploadListener="#{solicitudAutorizacionBean.cargarArchivoFormula}"
                                           multiple="false"
                                           auto="true"
                                           invalidFileMessage="Tipo inválido de archivo"
                                           fileLimitMessage="Máximo número de archivos excedido."
-                                          uploadLabel="Subir"  cancelLabel="Cancelar" label="Agregar Adjunto"
+                                          uploadLabel="Subir"  cancelLabel="Cancelar"
                                           allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/"
                                           widgetVar="subirFormula"
                                           update="lblFormula cmdFormula"/>
@@ -353,7 +332,7 @@
                         <p:row>
                             <p:column colspan="6" style="text-align: center">
                                 <p:commandButton immediate="true" oncomplete="cerrarMensaje('mensajeRadi');" action="#{solicitudAutorizacionBean.limpiarFormulario()}" value="Limpiar" style="margin-left: 5px;"/>
-                                <p:commandButton action="#{solicitudAutorizacionBean.guardarAfiliado()}"   
+                                <p:commandButton action="#{solicitudAutorizacionBean.guardar()}"   
                                                  value="Guardar" 
                                                  style="margin-left: 5px;"/>
                             </p:column>
@@ -364,4 +343,3 @@
         </f:view>
     </h:body>
 </html>
-

@@ -36,10 +36,10 @@ public class UtilsRest {
     public static final String URL_AFILIADO_GET = "http://localhost:8080/intrasavia-webservices/rest/afiliado/consultar-afiliado-largo/";
 
     public static Afiliado consultarUsuarioServicioGet(String TipoDocumento, String Documento)
-            throws JsonSyntaxException, IOException, Exception{
-        JSONObject jsonObj ;
+            throws JsonSyntaxException, IOException, Exception {
+        JSONObject jsonObj;
         Afiliado afiliado = new Afiliado();
-        String httpURL  = URL_AFILIADO_GET.trim();
+        String httpURL = URL_AFILIADO_GET.trim();
         int CODIGO_EXITO_RESPUESTA_SERVICIO = 1;
         try {
             URL url = new URL(httpURL + TipoDocumento + "/" + Documento);
@@ -54,9 +54,9 @@ public class UtilsRest {
             try {
                 read = new InputStreamReader(conn.getInputStream(), "UTF-8");
             } catch (IOException exception) {
-                    try{
+                try {
                     read = new InputStreamReader(conn.getErrorStream(), "UTF-8");
-                    }catch(UnsupportedEncodingException e){
+                } catch (UnsupportedEncodingException e) {
                     throw e;
                 }
             }
@@ -70,7 +70,7 @@ public class UtilsRest {
                     jsonObj = new JSONObject(inputLine);
                     int codigoRespuestaPeticion = jsonObj.getInt("codigoRespuesta");
                     JSONObject afiliadoEncontrado;
-                        if(  codigoRespuestaPeticion  == CODIGO_EXITO_RESPUESTA_SERVICIO ){
+                    if (codigoRespuestaPeticion == CODIGO_EXITO_RESPUESTA_SERVICIO) {
                         try {
                             afiliadoEncontrado = jsonObj.getJSONObject("afiliado");
                             afiliado.setPrimerNombre(afiliadoEncontrado.getString("primerNombre"));
@@ -146,10 +146,9 @@ public class UtilsRest {
         return token;
     }
 
-    public static Afiliado consumeAfiliadoIntersavia(String httpURL, String token, String tipoIdentificacion, String identificacion) throws Exception {
+    public static Afiliado consumeAfiliadoIntersavia(String httpURL, String token, String tipoIdentificacion, String identificacion, String fechaNacimiento) throws Exception {
         JSONObject jsonObj;
         Afiliado afiliado = new Afiliado();
-        JSONObject objetoAfiliado;
         try {
             if (token != null && !token.isEmpty()) {
                 httpURL = httpURL.trim();
@@ -160,23 +159,19 @@ public class UtilsRest {
                 conn.setRequestProperty("Authorization", "Bearer " + token); // Autenticacion
                 conn.setRequestProperty("Connection", "Keep-Alive");
                 conn.setRequestMethod("POST");
-
                 String jsonEntrada = "{\"tipoDocumento\":\"" + tipoIdentificacion + "\","
                         + "\"numeroDocumento\":\"" + identificacion + "\","
-                        + "\"fechaNacimiento\":\"\","
+                        + "\"fechaNacimiento\":\"" + fechaNacimiento + "\","
                         + "\"primerNombre\":\"\","
                         + "\"segundoNombre\":\"\","
                         + "\"primerApellido\":\"\","
                         + "\"segundoApellido\":\"\"}";
-
                 InputStreamReader read;
-
                 int len = jsonEntrada.length();
                 conn.connect();
                 OutputStreamWriter outStr = new OutputStreamWriter(conn.getOutputStream());
                 outStr.write(jsonEntrada, 0, len);
                 outStr.flush();
-
                 try {
                     read = new InputStreamReader(conn.getInputStream(), "UTF-8");
                 } catch (IOException exception) {
@@ -185,9 +180,7 @@ public class UtilsRest {
                     } catch (Exception e) {
                         throw new Exception("Error al buscar el servicio web: ".concat(httpURL));
                     }
-
                 }
-
                 //Lectura por linea
                 InputStream ins = conn.getInputStream();
                 InputStreamReader isr = new InputStreamReader(ins);
@@ -214,16 +207,19 @@ public class UtilsRest {
                                     afiliado.setTipoDocumento(afiliadoEncontrado.getString("tipoDocumentoAfiliado"));
                                     afiliado.setDocumento(afiliadoEncontrado.getString("documentoAfiliado"));
                                     afiliado.setSexoDescripcion(afiliadoEncontrado.getString("sexoAfiliado"));
-                                    afiliado.setPrefijoMunicipio(afiliadoEncontrado.getString("codMunicipioAfiliacion"));
-                                    afiliado.setPrefijoDepartamento(afiliadoEncontrado.getString("codDepartamentoAfiliacion"));
-                                    afiliado.setDireccion(afiliadoEncontrado.getString("direccion"));
-                                    afiliado.setEstadoAfiliadoDescripcion(afiliadoEncontrado.getString("estadoAfiliacion"));
-
+                                    //Fecha de nacimiento
                                     String pattern = "yyyy-MM-dd";
                                     SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
                                     Date date = simpleDateFormat.parse(afiliadoEncontrado.getString("fechaNacimientoAfiliado"));
                                     afiliado.setFechaNacimiento(date);
-
+                                    afiliado.setEstadoAfiliadoDescripcion(afiliadoEncontrado.getString("estadoAfiliacion"));
+                                    //Lugar de residencia
+                                    afiliado.setPrefijoMunicipio(afiliadoEncontrado.getString("codCiudadResidencia"));
+                                    afiliado.setPrefijoDepartamento(afiliadoEncontrado.getString("codDepartamentoResidencia"));
+                                    afiliado.setDireccion(afiliadoEncontrado.getString("direccion"));
+                                    //Lugar de Afiliación
+                                    afiliado.setPrefijoMunicipioAfiliacion(afiliadoEncontrado.getString("codMunicipioAfiliacion"));
+                                    afiliado.setPrefijoDepartamentoAfiliacion(afiliadoEncontrado.getString("codDepartamentoAfiliacion"));
                                 } catch (ParseException | JSONException e) {
                                     throw new Exception("Error al asignar el afiliado.");
                                 }

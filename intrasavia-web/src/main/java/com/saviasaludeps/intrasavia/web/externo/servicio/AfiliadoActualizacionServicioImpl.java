@@ -17,6 +17,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.UtilsRest;
 import com.saviasaludeps.intrasavia.dominio.externo.AfiliadoActualizacion;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.Validacion;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -57,6 +58,7 @@ public class AfiliadoActualizacionServicioImpl extends AccionesBO implements Afi
 
     private void consultarAfiliado(AfiliadoActualizacionBean bean) {
         try {
+            SimpleDateFormat sdf = new SimpleDateFormat("YYYY-MM-ss");
             Afiliado afiliado = UtilsRest.consultarUsuarioServicioGet(
                     bean.getObjeto().getTipoDocumento(),
                     bean.getObjeto().getNumeroDocumento()

@@ -47,7 +47,6 @@ public class GsAfiliadoServicio extends GenericoServicio implements GsAfiliadoLo
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
-
                         case "id":
                             strQuery += "AND c.id LIKE '%" + e.getValue() + "%' ";
                             break;

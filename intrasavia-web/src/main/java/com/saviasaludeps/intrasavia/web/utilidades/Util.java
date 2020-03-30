@@ -34,15 +34,12 @@ public class Util {
     public static String reemplazarCaracteresEspeciales(String palabra) {
         String[] caracteresMalos = {" ","ñ","|","à","á","À","Á","è","é","È","É","ì","í","Ì","Í","ò","ó","Ò","Ó","ù","ú","Ù","Ú","\b","/",":","<","*","?",">"};
         String[] caracteresBuenos = {"-","n","","a","a","A","A","e","e","E","E","i","i","I","I","o","o","O","O","u","u","U","U","","","","","","",""};
-
         for (String letraMala : caracteresMalos) {
             if(palabra.contains(letraMala)){
                 palabra = palabra.replace(letraMala,caracteresBuenos[Arrays.asList(caracteresMalos).indexOf(letraMala)]);
             }
         }
-
         return palabra;
-
     }
     
     public static String calcularEdad(Date fechaNacimientoIn){

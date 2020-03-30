@@ -27,10 +27,11 @@ public class GsAfiliado implements Serializable {
     private String residenciaDireccion;
     private String residenciaObservacion;
     private String residenciaZonaTipo;
-    private List<GsSolicitud> listaGsSolicitudes;
     private Ubicacion residenciaUbicacion;
     private Ubicacion atencionUbicacion;
     private String departamentoResidencia;
+    
+    private List<GsSolicitud> listaGsSolicitudes;
     
     private String viaDireccion;
     private String numeroDireccion;
@@ -43,9 +44,6 @@ public class GsAfiliado implements Serializable {
     
     private String atencionUbicacionNombre;
     private String residenciaUbicacionNombre;
-    
-    private String prefijoMunicipio;
-    private String prefijoDepartamento;
     
     public static final String ZONA_URBANA = "Urbana";
     public static final String ZONA_RURAL  = "Rural";
@@ -352,23 +350,6 @@ public class GsAfiliado implements Serializable {
         this.residenciaUbicacionNombre = residenciaUbicacionNombre;
     }
 
-    public String getPrefijoMunicipio() {
-        return prefijoMunicipio;
-    }
-
-    public void setPrefijoMunicipio(String prefijoMunicipio) {
-        this.prefijoMunicipio = prefijoMunicipio;
-    }
-
-    public String getPrefijoDepartamento() {
-        return prefijoDepartamento;
-    }
-
-    public void setPrefijoDepartamento(String prefijoDepartamento) {
-        this.prefijoDepartamento = prefijoDepartamento;
-    }
-
-    
     @Override
     public String toString() {
         return "GsAfiliado{" + "id=" + id + ", documentoTipo=" + documentoTipo + ", documentoNumero=" + documentoNumero + ", documentoFechaExpedicion=" + documentoFechaExpedicion + ", primerNombre=" + primerNombre + ", segundoNombre=" + segundoNombre + ", primerApellido=" + primerApellido + ", segundoApellido=" + segundoApellido + ", fechaNacimiento=" + fechaNacimiento + ", sexo=" + sexo + ", residenciaDireccion=" + residenciaDireccion + ", residenciaObservacion=" + residenciaObservacion + ", residenciaZonaTipo=" + residenciaZonaTipo + ", listaGsSolicitudes=" + listaGsSolicitudes + ", residenciaUbicacion=" + residenciaUbicacion + '}';

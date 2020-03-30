@@ -57,6 +57,7 @@ public class GsSolicitud implements Serializable {
     private GsZona gsZona;
     private Usuario usuario;
     private String tramiteInterno;
+    
     private Boolean enviarMensaje;
     private Boolean enviarCorreo;
 

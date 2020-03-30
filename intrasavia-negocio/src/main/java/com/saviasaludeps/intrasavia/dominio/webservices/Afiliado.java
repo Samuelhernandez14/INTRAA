@@ -134,6 +134,11 @@ public class Afiliado extends Auditoria {
     private boolean consecutivoHistoria;
     private String prefijoMunicipio;
     private String prefijoDepartamento;
+    
+    private int codigoMunicipioAfiliacion;
+    private String prefijoMunicipioAfiliacion;
+    private int codigoDepartamentoAfiliacion;
+    private String prefijoDepartamentoAfiliacion;
 
     public String getContratoAfiliado() {
         return contratoAfiliado;
@@ -1059,5 +1064,37 @@ public class Afiliado extends Auditoria {
 
     public void setPrefijoDepartamento(String prefijoDepartamento) {
         this.prefijoDepartamento = prefijoDepartamento;
-    }    
+    }
+
+    public int getCodigoMunicipioAfiliacion() {
+        return codigoMunicipioAfiliacion;
+    }
+
+    public void setCodigoMunicipioAfiliacion(int codigoMunicipioAfiliacion) {
+        this.codigoMunicipioAfiliacion = codigoMunicipioAfiliacion;
+    }
+
+    public String getPrefijoMunicipioAfiliacion() {
+        return prefijoMunicipioAfiliacion;
+    }
+
+    public void setPrefijoMunicipioAfiliacion(String prefijoMunicipioAfiliacion) {
+        this.prefijoMunicipioAfiliacion = prefijoMunicipioAfiliacion;
+    }
+
+    public int getCodigoDepartamentoAfiliacion() {
+        return codigoDepartamentoAfiliacion;
+    }
+
+    public void setCodigoDepartamentoAfiliacion(int codigoDepartamentoAfiliacion) {
+        this.codigoDepartamentoAfiliacion = codigoDepartamentoAfiliacion;
+    }
+
+    public String getPrefijoDepartamentoAfiliacion() {
+        return prefijoDepartamentoAfiliacion;
+    }
+
+    public void setPrefijoDepartamentoAfiliacion(String prefijoDepartamentoAfiliacion) {
+        this.prefijoDepartamentoAfiliacion = prefijoDepartamentoAfiliacion;
+    }
 }
