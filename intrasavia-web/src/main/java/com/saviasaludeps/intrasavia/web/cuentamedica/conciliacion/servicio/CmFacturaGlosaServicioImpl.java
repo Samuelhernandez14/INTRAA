@@ -5,24 +5,23 @@
  */
 package com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio;
 
-import com.saviasaludeps.intrasavia.web.solicitud.servicio.*;
-import com.saviasaludeps.intrasavia.dominio.solicitud.GsGestion;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaConciliacionRemoto;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaGlosaRemoto;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsAdjuntoRemoto;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsGestionRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsSolicitudRemoto;
-import com.saviasaludeps.intrasavia.web.solicitud.bean.GsSolicitudBean;
-import java.util.Date;
+import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CmFacturaGlosaBean;
 
 /**
  *
  * @author raul-palacios
  */
-public class CmFacturaGlosaServicioImpl extends AccionesBO implements GsSolicitudServicioIface {
+public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaGlosaServicioIface {
     
     private GsSolicitudRemoto getGsSolicitudRemoto() throws Exception {
         return (GsSolicitudRemoto) RemotoEJB.getEJBRemoto("GsSolicitudServicio", GsSolicitudRemoto.class.getName());
@@ -40,8 +39,12 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements GsSolicitu
         return (UbicacionRemoto) RemotoEJB.getEJBRemoto("UbicacionServicio", UbicacionRemoto.class.getName());
     }
     
+    private CmFacturaGlosaRemoto getCmFacturaGlosaRemoto() throws Exception {
+        return (CmFacturaGlosaRemoto) RemotoEJB.getEJBRemoto("CmFacturaGlosaServicio", CmFacturaGlosaRemoto.class.getName());
+    }
+    
     @Override
-    public void Accion(GsSolicitudBean bean) {
+    public void Accion(CmFacturaGlosaBean bean) {
         if (super.ValidarSesion(bean)) {
             switch (bean.getAccion()) {
                 case Url.ACCION_LISTAR:
@@ -50,186 +53,53 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements GsSolicitu
                 case Url.ACCION_VER:
                     ver(bean);
                     break;
-                case Url.ACCION_CREAR:
-                    crear(bean);
+                case Url.ACCION_CREAR:              
                     break;
-                case Url.ACCION_GUARDAR:
-                    guardar(bean);
+                case Url.ACCION_GUARDAR:           
                     break;
-                case Url.ACCION_EDITAR:
-                    editar(bean);
+                case Url.ACCION_EDITAR:                   
                     break;
-                case Url.ACCION_MODIFICAR:
-                    modificar(bean);
+                case Url.ACCION_MODIFICAR:           
                     break;
                 case Url.ACCION_BORRAR:
-                    borrar(bean);
                     break;
-                case Url.ACCION_ADICIONAL_1:
-                    
+                case Url.ACCION_ADICIONAL_1:   
                     break;
                 case Url.ACCION_ADICIONAL_2:
-                    switch (bean.getDoAccion()) {
-                        case Url.ACCION_LISTAR:
-                            gestionListar(bean);
-                            break;
-                        case Url.ACCION_CREAR:
-                            gestionCrear(bean);
-                            break;
-                        case Url.ACCION_GUARDAR:
-                            gestionGuardar(bean);
-                            break;
-                    }
                     break;
                 case Url.ACCION_ADICIONAL_3:
                     break;
                 default:
                     break;
             }
-            cargas(bean);
         } else {
             System.err.println("Sesion inactiva");
         }
     }
     
-    private void listar(GsSolicitudBean bean) {
+    private void listar(CmFacturaGlosaBean bean) {
         try {
-            if (!bean.isAccionAdicional1()) {
-                bean.getParamConsulta().setParametroConsulta3(bean.getConexion().getUsuario().getId());
-            }
-            bean.getParamConsulta().setCantidadRegistros(getGsSolicitudRemoto().consultarCantidadLista(bean.getParamConsulta()));
-            bean.setRegistros(getGsSolicitudRemoto().consultarLista(bean.getParamConsulta()));
+            bean.getParamConsulta().setCantidadRegistros(getCmFacturaGlosaRemoto().consultarCantidadLista(bean.getParamConsulta()));
+            bean.setRegistros(getCmFacturaGlosaRemoto().consultarLista(bean.getParamConsulta()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
     
-    private void ver(GsSolicitudBean bean) {
+    private void ver(CmFacturaGlosaBean bean) {
         try {
             GsSolicitud solicitud = getGsSolicitudRemoto().consultar(bean.getObjeto().getId());
             solicitud.setListaGsAdjuntos(getGsAdjuntoRemoto().consultarPorSolicitud(solicitud.getId()));
-            solicitud.setListaGsGestiones(getGsGestionRemoto().consultarPorSolicitud(solicitud.getId()));
-            bean.setObjeto(solicitud);
+            solicitud.setListaGsGestiones(getGsGestionRemoto().consultarPorSolicitud(solicitud.getId()));;
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
     
-    private void crear(GsSolicitudBean bean) {
-        try {
-            bean.setObjeto(new GsSolicitud());
-        } catch (Exception e) {
-            bean.addError(e.getMessage());
-        }
-    }
-    
-    private void editar(GsSolicitudBean bean) {
-        try {
-            bean.setObjeto(getGsSolicitudRemoto().consultar(bean.getObjeto().getId()));
-        } catch (Exception e) {
-            bean.addError(e.getMessage());
-        }
-    }
-    
-    private void guardar(GsSolicitudBean bean) {
-        //2020-03-25 jyperez
-        try {
-//            bean.auditoriaGuardar(bean.getObjeto());
-            bean.getObjeto().setId(getGsSolicitudRemoto().insertar(bean.getObjeto()));
-            bean.addMensaje("Se creo un registro de manera exitosa");
-        } catch (Exception e) {
-            bean.addError(e.getMessage());
-        }
-    }
-    
-    private void modificar(GsSolicitudBean bean) {
-        try {
-//            bean.auditoriaModificar(bean.getObjeto());
-            getGsSolicitudRemoto().actualizar(bean.getObjeto());
-            bean.addMensaje("Se actualizó un registro de manera exitosa");
-        } catch (Exception e) {
-            bean.addError(e.getMessage());
-        }
-    }
-    
-    private void borrar(GsSolicitudBean bean) {
-        try {
-            bean.setObjeto(getGsSolicitudRemoto().eliminar(bean.getObjeto().getId()));
-            bean.addMensaje("Se eliminó un registro de manera exitosa");
-        } catch (Exception e) {
-            bean.addError(e.getMessage());
-        }
-    }
-    
-    private void gestionListar(GsSolicitudBean bean) {
-        try {
-            GsSolicitud solicitud = getGsSolicitudRemoto().consultar(bean.getObjeto().getId());
-            if (solicitud.getEstado() == GsSolicitud.ESTADO_REGISTRADO) {
-                solicitud.setFechaHoraAtiende(new Date());
-                solicitud.setUsuarioAtiende(bean.getConexion().getUsuario().getUsuarioNombre());
-                solicitud.setEstado(GsSolicitud.ESTADO_GESTION);
-                getGsSolicitudRemoto().actualizar(solicitud);
-                //Creación de Gestion
-                GsGestion gestion = new GsGestion();
-                bean.auditoriaGuardar(gestion);
-                gestion.setUsuario(bean.getConexion().getUsuario());
-                gestion.setGsSolicitud(new GsSolicitud(solicitud.getId()));
-                gestion.setEstado(GsGestion.ESTADO_GESTION);
-                gestion.setDescripcion("Inicio de atención por parte del usuario '" + bean.getConexion().getUsuario().getUsuarioNombre() + "'");
-                getGsGestionRemoto().insertar(gestion);
-            }
-            solicitud.setListaGsAdjuntos(getGsAdjuntoRemoto().consultarPorSolicitud(solicitud.getId()));
-            solicitud.setListaGsGestiones(getGsGestionRemoto().consultarPorSolicitud(solicitud.getId()));
-            bean.setObjeto(solicitud);
-        } catch (Exception e) {
-            bean.addError(e.getMessage());
-        }
-    }
-    
-    private void gestionCrear(GsSolicitudBean bean) {
-        try {
-            bean.setGsGestion(new GsGestion());
-        } catch (Exception e) {
-            bean.addError(e.getMessage());
-        }
-    }
-    
-    private void gestionGuardar(GsSolicitudBean bean) {
-        try {
-            bean.auditoriaGuardar(bean.getGsGestion());
-            bean.getGsGestion().setUsuario(bean.getConexion().getUsuario());
-            bean.getGsGestion().setGsSolicitud(new GsSolicitud(bean.getObjeto().getId()));
-            bean.getGsGestion().setId(getGsGestionRemoto().insertar(bean.getGsGestion()));
-            if (bean.getGsGestion().getEstado() == GsGestion.ESTADO_RECHAZADO
-                    || bean.getGsGestion().getEstado() == GsGestion.ESTADO_RESUELTO) {
-                GsSolicitud solicitud = bean.getObjeto();
-                solicitud.setFechaHoraFinaliza(new Date());
-                solicitud.setUsuarioFinaliza(bean.getConexion().getUsuario().getUsuarioNombre());
-                solicitud.setEstado(bean.getGsGestion().getEstado());
-                solicitud.setDescripcion(bean.getGsGestion().getDescripcion());
-                getGsSolicitudRemoto().actualizar(solicitud);
-            }
-            bean.addMensaje("Se creo un registro de manera exitosa");
-            //Cargar nuevamente la gestión
-            GsSolicitud solicitud = getGsSolicitudRemoto().consultar(bean.getObjeto().getId());
-            solicitud.setListaGsAdjuntos(getGsAdjuntoRemoto().consultarPorSolicitud(solicitud.getId()));
-            solicitud.setListaGsGestiones(getGsGestionRemoto().consultarPorSolicitud(solicitud.getId()));
-            bean.setObjeto(solicitud);
-        } catch (Exception e) {
-            bean.addError(e.getMessage());
-        }
-    }
-    
-    private void cargas(GsSolicitudBean bean) {
-        try {
-            
-        } catch (Exception ex) {
-            bean.addError(ex.getMessage());
-        }
-    }
+ 
     
     @Override
-    public void cargaInial(GsSolicitudBean bean) {
+    public void cargaInial(CmFacturaGlosaBean bean) {
         try {
             bean.setUbicacionesRecursiva(getUbicacionRemoto().consultarMunicipios());
         } catch (Exception ex) {
