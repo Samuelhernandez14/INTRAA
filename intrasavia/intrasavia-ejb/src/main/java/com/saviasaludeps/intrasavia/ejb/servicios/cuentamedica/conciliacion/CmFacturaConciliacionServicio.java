@@ -5,22 +5,14 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 
-import com.saviasaludeps.intrasavia.ejb.servicios.solicitud.*;
-import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
-import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
+
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConciliacion;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmConciliaciones;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
-import com.saviasaludeps.intrasavia.dominio.solicitud.GsAfiliado;
-import com.saviasaludeps.intrasavia.dominio.solicitud.GsAsignacionUsuario;
-import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
-import com.saviasaludeps.intrasavia.dominio.solicitud.GsZona;
-import com.saviasaludeps.intrasavia.ejb.entidades.GsAfiliados;
-import com.saviasaludeps.intrasavia.ejb.entidades.GsAsignacionUsuarios;
-import com.saviasaludeps.intrasavia.ejb.entidades.GsSolicitudes;
-import com.saviasaludeps.intrasavia.ejb.entidades.GsZonaUsuarios;
-import com.saviasaludeps.intrasavia.ejb.entidades.GsZonas;
-import com.saviasaludeps.intrasavia.ejb.entidades.Usuarios;
-import com.saviasaludeps.intrasavia.negocio.solicitud.GsSolicitudRemoto;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmFacturas;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaConciliacionRemoto;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -37,9 +29,9 @@ import javax.persistence.TemporalType;
  * @author raul-palacios
  */
 @Stateless
-@Remote(GsSolicitudRemoto.class)
-@Local(GsSolicitudLocal.class)
-public class CmFacturaConciliacionServicio extends GenericoServicio implements GsSolicitudLocal, GsSolicitudRemoto {
+@Remote(CmFacturaConciliacionRemoto.class)
+@Local(CmFacturaConciliacionLocal.class)
+public class CmFacturaConciliacionServicio extends GenericoServicio implements CmFacturaConciliacionLocal, CmFacturaConciliacionRemoto {
 
     @Override
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
@@ -114,8 +106,8 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements G
     }
 
     @Override
-    public List<GsSolicitud> consultarLista(ParamConsulta paramConsulta) throws Exception {
-        List<GsSolicitud> listResult = new ArrayList();
+    public List<CmFactura> consultarLista(ParamConsulta paramConsulta) throws Exception {
+        List<CmFactura> listResult = new ArrayList();
         try {
             String strQuery = "FROM CmFacturas cmf ";
             strQuery += " WHERE 1 = 1 ";
@@ -170,10 +162,10 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements G
                 String order = paramConsulta.getOrden().replace("gsAfiliado", "gsAfiliadosId").
                                                         replace("gsZona", "gsZonasId");
 
-                strQuery += " s." + order + " "
+                strQuery += " cmf." + order + " "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             } else {
-                strQuery += " s.fechaHoraCrea DESC";
+                strQuery += " cmf.fechaHoraCrea DESC";
             }
             Query query = getEntityManager().createQuery(strQuery);
          
@@ -183,12 +175,12 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements G
                 query.setParameter("fhFin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
             }
             
-            List<GsSolicitudes> list = query
+            List<CmFacturas> list = query
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .getResultList();
-            for (GsSolicitudes per : list) {
-                listResult.add(castEntidadNegocioLista(per));
+            for (CmFacturas per : list) {
+                listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
             listResult = new ArrayList();
@@ -201,10 +193,10 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements G
     }
 
     @Override
-    public GsSolicitud consultar(int id) throws Exception {
-        GsSolicitud obj = null;
+    public CmFactura consultar(int id) throws Exception {
+        CmFactura obj = null;
         try {
-            GsSolicitudes per = (GsSolicitudes) getEntityManager().find(GsSolicitudes.class, id);
+            CmFacturas per = (CmFacturas) getEntityManager().find(CmFacturas.class, id);
             obj = castEntidadNegocio(per);
         } catch (NoResultException e) {
             obj = null;
@@ -217,7 +209,7 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements G
     }
 
     @Override
-    public int insertar(GsSolicitud obj) throws Exception {
+    public int insertar(CmFactura obj) throws Exception {
         int id = 0;
         try {
             id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
@@ -233,7 +225,7 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements G
     }
 
     @Override
-    public void actualizar(GsSolicitud obj) throws Exception {
+    public void actualizar(CmFactura obj) throws Exception {
         try {
             obj.setId((int) getEntityManager().merge(castNegocioEntidad(obj)).getId());
         } catch (NoResultException e) {
@@ -246,10 +238,10 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements G
     }
 
     @Override
-    public GsSolicitud eliminar(int id) throws Exception {
-        GsSolicitud obj = null;
+    public CmFactura eliminar(int id) throws Exception {
+        CmFactura obj = null;
         try {
-            GsSolicitudes per = getEntityManager().find(GsSolicitudes.class, id);
+            CmFacturas per = getEntityManager().find(CmFacturas.class, id);
             if (per != null) {
                 obj = castEntidadNegocio(per);
                 getEntityManager().remove(per);
@@ -264,266 +256,59 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements G
         return obj;
     }
 
-    public static GsSolicitud castEntidadNegocioLista(GsSolicitudes per) {
-        GsSolicitud obj = new GsSolicitud();
-        obj.setId(per.getId());
-        //Afiliado
-        if (per.getGsAfiliadosId() != null) {
-            GsAfiliado afil = new GsAfiliado(
-                    per.getGsAfiliadosId().getId(),
-                    per.getGsAfiliadosId().getDocumentoTipo(),
-                    per.getGsAfiliadosId().getDocumentoNumero(),
-                    per.getGsAfiliadosId().getPrimerNombre(),
-                    per.getGsAfiliadosId().getSegundoNombre(),
-                    per.getGsAfiliadosId().getPrimerApellido(),
-                    per.getGsAfiliadosId().getSegundoApellido()
-            );
-//            if (per.getGsAfiliadosId().getResidenciaUbicacionesId() != null) {
-//                afil.setResidenciaUbicacion(UbicacionServicio.castEntidadNegocio(per.getGsAfiliadosId().getResidenciaUbicacionesId()));
-//            }
-//            if (per.getGsAfiliadosId().getAtencionUbicacionesId() != null) {
-//                afil.setAtencionUbicacion(UbicacionServicio.castEntidadNegocio(per.getGsAfiliadosId().getAtencionUbicacionesId()));
-//            }
-            obj.setGsAfiliado(afil);
-        } else {
-            obj.setGsAfiliado(new GsAfiliado());
-        }
-        //Usuario
-        if (per.getUsuariosId() != null) {
-            obj.setUsuario(
-                    new Usuario(
-                            per.getUsuariosId().getId(),
-                            per.getUsuariosId().getUsuario(),
-                            per.getUsuariosId().getNombre()
-                    )
-            );
-        }
-        //Zona
-        if (per.getGsZonasId() != null) {
-            obj.setGsZona(
-                    new GsZona(
-                            per.getGsZonasId().getId(),
-                            per.getGsZonasId().getNombre(),
-                            per.getGsZonasId().getDescripcion(),
-                            new Ubicacion(per.getGsZonasId().getUbicacionesId().getId())
-                    )
-            );
-        }
-        obj.setTipo(per.getTipo());
-        obj.setNombre(per.getNombre());
-        obj.setDescripcion(per.getDescripcion());
-        obj.setObservacion(per.getObservacion());
-        obj.setEstado(per.getEstado());
-        obj.setNotificacion(per.getNotificacion());
-        obj.setContactoTelefono(per.getContactoTelefono());
-        obj.setContactoCelular(per.getContactoCelular());
-        obj.setContactoCorreoElectronico(per.getContactoCorreoElectronico());
-        obj.setRespuestaReferencia(per.getRespuestaReferencia());
-        //Auditoría
-        obj.setFechaHoraCrea(per.getFechaHoraCrea());
-        obj.setUsuarioAtiende(per.getUsuarioAtiende());
-        obj.setFechaHoraAtiende(per.getFechaHoraAtiende());
-        obj.setUsuarioFinaliza(per.getUsuarioFinaliza());
-        obj.setFechaHoraFinaliza(per.getFechaHoraFinaliza());
-        return obj;
+
+    public static CmFactura castEntidadNegocio(CmFacturas neg) {
+        CmFactura ent = new CmFactura();
+        ent.setId(neg.getId()); 
+        ent.setCmConciliacion(new CmConciliacion(neg.getCmConciliacionesId().getId()));
+        ent.setNumeroRadicado(neg.getNumeroRadicado());
+        ent.setNit(neg.getNit());
+        ent.setIps(neg.getIps());
+        ent.setNumeroFacturado(neg.getNumeroFacturado());
+        ent.setFechaRadicacion(neg.getFechaRadicacion());
+        ent.setFechaPrestacion(neg.getFechaPrestacion());
+        ent.setTipoContrato(neg.getTipoContrato());
+        ent.setRegimen(neg.getRegimen());
+        ent.setValorFactura(neg.getValorFactura());
+        ent.setEstadoFactura(neg.getEstadoFactura());
+        ent.setMultiusuario(neg.getMultiusuario());
+        ent.setValorInicialGlosa(neg.getValorInicialGlosa());      
+        ent.setUsuarioCrea(neg.getUsuarioCrea());
+        ent.setTerminalCrea(neg.getTerminalCrea());
+        ent.setFechaHoraCrea(neg.getFechaHoraCrea());
+        ent.setUsuarioModifica(neg.getUsuarioModifica());
+        ent.setTerminalModifica(neg.getTerminalModifica());
+        ent.setFechaHoraModifica(neg.getFechaHoraModifica());
+        return ent;
     }
 
-    public static GsSolicitud castEntidadNegocio(GsSolicitudes per) {
-        GsSolicitud obj = new GsSolicitud();
-        obj.setId(per.getId());
-        //Afiliado
-        if (per.getGsAfiliadosId() != null) {
-            GsAfiliado afiliado = new GsAfiliado();
-            afiliado.setId(per.getGsAfiliadosId().getId());
-            afiliado.setDocumentoTipo(per.getGsAfiliadosId().getDocumentoTipo());
-            afiliado.setDocumentoNumero(per.getGsAfiliadosId().getDocumentoNumero());
-            afiliado.setPrimerNombre(per.getGsAfiliadosId().getPrimerNombre());
-            afiliado.setSegundoNombre(per.getGsAfiliadosId().getSegundoNombre());
-            afiliado.setPrimerApellido(per.getGsAfiliadosId().getPrimerApellido());
-            afiliado.setSegundoApellido(per.getGsAfiliadosId().getSegundoApellido());
-            afiliado.setFechaNacimiento(per.getGsAfiliadosId().getFechaNacimiento());
-            afiliado.setSexo(per.getGsAfiliadosId().getSexo());
-            if (per.getGsAfiliadosId().getResidenciaUbicacionesId() != null) {
-                afiliado.setResidenciaUbicacion(new Ubicacion(per.getGsAfiliadosId().getResidenciaUbicacionesId().getId()));
-            }
-            afiliado.setResidenciaUbicacionNombre(per.getGsAfiliadosId().getResidenciaUbicacionNombre());
-            afiliado.setResidenciaDireccion(per.getGsAfiliadosId().getResidenciaDireccion());
-            if (per.getGsAfiliadosId().getAtencionUbicacionesId() != null) {
-                afiliado.setAtencionUbicacion(new Ubicacion(per.getGsAfiliadosId().getAtencionUbicacionesId().getId()));
-            }
-            afiliado.setAtencionUbicacionNombre(per.getGsAfiliadosId().getAtencionUbicacionNombre());
-            obj.setGsAfiliado(afiliado);
-        } else {
-            obj.setGsAfiliado(new GsAfiliado());
-        }
-        //Usuario
-        if (per.getUsuariosId() != null) {
-            obj.setUsuario(
-                    new Usuario(
-                            per.getUsuariosId().getId(),
-                            per.getUsuariosId().getUsuario(),
-                            per.getUsuariosId().getNombre()
-                    )
-            );
-        }
-        //Zona
-        if (per.getGsZonasId() != null) {
-            obj.setGsZona(
-                    new GsZona(
-                            per.getGsZonasId().getId(),
-                            per.getGsZonasId().getNombre(),
-                            per.getGsZonasId().getDescripcion(),
-                            new Ubicacion(per.getGsZonasId().getUbicacionesId().getId())
-                    )
-            );
-        }
-        obj.setTipo(per.getTipo());
-        obj.setNombre(per.getNombre());
-        obj.setDescripcion(per.getDescripcion());
-        obj.setObservacion(per.getObservacion());
-        obj.setEstado(per.getEstado());
-        obj.setNotificacion(per.getNotificacion());
-        obj.setContactoTelefono(per.getContactoTelefono());
-        obj.setContactoCelular(per.getContactoCelular());
-        obj.setContactoCorreoElectronico(per.getContactoCorreoElectronico());
-        obj.setRespuestaReferencia(per.getRespuestaReferencia());
-        obj.setTramiteInterno(per.getTramiteInterno());
-        //Auditoría
-        obj.setFechaHoraCrea(per.getFechaHoraCrea());
-        obj.setUsuarioAtiende(per.getUsuarioAtiende());
-        obj.setFechaHoraAtiende(per.getFechaHoraAtiende());
-        obj.setUsuarioFinaliza(per.getUsuarioFinaliza());
-        obj.setFechaHoraFinaliza(per.getFechaHoraFinaliza());
-        return obj;
+    public static CmFacturas castNegocioEntidad(CmFactura ent) {
+        CmFacturas neg = new CmFacturas();
+        neg.setId(ent.getId());
+        
+        neg.setCmConciliacionesId(new CmConciliaciones(ent.getCmConciliacion().getId()));
+        neg.setNumeroRadicado(ent.getNumeroRadicado());
+        neg.setNit(ent.getNit());
+        neg.setIps(ent.getIps());
+        neg.setNumeroFacturado(ent.getNumeroFacturado());
+        neg.setFechaRadicacion(ent.getFechaRadicacion());
+        neg.setFechaPrestacion(ent.getFechaPrestacion());
+        neg.setTipoContrato(ent.getTipoContrato());
+        neg.setRegimen(ent.getRegimen());
+        neg.setValorFactura(ent.getValorFactura());
+        neg.setEstadoFactura(ent.getEstadoFactura());
+        neg.setMultiusuario(ent.getMultiusuario());
+        neg.setValorInicialGlosa(ent.getValorInicialGlosa());
+        
+        neg.setUsuarioCrea(ent.getUsuarioCrea());
+        neg.setTerminalCrea(ent.getTerminalCrea());
+        neg.setFechaHoraCrea(ent.getFechaHoraCrea());
+        neg.setUsuarioModifica(ent.getUsuarioModifica());
+        neg.setTerminalModifica(ent.getTerminalModifica());
+        neg.setFechaHoraModifica(ent.getFechaHoraModifica());
+        return neg;
     }
 
-    public static GsSolicitudes castNegocioEntidad(GsSolicitud obj) {
-        GsSolicitudes per = new GsSolicitudes();
-        per.setId(obj.getId());
-        if (obj.getGsAfiliado() != null) {
-            per.setGsAfiliadosId(new GsAfiliados(obj.getGsAfiliado().getId()));
-        }
-        if (obj.getGsZona() != null && (obj.getGsZona().getId() != null
-                && obj.getGsZona().getId() > 0)) {
-            per.setGsZonasId(new GsZonas(obj.getGsZona().getId()));
-        }
-        if (obj.getUsuario() != null && (obj.getUsuario().getId() != null
-                && obj.getUsuario().getId() > 0)) {
-            per.setUsuariosId(new Usuarios(obj.getUsuario().getId()));
-        }
-        per.setTipo(obj.getTipo());
-        per.setNombre(obj.getNombre());
-        per.setDescripcion(obj.getDescripcion());
-        per.setObservacion(obj.getObservacion());
-        per.setEstado(obj.getEstado());
-        per.setNotificacion(obj.getNotificacion());
-        per.setContactoTelefono(obj.getContactoTelefono());
-        per.setContactoCelular(obj.getContactoCelular());
-        per.setContactoCorreoElectronico(obj.getContactoCorreoElectronico());
-        per.setTramiteInterno(obj.getTramiteInterno());
-        per.setRespuestaReferencia(obj.getRespuestaReferencia());
-        //Auditoría
-        per.setFechaHoraCrea(obj.getFechaHoraCrea());
-        per.setUsuarioAtiende(obj.getUsuarioAtiende());
-        per.setFechaHoraAtiende(obj.getFechaHoraAtiende());
-        per.setUsuarioFinaliza(obj.getUsuarioFinaliza());
-        per.setFechaHoraFinaliza(obj.getFechaHoraFinaliza());
-        return per;
-    }
-
-    @Override
-    public GsAsignacionUsuario proximaAsignacion(int tipoSolicitud, int ubicacionId) throws Exception {
-        GsAsignacionUsuario objRes = null;
-        //Consulta Zona
-        GsZonas zonas;
-        try {
-            String strQuery1 = "FROM GsZonas z "
-                    + " WHERE z.ubicacionesId.id = :ubicacionesId";
-            Query query1 = getEntityManager().createQuery(strQuery1);
-            query1.setParameter("ubicacionesId", ubicacionId);
-            zonas = (GsZonas) query1.getSingleResult();
-        } catch (NoResultException e) {
-            //Consultar solo la zona por defecto
-            try {
-                String strQuery2 = "FROM GsZonas z "
-                        + " WHERE z.porDefecto = TRUE";
-                Query query2 = getEntityManager().createQuery(strQuery2);
-                zonas = (GsZonas) query2.getSingleResult();
-            } catch (NoResultException ex) {
-                zonas = null;
-            } catch (Exception ex) {
-                zonas = null;
-            }
-        } catch (Exception e) {
-            zonas = null;
-        }
-        //Consultar Lista de Usuarios
-        if (zonas != null) {
-            List<GsZonaUsuarios> listaUsuarios;
-            try {
-                String strQuery3 = "FROM GsZonaUsuarios AS zu "
-                        + " WHERE zu.gsZonasId.id = :zonasId";
-                if (tipoSolicitud == GsSolicitud.TIPO_SOLICITUD_AFILIACION) {
-                    strQuery3 += " AND zu.gestion01 = 1";
-                } else if (tipoSolicitud == GsSolicitud.TIPO_SOLICITUD_AUTORIZACION) {
-                    strQuery3 += " AND zu.gestion10 = 1";
-                }
-                listaUsuarios = getEntityManager().createQuery(strQuery3)
-                        .setParameter("zonasId", zonas.getId())
-                        .getResultList();
-            } catch (NoResultException e) {
-                listaUsuarios = new ArrayList();
-            } catch (Exception e) {
-                listaUsuarios = new ArrayList();
-            }
-            //Consulta Asignación Usuario
-            String strQuery4 = "FROM GsAsignacionUsuarios"
-                    + " WHERE tipoSolicitud = :tipoSolicitud"
-                    + " AND ubicacionesId = :ubicacionesId";
-            GsAsignacionUsuarios perUsu;
-            try {
-                Query query4 = getEntityManager().createQuery(strQuery4);
-                query4.setParameter("tipoSolicitud", tipoSolicitud);
-                query4.setParameter("ubicacionesId", ubicacionId);
-                perUsu = (GsAsignacionUsuarios) query4.getSingleResult();
-            } catch (NoResultException e) {
-                perUsu = null;
-            } catch (Exception e) {
-                perUsu = null;
-            }
-            if (!listaUsuarios.isEmpty()) {
-                if (perUsu == null) {
-                    perUsu = new GsAsignacionUsuarios();
-                    perUsu.setTipoSolicitud(tipoSolicitud);
-                    perUsu.setUbicacionesId(ubicacionId);
-                    GsZonaUsuarios usu = listaUsuarios.get(0);
-                    perUsu.setZonasId(usu.getGsZonasId().getId());
-                    perUsu.setUsuarioId(usu.getUsuariosId().getId());
-                } else {
-                    for (int i = 0; i < listaUsuarios.size(); i++) {
-                        GsZonaUsuarios usu = listaUsuarios.get(i);
-                        if (usu.getUsuariosId().getId() == perUsu.getUsuarioId()) {
-                            if (i == listaUsuarios.size() - 1) {//El último
-                                usu = listaUsuarios.get(0);
-                            } else {
-                                usu = listaUsuarios.get(i + 1);
-                            }
-                            perUsu.setZonasId(usu.getGsZonasId().getId());
-                            perUsu.setUsuarioId(usu.getUsuariosId().getId());
-                            break;
-                        }
-                    }
-                }
-                objRes = new GsAsignacionUsuario();
-                objRes.setId(perUsu.getId());
-                objRes.setTipoSolicitud(perUsu.getTipoSolicitud());
-                objRes.setUbicacionesId(perUsu.getUbicacionesId());
-                objRes.setZonasId(perUsu.getZonasId());
-                objRes.setUsuarioId(perUsu.getUsuarioId());
-                getEntityManager().merge(perUsu).getId();
-            }
-        }
-        return objRes;
-    }
+    
 
 }
