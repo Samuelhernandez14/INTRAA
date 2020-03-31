@@ -38,6 +38,12 @@ public class CmDetalle extends Auditoria {
     public CmDetalle(Integer id) {
         this.id = id;
     }
+    
+    public CmDetalle(Integer id,String documento, String nombreCompletoAfiliado ) {
+        this.id = id;
+        this.documento = documento;
+        this.nombreCompletoAfiliado = nombreCompletoAfiliado;
+    }
 
     public CmDetalle(Integer id, String tipoDocumento, String documento, String nombreCompletoAfiliado, String codigoServicio, String nombreServicio, short valorTotalDetalle, short valorCopago, short valorFacturado, short valorPagado, short valorPendiente, short valorAceptadoIps, String observacion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea, String usuarioModifica, String terminalModifica, Date fechaHoraModifica, String cmDetallescol) {
         this.id = id;

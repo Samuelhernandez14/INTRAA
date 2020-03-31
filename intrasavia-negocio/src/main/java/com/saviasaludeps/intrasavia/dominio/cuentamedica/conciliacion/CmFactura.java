@@ -32,7 +32,9 @@ public class CmFactura extends Auditoria {
     private CmConciliacion cmConciliacion;
     private List<CmGlosa> listaCmGlosas;
     private List<CmDetalle> listaCmDetalles;
-
+    private CmGlosa cmGlosa;
+    private CmDetalle cmDetalleFactura;
+    
     public CmFactura() {
     }
 
@@ -192,6 +194,24 @@ public class CmFactura extends Auditoria {
         this.listaCmDetalles = listaCmDetalles;
     }
 
+    public CmGlosa getCmGlosa() {
+        return cmGlosa;
+    }
+
+    public void setCmGlosa(CmGlosa cmGlosa) {
+        this.cmGlosa = cmGlosa;
+    }
+
+    public CmDetalle getCmDetalleFactura() {
+        return cmDetalleFactura;
+    }
+
+    public void setCmDetalleFactura(CmDetalle cmDetalleFactura) {
+        this.cmDetalleFactura = cmDetalleFactura;
+    }
+
+
+   
     @Override
     public int hashCode() {
         int hash = 0;

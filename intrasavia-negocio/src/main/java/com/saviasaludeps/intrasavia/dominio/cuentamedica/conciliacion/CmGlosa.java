@@ -35,7 +35,7 @@ public class CmGlosa extends Auditoria{
     public CmGlosa(Integer id) {
         this.id = id;
     }
-
+    
     public CmGlosa(Integer id, short valorCobroDetalle, short valorFacturado, short valorPagado, short valorPagadoEps, short valorPendiente, short valorAceptadoIps, String observacion, String usuarioCrea, String terminaCrea, Date fechaHoraCrea) {
         this.id = id;
         this.valorCobroDetalle = valorCobroDetalle;
