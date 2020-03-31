@@ -153,6 +153,12 @@
     <bean id="solicitudConsultaServicio" class="com.saviasaludeps.intrasavia.web.externo.servicio.SolicitudConsultaServicioImpl">
     </bean>
     
+    <bean id="cmFacturaConciliacionServicio" class="com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFacturaConciliacionServicioImpl">
+    </bean>
+    
+    <bean id="cmFacturaGlosaServicio" class="com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFacturaGlosaServicioImpl">
+    </bean>
+    
     <!--bean id="propertyConfigurer"
           class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"
           p:location="/WEB-INF/jdbc.properties" />

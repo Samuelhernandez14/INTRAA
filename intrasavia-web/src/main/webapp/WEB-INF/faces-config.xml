@@ -593,6 +593,26 @@
             <value>#{solicitudConsultaServicio}</value>
         </managed-property>
     </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>cmFacturaConciliacionBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CmFacturaConciliacionBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>cmFacturaConciliacionServicio</property-name>
+            <value>#{cmFacturaConciliacionServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>cmFacturaGlosaBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CmFacturaGlosaBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>cmFacturaGlosaServicio</property-name>
+            <value>#{cmFacturaGlosaServicio}</value>
+        </managed-property>
+    </managed-bean>
 
 
 </faces-config>
