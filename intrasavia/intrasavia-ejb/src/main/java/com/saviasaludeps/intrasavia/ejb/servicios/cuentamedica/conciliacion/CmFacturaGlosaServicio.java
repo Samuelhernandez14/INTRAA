@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConciliacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosa;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmConciliaciones;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
@@ -37,7 +38,7 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(s) FROM CmFacturas cmf ";         
+            String strQuery = "SELECT COUNT(cmf) FROM CmFacturas cmf ";         
             strQuery += " WHERE 1 = 1 ";
             
             if (paramConsulta.getParametroConsulta1() != null && 
@@ -80,6 +81,12 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
                             break;
                         case "estadoFactura":
                             strQuery += " AND cmf.estado.estadoFactura = " + e.getValue() + " ";
+                            break;
+                        case "cmDetalleFactura.nombreCompletoAfiliado":
+                            strQuery += "";
+                            break;
+                        case "cmDetalleFactura.documento":
+                            strQuery += "";
                             break;
                     }
                 }
@@ -149,6 +156,12 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
                             break;
                         case "estadoFactura":
                             strQuery += " AND cmf.estado.estadoFactura = " + e.getValue() + " ";
+                            break;
+                        case "cmDetalleFactura.nombreCompletoAfiliado":
+                            strQuery += "";
+                            break;
+                        case "cmDetalleFactura.documento":
+                            strQuery += "";
                             break;
                     }
                 }
@@ -297,7 +310,6 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
         neg.setEstadoFactura(ent.getEstadoFactura());
         neg.setMultiusuario(ent.getMultiusuario());
         neg.setValorInicialGlosa(ent.getValorInicialGlosa());
-        
         neg.setUsuarioCrea(ent.getUsuarioCrea());
         neg.setTerminalCrea(ent.getTerminalCrea());
         neg.setFechaHoraCrea(ent.getFechaHoraCrea());
