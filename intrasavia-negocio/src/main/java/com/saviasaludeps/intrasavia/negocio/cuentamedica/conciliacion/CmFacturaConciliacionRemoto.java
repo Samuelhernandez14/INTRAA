@@ -5,10 +5,8 @@
  */
 package com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion;
 
-import com.saviasaludeps.intrasavia.negocio.solicitud.*;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.dominio.solicitud.GsAsignacionUsuario;
-import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
 import java.util.List;
 
 /**
@@ -31,7 +29,7 @@ public interface CmFacturaConciliacionRemoto {
      * @return
      * @throws Exception 
      */
-    List<GsSolicitud> consultarLista(ParamConsulta paramConsulta) throws Exception;
+    List<CmFactura> consultarLista(ParamConsulta paramConsulta) throws Exception;
     
     /**
      * Método para consultar un registro por ID
@@ -39,7 +37,7 @@ public interface CmFacturaConciliacionRemoto {
      * @return (Personas) cargado
      * @throws java.lang.Exception
      */
-    GsSolicitud consultar(int id) throws Exception;
+    CmFactura consultar(int id) throws Exception;
     
     /**
      * Método para crear una nuevo registro
@@ -47,14 +45,14 @@ public interface CmFacturaConciliacionRemoto {
      * @return (int) id del registro generado
      * @throws java.lang.Exception
      */
-    int insertar(GsSolicitud obj) throws Exception;
+    int insertar(CmFactura obj) throws Exception;
     
     /**
      * Método para actualizar la información de un registro
      * @param obj (Personas)
      * @throws java.lang.Exception
      */
-    void actualizar(GsSolicitud obj) throws Exception;
+    void actualizar(CmFactura obj) throws Exception;
     
     /**
      * Método para eliminar un registro
@@ -62,16 +60,8 @@ public interface CmFacturaConciliacionRemoto {
      * @return (Personas) La persistencia del objeto eliminado
      * @throws java.lang.Exception
      */
-    GsSolicitud eliminar(int id) throws Exception;
+    CmFactura eliminar(int id) throws Exception;
     
-    /**
-     * Generación próximo 
-     * @param tipoSolicitud
-     * @param ubicacionId
-     * @return
-     * @throws Exception 
-     */
-    GsAsignacionUsuario proximaAsignacion(int tipoSolicitud, int ubicacionId) throws Exception;
-    
+   
     
 }
