@@ -303,6 +303,7 @@ public class GsZonaServicio extends GenericoServicio implements GsZonaRemoto {
         obj.setId(per.getId());
         obj.setNombre(per.getNombre());
         obj.setDescripcion(per.getDescripcion());
+        obj.setPorDefecto(per.getPorDefecto());
         obj.setUbicacion(new Ubicacion(per.getUbicacionesId().getId()));
         //Auditoría
         obj.setUsuarioCrea(per.getUsuarioCrea());
@@ -319,6 +320,7 @@ public class GsZonaServicio extends GenericoServicio implements GsZonaRemoto {
         per.setId(obj.getId());
         per.setNombre(obj.getNombre());
         per.setDescripcion(obj.getDescripcion());
+        per.setPorDefecto(obj.getPorDefecto());
         per.setUbicacionesId(new Ubicaciones(obj.getUbicacion().getId()));
         //Auditoria
         per.setUsuarioCrea(obj.getUsuarioCrea());

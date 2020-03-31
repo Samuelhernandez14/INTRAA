@@ -12,10 +12,8 @@ import com.saviasaludeps.intrasavia.negocio.externo.AfiliadoActualizacionRemoto;
 import com.saviasaludeps.intrasavia.web.externo.bean.AfiliadoActualizacionBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
-
 import com.saviasaludeps.intrasavia.dominio.webservices.Afiliado;
 import com.saviasaludeps.intrasavia.web.utilidades.UtilsRest;
-;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAdjunto;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAfiliado;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAsignacionUsuario;
@@ -29,7 +27,6 @@ import com.saviasaludeps.intrasavia.negocio.solicitud.GsNotificacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsSolicitudRemoto;
 import com.saviasaludeps.intrasavia.web.externo.bean.SolicitudAfiliacionBean;
 import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
-import com.saviasaludeps.intrasavia.web.utilidades.Validacion;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -263,7 +260,7 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
         afiliado.setSegundoNombre(afiliadoService.getSegundoNombre());
         afiliado.setPrimerApellido(afiliadoService.getPrimerApellido());
         afiliado.setSegundoApellido(afiliadoService.getSegundoApellido());
-        afiliado.setFechaNacimiento(afiliadoService.getFechaNacimiento());
+//        afiliado.setFechaNacimiento(afiliadoService.getFechaNacimiento());
         afiliado.setSexo(afiliadoService.getSexoDescripcion());
     }
 
