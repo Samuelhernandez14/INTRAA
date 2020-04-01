@@ -7,12 +7,15 @@ package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 
 
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConciliacion;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosa;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmConciliaciones;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmDetalles;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmFacturas;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosas;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaGlosaRemoto;
 import java.util.ArrayList;
 import java.util.Date;
@@ -281,6 +284,11 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
         ent.setTipoContrato(neg.getTipoContrato());
         ent.setRegimen(neg.getRegimen());
         ent.setValorFactura(neg.getValorFactura());
+        ArrayList<CmGlosa> listaGlosas = new ArrayList<>();
+        for (CmGlosas cmGlosas : neg.getCmGlosasList()) {
+            listaGlosas.add(castEntidadNegocio(cmGlosas));
+        }
+        ent.setListaCmGlosas(listaGlosas);
         ent.setEstadoFactura(neg.getEstadoFactura());
         ent.setMultiusuario(neg.getMultiusuario());
         ent.setValorInicialGlosa(neg.getValorInicialGlosa());
@@ -310,6 +318,19 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
         neg.setEstadoFactura(ent.getEstadoFactura());
         neg.setMultiusuario(ent.getMultiusuario());
         neg.setValorInicialGlosa(ent.getValorInicialGlosa());
+        
+        ArrayList<CmGlosas> listaGlosas = new ArrayList<>();
+        for (CmGlosa cmGlosa : ent.getListaCmGlosas()) {
+            listaGlosas.add(castNegocioEntidad(cmGlosa));
+        }
+        neg.setCmGlosasList(listaGlosas);
+        
+        ArrayList<CmDetalle> listaDetalle= new ArrayList<>();
+        for ( CmDetalles detalle : neg.getCmDetallesList() ) {
+            listaDetalle.add(castEntidadNegocio(detalle));
+        }
+        ent.setListaCmDetalles(listaDetalle);
+        
         neg.setUsuarioCrea(ent.getUsuarioCrea());
         neg.setTerminalCrea(ent.getTerminalCrea());
         neg.setFechaHoraCrea(ent.getFechaHoraCrea());
@@ -318,5 +339,94 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
         neg.setFechaHoraModifica(ent.getFechaHoraModifica());
         return neg;
     }
+    
+    public static CmGlosa castEntidadNegocio(CmGlosas neg) {
+        CmGlosa ent = new CmGlosa();
+        ent.setId(neg.getId());
+        ent.setCmFactura(new CmFactura(neg.getCmFacturasId().getId()));
+        ent.setValorCobroDetalle(neg.getValorCobroDetalle());
+        ent.setValorFacturado(neg.getValorFacturado());
+        ent.setValorPagado(neg.getValorPagado());
+        ent.setValorPagadoEps(neg.getValorPagadoEps());
+        ent.setValorPendiente(neg.getValorPendiente());
+        ent.setValorAceptadoIps(neg.getValorAceptadoIps());
+        ent.setObservacion(neg.getObservacion());
+        ent.setUsuarioCrea(neg.getUsuarioCrea());
+        ent.setTerminalCrea(neg.getTerminaCrea());
+        ent.setFechaHoraCrea(neg.getFechaHoraCrea());
+        return ent;
+    }
+    
+    public static CmGlosas castNegocioEntidad(CmGlosa ent) {
+        CmGlosas neg = new CmGlosas();
+        neg.setId(ent.getId());
+        neg.setCmFacturasId(new CmFacturas(ent.getCmFactura().getId()));
+        neg.setValorCobroDetalle(ent.getValorCobroDetalle());
+        neg.setValorFacturado(ent.getValorFacturado());
+        neg.setValorPagado(ent.getValorPagado());
+        neg.setValorPagadoEps(ent.getValorPagadoEps());
+        neg.setValorPendiente(ent.getValorPendiente());
+        neg.setValorAceptadoIps(ent.getValorAceptadoIps());
+        neg.setObservacion(ent.getObservacion());
+        neg.setUsuarioCrea(ent.getUsuarioCrea());
+        neg.setTerminaCrea(ent.getTerminalCrea());
+        neg.setFechaHoraCrea(ent.getFechaHoraCrea());
+        return neg;
+    }
+    
+    public static CmDetalle castEntidadNegocio(CmDetalles neg) {
+         CmDetalle ent = new CmDetalle();
+         ent.setId(neg.getId());
+         ent.setCmFacturas(new CmFactura(neg.getCmGlosasId().getId()));
+         ent.setCmGlosas(new CmGlosa(neg.getCmGlosasId().getId()));
+         ent.setDocumento(neg.getDocumento());
+         ent.setTipoDocumento(neg.getTipoDocumento());
+         ent.setNombreCompletoAfiliado(neg.getNombreCompletoAfiliado());
+         ent.setCodigoServicio(neg.getCodigoServicio());
+         ent.setNombreServicio(neg.getNombreServicio());
+         ent.setValorTotalDetalle(neg.getValorTotalDetalle());
+         ent.setValorCopago(neg.getValorCopago());
+         ent.setValorFacturado(neg.getValorFacturado());
+         ent.setValorPendiente(neg.getValorPendiente());
+         ent.setValorAceptadoIps(neg.getValorAceptadoIps());
+         ent.setValorPagado(neg.getValorPagado());
+         ent.setObservacion(neg.getObservacion());
+         ent.setUsuarioCrea(neg.getUsuarioCrea());
+         ent.setTerminalCrea(neg.getTerminalCrea());
+         ent.setFechaHoraCrea(neg.getFechaHoraCrea());
+         ent.setUsuarioModifica(neg.getUsuarioModifica());
+         ent.setTerminalModifica(neg.getTerminalModifica());
+         ent.setFechaHoraModifica(neg.getFechaHoraModifica());
+         ent.setCmDetallescol(neg.getCmDetallescol());
+         return ent;
+     }
+     
+     public static CmDetalles castNegocioEntidad(CmDetalle ent) {
+         CmDetalles neg = new CmDetalles();
+         neg.setId(ent.getId());
+         neg.setCmFacturasId( new CmFacturas(ent.getCmFacturas().getId()) );
+         neg.setCmGlosasId( new CmGlosas(ent.getCmGlosas().getId()) );
+         neg.setDocumento(ent.getDocumento());
+         neg.setTipoDocumento(ent.getTipoDocumento());
+         neg.setNombreCompletoAfiliado(ent.getNombreCompletoAfiliado());
+         neg.setCodigoServicio(ent.getCodigoServicio());
+         neg.setNombreServicio(ent.getNombreServicio());
+         neg.setValorTotalDetalle(ent.getValorTotalDetalle());
+         neg.setValorCopago(ent.getValorCopago());
+         neg.setValorFacturado(ent.getValorFacturado());
+         neg.setValorPendiente(ent.getValorPendiente());
+         neg.setValorAceptadoIps(ent.getValorAceptadoIps());
+         neg.setValorPagado(ent.getValorPagado());
+         neg.setObservacion(ent.getObservacion());
+         neg.setUsuarioCrea(ent.getUsuarioCrea());
+         neg.setTerminalCrea(ent.getTerminalCrea());
+         neg.setFechaHoraCrea(ent.getFechaHoraCrea());
+         neg.setUsuarioModifica(ent.getUsuarioModifica());
+         neg.setTerminalModifica(ent.getTerminalModifica());
+         neg.setFechaHoraModifica(ent.getFechaHoraModifica());
+         neg.setCmDetallescol(ent.getCmDetallescol());
+        return neg;
+     }
+
 
 }
