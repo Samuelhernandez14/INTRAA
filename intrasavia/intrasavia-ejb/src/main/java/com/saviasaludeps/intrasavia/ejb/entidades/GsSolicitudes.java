@@ -120,6 +120,9 @@ public class GsSolicitudes implements Serializable {
     @JoinColumn(name = "gs_afiliados_id", referencedColumnName = "id")
     @ManyToOne
     private GsAfiliados gsAfiliadosId;
+    @JoinColumn(name = "gs_mensajes_id", referencedColumnName = "id")
+    @ManyToOne
+    private GsMensajes gsMensajesId;
     @JoinColumn(name = "gs_zonas_id", referencedColumnName = "id")
     @ManyToOne
     private GsZonas gsZonasId;
@@ -297,6 +300,14 @@ public class GsSolicitudes implements Serializable {
 
     public void setGsAfiliadosId(GsAfiliados gsAfiliadosId) {
         this.gsAfiliadosId = gsAfiliadosId;
+    }
+
+    public GsMensajes getGsMensajesId() {
+        return gsMensajesId;
+    }
+
+    public void setGsMensajesId(GsMensajes gsMensajesId) {
+        this.gsMensajesId = gsMensajesId;
     }
 
     public GsZonas getGsZonasId() {

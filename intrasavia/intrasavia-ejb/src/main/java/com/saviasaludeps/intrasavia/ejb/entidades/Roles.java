@@ -83,7 +83,7 @@ public class Roles implements Serializable {
     @Size(max = 128)
     @Column(name = "usuario_modifica")
     private String usuarioModifica;
-    @Size(max = 416)
+    @Size(max = 16)
     @Column(name = "terminal_modifica")
     private String terminalModifica;
     @Column(name = "fecha_hora_modifica")
