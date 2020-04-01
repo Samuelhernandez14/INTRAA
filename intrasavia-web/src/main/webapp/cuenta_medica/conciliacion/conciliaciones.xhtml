@@ -190,8 +190,8 @@
                         <f:facet name="filter">
                             <p:selectOneMenu  value="#{cmFacturaConciliacionBean.habilitarBusquedaMuliUsuario}" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItem itemLabel="Si" itemValue="true" />
-                                <f:selectItem itemLabel="No" itemValue="false" />
+                                <f:selectItem itemLabel="Si" itemValue="false" />
+                                <f:selectItem itemLabel="No" itemValue="true" />
                                 <p:ajax event="change" listener="#{cmFacturaConciliacionBean.habilitarBusquedaUsuarioMultiple}" />
                             </p:selectOneMenu>
                         </f:facet>
