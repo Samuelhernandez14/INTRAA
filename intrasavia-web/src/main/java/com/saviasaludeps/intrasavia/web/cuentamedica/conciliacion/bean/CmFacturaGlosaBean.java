@@ -118,14 +118,13 @@ public final class CmFacturaGlosaBean extends Url {
         this.registros = registros;
     }
     
-    public boolean getHabilitarBusquedaMuliUsuario() {
+    public boolean isHabilitarBusquedaMuliUsuario() {
         return habilitarBusquedaMuliUsuario;
     }
 
     public void setHabilitarBusquedaMuliUsuario(boolean habilitarBusquedaMuliUsuario) {
         this.habilitarBusquedaMuliUsuario = habilitarBusquedaMuliUsuario;
     }
-
 
     public HashMap<Integer, Ubicacion> getUbicacionesRecursiva() {
         return ubicacionesRecursiva;

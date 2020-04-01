@@ -5,7 +5,6 @@
  */
 package com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaConciliacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsAdjuntoRemoto;
@@ -88,9 +87,7 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
     
     private void ver(CmFacturaConciliacionBean bean) {
         try {
-            GsSolicitud solicitud = getGsSolicitudRemoto().consultar(bean.getObjeto().getId());
-            solicitud.setListaGsAdjuntos(getGsAdjuntoRemoto().consultarPorSolicitud(solicitud.getId()));
-            solicitud.setListaGsGestiones(getGsGestionRemoto().consultarPorSolicitud(solicitud.getId()));
+          bean.setObjeto( getCmFacturaConciliacionRemoto().consultar(bean.getObjeto().getId()) ) ;
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
