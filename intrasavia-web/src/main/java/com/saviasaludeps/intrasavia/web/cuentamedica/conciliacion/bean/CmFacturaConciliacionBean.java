@@ -128,7 +128,7 @@ public final class CmFacturaConciliacionBean extends Url {
         this.ubicacionesRecursiva = ubicacionesRecursiva;
     }
 
-    public boolean getHabilitarBusquedaMuliUsuario() {
+    public boolean isHabilitarBusquedaMuliUsuario() {
         return habilitarBusquedaMuliUsuario;
     }
 
