@@ -63,7 +63,6 @@
                     </f:facet>
                     <f:facet name="right">
                         <p:commandButton rendered="#{cmFacturaConciliacionBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{cmFacturaConciliacionBean.refrescar()}" icon="ui-icon-refresh"/>
-                        <p:commandButton rendered="#{cmFacturaConciliacionBean.accionCrear}" title="Crear" actionListener="#{cmFacturaConciliacionBean.crear()}" icon="ui-icon-document"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{cmFacturaConciliacionBean.lazyRegistro}" paginator="true" rows="#{cmFacturaConciliacionBean.tamanoPagina}" 
@@ -76,13 +75,13 @@
                              scrollWidth="100%"
                              rowKey="#{obj.id}" reflow="true">
                     
-                    <p:column style="text-align: center;">
+                    <p:column width="120" style="text-align: center;">
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>
-                        <p:commandButton rendered="#{cmFacturaConciliacionBean.accionVer}" title="Ver" actionListener="#{cmFacturaConciliacionBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{cmFacturaConciliacionBean.accionEditar}" title="Editar" actionListener="#{cmFacturaConciliacionBean.editar(obj.id)}" icon="ui-icon-pencil"/>
-                        <p:commandButton rendered="#{cmFacturaConciliacionBean.accionBorrar}" title="Borrar" action="#{cmFacturaConciliacionBean.borrar(obj.id)}" icon="ui-icon-trash">
+                        <p:commandButton rendered="#{cmFacturaConciliacionBean.accionAdicional1}" title="Ver Factura" actionListener="#{cmFacturaConciliacionBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{cmFacturaConciliacionBean.accionAdicional2}" title="Editar" actionListener="#{cmFacturaConciliacionBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{cmFacturaConciliacionBean.accionAdicional3}" title="Borrar" action="#{cmFacturaConciliacionBean.borrar(obj.id)}" icon="ui-icon-trash">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>
@@ -198,23 +197,11 @@
                         <h:outputText value="#{obj.regimen}"/>
                     </p:column>
                     
-                    <p:column width="120" headerText="Documento" sortBy="#{obj.cmDetalleFactura.documento}" filterBy="#{obj.cmDetalleFactura.documento}" rendered="#{cmFacturaConciliacionBean.habilitarBusquedaMuliUsuario}">
-                        <f:facet name="filter">
-                            <p:inputText label="Documento" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
-                                        onchange();
-                                        return false;
-                                    }"  onchange="PF('tablaWidget').filter()" />
-                        </f:facet>
+                    <p:column width="120" headerText="Documento" sortBy="#{obj.cmDetalleFactura.documento}" rendered="#{cmFacturaConciliacionBean.habilitarBusquedaMuliUsuario}">
                         <h:outputText value="#{obj.cmDetalleFactura.documento}" title="#{obj.cmDetalleFactura.documento}"/>
                     </p:column>
                     
-                    <p:column width="120" headerText="Nombre Usuario" sortBy="#{obj.cmDetalleFactura.nombreCompletoAfiliado}" filterBy="#{obj.cmDetalleFactura.nombreCompletoAfiliado}" rendered="#{cmFacturaConciliacionBean.habilitarBusquedaMuliUsuario}">
-                        <f:facet name="filter">
-                            <p:inputText label="Nombre Usuario" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
-                                        onchange();
-                                        return false;
-                                    }"  onchange="PF('tablaWidget').filter()" />
-                        </f:facet>
+                    <p:column width="120" headerText="Nombre Usuario" sortBy="#{obj.cmDetalleFactura.nombreCompletoAfiliado}" rendered="#{cmFacturaConciliacionBean.habilitarBusquedaMuliUsuario}">
                         <h:outputText value="#{obj.cmDetalleFactura.nombreCompletoAfiliado}" title="#{obj.cmDetalleFactura.nombreCompletoAfiliado}"/>
                     </p:column>
 
@@ -228,176 +215,96 @@
             <p:dialog header="Ver" id="dialogoVer" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVer">
-                        <p:panel id="pAfiliado" header="Afiliado" style="margin-bottom:10px;">
-                            <p:panelGrid id="panelPersona" style="width:100%;margin:10px 0px;">
+                        <p:panel id="pAfiliado" header="Factura" style="margin-bottom:10px;">
+                            <p:panelGrid id="panelFactura" style="width:100%;margin:10px 0px;">
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Tipo Documento"  />
+                                        <p:outputLabel value="Número radicado"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{gsSolicitudBean.objeto.gsAfiliado.documentoTipo}"/>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.numeroRadicado}"/>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Número Documento"  />
+                                        <p:outputLabel value="Número factura"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{gsSolicitudBean.objeto.gsAfiliado.documentoNumero}"/>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.numeroFacturado}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha radicación"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.fechaRadicacion}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Documento glosa"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.listaCmGlosas.get(0).id}"/>
                                     </p:column>
                                 </p:row>
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Nombres"  />
+                                        <p:outputLabel value="Valor glosa"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{gsSolicitudBean.objeto.gsAfiliado.primerNombre} #{gsSolicitudBean.objeto.gsAfiliado.segundoNombre}"/>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.valorInicialGlosa}"/>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Apellidos"  />
+                                        <p:outputLabel value="Valor facturado"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{gsSolicitudBean.objeto.gsAfiliado.primerApellido} #{gsSolicitudBean.objeto.gsAfiliado.segundoApellido}"/>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.listaCmGlosas.get(0).valorFacturado}"/>
                                     </p:column>
-                                </p:row>
-                                <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Nacimiento"  />
+                                        <p:outputLabel value="Valor pagado"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{gsSolicitudBean.objeto.gsAfiliado.fechaNacimiento}">
-                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
-                                        </h:outputText>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.listaCmGlosas.get(0).valorPagado}"/>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Sexo"  />
+                                        <p:outputLabel value="Valor reconocido IPS"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{gsSolicitudBean.objeto.gsAfiliado.sexo}"/>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.listaCmGlosas.get(0).valorAceptadoIps}"/>
                                     </p:column>
                                 </p:row>
-                                <p:row>
+                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Lugar Residencia" style="font-weight:bold"/>
+                                        <p:outputLabel value="Valor reconocido EPS"  />
                                     </p:column>
-                                    <p:column colspan="3">
-                                        <p:outputLabel value="#{gsSolicitudBean.getUbicacionRecursiva(gsSolicitudBean.objeto.gsAfiliado.residenciaUbicacion.id)}"/>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.listaCmGlosas.get(0).valorPagadoEps}"/>
                                     </p:column>
-                                </p:row>
-                                <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Dirección" style="font-weight:bold"/>
+                                        <p:outputLabel value="Observacion"  />
                                     </p:column>
-                                    <p:column colspan="3">
-                                        <p:outputLabel value="#{gsSolicitudBean.objeto.gsAfiliado.residenciaDireccion}"/>
+                                     <p:column colspan="5">
+                                        <h:inputTextarea  style="width: 99%;" disabled="true" value="#{cmFacturaConciliacionBean.objeto.listaCmGlosas.get(0).observacion}"/>
                                     </p:column>
-                                </p:row>
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Lugar Atención" style="font-weight:bold"/>
-                                    </p:column>
-                                    <p:column colspan="3">
-                                        <p:outputLabel value="#{gsSolicitudBean.getUbicacionRecursiva(gsSolicitudBean.objeto.gsAfiliado.atencionUbicacion.id)}"/>
-                                    </p:column>
+                                    
                                 </p:row>
                             </p:panelGrid>
                         </p:panel>
 
-                        <p:panel id="pSolicitud" header="Solicitud" style="margin-bottom:10px;">
-                            <p:panelGrid id="panelSolicitud" style="width:100%;margin:10px 0px">
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Número Solicitud"  />
+                        <p:panel id="pSolicitud" header="Servicios" style="margin-bottom:10px;">
+                            <p:panelGrid id="panelDetalles">
+                                <p:dataTable var="obj" value="#{cmFacturaConciliacionBean.objeto.listaCmDetalles}" paginator="true" rows="#{cmFacturaConciliacionBean.tamanoPagina}" 
+                                             emptyMessage="No se encontraron registros"
+                                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                                             widgetVar="tablaWidgetDetalles"
+                                             scrollable="true"
+                                             scrollWidth="100%"
+                                             rowKey="#{obj.id}" reflow="true">
+                                    <p:column width="120" headerText="Id Descripcion" sortBy="#{obj.id}">
+                                        <h:outputText value="#{obj.id}" title="#{obj.id}"/>
                                     </p:column>
-                                    <p:column>
-                                        <h:outputText value="#{gsSolicitudBean.objeto.id}"/>
+                                    <p:column width="120" headerText="Glosa" sortBy="#{obj.cmGlosas.id}">
+                                        <h:outputText value="#{obj.cmGlosas.id}" title="#{obj.cmGlosas.id}"/>
                                     </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Nombre"  />
-                                    </p:column>
-                                    <p:column>
-                                        <h:outputText value="#{gsSolicitudBean.objeto.nombre}"/>
-                                    </p:column>
-                                </p:row>
-
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Tipo Solicitud"  />
-                                    </p:column>
-                                    <p:column>
-                                        <h:outputText value="#{gsSolicitudBean.objeto.tipoStr}"/>
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Estado"  />
-                                    </p:column>
-                                    <p:column>
-                                        <h:outputText value="#{gsSolicitudBean.objeto.estadoStr}"/>
-                                    </p:column>
-                                </p:row>
-
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Hora Creación"  />
-                                    </p:column>
-                                    <p:column>
-                                        <h:outputText value="#{gsSolicitudBean.objeto.fechaHoraCrea}">
-                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
-                                        </h:outputText>
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Asignado"  />
-                                    </p:column>
-                                    <p:column>
-                                        <h:outputText value="#{gsSolicitudBean.objeto.usuario.nombre}"/>
-                                    </p:column>
-                                </p:row>
-
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Hora Atiende"  />
-                                    </p:column>
-                                    <p:column>
-                                        <h:outputText value="#{gsSolicitudBean.objeto.fechaHoraAtiende}">
-                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
-                                        </h:outputText>
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Atendió"  />
-                                    </p:column>
-                                    <p:column>
-                                        <h:outputText value="#{gsSolicitudBean.objeto.usuarioAtiende}"/>
-                                    </p:column>
-                                </p:row>
-
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Hora Finaliza"  />
-                                    </p:column>
-                                    <p:column>
-                                        <h:outputText value="#{gsSolicitudBean.objeto.fechaHoraFinaliza}">
-                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
-                                        </h:outputText>
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Finalizó"  />
-                                    </p:column>
-                                    <p:column>
-                                        <h:outputText value="#{gsSolicitudBean.objeto.usuarioFinaliza}"/>
-                                    </p:column>
-                                </p:row>
-
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Zona"  />
-                                    </p:column>
-                                    <p:column>
-                                        <h:outputText value="#{gsSolicitudBean.objeto.gsZona.nombre}"/>
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Trámite Interno"  />
-                                    </p:column>
-                                    <p:column>
-                                        <h:outputText value="#{gsSolicitudBean.objeto.tramiteInterno}"/>
-                                    </p:column>
-                                </p:row>
+                                </p:dataTable>
                             </p:panelGrid>
                         </p:panel>
 
