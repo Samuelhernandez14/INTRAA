@@ -29,8 +29,8 @@ public class CmDetalle extends Auditoria {
     private short valorAceptadoIps;
     private String observacion;
     private String cmDetallescol;
-    private CmFactura cmFacturasId;
-    private CmGlosa cmGlosasId;
+    private CmFactura cmFacturas;
+    private CmGlosa cmGlosas;
 
     public CmDetalle() {
     }
@@ -174,20 +174,20 @@ public class CmDetalle extends Auditoria {
         this.cmDetallescol = cmDetallescol;
     }
 
-    public CmFactura getCmFacturasId() {
-        return cmFacturasId;
+    public CmFactura getCmFacturas() {
+        return cmFacturas;
     }
 
-    public void setCmFacturasId(CmFactura cmFacturasId) {
-        this.cmFacturasId = cmFacturasId;
+    public void setCmFacturas(CmFactura cmFacturas) {
+        this.cmFacturas = cmFacturas;
     }
 
-    public CmGlosa getCmGlosasId() {
-        return cmGlosasId;
+    public CmGlosa getCmGlosas() {
+        return cmGlosas;
     }
 
-    public void setCmGlosasId(CmGlosa cmGlosasId) {
-        this.cmGlosasId = cmGlosasId;
+    public void setCmGlosas(CmGlosa cmGlosas) {
+        this.cmGlosas = cmGlosas;
     }
 
     @Override
@@ -212,9 +212,8 @@ public class CmDetalle extends Auditoria {
 
     @Override
     public String toString() {
-        return "CmDetalle{" + "id=" + id + ", tipoDocumento=" + tipoDocumento + ", documento=" + documento + ", nombreCompletoAfiliado=" + nombreCompletoAfiliado + ", codigoServicio=" + codigoServicio + ", nombreServicio=" + nombreServicio + ", valorTotalDetalle=" + valorTotalDetalle + ", valorCopago=" + valorCopago + ", valorFacturado=" + valorFacturado + ", valorPagado=" + valorPagado + ", valorPendiente=" + valorPendiente + ", valorAceptadoIps=" + valorAceptadoIps + ", observacion=" + observacion + ", cmDetallescol=" + cmDetallescol + ", cmFacturasId=" + cmFacturasId + ", cmGlosasId=" + cmGlosasId + '}';
+        return "CmDetalle{" + "id=" + id + ", tipoDocumento=" + tipoDocumento + ", documento=" + documento + ", nombreCompletoAfiliado=" + nombreCompletoAfiliado + ", codigoServicio=" + codigoServicio + ", nombreServicio=" + nombreServicio + ", valorTotalDetalle=" + valorTotalDetalle + ", valorCopago=" + valorCopago + ", valorFacturado=" + valorFacturado + ", valorPagado=" + valorPagado + ", valorPendiente=" + valorPendiente + ", valorAceptadoIps=" + valorAceptadoIps + ", observacion=" + observacion + ", cmDetallescol=" + cmDetallescol + ", cmFacturas=" + cmFacturas + ", cmGlosas=" + cmGlosas + '}';
     }
 
-  
-    
+   
 }
