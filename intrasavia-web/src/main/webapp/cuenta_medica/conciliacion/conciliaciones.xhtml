@@ -240,7 +240,7 @@
                                         <p:outputLabel value="Documento glosa"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.listaCmGlosas.get(0).id}"/>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.cmGlosaUltima.id}"/>
                                     </p:column>
                                 </p:row>
                                 <p:row>
@@ -254,19 +254,19 @@
                                         <p:outputLabel value="Valor facturado"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.listaCmGlosas.get(0).valorFacturado}"/>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.cmGlosaUltima.valorFacturado}"/>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Valor pagado"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.listaCmGlosas.get(0).valorPagado}"/>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.cmGlosaUltima.valorPagado}"/>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Valor reconocido IPS"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.listaCmGlosas.get(0).valorAceptadoIps}"/>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.cmGlosaUltima.valorAceptadoIps}"/>
                                     </p:column>
                                 </p:row>
                                  <p:row>
@@ -274,13 +274,13 @@
                                         <p:outputLabel value="Valor reconocido EPS"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.listaCmGlosas.get(0).valorPagadoEps}"/>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.cmGlosaUltima.valorPagadoEps}"/>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Observacion"  />
                                     </p:column>
                                      <p:column colspan="5">
-                                        <h:inputTextarea  style="width: 99%;" disabled="true" value="#{cmFacturaConciliacionBean.objeto.listaCmGlosas.get(0).observacion}"/>
+                                        <h:inputTextarea  style="width: 99%;" disabled="true" value="#{cmFacturaConciliacionBean.objeto.cmGlosaUltima.observacion}"/>
                                     </p:column> 
                                 </p:row>
                             </p:panelGrid>
