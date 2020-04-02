@@ -159,6 +159,17 @@
                         </f:facet>
                         <h:outputText value="#{obj.usuario.usuarioNombre})"/>
                     </p:column>
+                    
+                    <p:column headerText="Zona" filterBy="#{obj.gsZona.id}" visible="true">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="Sin Asiganar" itemValue="**" />
+                                <f:selectItems value="#{gsSolicitudBean.listaZonas}" var="zona" itemValue="#{zona.id}" itemLabel="#{zona.nombre}" itemDescription="#{zona.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.gsZona.nombre}"/>
+                    </p:column>
 
                     <p:column headerText="F.H. Crea" sortBy="#{obj.fechaHoraCrea}"> 
                         <h:outputText value="#{obj.fechaHoraCrea}">
@@ -188,6 +199,7 @@
                         <p:commandButton rendered="#{gsSolicitudBean.accionBorrar}" title="Borrar" action="#{gsSolicitudBean.borrar(obj.id)}" icon="ui-icon-trash">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
+                        <p:commandButton rendered="#{gsSolicitudBean.accionAdicional3}" title="Reasignar" actionListener="#{gsSolicitudBean.crearReasignacion(obj.id)}" icon="ui-icon-transfer-e-w"/>
                     </p:column>
                 </p:dataTable>
                 <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
@@ -769,6 +781,61 @@
                                             <p:remoteCommand name="guardarGestionRemote" action="#{gsSolicitudBean.guardarGestion()}"  />
                                             <p:commandButton value="Guardar" type="button" onclick="guardarGestionRemote()" validateClient="true"/>
                                             <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrearGestion').hide()" immediate="true" style="margin-left: 5px;"/>                                           
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel> 
+            </p:dialog>
+            
+            <p:dialog header="Reasignar"  widgetVar="dialogoReasignar" appendTo="@(body)" modal="true" width="60%" dynamic="true">
+                <p:scrollPanel mode="native" style="height:300px">
+                    <h:form id="frmReasignar">
+                        <p:panelGrid id="panelReasignar" style="width:100%;margin:10px 0px" >
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Solicitud - Tipo" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{gsSolicitudBean.objeto.id} - #{gsSolicitudBean.objeto.tipoStr}" />
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Zona" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{gsSolicitudBean.objeto.gsZona.nombre}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Usuario" />
+                                </p:column>
+                                <p:column colspan="3">
+                                    <p:outputLabel value="#{gsSolicitudBean.objeto.usuario.usuarioNombre}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Zona" for="zona" />
+                                </p:column>
+                                <p:column>
+                                    <p:selectOneMenu id="zona" label="Zona" value="#{gsSolicitudBean.objeto.gsZona.id}" required="true" >                                    
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{gsSolicitudBean.listaZonas}" var="zona" itemValue="#{zona.id}" itemLabel="#{zona.nombre}" itemDescription="#{zona.descripcion}"/>
+                                    </p:selectOneMenu>
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                        <p:panelGrid  style="width:100%;margin:10px 0px">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column colspan="4" style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                            <p:commandButton value="Guardar" type="button" onclick="guardarReasignacionRemote()" validateClient="true"/>
+                                            <p:remoteCommand name="guardarReasignacionRemote" action="#{gsSolicitudBean.guardarReasignacion()}" />
+                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoReasignar').hide()" immediate="true" style="margin-left: 5px;"/>                                           
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>

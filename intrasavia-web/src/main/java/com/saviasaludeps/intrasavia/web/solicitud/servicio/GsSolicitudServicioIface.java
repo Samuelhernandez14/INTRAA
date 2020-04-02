@@ -4,6 +4,7 @@
  */
 package com.saviasaludeps.intrasavia.web.solicitud.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
 import com.saviasaludeps.intrasavia.web.solicitud.bean.GsSolicitudBean;
 
 /**
@@ -23,4 +24,11 @@ public interface GsSolicitudServicioIface {
      * @param bean 
      */
     void cargaInial(GsSolicitudBean bean);
+    
+    /**
+     * Consultar solicitud por Id
+     * @param id
+     * @return 
+     */
+    GsSolicitud consultarSolicitud(int id);
 }

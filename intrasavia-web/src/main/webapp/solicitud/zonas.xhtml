@@ -19,7 +19,7 @@
                         <p:commandButton rendered="#{gsZonaBean.accionCrear}" title="Crear" actionListener="#{gsZonaBean.crear}" icon="ui-icon-document"/>
                     </f:facet>
                 </p:toolbar>
-                <p:dataTable var="obj" value="#{gsZonaBean.lazyGsZona}" paginator="true" rows="#{gsZonaBean.tamanoPagina}" 
+                <p:dataTable var="obj" value="#{gsZonaBean.lazyRegistros}" paginator="true" rows="#{gsZonaBean.tamanoPagina}" 
                              emptyMessage="No se encontraron registros"
                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
@@ -202,13 +202,13 @@
                                 </f:facet>
                             </p:toolbar>
                         </p:panelGrid>
-                        <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="usuario" value="#{gsZonaBean.objeto.listaGsZonaUsuarios}" rowKey="#{usuario.id}"
+                        <p:dataTable id="tablaRegistros" widgetVar="tablaWidgetZonaUsuarios" var="usuario" value="#{gsZonaBean.objeto.listaGsZonaUsuarios}" rowKey="#{usuario.id}"
                                      rows="#{gsZonaBean.tamanoPagina}" reflow="true"
                                      emptyMessage="No se encontraron registros">
-                            <p:column headerText="Usuario">
+                            <p:column headerText="Usuario" filterBy="#{usuario.usuario.usuario}">
                                 <h:outputText value="#{usuario.usuario.usuario}"/>
                             </p:column>
-                            <p:column headerText="Nombre Usuario">
+                            <p:column headerText="Nombre Usuario" filterBy="#{usuario.usuario.nombre}">
                                 <h:outputText value="#{usuario.usuario.nombre}"/>
                             </p:column>
                             <p:column headerText="Activo">
