@@ -18,6 +18,7 @@ import com.saviasaludeps.intrasavia.ejb.entidades.CmFacturas;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosas;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaGlosaRemoto;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -281,9 +282,10 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
 
     public static CmFactura castEntidadNegocio(CmFacturas neg) {
         CmFactura ent = new CmFactura();
-        ent.setId(neg.getId());
+        ent.setId(neg.getId()); 
         ent.setCmConciliacion(new CmConciliacion(neg.getCmConciliacionesId().getId()));
         ent.setNumeroRadicado(neg.getNumeroRadicado());
+        ent.setCmDetalleFactura(new CmDetalle());
         ent.setNit(neg.getNit());
         ent.setIps(neg.getIps());
         ent.setNumeroFacturado(neg.getNumeroFacturado());
@@ -292,14 +294,23 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
         ent.setTipoContrato(neg.getTipoContrato());
         ent.setRegimen(neg.getRegimen());
         ent.setValorFactura(neg.getValorFactura());
-        ArrayList<CmGlosa> listaGlosas = new ArrayList<>();
+        ent.setEstadoFactura(neg.getEstadoFactura());
+        ent.setMultiusuario(neg.getMultiusuario());
+        ent.setValorInicialGlosa(neg.getValorInicialGlosa());   
+        
+        ArrayList<CmGlosa> listaGlosas = new ArrayList<>(); 
         for (CmGlosas cmGlosas : neg.getCmGlosasList()) {
             listaGlosas.add(castEntidadNegocio(cmGlosas));
         }
+        Collections.sort( listaGlosas );
         ent.setListaCmGlosas(listaGlosas);
-        ent.setEstadoFactura(neg.getEstadoFactura());
-        ent.setMultiusuario(neg.getMultiusuario());
-        ent.setValorInicialGlosa(neg.getValorInicialGlosa());
+        
+        ArrayList<CmDetalle> listaDetalle= new ArrayList<>();
+        for ( CmDetalles detalle : neg.getCmDetallesList() ) {
+            listaDetalle.add(castEntidadNegocio(detalle));
+        }
+        ent.setListaCmDetalles(listaDetalle);
+        
         ent.setUsuarioCrea(neg.getUsuarioCrea());
         ent.setTerminalCrea(neg.getTerminalCrea());
         ent.setFechaHoraCrea(neg.getFechaHoraCrea());
@@ -312,7 +323,6 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
     public static CmFacturas castNegocioEntidad(CmFactura ent) {
         CmFacturas neg = new CmFacturas();
         neg.setId(ent.getId());
-        
         neg.setCmConciliacionesId(new CmConciliaciones(ent.getCmConciliacion().getId()));
         neg.setNumeroRadicado(ent.getNumeroRadicado());
         neg.setNit(ent.getNit());
@@ -326,19 +336,11 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
         neg.setEstadoFactura(ent.getEstadoFactura());
         neg.setMultiusuario(ent.getMultiusuario());
         neg.setValorInicialGlosa(ent.getValorInicialGlosa());
-        
         ArrayList<CmGlosas> listaGlosas = new ArrayList<>();
         for (CmGlosa cmGlosa : ent.getListaCmGlosas()) {
             listaGlosas.add(castNegocioEntidad(cmGlosa));
         }
         neg.setCmGlosasList(listaGlosas);
-        
-        ArrayList<CmDetalle> listaDetalle= new ArrayList<>();
-        for ( CmDetalles detalle : neg.getCmDetallesList() ) {
-            listaDetalle.add(castEntidadNegocio(detalle));
-        }
-        ent.setListaCmDetalles(listaDetalle);
-        
         neg.setUsuarioCrea(ent.getUsuarioCrea());
         neg.setTerminalCrea(ent.getTerminalCrea());
         neg.setFechaHoraCrea(ent.getFechaHoraCrea());

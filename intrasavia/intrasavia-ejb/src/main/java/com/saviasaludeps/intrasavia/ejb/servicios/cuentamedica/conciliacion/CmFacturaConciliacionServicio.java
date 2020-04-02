@@ -18,6 +18,8 @@ import com.saviasaludeps.intrasavia.ejb.entidades.CmFacturas;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosas;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaConciliacionRemoto;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -301,10 +303,11 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
         ent.setMultiusuario(neg.getMultiusuario());
         ent.setValorInicialGlosa(neg.getValorInicialGlosa());   
         
-        ArrayList<CmGlosa> listaGlosas = new ArrayList<>();
+        ArrayList<CmGlosa> listaGlosas = new ArrayList<>(); 
         for (CmGlosas cmGlosas : neg.getCmGlosasList()) {
             listaGlosas.add(castEntidadNegocio(cmGlosas));
         }
+        Collections.sort( listaGlosas );
         ent.setListaCmGlosas(listaGlosas);
         
         ArrayList<CmDetalle> listaDetalle= new ArrayList<>();
