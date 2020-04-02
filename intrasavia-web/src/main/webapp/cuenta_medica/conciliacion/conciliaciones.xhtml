@@ -215,7 +215,7 @@
             <p:dialog header="Ver" id="dialogoVer" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVer">
-                        <p:panel id="pAfiliado" header="Factura" style="margin-bottom:10px;">
+                        <p:panel id="pFactura" header="Factura" style="margin-bottom:10px;">
                             <p:panelGrid id="panelFactura" style="width:100%;margin:10px 0px;">
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
@@ -281,15 +281,13 @@
                                     </p:column>
                                      <p:column colspan="5">
                                         <h:inputTextarea  style="width: 99%;" disabled="true" value="#{cmFacturaConciliacionBean.objeto.listaCmGlosas.get(0).observacion}"/>
-                                    </p:column>
-                                    
+                                    </p:column> 
                                 </p:row>
                             </p:panelGrid>
                         </p:panel>
 
-                        <p:panel id="pSolicitud" header="Servicios" style="margin-bottom:10px;">
-                            <p:panelGrid id="panelDetalles">
-                                <p:dataTable var="obj" value="#{cmFacturaConciliacionBean.objeto.listaCmDetalles}" paginator="true" rows="#{cmFacturaConciliacionBean.tamanoPagina}" 
+                        <p:panel id="pDetalles" header="Servicios" style="margin-bottom:10px;">                               
+                            <p:dataTable var="obj" value="#{cmFacturaConciliacionBean.objeto.listaCmDetalles}" paginator="true" rows="#{cmFacturaConciliacionBean.tamanoPagina}" 
                                              emptyMessage="No se encontraron registros"
                                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
@@ -298,85 +296,40 @@
                                              scrollable="true"
                                              scrollWidth="100%"
                                              rowKey="#{obj.id}" reflow="true">
-                                    <p:column width="120" headerText="Id Descripcion" sortBy="#{obj.id}">
+                                    <p:column  headerText="Id descripcion" sortBy="#{obj.id}">
                                         <h:outputText value="#{obj.id}" title="#{obj.id}"/>
                                     </p:column>
-                                    <p:column width="120" headerText="Glosa" sortBy="#{obj.cmGlosas.id}">
+                                    <p:column  headerText="Glosa" sortBy="#{obj.cmGlosas.id}">
                                         <h:outputText value="#{obj.cmGlosas.id}" title="#{obj.cmGlosas.id}"/>
                                     </p:column>
-                                </p:dataTable>
-                            </p:panelGrid>
-                        </p:panel>
-
-                        <p:panel id="pContacto" header="Contacto" style="margin-bottom:10px;">
-                            <p:panelGrid id="panelContacto" style="width:100%;margin:10px 0px;">
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Tipo Notificación"  />
+                                   <p:column  headerText="Codigio servicio" sortBy="#{obj.codigoServicio}">
+                                        <h:outputText value="#{obj.codigoServicio}" title="#{obj.codigoServicio}"/>
                                     </p:column>
-                                    <p:column>
-                                        <h:outputText value="#{gsSolicitudBean.objeto.notificacionStr}"/>
+                                    <p:column  headerText="Nombre servicio" sortBy="#{obj.cmGlosas.n}">
+                                        <h:outputText value="#{obj.cmGlosas.id}" title="#{obj.cmGlosas.id}"/>
                                     </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Teléfono"  />
+                                    <p:column  headerText="Valor cobro detalle" sortBy="#{obj.cmGlosas.id}">
+                                        <h:outputText value="#{obj.cmGlosas.id}" title="#{obj.cmGlosas.id}"/>
                                     </p:column>
-                                    <p:column>
-                                        <h:outputText value="#{gsSolicitudBean.objeto.contactoTelefono}"/>
+                                    <p:column  headerText="Valor copago" sortBy="#{obj.cmGlosas.id}">
+                                        <h:outputText value="#{obj.cmGlosas.id}" title="#{obj.cmGlosas.id}"/>
                                     </p:column>
-                                </p:row>
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Correo"  />
+                                    <p:column  headerText="Valor facturado" sortBy="#{obj.cmGlosas.id}">
+                                        <h:outputText value="#{obj.cmGlosas.id}" title="#{obj.cmGlosas.id}"/>
                                     </p:column>
-                                    <p:column>
-                                        <h:outputText value="#{gsSolicitudBean.objeto.contactoCorreoElectronico}"/>
+                                    <p:column  headerText="Valor pagado" sortBy="#{obj.cmGlosas.id}">
+                                        <h:outputText value="#{obj.cmGlosas.id}" title="#{obj.cmGlosas.id}"/>
+                                    </p:column>                          
+                                    <p:column  headerText="Valor pendiente" sortBy="#{obj.cmGlosas.id}">
+                                        <h:outputText value="#{obj.cmGlosas.id}" title="#{obj.cmGlosas.id}"/>
                                     </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Ceular"  />
+                                    <p:column  headerText="Valor aceptado" sortBy="#{obj.cmGlosas.id}">
+                                        <h:outputText value="#{obj.cmGlosas.id}" title="#{obj.cmGlosas.id}"/>
                                     </p:column>
-                                    <p:column>
-                                        <h:outputText value="#{gsSolicitudBean.objeto.contactoCelular}"/>
+                                    <p:column  headerText="Observacion" sortBy="#{obj.cmGlosas.id}">
+                                        <h:outputText value="#{obj.cmGlosas.id}" title="#{obj.cmGlosas.id}"/>
                                     </p:column>
-                                </p:row>
-                            </p:panelGrid>
-                        </p:panel>
-
-                        <p:panel id="pAdjunto" header="Adjuntos" style="margin-bottom:10px;">
-                            <p:dataTable  id="tablaAdjuntos" var="adjunto" value="#{gsSolicitudBean.objeto.listaGsAdjuntos}" widgetVar="tablaWidgetAdjuntos" scrollable="true" emptyMessage="No se encontraron regsitros">                                                           
-                                <p:column headerText="Tipo">
-                                    <h:outputText value="#{adjunto.tipoStr}" />
-                                </p:column>
-                                <p:column headerText="Nombre">
-                                    <h:outputText value="#{adjunto.nombre}" />
-                                </p:column>
-                                <p:column style="text-align: center;">
-                                    <f:facet name="header">
-                                        <h:outputText value="Acciones"/>
-                                    </f:facet>                                  
-                                    <p:commandButton action="#{gsSolicitudBean.descargarAdjunto(adjunto)}"
-                                                     icon="ui-icon-arrowthickstop-1-s" styleClass="btn-primary" title="Descargar anexo"
-                                                     ajax="false" process="@this"/>
-                                </p:column>
-                            </p:dataTable>
-                        </p:panel>
-
-                        <p:panel id="pGestion" header="Gestiones" style="margin-bottom:10px;">
-                            <p:dataTable id="tablaGestiones" var="gestion" value="#{gsSolicitudBean.objeto.listaGsGestiones}" widgetVar="tablaWidgetGestiones" scrollable="true" emptyMessage="No se encontraron regsitros">
-                                <p:column headerText="Estado">
-                                    <h:outputText value="#{gestion.estadoStr}"/>
-                                </p:column>
-                                <p:column headerText="Usuario">
-                                    <h:outputText value="#{gestion.usuario.usuarioNombre})"/>
-                                </p:column>
-                                <p:column headerText="Fecha Hora">
-                                    <h:outputText value="#{gestion.fechaHoraCrea}">
-                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
-                                    </h:outputText>
-                                </p:column>
-                                <p:column headerText="Descripción">
-                                    <h:outputText value="#{gestion.descripcion}"/>
-                                </p:column>
-                            </p:dataTable>
+                            </p:dataTable>                             
                         </p:panel>
 
                         <p:panelGrid  style="width:100%;margin:10px 0px">
