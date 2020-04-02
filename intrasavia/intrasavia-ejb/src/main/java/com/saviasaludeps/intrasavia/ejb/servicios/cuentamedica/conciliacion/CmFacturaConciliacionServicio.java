@@ -290,7 +290,6 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
         ent.setId(neg.getId()); 
         ent.setCmConciliacion(new CmConciliacion(neg.getCmConciliacionesId().getId()));
         ent.setNumeroRadicado(neg.getNumeroRadicado());
-        ent.setCmDetalleFactura(new CmDetalle());
         ent.setNit(neg.getNit());
         ent.setIps(neg.getIps());
         ent.setNumeroFacturado(neg.getNumeroFacturado());
@@ -309,6 +308,10 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
         }
         Collections.sort( listaGlosas );
         ent.setListaCmGlosas(listaGlosas);
+        //se asigna ultima glosa en objeto para se mas manejable en tablas
+        if (!listaGlosas.isEmpty()) {
+            ent.setCmGlosaUltima(listaGlosas.get(0));
+        }
         
         ArrayList<CmDetalle> listaDetalle= new ArrayList<>();
         for ( CmDetalles detalle : neg.getCmDetallesList() ) {

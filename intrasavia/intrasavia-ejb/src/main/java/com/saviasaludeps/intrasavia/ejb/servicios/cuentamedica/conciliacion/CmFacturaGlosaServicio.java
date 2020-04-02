@@ -281,11 +281,10 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
    
 
     public static CmFactura castEntidadNegocio(CmFacturas neg) {
-        CmFactura ent = new CmFactura();
+         CmFactura ent = new CmFactura();
         ent.setId(neg.getId()); 
         ent.setCmConciliacion(new CmConciliacion(neg.getCmConciliacionesId().getId()));
         ent.setNumeroRadicado(neg.getNumeroRadicado());
-        ent.setCmDetalleFactura(new CmDetalle());
         ent.setNit(neg.getNit());
         ent.setIps(neg.getIps());
         ent.setNumeroFacturado(neg.getNumeroFacturado());
@@ -304,6 +303,10 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
         }
         Collections.sort( listaGlosas );
         ent.setListaCmGlosas(listaGlosas);
+        //se asigna ultima glosa en objeto para se mas manejable en tablas
+        if (!listaGlosas.isEmpty()) {
+            ent.setCmGlosaUltima(listaGlosas.get(0));
+        }
         
         ArrayList<CmDetalle> listaDetalle= new ArrayList<>();
         for ( CmDetalles detalle : neg.getCmDetallesList() ) {
