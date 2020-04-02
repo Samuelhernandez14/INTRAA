@@ -296,38 +296,38 @@
                                              scrollable="true"
                                              scrollWidth="100%"
                                              rowKey="#{obj.id}" reflow="true">
-                                    <p:column  headerText="Id descripcion" sortBy="#{obj.id}">
+                               <p:column  headerText="Id descripción" sortBy="#{obj.id}">
                                         <h:outputText value="#{obj.id}" title="#{obj.id}"/>
                                     </p:column>
-                                    <p:column  headerText="Glosa" sortBy="#{obj.cmGlosas.id}">
+                               <p:column  headerText="Glosa" sortBy="#{obj.cmGlosas.id}">
                                         <h:outputText value="#{obj.cmGlosas.id}" title="#{obj.cmGlosas.id}"/>
                                     </p:column>
-                                   <p:column  headerText="Codigio servicio" sortBy="#{obj.codigoServicio}">
+                               <p:column  headerText="Códigio servicio" sortBy="#{obj.codigoServicio}">
                                         <h:outputText value="#{obj.codigoServicio}" title="#{obj.codigoServicio}"/>
                                     </p:column>
-                                    <p:column  headerText="Nombre servicio" sortBy="#{obj.cmGlosas.n}">
-                                        <h:outputText value="#{obj.cmGlosas.id}" title="#{obj.cmGlosas.id}"/>
+                               <p:column  headerText="Nombre servicio" sortBy="#{obj.nombreServicio}">
+                                        <h:outputText value="#{obj.nombreServicio}" title="#{obj.nombreServicio}"/>
                                     </p:column>
-                                    <p:column  headerText="Valor cobro detalle" sortBy="#{obj.cmGlosas.id}">
-                                        <h:outputText value="#{obj.cmGlosas.id}" title="#{obj.cmGlosas.id}"/>
+                               <p:column  headerText="Valor cobro detalle" sortBy="#{obj.cmGlosas.valorCobroDetalle}">
+                                   <h:outputText value="#{obj.cmGlosas.valorCobroDetalle}" title="#{obj.cmGlosas.valorCobroDetalle}"/>
                                     </p:column>
-                                    <p:column  headerText="Valor copago" sortBy="#{obj.cmGlosas.id}">
-                                        <h:outputText value="#{obj.cmGlosas.id}" title="#{obj.cmGlosas.id}"/>
+                               <p:column  headerText="Valor copago" sortBy="#{obj.valorCopago}">
+                                        <h:outputText value="#{obj.valorCopago}" title="#{obj.valorCopago}"/>
                                     </p:column>
-                                    <p:column  headerText="Valor facturado" sortBy="#{obj.cmGlosas.id}">
-                                        <h:outputText value="#{obj.cmGlosas.id}" title="#{obj.cmGlosas.id}"/>
+                               <p:column  headerText="Valor facturado" sortBy="#{obj.valorFacturado}">
+                                        <h:outputText value="#{obj.valorFacturado}" title="#{obj.valorFacturado}"/>
                                     </p:column>
-                                    <p:column  headerText="Valor pagado" sortBy="#{obj.cmGlosas.id}">
-                                        <h:outputText value="#{obj.cmGlosas.id}" title="#{obj.cmGlosas.id}"/>
+                               <p:column  headerText="Valor pagado" sortBy="#{obj.valorPagado}">
+                                        <h:outputText value="#{obj.valorPagado}" title="#{obj.valorPagado}"/>
                                     </p:column>                          
-                                    <p:column  headerText="Valor pendiente" sortBy="#{obj.cmGlosas.id}">
-                                        <h:outputText value="#{obj.cmGlosas.id}" title="#{obj.cmGlosas.id}"/>
+                                <p:column  headerText="Valor pendiente" sortBy="#{obj.valorPendiente}">
+                                        <h:outputText value="#{obj.valorPendiente}" title="#{obj.valorPendiente}"/>
                                     </p:column>
-                                    <p:column  headerText="Valor aceptado" sortBy="#{obj.cmGlosas.id}">
-                                        <h:outputText value="#{obj.cmGlosas.id}" title="#{obj.cmGlosas.id}"/>
+                                <p:column  headerText="Valor aceptado Ips" sortBy="#{obj.valorAceptadoIps}">
+                                        <h:outputText value="#{obj.valorAceptadoIps}" title="#{obj.valorAceptadoIps}"/>
                                     </p:column>
-                                    <p:column  headerText="Observacion" sortBy="#{obj.cmGlosas.id}">
-                                        <h:outputText value="#{obj.cmGlosas.id}" title="#{obj.cmGlosas.id}"/>
+                                <p:column  headerText="Observación" sortBy="#{obj.observacion}">
+                                        <h:outputText value="#{obj.observacion}" title="#{obj.observacion}"/>
                                     </p:column>
                             </p:dataTable>                             
                         </p:panel>
