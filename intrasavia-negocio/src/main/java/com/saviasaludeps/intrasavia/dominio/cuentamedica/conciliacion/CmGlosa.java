@@ -14,7 +14,7 @@ import java.util.List;
  * @author rpalacios
  */
 
-public class CmGlosa extends Auditoria{
+public class CmGlosa extends Auditoria implements Comparable<CmGlosa> {
 
     private Integer id;
     private short valorCobroDetalle;
@@ -169,6 +169,9 @@ public class CmGlosa extends Auditoria{
         return "CmGlosa{" + "id=" + id + ", valorCobroDetalle=" + valorCobroDetalle + ", valorFacturado=" + valorFacturado + ", valorPagado=" + valorPagado + ", valorPagadoEps=" + valorPagadoEps + ", valorPendiente=" + valorPendiente + ", valorAceptadoIps=" + valorAceptadoIps + ", observacion=" + observacion + ", listaCmGlosaRespuestaDetalle=" + listaCmGlosaRespuestaDetalle + ", cmFactura=" + cmFactura + ", listaCmDetalleConciliacion=" + listaCmDetalleConciliacion + ", listaCmDetalles=" + listaCmDetalles + '}';
     }
 
-    
-    
+    @Override
+    public int compareTo(CmGlosa o) {
+        return  o.id - this.id;
+    }
+       
 }
