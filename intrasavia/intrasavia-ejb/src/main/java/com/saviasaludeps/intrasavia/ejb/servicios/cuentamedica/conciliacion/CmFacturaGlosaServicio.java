@@ -94,6 +94,10 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
                     }
                 }
             }
+            
+            //validar al menos una glosa en la consulta 
+            strQuery += " AND cmf.cmGlosasList IS NOT EMPTY ";
+           
             Query query = getEntityManager().createQuery(strQuery);        
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
@@ -169,6 +173,10 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
                     }
                 }
             }
+            
+            //validar al menos una glosa en la consulta 
+            strQuery += " AND cmf.cmGlosasList IS NOT EMPTY ";
+            
             strQuery += " ORDER BY ";
             if (paramConsulta.getOrden() != null) {
                 
