@@ -1,0 +1,538 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento;
+
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRadicadoNovedades;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.PrestadorSedes;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicaciones;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import javax.ejb.Local;
+import javax.ejb.Remote;
+import javax.ejb.Stateless;
+import javax.persistence.NoResultException;
+import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
+
+/**
+ *
+ * @author raul-palacios
+ */
+@Stateless
+@Remote(AfiliadoRemoto.class)
+@Local(AfiliadoLocal.class)
+public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal, AfiliadoRemoto {
+
+    @Override
+    public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
+        int cant = 0;
+        int i=0;
+        try {
+            String strQuery = "SELECT COUNT(p) FROM AsegAfiliados p ";
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "estadoAfiliacion":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.maeEstadoAfiliacionId = " + e.getValue() + " ";
+                            break;
+                        case "regimenAfiliacion":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.regimen LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "contrato"://FALTA
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.feProveedoresId.nombreComercial LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "tipoDocumento":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.maeTipoDocumentoId = " + (String) e.getValue() + " ";
+                            break;
+                        case "documento":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.numeroDocumento LIKE '%" + (String) e.getValue() + "&' ";
+                            break;
+                        case "primerNombre":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.primerNombre LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "segundoNombre":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.segundoNombre LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "primerApellido":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.primerApellido LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "segundoApellido":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.segundoApellido LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "genero":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.genero LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "fechaNacimiento"://validar
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "AND p.fechaNacimiento = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "municipioAfiliacion":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "AND p.afiliacionUbicacionesId.id = " + (String) e.getValue() + " ";
+                            break;
+                        case "nivelSisben":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.nivelSisben LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "rangoCotizacion"://validar
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.rips = " + (String) e.getValue() + " ";
+                            break;
+                        case "fechaAfiliacionEPS":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.fechaAfiliacionEps = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "fechaRetiro":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.fechaEgresoEps = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "modeloContrato"://validar
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.ripsLIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "ipsCapitacion":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.primariaPrestadorSedesId.id = " + (String) e.getValue() + " ";
+                            break;
+                    }
+                }
+            }
+            cant = (int) (long) getEntityManager().createQuery(strQuery)
+                    //.setParameter("empresa_id", paramConsulta.getEmpresaId())
+                    .getSingleResult();
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cant;
+    }
+
+    @Override
+    public List<AsegAfiliados> consultarLista(ParamConsulta paramConsulta) throws Exception {
+        List<AsegAfiliados> listResult = new ArrayList();
+        int i = 0;
+        try {
+            String strQuery = "FROM AsegAfiliados p ";
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "estadoAfiliacion":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.maeEstadoAfiliacionId = " + e.getValue() + " ";
+                            break;
+                        case "regimenAfiliacion":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.regimen LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "contrato"://FALTA
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.feProveedoresId.nombreComercial LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "tipoDocumento":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.maeTipoDocumentoId = " + (String) e.getValue() + " ";
+                            break;
+                        case "documento":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.numeroDocumento LIKE '%" + (String) e.getValue() + "&' ";
+                            break;
+                        case "primerNombre":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.primerNombre LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "segundoNombre":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.segundoNombre LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "primerApellido":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.primerApellido LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "segundoApellido":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.segundoApellido LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "genero":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.genero LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "fechaNacimiento"://validar
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "AND p.fechaNacimiento = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "municipioAfiliacion":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "AND p.afiliacionUbicacionesId.id = " + (String) e.getValue() + " ";
+                            break;
+                        case "nivelSisben":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.nivelSisben LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "rangoCotizacion"://validar
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.rips = " + (String) e.getValue() + " ";
+                            break;
+                        case "fechaAfiliacionEPS":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.fechaAfiliacionEps = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "fechaRetiro":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.fechaEgresoEps = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "modeloContrato"://validar
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.ripsLIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "ipsCapitacion":
+                            strQuery += retornarConector(i);
+                            i++;
+                            strQuery += "p.primariaPrestadorSedesId.id = " + (String) e.getValue() + " ";
+                            break;
+                    }
+                }
+            }
+            strQuery += "ORDER BY ";
+            if (paramConsulta.getOrden() != null) {
+                strQuery += "p." + paramConsulta.getOrden() + " "
+                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+            } else {
+                strQuery += "p.fechaHoraCrea DESC";
+            }
+            List<com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados> list = getEntityManager().createQuery(strQuery)
+                    .setFirstResult(paramConsulta.getPrimerRegistro())
+                    .setMaxResults(paramConsulta.getRegistrosPagina())
+                    //.setParameter("empresa_id", paramConsulta.getEmpresaId())
+                    .getResultList();
+            for (com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    @Override
+    public AsegAfiliados consultar(int id) throws Exception {
+        AsegAfiliados objRes = null;
+        try {
+            objRes = castEntidadNegocio((com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados) getEntityManager().find(com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados.class, id));
+        } catch (NoResultException e) {
+            objRes = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return objRes;
+    }
+
+    @Override
+    public int insertar(AsegAfiliados obj) throws Exception {
+        int _id = 0;
+        try {
+            _id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
+            obj.setId(_id);
+        } catch (NoResultException e) {
+            _id = 0;
+        } catch (Exception e) {
+            Exception(INSERTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return _id;
+    }
+
+    @Override
+    public void actualizar(AsegAfiliados obj) throws Exception {
+        try {
+            getEntityManager().merge(castNegocioEntidad(obj));
+        } catch (NoResultException e) {
+
+        } catch (Exception e) {
+            Exception(ACTUALIZAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+    }
+
+    @Override
+    public AsegAfiliados eliminar(int id) throws Exception {
+        AsegAfiliados obj = null;
+        try {
+            com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados ent = getEntityManager().find(com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados.class, id);
+            if (ent != null) {
+                obj = castEntidadNegocio(ent);
+                getEntityManager().remove(ent);
+            }
+        } catch (NoResultException e) {
+            obj = null;
+        } catch (Exception e) {
+            Exception(ELIMINAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return obj;
+    }
+
+    @Override
+    public List<AsegAfiliados> consultarTodos() throws Exception {
+        List<AsegAfiliados> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM AsegAfiliados p "
+                    + "ORDER BY p.fechaHoraCrea DESC";
+            List<com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados> list = getEntityManager().createQuery(strQuery)
+                    .getResultList();
+            for (com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    public static AsegAfiliados castEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados per) {
+        AsegAfiliados obj = new AsegAfiliados();
+        obj.setId(per.getId());
+        obj.setIdAfiliado(per.getIdAfiliado());
+        obj.setSerialBdua(per.getSerialBdua());
+        obj.setRegistroBdua(per.getRegistroBdua());
+        obj.setPrimerNombre(per.getPrimerNombre());
+        obj.setSegundoNombre(per.getSegundoNombre());
+        obj.setPrimerApellido(per.getPrimerApellido());
+        obj.setSegundoApellido(per.getSegundoApellido());
+        obj.setFechaNacimiento(per.getFechaNacimiento());
+        obj.setGenero(per.getGenero());
+        obj.setFechaExpedicionCedula(per.getFechaExpedicionCedula());
+        obj.setMaeTipoDocumentoId(per.getMaeTipoDocumentoId());
+        obj.setNumeroDocumento(per.getNumeroDocumento());
+        obj.setMaeTipoDocumentoCfId(per.getMaeTipoDocumentoCfId());
+        obj.setNumeroDocumentoCf(per.getNumeroDocumentoCf());
+        obj.setFechaAfiliacionSgsss(per.getFechaAfiliacionSgsss());
+        obj.setFechaAfiliacionEps(per.getFechaAfiliacionEps());
+        obj.setFechaEgresoEps(per.getFechaEgresoEps());
+        obj.setFechaCambioEstadoEps(per.getFechaCambioEstadoEps());
+        obj.setTipoBeneficiario(per.getTipoBeneficiario());
+        obj.setMaeEstadoAfiliacionId(per.getMaeEstadoAfiliacionId());
+        obj.setMaeOrigenAfiliadoId(per.getMaeOrigenAfiliadoId());
+        obj.setParentescoCotizante(per.getParentescoCotizante());
+        obj.setAutorizaEnvioSms(per.getAutorizaEnvioSms());
+        obj.setAutorizaEnvioEmail(per.getAutorizaEnvioEmail());
+        obj.setTelefonoFijo(per.getTelefonoFijo());
+        obj.setTelefonoMovil(per.getTelefonoMovil());
+        obj.setEmail(per.getEmail());
+        obj.setZona(per.getZona());
+        obj.setDireccionResidencia(per.getDireccionResidencia());
+        obj.setBarrio(per.getBarrio());
+        obj.setRegimen(per.getRegimen());
+        obj.setNivelSisben(per.getNivelSisben());
+        obj.setPuntajeSisben(per.getPuntajeSisben());
+        obj.setFichaSisben(per.getFichaSisben());
+        obj.setFechaSisben(per.getFechaSisben());
+        obj.setCategoriaIbc(per.getCategoriaIbc());
+        obj.setTienePortabilidad(per.getTienePortabilidad());
+        obj.setFechaPortabilidad(per.getFechaPortabilidad());
+        obj.setTipoCotizante(per.getTipoCotizante());
+        obj.setDiscapacidad(per.getDiscapacidad());
+        obj.setTipoDiscapacidad(per.getTipoDiscapacidad());
+        obj.setCondicionDiscapacidad(per.getCondicionDiscapacidad());
+        obj.setFechaIniciodiscapacidad(per.getFechaIniciodiscapacidad());
+        obj.setFechaFinDiscapacidad(per.getFechaFinDiscapacidad());
+        obj.setMaeGrupoPoblacionalId(per.getMaeGrupoPoblacionalId());
+        obj.setVictima(per.getVictima());
+        obj.setEtnia(per.getEtnia());
+        obj.setMaeCausaNovedadId(per.getMaeCausaNovedadId());
+        obj.setFechaReactivacion(per.getFechaReactivacion());
+        obj.setEstadoCivil(per.getEstadoCivil());
+        obj.setFechaMovilidad(per.getFechaMovilidad());
+        obj.setModeloLiquidacion(per.getModeloLiquidacion());
+        obj.setMaeTipoDocumentoAportanteId(per.getMaeTipoDocumentoAportanteId());
+        obj.setNumeroDocumentoAportante(per.getNumeroDocumentoAportante());
+        obj.setMaeActividadEconomicaId(per.getMaeActividadEconomicaId());
+        obj.setMaeArlId(per.getMaeArlId());
+        obj.setMaeAfpId(per.getMaeAfpId());
+        obj.setMaeCajaCompensacionId(per.getMaeCajaCompensacionId());
+        obj.setUsuarioCrea(per.getUsuarioCrea());
+        obj.setFechaHoraCrea(per.getFechaHoraCrea());
+        obj.setTerminalCrea(per.getTerminalCrea());
+        obj.setUsuarioModifica(per.getTerminalModifica());
+        obj.setFechaHoraModifica(per.getFechaHoraModifica());
+        obj.setTerminalModifica(per.getTerminalModifica());
+        if(per.getPrimariaPrestadorSedesId() != null) {
+            obj.setPrimariaPrestadorSedesId(new PrestadorSedes(per.getPrimariaPrestadorSedesId().getId()));
+        }
+        if (per.getPortabilidadPrestadorSedesId() != null) {
+            obj.setPortabilidadPrestadorSedesId(new PrestadorSedes(per.getPortabilidadPrestadorSedesId().getId()));
+        }
+        if (per.getNacimientoUbicacionesId()!= null) {
+            obj.setNacimientoUbicacionesId(new Ubicaciones(per.getNacimientoUbicacionesId().getId()));
+        }
+        if (per.getAfiliacionUbicacionesId()!= null) {
+            obj.setAfiliacionUbicacionesId(new Ubicaciones(per.getAfiliacionUbicacionesId().getId()));
+        }        
+        return obj;
+    }
+
+    public static com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados castNegocioEntidad(AsegAfiliados obj) {
+        com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados per = new com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados();
+        per.setId(obj.getId());
+        per.setId(obj.getId());
+        per.setIdAfiliado(obj.getIdAfiliado());
+        per.setSerialBdua(obj.getSerialBdua());
+        per.setRegistroBdua(obj.getRegistroBdua());
+        per.setPrimerNombre(obj.getPrimerNombre());
+        per.setSegundoNombre(obj.getSegundoNombre());
+        per.setPrimerApellido(obj.getPrimerApellido());
+        per.setSegundoApellido(obj.getSegundoApellido());
+        per.setFechaNacimiento(obj.getFechaNacimiento());
+        per.setGenero(obj.getGenero());
+        per.setFechaExpedicionCedula(obj.getFechaExpedicionCedula());
+        per.setMaeTipoDocumentoId(obj.getMaeTipoDocumentoId());
+        per.setNumeroDocumento(obj.getNumeroDocumento());
+        per.setMaeTipoDocumentoCfId(obj.getMaeTipoDocumentoCfId());
+        per.setNumeroDocumentoCf(obj.getNumeroDocumentoCf());
+        per.setFechaAfiliacionSgsss(obj.getFechaAfiliacionSgsss());
+        per.setFechaAfiliacionEps(obj.getFechaAfiliacionEps());
+        per.setFechaEgresoEps(obj.getFechaEgresoEps());
+        per.setFechaCambioEstadoEps(obj.getFechaCambioEstadoEps());
+        per.setTipoBeneficiario(obj.getTipoBeneficiario());
+        per.setMaeEstadoAfiliacionId(obj.getMaeEstadoAfiliacionId());
+        per.setMaeOrigenAfiliadoId(obj.getMaeOrigenAfiliadoId());
+        per.setParentescoCotizante(obj.getParentescoCotizante());
+        per.setAutorizaEnvioSms(obj.getAutorizaEnvioSms());
+        per.setAutorizaEnvioEmail(obj.getAutorizaEnvioEmail());
+        per.setTelefonoFijo(obj.getTelefonoFijo());
+        per.setTelefonoMovil(obj.getTelefonoMovil());
+        per.setEmail(obj.getEmail());
+        per.setZona(obj.getZona());
+        per.setDireccionResidencia(obj.getDireccionResidencia());
+        per.setBarrio(obj.getBarrio());
+        per.setRegimen(obj.getRegimen());
+        per.setNivelSisben(obj.getNivelSisben());
+        per.setPuntajeSisben(obj.getPuntajeSisben());
+        per.setFichaSisben(obj.getFichaSisben());
+        per.setFechaSisben(obj.getFechaSisben());
+        per.setCategoriaIbc(obj.getCategoriaIbc());
+        per.setTienePortabilidad(obj.getTienePortabilidad());
+        per.setFechaPortabilidad(obj.getFechaPortabilidad());
+        per.setTipoCotizante(obj.getTipoCotizante());
+        per.setDiscapacidad(obj.getDiscapacidad());
+        per.setTipoDiscapacidad(obj.getTipoDiscapacidad());
+        per.setCondicionDiscapacidad(obj.getCondicionDiscapacidad());
+        per.setFechaIniciodiscapacidad(obj.getFechaIniciodiscapacidad());
+        per.setFechaFinDiscapacidad(obj.getFechaFinDiscapacidad());
+        per.setMaeGrupoPoblacionalId(obj.getMaeGrupoPoblacionalId());
+        per.setVictima(obj.getVictima());
+        per.setEtnia(obj.getEtnia());
+        per.setMaeCausaNovedadId(obj.getMaeCausaNovedadId());
+        per.setFechaReactivacion(obj.getFechaReactivacion());
+        per.setEstadoCivil(obj.getEstadoCivil());
+        per.setFechaMovilidad(obj.getFechaMovilidad());
+        per.setModeloLiquidacion(obj.getModeloLiquidacion());
+        per.setMaeTipoDocumentoAportanteId(obj.getMaeTipoDocumentoAportanteId());
+        per.setNumeroDocumentoAportante(obj.getNumeroDocumentoAportante());
+        per.setMaeActividadEconomicaId(obj.getMaeActividadEconomicaId());
+        per.setMaeArlId(obj.getMaeArlId());
+        per.setMaeAfpId(obj.getMaeAfpId());
+        per.setMaeCajaCompensacionId(obj.getMaeCajaCompensacionId());
+        per.setUsuarioCrea(obj.getUsuarioCrea());
+        per.setFechaHoraCrea(obj.getFechaHoraCrea());
+        per.setTerminalCrea(obj.getTerminalCrea());
+        per.setUsuarioModifica(obj.getTerminalModifica());
+        per.setFechaHoraModifica(obj.getFechaHoraModifica());
+        per.setTerminalModifica(obj.getTerminalModifica());
+        if(obj.getPrimariaPrestadorSedesId() != null) {
+            per.setPrimariaPrestadorSedesId(new com.saviasaludeps.intrasavia.ejb.entidades.PrestadorSedes(obj.getPrimariaPrestadorSedesId().getId()));
+        }
+        if (obj.getPortabilidadPrestadorSedesId() != null) {
+            per.setPortabilidadPrestadorSedesId(new com.saviasaludeps.intrasavia.ejb.entidades.PrestadorSedes(obj.getPortabilidadPrestadorSedesId().getId()));
+        }
+        if (obj.getNacimientoUbicacionesId()!= null) {
+            per.setNacimientoUbicacionesId(new com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones(obj.getNacimientoUbicacionesId().getId()));
+        }
+        if (obj.getAfiliacionUbicacionesId()!= null) {
+            per.setAfiliacionUbicacionesId(new com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones(obj.getAfiliacionUbicacionesId().getId()));
+        }        
+        return per;
+    }
+
+    @Override
+    public List<AsegRadicadoNovedades> consultarHistorialNovedad(ParamConsulta paramConsulta) throws java.lang.Exception {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+    
+    //funciones utliidad
+    
+    public String retornarConector(int i) {
+        if (i == 0) {
+            return "WHERE ";
+        } else {
+            return "AND ";
+        }
+    }
+
+}

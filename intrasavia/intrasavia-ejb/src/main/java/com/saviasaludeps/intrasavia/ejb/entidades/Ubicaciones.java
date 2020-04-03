@@ -54,6 +54,15 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Ubicaciones.findByFechaHoraModifica", query = "SELECT u FROM Ubicaciones u WHERE u.fechaHoraModifica = :fechaHoraModifica")})
 public class Ubicaciones implements Serializable {
 
+    @Column(name = "cobertura")
+    private Boolean cobertura;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
+    private List<AsegPortabilidad> asegPortabilidadList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "nacimientoUbicacionesId")
+    private List<AsegAfiliados> asegAfiliadosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "afiliacionUbicacionesId")
+    private List<AsegAfiliados> asegAfiliadosList1;
+
     private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -380,6 +389,41 @@ public class Ubicaciones implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones[ id=" + id + " ]";
+    }
+
+    public Boolean getCobertura() {
+        return cobertura;
+    }
+
+    public void setCobertura(Boolean cobertura) {
+        this.cobertura = cobertura;
+    }
+
+    @XmlTransient
+    public List<AsegPortabilidad> getAsegPortabilidadList() {
+        return asegPortabilidadList;
+    }
+
+    public void setAsegPortabilidadList(List<AsegPortabilidad> asegPortabilidadList) {
+        this.asegPortabilidadList = asegPortabilidadList;
+    }
+
+    @XmlTransient
+    public List<AsegAfiliados> getAsegAfiliadosList() {
+        return asegAfiliadosList;
+    }
+
+    public void setAsegAfiliadosList(List<AsegAfiliados> asegAfiliadosList) {
+        this.asegAfiliadosList = asegAfiliadosList;
+    }
+
+    @XmlTransient
+    public List<AsegAfiliados> getAsegAfiliadosList1() {
+        return asegAfiliadosList1;
+    }
+
+    public void setAsegAfiliadosList1(List<AsegAfiliados> asegAfiliadosList1) {
+        this.asegAfiliadosList1 = asegAfiliadosList1;
     }
     
 }
