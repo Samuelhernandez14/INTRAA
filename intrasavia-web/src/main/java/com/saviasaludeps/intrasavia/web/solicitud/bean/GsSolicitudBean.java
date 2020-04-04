@@ -230,7 +230,7 @@ public final class GsSolicitudBean extends Url {
         int activarGestion = 0;
         if (objeto.getListaGsGestiones() != null) {
             for (GsGestion gs : objeto.getListaGsGestiones()) {
-                if (gs.getEstado() == GsGestion.ESTADO_RESUELTO || gs.getEstado() == GsGestion.ESTADO_RECHAZADO) {
+                if (gs.getEstado() == GsGestion.ESTADO_RESUELTO || gs.getEstado() == GsGestion.ESTADO_EN_TRAMITE || gs.getEstado() == GsGestion.ESTADO_NO_TRAMITADO) {
                     activarGestion = 1;
                 }
             }
@@ -263,11 +263,14 @@ public final class GsSolicitudBean extends Url {
     public void crearReasignacion(int id) {
         setObjeto(getGsSolicitudServicio().consultarSolicitud(id));
         switch (getObjeto().getEstado()) {
-            case GsSolicitud.ESTADO_RECHAZADO:
-                addError("Esta solicitud esta RECHAZADA, por lo cual no se puede reasignar");
+            case GsSolicitud.ESTADO_EN_TRAMITE:
+                addError("Esta solicitud esta EN TRAMITE, por lo cual no se puede reasignar");
+                break;
+            case GsSolicitud.ESTADO_NO_TRAMITADO:
+                addError("Esta solicitud esta NO TRAMITADO, por lo cual no se puede reasignar");
                 break;
             case GsGestion.ESTADO_RESUELTO:
-                addError("Esta solicitud esta RESUELTA, por lo cual no se puede reasignar");
+                addError("Esta solicitud esta RESUELTO, por lo cual no se puede reasignar");
                 break;
             default:
                 super.setAccion(ACCION_ADICIONAL_3);
@@ -285,11 +288,14 @@ public final class GsSolicitudBean extends Url {
         GsZona zona = getObjeto().getGsZona();
         setObjeto(getGsSolicitudServicio().consultarSolicitud(getObjeto().getId()));
         switch (getObjeto().getEstado()) {
-            case GsSolicitud.ESTADO_RECHAZADO:
-                addError("Esta solicitud esta RECHAZADA, por lo cual no se puede reasignar");
+            case GsSolicitud.ESTADO_EN_TRAMITE:
+                addError("Esta solicitud esta EN TRAMITE, por lo cual no se puede reasignar");
+                break;
+            case GsSolicitud.ESTADO_NO_TRAMITADO:
+                addError("Esta solicitud esta NO TRAMITADO, por lo cual no se puede reasignar");
                 break;
             case GsGestion.ESTADO_RESUELTO:
-                addError("Esta solicitud esta RESUELTA, por lo cual no se puede reasignar");
+                addError("Esta solicitud esta RESUELTO, por lo cual no se puede reasignar");
                 break;
             default:
                 super.setAccion(ACCION_ADICIONAL_3);

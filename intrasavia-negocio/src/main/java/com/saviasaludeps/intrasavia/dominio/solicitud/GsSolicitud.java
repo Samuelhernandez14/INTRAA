@@ -27,8 +27,9 @@ public class GsSolicitud implements Serializable {
 
     public static final int ESTADO_REGISTRADO = 0;
     public static final int ESTADO_GESTION = 1;
-    public static final int ESTADO_RESUELTO = 2;
-    public static final int ESTADO_RECHAZADO = 3;
+    public static final int ESTADO_EN_TRAMITE = 2;
+    public static final int ESTADO_NO_TRAMITADO = 3;
+    public static final int ESTADO_RESUELTO = 4;
 
     public static final int TIPO_NOTIFICACION_NINGUNA = 0;
     public static final int TIPO_NOTIFICACION_EMAIL = 1;
@@ -57,7 +58,7 @@ public class GsSolicitud implements Serializable {
     private GsZona gsZona;
     private Usuario usuario;
     private String tramiteInterno;
-    
+
     private Boolean enviarMensaje;
     private Boolean enviarCorreo;
 
@@ -86,28 +87,28 @@ public class GsSolicitud implements Serializable {
     public int getTipo() {
         return tipo;
     }
-    
-     public String getTipoStr() {
-         switch (tipo) {
-             case TIPO_SOLICITUD_AFILIACION:
-                 return "Afiliación";
-             case TIPO_SOLICITUD_AUTORIZACION:
-                 return "Autorización";
-             case TIPO_SOLICITUD_DESAFILIACION:
-                 return "Desafiliación";
-             case TIPO_SOLICITUD_ACTUALIZACION_DATOS:
-                 return "Actualización de datos";
-             case TIPO_SOLICITUD_PORTABILIDAD:
-                 return "Portabilidad";
-             case TIPO_SOLICITUD_MOVILIDAD:
-                 return "Movilidad";
-             case TIPO_SOLICITUD_INCAPACIDAD:
-                 return "Incapacidad";
-             case TIPO_SOLICITUD_REGISTRO_EMPLEADOR:
-                 return "Registro Empleador";
-             case TIPO_SOLICITUD_MIPRES:
-                 return "Mipres";
-             default:
+
+    public String getTipoStr() {
+        switch (tipo) {
+            case TIPO_SOLICITUD_AFILIACION:
+                return "Afiliación";
+            case TIPO_SOLICITUD_AUTORIZACION:
+                return "Autorización";
+            case TIPO_SOLICITUD_DESAFILIACION:
+                return "Desafiliación";
+            case TIPO_SOLICITUD_ACTUALIZACION_DATOS:
+                return "Actualización de datos";
+            case TIPO_SOLICITUD_PORTABILIDAD:
+                return "Portabilidad";
+            case TIPO_SOLICITUD_MOVILIDAD:
+                return "Movilidad";
+            case TIPO_SOLICITUD_INCAPACIDAD:
+                return "Incapacidad";
+            case TIPO_SOLICITUD_REGISTRO_EMPLEADOR:
+                return "Registro Empleador";
+            case TIPO_SOLICITUD_MIPRES:
+                return "Mipres";
+            default:
                 return "";
         }
     }
@@ -143,17 +144,19 @@ public class GsSolicitud implements Serializable {
     public int getEstado() {
         return estado;
     }
-     
+
     public String getEstadoStr() {
         switch (estado) {
             case ESTADO_REGISTRADO:
                 return "Registrado";
             case ESTADO_GESTION:
                 return "En Gestión";
+            case ESTADO_EN_TRAMITE:
+                return "En Trámite";
+            case ESTADO_NO_TRAMITADO:
+                return "No Tramitado";
             case ESTADO_RESUELTO:
                 return "Resuelto";
-            case ESTADO_RECHAZADO:
-                return "Rechazado";
             default:
                 return "";
         }
@@ -166,7 +169,7 @@ public class GsSolicitud implements Serializable {
     public int getNotificacion() {
         return notificacion;
     }
-    
+
     public String getNotificacionStr() {
         switch (notificacion) {
             case TIPO_NOTIFICACION_NINGUNA:

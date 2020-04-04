@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.web.registro.bean;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
+import com.saviasaludeps.intrasavia.dominio.administracion.Rol;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
@@ -47,6 +48,7 @@ public class PersonaBean extends Url {
     private List<Usuario> listaUsuarios;
     private HashMap<Integer, Usuario> hashUsuarios;
     private List<Perfil> listaPerfiles;
+    private List<Rol> listaRoles;
 
     public PersonaBean() {
         this.objeto = new Persona();
@@ -242,6 +244,14 @@ public class PersonaBean extends Url {
         this.listaPerfiles = listaPerfiles;
     }
 
+    public List<Rol> getListaRoles() {
+        return listaRoles;
+    }
+
+    public void setListaRoles(List<Rol> listaRoles) {
+        this.listaRoles = listaRoles;
+    }
+
     public PersonaServicioIface getPersonaServicio() {
         return personaServicio;
     }
@@ -250,15 +260,14 @@ public class PersonaBean extends Url {
         this.personaServicio = personaServicio;
     }
     
+    public void listar() {
+        super.setAccion(Url.ACCION_LISTAR);
+        procesoFinal();
+    }
+
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getPersonaServicio().Accion(this);
-    }
-
-    public void listar() {
-        super.setAccion(Url.ACCION_LISTAR);
-        getPersonaServicio().Accion(this);
-        procesoFinal();
     }
 
     public void ver(int _id) {
@@ -324,21 +333,23 @@ public class PersonaBean extends Url {
         if (!super.isError()) {
             crearLog(getObjeto().toString());
             switch (getAccion()) {
+                case Url.ACCION_VER:
+                case Url.ACCION_CREAR:
+                case Url.ACCION_EDITAR:
+                    crearLog(getObjeto().toString());
+                    break;
                 case Url.ACCION_GUARDAR:
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
+                    crearLog(getObjeto().toString());
                     RequestContext.getCurrentInstance().update("frmPersonas");
                     break;
                 case Url.ACCION_LISTAR:
+                    crearLog(getObjeto().toString());
                     break;
             }
-
         }
         generarMensajes();        
-    }
-
-    public void setListaAmbito(List<Maestro> consultarPorTipo) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
     
 }

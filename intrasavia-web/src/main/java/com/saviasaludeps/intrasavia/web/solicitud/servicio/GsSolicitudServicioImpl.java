@@ -215,7 +215,8 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
             bean.getGsGestion().setUsuario(bean.getConexion().getUsuario());
             bean.getGsGestion().setGsSolicitud(new GsSolicitud(bean.getObjeto().getId()));
             bean.getGsGestion().setId(getGsGestionRemoto().insertar(bean.getGsGestion()));
-            if (bean.getGsGestion().getEstado() == GsGestion.ESTADO_RECHAZADO
+            if (bean.getGsGestion().getEstado() == GsGestion.ESTADO_EN_TRAMITE
+                    || bean.getGsGestion().getEstado() == GsGestion.ESTADO_NO_TRAMITADO
                     || bean.getGsGestion().getEstado() == GsGestion.ESTADO_RESUELTO) {
                 GsSolicitud solicitud = bean.getObjeto();
                 solicitud.setFechaHoraFinaliza(new Date());
@@ -245,10 +246,12 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
     
     private void reasignacionGuardar(GsSolicitudBean bean) {
         try {
-            if (bean.getObjeto().getEstado() == GsSolicitud.ESTADO_RECHAZADO) {
-                bean.addError("Esta solicitud esta RECHAZADA, por lo cual no se puede reasignar");
+            if (bean.getObjeto().getEstado() == GsSolicitud.ESTADO_EN_TRAMITE) {
+                bean.addError("Esta solicitud esta EN TRAMITE, por lo cual no se puede reasignar");
+            }else if (bean.getGsGestion().getEstado() == GsGestion.ESTADO_NO_TRAMITADO) {
+                bean.addError("Esta solicitud esta NO TRAMITADO, por lo cual no se puede reasignar");
             }else if (bean.getGsGestion().getEstado() == GsGestion.ESTADO_RESUELTO) {
-                bean.addError("Esta solicitud esta RESUELTA, por lo cual no se puede reasignar");
+                bean.addError("Esta solicitud esta RESUELTO, por lo cual no se puede reasignar");
             }else{
                 //Consultar nueva asignación
                 GsZona zona = getGsZonaRemoto().consultar(bean.getObjeto().getGsZona().getId());
