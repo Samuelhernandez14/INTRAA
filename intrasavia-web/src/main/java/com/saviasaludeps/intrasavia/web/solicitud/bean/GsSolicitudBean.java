@@ -10,6 +10,7 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAdjunto;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsGestion;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsZona;
 import com.saviasaludeps.intrasavia.web.solicitud.servicio.GsSolicitudServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.File;
@@ -42,6 +43,8 @@ public final class GsSolicitudBean extends Url {
 
     private GsGestion gsGestion;
     private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
+
+    private List<GsZona> listaZonas;
 
     public GsSolicitudBean() {
         this.objeto = new GsSolicitud();
@@ -142,6 +145,14 @@ public final class GsSolicitudBean extends Url {
         this.ubicacionesRecursiva = ubicacionesRecursiva;
     }
 
+    public List<GsZona> getListaZonas() {
+        return listaZonas;
+    }
+
+    public void setListaZonas(List<GsZona> listaZonas) {
+        this.listaZonas = listaZonas;
+    }
+
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
         procesoFinal();
@@ -162,7 +173,6 @@ public final class GsSolicitudBean extends Url {
     }
 
     public void crear() {
-
         super.setAccion(ACCION_CREAR);
         getGsSolicitudServicio().Accion(this);
         RequestContext.getCurrentInstance().reset("frmCrear");
@@ -250,6 +260,49 @@ public final class GsSolicitudBean extends Url {
         procesoFinal();
     }
 
+    public void crearReasignacion(int id) {
+        setObjeto(getGsSolicitudServicio().consultarSolicitud(id));
+        switch (getObjeto().getEstado()) {
+            case GsSolicitud.ESTADO_RECHAZADO:
+                addError("Esta solicitud esta RECHAZADA, por lo cual no se puede reasignar");
+                break;
+            case GsGestion.ESTADO_RESUELTO:
+                addError("Esta solicitud esta RESUELTA, por lo cual no se puede reasignar");
+                break;
+            default:
+                super.setAccion(ACCION_ADICIONAL_3);
+                super.setDoAccion(ACCION_CREAR);
+                getGsSolicitudServicio().Accion(this);
+                RequestContext.getCurrentInstance().reset("frmReasignar");
+                RequestContext.getCurrentInstance().update("frmReasignar");
+                RequestContext.getCurrentInstance().execute("PF('dialogoReasignar').show()");
+                break;
+        }
+        procesoFinal();
+    }
+
+    public void guardarReasignacion() {
+        GsZona zona = getObjeto().getGsZona();
+        setObjeto(getGsSolicitudServicio().consultarSolicitud(getObjeto().getId()));
+        switch (getObjeto().getEstado()) {
+            case GsSolicitud.ESTADO_RECHAZADO:
+                addError("Esta solicitud esta RECHAZADA, por lo cual no se puede reasignar");
+                break;
+            case GsGestion.ESTADO_RESUELTO:
+                addError("Esta solicitud esta RESUELTA, por lo cual no se puede reasignar");
+                break;
+            default:
+                super.setAccion(ACCION_ADICIONAL_3);
+                super.setDoAccion(ACCION_GUARDAR);
+                getObjeto().setGsZona(new GsZona(zona.getId()));
+                getGsSolicitudServicio().Accion(this);
+                if (!super.isError()) {
+                    RequestContext.getCurrentInstance().execute("PF('dialogoReasignar').hide();");
+                }   procesoFinal();
+                break;
+        }
+    }
+
     private void procesoFinal() {
         if (!super.isError()) {
             switch (getAccion()) {
@@ -277,6 +330,14 @@ public final class GsSolicitudBean extends Url {
                             break;
                         case Url.ACCION_GUARDAR:
                             crearLog("Guardar Gestión", getGsGestion().toString());
+                            break;
+                    }
+                    RequestContext.getCurrentInstance().update("frmSolicitudes");
+                    break;
+                case Url.ACCION_ADICIONAL_3:
+                    switch (getDoAccion()) {
+                        case Url.ACCION_GUARDAR:
+                            crearLog("Reasignación", getObjeto().toString());
                             break;
                     }
                     RequestContext.getCurrentInstance().update("frmSolicitudes");

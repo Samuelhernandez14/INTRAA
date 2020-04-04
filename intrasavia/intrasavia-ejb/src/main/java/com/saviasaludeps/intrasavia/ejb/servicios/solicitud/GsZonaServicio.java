@@ -283,7 +283,7 @@ public class GsZonaServicio extends GenericoServicio implements GsZonaRemoto {
     public GsZonaUsuario eliminarUsuario(int id) throws Exception {
         GsZonaUsuario obj = null;
         try {
-            GsZonaUsuarios ent = getEntityManager().find(GsZonaUsuarios.class, id);
+            GsZonaUsuarios ent = (GsZonaUsuarios) getEntityManager().find(GsZonaUsuarios.class, id);
             if (ent != null) {
                 obj = castEntidadNegocioUsuario(ent);
                 getEntityManager().remove(ent);

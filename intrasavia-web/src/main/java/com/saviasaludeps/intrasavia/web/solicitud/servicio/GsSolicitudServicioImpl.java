@@ -5,8 +5,11 @@
  */
 package com.saviasaludeps.intrasavia.web.solicitud.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsAsignacionUsuario;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsGestion;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsZona;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsAdjuntoRemoto;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsGestionRemoto;
@@ -14,6 +17,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsSolicitudRemoto;
+import com.saviasaludeps.intrasavia.negocio.solicitud.GsZonaRemoto;
 import com.saviasaludeps.intrasavia.web.solicitud.bean.GsSolicitudBean;
 import java.util.Date;
 
@@ -25,6 +29,10 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
     
     private GsSolicitudRemoto getGsSolicitudRemoto() throws Exception {
         return (GsSolicitudRemoto) RemotoEJB.getEJBRemoto("GsSolicitudServicio", GsSolicitudRemoto.class.getName());
+    }
+    
+    private GsZonaRemoto getGsZonaRemoto() throws Exception {
+        return (GsZonaRemoto) RemotoEJB.getEJBRemoto("GsZonaServicio", GsZonaRemoto.class.getName());
     }
     
     private GsAdjuntoRemoto getGsAdjuntoRemoto() throws Exception {
@@ -81,6 +89,14 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
                     }
                     break;
                 case Url.ACCION_ADICIONAL_3:
+                    switch (bean.getDoAccion()) {
+                        case Url.ACCION_CREAR:
+                            reasignacionCrear(bean);
+                            break;
+                        case Url.ACCION_GUARDAR:
+                            reasignacionGuardar(bean);
+                            break;
+                    }
                     break;
                 default:
                     break;
@@ -219,6 +235,49 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
         }
     }
     
+    private void reasignacionCrear(GsSolicitudBean bean) {
+        try {
+            
+       } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void reasignacionGuardar(GsSolicitudBean bean) {
+        try {
+            if (bean.getObjeto().getEstado() == GsSolicitud.ESTADO_RECHAZADO) {
+                bean.addError("Esta solicitud esta RECHAZADA, por lo cual no se puede reasignar");
+            }else if (bean.getGsGestion().getEstado() == GsGestion.ESTADO_RESUELTO) {
+                bean.addError("Esta solicitud esta RESUELTA, por lo cual no se puede reasignar");
+            }else{
+                //Consultar nueva asignación
+                GsZona zona = getGsZonaRemoto().consultar(bean.getObjeto().getGsZona().getId());
+                GsAsignacionUsuario asignacion = getGsSolicitudRemoto().proximaAsignacion(bean.getObjeto().getTipo(), zona.getUbicacion().getId());
+                if(asignacion != null){
+                    if(bean.getObjeto().getUsuario().getId() == asignacion.getUsuarioId()){
+                        asignacion = getGsSolicitudRemoto().proximaAsignacion(bean.getObjeto().getTipo(), zona.getUbicacion().getId());
+                    }
+                    bean.getObjeto().setUsuario(new Usuario(asignacion.getUsuarioId()));
+                    bean.getObjeto().setGsZona(new GsZona(asignacion.getZonasId()));
+                    //Guardar cambio
+                    getGsSolicitudRemoto().actualizar(bean.getObjeto());
+                    GsGestion gestion = new GsGestion();
+                    bean.auditoriaGuardar(gestion);
+                    gestion.setEstado(GsGestion.ESTADO_GESTION);
+                    gestion.setUsuario(bean.getConexion().getUsuario());
+                    gestion.setGsSolicitud(new GsSolicitud(bean.getObjeto().getId()));
+                    gestion.setDescripcion("Reasignación de caso");
+                    getGsGestionRemoto().insertar(gestion);
+                    bean.addMensaje("Caso reasignado exitosamente");
+                }else{
+                    bean.addError("Zona sin usuarios de este tipo para ser asignados");
+                }
+            }
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
     private void cargas(GsSolicitudBean bean) {
         try {
             
@@ -231,9 +290,21 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
     public void cargaInial(GsSolicitudBean bean) {
         try {
             bean.setUbicacionesRecursiva(getUbicacionRemoto().consultarMunicipios());
+            bean.setListaZonas(getGsZonaRemoto().consultarTodas());
         } catch (Exception ex) {
             bean.addError(ex.getMessage());
         }
+    }
+    
+    @Override
+    public GsSolicitud consultarSolicitud(int id) {
+        GsSolicitud solicitud;
+        try {
+            solicitud = getGsSolicitudRemoto().consultar(id);
+        } catch (Exception ex) {
+            solicitud = null;
+        }
+        return solicitud;
     }
     
 }

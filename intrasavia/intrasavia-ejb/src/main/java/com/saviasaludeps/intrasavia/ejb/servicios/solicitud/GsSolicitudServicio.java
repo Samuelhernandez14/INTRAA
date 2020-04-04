@@ -44,7 +44,7 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(s) FROM GsSolicitudes s ";         
+            String strQuery = "SELECT COUNT(s) FROM GsSolicitudes s ";
             if (paramConsulta.getParametroConsulta3() != null) {//Usuario Asignado
                 strQuery += " WHERE s.usuariosId.id = :usuarioId ";
             } else {
@@ -58,11 +58,11 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
             } else if (paramConsulta.getParametroConsulta2() != null) {
                 strQuery += " AND s.fechaHoraCrea <= :fhFin ";
             }
-            
+
             if (paramConsulta.getParametroConsulta4() != null) {//consulta de solicitud externo
                 strQuery += " AND s.gsAfiliadosId.fechaNacimiento = :fhNacimiento ";
             }
-               
+
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -97,16 +97,20 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
                             strQuery += " AND (s.usuariosId.usuario LIKE '%" + e.getValue() + "%' "
                                     + " OR s.usuariosId.nombre LIKE '%" + e.getValue() + "%') ";
                             break;
-                         case "gsAfiliado.documentoNumeroConsulta":
-                            strQuery += " AND s.gsAfiliadosId.documentoNumero = " + e.getValue() + " ";
-                            break;
+                        case "gsZona.id":
+                            if (e.getValue().equals("**")) {
+                                strQuery += " AND (s.gsZonasId.id IS NULL "
+                                        + "OR s.gsZonasId.id = '')";
+                            } else {
+                                strQuery += " AND s.gsZonasId.id = " + e.getValue() + " ";
+                            }
                     }
                 }
             }
             Query query = getEntityManager().createQuery(strQuery);
             if (paramConsulta.getParametroConsulta3() != null) {//Usuario Asignado
                 query.setParameter("usuarioId", paramConsulta.getParametroConsulta3());
-            }          
+            }
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
                 query.setParameter("fhInicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
@@ -116,11 +120,11 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
             } else if (paramConsulta.getParametroConsulta2() != null) {
                 query.setParameter("fhFin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
             }
-            
+
             if (paramConsulta.getParametroConsulta4() != null) {//Usuario Asignado
                 query.setParameter("fhNacimiento", ((Date) paramConsulta.getParametroConsulta4()), TemporalType.TIMESTAMP);
             }
-                       
+
             cant = (int) (long) query.getSingleResult();
         } catch (NoResultException e) {
             cant = 0;
@@ -136,7 +140,7 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
     public List<GsSolicitud> consultarLista(ParamConsulta paramConsulta) throws Exception {
         List<GsSolicitud> listResult = new ArrayList();
         try {
-            String strQuery = "FROM GsSolicitudes s ";          
+            String strQuery = "FROM GsSolicitudes s ";
             if (paramConsulta.getParametroConsulta3() != null) {//Usuario Asignado
                 strQuery += " WHERE s.usuariosId.id = :usuarioId ";
             } else {
@@ -150,12 +154,11 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
             } else if (paramConsulta.getParametroConsulta2() != null) {
                 strQuery += " AND s.fechaHoraCrea <= :fhFin ";
             }
-            
-                       
+
             if (paramConsulta.getParametroConsulta4() != null) {//consulta de solicitud externo
                 strQuery += " AND s.gsAfiliadosId.fechaNacimiento = :fhNacimiento ";
             }
-            
+
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -190,17 +193,22 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
                             strQuery += " AND (s.usuariosId.usuario LIKE '%" + e.getValue() + "%' "
                                     + " OR s.usuariosId.nombre LIKE '%" + e.getValue() + "%') ";
                             break;
-                        case "gsAfiliado.documentoNumeroConsulta":
-                            strQuery += " AND s.gsAfiliadosId.documentoNumero = " + e.getValue() + " ";
+                        case "gsZona.id":
+                            if (e.getValue().equals("**")) {
+                                strQuery += " AND (s.gsZonasId.id IS NULL "
+                                        + "OR s.gsZonasId.id = '')";
+                            } else {
+                                strQuery += " AND s.gsZonasId.id = " + e.getValue() + " ";
+                            }
                             break;
                     }
                 }
             }
             strQuery += " ORDER BY ";
             if (paramConsulta.getOrden() != null) {
-                
+
                 String order = paramConsulta.getOrden().replace("gsAfiliado", "gsAfiliadosId").
-                                                        replace("gsZona", "gsZonasId");
+                        replace("gsZona", "gsZonasId");
 
                 strQuery += " s." + order + " "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
@@ -220,11 +228,11 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
             } else if (paramConsulta.getParametroConsulta2() != null) {
                 query.setParameter("fhFin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
             }
-            
+
             if (paramConsulta.getParametroConsulta4() != null) {//Usuario Asignado
-                query.setParameter("fhNacimiento",((Date) paramConsulta.getParametroConsulta4()), TemporalType.TIMESTAMP);
+                query.setParameter("fhNacimiento", ((Date) paramConsulta.getParametroConsulta4()), TemporalType.TIMESTAMP);
             }
-            
+
             List<GsSolicitudes> list = query
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
@@ -514,12 +522,15 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
             List<GsZonaUsuarios> listaUsuarios;
             try {
                 String strQuery3 = "FROM GsZonaUsuarios AS zu "
-                        + " WHERE zu.gsZonasId.id = :zonasId";
+                        + " WHERE zu.activo = TRUE"
+                        + " AND zu.usuariosId.activo = TRUE"
+                        + " AND zu.gsZonasId.id = :zonasId";
                 if (tipoSolicitud == GsSolicitud.TIPO_SOLICITUD_AFILIACION) {
                     strQuery3 += " AND zu.gestion01 = 1";
                 } else if (tipoSolicitud == GsSolicitud.TIPO_SOLICITUD_AUTORIZACION) {
                     strQuery3 += " AND zu.gestion10 = 1";
                 }
+                strQuery3 += " ORDER BY zu.usuariosId.id";
                 listaUsuarios = getEntityManager().createQuery(strQuery3)
                         .setParameter("zonasId", zonas.getId())
                         .getResultList();
@@ -531,7 +542,7 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
             //Consulta Asignación Usuario
             String strQuery4 = "FROM GsAsignacionUsuarios"
                     + " WHERE tipoSolicitud = :tipoSolicitud"
-//                    + " AND ubicacionesId = :ubicacionesId"
+                    //                    + " AND ubicacionesId = :ubicacionesId"
                     + " AND zonasId = :zonasId";
             GsAsignacionUsuarios perUsu;
             try {
@@ -554,17 +565,23 @@ public class GsSolicitudServicio extends GenericoServicio implements GsSolicitud
                     perUsu.setZonasId(usu.getGsZonasId().getId());
                     perUsu.setUsuarioId(usu.getUsuariosId().getId());
                 } else {
-                    for (int i = 0; i < listaUsuarios.size(); i++) {
-                        GsZonaUsuarios usu = listaUsuarios.get(i);
-                        if (usu.getUsuariosId().getId() == perUsu.getUsuarioId()) {
-                            if (i == listaUsuarios.size() - 1) {//El último
-                                usu = listaUsuarios.get(0);
-                            } else {
-                                usu = listaUsuarios.get(i + 1);
+                    if (listaUsuarios.size() == 1) {
+                        GsZonaUsuarios usu = listaUsuarios.get(0);
+                        perUsu.setZonasId(usu.getGsZonasId().getId());
+                        perUsu.setUsuarioId(usu.getUsuariosId().getId());
+                    } else {
+                        for (int i = 0; i < listaUsuarios.size(); i++) {
+                            GsZonaUsuarios usu = listaUsuarios.get(i);
+                            if (usu.getUsuariosId().getId() == perUsu.getUsuarioId()) {
+                                if (i == listaUsuarios.size() - 1) {//El último
+                                    usu = listaUsuarios.get(0);
+                                } else {
+                                    usu = listaUsuarios.get(i + 1);
+                                }
+                                perUsu.setZonasId(usu.getGsZonasId().getId());
+                                perUsu.setUsuarioId(usu.getUsuariosId().getId());
+                                break;
                             }
-                            perUsu.setZonasId(usu.getGsZonasId().getId());
-                            perUsu.setUsuarioId(usu.getUsuariosId().getId());
-                            break;
                         }
                     }
                 }
