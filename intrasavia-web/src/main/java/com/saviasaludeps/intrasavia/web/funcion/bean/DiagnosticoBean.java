@@ -11,7 +11,6 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import com.saviasaludeps.intrasavia.web.funcion.servicio.DiagnosticoServicioIface;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
@@ -84,12 +83,8 @@ public class DiagnosticoBean extends Url {
     }
     
     public void listar() {
-        
-//        registros = new ArrayList<>();
         super.setAccion(Url.ACCION_LISTAR);
         getDiagnosticoServicio().Accion(this);
-//        procesoFinal();
-//        return registros;
     }
     
     public void editar(Diagnostico diagnostico) {

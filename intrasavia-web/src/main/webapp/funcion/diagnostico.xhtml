@@ -13,7 +13,7 @@
             <h:form id="frmDiagnostico">
                 <p:toolbar>
                     <f:facet name="left" >
-                        <span title="#{diagnosticoBean.modulo.descripcion}">#{diagnosticoBean.modulo.nombre}</span>
+                        <span title="Diagnósticos">Diagnósticos</span>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{diagnosticoBean.lazyDiagnosticos}" paginator="true" rows="#{diagnosticoBean.tamanoPagina}"
@@ -25,16 +25,16 @@
                              rowKey="#{obj.codigoCIE4}" reflow="true"
                              scrollable="true" 
                              scrollWidth="100%" lazy="true">
-                    <p:column headerText="Capitulo" width="80" sortBy="#{obj.capitulo}" filterBy="#{obj.capitulo}">
+                    <p:column headerText="Capítulo" width="80" sortBy="#{obj.capitulo}" filterBy="#{obj.capitulo}">
                         <f:facet name="filter">
-                            <p:inputText label="Capitulo" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                            <p:inputText label="Capítulo" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.capitulo}" title="#{obj.capitulo}"/>
                     </p:column>
 
-                    <p:column headerText="Nombre Capitulo" width="250" sortBy="#{obj.nombreCapitulo}" filterBy="#{obj.nombreCapitulo}">
+                    <p:column headerText="Nombre capítulo" width="250" sortBy="#{obj.nombreCapitulo}" filterBy="#{obj.nombreCapitulo}">
                         <f:facet name="filter">
-                            <p:inputText label="Nombre Capitulo" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                            <p:inputText label="Nombre capítulo" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.nombreCapitulo}" title="#{obj.nombreCapitulo}"/>
                     </p:column>
@@ -69,28 +69,37 @@
 
                     <p:column headerText="Género" width="100" sortBy="#{obj.sexo}" filterBy="#{obj.sexo}">
                         <f:facet name="filter">
-                            <p:inputText label="Género" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                            <p:selectOneMenu label="Género" style="width: 80%;" onchange="PF('tablaWidget').filter()">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="MASCULINO" itemValue="MASCULINO"/>
+                                <f:selectItem itemLabel="FEMENINO" itemValue="FEMENINO"/>
+                                <f:selectItem itemLabel="MIXTO" itemValue="MIXTO"/>
+                            </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{obj.sexo}" title="#{obj.sexo}"/>
                     </p:column>
 
-                    <p:column headerText="Edad Inferior" width="100" sortBy="#{obj.edadInferior}" filterBy="#{obj.edadInferior}">
+                    <p:column headerText="Edad inferior" width="100" sortBy="#{obj.edadInferior}" filterBy="#{obj.edadInferior}">
                         <f:facet name="filter">
-                            <p:inputText label="Edad Inferior" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                            <p:inputText label="Edad inferior" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.edadInferior}" title="#{obj.edadInferior}"/>
                     </p:column>
 
-                    <p:column headerText="Edad Superior" width="100" sortBy="#{obj.edadSuperior}" filterBy="#{obj.edadInferior}">
+                    <p:column headerText="Edad superior" width="100" sortBy="#{obj.edadSuperior}" filterBy="#{obj.edadInferior}">
                         <f:facet name="filter">
-                            <p:inputText label="Edad Superior" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                            <p:inputText label="Edad superior" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.edadSuperior}" title="#{obj.edadSuperior}"/>
                     </p:column>
 
                     <p:column headerText="Alto Costo" width="100" sortBy="#{obj.altoCosto}" filterBy="#{obj.altoCosto}">
                         <f:facet name="filter">
-                            <p:inputText label="Alto Costo" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                            <p:selectOneMenu label="Alto costo" style="width: 80%;" onchange="PF('tablaWidget').filter()">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="SI" itemValue="SI"/>
+                                <f:selectItem itemLabel="NO" itemValue="NO"/>
+                            </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{obj.altoCostoString}" />
                     </p:column>
@@ -220,6 +229,7 @@
                             </p:column>
                         </p:row>
                     </p:panelGrid>
+                    <p:spacer height="10"/>
                     <div align="right">
                         <p:commandButton value="Actualizar" action="#{diagnosticoBean.actualizar()}"/>
                     </div>
