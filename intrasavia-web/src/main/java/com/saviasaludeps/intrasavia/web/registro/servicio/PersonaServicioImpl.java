@@ -19,7 +19,6 @@ import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
-import com.saviasaludeps.intrasavia.web.administracion.bean.UsuarioBean;
 import com.saviasaludeps.intrasavia.web.registro.bean.PersonaBean;
 import com.saviasaludeps.intrasavia.web.utilidades.Correo;
 import java.util.Date;
