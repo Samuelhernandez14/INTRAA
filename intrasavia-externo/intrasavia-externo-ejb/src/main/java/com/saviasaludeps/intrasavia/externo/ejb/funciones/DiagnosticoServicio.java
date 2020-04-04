@@ -29,12 +29,12 @@ import javax.ejb.Stateless;
 @Remote(DiagnosticoRemoto.class)
 @Local(DiagnosticoLocal.class)
 public class DiagnosticoServicio extends GenericoServicio implements DiagnosticoLocal, DiagnosticoRemoto {
-    
+
     private static final String MENSAJE_CORRECTO = "SUCCESS";
 
     @Override
     public List<Diagnostico> consultarDiagnosticos(ParamConsulta paramConsulta, BaseDatos baseDatos) throws Exception {
-        
+
         List<Diagnostico> diagnosticos = new ArrayList<Diagnostico>();
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -42,44 +42,81 @@ public class DiagnosticoServicio extends GenericoServicio implements Diagnostico
         StringBuilder sql = null;
         Diagnostico diagnostico = null;
         int id = 0;
-        
+
         try {
             conn = ConnectionManagerSqlServer.getInstance().getConnection(baseDatos);
             sql = new StringBuilder();
             sql.append("SELECT * FROM OPENQUERY( [SAVIA_SOMOSMAS], ");
             sql.append("'SELECT * FROM db_savia.maestro.v_maestro_diagnosticos_new ");
-            
+
             if (paramConsulta.getFiltros() != null && !paramConsulta.getFiltros().isEmpty()) {
                 sql.append(" WHERE 1=1 ");
-                boolean agregar = false;
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "capitulo":
-                            sql.append("and \"capitulo\" = '' ");
+                            sql.append("and \"capitulo\" = ''");
                             sql.append(e.getValue());
                             sql.append("''");
-                            agregar = true;
+                            break;                            
+                        case "nombreCapitulo":
+                            sql.append("and \"nombre capitulo\" ILIKE ''%");
+                            sql.append(e.getValue());
+                            sql.append("%''");
+                            break;                                                        
+                        case "codigoCIE3":
+                            sql.append("and \"codigo CIE3\" = ''");
+                            sql.append(e.getValue());
+                            sql.append("''");
                             break;
-                         case "codigoCIE4":
-                            sql.append("and \"codigo CIE4\" = '' ");
+                        case "descripcionCIE3":
+                            sql.append("and \"descripcion CIE3\" ILIKE ''%");
+                            sql.append(e.getValue());
+                            sql.append("%''");
+                            break;                            
+                        case "codigoCIE4":
+                            sql.append("and \"codigo CIE4\" = ''");
                             sql.append(e.getValue());
                             sql.append("''");
-                            agregar = true;
+                            break;
+                        case "descripcionCIE4":
+                            sql.append("and \"descripcion CIE4\" ILIKE ''");
+                            sql.append(e.getValue());
+                            sql.append("''");
+                            break;
+                        case "sexo":
+                            sql.append("and \"sexo\" = ''");
+                            sql.append(e.getValue());
+                            sql.append("''");
+                            break;
+                        case "edadInferior":
+                            sql.append("and \"edad inferior\" = ''");
+                            sql.append(e.getValue());
+                            sql.append("''");
+                            break;
+                        case "edadSuperior":
+                            sql.append("and \"edad superior\" = ''");
+                            sql.append(e.getValue());
+                            sql.append("''");
+                            break;
+                        case "altoCosto":
+                            sql.append("and \"alto costo\" = ''");
+                            sql.append(e.getValue());
+                            sql.append("''");
                             break;
                     }
                 }
             }
-            
+
             sql.append("') AS C ");
             sql.append("ORDER BY 5 ");
             sql.append("OFFSET ? ROWS ");
             sql.append("FETCH NEXT ? ROWS ONLY;");
-            
+
             pstmt = conn.prepareStatement(sql.toString());
             pstmt.setInt(1, paramConsulta.getPrimerRegistro());
             pstmt.setInt(2, paramConsulta.getRegistrosPagina());
             rs = pstmt.executeQuery();
-            
+
             while (rs.next()) {
                 diagnostico = new Diagnostico();
                 diagnostico.setId(id++);
@@ -96,46 +133,103 @@ public class DiagnosticoServicio extends GenericoServicio implements Diagnostico
                 diagnostico.setAltoCosto(diagnostico.getAltoCostoString().equals("SI") ? true : false);
                 diagnosticos.add(diagnostico);
             }
-            
+
         } catch (Exception ex) {
             throw new Exception(ex.getMessage());
         }
-        
+
         return diagnosticos;
     }
-    
-    
 
     @Override
-    public Integer contarDiagnosticos(BaseDatos baseDatos) throws Exception {
-        
+    public Integer contarDiagnosticos(ParamConsulta paramConsulta,BaseDatos baseDatos) throws Exception {
+
         Integer numeroRegistros = 0;
         Connection conn = null;
         PreparedStatement pstmt = null;
         ResultSet rs = null;
         StringBuilder sql = null;
-        
+
         try {
             conn = ConnectionManagerSqlServer.getInstance().getConnection(baseDatos);
             sql = new StringBuilder();
             sql.append("SELECT count(*) FROM OPENQUERY( [SAVIA_SOMOSMAS], ");
-            sql.append("'SELECT * FROM db_savia.maestro.v_maestro_diagnosticos_new' ");
-            sql.append(") AS C ");
+            sql.append("'SELECT * FROM db_savia.maestro.v_maestro_diagnosticos_new ");            
             
+            if (paramConsulta.getFiltros() != null && !paramConsulta.getFiltros().isEmpty()) {
+                sql.append(" WHERE 1=1 ");
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "capitulo":
+                            sql.append("and \"capitulo\" = ''");
+                            sql.append(e.getValue());
+                            sql.append("''");
+                            break;                            
+                        case "nombreCapitulo":
+                            sql.append("and \"nombre capitulo\" ILIKE ''%");
+                            sql.append(e.getValue());
+                            sql.append("%''");
+                            break;                                                        
+                        case "codigoCIE3":
+                            sql.append("and \"codigo CIE3\" = ''");
+                            sql.append(e.getValue());
+                            sql.append("''");
+                            break;
+                        case "descripcionCIE3":
+                            sql.append("and \"descripcion CIE3\" ILIKE ''%");
+                            sql.append(e.getValue());
+                            sql.append("%''");
+                            break;                            
+                        case "codigoCIE4":
+                            sql.append("and \"codigo CIE4\" = ''");
+                            sql.append(e.getValue());
+                            sql.append("''");
+                            break;
+                        case "descripcionCIE4":
+                            sql.append("and \"descripcion CIE4\" ILIKE ''");
+                            sql.append(e.getValue());
+                            sql.append("''");
+                            break;
+                        case "sexo":
+                            sql.append("and \"sexo\" = ''");
+                            sql.append(e.getValue());
+                            sql.append("''");
+                            break;
+                        case "edadInferior":
+                            sql.append("and \"edad inferior\" = ''");
+                            sql.append(e.getValue());
+                            sql.append("''");
+                            break;
+                        case "edadSuperior":
+                            sql.append("and \"edad superior\" = ''");
+                            sql.append(e.getValue());
+                            sql.append("''");
+                            break;
+                        case "altoCosto":
+                            sql.append("and \"alto costo\" = ''");
+                            sql.append(e.getValue());
+                            sql.append("''");
+                            break;
+                    }
+                }
+            }
+            
+            sql.append("') AS C ;");
+
             pstmt = conn.prepareStatement(sql.toString());
             rs = pstmt.executeQuery();
-            
+
             while (rs.next()) {
                 numeroRegistros = (Integer) rs.getInt(1);
             }
-            
+
         } catch (Exception ex) {
             throw new Exception(ex.getMessage());
         }
-        
+
         return numeroRegistros;
     }
-    
+
     @Override
     public String consultarByCodigo(String codigo, BaseDatos baseDatos) {
         String mensaje = "";
@@ -143,7 +237,7 @@ public class DiagnosticoServicio extends GenericoServicio implements Diagnostico
         PreparedStatement pstmt = null;
         ResultSet rs = null;
         StringBuilder sql = null;
-        
+
         try {
             conn = ConnectionManagerSqlServer.getInstance().getConnection(baseDatos);
             sql = new StringBuilder();
@@ -152,25 +246,25 @@ public class DiagnosticoServicio extends GenericoServicio implements Diagnostico
             sql.append(codigo);
             sql.append("'')' ");
             sql.append(") AS D ");
-            
+
             pstmt = conn.prepareStatement(sql.toString());
             rs = pstmt.executeQuery();
-            
+
             if (rs.next()) {
                 mensaje = MENSAJE_CORRECTO;
             }
-                        
+
         } catch (Exception ex) {
             System.out.println(ex.getMessage());
             return ex.getMessage();
         }
-        
+
         return mensaje;
     }
-    
+
     @Override
     public String editar(Diagnostico diagnostico, BaseDatos baseDatos) {
-        
+
         String mensaje = "";
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -200,7 +294,7 @@ public class DiagnosticoServicio extends GenericoServicio implements Diagnostico
 
             pstmt = conn.prepareStatement(sql.toString());
             rs = pstmt.executeQuery();
-            
+
             if (rs.next()) {
                 mensaje = MENSAJE_CORRECTO;
             }
@@ -212,5 +306,5 @@ public class DiagnosticoServicio extends GenericoServicio implements Diagnostico
 
         return mensaje;
     }
-    
+
 }

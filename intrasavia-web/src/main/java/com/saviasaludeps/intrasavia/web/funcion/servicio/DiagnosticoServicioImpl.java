@@ -66,16 +66,22 @@ public class DiagnosticoServicioImpl extends AccionesBO implements DiagnosticoSe
                     try {
                         Pattern pat = Pattern.compile("[0-9]{1,4}[M|A]");
                         Matcher matInf = pat.matcher(bean.getObjeto().getEdadInferior());
+                        
+                        boolean validado = true;
                         if (!matInf.matches()) {                           
                             bean.addError("El campo edad inferior no contiene un formato valido. 10A(Año) o 10M(Mes)");
-                            return;                        
+                            validado = false;
                         }
                         
                         Matcher matSup = pat.matcher(bean.getObjeto().getEdadSuperior());
                         if (!matSup.matches()) {                           
                             bean.addError("El campo edad superior no contiene un formato valido. 10A(Año) o 10M(Mes)");
+                            validado = false;
+                        }
+                        
+                        if (!validado) {
                             return;
-                        }  
+                        }
                         
                         String mensaje = getDiagnosticoRemoto().editar(bean.getObjeto(), getBaseDatosSqlServer());
                         
@@ -110,7 +116,7 @@ public class DiagnosticoServicioImpl extends AccionesBO implements DiagnosticoSe
     private void listar(DiagnosticoBean bean) {
         try {
             bean.setRegistros(getDiagnosticoRemoto().consultarDiagnosticos(bean.getParamConsulta(), getBaseDatosSqlServer()));
-            bean.getParamConsulta().setCantidadRegistros(getDiagnosticoRemoto().contarDiagnosticos(getBaseDatosSqlServer()));
+            bean.getParamConsulta().setCantidadRegistros(getDiagnosticoRemoto().contarDiagnosticos(bean.getParamConsulta(), getBaseDatosSqlServer()));
         } catch (Exception ex) {
             Logger.getLogger(DiagnosticoServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
         }

@@ -593,6 +593,26 @@
             <value>#{solicitudConsultaServicio}</value>
         </managed-property>
     </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>tecnologiaBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.funcion.bean.TecnologiaBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>tecnologiaServicio</property-name>
+            <value>#{tecnologiaServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>fechaContratoBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.funcion.bean.FechaContratoBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>fechaContratoServicio</property-name>
+            <value>#{fechaContratoServicio}</value>
+        </managed-property>
+    </managed-bean>
 
 
 </faces-config>
