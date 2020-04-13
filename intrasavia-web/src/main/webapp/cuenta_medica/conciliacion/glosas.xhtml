@@ -79,9 +79,9 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>
-                         <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional1}" title="Ver" actionListener="#{cmFacturaGlosaBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional2}" title="Editar" actionListener="#{cmFacturaGlosaBean.editar(obj.id)}" icon="ui-icon-pencil"/>
-                        <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional3}" title="Borrar" action="#{cmFacturaGlosaBean.borrar(obj.id)}" icon="ui-icon-trash">
+                        <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional1}" title="Ver Factura" actionListener="#{cmFacturaGlosaBean.verDetalles(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional2}" title="Ver Glosas" actionListener="#{cmFacturaGlosaBean.verGlosas(obj.id)}" icon="ui-icon-script"/>
+                        <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional3}" title="Gestionar Glosas" action="#{cmFacturaGlosaBean.borrar(obj.id)}" icon="ui-icon-image">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>
@@ -184,7 +184,7 @@
                         <h:outputText value="#{obj.regimen}"/>
                     </p:column>
                     
-                    <p:column width="120" headerText="MultiUsuario" filterBy="#{obj.regimen}">
+                    <p:column width="120" headerText="MultiUsuario" filterBy="#{obj.multiUsuario}">
                         <f:facet name="filter">
                             <p:selectOneMenu  value="#{cmFacturaGlosaBean.habilitarBusquedaMuliUsuario}" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
@@ -193,7 +193,7 @@
                                 <p:ajax event="change" listener="#{cmFacturaGlosaBean.habilitarBusquedaUsuarioMultiple}" />
                             </p:selectOneMenu>
                         </f:facet>
-                        <h:outputText value="#{obj.regimen}"/>
+                        <h:outputText value="#{obj.multiUsuario}"/>
                     </p:column>
                     
                     <p:column width="120" headerText="Documento" sortBy="#{obj.cmDetalleFactura.documento}" rendered="#{cmFacturaGlosaBean.habilitarBusquedaMuliUsuario}">
@@ -210,12 +210,127 @@
                     <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
                 </p:confirmDialog>
             </h:form>
-
-            <p:dialog header="Ver" id="dialogoVer" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
+            
+            
+            <p:dialog header="Ver respuesta glosa" id="dialogoVerRespuestasGlosa" widgetVar="dialogoVerRespuestasGlosa" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmVerRespuestasGlosa">
+                         <p:panel id="pGlosaInfo" header="Glosa" style="margin-bottom:10px;">
+                               No hay informacion hasta el momento
+                        </p:panel>
+                        <p:panelGrid  style="width:100%;margin:10px 0px">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center;">
+                                            <p:commandButton value="Salir" type="button" onclick="PF('dialogoVerRespuestasGlosa').hide()" immediate="true"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+            <p:dialog header="Ver Glosas" id="dialogoVerGlosas" widgetVar="dialogoVerGlosas" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmVerGlosas">
+                        <p:panel id="pGlosasFactura" header="Factura" style="margin-bottom:10px;">
+                            <p:panelGrid id="panelFacturaGlosa" style="width:100%;margin:10px 0px;">
+                              <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Número radicado"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.numeroRadicado}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Número factura"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.numeroFacturado}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha radicación"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.fechaRadicacion}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Valor inicial glosa"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.valorInicialGlosa}"/>
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid> 
+                        </p:panel>
+                         <p:panel id="pGlosasLista" header="Glosas" style="margin-bottom:10px;">                               
+                             <p:dataTable var="obj" value="#{cmFacturaGlosaBean.objeto.listaCmGlosas}" paginator="true" rows="#{cmFacturaConciliacionBean.tamanoPagina}" 
+                                             emptyMessage="No se encontraron registros"
+                                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                                             widgetVar="tablaWidgetDetalles"
+                                             scrollable="true"
+                                             scrollWidth="100%"
+                                             rowKey="#{obj.id}" reflow="true">
+                                 
+                            <p:column width="120" style="text-align: center;">
+                                <f:facet name="header">
+                                    <h:outputText value="Acciones"/>
+                                </f:facet>
+                                <p:commandButton title="Ver Respuesta" actionListener="#{cmFacturaGlosaBean.verRespuestaGlosa(obj.id)}" icon="ui-icon-search"/>
+                            </p:column>
+                              <p:column  headerText="Id factura" sortBy="#{obj.id}">
+                                  <h:outputText value="#{obj.id}" title="#{obj.id}"/>
+                              </p:column>
+                              <p:column  headerText="Valor cobro detalle" sortBy="#{obj.valorCobroDetalle}">
+                                        <h:outputText value="#{obj.valorCobroDetalle}" title="#{obj.valorCobroDetalle}"/>
+                              </p:column>
+                               <p:column  headerText="Valor facturado" sortBy="#{obj.valorFacturado}">
+                                        <h:outputText value="#{obj.valorFacturado}" title="#{obj.valorFacturado}"/>
+                                    </p:column>
+                                 <p:column  headerText="Valor pagado" sortBy="#{obj.valorPagado}">
+                                        <h:outputText value="#{obj.valorPagado}" title="#{obj.valorPagado}"/>
+                                    </p:column>
+                                 <p:column  headerText="Valor pagado EPS" sortBy="#{obj.valorPagadoEps}">
+                                   <h:outputText value="#{obj.valorPagadoEps}" title="#{obj.valorPagadoEps}"/>
+                               </p:column>
+                               <p:column  headerText="Valor Pendiente" sortBy="#{obj.valorPendiente}">
+                                        <h:outputText value="#{obj.valorPendiente}" title="#{obj.valorPendiente}"/>
+                               </p:column>
+                               <p:column  headerText="Valor aceptado IPS" sortBy="#{obj.valorAceptadoIps}">
+                                        <h:outputText value="#{obj.valorAceptadoIps}" title="#{obj.valorAceptadoIps}"/>
+                               </p:column>
+                               <p:column headerText="Observación" sortBy="#{obj.observacion}">
+                                        <h:outputText value="#{obj.observacion}" title="#{obj.observacion}"/>
+                               </p:column>                          
+                                 <p:column  headerText="Fecha Creación" sortBy="#{obj.fechaHoraCrea}">
+                                        <h:outputText value="#{obj.fechaHoraCrea}" title="#{obj.fechaHoraCrea}"/>
+                                </p:column>
+                            </p:dataTable>                             
+                        </p:panel>
+                         <p:panelGrid  style="width:100%;margin:10px 0px">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center;">
+                                            <p:commandButton value="Salir" type="button" onclick="PF('dialogoVerGlosas').hide()" immediate="true"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel>
+           </p:dialog>
+            
+            <p:dialog header="Ver Factura" id="dialogoVer" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVer">
-                        <p:panel id="pAfiliado" header="Factura" style="margin-bottom:10px;">
-                            <p:panelGrid id="panelPersona" style="width:100%;margin:10px 0px;">
+                        <p:panel id="pVerFactura" header="Factura" style="margin-bottom:10px;">
+                            <p:panelGrid id="panelVerFactura" style="width:100%;margin:10px 0px;">
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Número radicado"  />
@@ -244,7 +359,7 @@
                                 </p:row>
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Valor glosa"  />
+                                        <p:outputLabel value="Valor inicial glosa"  />
                                     </p:column>
                                     <p:column>
                                         <h:outputText value="#{cmFacturaGlosaBean.objeto.valorInicialGlosa}"/>
@@ -286,7 +401,7 @@
                         </p:panel>
 
                         <p:panel id="pDetalles" header="Servicios" style="margin-bottom:10px;">                               
-                            <p:dataTable var="obj" value="#{cmFacturaGlosaBean.objeto.listaCmDetalles}" paginator="true" rows="#{cmFacturaConciliacionBean.tamanoPagina}" 
+                            <p:dataTable var="obj" value="#{cmFacturaGlosaBean.lazyDetalles}" paginator="true" rows="#{cmFacturaConciliacionBean.tamanoPagina}" 
                                              emptyMessage="No se encontraron registros"
                                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
@@ -307,9 +422,9 @@
                                <p:column  headerText="Nombre servicio" sortBy="#{obj.nombreServicio}">
                                         <h:outputText value="#{obj.nombreServicio}" title="#{obj.nombreServicio}"/>
                                     </p:column>
-                               <p:column  headerText="Valor cobro detalle" sortBy="#{obj.cmGlosas.valorCobroDetalle}">
-                                   <h:outputText value="#{obj.cmGlosas.valorCobroDetalle}" title="#{obj.cmGlosas.valorCobroDetalle}"/>
-                                    </p:column>
+                                <p:column  headerText="Valor cobro detalle" sortBy="#{obj.valorTotalDetalle}">
+                                   <h:outputText value="#{obj.valorTotalDetalle}" title="#{obj.valorTotalDetalle}"/>
+                               </p:column>
                                <p:column  headerText="Valor copago" sortBy="#{obj.valorCopago}">
                                         <h:outputText value="#{obj.valorCopago}" title="#{obj.valorCopago}"/>
                                     </p:column>

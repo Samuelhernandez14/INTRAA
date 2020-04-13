@@ -79,8 +79,8 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>
-                        <p:commandButton rendered="#{cmFacturaConciliacionBean.accionAdicional1}" title="Ver Factura" actionListener="#{cmFacturaConciliacionBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{cmFacturaConciliacionBean.accionAdicional2}" title="Editar" actionListener="#{cmFacturaConciliacionBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{cmFacturaConciliacionBean.accionAdicional1}" title="Ver Factura" actionListener="#{cmFacturaConciliacionBean.verDetalles(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{cmFacturaConciliacionBean.accionAdicional2}" title="Gestionar Glosa" actionListener="#{cmFacturaConciliacionBean.verDetalles(obj.id)}" icon="ui-icon-pencil"/>
                         <p:commandButton rendered="#{cmFacturaConciliacionBean.accionAdicional3}" title="Borrar" action="#{cmFacturaConciliacionBean.borrar(obj.id)}" icon="ui-icon-trash">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
@@ -185,7 +185,7 @@
                         <h:outputText value="#{obj.regimen}"/>
                     </p:column>
                     
-                    <p:column width="120" headerText="MultiUsuario" filterBy="#{obj.regimen}">
+                    <p:column width="120" headerText="MultiUsuario" filterBy="#{obj.multiUsuario}">
                         <f:facet name="filter">
                             <p:selectOneMenu  value="#{cmFacturaConciliacionBean.habilitarBusquedaMuliUsuario}" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
@@ -194,7 +194,7 @@
                                 <p:ajax event="change" listener="#{cmFacturaConciliacionBean.habilitarBusquedaUsuarioMultiple}" />
                             </p:selectOneMenu>
                         </f:facet>
-                        <h:outputText value="#{obj.regimen}"/>
+                        <h:outputText value="#{obj.multiUsuario}"/>
                     </p:column>
                     
                     <p:column width="120" headerText="Documento" sortBy="#{obj.cmDetalleFactura.documento}" rendered="#{cmFacturaConciliacionBean.habilitarBusquedaMuliUsuario}">
@@ -287,7 +287,7 @@
                         </p:panel>
 
                         <p:panel id="pDetalles" header="Servicios" style="margin-bottom:10px;">                               
-                            <p:dataTable var="obj" value="#{cmFacturaConciliacionBean.objeto.listaCmDetalles}" paginator="true" rows="#{cmFacturaConciliacionBean.tamanoPagina}" 
+                            <p:dataTable var="obj" value="#{cmFacturaConciliacionBean.lazyDetalles}" paginator="true" rows="#{cmFacturaConciliacionBean.tamanoPagina}" 
                                              emptyMessage="No se encontraron registros"
                                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
@@ -308,9 +308,9 @@
                                <p:column  headerText="Nombre servicio" sortBy="#{obj.nombreServicio}">
                                         <h:outputText value="#{obj.nombreServicio}" title="#{obj.nombreServicio}"/>
                                     </p:column>
-                               <p:column  headerText="Valor cobro detalle" sortBy="#{obj.cmGlosas.valorCobroDetalle}">
-                                   <h:outputText value="#{obj.cmGlosas.valorCobroDetalle}" title="#{obj.cmGlosas.valorCobroDetalle}"/>
-                                    </p:column>
+                               <p:column  headerText="Valor cobro detalle" sortBy="#{obj.valorTotalDetalle}">
+                                   <h:outputText value="#{obj.valorTotalDetalle}" title="#{obj.valorTotalDetalle}"/>
+                               </p:column>
                                <p:column  headerText="Valor copago" sortBy="#{obj.valorCopago}">
                                         <h:outputText value="#{obj.valorCopago}" title="#{obj.valorCopago}"/>
                                     </p:column>
