@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import java.math.BigDecimal;
 import java.util.Date;
 
 
@@ -21,12 +22,12 @@ public class CmDetalle extends Auditoria {
     private String nombreCompletoAfiliado;
     private String codigoServicio;
     private String nombreServicio;
-    private short valorTotalDetalle;
-    private short valorCopago;
-    private short valorFacturado;
-    private short valorPagado;
-    private short valorPendiente;
-    private short valorAceptadoIps;
+    private BigDecimal valorTotalDetalle;
+    private BigDecimal valorCopago;
+    private BigDecimal valorFacturado;
+    private BigDecimal valorPagado;
+    private BigDecimal valorPendiente;
+    private BigDecimal valorAceptadoIps;
     private String observacion;
     private String cmDetallescol;
     private CmFactura cmFacturas;
@@ -45,7 +46,7 @@ public class CmDetalle extends Auditoria {
         this.nombreCompletoAfiliado = nombreCompletoAfiliado;
     }
 
-    public CmDetalle(Integer id, String tipoDocumento, String documento, String nombreCompletoAfiliado, String codigoServicio, String nombreServicio, short valorTotalDetalle, short valorCopago, short valorFacturado, short valorPagado, short valorPendiente, short valorAceptadoIps, String observacion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea, String usuarioModifica, String terminalModifica, Date fechaHoraModifica, String cmDetallescol) {
+    public CmDetalle(Integer id, String tipoDocumento, String documento, String nombreCompletoAfiliado, String codigoServicio, String nombreServicio, BigDecimal valorTotalDetalle, BigDecimal valorCopago, BigDecimal valorFacturado, BigDecimal valorPagado, BigDecimal valorPendiente, BigDecimal valorAceptadoIps, String observacion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea, String usuarioModifica, String terminalModifica, Date fechaHoraModifica, String cmDetallescol) {
         this.id = id;
         this.tipoDocumento = tipoDocumento;
         this.documento = documento;
@@ -110,51 +111,51 @@ public class CmDetalle extends Auditoria {
         this.nombreServicio = nombreServicio;
     }
 
-    public short getValorTotalDetalle() {
+    public BigDecimal getValorTotalDetalle() {
         return valorTotalDetalle;
     }
 
-    public void setValorTotalDetalle(short valorTotalDetalle) {
+    public void setValorTotalDetalle(BigDecimal valorTotalDetalle) {
         this.valorTotalDetalle = valorTotalDetalle;
     }
 
-    public short getValorCopago() {
+    public BigDecimal getValorCopago() {
         return valorCopago;
     }
 
-    public void setValorCopago(short valorCopago) {
+    public void setValorCopago(BigDecimal valorCopago) {
         this.valorCopago = valorCopago;
     }
 
-    public short getValorFacturado() {
+    public BigDecimal getValorFacturado() {
         return valorFacturado;
     }
 
-    public void setValorFacturado(short valorFacturado) {
+    public void setValorFacturado(BigDecimal valorFacturado) {
         this.valorFacturado = valorFacturado;
     }
 
-    public short getValorPagado() {
+    public BigDecimal getValorPagado() {
         return valorPagado;
     }
 
-    public void setValorPagado(short valorPagado) {
+    public void setValorPagado(BigDecimal valorPagado) {
         this.valorPagado = valorPagado;
     }
 
-    public short getValorPendiente() {
+    public BigDecimal getValorPendiente() {
         return valorPendiente;
     }
 
-    public void setValorPendiente(short valorPendiente) {
+    public void setValorPendiente(BigDecimal valorPendiente) {
         this.valorPendiente = valorPendiente;
     }
 
-    public short getValorAceptadoIps() {
+    public BigDecimal getValorAceptadoIps() {
         return valorAceptadoIps;
     }
 
-    public void setValorAceptadoIps(short valorAceptadoIps) {
+    public void setValorAceptadoIps(BigDecimal valorAceptadoIps) {
         this.valorAceptadoIps = valorAceptadoIps;
     }
 

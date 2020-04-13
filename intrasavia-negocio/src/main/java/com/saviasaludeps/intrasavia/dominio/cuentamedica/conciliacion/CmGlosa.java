@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
@@ -17,12 +18,12 @@ import java.util.List;
 public class CmGlosa extends Auditoria implements Comparable<CmGlosa> {
 
     private Integer id;
-    private short valorCobroDetalle;
-    private short valorFacturado;
-    private short valorPagado;
-    private short valorPagadoEps;
-    private short valorPendiente;
-    private short valorAceptadoIps;
+    private BigDecimal valorCobroDetalle;
+    private BigDecimal valorFacturado;
+    private BigDecimal valorPagado;
+    private BigDecimal valorPagadoEps;
+    private BigDecimal valorPendiente;
+    private BigDecimal valorAceptadoIps;
     private String observacion;
     private List<CmGlosaRespuestaDetalle> listaCmGlosaRespuestaDetalle;
     private CmFactura cmFactura;
@@ -36,7 +37,7 @@ public class CmGlosa extends Auditoria implements Comparable<CmGlosa> {
         this.id = id;
     }
     
-    public CmGlosa(Integer id, short valorCobroDetalle, short valorFacturado, short valorPagado, short valorPagadoEps, short valorPendiente, short valorAceptadoIps, String observacion, String usuarioCrea, String terminaCrea, Date fechaHoraCrea) {
+    public CmGlosa(Integer id, BigDecimal valorCobroDetalle, BigDecimal valorFacturado, BigDecimal valorPagado, BigDecimal valorPagadoEps, BigDecimal valorPendiente, BigDecimal valorAceptadoIps, String observacion, String usuarioCrea, String terminaCrea, Date fechaHoraCrea) {
         this.id = id;
         this.valorCobroDetalle = valorCobroDetalle;
         this.valorFacturado = valorFacturado;
@@ -55,51 +56,51 @@ public class CmGlosa extends Auditoria implements Comparable<CmGlosa> {
         this.id = id;
     }
 
-    public short getValorCobroDetalle() {
+    public BigDecimal getValorCobroDetalle() {
         return valorCobroDetalle;
     }
 
-    public void setValorCobroDetalle(short valorCobroDetalle) {
+    public void setValorCobroDetalle(BigDecimal valorCobroDetalle) {
         this.valorCobroDetalle = valorCobroDetalle;
     }
 
-    public short getValorFacturado() {
+    public BigDecimal getValorFacturado() {
         return valorFacturado;
     }
 
-    public void setValorFacturado(short valorFacturado) {
+    public void setValorFacturado(BigDecimal valorFacturado) {
         this.valorFacturado = valorFacturado;
     }
 
-    public short getValorPagado() {
+    public BigDecimal getValorPagado() {
         return valorPagado;
     }
 
-    public void setValorPagado(short valorPagado) {
+    public void setValorPagado(BigDecimal valorPagado) {
         this.valorPagado = valorPagado;
     }
 
-    public short getValorPagadoEps() {
+    public BigDecimal getValorPagadoEps() {
         return valorPagadoEps;
     }
 
-    public void setValorPagadoEps(short valorPagadoEps) {
+    public void setValorPagadoEps(BigDecimal valorPagadoEps) {
         this.valorPagadoEps = valorPagadoEps;
     }
 
-    public short getValorPendiente() {
+    public BigDecimal getValorPendiente() {
         return valorPendiente;
     }
 
-    public void setValorPendiente(short valorPendiente) {
+    public void setValorPendiente(BigDecimal valorPendiente) {
         this.valorPendiente = valorPendiente;
     }
 
-    public short getValorAceptadoIps() {
+    public BigDecimal getValorAceptadoIps() {
         return valorAceptadoIps;
     }
 
-    public void setValorAceptadoIps(short valorAceptadoIps) {
+    public void setValorAceptadoIps(BigDecimal valorAceptadoIps) {
         this.valorAceptadoIps = valorAceptadoIps;
     }
 

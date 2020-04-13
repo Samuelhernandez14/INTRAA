@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
@@ -24,10 +25,10 @@ public class CmFactura extends Auditoria {
     private Date fechaPrestacion;
     private String tipoContrato;
     private String regimen;
-    private short valorFactura;
+    private BigDecimal valorFactura;
     private String estadoFactura;
-    private boolean multiusuario;
-    private short valorInicialGlosa;
+    private boolean multiUsuario;
+    private BigDecimal valorInicialGlosa;
     private List<CmGlosaRespuesta> listaGlosaRespuesta;
     private CmConciliacion cmConciliacion;
     private List<CmGlosa> listaCmGlosas;
@@ -41,7 +42,7 @@ public class CmFactura extends Auditoria {
         this.id = id;
     }
 
-    public CmFactura(Integer id, int numeroRadicado, String nit, String ips, String numeroFacturado, Date fechaRadicacion, Date fechaPrestacion, String tipoContrato, String regimen, short valorFactura, String estadoFactura, boolean multiusuario, short valorInicialGlosa, String usuarioCrea, String terminalCrea, Date fechaHoraCrea, String usuarioModifica, String terminalModifica, Date fechaHoraModifica) {
+    public CmFactura(Integer id, int numeroRadicado, String nit, String ips, String numeroFacturado, Date fechaRadicacion, Date fechaPrestacion, String tipoContrato, String regimen, BigDecimal valorFactura, String estadoFactura, boolean multiUsuario, BigDecimal valorInicialGlosa) {
         this.id = id;
         this.numeroRadicado = numeroRadicado;
         this.nit = nit;
@@ -53,7 +54,7 @@ public class CmFactura extends Auditoria {
         this.regimen = regimen;
         this.valorFactura = valorFactura;
         this.estadoFactura = estadoFactura;
-        this.multiusuario = multiusuario;
+        this.multiUsuario = multiUsuario;
         this.valorInicialGlosa = valorInicialGlosa;
     }
 
@@ -129,11 +130,11 @@ public class CmFactura extends Auditoria {
         this.regimen = regimen;
     }
 
-    public short getValorFactura() {
+    public BigDecimal getValorFactura() {
         return valorFactura;
     }
 
-    public void setValorFactura(short valorFactura) {
+    public void setValorFactura(BigDecimal valorFactura) {
         this.valorFactura = valorFactura;
     }
 
@@ -145,19 +146,19 @@ public class CmFactura extends Auditoria {
         this.estadoFactura = estadoFactura;
     }
 
-    public boolean getMultiusuario() {
-        return multiusuario;
+    public boolean isMultiUsuario() {
+        return multiUsuario;
     }
 
-    public void setMultiusuario(boolean multiusuario) {
-        this.multiusuario = multiusuario;
+    public void setMultiUsuario(boolean multiUsuario) {
+        this.multiUsuario = multiUsuario;
     }
 
-    public short getValorInicialGlosa() {
+    public BigDecimal getValorInicialGlosa() {
         return valorInicialGlosa;
     }
 
-    public void setValorInicialGlosa(short valorInicialGlosa) {
+    public void setValorInicialGlosa(BigDecimal valorInicialGlosa) {
         this.valorInicialGlosa = valorInicialGlosa;
     }
 
@@ -226,7 +227,7 @@ public class CmFactura extends Auditoria {
 
     @Override
     public String toString() {
-        return "CmFactura{" + "id=" + id + ", numeroRadicado=" + numeroRadicado + ", nit=" + nit + ", ips=" + ips + ", numeroFacturado=" + numeroFacturado + ", fechaRadicacion=" + fechaRadicacion + ", fechaPrestacion=" + fechaPrestacion + ", tipoContrato=" + tipoContrato + ", regimen=" + regimen + ", valorFactura=" + valorFactura + ", estadoFactura=" + estadoFactura + ", multiusuario=" + multiusuario + ", valorInicialGlosa=" + valorInicialGlosa + ", listaGlosaRespuesta=" + listaGlosaRespuesta + ", cmConciliacion=" + cmConciliacion + ", listaCmGlosas=" + listaCmGlosas + ", listaCmDetalles=" + listaCmDetalles + '}';
+        return "CmFactura{" + "id=" + id + ", numeroRadicado=" + numeroRadicado + ", nit=" + nit + ", ips=" + ips + ", numeroFacturado=" + numeroFacturado + ", fechaRadicacion=" + fechaRadicacion + ", fechaPrestacion=" + fechaPrestacion + ", tipoContrato=" + tipoContrato + ", regimen=" + regimen + ", valorFactura=" + valorFactura + ", estadoFactura=" + estadoFactura + ", multiUsuario=" + multiUsuario + ", valorInicialGlosa=" + valorInicialGlosa + ", listaGlosaRespuesta=" + listaGlosaRespuesta + ", cmConciliacion=" + cmConciliacion + ", listaCmGlosas=" + listaCmGlosas + ", listaCmDetalles=" + listaCmDetalles + '}';
     }
 
     
