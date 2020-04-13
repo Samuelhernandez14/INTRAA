@@ -81,7 +81,7 @@
                         </f:facet>
                         <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional1}" title="Ver Factura" actionListener="#{cmFacturaGlosaBean.verDetalles(obj.id)}" icon="ui-icon-search"/>
                         <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional2}" title="Ver Glosas" actionListener="#{cmFacturaGlosaBean.verGlosas(obj.id)}" icon="ui-icon-script"/>
-                        <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional3}" title="Gestionar Glosas" action="#{cmFacturaGlosaBean.borrar(obj.id)}" icon="ui-icon-image">
+                        <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional3}" title="Gestionar Glosas" action="#{cmFacturaGlosaBean.verGlosas(obj.id)}" icon="ui-icon-image">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>
