@@ -50,6 +50,4 @@ public class RelacionContratoServicioImpl extends AccionesBO implements Relacion
         }
     }
 
-   
-
 }

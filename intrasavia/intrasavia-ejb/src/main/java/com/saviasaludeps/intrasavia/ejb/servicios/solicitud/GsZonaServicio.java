@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.ejb.servicios.solicitud;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsZona;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsZonaUsuario;
 import com.saviasaludeps.intrasavia.ejb.entidades.GsZonaUsuarios;
@@ -22,7 +23,9 @@ import java.util.List;
 import java.util.Map;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
+import javax.persistence.EntityManager;
 import javax.persistence.NoResultException;
+import javax.persistence.Query;
 
 /**
  *
@@ -30,7 +33,7 @@ import javax.persistence.NoResultException;
  */
 @Stateless
 @Remote(GsZonaRemoto.class)
-public class GsZonaServicio extends GenericoServicio implements GsZonaRemoto {
+public class GsZonaServicio extends GenericoServicio implements GsZonaLocal, GsZonaRemoto {
 
     @Override
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
@@ -167,6 +170,70 @@ public class GsZonaServicio extends GenericoServicio implements GsZonaRemoto {
             cerrarEntityManager();
         }
         return obj;
+    }
+
+    @Override
+    public GsZonas consultarPorUbicacion(int ubicacionId, EntityManager em) {
+        GsZonas zona;
+        try {
+            String strQuery = "FROM GsZonas z "
+                    + " WHERE z.ubicacionesId.id = :ubicacionesId";
+            Query query = em.createQuery(strQuery);
+            query.setParameter("ubicacionesId", ubicacionId);
+            zona = (GsZonas) query.getSingleResult();
+        } catch (NoResultException e) {
+            zona = null;
+        } catch (Exception e) {
+            zona = null;
+        }
+        return zona;
+    }
+
+    @Override
+    public GsZonas consultarPorDefecto(EntityManager em) {
+        GsZonas zona = null;
+        try {
+            String strQuery = "FROM GsZonas z "
+                    + "WHERE porDefecto = true "
+                    + "ORDER BY z.id ASC ";
+            List<GsZonas> list = em.createQuery(strQuery)
+                    .getResultList();
+            for (GsZonas per : list) {
+                zona = per;
+//                zona = castEntidadNegocio(per);
+                break;
+            }
+        } catch (NoResultException e) {
+            zona = null;
+        } catch (Exception e) {
+            zona = null;
+        }
+        return zona;
+    }
+
+    @Override
+    public List<GsZonaUsuarios> consultarUsuariosActivos(int zonaId, int tipoSolicitud, EntityManager em) {
+        List<GsZonaUsuarios> listaUsuarios;
+        try {
+            String strQuery = "FROM GsZonaUsuarios AS zu "
+                    + "WHERE zu.activo = TRUE "
+                    + "AND zu.usuariosId.activo = TRUE "
+                    + "AND zu.gsZonasId.id = :zonasId ";
+            if (tipoSolicitud == GsSolicitud.TIPO_SOLICITUD_AFILIACION) {
+                strQuery += "AND zu.gestion01 = TRUE ";
+            } else if (tipoSolicitud == GsSolicitud.TIPO_SOLICITUD_AUTORIZACION) {
+                strQuery += "AND zu.gestion10 = TRUE ";
+            }
+            strQuery += "ORDER BY zu.usuariosId.id ";
+            listaUsuarios = em.createQuery(strQuery)
+                    .setParameter("zonasId", zonaId)
+                    .getResultList();
+        } catch (NoResultException e) {
+            listaUsuarios = new ArrayList();
+        } catch (Exception e) {
+            listaUsuarios = new ArrayList();
+        }
+        return listaUsuarios;
     }
 
     @Override

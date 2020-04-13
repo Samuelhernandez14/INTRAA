@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.negocio.solicitud;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAsignacionUsuario;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsMensaje;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
 import java.util.List;
 
@@ -56,6 +57,13 @@ public interface GsSolicitudRemoto {
     void actualizar(GsSolicitud obj) throws Exception;
     
     /**
+     * Actualizar estado
+     * @param obj
+     * @throws Exception 
+     */
+    void actualizarEstado(GsSolicitud obj) throws Exception;
+    
+    /**
      * Método para eliminar un registro
      * @param id
      * @return (Personas) La persistencia del objeto eliminado
@@ -71,6 +79,15 @@ public interface GsSolicitudRemoto {
      * @throws Exception 
      */
     GsAsignacionUsuario proximaAsignacion(int tipoSolicitud, int ubicacionId) throws Exception;
+    
+    /**
+     * Consultar lista de mensajes por tipo y estado
+     * @param tipo
+     * @param estado
+     * @return
+     * @throws Exception 
+     */
+    List<GsMensaje> consultarMensajesPorTipoEstado(int tipo, int estado) throws Exception;
     
     
 }

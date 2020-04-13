@@ -29,7 +29,6 @@ public class GsSolicitud implements Serializable {
     public static final int ESTADO_GESTION = 1;
     public static final int ESTADO_EN_TRAMITE = 2;
     public static final int ESTADO_NO_TRAMITADO = 3;
-    public static final int ESTADO_RESUELTO = 4;
 
     public static final int TIPO_NOTIFICACION_NINGUNA = 0;
     public static final int TIPO_NOTIFICACION_EMAIL = 1;
@@ -52,6 +51,8 @@ public class GsSolicitud implements Serializable {
     private Date fechaHoraCrea;
     private Date fechaHoraAtiende;
     private String usuarioAtiende;
+    private Date fechaHoraReasigna;
+    private String usuarioReasigna;
     private Date fechaHoraFinaliza;
     private String usuarioFinaliza;
     private GsAfiliado gsAfiliado;
@@ -64,6 +65,8 @@ public class GsSolicitud implements Serializable {
 
     private Integer diasVencimiento;
     private String colorVencimiento;
+    
+    private GsMensaje gsMensaje;
 
     private List<GsNotificacion> listaGsNotificacion;
     private List<GsAdjunto> listaGsAdjuntos;
@@ -155,8 +158,6 @@ public class GsSolicitud implements Serializable {
                 return "En Trámite";
             case ESTADO_NO_TRAMITADO:
                 return "No Tramitado";
-            case ESTADO_RESUELTO:
-                return "Resuelto";
             default:
                 return "";
         }
@@ -243,6 +244,22 @@ public class GsSolicitud implements Serializable {
 
     public void setUsuarioAtiende(String usuarioAtiende) {
         this.usuarioAtiende = usuarioAtiende;
+    }
+
+    public Date getFechaHoraReasigna() {
+        return fechaHoraReasigna;
+    }
+
+    public void setFechaHoraReasigna(Date fechaHoraReasigna) {
+        this.fechaHoraReasigna = fechaHoraReasigna;
+    }
+
+    public String getUsuarioReasigna() {
+        return usuarioReasigna;
+    }
+
+    public void setUsuarioReasigna(String usuarioReasigna) {
+        this.usuarioReasigna = usuarioReasigna;
     }
 
     public Date getFechaHoraFinaliza() {
@@ -335,6 +352,14 @@ public class GsSolicitud implements Serializable {
         this.colorVencimiento = colorVencimiento;
     }
 
+    public GsMensaje getGsMensaje() {
+        return gsMensaje;
+    }
+
+    public void setGsMensaje(GsMensaje gsMensaje) {
+        this.gsMensaje = gsMensaje;
+    }
+
     public List<GsAdjunto> getListaGsAdjuntos() {
         if (listaGsAdjuntos == null) {
             listaGsAdjuntos = new ArrayList<>();
@@ -380,7 +405,7 @@ public class GsSolicitud implements Serializable {
 
     @Override
     public String toString() {
-        return "GsSolicitud{" + "id=" + id + ", tipo=" + tipo + ", nombre=" + nombre + ", descripcion=" + descripcion + ", observacion=" + observacion + ", estado=" + estado + ", notificacion=" + notificacion + ", contactoTelefono=" + contactoTelefono + ", contactoCelular=" + contactoCelular + ", contactoCorreoElectronico=" + contactoCorreoElectronico + ", respuestaReferencia=" + respuestaReferencia + ", fechaHoraCrea=" + fechaHoraCrea + ", fechaHoraAtiende=" + fechaHoraAtiende + ", usuarioAtiende=" + usuarioAtiende + ", fechaHoraFinaliza=" + fechaHoraFinaliza + ", usuarioFinaliza=" + usuarioFinaliza + ", listaGsNotificacion=" + listaGsNotificacion + ", gsAfiliado=" + gsAfiliado + ", gsZona=" + gsZona + ", usuario=" + usuario + ", listaGsAdjuntos=" + listaGsAdjuntos + ", listaGsGestiones=" + listaGsGestiones + '}';
+        return "GsSolicitud{" + "id=" + id + ", tipo=" + tipo + ", nombre=" + nombre + ", descripcion=" + descripcion + ", observacion=" + observacion + ", estado=" + estado + ", notificacion=" + notificacion + ", contactoTelefono=" + contactoTelefono + ", contactoCelular=" + contactoCelular + ", contactoCorreoElectronico=" + contactoCorreoElectronico + ", respuestaReferencia=" + respuestaReferencia + ", fechaHoraCrea=" + fechaHoraCrea + ", fechaHoraAtiende=" + fechaHoraAtiende + ", usuarioAtiende=" + usuarioAtiende + ", fechaHoraReasigna=" + fechaHoraReasigna + ", usuarioReasigna=" + usuarioReasigna + ", fechaHoraFinaliza=" + fechaHoraFinaliza + ", usuarioFinaliza=" + usuarioFinaliza + ", listaGsNotificacion=" + listaGsNotificacion + ", gsAfiliado=" + gsAfiliado + ", gsZona=" + gsZona + ", usuario=" + usuario + ", listaGsAdjuntos=" + listaGsAdjuntos + ", listaGsGestiones=" + listaGsGestiones + '}';
     }
 
 }

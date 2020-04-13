@@ -4,8 +4,10 @@
  */
 package com.saviasaludeps.intrasavia.web.solicitud.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsMensaje;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
 import com.saviasaludeps.intrasavia.web.solicitud.bean.GsSolicitudBean;
+import java.util.List;
 
 /**
  *
@@ -31,4 +33,12 @@ public interface GsSolicitudServicioIface {
      * @return 
      */
     GsSolicitud consultarSolicitud(int id);
+    
+    /**
+     * Consulta de ñlista de mensajes por tipo y estado
+     * @param tipo
+     * @param estado
+     * @return 
+     */
+    List<GsMensaje> consultarMenajesPorTipoEstado(int tipo, int estado);
 }

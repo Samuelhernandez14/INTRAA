@@ -61,12 +61,12 @@ public class GsMensajes implements Serializable {
     private int estado;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 64)
+    @Size(min = 1, max = 128)
     @Column(name = "encabezado")
     private String encabezado;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 1024)
+    @Size(min = 1, max = 2048)
     @Column(name = "mensaje_largo")
     private String mensajeLargo;
     @Basic(optional = false)

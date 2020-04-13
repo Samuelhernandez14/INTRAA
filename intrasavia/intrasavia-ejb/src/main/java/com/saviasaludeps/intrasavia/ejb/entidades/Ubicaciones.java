@@ -51,7 +51,8 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Ubicaciones.findByFechaHoraCrea", query = "SELECT u FROM Ubicaciones u WHERE u.fechaHoraCrea = :fechaHoraCrea")
     , @NamedQuery(name = "Ubicaciones.findByUsuarioModifica", query = "SELECT u FROM Ubicaciones u WHERE u.usuarioModifica = :usuarioModifica")
     , @NamedQuery(name = "Ubicaciones.findByTerminalModifica", query = "SELECT u FROM Ubicaciones u WHERE u.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "Ubicaciones.findByFechaHoraModifica", query = "SELECT u FROM Ubicaciones u WHERE u.fechaHoraModifica = :fechaHoraModifica")})
+    , @NamedQuery(name = "Ubicaciones.findByFechaHoraModifica", query = "SELECT u FROM Ubicaciones u WHERE u.fechaHoraModifica = :fechaHoraModifica")
+    , @NamedQuery(name = "Ubicaciones.findByCobertura", query = "SELECT u FROM Ubicaciones u WHERE u.cobertura = :cobertura")})
 public class Ubicaciones implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -110,6 +111,8 @@ public class Ubicaciones implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @Column(name = "cobertura")
+    private Boolean cobertura;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
     private List<Sedes> sedesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
@@ -267,6 +270,14 @@ public class Ubicaciones implements Serializable {
 
     public void setFechaHoraModifica(Date fechaHoraModifica) {
         this.fechaHoraModifica = fechaHoraModifica;
+    }
+
+    public Boolean getCobertura() {
+        return cobertura;
+    }
+
+    public void setCobertura(Boolean cobertura) {
+        this.cobertura = cobertura;
     }
 
     @XmlTransient

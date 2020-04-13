@@ -14,7 +14,7 @@ public class GsGestion extends Auditoria{
     public static final int ESTADO_GESTION = 1;
     public static final int ESTADO_EN_TRAMITE = 2;
     public static final int ESTADO_NO_TRAMITADO = 3;
-    public static final int ESTADO_RESUELTO = 4;
+    public static final int ESTADO_REASIGNADO = 4;
     
     private Integer id;
     private int estado;
@@ -51,8 +51,8 @@ public class GsGestion extends Auditoria{
                 return "En Trámite";
             case ESTADO_NO_TRAMITADO:
                 return "No Tramitado";
-            case ESTADO_RESUELTO:
-                return "Resuelto";
+            case ESTADO_REASIGNADO:
+                return "Reasignado";
             default:
                 return "";
         }

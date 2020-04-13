@@ -20,6 +20,8 @@ public class GsNotificacion implements Serializable {
 
     private Integer id;
     private int tipo;
+    private String correo;
+    private String celular;
     private String encabezado;
     private String detalle;
     private int estado;
@@ -48,6 +50,22 @@ public class GsNotificacion implements Serializable {
 
     public void setTipo(int tipo) {
         this.tipo = tipo;
+    }
+
+    public String getCorreo() {
+        return correo;
+    }
+
+    public void setCorreo(String correo) {
+        this.correo = correo;
+    }
+
+    public String getCelular() {
+        return celular;
+    }
+
+    public void setCelular(String celular) {
+        this.celular = celular;
     }
 
     public String getEncabezado() {
@@ -100,7 +118,7 @@ public class GsNotificacion implements Serializable {
 
     @Override
     public String toString() {
-        return "GsNotificacion{" + "id=" + id + ", tipo=" + tipo + ", encabezado=" + encabezado + ", detalle=" + detalle + ", estado=" + estado + ", fechaHoraCrea=" + fechaHoraCrea + ", fechaHoraModifica=" + fechaHoraModifica + ", gsSolicitudesId=" + gsSolicitudesId + '}';
+        return "GsNotificacion{" + "id=" + id + ", tipo=" + tipo + ", correo=" + correo + ", celular=" + celular + ", encabezado=" + encabezado + ", detalle=" + detalle + ", estado=" + estado + ", fechaHoraCrea=" + fechaHoraCrea + ", fechaHoraModifica=" + fechaHoraModifica + ", gsSolicitudesId=" + gsSolicitudesId + '}';
     }
     
 }

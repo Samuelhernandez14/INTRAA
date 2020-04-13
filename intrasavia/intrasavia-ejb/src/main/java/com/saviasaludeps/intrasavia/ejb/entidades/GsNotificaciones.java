@@ -35,6 +35,8 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "GsNotificaciones.findAll", query = "SELECT g FROM GsNotificaciones g")
     , @NamedQuery(name = "GsNotificaciones.findById", query = "SELECT g FROM GsNotificaciones g WHERE g.id = :id")
     , @NamedQuery(name = "GsNotificaciones.findByTipo", query = "SELECT g FROM GsNotificaciones g WHERE g.tipo = :tipo")
+    , @NamedQuery(name = "GsNotificaciones.findByCorreo", query = "SELECT g FROM GsNotificaciones g WHERE g.correo = :correo")
+    , @NamedQuery(name = "GsNotificaciones.findByCelular", query = "SELECT g FROM GsNotificaciones g WHERE g.celular = :celular")
     , @NamedQuery(name = "GsNotificaciones.findByEncabezado", query = "SELECT g FROM GsNotificaciones g WHERE g.encabezado = :encabezado")
     , @NamedQuery(name = "GsNotificaciones.findByDetalle", query = "SELECT g FROM GsNotificaciones g WHERE g.detalle = :detalle")
     , @NamedQuery(name = "GsNotificaciones.findByEstado", query = "SELECT g FROM GsNotificaciones g WHERE g.estado = :estado")
@@ -52,12 +54,18 @@ public class GsNotificaciones implements Serializable {
     @NotNull
     @Column(name = "tipo")
     private int tipo;
-    @Size(max = 32)
+    @Size(max = 256)
+    @Column(name = "correo")
+    private String correo;
+    @Size(max = 16)
+    @Column(name = "celular")
+    private String celular;
+    @Size(max = 128)
     @Column(name = "encabezado")
     private String encabezado;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 1024)
+    @Size(min = 1, max = 2048)
     @Column(name = "detalle")
     private String detalle;
     @Basic(optional = false)
@@ -105,6 +113,22 @@ public class GsNotificaciones implements Serializable {
 
     public void setTipo(int tipo) {
         this.tipo = tipo;
+    }
+
+    public String getCorreo() {
+        return correo;
+    }
+
+    public void setCorreo(String correo) {
+        this.correo = correo;
+    }
+
+    public String getCelular() {
+        return celular;
+    }
+
+    public void setCelular(String celular) {
+        this.celular = celular;
     }
 
     public String getEncabezado() {

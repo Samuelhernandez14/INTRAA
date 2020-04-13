@@ -8,45 +8,59 @@ package com.saviasaludeps.intrasavia.web.solicitud.servicio;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAsignacionUsuario;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsGestion;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsMensaje;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsNotificacion;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsZona;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
+import com.saviasaludeps.intrasavia.negocio.administracion.UsuarioRemoto;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsAdjuntoRemoto;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsGestionRemoto;
+import com.saviasaludeps.intrasavia.negocio.solicitud.GsNotificacionRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsSolicitudRemoto;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsZonaRemoto;
 import com.saviasaludeps.intrasavia.web.solicitud.bean.GsSolicitudBean;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
  * @author raul-palacios
  */
 public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudServicioIface {
-    
+
     private GsSolicitudRemoto getGsSolicitudRemoto() throws Exception {
         return (GsSolicitudRemoto) RemotoEJB.getEJBRemoto("GsSolicitudServicio", GsSolicitudRemoto.class.getName());
     }
-    
+
+    private GsNotificacionRemoto getGsNotificacionRemoto() throws Exception {
+        return (GsNotificacionRemoto) RemotoEJB.getEJBRemoto("GsNotificacionServicio", GsNotificacionRemoto.class.getName());
+    }
+
     private GsZonaRemoto getGsZonaRemoto() throws Exception {
         return (GsZonaRemoto) RemotoEJB.getEJBRemoto("GsZonaServicio", GsZonaRemoto.class.getName());
     }
-    
+
     private GsAdjuntoRemoto getGsAdjuntoRemoto() throws Exception {
         return (GsAdjuntoRemoto) RemotoEJB.getEJBRemoto("GsAdjuntoServicio", GsAdjuntoRemoto.class.getName());
     }
-    
+
     private GsGestionRemoto getGsGestionRemoto() throws Exception {
         return (GsGestionRemoto) RemotoEJB.getEJBRemoto("GsGestionServicio", GsGestionRemoto.class.getName());
     }
-    
+
     private UbicacionRemoto getUbicacionRemoto() throws Exception {
         return (UbicacionRemoto) RemotoEJB.getEJBRemoto("UbicacionServicio", UbicacionRemoto.class.getName());
     }
     
+    private UsuarioRemoto getUsuarioRemoto() throws Exception {
+        return (UsuarioRemoto) RemotoEJB.getEJBRemoto("UsuarioServicio", UsuarioRemoto.class.getName());
+    }
+
     @Override
     public void Accion(GsSolicitudBean bean) {
         if (super.ValidarSesion(bean)) {
@@ -73,7 +87,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
                     borrar(bean);
                     break;
                 case Url.ACCION_ADICIONAL_1:
-                    
+
                     break;
                 case Url.ACCION_ADICIONAL_2:
                     switch (bean.getDoAccion()) {
@@ -106,7 +120,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
             System.err.println("Sesion inactiva");
         }
     }
-    
+
     private void listar(GsSolicitudBean bean) {
         try {
             if (!bean.isAccionAdicional1()) {
@@ -118,7 +132,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void ver(GsSolicitudBean bean) {
         try {
             GsSolicitud solicitud = getGsSolicitudRemoto().consultar(bean.getObjeto().getId());
@@ -129,7 +143,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void crear(GsSolicitudBean bean) {
         try {
             bean.setObjeto(new GsSolicitud());
@@ -137,7 +151,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void editar(GsSolicitudBean bean) {
         try {
             bean.setObjeto(getGsSolicitudRemoto().consultar(bean.getObjeto().getId()));
@@ -145,7 +159,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void guardar(GsSolicitudBean bean) {
         //2020-03-25 jyperez
         try {
@@ -156,7 +170,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void modificar(GsSolicitudBean bean) {
         try {
 //            bean.auditoriaModificar(bean.getObjeto());
@@ -166,7 +180,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void borrar(GsSolicitudBean bean) {
         try {
             bean.setObjeto(getGsSolicitudRemoto().eliminar(bean.getObjeto().getId()));
@@ -175,7 +189,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void gestionListar(GsSolicitudBean bean) {
         try {
             GsSolicitud solicitud = getGsSolicitudRemoto().consultar(bean.getObjeto().getId());
@@ -183,7 +197,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
                 solicitud.setFechaHoraAtiende(new Date());
                 solicitud.setUsuarioAtiende(bean.getConexion().getUsuario().getUsuarioNombre());
                 solicitud.setEstado(GsSolicitud.ESTADO_GESTION);
-                getGsSolicitudRemoto().actualizar(solicitud);
+                getGsSolicitudRemoto().actualizarEstado(solicitud);
                 //Creación de Gestion
                 GsGestion gestion = new GsGestion();
                 bean.auditoriaGuardar(gestion);
@@ -200,7 +214,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void gestionCrear(GsSolicitudBean bean) {
         try {
             bean.setGsGestion(new GsGestion());
@@ -208,7 +222,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void gestionGuardar(GsSolicitudBean bean) {
         try {
             bean.auditoriaGuardar(bean.getGsGestion());
@@ -216,14 +230,46 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
             bean.getGsGestion().setGsSolicitud(new GsSolicitud(bean.getObjeto().getId()));
             bean.getGsGestion().setId(getGsGestionRemoto().insertar(bean.getGsGestion()));
             if (bean.getGsGestion().getEstado() == GsGestion.ESTADO_EN_TRAMITE
-                    || bean.getGsGestion().getEstado() == GsGestion.ESTADO_NO_TRAMITADO
-                    || bean.getGsGestion().getEstado() == GsGestion.ESTADO_RESUELTO) {
+                    || bean.getGsGestion().getEstado() == GsGestion.ESTADO_NO_TRAMITADO) {
                 GsSolicitud solicitud = bean.getObjeto();
                 solicitud.setFechaHoraFinaliza(new Date());
                 solicitud.setUsuarioFinaliza(bean.getConexion().getUsuario().getUsuarioNombre());
                 solicitud.setEstado(bean.getGsGestion().getEstado());
-                solicitud.setDescripcion(bean.getGsGestion().getDescripcion());
-                getGsSolicitudRemoto().actualizar(solicitud);
+                solicitud.setDescripcion(bean.getGsMensaje().getMensajeLargo());
+                solicitud.setGsMensaje(new GsMensaje(bean.getGsMensaje().getId()));
+                getGsSolicitudRemoto().actualizarEstado(solicitud);
+                //Crear notificacion Correo
+                if (solicitud.getNotificacion() == GsSolicitud.TIPO_NOTIFICACION_EMAIL
+                        || solicitud.getNotificacion() == GsSolicitud.TIPO_NOTIFICACION_AMBOS) {
+                    GsNotificacion notificacion = new GsNotificacion();
+                    notificacion.setTipo(GsNotificacion.TIPO_CORREO);
+                    notificacion.setCorreo(solicitud.getContactoCorreoElectronico());
+                    notificacion.setEstado(GsNotificacion.ESTADO_CREADO);
+                    notificacion.setGsSolicitudesId(new GsSolicitud(solicitud.getId()));
+                    notificacion.setEncabezado(bean.getGsMensaje().getEncabezado());
+                    notificacion.setDetalle(bean.getGsMensaje().getMensajeLargo());
+                    notificacion.setFechaHoraCrea(new Date());
+                    getGsNotificacionRemoto().insertar(notificacion);
+                }
+                //Crear notificacion SMS
+                if (solicitud.getNotificacion() == GsSolicitud.TIPO_NOTIFICACION_SMS
+                        || solicitud.getNotificacion() == GsSolicitud.TIPO_NOTIFICACION_AMBOS) {
+                    GsNotificacion notificacion = new GsNotificacion();
+                    notificacion.setTipo(GsNotificacion.TIPO_SMS);
+                    notificacion.setCelular(
+                            solicitud.getContactoCelular()
+                                    .replace("(", "")
+                                    .replace(")", "")
+                                    .replace("-", "")
+                                    .replace(" ", "")
+                    );
+                    notificacion.setEstado(GsNotificacion.ESTADO_CREADO);
+                    notificacion.setGsSolicitudesId(new GsSolicitud(solicitud.getId()));
+                    notificacion.setEncabezado(bean.getGsMensaje().getEncabezado());
+                    notificacion.setDetalle(bean.getGsMensaje().getMensajeLargo());
+                    notificacion.setFechaHoraCrea(new Date());
+                    getGsNotificacionRemoto().insertar(notificacion);
+                }
             }
             bean.addMensaje("Se creo un registro de manera exitosa");
             //Cargar nuevamente la gestión
@@ -235,60 +281,59 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void reasignacionCrear(GsSolicitudBean bean) {
         try {
-            
-       } catch (Exception e) {
+
+        } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void reasignacionGuardar(GsSolicitudBean bean) {
         try {
             if (bean.getObjeto().getEstado() == GsSolicitud.ESTADO_EN_TRAMITE) {
                 bean.addError("Esta solicitud esta EN TRAMITE, por lo cual no se puede reasignar");
-            }else if (bean.getGsGestion().getEstado() == GsGestion.ESTADO_NO_TRAMITADO) {
+            } else if (bean.getGsGestion().getEstado() == GsGestion.ESTADO_NO_TRAMITADO) {
                 bean.addError("Esta solicitud esta NO TRAMITADO, por lo cual no se puede reasignar");
-            }else if (bean.getGsGestion().getEstado() == GsGestion.ESTADO_RESUELTO) {
-                bean.addError("Esta solicitud esta RESUELTO, por lo cual no se puede reasignar");
-            }else{
+            } else {
                 //Consultar nueva asignación
                 GsZona zona = getGsZonaRemoto().consultar(bean.getObjeto().getGsZona().getId());
-                GsAsignacionUsuario asignacion = getGsSolicitudRemoto().proximaAsignacion(bean.getObjeto().getTipo(), zona.getUbicacion().getId());
-                if(asignacion != null){
-                    if(bean.getObjeto().getUsuario().getId() == asignacion.getUsuarioId()){
-                        asignacion = getGsSolicitudRemoto().proximaAsignacion(bean.getObjeto().getTipo(), zona.getUbicacion().getId());
-                    }
+                try {
+                    GsAsignacionUsuario asignacion = getGsSolicitudRemoto().proximaAsignacion(bean.getObjeto().getTipo(), zona.getUbicacion().getId());
                     bean.getObjeto().setUsuario(new Usuario(asignacion.getUsuarioId()));
                     bean.getObjeto().setGsZona(new GsZona(asignacion.getZonasId()));
+                    bean.getObjeto().setUsuarioReasigna(bean.getConexion().getUsuario().getUsuarioNombre());
+                    bean.getObjeto().setFechaHoraReasigna(new Date());
                     //Guardar cambio
-                    getGsSolicitudRemoto().actualizar(bean.getObjeto());
+                    getGsSolicitudRemoto().actualizarEstado(bean.getObjeto());
                     GsGestion gestion = new GsGestion();
                     bean.auditoriaGuardar(gestion);
-                    gestion.setEstado(GsGestion.ESTADO_GESTION);
+                    gestion.setEstado(GsGestion.ESTADO_REASIGNADO);
                     gestion.setUsuario(bean.getConexion().getUsuario());
                     gestion.setGsSolicitud(new GsSolicitud(bean.getObjeto().getId()));
-                    gestion.setDescripcion("Reasignación de caso");
+                    GsZona zonaAsignada = getGsZonaRemoto().consultar(asignacion.getZonasId());
+                    Usuario usuarioAsignado = getUsuarioRemoto().consultar(asignacion.getUsuarioId());
+                    gestion.setDescripcion("Reasignación de caso al usuario '" + usuarioAsignado.getUsuarioNombre() + "' de la zona '" + zonaAsignada.getNombre() + "'");
                     getGsGestionRemoto().insertar(gestion);
-                    bean.addMensaje("Caso reasignado exitosamente");
-                }else{
-                    bean.addError("Zona sin usuarios de este tipo para ser asignados");
+                    bean.addMensaje("Caso reasignado exitosamente al usuario '" + usuarioAsignado.getUsuarioNombre() + "' de la zona '" + zonaAsignada.getNombre() + "'");
+                } catch (Exception e) {
+                    bean.addError(e.getMessage());
                 }
             }
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void cargas(GsSolicitudBean bean) {
         try {
-            
+
         } catch (Exception ex) {
             bean.addError(ex.getMessage());
         }
     }
-    
+
     @Override
     public void cargaInial(GsSolicitudBean bean) {
         try {
@@ -298,7 +343,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
             bean.addError(ex.getMessage());
         }
     }
-    
+
     @Override
     public GsSolicitud consultarSolicitud(int id) {
         GsSolicitud solicitud;
@@ -309,5 +354,16 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
         }
         return solicitud;
     }
-    
+
+    @Override
+    public List<GsMensaje> consultarMenajesPorTipoEstado(int tipo, int estado) {
+        List<GsMensaje> listaMensajes;
+        try {
+            listaMensajes = getGsSolicitudRemoto().consultarMensajesPorTipoEstado(tipo, estado);
+        } catch (Exception ex) {
+            listaMensajes = new ArrayList();
+        }
+        return listaMensajes;
+    }
+
 }
