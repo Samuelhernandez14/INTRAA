@@ -19,7 +19,6 @@ import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosas;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaConciliacionRemoto;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -41,10 +40,10 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
 
     @Override
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
-          int cant = 0;
+        int cant = 0;
         try {
             String strQuery = "SELECT COUNT(cmf) FROM CmFacturas cmf ";         
-            strQuery += " WHERE 1 = 1 ";
+            strQuery += " WHERE cmf.empresasId.id = :empresaid  ";
             
             if (paramConsulta.getParametroConsulta1() != null && 
                 paramConsulta.getParametroConsulta2() != null) {
@@ -105,7 +104,10 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
            //validar al menos una glosa en la consulta 
            strQuery += " AND cmf.cmGlosasList IS NOT EMPTY ";
             
-            Query query = getEntityManager().createQuery(strQuery);        
+            Query query = getEntityManager().createQuery(strQuery); 
+            
+            query.setParameter("empresaid", paramConsulta.getEmpresaId());
+            
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
                 query.setParameter("fhInicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
@@ -128,7 +130,7 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
         List<CmFactura> listResult = new ArrayList();
         try {
             String strQuery = "FROM CmFacturas cmf ";
-            strQuery += " WHERE 1 = 1 ";
+            strQuery += " WHERE cmf.empresasId.id = :empresaid ";
             
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
@@ -196,6 +198,8 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
                 strQuery += " cmf.fechaHoraCrea DESC";
             }
             Query query = getEntityManager().createQuery(strQuery);
+           
+            query.setParameter("empresaid", paramConsulta.getEmpresaId());
          
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
@@ -288,7 +292,9 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
     public static CmFactura castEntidadNegocio(CmFacturas neg) {
         CmFactura ent = new CmFactura();
         ent.setId(neg.getId()); 
-        ent.setCmConciliacion(new CmConciliacion(neg.getCmConciliacionesId().getId()));
+        if(neg.getCmConciliacionesId() != null){
+                ent.setCmConciliacion(new CmConciliacion(neg.getCmConciliacionesId().getId()));
+        }
         ent.setNumeroRadicado(neg.getNumeroRadicado());
         ent.setNit(neg.getNit());
         ent.setIps(neg.getIps());
@@ -299,7 +305,7 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
         ent.setRegimen(neg.getRegimen());
         ent.setValorFactura(neg.getValorFactura());
         ent.setEstadoFactura(neg.getEstadoFactura());
-        ent.setMultiusuario(neg.getMultiusuario());
+        ent.setMultiUsuario(neg.getMultiusuario());
         ent.setValorInicialGlosa(neg.getValorInicialGlosa());   
         
         ArrayList<CmGlosa> listaGlosas = new ArrayList<>(); 
@@ -331,7 +337,9 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
     public static CmFacturas castNegocioEntidad(CmFactura ent) {
         CmFacturas neg = new CmFacturas();
         neg.setId(ent.getId());
-        neg.setCmConciliacionesId(new CmConciliaciones(ent.getCmConciliacion().getId()));
+        if(ent.getCmConciliacion() != null){
+                neg.setCmConciliacionesId(new CmConciliaciones(ent.getCmConciliacion().getId()));
+        }
         neg.setNumeroRadicado(ent.getNumeroRadicado());
         neg.setNit(ent.getNit());
         neg.setIps(ent.getIps());
@@ -342,7 +350,7 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
         neg.setRegimen(ent.getRegimen());
         neg.setValorFactura(ent.getValorFactura());
         neg.setEstadoFactura(ent.getEstadoFactura());
-        neg.setMultiusuario(ent.getMultiusuario());
+        neg.setMultiusuario(ent.isMultiUsuario());
         neg.setValorInicialGlosa(ent.getValorInicialGlosa());
         ArrayList<CmGlosas> listaGlosas = new ArrayList<>();
         for (CmGlosa cmGlosa : ent.getListaCmGlosas()) {
@@ -447,6 +455,161 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
          neg.setCmDetallescol(ent.getCmDetallescol());
         return neg;
      }
+
+    @Override
+    public int consultarCantidadListaDetalles(ParamConsulta paramConsulta) throws Exception {
+        int cant = 0;
+        try {
+            String strQuery = "SELECT COUNT(cmd) FROM CmDetalles cmd ";         
+            strQuery += " WHERE cmd.cmFacturasId.id = :facuturaId ";
+
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "numeroRadicado":
+                            strQuery += " AND cmf.numeroRadicado LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "nit":
+                            strQuery += " AND cmf.nit LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "ips":
+                            strQuery += " AND cmf.ips LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "numeroFacturado":
+                            strQuery += " AND cmf.numeroFacturado LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "fechaPrestacion":
+                            strQuery += " AND cmf.fechaPrestacion = " + e.getValue() + " ";
+                            break;
+                        case "tipoContrato":
+                            strQuery += " AND cmf.tipoContrato = " + e.getValue() + " ";
+                            break;
+                        case "regimen":
+                            strQuery += " AND cmf.regimen = " + e.getValue() + " ";
+                            break;
+                        case "valorFactura":
+                            strQuery += " AND cmf.valorFactura = " + e.getValue() + " ";
+                            break;
+                        case "valorInicialGlosa":
+                            strQuery += " AND cmf.valorInicialGlosa = " + e.getValue() + " ";
+                            break;
+                        case "valorPendienteGlosa":
+                            strQuery += " AND cmf.cmGlosasList.valorPendiente = " + e.getValue() + " ";
+                            break;
+                        case "estadoFactura":
+                            strQuery += " AND cmf.estado.estadoFactura = " + e.getValue() + " ";
+                            break;           
+                        case "idGlosa":
+                            strQuery += " AND cmf.cmGlosasList.id = " + e.getValue() + " ";
+                            break;
+                        case "cmDetalleFactura.nombreCompletoAfiliado":
+                            strQuery += "";
+                            break;
+                        case "cmDetalleFactura.documento":
+                            strQuery += "";
+                            break;
+                    }
+                }
+            }        
+            
+            cant = (int) (long)  getEntityManager().createQuery(strQuery).
+                          setParameter("facuturaId", paramConsulta.getParametroConsulta3()).getSingleResult();                
+
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cant;
+    }
+
+    @Override
+    public List<CmDetalle> consultarListaDetalles(ParamConsulta paramConsulta) throws java.lang.Exception {
+        List<CmDetalle> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM CmDetalles cmd ";
+            strQuery += " WHERE cmd.cmFacturasId.id = :facuturaId";
+            
+            
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "numeroRadicado":
+                            strQuery += " AND cmf.numeroRadicado LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "nit":
+                            strQuery += " AND cmf.nit LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "ips":
+                            strQuery += " AND cmf.ips LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "numeroFacturado":
+                            strQuery += " AND cmf.numeroFacturado LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "fechaPrestacion":
+                            strQuery += " AND cmf.fechaPrestacion = " + e.getValue() + " ";
+                            break;
+                        case "tipoContrato":
+                            strQuery += " AND cmf.tipoContrato = " + e.getValue() + " ";
+                            break;
+                        case "regimen":
+                            strQuery += " AND cmf.regimen = " + e.getValue() + " ";
+                            break;
+                        case "valorFactura":
+                            strQuery += " AND cmf.valorFactura = " + e.getValue() + " ";
+                            break;
+                        case "valorInicialGlosa":
+                            strQuery += " AND cmf.valorInicialGlosa = " + e.getValue() + " ";
+                            break;
+                        case "valorPendienteGlosa":
+                            strQuery += " AND cmf.cmGlosasList.valorPendiente = " + e.getValue() + " ";
+                            break;
+                        case "estadoFactura":
+                            strQuery += " AND cmf.estado.estadoFactura = " + e.getValue() + " ";
+                            break;
+                        case "cmDetalleFactura.nombreCompletoAfiliado":
+                            strQuery += "";
+                            break;
+                        case "cmDetalleFactura.documento":
+                            strQuery += "";
+                            break;
+                    }
+                }
+            }
+            
+            
+            strQuery += " ORDER BY ";
+            if (paramConsulta.getOrden() != null) {
+                
+                String order = paramConsulta.getOrden().replace("cmGlosas", "cmGlosasId").
+                                                        replace("gsZona", "gsZonasId");
+                strQuery += " cmd." + order + " "
+                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+            } else {
+                strQuery += " cmd.fechaHoraCrea DESC";
+            }
+            Query query = getEntityManager().createQuery(strQuery);
+         
+            query.setParameter("facuturaId", paramConsulta.getParametroConsulta3());
+             
+            List<CmDetalles> list = query
+                    .setFirstResult(paramConsulta.getPrimerRegistro())
+                    .setMaxResults(paramConsulta.getRegistrosPagina())
+                    .getResultList();
+            for (CmDetalles per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
 
 
 }
