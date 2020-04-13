@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFacturaConciliacionServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -32,7 +33,9 @@ public final class CmFacturaConciliacionBean extends Url {
     private CmFacturaConciliacionServicioIface cmFacturaConciliacionServicio;
     private CmFactura objeto;
     private List<CmFactura> registros;
+    private List<CmDetalle> registrosDetalles;
     private LazyDataModel<CmFactura> lazyRegistro;
+    private LazyDataModel<CmDetalle> lazyDetalles;
 
     private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
     private boolean habilitarBusquedaMuliUsuario;
@@ -135,22 +138,45 @@ public final class CmFacturaConciliacionBean extends Url {
     public void setHabilitarBusquedaMuliUsuario(boolean habilitarBusquedaMuliUsuario) {
         this.habilitarBusquedaMuliUsuario = habilitarBusquedaMuliUsuario;
     }
-    
 
+    public List<CmDetalle> getRegistrosDetalles() {
+        return registrosDetalles;
+    }
+
+    public void setRegistrosDetalles(List<CmDetalle> registrosDetalles) {
+        this.registrosDetalles = registrosDetalles;
+    }
+
+    public LazyDataModel<CmDetalle> getLazyDetalles() {
+        return lazyDetalles;
+    }
+
+    public void setLazyDetalles(LazyDataModel<CmDetalle> lazyDetalles) {
+        this.lazyDetalles = lazyDetalles;
+    }
+    
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
         procesoFinal();
     }
 
     public void refrescar() {
-        super.setAccion(Url.ACCION_LISTAR);
+        super.setDoAccion(Url.ACCION_LISTAR);
+        getCmFacturaConciliacionServicio().Accion(this);
+    }
+    
+    public void refrescarDetalles() {
+        super.setAccion(Url.ACCION_ADICIONAL_1);
+        super.setDoAccion(ACCION_LISTAR);
         getCmFacturaConciliacionServicio().Accion(this);
     }
 
-    public void ver(int _id) {
+    public void verDetalles(int _id) {
         getObjeto().setId(_id);
-        super.setAccion(ACCION_VER);
+        super.setAccion(ACCION_ADICIONAL_1);
+        super.setDoAccion(ACCION_VER);
         getCmFacturaConciliacionServicio().Accion(this);
+        inicializarTableDetalles(_id);
         RequestContext.getCurrentInstance().update("frmVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
         procesoFinal();
@@ -264,6 +290,42 @@ public final class CmFacturaConciliacionBean extends Url {
             }
         }
         generarMensajes();
+    }
+    
+    public void inicializarTableDetalles(Integer idFactura){
+        
+        super.getParamConsulta().setParametroConsulta3(idFactura);
+         lazyDetalles = new LazyDataModel<CmDetalle>() {
+                private List<CmDetalle> lista;
+                @Override
+                public List<CmDetalle> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                    getParamConsulta().setPrimerRegistro(primerRegistro);
+                    getParamConsulta().setRegistrosPagina(registrosPagina);
+                    getParamConsulta().setOrden(orden);
+                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setFiltros(filtros);
+                    refrescarDetalles();
+                    lista = getRegistrosDetalles();
+                    setRowCount(getParamConsulta().getCantidadRegistros());
+                    return lista;
+                }
+
+                @Override
+                public Object getRowKey(CmDetalle caso) {
+                    return caso.getId();
+                }
+
+                @Override
+                public CmDetalle getRowData(String personaId) {
+                    Integer id = Integer.valueOf(personaId);
+                    for (CmDetalle cmDetalle : lista) {
+                        if (id.equals(cmDetalle.getId())) {
+                            return cmDetalle;
+                        }
+                    }
+                    return null;
+                }
+            };
     }
     
     public void habilitarBusquedaUsuarioMultiple(){

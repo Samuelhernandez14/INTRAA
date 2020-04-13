@@ -49,7 +49,6 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                     listar(bean);
                     break;
                 case Url.ACCION_VER:
-                    ver(bean);
                     break;
                 case Url.ACCION_CREAR:          
                     break;
@@ -62,7 +61,15 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                 case Url.ACCION_BORRAR:
 
                     break;
-                case Url.ACCION_ADICIONAL_1:
+                 case Url.ACCION_ADICIONAL_1:   
+                    switch (bean.getDoAccion()) {
+                          case Url.ACCION_VER:
+                              ver(bean);
+                            break;
+                            case Url.ACCION_LISTAR:
+                              listarDetalles(bean);
+                            break;
+                    }
                     break;
                 case Url.ACCION_ADICIONAL_2:
                     break;
@@ -80,6 +87,15 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
         try {
             bean.getParamConsulta().setCantidadRegistros(getCmFacturaConciliacionRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistros(getCmFacturaConciliacionRemoto().consultarLista(bean.getParamConsulta()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void listarDetalles(CmFacturaConciliacionBean bean) {
+        try {
+            bean.getParamConsulta().setCantidadRegistros(getCmFacturaConciliacionRemoto().consultarCantidadListaDetalles(bean.getParamConsulta()));
+            bean.setRegistrosDetalles(getCmFacturaConciliacionRemoto().consultarListaDetalles(bean.getParamConsulta()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

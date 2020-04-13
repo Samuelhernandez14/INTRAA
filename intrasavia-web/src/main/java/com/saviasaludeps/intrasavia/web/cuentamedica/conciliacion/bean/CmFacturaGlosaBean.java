@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFacturaGlosaServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -31,7 +32,9 @@ public final class CmFacturaGlosaBean extends Url {
     private CmFacturaGlosaServicioIface cmFacturaGlosaServicio;
     private CmFactura objeto;
     private List<CmFactura> registros;
+    private List<CmDetalle> registrosDetalles;
     private LazyDataModel<CmFactura> lazyRegistro;
+    private LazyDataModel<CmDetalle> lazyDetalles;
 
     private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
     private boolean habilitarBusquedaMuliUsuario;
@@ -45,9 +48,7 @@ public final class CmFacturaGlosaBean extends Url {
         } else {
             super.setModulo(mod);
             lazyRegistro = new LazyDataModel<CmFactura>() {
-
                 private List<CmFactura> lista;
-
                 @Override
                 public List<CmFactura> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
@@ -110,6 +111,24 @@ public final class CmFacturaGlosaBean extends Url {
         this.lazyRegistro = lazyRegistro;
     }
 
+    public List<CmDetalle> getRegistrosDetalles() {
+        return registrosDetalles;
+    }
+
+    public void setRegistrosDetalles(List<CmDetalle> registrosDetalles) {
+        this.registrosDetalles = registrosDetalles;
+    }
+
+    public LazyDataModel<CmDetalle> getLazyDetalles() {
+        return lazyDetalles;
+    }
+
+    public void setLazyDetalles(LazyDataModel<CmDetalle> lazyDetalles) {
+        this.lazyDetalles = lazyDetalles;
+    }
+    
+    
+    
     public List<CmFactura> getRegistros() {
         return registros;
     }
@@ -138,98 +157,49 @@ public final class CmFacturaGlosaBean extends Url {
         super.setAccion(Url.ACCION_LISTAR);
         procesoFinal();
     }
+    
+    public void refrescarDetalles() {
+        super.setAccion(Url.ACCION_ADICIONAL_1);
+        super.setDoAccion(ACCION_LISTAR);
+        getCmFacturaGlosaServicio().Accion(this);
+    }
 
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getCmFacturaGlosaServicio().Accion(this);
     }
-
-    public void ver(int _id) {
+    
+    public void verDetalles(int _id) {
         getObjeto().setId(_id);
-        super.setAccion(ACCION_VER);
+        super.setAccion(ACCION_ADICIONAL_1);
+        super.setDoAccion(ACCION_VER);
         getCmFacturaGlosaServicio().Accion(this);
+        inicializarTableDetalles(_id);
         RequestContext.getCurrentInstance().update("frmVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
         procesoFinal();
     }
-
-    public void crear() {
-
-        super.setAccion(ACCION_CREAR);
-        getCmFacturaGlosaServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrear");
-        RequestContext.getCurrentInstance().update("frmCrear");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
-        procesoFinal();
-    }
-
-    public void guardar() {
-        super.setAccion(ACCION_GUARDAR);
-        getCmFacturaGlosaServicio().Accion(this);
-        if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
-        }
-    }
-
-    public void editar(int id) {
-        getObjeto().setId(id);
-        super.setAccion(ACCION_EDITAR);
-        getCmFacturaGlosaServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
-        procesoFinal();
-    }
-
-    public void modificar() {
-        super.setAccion(ACCION_MODIFICAR);
-        getCmFacturaGlosaServicio().Accion(this);
-        if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
-        }
-        procesoFinal();
-    }
-
-    public void borrar(int id) {
-        getObjeto().setId(id);
-        super.setAccion(ACCION_BORRAR);
-        getCmFacturaGlosaServicio().Accion(this);
-        procesoFinal();
-    }
-
-    public void gestionar(int id) {
+    
+    public void verGlosas(int _id) {
+        getObjeto().setId(_id);
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_LISTAR);
-        getObjeto().setId(id);
         getCmFacturaGlosaServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmGestionar");
-        RequestContext.getCurrentInstance().update("frmGestionar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoGestionar').show()");
+        RequestContext.getCurrentInstance().update("frmVer");
+        RequestContext.getCurrentInstance().execute("PF('dialogoVerGlosas').show()");
         procesoFinal();
     }
-
-    public void crearGestion() {
-       
+    public void verRespuestaGlosa(int _id) {
+        getObjeto().setId(_id);
         super.setAccion(ACCION_ADICIONAL_2);
-        super.setDoAccion(ACCION_CREAR);
+        super.setDoAccion(ACCION_VER);
         getCmFacturaGlosaServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrearGestion");
-        RequestContext.getCurrentInstance().update("frmCrearGestion");
-
+        RequestContext.getCurrentInstance().update("frmVerRespuestasGlosa");
+        RequestContext.getCurrentInstance().execute("PF('dialogoVerRespuestasGlosa').show()");
         procesoFinal();
     }
 
-    public void guardarGestion() {
-        super.setAccion(ACCION_ADICIONAL_2);
-        super.setDoAccion(ACCION_GUARDAR);
-        getCmFacturaGlosaServicio().Accion(this);
-        if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrearGestion').hide();");
-            RequestContext.getCurrentInstance().reset("frmGestionar");
-            RequestContext.getCurrentInstance().update("frmGestionar");
-        }
-        procesoFinal();
-    }
+  
 
     private void procesoFinal() {
         if (!super.isError()) {
@@ -243,7 +213,7 @@ public final class CmFacturaGlosaBean extends Url {
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
                     crearLog(getObjeto().toString());
-                    RequestContext.getCurrentInstance().update("frmSolicitudes");
+                    RequestContext.getCurrentInstance().update("frmGlosas");
                     break;
                 case Url.ACCION_LISTAR:
                     crearLog(getObjeto().toString());
@@ -251,17 +221,52 @@ public final class CmFacturaGlosaBean extends Url {
                 case Url.ACCION_ADICIONAL_2:
                     switch (getDoAccion()) {
                         case Url.ACCION_LISTAR:
-                            crearLog("Gestionar", "Lista de Registro");
+                            crearLog("Buscar Glosas", "Lista de glosas");
                             break;
                         case Url.ACCION_CREAR:
                             crearLog("Crear Gestión", "Creación de Registro");
                             break;
                     }
-                    RequestContext.getCurrentInstance().update("frmSolicitudes");
                     break;
             }
         }
         generarMensajes();
+    }
+    
+    public void inicializarTableDetalles(Integer idFactura){
+        
+        super.getParamConsulta().setParametroConsulta3(idFactura);
+         lazyDetalles = new LazyDataModel<CmDetalle>() {
+                private List<CmDetalle> lista;
+                @Override
+                public List<CmDetalle> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                    getParamConsulta().setPrimerRegistro(primerRegistro);
+                    getParamConsulta().setRegistrosPagina(registrosPagina);
+                    getParamConsulta().setOrden(orden);
+                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setFiltros(filtros);
+                    refrescarDetalles();
+                    lista = getRegistrosDetalles();
+                    setRowCount(getParamConsulta().getCantidadRegistros());
+                    return lista;
+                }
+
+                @Override
+                public Object getRowKey(CmDetalle caso) {
+                    return caso.getId();
+                }
+
+                @Override
+                public CmDetalle getRowData(String personaId) {
+                    Integer id = Integer.valueOf(personaId);
+                    for (CmDetalle cmDetalle : lista) {
+                        if (id.equals(cmDetalle.getId())) {
+                            return cmDetalle;
+                        }
+                    }
+                    return null;
+                }
+            };
     }
     
     public void habilitarBusquedaUsuarioMultiple(){
