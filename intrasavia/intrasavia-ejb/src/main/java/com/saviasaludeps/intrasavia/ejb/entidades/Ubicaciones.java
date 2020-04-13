@@ -9,7 +9,6 @@ import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.Basic;
-import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -30,7 +29,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author Admin}
  */
 @Entity
 @Table(name = "ubicaciones")
@@ -51,7 +50,8 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Ubicaciones.findByFechaHoraCrea", query = "SELECT u FROM Ubicaciones u WHERE u.fechaHoraCrea = :fechaHoraCrea")
     , @NamedQuery(name = "Ubicaciones.findByUsuarioModifica", query = "SELECT u FROM Ubicaciones u WHERE u.usuarioModifica = :usuarioModifica")
     , @NamedQuery(name = "Ubicaciones.findByTerminalModifica", query = "SELECT u FROM Ubicaciones u WHERE u.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "Ubicaciones.findByFechaHoraModifica", query = "SELECT u FROM Ubicaciones u WHERE u.fechaHoraModifica = :fechaHoraModifica")})
+    , @NamedQuery(name = "Ubicaciones.findByFechaHoraModifica", query = "SELECT u FROM Ubicaciones u WHERE u.fechaHoraModifica = :fechaHoraModifica")
+    , @NamedQuery(name = "Ubicaciones.findByCobertura", query = "SELECT u FROM Ubicaciones u WHERE u.cobertura = :cobertura")})
 public class Ubicaciones implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -110,20 +110,8 @@ public class Ubicaciones implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
-    private List<Sedes> sedesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
-    private List<Proveedores> proveedoresList;
-    @OneToMany(mappedBy = "ubicacionesId")
-    private List<FeProveedores> feProveedoresList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
-    private List<GsZonas> gsZonasList;
-    @OneToMany(mappedBy = "residenciaUbicacionesId")
-    private List<GsAfiliados> gsAfiliadosList;
-    @OneToMany(mappedBy = "atencionUbicacionesId")
-    private List<GsAfiliados> gsAfiliadosList1;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
-    private List<Empresas> empresasList;
+    @Column(name = "cobertura")
+    private Boolean cobertura;
     @OneToMany(mappedBy = "ubicacionesId")
     private List<Ubicaciones> ubicacionesList;
     @JoinColumn(name = "ubicaciones_id", referencedColumnName = "id")
@@ -269,67 +257,12 @@ public class Ubicaciones implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
-    @XmlTransient
-    public List<Sedes> getSedesList() {
-        return sedesList;
+    public Boolean getCobertura() {
+        return cobertura;
     }
 
-    public void setSedesList(List<Sedes> sedesList) {
-        this.sedesList = sedesList;
-    }
-
-    @XmlTransient
-    public List<Proveedores> getProveedoresList() {
-        return proveedoresList;
-    }
-
-    public void setProveedoresList(List<Proveedores> proveedoresList) {
-        this.proveedoresList = proveedoresList;
-    }
-
-    @XmlTransient
-    public List<FeProveedores> getFeProveedoresList() {
-        return feProveedoresList;
-    }
-
-    public void setFeProveedoresList(List<FeProveedores> feProveedoresList) {
-        this.feProveedoresList = feProveedoresList;
-    }
-
-    @XmlTransient
-    public List<GsZonas> getGsZonasList() {
-        return gsZonasList;
-    }
-
-    public void setGsZonasList(List<GsZonas> gsZonasList) {
-        this.gsZonasList = gsZonasList;
-    }
-
-    @XmlTransient
-    public List<GsAfiliados> getGsAfiliadosList() {
-        return gsAfiliadosList;
-    }
-
-    public void setGsAfiliadosList(List<GsAfiliados> gsAfiliadosList) {
-        this.gsAfiliadosList = gsAfiliadosList;
-    }
-
-    @XmlTransient
-    public List<GsAfiliados> getGsAfiliadosList1() {
-        return gsAfiliadosList1;
-    }
-
-    public void setGsAfiliadosList1(List<GsAfiliados> gsAfiliadosList1) {
-        this.gsAfiliadosList1 = gsAfiliadosList1;
-    }
-
-    @XmlTransient
-    public List<Empresas> getEmpresasList() {
-        return empresasList;
-    }
-
-    public void setEmpresasList(List<Empresas> empresasList) {
-        this.empresasList = empresasList;
+    public void setCobertura(Boolean cobertura) {
+        this.cobertura = cobertura;
     }
 
     @XmlTransient
