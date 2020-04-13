@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.ejb.entidades;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
@@ -27,7 +28,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rpalacios
+ * @author Admin}
  */
 @Entity
 @Table(name = "cm_detalles")
@@ -86,30 +87,31 @@ public class CmDetalles implements Serializable {
     @Size(min = 1, max = 300)
     @Column(name = "nombre_servicio")
     private String nombreServicio;
+    // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
     @Basic(optional = false)
     @NotNull
     @Column(name = "valor_total_detalle")
-    private short valorTotalDetalle;
+    private BigDecimal valorTotalDetalle;
     @Basic(optional = false)
     @NotNull
     @Column(name = "valor_copago")
-    private short valorCopago;
+    private BigDecimal valorCopago;
     @Basic(optional = false)
     @NotNull
     @Column(name = "valor_facturado")
-    private short valorFacturado;
+    private BigDecimal valorFacturado;
     @Basic(optional = false)
     @NotNull
     @Column(name = "valor_pagado")
-    private short valorPagado;
+    private BigDecimal valorPagado;
     @Basic(optional = false)
     @NotNull
     @Column(name = "valor_pendiente")
-    private short valorPendiente;
+    private BigDecimal valorPendiente;
     @Basic(optional = false)
     @NotNull
     @Column(name = "valor_aceptado_ips")
-    private short valorAceptadoIps;
+    private BigDecimal valorAceptadoIps;
     @Basic(optional = false)
     @NotNull
     @Lob
@@ -131,18 +133,12 @@ public class CmDetalles implements Serializable {
     @Column(name = "fecha_hora_crea")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraCrea;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 45)
+    @Size(max = 45)
     @Column(name = "usuario_modifica")
     private String usuarioModifica;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 45)
+    @Size(max = 45)
     @Column(name = "terminal_modifica")
     private String terminalModifica;
-    @Basic(optional = false)
-    @NotNull
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
@@ -165,7 +161,7 @@ public class CmDetalles implements Serializable {
         this.id = id;
     }
 
-    public CmDetalles(Integer id, String tipoDocumento, String documento, String nombreCompletoAfiliado, String codigoServicio, String nombreServicio, short valorTotalDetalle, short valorCopago, short valorFacturado, short valorPagado, short valorPendiente, short valorAceptadoIps, String observacion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea, String usuarioModifica, String terminalModifica, Date fechaHoraModifica, String cmDetallescol) {
+    public CmDetalles(Integer id, String tipoDocumento, String documento, String nombreCompletoAfiliado, String codigoServicio, String nombreServicio, BigDecimal valorTotalDetalle, BigDecimal valorCopago, BigDecimal valorFacturado, BigDecimal valorPagado, BigDecimal valorPendiente, BigDecimal valorAceptadoIps, String observacion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea, String cmDetallescol) {
         this.id = id;
         this.tipoDocumento = tipoDocumento;
         this.documento = documento;
@@ -182,9 +178,6 @@ public class CmDetalles implements Serializable {
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
         this.fechaHoraCrea = fechaHoraCrea;
-        this.usuarioModifica = usuarioModifica;
-        this.terminalModifica = terminalModifica;
-        this.fechaHoraModifica = fechaHoraModifica;
         this.cmDetallescol = cmDetallescol;
     }
 
@@ -236,51 +229,51 @@ public class CmDetalles implements Serializable {
         this.nombreServicio = nombreServicio;
     }
 
-    public short getValorTotalDetalle() {
+    public BigDecimal getValorTotalDetalle() {
         return valorTotalDetalle;
     }
 
-    public void setValorTotalDetalle(short valorTotalDetalle) {
+    public void setValorTotalDetalle(BigDecimal valorTotalDetalle) {
         this.valorTotalDetalle = valorTotalDetalle;
     }
 
-    public short getValorCopago() {
+    public BigDecimal getValorCopago() {
         return valorCopago;
     }
 
-    public void setValorCopago(short valorCopago) {
+    public void setValorCopago(BigDecimal valorCopago) {
         this.valorCopago = valorCopago;
     }
 
-    public short getValorFacturado() {
+    public BigDecimal getValorFacturado() {
         return valorFacturado;
     }
 
-    public void setValorFacturado(short valorFacturado) {
+    public void setValorFacturado(BigDecimal valorFacturado) {
         this.valorFacturado = valorFacturado;
     }
 
-    public short getValorPagado() {
+    public BigDecimal getValorPagado() {
         return valorPagado;
     }
 
-    public void setValorPagado(short valorPagado) {
+    public void setValorPagado(BigDecimal valorPagado) {
         this.valorPagado = valorPagado;
     }
 
-    public short getValorPendiente() {
+    public BigDecimal getValorPendiente() {
         return valorPendiente;
     }
 
-    public void setValorPendiente(short valorPendiente) {
+    public void setValorPendiente(BigDecimal valorPendiente) {
         this.valorPendiente = valorPendiente;
     }
 
-    public short getValorAceptadoIps() {
+    public BigDecimal getValorAceptadoIps() {
         return valorAceptadoIps;
     }
 
-    public void setValorAceptadoIps(short valorAceptadoIps) {
+    public void setValorAceptadoIps(BigDecimal valorAceptadoIps) {
         this.valorAceptadoIps = valorAceptadoIps;
     }
 

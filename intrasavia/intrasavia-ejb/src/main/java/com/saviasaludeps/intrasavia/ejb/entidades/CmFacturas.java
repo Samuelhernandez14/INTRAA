@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.ejb.entidades;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.Basic;
@@ -30,7 +31,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author Admin}
  */
 @Entity
 @Table(name = "cm_facturas")
@@ -103,10 +104,11 @@ public class CmFacturas implements Serializable {
     @Size(min = 1, max = 20)
     @Column(name = "regimen")
     private String regimen;
+    // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
     @Basic(optional = false)
     @NotNull
     @Column(name = "valor_factura")
-    private short valorFactura;
+    private BigDecimal valorFactura;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 20)
@@ -119,7 +121,7 @@ public class CmFacturas implements Serializable {
     @Basic(optional = false)
     @NotNull
     @Column(name = "valor_inicial_glosa")
-    private short valorInicialGlosa;
+    private BigDecimal valorInicialGlosa;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 45)
@@ -135,30 +137,27 @@ public class CmFacturas implements Serializable {
     @Column(name = "fecha_hora_crea")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraCrea;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 45)
+    @Size(max = 45)
     @Column(name = "usuario_modifica")
     private String usuarioModifica;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 45)
+    @Size(max = 45)
     @Column(name = "terminal_modifica")
     private String terminalModifica;
-    @Basic(optional = false)
-    @NotNull
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmFacturasId")
-    private List<CmGlosaRespuestas> cmGlosaRespuestasList;
-    @JoinColumn(name = "cm_conciliaciones_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
-    private CmConciliaciones cmConciliacionesId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmFacturasId")
     private List<CmGlosas> cmGlosasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmFacturasId")
     private List<CmDetalles> cmDetallesList;
+    @JoinColumn(name = "cm_conciliaciones_id", referencedColumnName = "id")
+    @ManyToOne
+    private CmConciliaciones cmConciliacionesId;
+    @JoinColumn(name = "empresas_id", referencedColumnName = "id")
+    @ManyToOne(optional = false)
+    private Empresas empresasId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmFacturasId")
+    private List<CmGlosaRespuestas> cmGlosaRespuestasList;
 
     public CmFacturas() {
     }
@@ -167,7 +166,7 @@ public class CmFacturas implements Serializable {
         this.id = id;
     }
 
-    public CmFacturas(Integer id, int numeroRadicado, String nit, String ips, String numeroFacturado, Date fechaRadicacion, Date fechaPrestacion, String tipoContrato, String regimen, short valorFactura, String estadoFactura, boolean multiusuario, short valorInicialGlosa, String usuarioCrea, String terminalCrea, Date fechaHoraCrea, String usuarioModifica, String terminalModifica, Date fechaHoraModifica) {
+    public CmFacturas(Integer id, int numeroRadicado, String nit, String ips, String numeroFacturado, Date fechaRadicacion, Date fechaPrestacion, String tipoContrato, String regimen, BigDecimal valorFactura, String estadoFactura, boolean multiusuario, BigDecimal valorInicialGlosa, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.numeroRadicado = numeroRadicado;
         this.nit = nit;
@@ -184,9 +183,6 @@ public class CmFacturas implements Serializable {
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
         this.fechaHoraCrea = fechaHoraCrea;
-        this.usuarioModifica = usuarioModifica;
-        this.terminalModifica = terminalModifica;
-        this.fechaHoraModifica = fechaHoraModifica;
     }
 
     public Integer getId() {
@@ -261,11 +257,11 @@ public class CmFacturas implements Serializable {
         this.regimen = regimen;
     }
 
-    public short getValorFactura() {
+    public BigDecimal getValorFactura() {
         return valorFactura;
     }
 
-    public void setValorFactura(short valorFactura) {
+    public void setValorFactura(BigDecimal valorFactura) {
         this.valorFactura = valorFactura;
     }
 
@@ -285,11 +281,11 @@ public class CmFacturas implements Serializable {
         this.multiusuario = multiusuario;
     }
 
-    public short getValorInicialGlosa() {
+    public BigDecimal getValorInicialGlosa() {
         return valorInicialGlosa;
     }
 
-    public void setValorInicialGlosa(short valorInicialGlosa) {
+    public void setValorInicialGlosa(BigDecimal valorInicialGlosa) {
         this.valorInicialGlosa = valorInicialGlosa;
     }
 
@@ -342,23 +338,6 @@ public class CmFacturas implements Serializable {
     }
 
     @XmlTransient
-    public List<CmGlosaRespuestas> getCmGlosaRespuestasList() {
-        return cmGlosaRespuestasList;
-    }
-
-    public void setCmGlosaRespuestasList(List<CmGlosaRespuestas> cmGlosaRespuestasList) {
-        this.cmGlosaRespuestasList = cmGlosaRespuestasList;
-    }
-
-    public CmConciliaciones getCmConciliacionesId() {
-        return cmConciliacionesId;
-    }
-
-    public void setCmConciliacionesId(CmConciliaciones cmConciliacionesId) {
-        this.cmConciliacionesId = cmConciliacionesId;
-    }
-
-    @XmlTransient
     public List<CmGlosas> getCmGlosasList() {
         return cmGlosasList;
     }
@@ -374,6 +353,31 @@ public class CmFacturas implements Serializable {
 
     public void setCmDetallesList(List<CmDetalles> cmDetallesList) {
         this.cmDetallesList = cmDetallesList;
+    }
+
+    public CmConciliaciones getCmConciliacionesId() {
+        return cmConciliacionesId;
+    }
+
+    public void setCmConciliacionesId(CmConciliaciones cmConciliacionesId) {
+        this.cmConciliacionesId = cmConciliacionesId;
+    }
+
+    public Empresas getEmpresasId() {
+        return empresasId;
+    }
+
+    public void setEmpresasId(Empresas empresasId) {
+        this.empresasId = empresasId;
+    }
+
+    @XmlTransient
+    public List<CmGlosaRespuestas> getCmGlosaRespuestasList() {
+        return cmGlosaRespuestasList;
+    }
+
+    public void setCmGlosaRespuestasList(List<CmGlosaRespuestas> cmGlosaRespuestasList) {
+        this.cmGlosaRespuestasList = cmGlosaRespuestasList;
     }
 
     @Override

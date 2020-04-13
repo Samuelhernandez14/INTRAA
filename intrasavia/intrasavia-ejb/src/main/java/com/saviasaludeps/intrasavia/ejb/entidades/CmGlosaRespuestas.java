@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.ejb.entidades;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.Basic;
@@ -31,7 +32,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author Admin}
  */
 @Entity
 @Table(name = "cm_glosa_respuestas")
@@ -56,30 +57,31 @@ public class CmGlosaRespuestas implements Serializable {
     @Basic(optional = false)
     @Column(name = "id")
     private Integer id;
+    // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
     @Basic(optional = false)
     @NotNull
     @Column(name = "valor_cobro_detalle")
-    private short valorCobroDetalle;
+    private BigDecimal valorCobroDetalle;
     @Basic(optional = false)
     @NotNull
     @Column(name = "valor_facturado")
-    private short valorFacturado;
+    private BigDecimal valorFacturado;
     @Basic(optional = false)
     @NotNull
     @Column(name = "valor_pagado")
-    private short valorPagado;
+    private BigDecimal valorPagado;
     @Basic(optional = false)
     @NotNull
     @Column(name = "vaor_pagado_eps")
-    private short vaorPagadoEps;
+    private BigDecimal vaorPagadoEps;
     @Basic(optional = false)
     @NotNull
     @Column(name = "valor_pendiente")
-    private short valorPendiente;
+    private BigDecimal valorPendiente;
     @Basic(optional = false)
     @NotNull
     @Column(name = "valor_aceptado_ips")
-    private short valorAceptadoIps;
+    private BigDecimal valorAceptadoIps;
     @Basic(optional = false)
     @NotNull
     @Lob
@@ -101,11 +103,11 @@ public class CmGlosaRespuestas implements Serializable {
     @Column(name = "fecha_hora_crea")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraCrea;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmGlosaRespuestasId")
+    private List<CmGlosaRespuestaDetalles> cmGlosaRespuestaDetallesList;
     @JoinColumn(name = "cm_facturas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private CmFacturas cmFacturasId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmGlosaRespuestasId")
-    private List<CmGlosaRespuestaDetalles> cmGlosaRespuestaDetallesList;
 
     public CmGlosaRespuestas() {
     }
@@ -114,7 +116,7 @@ public class CmGlosaRespuestas implements Serializable {
         this.id = id;
     }
 
-    public CmGlosaRespuestas(Integer id, short valorCobroDetalle, short valorFacturado, short valorPagado, short vaorPagadoEps, short valorPendiente, short valorAceptadoIps, String observacion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public CmGlosaRespuestas(Integer id, BigDecimal valorCobroDetalle, BigDecimal valorFacturado, BigDecimal valorPagado, BigDecimal vaorPagadoEps, BigDecimal valorPendiente, BigDecimal valorAceptadoIps, String observacion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.valorCobroDetalle = valorCobroDetalle;
         this.valorFacturado = valorFacturado;
@@ -136,51 +138,51 @@ public class CmGlosaRespuestas implements Serializable {
         this.id = id;
     }
 
-    public short getValorCobroDetalle() {
+    public BigDecimal getValorCobroDetalle() {
         return valorCobroDetalle;
     }
 
-    public void setValorCobroDetalle(short valorCobroDetalle) {
+    public void setValorCobroDetalle(BigDecimal valorCobroDetalle) {
         this.valorCobroDetalle = valorCobroDetalle;
     }
 
-    public short getValorFacturado() {
+    public BigDecimal getValorFacturado() {
         return valorFacturado;
     }
 
-    public void setValorFacturado(short valorFacturado) {
+    public void setValorFacturado(BigDecimal valorFacturado) {
         this.valorFacturado = valorFacturado;
     }
 
-    public short getValorPagado() {
+    public BigDecimal getValorPagado() {
         return valorPagado;
     }
 
-    public void setValorPagado(short valorPagado) {
+    public void setValorPagado(BigDecimal valorPagado) {
         this.valorPagado = valorPagado;
     }
 
-    public short getVaorPagadoEps() {
+    public BigDecimal getVaorPagadoEps() {
         return vaorPagadoEps;
     }
 
-    public void setVaorPagadoEps(short vaorPagadoEps) {
+    public void setVaorPagadoEps(BigDecimal vaorPagadoEps) {
         this.vaorPagadoEps = vaorPagadoEps;
     }
 
-    public short getValorPendiente() {
+    public BigDecimal getValorPendiente() {
         return valorPendiente;
     }
 
-    public void setValorPendiente(short valorPendiente) {
+    public void setValorPendiente(BigDecimal valorPendiente) {
         this.valorPendiente = valorPendiente;
     }
 
-    public short getValorAceptadoIps() {
+    public BigDecimal getValorAceptadoIps() {
         return valorAceptadoIps;
     }
 
-    public void setValorAceptadoIps(short valorAceptadoIps) {
+    public void setValorAceptadoIps(BigDecimal valorAceptadoIps) {
         this.valorAceptadoIps = valorAceptadoIps;
     }
 
@@ -216,14 +218,6 @@ public class CmGlosaRespuestas implements Serializable {
         this.fechaHoraCrea = fechaHoraCrea;
     }
 
-    public CmFacturas getCmFacturasId() {
-        return cmFacturasId;
-    }
-
-    public void setCmFacturasId(CmFacturas cmFacturasId) {
-        this.cmFacturasId = cmFacturasId;
-    }
-
     @XmlTransient
     public List<CmGlosaRespuestaDetalles> getCmGlosaRespuestaDetallesList() {
         return cmGlosaRespuestaDetallesList;
@@ -231,6 +225,14 @@ public class CmGlosaRespuestas implements Serializable {
 
     public void setCmGlosaRespuestaDetallesList(List<CmGlosaRespuestaDetalles> cmGlosaRespuestaDetallesList) {
         this.cmGlosaRespuestaDetallesList = cmGlosaRespuestaDetallesList;
+    }
+
+    public CmFacturas getCmFacturasId() {
+        return cmFacturasId;
+    }
+
+    public void setCmFacturasId(CmFacturas cmFacturasId) {
+        this.cmFacturasId = cmFacturasId;
     }
 
     @Override
