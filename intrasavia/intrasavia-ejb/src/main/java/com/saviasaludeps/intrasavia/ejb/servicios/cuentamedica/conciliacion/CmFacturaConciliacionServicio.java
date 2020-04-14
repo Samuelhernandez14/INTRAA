@@ -69,22 +69,22 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
                             strQuery += " AND cmf.fechaPrestacion = " + e.getValue() + " ";
                             break;
                         case "tipoContrato":
-                            strQuery += " AND cmf.tipoContrato = " + e.getValue() + " ";
+                            strQuery += " AND cmf.tipoContrato = '" + e.getValue() + "' ";
                             break;
                         case "regimen":
-                            strQuery += " AND cmf.regimen = " + e.getValue() + " ";
+                            strQuery += " AND cmf.regimen = '" + e.getValue() + "' ";
                             break;
                         case "valorFactura":
-                            strQuery += " AND cmf.valorFactura = " + e.getValue() + " ";
+                            strQuery += " AND cmf.valorFactura LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "valorInicialGlosa":
-                            strQuery += " AND cmf.valorInicialGlosa = " + e.getValue() + " ";
+                            strQuery += " AND cmf.valorInicialGlosa LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "valorPendienteGlosa":
                             strQuery += " AND cmf.cmGlosasList.valorPendiente = " + e.getValue() + " ";
                             break;
                         case "estadoFactura":
-                            strQuery += " AND cmf.estado.estadoFactura = " + e.getValue() + " ";
+                            strQuery += " AND cmf.estadoFactura = '" + e.getValue() + "' ";
                             break;           
                         case "idGlosa":
                             strQuery += " AND cmf.cmGlosasList.id = " + e.getValue() + " ";
@@ -156,22 +156,22 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
                             strQuery += " AND cmf.fechaPrestacion = " + e.getValue() + " ";
                             break;
                         case "tipoContrato":
-                            strQuery += " AND cmf.tipoContrato = " + e.getValue() + " ";
+                            strQuery += " AND cmf.tipoContrato = '" + e.getValue() + "' ";
                             break;
                         case "regimen":
-                            strQuery += " AND cmf.regimen = " + e.getValue() + " ";
+                            strQuery += " AND cmf.regimen = '" + e.getValue() + "' ";
                             break;
                         case "valorFactura":
-                            strQuery += " AND cmf.valorFactura = " + e.getValue() + " ";
+                            strQuery += " AND cmf.valorFactura LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "valorInicialGlosa":
-                            strQuery += " AND cmf.valorInicialGlosa = " + e.getValue() + " ";
+                            strQuery += " AND cmf.valorInicialGlosa LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "valorPendienteGlosa":
                             strQuery += " AND cmf.cmGlosasList.valorPendiente = " + e.getValue() + " ";
                             break;
                         case "estadoFactura":
-                            strQuery += " AND cmf.estado.estadoFactura = " + e.getValue() + " ";
+                            strQuery += " AND cmf.estadoFactura = '" + e.getValue() + "' ";
                             break;
                         case "cmDetalleFactura.nombreCompletoAfiliado":
                             strQuery += "";

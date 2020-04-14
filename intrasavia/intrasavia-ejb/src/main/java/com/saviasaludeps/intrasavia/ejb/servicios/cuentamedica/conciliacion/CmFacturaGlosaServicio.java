@@ -69,22 +69,22 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
                             strQuery += " AND cmf.fechaPrestacion = " + e.getValue() + " ";
                             break;
                         case "tipoContrato":
-                            strQuery += " AND cmf.tipoContrato = " + e.getValue() + " ";
+                            strQuery += " AND cmf.tipoContrato = '" + e.getValue() + "' ";
                             break;
                         case "regimen":
-                            strQuery += " AND cmf.regimen = " + e.getValue() + " ";
+                            strQuery += " AND cmf.regimen = '" + e.getValue() + "' ";
                             break;
                         case "valorFactura":
-                            strQuery += " AND cmf.valorFactura = " + e.getValue() + " ";
+                            strQuery += " AND cmf.valorFactura = " + e.getValue() + "%' ";
                             break;
                         case "valorInicialGlosa":
-                            strQuery += " AND cmf.valorInicialGlosa = " + e.getValue() + " ";
+                            strQuery += " AND cmf.valorInicialGlosa = " + e.getValue() + "%' ";
                             break;
                         case "valorPendienteGlosa":
                             strQuery += " AND cmf.cmGlosasList.valorPendiente = " + e.getValue() + " ";
                             break;
                         case "estadoFactura":
-                            strQuery += " AND cmf.estado.estadoFactura = " + e.getValue() + " ";
+                            strQuery += " AND cmf.estadoFactura = '" + e.getValue() + "' ";
                             break;
                         case "cmDetalleFactura.nombreCompletoAfiliado":
                             strQuery += "";
@@ -126,7 +126,7 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
     public List<CmFactura> consultarLista(ParamConsulta paramConsulta) throws Exception {
         List<CmFactura> listResult = new ArrayList();
         try {
-            String strQuery = "FROM CmFacturas cmf ";
+            String strQuery = "FROM CmFacturas cmf ";        
             strQuery += " WHERE cmf.empresasId.id = :empresaid  ";
             
             if (paramConsulta.getParametroConsulta1() != null
@@ -153,22 +153,22 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
                             strQuery += " AND cmf.fechaPrestacion = " + e.getValue() + " ";
                             break;
                         case "tipoContrato":
-                            strQuery += " AND cmf.tipoContrato = " + e.getValue() + " ";
+                            strQuery += " AND cmf.tipoContrato = '" + e.getValue() + "' ";
                             break;
                         case "regimen":
-                            strQuery += " AND cmf.regimen = " + e.getValue() + " ";
+                            strQuery += " AND cmf.regimen = '" + e.getValue() + "' ";
                             break;
                         case "valorFactura":
-                            strQuery += " AND cmf.valorFactura = " + e.getValue() + " ";
+                            strQuery += " AND cmf.valorFactura LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "valorInicialGlosa":
-                            strQuery += " AND cmf.valorInicialGlosa = " + e.getValue() + " ";
+                            strQuery += " AND cmf.valorInicialGlosa LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "valorPendienteGlosa":
                             strQuery += " AND cmf.cmGlosasList.valorPendiente = " + e.getValue() + " ";
                             break;
                         case "estadoFactura":
-                            strQuery += " AND cmf.estado.estadoFactura = " + e.getValue() + " ";
+                            strQuery += " AND cmf.estadoFactura = '" + e.getValue() + "' ";
                             break;
                         case "cmDetalleFactura.nombreCompletoAfiliado":
                             strQuery += "";
@@ -184,7 +184,7 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
             strQuery += " AND cmf.cmGlosasList IS NOT EMPTY ";
             //validar que no tenga conciliaciones
             strQuery += " AND cmf.cmConciliacionesId IS EMPTY ";
-            
+                  
             strQuery += " ORDER BY ";
             if (paramConsulta.getOrden() != null) {
                 
@@ -199,7 +199,7 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
             Query query = getEntityManager().createQuery(strQuery);
             
             query.setParameter("empresaid", paramConsulta.getEmpresaId());
-         
+           
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
                 query.setParameter("fhInicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
