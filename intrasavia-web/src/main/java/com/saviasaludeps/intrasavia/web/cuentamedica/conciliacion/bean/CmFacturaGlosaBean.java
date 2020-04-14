@@ -11,6 +11,7 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFacturaGlosaServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -38,11 +39,14 @@ public final class CmFacturaGlosaBean extends Url {
 
     private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
     private boolean habilitarBusquedaMuliUsuario;
+    
+    private Date fechaMaximaCalendario;
 
     public CmFacturaGlosaBean() {
         this.objeto = new CmFactura();
         Modulo mod = super.validarModulo(Modulo.ID_FACTURA_GLOSAS);
         super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
+        this.fechaMaximaCalendario = new Date();
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
@@ -153,6 +157,14 @@ public final class CmFacturaGlosaBean extends Url {
         this.ubicacionesRecursiva = ubicacionesRecursiva;
     }
 
+    public Date getFechaMaximaCalendario() {
+        return fechaMaximaCalendario;
+    }
+
+    public void setFechaMaximaCalendario(Date fechaMaximaCalendario) {
+        this.fechaMaximaCalendario = fechaMaximaCalendario;
+    }
+    
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
         procesoFinal();
