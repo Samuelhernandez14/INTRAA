@@ -26,8 +26,7 @@ import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
  */
 @Stateless
 @Remote(AfiliadoRemoto.class)
-@Local(AfiliadoLocal.class)
-public class AfiliadoServicio extends GenericoServicio implements AfiliadoLocal, AfiliadoRemoto {
+public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto {
 
     @Override
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {

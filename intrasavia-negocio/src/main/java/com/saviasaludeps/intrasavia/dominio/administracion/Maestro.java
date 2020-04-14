@@ -39,6 +39,9 @@ public class Maestro extends Auditoria {
     public static final String DECISION_RECOBRO = "18";
     public static final String PRESCRIPCION_FORMULA = "19";
     public static final String TIPO_ESTADO_SOLICITUD = "20";
+    
+    //2020-04-13 jyperez Aseguramiento
+    public static final String TIPO_ESTADO_AFILIACION = "21";
 
     private Integer id;
     private String tipo = "";

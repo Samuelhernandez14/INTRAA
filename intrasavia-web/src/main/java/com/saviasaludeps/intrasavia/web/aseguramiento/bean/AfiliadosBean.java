@@ -15,6 +15,7 @@ import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicioIface;
+import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicioImpl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -60,6 +61,8 @@ public class AfiliadosBean extends Url {
     private HashMap<String, Maestro> hashTiposDocumento;
     private List<Maestro> listaTiposGenero;
     private HashMap<String, Maestro> hashTiposGenero;
+    private List<Maestro> listaEstadosAfiliacion;
+    private HashMap<String, Maestro> hashEstadosAfiliacion;
     
     private List<AfAfiliadoNovedades> listaHistorialNovedad;
            
@@ -110,6 +113,7 @@ public class AfiliadosBean extends Url {
 
     @PostConstruct
     public void postConstruct() {
+        //jyperez aca se llama la carga inicial
         getAfiliadosServicio().cargaInial(this);
         super.setAccion(Url.ACCION_LISTAR);
         procesoFinal();
@@ -212,6 +216,9 @@ public class AfiliadosBean extends Url {
     }
 
     public AfiliadosServicioIface getAfiliadosServicio() {
+        if (afiliadoServicio == null) {
+            afiliadoServicio = new AfiliadosServicioImpl();
+        }
         return afiliadoServicio;
     }
 
@@ -292,9 +299,9 @@ public class AfiliadosBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getAfiliadosServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer");
+        /*RequestContext.getCurrentInstance().update("frmVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
-        procesoFinal();
+        procesoFinal();*/
     }
     
     public void verArchivosAnexos(int _id) {
@@ -397,6 +404,34 @@ public class AfiliadosBean extends Url {
 
         }
         generarMensajes();
+    }
+
+    /**
+     * @return the listaEstadosAfiliacion
+     */
+    public List<Maestro> getListaEstadosAfiliacion() {
+        return listaEstadosAfiliacion;
+    }
+
+    /**
+     * @param listaEstadosAfiliacion the listaEstadosAfiliacion to set
+     */
+    public void setListaEstadosAfiliacion(List<Maestro> listaEstadosAfiliacion) {
+        this.listaEstadosAfiliacion = listaEstadosAfiliacion;
+    }
+
+    /**
+     * @return the hashEstadosAfiliacion
+     */
+    public HashMap<String, Maestro> getHashEstadosAfiliacion() {
+        return hashEstadosAfiliacion;
+    }
+
+    /**
+     * @param hashEstadosAfiliacion the hashEstadosAfiliacion to set
+     */
+    public void setHashEstadosAfiliacion(HashMap<String, Maestro> hashEstadosAfiliacion) {
+        this.hashEstadosAfiliacion = hashEstadosAfiliacion;
     }
 
 }

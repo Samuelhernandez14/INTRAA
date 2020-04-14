@@ -21,7 +21,7 @@ import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
 public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServicioIface {
 
     private AfiliadoRemoto getAfiliadoRemotoHistorico() throws Exception {
-        return (AfiliadoRemoto) RemotoEJB.getEJBRemotoHistorico("AfiliadoServicio", AfiliadoRemoto.class.getName());
+        return (AfiliadoRemoto) RemotoEJB.getEJBRemoto("AfiliadoServicio", AfiliadoRemoto.class.getName());
     }
     
     private MaestroRemoto getMaestroRemoto() throws Exception {
@@ -162,10 +162,13 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     @Override
     public void cargaInial(AfiliadosBean bean) {
         try {
+            // jyperez aca cargo las listas maestras
            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO));
            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(Maestro.TIPO_DOCUMENTO));
            bean.setListaTiposGenero(getMaestroRemoto().consultarPorTipo(Maestro.SEXO));
            bean.setHashTiposGenero(getMaestroRemoto().consultarHashPorTipoValor(Maestro.SEXO));
+           bean.setListaEstadosAfiliacion(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_ESTADO_AFILIACION));
+           bean.setHashEstadosAfiliacion(getMaestroRemoto().consultarHashPorTipoValor(Maestro.TIPO_ESTADO_AFILIACION));
         } catch (Exception ex) {
         }
     }
