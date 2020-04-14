@@ -47,7 +47,7 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
             
             if (paramConsulta.getParametroConsulta1() != null && 
                 paramConsulta.getParametroConsulta2() != null) {
-                strQuery += " AND cmf.fechaHoraCrea BETWEEN :fhInicio AND :fhFin ";
+                strQuery += " AND cmf.fechaRadicacion BETWEEN :fhInicio AND :fhFin ";
             }
                
             if (paramConsulta.getFiltros() != null) {
@@ -131,7 +131,7 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
             
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
-                strQuery += " AND cmf.fechaHoraCrea BETWEEN :fhInicio AND :fhFin ";
+                strQuery += " AND cmf.fechaRadicacion BETWEEN :fhInicio AND :fhFin ";
             }
             
             if (paramConsulta.getFiltros() != null) {
