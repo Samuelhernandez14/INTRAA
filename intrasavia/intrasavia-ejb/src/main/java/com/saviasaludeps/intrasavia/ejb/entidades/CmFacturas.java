@@ -147,17 +147,10 @@ public class CmFacturas implements Serializable {
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmFacturasId")
-    private List<CmGlosas> cmGlosasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmFacturasId")
     private List<CmDetalles> cmDetallesList;
-    @JoinColumn(name = "cm_conciliaciones_id", referencedColumnName = "id")
-    @ManyToOne
-    private CmConciliaciones cmConciliacionesId;
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Empresas empresasId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmFacturasId")
-    private List<CmGlosaRespuestas> cmGlosaRespuestasList;
 
     public CmFacturas() {
     }
@@ -338,15 +331,6 @@ public class CmFacturas implements Serializable {
     }
 
     @XmlTransient
-    public List<CmGlosas> getCmGlosasList() {
-        return cmGlosasList;
-    }
-
-    public void setCmGlosasList(List<CmGlosas> cmGlosasList) {
-        this.cmGlosasList = cmGlosasList;
-    }
-
-    @XmlTransient
     public List<CmDetalles> getCmDetallesList() {
         return cmDetallesList;
     }
@@ -355,29 +339,12 @@ public class CmFacturas implements Serializable {
         this.cmDetallesList = cmDetallesList;
     }
 
-    public CmConciliaciones getCmConciliacionesId() {
-        return cmConciliacionesId;
-    }
-
-    public void setCmConciliacionesId(CmConciliaciones cmConciliacionesId) {
-        this.cmConciliacionesId = cmConciliacionesId;
-    }
-
     public Empresas getEmpresasId() {
         return empresasId;
     }
 
     public void setEmpresasId(Empresas empresasId) {
         this.empresasId = empresasId;
-    }
-
-    @XmlTransient
-    public List<CmGlosaRespuestas> getCmGlosaRespuestasList() {
-        return cmGlosaRespuestasList;
-    }
-
-    public void setCmGlosaRespuestasList(List<CmGlosaRespuestas> cmGlosaRespuestasList) {
-        this.cmGlosaRespuestasList = cmGlosaRespuestasList;
     }
 
     @Override

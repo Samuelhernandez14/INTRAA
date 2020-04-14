@@ -40,6 +40,7 @@ import javax.xml.bind.annotation.XmlTransient;
 @NamedQueries({
     @NamedQuery(name = "CmGlosaRespuestas.findAll", query = "SELECT c FROM CmGlosaRespuestas c")
     , @NamedQuery(name = "CmGlosaRespuestas.findById", query = "SELECT c FROM CmGlosaRespuestas c WHERE c.id = :id")
+    , @NamedQuery(name = "CmGlosaRespuestas.findByTipoRespuesta", query = "SELECT c FROM CmGlosaRespuestas c WHERE c.tipoRespuesta = :tipoRespuesta")
     , @NamedQuery(name = "CmGlosaRespuestas.findByValorCobroDetalle", query = "SELECT c FROM CmGlosaRespuestas c WHERE c.valorCobroDetalle = :valorCobroDetalle")
     , @NamedQuery(name = "CmGlosaRespuestas.findByValorFacturado", query = "SELECT c FROM CmGlosaRespuestas c WHERE c.valorFacturado = :valorFacturado")
     , @NamedQuery(name = "CmGlosaRespuestas.findByValorPagado", query = "SELECT c FROM CmGlosaRespuestas c WHERE c.valorPagado = :valorPagado")
@@ -57,6 +58,8 @@ public class CmGlosaRespuestas implements Serializable {
     @Basic(optional = false)
     @Column(name = "id")
     private Integer id;
+    @Column(name = "tipo_respuesta")
+    private Integer tipoRespuesta;
     // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
     @Basic(optional = false)
     @NotNull
@@ -105,9 +108,9 @@ public class CmGlosaRespuestas implements Serializable {
     private Date fechaHoraCrea;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmGlosaRespuestasId")
     private List<CmGlosaRespuestaDetalles> cmGlosaRespuestaDetallesList;
-    @JoinColumn(name = "cm_facturas_id", referencedColumnName = "id")
+    @JoinColumn(name = "cm_detalles_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private CmFacturas cmFacturasId;
+    private CmDetalles cmDetallesId;
 
     public CmGlosaRespuestas() {
     }
@@ -136,6 +139,14 @@ public class CmGlosaRespuestas implements Serializable {
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public Integer getTipoRespuesta() {
+        return tipoRespuesta;
+    }
+
+    public void setTipoRespuesta(Integer tipoRespuesta) {
+        this.tipoRespuesta = tipoRespuesta;
     }
 
     public BigDecimal getValorCobroDetalle() {
@@ -227,12 +238,12 @@ public class CmGlosaRespuestas implements Serializable {
         this.cmGlosaRespuestaDetallesList = cmGlosaRespuestaDetallesList;
     }
 
-    public CmFacturas getCmFacturasId() {
-        return cmFacturasId;
+    public CmDetalles getCmDetallesId() {
+        return cmDetallesId;
     }
 
-    public void setCmFacturasId(CmFacturas cmFacturasId) {
-        this.cmFacturasId = cmFacturasId;
+    public void setCmDetallesId(CmDetalles cmDetallesId) {
+        this.cmDetallesId = cmDetallesId;
     }
 
     @Override

@@ -41,8 +41,10 @@ import javax.xml.bind.annotation.XmlRootElement;
     , @NamedQuery(name = "CmGlosaRespuestaDetalles.findByValorFacturado", query = "SELECT c FROM CmGlosaRespuestaDetalles c WHERE c.valorFacturado = :valorFacturado")
     , @NamedQuery(name = "CmGlosaRespuestaDetalles.findByValorPagado", query = "SELECT c FROM CmGlosaRespuestaDetalles c WHERE c.valorPagado = :valorPagado")
     , @NamedQuery(name = "CmGlosaRespuestaDetalles.findByValorPagadoEps", query = "SELECT c FROM CmGlosaRespuestaDetalles c WHERE c.valorPagadoEps = :valorPagadoEps")
+    , @NamedQuery(name = "CmGlosaRespuestaDetalles.findByPorcentajePagadoEps", query = "SELECT c FROM CmGlosaRespuestaDetalles c WHERE c.porcentajePagadoEps = :porcentajePagadoEps")
     , @NamedQuery(name = "CmGlosaRespuestaDetalles.findByValorPendiente", query = "SELECT c FROM CmGlosaRespuestaDetalles c WHERE c.valorPendiente = :valorPendiente")
     , @NamedQuery(name = "CmGlosaRespuestaDetalles.findByValorAceptadoIps", query = "SELECT c FROM CmGlosaRespuestaDetalles c WHERE c.valorAceptadoIps = :valorAceptadoIps")
+    , @NamedQuery(name = "CmGlosaRespuestaDetalles.findByPorcentajeAceptadoIps", query = "SELECT c FROM CmGlosaRespuestaDetalles c WHERE c.porcentajeAceptadoIps = :porcentajeAceptadoIps")
     , @NamedQuery(name = "CmGlosaRespuestaDetalles.findByUsuarioCrea", query = "SELECT c FROM CmGlosaRespuestaDetalles c WHERE c.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "CmGlosaRespuestaDetalles.findByTerminalCrea", query = "SELECT c FROM CmGlosaRespuestaDetalles c WHERE c.terminalCrea = :terminalCrea")
     , @NamedQuery(name = "CmGlosaRespuestaDetalles.findByFechaHoraCrea", query = "SELECT c FROM CmGlosaRespuestaDetalles c WHERE c.fechaHoraCrea = :fechaHoraCrea")})
@@ -76,6 +78,8 @@ public class CmGlosaRespuestaDetalles implements Serializable {
     @NotNull
     @Column(name = "valor_pagado_eps")
     private BigDecimal valorPagadoEps;
+    @Column(name = "porcentaje_pagado_eps")
+    private BigDecimal porcentajePagadoEps;
     @Basic(optional = false)
     @NotNull
     @Column(name = "valor_pendiente")
@@ -84,6 +88,8 @@ public class CmGlosaRespuestaDetalles implements Serializable {
     @NotNull
     @Column(name = "valor_aceptado_ips")
     private BigDecimal valorAceptadoIps;
+    @Column(name = "porcentaje_aceptado_ips")
+    private BigDecimal porcentajeAceptadoIps;
     @Basic(optional = false)
     @NotNull
     @Lob
@@ -108,9 +114,6 @@ public class CmGlosaRespuestaDetalles implements Serializable {
     @JoinColumn(name = "cm_glosa_respuestas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private CmGlosaRespuestas cmGlosaRespuestasId;
-    @JoinColumn(name = "cm_glosas_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
-    private CmGlosas cmGlosasId;
 
     public CmGlosaRespuestaDetalles() {
     }
@@ -182,6 +185,14 @@ public class CmGlosaRespuestaDetalles implements Serializable {
         this.valorPagadoEps = valorPagadoEps;
     }
 
+    public BigDecimal getPorcentajePagadoEps() {
+        return porcentajePagadoEps;
+    }
+
+    public void setPorcentajePagadoEps(BigDecimal porcentajePagadoEps) {
+        this.porcentajePagadoEps = porcentajePagadoEps;
+    }
+
     public BigDecimal getValorPendiente() {
         return valorPendiente;
     }
@@ -196,6 +207,14 @@ public class CmGlosaRespuestaDetalles implements Serializable {
 
     public void setValorAceptadoIps(BigDecimal valorAceptadoIps) {
         this.valorAceptadoIps = valorAceptadoIps;
+    }
+
+    public BigDecimal getPorcentajeAceptadoIps() {
+        return porcentajeAceptadoIps;
+    }
+
+    public void setPorcentajeAceptadoIps(BigDecimal porcentajeAceptadoIps) {
+        this.porcentajeAceptadoIps = porcentajeAceptadoIps;
     }
 
     public String getObservacion() {
@@ -236,14 +255,6 @@ public class CmGlosaRespuestaDetalles implements Serializable {
 
     public void setCmGlosaRespuestasId(CmGlosaRespuestas cmGlosaRespuestasId) {
         this.cmGlosaRespuestasId = cmGlosaRespuestasId;
-    }
-
-    public CmGlosas getCmGlosasId() {
-        return cmGlosasId;
-    }
-
-    public void setCmGlosasId(CmGlosas cmGlosasId) {
-        this.cmGlosasId = cmGlosasId;
     }
 
     @Override

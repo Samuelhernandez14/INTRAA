@@ -8,7 +8,9 @@ package com.saviasaludeps.intrasavia.ejb.entidades;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 import javax.persistence.Basic;
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -19,12 +21,14 @@ import javax.persistence.Lob;
 import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
@@ -41,6 +45,8 @@ import javax.xml.bind.annotation.XmlRootElement;
     , @NamedQuery(name = "CmDetalles.findByNombreCompletoAfiliado", query = "SELECT c FROM CmDetalles c WHERE c.nombreCompletoAfiliado = :nombreCompletoAfiliado")
     , @NamedQuery(name = "CmDetalles.findByCodigoServicio", query = "SELECT c FROM CmDetalles c WHERE c.codigoServicio = :codigoServicio")
     , @NamedQuery(name = "CmDetalles.findByNombreServicio", query = "SELECT c FROM CmDetalles c WHERE c.nombreServicio = :nombreServicio")
+    , @NamedQuery(name = "CmDetalles.findByRadicadoGlosa", query = "SELECT c FROM CmDetalles c WHERE c.radicadoGlosa = :radicadoGlosa")
+    , @NamedQuery(name = "CmDetalles.findByMotivoGlosa", query = "SELECT c FROM CmDetalles c WHERE c.motivoGlosa = :motivoGlosa")
     , @NamedQuery(name = "CmDetalles.findByValorTotalDetalle", query = "SELECT c FROM CmDetalles c WHERE c.valorTotalDetalle = :valorTotalDetalle")
     , @NamedQuery(name = "CmDetalles.findByValorCopago", query = "SELECT c FROM CmDetalles c WHERE c.valorCopago = :valorCopago")
     , @NamedQuery(name = "CmDetalles.findByValorFacturado", query = "SELECT c FROM CmDetalles c WHERE c.valorFacturado = :valorFacturado")
@@ -52,8 +58,7 @@ import javax.xml.bind.annotation.XmlRootElement;
     , @NamedQuery(name = "CmDetalles.findByFechaHoraCrea", query = "SELECT c FROM CmDetalles c WHERE c.fechaHoraCrea = :fechaHoraCrea")
     , @NamedQuery(name = "CmDetalles.findByUsuarioModifica", query = "SELECT c FROM CmDetalles c WHERE c.usuarioModifica = :usuarioModifica")
     , @NamedQuery(name = "CmDetalles.findByTerminalModifica", query = "SELECT c FROM CmDetalles c WHERE c.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "CmDetalles.findByFechaHoraModifica", query = "SELECT c FROM CmDetalles c WHERE c.fechaHoraModifica = :fechaHoraModifica")
-    , @NamedQuery(name = "CmDetalles.findByCmDetallescol", query = "SELECT c FROM CmDetalles c WHERE c.cmDetallescol = :cmDetallescol")})
+    , @NamedQuery(name = "CmDetalles.findByFechaHoraModifica", query = "SELECT c FROM CmDetalles c WHERE c.fechaHoraModifica = :fechaHoraModifica")})
 public class CmDetalles implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -87,6 +92,11 @@ public class CmDetalles implements Serializable {
     @Size(min = 1, max = 300)
     @Column(name = "nombre_servicio")
     private String nombreServicio;
+    @Column(name = "radicado_glosa")
+    private Integer radicadoGlosa;
+    @Size(max = 20)
+    @Column(name = "motivo_glosa")
+    private String motivoGlosa;
     // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
     @Basic(optional = false)
     @NotNull
@@ -142,17 +152,11 @@ public class CmDetalles implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 45)
-    @Column(name = "cm_detallescol")
-    private String cmDetallescol;
     @JoinColumn(name = "cm_facturas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private CmFacturas cmFacturasId;
-    @JoinColumn(name = "cm_glosas_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
-    private CmGlosas cmGlosasId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmDetallesId")
+    private List<CmGlosaRespuestas> cmGlosaRespuestasList;
 
     public CmDetalles() {
     }
@@ -161,7 +165,7 @@ public class CmDetalles implements Serializable {
         this.id = id;
     }
 
-    public CmDetalles(Integer id, String tipoDocumento, String documento, String nombreCompletoAfiliado, String codigoServicio, String nombreServicio, BigDecimal valorTotalDetalle, BigDecimal valorCopago, BigDecimal valorFacturado, BigDecimal valorPagado, BigDecimal valorPendiente, BigDecimal valorAceptadoIps, String observacion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea, String cmDetallescol) {
+    public CmDetalles(Integer id, String tipoDocumento, String documento, String nombreCompletoAfiliado, String codigoServicio, String nombreServicio, BigDecimal valorTotalDetalle, BigDecimal valorCopago, BigDecimal valorFacturado, BigDecimal valorPagado, BigDecimal valorPendiente, BigDecimal valorAceptadoIps, String observacion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.tipoDocumento = tipoDocumento;
         this.documento = documento;
@@ -178,7 +182,6 @@ public class CmDetalles implements Serializable {
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
         this.fechaHoraCrea = fechaHoraCrea;
-        this.cmDetallescol = cmDetallescol;
     }
 
     public Integer getId() {
@@ -227,6 +230,22 @@ public class CmDetalles implements Serializable {
 
     public void setNombreServicio(String nombreServicio) {
         this.nombreServicio = nombreServicio;
+    }
+
+    public Integer getRadicadoGlosa() {
+        return radicadoGlosa;
+    }
+
+    public void setRadicadoGlosa(Integer radicadoGlosa) {
+        this.radicadoGlosa = radicadoGlosa;
+    }
+
+    public String getMotivoGlosa() {
+        return motivoGlosa;
+    }
+
+    public void setMotivoGlosa(String motivoGlosa) {
+        this.motivoGlosa = motivoGlosa;
     }
 
     public BigDecimal getValorTotalDetalle() {
@@ -333,14 +352,6 @@ public class CmDetalles implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
-    public String getCmDetallescol() {
-        return cmDetallescol;
-    }
-
-    public void setCmDetallescol(String cmDetallescol) {
-        this.cmDetallescol = cmDetallescol;
-    }
-
     public CmFacturas getCmFacturasId() {
         return cmFacturasId;
     }
@@ -349,12 +360,13 @@ public class CmDetalles implements Serializable {
         this.cmFacturasId = cmFacturasId;
     }
 
-    public CmGlosas getCmGlosasId() {
-        return cmGlosasId;
+    @XmlTransient
+    public List<CmGlosaRespuestas> getCmGlosaRespuestasList() {
+        return cmGlosaRespuestasList;
     }
 
-    public void setCmGlosasId(CmGlosas cmGlosasId) {
-        this.cmGlosasId = cmGlosasId;
+    public void setCmGlosaRespuestasList(List<CmGlosaRespuestas> cmGlosaRespuestasList) {
+        this.cmGlosaRespuestasList = cmGlosaRespuestasList;
     }
 
     @Override
