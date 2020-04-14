@@ -51,13 +51,13 @@
                         <p:spacer width="30"/>                        
                         <p:outputLabel value="Radicación Desde"/>
                         <p:spacer width="5"/>
-                        <p:calendar id="fInicial" value="#{cmFacturaConciliacionBean.paramConsulta.parametroConsulta1}" style="width: 115px;" pattern="yyyy-MM-dd">
+                        <p:calendar id="fInicial" value="#{cmFacturaConciliacionBean.paramConsulta.parametroConsulta1}" style="width: 115px;" pattern="yyyy-MM-dd"  yearRange="c-100:c"  navigator="true"  maxdate="#{cmFacturaConciliacionBean.fechaMaximaCalendario}">
                             <p:ajax event="dateSelect" update="tablaRegistros"/>
                         </p:calendar>
                         <p:spacer width="10"/>                        
                         <p:outputLabel value="Radicación Hasta"/>
                         <p:spacer width="5"/>
-                        <p:calendar id="fFinal" value="#{cmFacturaConciliacionBean.paramConsulta.parametroConsulta2}" style="width: 115px;" pattern="yyyy-MM-dd">
+                        <p:calendar id="fFinal" value="#{cmFacturaConciliacionBean.paramConsulta.parametroConsulta2}" style="width: 115px;" pattern="yyyy-MM-dd"  yearRange="c-100:c"  navigator="true" maxdate="#{cmFacturaConciliacionBean.fechaMaximaCalendario}">
                             <p:ajax event="dateSelect" update="tablaRegistros"/>
                         </p:calendar>
                     </f:facet>
@@ -125,6 +125,9 @@
                         <h:outputText value="#{obj.numeroFacturado}" title="#{obj.numeroFacturado}"/>
                     </p:column>
 
+                    <p:column width="120"  headerText="Fecha Radicación" sortBy="#{obj.fechaRadicacion}">
+                        <h:outputText value="#{obj.fechaRadicacion}"/>
+                    </p:column>
                     
                     <p:column width="120"  headerText="Fecha Prestación" sortBy="#{obj.fechaPrestacion}">
                         <h:outputText value="#{obj.fechaPrestacion}"/>
@@ -141,7 +144,7 @@
                         <h:outputText value="#{obj.tipoContrato}"/>
                     </p:column>
 
-                    <p:column width="120" headerText="Regimen" sortBy="#{obj.regimen}" filterBy="#{obj.regimen}">
+                    <p:column width="120" headerText="Régimen" sortBy="#{obj.regimen}" filterBy="#{obj.regimen}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
@@ -199,7 +202,7 @@
                         <h:outputText value="#{obj.cmGlosaUltima.id}" title="#{obj.cmGlosaUltima.id}"/>
                     </p:column>
                     
-                    <p:column width="120" headerText="Nombre Usuario" sortBy="#{obj.cmGlosaUltima.id}" rendered="#{cmFacturaGlosaBean.habilitarBusquedaMuliUsuario}">
+                    <p:column width="120" headerText="Nombre usuario" sortBy="#{obj.cmGlosaUltima.id}" rendered="#{cmFacturaGlosaBean.habilitarBusquedaMuliUsuario}">
                         <h:outputText value="#{obj.cmGlosaUltima.id}" title="#{obj.cmGlosaUltima.id}"/>
                     </p:column>
 
