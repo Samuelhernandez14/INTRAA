@@ -34,6 +34,8 @@ public class CmFactura extends Auditoria {
     private List<CmGlosa> listaCmGlosas;
     private List<CmDetalle> listaCmDetalles;
     private CmGlosa cmGlosaUltima;
+    private String documentoMonoUsuario;
+    private String nombreMonoUsuario;
     
     public CmFactura() {
     }
@@ -192,6 +194,22 @@ public class CmFactura extends Auditoria {
 
     public void setListaCmDetalles(List<CmDetalle> listaCmDetalles) {
         this.listaCmDetalles = listaCmDetalles;
+    }
+
+    public String getDocumentoMonoUsuario() {
+        return documentoMonoUsuario;
+    }
+
+    public void setDocumentoMonoUsuario(String documentoMonoUsuario) {
+        this.documentoMonoUsuario = documentoMonoUsuario;
+    }
+
+    public String getNombreMonoUsuario() {
+        return nombreMonoUsuario;
+    }
+
+    public void setNombreMonoUsuario(String nombreMonoUsuario) {
+        this.nombreMonoUsuario = nombreMonoUsuario;
     }
 
     public CmGlosa getCmGlosaUltima() {
