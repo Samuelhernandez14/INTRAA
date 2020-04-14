@@ -205,12 +205,12 @@
                         <h:outputText value=""/>
                     </p:column>
                     
-                    <p:column width="120" headerText="Documento" sortBy="#{obj.cmGlosaUltima.id}" rendered="#{cmFacturaGlosaBean.habilitarBusquedaMuliUsuario}">  
-                        <h:outputText value="#{obj.cmGlosaUltima.id}" title="#{obj.cmGlosaUltima.id}"/>
+                    <p:column width="120" headerText="Documento" rendered="#{cmFacturaGlosaBean.habilitarBusquedaMuliUsuario}">  
+                        <h:outputText value="#{obj.documentoMonoUsuario}" title="#{obj.documentoMonoUsuario}"/>
                     </p:column>
                     
-                    <p:column width="120" headerText="Nombre usuario" sortBy="#{obj.cmGlosaUltima.id}" rendered="#{cmFacturaGlosaBean.habilitarBusquedaMuliUsuario}">
-                        <h:outputText value="#{obj.cmGlosaUltima.id}" title="#{obj.cmGlosaUltima.id}"/>
+                    <p:column width="120" headerText="Nombre usuario" rendered="#{cmFacturaGlosaBean.habilitarBusquedaMuliUsuario}">
+                        <h:outputText value="#{obj.nombreMonoUsuario}" title="#{obj.nombreMonoUsuario}"/>
                     </p:column>
 
                 </p:dataTable>
@@ -221,7 +221,7 @@
             </h:form>
             
             
-            <p:dialog header="Ver respuesta glosa" id="dialogoVerRespuestasGlosa" widgetVar="dialogoVerRespuestasGlosa" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
+            <p:dialog header="Ver Respuesta Glosa" id="dialogoVerRespuestasGlosa" widgetVar="dialogoVerRespuestasGlosa" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVerRespuestasGlosa">
                          <p:panel id="pGlosaInfo" header="Glosa" style="margin-bottom:10px;">
@@ -272,6 +272,12 @@
                                     <p:column>
                                         <h:outputText value="#{cmFacturaGlosaBean.objeto.valorInicialGlosa}"/>
                                     </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Valor factura"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.valorFactura}"/>
+                                    </p:column>
                                 </p:row>
                             </p:panelGrid> 
                         </p:panel>
@@ -290,7 +296,7 @@
                                 <f:facet name="header">
                                     <h:outputText value="Acciones"/>
                                 </f:facet>
-                                <p:commandButton title="Ver Respuesta" actionListener="#{cmFacturaGlosaBean.verRespuestaGlosa(obj.id)}" icon="ui-icon-search"/>
+                                <p:commandButton title="Ver Respuesta Glosa" actionListener="#{cmFacturaGlosaBean.verRespuestaGlosa(obj.id)}" icon="ui-icon-search"/>
                             </p:column>
                               <p:column  headerText="Id factura" sortBy="#{obj.id}">
                                   <h:outputText value="#{obj.id}" title="#{obj.id}"/>
@@ -361,52 +367,24 @@
                                         <h:outputText value="#{cmFacturaGlosaBean.objeto.fechaRadicacion}"/>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Documento glosa"  />
-                                    </p:column>
-                                    <p:column>
-                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.cmGlosaUltima.id}"/>
-                                    </p:column>
-                                </p:row>
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Valor inicial glosa"  />
                                     </p:column>
                                     <p:column>
                                         <h:outputText value="#{cmFacturaGlosaBean.objeto.valorInicialGlosa}"/>
                                     </p:column>
+                                </p:row>
+                                <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Valor facturado"  />
+                                        <p:outputLabel value="Valor factura"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.cmGlosaUltima.valorFacturado}"/>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.valorFactura}"/>
                                     </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Valor pagado"  />
-                                    </p:column>
-                                    <p:column>
-                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.cmGlosaUltima.valorPagado}"/>
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Valor reconocido IPS"  />
-                                    </p:column>
-                                    <p:column>
-                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.cmGlosaUltima.valorAceptadoIps}"/>
+                                    <p:column colspan="6">
+                                           <h:outputText value=""/>
                                     </p:column>
                                 </p:row>
-                                 <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Valor reconocido EPS"  />
-                                    </p:column>
-                                    <p:column>
-                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.cmGlosaUltima.valorPagadoEps}"/>
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Observacion"  />
-                                    </p:column>
-                                     <p:column colspan="5">
-                                        <h:inputTextarea  style="width: 99%;" disabled="true" value="#{cmFacturaGlosaBean.objeto.cmGlosaUltima.observacion}"/>
-                                    </p:column> 
-                                </p:row>
+                                
                             </p:panelGrid>
                         </p:panel>
 
@@ -423,9 +401,6 @@
                               <p:column  headerText="Id descripción" sortBy="#{obj.id}">
                                   <h:outputText value="#{obj.id}" title="#{obj.id}"/>
                               </p:column>
-                               <p:column  headerText="Glosa" sortBy="#{obj.cmGlosas.id}">
-                                        <h:outputText value="#{obj.cmGlosas.id}" title="#{obj.cmGlosas.id}"/>
-                                    </p:column>
                                <p:column  headerText="Códigio servicio" sortBy="#{obj.codigoServicio}">
                                         <h:outputText value="#{obj.codigoServicio}" title="#{obj.codigoServicio}"/>
                                     </p:column>
