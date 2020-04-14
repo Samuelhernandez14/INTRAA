@@ -159,6 +159,9 @@
     <bean id="fechaContratoServicio" class="com.saviasaludeps.intrasavia.web.funcion.servicio.FechaContratoServicioImpl">
     </bean>
     
+    <bean id="habilitarContratoServicio" class="com.saviasaludeps.intrasavia.web.funcion.servicio.HabilitarContratoServicioImpl">
+    </bean>
+    
     <!--bean id="propertyConfigurer"
           class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"
           p:location="/WEB-INF/jdbc.properties" />

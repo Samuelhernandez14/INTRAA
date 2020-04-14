@@ -613,6 +613,16 @@
             <value>#{fechaContratoServicio}</value>
         </managed-property>
     </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>habilitarContratoBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.funcion.bean.HabilitarContratoBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>habilitarContratoServicio</property-name>
+            <value>#{habilitarContratoServicio}</value>
+        </managed-property>
+    </managed-bean>
 
 
 </faces-config>
