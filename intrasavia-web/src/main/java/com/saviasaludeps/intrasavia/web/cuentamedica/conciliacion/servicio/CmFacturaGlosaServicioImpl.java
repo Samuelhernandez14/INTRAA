@@ -93,6 +93,7 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
     
     private void listar(CmFacturaGlosaBean bean) {
         try {
+            bean.getParamConsulta().setParametroConsulta4(bean.isHabilitarBusquedaMuliUsuario());
             bean.getParamConsulta().setCantidadRegistros(getCmFacturaGlosaRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistros(getCmFacturaGlosaRemoto().consultarLista(bean.getParamConsulta()));
         } catch (Exception e) {

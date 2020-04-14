@@ -85,6 +85,7 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
     
     private void listar(CmFacturaConciliacionBean bean) {
         try {
+            bean.getParamConsulta().setParametroConsulta4(bean.isHabilitarBusquedaMuliUsuario());
             bean.getParamConsulta().setCantidadRegistros(getCmFacturaConciliacionRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistros(getCmFacturaConciliacionRemoto().consultarLista(bean.getParamConsulta()));
         } catch (Exception e) {
