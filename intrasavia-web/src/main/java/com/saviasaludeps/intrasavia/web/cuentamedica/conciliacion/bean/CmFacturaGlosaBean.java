@@ -198,6 +198,12 @@ public final class CmFacturaGlosaBean extends Url {
         RequestContext.getCurrentInstance().execute("PF('dialogoVerRespuestasGlosa').show()");
         procesoFinal();
     }
+    
+    public void gestionarGlosas(int _id ) {
+        RequestContext.getCurrentInstance().update("frmGestionarGlosas");
+        RequestContext.getCurrentInstance().execute("PF('dialogoGestionarGlosas').show()");
+        procesoFinal();
+    }
 
   
 

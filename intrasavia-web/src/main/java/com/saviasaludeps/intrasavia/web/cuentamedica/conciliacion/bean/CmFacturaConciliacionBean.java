@@ -181,6 +181,12 @@ public final class CmFacturaConciliacionBean extends Url {
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
         procesoFinal();
     }
+    
+    public void gestionarConciliaciones( int _id ) {
+        RequestContext.getCurrentInstance().update("frmGestionarConciliaciones");
+        RequestContext.getCurrentInstance().execute("PF('dialogoGestionarConciliaciones').show()");
+        procesoFinal();
+    }
 
     public void crear() {
 
