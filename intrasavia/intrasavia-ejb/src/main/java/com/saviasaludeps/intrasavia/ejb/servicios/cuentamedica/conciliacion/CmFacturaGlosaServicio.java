@@ -515,6 +515,8 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
          ent.setNombreCompletoAfiliado(neg.getNombreCompletoAfiliado());
          ent.setCodigoServicio(neg.getCodigoServicio());
          ent.setNombreServicio(neg.getNombreServicio());
+         ent.setRadicadoGlosa(neg.getRadicadoGlosa());
+         ent.setMotivoGlosa(neg.getMotivoGlosa());
          ent.setValorTotalDetalle(neg.getValorTotalDetalle());
          ent.setValorCopago(neg.getValorCopago());
          ent.setValorFacturado(neg.getValorFacturado());
@@ -540,6 +542,8 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
          neg.setNombreCompletoAfiliado(ent.getNombreCompletoAfiliado());
          neg.setCodigoServicio(ent.getCodigoServicio());
          neg.setNombreServicio(ent.getNombreServicio());
+         neg.setRadicadoGlosa(ent.getRadicadoGlosa());
+         neg.setMotivoGlosa(ent.getMotivoGlosa());
          neg.setValorTotalDetalle(ent.getValorTotalDetalle());
          neg.setValorCopago(ent.getValorCopago());
          neg.setValorFacturado(ent.getValorFacturado());
