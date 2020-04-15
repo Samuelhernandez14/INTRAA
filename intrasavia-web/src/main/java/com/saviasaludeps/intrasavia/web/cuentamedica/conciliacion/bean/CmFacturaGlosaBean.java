@@ -192,6 +192,28 @@ public final class CmFacturaGlosaBean extends Url {
         procesoFinal();
     }
     
+     public void verDetallesGestionar(int _id) {
+        getObjeto().setId(_id);
+        super.setAccion(ACCION_ADICIONAL_1);
+        super.setDoAccion(ACCION_VER);
+        getCmFacturaGlosaServicio().Accion(this);
+        inicializarTableDetalles(_id);
+        RequestContext.getCurrentInstance().update("frmVer");
+        RequestContext.getCurrentInstance().execute("PF('dialogoGestionarGlosas').show()");
+        procesoFinal();
+    }
+     
+    public void verRespuestaGlosa(int _id) {
+        RequestContext.getCurrentInstance().update("frmVer");
+        RequestContext.getCurrentInstance().execute("PF('dialogoRespuestaGlosas').show()");
+        procesoFinal();
+    }
+    
+     public void responderGlosa() {
+        RequestContext.getCurrentInstance().update("frmVer");
+        procesoFinal();
+    }
+    
     public void verGlosas(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_ADICIONAL_2);
@@ -199,15 +221,6 @@ public final class CmFacturaGlosaBean extends Url {
         getCmFacturaGlosaServicio().Accion(this);
         RequestContext.getCurrentInstance().update("frmVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoVerGlosas').show()");
-        procesoFinal();
-    }
-    public void verRespuestaGlosa(int _id) {
-        getObjeto().setId(_id);
-        super.setAccion(ACCION_ADICIONAL_2);
-        super.setDoAccion(ACCION_VER);
-        getCmFacturaGlosaServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVerRespuestasGlosa");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVerRespuestasGlosa').show()");
         procesoFinal();
     }
     
