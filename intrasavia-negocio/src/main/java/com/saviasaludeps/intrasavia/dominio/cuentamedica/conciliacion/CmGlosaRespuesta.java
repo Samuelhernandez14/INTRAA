@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
@@ -17,16 +18,18 @@ import java.util.List;
 public class CmGlosaRespuesta extends Auditoria {
 
     private Integer id;
-    private short valorCobroDetalle;
-    private short valorFacturado;
-    private short valorPagado;
-    private short vaorPagadoEps;
-    private short valorPendiente;
-    private short valorAceptadoIps;
+    private CmDetalle cmDetalles;
+    private Integer tipoRespuesta;
+    private BigDecimal valorCobroDetalle;
+    private BigDecimal valorFacturado;
+    private BigDecimal valorPagado;
+    private BigDecimal valorPagadoEps;
+    private BigDecimal valorPendiente;
+    private BigDecimal valorAceptadoIps;
     private String observacion;
     private CmFactura cmFactura;
     private List<CmGlosaRespuestaDetalle> listaGlosaRespuestaDetalle;
-
+    
     public CmGlosaRespuesta() {
     }
 
@@ -34,12 +37,12 @@ public class CmGlosaRespuesta extends Auditoria {
         this.id = id;
     }
 
-    public CmGlosaRespuesta(Integer id, short valorCobroDetalle, short valorFacturado, short valorPagado, short vaorPagadoEps, short valorPendiente, short valorAceptadoIps, String observacion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public CmGlosaRespuesta(Integer id, BigDecimal valorCobroDetalle, BigDecimal valorFacturado, BigDecimal valorPagado, BigDecimal vaorPagadoEps, BigDecimal valorPendiente, BigDecimal valorAceptadoIps, String observacion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.valorCobroDetalle = valorCobroDetalle;
         this.valorFacturado = valorFacturado;
         this.valorPagado = valorPagado;
-        this.vaorPagadoEps = vaorPagadoEps;
+        this.valorPagadoEps = vaorPagadoEps;
         this.valorPendiente = valorPendiente;
         this.valorAceptadoIps = valorAceptadoIps;
         this.observacion = observacion;
@@ -53,51 +56,51 @@ public class CmGlosaRespuesta extends Auditoria {
         this.id = id;
     }
 
-    public short getValorCobroDetalle() {
+    public BigDecimal getValorCobroDetalle() {
         return valorCobroDetalle;
     }
 
-    public void setValorCobroDetalle(short valorCobroDetalle) {
+    public void setValorCobroDetalle(BigDecimal valorCobroDetalle) {
         this.valorCobroDetalle = valorCobroDetalle;
     }
 
-    public short getValorFacturado() {
+    public BigDecimal getValorFacturado() {
         return valorFacturado;
     }
 
-    public void setValorFacturado(short valorFacturado) {
+    public void setValorFacturado(BigDecimal valorFacturado) {
         this.valorFacturado = valorFacturado;
     }
 
-    public short getValorPagado() {
+    public BigDecimal getValorPagado() {
         return valorPagado;
     }
 
-    public void setValorPagado(short valorPagado) {
+    public void setValorPagado(BigDecimal valorPagado) {
         this.valorPagado = valorPagado;
     }
 
-    public short getVaorPagadoEps() {
-        return vaorPagadoEps;
+    public BigDecimal getValorPagadoEps() {
+        return valorPagadoEps;
     }
 
-    public void setVaorPagadoEps(short vaorPagadoEps) {
-        this.vaorPagadoEps = vaorPagadoEps;
+    public void setValorPagadoEps(BigDecimal vaorPagadoEps) {
+        this.valorPagadoEps = vaorPagadoEps;
     }
 
-    public short getValorPendiente() {
+    public BigDecimal getValorPendiente() {
         return valorPendiente;
     }
 
-    public void setValorPendiente(short valorPendiente) {
+    public void setValorPendiente(BigDecimal valorPendiente) {
         this.valorPendiente = valorPendiente;
     }
 
-    public short getValorAceptadoIps() {
+    public BigDecimal getValorAceptadoIps() {
         return valorAceptadoIps;
     }
 
-    public void setValorAceptadoIps(short valorAceptadoIps) {
+    public void setValorAceptadoIps(BigDecimal valorAceptadoIps) {
         this.valorAceptadoIps = valorAceptadoIps;
     }
 
@@ -121,11 +124,26 @@ public class CmGlosaRespuesta extends Auditoria {
         return listaGlosaRespuestaDetalle;
     }
 
-    public void setListaGlosaRespuestaDetalle(List<CmGlosaRespuestaDetalle> listaGlosaRespuestaDetalle) {
+    public void setListaGlosaRespuestaDetalle(List<CmGlosaRespuestaDetalle> 
+            listaGlosaRespuestaDetalle) {
         this.listaGlosaRespuestaDetalle = listaGlosaRespuestaDetalle;
     }
 
-   
+    public Integer getTipoRespuesta() {
+        return tipoRespuesta;
+    }
+
+    public void setTipoRespuesta(Integer tipoRespuesta) {
+        this.tipoRespuesta = tipoRespuesta;
+    }
+
+    public CmDetalle getCmDetalles() {
+        return cmDetalles;
+    }
+
+    public void setCmDetalles(CmDetalle cmDetalles) {
+        this.cmDetalles = cmDetalles;
+    }
 
     @Override
     public int hashCode() {
@@ -149,7 +167,7 @@ public class CmGlosaRespuesta extends Auditoria {
 
     @Override
     public String toString() {
-        return "CmGlosaRespuesta{" + "id=" + id + ", valorCobroDetalle=" + valorCobroDetalle + ", valorFacturado=" + valorFacturado + ", valorPagado=" + valorPagado + ", vaorPagadoEps=" + vaorPagadoEps + ", valorPendiente=" + valorPendiente + ", valorAceptadoIps=" + valorAceptadoIps + ", observacion=" + observacion + ", cmFactura=" + cmFactura + ", listaGlosaRespuestaDetalle=" + listaGlosaRespuestaDetalle + '}';
+        return "CmGlosaRespuesta{" + "id=" + id + ", valorCobroDetalle=" + valorCobroDetalle + ", valorFacturado=" + valorFacturado + ", valorPagado=" + valorPagado + ", vaorPagadoEps=" + valorPagadoEps + ", valorPendiente=" + valorPendiente + ", valorAceptadoIps=" + valorAceptadoIps + ", observacion=" + observacion + ", cmFactura=" + cmFactura + ", listaGlosaRespuestaDetalle=" + listaGlosaRespuestaDetalle + '}';
     }
 
    

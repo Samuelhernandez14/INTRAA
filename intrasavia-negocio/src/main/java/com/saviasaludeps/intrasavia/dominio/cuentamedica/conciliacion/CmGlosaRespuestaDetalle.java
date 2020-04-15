@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
@@ -13,16 +14,20 @@ public class CmGlosaRespuestaDetalle extends Auditoria {
 
     private Integer id;
     private String documento;
-    private short valorCobroDetalle;
-    private short valorFacturado;
-    private short valorPagado;
-    private short valorPagadoEps;
-    private short valorPendiente;
-    private short valorAceptadoIps;
+    private BigDecimal valorCobroDetalle;
+    private BigDecimal valorFacturado;
+    private BigDecimal valorPagado;
+    private BigDecimal valorPagadoEps;
+    private BigDecimal porcentajePagadoEps;
+    private BigDecimal valorPendiente;
+    private BigDecimal valorAceptadoIps;
+    private BigDecimal porcentajeAceptadoIps;
     private String observacion;
     private CmGlosa cmGlosa;
     private List<CmSeguimientoTransaccion> listaCmSeguimientoTransaccion;
-
+    private CmGlosaRespuesta cmGlosaRespuesta;
+    private int tipoEstadoRespuesta;
+ 
     public CmGlosaRespuestaDetalle() {
     }
 
@@ -30,7 +35,7 @@ public class CmGlosaRespuestaDetalle extends Auditoria {
         this.id = id;
     }
 
-    public CmGlosaRespuestaDetalle(Integer id, String documento, short valorCobroDetalle, short valorFacturado, short valorPagado, short valorPagadoEps, short valorPendiente, short valorAceptadoIps, String observacion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public CmGlosaRespuestaDetalle(Integer id, String documento, BigDecimal valorCobroDetalle, BigDecimal valorFacturado, BigDecimal valorPagado, BigDecimal valorPagadoEps, BigDecimal valorPendiente, BigDecimal valorAceptadoIps, String observacion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.documento = documento;
         this.valorCobroDetalle = valorCobroDetalle;
@@ -58,51 +63,51 @@ public class CmGlosaRespuestaDetalle extends Auditoria {
         this.documento = documento;
     }
 
-    public short getValorCobroDetalle() {
+    public BigDecimal getValorCobroDetalle() {
         return valorCobroDetalle;
     }
 
-    public void setValorCobroDetalle(short valorCobroDetalle) {
+    public void setValorCobroDetalle(BigDecimal valorCobroDetalle) {
         this.valorCobroDetalle = valorCobroDetalle;
     }
 
-    public short getValorFacturado() {
+    public BigDecimal getValorFacturado() {
         return valorFacturado;
     }
 
-    public void setValorFacturado(short valorFacturado) {
+    public void setValorFacturado(BigDecimal valorFacturado) {
         this.valorFacturado = valorFacturado;
     }
 
-    public short getValorPagado() {
+    public BigDecimal getValorPagado() {
         return valorPagado;
     }
 
-    public void setValorPagado(short valorPagado) {
+    public void setValorPagado(BigDecimal valorPagado) {
         this.valorPagado = valorPagado;
     }
 
-    public short getValorPagadoEps() {
+    public BigDecimal getValorPagadoEps() {
         return valorPagadoEps;
     }
 
-    public void setValorPagadoEps(short valorPagadoEps) {
+    public void setValorPagadoEps(BigDecimal valorPagadoEps) {
         this.valorPagadoEps = valorPagadoEps;
     }
 
-    public short getValorPendiente() {
+    public BigDecimal getValorPendiente() {
         return valorPendiente;
     }
 
-    public void setValorPendiente(short valorPendiente) {
+    public void setValorPendiente(BigDecimal valorPendiente) {
         this.valorPendiente = valorPendiente;
     }
 
-    public short getValorAceptadoIps() {
+    public BigDecimal getValorAceptadoIps() {
         return valorAceptadoIps;
     }
 
-    public void setValorAceptadoIps(short valorAceptadoIps) {
+    public void setValorAceptadoIps(BigDecimal valorAceptadoIps) {
         this.valorAceptadoIps = valorAceptadoIps;
     }
 
@@ -130,6 +135,38 @@ public class CmGlosaRespuestaDetalle extends Auditoria {
         this.listaCmSeguimientoTransaccion = listaCmSeguimientoTransaccion;
     }
 
+    public BigDecimal getPorcentajePagadoEps() {
+        return porcentajePagadoEps;
+    }
+
+    public void setPorcentajePagadoEps(BigDecimal porcentajePagadoEps) {
+        this.porcentajePagadoEps = porcentajePagadoEps;
+    }
+
+    public BigDecimal getPorcentajeAceptadoIps() {
+        return porcentajeAceptadoIps;
+    }
+
+    public void setPorcentajeAceptadoIps(BigDecimal porcentajeAceptadoIps) {
+        this.porcentajeAceptadoIps = porcentajeAceptadoIps;
+    }
+
+    public CmGlosaRespuesta getCmGlosaRespuesta() {
+        return cmGlosaRespuesta;
+    }
+
+    public void setCmGlosaRespuesta(CmGlosaRespuesta cmGlosaRespuesta) {
+        this.cmGlosaRespuesta = cmGlosaRespuesta;
+    }
+
+    public int getTipoEstadoRespuesta() {
+        return tipoEstadoRespuesta;
+    }
+
+    public void setTipoEstadoRespuesta(int tipoEstadoRespuesta) {
+        this.tipoEstadoRespuesta = tipoEstadoRespuesta;
+    }
+    
 
     @Override
     public int hashCode() {

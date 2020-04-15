@@ -32,6 +32,8 @@ public class CmDetalle extends Auditoria {
     private String cmDetallescol;
     private CmFactura cmFacturas;
     private CmGlosa cmGlosas;
+    private Integer radicadoGlosa;
+    private String motivoGlosa;
 
     public CmDetalle() {
     }
@@ -190,6 +192,23 @@ public class CmDetalle extends Auditoria {
     public void setCmGlosas(CmGlosa cmGlosas) {
         this.cmGlosas = cmGlosas;
     }
+
+    public Integer getRadicadoGlosa() {
+        return radicadoGlosa;
+    }
+
+    public void setRadicadoGlosa(Integer radicadoGlosa) {
+        this.radicadoGlosa = radicadoGlosa;
+    }
+
+    public String getMotivoGlosa() {
+        return motivoGlosa;
+    }
+
+    public void setMotivoGlosa(String motivoGlosa) {
+        this.motivoGlosa = motivoGlosa;
+    }
+    
 
     @Override
     public int hashCode() {

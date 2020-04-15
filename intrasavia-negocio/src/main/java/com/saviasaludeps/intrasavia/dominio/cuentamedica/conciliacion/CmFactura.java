@@ -30,12 +30,11 @@ public class CmFactura extends Auditoria {
     private boolean multiUsuario;
     private BigDecimal valorInicialGlosa;
     private List<CmGlosaRespuesta> listaGlosaRespuesta;
-    private CmConciliacion cmConciliacion;
     private List<CmGlosa> listaCmGlosas;
     private List<CmDetalle> listaCmDetalles;
-    private CmGlosa cmGlosaUltima;
     private String documentoMonoUsuario;
     private String nombreMonoUsuario;
+    private CmGlosaRespuestaDetalle cmGlosaRespuestaDetalle;
     
     public CmFactura() {
     }
@@ -172,13 +171,6 @@ public class CmFactura extends Auditoria {
         this.listaGlosaRespuesta = listaGlosaRespuesta;
     }
 
-    public CmConciliacion getCmConciliacion() {
-        return cmConciliacion;
-    }
-
-    public void setCmConciliacion(CmConciliacion cmConciliacion) {
-        this.cmConciliacion = cmConciliacion;
-    }
 
     public List<CmGlosa> getListaCmGlosas() {
         return listaCmGlosas;
@@ -212,16 +204,18 @@ public class CmFactura extends Auditoria {
         this.nombreMonoUsuario = nombreMonoUsuario;
     }
 
-    public CmGlosa getCmGlosaUltima() {
-        if (cmGlosaUltima == null) {
-            cmGlosaUltima = new CmGlosa();
+    public CmGlosaRespuestaDetalle getCmGlosaRespuestaDetalle() {
+        if (cmGlosaRespuestaDetalle == null) {
+            cmGlosaRespuestaDetalle = new CmGlosaRespuestaDetalle();
         }
-        return cmGlosaUltima;
+        return cmGlosaRespuestaDetalle;
     }
 
-    public void setCmGlosaUltima(CmGlosa cmGlosaUltima) {
-        this.cmGlosaUltima = cmGlosaUltima;
+    public void setCmGlosaRespuestaDetalle(CmGlosaRespuestaDetalle cmGlosaRespuestaDetalle) {
+        this.cmGlosaRespuestaDetalle = cmGlosaRespuestaDetalle;
     }
+
+    
     
     @Override
     public int hashCode() {
@@ -245,7 +239,7 @@ public class CmFactura extends Auditoria {
 
     @Override
     public String toString() {
-        return "CmFactura{" + "id=" + id + ", numeroRadicado=" + numeroRadicado + ", nit=" + nit + ", ips=" + ips + ", numeroFacturado=" + numeroFacturado + ", fechaRadicacion=" + fechaRadicacion + ", fechaPrestacion=" + fechaPrestacion + ", tipoContrato=" + tipoContrato + ", regimen=" + regimen + ", valorFactura=" + valorFactura + ", estadoFactura=" + estadoFactura + ", multiUsuario=" + multiUsuario + ", valorInicialGlosa=" + valorInicialGlosa + ", listaGlosaRespuesta=" + listaGlosaRespuesta + ", cmConciliacion=" + cmConciliacion + ", listaCmGlosas=" + listaCmGlosas + ", listaCmDetalles=" + listaCmDetalles + '}';
+        return "CmFactura{" + "id=" + id + ", numeroRadicado=" + numeroRadicado + ", nit=" + nit + ", ips=" + ips + ", numeroFacturado=" + numeroFacturado + ", fechaRadicacion=" + fechaRadicacion + ", fechaPrestacion=" + fechaPrestacion + ", tipoContrato=" + tipoContrato + ", regimen=" + regimen + ", valorFactura=" + valorFactura + ", estadoFactura=" + estadoFactura + ", multiUsuario=" + multiUsuario + ", valorInicialGlosa=" + valorInicialGlosa + ", listaGlosaRespuesta=" + listaGlosaRespuesta + ", listaCmGlosas=" + listaCmGlosas + ", listaCmDetalles=" + listaCmDetalles + '}';
     }
 
     
