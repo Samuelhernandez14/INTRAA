@@ -27,7 +27,11 @@ public class CmGlosaRespuestaDetalle extends Auditoria {
     private List<CmSeguimientoTransaccion> listaCmSeguimientoTransaccion;
     private CmGlosaRespuesta cmGlosaRespuesta;
     private int tipoEstadoRespuesta;
- 
+    private BigDecimal valorPendientePrecalculado;
+    private BigDecimal valorFacturadoPrecalculado;
+    private BigDecimal valorPagadoEpsPrecalculado;
+    private BigDecimal valorAceptadoIpsPrecalculado;
+   
     public CmGlosaRespuestaDetalle() {
     }
 
@@ -166,8 +170,39 @@ public class CmGlosaRespuestaDetalle extends Auditoria {
     public void setTipoEstadoRespuesta(int tipoEstadoRespuesta) {
         this.tipoEstadoRespuesta = tipoEstadoRespuesta;
     }
-    
 
+    public BigDecimal getValorPendientePrecalculado() {
+        return valorPendientePrecalculado;
+    }
+
+    public void setValorPendientePrecalculado(BigDecimal valorPendientePrecalculado) {
+        this.valorPendientePrecalculado = valorPendientePrecalculado;
+    }
+
+    public BigDecimal getValorFacturadoPrecalculado() {
+        return valorFacturadoPrecalculado;
+    }
+
+    public void setValorFacturadoPrecalculado(BigDecimal valorFacturadoPrecalculado) {
+        this.valorFacturadoPrecalculado = valorFacturadoPrecalculado;
+    }
+
+    public BigDecimal getValorPagadoEpsPrecalculado() {
+        return valorPagadoEpsPrecalculado;
+    }
+
+    public void setValorPagadoEpsPrecalculado(BigDecimal valorPagadoEpsPrecalculado) {
+        this.valorPagadoEpsPrecalculado = valorPagadoEpsPrecalculado;
+    }
+
+    public BigDecimal getValorAceptadoIpsPrecalculado() {
+        return valorAceptadoIpsPrecalculado;
+    }
+
+    public void setValorAceptadoIpsPrecalculado(BigDecimal valorAceptadoIpsPrecalculado) {
+        this.valorAceptadoIpsPrecalculado = valorAceptadoIpsPrecalculado;
+    }
+    
     @Override
     public int hashCode() {
         int hash = 0;
