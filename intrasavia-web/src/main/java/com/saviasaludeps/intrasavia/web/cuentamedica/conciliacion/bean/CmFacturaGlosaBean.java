@@ -9,8 +9,12 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFacturaGlosaServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.math.BigDecimal;
+import java.math.MathContext;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -41,6 +45,8 @@ public final class CmFacturaGlosaBean extends Url {
     private boolean habilitarBusquedaMuliUsuario;
     
     private Date fechaMaximaCalendario;
+    
+    private List<CmDetalle> registrosDetallesSelected;
 
     public CmFacturaGlosaBean() {
         this.objeto = new CmFactura();
@@ -130,7 +136,14 @@ public final class CmFacturaGlosaBean extends Url {
     public void setLazyDetalles(LazyDataModel<CmDetalle> lazyDetalles) {
         this.lazyDetalles = lazyDetalles;
     }
-    
+
+    public List<CmDetalle> getRegistrosDetallesSelected() {
+        return registrosDetallesSelected;
+    }
+
+    public void setRegistrosDetallesSelected(List<CmDetalle> registrosDetallesSelected) {
+        this.registrosDetallesSelected = registrosDetallesSelected;
+    }
     
     
     public List<CmFactura> getRegistros() {
@@ -204,9 +217,45 @@ public final class CmFacturaGlosaBean extends Url {
     }
      
     public void verRespuestaGlosa(int _id) {
-        RequestContext.getCurrentInstance().update("frmVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoRespuestaGlosas').show()");
+        
+        List<CmDetalle> detallesSeleccionados = getRegistrosDetallesSelected();
+        
+        if( detallesSeleccionados.isEmpty() ){
+            this.addError("Para realizar la operacion debe seleccionar servicios");
+        } else {
+            
+             CmGlosaRespuestaDetalle respuestaDetalle =   this.getObjeto().getCmGlosaRespuestaDetalle();
+             MathContext mc  = new MathContext(4); 
+             respuestaDetalle.setValorAceptadoIpsPrecalculado(BigDecimal.ZERO);
+             respuestaDetalle.setValorPagadoEpsPrecalculado(BigDecimal.ZERO);
+             respuestaDetalle.setValorFacturadoPrecalculado(BigDecimal.ZERO);
+             respuestaDetalle.setValorPendientePrecalculado(BigDecimal.ZERO);
+                      
+            for (CmDetalle detallesSeleccionado : detallesSeleccionados) {
+                respuestaDetalle.setValorAceptadoIpsPrecalculado( 
+                                 respuestaDetalle.getValorAceptadoIpsPrecalculado().
+                                 add(detallesSeleccionado.getValorAceptadoIps(), mc )
+                               );
+                 respuestaDetalle.setValorPagadoEpsPrecalculado(
+                                 respuestaDetalle.getValorPagadoEpsPrecalculado().
+                                 add( detallesSeleccionado.getValorPagado(), mc)
+                                );
+                respuestaDetalle.setValorFacturadoPrecalculado(
+                                  respuestaDetalle.getValorFacturadoPrecalculado().
+                                 add(detallesSeleccionado.getValorFacturado(), mc)
+                                );
+                respuestaDetalle.setValorPendientePrecalculado(
+                                 respuestaDetalle.getValorPendientePrecalculado().
+                                 add(detallesSeleccionado.getValorPendiente(), mc)
+                               );
+                
+            }
+            
+            RequestContext.getCurrentInstance().update("frmVer");
+            RequestContext.getCurrentInstance().execute("PF('dialogoRespuestaGlosas').show()");
+        }
         procesoFinal();
+        
     }
     
      public void responderGlosa() {
