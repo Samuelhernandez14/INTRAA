@@ -189,9 +189,9 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
            bean.setListaOrigenAfiliado(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_ORIGEN_AFILIADO));
            bean.setHashOrigenAfiliado(getMaestroRemoto().consultarHashPorTipoValor(Maestro.TIPO_ORIGEN_AFILIADO));
            
-           bean.setUbicaciones(getUbicacionRemoto().consultarHijosSegunIdPadre(bean.
+           bean.setUbicaciones(getUbicacionRemoto().consultarHijosSegunIdPadre(AfiliadosBean.
                     IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO));
-            bean.setUbicacionesRecursiva(getUbicacionRemoto().consultarMunicipiosSegunIdPadre(bean.
+            bean.setUbicacionesRecursiva(getUbicacionRemoto().consultarMunicipiosSegunIdPadre(AfiliadosBean.
                     IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO));    
         } catch (Exception ex) {
         }

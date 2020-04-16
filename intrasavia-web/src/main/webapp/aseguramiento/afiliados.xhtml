@@ -224,8 +224,8 @@
             <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" width="60%" modal="true">
                 <p:scrollPanel mode="native" style="height:500px"> 
                     <h:form id="frmCrear">
-                        <p:tabView>
-                            <p:tab title="Datos Personales">
+                        <p:tabView id="tabViewCrear">
+                            <p:tab id="tabDatosPersonales" title="Datos Personales">
                                 <p:panelGrid id="panelCrearDatosPersonales" style="width:98%;margin:5px 5px">
                                     <p:row>
                                         <p:column styleClass="ui-widget-header">
@@ -477,7 +477,7 @@
                                     </p:row>
                                 </p:panelGrid>
                             </p:tab>
-                            <p:tab title="Afiliación">
+                            <p:tab id="tabAfiliacion" title="Afiliación">
                                 <p:panelGrid id="panelCrearAfiliacion" style="width:98%;margin:5px 5px">
                                     <p:row>
                                         <p:column styleClass="ui-widget-header">
@@ -506,17 +506,17 @@
                                         </p:column>
                                     </p:row>
                                     <p:row>
-                                        <!--
+
                                         <p:column styleClass="ui-widget-header">
                                             <p:outputLabel value="Municipio Afiliación*" for="municipioAfiliacion" />
                                         </p:column>
                                         
                                         <p:column>
-                                            <p:autoComplete id="municipioAfiliacion" dropdown="false" value="# {afiliadosBean.objeto.afiliacionUbicacionesId}" completeMethod="# {afiliadosBean.completarUbicacion}"
-                                                    var="ubica" itemLabel="# {afiliadosBean.getUbicacionRecursiva(ubica.id)}" itemValue="# {ubica}" converter="ubicacionConverterAfiliado" forceSelection="true" size="60" required="true" requiredMessage="Municipio Afiliación: Este campo es obligatorio."> 
+                                            <p:autoComplete id="municipioAfiliacion" dropdown="false" value="#{afiliadosBean.objeto.afiliacionUbicacionesId}" completeMethod="#{afiliadosBean.completarUbicacion}"
+                                                    var="ubica" itemLabel="#{afiliadosBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterAfiliado" forceSelection="true" size="60" required="true" requiredMessage="Municipio Afiliación: Este campo es obligatorio."> 
                                             </p:autoComplete>
                                         </p:column>
-                                        -->
+
                                         <p:column styleClass="ui-widget-header">
                                             <p:outputLabel value="Dirección" for="direccion" />
                                             

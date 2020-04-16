@@ -91,7 +91,7 @@ public class AfiliadosBean extends Url {
     public AfiliadosBean() {
         this.objeto = new AsegAfiliados();
         this.objetoTraslado = new AsegTraslados();
-        Modulo mod = super.validarModulo(Modulo.ID_ASEGURAMIENTO);
+        Modulo mod = super.validarModulo(Modulo.ID_ASEGURAMIENTO_GESTION_AFILIADOS);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
@@ -371,10 +371,10 @@ public class AfiliadosBean extends Url {
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getAfiliadosServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrear:panelCrearDatosPersonales");
-        RequestContext.getCurrentInstance().update("frmCrear:panelCrearDatosPersonales");
-        RequestContext.getCurrentInstance().reset("frmCrear:panelCrearAfiliacion");
-        RequestContext.getCurrentInstance().update("frmCrear:panelCrearAfiliacion");
+        RequestContext.getCurrentInstance().reset("frmCrear:tabViewCrear:panelCrearDatosPersonales");
+        RequestContext.getCurrentInstance().update("frmCrear:tabViewCrear:panelCrearDatosPersonales");
+        RequestContext.getCurrentInstance().reset("frmCrear:tabViewCrear:panelCrearAfiliacion");
+        RequestContext.getCurrentInstance().update("frmCrear:tabViewCrear:panelCrearAfiliacion");
         RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
         procesoFinal();
     }
@@ -576,7 +576,11 @@ public class AfiliadosBean extends Url {
     
     public String getUbicacionRecursiva(int id) {
         String ubicacionStr = "";
-        Ubicacion _municipio = getUbicacionesRecursiva().get(id);
+        
+        Ubicacion _municipio = null;
+        if (getUbicacionesRecursiva() != null) {
+                _municipio = getUbicacionesRecursiva().get(id);
+        }
         if (_municipio != null && _municipio.getUbicacionPadre() != null) {
             Ubicacion _departamento = _municipio.getUbicacionPadre();
             if (_departamento.getUbicacionPadre() != null) {
