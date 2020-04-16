@@ -42,6 +42,7 @@ public class Maestro extends Auditoria {
     
     //2020-04-13 jyperez Aseguramiento
     public static final String TIPO_ESTADO_AFILIACION = "21";
+    public static final String TIPO_ORIGEN_AFILIADO = "22";
 
     private Integer id;
     private String tipo = "";

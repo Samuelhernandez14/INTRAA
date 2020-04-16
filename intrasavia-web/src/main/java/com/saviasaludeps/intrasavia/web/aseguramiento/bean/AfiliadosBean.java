@@ -7,7 +7,9 @@ package com.saviasaludeps.intrasavia.web.aseguramiento.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslados;
 import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoAnexo;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoNovedades;
@@ -23,6 +25,7 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -42,9 +45,15 @@ import org.primefaces.model.StreamedContent;
 @ManagedBean
 @ViewScoped
 public class AfiliadosBean extends Url {
+    
+    public static final String REGIMEN_SUBSIDIADO = "Subsidiado";
+    public static final String REGIMEN_CONTRIBUTIVO = "Contributivo";
+    
+    public final static int IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO = 2;
 
     private AfiliadosServicioIface afiliadoServicio;
     private AsegAfiliados objeto;
+    private AsegTraslados objetoTraslado;
     private List<AsegAfiliados> registros;
     private List<AfAfiliadoAnexo> objetoFilter;
     private LazyDataModel<AsegAfiliados> lazyAfiliado;
@@ -64,10 +73,24 @@ public class AfiliadosBean extends Url {
     private List<Maestro> listaEstadosAfiliacion;
     private HashMap<String, Maestro> hashEstadosAfiliacion;
     
+    private List<Maestro> listaOrigenAfiliado;
+    private HashMap<String, Maestro> hashOrigenAfiliado;
+    
+    private String habilitaBDUA;
+    
+    // campos manejo Dirección
+        private boolean estaHabilitadoCampo = false;
+        
+    // Ubicacion
+    private List<Ubicacion> ubicaciones;
+    private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
+        
+    //Novedades afiliado
     private List<AfAfiliadoNovedades> listaHistorialNovedad;
            
     public AfiliadosBean() {
         this.objeto = new AsegAfiliados();
+        this.objetoTraslado = new AsegTraslados();
         Modulo mod = super.validarModulo(Modulo.ID_ASEGURAMIENTO);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
@@ -348,8 +371,10 @@ public class AfiliadosBean extends Url {
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getAfiliadosServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
+        RequestContext.getCurrentInstance().reset("frmCrear:panelCrearDatosPersonales");
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrearDatosPersonales");
+        RequestContext.getCurrentInstance().reset("frmCrear:panelCrearAfiliacion");
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrearAfiliacion");
         RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
         procesoFinal();
     }
@@ -432,6 +457,177 @@ public class AfiliadosBean extends Url {
      */
     public void setHashEstadosAfiliacion(HashMap<String, Maestro> hashEstadosAfiliacion) {
         this.hashEstadosAfiliacion = hashEstadosAfiliacion;
+    }
+    
+    public String getRegimen(String id) {
+        if (id == "1") {
+            return REGIMEN_SUBSIDIADO;
+        } else {
+            return REGIMEN_CONTRIBUTIVO;
+        }
+        
+    }
+
+    /**
+     * @return the listaOrigenAfiliado
+     */
+    public List<Maestro> getListaOrigenAfiliado() {
+        return listaOrigenAfiliado;
+    }
+
+    /**
+     * @param listaOrigenAfiliado the listaOrigenAfiliado to set
+     */
+    public void setListaOrigenAfiliado(List<Maestro> listaOrigenAfiliado) {
+        this.listaOrigenAfiliado = listaOrigenAfiliado;
+    }
+
+    /**
+     * @return the hashOrigenAfiliado
+     */
+    public HashMap<String, Maestro> getHashOrigenAfiliado() {
+        return hashOrigenAfiliado;
+    }
+
+    /**
+     * @param hashOrigenAfiliado the hashOrigenAfiliado to set
+     */
+    public void setHashOrigenAfiliado(HashMap<String, Maestro> hashOrigenAfiliado) {
+        this.hashOrigenAfiliado = hashOrigenAfiliado;
+    }
+
+    /**
+     * @return the habilitaBDUA
+     */
+    public String getHabilitaBDUA() {
+        return habilitaBDUA;
+    }
+
+    /**
+     * @param habilitaBDUA the habilitaBDUA to set
+     */
+    public void setHabilitaBDUA(String habilitaBDUA) {
+        this.habilitaBDUA = habilitaBDUA;
+    }
+
+    /**
+     * @return the objetoTraslado
+     */
+    public AsegTraslados getObjetoTraslado() {
+        return objetoTraslado;
+    }
+
+    /**
+     * @param objetoTraslado the objetoTraslado to set
+     */
+    public void setObjetoTraslado(AsegTraslados objetoTraslado) {
+        this.objetoTraslado = objetoTraslado;
+    }
+    
+    public void cambiarExigenciaDatosSegunVia(){
+        String tipoVia = this.getObjeto().getDireccionVia();
+        if (!"".equals(tipoVia)) {
+            if (tipoVia.equalsIgnoreCase("SD")) {
+                cambiarEstadoCamposSinDireccion(true);
+            }else{
+                cambiarEstadoCamposSinDireccion(false);
+            }
+
+        } else {
+            cambiarEstadoCamposSinDireccion(false);
+        }
+        RequestContext.getCurrentInstance().update("frmCalendario:contentPanelDireccion");// validar
+        RequestContext.getCurrentInstance().reset("frmCalendario:contentPanelDireccion");// validar
+    }
+    
+        private void cambiarEstadoCamposSinDireccion(boolean tipoHabilitacion){
+        setEstaHabilitadoCampo(tipoHabilitacion);
+    }
+        
+    public void actualizarDireccion() {
+        // concatenamos los campos en la dirección del objeto afiliado
+        String direccionCompleta = this.objeto.getDireccionVia() + " " +
+            this.objeto.getDireccionNro()  + " " +
+            this.objeto.getDireccionOrd1() + " " +
+            this.objeto.getDireccionOrientacion() + " " +
+            this.objeto.getDireccionPlaca1() + " " +
+            this.objeto.getDireccionOrd2() + " " +
+            this.objeto.getDireccionPlaca2() + " " +
+            this.objeto.getDireccionDescripcion();
+        this.objeto.setDireccionResidencia(direccionCompleta);
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
+        RequestContext.getCurrentInstance().execute("PF('dialogoCalendario').hide()");
+        //procesoFinal();
+    }
+
+    /**
+     * @return the estaHabilitadoCampo
+     */
+    public boolean isEstaHabilitadoCampo() {
+        return estaHabilitadoCampo;
+    }
+
+    /**
+     * @param estaHabilitadoCampo the estaHabilitadoCampo to set
+     */
+    public void setEstaHabilitadoCampo(boolean estaHabilitadoCampo) {
+        this.estaHabilitadoCampo = estaHabilitadoCampo;
+    }
+    
+    public String getUbicacionRecursiva(int id) {
+        String ubicacionStr = "";
+        Ubicacion _municipio = getUbicacionesRecursiva().get(id);
+        if (_municipio != null && _municipio.getUbicacionPadre() != null) {
+            Ubicacion _departamento = _municipio.getUbicacionPadre();
+            if (_departamento.getUbicacionPadre() != null) {
+                Ubicacion _pais = _departamento.getUbicacionPadre();
+               // ubicacionStr = _pais.getNombre();
+            }
+            ubicacionStr = _departamento.getNombre();
+            ubicacionStr = _municipio.getNombre() + " - " + ubicacionStr;
+        }        
+        return ubicacionStr;
+    }
+    
+    public List<Ubicacion> completarUbicacion(String query) {
+        List<Ubicacion> ubicacionesFiltradas = new ArrayList<>();
+        for (Ubicacion ubicacion : this.getUbicaciones()) {
+            if (ubicacion.getNombre().toLowerCase().contains(query.toLowerCase())) {
+                ubicacionesFiltradas.add(ubicacion);
+            }
+        }
+        if (ubicacionesFiltradas.size() == 1) {
+            getObjeto().setAfiliacionUbicacionesId(ubicacionesFiltradas.get(0));
+        }
+        return ubicacionesFiltradas;
+    }
+
+    /**
+     * @return the ubicaciones
+     */
+    public List<Ubicacion> getUbicaciones() {
+        return ubicaciones;
+    }
+
+    /**
+     * @param ubicaciones the ubicaciones to set
+     */
+    public void setUbicaciones(List<Ubicacion> ubicaciones) {
+        this.ubicaciones = ubicaciones;
+    }
+
+    /**
+     * @return the ubicacionesRecursiva
+     */
+    public HashMap<Integer, Ubicacion> getUbicacionesRecursiva() {
+        return ubicacionesRecursiva;
+    }
+
+    /**
+     * @param ubicacionesRecursiva the ubicacionesRecursiva to set
+     */
+    public void setUbicacionesRecursiva(HashMap<Integer, Ubicacion> ubicacionesRecursiva) {
+        this.ubicacionesRecursiva = ubicacionesRecursiva;
     }
 
 }

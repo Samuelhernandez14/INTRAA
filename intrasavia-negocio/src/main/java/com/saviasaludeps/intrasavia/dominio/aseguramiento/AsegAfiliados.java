@@ -5,6 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.dominio.aseguramiento;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.util.Date;
 import java.util.List;
@@ -84,11 +85,23 @@ public class AsegAfiliados extends Auditoria {
     private List<AsegReporteNovedades> asegReporteNovedadesList;
     private PrestadorSedes primariaPrestadorSedesId;
     private PrestadorSedes portabilidadPrestadorSedesId;
-    private Ubicaciones nacimientoUbicacionesId;
-    private Ubicaciones afiliacionUbicacionesId;
+    private Ubicacion nacimientoUbicacionesId;
+    private Ubicacion afiliacionUbicacionesId;
     private List<AsegRadicadoNovedades> asegRadicadoNovedadesList;
     private List<AsegTabulacionEncuestas> asegTabulacionEncuestasList;
     private List<AsegTraslados> asegTrasladosList;
+    
+    // CAMPOS ADICIONALES
+    
+    // Campos para Manejo de Dirección
+    private String direccionVia;
+    private String direccionNro;
+    private String direccionOrd1;
+    private String direccionOrientacion;
+    private String direccionPlaca1;
+    private String direccionOrd2;
+    private String direccionPlaca2;
+    private String direccionDescripcion;
 
     public AsegAfiliados() {
     }
@@ -599,30 +612,37 @@ public class AsegAfiliados extends Auditoria {
         this.maeCajaCompensacionId = maeCajaCompensacionId;
     }
 
+    @Override
     public String getUsuarioCrea() {
         return usuarioCrea;
     }
 
+    @Override
     public void setUsuarioCrea(String usuarioCrea) {
         this.usuarioCrea = usuarioCrea;
     }
 
+    @Override
     public Date getFechaHoraCrea() {
         return fechaHoraCrea;
     }
 
+    @Override
     public void setFechaHoraCrea(Date fechaHoraCrea) {
         this.fechaHoraCrea = fechaHoraCrea;
     }
 
+    @Override
     public String getTerminalCrea() {
         return terminalCrea;
     }
 
+    @Override
     public void setTerminalCrea(String terminalCrea) {
         this.terminalCrea = terminalCrea;
     }
 
+    @Override
     public String getUsuarioModifica() {
         return usuarioModifica;
     }
@@ -684,19 +704,19 @@ public class AsegAfiliados extends Auditoria {
         this.portabilidadPrestadorSedesId = portabilidadPrestadorSedesId;
     }
 
-    public Ubicaciones getNacimientoUbicacionesId() {
+    public Ubicacion getNacimientoUbicacionesId() {
         return nacimientoUbicacionesId;
     }
 
-    public void setNacimientoUbicacionesId(Ubicaciones nacimientoUbicacionesId) {
+    public void setNacimientoUbicacionesId(Ubicacion nacimientoUbicacionesId) {
         this.nacimientoUbicacionesId = nacimientoUbicacionesId;
     }
 
-    public Ubicaciones getAfiliacionUbicacionesId() {
+    public Ubicacion getAfiliacionUbicacionesId() {
         return afiliacionUbicacionesId;
     }
 
-    public void setAfiliacionUbicacionesId(Ubicaciones afiliacionUbicacionesId) {
+    public void setAfiliacionUbicacionesId(Ubicacion afiliacionUbicacionesId) {
         this.afiliacionUbicacionesId = afiliacionUbicacionesId;
     }
 
@@ -747,6 +767,118 @@ public class AsegAfiliados extends Auditoria {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados[ id=" + id + " ]";
+    }
+
+    /**
+     * @return the direccionVia
+     */
+    public String getDireccionVia() {
+        return direccionVia;
+    }
+
+    /**
+     * @param direccionVia the direccionVia to set
+     */
+    public void setDireccionVia(String direccionVia) {
+        this.direccionVia = direccionVia;
+    }
+
+    /**
+     * @return the direccionNro
+     */
+    public String getDireccionNro() {
+        return direccionNro;
+    }
+
+    /**
+     * @param direccionNro the direccionNro to set
+     */
+    public void setDireccionNro(String direccionNro) {
+        this.direccionNro = direccionNro;
+    }
+
+    /**
+     * @return the direccionOrd1
+     */
+    public String getDireccionOrd1() {
+        return direccionOrd1;
+    }
+
+    /**
+     * @param direccionOrd1 the direccionOrd1 to set
+     */
+    public void setDireccionOrd1(String direccionOrd1) {
+        this.direccionOrd1 = direccionOrd1;
+    }
+
+    /**
+     * @return the direccionOrientacion
+     */
+    public String getDireccionOrientacion() {
+        return direccionOrientacion;
+    }
+
+    /**
+     * @param direccionOrientacion the direccionOrientacion to set
+     */
+    public void setDireccionOrientacion(String direccionOrientacion) {
+        this.direccionOrientacion = direccionOrientacion;
+    }
+
+    /**
+     * @return the direccionPlaca1
+     */
+    public String getDireccionPlaca1() {
+        return direccionPlaca1;
+    }
+
+    /**
+     * @param direccionPlaca1 the direccionPlaca1 to set
+     */
+    public void setDireccionPlaca1(String direccionPlaca1) {
+        this.direccionPlaca1 = direccionPlaca1;
+    }
+
+    /**
+     * @return the direccionOrd2
+     */
+    public String getDireccionOrd2() {
+        return direccionOrd2;
+    }
+
+    /**
+     * @param direccionOrd2 the direccionOrd2 to set
+     */
+    public void setDireccionOrd2(String direccionOrd2) {
+        this.direccionOrd2 = direccionOrd2;
+    }
+
+    /**
+     * @return the direccionPlaca2
+     */
+    public String getDireccionPlaca2() {
+        return direccionPlaca2;
+    }
+
+    /**
+     * @param direccionPlaca2 the direccionPlaca2 to set
+     */
+    public void setDireccionPlaca2(String direccionPlaca2) {
+        this.direccionPlaca2 = direccionPlaca2;
+    }
+
+    /**
+     * @return the direccionDescripcion
+     */
+    public String getDireccionDescripcion() {
+        return direccionDescripcion;
+    }
+
+    /**
+     * @param direccionDescripcion the direccionDescripcion to set
+     */
+    public void setDireccionDescripcion(String direccionDescripcion) {
+        this.direccionDescripcion = direccionDescripcion;
     }
     
 }

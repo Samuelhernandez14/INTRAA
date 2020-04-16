@@ -14,8 +14,8 @@
                         <span title="#{afiliadosBean.modulo.descripcion}">#{afiliadosBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{afiliadosBean.accionListar}" title="Nuevo" ajax="false" actionListener="#{afiliadosBean.refrescar()}" icon="ui-icon-plus"/>
-                        <p:commandButton rendered="#{afiliadosBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{afiliadosBean.refrescar()}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{afiliadosBean.accionCrear}" title="Nuevo" ajax="false" actionListener="#{afiliadosBean.crear}" icon="ui-icon-plus"/>
+                        <p:commandButton rendered="#{afiliadosBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{afiliadosBean.refrescar}" icon="ui-icon-refresh"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{afiliadosBean.lazyAfiliado}" paginator="true" rows="#{afiliadosBean.tamanoPagina}" 
@@ -53,12 +53,13 @@
 
                     <p:column width="120" headerText="Regimén Afiliación" sortBy="#{obj.regimen}" filterBy="#{obj.regimen}">
                         <f:facet name="filter">
-                            <p:inputText label="Regimén Afiliación" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
-                                        onchange();
-                                        return false;
-                                    }"  onchange="PF('tablaWidget').filter()" />
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel=" Subsidiado " itemValue="1"  />
+                                <f:selectItem itemLabel=" Contributivo " itemValue="2" />
+                            </p:selectOneMenu>
                         </f:facet>
-                        <h:outputText value="#{obj.regimen} " title="#{obj.regimen}"/>
+                        <h:outputText value="#{afiliadosBean.getRegimen(obj.regimen)} " title="#{afiliadosBean.getRegimen(obj.regimen)}"/>
                     </p:column>
 
                     <p:column width="120" headerText="Contrato" sortBy="#{obj.idAfiliado}" filterBy="#{obj.idAfiliado}">
@@ -139,7 +140,7 @@
                                 <f:selectItems value="#{afiliadosBean.listaTiposGenero}" var="tipo" itemValue="#{tipo.valor}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
                             </p:selectOneMenu>
                         </f:facet>
-                        <h:outputText value="#{afiliadosBean.getTipoGenero(obj.genero)}" title="#{obj.genero}"/>
+                        <h:outputText value="#{afiliadosBean.getTipoGenero(obj.genero)}" title="#{afiliadosBean.getTipoGenero(obj.genero)}"/>
                     </p:column>
                     
                     <p:column width="120" headerText="Fecha de Nacimiento" sortBy="#{obj.fechaNacimiento}">
@@ -217,6 +218,553 @@
                     <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
                 </p:confirmDialog>
             </h:form>
+            
+            <!-- SECCION CREAR -->
+            
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" width="60%" modal="true">
+                <p:scrollPanel mode="native" style="height:500px"> 
+                    <h:form id="frmCrear">
+                        <p:tabView>
+                            <p:tab title="Datos Personales">
+                                <p:panelGrid id="panelCrearDatosPersonales" style="width:98%;margin:5px 5px">
+                                    <p:row>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Tipo Documento*" for="tipoDocumento" />
+                                        </p:column>
+                                        <p:column>
+                                            <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" required="true" value="#{afiliadosBean.objeto.maeTipoDocumentoId}" 
+                                                             effect="fold" editable="fase" style="width: 170px;" requiredMessage="Tipo Documento : Este campo es obligatorio.">
+                                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                <f:selectItems value="#{afiliadosBean.listaTiposDocumento}" var="TIPO_DOCUMENTO" itemValue="#{TIPO_DOCUMENTO.id}" itemLabel="#{TIPO_DOCUMENTO.nombre}" itemDescription="#{TIPO_DOCUMENTO.descripcion}" />
+                                            </p:selectOneMenu>
+                                        </p:column>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Número Documento*" for="numeroDocumento" />
+                                        </p:column>
+                                        <p:column>
+                                            <p:inputText id="numeroDocumento" label="Número Documento" value="#{afiliadosBean.objeto.numeroDocumento}" 
+                                                         size="30" maxlength="45" required="true" requiredMessage="Número Documento: Este campo es obligatorio.">
+                                            </p:inputText>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Fecha exp Documento (mm/dd/aaaa)" for="fechaExpDoc"/>
+                                        </p:column>
+                                        <p:column>   
+                                            <p:calendar id="fechaExpDoc" label="Fecha exp Documento" navigator="true" pattern="MM/dd/yyyy"  
+                                                        value="#{afiliadosBean.objeto.fechaExpedicionCedula}" 
+                                                        size="30" maxlength="10" required="true" requiredMessage="Fecha exp Documento: Este campo es obligatorio." >
+                                            </p:calendar>
+                                        </p:column>
+                                        <!-- 2020-04-15 Se confirma que el campo no va
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Municipio Expedicion" for="municipioExpedicion"/>
+                                        </p:column>
+                                        <p:column>   
+                                            <p:inputText id="municipioExpedicion" label="Municipio Expedición*" value="" 
+                                                         size="30" maxlength="45" requiredMessage="Municipio Expedición: Este campo es obligatorio.">
+                                            </p:inputText>
+                                        </p:column> -->
+                                    </p:row>
+                                    <p:row>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Primer Apellido*" for="primerApellido"/>
+                                        </p:column>
+                                        <p:column>   
+                                            <p:inputText id="primerApellido" label="Primer Apellido*" value="#{afiliadosBean.objeto.primerApellido}" 
+                                                         size="30" maxlength="64" required="true" requiredMessage="Primer Apellido: Este campo es obligatorio.">
+                                            </p:inputText>
+                                        </p:column>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Segundo Apellido" for="segundoApellido"/>
+                                        </p:column>
+                                        <p:column>   
+                                            <p:inputText id="segundoApellido" label="Segundo Apellido*" value="#{afiliadosBean.objeto.segundoApellido}" 
+                                                         size="30" maxlength="64" >
+                                            </p:inputText>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Primer Nombre*" for="primerNombre"/>
+                                        </p:column>
+                                        <p:column>   
+                                            <p:inputText id="primerNombre" label="Primer Nombre" value="#{afiliadosBean.objeto.primerNombre}" 
+                                                         size="30" maxlength="64" required="true" requiredMessage="Primer Nombre: Este campo es obligatorio.">
+                                            </p:inputText>
+                                        </p:column>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Segundo Nombre*" for="segundoNombre"/>
+                                        </p:column>
+                                        <p:column>   
+                                            <p:inputText id="segundoNombre" label="Segundo Nombre" value="#{afiliadosBean.objeto.segundoNombre}" 
+                                                         size="30" maxlength="64" >
+                                            </p:inputText>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Fecha Nacimiento (mm/dd/aaaa)" for="fechaNacimiento"/>
+                                        </p:column>
+                                        <p:column>   
+                                            <p:calendar id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="MM/dd/yyyy"  
+                                                        value="#{afiliadosBean.objeto.fechaNacimiento}" 
+                                                        size="30" maxlength="10" required="true" requiredMessage="Fecha Nacimiento: Este campo es obligatorio." >
+                                            </p:calendar>
+                                        </p:column>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Género*" for="genero" />
+                                        </p:column>
+                                        <p:column>
+                                            <p:selectOneMenu id="genero" label="Género" required="true" value="#{afiliadosBean.objeto.genero}" 
+                                                             effect="fold" editable="fase" style="width: 170px;" requiredMessage="Género : Este campo es obligatorio.">
+                                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                <f:selectItems value="#{afiliadosBean.listaTiposGenero}" var="TIPO_GENERO" itemValue="#{TIPO_GENERO.id}" itemLabel="#{TIPO_GENERO.nombre}" itemDescription="#{TIPO_GENERO.descripcion}" />
+                                            </p:selectOneMenu>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Estado Civil*" for="estadoCivil" />
+                                        </p:column>
+                                        <p:column>
+                                            <p:selectOneMenu id="estadoCivil" label="Estado Civil" required="true" value="#{afiliadosBean.objeto.estadoCivil}" 
+                                                             effect="fold" editable="fase" style="width: 170px;" requiredMessage="Género : Este campo es obligatorio.">
+                                                <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
+                                                <f:selectItem itemLabel="Soltero" itemValue="1" />
+                                                <f:selectItem itemLabel="Casado" itemValue="2" />
+                                                <f:selectItem itemLabel="Viudo" itemValue="3" />
+                                                <f:selectItem itemLabel="Divorciado" itemValue="4" />
+                                                <f:selectItem itemLabel="Unión Libre" itemValue="5" />
+                                                <f:selectItem itemLabel="Divorciado -- Separado" itemValue="6" />
+                                                <f:selectItem itemLabel="No reportado" itemValue="7" />
+                                                <f:selectItem itemLabel="Otro" itemValue="8" />
+                                            </p:selectOneMenu>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Origen Afiliado*" for="origenAfiliado" />
+                                        </p:column>
+                                        <p:column>
+                                            <p:selectOneMenu id="origenAfiliado" label="Origen Afiliado" required="true" value="#{afiliadosBean.objeto.maeOrigenAfiliadoId}" 
+                                                             effect="fold" editable="fase" style="width: 170px;" requiredMessage="Origen Afiliado : Este campo es obligatorio.">
+                                                <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
+                                                <f:selectItems value="#{afiliadosBean.listaOrigenAfiliado}" var="TIPO_ORIGENAF" itemValue="#{TIPO_ORIGENAF.id}" itemLabel="#{TIPO_ORIGENAF.nombre}" itemDescription="#{TIPO_ORIGENAF.descripcion}" />
+                                            </p:selectOneMenu>
+                                        </p:column>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Tipo Afiliado*" for="tipoAfiliado" />
+                                        </p:column>
+                                        <p:column>
+                                            <p:selectOneMenu id="tipoAfiliado" label="Tipo Afiliado" required="true" value="#{afiliadosBean.objeto.tipoBeneficiario}" 
+                                                             effect="fold" editable="fase" style="width: 170px;" requiredMessage="Tipo Afiliado : Este campo es obligatorio.">
+                                                <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
+                                                <f:selectItem itemLabel="Beneficiario" itemValue="102" />
+                                                <f:selectItem itemLabel="Cabeza de Hogar" itemValue="103" />
+                                            </p:selectOneMenu>
+                                        </p:column>
+                                    </p:row>
+                                    
+                                    <!--  validar que este se indica que se debe mostrar si el tipo afiliado es Beneficiario -->
+                                    <p:row>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Tipo Documento CF" for="tipoDocumentoCF" />
+                                        </p:column>
+                                        <p:column>
+                                            <p:selectOneMenu id="tipoDocumentoCF" label="Tipo Documento CF" required="false" value="#{afiliadosBean.objeto.maeTipoDocumentoCfId}" 
+                                                             effect="fold" editable="fase" style="width: 170px;" >
+                                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                <f:selectItems value="#{afiliadosBean.listaTiposDocumento}" var="TIPO_DOCUMENTOCF" itemValue="#{TIPO_DOCUMENTOCF.id}" itemLabel="#{TIPO_DOCUMENTOCF.nombre}" itemDescription="#{TIPO_DOCUMENTOCF.descripcion}" />
+                                            </p:selectOneMenu>
+                                        </p:column>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Número Documento CF" for="numeroDocumentoCF" />
+                                        </p:column>
+                                        <p:column>
+                                            <p:inputText id="numeroDocumentoCF" label="Número Documento CF" value="#{afiliadosBean.objeto.numeroDocumentoCf}" 
+                                                         size="30" maxlength="45" >
+                                            </p:inputText>
+                                        </p:column>
+                                    </p:row>
+                                    
+                                    <!-- Formulario en BDUA  -->
+                                    <p:row>
+                                        <p:column>
+                                            Registrado en BDUA
+                                            <hr color="blue" size="3"/>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column>
+                                            Registra en BDUA?*
+                                        </p:column>
+                                        <p:column>
+                                            <p:selectOneRadio id="habilitaBDUA" value="#{afiliadosBean.habilitaBDUA}">
+                                                <f:selectItem itemLabel="Si" itemValue="S" />
+                                                <f:selectItem itemLabel="No" itemValue="N" />
+                                            </p:selectOneRadio>
+                                        </p:column>
+                                    </p:row>
+                                    <!-- CAMPOS QUE DEBEN APARECER CUANDO SE SELECCIONE EL BOTÓN DE SI-->
+                                    <p:row>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Tipo Documento BDUA" for="tipoDocumentoBDUA" />
+                                        </p:column>
+                                        <p:column>
+                                            <p:selectOneMenu id="tipoDocumentoBDUA" label="Tipo Documento BDUA" required="false" value="#{afiliadosBean.objetoTraslado.tipoDocumentoBdua}" 
+                                                             effect="fold" editable="fase" style="width: 170px;" >
+                                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                <f:selectItems value="#{afiliadosBean.listaTiposDocumento}" var="TIPO_DOCUMENTOBDUA" itemValue="#{TIPO_DOCUMENTOBDUA.id}" itemLabel="#{TIPO_DOCUMENTOBDUA.nombre}" itemDescription="#{TIPO_DOCUMENTOBDUA.descripcion}" />
+                                            </p:selectOneMenu>
+                                        </p:column>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Número Documento BDUA" for="numeroDocumentoBDUA" />
+                                        </p:column>
+                                        <p:column>
+                                            <p:inputText id="numeroDocumentoBDUA" label="Número Documento BDUA" value="#{afiliadosBean.objetoTraslado.numeroDocumentoBdua}" 
+                                                         size="30" maxlength="45" >
+                                            </p:inputText>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Primer Apellido BDUA*" for="primerApellidoBDUA"/>
+                                        </p:column>
+                                        <p:column>   
+                                            <p:inputText id="primerApellidoBDUA" label="Primer Apellido BDUA*" value="#{afiliadosBean.objetoTraslado.primerApellidoBdua}" 
+                                                         size="30" maxlength="64" required="false" requiredMessage="Primer Apellido BDUA: Este campo es obligatorio.">
+                                            </p:inputText>
+                                        </p:column>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Segundo Apellido BDUA" for="segundoApellidoBDUA"/>
+                                        </p:column>
+                                        <p:column>   
+                                            <p:inputText id="segundoApellidoBDUA" label="Segundo Apellido BDUA*" value="#{afiliadosBean.objetoTraslado.segundoApellidoBdua}" 
+                                                         size="30" maxlength="64" >
+                                            </p:inputText>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Primer Nombre BDUA*" for="primerNombreBDUA"/>
+                                        </p:column>
+                                        <p:column>
+                                            <p:inputText id="primerNombreBDUA" label="Primer Nombre BDUA" value="#{afiliadosBean.objetoTraslado.primerNombreBdua}" 
+                                                         size="30" maxlength="64" required="false" requiredMessage="Primer Nombre BDUA: Este campo es obligatorio.">
+                                            </p:inputText>
+                                        </p:column>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Segundo Nombre BDUA*" for="segundoNombreBDUA"/>
+                                        </p:column>
+                                        <p:column>
+                                            <p:inputText id="segundoNombreBDUA" label="Segundo Nombre BDUA" value="#{afiliadosBean.objetoTraslado.segundoNombreBdua}" 
+                                                         size="30" maxlength="64" >
+                                            </p:inputText>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Fecha Nacimiento (mm/dd/aaaa)" for="fechaNacimiento"/>
+                                        </p:column>
+                                        <p:column>   
+                                            <p:calendar id="fechaNacimientoBDUA" label="Fecha Nacimiento BDUA" navigator="true" pattern="MM/dd/yyyy"  
+                                                        value="#{afiliadosBean.objetoTraslado.fechaNacimientoBdua}" 
+                                                        size="30" maxlength="10" required="false" requiredMessage="Fecha Nacimiento BDUA: Este campo es obligatorio." >
+                                            </p:calendar>
+                                        </p:column>
+                                    </p:row>
+                                </p:panelGrid>
+                            </p:tab>
+                            <p:tab title="Afiliación">
+                                <p:panelGrid id="panelCrearAfiliacion" style="width:98%;margin:5px 5px">
+                                    <p:row>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Fecha Afiliacion SGSSS (mm/dd/aaaa)" for="fechaAfilSGSSS"/>
+                                        </p:column>
+                                        <p:column>   
+                                            <p:calendar id="fechaAfilSGSSS" label="Fecha Afiliacion SGSSS" navigator="true" pattern="MM/dd/yyyy"  
+                                                        value="#{afiliadosBean.objeto.fechaAfiliacionSgsss}" 
+                                                        size="30" maxlength="10" required="true" requiredMessage="Fecha Afiliacion SGSSS: Este campo es obligatorio." >
+                                            </p:calendar>
+                                        </p:column>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Fecha Afiliación EPS (mm/dd/aaaa)" for="fechaAfilEPS"/>
+                                        </p:column>
+                                        <p:column>   
+                                            <p:calendar id="fechaAfilEPS" label="Fecha Afiliación EPS" navigator="true" pattern="MM/dd/yyyy"  
+                                                        value="#{afiliadosBean.objeto.fechaAfiliacionEps}" 
+                                                        size="30" maxlength="10" required="true" requiredMessage="Fecha Afiliación EPS: Este campo es obligatorio." >
+                                            </p:calendar>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column>
+                                            Georeferenciación
+                                            <hr color="blue" size="3"/>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <!--
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Municipio Afiliación*" for="municipioAfiliacion" />
+                                        </p:column>
+                                        
+                                        <p:column>
+                                            <p:autoComplete id="municipioAfiliacion" dropdown="false" value="# {afiliadosBean.objeto.afiliacionUbicacionesId}" completeMethod="# {afiliadosBean.completarUbicacion}"
+                                                    var="ubica" itemLabel="# {afiliadosBean.getUbicacionRecursiva(ubica.id)}" itemValue="# {ubica}" converter="ubicacionConverterAfiliado" forceSelection="true" size="60" required="true" requiredMessage="Municipio Afiliación: Este campo es obligatorio."> 
+                                            </p:autoComplete>
+                                        </p:column>
+                                        -->
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Dirección" for="direccion" />
+                                            
+                                        </p:column>
+                                        <p:column>
+                                            <!-- PENDIENTE cambiar dirección por el botón que abriráel popup de dirección -->
+                                            <p:inputText id="direccion" label="Dirección*" value="#{afiliadosBean.objeto.direccionResidencia}" 
+                                                         size="30" maxlength="45" required="false" >
+                                            </p:inputText>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Zona*" for="zona" />
+                                        </p:column>
+                                        <p:column>
+                                            <p:selectOneMenu id="zona" label="Zona" required="true" value="#{afiliadosBean.objeto.zona}" 
+                                                             effect="fold" editable="fase" style="width: 170px;" requiredMessage="Zona: Este campo es obligatorio.">
+                                                <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
+                                                <f:selectItem itemLabel="Rural" itemValue="R" />
+                                                <f:selectItem itemLabel="Urbana" itemValue="U" />
+                                            </p:selectOneMenu>
+                                        </p:column>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Teléfono" for="telefono" />
+                                        </p:column>
+                                        <p:column>
+                                            <p:inputText id="telefono" label="Teléfono" value="#{afiliadosBean.objeto.telefonoFijo}" 
+                                                         size="30" maxlength="11" required="false">
+                                            </p:inputText>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Celular" for="celular" />
+                                        </p:column>
+                                        <p:column>
+                                            <p:inputText id="celular" label="Celular" value="#{afiliadosBean.objeto.telefonoMovil}" 
+                                                         size="30" maxlength="11" required="false">
+                                            </p:inputText>
+                                        </p:column>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Email" for="email" />
+                                        </p:column>
+                                        <p:column>
+                                            <p:inputText id="email" label="Email" value="#{afiliadosBean.objeto.email}" 
+                                                         size="30" maxlength="64" required="false">
+                                            </p:inputText>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Autorizo Envio SMS" for="autorizoSMS" />
+                                        </p:column>
+                                        <p:column>
+                                            <p:selectBooleanCheckbox id="autorizoSMS" value="#{afiliadosBean.objeto.autorizaEnvioSms}" itemLabel="Si"/>
+                                        </p:column>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Autorizo Envio Email" for="autorizoEmail" />
+                                        </p:column>
+                                        <p:column>
+                                            <p:selectBooleanCheckbox id="autorizoEmail" value="#{afiliadosBean.objeto.autorizaEnvioEmail}" itemLabel="Si"/>
+                                        </p:column>
+                                    </p:row>
+                                    
+                                    <!-- FALTA IPS ATENCIÓN PRIMARIA-->
+                                    
+                                    <!-- FALTA DATOS SOCIOECONOMICOS-->
+                                    
+                                    <f:facet name="footer">
+                                    <p:row>
+                                        <p:column colspan="4" style="text-align: center">
+                                            <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                                <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
+                                                <p:remoteCommand name="guardarRemote" action ="#{afiliadosBean.guardar}" update="panelCrearAfiliacion"/>
+                                                <p:commandButton value="Cerrar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true"/>
+                                            </h:panelGroup>
+                                        </p:column>
+                                    </p:row>
+                                </f:facet>
+                                </p:panelGrid>
+                            </p:tab>
+                            <!-- tener en cuenta el tema de la encuesta, cómo debe ejecutarse -->
+                            
+                        </p:tabView>
+
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+            
+            
+            <!-- Componente Calendario -->
+            
+            <p:dialog header="Calendario" widgetVar="dialogoCalendario" appendTo="@(body)" width="60%" modal="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmCalendario">
+                        <p:panel id="contentPanelDireccion" header="Dirección" footer="Dirección" style="margin-bottom:20px">
+                            <p:panelGrid style="width: 100%;" id="panelGridDireccion" >
+                                <p:row>
+                                    <p:column>
+                                        <p:outputLabel value="Tipo de Vía"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:selectOneMenu label="Tipo de Vía" effect="fold" editable="false" value="#{afiliadosBean.objeto.direccionVia}" >
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItem itemLabel="Avenida" itemValue="AV" />
+                                            <f:selectItem itemLabel="Calle" itemValue="CL" />
+                                            <f:selectItem itemLabel="Circular" itemValue="CQ" />
+                                            <f:selectItem itemLabel="Carrera" itemValue="CR" />
+                                            <f:selectItem itemLabel="Diagonal" itemValue="DG" />
+                                            <f:selectItem itemLabel="Sin Direcci&#243;n" itemValue="SD" />
+                                            <f:selectItem itemLabel="Transversal" itemValue="TR"/>
+                                            <p:ajax event="change"  listener="#{afiliadosBean.cambiarExigenciaDatosSegunVia}"></p:ajax>
+                                        </p:selectOneMenu>
+                                    </p:column>                    
+                                    <p:column>
+                                        <p:outputLabel value="Nro"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:inputText label="Nro" value="#{afiliadosBean.objeto.direccionNro}" id="numeroDirecion" maxlength="25" disabled="#{afiliadosBean.estaHabilitadoCampo}" />
+                                    </p:column>
+
+                                    <p:column>
+                                        <p:outputLabel value="Ord."/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:selectOneMenu value="#{afiliadosBean.objeto.direccionOrd1}" label="Ord." effect="fold" editable="false" disabled="#{afiliadosBean.estaHabilitadoCampo}" >
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItem itemLabel="A" itemValue="A" />
+                                            <f:selectItem itemLabel="AA" itemValue="AA" />
+                                            <f:selectItem itemLabel="AB" itemValue="AB" />
+                                            <f:selectItem itemLabel="AC" itemValue="AC" />
+                                            <f:selectItem itemLabel="AE" itemValue="AE" />
+                                            <f:selectItem itemLabel="AF" itemValue="AF" />
+                                            <f:selectItem itemLabel="B" itemValue="B" />   
+                                            <f:selectItem itemLabel="BB" itemValue="BB" />
+                                            <f:selectItem itemLabel="BC" itemValue="BC" />
+                                            <f:selectItem itemLabel="C" itemValue="C" />
+                                            <f:selectItem itemLabel="CC" itemValue="CC" />
+                                            <f:selectItem itemLabel="CCC" itemValue="CCC" />
+                                            <f:selectItem itemLabel="D" itemValue="D" />
+                                            <f:selectItem itemLabel="DA" itemValue="DA" />
+                                            <f:selectItem itemLabel="DD" itemValue="DD" />
+                                            <f:selectItem itemLabel="E" itemValue="E" />
+                                            <f:selectItem itemLabel="EE" itemValue="EE" />
+                                            <f:selectItem itemLabel="F" itemValue="F" />
+                                            <f:selectItem itemLabel="FF" itemValue="FF" />
+                                            <f:selectItem itemLabel="G" itemValue="G" />
+                                            <f:selectItem itemLabel="GG" itemValue="GG" />
+                                            <f:selectItem itemLabel="H" itemValue="H" />
+                                            <f:selectItem itemLabel="HA" itemValue="HA" />
+                                            <f:selectItem itemLabel="HB" itemValue="HB" />
+                                            <f:selectItem itemLabel="HC" itemValue="HC" />   
+                                            <f:selectItem itemLabel="HD" itemValue="HD" />
+                                            <f:selectItem itemLabel="HE" itemValue="HE" />
+                                            <f:selectItem itemLabel="HF" itemValue="HF" />
+                                            <f:selectItem itemLabel="HG" itemValue="HG" />
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="Orientación"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header" >
+                                        <p:selectOneMenu  value="#{afiliadosBean.objeto.direccionOrientacion}" label="Orientación." effect="fold" editable="false" disabled="#{afiliadosBean.estaHabilitadoCampo}"  >
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItem itemLabel="SUR" itemValue="SUR" />
+                                            <f:selectItem itemLabel="ESTE" itemValue="ESTE" />
+                                            <f:selectItem itemLabel="OESTE" itemValue="OESTE" />
+                                            <f:selectItem itemLabel="NORTE" itemValue="NORTE" />
+                                        </p:selectOneMenu>
+                                    </p:column>
+
+                                </p:row>
+                                <p:row>
+                                    <p:column >
+                                        <p:outputLabel value="Placa"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:inputText value="#{afiliadosBean.objeto.direccionPlaca1}" label="Placa" id="placa" maxlength="25" disabled="#{afiliadosBean.estaHabilitadoCampo}" />
+                                    </p:column>  
+
+                                    <p:column>
+                                        <p:outputLabel value="Ord."/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header" >
+                                        <p:selectOneMenu value="#{afiliadosBean.objeto.direccionOrd2}" label="Ord."  effect="fold" editable="false" disabled="#{afiliadosBean.estaHabilitadoCampo}"  >
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItem itemLabel="A" itemValue="A" />
+                                            <f:selectItem itemLabel="AA" itemValue="AA" />
+                                            <f:selectItem itemLabel="AB" itemValue="AB" />
+                                            <f:selectItem itemLabel="AC" itemValue="AC" />
+                                            <f:selectItem itemLabel="AE" itemValue="AE" />
+                                            <f:selectItem itemLabel="AF" itemValue="AF" />
+                                            <f:selectItem itemLabel="B" itemValue="B" />   
+                                            <f:selectItem itemLabel="BB" itemValue="BB" />
+                                            <f:selectItem itemLabel="BC" itemValue="BC" />
+                                            <f:selectItem itemLabel="C" itemValue="C" />
+                                            <f:selectItem itemLabel="CC" itemValue="CC" />
+                                            <f:selectItem itemLabel="CCC" itemValue="CCC" />
+                                            <f:selectItem itemLabel="D" itemValue="D" />
+                                            <f:selectItem itemLabel="DA" itemValue="DA" />
+                                            <f:selectItem itemLabel="DD" itemValue="DD" />
+                                            <f:selectItem itemLabel="E" itemValue="E" />
+                                            <f:selectItem itemLabel="EE" itemValue="EE" />
+                                            <f:selectItem itemLabel="F" itemValue="F" />
+                                            <f:selectItem itemLabel="FF" itemValue="FF" />
+                                            <f:selectItem itemLabel="G" itemValue="G" />
+                                            <f:selectItem itemLabel="GG" itemValue="GG" />
+                                            <f:selectItem itemLabel="H" itemValue="H" />
+                                            <f:selectItem itemLabel="HA" itemValue="HA" />
+                                            <f:selectItem itemLabel="HB" itemValue="HB" />
+                                            <f:selectItem itemLabel="HC" itemValue="HC" />   
+                                            <f:selectItem itemLabel="HD" itemValue="HD" />
+                                            <f:selectItem itemLabel="HE" itemValue="HE" />
+                                            <f:selectItem itemLabel="HF" itemValue="HF" />
+                                            <f:selectItem itemLabel="HG" itemValue="HG" />
+                                        </p:selectOneMenu>
+                                    </p:column> 
+                                    <p:column>
+                                        <p:outputLabel value="Placa 2"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:inputText value="#{afiliadosBean.objeto.direccionPlaca2}" label="Placa2" id="placa2" maxlength="25" disabled="#{afiliadosBean.estaHabilitadoCampo}" />
+                                    </p:column> 
+                                    <p:column>
+                                        <p:outputLabel value="Descripción"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:inputText  value="#{afiliadosBean.objeto.direccionDescripcion}"  label="Descripcion" maxlength="35" />
+                                    </p:column>
+                                </p:row>
+                                
+                                <f:facet name="footer">
+                                    <p:row>
+                                        <p:column colspan="4" style="text-align: center">
+                                            <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                                <p:commandButton value="Guardar" type="button" onclick="guardarDireccionRemote()" validateClient="true"/>
+                                                <p:remoteCommand name="guardarDireccionRemote" action ="#{afiliadosBean.actualizarDireccion}" update="panelGridDireccion"/>
+                                                <p:commandButton value="Cerrar" type="button" onclick="PF('dialogoCalendario').hide()" immediate="true"/>
+                                            </h:panelGroup>
+                                        </p:column>
+                                    </p:row>
+                                </f:facet>
+                            </p:panelGrid>
+                        </p:panel>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
             
         </center>
     </ui:define>
