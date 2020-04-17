@@ -8,9 +8,11 @@ package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 
 
 
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmDetalles;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosaRespuestaDetalles;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosaRespuestas;
@@ -184,7 +186,12 @@ public class CmGlosaRespuestaDetalleServicio extends GenericoServicio implements
     public static CmGlosaRespuestaDetalle castEntidadNegocio(CmGlosaRespuestaDetalles neg) {
         CmGlosaRespuestaDetalle ent = new CmGlosaRespuestaDetalle(); 
         ent.setId(neg.getId());
-        ent.setCmGlosaRespuesta(new CmGlosaRespuesta(neg.getCmGlosaRespuestasId().getId()));
+        if(neg.getCmGlosaRespuestasId() != null){
+            ent.setCmGlosaRespuesta(new CmGlosaRespuesta(neg.getCmGlosaRespuestasId().getId()));
+        }
+        if(neg.getCmDetallesId() != null){
+          ent.setCmDetalle(new CmDetalle(neg.getCmDetallesId().getId()));
+        }
         ent.setDocumento(neg.getDocumento());
         ent.setValorCobroDetalle(neg.getValorCobroDetalle());
         ent.setValorFacturado(neg.getValorFacturado());
@@ -204,7 +211,12 @@ public class CmGlosaRespuestaDetalleServicio extends GenericoServicio implements
     public static CmGlosaRespuestaDetalles castNegocioEntidad(CmGlosaRespuestaDetalle ent) {
         CmGlosaRespuestaDetalles neg = new CmGlosaRespuestaDetalles();
         neg.setId(ent.getId());
-        neg.setCmGlosaRespuestasId(new CmGlosaRespuestas(ent.getCmGlosaRespuesta().getId()));
+        if (ent.getCmGlosaRespuesta() != null) {
+            neg.setCmGlosaRespuestasId(new CmGlosaRespuestas(ent.getCmGlosaRespuesta().getId()));
+        }
+        if (ent.getCmDetalle() != null) {
+            neg.setCmDetallesId(new CmDetalles(ent.getCmDetalle().getId()));
+        } 
         neg.setDocumento(ent.getDocumento());
         neg.setValorCobroDetalle(ent.getValorCobroDetalle());
         neg.setValorFacturado(ent.getValorFacturado());

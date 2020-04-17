@@ -6,14 +6,15 @@
 package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 
 
-import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConciliacion;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.ejb.entidades.CmDetalles;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmConciliaciones;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmFacturas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosaRespuestas;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRespuestaRemoto;
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -182,8 +183,9 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
     public static CmGlosaRespuesta castEntidadNegocio(CmGlosaRespuestas neg) {
         CmGlosaRespuesta ent = new CmGlosaRespuesta();
         ent.setId(neg.getId());
-        ent.setCmDetalles(new CmDetalle(neg.getCmDetallesId().getId()));
+        ent.setCmFactura(new CmFactura(neg.getCmFacturasId().getId()));
         ent.setTipoRespuesta(neg.getTipoRespuesta());
+        ent.setCmConciliacion(new CmConciliacion(neg.getCmConciliacionesId().getId()));
         ent.setValorCobroDetalle(neg.getValorCobroDetalle());
         ent.setValorFacturado(neg.getValorFacturado());
         ent.setValorPagado(neg.getValorPagado());
@@ -191,6 +193,7 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
         ent.setValorPendiente(neg.getValorPendiente());
         ent.setValorAceptadoIps(neg.getValorAceptadoIps());
         ent.setObservacion(neg.getObservacion());
+        ent.setEstadoSincronizacion(neg.getEstadoSincronizacion());
         ent.setUsuarioCrea(neg.getUsuarioCrea());
         ent.setTerminalCrea(neg.getTerminalCrea());
         ent.setFechaHoraCrea(neg.getFechaHoraCrea());
@@ -200,7 +203,12 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
     public static CmGlosaRespuestas castNegocioEntidad(CmGlosaRespuesta ent) {
         CmGlosaRespuestas neg = new CmGlosaRespuestas();
         neg.setId(ent.getId());
-        neg.setCmDetallesId(new CmDetalles(ent.getCmDetalles().getId()));
+        if (ent.getCmFactura() != null) {
+            neg.setCmFacturasId(new CmFacturas(ent.getCmFactura().getId()));
+        }
+        if (ent.getCmConciliacion() != null) {
+            neg.setCmConciliacionesId(new CmConciliaciones(ent.getCmConciliacion().getId()));
+        }
         neg.setTipoRespuesta(ent.getTipoRespuesta());
         neg.setValorCobroDetalle(ent.getValorCobroDetalle());
         neg.setValorFacturado(ent.getValorFacturado());
@@ -209,6 +217,7 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
         neg.setValorPendiente(ent.getValorPendiente());
         neg.setValorAceptadoIps(ent.getValorAceptadoIps());
         neg.setObservacion(ent.getObservacion());
+        neg.setEstadoSincronizacion(ent.getEstadoSincronizacion());
         neg.setUsuarioCrea(ent.getUsuarioCrea());
         neg.setTerminalCrea(ent.getTerminalCrea());
         neg.setFechaHoraCrea(ent.getFechaHoraCrea());
