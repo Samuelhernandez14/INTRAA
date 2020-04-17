@@ -265,7 +265,7 @@
                                 <p:column  headerText="Motivos Glosa" sortBy="#{obj.motivoGlosa}">
                                        <h:outputText value="#{obj.motivoGlosa}" title="#{obj.motivoGlosa}"/>
                                </p:column>
-                                <p:column  headerText="Valor cobro detalle" sortBy="#{obj.valorTotalDetalle}">
+                                <p:column  headerText="Valor cobro detalle glosa" sortBy="#{obj.valorTotalDetalle}">
                                     <h:outputText value="#{obj.valorTotalDetalle}" title="#{obj.valorTotalDetalle}">
                                          <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
                                     </h:outputText>
@@ -394,7 +394,7 @@
                                        <h:outputText value="#{obj.motivoGlosa}" title="#{obj.motivoGlosa}"/>
                                </p:column>
                                 
-                                <p:column  headerText="Valor cobro detalle" sortBy="#{obj.valorTotalDetalle}">
+                                <p:column  headerText="Valor cobro detalle glosa" sortBy="#{obj.valorTotalDetalle}">
                                     <h:outputText value="#{obj.valorTotalDetalle}" title="#{obj.valorTotalDetalle}">
                                      <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                     </h:outputText>
@@ -519,7 +519,7 @@
                                        <h:outputText value="#{obj.motivoGlosa}" title="#{obj.motivoGlosa}"/>
                                </p:column>
                                 
-                                <p:column  headerText="Valor cobro detalle">
+                                <p:column  headerText="Valor cobro detalle glosa">
                                     <h:outputText value="#{obj.valorTotalDetalle}" title="#{obj.valorTotalDetalle}">
                                        <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
                                     </h:outputText>
@@ -622,7 +622,7 @@
                                         <p:outputLabel value="Valor aceptado IPS"  />
                                     </p:column>
                                     <p:column>
-                                        <p:inputNumber id="valorAceptadoIps" value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorAceptadoIps}" decimalPlaces="4" emptyValue="empty" required="true" requiredMessage="Valor aceptado IPS : Este campo es obligatorio.">  
+                                        <p:inputNumber id="valorAceptadoIps" value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorAceptadoIps}" decimalPlaces="4" emptyValue="empty">  
                                          <p:ajax event="blur" update="porcentajeIps" listener="#{cmFacturaGlosaBean.conversionPorcentaje( 2 )}" /> 
                                         </p:inputNumber> 
                                     </p:column>
