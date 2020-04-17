@@ -7,41 +7,6 @@
                 xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR"> 
-        <style type="text/css">
-            .old {
-                background-color: #fca752 !important;
-                background-image: none !important;
-                color: #000000 !important;
-            }
-            .yellow{
-                background-color: #ffff00 !important;
-                background-image: none !important;
-                color: #000000 !important;
-            }
-            .green{
-                background-color: #009900 !important;
-                background-image: none !important;
-                color: #ffffff !important;
-            }
-            .red{
-                background-color: #ff0000 !important;
-                background-image: none !important;
-                color: #ffffff !important;
-            }
-
-            .ui-selectonemenu-items-wrapper,
-            .ui-autocomplete-panel
-            {
-                width:100px !important;
-            } 
-
-
-            .ui-autocomplete-panel .ui-autocomplete-list
-            {
-                overflow: auto !important;
-                height: 100px !important;
-            }
-        </style>
         <script>
             function valueForInput(wInput){
                 if (PF(wInput)) {
@@ -168,7 +133,9 @@
                                         return false;
                                     }"  onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
-                        <h:outputText value="#{obj.valorFactura}" title="#{obj.valorFactura}"/>
+                        <h:outputText value="#{obj.valorFactura}" title="#{obj.valorFactura}">
+                         <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                        </h:outputText>
                     </p:column>
                     
                     <p:column width="120" headerText="Valor inicial glosa" sortBy="#{obj.valorInicialGlosa}" filterBy="#{obj.valorInicialGlosa}">
@@ -178,7 +145,9 @@
                                         return false;
                                     }"  onchange="PF('tablaWidget').filter()" />
                         </f:facet>
-                        <h:outputText value="#{obj.valorInicialGlosa}" title="#{obj.valorInicialGlosa}"/>
+                        <h:outputText value="#{obj.valorInicialGlosa}" title="#{obj.valorInicialGlosa}">
+                         <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                        </h:outputText>
                     </p:column>
                     
                     <p:column width="120" headerText="Estado de factura" sortBy="#{obj.estadoFactura}" filterBy="#{obj.estadoFactura}">
@@ -248,15 +217,19 @@
                                         <p:outputLabel value="Valor inicial glosa"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.valorInicialGlosa}"/>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.valorInicialGlosa}">
+                                          <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                        </h:outputText>
                                     </p:column>
                                 </p:row>
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Valor factura"  />
+                                        <p:outputLabel value="Valor factura" ></p:outputLabel>
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.valorFactura}"/>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.valorFactura}">
+                                            <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                        </h:outputText>
                                     </p:column>
                                     <p:column colspan="6">
                                            <h:outputText value=""/>
@@ -293,22 +266,34 @@
                                        <h:outputText value="#{obj.motivoGlosa}" title="#{obj.motivoGlosa}"/>
                                </p:column>
                                 <p:column  headerText="Valor cobro detalle" sortBy="#{obj.valorTotalDetalle}">
-                                   <h:outputText value="#{obj.valorTotalDetalle}" title="#{obj.valorTotalDetalle}"/>
+                                    <h:outputText value="#{obj.valorTotalDetalle}" title="#{obj.valorTotalDetalle}">
+                                         <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                    </h:outputText>
                                </p:column>
                                <p:column  headerText="Valor copago" sortBy="#{obj.valorCopago}">
-                                        <h:outputText value="#{obj.valorCopago}" title="#{obj.valorCopago}"/>
-                                    </p:column>
+                                   <h:outputText value="#{obj.valorCopago}" title="#{obj.valorCopago}">
+                                       <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                   </h:outputText>
+                               </p:column>
                                <p:column  headerText="Valor facturado" sortBy="#{obj.valorFacturado}">
-                                        <h:outputText value="#{obj.valorFacturado}" title="#{obj.valorFacturado}"/>
+                                   <h:outputText value="#{obj.valorFacturado}" title="#{obj.valorFacturado}">
+                                    <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                   </h:outputText>
                                     </p:column>
                                <p:column  headerText="Valor pagado" sortBy="#{obj.valorPagado}">
-                                        <h:outputText value="#{obj.valorPagado}" title="#{obj.valorPagado}"/>
+                                   <h:outputText value="#{obj.valorPagado}" title="#{obj.valorPagado}">
+                                    <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                   </h:outputText>
                                     </p:column>                          
                                 <p:column  headerText="Valor pendiente" sortBy="#{obj.valorPendiente}">
-                                        <h:outputText value="#{obj.valorPendiente}" title="#{obj.valorPendiente}"/>
+                                    <h:outputText value="#{obj.valorPendiente}" title="#{obj.valorPendiente}">
+                                     <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                    </h:outputText>
                                     </p:column>
                                 <p:column  headerText="Valor aceptado Ips" sortBy="#{obj.valorAceptadoIps}">
-                                        <h:outputText value="#{obj.valorAceptadoIps}" title="#{obj.valorAceptadoIps}"/>
+                                    <h:outputText value="#{obj.valorAceptadoIps}" title="#{obj.valorAceptadoIps}">
+                                         <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                    </h:outputText>
                                     </p:column>
                                 <p:column  headerText="Observación" sortBy="#{obj.observacion}">
                                         <h:outputText value="#{obj.observacion}" title="#{obj.observacion}"/>
@@ -360,13 +345,17 @@
                                         <p:outputLabel value="Valor inicial glosa"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.valorInicialGlosa}"/>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.valorInicialGlosa}">
+                                            <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                        </h:outputText>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Valor factura"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.valorFactura}"/>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.valorFactura}">
+                                             <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                        </h:outputText>
                                     </p:column>
                                 </p:row>
                             </p:panelGrid> 
@@ -406,22 +395,32 @@
                                </p:column>
                                 
                                 <p:column  headerText="Valor cobro detalle" sortBy="#{obj.valorTotalDetalle}">
-                                   <h:outputText value="#{obj.valorTotalDetalle}" title="#{obj.valorTotalDetalle}"/>
+                                    <h:outputText value="#{obj.valorTotalDetalle}" title="#{obj.valorTotalDetalle}">
+                                     <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
+                                    </h:outputText>
                                </p:column>
-                               <p:column  headerText="Valor copago" sortBy="#{obj.valorCopago}">
-                                        <h:outputText value="#{obj.valorCopago}" title="#{obj.valorCopago}"/>
-                                    </p:column>
-                               <p:column  headerText="Valor facturado" sortBy="#{obj.valorFacturado}">
-                                        <h:outputText value="#{obj.valorFacturado}" title="#{obj.valorFacturado}"/>
-                                    </p:column>
+                              <p:column  headerText="Valor copago" sortBy="#{obj.valorCopago}">
+                                  <h:outputText value="#{obj.valorCopago}" title="#{obj.valorCopago}">
+                                      <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
+                                  </h:outputText>
+                              </p:column>
+                              <p:column  headerText="Valor facturado" sortBy="#{obj.valorFacturado}">
+                                  <h:outputText value="#{obj.valorFacturado}" title="#{obj.valorFacturado}">
+                                      <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
+                                  </h:outputText>
+                              </p:column>
                                <p:column  headerText="Valor pagado" sortBy="#{obj.valorPagado}">
-                                        <h:outputText value="#{obj.valorPagado}" title="#{obj.valorPagado}"/>
+                                   <h:outputText value="#{obj.valorPagado}" title="#{obj.valorPagado}">
+                                    <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
+                                   </h:outputText>
                                     </p:column>                          
                                 <p:column  headerText="Valor pendiente" sortBy="#{obj.valorPendiente}">
                                         <h:outputText value="#{obj.valorPendiente}" title="#{obj.valorPendiente}"/>
                                     </p:column>
                                 <p:column  headerText="Valor aceptado Ips" sortBy="#{obj.valorAceptadoIps}">
-                                        <h:outputText value="#{obj.valorAceptadoIps}" title="#{obj.valorAceptadoIps}"/>
+                                    <h:outputText value="#{obj.valorAceptadoIps}" title="#{obj.valorAceptadoIps}">
+                                         <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
+                                    </h:outputText>
                                     </p:column>
                                 <p:column  headerText="Observación" sortBy="#{obj.observacion}">
                                         <h:outputText value="#{obj.observacion}" title="#{obj.observacion}"/>
@@ -472,16 +471,20 @@
                                         <h:outputText value="#{cmFacturaGlosaBean.objeto.fechaRadicacion}"/>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Valor inicial glosa"  />
+                                        <p:outputLabel value="Valor inicial glosa"/>
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.valorInicialGlosa}"/>
+                                    <h:outputText value="#{cmFacturaGlosaBean.objeto.valorInicialGlosa}" title="#{cmFacturaGlosaBean.objeto.valorInicialGlosa}">
+                                         <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                    </h:outputText>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Valor factura"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.valorFactura}"/>
+                                         <h:outputText value="#{cmFacturaGlosaBean.objeto.valorFactura}" title="#{cmFacturaGlosaBean.objeto.valorFactura}">
+                                       <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                    </h:outputText>
                                     </p:column>
                                 </p:row>
                             </p:panelGrid> 
@@ -517,22 +520,34 @@
                                </p:column>
                                 
                                 <p:column  headerText="Valor cobro detalle">
-                                   <h:outputText value="#{obj.valorTotalDetalle}" title="#{obj.valorTotalDetalle}"/>
+                                    <h:outputText value="#{obj.valorTotalDetalle}" title="#{obj.valorTotalDetalle}">
+                                       <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                    </h:outputText>
                                </p:column>
                                <p:column  headerText="Valor copago">
-                                        <h:outputText value="#{obj.valorCopago}" title="#{obj.valorCopago}"/>
+                                        <h:outputText value="#{obj.valorCopago}" title="#{obj.valorCopago}">
+                                             <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                    </h:outputText>
                                     </p:column>
                                <p:column  headerText="Valor facturado">
-                                        <h:outputText value="#{obj.valorFacturado}" title="#{obj.valorFacturado}"/>
+                                        <h:outputText value="#{obj.valorFacturado}" title="#{obj.valorFacturado}">
+                                             <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                       </h:outputText>
                                     </p:column>
                                <p:column  headerText="Valor pagado">
-                                        <h:outputText value="#{obj.valorPagado}" title="#{obj.valorPagado}"/>
-                                    </p:column>                          
+                                        <h:outputText value="#{obj.valorPagado}" title="#{obj.valorPagado}">
+                                             <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                       </h:outputText>
+                               </p:column>                          
                                 <p:column  headerText="Valor pendiente">
-                                        <h:outputText value="#{obj.valorPendiente}" title="#{obj.valorPendiente}"/>
+                                        <h:outputText value="#{obj.valorPendiente}" title="#{obj.valorPendiente}">
+                                             <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                       </h:outputText>
                                     </p:column>
                                 <p:column  headerText="Valor aceptado Ips">
-                                        <h:outputText value="#{obj.valorAceptadoIps}" title="#{obj.valorAceptadoIps}"/>
+                                        <h:outputText value="#{obj.valorAceptadoIps}" title="#{obj.valorAceptadoIps}">
+                                             <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                    </h:outputText>
                                     </p:column>
                                 <p:column  headerText="Observación">
                                         <h:outputText value="#{obj.observacion}" title="#{obj.observacion}"/>
@@ -548,13 +563,17 @@
                                         <p:outputLabel value="Valor suma facturado"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorFacturadoPrecalculado}"/>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorFacturadoPrecalculado}">
+                                            <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                        </h:outputText>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Valor suma Pendiente"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorPendientePrecalculado}"/>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorPendientePrecalculado}">
+                                            <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                        </h:outputText>
                                     </p:column>
                                 </p:row>  
                                  <p:row>
@@ -562,13 +581,17 @@
                                         <p:outputLabel value="Valor suma pagado EPS"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorPagadoEpsPrecalculado}"/>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorPagadoEpsPrecalculado}">
+                                            <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                        </h:outputText>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Valor suma aceptado IPS"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorAceptadoIpsPrecalculado}"/>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorAceptadoIpsPrecalculado}">
+                                            <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                        </h:outputText>
                                     </p:column>
                                 </p:row> 
                             </p:panelGrid>
@@ -581,13 +604,17 @@
                                         <p:outputLabel value="Valor pagado EPS"  />
                                     </p:column>
                                     <p:column>
-                                        <h:inputText value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorPagadoEps}"/>
+                                        <p:inputNumber  id="valorPagadoEps" value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorPagadoEps}" decimalPlaces="4" >  
+                                            <p:ajax event="blur" update="porcentajeEps" listener="#{cmFacturaGlosaBean.conversionPorcentaje( 1 )}" /> 
+                                        </p:inputNumber>    
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Porcentaje pagado EPS"  />
                                     </p:column>
                                     <p:column>
-                                        <h:inputText value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.porcentajePagadoEps}"/>
+                                        <p:inputNumber  id="porcentajeEps" value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.porcentajePagadoEps}" maxValue="100" symbol="%" symbolPosition="s" >  
+                                            <p:ajax event="blur" update="valorPagadoEps" listener="#{cmFacturaGlosaBean.conversionValor( 1 )}" /> 
+                                        </p:inputNumber> 
                                     </p:column>
                                 </p:row>                               
                                 <p:row>
@@ -595,13 +622,17 @@
                                         <p:outputLabel value="Valor aceptado IPS"  />
                                     </p:column>
                                     <p:column>
-                                        <h:inputText value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorAceptadoIps}"/>
+                                        <p:inputNumber id="valorAceptadoIps" value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorAceptadoIps}" decimalPlaces="4" emptyValue="empty" required="true" requiredMessage="Valor aceptado IPS : Este campo es obligatorio.">  
+                                         <p:ajax event="blur" update="porcentajeIps" listener="#{cmFacturaGlosaBean.conversionPorcentaje( 2 )}" /> 
+                                        </p:inputNumber> 
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Porcentaje aceptado IPS"  />
                                     </p:column>
                                     <p:column>
-                                        <h:inputText value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.porcentajeAceptadoIps}"/>
+                                        <p:inputNumber id="porcentajeIps" value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.porcentajeAceptadoIps}" maxValue="100" symbol="%" symbolPosition="s" emptyValue="empty">  
+                                            <p:ajax event="blur" update="valorAceptadoIps" listener="#{cmFacturaGlosaBean.conversionValor( 2 )}" /> 
+                                        </p:inputNumber> 
                                     </p:column>
                                 </p:row>
                                 
@@ -610,7 +641,7 @@
                                         <p:outputLabel value="Estado" for="estadoRespuesta"  />
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.tipoEstadoRespuesta}" id="estadoRespuesta" effect="fold" editable="false" style="width: 64px;" requiredMessage="Estado : Este campo es obligatorio." >
+                                        <p:selectOneMenu id="estadoRespuesta" value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.tipoEstadoRespuesta}"  effect="fold" editable="false" style="width: 64px;" required="true" requiredMessage="Estado : Este campo es obligatorio." >
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                             <f:selectItem itemLabel="Respuesta" itemValue="1" />
                                             <f:selectItem itemLabel="Ratificacion Glosa" itemValue="2" />
@@ -627,7 +658,7 @@
                                     <p:column colspan="4">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
                                             <p:commandButton value="Limpiar Datos"  actionListener="#{cmFacturaGlosaBean.responderGlosa( )}"  immediate="true"/>
-                                            <p:commandButton value="Responder"  actionListener="#{cmFacturaGlosaBean.responderGlosa( )}"  immediate="true"/>
+                                            <p:commandButton value="Responder" process="@form" actionListener="#{cmFacturaGlosaBean.responderGlosa( )}" />
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
