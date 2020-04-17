@@ -15,7 +15,6 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.math.RoundingMode;
-import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -48,6 +47,8 @@ public final class CmFacturaGlosaBean extends Url {
     private Date fechaMaximaCalendario;
     
     private List<CmDetalle> registrosDetallesSelected;
+    
+    public static int TIPO_CAMPO_VALOR_PAGADO_EPS = 1;
 
     public CmFacturaGlosaBean() {
         this.objeto = new CmFactura();
@@ -193,6 +194,7 @@ public final class CmFacturaGlosaBean extends Url {
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getCmFacturaGlosaServicio().Accion(this);
+        procesoFinal();
     }
     
     public void verDetalles(int _id) {
@@ -267,54 +269,52 @@ public final class CmFacturaGlosaBean extends Url {
         MathContext mc  = new MathContext(4);
         CmGlosaRespuestaDetalle respuesta  =  this.getObjeto().getCmGlosaRespuestaDetalle();  
 
-        BigDecimal preCalculo = (tipoCampo == 1) ?  respuesta.getValorPagadoEpsPrecalculado() :
-                                                    respuesta.getValorAceptadoIpsPrecalculado();
-        BigDecimal valorTotal = (tipoCampo == 1) ?  respuesta.getValorPagadoEps() : 
-                                                    respuesta.getValorAceptadoIps();
-       
-        if (valorTotal != null && preCalculo != null) {
+        BigDecimal valorLimite =  respuesta.getValorPendientePrecalculado();
+        BigDecimal valorPropuesto  = ( TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo ) ? 
+                                       respuesta.getValorPagadoEps() : 
+                                       respuesta.getValorAceptadoIps();
 
-            if (valorTotal.compareTo(preCalculo) > 0) {
-                String preCadena = (tipoCampo == 1) ? "El valor pagado EPS no puede ser mayor que valor suma pagado EPS"
-                        : "El valor aceptado IPS no puede ser mayor que valor suma aceptado IPS";
-                if (tipoCampo == 1) {
-                    respuesta.setPorcentajePagadoEps(null);
-                } else {
-                    respuesta.setPorcentajeAceptadoIps(null);
-                }
-                this.addError(preCadena);
-                procesoFinal();
+        BigDecimal promedio;
+        BigDecimal procentajeCalculado = new BigDecimal("0");
+       
+        if (valorPropuesto != null && valorLimite != null) {
+            if (valorPropuesto.compareTo(valorLimite) > 0) {
+                String msgError = ( TIPO_CAMPO_VALOR_PAGADO_EPS ==  tipoCampo) ? 
+                          "El valor pagado EPS no puede ser mayor que valor suma pendiente" :
+                          "El valor aceptado IPS no puede ser mayor que valor suma pendiente";
+                this.addError(msgError);
             } else {
-                BigDecimal promedio = valorTotal.divide(preCalculo, 4, RoundingMode.CEILING);
-                BigDecimal valorFinal = promedio.multiply(new BigDecimal(100), mc).setScale(4, RoundingMode.HALF_UP);
-                if (tipoCampo == 1) {
-                    respuesta.setPorcentajePagadoEps(valorFinal);
-                } else {
-                    respuesta.setPorcentajeAceptadoIps(valorFinal);
-                }
-            }
-        } else {
-            if (tipoCampo == 1) {
-                respuesta.setPorcentajePagadoEps(null);
-            } else {
-                respuesta.setPorcentajeAceptadoIps(null);
+                promedio = valorPropuesto.divide(valorLimite, 4, RoundingMode.CEILING);
+                procentajeCalculado = promedio.multiply(new BigDecimal(100), mc).setScale(4, RoundingMode.HALF_UP);
             }
         }
         
+        if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
+             respuesta.setPorcentajePagadoEps(procentajeCalculado);
+         } else {
+             respuesta.setPorcentajeAceptadoIps(procentajeCalculado);
+         }
+         procesoFinal();
     }
     
      public void conversionValor(int tipoCampo ){
         MathContext mc  = new MathContext(4);
-        CmGlosaRespuestaDetalle respuesta  =  this.getObjeto().getCmGlosaRespuestaDetalle();  
- 
-        BigDecimal porcentaje = (tipoCampo == 1) ?  respuesta.getPorcentajePagadoEps() :
-                                                    respuesta.getPorcentajeAceptadoIps();
-        BigDecimal valorTotal = (tipoCampo == 1) ?  respuesta.getValorPagadoEpsPrecalculado() : 
-                                                    respuesta.getValorAceptadoIpsPrecalculado();
+        CmGlosaRespuestaDetalle respuesta  =  this.getObjeto().getCmGlosaRespuestaDetalle(); 
         
-        BigDecimal promedio = porcentaje.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
-        BigDecimal valorFinal = promedio.multiply(valorTotal, mc);
-        if(tipoCampo == 1){
+        BigDecimal valorFinal = new BigDecimal("0");
+ 
+        BigDecimal porcentaje = (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) ? 
+                                respuesta.getPorcentajePagadoEps() :
+                                respuesta.getPorcentajeAceptadoIps();
+        
+        BigDecimal valorLimite = respuesta.getValorPendientePrecalculado();
+        
+        if( porcentaje != null && valorLimite != null ){
+            BigDecimal promedio = porcentaje.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
+            valorFinal = promedio.multiply(valorLimite, mc);
+        }
+        
+        if(TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo){
             respuesta.setValorPagadoEps(valorFinal);
         }else{
             respuesta.setValorAceptadoIps(valorFinal);
@@ -323,9 +323,38 @@ public final class CmFacturaGlosaBean extends Url {
      
     
      public void responderGlosa() {
-        super.setAccion(ACCION_GUARDAR);
-        getCmFacturaGlosaServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer");
+         
+        boolean validacionProceso = true ;
+        CmGlosaRespuestaDetalle respuestaGlosa  =  this.getObjeto().getCmGlosaRespuestaDetalle();  
+        
+        BigDecimal valorIPS =  respuestaGlosa.getValorAceptadoIps();
+        BigDecimal valorEPS =  respuestaGlosa.getValorPagadoEps();
+        BigDecimal valorSumaReponder  =  new BigDecimal("0");
+      
+         if( valorIPS == null && valorEPS == null){
+             this.addError("Debe ingresar ( Valor pagado EPS o Valor aceptado IPS) para continuar el proceso.");
+             validacionProceso = false;
+         }
+         
+         if( validacionProceso ){
+             valorSumaReponder =  valorSumaReponder.add(valorIPS).
+                                  add(valorEPS).setScale(4, RoundingMode.HALF_UP);     
+            if( valorSumaReponder.compareTo(respuestaGlosa.getValorPendientePrecalculado()) > 0 ){
+               this.addError("La sumatora de los valores ingresados no debe superar el Valor suma pendiente.");
+               validacionProceso = false;
+            }    
+         }
+         
+         if (validacionProceso) {
+             super.setAccion(ACCION_GUARDAR);
+             getCmFacturaGlosaServicio().Accion(this);
+         }
+
+         if (!super.isError()) {
+             RequestContext.getCurrentInstance().execute("PF('dialogoRespuestaGlosas').hide();");
+         }
+
+        RequestContext.getCurrentInstance().update("frmVer"); 
         procesoFinal();
     }
     
@@ -344,8 +373,6 @@ public final class CmFacturaGlosaBean extends Url {
         RequestContext.getCurrentInstance().execute("PF('dialogoGestionarGlosas').show()");
         procesoFinal();
     }
-
-  
 
     private void procesoFinal() {
         if (!super.isError()) {

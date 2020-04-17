@@ -174,6 +174,7 @@ public final class CmFacturaConciliacionBean extends Url {
     public void refrescar() {
         super.setDoAccion(Url.ACCION_LISTAR);
         getCmFacturaConciliacionServicio().Accion(this);
+        procesoFinal();
     }
     
     public void refrescarDetalles() {
