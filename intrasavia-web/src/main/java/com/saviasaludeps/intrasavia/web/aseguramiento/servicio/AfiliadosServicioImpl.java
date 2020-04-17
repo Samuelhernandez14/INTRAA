@@ -125,13 +125,11 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     private void guardar(AfiliadosBean bean) {
         try {
             int id = 0;
-            // mientras solucionamos el tema de guardar
-            bean.getObjeto().setId(Integer.valueOf(bean.getObjeto().getNumeroDocumento()));
             bean.auditoriaGuardar(bean.getObjeto());
             // 2020-04-15  jyperez aca se debe realizar la inserción del afiliado, la inserción de la encuesta
             //   y la inserción del objeto de Traslado, en caso de que exista la BDUA seleccionada
             id = getAfiliadoRemoto().insertar(bean.getObjeto());
-            if (bean.getHabilitaBDUA() == "S") {
+            if (bean.getObjeto().getRegistroBdua()) {
                 bean.getObjetoTraslado().setAsegAfiliadosId(new AsegAfiliados(id));
                 // pendiente generar el TrasladoRemoto para guardar los datos de objeto traslado
             }
@@ -204,9 +202,9 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
            bean.setHashActividadEconomica(getMaestroRemoto().consultarHashPorTipoValor(Maestro.ACTIVIDAD_ECONOMICA));
            
            // carga de lista de valores de ubicacion
-           bean.setUbicaciones(getUbicacionRemoto().consultarHijosSegunIdPadre(AfiliadosBean.
+           bean.setUbicaciones(getUbicacionRemoto().consultarHijosSegunIdPadreCobertura(AfiliadosBean.
                     IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO));
-            bean.setUbicacionesRecursiva(getUbicacionRemoto().consultarMunicipiosSegunIdPadre(AfiliadosBean.
+            bean.setUbicacionesRecursiva(getUbicacionRemoto().consultarMunicipiosSegunIdPadreCobertura(AfiliadosBean.
                     IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO));    
         } catch (Exception ex) {
         }

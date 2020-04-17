@@ -54,10 +54,6 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "AsegPortabilidad.findByTerminalModifica", query = "SELECT a FROM AsegPortabilidad a WHERE a.terminalModifica = :terminalModifica")})
 public class AsegPortabilidad implements Serializable {
 
-    @JoinColumn(name = "cnt_prestador_sedes_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
-    private CntPrestadorSedes cntPrestadorSedesId;
-
     private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -152,9 +148,9 @@ public class AsegPortabilidad implements Serializable {
     @JoinColumn(name = "aseg_afiliados_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private AsegAfiliados asegAfiliadosId;
-    @JoinColumn(name = "prestador_sedes_id", referencedColumnName = "id")
+    @JoinColumn(name = "cnt_prestador_sedes_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private PrestadorSedes prestadorSedesId;
+    private CntPrestadorSedes cntPrestadorSedesId;
     @JoinColumn(name = "ubicaciones_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Ubicaciones ubicacionesId;
@@ -357,12 +353,12 @@ public class AsegPortabilidad implements Serializable {
         this.asegAfiliadosId = asegAfiliadosId;
     }
 
-    public PrestadorSedes getPrestadorSedesId() {
-        return prestadorSedesId;
+    public CntPrestadorSedes getCntPrestadorSedesId() {
+        return cntPrestadorSedesId;
     }
 
-    public void setPrestadorSedesId(PrestadorSedes prestadorSedesId) {
-        this.prestadorSedesId = prestadorSedesId;
+    public void setCntPrestadorSedesId(CntPrestadorSedes cntPrestadorSedesId) {
+        this.cntPrestadorSedesId = cntPrestadorSedesId;
     }
 
     public Ubicaciones getUbicacionesId() {
@@ -396,14 +392,6 @@ public class AsegPortabilidad implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad[ id=" + id + " ]";
-    }
-
-    public CntPrestadorSedes getCntPrestadorSedesId() {
-        return cntPrestadorSedesId;
-    }
-
-    public void setCntPrestadorSedesId(CntPrestadorSedes cntPrestadorSedesId) {
-        this.cntPrestadorSedesId = cntPrestadorSedesId;
     }
     
 }

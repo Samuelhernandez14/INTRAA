@@ -400,5 +400,65 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
         per.setFechaHoraModifica(obj.getFechaHoraModifica());
         return per;
     }
+    
+    /**
+     * Método para consultar la lista de municipios segun su idpadre y que apliquen cobertura
+     * @param idPadre
+     * @return
+     * @throws Exception 
+     */
+    @Override
+    public HashMap<Integer, Ubicacion> consultarMunicipiosSegunIdPadreCobertura(int idPadre) throws Exception {
+        HashMap<Integer, Ubicacion> listCiudades = new HashMap();
+        String strQuery = "FROM Ubicaciones u"
+                + " WHERE u.tipo = "+Ubicacion.TIPO_MUNICIPIO
+                + " AND u.ubicacionesId.id = " + idPadre
+                + " AND u.cobertura = 1"
+                + " ORDER BY u.nombre ";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            List<Ubicaciones> list = query.getResultList();
+            for (Ubicaciones obj : list) {
+                Ubicacion _municipio = castEntidadNegocio(obj);
+                listCiudades.put(_municipio.getId(),_municipio);
+            }
+        } catch (NoResultException e) {
+            listCiudades = new HashMap();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listCiudades;
+    }
+    
+        /**
+     * Metodo que permite encontrar listado municipios dado un padre y que apliquen cobertura
+     * @param idPadre
+     * @return
+     * @throws java.lang.Exception
+     */
+    @Override
+    public List<Ubicacion> consultarHijosSegunIdPadreCobertura(int idPadre) throws Exception {
+        List<Ubicacion> listResult = new ArrayList();
+        String strQuery = "FROM Ubicaciones u"
+                + " WHERE u.ubicacionesId.id = " + idPadre
+                + " AND u.cobertura = 1"
+                + " ORDER BY u.nombre ";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            List<Ubicaciones> list = query.getResultList();
+            for (Ubicaciones obj : list) {
+                listResult.add(castEntidadNegocio(obj));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
 
 }

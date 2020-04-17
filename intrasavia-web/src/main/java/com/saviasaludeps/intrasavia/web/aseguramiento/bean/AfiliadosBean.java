@@ -41,8 +41,11 @@ import org.primefaces.model.StreamedContent;
 @ViewScoped
 public class AfiliadosBean extends Url {
     
-    public static final String REGIMEN_SUBSIDIADO = "Subsidiado";
-    public static final String REGIMEN_CONTRIBUTIVO = "Contributivo";
+    public static final String REGIMEN_SUBSIDIADO = "S";
+    public static final String REGIMEN_CONTRIBUTIVO = "C";
+    
+    public static final String MODELO_LIQUIDACION_CAPITA = "0";
+    public static final String MODELO_LIQUIDACION_EVENTO = "1";
     
     public final static int IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO = 2;
 
@@ -72,7 +75,6 @@ public class AfiliadosBean extends Url {
     private List<Maestro> listaActividadEconomica;
     private HashMap<String, Maestro> hashActividadEconomica;
     
-    private String habilitaBDUA;
     
     // campos manejo Dirección
         private boolean estaHabilitadoCampo = false;
@@ -298,11 +300,15 @@ public class AfiliadosBean extends Url {
 
     public void guardar() {
         super.setAccion(ACCION_GUARDAR);
+        // valores establecidos por Defecto
+        this.objeto.setRegimen(AfiliadosBean.REGIMEN_SUBSIDIADO);
+        this.objeto.setModeloLiquidacion(AfiliadosBean.MODELO_LIQUIDACION_CAPITA);
         //borrar
-        this.objeto.setRegimen("B");
+        this.objeto.setIdAfiliado("103032802");
         this.objeto.setNacimientoUbicacionesId(new Ubicacion(IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO));
-        this.objeto.setPrimariaPrestadorSedesId(new CntPrestadorSedes(12));
         this.objeto.setPortabilidadPrestadorSedesId(new CntPrestadorSedes(13));
+        this.objeto.setPrimariaPrestadorSedesId(new CntPrestadorSedes(13));
+        
         getAfiliadosServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
@@ -416,20 +422,6 @@ public class AfiliadosBean extends Url {
      */
     public void setHashOrigenAfiliado(HashMap<String, Maestro> hashOrigenAfiliado) {
         this.hashOrigenAfiliado = hashOrigenAfiliado;
-    }
-
-    /**
-     * @return the habilitaBDUA
-     */
-    public String getHabilitaBDUA() {
-        return habilitaBDUA;
-    }
-
-    /**
-     * @param habilitaBDUA the habilitaBDUA to set
-     */
-    public void setHabilitaBDUA(String habilitaBDUA) {
-        this.habilitaBDUA = habilitaBDUA;
     }
 
     /**

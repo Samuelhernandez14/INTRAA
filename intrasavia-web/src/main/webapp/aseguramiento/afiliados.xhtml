@@ -226,6 +226,12 @@
                     <h:form id="frmCrear">
                         <p:panelGrid id="panelCrear" style="width:98%;margin:5px 5px">
                             <p:row>
+                                <p:column>
+                                    <b>Datos Personales</b>
+                                    <hr color="blue" size="3"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Tipo Documento" for="tipoDocumento" />
                                 </p:column>
@@ -388,14 +394,11 @@
                                 </p:column>
                             </p:row>
                             <p:row>
-                                <p:column>
-                                    Registra en BDUA?*
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Registra en BDUA?" for="registraBDUA" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneRadio id="habilitaBDUA" value="#{afiliadosBean.habilitaBDUA}">
-                                        <f:selectItem itemLabel="Si" itemValue="S" />
-                                        <f:selectItem itemLabel="No" itemValue="N" />
-                                    </p:selectOneRadio>
+                                    <p:selectBooleanCheckbox id="registraBDUA" value="#{afiliadosBean.objeto.registroBdua}" itemLabel="Si"/>
                                 </p:column>
                             </p:row>
                             <!-- CAMPOS QUE DEBEN APARECER CUANDO SE SELECCIONE EL BOTÓN DE SI-->
@@ -465,6 +468,12 @@
                                                 value="#{afiliadosBean.objetoTraslado.fechaNacimientoBdua}" 
                                                 size="30" maxlength="10" required="false" requiredMessage="Fecha Nacimiento BDUA: Este campo es obligatorio." >
                                     </p:calendar>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <b>Datos Afiliación</b>
+                                    <hr color="blue" size="3"/>
                                 </p:column>
                             </p:row>
                             <p:row>

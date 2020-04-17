@@ -420,11 +420,11 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         obj.setUsuarioModifica(per.getTerminalModifica());
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
         obj.setTerminalModifica(per.getTerminalModifica());
-        if(per.getPrimariaPrestadorSedesId() != null) {
-            obj.setPrimariaPrestadorSedesId(new CntPrestadorSedes(per.getPrimariaPrestadorSedesId().getId()));
+        if(per.getPrimariaCntPrestadorSedesId() != null) {
+            obj.setPrimariaPrestadorSedesId(new CntPrestadorSedes(per.getPrimariaCntPrestadorSedesId().getId()));
         }
-        if (per.getPortabilidadPrestadorSedesId() != null) {
-            obj.setPortabilidadPrestadorSedesId(new CntPrestadorSedes(per.getPortabilidadPrestadorSedesId().getId()));
+        if (per.getPrimariaCntPrestadorSedesId() != null) {
+            obj.setPortabilidadPrestadorSedesId(new CntPrestadorSedes(per.getPrimariaCntPrestadorSedesId().getId()));
         }
         if (per.getNacimientoUbicacionesId()!= null) {
             obj.setNacimientoUbicacionesId(new Ubicacion(per.getNacimientoUbicacionesId().getId()));
@@ -504,10 +504,10 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         per.setFechaHoraModifica(obj.getFechaHoraModifica());
         per.setTerminalModifica(obj.getTerminalModifica());
         if(obj.getPrimariaPrestadorSedesId() != null) {
-            per.setPrimariaPrestadorSedesId(new com.saviasaludeps.intrasavia.ejb.entidades.PrestadorSedes(obj.getPrimariaPrestadorSedesId().getId()));
+            per.setPrimariaCntPrestadorSedesId(new com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes(obj.getPrimariaPrestadorSedesId().getId()));
         }
         if (obj.getPortabilidadPrestadorSedesId() != null) {
-            per.setPortabilidadPrestadorSedesId(new com.saviasaludeps.intrasavia.ejb.entidades.PrestadorSedes(obj.getPortabilidadPrestadorSedesId().getId()));
+            per.setPortabilidadCntPrestadorSedesId(new com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes(obj.getPortabilidadPrestadorSedesId().getId()));
         }
         if (obj.getNacimientoUbicacionesId()!= null) {
             per.setNacimientoUbicacionesId(new com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones(obj.getNacimientoUbicacionesId().getId()));
