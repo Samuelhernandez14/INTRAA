@@ -115,9 +115,9 @@ public class AsegTabulacionEncuestas implements Serializable {
     @JoinColumn(name = "aseg_afiliados_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private AsegAfiliados asegAfiliadosId;
-    @JoinColumn(name = "encuesta_preguntas_id", referencedColumnName = "id")
+    @JoinColumn(name = "aseg_encuesta_preguntas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private EncuestaPreguntas encuestaPreguntasId;
+    private AsegEncuestaPreguntas asegEncuestaPreguntasId;
 
     public AsegTabulacionEncuestas() {
     }
@@ -266,12 +266,12 @@ public class AsegTabulacionEncuestas implements Serializable {
         this.asegAfiliadosId = asegAfiliadosId;
     }
 
-    public EncuestaPreguntas getEncuestaPreguntasId() {
-        return encuestaPreguntasId;
+    public AsegEncuestaPreguntas getAsegEncuestaPreguntasId() {
+        return asegEncuestaPreguntasId;
     }
 
-    public void setEncuestaPreguntasId(EncuestaPreguntas encuestaPreguntasId) {
-        this.encuestaPreguntasId = encuestaPreguntasId;
+    public void setAsegEncuestaPreguntasId(AsegEncuestaPreguntas asegEncuestaPreguntasId) {
+        this.asegEncuestaPreguntasId = asegEncuestaPreguntasId;
     }
 
     @Override

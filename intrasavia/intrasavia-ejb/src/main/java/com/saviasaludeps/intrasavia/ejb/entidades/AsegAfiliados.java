@@ -102,6 +102,23 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "AsegAfiliados.findByTerminalModifica", query = "SELECT a FROM AsegAfiliados a WHERE a.terminalModifica = :terminalModifica")})
 public class AsegAfiliados implements Serializable {
 
+    @Column(name = "afiliacion_legalizada")
+    private Boolean afiliacionLegalizada;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
+    private List<AsegPortabilidad> asegPortabilidadList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
+    private List<AsegReporteNovedades> asegReporteNovedadesList;
+    @JoinColumn(name = "primaria_cnt_prestador_sedes_id", referencedColumnName = "id")
+    @ManyToOne(optional = false)
+    private CntPrestadorSedes primariaCntPrestadorSedesId;
+    @JoinColumn(name = "portabilidad_cnt_prestador_sedes_id", referencedColumnName = "id")
+    @ManyToOne(optional = false)
+    private CntPrestadorSedes portabilidadCntPrestadorSedesId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
+    private List<AsegTabulacionEncuestas> asegTabulacionEncuestasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
+    private List<AsegTraslados> asegTrasladosList;
+
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -967,6 +984,66 @@ public class AsegAfiliados implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados[ id=" + id + " ]";
+    }
+
+    public Boolean getAfiliacionLegalizada() {
+        return afiliacionLegalizada;
+    }
+
+    public void setAfiliacionLegalizada(Boolean afiliacionLegalizada) {
+        this.afiliacionLegalizada = afiliacionLegalizada;
+    }
+
+    @XmlTransient
+    public List<AsegPortabilidad> getAsegPortabilidadList() {
+        return asegPortabilidadList;
+    }
+
+    public void setAsegPortabilidadList(List<AsegPortabilidad> asegPortabilidadList) {
+        this.asegPortabilidadList = asegPortabilidadList;
+    }
+
+    @XmlTransient
+    public List<AsegReporteNovedades> getAsegReporteNovedadesList() {
+        return asegReporteNovedadesList;
+    }
+
+    public void setAsegReporteNovedadesList(List<AsegReporteNovedades> asegReporteNovedadesList) {
+        this.asegReporteNovedadesList = asegReporteNovedadesList;
+    }
+
+    public CntPrestadorSedes getPrimariaCntPrestadorSedesId() {
+        return primariaCntPrestadorSedesId;
+    }
+
+    public void setPrimariaCntPrestadorSedesId(CntPrestadorSedes primariaCntPrestadorSedesId) {
+        this.primariaCntPrestadorSedesId = primariaCntPrestadorSedesId;
+    }
+
+    public CntPrestadorSedes getPortabilidadCntPrestadorSedesId() {
+        return portabilidadCntPrestadorSedesId;
+    }
+
+    public void setPortabilidadCntPrestadorSedesId(CntPrestadorSedes portabilidadCntPrestadorSedesId) {
+        this.portabilidadCntPrestadorSedesId = portabilidadCntPrestadorSedesId;
+    }
+
+    @XmlTransient
+    public List<AsegTabulacionEncuestas> getAsegTabulacionEncuestasList() {
+        return asegTabulacionEncuestasList;
+    }
+
+    public void setAsegTabulacionEncuestasList(List<AsegTabulacionEncuestas> asegTabulacionEncuestasList) {
+        this.asegTabulacionEncuestasList = asegTabulacionEncuestasList;
+    }
+
+    @XmlTransient
+    public List<AsegTraslados> getAsegTrasladosList() {
+        return asegTrasladosList;
+    }
+
+    public void setAsegTrasladosList(List<AsegTraslados> asegTrasladosList) {
+        this.asegTrasladosList = asegTrasladosList;
     }
     
 }

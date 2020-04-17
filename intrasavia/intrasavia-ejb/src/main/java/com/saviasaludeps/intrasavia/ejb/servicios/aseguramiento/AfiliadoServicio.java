@@ -8,7 +8,7 @@ package com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRadicadoNovedades;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.PrestadorSedes;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import java.util.ArrayList;
@@ -421,10 +421,10 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
         obj.setTerminalModifica(per.getTerminalModifica());
         if(per.getPrimariaPrestadorSedesId() != null) {
-            obj.setPrimariaPrestadorSedesId(new PrestadorSedes(per.getPrimariaPrestadorSedesId().getId()));
+            obj.setPrimariaPrestadorSedesId(new CntPrestadorSedes(per.getPrimariaPrestadorSedesId().getId()));
         }
         if (per.getPortabilidadPrestadorSedesId() != null) {
-            obj.setPortabilidadPrestadorSedesId(new PrestadorSedes(per.getPortabilidadPrestadorSedesId().getId()));
+            obj.setPortabilidadPrestadorSedesId(new CntPrestadorSedes(per.getPortabilidadPrestadorSedesId().getId()));
         }
         if (per.getNacimientoUbicacionesId()!= null) {
             obj.setNacimientoUbicacionesId(new Ubicacion(per.getNacimientoUbicacionesId().getId()));

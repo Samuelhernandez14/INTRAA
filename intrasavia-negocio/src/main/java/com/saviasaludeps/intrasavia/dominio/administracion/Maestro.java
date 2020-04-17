@@ -41,10 +41,16 @@ public class Maestro extends Auditoria {
     public static final String TIPO_ESTADO_SOLICITUD = "20";
     
     //2020-04-13 jyperez Aseguramiento
-    public static final String TIPO_ESTADO_AFILIACION = "21";
-    public static final String TIPO_ORIGEN_AFILIADO = "22";
+    public static final String ESTADO_AFILIACION = "21";
+    public static final String GRUPO_POBLACIONAL = "22";
+    public static final String ORIGEN_AFILIADO = "23";//23
+    public static final String CAUSA_NOVEDAD = "24";//24
+    public static final String CAJA_COMPENSACION = "25";//25
+    public static final String ARL = "26";//26
+    public static final String AFP = "27";//27
+    public static final String ACTIVIDAD_ECONOMICA = "28";//28
 
-    private Integer id;
+private Integer id;
     private String tipo = "";
     private String valor = "";
     private String nombre = "";
@@ -138,7 +144,30 @@ public class Maestro extends Auditoria {
             case TIPO_ESTADO_SOLICITUD:
                 _str = "Tipo Estado Solicitud";
                 break;
-                
+            case ESTADO_AFILIACION:
+                _str = "Estado Afiliación";
+                break;
+            case GRUPO_POBLACIONAL:
+                _str = "Grupo Poblacional";
+                break;
+            case ORIGEN_AFILIADO:
+                _str = "Origen Afiliado";
+                break;
+            case CAUSA_NOVEDAD:
+                _str = "Causa Novedad";
+                break;
+            case CAJA_COMPENSACION:
+                _str = "Caja de Compensación";
+                break;
+            case ARL:
+                _str = "ARL";
+                break;
+            case AFP:
+                _str = "AFP";
+                break;
+            case ACTIVIDAD_ECONOMICA:
+                _str = "Actividad Económica";
+                break;
             default:
                 _str = "Ninguno";
                 break;
@@ -171,6 +200,15 @@ public class Maestro extends Auditoria {
         tipos.put(Maestro.getTipoStr(Maestro.DECISION_RECOBRO), Maestro.DECISION_RECOBRO);
         tipos.put(Maestro.getTipoStr(Maestro.PRESCRIPCION_FORMULA), Maestro.PRESCRIPCION_FORMULA);
         tipos.put(Maestro.getTipoStr(Maestro.TIPO_ESTADO_SOLICITUD), Maestro.TIPO_ESTADO_SOLICITUD);
+        // 2020-04-16 jyperez Aseguramiento
+        tipos.put(Maestro.getTipoStr(Maestro.ESTADO_AFILIACION), Maestro.ESTADO_AFILIACION);
+        tipos.put(Maestro.getTipoStr(Maestro.GRUPO_POBLACIONAL), Maestro.GRUPO_POBLACIONAL);
+        tipos.put(Maestro.getTipoStr(Maestro.ORIGEN_AFILIADO), Maestro.ORIGEN_AFILIADO);
+        tipos.put(Maestro.getTipoStr(Maestro.CAUSA_NOVEDAD), Maestro.CAUSA_NOVEDAD);
+        tipos.put(Maestro.getTipoStr(Maestro.CAJA_COMPENSACION), Maestro.CAJA_COMPENSACION);
+        tipos.put(Maestro.getTipoStr(Maestro.ARL), Maestro.ARL);
+        tipos.put(Maestro.getTipoStr(Maestro.AFP), Maestro.AFP);
+        tipos.put(Maestro.getTipoStr(Maestro.ACTIVIDAD_ECONOMICA), Maestro.ACTIVIDAD_ECONOMICA);
         
         return tipos;
     }
