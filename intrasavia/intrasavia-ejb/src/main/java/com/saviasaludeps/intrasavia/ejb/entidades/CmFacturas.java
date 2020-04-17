@@ -39,11 +39,11 @@ import javax.xml.bind.annotation.XmlTransient;
 @NamedQueries({
     @NamedQuery(name = "CmFacturas.findAll", query = "SELECT c FROM CmFacturas c")
     , @NamedQuery(name = "CmFacturas.findById", query = "SELECT c FROM CmFacturas c WHERE c.id = :id")
-    , @NamedQuery(name = "CmFacturas.findByNumeroRadicado", query = "SELECT c FROM CmFacturas c WHERE c.numeroRadicado = :numeroRadicado")
     , @NamedQuery(name = "CmFacturas.findByNit", query = "SELECT c FROM CmFacturas c WHERE c.nit = :nit")
     , @NamedQuery(name = "CmFacturas.findByIps", query = "SELECT c FROM CmFacturas c WHERE c.ips = :ips")
-    , @NamedQuery(name = "CmFacturas.findByNumeroFacturado", query = "SELECT c FROM CmFacturas c WHERE c.numeroFacturado = :numeroFacturado")
+    , @NamedQuery(name = "CmFacturas.findByNumeroRadicado", query = "SELECT c FROM CmFacturas c WHERE c.numeroRadicado = :numeroRadicado")
     , @NamedQuery(name = "CmFacturas.findByFechaRadicacion", query = "SELECT c FROM CmFacturas c WHERE c.fechaRadicacion = :fechaRadicacion")
+    , @NamedQuery(name = "CmFacturas.findByNumeroFacturado", query = "SELECT c FROM CmFacturas c WHERE c.numeroFacturado = :numeroFacturado")
     , @NamedQuery(name = "CmFacturas.findByFechaPrestacion", query = "SELECT c FROM CmFacturas c WHERE c.fechaPrestacion = :fechaPrestacion")
     , @NamedQuery(name = "CmFacturas.findByTipoContrato", query = "SELECT c FROM CmFacturas c WHERE c.tipoContrato = :tipoContrato")
     , @NamedQuery(name = "CmFacturas.findByRegimen", query = "SELECT c FROM CmFacturas c WHERE c.regimen = :regimen")
@@ -67,10 +67,6 @@ public class CmFacturas implements Serializable {
     private Integer id;
     @Basic(optional = false)
     @NotNull
-    @Column(name = "numero_radicado")
-    private int numeroRadicado;
-    @Basic(optional = false)
-    @NotNull
     @Size(min = 1, max = 13)
     @Column(name = "nit")
     private String nit;
@@ -81,14 +77,18 @@ public class CmFacturas implements Serializable {
     private String ips;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 28)
-    @Column(name = "numero_facturado")
-    private String numeroFacturado;
+    @Column(name = "numero_radicado")
+    private int numeroRadicado;
     @Basic(optional = false)
     @NotNull
     @Column(name = "fecha_radicacion")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaRadicacion;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 28)
+    @Column(name = "numero_facturado")
+    private String numeroFacturado;
     @Basic(optional = false)
     @NotNull
     @Column(name = "fecha_prestacion")
@@ -148,9 +148,14 @@ public class CmFacturas implements Serializable {
     private Date fechaHoraModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmFacturasId")
     private List<CmDetalles> cmDetallesList;
+    @JoinColumn(name = "cnt_prestadores_id", referencedColumnName = "id")
+    @ManyToOne(optional = false)
+    private CntPrestadores cntPrestadoresId;
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Empresas empresasId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmFacturasId")
+    private List<CmGlosaRespuestas> cmGlosaRespuestasList;
 
     public CmFacturas() {
     }
@@ -159,13 +164,13 @@ public class CmFacturas implements Serializable {
         this.id = id;
     }
 
-    public CmFacturas(Integer id, int numeroRadicado, String nit, String ips, String numeroFacturado, Date fechaRadicacion, Date fechaPrestacion, String tipoContrato, String regimen, BigDecimal valorFactura, String estadoFactura, boolean multiusuario, BigDecimal valorInicialGlosa, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public CmFacturas(Integer id, String nit, String ips, int numeroRadicado, Date fechaRadicacion, String numeroFacturado, Date fechaPrestacion, String tipoContrato, String regimen, BigDecimal valorFactura, String estadoFactura, boolean multiusuario, BigDecimal valorInicialGlosa, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
-        this.numeroRadicado = numeroRadicado;
         this.nit = nit;
         this.ips = ips;
-        this.numeroFacturado = numeroFacturado;
+        this.numeroRadicado = numeroRadicado;
         this.fechaRadicacion = fechaRadicacion;
+        this.numeroFacturado = numeroFacturado;
         this.fechaPrestacion = fechaPrestacion;
         this.tipoContrato = tipoContrato;
         this.regimen = regimen;
@@ -186,14 +191,6 @@ public class CmFacturas implements Serializable {
         this.id = id;
     }
 
-    public int getNumeroRadicado() {
-        return numeroRadicado;
-    }
-
-    public void setNumeroRadicado(int numeroRadicado) {
-        this.numeroRadicado = numeroRadicado;
-    }
-
     public String getNit() {
         return nit;
     }
@@ -210,12 +207,12 @@ public class CmFacturas implements Serializable {
         this.ips = ips;
     }
 
-    public String getNumeroFacturado() {
-        return numeroFacturado;
+    public int getNumeroRadicado() {
+        return numeroRadicado;
     }
 
-    public void setNumeroFacturado(String numeroFacturado) {
-        this.numeroFacturado = numeroFacturado;
+    public void setNumeroRadicado(int numeroRadicado) {
+        this.numeroRadicado = numeroRadicado;
     }
 
     public Date getFechaRadicacion() {
@@ -224,6 +221,14 @@ public class CmFacturas implements Serializable {
 
     public void setFechaRadicacion(Date fechaRadicacion) {
         this.fechaRadicacion = fechaRadicacion;
+    }
+
+    public String getNumeroFacturado() {
+        return numeroFacturado;
+    }
+
+    public void setNumeroFacturado(String numeroFacturado) {
+        this.numeroFacturado = numeroFacturado;
     }
 
     public Date getFechaPrestacion() {
@@ -339,12 +344,29 @@ public class CmFacturas implements Serializable {
         this.cmDetallesList = cmDetallesList;
     }
 
+    public CntPrestadores getCntPrestadoresId() {
+        return cntPrestadoresId;
+    }
+
+    public void setCntPrestadoresId(CntPrestadores cntPrestadoresId) {
+        this.cntPrestadoresId = cntPrestadoresId;
+    }
+
     public Empresas getEmpresasId() {
         return empresasId;
     }
 
     public void setEmpresasId(Empresas empresasId) {
         this.empresasId = empresasId;
+    }
+
+    @XmlTransient
+    public List<CmGlosaRespuestas> getCmGlosaRespuestasList() {
+        return cmGlosaRespuestasList;
+    }
+
+    public void setCmGlosaRespuestasList(List<CmGlosaRespuestas> cmGlosaRespuestasList) {
+        this.cmGlosaRespuestasList = cmGlosaRespuestasList;
     }
 
     @Override

@@ -47,6 +47,7 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "CmGlosaRespuestas.findByVaorPagadoEps", query = "SELECT c FROM CmGlosaRespuestas c WHERE c.vaorPagadoEps = :vaorPagadoEps")
     , @NamedQuery(name = "CmGlosaRespuestas.findByValorPendiente", query = "SELECT c FROM CmGlosaRespuestas c WHERE c.valorPendiente = :valorPendiente")
     , @NamedQuery(name = "CmGlosaRespuestas.findByValorAceptadoIps", query = "SELECT c FROM CmGlosaRespuestas c WHERE c.valorAceptadoIps = :valorAceptadoIps")
+    , @NamedQuery(name = "CmGlosaRespuestas.findByEstadoSincronizacion", query = "SELECT c FROM CmGlosaRespuestas c WHERE c.estadoSincronizacion = :estadoSincronizacion")
     , @NamedQuery(name = "CmGlosaRespuestas.findByUsuarioCrea", query = "SELECT c FROM CmGlosaRespuestas c WHERE c.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "CmGlosaRespuestas.findByTerminalCrea", query = "SELECT c FROM CmGlosaRespuestas c WHERE c.terminalCrea = :terminalCrea")
     , @NamedQuery(name = "CmGlosaRespuestas.findByFechaHoraCrea", query = "SELECT c FROM CmGlosaRespuestas c WHERE c.fechaHoraCrea = :fechaHoraCrea")})
@@ -93,6 +94,10 @@ public class CmGlosaRespuestas implements Serializable {
     private String observacion;
     @Basic(optional = false)
     @NotNull
+    @Column(name = "estado_sincronizacion")
+    private int estadoSincronizacion;
+    @Basic(optional = false)
+    @NotNull
     @Size(min = 1, max = 45)
     @Column(name = "usuario_crea")
     private String usuarioCrea;
@@ -108,9 +113,12 @@ public class CmGlosaRespuestas implements Serializable {
     private Date fechaHoraCrea;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmGlosaRespuestasId")
     private List<CmGlosaRespuestaDetalles> cmGlosaRespuestaDetallesList;
-    @JoinColumn(name = "cm_detalles_id", referencedColumnName = "id")
+    @JoinColumn(name = "cm_conciliaciones_id", referencedColumnName = "id")
+    @ManyToOne
+    private CmConciliaciones cmConciliacionesId;
+    @JoinColumn(name = "cm_facturas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private CmDetalles cmDetallesId;
+    private CmFacturas cmFacturasId;
 
     public CmGlosaRespuestas() {
     }
@@ -119,7 +127,7 @@ public class CmGlosaRespuestas implements Serializable {
         this.id = id;
     }
 
-    public CmGlosaRespuestas(Integer id, BigDecimal valorCobroDetalle, BigDecimal valorFacturado, BigDecimal valorPagado, BigDecimal vaorPagadoEps, BigDecimal valorPendiente, BigDecimal valorAceptadoIps, String observacion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public CmGlosaRespuestas(Integer id, BigDecimal valorCobroDetalle, BigDecimal valorFacturado, BigDecimal valorPagado, BigDecimal vaorPagadoEps, BigDecimal valorPendiente, BigDecimal valorAceptadoIps, String observacion, int estadoSincronizacion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.valorCobroDetalle = valorCobroDetalle;
         this.valorFacturado = valorFacturado;
@@ -128,6 +136,7 @@ public class CmGlosaRespuestas implements Serializable {
         this.valorPendiente = valorPendiente;
         this.valorAceptadoIps = valorAceptadoIps;
         this.observacion = observacion;
+        this.estadoSincronizacion = estadoSincronizacion;
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
         this.fechaHoraCrea = fechaHoraCrea;
@@ -205,6 +214,14 @@ public class CmGlosaRespuestas implements Serializable {
         this.observacion = observacion;
     }
 
+    public int getEstadoSincronizacion() {
+        return estadoSincronizacion;
+    }
+
+    public void setEstadoSincronizacion(int estadoSincronizacion) {
+        this.estadoSincronizacion = estadoSincronizacion;
+    }
+
     public String getUsuarioCrea() {
         return usuarioCrea;
     }
@@ -238,12 +255,20 @@ public class CmGlosaRespuestas implements Serializable {
         this.cmGlosaRespuestaDetallesList = cmGlosaRespuestaDetallesList;
     }
 
-    public CmDetalles getCmDetallesId() {
-        return cmDetallesId;
+    public CmConciliaciones getCmConciliacionesId() {
+        return cmConciliacionesId;
     }
 
-    public void setCmDetallesId(CmDetalles cmDetallesId) {
-        this.cmDetallesId = cmDetallesId;
+    public void setCmConciliacionesId(CmConciliaciones cmConciliacionesId) {
+        this.cmConciliacionesId = cmConciliacionesId;
+    }
+
+    public CmFacturas getCmFacturasId() {
+        return cmFacturasId;
+    }
+
+    public void setCmFacturasId(CmFacturas cmFacturasId) {
+        this.cmFacturasId = cmFacturasId;
     }
 
     @Override

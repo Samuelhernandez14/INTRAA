@@ -111,6 +111,9 @@ public class CmGlosaRespuestaDetalles implements Serializable {
     @Column(name = "fecha_hora_crea")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraCrea;
+    @JoinColumn(name = "cm_detalles_id", referencedColumnName = "id")
+    @ManyToOne(optional = false)
+    private CmDetalles cmDetallesId;
     @JoinColumn(name = "cm_glosa_respuestas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private CmGlosaRespuestas cmGlosaRespuestasId;
@@ -247,6 +250,14 @@ public class CmGlosaRespuestaDetalles implements Serializable {
 
     public void setFechaHoraCrea(Date fechaHoraCrea) {
         this.fechaHoraCrea = fechaHoraCrea;
+    }
+
+    public CmDetalles getCmDetallesId() {
+        return cmDetallesId;
+    }
+
+    public void setCmDetallesId(CmDetalles cmDetallesId) {
+        this.cmDetallesId = cmDetallesId;
     }
 
     public CmGlosaRespuestas getCmGlosaRespuestasId() {
