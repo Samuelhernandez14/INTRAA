@@ -18,7 +18,6 @@ import java.util.List;
 public class CmGlosaRespuesta extends Auditoria {
 
     private Integer id;
-    private CmDetalle cmDetalles;
     private Integer tipoRespuesta;
     private BigDecimal valorCobroDetalle;
     private BigDecimal valorFacturado;
@@ -28,6 +27,20 @@ public class CmGlosaRespuesta extends Auditoria {
     private BigDecimal valorAceptadoIps;
     private String observacion;
     private CmFactura cmFactura;
+    CmConciliacion cmConciliacion;
+    private int estadoSincronizacion;
+    
+    public static final int ESTADO_SINCRONIZACION_CREADA   = 0;
+    public static final int ESTADO_SINCRONIZACION_ENVIADA  = 1;
+    public static final int ESTADO_SINCRONIZACION_ACEPTADA = 2;
+    public static final int ESTADO_SINCRONIZACION_RECHAZADA = 3;
+    public static final int ESTADO_SINCRONIZACION_MANUAL    = 4;
+    
+    public static final int TIPO_RESPUESTA_RESPUESTA       = 1;
+    public static final int TIPO_RESPUESTA_CONCILIACION    = 3;
+    public static final int TIPO_RESPUESTA_RATIFICACION    = 4;
+    
+    
     private List<CmGlosaRespuestaDetalle> listaGlosaRespuestaDetalle;
     
     public CmGlosaRespuesta() {
@@ -137,12 +150,50 @@ public class CmGlosaRespuesta extends Auditoria {
         this.tipoRespuesta = tipoRespuesta;
     }
 
-    public CmDetalle getCmDetalles() {
-        return cmDetalles;
+    public CmConciliacion getCmConciliacion() {
+        return cmConciliacion;
     }
 
-    public void setCmDetalles(CmDetalle cmDetalles) {
-        this.cmDetalles = cmDetalles;
+    public void setCmConciliacion(CmConciliacion cmConciliacion) {
+        this.cmConciliacion = cmConciliacion;
+    }
+
+    public int getEstadoSincronizacion() {
+        return estadoSincronizacion;
+    }
+
+    public void setEstadoSincronizacion(int estadoSincronizacion) {
+        this.estadoSincronizacion = estadoSincronizacion;
+    }
+    
+    public String getEstadoSincronizacionStr() {
+        switch (estadoSincronizacion) {
+            case ESTADO_SINCRONIZACION_ACEPTADA:
+                return "Aceptada";
+            case ESTADO_SINCRONIZACION_CREADA:
+                return "Creada";
+            case ESTADO_SINCRONIZACION_ENVIADA:
+                return "Enviada";
+            case ESTADO_SINCRONIZACION_MANUAL:
+                return "Manual";
+            case ESTADO_SINCRONIZACION_RECHAZADA:
+                return "Rechazada";
+            default:
+                return "";
+        }
+    }
+    
+      public String getTipoRespuestaStr() {
+        switch (tipoRespuesta) {
+            case TIPO_RESPUESTA_RESPUESTA:
+                return "Respuesta";
+            case TIPO_RESPUESTA_CONCILIACION:
+                return "Conciliacion";
+            case TIPO_RESPUESTA_RATIFICACION:
+                return "Ratificacion";
+            default:
+                return "";
+        }
     }
 
     @Override

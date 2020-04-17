@@ -31,6 +31,7 @@ public class CmGlosaRespuestaDetalle extends Auditoria {
     private BigDecimal valorFacturadoPrecalculado;
     private BigDecimal valorPagadoEpsPrecalculado;
     private BigDecimal valorAceptadoIpsPrecalculado;
+    private CmDetalle cmDetalle;
    
     public CmGlosaRespuestaDetalle() {
     }
@@ -202,6 +203,15 @@ public class CmGlosaRespuestaDetalle extends Auditoria {
     public void setValorAceptadoIpsPrecalculado(BigDecimal valorAceptadoIpsPrecalculado) {
         this.valorAceptadoIpsPrecalculado = valorAceptadoIpsPrecalculado;
     }
+
+    public CmDetalle getCmDetalle() {
+        return cmDetalle;
+    }
+
+    public void setCmDetalle(CmDetalle cmDetalle) {
+        this.cmDetalle = cmDetalle;
+    }
+   
     
     @Override
     public int hashCode() {
