@@ -14,6 +14,7 @@ import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFac
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.math.BigDecimal;
 import java.math.MathContext;
+import java.math.RoundingMode;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
@@ -225,7 +226,7 @@ public final class CmFacturaGlosaBean extends Url {
         } else {
             
              CmGlosaRespuestaDetalle respuestaDetalle =   this.getObjeto().getCmGlosaRespuestaDetalle();
-             MathContext mc  = new MathContext(4); 
+  
              respuestaDetalle.setValorAceptadoIpsPrecalculado(BigDecimal.ZERO);
              respuestaDetalle.setValorPagadoEpsPrecalculado(BigDecimal.ZERO);
              respuestaDetalle.setValorFacturadoPrecalculado(BigDecimal.ZERO);
@@ -234,19 +235,23 @@ public final class CmFacturaGlosaBean extends Url {
             for (CmDetalle detallesSeleccionado : detallesSeleccionados) {
                 respuestaDetalle.setValorAceptadoIpsPrecalculado( 
                                  respuestaDetalle.getValorAceptadoIpsPrecalculado().
-                                 add(detallesSeleccionado.getValorAceptadoIps(), mc )
+                                 add(detallesSeleccionado.getValorAceptadoIps() ).
+                                         setScale(4, RoundingMode.HALF_UP)
                                );
                  respuestaDetalle.setValorPagadoEpsPrecalculado(
                                  respuestaDetalle.getValorPagadoEpsPrecalculado().
-                                 add( detallesSeleccionado.getValorPagado(), mc)
+                                 add( detallesSeleccionado.getValorPagado()).
+                                         setScale(4, RoundingMode.HALF_UP)
                                 );
                 respuestaDetalle.setValorFacturadoPrecalculado(
                                   respuestaDetalle.getValorFacturadoPrecalculado().
-                                 add(detallesSeleccionado.getValorFacturado(), mc)
+                                  add(detallesSeleccionado.getValorFacturado()).
+                                          setScale(4, RoundingMode.HALF_UP)
                                 );
                 respuestaDetalle.setValorPendientePrecalculado(
                                  respuestaDetalle.getValorPendientePrecalculado().
-                                 add(detallesSeleccionado.getValorPendiente(), mc)
+                                 add(detallesSeleccionado.getValorPendiente()).
+                                         setScale(4, RoundingMode.HALF_UP)
                                );
                 
             }
@@ -258,7 +263,68 @@ public final class CmFacturaGlosaBean extends Url {
         
     }
     
+    public void conversionPorcentaje(int tipoCampo ){
+        MathContext mc  = new MathContext(4);
+        CmGlosaRespuestaDetalle respuesta  =  this.getObjeto().getCmGlosaRespuestaDetalle();  
+
+        BigDecimal preCalculo = (tipoCampo == 1) ?  respuesta.getValorPagadoEpsPrecalculado() :
+                                                    respuesta.getValorAceptadoIpsPrecalculado();
+        BigDecimal valorTotal = (tipoCampo == 1) ?  respuesta.getValorPagadoEps() : 
+                                                    respuesta.getValorAceptadoIps();
+       
+        if (valorTotal != null && preCalculo != null) {
+
+            if (valorTotal.compareTo(preCalculo) > 0) {
+                String preCadena = (tipoCampo == 1) ? "El valor pagado EPS no puede ser mayor que valor suma pagado EPS"
+                        : "El valor aceptado IPS no puede ser mayor que valor suma aceptado IPS";
+                if (tipoCampo == 1) {
+                    respuesta.setPorcentajePagadoEps(null);
+                } else {
+                    respuesta.setPorcentajeAceptadoIps(null);
+                }
+                this.addError(preCadena);
+                procesoFinal();
+            } else {
+                BigDecimal promedio = valorTotal.divide(preCalculo, 4, RoundingMode.CEILING);
+                BigDecimal valorFinal = promedio.multiply(new BigDecimal(100), mc).setScale(4, RoundingMode.HALF_UP);
+                if (tipoCampo == 1) {
+                    respuesta.setPorcentajePagadoEps(valorFinal);
+                } else {
+                    respuesta.setPorcentajeAceptadoIps(valorFinal);
+                }
+            }
+        } else {
+            if (tipoCampo == 1) {
+                respuesta.setPorcentajePagadoEps(null);
+            } else {
+                respuesta.setPorcentajeAceptadoIps(null);
+            }
+        }
+        
+    }
+    
+     public void conversionValor(int tipoCampo ){
+        MathContext mc  = new MathContext(4);
+        CmGlosaRespuestaDetalle respuesta  =  this.getObjeto().getCmGlosaRespuestaDetalle();  
+ 
+        BigDecimal porcentaje = (tipoCampo == 1) ?  respuesta.getPorcentajePagadoEps() :
+                                                    respuesta.getPorcentajeAceptadoIps();
+        BigDecimal valorTotal = (tipoCampo == 1) ?  respuesta.getValorPagadoEpsPrecalculado() : 
+                                                    respuesta.getValorAceptadoIpsPrecalculado();
+        
+        BigDecimal promedio = porcentaje.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
+        BigDecimal valorFinal = promedio.multiply(valorTotal, mc);
+        if(tipoCampo == 1){
+            respuesta.setValorPagadoEps(valorFinal);
+        }else{
+            respuesta.setValorAceptadoIps(valorFinal);
+        }
+    }
+     
+    
      public void responderGlosa() {
+        super.setAccion(ACCION_GUARDAR);
+        getCmFacturaGlosaServicio().Accion(this);
         RequestContext.getCurrentInstance().update("frmVer");
         procesoFinal();
     }
