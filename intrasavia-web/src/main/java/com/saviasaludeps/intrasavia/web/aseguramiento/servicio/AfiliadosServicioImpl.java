@@ -14,6 +14,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
+import com.saviasaludeps.intrasavia.negocio.aseguramiento.PrestadoresRemoto;
 
 /**
  *
@@ -33,9 +34,13 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         return (UbicacionRemoto) RemotoEJB.getEJBRemoto("UbicacionServicio", UbicacionRemoto.class.getName());
     }
     
+    private PrestadoresRemoto getPrestadoresRemoto() throws Exception {
+        return (PrestadoresRemoto) RemotoEJB.getEJBRemoto("UbicacionServicio", PrestadoresRemoto.class.getName());
+    }
+    
     // pendiente completar
     private UbicacionRemoto getTrasladoRemoto() throws Exception {
-        return (UbicacionRemoto) RemotoEJB.getEJBRemoto("UbicacionServicio", UbicacionRemoto.class.getName());
+        return (UbicacionRemoto) RemotoEJB.getEJBRemoto("PrestadoresServicio", UbicacionRemoto.class.getName());
     }
 
     @Override
@@ -204,8 +209,11 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
            // carga de lista de valores de ubicacion
            bean.setUbicaciones(getUbicacionRemoto().consultarHijosSegunIdPadreCobertura(AfiliadosBean.
                     IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO));
-            bean.setUbicacionesRecursiva(getUbicacionRemoto().consultarMunicipiosSegunIdPadreCobertura(AfiliadosBean.
-                    IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO));    
+           bean.setUbicacionesRecursiva(getUbicacionRemoto().consultarMunicipiosSegunIdPadreCobertura(AfiliadosBean.
+                    IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO));
+           //carga de listas de prestadores
+           bean.setListaPrestadores(getPrestadoresRemoto().consultarTodos());
+           bean.setHashPrestadores(getPrestadoresRemoto().consultarHashPorId());
         } catch (Exception ex) {
         }
     }

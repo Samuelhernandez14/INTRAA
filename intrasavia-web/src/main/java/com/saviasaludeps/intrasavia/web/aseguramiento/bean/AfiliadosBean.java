@@ -11,6 +11,7 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslados;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadores;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicioIface;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicioImpl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -84,8 +85,10 @@ public class AfiliadosBean extends Url {
     private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
 
     // Prestadores - PrestadoresSedes
-    private List<Ubicacion> listaPrestadores;
-    private HashMap<Integer, Ubicacion> hashPrestadores;
+    private List<CntPrestadores> listaPrestadores;
+    private HashMap<String, CntPrestadores> hashPrestadores;
+    private List<CntPrestadorSedes> listaPrestadoresSedes;
+    private HashMap<String, CntPrestadorSedes> hashPrestadoresSedes;
     
     
            
@@ -714,6 +717,62 @@ public class AfiliadosBean extends Url {
      */
     public void setHashActividadEconomica(HashMap<String, Maestro> hashActividadEconomica) {
         this.hashActividadEconomica = hashActividadEconomica;
+    }
+
+    /**
+     * @return the listaPrestadores
+     */
+    public List<CntPrestadores> getListaPrestadores() {
+        return listaPrestadores;
+    }
+
+    /**
+     * @param listaPrestadores the listaPrestadores to set
+     */
+    public void setListaPrestadores(List<CntPrestadores> listaPrestadores) {
+        this.listaPrestadores = listaPrestadores;
+    }
+
+    /**
+     * @return the hashPrestadores
+     */
+    public HashMap<String, CntPrestadores> getHashPrestadores() {
+        return hashPrestadores;
+    }
+
+    /**
+     * @param hashPrestadores the hashPrestadores to set
+     */
+    public void setHashPrestadores(HashMap<String, CntPrestadores> hashPrestadores) {
+        this.hashPrestadores = hashPrestadores;
+    }
+
+    /**
+     * @return the listaPrestadoresSedes
+     */
+    public List<CntPrestadorSedes> getListaPrestadoresSedes() {
+        return listaPrestadoresSedes;
+    }
+
+    /**
+     * @param listaPrestadoresSedes the listaPrestadoresSedes to set
+     */
+    public void setListaPrestadoresSedes(List<CntPrestadorSedes> listaPrestadoresSedes) {
+        this.listaPrestadoresSedes = listaPrestadoresSedes;
+    }
+
+    /**
+     * @return the hashPrestadoresSedes
+     */
+    public HashMap<String, CntPrestadorSedes> getHashPrestadoresSedes() {
+        return hashPrestadoresSedes;
+    }
+
+    /**
+     * @param hashPrestadoresSedes the hashPrestadoresSedes to set
+     */
+    public void setHashPrestadoresSedes(HashMap<String, CntPrestadorSedes> hashPrestadoresSedes) {
+        this.hashPrestadoresSedes = hashPrestadoresSedes;
     }
 
 }

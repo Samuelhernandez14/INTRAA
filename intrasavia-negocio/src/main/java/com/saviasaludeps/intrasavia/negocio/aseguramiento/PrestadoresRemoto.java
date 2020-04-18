@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.negocio.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.*;
+import java.util.HashMap;
 import java.util.List;
 
 /**
@@ -77,4 +78,12 @@ public interface PrestadoresRemoto {
      * @throws Exception 
      */
     public List<CntPrestadorSedes> consultarListaSedes(int id) throws Exception;
+    
+    /**
+     * 
+     * @return
+     * @throws Exception 
+     */
+    public HashMap<String, CntPrestadores> consultarHashPorId() throws Exception;
+    
 }
