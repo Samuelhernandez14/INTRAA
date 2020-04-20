@@ -374,6 +374,7 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
         obj.setTipo(per.getTipo());
         obj.setNombre(per.getNombre());
         obj.setDescripcion(per.getDescripcion());
+        obj.setPrefijo(per.getPrefijo());
         //Auditoría
         obj.setUsuarioCrea(per.getUsuarioCrea());
         obj.setTerminalCrea(per.getTerminalCrea());
@@ -391,6 +392,7 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
         per.setTipo(obj.getTipo());
         per.setNombre(obj.getNombre());
         per.setDescripcion(obj.getDescripcion());
+        per.setPrefijo(obj.getPrefijo());
         //Auditoria
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setTerminalCrea(obj.getTerminalCrea());

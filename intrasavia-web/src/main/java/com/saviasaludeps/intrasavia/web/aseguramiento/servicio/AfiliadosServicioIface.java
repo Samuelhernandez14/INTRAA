@@ -19,4 +19,10 @@ public interface AfiliadosServicioIface {
      */
     void cargaInial(AfiliadosBean bean);
     
+    /**
+     * 
+     * @param bean 
+     */
+    void consultarSedesMunicipio(AfiliadosBean bean);
+    
 }

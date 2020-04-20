@@ -5,6 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.dominio.aseguramiento;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.util.Date;
 
@@ -50,7 +51,7 @@ public class AsegPortabilidad extends Auditoria {
     private String terminalModifica;
     private AsegAfiliados asegAfiliadosId;
     private CntPrestadorSedes prestadorSedesId;
-    private Ubicaciones ubicacionesId;
+    private Ubicacion ubicacionesId;
 
     public AsegPortabilidad() {
     }
@@ -270,11 +271,11 @@ public class AsegPortabilidad extends Auditoria {
         this.prestadorSedesId = prestadorSedesId;
     }
 
-    public Ubicaciones getUbicacionesId() {
+    public Ubicacion getUbicacionesId() {
         return ubicacionesId;
     }
 
-    public void setUbicacionesId(Ubicaciones ubicacionesId) {
+    public void setUbicacionesId(Ubicacion ubicacionesId) {
         this.ubicacionesId = ubicacionesId;
     }
 

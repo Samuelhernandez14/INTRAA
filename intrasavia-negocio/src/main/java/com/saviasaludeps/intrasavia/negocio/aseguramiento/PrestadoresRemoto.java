@@ -77,13 +77,13 @@ public interface PrestadoresRemoto {
      * @return
      * @throws Exception 
      */
-    public List<CntPrestadorSedes> consultarListaSedes(int id) throws Exception;
+    public List<CntPrestadorSedes> consultarListaSedes(String divipola) throws Exception;
     
     /**
      * 
      * @return
      * @throws Exception 
      */
-    public HashMap<String, CntPrestadores> consultarHashPorId() throws Exception;
+    public HashMap<String, CntPrestadorSedes> consultarHashSedesPorId(String divipola) throws Exception;
     
 }

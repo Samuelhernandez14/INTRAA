@@ -11,7 +11,6 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslados;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadores;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicioIface;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicioImpl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -42,13 +41,16 @@ import org.primefaces.model.StreamedContent;
 @ViewScoped
 public class AfiliadosBean extends Url {
     
-    public static final String REGIMEN_SUBSIDIADO = "S";
-    public static final String REGIMEN_CONTRIBUTIVO = "C";
+    public static final String REGIMEN_SUBSIDIADO = "1";
+    public static final String REGIMEN_CONTRIBUTIVO = "2";
     
     public static final String MODELO_LIQUIDACION_CAPITA = "0";
     public static final String MODELO_LIQUIDACION_EVENTO = "1";
     
     public final static int IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO = 2;
+    
+    // municipio Medellín por defecto para cargar la lista de Sedes
+    public final static String IDENTIFICADOR_DIVIPOLA_POR_DEFECTO = "05001";
 
     private AfiliadosServicioIface afiliadoServicio;
     private AsegAfiliados objeto;
@@ -78,23 +80,27 @@ public class AfiliadosBean extends Url {
     
     
     // campos manejo Dirección
-        private boolean estaHabilitadoCampo = false;
+    private boolean estaHabilitadoCampo = false;
         
     // Ubicacion
     private List<Ubicacion> ubicaciones;
     private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
 
     // Prestadores - PrestadoresSedes
-    private List<CntPrestadores> listaPrestadores;
-    private HashMap<String, CntPrestadores> hashPrestadores;
+    //private List<CntPrestadores> listaPrestadores;
+    //private HashMap<String, CntPrestadores> hashPrestadores;
+    
     private List<CntPrestadorSedes> listaPrestadoresSedes;
     private HashMap<String, CntPrestadorSedes> hashPrestadoresSedes;
     
+    // campos Listado Cabeza de Familia
+    private List<AsegAfiliados> listaGrupoFamiliarAfiliado;
     
            
     public AfiliadosBean() {
         this.objeto = new AsegAfiliados();
         this.objetoTraslado = new AsegTraslados();
+        listaGrupoFamiliarAfiliado = new ArrayList<AsegAfiliados>();
         Modulo mod = super.validarModulo(Modulo.ID_ASEGURAMIENTO_GESTION_AFILIADOS);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
@@ -246,9 +252,9 @@ public class AfiliadosBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getAfiliadosServicio().Accion(this);
-        /*RequestContext.getCurrentInstance().update("frmVer");
+        RequestContext.getCurrentInstance().update("frmVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
-        procesoFinal();*/
+        procesoFinal();
     }
     
     public void verArchivosAnexos(int _id) {
@@ -391,12 +397,19 @@ public class AfiliadosBean extends Url {
     }
     
     public String getRegimen(String id) {
-        if (id == "1") {
-            return REGIMEN_SUBSIDIADO;
-        } else {
-            return REGIMEN_CONTRIBUTIVO;
+        String resultado = "";
+        switch(id) {
+            case "1":
+                resultado = "Subsidiado";
+                break;
+            case "2":
+                resultado = "Contributivo";
+                break;
+            default:
+                resultado = "";
+                break;
         }
-        
+        return resultado;
     }
 
     /**
@@ -453,14 +466,19 @@ public class AfiliadosBean extends Url {
         } else {
             cambiarEstadoCamposSinDireccion(false);
         }
-        RequestContext.getCurrentInstance().update("frmCalendario:contentPanelDireccion");// validar
-        RequestContext.getCurrentInstance().reset("frmCalendario:contentPanelDireccion");// validar
+        RequestContext.getCurrentInstance().update("frmDireccion:contentPanelDireccion");// validar
+        RequestContext.getCurrentInstance().reset("frmDireccion:contentPanelDireccion");// validar
     }
     
         private void cambiarEstadoCamposSinDireccion(boolean tipoHabilitacion){
         setEstaHabilitadoCampo(tipoHabilitacion);
     }
         
+    public void verDireccion() {
+        RequestContext.getCurrentInstance().update("frmDireccion");
+        RequestContext.getCurrentInstance().execute("PF('dialogoDireccion').show()");
+        //procesoFinal();
+    }
     public void actualizarDireccion() {
         // concatenamos los campos en la dirección del objeto afiliado
         String direccionCompleta = this.objeto.getDireccionVia() + " " +
@@ -473,9 +491,11 @@ public class AfiliadosBean extends Url {
             this.objeto.getDireccionDescripcion();
         this.objeto.setDireccionResidencia(direccionCompleta);
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCalendario').hide()");
+        RequestContext.getCurrentInstance().execute("PF('dialogoDireccion').hide()");
         //procesoFinal();
     }
+    
+    
 
     /**
      * @return the estaHabilitadoCampo
@@ -519,8 +539,18 @@ public class AfiliadosBean extends Url {
         }
         if (ubicacionesFiltradas.size() == 1) {
             getObjeto().setAfiliacionUbicacionesId(ubicacionesFiltradas.get(0));
+            // validar si haciendo esto, se recarga la lista :)
+            actualizarSedes();
         }
         return ubicacionesFiltradas;
+    }
+    /**
+     * funcion para actualizar las listas de PrestadoresSedes y el hash, teniendo en cuenta el municipio seleccionado
+     * Para usarse en la funcionalidad de Crear y Editar
+     */
+    public void actualizarSedes() {
+        getAfiliadosServicio().consultarSedesMunicipio(this);
+        //RequestContext.getCurrentInstance().reset("frmCrear:panelCrear:sedeIpsPrimaria");
     }
 
     /**
@@ -720,34 +750,6 @@ public class AfiliadosBean extends Url {
     }
 
     /**
-     * @return the listaPrestadores
-     */
-    public List<CntPrestadores> getListaPrestadores() {
-        return listaPrestadores;
-    }
-
-    /**
-     * @param listaPrestadores the listaPrestadores to set
-     */
-    public void setListaPrestadores(List<CntPrestadores> listaPrestadores) {
-        this.listaPrestadores = listaPrestadores;
-    }
-
-    /**
-     * @return the hashPrestadores
-     */
-    public HashMap<String, CntPrestadores> getHashPrestadores() {
-        return hashPrestadores;
-    }
-
-    /**
-     * @param hashPrestadores the hashPrestadores to set
-     */
-    public void setHashPrestadores(HashMap<String, CntPrestadores> hashPrestadores) {
-        this.hashPrestadores = hashPrestadores;
-    }
-
-    /**
      * @return the listaPrestadoresSedes
      */
     public List<CntPrestadorSedes> getListaPrestadoresSedes() {
@@ -774,5 +776,272 @@ public class AfiliadosBean extends Url {
     public void setHashPrestadoresSedes(HashMap<String, CntPrestadorSedes> hashPrestadoresSedes) {
         this.hashPrestadoresSedes = hashPrestadoresSedes;
     }
+    
+    // funcionalidades para obtener valores de campos
+    /**
+     * 
+     * @param valor
+     * @return 
+     */
+    public String getEstadoCivil(String valor) {
+        String equivalente = "";
+        switch (valor) {
+            case "1":
+                equivalente = "Soltero"; 
+                break;
+            case "2":
+                equivalente = "Casado";
+                break;
+            case "3":
+                equivalente = "Viudo";
+                break;
+            case "4":
+                equivalente = "Divorciado";
+                break;
+            case "5":
+                equivalente = "Unión Libre";
+                break;
+            case "6":
+                equivalente = "Divorciado";
+                break;
+            case "7":
+                equivalente = "No reportado";
+                break;
+            case "8":
+                equivalente = "Otro";
+                break;
+            default:
+                equivalente = "";
+            break;
+        }
+        return equivalente;
+    }
+    
+    /**
+     * 
+     * @param valor
+     * @return 
+     */
+    public String getTipoAfiliado(String valor) {
+        String equivalente = "";
+        switch (valor) {
+            case "102":
+                equivalente = "Beneficiario"; 
+                break;
+            case "103":
+                equivalente = "Cabeza de Hogar";
+                break;
+            default:
+                equivalente = "";
+            break;
+        }
+        return equivalente;
+    }
+    
+    /**
+     * 
+     * @param valor
+     * @return 
+     */
+    public String getZona(String valor) {
+        String equivalente = "";
+        switch (valor) {
+            case "R":
+                equivalente = "Rural"; 
+                break;
+            case "U":
+                equivalente = "Urbana";
+                break;
+            default:
+                equivalente = "";
+            break;
+        }
+        return equivalente;
+    }
+    
+    /**
+     * 
+     * @param valor
+     * @return 
+     */
+    public String getGrupoEtnico(String valor) {
+        String equivalente = "";
+        switch (valor) {
+            case "1":
+                equivalente = "Indígena"; 
+                break;
+            case "2":
+                equivalente = "ROM (Gitanos)";
+                break;
+            case "3":
+                equivalente = "Raizal";
+                break;
+            case "4":
+                equivalente = "Palenquero san jacinto";
+                break;
+            case "5":
+                equivalente = "Afrocolombiano";
+                break;
+            case "6":
+                equivalente = "Otras";
+                break;
+            default:
+                equivalente = "";
+            break;
+        }
+        return equivalente;
+    }
+    
+    /**
+     * 
+     * @param valor
+     * @return 
+     */
+    public String getNivelSisben(String valor) {
+        String equivalente = "";
+        switch (valor) {
+            case "1":
+                equivalente = "Nivel 1"; 
+                break;
+            case "2":
+                equivalente = "Nivel 2";
+                break;
+            case "3":
+                equivalente = "Nivel 3";
+                break;
+            case "N":
+                equivalente = "No Aplica";
+                break;
+            default:
+                equivalente = "";
+            break;
+        }
+        return equivalente;
+    }
+    
+    /**
+     * 
+     * @param valor
+     * @return 
+     */
+    public String getTipoDiscapacidad(String valor) {
+        String equivalente = "";
+        switch (valor) {
+            case "1":
+                equivalente = "Física"; 
+                break;
+            case "2":
+                equivalente = "Neuro-Sensorial";
+                break;
+            case "3":
+                equivalente = "Mental";
+                break;
+            default:
+                equivalente = "";
+            break;
+        }
+        return equivalente;
+    }
+    
+    /**
+     * 
+     * @param valor
+     * @return 
+     */
+    public String getCategoriaIbc(String valor) {
+        String equivalente = "";
+        switch (valor) {
+            case "101":
+                equivalente = "Categoría A"; 
+                break;
+            case "102":
+                equivalente = "Categoría B";
+                break;
+            case "103":
+                equivalente = "Categoría C";
+                break;
+            default:
+                equivalente = "";
+            break;
+        }
+        return equivalente;
+    }
+    
+    /**
+     * 
+     * @param valor
+     * @return 
+     */
+    public String getModeloLiquidacion(String valor) {
+        String equivalente = "";
+        switch (valor) {
+            case "0":
+                equivalente = "CAPITA"; 
+                break;
+            case "1":
+                equivalente = "EVENTO";
+                break;
+            default:
+                equivalente = "";
+            break;
+        }
+        return equivalente;
+    }
+    
+    // obtener valores a partir de tablas maestras
+    /**
+     * 
+     * @param id
+     * @return 
+     */
+    public String getOrigenAfiliado(String id) {
+        try{
+            return hashOrigenAfiliado.get(id).getNombre();
+        }catch(Exception e){
+            return "";
+        }
+    }
+    
+    /**
+     * 
+     * @param id
+     * @return 
+     */
+    public String getGrupoPoblacional(String id) {
+        try{
+            return hashGrupoPoblacional.get(id).getNombre();
+        }catch(Exception e){
+            return "";
+        }
+    }
+    
+    /**
+     * 
+     * @param id
+     * @return 
+     */
+    public String getEstadoAfiliacion(String id) {
+        try{
+            return hashEstadosAfiliacion.get(id).getNombre();
+        }catch(Exception e){
+            return "";
+        }
+    }
+    
 
+    /**
+     * @return the listaGrupoFamiliarAfiliado
+     */
+    public List<AsegAfiliados> getListaGrupoFamiliarAfiliado() {
+        return listaGrupoFamiliarAfiliado;
+    }
+
+    /**
+     * @param listaGrupoFamiliarAfiliado the listaGrupoFamiliarAfiliado to set
+     */
+    public void setListaGrupoFamiliarAfiliado(List<AsegAfiliados> listaGrupoFamiliarAfiliado) {
+        this.listaGrupoFamiliarAfiliado = listaGrupoFamiliarAfiliado;
+    }
+    
+    
 }

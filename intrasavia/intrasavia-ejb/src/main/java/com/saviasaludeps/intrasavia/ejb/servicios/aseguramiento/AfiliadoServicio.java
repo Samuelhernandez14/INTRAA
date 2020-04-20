@@ -533,4 +533,27 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         }
     }
 
+    @Override
+    public List<AsegAfiliados> consultarGrupoFamiliar(Integer tipoDocumentoCF,String numeroDocumentoCF ) throws java.lang.Exception {
+        List<AsegAfiliados> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM AsegAfiliados p "
+                    + " WHERE p.maeTipoDocumentoCfId = " + tipoDocumentoCF
+                    + " AND p.numeroDocumentoCf = '" + numeroDocumentoCF + "' "
+                    + " ORDER BY p.id ASC";
+            List<com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados> list = getEntityManager().createQuery(strQuery)
+                    .getResultList();
+            for (com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
 }
