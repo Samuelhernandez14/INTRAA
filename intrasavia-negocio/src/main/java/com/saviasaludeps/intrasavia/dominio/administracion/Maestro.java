@@ -41,14 +41,14 @@ public class Maestro extends Auditoria {
     public static final String TIPO_ESTADO_SOLICITUD = "20";
     
     //2020-04-13 jyperez Aseguramiento
-    public static final String ESTADO_AFILIACION = "21";
-    public static final String GRUPO_POBLACIONAL = "22";
-    public static final String ORIGEN_AFILIADO = "23";//23
-    public static final String CAUSA_NOVEDAD = "24";//24
-    public static final String CAJA_COMPENSACION = "25";//25
-    public static final String ARL = "26";//26
-    public static final String AFP = "27";//27
-    public static final String ACTIVIDAD_ECONOMICA = "28";//28
+    public static final String ASEG_ESTADO_AFILIACION = "21";
+    public static final String ASEG_GRUPO_POBLACIONAL = "22";
+    public static final String ASEG_ORIGEN_AFILIADO = "23";//23
+    public static final String ASEG_CAUSA_NOVEDAD = "24";//24
+    public static final String ASEG_CAJA_COMPENSACION = "25";//25
+    public static final String ASEG_ARL = "26";//26
+    public static final String ASEG_AFP = "27";//27
+    public static final String ASEG_ACTIVIDAD_ECONOMICA = "28";//28
 
 private Integer id;
     private String tipo = "";
@@ -144,28 +144,28 @@ private Integer id;
             case TIPO_ESTADO_SOLICITUD:
                 _str = "Tipo Estado Solicitud";
                 break;
-            case ESTADO_AFILIACION:
+            case ASEG_ESTADO_AFILIACION:
                 _str = "Estado Afiliación";
                 break;
-            case GRUPO_POBLACIONAL:
+            case ASEG_GRUPO_POBLACIONAL:
                 _str = "Grupo Poblacional";
                 break;
-            case ORIGEN_AFILIADO:
+            case ASEG_ORIGEN_AFILIADO:
                 _str = "Origen Afiliado";
                 break;
-            case CAUSA_NOVEDAD:
+            case ASEG_CAUSA_NOVEDAD:
                 _str = "Causa Novedad";
                 break;
-            case CAJA_COMPENSACION:
+            case ASEG_CAJA_COMPENSACION:
                 _str = "Caja de Compensación";
                 break;
-            case ARL:
+            case ASEG_ARL:
                 _str = "ARL";
                 break;
-            case AFP:
+            case ASEG_AFP:
                 _str = "AFP";
                 break;
-            case ACTIVIDAD_ECONOMICA:
+            case ASEG_ACTIVIDAD_ECONOMICA:
                 _str = "Actividad Económica";
                 break;
             default:
@@ -201,14 +201,14 @@ private Integer id;
         tipos.put(Maestro.getTipoStr(Maestro.PRESCRIPCION_FORMULA), Maestro.PRESCRIPCION_FORMULA);
         tipos.put(Maestro.getTipoStr(Maestro.TIPO_ESTADO_SOLICITUD), Maestro.TIPO_ESTADO_SOLICITUD);
         // 2020-04-16 jyperez Aseguramiento
-        tipos.put(Maestro.getTipoStr(Maestro.ESTADO_AFILIACION), Maestro.ESTADO_AFILIACION);
-        tipos.put(Maestro.getTipoStr(Maestro.GRUPO_POBLACIONAL), Maestro.GRUPO_POBLACIONAL);
-        tipos.put(Maestro.getTipoStr(Maestro.ORIGEN_AFILIADO), Maestro.ORIGEN_AFILIADO);
-        tipos.put(Maestro.getTipoStr(Maestro.CAUSA_NOVEDAD), Maestro.CAUSA_NOVEDAD);
-        tipos.put(Maestro.getTipoStr(Maestro.CAJA_COMPENSACION), Maestro.CAJA_COMPENSACION);
-        tipos.put(Maestro.getTipoStr(Maestro.ARL), Maestro.ARL);
-        tipos.put(Maestro.getTipoStr(Maestro.AFP), Maestro.AFP);
-        tipos.put(Maestro.getTipoStr(Maestro.ACTIVIDAD_ECONOMICA), Maestro.ACTIVIDAD_ECONOMICA);
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_ESTADO_AFILIACION), Maestro.ASEG_ESTADO_AFILIACION);
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_GRUPO_POBLACIONAL), Maestro.ASEG_GRUPO_POBLACIONAL);
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_ORIGEN_AFILIADO), Maestro.ASEG_ORIGEN_AFILIADO);
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_CAUSA_NOVEDAD), Maestro.ASEG_CAUSA_NOVEDAD);
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_CAJA_COMPENSACION), Maestro.ASEG_CAJA_COMPENSACION);
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_ARL), Maestro.ASEG_ARL);
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_AFP), Maestro.ASEG_AFP);
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_ACTIVIDAD_ECONOMICA), Maestro.ASEG_ACTIVIDAD_ECONOMICA);
         
         return tipos;
     }

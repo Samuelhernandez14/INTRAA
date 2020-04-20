@@ -58,25 +58,25 @@ public class AfiliadosBean extends Url {
     private List<AsegAfiliados> registros;
     private LazyDataModel<AsegAfiliados> lazyAfiliado;
     private List<Maestro> listaTiposDocumento;
-    private HashMap<String, Maestro> hashTiposDocumento;
+    private HashMap<Integer, Maestro> hashTiposDocumento;
     private List<Maestro> listaTiposGenero;
-    private HashMap<String, Maestro> hashTiposGenero;
+    private HashMap<Integer, Maestro> hashTiposGenero;
     private List<Maestro> listaEstadosAfiliacion;
-    private HashMap<String, Maestro> hashEstadosAfiliacion;
+    private HashMap<Integer, Maestro> hashEstadosAfiliacion;
     private List<Maestro> listaOrigenAfiliado;
-    private HashMap<String, Maestro> hashOrigenAfiliado;
+    private HashMap<Integer, Maestro> hashOrigenAfiliado;
     private List<Maestro> listaGrupoPoblacional;
-    private HashMap<String, Maestro> hashGrupoPoblacional;
+    private HashMap<Integer, Maestro> hashGrupoPoblacional;
     private List<Maestro> listaCausaNovedad;
-    private HashMap<String, Maestro> hashCausaNovedad;
+    private HashMap<Integer, Maestro> hashCausaNovedad;
     private List<Maestro> listaCajaCompensacion;
-    private HashMap<String, Maestro> hashCajaCompensacion;
+    private HashMap<Integer, Maestro> hashCajaCompensacion;
     private List<Maestro> listaARL;
-    private HashMap<String, Maestro> hashARL;
+    private HashMap<Integer, Maestro> hashARL;
     private List<Maestro> listaAFP;
-    private HashMap<String, Maestro> hashAFP;
+    private HashMap<Integer, Maestro> hashAFP;
     private List<Maestro> listaActividadEconomica;
-    private HashMap<String, Maestro> hashActividadEconomica;
+    private HashMap<Integer, Maestro> hashActividadEconomica;
     
     
     // campos manejo Dirección
@@ -99,6 +99,7 @@ public class AfiliadosBean extends Url {
            
     public AfiliadosBean() {
         this.objeto = new AsegAfiliados();
+        this.objeto.setPrimariaPrestadorSedesId(new CntPrestadorSedes());
         this.objetoTraslado = new AsegTraslados();
         listaGrupoFamiliarAfiliado = new ArrayList<AsegAfiliados>();
         Modulo mod = super.validarModulo(Modulo.ID_ASEGURAMIENTO_GESTION_AFILIADOS);
@@ -203,11 +204,11 @@ public class AfiliadosBean extends Url {
         this.listaTiposDocumento = listaTiposDocumento;
     }
 
-    public HashMap<String, Maestro> getHashTiposDocumento() {
+    public HashMap<Integer, Maestro> getHashTiposDocumento() {
         return hashTiposDocumento;
     }
 
-    public void setHashTiposDocumento(HashMap<String, Maestro> hashTiposDocumento) {
+    public void setHashTiposDocumento(HashMap<Integer, Maestro> hashTiposDocumento) {
         this.hashTiposDocumento = hashTiposDocumento;
     }
 
@@ -219,15 +220,15 @@ public class AfiliadosBean extends Url {
         this.listaTiposGenero = listaTiposGenero;
     }
 
-    public HashMap<String, Maestro> getHashTiposGenero() {
+    public HashMap<Integer, Maestro> getHashTiposGenero() {
         return hashTiposGenero;
     }
 
-    public void setHashTiposGenero(HashMap<String, Maestro> hashTiposGenero) {
+    public void setHashTiposGenero(HashMap<Integer, Maestro> hashTiposGenero) {
         this.hashTiposGenero = hashTiposGenero;
     }
     
-    public String getTipoGenero(String id) {
+    public String getTipoGenero(Integer id) {
         try{
             return hashTiposGenero.get(id).getNombre();
         }catch(Exception e){
@@ -235,7 +236,7 @@ public class AfiliadosBean extends Url {
         }
     }
     
-    public String getTipoDocumento(String id) {
+    public String getTipoDocumento(Integer id) {
         try{
             return hashTiposDocumento.get(id).getNombre();
         }catch(Exception e){
@@ -312,11 +313,12 @@ public class AfiliadosBean extends Url {
         // valores establecidos por Defecto
         this.objeto.setRegimen(AfiliadosBean.REGIMEN_SUBSIDIADO);
         this.objeto.setModeloLiquidacion(AfiliadosBean.MODELO_LIQUIDACION_CAPITA);
-        //borrar
-        this.objeto.setIdAfiliado("103032802");
-        this.objeto.setNacimientoUbicacionesId(new Ubicacion(IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO));
+        this.objeto.setIdAfiliado("0");
+        
+        //borrar porque son datos de prueba, para evitar que de errores por obligatoriedad ( se deben quitar porque no estan en la pantalla o se debe definir un dato por defecto
+        //this.objeto.setNacimientoUbicacionesId(new Ubicacion(IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO));
         this.objeto.setPortabilidadPrestadorSedesId(new CntPrestadorSedes(13));
-        this.objeto.setPrimariaPrestadorSedesId(new CntPrestadorSedes(13));
+        //this.objeto.setPrimariaPrestadorSedesId(new CntPrestadorSedes(13));
         
         getAfiliadosServicio().Accion(this);
         if (!super.isError()) {
@@ -385,14 +387,14 @@ public class AfiliadosBean extends Url {
     /**
      * @return the hashEstadosAfiliacion
      */
-    public HashMap<String, Maestro> getHashEstadosAfiliacion() {
+    public HashMap<Integer, Maestro> getHashEstadosAfiliacion() {
         return hashEstadosAfiliacion;
     }
 
     /**
      * @param hashEstadosAfiliacion the hashEstadosAfiliacion to set
      */
-    public void setHashEstadosAfiliacion(HashMap<String, Maestro> hashEstadosAfiliacion) {
+    public void setHashEstadosAfiliacion(HashMap<Integer, Maestro> hashEstadosAfiliacion) {
         this.hashEstadosAfiliacion = hashEstadosAfiliacion;
     }
     
@@ -429,14 +431,14 @@ public class AfiliadosBean extends Url {
     /**
      * @return the hashOrigenAfiliado
      */
-    public HashMap<String, Maestro> getHashOrigenAfiliado() {
+    public HashMap<Integer, Maestro> getHashOrigenAfiliado() {
         return hashOrigenAfiliado;
     }
 
     /**
      * @param hashOrigenAfiliado the hashOrigenAfiliado to set
      */
-    public void setHashOrigenAfiliado(HashMap<String, Maestro> hashOrigenAfiliado) {
+    public void setHashOrigenAfiliado(HashMap<Integer, Maestro> hashOrigenAfiliado) {
         this.hashOrigenAfiliado = hashOrigenAfiliado;
     }
 
@@ -598,14 +600,14 @@ public class AfiliadosBean extends Url {
     /**
      * @return the hashGrupoPoblacional
      */
-    public HashMap<String, Maestro> getHashGrupoPoblacional() {
+    public HashMap<Integer, Maestro> getHashGrupoPoblacional() {
         return hashGrupoPoblacional;
     }
 
     /**
      * @param hashGrupoPoblacional the hashGrupoPoblacional to set
      */
-    public void setHashGrupoPoblacional(HashMap<String, Maestro> hashGrupoPoblacional) {
+    public void setHashGrupoPoblacional(HashMap<Integer, Maestro> hashGrupoPoblacional) {
         this.hashGrupoPoblacional = hashGrupoPoblacional;
     }
 
@@ -626,14 +628,14 @@ public class AfiliadosBean extends Url {
     /**
      * @return the hashCausaNovedad
      */
-    public HashMap<String, Maestro> getHashCausaNovedad() {
+    public HashMap<Integer, Maestro> getHashCausaNovedad() {
         return hashCausaNovedad;
     }
 
     /**
      * @param hashCausaNovedad the hashCausaNovedad to set
      */
-    public void setHashCausaNovedad(HashMap<String, Maestro> hashCausaNovedad) {
+    public void setHashCausaNovedad(HashMap<Integer, Maestro> hashCausaNovedad) {
         this.hashCausaNovedad = hashCausaNovedad;
     }
 
@@ -654,14 +656,14 @@ public class AfiliadosBean extends Url {
     /**
      * @return the hashCajaCompensacion
      */
-    public HashMap<String, Maestro> getHashCajaCompensacion() {
+    public HashMap<Integer, Maestro> getHashCajaCompensacion() {
         return hashCajaCompensacion;
     }
 
     /**
      * @param hashCajaCompensacion the hashCajaCompensacion to set
      */
-    public void setHashCajaCompensacion(HashMap<String, Maestro> hashCajaCompensacion) {
+    public void setHashCajaCompensacion(HashMap<Integer, Maestro> hashCajaCompensacion) {
         this.hashCajaCompensacion = hashCajaCompensacion;
     }
 
@@ -682,14 +684,14 @@ public class AfiliadosBean extends Url {
     /**
      * @return the hashARL
      */
-    public HashMap<String, Maestro> getHashARL() {
+    public HashMap<Integer, Maestro> getHashARL() {
         return hashARL;
     }
 
     /**
      * @param hashARL the hashARL to set
      */
-    public void setHashARL(HashMap<String, Maestro> hashARL) {
+    public void setHashARL(HashMap<Integer, Maestro> hashARL) {
         this.hashARL = hashARL;
     }
 
@@ -710,14 +712,14 @@ public class AfiliadosBean extends Url {
     /**
      * @return the hashAFP
      */
-    public HashMap<String, Maestro> getHashAFP() {
+    public HashMap<Integer, Maestro> getHashAFP() {
         return hashAFP;
     }
 
     /**
      * @param hashAFP the hashAFP to set
      */
-    public void setHashAFP(HashMap<String, Maestro> hashAFP) {
+    public void setHashAFP(HashMap<Integer, Maestro> hashAFP) {
         this.hashAFP = hashAFP;
     }
 
@@ -738,14 +740,14 @@ public class AfiliadosBean extends Url {
     /**
      * @return the hashActividadEconomica
      */
-    public HashMap<String, Maestro> getHashActividadEconomica() {
+    public HashMap<Integer, Maestro> getHashActividadEconomica() {
         return hashActividadEconomica;
     }
 
     /**
      * @param hashActividadEconomica the hashActividadEconomica to set
      */
-    public void setHashActividadEconomica(HashMap<String, Maestro> hashActividadEconomica) {
+    public void setHashActividadEconomica(HashMap<Integer, Maestro> hashActividadEconomica) {
         this.hashActividadEconomica = hashActividadEconomica;
     }
 
@@ -994,7 +996,7 @@ public class AfiliadosBean extends Url {
      * @param id
      * @return 
      */
-    public String getOrigenAfiliado(String id) {
+    public String getOrigenAfiliado(Integer id) {
         try{
             return hashOrigenAfiliado.get(id).getNombre();
         }catch(Exception e){
@@ -1007,7 +1009,7 @@ public class AfiliadosBean extends Url {
      * @param id
      * @return 
      */
-    public String getGrupoPoblacional(String id) {
+    public String getGrupoPoblacional(Integer id) {
         try{
             return hashGrupoPoblacional.get(id).getNombre();
         }catch(Exception e){
@@ -1020,7 +1022,7 @@ public class AfiliadosBean extends Url {
      * @param id
      * @return 
      */
-    public String getEstadoAfiliacion(String id) {
+    public String getEstadoAfiliacion(Integer id) {
         try{
             return hashEstadosAfiliacion.get(id).getNombre();
         }catch(Exception e){

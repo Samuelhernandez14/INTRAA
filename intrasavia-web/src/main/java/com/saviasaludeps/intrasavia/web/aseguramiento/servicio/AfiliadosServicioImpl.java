@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.web.aseguramiento.servicio;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
 import com.saviasaludeps.intrasavia.web.aseguramiento.bean.AfiliadosBean;
@@ -120,6 +121,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     private void crear(AfiliadosBean bean) {
         try {
             bean.setObjeto(new AsegAfiliados());
+            bean.getObjeto().setPrimariaPrestadorSedesId(new CntPrestadorSedes());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -128,6 +130,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     private void editar(AfiliadosBean bean) {
         try {
             bean.setObjeto(getAfiliadoRemoto().consultar(bean.getObjeto().getId()));
+            // consultal la ips primaria y cargarla. Asi con todos los objetos que necesite editar
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -192,25 +195,25 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         try {
             // carga de listas maestras
            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO));
-           bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(Maestro.TIPO_DOCUMENTO));
+           bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_DOCUMENTO));
            bean.setListaTiposGenero(getMaestroRemoto().consultarPorTipo(Maestro.SEXO));
-           bean.setHashTiposGenero(getMaestroRemoto().consultarHashPorTipoValor(Maestro.SEXO));
-           bean.setListaEstadosAfiliacion(getMaestroRemoto().consultarPorTipo(Maestro.ESTADO_AFILIACION));
-           bean.setHashEstadosAfiliacion(getMaestroRemoto().consultarHashPorTipoValor(Maestro.ESTADO_AFILIACION));
-           bean.setListaOrigenAfiliado(getMaestroRemoto().consultarPorTipo(Maestro.ORIGEN_AFILIADO));
-           bean.setHashOrigenAfiliado(getMaestroRemoto().consultarHashPorTipoValor(Maestro.ORIGEN_AFILIADO));
-           bean.setListaGrupoPoblacional(getMaestroRemoto().consultarPorTipo(Maestro.GRUPO_POBLACIONAL));
-           bean.setHashGrupoPoblacional(getMaestroRemoto().consultarHashPorTipoValor(Maestro.GRUPO_POBLACIONAL));
-           bean.setListaCausaNovedad(getMaestroRemoto().consultarPorTipo(Maestro.CAUSA_NOVEDAD));
-           bean.setHashCausaNovedad(getMaestroRemoto().consultarHashPorTipoValor(Maestro.CAUSA_NOVEDAD));
-           bean.setListaCajaCompensacion(getMaestroRemoto().consultarPorTipo(Maestro.CAJA_COMPENSACION));
-           bean.setHashCajaCompensacion(getMaestroRemoto().consultarHashPorTipoValor(Maestro.CAJA_COMPENSACION));
-           bean.setListaARL(getMaestroRemoto().consultarPorTipo(Maestro.ARL));
-           bean.setHashARL(getMaestroRemoto().consultarHashPorTipoValor(Maestro.ARL));
-           bean.setListaAFP(getMaestroRemoto().consultarPorTipo(Maestro.AFP));
-           bean.setHashAFP(getMaestroRemoto().consultarHashPorTipoValor(Maestro.AFP));
-           bean.setListaActividadEconomica(getMaestroRemoto().consultarPorTipo(Maestro.ACTIVIDAD_ECONOMICA));
-           bean.setHashActividadEconomica(getMaestroRemoto().consultarHashPorTipoValor(Maestro.ACTIVIDAD_ECONOMICA));
+           bean.setHashTiposGenero(getMaestroRemoto().consultarHashPorTipo(Maestro.SEXO));
+           bean.setListaEstadosAfiliacion(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_ESTADO_AFILIACION));
+           bean.setHashEstadosAfiliacion(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ESTADO_AFILIACION));
+           bean.setListaOrigenAfiliado(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_ORIGEN_AFILIADO));
+           bean.setHashOrigenAfiliado(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ORIGEN_AFILIADO));
+           bean.setListaGrupoPoblacional(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_GRUPO_POBLACIONAL));
+           bean.setHashGrupoPoblacional(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_GRUPO_POBLACIONAL));
+           bean.setListaCausaNovedad(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_CAUSA_NOVEDAD));
+           bean.setHashCausaNovedad(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAUSA_NOVEDAD));
+           bean.setListaCajaCompensacion(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_CAJA_COMPENSACION));
+           bean.setHashCajaCompensacion(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAJA_COMPENSACION));
+           bean.setListaARL(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_ARL));
+           bean.setHashARL(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ARL));
+           bean.setListaAFP(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_AFP));
+           bean.setHashAFP(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_AFP));
+           bean.setListaActividadEconomica(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_ACTIVIDAD_ECONOMICA));
+           bean.setHashActividadEconomica(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ACTIVIDAD_ECONOMICA));
            
            // carga de lista de valores de ubicacion
            bean.setUbicaciones(getUbicacionRemoto().consultarHijosSegunIdPadreCobertura(AfiliadosBean.

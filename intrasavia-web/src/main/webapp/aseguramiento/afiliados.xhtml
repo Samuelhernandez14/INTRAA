@@ -45,7 +45,7 @@
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{afiliadosBean.listaEstadosAfiliacion}" var="tipo" itemValue="#{tipo.valor}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
+                                <f:selectItems value="#{afiliadosBean.listaEstadosAfiliacion}" var="tipo" itemValue="#{tipo.id}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{afiliadosBean.getEstadoAfiliacion(obj.maeEstadoAfiliacionId)}" title="#{afiliadosBean.getEstadoAfiliacion(obj.maeEstadoAfiliacionId)}"/>
@@ -76,7 +76,7 @@
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{afiliadosBean.listaTiposDocumento}" var="tipo" itemValue="#{tipo.valor}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
+                                <f:selectItems value="#{afiliadosBean.listaTiposDocumento}" var="tipo" itemValue="#{tipo.id}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{afiliadosBean.getTipoDocumento(obj.maeTipoDocumentoId)}" title="#{afiliadosBean.getTipoDocumento(obj.maeTipoDocumentoId)}"/>
@@ -137,7 +137,7 @@
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{afiliadosBean.listaTiposGenero}" var="tipo" itemValue="#{tipo.valor}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
+                                <f:selectItems value="#{afiliadosBean.listaTiposGenero}" var="tipoGenero" itemValue="#{tipoGenero.id}" itemLabel="#{tipoGenero.nombre}" itemDescription="#{tipoGenero.descripcion}"/>
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{afiliadosBean.getTipoGenero(obj.genero)}" title="#{afiliadosBean.getTipoGenero(obj.genero)}"/>
@@ -509,6 +509,12 @@
                                 <p:column>
                                     <p:outputLabel value="#{afiliadosBean.getTipoDiscapacidad(afiliadosBean.objeto.tipoDiscapacidad)}"/>
                                 </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <b>Grupo Familiar del Afiliado</b>
+                                    <hr color="blue" size="3"/>
+                                </p:column>    
                             </p:row>
                             <f:facet name="tablaGrupoFamiliar">
                                 <!-- Sección Grupo Familiar Afiliado -->
@@ -923,7 +929,7 @@
                                     <p:outputLabel value="Sede IPS Primaria" for="sedeIpsPrimaria" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="sedeIpsPrimaria" label="Sede IPS Primaria" required="true" value="#{afiliadosBean.objeto.primariaPrestadorSedesId}" 
+                                    <p:selectOneMenu id="sedeIpsPrimaria" label="Sede IPS Primaria" required="true" value="#{afiliadosBean.objeto.primariaPrestadorSedesId.id}" 
                                                      effect="fold" editable="fase" style="width: 170px;" >
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaPrestadoresSedes}" var="PRESTADOR_SEDE" itemValue="#{PRESTADOR_SEDE.id}" itemLabel="#{PRESTADOR_SEDE.nombreSede}" itemDescription="#{TIPO_DOCUMENTOBDUA.nombreSede}" />
@@ -1027,12 +1033,6 @@
                                         <f:selectItem itemLabel="Mental" itemValue="3" />
                                     </p:selectOneMenu>
                                 </p:column>
-                            </p:row>
-                            <p:row>
-                                <p:column>
-                                    <b>Grupo Familiar del Afiliado</b>
-                                    <hr color="blue" size="3"/>
-                                </p:column>    
                             </p:row>
                             <f:facet name="footer">
                             <p:row>
