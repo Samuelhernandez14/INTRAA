@@ -86,6 +86,12 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                             break;
                             case Url.ACCION_LISTAR:
                               listarDetalles(bean);
+                            break;                    
+                            case CmFacturaGlosaBean.ACCION_LISTAR_GLOSA_RESPUESTA:
+                              listarGlosaRespuesta(bean);
+                            break;
+                            case CmFacturaGlosaBean.ACCION_LISTAR_GLOSA_RESPUESTA_DETALLE:
+                              listarGlosaRespuestaDetalles(bean);
                             break;
                     }
                     break;
@@ -119,10 +125,29 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
         }
     }
     
-     private void listarDetalles(CmFacturaGlosaBean bean) {
+    private void listarDetalles(CmFacturaGlosaBean bean) {
         try {
             bean.getParamConsulta().setCantidadRegistros(getCmFacturaGlosaRemoto().consultarCantidadListaDetalles(bean.getParamConsulta()));
             bean.setRegistrosDetalles(getCmFacturaGlosaRemoto().consultarListaDetalles(bean.getParamConsulta()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void listarGlosaRespuesta(CmFacturaGlosaBean bean) {
+        try {
+            bean.getParamConsulta().setCantidadRegistros(getCmGlosaRespuestaRemoto().consultarCantidadLista(bean.getParamConsulta()));
+            bean.setRegistrosGlosaRespuesta(getCmGlosaRespuestaRemoto().consultarLista(bean.getParamConsulta()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void listarGlosaRespuestaDetalles(CmFacturaGlosaBean bean) {
+        try {
+            bean.setCmGlosaRespuesta(getCmGlosaRespuestaRemoto().consultar((int) bean.getParamConsulta().getParametroConsulta4()));
+            bean.getParamConsulta().setCantidadRegistros(getCmGlosaRespuestaDetalleRemoto().consultarCantidadLista(bean.getParamConsulta()));
+            bean.setRegistrosGlosaRespuestaDetalle(getCmGlosaRespuestaDetalleRemoto().consultarLista(bean.getParamConsulta()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

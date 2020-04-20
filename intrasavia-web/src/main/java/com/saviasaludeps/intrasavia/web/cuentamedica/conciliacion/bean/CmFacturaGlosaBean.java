@@ -9,6 +9,7 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFacturaGlosaServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -38,8 +39,13 @@ public final class CmFacturaGlosaBean extends Url {
     private CmFactura objeto;
     private List<CmFactura> registros;
     private List<CmDetalle> registrosDetalles;
+    private List<CmGlosaRespuestaDetalle> registrosGlosaRespuestaDetalle;
+    private List<CmGlosaRespuesta> registrosGlosaRespuesta;
     private LazyDataModel<CmFactura> lazyRegistro;
     private LazyDataModel<CmDetalle> lazyDetalles;
+    private LazyDataModel<CmGlosaRespuestaDetalle> lazyGlosaRespuestaDetalle;
+    private LazyDataModel<CmGlosaRespuesta> lazyGlosaRespuesta;
+    private CmGlosaRespuesta cmGlosaRespuesta;
 
     private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
     private boolean habilitarBusquedaMuliUsuario;
@@ -49,6 +55,9 @@ public final class CmFacturaGlosaBean extends Url {
     private List<CmDetalle> registrosDetallesSelected;
     
     public static int TIPO_CAMPO_VALOR_PAGADO_EPS = 1;
+    
+    public static final char ACCION_LISTAR_GLOSA_RESPUESTA = 'O';
+    public static final char ACCION_LISTAR_GLOSA_RESPUESTA_DETALLE = 'P';
 
     public CmFacturaGlosaBean() {
         this.objeto = new CmFactura();
@@ -89,7 +98,7 @@ public final class CmFacturaGlosaBean extends Url {
                     }
                     return null;
                 }
-            };
+            };       
         }
     }
 
@@ -146,7 +155,40 @@ public final class CmFacturaGlosaBean extends Url {
     public void setRegistrosDetallesSelected(List<CmDetalle> registrosDetallesSelected) {
         this.registrosDetallesSelected = registrosDetallesSelected;
     }
-    
+
+    public LazyDataModel<CmGlosaRespuestaDetalle> getLazyGlosaRespuestaDetalle() {
+        return lazyGlosaRespuestaDetalle;
+    }
+
+    public void setLazyGlosaRespuestaDetalle(LazyDataModel<CmGlosaRespuestaDetalle> 
+            lazyGlosaRespuestaDetalle) {
+        this.lazyGlosaRespuestaDetalle = lazyGlosaRespuestaDetalle;
+    }
+
+    public LazyDataModel<CmGlosaRespuesta> getLazyGlosaRespuesta() {
+        return lazyGlosaRespuesta;
+    }
+
+    public void setLazyGlosaRespuesta(LazyDataModel<CmGlosaRespuesta> lazyGlosaRespuesta) {
+        this.lazyGlosaRespuesta = lazyGlosaRespuesta;
+    }
+
+    public List<CmGlosaRespuestaDetalle> getRegistrosGlosaRespuestaDetalle() {
+        return registrosGlosaRespuestaDetalle;
+    }
+
+    public void setRegistrosGlosaRespuestaDetalle(List<CmGlosaRespuestaDetalle> 
+            registrosGlosaRespuestaDetalle) {
+        this.registrosGlosaRespuestaDetalle = registrosGlosaRespuestaDetalle;
+    }
+
+    public List<CmGlosaRespuesta> getRegistrosGlosaRespuesta() {
+        return registrosGlosaRespuesta;
+    }
+
+    public void setRegistrosGlosaRespuesta(List<CmGlosaRespuesta> registrosGlosaRespuesta) {
+        this.registrosGlosaRespuesta = registrosGlosaRespuesta;
+    }
     
     public List<CmFactura> getRegistros() {
         return registros;
@@ -179,6 +221,14 @@ public final class CmFacturaGlosaBean extends Url {
     public void setFechaMaximaCalendario(Date fechaMaximaCalendario) {
         this.fechaMaximaCalendario = fechaMaximaCalendario;
     }
+
+    public CmGlosaRespuesta getCmGlosaRespuesta() {
+        return cmGlosaRespuesta;
+    }
+
+    public void setCmGlosaRespuesta(CmGlosaRespuesta cmGlosaRespuesta) {
+        this.cmGlosaRespuesta = cmGlosaRespuesta;
+    }
     
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
@@ -197,23 +247,51 @@ public final class CmFacturaGlosaBean extends Url {
         procesoFinal();
     }
     
-    public void verDetalles(int _id) {
+    public void refrescarGlosaRespuesta() {
+        super.setAccion(Url.ACCION_ADICIONAL_1);
+        super.setDoAccion(ACCION_LISTAR_GLOSA_RESPUESTA);
+        getCmFacturaGlosaServicio().Accion(this);
+        procesoFinal();
+    }
+    
+    public void refrescarGlosaRespuestaDetalle() {
+        super.setAccion(Url.ACCION_ADICIONAL_1);
+        super.setDoAccion(ACCION_LISTAR_GLOSA_RESPUESTA_DETALLE);
+        getCmFacturaGlosaServicio().Accion(this);
+        procesoFinal();
+    }
+    
+    public void verFactura(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_VER);
+        super.getParamConsulta().setParametroConsulta3(_id);
         getCmFacturaGlosaServicio().Accion(this);
-        inicializarTableDetalles(_id);
+        inicializarTableDetalles( );
+        inicializarTablaGlosaRespuesta( );
         RequestContext.getCurrentInstance().update("frmVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
         procesoFinal();
     }
     
+    public void verGlosaRespuestaDestalles(int _id) {
+        super.getParamConsulta().setParametroConsulta4(_id);
+        super.setAccion(ACCION_ADICIONAL_1);
+        super.setDoAccion(ACCION_LISTAR_GLOSA_RESPUESTA_DETALLE);
+        getCmFacturaGlosaServicio().Accion(this);
+        inicializarTablaGlosaRespuestaDetalles( );
+        RequestContext.getCurrentInstance().update("frmVerGlosaRespuesas");
+        RequestContext.getCurrentInstance().execute("PF('dialogoVerGlosaRespuestaDetalles').show()");
+        procesoFinal();
+    }
+    
      public void verDetallesGestionar(int _id) {
-        getObjeto().setId(_id);
+            
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_VER);
+        super.getParamConsulta().setParametroConsulta3(_id);
         getCmFacturaGlosaServicio().Accion(this);
-        inicializarTableDetalles(_id);
+        inicializarTableDetalles( );
         RequestContext.getCurrentInstance().update("frmVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoGestionarGlosas').show()");
         procesoFinal();
@@ -406,9 +484,7 @@ public final class CmFacturaGlosaBean extends Url {
         generarMensajes();
     }
     
-    public void inicializarTableDetalles(Integer idFactura){
-        
-        super.getParamConsulta().setParametroConsulta3(idFactura);
+    public void inicializarTableDetalles( ){
          lazyDetalles = new LazyDataModel<CmDetalle>() {
                 private List<CmDetalle> lista;
                 @Override
@@ -435,6 +511,76 @@ public final class CmFacturaGlosaBean extends Url {
                     for (CmDetalle cmDetalle : lista) {
                         if (id.equals(cmDetalle.getId())) {
                             return cmDetalle;
+                        }
+                    }
+                    return null;
+                }
+            };
+    }
+    
+     public void inicializarTablaGlosaRespuesta( ){ 
+
+         lazyGlosaRespuesta = new LazyDataModel<CmGlosaRespuesta>() {
+             private List<CmGlosaRespuesta> lista;
+
+             @Override
+             public List<CmGlosaRespuesta> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                 getParamConsulta().setPrimerRegistro(primerRegistro);
+                 getParamConsulta().setRegistrosPagina(registrosPagina);
+                 getParamConsulta().setOrden(orden);
+                 getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                 getParamConsulta().setFiltros(filtros);
+                 refrescarGlosaRespuesta();
+                 lista = getRegistrosGlosaRespuesta();
+                 setRowCount(getParamConsulta().getCantidadRegistros());
+                 return lista;
+             }
+
+             @Override
+             public Object getRowKey(CmGlosaRespuesta respuesta) {
+                 return respuesta.getId();
+             }
+
+             @Override
+             public CmGlosaRespuesta getRowData(String respuestaId) {
+                 Integer id = Integer.valueOf(respuestaId);
+                 for (CmGlosaRespuesta cmRespuesta : lista) {
+                     if (id.equals(cmRespuesta.getId())) {
+                         return cmRespuesta;
+                     }
+                 }
+                 return null;
+             }
+         };
+     }
+    
+    public void inicializarTablaGlosaRespuestaDetalles( ){   
+         lazyGlosaRespuestaDetalle = new LazyDataModel<CmGlosaRespuestaDetalle>() {
+                private List<CmGlosaRespuestaDetalle> lista;
+                @Override
+                public List<CmGlosaRespuestaDetalle> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                    getParamConsulta().setPrimerRegistro(primerRegistro);
+                    getParamConsulta().setRegistrosPagina(registrosPagina);
+                    getParamConsulta().setOrden(orden);
+                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setFiltros(filtros);
+                    refrescarGlosaRespuestaDetalle();
+                    lista = getRegistrosGlosaRespuestaDetalle();
+                    setRowCount(getParamConsulta().getCantidadRegistros());
+                    return lista;
+                }
+
+                @Override
+                public Object getRowKey(CmGlosaRespuestaDetalle cmGlosaRespuestaDetalle) {
+                    return cmGlosaRespuestaDetalle.getId();
+                }
+
+                @Override
+                public CmGlosaRespuestaDetalle getRowData(String personaId) {
+                    Integer id = Integer.valueOf(personaId);
+                    for (CmGlosaRespuestaDetalle cmGlosaRespuestaDetalle : lista) {
+                        if (id.equals(cmGlosaRespuestaDetalle.getId())) {
+                            return cmGlosaRespuestaDetalle;
                         }
                     }
                     return null;
