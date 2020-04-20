@@ -18,6 +18,7 @@ public class AsegRadicadoNovedades extends Auditoria {
     private Integer id;
     private int afiliadosId;
     private Boolean soporteNovedad;
+    private String historicoAfiliado;
     private String usuarioCrea;
     private Date fechaHoraCrea;
     private String terminalCrea;
@@ -169,6 +170,20 @@ public class AsegRadicadoNovedades extends Auditoria {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.AsegRadicadoNovedades[ id=" + id + " ]";
+    }
+
+    /**
+     * @return the historicoAfiliado
+     */
+    public String getHistoricoAfiliado() {
+        return historicoAfiliado;
+    }
+
+    /**
+     * @param historicoAfiliado the historicoAfiliado to set
+     */
+    public void setHistoricoAfiliado(String historicoAfiliado) {
+        this.historicoAfiliado = historicoAfiliado;
     }
     
 }

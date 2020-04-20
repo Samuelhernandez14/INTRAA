@@ -44,13 +44,13 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "AsegTraslados.findByFechaNacimientoBdua", query = "SELECT a FROM AsegTraslados a WHERE a.fechaNacimientoBdua = :fechaNacimientoBdua"),
     @NamedQuery(name = "AsegTraslados.findByGeneroBdua", query = "SELECT a FROM AsegTraslados a WHERE a.generoBdua = :generoBdua"),
     @NamedQuery(name = "AsegTraslados.findByFechaReporte", query = "SELECT a FROM AsegTraslados a WHERE a.fechaReporte = :fechaReporte"),
+    @NamedQuery(name = "AsegTraslados.findByUbicacionesId", query = "SELECT a FROM AsegTraslados a WHERE a.ubicacionesId = :ubicacionesId"),
     @NamedQuery(name = "AsegTraslados.findByUsuarioCrea", query = "SELECT a FROM AsegTraslados a WHERE a.usuarioCrea = :usuarioCrea"),
     @NamedQuery(name = "AsegTraslados.findByTerminalCrea", query = "SELECT a FROM AsegTraslados a WHERE a.terminalCrea = :terminalCrea"),
     @NamedQuery(name = "AsegTraslados.findByFechaHoraCrea", query = "SELECT a FROM AsegTraslados a WHERE a.fechaHoraCrea = :fechaHoraCrea"),
     @NamedQuery(name = "AsegTraslados.findByUsuarioModifica", query = "SELECT a FROM AsegTraslados a WHERE a.usuarioModifica = :usuarioModifica"),
     @NamedQuery(name = "AsegTraslados.findByTerminalModifica", query = "SELECT a FROM AsegTraslados a WHERE a.terminalModifica = :terminalModifica"),
-    @NamedQuery(name = "AsegTraslados.findByFechaHoraModifica", query = "SELECT a FROM AsegTraslados a WHERE a.fechaHoraModifica = :fechaHoraModifica"),
-    @NamedQuery(name = "AsegTraslados.findByUbicacionesId", query = "SELECT a FROM AsegTraslados a WHERE a.ubicacionesId = :ubicacionesId")})
+    @NamedQuery(name = "AsegTraslados.findByFechaHoraModifica", query = "SELECT a FROM AsegTraslados a WHERE a.fechaHoraModifica = :fechaHoraModifica")})
 public class AsegTraslados implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -93,14 +93,14 @@ public class AsegTraslados implements Serializable {
     @Column(name = "fecha_nacimiento_bdua")
     @Temporal(TemporalType.DATE)
     private Date fechaNacimientoBdua;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 8)
+    @Size(max = 8)
     @Column(name = "genero_bdua")
     private String generoBdua;
     @Column(name = "fecha_reporte")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaReporte;
+    @Column(name = "ubicaciones_id")
+    private Integer ubicacionesId;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 64)
@@ -125,10 +125,6 @@ public class AsegTraslados implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @Basic(optional = false)
-    @NotNull
-    @Column(name = "ubicaciones_id")
-    private int ubicacionesId;
     @JoinColumn(name = "aseg_afiliados_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private AsegAfiliados asegAfiliadosId;
@@ -140,18 +136,16 @@ public class AsegTraslados implements Serializable {
         this.id = id;
     }
 
-    public AsegTraslados(Integer id, String tipoDocumentoBdua, String numeroDocumentoBdua, String primerApellidoBdua, String primerNombreBdua, Date fechaNacimientoBdua, String generoBdua, String usuarioCrea, String terminalCrea, Date fechaHoraCrea, int ubicacionesId) {
+    public AsegTraslados(Integer id, String tipoDocumentoBdua, String numeroDocumentoBdua, String primerApellidoBdua, String primerNombreBdua, Date fechaNacimientoBdua, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.tipoDocumentoBdua = tipoDocumentoBdua;
         this.numeroDocumentoBdua = numeroDocumentoBdua;
         this.primerApellidoBdua = primerApellidoBdua;
         this.primerNombreBdua = primerNombreBdua;
         this.fechaNacimientoBdua = fechaNacimientoBdua;
-        this.generoBdua = generoBdua;
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
         this.fechaHoraCrea = fechaHoraCrea;
-        this.ubicacionesId = ubicacionesId;
     }
 
     public Integer getId() {
@@ -242,6 +236,14 @@ public class AsegTraslados implements Serializable {
         this.fechaReporte = fechaReporte;
     }
 
+    public Integer getUbicacionesId() {
+        return ubicacionesId;
+    }
+
+    public void setUbicacionesId(Integer ubicacionesId) {
+        this.ubicacionesId = ubicacionesId;
+    }
+
     public String getUsuarioCrea() {
         return usuarioCrea;
     }
@@ -288,14 +290,6 @@ public class AsegTraslados implements Serializable {
 
     public void setFechaHoraModifica(Date fechaHoraModifica) {
         this.fechaHoraModifica = fechaHoraModifica;
-    }
-
-    public int getUbicacionesId() {
-        return ubicacionesId;
-    }
-
-    public void setUbicacionesId(int ubicacionesId) {
-        this.ubicacionesId = ubicacionesId;
     }
 
     public AsegAfiliados getAsegAfiliadosId() {

@@ -26,31 +26,31 @@ import javax.xml.bind.annotation.XmlTransient;
  * @author jyperez
  */
 @Entity
-@Table(name = "prestadores")
+@Table(name = "cnt_prestadores")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Prestadores.findAll", query = "SELECT p FROM Prestadores p"),
-    @NamedQuery(name = "Prestadores.findById", query = "SELECT p FROM Prestadores p WHERE p.id = :id"),
-    @NamedQuery(name = "Prestadores.findByCodigoMinSalud", query = "SELECT p FROM Prestadores p WHERE p.codigoMinSalud = :codigoMinSalud"),
-    @NamedQuery(name = "Prestadores.findByTipoDocumento", query = "SELECT p FROM Prestadores p WHERE p.tipoDocumento = :tipoDocumento"),
-    @NamedQuery(name = "Prestadores.findByIdnumeroDocumento", query = "SELECT p FROM Prestadores p WHERE p.idnumeroDocumento = :idnumeroDocumento"),
-    @NamedQuery(name = "Prestadores.findByDigitoDeVerificacion", query = "SELECT p FROM Prestadores p WHERE p.digitoDeVerificacion = :digitoDeVerificacion"),
-    @NamedQuery(name = "Prestadores.findByNombreRazonSocial", query = "SELECT p FROM Prestadores p WHERE p.nombreRazonSocial = :nombreRazonSocial"),
-    @NamedQuery(name = "Prestadores.findByNaturalezaJuridicaId", query = "SELECT p FROM Prestadores p WHERE p.naturalezaJuridicaId = :naturalezaJuridicaId"),
-    @NamedQuery(name = "Prestadores.findByPrefijo", query = "SELECT p FROM Prestadores p WHERE p.prefijo = :prefijo"),
-    @NamedQuery(name = "Prestadores.findByClasePrestadorId", query = "SELECT p FROM Prestadores p WHERE p.clasePrestadorId = :clasePrestadorId"),
-    @NamedQuery(name = "Prestadores.findByCategoriaPrestador", query = "SELECT p FROM Prestadores p WHERE p.categoriaPrestador = :categoriaPrestador"),
-    @NamedQuery(name = "Prestadores.findByNivelAtencion", query = "SELECT p FROM Prestadores p WHERE p.nivelAtencion = :nivelAtencion"),
-    @NamedQuery(name = "Prestadores.findByTipDocumentoRepresentante", query = "SELECT p FROM Prestadores p WHERE p.tipDocumentoRepresentante = :tipDocumentoRepresentante"),
-    @NamedQuery(name = "Prestadores.findByIdnumeroDocumentoRepresentante", query = "SELECT p FROM Prestadores p WHERE p.idnumeroDocumentoRepresentante = :idnumeroDocumentoRepresentante"),
-    @NamedQuery(name = "Prestadores.findByDescTipoDocumento", query = "SELECT p FROM Prestadores p WHERE p.descTipoDocumento = :descTipoDocumento"),
-    @NamedQuery(name = "Prestadores.findByDescNaturalezaJuridicaId", query = "SELECT p FROM Prestadores p WHERE p.descNaturalezaJuridicaId = :descNaturalezaJuridicaId"),
-    @NamedQuery(name = "Prestadores.findByDescClasePrestadorId", query = "SELECT p FROM Prestadores p WHERE p.descClasePrestadorId = :descClasePrestadorId"),
-    @NamedQuery(name = "Prestadores.findByDescNivelAtencion", query = "SELECT p FROM Prestadores p WHERE p.descNivelAtencion = :descNivelAtencion"),
-    @NamedQuery(name = "Prestadores.findByDescCategoriaPrestador", query = "SELECT p FROM Prestadores p WHERE p.descCategoriaPrestador = :descCategoriaPrestador"),
-    @NamedQuery(name = "Prestadores.findByDescTipDocumentoRepresentante", query = "SELECT p FROM Prestadores p WHERE p.descTipDocumentoRepresentante = :descTipDocumentoRepresentante"),
-    @NamedQuery(name = "Prestadores.findByNombreRepresentanteLegal", query = "SELECT p FROM Prestadores p WHERE p.nombreRepresentanteLegal = :nombreRepresentanteLegal")})
-public class Prestadores implements Serializable {
+    @NamedQuery(name = "CntPrestadores.findAll", query = "SELECT c FROM CntPrestadores c"),
+    @NamedQuery(name = "CntPrestadores.findById", query = "SELECT c FROM CntPrestadores c WHERE c.id = :id"),
+    @NamedQuery(name = "CntPrestadores.findByCodigoMinSalud", query = "SELECT c FROM CntPrestadores c WHERE c.codigoMinSalud = :codigoMinSalud"),
+    @NamedQuery(name = "CntPrestadores.findByTipoDocumento", query = "SELECT c FROM CntPrestadores c WHERE c.tipoDocumento = :tipoDocumento"),
+    @NamedQuery(name = "CntPrestadores.findByIdnumeroDocumento", query = "SELECT c FROM CntPrestadores c WHERE c.idnumeroDocumento = :idnumeroDocumento"),
+    @NamedQuery(name = "CntPrestadores.findByDigitoDeVerificacion", query = "SELECT c FROM CntPrestadores c WHERE c.digitoDeVerificacion = :digitoDeVerificacion"),
+    @NamedQuery(name = "CntPrestadores.findByNombreRazonSocial", query = "SELECT c FROM CntPrestadores c WHERE c.nombreRazonSocial = :nombreRazonSocial"),
+    @NamedQuery(name = "CntPrestadores.findByNaturalezaJuridicaId", query = "SELECT c FROM CntPrestadores c WHERE c.naturalezaJuridicaId = :naturalezaJuridicaId"),
+    @NamedQuery(name = "CntPrestadores.findByPrefijo", query = "SELECT c FROM CntPrestadores c WHERE c.prefijo = :prefijo"),
+    @NamedQuery(name = "CntPrestadores.findByClasePrestadorId", query = "SELECT c FROM CntPrestadores c WHERE c.clasePrestadorId = :clasePrestadorId"),
+    @NamedQuery(name = "CntPrestadores.findByCategoriaPrestador", query = "SELECT c FROM CntPrestadores c WHERE c.categoriaPrestador = :categoriaPrestador"),
+    @NamedQuery(name = "CntPrestadores.findByNivelAtencion", query = "SELECT c FROM CntPrestadores c WHERE c.nivelAtencion = :nivelAtencion"),
+    @NamedQuery(name = "CntPrestadores.findByTipDocumentoRepresentante", query = "SELECT c FROM CntPrestadores c WHERE c.tipDocumentoRepresentante = :tipDocumentoRepresentante"),
+    @NamedQuery(name = "CntPrestadores.findByIdnumeroDocumentoRepresentante", query = "SELECT c FROM CntPrestadores c WHERE c.idnumeroDocumentoRepresentante = :idnumeroDocumentoRepresentante"),
+    @NamedQuery(name = "CntPrestadores.findByDescTipoDocumento", query = "SELECT c FROM CntPrestadores c WHERE c.descTipoDocumento = :descTipoDocumento"),
+    @NamedQuery(name = "CntPrestadores.findByDescNaturalezaJuridicaId", query = "SELECT c FROM CntPrestadores c WHERE c.descNaturalezaJuridicaId = :descNaturalezaJuridicaId"),
+    @NamedQuery(name = "CntPrestadores.findByDescClasePrestadorId", query = "SELECT c FROM CntPrestadores c WHERE c.descClasePrestadorId = :descClasePrestadorId"),
+    @NamedQuery(name = "CntPrestadores.findByDescNivelAtencion", query = "SELECT c FROM CntPrestadores c WHERE c.descNivelAtencion = :descNivelAtencion"),
+    @NamedQuery(name = "CntPrestadores.findByDescCategoriaPrestador", query = "SELECT c FROM CntPrestadores c WHERE c.descCategoriaPrestador = :descCategoriaPrestador"),
+    @NamedQuery(name = "CntPrestadores.findByDescTipDocumentoRepresentante", query = "SELECT c FROM CntPrestadores c WHERE c.descTipDocumentoRepresentante = :descTipDocumentoRepresentante"),
+    @NamedQuery(name = "CntPrestadores.findByNombreRepresentanteLegal", query = "SELECT c FROM CntPrestadores c WHERE c.nombreRepresentanteLegal = :nombreRepresentanteLegal")})
+public class CntPrestadores implements Serializable {
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -114,13 +114,13 @@ public class Prestadores implements Serializable {
     @Size(max = 256)
     @Column(name = "nombre_representante_legal")
     private String nombreRepresentanteLegal;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "prestadoresId")
-    private List<PrestadorSedes> prestadorSedesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cntPrestadoresId")
+    private List<CntPrestadorSedes> cntPrestadorSedesList;
 
-    public Prestadores() {
+    public CntPrestadores() {
     }
 
-    public Prestadores(Integer id) {
+    public CntPrestadores(Integer id) {
         this.id = id;
     }
 
@@ -285,12 +285,12 @@ public class Prestadores implements Serializable {
     }
 
     @XmlTransient
-    public List<PrestadorSedes> getPrestadorSedesList() {
-        return prestadorSedesList;
+    public List<CntPrestadorSedes> getCntPrestadorSedesList() {
+        return cntPrestadorSedesList;
     }
 
-    public void setPrestadorSedesList(List<PrestadorSedes> prestadorSedesList) {
-        this.prestadorSedesList = prestadorSedesList;
+    public void setCntPrestadorSedesList(List<CntPrestadorSedes> cntPrestadorSedesList) {
+        this.cntPrestadorSedesList = cntPrestadorSedesList;
     }
 
     @Override
@@ -303,10 +303,10 @@ public class Prestadores implements Serializable {
     @Override
     public boolean equals(Object object) {
         // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof Prestadores)) {
+        if (!(object instanceof CntPrestadores)) {
             return false;
         }
-        Prestadores other = (Prestadores) object;
+        CntPrestadores other = (CntPrestadores) object;
         if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
             return false;
         }
@@ -315,7 +315,7 @@ public class Prestadores implements Serializable {
 
     @Override
     public String toString() {
-        return "com.saviasaludeps.intrasavia.ejb.entidades.Prestadores[ id=" + id + " ]";
+        return "com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores[ id=" + id + " ]";
     }
     
 }

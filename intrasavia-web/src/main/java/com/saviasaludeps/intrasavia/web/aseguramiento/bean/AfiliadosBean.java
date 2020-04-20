@@ -10,12 +10,8 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslados;
-import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
-import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoAnexo;
-import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoNovedades;
-import com.saviasaludeps.intrasavia.dominio.registro.Area;
-import com.saviasaludeps.intrasavia.dominio.registro.Persona;
-import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadores;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicioIface;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicioImpl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -46,8 +42,11 @@ import org.primefaces.model.StreamedContent;
 @ViewScoped
 public class AfiliadosBean extends Url {
     
-    public static final String REGIMEN_SUBSIDIADO = "Subsidiado";
-    public static final String REGIMEN_CONTRIBUTIVO = "Contributivo";
+    public static final String REGIMEN_SUBSIDIADO = "S";
+    public static final String REGIMEN_CONTRIBUTIVO = "C";
+    
+    public static final String MODELO_LIQUIDACION_CAPITA = "0";
+    public static final String MODELO_LIQUIDACION_EVENTO = "1";
     
     public final static int IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO = 2;
 
@@ -55,28 +54,28 @@ public class AfiliadosBean extends Url {
     private AsegAfiliados objeto;
     private AsegTraslados objetoTraslado;
     private List<AsegAfiliados> registros;
-    private List<AfAfiliadoAnexo> objetoFilter;
     private LazyDataModel<AsegAfiliados> lazyAfiliado;
-
-    private List<Contrato> listaContratos;
-    private HashMap<Integer, Contrato> hashContratos;
-    private List<Area> listaAreas;
-    private HashMap<Integer, Area> hashAreas;
-    private List<Proveedor> listaProveedores;
-    private HashMap<Integer, Proveedor> hashProveedores;
-    private List<Persona> listaPersonas;
-    private HashMap<Integer, Persona> hashPersonas;
     private List<Maestro> listaTiposDocumento;
     private HashMap<String, Maestro> hashTiposDocumento;
     private List<Maestro> listaTiposGenero;
     private HashMap<String, Maestro> hashTiposGenero;
     private List<Maestro> listaEstadosAfiliacion;
     private HashMap<String, Maestro> hashEstadosAfiliacion;
-    
     private List<Maestro> listaOrigenAfiliado;
     private HashMap<String, Maestro> hashOrigenAfiliado;
+    private List<Maestro> listaGrupoPoblacional;
+    private HashMap<String, Maestro> hashGrupoPoblacional;
+    private List<Maestro> listaCausaNovedad;
+    private HashMap<String, Maestro> hashCausaNovedad;
+    private List<Maestro> listaCajaCompensacion;
+    private HashMap<String, Maestro> hashCajaCompensacion;
+    private List<Maestro> listaARL;
+    private HashMap<String, Maestro> hashARL;
+    private List<Maestro> listaAFP;
+    private HashMap<String, Maestro> hashAFP;
+    private List<Maestro> listaActividadEconomica;
+    private HashMap<String, Maestro> hashActividadEconomica;
     
-    private String habilitaBDUA;
     
     // campos manejo Dirección
         private boolean estaHabilitadoCampo = false;
@@ -84,9 +83,14 @@ public class AfiliadosBean extends Url {
     // Ubicacion
     private List<Ubicacion> ubicaciones;
     private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
-        
-    //Novedades afiliado
-    private List<AfAfiliadoNovedades> listaHistorialNovedad;
+
+    // Prestadores - PrestadoresSedes
+    private List<CntPrestadores> listaPrestadores;
+    private HashMap<String, CntPrestadores> hashPrestadores;
+    private List<CntPrestadorSedes> listaPrestadoresSedes;
+    private HashMap<String, CntPrestadorSedes> hashPrestadoresSedes;
+    
+    
            
     public AfiliadosBean() {
         this.objeto = new AsegAfiliados();
@@ -174,70 +178,6 @@ public class AfiliadosBean extends Url {
         this.afiliadoServicio = afiliadoServicio;
     }
 
-    public List<Contrato> getListaContratos() {
-        return listaContratos;
-    }
-
-    public void setListaContratos(List<Contrato> listaContratos) {
-        this.listaContratos = listaContratos;
-    }
-
-    public HashMap<Integer, Contrato> getHashContratos() {
-        return hashContratos;
-    }
-
-    public void setHashContratos(HashMap<Integer, Contrato> hashContratos) {
-        this.hashContratos = hashContratos;
-    }
-
-    public List<Area> getListaAreas() {
-        return listaAreas;
-    }
-
-    public void setListaAreas(List<Area> listaAreas) {
-        this.listaAreas = listaAreas;
-    }
-
-    public HashMap<Integer, Area> getHashAreas() {
-        return hashAreas;
-    }
-
-    public void setHashAreas(HashMap<Integer, Area> hashAreas) {
-        this.hashAreas = hashAreas;
-    }
-
-    public List<Proveedor> getListaProveedores() {
-        return listaProveedores;
-    }
-
-    public void setListaProveedores(List<Proveedor> listaProveedores) {
-        this.listaProveedores = listaProveedores;
-    }
-
-    public HashMap<Integer, Proveedor> getHashProveedores() {
-        return hashProveedores;
-    }
-
-    public void setHashProveedores(HashMap<Integer, Proveedor> hashProveedores) {
-        this.hashProveedores = hashProveedores;
-    }
-
-    public List<Persona> getListaPersonas() {
-        return listaPersonas;
-    }
-
-    public void setListaPersonas(List<Persona> listaPersonas) {
-        this.listaPersonas = listaPersonas;
-    }
-
-    public HashMap<Integer, Persona> getHashPersonas() {
-        return hashPersonas;
-    }
-
-    public void setHashPersonas(HashMap<Integer, Persona> hashPersonas) {
-        this.hashPersonas = hashPersonas;
-    }
-
     public AfiliadosServicioIface getAfiliadosServicio() {
         if (afiliadoServicio == null) {
             afiliadoServicio = new AfiliadosServicioImpl();
@@ -295,22 +235,6 @@ public class AfiliadosBean extends Url {
         }catch(Exception e){
             return "";
         }
-    }
-
-    public List<AfAfiliadoAnexo> getObjetoFilter() {
-        return objetoFilter;
-    }
-
-    public void setObjetoFilter(List<AfAfiliadoAnexo> objetoFilter) {
-        this.objetoFilter = objetoFilter;
-    }
-    
-    public List<AfAfiliadoNovedades> getListaHistorialNovedad() {
-        return listaHistorialNovedad;
-    }
-
-    public void setListaHistorialNovedad(List<AfAfiliadoNovedades> listaHistorialNovedad) {
-        this.listaHistorialNovedad = listaHistorialNovedad;
     }
     
     public void refrescar() {
@@ -371,16 +295,23 @@ public class AfiliadosBean extends Url {
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getAfiliadosServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrear:tabViewCrear:panelCrearDatosPersonales");
-        RequestContext.getCurrentInstance().update("frmCrear:tabViewCrear:panelCrearDatosPersonales");
-        RequestContext.getCurrentInstance().reset("frmCrear:tabViewCrear:panelCrearAfiliacion");
-        RequestContext.getCurrentInstance().update("frmCrear:tabViewCrear:panelCrearAfiliacion");
+        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
         RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
         procesoFinal();
     }
 
     public void guardar() {
         super.setAccion(ACCION_GUARDAR);
+        // valores establecidos por Defecto
+        this.objeto.setRegimen(AfiliadosBean.REGIMEN_SUBSIDIADO);
+        this.objeto.setModeloLiquidacion(AfiliadosBean.MODELO_LIQUIDACION_CAPITA);
+        //borrar
+        this.objeto.setIdAfiliado("103032802");
+        this.objeto.setNacimientoUbicacionesId(new Ubicacion(IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO));
+        this.objeto.setPortabilidadPrestadorSedesId(new CntPrestadorSedes(13));
+        this.objeto.setPrimariaPrestadorSedesId(new CntPrestadorSedes(13));
+        
         getAfiliadosServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
@@ -494,20 +425,6 @@ public class AfiliadosBean extends Url {
      */
     public void setHashOrigenAfiliado(HashMap<String, Maestro> hashOrigenAfiliado) {
         this.hashOrigenAfiliado = hashOrigenAfiliado;
-    }
-
-    /**
-     * @return the habilitaBDUA
-     */
-    public String getHabilitaBDUA() {
-        return habilitaBDUA;
-    }
-
-    /**
-     * @param habilitaBDUA the habilitaBDUA to set
-     */
-    public void setHabilitaBDUA(String habilitaBDUA) {
-        this.habilitaBDUA = habilitaBDUA;
     }
 
     /**
@@ -632,6 +549,230 @@ public class AfiliadosBean extends Url {
      */
     public void setUbicacionesRecursiva(HashMap<Integer, Ubicacion> ubicacionesRecursiva) {
         this.ubicacionesRecursiva = ubicacionesRecursiva;
+    }
+
+    /**
+     * @return the listaGrupoPoblacional
+     */
+    public List<Maestro> getListaGrupoPoblacional() {
+        return listaGrupoPoblacional;
+    }
+
+    /**
+     * @param listaGrupoPoblacional the listaGrupoPoblacional to set
+     */
+    public void setListaGrupoPoblacional(List<Maestro> listaGrupoPoblacional) {
+        this.listaGrupoPoblacional = listaGrupoPoblacional;
+    }
+
+    /**
+     * @return the hashGrupoPoblacional
+     */
+    public HashMap<String, Maestro> getHashGrupoPoblacional() {
+        return hashGrupoPoblacional;
+    }
+
+    /**
+     * @param hashGrupoPoblacional the hashGrupoPoblacional to set
+     */
+    public void setHashGrupoPoblacional(HashMap<String, Maestro> hashGrupoPoblacional) {
+        this.hashGrupoPoblacional = hashGrupoPoblacional;
+    }
+
+    /**
+     * @return the listaCausaNovedad
+     */
+    public List<Maestro> getListaCausaNovedad() {
+        return listaCausaNovedad;
+    }
+
+    /**
+     * @param listaCausaNovedad the listaCausaNovedad to set
+     */
+    public void setListaCausaNovedad(List<Maestro> listaCausaNovedad) {
+        this.listaCausaNovedad = listaCausaNovedad;
+    }
+
+    /**
+     * @return the hashCausaNovedad
+     */
+    public HashMap<String, Maestro> getHashCausaNovedad() {
+        return hashCausaNovedad;
+    }
+
+    /**
+     * @param hashCausaNovedad the hashCausaNovedad to set
+     */
+    public void setHashCausaNovedad(HashMap<String, Maestro> hashCausaNovedad) {
+        this.hashCausaNovedad = hashCausaNovedad;
+    }
+
+    /**
+     * @return the listaCajaCompensacion
+     */
+    public List<Maestro> getListaCajaCompensacion() {
+        return listaCajaCompensacion;
+    }
+
+    /**
+     * @param listaCajaCompensacion the listaCajaCompensacion to set
+     */
+    public void setListaCajaCompensacion(List<Maestro> listaCajaCompensacion) {
+        this.listaCajaCompensacion = listaCajaCompensacion;
+    }
+
+    /**
+     * @return the hashCajaCompensacion
+     */
+    public HashMap<String, Maestro> getHashCajaCompensacion() {
+        return hashCajaCompensacion;
+    }
+
+    /**
+     * @param hashCajaCompensacion the hashCajaCompensacion to set
+     */
+    public void setHashCajaCompensacion(HashMap<String, Maestro> hashCajaCompensacion) {
+        this.hashCajaCompensacion = hashCajaCompensacion;
+    }
+
+    /**
+     * @return the listaARL
+     */
+    public List<Maestro> getListaARL() {
+        return listaARL;
+    }
+
+    /**
+     * @param listaARL the listaARL to set
+     */
+    public void setListaARL(List<Maestro> listaARL) {
+        this.listaARL = listaARL;
+    }
+
+    /**
+     * @return the hashARL
+     */
+    public HashMap<String, Maestro> getHashARL() {
+        return hashARL;
+    }
+
+    /**
+     * @param hashARL the hashARL to set
+     */
+    public void setHashARL(HashMap<String, Maestro> hashARL) {
+        this.hashARL = hashARL;
+    }
+
+    /**
+     * @return the listaAFP
+     */
+    public List<Maestro> getListaAFP() {
+        return listaAFP;
+    }
+
+    /**
+     * @param listaAFP the listaAFP to set
+     */
+    public void setListaAFP(List<Maestro> listaAFP) {
+        this.listaAFP = listaAFP;
+    }
+
+    /**
+     * @return the hashAFP
+     */
+    public HashMap<String, Maestro> getHashAFP() {
+        return hashAFP;
+    }
+
+    /**
+     * @param hashAFP the hashAFP to set
+     */
+    public void setHashAFP(HashMap<String, Maestro> hashAFP) {
+        this.hashAFP = hashAFP;
+    }
+
+    /**
+     * @return the listaActividadEconomica
+     */
+    public List<Maestro> getListaActividadEconomica() {
+        return listaActividadEconomica;
+    }
+
+    /**
+     * @param listaActividadEconomica the listaActividadEconomica to set
+     */
+    public void setListaActividadEconomica(List<Maestro> listaActividadEconomica) {
+        this.listaActividadEconomica = listaActividadEconomica;
+    }
+
+    /**
+     * @return the hashActividadEconomica
+     */
+    public HashMap<String, Maestro> getHashActividadEconomica() {
+        return hashActividadEconomica;
+    }
+
+    /**
+     * @param hashActividadEconomica the hashActividadEconomica to set
+     */
+    public void setHashActividadEconomica(HashMap<String, Maestro> hashActividadEconomica) {
+        this.hashActividadEconomica = hashActividadEconomica;
+    }
+
+    /**
+     * @return the listaPrestadores
+     */
+    public List<CntPrestadores> getListaPrestadores() {
+        return listaPrestadores;
+    }
+
+    /**
+     * @param listaPrestadores the listaPrestadores to set
+     */
+    public void setListaPrestadores(List<CntPrestadores> listaPrestadores) {
+        this.listaPrestadores = listaPrestadores;
+    }
+
+    /**
+     * @return the hashPrestadores
+     */
+    public HashMap<String, CntPrestadores> getHashPrestadores() {
+        return hashPrestadores;
+    }
+
+    /**
+     * @param hashPrestadores the hashPrestadores to set
+     */
+    public void setHashPrestadores(HashMap<String, CntPrestadores> hashPrestadores) {
+        this.hashPrestadores = hashPrestadores;
+    }
+
+    /**
+     * @return the listaPrestadoresSedes
+     */
+    public List<CntPrestadorSedes> getListaPrestadoresSedes() {
+        return listaPrestadoresSedes;
+    }
+
+    /**
+     * @param listaPrestadoresSedes the listaPrestadoresSedes to set
+     */
+    public void setListaPrestadoresSedes(List<CntPrestadorSedes> listaPrestadoresSedes) {
+        this.listaPrestadoresSedes = listaPrestadoresSedes;
+    }
+
+    /**
+     * @return the hashPrestadoresSedes
+     */
+    public HashMap<String, CntPrestadorSedes> getHashPrestadoresSedes() {
+        return hashPrestadoresSedes;
+    }
+
+    /**
+     * @param hashPrestadoresSedes the hashPrestadoresSedes to set
+     */
+    public void setHashPrestadoresSedes(HashMap<String, CntPrestadorSedes> hashPrestadoresSedes) {
+        this.hashPrestadoresSedes = hashPrestadoresSedes;
     }
 
 }

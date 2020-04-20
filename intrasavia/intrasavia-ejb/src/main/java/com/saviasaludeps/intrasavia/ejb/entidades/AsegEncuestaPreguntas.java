@@ -29,18 +29,18 @@ import javax.xml.bind.annotation.XmlTransient;
  * @author jyperez
  */
 @Entity
-@Table(name = "encuesta_preguntas")
+@Table(name = "aseg_encuesta_preguntas")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "EncuestaPreguntas.findAll", query = "SELECT e FROM EncuestaPreguntas e"),
-    @NamedQuery(name = "EncuestaPreguntas.findById", query = "SELECT e FROM EncuestaPreguntas e WHERE e.id = :id"),
-    @NamedQuery(name = "EncuestaPreguntas.findByPregunta", query = "SELECT e FROM EncuestaPreguntas e WHERE e.pregunta = :pregunta"),
-    @NamedQuery(name = "EncuestaPreguntas.findByNorma", query = "SELECT e FROM EncuestaPreguntas e WHERE e.norma = :norma"),
-    @NamedQuery(name = "EncuestaPreguntas.findByEstado", query = "SELECT e FROM EncuestaPreguntas e WHERE e.estado = :estado"),
-    @NamedQuery(name = "EncuestaPreguntas.findByFechaHoraCrea", query = "SELECT e FROM EncuestaPreguntas e WHERE e.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "EncuestaPreguntas.findByTerminalCrea", query = "SELECT e FROM EncuestaPreguntas e WHERE e.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "EncuestaPreguntas.findByUsuarioCrea", query = "SELECT e FROM EncuestaPreguntas e WHERE e.usuarioCrea = :usuarioCrea")})
-public class EncuestaPreguntas implements Serializable {
+    @NamedQuery(name = "AsegEncuestaPreguntas.findAll", query = "SELECT a FROM AsegEncuestaPreguntas a"),
+    @NamedQuery(name = "AsegEncuestaPreguntas.findById", query = "SELECT a FROM AsegEncuestaPreguntas a WHERE a.id = :id"),
+    @NamedQuery(name = "AsegEncuestaPreguntas.findByPregunta", query = "SELECT a FROM AsegEncuestaPreguntas a WHERE a.pregunta = :pregunta"),
+    @NamedQuery(name = "AsegEncuestaPreguntas.findByNorma", query = "SELECT a FROM AsegEncuestaPreguntas a WHERE a.norma = :norma"),
+    @NamedQuery(name = "AsegEncuestaPreguntas.findByEstado", query = "SELECT a FROM AsegEncuestaPreguntas a WHERE a.estado = :estado"),
+    @NamedQuery(name = "AsegEncuestaPreguntas.findByFechaHoraCrea", query = "SELECT a FROM AsegEncuestaPreguntas a WHERE a.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "AsegEncuestaPreguntas.findByTerminalCrea", query = "SELECT a FROM AsegEncuestaPreguntas a WHERE a.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "AsegEncuestaPreguntas.findByUsuarioCrea", query = "SELECT a FROM AsegEncuestaPreguntas a WHERE a.usuarioCrea = :usuarioCrea")})
+public class AsegEncuestaPreguntas implements Serializable {
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -77,17 +77,17 @@ public class EncuestaPreguntas implements Serializable {
     @Size(min = 1, max = 64)
     @Column(name = "usuario_crea")
     private String usuarioCrea;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "encuestaPreguntasId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegEncuestaPreguntasId")
     private List<AsegTabulacionEncuestas> asegTabulacionEncuestasList;
 
-    public EncuestaPreguntas() {
+    public AsegEncuestaPreguntas() {
     }
 
-    public EncuestaPreguntas(Integer id) {
+    public AsegEncuestaPreguntas(Integer id) {
         this.id = id;
     }
 
-    public EncuestaPreguntas(Integer id, String pregunta, String norma, boolean estado, Date fechaHoraCrea, String terminalCrea, String usuarioCrea) {
+    public AsegEncuestaPreguntas(Integer id, String pregunta, String norma, boolean estado, Date fechaHoraCrea, String terminalCrea, String usuarioCrea) {
         this.id = id;
         this.pregunta = pregunta;
         this.norma = norma;
@@ -172,10 +172,10 @@ public class EncuestaPreguntas implements Serializable {
     @Override
     public boolean equals(Object object) {
         // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof EncuestaPreguntas)) {
+        if (!(object instanceof AsegEncuestaPreguntas)) {
             return false;
         }
-        EncuestaPreguntas other = (EncuestaPreguntas) object;
+        AsegEncuestaPreguntas other = (AsegEncuestaPreguntas) object;
         if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
             return false;
         }
@@ -184,7 +184,7 @@ public class EncuestaPreguntas implements Serializable {
 
     @Override
     public String toString() {
-        return "com.saviasaludeps.intrasavia.ejb.entidades.EncuestaPreguntas[ id=" + id + " ]";
+        return "com.saviasaludeps.intrasavia.ejb.entidades.AsegEncuestaPreguntas[ id=" + id + " ]";
     }
     
 }

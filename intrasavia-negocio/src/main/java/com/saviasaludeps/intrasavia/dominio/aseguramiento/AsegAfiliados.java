@@ -83,8 +83,8 @@ public class AsegAfiliados extends Auditoria {
     private String terminalModifica;
     private List<AsegPortabilidad> asegPortabilidadList;
     private List<AsegReporteNovedades> asegReporteNovedadesList;
-    private PrestadorSedes primariaPrestadorSedesId;
-    private PrestadorSedes portabilidadPrestadorSedesId;
+    private CntPrestadorSedes primariaPrestadorSedesId;
+    private CntPrestadorSedes portabilidadPrestadorSedesId;
     private Ubicacion nacimientoUbicacionesId;
     private Ubicacion afiliacionUbicacionesId;
     private List<AsegRadicadoNovedades> asegRadicadoNovedadesList;
@@ -700,19 +700,19 @@ public class AsegAfiliados extends Auditoria {
         this.asegReporteNovedadesList = asegReporteNovedadesList;
     }
 
-    public PrestadorSedes getPrimariaPrestadorSedesId() {
+    public CntPrestadorSedes getPrimariaPrestadorSedesId() {
         return primariaPrestadorSedesId;
     }
 
-    public void setPrimariaPrestadorSedesId(PrestadorSedes primariaPrestadorSedesId) {
+    public void setPrimariaPrestadorSedesId(CntPrestadorSedes primariaPrestadorSedesId) {
         this.primariaPrestadorSedesId = primariaPrestadorSedesId;
     }
 
-    public PrestadorSedes getPortabilidadPrestadorSedesId() {
+    public CntPrestadorSedes getPortabilidadPrestadorSedesId() {
         return portabilidadPrestadorSedesId;
     }
 
-    public void setPortabilidadPrestadorSedesId(PrestadorSedes portabilidadPrestadorSedesId) {
+    public void setPortabilidadPrestadorSedesId(CntPrestadorSedes portabilidadPrestadorSedesId) {
         this.portabilidadPrestadorSedesId = portabilidadPrestadorSedesId;
     }
 

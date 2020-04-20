@@ -7,22 +7,27 @@ package com.saviasaludeps.intrasavia.ejb.entidades;
 
 import java.io.Serializable;
 import java.util.Date;
+import java.util.List;
 import javax.persistence.Basic;
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.Lob;
 import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
@@ -56,6 +61,10 @@ public class AsegRadicadoNovedades implements Serializable {
     private int afiliadosId;
     @Column(name = "soporte_novedad")
     private Boolean soporteNovedad;
+    @Lob
+    @Size(max = 2147483647)
+    @Column(name = "historico_afiliado")
+    private String historicoAfiliado;
     @Size(max = 64)
     @Column(name = "usuario_crea")
     private String usuarioCrea;
@@ -74,9 +83,13 @@ public class AsegRadicadoNovedades implements Serializable {
     @Size(max = 64)
     @Column(name = "terminal_modifica")
     private String terminalModifica;
+    @OneToMany(mappedBy = "radicadoNovedadesId")
+    private List<AsegAdjuntos> asegAdjuntosList;
     @JoinColumn(name = "aseg_afiliados_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private AsegAfiliados asegAfiliadosId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "radicadoNovedadesId")
+    private List<AsegRegistroNovedades> asegRegistroNovedadesList;
 
     public AsegRadicadoNovedades() {
     }
@@ -112,6 +125,14 @@ public class AsegRadicadoNovedades implements Serializable {
 
     public void setSoporteNovedad(Boolean soporteNovedad) {
         this.soporteNovedad = soporteNovedad;
+    }
+
+    public String getHistoricoAfiliado() {
+        return historicoAfiliado;
+    }
+
+    public void setHistoricoAfiliado(String historicoAfiliado) {
+        this.historicoAfiliado = historicoAfiliado;
     }
 
     public String getUsuarioCrea() {
@@ -162,12 +183,30 @@ public class AsegRadicadoNovedades implements Serializable {
         this.terminalModifica = terminalModifica;
     }
 
+    @XmlTransient
+    public List<AsegAdjuntos> getAsegAdjuntosList() {
+        return asegAdjuntosList;
+    }
+
+    public void setAsegAdjuntosList(List<AsegAdjuntos> asegAdjuntosList) {
+        this.asegAdjuntosList = asegAdjuntosList;
+    }
+
     public AsegAfiliados getAsegAfiliadosId() {
         return asegAfiliadosId;
     }
 
     public void setAsegAfiliadosId(AsegAfiliados asegAfiliadosId) {
         this.asegAfiliadosId = asegAfiliadosId;
+    }
+
+    @XmlTransient
+    public List<AsegRegistroNovedades> getAsegRegistroNovedadesList() {
+        return asegRegistroNovedadesList;
+    }
+
+    public void setAsegRegistroNovedadesList(List<AsegRegistroNovedades> asegRegistroNovedadesList) {
+        this.asegRegistroNovedadesList = asegRegistroNovedadesList;
     }
 
     @Override

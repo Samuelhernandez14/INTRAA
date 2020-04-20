@@ -77,10 +77,8 @@ public class AsegTabulacionEncuestas implements Serializable {
     @Column(name = "fecha_nacimiento")
     @Temporal(TemporalType.DATE)
     private Date fechaNacimiento;
-    @Basic(optional = false)
-    @NotNull
     @Column(name = "ubicaciones_id")
-    private int ubicacionesId;
+    private Integer ubicacionesId;
     @Basic(optional = false)
     @NotNull
     @Column(name = "respuesta")
@@ -115,9 +113,9 @@ public class AsegTabulacionEncuestas implements Serializable {
     @JoinColumn(name = "aseg_afiliados_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private AsegAfiliados asegAfiliadosId;
-    @JoinColumn(name = "encuesta_preguntas_id", referencedColumnName = "id")
+    @JoinColumn(name = "aseg_encuesta_preguntas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private EncuestaPreguntas encuestaPreguntasId;
+    private AsegEncuestaPreguntas asegEncuestaPreguntasId;
 
     public AsegTabulacionEncuestas() {
     }
@@ -126,12 +124,11 @@ public class AsegTabulacionEncuestas implements Serializable {
         this.id = id;
     }
 
-    public AsegTabulacionEncuestas(Integer id, String primerApellido, String primerNombre, Date fechaNacimiento, int ubicacionesId, boolean respuesta, String usuarioCrea, Date fechaHoraCrea, String terminalCrea) {
+    public AsegTabulacionEncuestas(Integer id, String primerApellido, String primerNombre, Date fechaNacimiento, boolean respuesta, String usuarioCrea, Date fechaHoraCrea, String terminalCrea) {
         this.id = id;
         this.primerApellido = primerApellido;
         this.primerNombre = primerNombre;
         this.fechaNacimiento = fechaNacimiento;
-        this.ubicacionesId = ubicacionesId;
         this.respuesta = respuesta;
         this.usuarioCrea = usuarioCrea;
         this.fechaHoraCrea = fechaHoraCrea;
@@ -186,11 +183,11 @@ public class AsegTabulacionEncuestas implements Serializable {
         this.fechaNacimiento = fechaNacimiento;
     }
 
-    public int getUbicacionesId() {
+    public Integer getUbicacionesId() {
         return ubicacionesId;
     }
 
-    public void setUbicacionesId(int ubicacionesId) {
+    public void setUbicacionesId(Integer ubicacionesId) {
         this.ubicacionesId = ubicacionesId;
     }
 
@@ -266,12 +263,12 @@ public class AsegTabulacionEncuestas implements Serializable {
         this.asegAfiliadosId = asegAfiliadosId;
     }
 
-    public EncuestaPreguntas getEncuestaPreguntasId() {
-        return encuestaPreguntasId;
+    public AsegEncuestaPreguntas getAsegEncuestaPreguntasId() {
+        return asegEncuestaPreguntasId;
     }
 
-    public void setEncuestaPreguntasId(EncuestaPreguntas encuestaPreguntasId) {
-        this.encuestaPreguntasId = encuestaPreguntasId;
+    public void setAsegEncuestaPreguntasId(AsegEncuestaPreguntas asegEncuestaPreguntasId) {
+        this.asegEncuestaPreguntasId = asegEncuestaPreguntasId;
     }
 
     @Override

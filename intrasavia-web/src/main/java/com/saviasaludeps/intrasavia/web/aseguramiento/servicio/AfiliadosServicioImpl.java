@@ -14,6 +14,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
+import com.saviasaludeps.intrasavia.negocio.aseguramiento.PrestadoresRemoto;
 
 /**
  *
@@ -30,12 +31,16 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     }
     
     private UbicacionRemoto getUbicacionRemoto() throws Exception {
-        return (UbicacionRemoto) RemotoEJB.getEJBRemoto("UbicacionServicio", MaestroRemoto.class.getName());
+        return (UbicacionRemoto) RemotoEJB.getEJBRemoto("UbicacionServicio", UbicacionRemoto.class.getName());
+    }
+    
+    private PrestadoresRemoto getPrestadoresRemoto() throws Exception {
+        return (PrestadoresRemoto) RemotoEJB.getEJBRemoto("UbicacionServicio", PrestadoresRemoto.class.getName());
     }
     
     // pendiente completar
     private UbicacionRemoto getTrasladoRemoto() throws Exception {
-        return (UbicacionRemoto) RemotoEJB.getEJBRemoto("UbicacionServicio", MaestroRemoto.class.getName());
+        return (UbicacionRemoto) RemotoEJB.getEJBRemoto("PrestadoresServicio", UbicacionRemoto.class.getName());
     }
 
     @Override
@@ -129,7 +134,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             // 2020-04-15  jyperez aca se debe realizar la inserción del afiliado, la inserción de la encuesta
             //   y la inserción del objeto de Traslado, en caso de que exista la BDUA seleccionada
             id = getAfiliadoRemoto().insertar(bean.getObjeto());
-            if (bean.getHabilitaBDUA() == "S") {
+            if (bean.getObjeto().getRegistroBdua()) {
                 bean.getObjetoTraslado().setAsegAfiliadosId(new AsegAfiliados(id));
                 // pendiente generar el TrasladoRemoto para guardar los datos de objeto traslado
             }
@@ -179,20 +184,36 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     @Override
     public void cargaInial(AfiliadosBean bean) {
         try {
-            // jyperez aca cargo las listas maestras
+            // carga de listas maestras
            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO));
            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(Maestro.TIPO_DOCUMENTO));
            bean.setListaTiposGenero(getMaestroRemoto().consultarPorTipo(Maestro.SEXO));
            bean.setHashTiposGenero(getMaestroRemoto().consultarHashPorTipoValor(Maestro.SEXO));
-           bean.setListaEstadosAfiliacion(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_ESTADO_AFILIACION));
-           bean.setHashEstadosAfiliacion(getMaestroRemoto().consultarHashPorTipoValor(Maestro.TIPO_ESTADO_AFILIACION));
-           bean.setListaOrigenAfiliado(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_ORIGEN_AFILIADO));
-           bean.setHashOrigenAfiliado(getMaestroRemoto().consultarHashPorTipoValor(Maestro.TIPO_ORIGEN_AFILIADO));
+           bean.setListaEstadosAfiliacion(getMaestroRemoto().consultarPorTipo(Maestro.ESTADO_AFILIACION));
+           bean.setHashEstadosAfiliacion(getMaestroRemoto().consultarHashPorTipoValor(Maestro.ESTADO_AFILIACION));
+           bean.setListaOrigenAfiliado(getMaestroRemoto().consultarPorTipo(Maestro.ORIGEN_AFILIADO));
+           bean.setHashOrigenAfiliado(getMaestroRemoto().consultarHashPorTipoValor(Maestro.ORIGEN_AFILIADO));
+           bean.setListaGrupoPoblacional(getMaestroRemoto().consultarPorTipo(Maestro.GRUPO_POBLACIONAL));
+           bean.setHashGrupoPoblacional(getMaestroRemoto().consultarHashPorTipoValor(Maestro.GRUPO_POBLACIONAL));
+           bean.setListaCausaNovedad(getMaestroRemoto().consultarPorTipo(Maestro.CAUSA_NOVEDAD));
+           bean.setHashCausaNovedad(getMaestroRemoto().consultarHashPorTipoValor(Maestro.CAUSA_NOVEDAD));
+           bean.setListaCajaCompensacion(getMaestroRemoto().consultarPorTipo(Maestro.CAJA_COMPENSACION));
+           bean.setHashCajaCompensacion(getMaestroRemoto().consultarHashPorTipoValor(Maestro.CAJA_COMPENSACION));
+           bean.setListaARL(getMaestroRemoto().consultarPorTipo(Maestro.ARL));
+           bean.setHashARL(getMaestroRemoto().consultarHashPorTipoValor(Maestro.ARL));
+           bean.setListaAFP(getMaestroRemoto().consultarPorTipo(Maestro.AFP));
+           bean.setHashAFP(getMaestroRemoto().consultarHashPorTipoValor(Maestro.AFP));
+           bean.setListaActividadEconomica(getMaestroRemoto().consultarPorTipo(Maestro.ACTIVIDAD_ECONOMICA));
+           bean.setHashActividadEconomica(getMaestroRemoto().consultarHashPorTipoValor(Maestro.ACTIVIDAD_ECONOMICA));
            
-           bean.setUbicaciones(getUbicacionRemoto().consultarHijosSegunIdPadre(AfiliadosBean.
+           // carga de lista de valores de ubicacion
+           bean.setUbicaciones(getUbicacionRemoto().consultarHijosSegunIdPadreCobertura(AfiliadosBean.
                     IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO));
-            bean.setUbicacionesRecursiva(getUbicacionRemoto().consultarMunicipiosSegunIdPadre(AfiliadosBean.
-                    IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO));    
+           bean.setUbicacionesRecursiva(getUbicacionRemoto().consultarMunicipiosSegunIdPadreCobertura(AfiliadosBean.
+                    IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO));
+           //carga de listas de prestadores
+           bean.setListaPrestadores(getPrestadoresRemoto().consultarTodos());
+           bean.setHashPrestadores(getPrestadoresRemoto().consultarHashPorId());
         } catch (Exception ex) {
         }
     }

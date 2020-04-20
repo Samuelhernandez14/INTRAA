@@ -12,7 +12,7 @@ import java.util.List;
  *
  * @author jyperez
  */
-public class Prestadores extends Auditoria {
+public class CntPrestadores extends Auditoria {
 
     private Integer id;
     private String codigoMinSalud;
@@ -34,12 +34,12 @@ public class Prestadores extends Auditoria {
     private String descCategoriaPrestador;
     private String descTipDocumentoRepresentante;
     private String nombreRepresentanteLegal;
-    private List<PrestadorSedes> prestadorSedesList;
+    private List<CntPrestadorSedes> prestadorSedesList;
 
-    public Prestadores() {
+    public CntPrestadores() {
     }
 
-    public Prestadores(Integer id) {
+    public CntPrestadores(Integer id) {
         this.id = id;
     }
 
@@ -203,11 +203,11 @@ public class Prestadores extends Auditoria {
         this.nombreRepresentanteLegal = nombreRepresentanteLegal;
     }
 
-    public List<PrestadorSedes> getPrestadorSedesList() {
+    public List<CntPrestadorSedes> getPrestadorSedesList() {
         return prestadorSedesList;
     }
 
-    public void setPrestadorSedesList(List<PrestadorSedes> prestadorSedesList) {
+    public void setPrestadorSedesList(List<CntPrestadorSedes> prestadorSedesList) {
         this.prestadorSedesList = prestadorSedesList;
     }
 
@@ -221,10 +221,10 @@ public class Prestadores extends Auditoria {
     @Override
     public boolean equals(Object object) {
         // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof Prestadores)) {
+        if (!(object instanceof CntPrestadores)) {
             return false;
         }
-        Prestadores other = (Prestadores) object;
+        CntPrestadores other = (CntPrestadores) object;
         if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
             return false;
         }

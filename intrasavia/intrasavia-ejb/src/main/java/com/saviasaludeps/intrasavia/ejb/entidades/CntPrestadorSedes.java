@@ -3,47 +3,139 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.saviasaludeps.intrasavia.dominio.aseguramiento;
+package com.saviasaludeps.intrasavia.ejb.entidades;
 
-import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import java.io.Serializable;
 import java.util.List;
+import javax.persistence.Basic;
+import javax.persistence.CascadeType;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.NamedQueries;
+import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
+import javax.persistence.Table;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
+import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
  * @author jyperez
  */
-public class PrestadorSedes extends Auditoria {
+@Entity
+@Table(name = "cnt_prestador_sedes")
+@XmlRootElement
+@NamedQueries({
+    @NamedQuery(name = "CntPrestadorSedes.findAll", query = "SELECT c FROM CntPrestadorSedes c"),
+    @NamedQuery(name = "CntPrestadorSedes.findById", query = "SELECT c FROM CntPrestadorSedes c WHERE c.id = :id"),
+    @NamedQuery(name = "CntPrestadorSedes.findByMunicipioDivipola", query = "SELECT c FROM CntPrestadorSedes c WHERE c.municipioDivipola = :municipioDivipola"),
+    @NamedQuery(name = "CntPrestadorSedes.findByCodigoPrestador", query = "SELECT c FROM CntPrestadorSedes c WHERE c.codigoPrestador = :codigoPrestador"),
+    @NamedQuery(name = "CntPrestadorSedes.findByDireccion", query = "SELECT c FROM CntPrestadorSedes c WHERE c.direccion = :direccion"),
+    @NamedQuery(name = "CntPrestadorSedes.findByNombreSede", query = "SELECT c FROM CntPrestadorSedes c WHERE c.nombreSede = :nombreSede"),
+    @NamedQuery(name = "CntPrestadorSedes.findByCodigoSede", query = "SELECT c FROM CntPrestadorSedes c WHERE c.codigoSede = :codigoSede"),
+    @NamedQuery(name = "CntPrestadorSedes.findByCodigoHabilitacionSede", query = "SELECT c FROM CntPrestadorSedes c WHERE c.codigoHabilitacionSede = :codigoHabilitacionSede"),
+    @NamedQuery(name = "CntPrestadorSedes.findByZonaPrecedencia", query = "SELECT c FROM CntPrestadorSedes c WHERE c.zonaPrecedencia = :zonaPrecedencia"),
+    @NamedQuery(name = "CntPrestadorSedes.findByEstadoSede", query = "SELECT c FROM CntPrestadorSedes c WHERE c.estadoSede = :estadoSede"),
+    @NamedQuery(name = "CntPrestadorSedes.findByNivelAtencion", query = "SELECT c FROM CntPrestadorSedes c WHERE c.nivelAtencion = :nivelAtencion"),
+    @NamedQuery(name = "CntPrestadorSedes.findByClasePrestador", query = "SELECT c FROM CntPrestadorSedes c WHERE c.clasePrestador = :clasePrestador"),
+    @NamedQuery(name = "CntPrestadorSedes.findByDescMunicipio", query = "SELECT c FROM CntPrestadorSedes c WHERE c.descMunicipio = :descMunicipio"),
+    @NamedQuery(name = "CntPrestadorSedes.findByDescDepartamento", query = "SELECT c FROM CntPrestadorSedes c WHERE c.descDepartamento = :descDepartamento"),
+    @NamedQuery(name = "CntPrestadorSedes.findByDescZonaPrecedencia", query = "SELECT c FROM CntPrestadorSedes c WHERE c.descZonaPrecedencia = :descZonaPrecedencia"),
+    @NamedQuery(name = "CntPrestadorSedes.findByDescEstadoSede", query = "SELECT c FROM CntPrestadorSedes c WHERE c.descEstadoSede = :descEstadoSede"),
+    @NamedQuery(name = "CntPrestadorSedes.findByDescNivelAtencion", query = "SELECT c FROM CntPrestadorSedes c WHERE c.descNivelAtencion = :descNivelAtencion"),
+    @NamedQuery(name = "CntPrestadorSedes.findByDescClasePrestador", query = "SELECT c FROM CntPrestadorSedes c WHERE c.descClasePrestador = :descClasePrestador"),
+    @NamedQuery(name = "CntPrestadorSedes.findByFax", query = "SELECT c FROM CntPrestadorSedes c WHERE c.fax = :fax"),
+    @NamedQuery(name = "CntPrestadorSedes.findByTelefonoCitas", query = "SELECT c FROM CntPrestadorSedes c WHERE c.telefonoCitas = :telefonoCitas"),
+    @NamedQuery(name = "CntPrestadorSedes.findByCorreoElectronico", query = "SELECT c FROM CntPrestadorSedes c WHERE c.correoElectronico = :correoElectronico"),
+    @NamedQuery(name = "CntPrestadorSedes.findByTelefonoAdministrativo", query = "SELECT c FROM CntPrestadorSedes c WHERE c.telefonoAdministrativo = :telefonoAdministrativo")})
+public class CntPrestadorSedes implements Serializable {
 
+    private static final long serialVersionUID = 1L;
+    @Id
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "id")
     private Integer id;
+    @Size(max = 8)
+    @Column(name = "municipio_divipola")
     private String municipioDivipola;
+    @Size(max = 16)
+    @Column(name = "codigo_prestador")
     private String codigoPrestador;
+    @Size(max = 256)
+    @Column(name = "direccion")
     private String direccion;
+    @Size(max = 256)
+    @Column(name = "nombre_sede")
     private String nombreSede;
+    @Size(max = 16)
+    @Column(name = "codigo_sede")
     private String codigoSede;
+    @Size(max = 16)
+    @Column(name = "codigo_habilitacion_sede")
     private String codigoHabilitacionSede;
+    @Size(max = 16)
+    @Column(name = "zona_precedencia")
     private String zonaPrecedencia;
+    @Size(max = 8)
+    @Column(name = "estado_sede")
     private String estadoSede;
+    @Size(max = 8)
+    @Column(name = "nivel_atencion")
     private String nivelAtencion;
+    @Size(max = 16)
+    @Column(name = "clase_prestador")
     private String clasePrestador;
+    @Size(max = 32)
+    @Column(name = "desc_municipio")
     private String descMunicipio;
+    @Size(max = 32)
+    @Column(name = "desc_departamento")
     private String descDepartamento;
+    @Size(max = 16)
+    @Column(name = "desc_zona_precedencia")
     private String descZonaPrecedencia;
+    @Size(max = 16)
+    @Column(name = "desc_estado_sede")
     private String descEstadoSede;
+    @Size(max = 16)
+    @Column(name = "desc_nivel_atencion")
     private String descNivelAtencion;
+    @Size(max = 16)
+    @Column(name = "desc_clase_prestador")
     private String descClasePrestador;
+    // @Pattern(regexp="^\\(?(\\d{3})\\)?[- ]?(\\d{3})[- ]?(\\d{4})$", message="Invalid phone/fax format, should be as xxx-xxx-xxxx")//if the field contains phone or fax number consider using this annotation to enforce field validation
+    @Size(max = 30)
+    @Column(name = "fax")
     private String fax;
+    @Size(max = 16)
+    @Column(name = "telefono_citas")
     private String telefonoCitas;
+    @Size(max = 60)
+    @Column(name = "correo_electronico")
     private String correoElectronico;
+    @Size(max = 50)
+    @Column(name = "telefono_administrativo")
     private String telefonoAdministrativo;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cntPrestadorSedesId")
     private List<AsegPortabilidad> asegPortabilidadList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "primariaCntPrestadorSedesId")
     private List<AsegAfiliados> asegAfiliadosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "portabilidadCntPrestadorSedesId")
     private List<AsegAfiliados> asegAfiliadosList1;
-    private Prestadores prestadoresId;
+    @JoinColumn(name = "cnt_prestadores_id", referencedColumnName = "id")
+    @ManyToOne(optional = false)
+    private CntPrestadores cntPrestadoresId;
 
-    public PrestadorSedes() {
+    public CntPrestadorSedes() {
     }
 
-    public PrestadorSedes(Integer id) {
+    public CntPrestadorSedes(Integer id) {
         this.id = id;
     }
 
@@ -215,6 +307,7 @@ public class PrestadorSedes extends Auditoria {
         this.telefonoAdministrativo = telefonoAdministrativo;
     }
 
+    @XmlTransient
     public List<AsegPortabilidad> getAsegPortabilidadList() {
         return asegPortabilidadList;
     }
@@ -223,6 +316,7 @@ public class PrestadorSedes extends Auditoria {
         this.asegPortabilidadList = asegPortabilidadList;
     }
 
+    @XmlTransient
     public List<AsegAfiliados> getAsegAfiliadosList() {
         return asegAfiliadosList;
     }
@@ -231,6 +325,7 @@ public class PrestadorSedes extends Auditoria {
         this.asegAfiliadosList = asegAfiliadosList;
     }
 
+    @XmlTransient
     public List<AsegAfiliados> getAsegAfiliadosList1() {
         return asegAfiliadosList1;
     }
@@ -239,12 +334,12 @@ public class PrestadorSedes extends Auditoria {
         this.asegAfiliadosList1 = asegAfiliadosList1;
     }
 
-    public Prestadores getPrestadoresId() {
-        return prestadoresId;
+    public CntPrestadores getCntPrestadoresId() {
+        return cntPrestadoresId;
     }
 
-    public void setPrestadoresId(Prestadores prestadoresId) {
-        this.prestadoresId = prestadoresId;
+    public void setCntPrestadoresId(CntPrestadores cntPrestadoresId) {
+        this.cntPrestadoresId = cntPrestadoresId;
     }
 
     @Override
@@ -257,10 +352,10 @@ public class PrestadorSedes extends Auditoria {
     @Override
     public boolean equals(Object object) {
         // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof PrestadorSedes)) {
+        if (!(object instanceof CntPrestadorSedes)) {
             return false;
         }
-        PrestadorSedes other = (PrestadorSedes) object;
+        CntPrestadorSedes other = (CntPrestadorSedes) object;
         if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
             return false;
         }
@@ -269,7 +364,7 @@ public class PrestadorSedes extends Auditoria {
 
     @Override
     public String toString() {
-        return "com.saviasaludeps.intrasavia.ejb.entidades.PrestadorSedes[ id=" + id + " ]";
+        return "com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes[ id=" + id + " ]";
     }
     
 }
