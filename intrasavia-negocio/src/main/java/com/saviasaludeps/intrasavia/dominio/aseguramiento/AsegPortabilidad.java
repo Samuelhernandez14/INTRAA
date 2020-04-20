@@ -14,6 +14,19 @@ import java.util.Date;
  */
 public class AsegPortabilidad extends Auditoria {
 
+    public static final int ESTADO_EN_TRAMITE = 1;
+    public static final int ESTADO_APROBADA = 2;
+    public static final int ESTADO_RECHAZADA = 3;
+    public static final int ESTADO_CANCELADA_USUARIO =4;
+    public static final int ESTADO_FINALIZADA = 5;
+    public static final String TIPO_TRANSITORIA = "transitoria";
+    public static final String TIPO_TEMPORTAL = "temporal";
+    public static final String TIPO_PERMANENTE = "permanente";
+    public static final String ORIGEN_PAGINA_WEB = "pagina web";
+    public static final String ORIGEN_MAIL = "mail";
+    public static final String ORIGEN_PERSONAL = "personal";
+    public static final String ORIGEN_TELEFONICA = "telefonica";
+    
     private Integer id;
     private Date periodoInicial;
     private Date periodoFinal;

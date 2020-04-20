@@ -139,6 +139,18 @@ public class AsegAfiliados extends Auditoria {
         this.fechaHoraCrea = fechaHoraCrea;
         this.terminalCrea = terminalCrea;
     }
+    
+    public AsegAfiliados(Integer id, String idAfiliado, String primerNombre, String segundoNombre, String primerApellido, String segundoApellido, String genero, int maeTipoDocumentoId, String numeroDocumento) {
+        this.id = id;
+        this.idAfiliado = idAfiliado;
+        this.primerNombre = primerNombre;
+        this.primerApellido = primerApellido;
+        this.genero = genero;
+        this.maeTipoDocumentoId = maeTipoDocumentoId;
+        this.numeroDocumento = numeroDocumento;
+        this.segundoApellido = segundoApellido;
+        this.segundoNombre = segundoNombre;
+    }
 
     public Integer getId() {
         return id;
