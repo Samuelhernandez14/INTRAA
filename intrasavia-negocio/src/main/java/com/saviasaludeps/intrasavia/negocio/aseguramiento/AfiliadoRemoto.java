@@ -78,4 +78,14 @@ public interface AfiliadoRemoto {
      * @throws Exception 
      */
     public List<AsegRadicadoNovedades> consultarHistorialNovedad(ParamConsulta paramConsulta) throws Exception;
+    
+    /**
+     * Método que permite consultar el grupo Familiar asociado al Afiliado
+     * @param tipoDocumento
+     * @param numeroDocumento
+     * @return
+     * @throws Exception 
+     */
+    public List<AsegAfiliados> consultarGrupoFamiliar(Integer tipoDocumentoCF,String numeroDocumentoCF) throws Exception;
+    
 }

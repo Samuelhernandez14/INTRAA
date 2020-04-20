@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.web.aseguramiento.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
@@ -15,6 +16,8 @@ import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.PrestadoresRemoto;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  *
@@ -35,12 +38,12 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     }
     
     private PrestadoresRemoto getPrestadoresRemoto() throws Exception {
-        return (PrestadoresRemoto) RemotoEJB.getEJBRemoto("UbicacionServicio", PrestadoresRemoto.class.getName());
+        return (PrestadoresRemoto) RemotoEJB.getEJBRemoto("PrestadoresServicio", PrestadoresRemoto.class.getName());
     }
     
     // pendiente completar
     private UbicacionRemoto getTrasladoRemoto() throws Exception {
-        return (UbicacionRemoto) RemotoEJB.getEJBRemoto("PrestadoresServicio", UbicacionRemoto.class.getName());
+        return (UbicacionRemoto) RemotoEJB.getEJBRemoto("UbicacionServicio", UbicacionRemoto.class.getName());
     }
 
     @Override
@@ -97,6 +100,9 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     private void ver(AfiliadosBean bean) {
         try {
             bean.setObjeto(getAfiliadoRemoto().consultar(bean.getObjeto().getId()));
+            //obtenemos la información adicional a cargar para el afiliado
+            bean.setListaGrupoFamiliarAfiliado(getAfiliadoRemoto().consultarGrupoFamiliar(bean.getObjeto().getMaeTipoDocumentoCfId(),bean.getObjeto().getNumeroDocumentoCf()));
+            
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -211,15 +217,45 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                     IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO));
            bean.setUbicacionesRecursiva(getUbicacionRemoto().consultarMunicipiosSegunIdPadreCobertura(AfiliadosBean.
                     IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO));
-           //carga de listas de prestadores
-           bean.setListaPrestadores(getPrestadoresRemoto().consultarTodos());
-           bean.setHashPrestadores(getPrestadoresRemoto().consultarHashPorId());
+           //carga de listas de prestadores sedes prestadores, por defecto los de Medellin
+           bean.setListaPrestadoresSedes(getPrestadoresRemoto().consultarListaSedes(AfiliadosBean.IDENTIFICADOR_DIVIPOLA_POR_DEFECTO));
+           bean.setHashPrestadoresSedes(getPrestadoresRemoto().consultarHashSedesPorId(AfiliadosBean.IDENTIFICADOR_DIVIPOLA_POR_DEFECTO));
         } catch (Exception ex) {
         }
     }
     
     private void asignarParametroConsultaHistorialNovedad(AfiliadosBean bean) {
         bean.getParamConsulta().setParametroConsulta1(bean.getObjeto().getId());
+    }
+    
+    // Funcionalidades adicionales - ASEGURAMIENTO
+    
+    /**
+     * Funcionalidad que permite recargar la lista y el hash de Sedes teniendo
+     * en cuenta el valor de divipola del municipio seleccionado por el usuario
+     * @param bean 
+     */
+    @Override
+    public void consultarSedesMunicipio(AfiliadosBean bean) {
+        String divipola = "";
+        Ubicacion padre = new Ubicacion();
+        
+        try {
+            
+            if (bean.getObjeto().getAfiliacionUbicacionesId() != null) {
+                // obtenemos valor del padre
+                padre = getUbicacionRemoto().consultar(AfiliadosBean.IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO);
+                //obtenemos el valor de divipola sumando padre.prefijo + hijo.prefijo, en este caso el hijo es el municipio de afiliación seleccionado
+                divipola = padre.getPrefijo() + bean.getObjeto().getAfiliacionUbicacionesId().getPrefijo();            
+                // una vez obtenido el valor, recargamos nuevamente las listas
+                bean.setListaPrestadoresSedes(getPrestadoresRemoto().consultarListaSedes(divipola));
+                bean.setHashPrestadoresSedes(getPrestadoresRemoto().consultarHashSedesPorId(divipola));
+            }
+            
+        } catch (Exception ex) {
+            Logger.getLogger(AfiliadosServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        
     }
 
 }

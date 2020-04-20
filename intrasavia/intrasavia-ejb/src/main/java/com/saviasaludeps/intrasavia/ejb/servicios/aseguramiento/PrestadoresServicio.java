@@ -255,13 +255,14 @@ public class PrestadoresServicio extends GenericoServicio implements Prestadores
     }
 
     @Override
-    public List<CntPrestadorSedes> consultarListaSedes(int id) throws java.lang.Exception {
+    public List<CntPrestadorSedes> consultarListaSedes(String divipola) throws java.lang.Exception {
         List<CntPrestadorSedes> listResult = new ArrayList();
         int i = 0;
         try {
-            String strQuery = "FROM CntPrestadoresSedes p "
-                + " WHERE p.cntPrestadoresId.id = " + id
-                + " ORDER BY p.id ";
+            String strQuery = "FROM CntPrestadorSedes p "
+                 + " WHERE p.municipioDivipola = '" + divipola + "' "
+                 + " AND p.estadoSede LIKE 'ACTIVO'"
+                 + " ORDER BY p.id ";
             List<com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes> list = getEntityManager().createQuery(strQuery).getResultList();
             for (com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes per : list) {
                 listResult.add(castPrestadorSedesEntidadNegocio(per));
@@ -277,15 +278,17 @@ public class PrestadoresServicio extends GenericoServicio implements Prestadores
     }
     
     @Override
-    public HashMap<String, CntPrestadores> consultarHashPorId() throws Exception {
-        HashMap<String, CntPrestadores> hashResult = new HashMap();
-        String strQuery = "FROM CntPrestadoresSedes p "
-                                    + "ORDER BY p.id ";
+    public HashMap<String, CntPrestadorSedes> consultarHashSedesPorId(String divipola) throws Exception {
+        HashMap<String, CntPrestadorSedes> hashResult = new HashMap();
+        String strQuery = "FROM CntPrestadorSedes p "
+                                 + " WHERE p.municipioDivipola = '" + divipola + "' "
+                                 + " AND p.estadoSede LIKE 'ACTIVO'"
+                                 + " ORDER BY p.id ";
         try {
             Query query = getEntityManager().createQuery(strQuery);
-            List<com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores> list = query.getResultList();
-            for (com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores per : list) {
-                CntPrestadores obj = castEntidadNegocio(per);
+            List<com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes> list = query.getResultList();
+            for (com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes per : list) {
+                CntPrestadorSedes obj = castPrestadorSedesEntidadNegocio(per);
                 hashResult.put(obj.getId().toString(), obj);
             }
         } catch (NoResultException e) {
