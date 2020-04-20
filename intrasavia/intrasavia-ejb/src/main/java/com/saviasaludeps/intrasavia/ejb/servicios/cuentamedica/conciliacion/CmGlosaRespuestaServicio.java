@@ -38,7 +38,7 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
         int cant = 0;
         try {
             String strQuery = "SELECT COUNT(cms) FROM CmGlosaRespuestas cms ";         
-            strQuery += " WHERE 1 = 1 ";
+            strQuery += " WHERE cms.cmFacturasId.id = :facuturaId ";
           
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -53,7 +53,7 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
                 }
             }
        
-            Query query = getEntityManager().createQuery(strQuery);   
+            Query query = getEntityManager().createQuery(strQuery).setParameter("facuturaId", paramConsulta.getParametroConsulta3());   
             cant = (int) (long) query.getSingleResult();
         } catch (NoResultException e) {
             cant = 0;
@@ -69,32 +69,74 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
     public List<CmGlosaRespuesta> consultarLista(ParamConsulta paramConsulta) throws Exception {
         List<CmGlosaRespuesta> listResult = new ArrayList();
         try {
-            String strQuery = "SELECT COUNT(cms) FROM CmGlosaRespuestas cms ";         
-            strQuery += " WHERE 1 = 1 ";
+            String strQuery = "FROM CmGlosaRespuestas cms ";         
+            strQuery += " WHERE cms.cmFacturasId.id = :facuturaId ";
             
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                      switch ((String) e.getKey()) {
-                        case "tipoRespuesta":
-                            strQuery += " AND cms.tipoRespuesta LIKE '%" + e.getValue() + "%' ";
-                            break;
-                        case "id":
-                            strQuery += " AND cms.nit LIKE '%" + e.getValue() + "%' ";
-                            break;
+                         case "id":
+                             strQuery += " AND cms.id = '" + e.getValue() + "' ";
+                             break;
+                             
+                         case "cmFactura.id":
+                             strQuery += " AND cms.cmFacturasId = '" + e.getValue() + "' ";
+                             break;
+                         case "tipoRespuesta":
+                             strQuery += " AND cms.tipoRespuesta LIKE '%" + e.getValue() + "%' ";
+                             break;
+
+                         case "valorCobroDetalle":
+                             strQuery += " AND cms.valorCobroDetalle LIKE '%" + e.getValue() + "%' ";
+                             break;
+
+                         case "cmConciliacion.id":
+                             strQuery += " AND cms.cmConciliacionesId = '" + e.getValue() + "' ";
+                             break;
+
+                         case "valorFacturado":
+                             strQuery += " AND cms.valorFacturado LIKE '%" + e.getValue() + "%' ";
+                             break;
+
+                         case "valorPagado":
+                             strQuery += " AND cms.valorPagado LIKE '%" + e.getValue() + "%' ";
+                             break;
+
+                         case "vaorPagadoEps":
+                             strQuery += " AND cms.vaorPagadoEps LIKE '%" + e.getValue() + "%' ";
+                             break;
+
+                         case "valorPendiente":
+                             strQuery += " AND cms.valorPendiente LIKE '%" + e.getValue() + "%' ";
+                             break;
+
+                         case "valorAceptadoIps":
+                             strQuery += " AND cms.valorAceptadoIps LIKE '%" + e.getValue() + "%' ";
+                             break;
+
+                         case "estadoSincronizacion":
+                             strQuery += " AND cms.estadoSincronizacion = '%" + e.getValue() + "%' ";
+                             break;
+
+                         case "fechaHoraCrea":
+                             strQuery += " AND cms.fechaHoraCrea LIKE '%" + e.getValue() + "%' ";
+                             break;
+  
                     }
                 }
             }
                  
             strQuery += " ORDER BY ";
             if (paramConsulta.getOrden() != null) {
-                String order = paramConsulta.getOrden().replace("gsAfiliado", "gsAfiliadosId").
-                                                        replace("gsZona", "gsZonasId");
-                strQuery += " cmf." + order + " "
+                String order = paramConsulta.getOrden().replace("cmConciliacion", "cmConciliacionesId").
+                                                        replace("cmFactura", "cmFacturasId");
+                strQuery += " cms." + order + " "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             } else {
-                strQuery += " cmf.fechaHoraCrea DESC";
+                strQuery += " cms.fechaHoraCrea DESC";
             }
-            Query query = getEntityManager().createQuery(strQuery);          
+            Query query = getEntityManager().createQuery(strQuery).
+                          setParameter("facuturaId", paramConsulta.getParametroConsulta3());          
            
             List<CmGlosaRespuestas> list = query
                     .setFirstResult(paramConsulta.getPrimerRegistro())
@@ -183,9 +225,13 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
     public static CmGlosaRespuesta castEntidadNegocio(CmGlosaRespuestas neg) {
         CmGlosaRespuesta ent = new CmGlosaRespuesta();
         ent.setId(neg.getId());
-        ent.setCmFactura(new CmFactura(neg.getCmFacturasId().getId()));
+        if(neg.getCmFacturasId() != null){
+            ent.setCmFactura(new CmFactura(neg.getCmFacturasId().getId()));
+        }
         ent.setTipoRespuesta(neg.getTipoRespuesta());
-        ent.setCmConciliacion(new CmConciliacion(neg.getCmConciliacionesId().getId()));
+        if(neg.getCmConciliacionesId() != null){
+             ent.setCmConciliacion(new CmConciliacion(neg.getCmConciliacionesId().getId()));
+        }
         ent.setValorCobroDetalle(neg.getValorCobroDetalle());
         ent.setValorFacturado(neg.getValorFacturado());
         ent.setValorPagado(neg.getValorPagado());

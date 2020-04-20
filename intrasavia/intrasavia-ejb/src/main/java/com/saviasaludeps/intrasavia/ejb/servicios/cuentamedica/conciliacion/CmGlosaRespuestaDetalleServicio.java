@@ -39,23 +39,24 @@ public class CmGlosaRespuestaDetalleServicio extends GenericoServicio implements
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(cmd) FROM CmGlosaRespuestaDetalles cmd ";         
-            strQuery += " WHERE 1 = 1 ";
+            String strQuery = "SELECT COUNT(cmgr) FROM CmGlosaRespuestaDetalles cmgr ";         
+            strQuery += " WHERE cmgr.cmGlosaRespuestasId.id = :glosaRespuestaId ";
                            
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "documento":
-                            strQuery += " AND cmd.documento LIKE '%" + e.getValue() + "%' ";
+                            strQuery += " AND cmgr.documento LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "id":
-                            strQuery += " AND cmd.id LIKE '%" + e.getValue() + "%' ";
+                            strQuery += " AND cmgr.id LIKE '%" + e.getValue() + "%' ";
                             break;
                     }
                 }
             }
             
-           Query query = getEntityManager().createQuery(strQuery);   
+           Query query = getEntityManager().createQuery(strQuery).
+                         setParameter("glosaRespuestaId", paramConsulta.getParametroConsulta4());   
                     
            cant = (int) (long) query.getSingleResult();
         } catch (NoResultException e) {
@@ -72,17 +73,38 @@ public class CmGlosaRespuestaDetalleServicio extends GenericoServicio implements
     public List<CmGlosaRespuestaDetalle> consultarLista(ParamConsulta paramConsulta) throws Exception {
         List<CmGlosaRespuestaDetalle> listResult = new ArrayList();
         try {
-            String strQuery = "FROM CmGlosaRespuestaDetalles cmd ";        
-            strQuery += " WHERE 1 = 1 ";
+            String strQuery = "FROM CmGlosaRespuestaDetalles cmgr ";        
+            strQuery += " WHERE cmgr.cmGlosaRespuestasId.id = :glosaRespuestaId ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                      switch ((String) e.getKey()) {
+                      
+                         case "id":
+                             strQuery += " AND cmgr.id = '" + e.getValue() + "' ";
                          case "documento":
-                            strQuery += " AND cmd.documento LIKE '%" + e.getValue() + "%' ";
-                            break;
-                        case "id":
-                            strQuery += " AND cmd.id LIKE '%" + e.getValue() + "%' ";
-                            break;
+                             strQuery += " AND cmgr.documento LIKE '%" + e.getValue() + "%' ";
+                             break;
+                         case "cmGlosaRespuesta.id":
+                             strQuery += " AND cmgr.cmGlosaRespuestasId.id LIKE '%" + e.getValue() + "%' ";
+                             break;
+                         case "cmDetalle.id":
+                             strQuery += " AND cmgr.cmDetallesId.id LIKE '%" + e.getValue() + "%' ";
+                             break;
+                         case "valorCobroDetalle":
+                             strQuery += " AND cmgr.valorCobroDetalle LIKE '%" + e.getValue() + "%' ";
+                             break;
+                         case "valorFacturado":
+                             strQuery += " AND cmgr.valorFacturado LIKE '%" + e.getValue() + "%' ";
+                             break;
+                         case "valorPagado":
+                             strQuery += " AND cmgr.valorPagado LIKE '%" + e.getValue() + "%' ";
+                             break;
+                         case "valorPagadoEps":
+                             strQuery += " AND cmgr.valorPagadoEps LIKE '%" + e.getValue() + "%' ";
+                             break;
+                         case "obj.valorPendiente":
+                             strQuery += " AND cmgr.valorPendiente LIKE '%" + e.getValue() + "%' ";
+                             break;
                     }
                 }
             }
@@ -91,14 +113,15 @@ public class CmGlosaRespuestaDetalleServicio extends GenericoServicio implements
             
             if (paramConsulta.getOrden() != null) {
                 
-                String order = paramConsulta.getOrden().replace("gsAfiliado", "gsAfiliadosId").
-                                                        replace("gsZona", "gsZonasId");
-                strQuery += " cmf." + order + " "
+                String order = paramConsulta.getOrden().replace("cmGlosaRespuesta", "cmGlosaRespuestasId").
+                                                        replace("cmDetalle", "cmDetallesId");
+                strQuery += " cmgr." + order + " "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             } else {
-                strQuery += " cmf.fechaHoraCrea DESC";
+                strQuery += " cmgr.fechaHoraCrea DESC";
             }
-            Query query = getEntityManager().createQuery(strQuery);          
+            Query query = getEntityManager().createQuery(strQuery). 
+                    setParameter("glosaRespuestaId", paramConsulta.getParametroConsulta4());          
             
             List<CmGlosaRespuestaDetalles> list = query
                     .setFirstResult(paramConsulta.getPrimerRegistro())
@@ -109,7 +132,7 @@ public class CmGlosaRespuestaDetalleServicio extends GenericoServicio implements
             }
         } catch (NoResultException e) {
             listResult = new ArrayList();
-        } catch (Exception e) {
+        } catch (Exception e) {  
             Exception(CONSULTAR_TODOS, e);
         } finally {
             cerrarEntityManager();
