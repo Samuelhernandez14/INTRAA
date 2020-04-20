@@ -285,8 +285,8 @@ public final class CmFacturaGlosaBean extends Url {
         procesoFinal();
     }
     
-     public void verDetallesGestionar(int _id) {
-            
+     public void verGestionarGlosas(int _id) {
+        getObjeto().setId(_id);   
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_VER);
         super.getParamConsulta().setParametroConsulta3(_id);
