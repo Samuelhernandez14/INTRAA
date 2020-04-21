@@ -26,4 +26,12 @@ public interface PortabilidadRemoto {
     void actualizar(AsegPortabilidad obj) throws Exception;
     
     AsegPortabilidad eliminar(int id) throws Exception;
+    
+    /**
+     * Función para consultar la lista de Portabilidades asociadas a un afiliado
+     * @param id Id del Afiliado
+     * @return
+     * @throws Exception 
+     */
+    List<AsegPortabilidad> consultarPorAfiliado(int id)throws Exception;
 }

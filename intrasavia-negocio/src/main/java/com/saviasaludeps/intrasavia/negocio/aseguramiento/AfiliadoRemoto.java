@@ -70,14 +70,6 @@ public interface AfiliadoRemoto {
      * @throws Exception 
      */
     List<AsegAfiliados> consultarTodos() throws Exception;
-
-    /**
-     * Método que permite obtener el historial de novedades 
-     * @param paramConsulta
-     * @return
-     * @throws Exception 
-     */
-    public List<AsegRadicadoNovedades> consultarHistorialNovedad(ParamConsulta paramConsulta) throws Exception;
     
     /**
      * Método que permite consultar el grupo Familiar asociado al Afiliado

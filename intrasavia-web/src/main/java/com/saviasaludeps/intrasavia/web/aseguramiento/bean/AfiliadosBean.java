@@ -9,6 +9,7 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslados;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicioIface;
@@ -96,6 +97,9 @@ public class AfiliadosBean extends Url {
     // campos Listado Cabeza de Familia
     private List<AsegAfiliados> listaGrupoFamiliarAfiliado;
     
+    //campo Listado Portabilidades
+    private List<AsegPortabilidad> listaPortabilidadAfiliado;
+    
     // campos consulta - Objetos para consulta
     private Ubicacion ubicacionConsulta;
     private CntPrestadorSedes prestadorSedeConsulta;
@@ -106,6 +110,7 @@ public class AfiliadosBean extends Url {
         this.objeto.setPrimariaPrestadorSedesId(new CntPrestadorSedes());
         this.objetoTraslado = new AsegTraslados();
         listaGrupoFamiliarAfiliado = new ArrayList<AsegAfiliados>();
+        listaPortabilidadAfiliado= new ArrayList<AsegPortabilidad>();
         Modulo mod = super.validarModulo(Modulo.ID_ASEGURAMIENTO_GESTION_AFILIADOS);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
@@ -994,6 +999,28 @@ public class AfiliadosBean extends Url {
         return equivalente;
     }
     
+    
+    /**
+     * 
+     * @param valor
+     * @return 
+     */
+    public String getParentescoCotizante(String valor) {
+        String equivalente = "";
+        switch (valor) {
+            case "0":
+                equivalente = "CAPITA"; 
+                break;
+            case "1":
+                equivalente = "EVENTO";
+                break;
+            default:
+                equivalente = "VALOR DE PRUEBA";
+            break;
+        }
+        return equivalente;
+    }
+    
     // obtener valores a partir de tablas maestras
     /**
      * 
@@ -1076,6 +1103,20 @@ public class AfiliadosBean extends Url {
      */
     public void setPrestadorSedeConsulta(CntPrestadorSedes prestadorSedeConsulta) {
         this.prestadorSedeConsulta = prestadorSedeConsulta;
+    }
+
+    /**
+     * @return the listaPortabilidadAfiliado
+     */
+    public List<AsegPortabilidad> getListaPortabilidadAfiliado() {
+        return listaPortabilidadAfiliado;
+    }
+
+    /**
+     * @param listaPortabilidadAfiliado the listaPortabilidadAfiliado to set
+     */
+    public void setListaPortabilidadAfiliado(List<AsegPortabilidad> listaPortabilidadAfiliado) {
+        this.listaPortabilidadAfiliado = listaPortabilidadAfiliado;
     }
     
     
