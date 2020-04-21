@@ -14,6 +14,7 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRes
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFacturaGlosaServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.math.MathContext;
 import java.math.RoundingMode;
 import java.util.Date;
@@ -39,6 +40,7 @@ public final class CmFacturaGlosaBean extends Url {
     private CmFactura objeto;
     private List<CmFactura> registros;
     private List<CmDetalle> registrosDetalles;
+    private List<CmDetalle> registrosDetallesSelected;
     private List<CmGlosaRespuestaDetalle> registrosGlosaRespuestaDetalle;
     private List<CmGlosaRespuesta> registrosGlosaRespuesta;
     private LazyDataModel<CmFactura> lazyRegistro;
@@ -52,7 +54,7 @@ public final class CmFacturaGlosaBean extends Url {
     
     private Date fechaMaximaCalendario;
     
-    private List<CmDetalle> registrosDetallesSelected;
+ 
     
     public static int TIPO_CAMPO_VALOR_PAGADO_EPS = 1;
     
@@ -301,6 +303,7 @@ public final class CmFacturaGlosaBean extends Url {
         getObjeto().setId(_idFactura);   
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_VER);
+        setSeleccionarTodosDetalles(false);
         super.getParamConsulta().setParametroConsulta3(_idFactura);
         getCmFacturaGlosaServicio().Accion(this);
         inicializarTableDetalles( );
@@ -326,12 +329,13 @@ public final class CmFacturaGlosaBean extends Url {
         procesoFinal();
     }
         
-    public void verRespuestaGlosa(int _id) {
+    public void verResponderGlosa(int _id) {
         
-        List<CmDetalle> detallesSeleccionados = getRegistrosDetallesSelected();
+        List<CmDetalle> detallesSeleccionados = this.getRegistrosDetallesSelected();
         
         if( isSeleccionarTodosDetalles() ){
           detallesSeleccionados = this.getObjeto().getListaCmDetalles();
+          this.setRegistrosDetallesSelected(detallesSeleccionados);
         }
         
         if( detallesSeleccionados.isEmpty() ){
@@ -368,10 +372,9 @@ public final class CmFacturaGlosaBean extends Url {
                                );
                 
             }            
-            RequestContext.getCurrentInstance().reset("frmRespuestaGlosas");
-            RequestContext.getCurrentInstance().update("frmRespuestaGlosas");
+            RequestContext.getCurrentInstance().update("frmRespuestaGlosas");      
             RequestContext.getCurrentInstance().execute("PF('dialogoRespuestaGlosas').show()");
-        }
+        } 
         procesoFinal();
         
     }
@@ -409,8 +412,8 @@ public final class CmFacturaGlosaBean extends Url {
              RequestContext.getCurrentInstance().execute("PF('dialogoGestionarGlosas').hide();");
              verGestionarGlosas(this.getObjeto().getId());
          }
-
-        RequestContext.getCurrentInstance().update("frmVer"); 
+        RequestContext.getCurrentInstance().reset("frmGestionarGlosas");  
+        RequestContext.getCurrentInstance().update("frmGestionarGlosas"); 
         procesoFinal();
     }
     
@@ -451,6 +454,10 @@ public final class CmFacturaGlosaBean extends Url {
             }
         }
         
+        if (procentajeCalculado.equals(new BigDecimal(BigInteger.ZERO))) {
+            procentajeCalculado = null;
+        }
+        
         if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
              respuesta.setPorcentajePagadoEps(procentajeCalculado);
          } else {
@@ -471,9 +478,13 @@ public final class CmFacturaGlosaBean extends Url {
         
         BigDecimal valorLimite = respuesta.getValorPendientePrecalculado();
         
-        if( porcentaje != null && valorLimite != null ){
+        if( porcentaje != null && valorLimite != null && !porcentaje.equals(new BigDecimal(BigInteger.ZERO)) ){
             BigDecimal promedio = porcentaje.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
             valorFinal = promedio.multiply(valorLimite, mc);
+        }
+        
+        if (valorFinal.equals(new BigDecimal(BigInteger.ZERO))) {
+            valorFinal = null;
         }
         
         if(TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo){
@@ -481,22 +492,6 @@ public final class CmFacturaGlosaBean extends Url {
         }else{
             respuesta.setValorAceptadoIps(valorFinal);
         }
-    }
-    
-    public void verGlosas(int _id) {
-        getObjeto().setId(_id);
-        super.setAccion(ACCION_ADICIONAL_2);
-        super.setDoAccion(ACCION_LISTAR);
-        getCmFacturaGlosaServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVerGlosas').show()");
-        procesoFinal();
-    }
-    
-    public void gestionarGlosas(int _id ) {
-        RequestContext.getCurrentInstance().update("frmGestionarGlosas");
-        RequestContext.getCurrentInstance().execute("PF('dialogoGestionarGlosas').show()");
-        procesoFinal();
     }
 
     private void procesoFinal() {
