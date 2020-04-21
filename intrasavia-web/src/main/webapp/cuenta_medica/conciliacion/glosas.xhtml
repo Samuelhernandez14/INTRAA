@@ -239,7 +239,7 @@
                         </p:panel>
 
                         <p:panel id="pDetalles" header="Servicios" style="margin-bottom:10px;">                               
-                            <p:dataTable var="obj" value="#{cmFacturaGlosaBean.lazyDetalles}" paginator="true" rows="#{cmFacturaConciliacionBean.tamanoPagina}" 
+                            <p:dataTable var="obj" value="#{cmFacturaGlosaBean.lazyDetalles}" paginator="true" rows="#{cmFacturaGlosaBean.tamanoPagina}" 
                                              emptyMessage="No se encontraron registros"
                                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
@@ -438,12 +438,12 @@
                             </p:inputSwitch>
                            
                             <p:dataTable var="obj" value="#{cmFacturaGlosaBean.lazyDetalles}" paginator="true"                
-                                             rows="#{cmFacturaConciliacionBean.tamanoPagina}" 
+                                             rows="#{cmFacturaGlosaBean.tamanoPagina}" 
                                              emptyMessage="No se encontraron registros"
                                              selection="#{cmFacturaGlosaBean.registrosDetallesSelected}"
                                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                                             rowsPerPageTemplate="1,10,30,50,100"  lazy="true"
+                                             rowsPerPageTemplate="5,10,30,50,100"  lazy="true"
                                              widgetVar="tablaWidgetDetalles"
                                              scrollable="true"
                                              scrollWidth="100%"
@@ -506,7 +506,7 @@
                                 </p:column>
                             </p:dataTable>
                             <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                <p:commandButton value="Responder Glosas" process="@form" action="#{cmFacturaGlosaBean.verRespuestaGlosa(obj.id)}" />
+                                <p:commandButton value="Responder Glosas" process="@form" action="#{cmFacturaGlosaBean.verResponderGlosa(obj.id)}" />
                             </h:panelGroup>
                         </p:panel>
                         
@@ -642,61 +642,62 @@
                         </p:panel>
                               
                         <p:panel id="pDetalles" header="Servicios Seleccionados" style="margin-bottom:10px;">                               
-                            <p:dataTable var="obj" value="#{cmFacturaGlosaBean.registrosDetallesSelected}" paginator="false" rows="#{cmFacturaConciliacionBean.tamanoPagina}" 
+                            <p:dataTable var="obj" value="#{cmFacturaGlosaBean.registrosDetallesSelected}" 
+                                             paginator="true"
                                              emptyMessage="No se encontraron registros"
                                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
-                                             widgetVar="tablaWidgetDetalles"
+                                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="false"
+                                             widgetVar="tablaWidgetDetallesResponder"
                                              scrollable="true"
                                              scrollWidth="99%"
-                                             scrollHeight="200"
+                                             scrollHeight="250"
                                              rowKey="#{obj.id}">
                                         
-                              <p:column  headerText="Id descripción">
+                              <p:column  headerText="Id descripción"  sortBy="#{obj.id}">
                                   <h:outputText value="#{obj.id}" title="#{obj.id}"/>
                               </p:column>
-                               <p:column  headerText="Códigio servicio" >
+                               <p:column  headerText="Códigio servicio" sortBy="#{obj.codigoServicio}">
                                         <h:outputText value="#{obj.codigoServicio}" title="#{obj.codigoServicio}"/>
                                     </p:column>
-                               <p:column  headerText="Nombre servicio" >
+                               <p:column  headerText="Nombre servicio" sortBy="#{obj.nombreServicio}">
                                         <h:outputText value="#{obj.nombreServicio}" title="#{obj.nombreServicio}"/>
                                </p:column>
                                 
-                                <p:column  headerText="Radicado Glosa" >
+                                <p:column  headerText="Radicado Glosa" sortBy="#{obj.radicadoGlosa}" >
                                        <h:outputText value="#{obj.radicadoGlosa}" title="#{obj.radicadoGlosa}"/>
                                </p:column>
                                 
-                                <p:column  headerText="Motivos Glosa" >
+                                <p:column  headerText="Motivos Glosa" sortBy="#{obj.motivoGlosa}">
                                        <h:outputText value="#{obj.motivoGlosa}" title="#{obj.motivoGlosa}"/>
                                </p:column>
                                 
-                                <p:column  headerText="Valor cobro detalle glosa">
+                                <p:column  headerText="Valor cobro detalle glosa" sortBy="#{obj.valorTotalDetalle}">
                                     <h:outputText value="#{obj.valorTotalDetalle}" title="#{obj.valorTotalDetalle}">
                                        <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
                                     </h:outputText>
                                </p:column>
-                               <p:column  headerText="Valor copago">
+                               <p:column  headerText="Valor copago" sortBy="#{obj.valorCopago}">
                                         <h:outputText value="#{obj.valorCopago}" title="#{obj.valorCopago}">
                                              <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
                                     </h:outputText>
                                     </p:column>
-                               <p:column  headerText="Valor facturado">
+                               <p:column  headerText="Valor facturado" sortBy="#{obj.valorFacturado}">
                                         <h:outputText value="#{obj.valorFacturado}" title="#{obj.valorFacturado}">
                                              <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
                                        </h:outputText>
                                     </p:column>
-                               <p:column  headerText="Valor pagado">
+                               <p:column  headerText="Valor pagado" sortBy="#{obj.valorPagado}">
                                         <h:outputText value="#{obj.valorPagado}" title="#{obj.valorPagado}">
                                              <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
                                        </h:outputText>
                                </p:column>                          
-                                <p:column  headerText="Valor pendiente">
+                                <p:column  headerText="Valor pendiente" sortBy="#{obj.valorPendiente}">
                                         <h:outputText value="#{obj.valorPendiente}" title="#{obj.valorPendiente}">
                                              <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
                                        </h:outputText>
                                     </p:column>
-                                <p:column  headerText="Valor aceptado Ips">
+                                <p:column  headerText="Valor aceptado Ips" sortBy="#{obj.valorAceptadoIps}">
                                         <h:outputText value="#{obj.valorAceptadoIps}" title="#{obj.valorAceptadoIps}">
                                              <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
                                     </h:outputText>
@@ -857,7 +858,7 @@
                         </p:panel>
 
                         <p:panel id="pGlosaRespuestaDetalles" header="Detalles de glosa" style="margin-bottom:10px;">                               
-                            <p:dataTable var="obj" value="#{cmFacturaGlosaBean.lazyGlosaRespuestaDetalle}" paginator="true" rows="#{cmFacturaConciliacionBean.tamanoPagina}" 
+                            <p:dataTable var="obj" value="#{cmFacturaGlosaBean.lazyGlosaRespuestaDetalle}" paginator="true" rows="#{cmFacturaGlosaBean.tamanoPagina}" 
                                              emptyMessage="No se encontraron registros"
                                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
