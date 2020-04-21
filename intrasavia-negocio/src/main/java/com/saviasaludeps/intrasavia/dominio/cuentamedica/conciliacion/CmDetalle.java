@@ -35,7 +35,7 @@ public class CmDetalle extends Auditoria {
     private Integer radicadoGlosa;
     private String motivoGlosa;
     
-    public static final int TAMANIO_OBSERVACION = 40;
+    public static final int TAMANIO_OBSERVACION = 20;
 
     public CmDetalle() {
     }
