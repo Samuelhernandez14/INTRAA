@@ -1,0 +1,515 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <ui:define name="bodyJR">
+        <center>
+            <h:form id="frmPortabilidad">
+                <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="#{portabilidadBean.modulo.descripcion}">#{portabilidadBean.modulo.nombre}</span>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{portabilidadBean.accionCrear}" title="Nuevo" ajax="false" actionListener="#{portabilidadBean.crear}" icon="ui-icon-person"/>
+                        <p:commandButton rendered="#{portabilidadBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{portabilidadBean.refrescar}" icon="ui-icon-refresh"/>
+                    </f:facet>
+                </p:toolbar>
+                <p:dataTable var="obj" value="#{portabilidadBean.lazyPortabilidad}" paginator="true" rows="#{portabilidadBean.tamanoPagina}" 
+                             emptyMessage="No se encontraron registros"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                             widgetVar="tablaWidget"
+                             style="font-size:11px;"
+                             scrollable="true"
+                             scrollWidth="100%"
+                             rowKey="#{obj.id}" reflow="true">
+
+                    <p:column width="80" style="text-align: center;">
+                        <f:facet name="header">
+                            <h:outputText value="Acciones"/>
+                        </f:facet>
+                        <p:commandButton rendered="#{portabilidadBean.accionEditar}" title="Editar" actionListener="#{portabilidadBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{portabilidadBean.accionAdicional1}" title="Generar certificado portabilidad" actionListener="#{portabilidadBean.generar(obj.id)}" icon="ui-icon-document"/>
+                    </p:column>
+
+                    <p:column width="200" headerText="Número Portabilidad" sortBy="#{obj.id}" filterBy="#{obj.id}">
+                        <f:facet name="filter">
+                            <p:inputText maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.id}" title="#{obj.id}"/>
+                    </p:column>
+
+                    <p:column width="200" headerText="Estado Portabilidad" sortBy="#{obj.estadoPortabilidad}" filterBy="#{obj.estadoPortabilidad}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu effect="fold" editable="false" style="margin-right: 10px; width: 90%;" >
+                                <f:selectItem itemLabel="--" itemValue="#{null}" />
+                                <f:selectItem itemLabel="En Trámite" itemValue="1" />
+                                <f:selectItem itemLabel="Aprobada" itemValue="2" />
+                                <f:selectItem itemLabel="Rechazada" itemValue="3" />
+                                <f:selectItem itemLabel="Cancelada x Usuario" itemValue="4" />
+                                <f:selectItem itemLabel="Finalizada" itemValue="5" />                                
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{portabilidadBean.getEstadoPortabilidad(obj.estadoPortabilidad)}" title="#{portabilidadBean.getEstadoPortabilidad(obj.estadoPortabilidad)}"/>
+                    </p:column>
+
+                    <p:column width="200" headerText="Tipo Documento" sortBy="#{obj.asegAfiliadosId.maeTipoDocumentoId}" filterBy="#{obj.asegAfiliadosId.maeTipoDocumentoId}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{portabilidadBean.listaTiposDocumento}" var="tipo" itemValue="#{tipo.valor}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{portabilidadBean.getTipoDocumento(obj.asegAfiliadosId.maeTipoDocumentoId)}"/>
+                    </p:column>
+
+
+                    <p:column width="200" headerText="Documento" sortBy="#{obj.asegAfiliadosId.numeroDocumento}" filterBy="#{obj.asegAfiliadosId.numeroDocumento}">
+                        <f:facet name="filter">
+                            <p:inputText label="Documento" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.asegAfiliadosId.numeroDocumento}" title="#{obj.asegAfiliadosId.numeroDocumento}"/>
+                    </p:column>
+
+                    <p:column width="200" headerText="Primer Nombre" sortBy="#{obj.asegAfiliadosId.primerNombre}" filterBy="#{obj.asegAfiliadosId.primerNombre}">
+                        <f:facet name="filter">
+                            <p:inputText label="Primer Nombre" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.asegAfiliadosId.primerNombre} " title="#{obj.asegAfiliadosId.primerNombre}"/>
+                    </p:column>
+
+                    <p:column width="200" headerText="Segundo Nombre" sortBy="#{obj.asegAfiliadosId.segundoNombre}" filterBy="#{obj.asegAfiliadosId.segundoNombre}">
+                        <f:facet name="filter">
+                            <p:inputText label="Segundo Nombre" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.asegAfiliadosId.segundoNombre} " title="#{obj.asegAfiliadosId.segundoNombre}"/>
+                    </p:column>
+
+                    <p:column width="200" headerText="Primer Apellido" sortBy="#{obj.asegAfiliadosId.primerApellido}" filterBy="#{obj.asegAfiliadosId.primerApellido}">
+                        <f:facet name="filter">
+                            <p:inputText label="Primer Apellido" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.asegAfiliadosId.primerApellido} " title="#{obj.asegAfiliadosId.primerApellido}"/>
+                    </p:column>
+
+                    <p:column width="200" headerText="Segundo Apellido" sortBy="#{obj.asegAfiliadosId.segundoApellido}" filterBy="#{obj.asegAfiliadosId.segundoApellido}">
+                        <f:facet name="filter">
+                            <p:inputText maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.asegAfiliadosId.segundoApellido} " title="#{obj.asegAfiliadosId.segundoApellido}"/>
+                    </p:column>
+
+                    <p:column width="200" headerText="Género"  filterBy="#{obj.asegAfiliadosId.genero}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{portabilidadBean.listaTiposGenero}" var="tipo" itemValue="#{tipo.valor}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{portabilidadBean.getTipoGenero(obj.asegAfiliadosId.genero)}" 
+                                      title="#{portabilidadBean.getTipoGenero(obj.asegAfiliadosId.genero)}"/>
+                    </p:column>
+
+                    <p:column width="200" headerText="Periodo Inicial" sortBy="#{obj.periodoInicial}" filterBy="#{obj.periodoInicial}">
+                        <f:facet name="filter">
+                            <p:calendar navigator="true"
+                                        onchange="PF('tablaWidget').filter()"
+                                        pattern="yyyy-MM-dd"
+                                        size="30" 
+                                        maxlength="10"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.periodoInicial}" title="#{obj.periodoInicial}"/>
+                    </p:column>
+
+                    <p:column width="200" headerText="Periodo Final" sortBy="#{obj.periodoFinal}" filterBy="#{obj.periodoFinal}">
+                        <f:facet name="filter">
+                            <p:calendar navigator="true"
+                                        onchange="PF('tablaWidget').filter()"
+                                        pattern="yyyy-MM-dd"
+                                        size="30" 
+                                        maxlength="10"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.periodoFinal}" title="#{obj.periodoFinal}"/>
+                    </p:column>
+
+                    <p:column width="200" headerText="Tipo Portabilidad" sortBy="#{obj.tipoPortabilidad}" filterBy="#{obj.tipoPortabilidad}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" effect="fold" editable="false" style="margin-right: 10px; width: 90%;" >
+                                <f:selectItem itemLabel="--" itemValue="#{null}" />
+                                <f:selectItem itemLabel="Transitoria" itemValue="transitoria" />
+                                <f:selectItem itemLabel="Temporal" itemValue="temporal" />
+                                <f:selectItem itemLabel="Permanente" itemValue="permanente" />                              
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{portabilidadBean.getTipoPortabilidad(obj.tipoPortabilidad)}" 
+                                      title="#{portabilidadBean.getTipoPortabilidad(obj.tipoPortabilidad)}"/>
+                    </p:column>
+
+                    <p:column width="200" headerText="Origen Solicitud" sortBy="#{obj.origenSolicitud}" filterBy="#{obj.origenSolicitud}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" effect="fold" editable="false" style="margin-right: 10px; width: 90%;" >
+                                <f:selectItem itemLabel="--" itemValue="#{null}" />
+                                <f:selectItem itemLabel="Correo electronico" itemValue="1" />
+                                <f:selectItem itemLabel="Telefonica" itemValue="2" />
+                                <f:selectItem itemLabel="Pagina web" itemValue="3" />                                
+                                <f:selectItem itemLabel="Solicitud Personal" itemValue="4" />                                                     
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{portabilidadBean.getOrigenPortabilidad(obj.origenSolicitud)}" 
+                                      title="#{portabilidadBean.getOrigenPortabilidad(obj.origenSolicitud)}"/>
+                    </p:column>
+                </p:dataTable>
+            </h:form>
+
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" width="90%" modal="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmCrear">
+                        <p:panelGrid id="panelVer" style="width:100%;">
+                            <p:row>
+                                <p:column>
+                                    <b>Datos afiliado</b>
+                                    <hr color="blue" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Tipo Documento" />
+                                </p:column>
+                                <p:column>
+                                    <p:selectOneMenu value="#{portabilidadBean.objeto.asegAfiliadosId.maeTipoDocumentoId}" style="width: 181px;" >
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{portabilidadBean.listaTiposDocumento}" var="tipo" itemValue="#{tipo.valor}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
+                                    </p:selectOneMenu>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Número Documento" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText value="#{portabilidadBean.objeto.asegAfiliadosId.numeroDocumento}"
+                                                 style="width: 181px;"/>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Fecha Nacimiento" />
+                                </p:column>
+                                <p:column>
+                                    <p:calendar navigator="true"
+                                                pattern="yyyy-MM-dd"
+                                                size="30" 
+                                                maxlength="10"
+                                                style="width: 181px;"
+                                                maxdate="#{portabilidadBean.fechaHastaHoy}"
+                                                value="#{portabilidadBean.objeto.asegAfiliadosId.fechaNacimiento}"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Tipo Documento" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText value="#{portabilidadBean.objeto.asegAfiliadosId.numeroDocumento}"
+                                                 style="width: 181px;"/>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Primer Nombre" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText value="#{portabilidadBean.objeto.asegAfiliadosId.primerNombre}"
+                                                 style="width: 181px;"/>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Segundo Nombre" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText value="#{portabilidadBean.objeto.asegAfiliadosId.segundoNombre}"
+                                                 style="width: 181px;"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Primer Nombre" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText value="#{portabilidadBean.objeto.asegAfiliadosId.primerNombre}"
+                                                 style="width: 181px;"/>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Segundo Nombre" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText value="#{portabilidadBean.objeto.asegAfiliadosId.segundoNombre}"
+                                                 style="width: 181px;"/>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Primer Apellido" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText value="#{portabilidadBean.objeto.asegAfiliadosId.primerApellido}"
+                                                 style="width: 181px;"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Segundo Apellido" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText value="#{portabilidadBean.objeto.asegAfiliadosId.segundoApellido}"
+                                                 style="width: 181px;"/>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Municipio Afiliación" />
+                                </p:column>
+                                <p:column>
+                                    <p:autoComplete id="municipioPortabilidad" 
+                                                    dropdown="false" 
+                                                    value="#{portabilidadBean.objeto.asegAfiliadosId.afiliacionUbicacionesId}" 
+                                                    completeMethod="#{portabilidadBean.completarUbicacion}"
+                                                    var="ubica" 
+                                                    itemLabel="#{portabilidadBean.getUbicacionMunicipio(ubica.id)}" 
+                                                    itemValue="#{ubica}" 
+                                                    converter="ubicacionConverterAfiliado" 
+                                                    forceSelection="true" size="30" 
+                                                    required="true" requiredMessage="Municipio Afiliación: Este campo es obligatorio.">
+                                    </p:autoComplete>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Estado Portabilidad" />
+                                </p:column>
+                                <p:column>
+                                    <p:selectOneMenu effect="fold" 
+                                                     editable="false" 
+                                                     value="#{portabilidadBean.objeto.estadoPortabilidad}" 
+                                                     style="margin-right: 10px; width: 90%;" >
+                                        <f:selectItem itemLabel="--" itemValue="#{null}" />
+                                        <f:selectItem itemLabel="En Trámite" itemValue="1" />
+                                        <f:selectItem itemLabel="Aprobada" itemValue="2" />
+                                        <f:selectItem itemLabel="Rechazada" itemValue="3" />
+                                        <f:selectItem itemLabel="Cancelada x Usuario" itemValue="4" />
+                                        <f:selectItem itemLabel="Finalizada" itemValue="5" />                                
+                                    </p:selectOneMenu>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Régimen" />
+                                </p:column>
+                                <p:column>
+                                    <p:selectOneMenu value="#{portabilidadBean.objeto.asegAfiliadosId.regimen}" style="width: 90%;" >
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItem itemLabel=" Subsidiado " itemValue="1"  />
+                                        <f:selectItem itemLabel=" Contributivo " itemValue="2" />
+                                    </p:selectOneMenu>
+                                </p:column>
+                                <p:column>
+
+                                </p:column>
+                                <p:column>
+
+                                </p:column>
+                                <p:column>
+
+                                </p:column>
+                                <p:column>
+                                    <p:commandButton title="Buscar" 
+                                                     ajax="false"
+                                                     icon="ui-icon-search"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <b>Registro Solicitud de Portabilidad</b>
+                                    <hr color="blue" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Periodo Inicial" />
+                                </p:column>
+                                <p:column>
+                                    <p:calendar navigator="true"
+                                                pattern="yyyy-MM-dd"
+                                                size="30"
+                                                required="true"
+                                                requiredMessage="Periodo Inicial: Este campo es obligatorio."
+                                                maxlength="10"
+                                                style="width: 181px;"
+                                                maxdate="#{portabilidadBean.fechaHastaHoy}"
+                                                value="#{portabilidadBean.objeto.periodoInicial}"/>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Periodo Final" />
+                                </p:column>
+                                <p:column>
+                                    <p:calendar navigator="true"
+                                                pattern="yyyy-MM-dd"
+                                                size="30"
+                                                required="true"
+                                                requiredMessage="Periodo Final: Este campo es obligatorio."
+                                                maxlength="10"
+                                                style="width: 181px;"
+                                                value="#{portabilidadBean.objeto.periodoFinal}"/>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Origen" />
+                                </p:column>
+                                <p:column>
+                                    <p:selectOneMenu value="#{portabilidadBean.objeto.origenSolicitud}" 
+                                                     effect="fold" editable="false" 
+                                                     style="margin-right: 10px; width: 90%;"
+                                                     required="true"
+                                                     requiredMessage="Origen: Este campo es obligatorio.">
+                                        <f:selectItem itemLabel="--" itemValue="#{null}" />
+                                        <f:selectItem itemLabel="Correo electronico" itemValue="1" />
+                                        <f:selectItem itemLabel="Telefonica" itemValue="2" />
+                                        <f:selectItem itemLabel="Pagina web" itemValue="3" />                                
+                                        <f:selectItem itemLabel="Solicitud Personal" itemValue="4" />                                                     
+                                    </p:selectOneMenu>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Municipio Portabilidad" />
+                                </p:column>
+                                <p:column>
+                                    <p:autoComplete dropdown="false" 
+                                                    value="#{portabilidadBean.objeto.ubicacionesId}" 
+                                                    completeMethod="#{portabilidadBean.completarUbicacion}"
+                                                    var="ubica" 
+                                                    itemLabel="#{portabilidadBean.getUbicacionMunicipio(ubica.id)}" 
+                                                    itemValue="#{ubica}" 
+                                                    converter="ubicacionConverterAfiliado" 
+                                                    forceSelection="true" size="30" 
+                                                    required="true" requiredMessage="Municipio Portabilidad: Este campo es obligatorio.">
+                                    </p:autoComplete>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Segundo Nombre" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText value="#{portabilidadBean.objeto.asegAfiliadosId.segundoNombre}"
+                                                 style="width: 181px;"/>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Tipo Portabilidad" />
+                                </p:column>
+                                <p:column>
+                                    <p:selectOneMenu value="#{portabilidadBean.objeto.tipoPortabilidad}" 
+                                                     effect="fold" editable="false" 
+                                                     style="margin-right: 10px; width: 90%;" 
+                                                     required="true"
+                                                     requiredMessage="Tipo Portabilidad: Este campo es obligatorio.">
+                                        <f:selectItem itemLabel="--" itemValue="#{null}" />
+                                        <f:selectItem itemLabel="Transitoria" itemValue="transitoria" />
+                                        <f:selectItem itemLabel="Temporal" itemValue="temporal" />
+                                        <f:selectItem itemLabel="Permanente" itemValue="permanente" />                              
+                                    </p:selectOneMenu>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Dirección" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText value="#{portabilidadBean.objeto.direccion}"
+                                                 style="width: 181px;"
+                                                 required="true"
+                                                 requiredMessage="Dirección: Este campo es obligatorio."/>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Teléfono" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText value="#{portabilidadBean.objeto.telefonoContacto}"
+                                                 style="width: 181px;"/>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Celular" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText value="#{portabilidadBean.objeto.telefonoContacto2}"
+                                                 style="width: 181px;"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Correo Electrónico" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText value="#{portabilidadBean.objeto.asegAfiliadosId.email}"
+                                                 style="width: 181px;">
+                                        <f:validator validatorId="validarCorreo"/>
+                                    </p:inputText>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Observación" />
+                                </p:column>
+                                <p:column width="300px" colspan="3">
+                                    <p:inputText value="#{portabilidadBean.objeto.observacionAseguramiento}"
+                                                 style="width: 95%;"/>                                        
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <b>Asignación de Portabilidad</b>
+                                    <hr color="blue" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Sede IPS Asignada" />
+                                </p:column>
+                                <p:column>
+                                    <p:selectOneMenu id="sedeIpsPrimaria"
+                                                     required="true" 
+                                                     value="#{portabilidadBean.objeto.cntPrestadorSedesId.id}" 
+                                                     effect="fold" 
+                                                     editable="fase" 
+                                                     style="width: 95%;" >
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{portabilidadBean.sedes}" var="PRESTADOR_SEDE" 
+                                                       itemValue="#{PRESTADOR_SEDE.id}" 
+                                                       itemLabel="#{PRESTADOR_SEDE.nombreSede}" 
+                                                       itemDescription="#{TIPO_DOCUMENTOBDUA.nombreSede}" />
+                                    </p:selectOneMenu>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Segundo Nombre" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText value="#{portabilidadBean.objeto.asegAfiliadosId.segundoNombre}"
+                                                 style="width: 181px;"/>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Primer Apellido" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText value="#{portabilidadBean.objeto.asegAfiliadosId.primerApellido}"
+                                                 style="width: 181px;"/>
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+        </center>
+    </ui:define>
+</ui:composition>

@@ -593,6 +593,15 @@
             <value>#{solicitudConsultaServicio}</value>
         </managed-property>
     </managed-bean>
-
+    
+    <managed-bean>
+        <managed-bean-name>portabilidadBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.aseguramiento.bean.PortabilidadBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>portabilidadServicio</property-name>
+            <value>#{portabilidadServicio}</value>
+        </managed-property>
+    </managed-bean>
 
 </faces-config>
