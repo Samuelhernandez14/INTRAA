@@ -32,6 +32,8 @@ public class CmGlosaRespuestaDetalle extends Auditoria {
     private BigDecimal valorPagadoEpsPrecalculado;
     private BigDecimal valorAceptadoIpsPrecalculado;
     private CmDetalle cmDetalle;
+    
+    public static final int TAMANIO_OBSERVACION = 60;
    
     public CmGlosaRespuestaDetalle() {
     }
@@ -122,6 +124,15 @@ public class CmGlosaRespuestaDetalle extends Auditoria {
 
     public void setObservacion(String observacion) {
         this.observacion = observacion;
+    }
+    
+    public String getObservacionCorto() {
+        if (observacion != null && observacion.length() >= TAMANIO_OBSERVACION) {
+            return observacion.substring(0, TAMANIO_OBSERVACION) + "...   ";
+        } else {
+            return observacion;
+        }
+        
     }
 
     public CmGlosa getCmGlosa() {

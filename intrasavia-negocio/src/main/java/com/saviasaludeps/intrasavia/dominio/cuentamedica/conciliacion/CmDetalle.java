@@ -34,6 +34,8 @@ public class CmDetalle extends Auditoria {
     private CmGlosa cmGlosas;
     private Integer radicadoGlosa;
     private String motivoGlosa;
+    
+    public static final int TAMANIO_OBSERVACION = 60;
 
     public CmDetalle() {
     }
@@ -167,6 +169,15 @@ public class CmDetalle extends Auditoria {
 
     public void setObservacion(String observacion) {
         this.observacion = observacion;
+    }
+    
+    public String getObservacionCorto() {
+        if (observacion != null && observacion.length() >= TAMANIO_OBSERVACION) {
+            return observacion.substring(0, TAMANIO_OBSERVACION) + "...   ";
+        } else {
+            return observacion;
+        }
+        
     }
 
     public String getCmDetallescol() {

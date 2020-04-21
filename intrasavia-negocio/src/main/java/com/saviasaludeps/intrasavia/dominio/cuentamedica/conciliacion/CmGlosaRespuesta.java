@@ -40,6 +40,7 @@ public class CmGlosaRespuesta extends Auditoria {
     public static final int TIPO_RESPUESTA_CONCILIACION    = 3;
     public static final int TIPO_RESPUESTA_RATIFICACION    = 4;
     
+    public static final int TAMANIO_OBSERVACION = 60;
     
     private List<CmGlosaRespuestaDetalle> listaGlosaRespuestaDetalle;
     
@@ -123,6 +124,15 @@ public class CmGlosaRespuesta extends Auditoria {
 
     public void setObservacion(String observacion) {
         this.observacion = observacion;
+    }
+    
+     public String getObservacionCorto() {
+        if (observacion != null && observacion.length() >= TAMANIO_OBSERVACION) {
+            return observacion.substring(0, TAMANIO_OBSERVACION) + "...   ";
+        } else {
+            return observacion;
+        }
+        
     }
 
     public CmFactura getCmFactura() {
