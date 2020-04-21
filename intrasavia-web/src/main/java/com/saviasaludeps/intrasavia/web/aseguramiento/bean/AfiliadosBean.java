@@ -994,6 +994,28 @@ public class AfiliadosBean extends Url {
         return equivalente;
     }
     
+    
+    /**
+     * 
+     * @param valor
+     * @return 
+     */
+    public String getParentescoCotizante(String valor) {
+        String equivalente = "";
+        switch (valor) {
+            case "0":
+                equivalente = "CAPITA"; 
+                break;
+            case "1":
+                equivalente = "EVENTO";
+                break;
+            default:
+                equivalente = "VALOR DE PRUEBA";
+            break;
+        }
+        return equivalente;
+    }
+    
     // obtener valores a partir de tablas maestras
     /**
      * 
