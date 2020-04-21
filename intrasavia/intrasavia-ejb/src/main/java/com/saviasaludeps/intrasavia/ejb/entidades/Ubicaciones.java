@@ -30,38 +30,30 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author jyperez
  */
 @Entity
 @Table(name = "ubicaciones")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Ubicaciones.findAll", query = "SELECT u FROM Ubicaciones u")
-    , @NamedQuery(name = "Ubicaciones.findById", query = "SELECT u FROM Ubicaciones u WHERE u.id = :id")
-    , @NamedQuery(name = "Ubicaciones.findByNombre", query = "SELECT u FROM Ubicaciones u WHERE u.nombre = :nombre")
-    , @NamedQuery(name = "Ubicaciones.findByTipo", query = "SELECT u FROM Ubicaciones u WHERE u.tipo = :tipo")
-    , @NamedQuery(name = "Ubicaciones.findByDescripcion", query = "SELECT u FROM Ubicaciones u WHERE u.descripcion = :descripcion")
-    , @NamedQuery(name = "Ubicaciones.findByPrefijo", query = "SELECT u FROM Ubicaciones u WHERE u.prefijo = :prefijo")
-    , @NamedQuery(name = "Ubicaciones.findByIndicativo", query = "SELECT u FROM Ubicaciones u WHERE u.indicativo = :indicativo")
-    , @NamedQuery(name = "Ubicaciones.findByCodigoPostal", query = "SELECT u FROM Ubicaciones u WHERE u.codigoPostal = :codigoPostal")
-    , @NamedQuery(name = "Ubicaciones.findByGpsCoordenadas", query = "SELECT u FROM Ubicaciones u WHERE u.gpsCoordenadas = :gpsCoordenadas")
-    , @NamedQuery(name = "Ubicaciones.findByGpsProfundidad", query = "SELECT u FROM Ubicaciones u WHERE u.gpsProfundidad = :gpsProfundidad")
-    , @NamedQuery(name = "Ubicaciones.findByUsuarioCrea", query = "SELECT u FROM Ubicaciones u WHERE u.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "Ubicaciones.findByTerminalCrea", query = "SELECT u FROM Ubicaciones u WHERE u.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "Ubicaciones.findByFechaHoraCrea", query = "SELECT u FROM Ubicaciones u WHERE u.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "Ubicaciones.findByUsuarioModifica", query = "SELECT u FROM Ubicaciones u WHERE u.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "Ubicaciones.findByTerminalModifica", query = "SELECT u FROM Ubicaciones u WHERE u.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "Ubicaciones.findByFechaHoraModifica", query = "SELECT u FROM Ubicaciones u WHERE u.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "Ubicaciones.findAll", query = "SELECT u FROM Ubicaciones u"),
+    @NamedQuery(name = "Ubicaciones.findById", query = "SELECT u FROM Ubicaciones u WHERE u.id = :id"),
+    @NamedQuery(name = "Ubicaciones.findByNombre", query = "SELECT u FROM Ubicaciones u WHERE u.nombre = :nombre"),
+    @NamedQuery(name = "Ubicaciones.findByTipo", query = "SELECT u FROM Ubicaciones u WHERE u.tipo = :tipo"),
+    @NamedQuery(name = "Ubicaciones.findByDescripcion", query = "SELECT u FROM Ubicaciones u WHERE u.descripcion = :descripcion"),
+    @NamedQuery(name = "Ubicaciones.findByPrefijo", query = "SELECT u FROM Ubicaciones u WHERE u.prefijo = :prefijo"),
+    @NamedQuery(name = "Ubicaciones.findByIndicativo", query = "SELECT u FROM Ubicaciones u WHERE u.indicativo = :indicativo"),
+    @NamedQuery(name = "Ubicaciones.findByCodigoPostal", query = "SELECT u FROM Ubicaciones u WHERE u.codigoPostal = :codigoPostal"),
+    @NamedQuery(name = "Ubicaciones.findByGpsCoordenadas", query = "SELECT u FROM Ubicaciones u WHERE u.gpsCoordenadas = :gpsCoordenadas"),
+    @NamedQuery(name = "Ubicaciones.findByGpsProfundidad", query = "SELECT u FROM Ubicaciones u WHERE u.gpsProfundidad = :gpsProfundidad"),
+    @NamedQuery(name = "Ubicaciones.findByUsuarioCrea", query = "SELECT u FROM Ubicaciones u WHERE u.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "Ubicaciones.findByTerminalCrea", query = "SELECT u FROM Ubicaciones u WHERE u.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "Ubicaciones.findByFechaHoraCrea", query = "SELECT u FROM Ubicaciones u WHERE u.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "Ubicaciones.findByUsuarioModifica", query = "SELECT u FROM Ubicaciones u WHERE u.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "Ubicaciones.findByTerminalModifica", query = "SELECT u FROM Ubicaciones u WHERE u.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "Ubicaciones.findByFechaHoraModifica", query = "SELECT u FROM Ubicaciones u WHERE u.fechaHoraModifica = :fechaHoraModifica"),
+    @NamedQuery(name = "Ubicaciones.findByCobertura", query = "SELECT u FROM Ubicaciones u WHERE u.cobertura = :cobertura")})
 public class Ubicaciones implements Serializable {
-
-    @Column(name = "cobertura")
-    private Boolean cobertura;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
-    private List<AsegPortabilidad> asegPortabilidadList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "nacimientoUbicacionesId")
-    private List<AsegAfiliados> asegAfiliadosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "afiliacionUbicacionesId")
-    private List<AsegAfiliados> asegAfiliadosList1;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -119,20 +111,14 @@ public class Ubicaciones implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @Column(name = "cobertura")
+    private Boolean cobertura;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
-    private List<Sedes> sedesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
-    private List<Proveedores> proveedoresList;
-    @OneToMany(mappedBy = "ubicacionesId")
-    private List<FeProveedores> feProveedoresList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
-    private List<GsZonas> gsZonasList;
-    @OneToMany(mappedBy = "residenciaUbicacionesId")
-    private List<GsAfiliados> gsAfiliadosList;
-    @OneToMany(mappedBy = "atencionUbicacionesId")
-    private List<GsAfiliados> gsAfiliadosList1;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
-    private List<Empresas> empresasList;
+    private List<AsegPortabilidad> asegPortabilidadList;
+    @OneToMany(mappedBy = "nacimientoUbicacionesId")
+    private List<AsegAfiliados> asegAfiliadosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "afiliacionUbicacionesId")
+    private List<AsegAfiliados> asegAfiliadosList1;
     @OneToMany(mappedBy = "ubicacionesId")
     private List<Ubicaciones> ubicacionesList;
     @JoinColumn(name = "ubicaciones_id", referencedColumnName = "id")
@@ -278,67 +264,39 @@ public class Ubicaciones implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
-    @XmlTransient
-    public List<Sedes> getSedesList() {
-        return sedesList;
+    public Boolean getCobertura() {
+        return cobertura;
     }
 
-    public void setSedesList(List<Sedes> sedesList) {
-        this.sedesList = sedesList;
-    }
-
-    @XmlTransient
-    public List<Proveedores> getProveedoresList() {
-        return proveedoresList;
-    }
-
-    public void setProveedoresList(List<Proveedores> proveedoresList) {
-        this.proveedoresList = proveedoresList;
+    public void setCobertura(Boolean cobertura) {
+        this.cobertura = cobertura;
     }
 
     @XmlTransient
-    public List<FeProveedores> getFeProveedoresList() {
-        return feProveedoresList;
+    public List<AsegPortabilidad> getAsegPortabilidadList() {
+        return asegPortabilidadList;
     }
 
-    public void setFeProveedoresList(List<FeProveedores> feProveedoresList) {
-        this.feProveedoresList = feProveedoresList;
-    }
-
-    @XmlTransient
-    public List<GsZonas> getGsZonasList() {
-        return gsZonasList;
-    }
-
-    public void setGsZonasList(List<GsZonas> gsZonasList) {
-        this.gsZonasList = gsZonasList;
+    public void setAsegPortabilidadList(List<AsegPortabilidad> asegPortabilidadList) {
+        this.asegPortabilidadList = asegPortabilidadList;
     }
 
     @XmlTransient
-    public List<GsAfiliados> getGsAfiliadosList() {
-        return gsAfiliadosList;
+    public List<AsegAfiliados> getAsegAfiliadosList() {
+        return asegAfiliadosList;
     }
 
-    public void setGsAfiliadosList(List<GsAfiliados> gsAfiliadosList) {
-        this.gsAfiliadosList = gsAfiliadosList;
-    }
-
-    @XmlTransient
-    public List<GsAfiliados> getGsAfiliadosList1() {
-        return gsAfiliadosList1;
-    }
-
-    public void setGsAfiliadosList1(List<GsAfiliados> gsAfiliadosList1) {
-        this.gsAfiliadosList1 = gsAfiliadosList1;
+    public void setAsegAfiliadosList(List<AsegAfiliados> asegAfiliadosList) {
+        this.asegAfiliadosList = asegAfiliadosList;
     }
 
     @XmlTransient
-    public List<Empresas> getEmpresasList() {
-        return empresasList;
+    public List<AsegAfiliados> getAsegAfiliadosList1() {
+        return asegAfiliadosList1;
     }
 
-    public void setEmpresasList(List<Empresas> empresasList) {
-        this.empresasList = empresasList;
+    public void setAsegAfiliadosList1(List<AsegAfiliados> asegAfiliadosList1) {
+        this.asegAfiliadosList1 = asegAfiliadosList1;
     }
 
     @XmlTransient
@@ -389,41 +347,6 @@ public class Ubicaciones implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones[ id=" + id + " ]";
-    }
-
-    public Boolean getCobertura() {
-        return cobertura;
-    }
-
-    public void setCobertura(Boolean cobertura) {
-        this.cobertura = cobertura;
-    }
-
-    @XmlTransient
-    public List<AsegPortabilidad> getAsegPortabilidadList() {
-        return asegPortabilidadList;
-    }
-
-    public void setAsegPortabilidadList(List<AsegPortabilidad> asegPortabilidadList) {
-        this.asegPortabilidadList = asegPortabilidadList;
-    }
-
-    @XmlTransient
-    public List<AsegAfiliados> getAsegAfiliadosList() {
-        return asegAfiliadosList;
-    }
-
-    public void setAsegAfiliadosList(List<AsegAfiliados> asegAfiliadosList) {
-        this.asegAfiliadosList = asegAfiliadosList;
-    }
-
-    @XmlTransient
-    public List<AsegAfiliados> getAsegAfiliadosList1() {
-        return asegAfiliadosList1;
-    }
-
-    public void setAsegAfiliadosList1(List<AsegAfiliados> asegAfiliadosList1) {
-        this.asegAfiliadosList1 = asegAfiliadosList1;
     }
     
 }

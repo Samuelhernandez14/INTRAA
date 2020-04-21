@@ -105,15 +105,6 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "AsegAfiliados.findByTerminalModifica", query = "SELECT a FROM AsegAfiliados a WHERE a.terminalModifica = :terminalModifica")})
 public class AsegAfiliados implements Serializable {
 
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
-    private List<AsegPortabilidad> asegPortabilidadList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
-    private List<AsegReporteNovedades> asegReporteNovedadesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
-    private List<AsegRadicadoNovedades> asegRadicadoNovedadesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
-    private List<AsegTabulacionEncuestas> asegTabulacionEncuestasList;
-
     private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -345,18 +336,26 @@ public class AsegAfiliados implements Serializable {
     @Size(max = 64)
     @Column(name = "terminal_modifica")
     private String terminalModifica;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
+    private List<AsegPortabilidad> asegPortabilidadList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
+    private List<AsegReporteNovedades> asegReporteNovedadesList;
     @JoinColumn(name = "primaria_cnt_prestador_sedes_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private CntPrestadorSedes primariaCntPrestadorSedesId;
     @JoinColumn(name = "portabilidad_cnt_prestador_sedes_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne
     private CntPrestadorSedes portabilidadCntPrestadorSedesId;
     @JoinColumn(name = "nacimiento_ubicaciones_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne
     private Ubicaciones nacimientoUbicacionesId;
     @JoinColumn(name = "afiliacion_ubicaciones_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Ubicaciones afiliacionUbicacionesId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
+    private List<AsegRadicadoNovedades> asegRadicadoNovedadesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
+    private List<AsegTabulacionEncuestas> asegTabulacionEncuestasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
     private List<AsegTraslados> asegTrasladosList;
 
@@ -925,6 +924,24 @@ public class AsegAfiliados implements Serializable {
         this.terminalModifica = terminalModifica;
     }
 
+    @XmlTransient
+    public List<AsegPortabilidad> getAsegPortabilidadList() {
+        return asegPortabilidadList;
+    }
+
+    public void setAsegPortabilidadList(List<AsegPortabilidad> asegPortabilidadList) {
+        this.asegPortabilidadList = asegPortabilidadList;
+    }
+
+    @XmlTransient
+    public List<AsegReporteNovedades> getAsegReporteNovedadesList() {
+        return asegReporteNovedadesList;
+    }
+
+    public void setAsegReporteNovedadesList(List<AsegReporteNovedades> asegReporteNovedadesList) {
+        this.asegReporteNovedadesList = asegReporteNovedadesList;
+    }
+
     public CntPrestadorSedes getPrimariaCntPrestadorSedesId() {
         return primariaCntPrestadorSedesId;
     }
@@ -955,6 +972,24 @@ public class AsegAfiliados implements Serializable {
 
     public void setAfiliacionUbicacionesId(Ubicaciones afiliacionUbicacionesId) {
         this.afiliacionUbicacionesId = afiliacionUbicacionesId;
+    }
+
+    @XmlTransient
+    public List<AsegRadicadoNovedades> getAsegRadicadoNovedadesList() {
+        return asegRadicadoNovedadesList;
+    }
+
+    public void setAsegRadicadoNovedadesList(List<AsegRadicadoNovedades> asegRadicadoNovedadesList) {
+        this.asegRadicadoNovedadesList = asegRadicadoNovedadesList;
+    }
+
+    @XmlTransient
+    public List<AsegTabulacionEncuestas> getAsegTabulacionEncuestasList() {
+        return asegTabulacionEncuestasList;
+    }
+
+    public void setAsegTabulacionEncuestasList(List<AsegTabulacionEncuestas> asegTabulacionEncuestasList) {
+        this.asegTabulacionEncuestasList = asegTabulacionEncuestasList;
     }
 
     @XmlTransient
@@ -989,42 +1024,6 @@ public class AsegAfiliados implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados[ id=" + id + " ]";
-    }
-
-    @XmlTransient
-    public List<AsegPortabilidad> getAsegPortabilidadList() {
-        return asegPortabilidadList;
-    }
-
-    public void setAsegPortabilidadList(List<AsegPortabilidad> asegPortabilidadList) {
-        this.asegPortabilidadList = asegPortabilidadList;
-    }
-
-    @XmlTransient
-    public List<AsegReporteNovedades> getAsegReporteNovedadesList() {
-        return asegReporteNovedadesList;
-    }
-
-    public void setAsegReporteNovedadesList(List<AsegReporteNovedades> asegReporteNovedadesList) {
-        this.asegReporteNovedadesList = asegReporteNovedadesList;
-    }
-
-    @XmlTransient
-    public List<AsegRadicadoNovedades> getAsegRadicadoNovedadesList() {
-        return asegRadicadoNovedadesList;
-    }
-
-    public void setAsegRadicadoNovedadesList(List<AsegRadicadoNovedades> asegRadicadoNovedadesList) {
-        this.asegRadicadoNovedadesList = asegRadicadoNovedadesList;
-    }
-
-    @XmlTransient
-    public List<AsegTabulacionEncuestas> getAsegTabulacionEncuestasList() {
-        return asegTabulacionEncuestasList;
-    }
-
-    public void setAsegTabulacionEncuestasList(List<AsegTabulacionEncuestas> asegTabulacionEncuestasList) {
-        this.asegTabulacionEncuestasList = asegTabulacionEncuestasList;
     }
     
 }

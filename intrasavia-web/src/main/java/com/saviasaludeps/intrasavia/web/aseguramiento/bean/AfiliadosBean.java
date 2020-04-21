@@ -96,6 +96,10 @@ public class AfiliadosBean extends Url {
     // campos Listado Cabeza de Familia
     private List<AsegAfiliados> listaGrupoFamiliarAfiliado;
     
+    // campos consulta - Objetos para consulta
+    private Ubicacion ubicacionConsulta;
+    private CntPrestadorSedes prestadorSedeConsulta;
+    
            
     public AfiliadosBean() {
         this.objeto = new AsegAfiliados();
@@ -312,12 +316,12 @@ public class AfiliadosBean extends Url {
         super.setAccion(ACCION_GUARDAR);
         // valores establecidos por Defecto
         this.objeto.setRegimen(AfiliadosBean.REGIMEN_SUBSIDIADO);
-        this.objeto.setModeloLiquidacion(AfiliadosBean.MODELO_LIQUIDACION_CAPITA);
+        this.objeto.setModeloLiquidacion(AfiliadosBean.MODELO_LIQUIDACION_EVENTO);
         this.objeto.setIdAfiliado("0");
         
         //borrar porque son datos de prueba, para evitar que de errores por obligatoriedad ( se deben quitar porque no estan en la pantalla o se debe definir un dato por defecto
         //this.objeto.setNacimientoUbicacionesId(new Ubicacion(IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO));
-        this.objeto.setPortabilidadPrestadorSedesId(new CntPrestadorSedes(13));
+        //this.objeto.setPortabilidadPrestadorSedesId(new CntPrestadorSedes(13));
         //this.objeto.setPrimariaPrestadorSedesId(new CntPrestadorSedes(13));
         
         getAfiliadosServicio().Accion(this);
@@ -1030,6 +1034,7 @@ public class AfiliadosBean extends Url {
         }
     }
     
+    //objetos de consulta
 
     /**
      * @return the listaGrupoFamiliarAfiliado
@@ -1043,6 +1048,34 @@ public class AfiliadosBean extends Url {
      */
     public void setListaGrupoFamiliarAfiliado(List<AsegAfiliados> listaGrupoFamiliarAfiliado) {
         this.listaGrupoFamiliarAfiliado = listaGrupoFamiliarAfiliado;
+    }
+
+    /**
+     * @return the ubicacionConsulta
+     */
+    public Ubicacion getUbicacionConsulta() {
+        return ubicacionConsulta;
+    }
+
+    /**
+     * @param ubicacionConsulta the ubicacionConsulta to set
+     */
+    public void setUbicacionConsulta(Ubicacion ubicacionConsulta) {
+        this.ubicacionConsulta = ubicacionConsulta;
+    }
+
+    /**
+     * @return the prestadorSedeConsulta
+     */
+    public CntPrestadorSedes getPrestadorSedeConsulta() {
+        return prestadorSedeConsulta;
+    }
+
+    /**
+     * @param prestadorSedeConsulta the prestadorSedeConsulta to set
+     */
+    public void setPrestadorSedeConsulta(CntPrestadorSedes prestadorSedeConsulta) {
+        this.prestadorSedeConsulta = prestadorSedeConsulta;
     }
     
     

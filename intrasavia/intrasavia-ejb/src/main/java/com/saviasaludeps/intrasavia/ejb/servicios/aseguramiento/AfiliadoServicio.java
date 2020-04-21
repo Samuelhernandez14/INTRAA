@@ -421,17 +421,46 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
         obj.setTerminalModifica(per.getTerminalModifica());
         if(per.getPrimariaCntPrestadorSedesId() != null) {
-            obj.setPrimariaPrestadorSedesId(new CntPrestadorSedes(per.getPrimariaCntPrestadorSedesId().getId()));
+            obj.setPrimariaPrestadorSedesId(castPrestadorSedesEntidadNegocio(per.getPrimariaCntPrestadorSedesId()));
         }
-        if (per.getPrimariaCntPrestadorSedesId() != null) {
-            obj.setPortabilidadPrestadorSedesId(new CntPrestadorSedes(per.getPrimariaCntPrestadorSedesId().getId()));
+        if (per.getPortabilidadCntPrestadorSedesId()!= null) {
+            obj.setPortabilidadPrestadorSedesId(castPrestadorSedesEntidadNegocio(per.getPortabilidadCntPrestadorSedesId()));
         }
         if (per.getNacimientoUbicacionesId()!= null) {
-            obj.setNacimientoUbicacionesId(new Ubicacion(per.getNacimientoUbicacionesId().getId()));
+            obj.setNacimientoUbicacionesId(castUbicacionEntidadNegocio(per.getNacimientoUbicacionesId()));
         }
         if (per.getAfiliacionUbicacionesId()!= null) {
-            obj.setAfiliacionUbicacionesId(new Ubicacion(per.getAfiliacionUbicacionesId().getId()));
+            obj.setAfiliacionUbicacionesId(castUbicacionEntidadNegocio(per.getAfiliacionUbicacionesId()));
         }        
+        return obj;
+    }
+    
+    public static Ubicacion castUbicacionEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones per) {
+        Ubicacion obj = new Ubicacion();
+        if (per != null) {
+            obj.setId(per.getId());
+            obj.setNombre(per.getNombre());
+            obj.setTipo(per.getTipo());
+            obj.setPrefijo(per.getPrefijo());
+        }
+        return obj;
+    }
+    
+    public static CntPrestadorSedes castPrestadorSedesEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes per) {
+        CntPrestadorSedes obj = new CntPrestadorSedes();
+        if (per != null) {
+            obj.setId(Integer.SIZE);
+            obj.setCodigoPrestador(per.getCodigoPrestador());
+            obj.setNombreSede(per.getNombreSede());
+            obj.setCodigoSede(per.getCodigoSede());
+            obj.setEstadoSede(per.getEstadoSede());
+            obj.setMunicipioDivipola(per.getMunicipioDivipola());
+            obj.setClasePrestador(per.getClasePrestador());
+            obj.setCodigoHabilitacionSede(per.getCodigoHabilitacionSede());
+            obj.setNivelAtencion(per.getNivelAtencion());
+            obj.setDescEstadoSede(per.getDescEstadoSede());
+            obj.setDescClasePrestador(per.getDescClasePrestador());
+        }
         return obj;
     }
 

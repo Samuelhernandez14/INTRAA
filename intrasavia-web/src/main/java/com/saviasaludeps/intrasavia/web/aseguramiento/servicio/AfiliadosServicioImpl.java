@@ -260,5 +260,23 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         }
         
     }
+    
+    /**
+     * 
+     * @param bean 
+     */
+    @Override
+    public void consultarUbicacion(AfiliadosBean bean){
+    
+    }
+    
+    /**
+     * 
+     * @param bean 
+     */
+    @Override
+    public void consultarPrestadorSede(AfiliadosBean bean){
+    
+    }
 
 }
