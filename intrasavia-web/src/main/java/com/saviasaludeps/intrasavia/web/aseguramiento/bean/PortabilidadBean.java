@@ -9,6 +9,7 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
 import com.saviasaludeps.intrasavia.dominio.registro.Sede;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.PortabilidadServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -46,8 +47,10 @@ public class PortabilidadBean extends Url {
     private HashMap<Integer, Ubicacion> hashMapMunicipio;
     private Date fechaHastaHoy;
     private List<Ubicacion> ubicaciones;
-    private List<Sede> sedes;
+    private List<CntPrestadorSedes> listCntPrestadorSedes;
+    private List<Maestro> listaEstadosAfiliacion;
     public final static int IDENTIFICADOR_DEPARTAMENTO_POR_DEFECTO = 2;
+    public final static String IDENTIFICADOR_DIVIPOLA_POR_DEFECTO = "05001";
     
 
     public PortabilidadBean() {
@@ -190,6 +193,14 @@ public class PortabilidadBean extends Url {
         this.hashTipoPortabilidad = hashTipoPortabilidad;
     }
 
+    public List<Maestro> getListaEstadosAfiliacion() {
+        return listaEstadosAfiliacion;
+    }
+
+    public void setListaEstadosAfiliacion(List<Maestro> listaEstadosAfiliacion) {
+        this.listaEstadosAfiliacion = listaEstadosAfiliacion;
+    }
+
     public Date getFechaHastaHoy() {
         return fechaHastaHoy;
     }
@@ -222,12 +233,12 @@ public class PortabilidadBean extends Url {
         }
     }
 
-    public List<Sede> getSedes() {
-        return sedes;
+    public List<CntPrestadorSedes> getListCntPrestadorSedes() {
+        return listCntPrestadorSedes;
     }
 
-    public void setSedes(List<Sede> sedes) {
-        this.sedes = sedes;
+    public void setListCntPrestadorSedes(List<CntPrestadorSedes> listCntPrestadorSedes) {
+        this.listCntPrestadorSedes = listCntPrestadorSedes;
     }
     
     public String getTipoDocumento(Integer id) {

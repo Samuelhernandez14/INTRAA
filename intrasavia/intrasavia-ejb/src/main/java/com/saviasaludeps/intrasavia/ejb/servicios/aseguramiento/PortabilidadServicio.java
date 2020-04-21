@@ -9,8 +9,10 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
+import com.saviasaludeps.intrasavia.ejb.utilidades.Util;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.PortabilidadRemoto;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import javax.ejb.Local;
@@ -52,16 +54,16 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
                             strQuery.append(" and a.asegAfiliadosId.numeroDocumento = :numeroDocumento");
                             break;
                         case "asegAfiliadosId.primerNombre":
-                            strQuery.append(" and a.asegAfiliadosId.primerNombre = :primerNombre");
+                            strQuery.append(" and a.asegAfiliadosId.primerNombre LIKE :primerNombre");
                             break;
                         case "asegAfiliadosId.segundoNombre":
-                            strQuery.append(" and a.asegAfiliadosId.segundoNombre = :segundoNombre");
+                                strQuery.append(" and a.asegAfiliadosId.segundoNombre LIKE :segundoNombre");
                             break;
                         case "asegAfiliadosId.primerApellido":
-                            strQuery.append(" and a.asegAfiliadosId.primerApellido = :primerApellido");
+                            strQuery.append(" and a.asegAfiliadosId.primerApellido LIKE :primerApellido");
                             break;
                         case "asegAfiliadosId.segundoApellido":
-                            strQuery.append(" and a.asegAfiliadosId.segundoApellido = :segundoApellido");
+                            strQuery.append(" and a.asegAfiliadosId.segundoApellido LIKE :segundoApellido");
                             break;
                         case "asegAfiliadosId.genero":
                             strQuery.append(" and a.asegAfiliadosId.genero = :genero");
@@ -88,37 +90,37 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "id":
-                            query.setParameter("id", e.getValue());
+                            query.setParameter("id", Integer.parseInt(e.getValue().toString()));
                             break;
                         case "estadoPortabilidad":
                             query.setParameter("estadoPortabilidad", e.getValue());
                             break;
                         case "asegAfiliadosId.maeTipoDocumentoId":
-                            query.setParameter("maeTipoDocumentoId", e.getValue());
+                            query.setParameter("maeTipoDocumentoId", Integer.parseInt(e.getValue().toString()));
                             break;
                         case "asegAfiliadosId.numeroDocumento":
                             query.setParameter("numeroDocumento", e.getValue());
                             break;
                         case "asegAfiliadosId.primerNombre":
-                            query.setParameter("primerNombre", e.getValue());
+                            query.setParameter("primerNombre", "'%" + e.getValue() + "%'");
                             break;
                         case "asegAfiliadosId.segundoNombre":
-                            query.setParameter("segundoNombre", e.getValue());
+                            query.setParameter("segundoNombre", "'%" + e.getValue() + "%'");
                             break;
                         case "asegAfiliadosId.primerApellido":
-                            query.setParameter("primerApellido", e.getValue());
+                            query.setParameter("primerApellido", "'%" + e.getValue() + "%'");
                             break;
                         case "asegAfiliadosId.segundoApellido":
-                            query.setParameter("segundoApellido", e.getValue());
+                            query.setParameter("segundoApellido", "'%" + e.getValue() + "%'");
                             break;
                         case "asegAfiliadosId.genero":
                             query.setParameter("genero", e.getValue());
                             break;
                         case "periodoInicial":
-                            query.setParameter("periodoInicial", e.getValue());
+                            query.setParameter("periodoInicial", Util.calcularEdad((Date) e.getValue()));
                             break;
                         case "periodoFinal":
-                            query.setParameter("periodoFinal", e.getValue());
+                            query.setParameter("periodoFinal", Util.calcularEdad((Date) e.getValue()));
                             break;
                         case "tipoPortabilidad":
                             query.setParameter("tipoPortabilidad", e.getValue());

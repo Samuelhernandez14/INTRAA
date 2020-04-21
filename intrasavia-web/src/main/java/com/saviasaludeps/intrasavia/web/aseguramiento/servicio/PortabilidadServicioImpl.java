@@ -9,6 +9,7 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.PortabilidadRemoto;
+import com.saviasaludeps.intrasavia.negocio.aseguramiento.PrestadoresRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.SedeRemoto;
 import com.saviasaludeps.intrasavia.web.aseguramiento.bean.AfiliadosBean;
 import com.saviasaludeps.intrasavia.web.aseguramiento.bean.PortabilidadBean;
@@ -38,8 +39,8 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
         return (UbicacionRemoto) RemotoEJB.getEJBRemoto(("UbicacionServicio"), UbicacionRemoto.class.getName());
     }
     
-    private SedeRemoto getSedeRemoto() throws  Exception {
-        return (SedeRemoto) RemotoEJB.getEJBRemoto(("SedeServicio"), UbicacionRemoto.class.getName());
+    private PrestadoresRemoto getPrestadoresRemoto() throws Exception {
+        return (PrestadoresRemoto) RemotoEJB.getEJBRemoto("PrestadoresServicio", PrestadoresRemoto.class.getName());
     }
 
     @Override
@@ -62,7 +63,8 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
             bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_DOCUMENTO));
             bean.setHashMapMunicipio(getUbicacionRemoto().consultarMunicipios());
             bean.setUbicaciones(getUbicacionRemoto().consultarHijosSegunIdPadreCobertura(PortabilidadBean.IDENTIFICADOR_DEPARTAMENTO_POR_DEFECTO));
-//            bean.setSedes(getSedeRemoto().consultarTodas(bean.getConexion().getEmpresa().getId()));
+            bean.setListCntPrestadorSedes(getPrestadoresRemoto().consultarListaSedes(PortabilidadBean.IDENTIFICADOR_DIVIPOLA_POR_DEFECTO));
+            bean.setListaEstadosAfiliacion(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_ESTADO_AFILIACION));
             bean.setHashEstadoPortabilidad(new HashMap<Integer, String>());            
             bean.getHashEstadoPortabilidad().put(1, "En Trámite");
             bean.getHashEstadoPortabilidad().put(2, "Aprobada");
