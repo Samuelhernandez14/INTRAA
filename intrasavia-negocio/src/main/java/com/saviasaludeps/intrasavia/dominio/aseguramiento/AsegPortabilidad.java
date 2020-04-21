@@ -50,7 +50,7 @@ public class AsegPortabilidad extends Auditoria {
     private Date fechaHoraModifica;
     private String terminalModifica;
     private AsegAfiliados asegAfiliadosId;
-    private CntPrestadorSedes prestadorSedesId;
+    private CntPrestadorSedes cntPrestadorSedesId;
     private Ubicacion ubicacionesId;
 
     public AsegPortabilidad() {
@@ -263,12 +263,12 @@ public class AsegPortabilidad extends Auditoria {
         this.asegAfiliadosId = asegAfiliadosId;
     }
 
-    public CntPrestadorSedes getPrestadorSedesId() {
-        return prestadorSedesId;
+    public CntPrestadorSedes getCntPrestadorSedesId() {
+        return cntPrestadorSedesId;
     }
 
-    public void setPrestadorSedesId(CntPrestadorSedes prestadorSedesId) {
-        this.prestadorSedesId = prestadorSedesId;
+    public void setCntPrestadorSedesId(CntPrestadorSedes cntPrestadorSedesId) {
+        this.cntPrestadorSedesId = cntPrestadorSedesId;
     }
 
     public Ubicacion getUbicacionesId() {
