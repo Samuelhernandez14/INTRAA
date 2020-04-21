@@ -16,6 +16,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
+import com.saviasaludeps.intrasavia.negocio.aseguramiento.PortabilidadRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.PrestadoresRemoto;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -40,6 +41,10 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     
     private PrestadoresRemoto getPrestadoresRemoto() throws Exception {
         return (PrestadoresRemoto) RemotoEJB.getEJBRemoto("PrestadoresServicio", PrestadoresRemoto.class.getName());
+    }
+    
+    private PortabilidadRemoto getPortabilidadRemoto() throws Exception {
+        return (PortabilidadRemoto) RemotoEJB.getEJBRemoto("PortabilidadServicio", PortabilidadRemoto.class.getName());
     }
     
     // pendiente completar
@@ -103,6 +108,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             bean.setObjeto(getAfiliadoRemoto().consultar(bean.getObjeto().getId()));
             //obtenemos la información adicional a cargar para el afiliado
             bean.setListaGrupoFamiliarAfiliado(getAfiliadoRemoto().consultarGrupoFamiliar(bean.getObjeto().getMaeTipoDocumentoCfId(),bean.getObjeto().getNumeroDocumentoCf()));
+            bean.setListaPortabilidadAfiliado(getPortabilidadRemoto().consultarPorAfiliado(bean.getObjeto().getId()));
             
         } catch (Exception e) {
             bean.addError(e.getMessage());

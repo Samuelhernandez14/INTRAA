@@ -547,11 +547,6 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         return per;
     }
 
-    @Override
-    public List<AsegRadicadoNovedades> consultarHistorialNovedad(ParamConsulta paramConsulta) throws java.lang.Exception {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
-    }
-    
     //funciones utliidad
     
     public String retornarConector(int i) {

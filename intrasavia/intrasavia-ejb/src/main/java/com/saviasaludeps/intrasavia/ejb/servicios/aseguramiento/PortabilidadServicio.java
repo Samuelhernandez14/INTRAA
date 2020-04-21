@@ -5,8 +5,10 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.PortabilidadRemoto;
@@ -298,7 +300,65 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
                     per.getAsegAfiliadosId().getMaeTipoDocumentoId(), per.getAsegAfiliadosId().getNumeroDocumento()));
         }
         
+        if(per.getUbicacionesId()!= null) {
+            asegPortabilidad.setUbicacionesId(castUbicacionEntidadNegocio(per.getUbicacionesId()));
+        }
+        if(per.getCntPrestadorSedesId() != null) {
+            asegPortabilidad.setCntPrestadorSedesId(castPrestadorSedesEntidadNegocio(per.getCntPrestadorSedesId()));
+        }
+        
         return asegPortabilidad;
+    }
+    
+    public static Ubicacion castUbicacionEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones per) {
+        Ubicacion obj = new Ubicacion();
+        if (per != null) {
+            obj.setId(per.getId());
+            obj.setNombre(per.getNombre());
+            obj.setTipo(per.getTipo());
+            obj.setPrefijo(per.getPrefijo());
+        }
+        return obj;
+    }
+    
+    public static CntPrestadorSedes castPrestadorSedesEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes per) {
+        CntPrestadorSedes obj = new CntPrestadorSedes();
+        if (per != null) {
+            obj.setId(Integer.SIZE);
+            obj.setCodigoPrestador(per.getCodigoPrestador());
+            obj.setNombreSede(per.getNombreSede());
+            obj.setCodigoSede(per.getCodigoSede());
+            obj.setEstadoSede(per.getEstadoSede());
+            obj.setMunicipioDivipola(per.getMunicipioDivipola());
+            obj.setClasePrestador(per.getClasePrestador());
+            obj.setCodigoHabilitacionSede(per.getCodigoHabilitacionSede());
+            obj.setNivelAtencion(per.getNivelAtencion());
+            obj.setDescEstadoSede(per.getDescEstadoSede());
+            obj.setDescClasePrestador(per.getDescClasePrestador());
+        }
+        return obj;
+    }
+
+    @Override
+    public List<AsegPortabilidad> consultarPorAfiliado(int id) throws java.lang.Exception {
+        List<AsegPortabilidad> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM AsegPortabilidad a "
+                    + " WHERE a.asegAfiliadosId.id = " + id
+                    + " ORDER BY a.fechaHoraCrea DESC";
+            List<com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad> list = getEntityManager().createQuery(strQuery)
+                    .getResultList();
+            for (com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
     }
 
 }
