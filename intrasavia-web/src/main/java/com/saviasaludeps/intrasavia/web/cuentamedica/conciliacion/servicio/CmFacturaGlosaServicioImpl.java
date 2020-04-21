@@ -71,7 +71,6 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                 case Url.ACCION_CREAR:              
                     break;
                 case Url.ACCION_GUARDAR:    
-                    guardarRespuesta(bean);
                     break;
                 case Url.ACCION_EDITAR:                   
                     break;
@@ -79,30 +78,31 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                     break;
                 case Url.ACCION_BORRAR:
                     break;
+                case CmFacturaGlosaBean.ACCION_LISTAR_GLOSA_RESPUESTA:
+                    listarGlosaRespuesta(bean);
+                    break;
+                case CmFacturaGlosaBean.ACCION_LISTAR_RESPUESTA_DETALLES:
+                    listarGlosaRespuestaDetalles(bean);
+                    break;
+                case CmFacturaGlosaBean.ACCION_LISTAR_DETALLES:
+                    listarDetalles(bean);
+                    break;
                 case Url.ACCION_ADICIONAL_1:   
                     switch (bean.getDoAccion()) {
                             case Url.ACCION_VER:
                               verFactura(bean);
                             break;
-                            case Url.ACCION_LISTAR:
-                              listarDetalles(bean);
-                            break;                    
-                            case CmFacturaGlosaBean.ACCION_LISTAR_GLOSA_RESPUESTA:
-                              listarGlosaRespuesta(bean);
-                            break;
-                            case CmFacturaGlosaBean.ACCION_LISTAR_GLOSA_RESPUESTA_DETALLE:
-                              listarGlosaRespuestaDetalles(bean);
-                            break;
                     }
                     break;
                 case Url.ACCION_ADICIONAL_2:
                     switch (bean.getDoAccion()) {
-                          case Url.ACCION_LISTAR:
-                              verGlosas(bean);
+                        case Url.ACCION_VER:
+                              verFactura(bean);
                             break;
-                            case Url.ACCION_VER:
-                              verRespuestasGlosa(bean);
+                        case Url.ACCION_GUARDAR:    
+                              guardarRespuesta(bean);
                             break;
+             
                     }
                     break;
                 case Url.ACCION_ADICIONAL_3:

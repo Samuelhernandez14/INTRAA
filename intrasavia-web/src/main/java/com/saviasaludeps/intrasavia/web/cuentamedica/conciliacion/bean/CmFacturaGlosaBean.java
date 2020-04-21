@@ -54,13 +54,12 @@ public final class CmFacturaGlosaBean extends Url {
     
     private Date fechaMaximaCalendario;
     
- 
-    
+
     public static int TIPO_CAMPO_VALOR_PAGADO_EPS = 1;
     
-    public static final char ACCION_LISTAR_GLOSA_RESPUESTA = 'O';
-    public static final char ACCION_LISTAR_GLOSA_RESPUESTA_DETALLE = 'P';
-    public static final char ACCION_LISTAR_TODOS_SERVICIOS = 'Q';
+    public static final char ACCION_LISTAR_GLOSA_RESPUESTA = 'U';
+    public static final char ACCION_LISTAR_RESPUESTA_DETALLES = 'W';
+    public static final char ACCION_LISTAR_DETALLES = 'X';
     
     private boolean seleccionarTodosDetalles;
   
@@ -254,17 +253,11 @@ public final class CmFacturaGlosaBean extends Url {
     }
     
  
-    
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
         procesoFinal();
     }
     
-    public void refrescarDetalles() {
-        super.setAccion(Url.ACCION_ADICIONAL_1);
-        super.setDoAccion(ACCION_LISTAR);
-        getCmFacturaGlosaServicio().Accion(this);
-    }
 
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
@@ -272,16 +265,19 @@ public final class CmFacturaGlosaBean extends Url {
         procesoFinal();
     }
     
+    public void refrescarDetalles() {
+        super.setAccion(ACCION_LISTAR_DETALLES);
+        getCmFacturaGlosaServicio().Accion(this);
+    }
+    
     public void refrescarGlosaRespuesta() {
-        super.setAccion(Url.ACCION_ADICIONAL_1);
-        super.setDoAccion(ACCION_LISTAR_GLOSA_RESPUESTA);
+        super.setAccion(ACCION_LISTAR_GLOSA_RESPUESTA);
         getCmFacturaGlosaServicio().Accion(this);
         procesoFinal();
     }
     
     public void refrescarGlosaRespuestaDetalle() {
-        super.setAccion(Url.ACCION_ADICIONAL_1);
-        super.setDoAccion(ACCION_LISTAR_GLOSA_RESPUESTA_DETALLE);
+        super.setAccion(ACCION_LISTAR_RESPUESTA_DETALLES);
         getCmFacturaGlosaServicio().Accion(this);
         procesoFinal();
     }
@@ -301,7 +297,7 @@ public final class CmFacturaGlosaBean extends Url {
     
     public void verGestionarGlosas(int _idFactura) {
         getObjeto().setId(_idFactura);   
-        super.setAccion(ACCION_ADICIONAL_1);
+        super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_VER);
         setSeleccionarTodosDetalles(false);
         super.getParamConsulta().setParametroConsulta3(_idFactura);
@@ -319,8 +315,7 @@ public final class CmFacturaGlosaBean extends Url {
     
     public void verRespuestaDestallesGlosa(int _idGlosaRespuesta) {
         super.getParamConsulta().setParametroConsulta4(_idGlosaRespuesta);
-        super.setAccion(ACCION_ADICIONAL_1);
-        super.setDoAccion(ACCION_LISTAR_GLOSA_RESPUESTA_DETALLE);
+        super.setAccion(ACCION_LISTAR_RESPUESTA_DETALLES);
         getCmFacturaGlosaServicio().Accion(this);
         inicializarTablaGlosaRespuestaDetalles( );
         RequestContext.getCurrentInstance().reset("frmVerGlosaRespuesas");
@@ -347,7 +342,7 @@ public final class CmFacturaGlosaBean extends Url {
              respuestaDetalle.setValorAceptadoIpsPrecalculado(BigDecimal.ZERO);
              respuestaDetalle.setValorPagadoEpsPrecalculado(BigDecimal.ZERO);
              respuestaDetalle.setValorFacturadoPrecalculado(BigDecimal.ZERO);
-             respuestaDetalle.setValorPendientePrecalculado(BigDecimal.ZERO);
+             respuestaDetalle.setValorPendienteActualPrecalculado(BigDecimal.ZERO);
                       
             for (CmDetalle detallesSeleccionado : detallesSeleccionados) {
                 respuestaDetalle.setValorAceptadoIpsPrecalculado( 
@@ -365,9 +360,9 @@ public final class CmFacturaGlosaBean extends Url {
                                   add(detallesSeleccionado.getValorFacturado()).
                                           setScale(4, RoundingMode.HALF_UP)
                                 );
-                respuestaDetalle.setValorPendientePrecalculado(
-                                 respuestaDetalle.getValorPendientePrecalculado().
-                                 add(detallesSeleccionado.getValorPendiente()).
+                respuestaDetalle.setValorPendienteActualPrecalculado(
+                                 respuestaDetalle.getValorPendienteActualPrecalculado().
+                                 add(detallesSeleccionado.getValorPendienteActual()).
                                          setScale(4, RoundingMode.HALF_UP)
                                );
                 
@@ -396,13 +391,14 @@ public final class CmFacturaGlosaBean extends Url {
          if( validacionProceso ){
              valorSumaReponder =  valorSumaReponder.add(valorIPS).
                                   add(valorEPS).setScale(4, RoundingMode.HALF_UP);     
-            if( valorSumaReponder.compareTo(respuestaGlosa.getValorPendientePrecalculado()) > 0 ){
-               this.addError("La sumatora de los valores ingresados no debe superar el Valor suma pendiente.");
+            if( valorSumaReponder.compareTo(respuestaGlosa.getValorPendienteActualPrecalculado()) > 0 ){
+               this.addError("La sumatora de los valores ingresados no debe superar el Valor suma pendiente actual.");
                validacionProceso = false;
             }    
          }
          
          if (validacionProceso) {
+             super.setAccion(ACCION_ADICIONAL_2);
              super.setAccion(ACCION_GUARDAR);
              getCmFacturaGlosaServicio().Accion(this);
          }
@@ -434,7 +430,7 @@ public final class CmFacturaGlosaBean extends Url {
         MathContext mc  = new MathContext(4);
         CmGlosaRespuestaDetalle respuesta  =  this.getObjeto().getCmGlosaRespuestaDetalle();  
 
-        BigDecimal valorLimite =  respuesta.getValorPendientePrecalculado();
+        BigDecimal valorLimite =  respuesta.getValorPendienteActualPrecalculado();
         BigDecimal valorPropuesto  = ( TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo ) ? 
                                        respuesta.getValorPagadoEps() : 
                                        respuesta.getValorAceptadoIps();
@@ -476,7 +472,7 @@ public final class CmFacturaGlosaBean extends Url {
                                 respuesta.getPorcentajePagadoEps() :
                                 respuesta.getPorcentajeAceptadoIps();
         
-        BigDecimal valorLimite = respuesta.getValorPendientePrecalculado();
+        BigDecimal valorLimite = respuesta.getValorPendienteActualPrecalculado();
         
         if( porcentaje != null && valorLimite != null && !porcentaje.equals(new BigDecimal(BigInteger.ZERO)) ){
             BigDecimal promedio = porcentaje.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
@@ -511,13 +507,22 @@ public final class CmFacturaGlosaBean extends Url {
                 case Url.ACCION_LISTAR:
                     crearLog(getObjeto().toString());
                     break;
-                case Url.ACCION_ADICIONAL_2:
+                case Url.ACCION_ADICIONAL_1:
                     switch (getDoAccion()) {
-                        case Url.ACCION_LISTAR:
-                            crearLog("Buscar Glosas", "Lista de glosas");
+                            case Url.ACCION_VER:
+                            crearLog("Ver facturas", "Ver factura");
                             break;
                         case Url.ACCION_CREAR:
                             crearLog("Crear Gestión", "Creación de Registro");
+                            break;
+                    }
+                 case Url.ACCION_ADICIONAL_2:
+                    switch (getDoAccion()) {
+                        case Url.ACCION_VER:
+                            crearLog("Ver facturas", "Ver factura");
+                            break;
+                        case Url.ACCION_GUARDAR:
+                            crearLog("Guardar Respuseta Glosa", "Guardar glosa");
                             break;
                     }
                     break;
