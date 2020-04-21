@@ -51,6 +51,8 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "CmFacturas.findByEstadoFactura", query = "SELECT c FROM CmFacturas c WHERE c.estadoFactura = :estadoFactura")
     , @NamedQuery(name = "CmFacturas.findByMultiusuario", query = "SELECT c FROM CmFacturas c WHERE c.multiusuario = :multiusuario")
     , @NamedQuery(name = "CmFacturas.findByValorInicialGlosa", query = "SELECT c FROM CmFacturas c WHERE c.valorInicialGlosa = :valorInicialGlosa")
+    , @NamedQuery(name = "CmFacturas.findByValorPendienteActual", query = "SELECT c FROM CmFacturas c WHERE c.valorPendienteActual = :valorPendienteActual")
+    , @NamedQuery(name = "CmFacturas.findByUsuarioGestiona", query = "SELECT c FROM CmFacturas c WHERE c.usuarioGestiona = :usuarioGestiona")
     , @NamedQuery(name = "CmFacturas.findByUsuarioCrea", query = "SELECT c FROM CmFacturas c WHERE c.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "CmFacturas.findByTerminalCrea", query = "SELECT c FROM CmFacturas c WHERE c.terminalCrea = :terminalCrea")
     , @NamedQuery(name = "CmFacturas.findByFechaHoraCrea", query = "SELECT c FROM CmFacturas c WHERE c.fechaHoraCrea = :fechaHoraCrea")
@@ -122,6 +124,11 @@ public class CmFacturas implements Serializable {
     @NotNull
     @Column(name = "valor_inicial_glosa")
     private BigDecimal valorInicialGlosa;
+    @Column(name = "valor_pendiente_actual")
+    private BigDecimal valorPendienteActual;
+    @Size(max = 45)
+    @Column(name = "usuario_gestiona")
+    private String usuarioGestiona;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 45)
@@ -154,8 +161,6 @@ public class CmFacturas implements Serializable {
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Empresas empresasId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmFacturasId")
-    private List<CmGlosaRespuestas> cmGlosaRespuestasList;
 
     public CmFacturas() {
     }
@@ -287,6 +292,22 @@ public class CmFacturas implements Serializable {
         this.valorInicialGlosa = valorInicialGlosa;
     }
 
+    public BigDecimal getValorPendienteActual() {
+        return valorPendienteActual;
+    }
+
+    public void setValorPendienteActual(BigDecimal valorPendienteActual) {
+        this.valorPendienteActual = valorPendienteActual;
+    }
+
+    public String getUsuarioGestiona() {
+        return usuarioGestiona;
+    }
+
+    public void setUsuarioGestiona(String usuarioGestiona) {
+        this.usuarioGestiona = usuarioGestiona;
+    }
+
     public String getUsuarioCrea() {
         return usuarioCrea;
     }
@@ -358,15 +379,6 @@ public class CmFacturas implements Serializable {
 
     public void setEmpresasId(Empresas empresasId) {
         this.empresasId = empresasId;
-    }
-
-    @XmlTransient
-    public List<CmGlosaRespuestas> getCmGlosaRespuestasList() {
-        return cmGlosaRespuestasList;
-    }
-
-    public void setCmGlosaRespuestasList(List<CmGlosaRespuestas> cmGlosaRespuestasList) {
-        this.cmGlosaRespuestasList = cmGlosaRespuestasList;
     }
 
     @Override
