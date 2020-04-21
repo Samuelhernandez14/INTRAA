@@ -295,7 +295,8 @@
                                     </h:outputText>
                                     </p:column>
                                 <p:column  headerText="Observación" sortBy="#{obj.observacion}">
-                                        <h:outputText value="#{obj.observacion}" title="#{obj.observacion}"/>
+                                        <h:outputText value="#{obj.observacionCorto}" />
+                                        <p:commandButton actionListener="#{cmFacturaGlosaBean.mostrarMensaje(obj.observacion)}" icon="ui-icon-comment" title="Ver completo"/>
                                     </p:column>
                             </p:dataTable>                             
                         </p:panel>
@@ -362,12 +363,13 @@
                                      <h:outputText value="#{obj.estadoSincronizacion}" title="#{obj.estadoSincronizacion}"/>
                                  </p:column>
                                  <p:column  headerText="Observación" sortBy="#{obj.observacion}">
-                                     <h:outputText value="#{obj.observacion}" title="#{obj.observacion}"/>
+                                     <h:outputText value="#{obj.observacionCorto}" />
+                                     <p:commandButton actionListener="#{cmFacturaGlosaBean.mostrarMensaje(obj.observacion)}" icon="ui-icon-comment" title="Ver completo"/> 
                                  </p:column>
                                  <p:column  headerText="Fecha hora creación" sortBy="#{obj.fechaHoraCrea}">
                                      <h:outputText value="#{obj.fechaHoraCrea}" title="#{obj.fechaHoraCrea}"/>
                                  </p:column>
-                            </p:dataTable>                             
+                            </p:dataTable>  
                         </p:panel>
 
                         <p:panelGrid  style="width:100%;margin:10px 0px">
@@ -429,20 +431,28 @@
                             </p:panelGrid> 
                         </p:panel>
                               
-                        <p:panel id="pDetalles" header="Servicios" style="margin-bottom:10px;">                               
-                            <p:dataTable var="obj" value="#{cmFacturaGlosaBean.lazyDetalles}" paginator="true" 
-                                            rows="#{cmFacturaConciliacionBean.tamanoPagina}" 
+                        <p:panel id="pDetalles" header="Servicios" style="margin-bottom:10px;">   
+                             <p:outputLabel value="Seleccionar todos los servicios de la factura : "  />
+                            <p:inputSwitch value="#{cmFacturaGlosaBean.seleccionarTodosDetalles}" onLabel="No" offLabel="Si" >
+                                    <p:ajax onstart="if (PF('tablaWidgetDetalles').getSelectedRowsCount() == 0) PF('tablaWidgetDetalles').selectAllRows(); else PF('tablaWidgetDetalles').unselectAllRows();" />        
+                            </p:inputSwitch>
+                           
+                            <p:dataTable var="obj" value="#{cmFacturaGlosaBean.lazyDetalles}" paginator="true"                
+                                             rows="#{cmFacturaConciliacionBean.tamanoPagina}" 
                                              emptyMessage="No se encontraron registros"
                                              selection="#{cmFacturaGlosaBean.registrosDetallesSelected}"
                                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                                             rowsPerPageTemplate="1,10,30,50,100"  lazy="true"
                                              widgetVar="tablaWidgetDetalles"
                                              scrollable="true"
                                              scrollWidth="100%"
-                                             rowKey="#{obj.id}" >
-                                
-                              <p:column selectionMode="multiple" style="text-align: center;" />
+                                             reflow="true"
+                                             id="tablaDetalles"
+                                             rowKey="#{obj.id}" style="margin-top: 10px;">
+                                                              
+                              <p:ajax event="page" update="frmGestionarGlosas:tablaDetalles"  listener="#{cmFacturaGlosaBean.seleccionarTodos}"  />
+                              <p:column selectionMode="multiple" style="text-align: center;"  />
                                         
                               <p:column  headerText="Id descripción" sortBy="#{obj.id}">
                                   <h:outputText value="#{obj.id}" title="#{obj.id}"/>
@@ -491,7 +501,8 @@
                                     </h:outputText>
                                     </p:column>
                                 <p:column  headerText="Observación" sortBy="#{obj.observacion}">
-                                        <h:outputText value="#{obj.observacion}" title="#{obj.observacion}"/>
+                                        <h:outputText value="#{obj.observacionCorto}" />
+                                        <p:commandButton actionListener="#{cmFacturaGlosaBean.mostrarMensaje(obj.observacion)}" icon="ui-icon-comment" title="Ver completo"/>       
                                 </p:column>
                             </p:dataTable>
                             <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
@@ -561,7 +572,8 @@
                                      <h:outputText value="#{obj.estadoSincronizacion}" title="#{obj.estadoSincronizacion}"/>
                                  </p:column>
                                  <p:column  headerText="Observación" sortBy="#{obj.observacion}">
-                                     <h:outputText value="#{obj.observacion}" title="#{obj.observacion}"/>
+                                     <h:outputText value="#{obj.observacionCorto}" />
+                                     <p:commandButton actionListener="#{cmFacturaGlosaBean.mostrarMensaje(obj.observacion)}" icon="ui-icon-comment" title="Ver completo"/>               
                                  </p:column>
                                  <p:column  headerText="Fecha hora creación" sortBy="#{obj.fechaHoraCrea}">
                                      <h:outputText value="#{obj.fechaHoraCrea}" title="#{obj.fechaHoraCrea}"/>
@@ -689,7 +701,8 @@
                                     </h:outputText>
                                     </p:column>
                                 <p:column  headerText="Observación">
-                                        <h:outputText value="#{obj.observacion}" title="#{obj.observacion}"/>
+                                       <h:outputText value="#{obj.observacionCorto}" />
+                                       <p:commandButton actionListener="#{cmFacturaGlosaBean.mostrarMensaje(obj.observacion)}" icon="ui-icon-comment" immediate="true" title="Ver completo"/>   
                                     </p:column>
                             </p:dataTable>
                         </p:panel>
@@ -909,7 +922,8 @@
                                         <h:outputText value="#{obj.fechaHoraCrea}" title="#{obj.fechaHoraCrea}"/>
                                 </p:column>
                                 <p:column  headerText="Observación" sortBy="#{obj.observacion}">
-                                        <h:outputText value="#{obj.observacion}" title="#{obj.observacion}"/>
+                                    <h:outputText value="#{obj.observacionCorto}" />
+                                    <p:commandButton actionListener="#{cmFacturaGlosaBean.mostrarMensaje(obj.observacion)}" icon="ui-icon-comment" title="Ver completo"/>                                
                                 </p:column>
                             </p:dataTable>                             
                         </p:panel>
@@ -928,6 +942,23 @@
                 </p:scrollPanel> 
             </p:dialog>
             
+            <p:dialog header="Observación" widgetVar="dlgMsg" minHeight="50" appendTo="@(body)" modal="true"  width="80%" dynamic="true">           
+                <h:form id="frmObservacion">          
+                    <h:outputText id="mensaje" value="#{cmFacturaGlosaBean.mensaje}" />
+                    <p:panelGrid  style="width:100%;margin:10px 0px">
+                          <f:facet name="footer">
+                              <p:row>
+                                  <p:column style="text-align: center">
+                                      <h:panelGroup style="display:block; text-align:center;">
+                                          <p:commandButton value="Salir" type="button" onclick="PF('dlgMsg').hide()" immediate="true"/>
+                                      </h:panelGroup>
+                                  </p:column>
+                              </p:row>
+                          </f:facet>
+                      </p:panelGrid>
+                </h:form>
+            </p:dialog>
+
         </center>
     </ui:define>
 </ui:composition>
