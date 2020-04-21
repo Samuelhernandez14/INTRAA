@@ -58,6 +58,11 @@ public final class CmFacturaGlosaBean extends Url {
     
     public static final char ACCION_LISTAR_GLOSA_RESPUESTA = 'O';
     public static final char ACCION_LISTAR_GLOSA_RESPUESTA_DETALLE = 'P';
+    public static final char ACCION_LISTAR_TODOS_SERVICIOS = 'Q';
+    
+    private boolean seleccionarTodosDetalles;
+  
+    private String mensaje;
 
     public CmFacturaGlosaBean() {
         this.objeto = new CmFactura();
@@ -230,6 +235,24 @@ public final class CmFacturaGlosaBean extends Url {
         this.cmGlosaRespuesta = cmGlosaRespuesta;
     }
     
+    public boolean isSeleccionarTodosDetalles() {
+        return seleccionarTodosDetalles;
+    }
+
+    public void setSeleccionarTodosDetalles(boolean seleccionarTodosDetalles) {
+        this.seleccionarTodosDetalles = seleccionarTodosDetalles;
+    }
+
+    public String getMensaje() {
+        return mensaje;
+    }
+
+    public void setMensaje(String mensaje) {
+        this.mensaje = mensaje;
+    }
+    
+ 
+    
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
         procesoFinal();
@@ -307,6 +330,10 @@ public final class CmFacturaGlosaBean extends Url {
         
         List<CmDetalle> detallesSeleccionados = getRegistrosDetallesSelected();
         
+        if( isSeleccionarTodosDetalles() ){
+          detallesSeleccionados = this.getObjeto().getListaCmDetalles();
+        }
+        
         if( detallesSeleccionados.isEmpty() ){
             this.addError("Para realizar la operación debe seleccionar servicios");
         } else {
@@ -341,7 +368,8 @@ public final class CmFacturaGlosaBean extends Url {
                                );
                 
             }
-            RequestContext.getCurrentInstance().reset("frmRespuestaGlosas");
+            RequestContext.getCurrentInstance().reset("dialogoRespuestaGlosas");
+            RequestContext.getCurrentInstance().update("dialogoRespuestaGlosas");
             RequestContext.getCurrentInstance().update("frmRespuestaGlosas");
             RequestContext.getCurrentInstance().execute("PF('dialogoRespuestaGlosas').show()");
         }
@@ -455,8 +483,6 @@ public final class CmFacturaGlosaBean extends Url {
             respuesta.setValorAceptadoIps(valorFinal);
         }
     }
-     
-   
     
     public void verGlosas(int _id) {
         getObjeto().setId(_id);
@@ -613,5 +639,20 @@ public final class CmFacturaGlosaBean extends Url {
     public void habilitarBusquedaUsuarioMultiple(){
         RequestContext.getCurrentInstance().reset("frmGlosas");
         RequestContext.getCurrentInstance().update("frmGlosas"); 
+    }
+    
+    public void seleccionarTodos(){
+        if (isSeleccionarTodosDetalles()) {
+            RequestContext.getCurrentInstance().execute("PF('tablaWidgetDetalles').selectAllRows();");
+        } else {
+            RequestContext.getCurrentInstance().execute("PF('tablaWidgetDetalles').unselectAllRows();");
+        }
+    }
+    
+    public void mostrarMensaje(String mensaje) {
+        setMensaje(mensaje);
+        RequestContext.getCurrentInstance().reset("frmObservacion");
+        RequestContext.getCurrentInstance().update("frmObservacion");
+        RequestContext.getCurrentInstance().execute("PF('dlgMsg').show();");
     }
 }

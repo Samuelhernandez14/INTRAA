@@ -82,7 +82,7 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                 case Url.ACCION_ADICIONAL_1:   
                     switch (bean.getDoAccion()) {
                             case Url.ACCION_VER:
-                              ver(bean);
+                              verFactura(bean);
                             break;
                             case Url.ACCION_LISTAR:
                               listarDetalles(bean);
@@ -154,15 +154,15 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
     }
     
      
-     private void verRespuestasGlosa(CmFacturaGlosaBean bean) {
+    private void verRespuestasGlosa(CmFacturaGlosaBean bean) {
         try {
             bean.setObjeto( getCmFacturaGlosaRemoto().consultar(bean.getObjeto().getId()) );
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
-     
-    private void ver(CmFacturaGlosaBean bean) {
+         
+    private void verFactura(CmFacturaGlosaBean bean) {
         try {
             bean.setObjeto( getCmFacturaGlosaRemoto().consultar(bean.getObjeto().getId()) );
         } catch (Exception e) {
