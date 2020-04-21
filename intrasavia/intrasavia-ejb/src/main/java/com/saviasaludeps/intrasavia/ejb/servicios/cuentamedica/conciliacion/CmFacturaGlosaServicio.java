@@ -86,13 +86,13 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
                             strQuery += " AND cmf.regimen = '" + e.getValue() + "' ";
                             break;
                         case "valorFactura":
-                            strQuery += " AND cmf.valorFactura = " + e.getValue() + "%' ";
+                            strQuery += " AND cmf.valorFactura  LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "valorInicialGlosa":
-                            strQuery += " AND cmf.valorInicialGlosa = " + e.getValue() + "%' ";
+                            strQuery += " AND cmf.valorInicialGlosa LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "valorPendienteGlosa":
-                            strQuery += " AND cmf.cmGlosasList.valorPendiente = " + e.getValue() + " ";
+                            strQuery += " AND cmf.cmGlosasList.valorPendiente LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "estadoFactura":
                             strQuery += " AND cmf.estadoFactura = '" + e.getValue() + "' ";
@@ -172,7 +172,7 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
                             strQuery += " AND cmf.valorInicialGlosa LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "valorPendienteGlosa":
-                            strQuery += " AND cmf.cmGlosasList.valorPendiente = " + e.getValue() + " ";
+                            strQuery += " AND cmf.cmGlosasList.valorPendiente LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "estadoFactura":
                             strQuery += " AND cmf.estadoFactura = '" + e.getValue() + "' ";
