@@ -35,6 +35,8 @@ public class CmFactura extends Auditoria {
     private String documentoMonoUsuario;
     private String nombreMonoUsuario;
     private CmGlosaRespuestaDetalle cmGlosaRespuestaDetalle;
+    private BigDecimal valorPendienteActual;
+    private String usuarioGestiona;
     
     public CmFactura() {
     }
@@ -171,7 +173,22 @@ public class CmFactura extends Auditoria {
         this.listaGlosaRespuesta = listaGlosaRespuesta;
     }
 
+    public BigDecimal getValorPendienteActual() {
+        return valorPendienteActual;
+    }
 
+    public void setValorPendienteActual(BigDecimal valorPendienteActual) {
+        this.valorPendienteActual = valorPendienteActual;
+    }
+
+    public String getUsuarioGestiona() {
+        return usuarioGestiona;
+    }
+
+    public void setUsuarioGestiona(String usuarioGestiona) {
+        this.usuarioGestiona = usuarioGestiona;
+    }
+    
     public List<CmGlosa> getListaCmGlosas() {
         return listaCmGlosas;
     }

@@ -27,7 +27,7 @@ public class CmGlosaRespuestaDetalle extends Auditoria {
     private List<CmSeguimientoTransaccion> listaCmSeguimientoTransaccion;
     private CmGlosaRespuesta cmGlosaRespuesta;
     private int tipoEstadoRespuesta;
-    private BigDecimal valorPendientePrecalculado;
+    private BigDecimal valorPendienteActualPrecalculado;
     private BigDecimal valorFacturadoPrecalculado;
     private BigDecimal valorPagadoEpsPrecalculado;
     private BigDecimal valorAceptadoIpsPrecalculado;
@@ -183,12 +183,12 @@ public class CmGlosaRespuestaDetalle extends Auditoria {
         this.tipoEstadoRespuesta = tipoEstadoRespuesta;
     }
 
-    public BigDecimal getValorPendientePrecalculado() {
-        return valorPendientePrecalculado;
+    public BigDecimal getValorPendienteActualPrecalculado() {
+        return valorPendienteActualPrecalculado;
     }
 
-    public void setValorPendientePrecalculado(BigDecimal valorPendientePrecalculado) {
-        this.valorPendientePrecalculado = valorPendientePrecalculado;
+    public void setValorPendienteActualPrecalculado(BigDecimal valorPendienteActualPrecalculado) {
+        this.valorPendienteActualPrecalculado = valorPendienteActualPrecalculado;
     }
 
     public BigDecimal getValorFacturadoPrecalculado() {

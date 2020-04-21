@@ -34,7 +34,8 @@ public class CmDetalle extends Auditoria {
     private CmGlosa cmGlosas;
     private Integer radicadoGlosa;
     private String motivoGlosa;
-    
+    private BigDecimal valorPendienteActual;
+             
     public static final int TAMANIO_OBSERVACION = 20;
 
     public CmDetalle() {
@@ -170,7 +171,16 @@ public class CmDetalle extends Auditoria {
     public void setObservacion(String observacion) {
         this.observacion = observacion;
     }
+
+    public BigDecimal getValorPendienteActual() {
+        return valorPendienteActual;
+    }
+
+    public void setValorPendienteActual(BigDecimal valorPendienteActual) {
+        this.valorPendienteActual = valorPendienteActual;
+    }
     
+   
     public String getObservacionCorto() {
         if (observacion != null && observacion.length() >= TAMANIO_OBSERVACION) {
             return observacion.substring(0, TAMANIO_OBSERVACION) + "...   ";
