@@ -944,20 +944,22 @@
             </p:dialog>
             
             <p:dialog header="Observación" widgetVar="dlgMsg" minHeight="50" appendTo="@(body)" modal="true"  width="80%" dynamic="true">           
-                <h:form id="frmObservacion">          
-                    <h:outputText id="mensaje" value="#{cmFacturaGlosaBean.mensaje}" />
-                    <p:panelGrid  style="width:100%;margin:10px 0px">
-                          <f:facet name="footer">
-                              <p:row>
-                                  <p:column style="text-align: center">
-                                      <h:panelGroup style="display:block; text-align:center;">
-                                          <p:commandButton value="Salir" type="button" onclick="PF('dlgMsg').hide()" immediate="true"/>
-                                      </h:panelGroup>
-                                  </p:column>
-                              </p:row>
-                          </f:facet>
-                      </p:panelGrid>
-                </h:form>
+                <p:scrollPanel mode="native" style="height:100px">
+                    <h:form id="frmObservacion" style="padding: 10px;">          
+                        <h:outputText id="mensaje" value="#{cmFacturaGlosaBean.mensaje}" />
+                        <p:panelGrid  style="width:100%;margin:10px 0px">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center;">
+                                            <p:commandButton value="Salir" type="button" onclick="PF('dlgMsg').hide()" immediate="true"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel>
             </p:dialog>
 
         </center>
