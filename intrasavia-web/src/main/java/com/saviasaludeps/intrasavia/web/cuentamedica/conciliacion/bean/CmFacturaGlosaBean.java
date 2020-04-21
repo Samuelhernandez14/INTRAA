@@ -367,7 +367,7 @@ public final class CmFacturaGlosaBean extends Url {
                                          setScale(4, RoundingMode.HALF_UP)
                                );
                 
-            }
+            }            
             RequestContext.getCurrentInstance().reset("frmRespuestaGlosas");
             RequestContext.getCurrentInstance().update("frmRespuestaGlosas");
             RequestContext.getCurrentInstance().execute("PF('dialogoRespuestaGlosas').show()");
