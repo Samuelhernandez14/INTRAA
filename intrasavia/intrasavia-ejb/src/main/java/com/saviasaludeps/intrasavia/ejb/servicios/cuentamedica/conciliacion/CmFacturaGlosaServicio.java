@@ -91,6 +91,9 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
                         case "valorInicialGlosa":
                             strQuery += " AND cmf.valorInicialGlosa LIKE '%" + e.getValue() + "%' ";
                             break;
+                        case "valorPendienteActual":
+                            strQuery += " AND cmf.valorPendienteActual LIKE '%" + e.getValue() + "%' ";
+                            break;
                         case "valorPendienteGlosa":
                             strQuery += " AND cmf.cmGlosasList.valorPendiente LIKE '%" + e.getValue() + "%' ";
                             break;
@@ -173,7 +176,10 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
                             break;
                         case "valorPendienteGlosa":
                             strQuery += " AND cmf.cmGlosasList.valorPendiente LIKE '%" + e.getValue() + "%' ";
-                            break;
+                             break;
+                         case "valorPendienteActual":
+                             strQuery += " AND cmf.valorPendienteActual LIKE '%" + e.getValue() + "%' ";
+                             break;
                         case "estadoFactura":
                             strQuery += " AND cmf.estadoFactura = '" + e.getValue() + "' ";
                             break;
@@ -241,40 +247,43 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "numeroRadicado":
-                            strQuery += " AND cmf.numeroRadicado LIKE '%" + e.getValue() + "%' ";
+                            strQuery += " AND cmd.numeroRadicado LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "nit":
-                            strQuery += " AND cmf.nit LIKE '%" + e.getValue() + "%' ";
+                            strQuery += " AND cmd.nit LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "ips":
-                            strQuery += " AND cmf.ips LIKE '%" + e.getValue() + "%' ";
+                            strQuery += " AND cmd.ips LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "numeroFacturado":
-                            strQuery += " AND cmf.numeroFacturado LIKE '%" + e.getValue() + "%' ";
+                            strQuery += " AND cmd.numeroFacturado LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "fechaPrestacion":
-                            strQuery += " AND cmf.fechaPrestacion = " + e.getValue() + " ";
+                            strQuery += " AND cmd.fechaPrestacion = " + e.getValue() + " ";
                             break;
                         case "tipoContrato":
-                            strQuery += " AND cmf.tipoContrato = " + e.getValue() + " ";
+                            strQuery += " AND cmd.tipoContrato = " + e.getValue() + " ";
                             break;
                         case "regimen":
-                            strQuery += " AND cmf.regimen = " + e.getValue() + " ";
+                            strQuery += " AND cmd.regimen = " + e.getValue() + " ";
                             break;
                         case "valorFactura":
-                            strQuery += " AND cmf.valorFactura = " + e.getValue() + " ";
+                            strQuery += " AND cmd.valorFactura = " + e.getValue() + " ";
                             break;
                         case "valorInicialGlosa":
-                            strQuery += " AND cmf.valorInicialGlosa = " + e.getValue() + " ";
+                            strQuery += " AND cmd.valorInicialGlosa = " + e.getValue() + " ";
                             break;
                         case "valorPendienteGlosa":
-                            strQuery += " AND cmf.cmGlosasList.valorPendiente = " + e.getValue() + " ";
+                            strQuery += " AND cmd.cmGlosasList.valorPendiente = " + e.getValue() + " ";
+                            break;
+                        case "valorPendienteActual":
+                            strQuery += " AND cmd.valorPendienteActual = " + e.getValue() + " ";
                             break;
                         case "estadoFactura":
-                            strQuery += " AND cmf.estado.estadoFactura = " + e.getValue() + " ";
+                            strQuery += " AND cmd.estado.estadoFactura = " + e.getValue() + " ";
                             break;           
                         case "idGlosa":
-                            strQuery += " AND cmf.cmGlosasList.id = " + e.getValue() + " ";
+                            strQuery += " AND cmd.cmGlosasList.id = " + e.getValue() + " ";
                             break;
                         case "cmDetalleFactura.nombreCompletoAfiliado":
                             strQuery += "";
@@ -310,37 +319,40 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "numeroRadicado":
-                            strQuery += " AND cmf.numeroRadicado LIKE '%" + e.getValue() + "%' ";
+                            strQuery += " AND cmd.numeroRadicado LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "nit":
-                            strQuery += " AND cmf.nit LIKE '%" + e.getValue() + "%' ";
+                            strQuery += " AND cmd.nit LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "ips":
-                            strQuery += " AND cmf.ips LIKE '%" + e.getValue() + "%' ";
+                            strQuery += " AND cmd.ips LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "numeroFacturado":
-                            strQuery += " AND cmf.numeroFacturado LIKE '%" + e.getValue() + "%' ";
+                            strQuery += " AND cmd.numeroFacturado LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "fechaPrestacion":
-                            strQuery += " AND cmf.fechaPrestacion = " + e.getValue() + " ";
+                            strQuery += " AND cmd.fechaPrestacion = " + e.getValue() + " ";
                             break;
                         case "tipoContrato":
-                            strQuery += " AND cmf.tipoContrato = " + e.getValue() + " ";
+                            strQuery += " AND cmd.tipoContrato = " + e.getValue() + " ";
                             break;
                         case "regimen":
-                            strQuery += " AND cmf.regimen = " + e.getValue() + " ";
+                            strQuery += " AND cmd.regimen = " + e.getValue() + " ";
                             break;
                         case "valorFactura":
-                            strQuery += " AND cmf.valorFactura = " + e.getValue() + " ";
+                            strQuery += " AND cmd.valorFactura = " + e.getValue() + " ";
                             break;
                         case "valorInicialGlosa":
-                            strQuery += " AND cmf.valorInicialGlosa = " + e.getValue() + " ";
+                            strQuery += " AND cmd.valorInicialGlosa = " + e.getValue() + " ";
                             break;
                         case "valorPendienteGlosa":
-                            strQuery += " AND cmf.cmGlosasList.valorPendiente = " + e.getValue() + " ";
+                            strQuery += " AND cmd.cmGlosasList.valorPendiente = " + e.getValue() + " ";
+                            break;
+                         case "valorPendienteActual":
+                            strQuery += " AND cmd.valorPendienteActual = " + e.getValue() + " ";
                             break;
                         case "estadoFactura":
-                            strQuery += " AND cmf.estado.estadoFactura = " + e.getValue() + " ";
+                            strQuery += " AND cmd.estado.estadoFactura = " + e.getValue() + " ";
                             break;
                         case "cmDetalleFactura.nombreCompletoAfiliado":
                             strQuery += "";
@@ -465,7 +477,8 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
         ent.setEstadoFactura(neg.getEstadoFactura());
         ent.setMultiUsuario(neg.getMultiusuario());
         ent.setValorInicialGlosa(neg.getValorInicialGlosa());   
-        
+        ent.setValorPendienteActual(neg.getValorPendienteActual());
+        ent.setUsuarioGestiona(neg.getUsuarioGestiona());
         
         ArrayList<CmDetalle> listaDetalle= new ArrayList<>();
         for ( CmDetalles detalle : neg.getCmDetallesList() ) {
@@ -497,6 +510,8 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
         neg.setEstadoFactura(ent.getEstadoFactura());
         neg.setMultiusuario(ent.isMultiUsuario());
         neg.setValorInicialGlosa(ent.getValorInicialGlosa());
+        neg.setValorPendienteActual(ent.getValorPendienteActual());
+        neg.setUsuarioGestiona(ent.getUsuarioGestiona());
         neg.setUsuarioCrea(ent.getUsuarioCrea());
         neg.setTerminalCrea(ent.getTerminalCrea());
         neg.setFechaHoraCrea(ent.getFechaHoraCrea());
@@ -523,6 +538,7 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
          ent.setValorPendiente(neg.getValorPendiente());
          ent.setValorAceptadoIps(neg.getValorAceptadoIps());
          ent.setValorPagado(neg.getValorPagado());
+         ent.setValorPendienteActual(neg.getValorPendienteActual());
          ent.setObservacion(neg.getObservacion());
          ent.setUsuarioCrea(neg.getUsuarioCrea());
          ent.setTerminalCrea(neg.getTerminalCrea());
@@ -550,6 +566,7 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
          neg.setValorPendiente(ent.getValorPendiente());
          neg.setValorAceptadoIps(ent.getValorAceptadoIps());
          neg.setValorPagado(ent.getValorPagado());
+         neg.setValorPendienteActual(ent.getValorPendienteActual());
          neg.setObservacion(ent.getObservacion());
          neg.setUsuarioCrea(ent.getUsuarioCrea());
          neg.setTerminalCrea(ent.getTerminalCrea());
