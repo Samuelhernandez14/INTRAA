@@ -368,8 +368,7 @@ public final class CmFacturaGlosaBean extends Url {
                                );
                 
             }
-            RequestContext.getCurrentInstance().reset("dialogoRespuestaGlosas");
-            RequestContext.getCurrentInstance().update("dialogoRespuestaGlosas");
+            RequestContext.getCurrentInstance().reset("frmRespuestaGlosas");
             RequestContext.getCurrentInstance().update("frmRespuestaGlosas");
             RequestContext.getCurrentInstance().execute("PF('dialogoRespuestaGlosas').show()");
         }
