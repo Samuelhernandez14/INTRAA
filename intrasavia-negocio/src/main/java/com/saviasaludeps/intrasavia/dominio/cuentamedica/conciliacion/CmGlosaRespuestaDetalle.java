@@ -33,7 +33,7 @@ public class CmGlosaRespuestaDetalle extends Auditoria {
     private BigDecimal valorAceptadoIpsPrecalculado;
     private CmDetalle cmDetalle;
     
-    public static final int TAMANIO_OBSERVACION = 60;
+    public static final int TAMANIO_OBSERVACION = 40;
    
     public CmGlosaRespuestaDetalle() {
     }

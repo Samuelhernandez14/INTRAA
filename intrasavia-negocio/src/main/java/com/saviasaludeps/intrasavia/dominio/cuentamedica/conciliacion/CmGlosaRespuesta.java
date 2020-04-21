@@ -40,7 +40,7 @@ public class CmGlosaRespuesta extends Auditoria {
     public static final int TIPO_RESPUESTA_CONCILIACION    = 3;
     public static final int TIPO_RESPUESTA_RATIFICACION    = 4;
     
-    public static final int TAMANIO_OBSERVACION = 60;
+    public static final int TAMANIO_OBSERVACION = 40;
     
     private List<CmGlosaRespuestaDetalle> listaGlosaRespuestaDetalle;
     
