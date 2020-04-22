@@ -5,6 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -37,6 +38,10 @@ public class CmFactura extends Auditoria {
     private CmGlosaRespuestaDetalle cmGlosaRespuestaDetalle;
     private BigDecimal valorPendienteActual;
     private String usuarioGestiona;
+    private Empresa empresa;
+    private CntPrestador CntPrestador;
+    
+    public static final int ID_PRESTADOR_DEFECTO = 1;
     
     public CmFactura() {
     }
@@ -232,7 +237,21 @@ public class CmFactura extends Auditoria {
         this.cmGlosaRespuestaDetalle = cmGlosaRespuestaDetalle;
     }
 
-    
+    public Empresa getEmpresa() {
+        return empresa;
+    }
+
+    public void setEmpresa(Empresa empresa) {
+        this.empresa = empresa;
+    }
+
+    public CntPrestador getCntPrestador() {
+        return CntPrestador;
+    }
+
+    public void setCntPrestador(CntPrestador CntPrestador) {
+        this.CntPrestador = CntPrestador;
+    }
     
     @Override
     public int hashCode() {
@@ -256,9 +275,8 @@ public class CmFactura extends Auditoria {
 
     @Override
     public String toString() {
-        return "CmFactura{" + "id=" + id + ", numeroRadicado=" + numeroRadicado + ", nit=" + nit + ", ips=" + ips + ", numeroFacturado=" + numeroFacturado + ", fechaRadicacion=" + fechaRadicacion + ", fechaPrestacion=" + fechaPrestacion + ", tipoContrato=" + tipoContrato + ", regimen=" + regimen + ", valorFactura=" + valorFactura + ", estadoFactura=" + estadoFactura + ", multiUsuario=" + multiUsuario + ", valorInicialGlosa=" + valorInicialGlosa + ", listaGlosaRespuesta=" + listaGlosaRespuesta + ", listaCmGlosas=" + listaCmGlosas + ", listaCmDetalles=" + listaCmDetalles + '}';
+        return "CmFactura{" + "id=" + id + ", numeroRadicado=" + numeroRadicado + ", nit=" + nit + ", ips=" + ips + ", numeroFacturado=" + numeroFacturado + ", fechaRadicacion=" + fechaRadicacion + ", fechaPrestacion=" + fechaPrestacion + ", tipoContrato=" + tipoContrato + ", regimen=" + regimen + ", valorFactura=" + valorFactura + ", estadoFactura=" + estadoFactura + ", multiUsuario=" + multiUsuario + ", valorInicialGlosa=" + valorInicialGlosa + ", listaGlosaRespuesta=" + listaGlosaRespuesta + ", listaCmGlosas=" + listaCmGlosas + ", listaCmDetalles=" + listaCmDetalles + ", documentoMonoUsuario=" + documentoMonoUsuario + ", nombreMonoUsuario=" + nombreMonoUsuario + ", cmGlosaRespuestaDetalle=" + cmGlosaRespuestaDetalle + ", valorPendienteActual=" + valorPendienteActual + ", usuarioGestiona=" + usuarioGestiona + ", empresa=" + empresa + ", CntPrestador=" + CntPrestador + '}';
     }
 
-    
-    
+  
 }
