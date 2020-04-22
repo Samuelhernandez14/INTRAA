@@ -107,7 +107,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         try {
             bean.setObjeto(getAfiliadoRemoto().consultar(bean.getObjeto().getId()));
             //obtenemos la información adicional a cargar para el afiliado
-            bean.setListaGrupoFamiliarAfiliado(getAfiliadoRemoto().consultarGrupoFamiliar(bean.getObjeto().getMaeTipoDocumentoCfId(),bean.getObjeto().getNumeroDocumentoCf()));
+            bean.setListaGrupoFamiliarAfiliado(getAfiliadoRemoto().consultarGrupoFamiliar(bean.getObjeto().getMaeTipoDocumentoId(),bean.getObjeto().getNumeroDocumento()));
             bean.setListaPortabilidadAfiliado(getPortabilidadRemoto().consultarPorAfiliado(bean.getObjeto().getId()));
             
         } catch (Exception e) {
@@ -277,7 +277,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                 afiliadoResultado = getAfiliadoRemoto().consultar(bean.getObjeto().getMaeTipoDocumentoId(),bean.getObjeto().getNumeroDocumento());
                 if (afiliadoResultado.getId() != null && afiliadoResultado.getId()!= 0) {
                     //se encontró un afiliado
-                    bean.addMensaje("Existe un afiliado registrado con los datos ingresados");
+                    //bean.addMensaje("Existe un afiliado registrado con los datos ingresados");
                     bean.setMensajeAfiliadoExistente("Existe un afiliado registrado con los datos ingresados");
                     bean.setAfiliadoExistente(true);
                 }else {

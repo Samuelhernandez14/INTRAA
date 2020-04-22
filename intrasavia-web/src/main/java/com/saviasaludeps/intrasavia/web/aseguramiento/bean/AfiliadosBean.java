@@ -318,8 +318,10 @@ public class AfiliadosBean extends Url {
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getAfiliadosServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
+        //RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
+        resetearFormularioCrear();
+        //RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
+        actualizarFormularioCrear();
         RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
         procesoFinal();
     }
@@ -347,8 +349,10 @@ public class AfiliadosBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
         getAfiliadosServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
+        //RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
+        resetearFormularioEditar();
+        //RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
+        actualizarFormularioEditar();
         RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
 
         procesoFinal();
@@ -510,7 +514,8 @@ public class AfiliadosBean extends Url {
             retornarCadena(this.objeto.getDireccionPlaca2())+
             retornarCadena(this.objeto.getDireccionDescripcion());
         this.objeto.setDireccionResidencia(direccionCompleta);
-        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
+        // Se refresca unicamente el panel donde se encuentra el componente de la dirección
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrear3");
         RequestContext.getCurrentInstance().execute("PF('dialogoDireccion').hide()");
         //procesoFinal();
     }
@@ -590,7 +595,52 @@ public class AfiliadosBean extends Url {
      */
     public void validarAfiliadoExistente() {
         getAfiliadosServicio().consultarAfiliadoExistente(this);
-        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
+        // solo se actualiza el panelGrid donde está incluido los componentes que llaman a la funcionalidad
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrear1");
+    }
+    
+    /**
+     * función que realizara la actualización de todos los panelGrid que hacen parte del formulario de Crear
+     */
+    public void actualizarFormularioCrear() {
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrear1");
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrear2");
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrear3");
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrear4");
+        //RequestContext.getCurrentInstance().update("frmCrear:panelCrear5");
+    }
+    
+    /**
+     * función que realizara el reseteo de todos los panelGrid que hacen parte del formulario de Crear
+     */
+    public void resetearFormularioCrear() {
+        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear1");
+        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear2");
+        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear3");
+        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear4");
+        //RequestContext.getCurrentInstance().reset("frmCrear:panelCrear5");
+    }
+    
+    /**
+     * función que realizara la actualización de todos los panelGrid que hacen parte del formulario de Actualizar
+     */
+    public void actualizarFormularioEditar() {
+        RequestContext.getCurrentInstance().update("frmEditar:panelEditar1");
+        RequestContext.getCurrentInstance().update("frmEditar:panelEditar2");
+        RequestContext.getCurrentInstance().update("frmEditar:panelEditar3");
+        RequestContext.getCurrentInstance().update("frmEditar:panelEditar4");
+        RequestContext.getCurrentInstance().update("frmEditar:panelEditar5");
+    }
+    
+    /**
+     * función que realizara el reseteo de todos los panelGrid que hacen parte del formulario de Crear
+     */
+    public void resetearFormularioEditar() {
+        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar1");
+        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar2");
+        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar3");
+        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar4");
+        RequestContext.getCurrentInstance().update("frmEditar:panelEditar5");
     }
 
     /**
