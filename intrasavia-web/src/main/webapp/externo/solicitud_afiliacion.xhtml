@@ -279,17 +279,15 @@
                         <p:inputText  label="Observacion" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.observacionDireccion}"   maxlength="100" style="margin: 0 5px;width: 233px;" />
 
                     </p:panelGrid>
-                    <p:panelGrid  columns="4" id="panelDatosEncontradosAfiliado2" style="margin-top: 20px; width: 100%;" layout="grid" styleClass=" ui-fluid" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" rendered="#{solicitudAfiliacionBean.habilitarSeccionResultados}">
-
-
+                    <p:panelGrid columns="4" id="panelDatosEncontradosAfiliado2" style="margin-top: 20px; width: 100%;" layout="grid" styleClass=" ui-fluid" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" rendered="#{solicitudAfiliacionBean.habilitarSeccionResultados}">
                         <p:outputLabel value="Teléfono" for="telefonoi" />
-                        <p:inputMask id="telefonoi"
+                        <p:inputNumber id="telefonoi"
                                      label="telefono"
-                                     mask="999-9999" 
                                      value="#{solicitudAfiliacionBean.objeto.contactoTelefono}" 
                                      required="true"
                                      requiredMessage="Teléfono : Este campo es obligatorio"
-                                     maxlength="10" />
+                                     maxlength="7" 
+                                     minValue="100000" maxValue="9999999" decimalPlaces="0" decimalSeparator=""/>
                         <p:outputLabel value="Deseo recibir notificaciones mediante:"/>
                         <p:column>
                             <p:selectBooleanCheckbox value="#{solicitudAfiliacionBean.notificacionSMS}" itemLabel="Mensaje de texto"/>
@@ -297,11 +295,12 @@
                         </p:column>
 
                         <p:outputLabel value="Celular" for="celulari" />
-                        <p:inputMask id="celulari"
+                        
+                        <p:inputNumber id="celulari"
                                      label="Celular"
                                      value="#{solicitudAfiliacionBean.objeto.contactoCelular}" 
-                                     mask="(999) 999-9999"
                                      maxlength="10"
+                                     minValue="300100000" maxValue="3209999999" decimalPlaces="0" decimalSeparator=""
                                      required="true"
                                      requiredMessage="Celular : Este campo es obligatorio"/>
                         <p:outputLabel value="Correo electrónico" for="emaili"/>

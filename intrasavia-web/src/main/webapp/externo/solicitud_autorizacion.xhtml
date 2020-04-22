@@ -188,7 +188,14 @@
                             <p:outputLabel value="Teléfono" for="telefono"/>
                         </p:column>
                         <p:column>
-                            <p:inputMask id="telefono" label="Teléfono" mask="999-9999" value="#{solicitudAutorizacionBean.objeto.contactoTelefono}" maxlength="7" required="true" requiredMessage="Teléfono: Este campo es obligatorio."/>
+                            <p:inputNumber 
+                                id="telefono" 
+                                label="Teléfono" 
+                                value="#{solicitudAutorizacionBean.objeto.contactoTelefono}" 
+                                maxlength="7" 
+                                required="true" 
+                                minValue="100000" maxValue="9999999" decimalPlaces="0" decimalSeparator=""
+                                requiredMessage="Teléfono: Este campo es obligatorio."/>
                         </p:column>
                         <p:column>
                             <p:outputLabel value="Deseo recibir notificaciones mediante: "/>
@@ -203,7 +210,14 @@
                             <p:outputLabel value="Celular" for="celular"/>
                         </p:column>
                         <p:column>
-                            <p:inputMask id="celular" label="Celular" value="#{solicitudAutorizacionBean.objeto.contactoCelular}" mask="(999) 999-9999" maxlength="10" required="true" requiredMessage="Celular: Este campo es obligatorio."/>
+                            <p:inputNumber 
+                                id="celular" 
+                                label="Celular" 
+                                value="#{solicitudAutorizacionBean.objeto.contactoCelular}" 
+                                maxlength="10" 
+                                minValue="300100000" maxValue="3209999999" decimalPlaces="0" decimalSeparator=""
+                                required="true" 
+                                requiredMessage="Celular: Este campo es obligatorio."/>
                         </p:column>
                         <p:column>
                             <p:outputLabel value="Correo electrónico" for="correoElectronico"/>

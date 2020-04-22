@@ -23,6 +23,8 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsSolicitudRemoto;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsZonaRemoto;
 import com.saviasaludeps.intrasavia.web.solicitud.bean.GsSolicitudBean;
+import com.saviasaludeps.intrasavia.web.solicitud.mensajes.correo.CorreoSolicitudesWeb;
+import com.saviasaludeps.intrasavia.web.solicitud.mensajes.sms.SMSSolicitudesWeb;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -249,7 +251,9 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
                     notificacion.setEncabezado(bean.getGsMensaje().getEncabezado());
                     notificacion.setDetalle(bean.getGsMensaje().getMensajeLargo());
                     notificacion.setFechaHoraCrea(new Date());
-                    getGsNotificacionRemoto().insertar(notificacion);
+                    notificacion.setId(getGsNotificacionRemoto().insertar(notificacion));
+                    //Envío
+                    new Thread(new CorreoSolicitudesWeb(notificacion)).start();
                 }
                 //Crear notificacion SMS
                 if (solicitud.getNotificacion() == GsSolicitud.TIPO_NOTIFICACION_SMS
@@ -265,10 +269,12 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
                     );
                     notificacion.setEstado(GsNotificacion.ESTADO_CREADO);
                     notificacion.setGsSolicitudesId(new GsSolicitud(solicitud.getId()));
-                    notificacion.setEncabezado(bean.getGsMensaje().getEncabezado());
-                    notificacion.setDetalle(bean.getGsMensaje().getMensajeLargo());
+//                    notificacion.setEncabezado(bean.getGsMensaje().getEncabezado());
+                    notificacion.setDetalle(bean.getGsMensaje().getMensajeCorto());
                     notificacion.setFechaHoraCrea(new Date());
-                    getGsNotificacionRemoto().insertar(notificacion);
+                    notificacion.setId(getGsNotificacionRemoto().insertar(notificacion));
+                    //Envío
+                    new Thread(new SMSSolicitudesWeb(notificacion)).start();
                 }
             }
             bean.addMensaje("Se creo un registro de manera exitosa");

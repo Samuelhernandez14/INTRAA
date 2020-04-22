@@ -29,6 +29,24 @@ public class PropApl {
     public static final int RUTA_SERVICIO_CONSUMO_AFILIADO = 6;
     public static final int USUARIO_CONSUMO_SERVICIO_TOKEN = 7;
     public static final int PASSWORD_CONSUMO_SERVICIO_TOKEN = 8;
+    
+    public static final int SMTP_BASE_AUTH_USER = 9;
+    public static final int SMTP_BASE_AUTH_PWD = 10;
+    public static final int SMTP_BASE_HOST_NAME = 11;
+    public static final int SMTP_BASE_HOST_PORT = 12;
+    public static final int SMTP_BASE_SECURITY = 13;
+    
+    public static final int SMTP_WEB_AUTH_USER = 14;
+    public static final int SMTP_WEB_AUTH_PWD = 15;
+    public static final int SMTP_WEB_HOST_NAME = 16;
+    public static final int SMTP_WEB_HOST_PORT = 17;
+    public static final int SMTP_WEB_SECURITY = 18;
+    
+    public static final int SMS_REST_TIGO_URL = 19;
+    public static final int SMS_REST_TIGO_COUNTRY = 20;
+    public static final int SMS_REST_TIGO_USER = 21;
+    public static final int SMS_REST_TIGO_PWD = 22;
+    public static final int SMS_WS_TIGO_CONSUMO = 23;
 
     public PropApl() {
         try {

@@ -14,6 +14,7 @@ import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsZona;
 import com.saviasaludeps.intrasavia.web.solicitud.servicio.GsSolicitudServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import com.saviasaludeps.intrasavia.web.solicitud.mensajes.sms.SMSSolicitudesWeb;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.OutputStream;
@@ -97,6 +98,7 @@ public final class GsSolicitudBean extends Url {
 
     @PostConstruct
     public void postConstruct() {
+//        new Thread(new SMS("3008332118", "Prueba")).start();
         getGsSolicitudServicio().cargaInial(this);
         listar();
     }
