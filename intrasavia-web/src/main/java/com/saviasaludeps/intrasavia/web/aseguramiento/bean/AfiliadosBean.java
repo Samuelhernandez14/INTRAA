@@ -42,6 +42,8 @@ import org.primefaces.model.StreamedContent;
 @ViewScoped
 public class AfiliadosBean extends Url {
     
+    public final static String ESTADO_AFILIACION_PENDIENTE_SOPORTE = "707";
+    
     public static final String REGIMEN_SUBSIDIADO = "1";
     public static final String REGIMEN_CONTRIBUTIVO = "2";
     
@@ -63,6 +65,7 @@ public class AfiliadosBean extends Url {
     private List<Maestro> listaTiposGenero;
     private HashMap<Integer, Maestro> hashTiposGenero;
     private List<Maestro> listaEstadosAfiliacion;
+    private HashMap<String, Maestro> hashValorEstadosAfiliacion;
     private HashMap<Integer, Maestro> hashEstadosAfiliacion;
     private List<Maestro> listaOrigenAfiliado;
     private HashMap<Integer, Maestro> hashOrigenAfiliado;
@@ -103,6 +106,10 @@ public class AfiliadosBean extends Url {
     // campos consulta - Objetos para consulta
     private Ubicacion ubicacionConsulta;
     private CntPrestadorSedes prestadorSedeConsulta;
+    
+    //variables control validaciones
+    private boolean afiliadoExistente;
+    private String mensajeAfiliadoExistente;
     
            
     public AfiliadosBean() {
@@ -323,7 +330,7 @@ public class AfiliadosBean extends Url {
         this.objeto.setRegimen(AfiliadosBean.REGIMEN_SUBSIDIADO);
         this.objeto.setModeloLiquidacion(AfiliadosBean.MODELO_LIQUIDACION_EVENTO);
         this.objeto.setIdAfiliado("0");
-        
+        this.objeto.setMaeEstadoAfiliacionId(getIdEstadoAfiliacion(AfiliadosBean.ESTADO_AFILIACION_PENDIENTE_SOPORTE));
         //borrar porque son datos de prueba, para evitar que de errores por obligatoriedad ( se deben quitar porque no estan en la pantalla o se debe definir un dato por defecto
         //this.objeto.setNacimientoUbicacionesId(new Ubicacion(IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO));
         //this.objeto.setPortabilidadPrestadorSedesId(new CntPrestadorSedes(13));
@@ -343,6 +350,7 @@ public class AfiliadosBean extends Url {
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+
         procesoFinal();
     }
 
@@ -561,7 +569,14 @@ public class AfiliadosBean extends Url {
      */
     public void actualizarSedes() {
         getAfiliadosServicio().consultarSedesMunicipio(this);
-        //RequestContext.getCurrentInstance().reset("frmCrear:panelCrear:sedeIpsPrimaria");
+        //RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
+    }
+    /**
+     * funcion para consultar si un afiliado ya existe en la base de datos
+     */
+    public void validarAfiliadoExistente() {
+        getAfiliadosServicio().consultarAfiliadoExistente(this);
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
     }
 
     /**
@@ -1053,6 +1068,19 @@ public class AfiliadosBean extends Url {
      * @param id
      * @return 
      */
+    public Integer getIdEstadoAfiliacion(String valor) {
+        try{
+            return hashValorEstadosAfiliacion.get(valor).getId();
+        }catch(Exception e){
+            return 0;
+        }
+    }
+    
+    /**
+     * Función para obtener el identificador del registro de EstadoAfiliación
+     * @param id
+     * @return 
+     */
     public String getEstadoAfiliacion(Integer id) {
         try{
             return hashEstadosAfiliacion.get(id).getNombre();
@@ -1118,6 +1146,47 @@ public class AfiliadosBean extends Url {
     public void setListaPortabilidadAfiliado(List<AsegPortabilidad> listaPortabilidadAfiliado) {
         this.listaPortabilidadAfiliado = listaPortabilidadAfiliado;
     }
-    
-    
+
+    /**
+     * @return the afiliadoExistente
+     */
+    public boolean isAfiliadoExistente() {
+        return afiliadoExistente;
+    }
+
+    /**
+     * @param afiliadoExistente the afiliadoExistente to set
+     */
+    public void setAfiliadoExistente(boolean afiliadoExistente) {
+        this.afiliadoExistente = afiliadoExistente;
+    }
+
+    /**
+     * @return the hashValorEstadosAfiliacion
+     */
+    public HashMap<String, Maestro> getHashValorEstadosAfiliacion() {
+        return hashValorEstadosAfiliacion;
+    }
+
+    /**
+     * @param hashValorEstadosAfiliacion the hashValorEstadosAfiliacion to set
+     */
+    public void setHashValorEstadosAfiliacion(HashMap<String, Maestro> hashValorEstadosAfiliacion) {
+        this.hashValorEstadosAfiliacion = hashValorEstadosAfiliacion;
+    }
+
+    /**
+     * @return the mensajeAfiliadoExistente
+     */
+    public String getMensajeAfiliadoExistente() {
+        return mensajeAfiliadoExistente;
+    }
+
+    /**
+     * @param mensajeAfiliadoExistente the mensajeAfiliadoExistente to set
+     */
+    public void setMensajeAfiliadoExistente(String mensajeAfiliadoExistente) {
+        this.mensajeAfiliadoExistente = mensajeAfiliadoExistente;
+    }
+
 }

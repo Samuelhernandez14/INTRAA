@@ -206,6 +206,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
            bean.setHashTiposGenero(getMaestroRemoto().consultarHashPorTipo(Maestro.SEXO));
            bean.setListaEstadosAfiliacion(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_ESTADO_AFILIACION));
            bean.setHashEstadosAfiliacion(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ESTADO_AFILIACION));
+           bean.setHashValorEstadosAfiliacion(getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_ESTADO_AFILIACION));
            bean.setListaOrigenAfiliado(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_ORIGEN_AFILIADO));
            bean.setHashOrigenAfiliado(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ORIGEN_AFILIADO));
            bean.setListaGrupoPoblacional(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_GRUPO_POBLACIONAL));
@@ -266,23 +267,30 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         }
         
     }
-    
-    /**
-     * 
-     * @param bean 
-     */
+
+
     @Override
-    public void consultarUbicacion(AfiliadosBean bean){
-    
-    }
-    
-    /**
-     * 
-     * @param bean 
-     */
-    @Override
-    public void consultarPrestadorSede(AfiliadosBean bean){
-    
+    public void consultarAfiliadoExistente(AfiliadosBean bean) {
+        AsegAfiliados afiliadoResultado = null;
+        if (bean.getObjeto() != null) {
+            try {
+                afiliadoResultado = getAfiliadoRemoto().consultar(bean.getObjeto().getMaeTipoDocumentoId(),bean.getObjeto().getNumeroDocumento());
+                if (afiliadoResultado.getId() != null && afiliadoResultado.getId()!= 0) {
+                    //se encontró un afiliado
+                    bean.addMensaje("Existe un afiliado registrado con los datos ingresados");
+                    bean.setMensajeAfiliadoExistente("Existe un afiliado registrado con los datos ingresados");
+                    bean.setAfiliadoExistente(true);
+                }else {
+                    bean.setMensajeAfiliadoExistente("");
+                    bean.setAfiliadoExistente(false);
+                }
+                
+            } catch (Exception ex) {
+                bean.addError(ex.getMessage());
+                bean.setMensajeAfiliadoExistente("");
+                bean.setAfiliadoExistente(false);
+            }
+        }
     }
 
 }

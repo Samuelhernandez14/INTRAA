@@ -29,12 +29,6 @@ public interface AfiliadosServicioIface {
      * 
      * @param bean 
      */
-    public void consultarUbicacion(AfiliadosBean bean);
-    
-    /**
-     * 
-     * @param bean 
-     */
-    public void consultarPrestadorSede(AfiliadosBean bean);
+    public void consultarAfiliadoExistente(AfiliadosBean bean);
     
 }

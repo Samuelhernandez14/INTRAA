@@ -80,4 +80,14 @@ public interface AfiliadoRemoto {
      */
     public List<AsegAfiliados> consultarGrupoFamiliar(Integer tipoDocumentoCF,String numeroDocumentoCF) throws Exception;
     
+
+    /**
+     * Método que permite consultar un afiliado por su tipo de documento y numero de documento
+     * @param tipodocumento
+     * @param numeroDocumento
+     * @return
+     * @throws Exception 
+     */
+    AsegAfiliados consultar(Integer tipodocumento,String numeroDocumento) throws Exception;
+    
 }

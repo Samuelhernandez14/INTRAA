@@ -630,6 +630,7 @@
                                                      effect="fold" editable="fase" style="width: 170px;" requiredMessage="Tipo Documento : Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaTiposDocumento}" var="TIPO_DOCUMENTO" itemValue="#{TIPO_DOCUMENTO.id}" itemLabel="#{TIPO_DOCUMENTO.nombre}" itemDescription="#{TIPO_DOCUMENTO.descripcion}" />
+                                        <p:ajax event="change" listener="#{afiliadosBean.validarAfiliadoExistente()}" update="panelCrear"/>
                                     </p:selectOneMenu>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -639,7 +640,9 @@
                                     <p:inputText id="numeroDocumento" label="Número Documento" value="#{afiliadosBean.objeto.numeroDocumento}" 
                                                  size="30" maxlength="45" required="true" requiredMessage="Número Documento: Este campo es obligatorio.">
                                         <p:keyFilter regEx="/[\d\.]/"/>  
+                                        <p:ajax event="blur" listener="#{afiliadosBean.validarAfiliadoExistente()}" update="panelCrear"/>
                                     </p:inputText>
+                                    <h:outputText id="usuarioExistente" rendered="#{afiliadosBean.afiliadoExistente}" value="#{afiliadosBean.mensajeAfiliadoExistente}" />
                                 </p:column>
                             </p:row>
                             <p:row>
@@ -900,13 +903,14 @@
 
                                 <p:column>
                                     <p:autoComplete id="municipioAfiliacion" dropdown="false" value="#{afiliadosBean.objeto.afiliacionUbicacionesId}" completeMethod="#{afiliadosBean.completarUbicacion}"
-                                            var="ubica" itemLabel="#{afiliadosBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterAfiliado" forceSelection="true" size="30" required="true" requiredMessage="Municipio Afiliación: Este campo es obligatorio."> 
+                                            var="ubica" itemLabel="#{afiliadosBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterAfiliado" forceSelection="true" size="30" required="false" requiredMessage="Municipio Afiliación: Este campo es obligatorio."> 
+                                        <p:ajax event="blur" update="sedeIpsPrimaria"/>
                                     </p:autoComplete>
                                 </p:column>
 
                                 <p:column styleClass="ui-widget-header">
-                                    <p:commandButton title="Dirección"  actionListener="#{afiliadosBean.verDireccion()}" validateClient="false"/>
-                                    <!-- <p:remoteCommand name="direccionRemote" action ="# { afiliadosBean.verDireccion}" /> -->
+                                    <p:outputLabel value="Dirección" for="direccion" />
+                                    <!-- <p:commandButton title="Dirección" process="@none" action="# {afiliadosBean.verDireccion()}" update="direccion"/> -->
                                 </p:column>
                                 <p:column>
                                     <!-- PENDIENTE cambiar dirección por el botón que abriráel popup de dirección -->
