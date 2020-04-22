@@ -64,6 +64,7 @@ public final class CmFacturaGlosaBean extends Url {
     private boolean seleccionarTodosDetalles;
   
     private String mensaje;
+    private String mensajeFaceGeneral;
 
     public CmFacturaGlosaBean() {
         this.objeto = new CmFactura();
@@ -251,8 +252,15 @@ public final class CmFacturaGlosaBean extends Url {
     public void setMensaje(String mensaje) {
         this.mensaje = mensaje;
     }
+
+    public String getMensajeFaceGeneral() {
+        return mensajeFaceGeneral;
+    }
+
+    public void setMensajeFaceGeneral(String mensajeFaceGeneral) {
+        this.mensajeFaceGeneral = mensajeFaceGeneral;
+    }
     
- 
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
         procesoFinal();
@@ -268,6 +276,7 @@ public final class CmFacturaGlosaBean extends Url {
     public void refrescarDetalles() {
         super.setAccion(ACCION_LISTAR_DETALLES);
         getCmFacturaGlosaServicio().Accion(this);
+        procesoFinal();
     }
     
     public void refrescarGlosaRespuesta() {
@@ -296,18 +305,17 @@ public final class CmFacturaGlosaBean extends Url {
     }
     
     public void verGestionarGlosas(int _idFactura) {
-        getObjeto().setId(_idFactura);   
+        getObjeto().setId(_idFactura); 
+        super.getParamConsulta().setParametroConsulta3(_idFactura);
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_VER);
         setSeleccionarTodosDetalles(false);
-        super.getParamConsulta().setParametroConsulta3(_idFactura);
         getCmFacturaGlosaServicio().Accion(this);
         inicializarTableDetalles( );
         inicializarTablaGlosaRespuesta( );
         if(getRegistrosDetallesSelected() != null){
               getRegistrosDetallesSelected().clear();
         }
-        RequestContext.getCurrentInstance().reset("frmGestionarGlosas");
         RequestContext.getCurrentInstance().update("frmGestionarGlosas");
         RequestContext.getCurrentInstance().execute("PF('dialogoGestionarGlosas').show()");
         procesoFinal();
@@ -412,14 +420,17 @@ public final class CmFacturaGlosaBean extends Url {
              getCmFacturaGlosaServicio().Accion(this);
          }
 
-         if (!super.isError()) {
-             RequestContext.getCurrentInstance().execute("PF('dialogoRespuestaGlosas').hide();");
-             RequestContext.getCurrentInstance().execute("PF('dialogoGestionarGlosas').hide();");
-             verGestionarGlosas(this.getObjeto().getId());
-         }
-        RequestContext.getCurrentInstance().reset("frmGestionarGlosas");  
-        RequestContext.getCurrentInstance().update("frmGestionarGlosas"); 
-        procesoFinal();
+        if (!super.isError()) {
+            setMensajeFaceGeneral(this.getMensajes().toString());
+            this.getMensajes().clear();
+            RequestContext.getCurrentInstance().execute("PF('dialogoGestionarGlosas').hide();"); 
+            RequestContext.getCurrentInstance().execute("PF('dialogoRespuestaGlosas').hide();");
+        } else {
+            RequestContext.getCurrentInstance().reset("frmGestionarGlosas");
+            RequestContext.getCurrentInstance().update("frmGestionarGlosas");
+            procesoFinal();
+        }
+
     }
     
     public void limpiarFormularioResponderGlosa(){
@@ -662,5 +673,14 @@ public final class CmFacturaGlosaBean extends Url {
         RequestContext.getCurrentInstance().reset("frmObservacion");
         RequestContext.getCurrentInstance().update("frmObservacion");
         RequestContext.getCurrentInstance().execute("PF('dlgMsg').show();");
+    }
+    
+    public void mostrarFaceMensajeGeneral(){   
+       if( getMensajeFaceGeneral() != null &&  ! getMensajeFaceGeneral().isEmpty()){
+            this.addMensaje(getMensajeFaceGeneral());
+            RequestContext.getCurrentInstance().update("frmGestionarGlosas");
+            generarMensajes();
+            setMensajeFaceGeneral("");
+       }
     }
 }

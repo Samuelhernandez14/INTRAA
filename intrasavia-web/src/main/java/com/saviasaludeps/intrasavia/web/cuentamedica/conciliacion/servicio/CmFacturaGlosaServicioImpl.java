@@ -175,7 +175,7 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
     
      private void guardarRespuesta(CmFacturaGlosaBean bean) {
         try {
-           
+ 
             CmGlosaRespuestaDetalle respuestaDetalle = bean.getObjeto().getCmGlosaRespuestaDetalle();
             
             CmGlosaRespuesta respuesta = new CmGlosaRespuesta();
@@ -220,7 +220,7 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
             bean.auditoriaModificar(factura);
             getCmFacturaRemoto().actualizar(factura);
 
-            bean.addMensaje("Se creo la respuesta de manera exitosa");
+            bean.addMensaje(" Se creo la respuesta glosa de manera exitosa con id " + idRespuesta );
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
