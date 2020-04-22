@@ -388,6 +388,11 @@ public final class CmFacturaGlosaBean extends Url {
              validacionProceso = false;
          }
          
+          if( respuestaGlosa.getValorPendienteActualPrecalculado().compareTo( new BigDecimal("0")) == 0 ){
+             this.addError("El valor suma pendiente actual debe ser mayor a cero.");
+             validacionProceso = false;
+          }
+         
          if( validacionProceso ){
              valorIPS = valorIPS == null ? new BigDecimal("0") : valorIPS;
              valorEPS = valorEPS == null ? new BigDecimal("0") : valorEPS;
