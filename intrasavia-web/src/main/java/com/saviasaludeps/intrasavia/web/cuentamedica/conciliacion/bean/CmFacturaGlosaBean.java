@@ -389,6 +389,10 @@ public final class CmFacturaGlosaBean extends Url {
          }
          
          if( validacionProceso ){
+             valorIPS = valorIPS == null ? new BigDecimal("0") : valorIPS;
+             valorEPS = valorEPS == null ? new BigDecimal("0") : valorEPS;
+             respuestaGlosa.setValorAceptadoIps(valorIPS);
+             respuestaGlosa.setValorPagadoEps(valorEPS);
              valorSumaReponder =  valorSumaReponder.add(valorIPS).
                                   add(valorEPS).setScale(4, RoundingMode.HALF_UP);     
             if( valorSumaReponder.compareTo(respuestaGlosa.getValorPendienteActualPrecalculado()) > 0 ){
@@ -399,7 +403,7 @@ public final class CmFacturaGlosaBean extends Url {
          
          if (validacionProceso) {
              super.setAccion(ACCION_ADICIONAL_2);
-             super.setAccion(ACCION_GUARDAR);
+             super.setDoAccion(ACCION_GUARDAR);
              getCmFacturaGlosaServicio().Accion(this);
          }
 
