@@ -500,20 +500,34 @@ public class AfiliadosBean extends Url {
     }
     public void actualizarDireccion() {
         // concatenamos los campos en la dirección del objeto afiliado
-        String direccionCompleta = this.objeto.getDireccionVia() + " " +
-            this.objeto.getDireccionNro()  + " " +
-            this.objeto.getDireccionOrd1() + " " +
-            this.objeto.getDireccionOrientacion() + " " +
-            this.objeto.getDireccionPlaca1() + " " +
-            this.objeto.getDireccionOrd2() + " " +
-            this.objeto.getDireccionPlaca2() + " " +
-            this.objeto.getDireccionDescripcion();
+        String direccionCompleta = 
+        retornarCadena(this.objeto.getDireccionVia())+
+            retornarCadena(this.objeto.getDireccionNro())+
+            retornarCadena(this.objeto.getDireccionOrd1())+
+            retornarCadena(this.objeto.getDireccionOrientacion())+
+            retornarCadena(this.objeto.getDireccionPlaca1())+
+            retornarCadena(this.objeto.getDireccionOrd2())+
+            retornarCadena(this.objeto.getDireccionPlaca2())+
+            retornarCadena(this.objeto.getDireccionDescripcion());
         this.objeto.setDireccionResidencia(direccionCompleta);
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
         RequestContext.getCurrentInstance().execute("PF('dialogoDireccion').hide()");
         //procesoFinal();
     }
     
+    /**
+     * Utilidad para validar que un campo en nulo entregue una cadena vacia.
+     * @param campo
+     * @return cadena vacia si el campo es nulo, de lo contrario el valor del campo
+     */
+    public String retornarCadena(String campo) {
+        if (campo == null || campo.trim().equals("")) {
+        return "";
+        } else {
+            campo = campo + " ";
+            return campo;
+        }
+    }
     
 
     /**

@@ -916,6 +916,7 @@
                                     <!-- PENDIENTE cambiar dirección por el botón que abriráel popup de dirección -->
                                     <p:inputText id="direccion" label="Dirección" value="#{afiliadosBean.objeto.direccionResidencia}" 
                                                  size="30" maxlength="45" required="false" >
+                                        <p:ajax event="click"  listener="#{afiliadosBean.verDireccion()}" />
                                     </p:inputText>
                                 </p:column>
                             </p:row>
@@ -1116,7 +1117,7 @@
             <p:dialog header="Dirección" widgetVar="dialogoDireccion" appendTo="@(body)" modal="true" width="60%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:300px">
                     <h:form id="frmDireccion">
-                        <p:panel id="contentPanelDireccion" header="Dirección" footer="Dirección" style="margin-bottom:20px">
+
                             <p:panelGrid style="width: 100%;" id="panelGridDireccion" >
                                 <p:row>
                                     <p:column>
@@ -1252,19 +1253,19 @@
                                     </p:column>
                                 </p:row>
                                 
-                                <f:facet name="footer">
+                                <f:facet name="footer" >
                                     <p:row>
-                                        <p:column colspan="4" style="text-align: center">
+                                        <p:column colspan="8" style="text-align: center">
                                             <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
                                                 <p:remoteCommand name="guardarDireccionRemote" action ="#{afiliadosBean.actualizarDireccion()}" />
-                                                <p:commandButton value="Guardar" type="button" onclick="guardarDireccionRemote()" validateClient="true"/>
+                                                <p:commandButton value="Actualizar" type="button" onclick="guardarDireccionRemote()" validateClient="true"/>
                                                 <p:commandButton value="Cerrar" type="button" onclick="PF('dialogoDireccion').hide()" immediate="true"/>
                                             </h:panelGroup>
                                         </p:column>
                                     </p:row>
                                 </f:facet>
                             </p:panelGrid>
-                        </p:panel>
+
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
