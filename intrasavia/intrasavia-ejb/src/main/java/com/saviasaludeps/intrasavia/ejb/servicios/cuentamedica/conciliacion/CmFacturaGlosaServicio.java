@@ -600,6 +600,7 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
      
     private void obtenerIdFacturasMonoUsuario(ParamConsulta paramConsulta) throws Exception {
         try {
+            getHashFacturasMonoUsuario().clear();
             if (paramConsulta.getParametroConsulta4() != null && 
                 paramConsulta.getParametroConsulta4().equals(true)) {
                 
