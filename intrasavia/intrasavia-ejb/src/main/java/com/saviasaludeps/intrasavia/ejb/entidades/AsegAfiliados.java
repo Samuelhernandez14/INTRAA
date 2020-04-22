@@ -97,6 +97,7 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "AsegAfiliados.findByMaeArlId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeArlId = :maeArlId"),
     @NamedQuery(name = "AsegAfiliados.findByMaeAfpId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeAfpId = :maeAfpId"),
     @NamedQuery(name = "AsegAfiliados.findByMaeCajaCompensacionId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeCajaCompensacionId = :maeCajaCompensacionId"),
+    @NamedQuery(name = "AsegAfiliados.findBySincronizado", query = "SELECT a FROM AsegAfiliados a WHERE a.sincronizado = :sincronizado"),
     @NamedQuery(name = "AsegAfiliados.findByUsuarioCrea", query = "SELECT a FROM AsegAfiliados a WHERE a.usuarioCrea = :usuarioCrea"),
     @NamedQuery(name = "AsegAfiliados.findByFechaHoraCrea", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaHoraCrea = :fechaHoraCrea"),
     @NamedQuery(name = "AsegAfiliados.findByTerminalCrea", query = "SELECT a FROM AsegAfiliados a WHERE a.terminalCrea = :terminalCrea"),
@@ -312,6 +313,8 @@ public class AsegAfiliados implements Serializable {
     private Integer maeAfpId;
     @Column(name = "mae_caja_compensacion_id")
     private Integer maeCajaCompensacionId;
+    @Column(name = "sincronizado")
+    private Integer sincronizado;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 64)
@@ -874,6 +877,14 @@ public class AsegAfiliados implements Serializable {
 
     public void setMaeCajaCompensacionId(Integer maeCajaCompensacionId) {
         this.maeCajaCompensacionId = maeCajaCompensacionId;
+    }
+
+    public Integer getSincronizado() {
+        return sincronizado;
+    }
+
+    public void setSincronizado(Integer sincronizado) {
+        this.sincronizado = sincronizado;
     }
 
     public String getUsuarioCrea() {

@@ -24,7 +24,6 @@ import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
-import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlTransient;
@@ -39,7 +38,6 @@ import javax.xml.bind.annotation.XmlTransient;
 @NamedQueries({
     @NamedQuery(name = "AsegRadicadoNovedades.findAll", query = "SELECT a FROM AsegRadicadoNovedades a"),
     @NamedQuery(name = "AsegRadicadoNovedades.findById", query = "SELECT a FROM AsegRadicadoNovedades a WHERE a.id = :id"),
-    @NamedQuery(name = "AsegRadicadoNovedades.findByAfiliadosId", query = "SELECT a FROM AsegRadicadoNovedades a WHERE a.afiliadosId = :afiliadosId"),
     @NamedQuery(name = "AsegRadicadoNovedades.findBySoporteNovedad", query = "SELECT a FROM AsegRadicadoNovedades a WHERE a.soporteNovedad = :soporteNovedad"),
     @NamedQuery(name = "AsegRadicadoNovedades.findByUsuarioCrea", query = "SELECT a FROM AsegRadicadoNovedades a WHERE a.usuarioCrea = :usuarioCrea"),
     @NamedQuery(name = "AsegRadicadoNovedades.findByFechaHoraCrea", query = "SELECT a FROM AsegRadicadoNovedades a WHERE a.fechaHoraCrea = :fechaHoraCrea"),
@@ -55,10 +53,6 @@ public class AsegRadicadoNovedades implements Serializable {
     @Basic(optional = false)
     @Column(name = "id")
     private Integer id;
-    @Basic(optional = false)
-    @NotNull
-    @Column(name = "afiliados_id")
-    private int afiliadosId;
     @Column(name = "soporte_novedad")
     private Boolean soporteNovedad;
     @Lob
@@ -98,25 +92,12 @@ public class AsegRadicadoNovedades implements Serializable {
         this.id = id;
     }
 
-    public AsegRadicadoNovedades(Integer id, int afiliadosId) {
-        this.id = id;
-        this.afiliadosId = afiliadosId;
-    }
-
     public Integer getId() {
         return id;
     }
 
     public void setId(Integer id) {
         this.id = id;
-    }
-
-    public int getAfiliadosId() {
-        return afiliadosId;
-    }
-
-    public void setAfiliadosId(int afiliadosId) {
-        this.afiliadosId = afiliadosId;
     }
 
     public Boolean getSoporteNovedad() {

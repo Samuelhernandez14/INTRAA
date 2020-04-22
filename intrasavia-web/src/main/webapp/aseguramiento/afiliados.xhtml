@@ -230,11 +230,11 @@
             <p:dialog header="Detalle Afiliado" widgetVar="dialogoVer" appendTo="@(body)" width="60%" modal="true">
                 <p:scrollPanel mode="native" style="height:500px"> 
                     <h:form id="frmVer">
-                        <p:panelGrid id="panelVer" style="width:98%;margin:5px 5px">
+                        <p:panelGrid id="panelVer1" style="width:98%;margin:5px 5px">
                             <p:row>
                                 <p:column>
                                     <b>Datos Personales</b>
-                                    <hr color="blue" size="3"/>
+                                    <hr color="#0F6ED3" size="3"/>
                                 </p:column>
                             </p:row>
                             <p:row>
@@ -346,7 +346,7 @@
                             <p:row>
                                 <p:column>
                                     <b>Datos Afiliación</b>
-                                    <hr color="blue" size="3"/>
+                                    <hr color="#0F6ED3" size="3"/>
                                 </p:column>
                             </p:row>
                             <p:row>
@@ -370,7 +370,7 @@
                             <p:row>
                                 <p:column>
                                     <b>Georeferenciación</b>
-                                    <hr color="blue" size="3"/>
+                                    <hr color="#0F6ED3" size="3"/>
                                 </p:column>
                             </p:row>
                             <p:row>
@@ -434,7 +434,7 @@
                             <p:row>
                                 <p:column>
                                     <b>IPS Atención Primaria</b>
-                                    <hr color="blue" size="3" />
+                                    <hr color="#0F6ED3" size="3" />
                                 </p:column>
                             </p:row>
                             <p:row>
@@ -449,7 +449,7 @@
                             <p:row>
                                 <p:column>
                                     <b>Datos Socioeconómicos</b>
-                                    <hr color="blue" size="3"/>
+                                    <hr color="#0F6ED3" size="3"/>
                                 </p:column>    
                             </p:row>
                             <p:row>
@@ -510,90 +510,87 @@
                                     <p:outputLabel value="#{afiliadosBean.getTipoDiscapacidad(afiliadosBean.objeto.tipoDiscapacidad)}"/>
                                 </p:column>
                             </p:row>
+                            
+                        </p:panelGrid>
+                        <p:panelGrid id="panelVer2" style="width:98%;height:auto; border:1px" columns="5">
                             <p:row>
-                                <p:column>
-                                    <b>Grupo Familiar del Afiliado</b>
-                                    <hr color="blue" size="3"/>
-                                </p:column>    
-                            </p:row>
-                            <!-- si algo creo acá el panelGrid -->
-                            <p:row>
-                                <p:column colspan="4" >
-                                    <p:panelGrid style="width:98%;margin:5px 5px">
+                                <p:column style="width:50%">
+                                    <p:panel header="Grupo Familiar Afiliado" toggleable="true" style="height:auto; position:upper;">
+                                        <p:scrollPanel mode="native">                                    
                                         <!-- Sección Grupo Familiar Afiliado -->
-                                        <p:dataTable var="objGrupoFamiliar" value="#{afiliadosBean.listaGrupoFamiliarAfiliado}" paginator="false"
-                                                    emptyMessage="No se encontraron registros"
-                                                    widgetVar="tablaWidgetGF"
-                                                    style="font-size:11px;"
-                                                    scrollable="true"
-                                                    scrollWidth="100%"
-                                                    rowKey="#{objGrupoFamiliar.id}" >
-                                            <p:column headerText="Tipo Documento">                        
-                                                <h:outputText value="#{afiliadosBean.getTipoDocumento(objGrupoFamiliar.maeTipoDocumentoId)}"/>
-                                            </p:column>
-                                            <p:column headerText="Número Documento">
-                                                <h:outputText value="#{objGrupoFamiliar.numeroDocumento}"/>
-                                            </p:column>
-                                            <p:column headerText="Nombres">
-                                                <h:outputText value="#{objGrupoFamiliar.primerNombre} #{objGrupoFamiliar.segundoNombre}"/>
-                                            </p:column>
-                                            <p:column headerText="Apellidos">
-                                                <h:outputText value="#{objGrupoFamiliar.primerApellido} #{objGrupoFamiliar.segundoApellido}"/>
-                                            </p:column>
-                                            <p:column headerText="Parentesco Cotizante">
-                                                <h:outputText value="#{afiliadosBean.getParentescoCotizante(objGrupoFamiliar.parentescoCotizante)}"/>
-                                            </p:column>
-                                        </p:dataTable>
-                                    </p:panelGrid>
+                                            <p:dataTable var="objGrupoFamiliar" value="#{afiliadosBean.listaGrupoFamiliarAfiliado}" paginator="false"
+                                                        emptyMessage="No se encontraron registros"
+                                                        widgetVar="tablaWidgetGF"
+                                                        style="font-size:11px;"
+                                                        scrollable="true"
+                                                        scrollWidth="100%"
+                                                        rowKey="#{objGrupoFamiliar.id}" >
+                                                <p:column headerText="Tipo Documento">                        
+                                                    <h:outputText value="#{afiliadosBean.getTipoDocumento(objGrupoFamiliar.maeTipoDocumentoId)}"/>
+                                                </p:column>
+                                                <p:column headerText="Número Documento">
+                                                    <h:outputText value="#{objGrupoFamiliar.numeroDocumento}"/>
+                                                </p:column>
+                                                <p:column headerText="Nombres">
+                                                    <h:outputText value="#{objGrupoFamiliar.primerNombre} #{objGrupoFamiliar.segundoNombre}"/>
+                                                </p:column>
+                                                <p:column headerText="Apellidos">
+                                                    <h:outputText value="#{objGrupoFamiliar.primerApellido} #{objGrupoFamiliar.segundoApellido}"/>
+                                                </p:column>
+                                                <p:column headerText="Parentesco Cotizante">
+                                                    <h:outputText value="#{afiliadosBean.getParentescoCotizante(objGrupoFamiliar.parentescoCotizante)}"/>
+                                                </p:column>
+                                            </p:dataTable>
+                                        </p:scrollPanel>
+                                    </p:panel>
                                 </p:column>
                             </p:row>
+                        </p:panelGrid>
+                        <p:panelGrid id="panelVer3" style="width:98%;height:auto; border:1px" columns="7">
                             <p:row>
-                                <p:column>
-                                    <b>Portabilidad del Afiliado</b>
-                                    <hr color="blue" size="3"/>
-                                </p:column>    
-                            </p:row>
-                            <!-- si algo creo acá el panelGrid -->
-                            <p:row>
-                                <p:column colspan="4" >
-                                    <p:panelGrid style="width:98%;margin:5px 5px">
-                                        <!-- Sección Portabilidad Afiliado -->
-                                        <p:dataTable var="objPortabilidad" value="#{afiliadosBean.listaPortabilidadAfiliado}" paginator="false"
-                                                    emptyMessage="No se encontraron registros"
-                                                    widgetVar="tablaWidgetPortabilidad"
-                                                    style="font-size:11px;"
-                                                    scrollable="true"
-                                                    scrollWidth="100%"
-                                                    rowKey="#{objPortabilidad.id}" >
-                                            <p:column headerText="Portabilidad #">                        
-                                                <h:outputText value="#{objPortabilidad.id}"/>
-                                            </p:column>
-                                            <p:column headerText="Estado Portabilidad">
-                                                <h:outputText value="#{objPortabilidad.estadoPortabilidad}"/>
-                                            </p:column>
-                                            <p:column headerText="Fecha Inicio Portabilidad">
-                                                <h:outputText value="#{objPortabilidad.periodoInicial}">
-                                                    <f:convertDateTime type="date" pattern="MM/dd/yyyy" timeZone="America/Bogota"/>
-                                                </h:outputText>
-                                            </p:column>
-                                            <p:column headerText="Fecha Fin Portabilidad">
-                                                <h:outputText value="#{objPortabilidad.periodoFinal}">
-                                                    <f:convertDateTime type="date" pattern="MM/dd/yyyy" timeZone="America/Bogota"/>
-                                                </h:outputText>
-                                            </p:column>
-                                            <p:column headerText="Tipo Portabilidad">
-                                                <h:outputText value="#{objPortabilidad.tipoPortabilidad}"/>
-                                            </p:column>
-                                            <p:column headerText="Municipio Portabilidad">
-                                                <h:outputText value="#{objPortabilidad.ubicacionesId.nombre}"/>
-                                            </p:column>
-                                            <p:column headerText="IPS Portabilidad">
-                                                <h:outputText value="#{objPortabilidad.cntPrestadorSedesId.nombreSede}"/>
-                                            </p:column>
-                                        </p:dataTable>
-                                    </p:panelGrid>
+                                <p:column style="width:50%">
+                                    <p:panel header="Portabilidad Afiliado" toggleable="true" style="height:auto; position:upper;">
+                                        <p:scrollPanel mode="native">
+                                            <!-- Sección Portabilidad Afiliado -->
+                                            <p:dataTable var="objPortabilidad" value="#{afiliadosBean.listaPortabilidadAfiliado}" paginator="false"
+                                                        emptyMessage="No se encontraron registros"
+                                                        widgetVar="tablaWidgetPortabilidad"
+                                                        style="font-size:11px;"
+                                                        scrollable="true"
+                                                        scrollWidth="100%"
+                                                        rowKey="#{objPortabilidad.id}" >
+                                                <p:column headerText="Portabilidad #">                        
+                                                    <h:outputText value="#{objPortabilidad.id}"/>
+                                                </p:column>
+                                                <p:column headerText="Estado Portabilidad">
+                                                    <h:outputText value="#{objPortabilidad.estadoPortabilidad}"/>
+                                                </p:column>
+                                                <p:column headerText="Fecha Inicio Portabilidad">
+                                                    <h:outputText value="#{objPortabilidad.periodoInicial}">
+                                                        <f:convertDateTime type="date" pattern="MM/dd/yyyy" timeZone="America/Bogota"/>
+                                                    </h:outputText>
+                                                </p:column>
+                                                <p:column headerText="Fecha Fin Portabilidad">
+                                                    <h:outputText value="#{objPortabilidad.periodoFinal}">
+                                                        <f:convertDateTime type="date" pattern="MM/dd/yyyy" timeZone="America/Bogota"/>
+                                                    </h:outputText>
+                                                </p:column>
+                                                <p:column headerText="Tipo Portabilidad">
+                                                    <h:outputText value="#{objPortabilidad.tipoPortabilidad}"/>
+                                                </p:column>
+                                                <p:column headerText="Municipio Portabilidad">
+                                                    <h:outputText value="#{objPortabilidad.ubicacionesId.nombre}"/>
+                                                </p:column>
+                                                <p:column headerText="IPS Portabilidad">
+                                                    <h:outputText value="#{objPortabilidad.cntPrestadorSedesId.nombreSede}"/>
+                                                </p:column>
+                                            </p:dataTable>
+                                        </p:scrollPanel>
+                                    </p:panel>
                                 </p:column>
                             </p:row>
+                        </p:panelGrid>
+                        <p:panelGrid id="panelVer4" style="width:98%;height:auto; border:1px">
                             <f:facet name="footer">
                                 <p:row>
                                     <p:column colspan="4" style="text-align: center">
@@ -618,7 +615,7 @@
                             <p:row>
                                 <p:column>
                                     <b>Datos Personales</b>
-                                    <hr color="blue" size="3"/>
+                                    <hr color="#0F6ED3" size="3"/>
                                 </p:column>
                             </p:row>
                             <p:row>
@@ -791,7 +788,7 @@
                             <p:row>
                                 <p:column>
                                     <b>Registrado en BDUA</b>
-                                    <hr color="blue" size="3"/>
+                                    <hr color="#0F6ED3" size="3"/>
                                 </p:column>
                             </p:row>
                             <p:row>
@@ -874,7 +871,7 @@
                             <p:row>
                                 <p:column>
                                     <b>Datos Afiliación</b>
-                                    <hr color="blue" size="3"/>
+                                    <hr color="#0F6ED3" size="3"/>
                                 </p:column>
                             </p:row>
                             <p:row>
@@ -902,7 +899,7 @@
                             <p:row>
                                 <p:column>
                                     <b>Georeferenciación</b>
-                                    <hr color="blue" size="3"/>
+                                    <hr color="#0F6ED3" size="3"/>
                                 </p:column>
                             </p:row>
                             <p:row>
@@ -994,7 +991,7 @@
                             <p:row>
                                 <p:column>
                                     <b>IPS Atención Primaria</b>
-                                    <hr color="blue" size="3" />
+                                    <hr color="#0F6ED3" size="3" />
                                 </p:column>
                             </p:row>
                             <p:row>
@@ -1013,7 +1010,7 @@
                             <p:row>
                                 <p:column>
                                     <b>Datos Socioeconómicos</b>
-                                    <hr color="blue" size="3"/>
+                                    <hr color="#0F6ED3" size="3"/>
                                 </p:column>    
                             </p:row>
                             <p:row>
@@ -1107,12 +1104,40 @@
                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>
+                        </p:panelGrid>
+                       <!-- Encuesta nuevo afiliado -->
+                       <p:panelGrid id="panelCrear5" style="width:98%;height:auto; border:1px" columns="2">
+                            <p:row>
+                                <p:column style="width:50%">
+                                    <p:panel header="Encuesta Afiliado" toggleable="true" style="height:auto; position:upper;">
+                                        <p:scrollPanel mode="native">
+                                        <p:dataTable var="objEncuesta" value="#{afiliadosBean.listaEncuestaAfiliado}" paginator="false"
+                                                        emptyMessage="No se encontraron registros"
+                                                        widgetVar="tablaWidgetPortabilidad"
+                                                        style="font-size:11px;"
+                                                        rowKey="#{objEncuesta.id}" reflow="true" >
+                                            <p:column headerText="Pregunta">
+                                                <h:outputText value="#{objEncuesta.encuestaPreguntasId.pregunta}"/>
+                                            </p:column>
+                                            <p:column headerText="Respuesta">
+                                                <p:selectOneRadio id="respuesta" value="#{objEncuesta.respuesta}" >
+                                                    <f:selectItem itemLabel="Si" itemValue="true" />
+                                                    <f:selectItem itemLabel="No" itemValue="false" />
+                                                </p:selectOneRadio>
+                                            </p:column>
+                                        </p:dataTable>
+                                    </p:scrollPanel>
+                                    </p:panel>
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                        <p:panelGrid id="panelCrear6" style="width:98%;margin:5px 5px">
                             <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
                                         <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
-                                        <p:remoteCommand name="guardarRemote" action ="#{afiliadosBean.guardar}" update="panelCrear1,panelCrear2,panelCrear3,panelCrear4"/>
+                                        <p:remoteCommand name="guardarRemote" action ="#{afiliadosBean.guardar}" update="panelCrear1,panelCrear2,panelCrear3,panelCrear4,panelCrear5,panelCrear6"/>
                                         <p:commandButton value="Cerrar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true"/>
                                     </h:panelGroup>
                                 </p:column>
