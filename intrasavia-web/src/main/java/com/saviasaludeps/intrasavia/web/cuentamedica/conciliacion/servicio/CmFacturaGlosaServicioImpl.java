@@ -250,8 +250,8 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
         BigDecimal porcentajePagadoEPS =  respuestaDetalle.getPorcentajePagadoEps();
         BigDecimal porcentajeAceptadoIPS =  respuestaDetalle.getPorcentajeAceptadoIps();
         MathContext mc  = new MathContext(4);
-        BigDecimal valorPendientePagoDetalle = detalle.getValorPendiente() == null ? 
-                                         new BigDecimal("0") : detalle.getValorPendiente() ;
+        BigDecimal valorPendientePagoDetalle = detalle.getValorPendienteActual() == null ? 
+                                         new BigDecimal("0") : detalle.getValorPendienteActual() ;
         BigDecimal valorPagadoDetalle  = detalle.getValorPagado() == null ?
                                           new BigDecimal("0") : detalle.getValorPagado() ;
         
