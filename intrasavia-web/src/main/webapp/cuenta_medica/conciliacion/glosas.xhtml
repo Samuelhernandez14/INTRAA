@@ -956,7 +956,7 @@
                                </p:column>
                                 <p:column  headerText="Porcentaje pagado EPS" sortBy="#{obj.porcentajePagadoEps}">
                                    <h:outputText value="#{obj.porcentajePagadoEps}" title="#{obj.porcentajePagadoEps}">
-                                    <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
+                                    <f:convertNumber locale="es_CO" currencySymbol="%" type="currency" maxFractionDigits="4"/>
                                    </h:outputText>
                                </p:column>        
                                 <p:column  headerText="Valor pendiente" sortBy="#{obj.valorPendiente}">
@@ -971,7 +971,7 @@
                                 </p:column>
                                 <p:column  headerText="Porcentaje pagado IPS" sortBy="#{obj.porcentajeAceptadoIps}">
                                    <h:outputText value="#{obj.porcentajeAceptadoIps}" title="#{obj.porcentajeAceptadoIps}">
-                                    <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
+                                    <f:convertNumber locale="es_CO" currencySymbol="%" type="currency" maxFractionDigits="4"/>
                                    </h:outputText>
                                </p:column>  
                                 <p:column  headerText="Fecha creación" sortBy="#{obj.fechaHoraCrea}">
