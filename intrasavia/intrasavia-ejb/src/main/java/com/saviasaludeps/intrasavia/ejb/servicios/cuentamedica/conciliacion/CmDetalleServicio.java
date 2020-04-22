@@ -1,0 +1,337 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
+
+
+
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmDetalles;
+import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmFacturas;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmDetalleRemoto;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaGlosaRemoto;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import javax.ejb.Local;
+import javax.ejb.Remote;
+import javax.ejb.Stateless;
+import javax.persistence.NoResultException;
+import javax.persistence.Query;
+import javax.persistence.TemporalType;
+
+/**
+ *
+ * @author raul-palacios
+ */
+@Stateless
+@Remote(CmDetalleRemoto.class)
+@Local(CmDetalleLocal.class)
+public class CmDetalleServicio extends GenericoServicio implements CmDetalleLocal, CmDetalleRemoto {
+    
+    @Override
+    public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
+        int cant = 0;
+        try {
+            String strQuery = "SELECT COUNT(cmf) FROM CmDetalles cmd ";         
+            strQuery += " WHERE 1 = 1 ";
+            
+                        
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "numeroRadicado":
+                            strQuery += " AND cmd.numeroRadicado LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "nit":
+                            strQuery += " AND cmd.nit LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "ips":
+                            strQuery += " AND cmd.ips LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "numeroFacturado":
+                            strQuery += " AND cmd.numeroFacturado LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "fechaPrestacion":
+                            strQuery += " AND cmd.fechaPrestacion = " + e.getValue() + " ";
+                            break;
+                        case "tipoContrato":
+                            strQuery += " AND cmd.tipoContrato = '" + e.getValue() + "' ";
+                            break;
+                        case "regimen":
+                            strQuery += " AND cmd.regimen = '" + e.getValue() + "' ";
+                            break;
+                        case "valorFactura":
+                            strQuery += " AND cmd.valorFactura  LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "valorInicialGlosa":
+                            strQuery += " AND cmd.valorInicialGlosa LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "valorPendienteActual":
+                            strQuery += " AND cmd.valorPendienteActual LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "valorPendienteGlosa":
+                            strQuery += " AND cmd.cmGlosasList.valorPendiente LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "estadoFactura":
+                            strQuery += " AND cmd.estadoFactura = '" + e.getValue() + "' ";
+                            break;
+                        case "cmDetalleFactura.nombreCompletoAfiliado":
+                            strQuery += "";
+                            break;
+                        case "cmDetalleFactura.documento":
+                            strQuery += "";
+                            break;
+                    }
+                }
+            }
+      
+            Query query = getEntityManager().createQuery(strQuery);   
+            
+            if (paramConsulta.getParametroConsulta1() != null
+                    && paramConsulta.getParametroConsulta2() != null) {
+                query.setParameter("fhInicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
+                query.setParameter("fhFin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
+            }
+                       
+            cant = (int) (long) query.getSingleResult();
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cant;
+    }
+
+    @Override
+    public List<CmDetalle> consultarLista(ParamConsulta paramConsulta) throws Exception {
+        List<CmDetalle> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM CmDetalles cmd ";        
+            strQuery += " WHERE 1= 1  ";
+            
+              
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                     switch ((String) e.getKey()) {
+                        case "numeroRadicado":
+                            strQuery += " AND cmd.numeroRadicado LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "nit":
+                            strQuery += " AND cmd.nit LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "ips":
+                            strQuery += " AND cmd.ips LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "numeroFacturado":
+                            strQuery += " AND cmd.numeroFacturado LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "fechaPrestacion":
+                            strQuery += " AND cmd.fechaPrestacion = " + e.getValue() + " ";
+                            break;
+                        case "tipoContrato":
+                            strQuery += " AND cmd.tipoContrato = '" + e.getValue() + "' ";
+                            break;
+                        case "regimen":
+                            strQuery += " AND cmd.regimen = '" + e.getValue() + "' ";
+                            break;
+                        case "valorFactura":
+                            strQuery += " AND cmd.valorFactura LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "valorInicialGlosa":
+                            strQuery += " AND cmd.valorInicialGlosa LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "valorPendienteGlosa":
+                            strQuery += " AND cmd.cmGlosasList.valorPendiente LIKE '%" + e.getValue() + "%' ";
+                             break;
+                         case "valorPendienteActual":
+                             strQuery += " AND cmd.valorPendienteActual LIKE '%" + e.getValue() + "%' ";
+                             break;
+                        case "estadoFactura":
+                            strQuery += " AND cmd.estadoFactura = '" + e.getValue() + "' ";
+                            break;
+                        case "cmDetalleFactura.nombreCompletoAfiliado":
+                            strQuery += "";
+                            break;
+                        case "cmDetalleFactura.documento":
+                            strQuery += "";
+                            break;
+                    }
+                }
+            }
+            
+                           
+            strQuery += " ORDER BY ";
+            if (paramConsulta.getOrden() != null) {
+                
+                String order = paramConsulta.getOrden().replace("gsAfiliado", "gsAfiliadosId").
+                                                        replace("gsZona", "gsZonasId");
+
+                strQuery += " cmd." + order + " "
+                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+            } else {
+                strQuery += " cmd.fechaHoraCrea DESC";
+            }
+            Query query = getEntityManager().createQuery(strQuery);          
+           
+            if (paramConsulta.getParametroConsulta1() != null
+                    && paramConsulta.getParametroConsulta2() != null) {
+                query.setParameter("fhInicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
+                query.setParameter("fhFin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
+            }
+            
+            List<CmDetalles> list = query
+                    .setFirstResult(paramConsulta.getPrimerRegistro())
+                    .setMaxResults(paramConsulta.getRegistrosPagina())
+                    .getResultList();
+            for (CmDetalles neg : list) {
+                listResult.add(castEntidadNegocio(neg));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+    
+   
+    @Override
+    public CmDetalle consultar(int id) throws Exception {
+        CmDetalle obj = null;
+        try {
+            CmDetalles per = (CmDetalles) getEntityManager().find(CmDetalles.class, id);
+            obj = castEntidadNegocio(per);
+        } catch (NoResultException e) {
+            obj = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return obj;
+    }
+
+    @Override
+    public int insertar(CmDetalle obj) throws Exception {
+        int id = 0;
+        try {
+            id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
+            obj.setId(id);
+        } catch (NoResultException e) {
+            id = 0;
+        } catch (Exception e) {
+            Exception(INSERTAR, e, "Error al insertar la detalle");
+        } finally {
+            cerrarEntityManager();
+        }
+        return id;
+    }
+
+    @Override
+    public void actualizar(CmDetalle obj) throws Exception {
+        try {
+            obj.setId((int) getEntityManager().merge(castNegocioEntidad(obj)).getId());
+        } catch (NoResultException e) {
+
+        } catch (Exception e) {
+            Exception(ACTUALIZAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+    }
+
+    @Override
+    public CmDetalle eliminar(int id) throws Exception {
+        CmDetalle obj = null;
+        try {
+            CmDetalles per = getEntityManager().find(CmDetalles.class, id);
+            if (per != null) {
+                obj = castEntidadNegocio(per);
+                getEntityManager().remove(per);
+            }
+        } catch (NoResultException e) {
+            obj = null;
+        } catch (Exception e) {
+            Exception(ELIMINAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return obj;
+    }
+
+
+    
+    public static CmDetalle castEntidadNegocio(CmDetalles neg) {
+         CmDetalle ent = new CmDetalle();
+         ent.setId(neg.getId());
+         if(neg.getCmFacturasId() != null){
+              ent.setCmFacturas(new CmFactura(neg.getCmFacturasId().getId()));
+         }
+         ent.setDocumento(neg.getDocumento());
+         ent.setTipoDocumento(neg.getTipoDocumento());
+         ent.setNombreCompletoAfiliado(neg.getNombreCompletoAfiliado());
+         ent.setCodigoServicio(neg.getCodigoServicio());
+         ent.setNombreServicio(neg.getNombreServicio());
+         ent.setRadicadoGlosa(neg.getRadicadoGlosa());
+         ent.setMotivoGlosa(neg.getMotivoGlosa());
+         ent.setValorTotalDetalle(neg.getValorTotalDetalle());
+         ent.setValorCopago(neg.getValorCopago());
+         ent.setValorFacturado(neg.getValorFacturado());
+         ent.setValorPendiente(neg.getValorPendiente());
+         ent.setValorAceptadoIps(neg.getValorAceptadoIps());
+         ent.setValorPagado(neg.getValorPagado());
+         ent.setValorPendienteActual(neg.getValorPendienteActual());
+         ent.setObservacion(neg.getObservacion());
+         ent.setUsuarioCrea(neg.getUsuarioCrea());
+         ent.setTerminalCrea(neg.getTerminalCrea());
+         ent.setFechaHoraCrea(neg.getFechaHoraCrea());
+         ent.setUsuarioModifica(neg.getUsuarioModifica());
+         ent.setTerminalModifica(neg.getTerminalModifica());
+         ent.setFechaHoraModifica(neg.getFechaHoraModifica());
+         return ent;
+     }
+     
+     public static CmDetalles castNegocioEntidad(CmDetalle ent) {
+         CmDetalles neg = new CmDetalles();
+         neg.setId(ent.getId());
+         if(ent.getCmFacturas() != null){
+             neg.setCmFacturasId( new CmFacturas(ent.getCmFacturas().getId()) );
+         }
+         neg.setDocumento(ent.getDocumento());
+         neg.setTipoDocumento(ent.getTipoDocumento());
+         neg.setNombreCompletoAfiliado(ent.getNombreCompletoAfiliado());
+         neg.setCodigoServicio(ent.getCodigoServicio());
+         neg.setNombreServicio(ent.getNombreServicio());
+         neg.setRadicadoGlosa(ent.getRadicadoGlosa());
+         neg.setMotivoGlosa(ent.getMotivoGlosa());
+         neg.setValorTotalDetalle(ent.getValorTotalDetalle());
+         neg.setValorCopago(ent.getValorCopago());
+         neg.setValorFacturado(ent.getValorFacturado());
+         neg.setValorPendiente(ent.getValorPendiente());
+         neg.setValorAceptadoIps(ent.getValorAceptadoIps());
+         neg.setValorPagado(ent.getValorPagado());
+         neg.setValorPendienteActual(ent.getValorPendienteActual());
+         neg.setObservacion(ent.getObservacion());
+         neg.setUsuarioCrea(ent.getUsuarioCrea());
+         neg.setTerminalCrea(ent.getTerminalCrea());
+         neg.setFechaHoraCrea(ent.getFechaHoraCrea());
+         neg.setUsuarioModifica(ent.getUsuarioModifica());
+         neg.setTerminalModifica(ent.getTerminalModifica());
+         neg.setFechaHoraModifica(ent.getFechaHoraModifica());
+        return neg;
+     }
+     
+
+}

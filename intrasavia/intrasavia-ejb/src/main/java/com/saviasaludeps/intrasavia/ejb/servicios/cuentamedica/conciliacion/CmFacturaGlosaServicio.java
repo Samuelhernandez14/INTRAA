@@ -7,12 +7,16 @@ package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 
 
 
+import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CntPrestador;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmDetalles;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmFacturas;
+import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores;
+import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaGlosaRemoto;
 import java.util.ArrayList;
 import java.util.Date;
@@ -465,6 +469,12 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
     public static CmFactura castEntidadNegocio(CmFacturas neg) {
         CmFactura ent = new CmFactura();
         ent.setId(neg.getId()); 
+        if(neg.getEmpresasId() != null){
+             ent.setEmpresa(new Empresa(neg.getEmpresasId().getId()));
+        }
+        if(neg.getCntPrestadoresId() != null){
+            ent.setCntPrestador(new CntPrestador(neg.getCntPrestadoresId().getId()));
+        }
         ent.setNumeroRadicado(neg.getNumeroRadicado());
         ent.setNit(neg.getNit());
         ent.setIps(neg.getIps());
@@ -498,6 +508,12 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
     public static CmFacturas castNegocioEntidad(CmFactura ent) {
         CmFacturas neg = new CmFacturas();
         neg.setId(ent.getId());
+        if(ent.getEmpresa() != null){
+            neg.setEmpresasId(new Empresas(ent.getEmpresa().getId()));
+        }
+        if(ent.getCntPrestador() != null){
+            neg.setCntPrestadoresId(new CntPrestadores(ent.getCntPrestador().getId()));
+        }
         neg.setNumeroRadicado(ent.getNumeroRadicado());
         neg.setNit(ent.getNit());
         neg.setIps(ent.getIps());
@@ -525,6 +541,9 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
     public static CmDetalle castEntidadNegocio(CmDetalles neg) {
          CmDetalle ent = new CmDetalle();
          ent.setId(neg.getId());
+         if(neg.getCmFacturasId() != null){
+             ent.setCmFacturas(new CmFactura(neg.getCmFacturasId().getId()));
+         }
          ent.setDocumento(neg.getDocumento());
          ent.setTipoDocumento(neg.getTipoDocumento());
          ent.setNombreCompletoAfiliado(neg.getNombreCompletoAfiliado());
@@ -552,7 +571,9 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
      public static CmDetalles castNegocioEntidad(CmDetalle ent) {
          CmDetalles neg = new CmDetalles();
          neg.setId(ent.getId());
-         neg.setCmFacturasId( new CmFacturas(ent.getCmFacturas().getId()) );
+         if(ent.getCmFacturas() != null){
+             neg.setCmFacturasId( new CmFacturas(ent.getCmFacturas().getId()) );
+         }
          neg.setDocumento(ent.getDocumento());
          neg.setTipoDocumento(ent.getTipoDocumento());
          neg.setNombreCompletoAfiliado(ent.getNombreCompletoAfiliado());
