@@ -11,6 +11,7 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
+import static com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CmFacturaConciliacionBean.TIPO_CAMPO_VALOR_PAGADO_EPS;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFacturaGlosaServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.math.BigDecimal;
@@ -461,9 +462,16 @@ public final class CmFacturaGlosaBean extends Url {
         if (valorPropuesto != null && valorLimite != null) {
             if (valorPropuesto.compareTo(valorLimite) > 0) {
                 String msgError = ( TIPO_CAMPO_VALOR_PAGADO_EPS ==  tipoCampo) ? 
-                          "El valor pagado EPS no puede ser mayor que valor suma pendiente" :
-                          "El valor aceptado IPS no puede ser mayor que valor suma pendiente";
+                          "El valor pagado EPS no puede ser mayor que valor suma pendiente actual" :
+                          "El valor aceptado IPS no puede ser mayor que valor suma pendiente actual";
                 this.addError(msgError);
+                
+                if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
+                     respuesta.setValorPagadoEps(null);
+                } else {
+                    respuesta.setValorAceptadoIps(null);
+                }
+                RequestContext.getCurrentInstance().update("frmRespuestaGlosas");
             } else {
                 promedio = valorPropuesto.divide(valorLimite, 4, RoundingMode.CEILING);
                 procentajeCalculado = promedio.multiply(new BigDecimal(100), mc).setScale(4, RoundingMode.HALF_UP);
