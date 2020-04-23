@@ -45,7 +45,7 @@ public final class CmFacturaConciliacionBean extends Url {
     
     private List<CmFactura> registrosFacturaSelected;
     
-    private boolean seleccionarTodasFacturas;
+
     
     private String mensajeGeneral;
 
@@ -181,14 +181,7 @@ public final class CmFacturaConciliacionBean extends Url {
         this.registrosFacturaSelected = registrosFacturaSelected;
     }
 
-    
-    public boolean isSeleccionarTodasFacturas() {
-        return seleccionarTodasFacturas;
-    }
-
-    public void setSeleccionarTodasFacturas(boolean seleccionarTodasFacturas) {
-        this.seleccionarTodasFacturas = seleccionarTodasFacturas;
-    }
+   
 
     public String getMensajeGeneral() {
         return mensajeGeneral;
@@ -229,13 +222,23 @@ public final class CmFacturaConciliacionBean extends Url {
     public void gestionarConciliaciones(  ) {
         
         List<CmFactura> factuasSeleccionadas = this.getRegistrosFacturaSelected();
-         if( isSeleccionarTodasFacturas() ){
-         
-         }
-         
+        boolean esValidoProceso = true;
+     
+   
         if (factuasSeleccionadas == null || factuasSeleccionadas.isEmpty()) {
-            this.addError("Para realizar la operación debe seleccionar servicios");
-        } else {
+            this.addError("Para realizar la operación debe seleccionar facturas");
+            esValidoProceso = false;
+        }
+        
+        if( this.getParamConsulta().getFiltros() != null &&
+            this.getParamConsulta().getFiltros().size() > 1){
+            this.addError("Para realizar la operación debe existir mas de 1 filtro aplicado a la lista");
+            esValidoProceso = false;
+        }
+        
+        if(esValidoProceso){
+        
+            //SUMO TODOS LOS VALORES  DE PENDIENTES Y VALORES DE FACTURA PARA MOSTRAR SUMARIO
             RequestContext.getCurrentInstance().update("frmGestionarConciliaciones");
             RequestContext.getCurrentInstance().execute("PF('dialogoGestionarConciliaciones').show()");
         }
@@ -330,13 +333,6 @@ public final class CmFacturaConciliacionBean extends Url {
         RequestContext.getCurrentInstance().update("frmConciliaciones"); 
     }
     
-    public void seleccionarTodos(){
-        if (isSeleccionarTodasFacturas()) {
-            RequestContext.getCurrentInstance().execute("PF('tablaWidgetFacturas').selectAllRows();");
-        } else {
-            RequestContext.getCurrentInstance().execute("PF('tablaWidgetFacturas').unselectAllRows();");
-        }
-    }
     
     public void mostrarMensajeGeneral(String mensaje) {
         setMensajeGeneral(mensaje);
@@ -346,7 +342,6 @@ public final class CmFacturaConciliacionBean extends Url {
     }
     
     public void cerrarVentanaGestionarConciliaciones(){
-        setSeleccionarTodasFacturas(false);
         RequestContext.getCurrentInstance().reset("frmConciliaciones");
         RequestContext.getCurrentInstance().update("frmConciliaciones");
         RequestContext.getCurrentInstance().execute("PF('tablaWidgetFacturas').unselectAllRows();");
