@@ -392,7 +392,7 @@ public final class CmFacturaGlosaBean extends Url {
         BigDecimal valorSumaReponder  =  new BigDecimal("0");
       
          if( valorIPS == null && valorEPS == null){
-             this.addError("Debe ingresar ( Valor pagado EPS o Valor aceptado IPS) para continuar el proceso.");
+             this.addError("Debe ingresar ( Valor pagado EPS o Valor aceptado IPS válidos) para continuar el proceso.");
              validacionProceso = false;
          }
          
