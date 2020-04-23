@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
@@ -15,34 +16,27 @@ import java.util.List;
  */
 public class CmConciliacion extends Auditoria {
 
-    private static final long serialVersionUID = 1L;
+ 
     private Integer id;
-    private short valorCobroDetalle;
-    private short valorFacturado;
-    private short valorPagado;
-    private short valorPagadoEps;
-    private short valorPendiente;
-    private short valorAceptadoIps;
+    private BigDecimal valor;
+    private int porcentaje;
+    private CntPrestador cntPrestadores;
+    private List<CmGlosaRespuesta> cmGlosaRespuestas;
+    private BigDecimal valorFacturasPrecalculado;
+    private BigDecimal valorFacturasGlosaInicialPrecalculado;
+    private BigDecimal valorFacturasPendienteActualPrecalculado;
+    private int tipoEstadoRespuesta;
+    private BigDecimal porcentajeAceptadoIps;
+    private BigDecimal valorAceptadoIps;
+    private BigDecimal porcentajePagadoEps;
+    private BigDecimal valorPagadoEps;
     private String observacion;
-    private List<CmFactura> listaFacturas;
-    private List<CmDetalleConciliacion> listaDetalleConciliacion;
-
+      
     public CmConciliacion() {
     }
 
     public CmConciliacion(Integer id) {
         this.id = id;
-    }
-
-    public CmConciliacion(Integer id, short valorCobroDetalle, short valorFacturado, short valorPagado, short valorPagadoEps, short valorPendiente, short valorAceptadoIps, String observacion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
-        this.id = id;
-        this.valorCobroDetalle = valorCobroDetalle;
-        this.valorFacturado = valorFacturado;
-        this.valorPagado = valorPagado;
-        this.valorPagadoEps = valorPagadoEps;
-        this.valorPendiente = valorPendiente;
-        this.valorAceptadoIps = valorAceptadoIps;
-        this.observacion = observacion;
     }
 
     public Integer getId() {
@@ -53,52 +47,100 @@ public class CmConciliacion extends Auditoria {
         this.id = id;
     }
 
-    public short getValorCobroDetalle() {
-        return valorCobroDetalle;
+    public BigDecimal getValor() {
+        return valor;
     }
 
-    public void setValorCobroDetalle(short valorCobroDetalle) {
-        this.valorCobroDetalle = valorCobroDetalle;
+    public void setValor(BigDecimal valor) {
+        this.valor = valor;
     }
 
-    public short getValorFacturado() {
-        return valorFacturado;
+    public int getPorcentaje() {
+        return porcentaje;
     }
 
-    public void setValorFacturado(short valorFacturado) {
-        this.valorFacturado = valorFacturado;
+    public void setPorcentaje(int porcentaje) {
+        this.porcentaje = porcentaje;
     }
 
-    public short getValorPagado() {
-        return valorPagado;
+    public CntPrestador getCntPrestadores() {
+        return cntPrestadores;
     }
 
-    public void setValorPagado(short valorPagado) {
-        this.valorPagado = valorPagado;
+    public void setCntPrestadores(CntPrestador cntPrestadores) {
+        this.cntPrestadores = cntPrestadores;
     }
 
-    public short getValorPagadoEps() {
-        return valorPagadoEps;
+    public List<CmGlosaRespuesta> getCmGlosaRespuestas() {
+        return cmGlosaRespuestas;
     }
 
-    public void setValorPagadoEps(short valorPagadoEps) {
-        this.valorPagadoEps = valorPagadoEps;
+    public void setCmGlosaRespuestas(List<CmGlosaRespuesta> cmGlosaRespuestas) {
+        this.cmGlosaRespuestas = cmGlosaRespuestas;
     }
 
-    public short getValorPendiente() {
-        return valorPendiente;
+    public BigDecimal getValorFacturasPrecalculado() {
+        return valorFacturasPrecalculado;
     }
 
-    public void setValorPendiente(short valorPendiente) {
-        this.valorPendiente = valorPendiente;
+    public void setValorFacturasPrecalculado(BigDecimal valorFacturasPrecalculado) {
+        this.valorFacturasPrecalculado = valorFacturasPrecalculado;
     }
 
-    public short getValorAceptadoIps() {
+    public BigDecimal getValorFacturasGlosaInicialPrecalculado() {
+        return valorFacturasGlosaInicialPrecalculado;
+    }
+
+    public void setValorFacturasGlosaInicialPrecalculado(BigDecimal valorFacturasGlosaInicialPrecalculado) {
+        this.valorFacturasGlosaInicialPrecalculado = valorFacturasGlosaInicialPrecalculado;
+    }
+
+    public BigDecimal getValorFacturasPendienteActualPrecalculado() {
+        return valorFacturasPendienteActualPrecalculado;
+    }
+
+    public void setValorFacturasPendienteActualPrecalculado(BigDecimal valorFacturasPendienteActualPrecalculado) {
+        this.valorFacturasPendienteActualPrecalculado = valorFacturasPendienteActualPrecalculado;
+    }
+
+    public int getTipoEstadoRespuesta() {
+        return tipoEstadoRespuesta;
+    }
+
+    public void setTipoEstadoRespuesta(int tipoEstadoRespuesta) {
+        this.tipoEstadoRespuesta = tipoEstadoRespuesta;
+    }
+
+    public BigDecimal getPorcentajeAceptadoIps() {
+        return porcentajeAceptadoIps;
+    }
+
+    public void setPorcentajeAceptadoIps(BigDecimal porcentajeAceptadoIps) {
+        this.porcentajeAceptadoIps = porcentajeAceptadoIps;
+    }
+
+    public BigDecimal getValorAceptadoIps() {
         return valorAceptadoIps;
     }
 
-    public void setValorAceptadoIps(short valorAceptadoIps) {
+    public void setValorAceptadoIps(BigDecimal valorAceptadoIps) {
         this.valorAceptadoIps = valorAceptadoIps;
+    }
+
+    public BigDecimal getPorcentajePagadoEps() {
+        return porcentajePagadoEps;
+    }
+
+    public void setPorcentajePagadoEps(BigDecimal porcentajePagadoEps) {
+        this.porcentajePagadoEps = porcentajePagadoEps;
+    }
+
+    public BigDecimal getValorPagadoEps() {
+        return valorPagadoEps;
+    }
+
+    public void setValorPagadoEps(BigDecimal valorPagadoEps) {
+        this.valorPagadoEps = valorPagadoEps;
     }
 
     public String getObservacion() {
@@ -109,46 +151,9 @@ public class CmConciliacion extends Auditoria {
         this.observacion = observacion;
     }
 
-    public List<CmFactura> getListaFacturas() {
-        return listaFacturas;
-    }
-
-    public void setListaFacturas(List<CmFactura> listaFacturas) {
-        this.listaFacturas = listaFacturas;
-    }
-
-    public List<CmDetalleConciliacion> getListaDetalleConciliacion() {
-        return listaDetalleConciliacion;
-    }
-
-    public void setListaDetalleConciliacion(List<CmDetalleConciliacion> listaDetalleConciliacion) {
-        this.listaDetalleConciliacion = listaDetalleConciliacion;
-    }
-
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (id != null ? id.hashCode() : 0);
-        return hash;
-    }
-
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof CmConciliacion)) {
-            return false;
-        }
-        CmConciliacion other = (CmConciliacion) object;
-        if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
-            return false;
-        }
-        return true;
-    }
-
     @Override
     public String toString() {
-        return "CmConciliacion{" + "id=" + id + ", valorCobroDetalle=" + valorCobroDetalle + ", valorFacturado=" + valorFacturado + ", valorPagado=" + valorPagado + ", valorPagadoEps=" + valorPagadoEps + ", valorPendiente=" + valorPendiente + ", valorAceptadoIps=" + valorAceptadoIps + ", observacion=" + observacion + ", listaFacturas=" + listaFacturas + ", listaDetalleConciliacion=" + listaDetalleConciliacion + '}';
+        return "CmConciliacion{" + "id=" + id + ", valor=" + valor + ", porcentaje=" + porcentaje + ", cntPrestadores=" + cntPrestadores + ", cmGlosaRespuestas=" + cmGlosaRespuestas + ", valorFacturasPrecalculado=" + valorFacturasPrecalculado + ", valorFacturasGlosaInicialPrecalculado=" + valorFacturasGlosaInicialPrecalculado + ", valorFacturasPendienteActualPrecalculado=" + valorFacturasPendienteActualPrecalculado + '}';
     }
-
-    
+  
 }
