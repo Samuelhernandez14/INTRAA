@@ -248,8 +248,8 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
                     notificacion.setCorreo(solicitud.getContactoCorreoElectronico());
                     notificacion.setEstado(GsNotificacion.ESTADO_CREADO);
                     notificacion.setGsSolicitudesId(new GsSolicitud(solicitud.getId()));
-                    notificacion.setEncabezado(bean.getGsMensaje().getEncabezado());
-                    notificacion.setDetalle(bean.getGsMensaje().getMensajeLargo());
+                    notificacion.setEncabezado(bean.getGsMensaje().getEncabezado().replaceAll("xxx", String.valueOf(solicitud.getId())));
+                    notificacion.setDetalle(bean.getGsMensaje().getMensajeLargo().replaceAll("xxx", String.valueOf(solicitud.getId())));
                     notificacion.setFechaHoraCrea(new Date());
                     notificacion.setId(getGsNotificacionRemoto().insertar(notificacion));
                     //Envío
@@ -269,8 +269,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
                     );
                     notificacion.setEstado(GsNotificacion.ESTADO_CREADO);
                     notificacion.setGsSolicitudesId(new GsSolicitud(solicitud.getId()));
-//                    notificacion.setEncabezado(bean.getGsMensaje().getEncabezado());
-                    notificacion.setDetalle(bean.getGsMensaje().getMensajeCorto());
+                    notificacion.setDetalle(bean.getGsMensaje().getMensajeCorto().replaceAll("xxx", String.valueOf(solicitud.getId())));
                     notificacion.setFechaHoraCrea(new Date());
                     notificacion.setId(getGsNotificacionRemoto().insertar(notificacion));
                     //Envío
