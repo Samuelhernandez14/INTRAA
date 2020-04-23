@@ -65,12 +65,6 @@
                         <p:commandButton rendered="#{cmFacturaConciliacionBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{cmFacturaConciliacionBean.refrescar()}" icon="ui-icon-refresh"/>
                     </f:facet>
                 </p:toolbar>
-                <p:panel id="pSelectTodos" style="margin-bottom:10px; text-align: left;" rendered="#{cmFacturaConciliacionBean.accionAdicional2}">
-                    <p:outputLabel value="Seleccionar todas las facturas: " style="font-size:16px;"  />
-                    <p:inputSwitch value="#{cmFacturaConciliacionBean.seleccionarTodasFacturas}" onLabel="Si" offLabel="No" >
-                        <p:ajax onstart="if (PF('tablaWidgetFacturas').getSelectedRowsCount() == 0) PF('tablaWidgetFacturas').selectAllRows(); else PF('tablaWidgetFacturas').unselectAllRows();" />        
-                    </p:inputSwitch>
-                </p:panel>
                 <p:dataTable var="obj" value="#{cmFacturaConciliacionBean.lazyRegistro}" 
                              paginator="true" rows="#{cmFacturaConciliacionBean.tamanoPagina}" 
                              emptyMessage="No se encontraron registros"
@@ -84,7 +78,6 @@
                              scrollHeight="250"
                              rowKey="#{obj.id}" reflow="true">
                     
-                    <p:ajax event="page" update="frmConciliaciones:tablaRegistros"  listener="#{cmFacturaConciliacionBean.seleccionarTodos}"  />
                     <p:column width="120" selectionMode="multiple" style="text-align: center;" rendered="#{cmFacturaConciliacionBean.accionAdicional2}" />
                     
                     <p:column width="120" style="text-align: center;">
@@ -222,7 +215,7 @@
                     <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
                 </p:confirmDialog>
                 <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                              <p:commandButton value="Conciliar Facturas" process="@form" action="#{cmFacturaConciliacionBean.gestionarConciliaciones( )}" />
+                              <p:commandButton value="Conciliar Facturas" process="@form" action="#{cmFacturaConciliacionBean.gestionarConciliaciones( )}" rendered="#{cmFacturaConciliacionBean.accionAdicional2 and cmFacturaConciliacionBean.registros.size() > 0 }"/>
                 </h:panelGroup>
             </h:form>
 
