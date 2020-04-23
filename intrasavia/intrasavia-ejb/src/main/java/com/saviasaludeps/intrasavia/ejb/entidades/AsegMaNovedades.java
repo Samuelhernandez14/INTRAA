@@ -38,8 +38,10 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "AsegMaNovedades.findById", query = "SELECT a FROM AsegMaNovedades a WHERE a.id = :id"),
     @NamedQuery(name = "AsegMaNovedades.findByCodigoNovedad", query = "SELECT a FROM AsegMaNovedades a WHERE a.codigoNovedad = :codigoNovedad"),
     @NamedQuery(name = "AsegMaNovedades.findByDescripcionNovedad", query = "SELECT a FROM AsegMaNovedades a WHERE a.descripcionNovedad = :descripcionNovedad"),
-    @NamedQuery(name = "AsegMaNovedades.findByMaeRegimenNovedad", query = "SELECT a FROM AsegMaNovedades a WHERE a.maeRegimenNovedad = :maeRegimenNovedad"),
-    @NamedQuery(name = "AsegMaNovedades.findByEstado", query = "SELECT a FROM AsegMaNovedades a WHERE a.estado = :estado"),
+    @NamedQuery(name = "AsegMaNovedades.findByRegimen", query = "SELECT a FROM AsegMaNovedades a WHERE a.regimen = :regimen"),
+    @NamedQuery(name = "AsegMaNovedades.findByActivo", query = "SELECT a FROM AsegMaNovedades a WHERE a.activo = :activo"),
+    @NamedQuery(name = "AsegMaNovedades.findByCodigoNovedadPadre", query = "SELECT a FROM AsegMaNovedades a WHERE a.codigoNovedadPadre = :codigoNovedadPadre"),
+    @NamedQuery(name = "AsegMaNovedades.findByReporteNormativo", query = "SELECT a FROM AsegMaNovedades a WHERE a.reporteNormativo = :reporteNormativo"),
     @NamedQuery(name = "AsegMaNovedades.findByUsuarioCrea", query = "SELECT a FROM AsegMaNovedades a WHERE a.usuarioCrea = :usuarioCrea"),
     @NamedQuery(name = "AsegMaNovedades.findByFechaHoraCrea", query = "SELECT a FROM AsegMaNovedades a WHERE a.fechaHoraCrea = :fechaHoraCrea"),
     @NamedQuery(name = "AsegMaNovedades.findByTerminalCrea", query = "SELECT a FROM AsegMaNovedades a WHERE a.terminalCrea = :terminalCrea"),
@@ -66,13 +68,17 @@ public class AsegMaNovedades implements Serializable {
     private String descripcionNovedad;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 8)
-    @Column(name = "mae_regimen_novedad")
-    private String maeRegimenNovedad;
+    @Column(name = "regimen")
+    private int regimen;
     @Basic(optional = false)
     @NotNull
-    @Column(name = "estado")
-    private boolean estado;
+    @Column(name = "activo")
+    private boolean activo;
+    @Size(max = 8)
+    @Column(name = "codigo_novedad_padre")
+    private String codigoNovedadPadre;
+    @Column(name = "reporte_normativo")
+    private Boolean reporteNormativo;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 64)
@@ -107,12 +113,12 @@ public class AsegMaNovedades implements Serializable {
         this.id = id;
     }
 
-    public AsegMaNovedades(Integer id, String codigoNovedad, String descripcionNovedad, String maeRegimenNovedad, boolean estado, String usuarioCrea, Date fechaHoraCrea, String terminalCrea) {
+    public AsegMaNovedades(Integer id, String codigoNovedad, String descripcionNovedad, int regimen, boolean activo, String usuarioCrea, Date fechaHoraCrea, String terminalCrea) {
         this.id = id;
         this.codigoNovedad = codigoNovedad;
         this.descripcionNovedad = descripcionNovedad;
-        this.maeRegimenNovedad = maeRegimenNovedad;
-        this.estado = estado;
+        this.regimen = regimen;
+        this.activo = activo;
         this.usuarioCrea = usuarioCrea;
         this.fechaHoraCrea = fechaHoraCrea;
         this.terminalCrea = terminalCrea;
@@ -142,20 +148,36 @@ public class AsegMaNovedades implements Serializable {
         this.descripcionNovedad = descripcionNovedad;
     }
 
-    public String getMaeRegimenNovedad() {
-        return maeRegimenNovedad;
+    public int getRegimen() {
+        return regimen;
     }
 
-    public void setMaeRegimenNovedad(String maeRegimenNovedad) {
-        this.maeRegimenNovedad = maeRegimenNovedad;
+    public void setRegimen(int regimen) {
+        this.regimen = regimen;
     }
 
-    public boolean getEstado() {
-        return estado;
+    public boolean getActivo() {
+        return activo;
     }
 
-    public void setEstado(boolean estado) {
-        this.estado = estado;
+    public void setActivo(boolean activo) {
+        this.activo = activo;
+    }
+
+    public String getCodigoNovedadPadre() {
+        return codigoNovedadPadre;
+    }
+
+    public void setCodigoNovedadPadre(String codigoNovedadPadre) {
+        this.codigoNovedadPadre = codigoNovedadPadre;
+    }
+
+    public Boolean getReporteNormativo() {
+        return reporteNormativo;
+    }
+
+    public void setReporteNormativo(Boolean reporteNormativo) {
+        this.reporteNormativo = reporteNormativo;
     }
 
     public String getUsuarioCrea() {

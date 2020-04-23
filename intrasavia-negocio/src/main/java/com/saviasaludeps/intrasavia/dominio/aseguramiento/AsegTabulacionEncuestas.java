@@ -30,7 +30,7 @@ public class AsegTabulacionEncuestas extends Auditoria {
     private Date fechaHoraModifica;
     private String terminalModifica;
     private AsegAfiliados asegAfiliadosId;
-    private EncuestaPreguntas encuestaPreguntasId;
+    private AsegEncuestaPreguntas encuestaPreguntasId;
 
     public AsegTabulacionEncuestas() {
     }
@@ -191,11 +191,11 @@ public class AsegTabulacionEncuestas extends Auditoria {
         this.asegAfiliadosId = asegAfiliadosId;
     }
 
-    public EncuestaPreguntas getEncuestaPreguntasId() {
+    public AsegEncuestaPreguntas getEncuestaPreguntasId() {
         return encuestaPreguntasId;
     }
 
-    public void setEncuestaPreguntasId(EncuestaPreguntas encuestaPreguntasId) {
+    public void setEncuestaPreguntasId(AsegEncuestaPreguntas encuestaPreguntasId) {
         this.encuestaPreguntasId = encuestaPreguntasId;
     }
 

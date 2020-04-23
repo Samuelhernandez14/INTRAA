@@ -13,7 +13,7 @@ import java.util.List;
  *
  * @author jyperez
  */
-public class EncuestaPreguntas extends Auditoria {
+public class AsegEncuestaPreguntas extends Auditoria {
 
     private Integer id;
     private String pregunta;
@@ -24,14 +24,14 @@ public class EncuestaPreguntas extends Auditoria {
     private String usuarioCrea;
     private List<AsegTabulacionEncuestas> asegTabulacionEncuestasList;
 
-    public EncuestaPreguntas() {
+    public AsegEncuestaPreguntas() {
     }
 
-    public EncuestaPreguntas(Integer id) {
+    public AsegEncuestaPreguntas(Integer id) {
         this.id = id;
     }
 
-    public EncuestaPreguntas(Integer id, String pregunta, String norma, boolean estado, Date fechaHoraCrea, String terminalCrea, String usuarioCrea) {
+    public AsegEncuestaPreguntas(Integer id, String pregunta, String norma, boolean estado, Date fechaHoraCrea, String terminalCrea, String usuarioCrea) {
         this.id = id;
         this.pregunta = pregunta;
         this.norma = norma;
@@ -121,10 +121,10 @@ public class EncuestaPreguntas extends Auditoria {
     @Override
     public boolean equals(Object object) {
         // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof EncuestaPreguntas)) {
+        if (!(object instanceof AsegEncuestaPreguntas)) {
             return false;
         }
-        EncuestaPreguntas other = (EncuestaPreguntas) object;
+        AsegEncuestaPreguntas other = (AsegEncuestaPreguntas) object;
         if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
             return false;
         }

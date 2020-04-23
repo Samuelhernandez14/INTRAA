@@ -39,6 +39,7 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "AsegRegistroNovedades.findByFechaNovedad", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.fechaNovedad = :fechaNovedad"),
     @NamedQuery(name = "AsegRegistroNovedades.findByFechaMarcacion", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.fechaMarcacion = :fechaMarcacion"),
     @NamedQuery(name = "AsegRegistroNovedades.findByMaeEstadoNovedad", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.maeEstadoNovedad = :maeEstadoNovedad"),
+    @NamedQuery(name = "AsegRegistroNovedades.findBySincronizado", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.sincronizado = :sincronizado"),
     @NamedQuery(name = "AsegRegistroNovedades.findByUsuarioCrea", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.usuarioCrea = :usuarioCrea"),
     @NamedQuery(name = "AsegRegistroNovedades.findByFechaHoraCrea", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.fechaHoraCrea = :fechaHoraCrea"),
     @NamedQuery(name = "AsegRegistroNovedades.findByTerminalCrea", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.terminalCrea = :terminalCrea"),
@@ -83,6 +84,8 @@ public class AsegRegistroNovedades implements Serializable {
     @Size(max = 65535)
     @Column(name = "observacion")
     private String observacion;
+    @Column(name = "sincronizado")
+    private Integer sincronizado;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 64)
@@ -190,6 +193,14 @@ public class AsegRegistroNovedades implements Serializable {
 
     public void setObservacion(String observacion) {
         this.observacion = observacion;
+    }
+
+    public Integer getSincronizado() {
+        return sincronizado;
+    }
+
+    public void setSincronizado(Integer sincronizado) {
+        this.sincronizado = sincronizado;
     }
 
     public String getUsuarioCrea() {

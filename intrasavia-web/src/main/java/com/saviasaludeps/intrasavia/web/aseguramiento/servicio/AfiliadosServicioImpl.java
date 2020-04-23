@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.web.aseguramiento.servicio;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTabulacionEncuestas;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
@@ -16,8 +17,11 @@ import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
+import com.saviasaludeps.intrasavia.negocio.aseguramiento.EncuestaRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.PortabilidadRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.PrestadoresRemoto;
+import com.saviasaludeps.intrasavia.negocio.aseguramiento.TrasladoRemoto;
+import java.util.Iterator;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -47,9 +51,12 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         return (PortabilidadRemoto) RemotoEJB.getEJBRemoto("PortabilidadServicio", PortabilidadRemoto.class.getName());
     }
     
-    // pendiente completar
-    private UbicacionRemoto getTrasladoRemoto() throws Exception {
-        return (UbicacionRemoto) RemotoEJB.getEJBRemoto("UbicacionServicio", UbicacionRemoto.class.getName());
+    private TrasladoRemoto getTrasladoRemoto() throws Exception {
+        return (TrasladoRemoto) RemotoEJB.getEJBRemoto("TrasladoServicio", TrasladoRemoto.class.getName());
+    }
+    
+    private EncuestaRemoto getEncuestaRemoto() throws Exception {
+        return (EncuestaRemoto) RemotoEJB.getEJBRemoto("EncuestaServicio", EncuestaRemoto.class.getName());
     }
 
     @Override
@@ -145,14 +152,32 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     private void guardar(AfiliadosBean bean) {
         try {
             int id = 0;
+            int idTraslado = 0;
+            int idEncuesta = 0;
             bean.auditoriaGuardar(bean.getObjeto());
+            bean.auditoriaGuardar(bean.getObjetoTraslado());
             // 2020-04-15  jyperez aca se debe realizar la inserción del afiliado, la inserción de la encuesta
             //   y la inserción del objeto de Traslado, en caso de que exista la BDUA seleccionada
             id = getAfiliadoRemoto().insertar(bean.getObjeto());
             if (bean.getObjeto().getRegistroBdua()) {
                 bean.getObjetoTraslado().setAsegAfiliadosId(new AsegAfiliados(id));
-                // pendiente generar el TrasladoRemoto para guardar los datos de objeto traslado
+                idTraslado = getTrasladoRemoto().insertar(bean.getObjetoTraslado());
             }
+            // aca se insertaria tambien la capa para la creación de la encuesta
+            if(bean.getListaEncuestaAfiliado() != null && !bean.getListaEncuestaAfiliado().isEmpty()) {
+                for (AsegTabulacionEncuestas enc : bean.getListaEncuestaAfiliado()) {
+                    enc.setAsegAfiliadosId(new AsegAfiliados(id));
+                    enc.setPrimerApellido(bean.getObjeto().getPrimerApellido());
+                    enc.setSegundoApellido(bean.getObjeto().getSegundoApellido());
+                    enc.setPrimerNombre(bean.getObjeto().getPrimerNombre());
+                    enc.setSegundoNombre(bean.getObjeto().getSegundoNombre());
+                    enc.setFechaNacimiento(bean.getObjeto().getFechaNacimiento());
+                    //adicionar datos de auditoría
+                    bean.auditoriaGuardar(enc);
+                    idEncuesta = getEncuestaRemoto().insertar(enc);
+                }
+            }
+            
             bean.addMensaje("Se creo un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -230,6 +255,10 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
            //carga de listas de prestadores sedes prestadores, por defecto los de Medellin
            bean.setListaPrestadoresSedes(getPrestadoresRemoto().consultarListaSedes(AfiliadosBean.IDENTIFICADOR_DIVIPOLA_POR_DEFECTO));
            bean.setHashPrestadoresSedes(getPrestadoresRemoto().consultarHashSedesPorId(AfiliadosBean.IDENTIFICADOR_DIVIPOLA_POR_DEFECTO));
+           
+           // carga de listas para encuesta
+           bean.setListaPreguntasEncuesta(getEncuestaRemoto().consultarPreguntasEncuesta());
+           
         } catch (Exception ex) {
         }
     }

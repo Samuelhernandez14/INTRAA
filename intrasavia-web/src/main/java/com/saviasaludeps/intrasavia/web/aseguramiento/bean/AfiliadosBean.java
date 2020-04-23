@@ -9,7 +9,9 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegEncuestaPreguntas;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTabulacionEncuestas;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslados;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicioIface;
@@ -58,6 +60,8 @@ public class AfiliadosBean extends Url {
     private AfiliadosServicioIface afiliadoServicio;
     private AsegAfiliados objeto;
     private AsegTraslados objetoTraslado;
+    private List<AsegTabulacionEncuestas> ListaEncuestaAfiliado;
+    private List<AsegEncuestaPreguntas> listaPreguntasEncuesta;
     private List<AsegAfiliados> registros;
     private LazyDataModel<AsegAfiliados> lazyAfiliado;
     private List<Maestro> listaTiposDocumento;
@@ -116,6 +120,7 @@ public class AfiliadosBean extends Url {
         this.objeto = new AsegAfiliados();
         this.objeto.setPrimariaPrestadorSedesId(new CntPrestadorSedes());
         this.objetoTraslado = new AsegTraslados();
+        ListaEncuestaAfiliado = new ArrayList<>();
         listaGrupoFamiliarAfiliado = new ArrayList<AsegAfiliados>();
         listaPortabilidadAfiliado= new ArrayList<AsegPortabilidad>();
         Modulo mod = super.validarModulo(Modulo.ID_ASEGURAMIENTO_GESTION_AFILIADOS);
@@ -318,6 +323,7 @@ public class AfiliadosBean extends Url {
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getAfiliadosServicio().Accion(this);
+        cargarPreguntasEncuesta();
         //RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
         resetearFormularioCrear();
         //RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
@@ -607,7 +613,8 @@ public class AfiliadosBean extends Url {
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear2");
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear3");
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear4");
-        //RequestContext.getCurrentInstance().update("frmCrear:panelCrear5");
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrear5");
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrear6");
     }
     
     /**
@@ -618,7 +625,8 @@ public class AfiliadosBean extends Url {
         RequestContext.getCurrentInstance().reset("frmCrear:panelCrear2");
         RequestContext.getCurrentInstance().reset("frmCrear:panelCrear3");
         RequestContext.getCurrentInstance().reset("frmCrear:panelCrear4");
-        //RequestContext.getCurrentInstance().reset("frmCrear:panelCrear5");
+        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear5");
+        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear6");
     }
     
     /**
@@ -1251,6 +1259,46 @@ public class AfiliadosBean extends Url {
      */
     public void setMensajeAfiliadoExistente(String mensajeAfiliadoExistente) {
         this.mensajeAfiliadoExistente = mensajeAfiliadoExistente;
+    }
+
+    /**
+     * @return the ListaEncuestaAfiliado
+     */
+    public List<AsegTabulacionEncuestas> getListaEncuestaAfiliado() {
+        return ListaEncuestaAfiliado;
+    }
+
+    /**
+     * @param ListaEncuestaAfiliado the ListaEncuestaAfiliado to set
+     */
+    public void setListaEncuestaAfiliado(List<AsegTabulacionEncuestas> ListaEncuestaAfiliado) {
+        this.ListaEncuestaAfiliado = ListaEncuestaAfiliado;
+    }
+
+    /**
+     * @return the listaPreguntasEncuesta
+     */
+    public List<AsegEncuestaPreguntas> getListaPreguntasEncuesta() {
+        return listaPreguntasEncuesta;
+    }
+
+    /**
+     * @param listaPreguntasEncuesta the listaPreguntasEncuesta to set
+     */
+    public void setListaPreguntasEncuesta(List<AsegEncuestaPreguntas> listaPreguntasEncuesta) {
+        this.listaPreguntasEncuesta = listaPreguntasEncuesta;
+    }
+
+    /**
+     * Función utilizada para reiniciar la lista de la Encuesta que será gestionada desde la pantalla Crear
+     */
+    private void cargarPreguntasEncuesta() {
+        this.ListaEncuestaAfiliado = new ArrayList<>();
+        for (AsegEncuestaPreguntas pre: this.listaPreguntasEncuesta ) {
+            AsegTabulacionEncuestas obj= new AsegTabulacionEncuestas();
+            obj.setEncuestaPreguntasId(pre);
+            this.ListaEncuestaAfiliado.add(obj);
+        }
     }
 
 }
