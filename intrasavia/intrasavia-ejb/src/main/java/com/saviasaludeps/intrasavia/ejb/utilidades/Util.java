@@ -15,9 +15,9 @@ import java.util.Date;
  * @author Admin
  */
 public class Util {
-    
-    public static String convertirArrayToString(String[] array, String separador){				
-	String result = "";
+
+    public static String convertirArrayToString(String[] array, String separador) {
+        String result = "";
         if (array.length > 0) {
             StringBuilder sb = new StringBuilder();
             for (String s : array) {
@@ -27,10 +27,10 @@ public class Util {
         }
         return result;
     }
-    
-    public static String calcularEdad(Date fechaNacimientoIn){
+
+    public static String calcularEdad(Date fechaNacimientoIn) {
         String edad = "";
-        Date fechaNacimiento ;
+        Date fechaNacimiento;
         try {
             if (fechaNacimientoIn != null) {
                 fechaNacimiento = new SimpleDateFormat("yyyy-MM-dd").parse(fechaNacimientoIn.toString());
@@ -58,5 +58,17 @@ public class Util {
         } catch (ParseException e) {
         }
         return edad;
+    }
+
+    public static Date fechaStringADate(String fecha) {
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+        Date date = null;
+        try {
+            date = formatter.parse(fecha);
+
+        } catch (ParseException e) {
+            e.printStackTrace();
+        }
+        return date;
     }
 }

@@ -282,6 +282,28 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
         return listCiudades;
     }
     
+    @Override
+    public List<Ubicacion> consultarTodosMunicipios() throws Exception {
+        List<Ubicacion> listResult = new ArrayList();
+        String strQuery = "SELECT u FROM Ubicaciones u"
+                    + " WHERE u.tipo = "+Ubicacion.TIPO_MUNICIPIO 
+                    + " ORDER BY nombre ";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            List<Ubicaciones> list = query.getResultList();
+            for (Ubicaciones obj : list) {
+                listResult.add(castEntidadNegocio(obj));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+    
     
     @Override
     public HashMap<Integer, Ubicacion> consultarMunicipiosSegunIdPadre(int idPadre) throws Exception {

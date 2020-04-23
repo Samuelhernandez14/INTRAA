@@ -59,7 +59,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
                             strQuery.append(" and a.asegAfiliadosId.primerNombre LIKE :primerNombre");
                             break;
                         case "asegAfiliadosId.segundoNombre":
-                                strQuery.append(" and a.asegAfiliadosId.segundoNombre LIKE :segundoNombre");
+                            strQuery.append(" and a.asegAfiliadosId.segundoNombre LIKE :segundoNombre");
                             break;
                         case "asegAfiliadosId.primerApellido":
                             strQuery.append(" and a.asegAfiliadosId.primerApellido LIKE :primerApellido");
@@ -104,25 +104,25 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
                             query.setParameter("numeroDocumento", e.getValue());
                             break;
                         case "asegAfiliadosId.primerNombre":
-                            query.setParameter("primerNombre", "'%" + e.getValue() + "%'");
+                            query.setParameter("primerNombre", "%" + e.getValue() + "%");
                             break;
                         case "asegAfiliadosId.segundoNombre":
-                            query.setParameter("segundoNombre", "'%" + e.getValue() + "%'");
+                            query.setParameter("segundoNombre", "%" + e.getValue() + "%");
                             break;
                         case "asegAfiliadosId.primerApellido":
-                            query.setParameter("primerApellido", "'%" + e.getValue() + "%'");
+                            query.setParameter("primerApellido", "%" + e.getValue() + "%");
                             break;
                         case "asegAfiliadosId.segundoApellido":
-                            query.setParameter("segundoApellido", "'%" + e.getValue() + "%'");
+                            query.setParameter("segundoApellido", "%" + e.getValue() + "%");
                             break;
                         case "asegAfiliadosId.genero":
                             query.setParameter("genero", e.getValue());
                             break;
                         case "periodoInicial":
-                            query.setParameter("periodoInicial", Util.calcularEdad((Date) e.getValue()));
+                            query.setParameter("periodoInicial", Util.fechaStringADate(e.getValue().toString()));
                             break;
                         case "periodoFinal":
-                            query.setParameter("periodoFinal", Util.calcularEdad((Date) e.getValue()));
+                            query.setParameter("periodoFinal", Util.fechaStringADate(e.getValue().toString()));
                             break;
                         case "tipoPortabilidad":
                             query.setParameter("tipoPortabilidad", e.getValue());
@@ -156,43 +156,43 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
             for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                 switch ((String) e.getKey()) {
                     case "id":
-                        strQuery.append("and a.id = :id");
+                        strQuery.append(" and a.id = :id");
                         break;
                     case "estadoPortabilidad":
-                        strQuery.append("and a.estadoPortabilidad = :estadoPortabilidad");
+                        strQuery.append(" and a.estadoPortabilidad = :estadoPortabilidad");
                         break;
                     case "asegAfiliadosId.maeTipoDocumentoId":
-                        strQuery.append("and a.asegAfiliadosId.maeTipoDocumentoId = :maeTipoDocumentoId");
+                        strQuery.append(" and a.asegAfiliadosId.maeTipoDocumentoId = :maeTipoDocumentoId");
                         break;
                     case "asegAfiliadosId.numeroDocumento":
-                        strQuery.append("and a.asegAfiliadosId.numeroDocumento = :numeroDocumento");
+                        strQuery.append(" and a.asegAfiliadosId.numeroDocumento = :numeroDocumento");
                         break;
                     case "asegAfiliadosId.primerNombre":
-                        strQuery.append("and a.asegAfiliadosId.primerNombre = :primerNombre");
+                        strQuery.append(" and a.asegAfiliadosId.primerNombre LIKE :primerNombre");
                         break;
                     case "asegAfiliadosId.segundoNombre":
-                        strQuery.append("and a.asegAfiliadosId.segundoNombre = :segundoNombre");
+                        strQuery.append(" and a.asegAfiliadosId.segundoNombre LIKE :segundoNombre");
                         break;
                     case "asegAfiliadosId.primerApellido":
-                        strQuery.append("and a.asegAfiliadosId.primerApellido = :primerApellido");
+                        strQuery.append(" and a.asegAfiliadosId.primerApellido LIKE :primerApellido");
                         break;
                     case "asegAfiliadosId.segundoApellido":
-                        strQuery.append("and a.asegAfiliadosId.segundoApellido = :segundoApellido");
+                        strQuery.append(" and a.asegAfiliadosId.segundoApellido LIKE :segundoApellido");
                         break;
                     case "asegAfiliadosId.genero":
-                        strQuery.append("and a.asegAfiliadosId.genero = :genero");
+                        strQuery.append(" and a.asegAfiliadosId.genero = :genero");
                         break;
                     case "periodoInicial":
-                        strQuery.append("and a.asegAfiliadosId.periodoInicial = :periodoInicial");
+                        strQuery.append(" and a.periodoInicial = :periodoInicial");
                         break;
                     case "periodoFinal":
-                        strQuery.append("and a.asegAfiliadosId.periodoInicial = :periodoInicial");
+                        strQuery.append(" and a.periodoFinal = :periodoFinal");
                         break;
                     case "tipoPortabilidad":
-                        strQuery.append("and a.asegAfiliadosId.periodoInicial = :periodoInicial");
+                        strQuery.append(" and a.tipoPortabilidad = :tipoPortabilidad");
                         break;
                     case "origenSolicitud":
-                        strQuery.append("and a.asegAfiliadosId.origenSolicitud = :origenSolicitud");
+                        strQuery.append(" and a.origenSolicitud = :origenSolicitud");
                         break;
                 }
             }
@@ -204,37 +204,37 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
             for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                 switch ((String) e.getKey()) {
                     case "id":
-                        query.setParameter("id", e.getValue());
+                        query.setParameter("id", Integer.parseInt(e.getValue().toString()));
                         break;
                     case "estadoPortabilidad":
                         query.setParameter("estadoPortabilidad", e.getValue());
                         break;
                     case "asegAfiliadosId.maeTipoDocumentoId":
-                        query.setParameter("maeTipoDocumentoId", e.getValue());
+                        query.setParameter("maeTipoDocumentoId", Integer.parseInt(e.getValue().toString()));
                         break;
                     case "asegAfiliadosId.numeroDocumento":
                         query.setParameter("numeroDocumento", e.getValue());
                         break;
                     case "asegAfiliadosId.primerNombre":
-                        query.setParameter("primerNombre", e.getValue());
+                        query.setParameter("primerNombre", "%" + e.getValue() + "%");
                         break;
                     case "asegAfiliadosId.segundoNombre":
-                        query.setParameter("segundoNombre", e.getValue());
+                        query.setParameter("segundoNombre", "%" + e.getValue() + "%");
                         break;
                     case "asegAfiliadosId.primerApellido":
-                        query.setParameter("primerApellido", e.getValue());
+                        query.setParameter("primerApellido", "%" + e.getValue() + "%");
                         break;
                     case "asegAfiliadosId.segundoApellido":
-                        query.setParameter("segundoApellido", e.getValue());
+                        query.setParameter("segundoApellido", "%" + e.getValue() + "%");
                         break;
                     case "asegAfiliadosId.genero":
                         query.setParameter("genero", e.getValue());
                         break;
                     case "periodoInicial":
-                        query.setParameter("periodoInicial", e.getValue());
+                        query.setParameter("periodoInicial", Util.fechaStringADate(e.getValue().toString()));
                         break;
                     case "periodoFinal":
-                        query.setParameter("periodoFinal", e.getValue());
+                        query.setParameter("periodoFinal", Util.fechaStringADate(e.getValue().toString()));
                         break;
                     case "tipoPortabilidad":
                         query.setParameter("tipoPortabilidad", e.getValue());
@@ -249,7 +249,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         list = query.setFirstResult(paramConsulta.getPrimerRegistro())
                 .setMaxResults(paramConsulta.getRegistrosPagina())
                 .getResultList();
-        
+
         if (list != null && !list.isEmpty()) {
             for (com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad asegPortabilidad : list) {
                 resultado.add(castEntidadNegocio(asegPortabilidad));
@@ -268,9 +268,18 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
 
     @Override
     public int insertar(AsegPortabilidad obj) throws java.lang.Exception {
-        int id = 0;
-
-        return id;
+        int _id = 0;
+        try {
+            _id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
+            obj.setId(_id);
+        } catch (NoResultException e) {
+            _id = 0;
+        } catch (Exception e) {
+            Exception(INSERTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return _id;
     }
 
     @Override
@@ -284,34 +293,34 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
 
         return asegPortabilidad;
     }
-    
+
     public static AsegPortabilidad castEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad per) {
         AsegPortabilidad asegPortabilidad = new AsegPortabilidad();
-        
+
         asegPortabilidad.setId(per.getId());
         asegPortabilidad.setEstadoPortabilidad(per.getEstadoPortabilidad());
         asegPortabilidad.setPeriodoInicial(per.getPeriodoInicial());
         asegPortabilidad.setPeriodoFinal(per.getPeriodoFinal());
         asegPortabilidad.setTipoPortabilidad(per.getTipoPortabilidad());
-        asegPortabilidad.setOrigenSolicitud(per.getOrigenSolicitud());        
-        
+        asegPortabilidad.setOrigenSolicitud(per.getOrigenSolicitud());
+
         if (per.getAsegAfiliadosId() != null) {
-            asegPortabilidad.setAsegAfiliadosId(new AsegAfiliados(per.getAsegAfiliadosId().getId(), per.getAsegAfiliadosId().getIdAfiliado(), 
-                    per.getAsegAfiliadosId().getPrimerNombre(), per.getAsegAfiliadosId().getSegundoNombre(), per.getAsegAfiliadosId().getPrimerApellido(), 
-                    per.getAsegAfiliadosId().getSegundoApellido(), per.getAsegAfiliadosId().getGenero(), 
+            asegPortabilidad.setAsegAfiliadosId(new AsegAfiliados(per.getAsegAfiliadosId().getId(), per.getAsegAfiliadosId().getIdAfiliado(),
+                    per.getAsegAfiliadosId().getPrimerNombre(), per.getAsegAfiliadosId().getSegundoNombre(), per.getAsegAfiliadosId().getPrimerApellido(),
+                    per.getAsegAfiliadosId().getSegundoApellido(), per.getAsegAfiliadosId().getGenero(),
                     per.getAsegAfiliadosId().getMaeTipoDocumentoId(), per.getAsegAfiliadosId().getNumeroDocumento()));
         }
-        
-        if(per.getUbicacionesId()!= null) {
+
+        if (per.getUbicacionesId() != null) {
             asegPortabilidad.setUbicacionesId(castUbicacionEntidadNegocio(per.getUbicacionesId()));
         }
-        if(per.getCntPrestadorSedesId() != null) {
+        if (per.getCntPrestadorSedesId() != null) {
             asegPortabilidad.setCntPrestadorSedesId(castPrestadorSedesEntidadNegocio(per.getCntPrestadorSedesId()));
         }
-        
+
         return asegPortabilidad;
     }
-    
+
     public static Ubicacion castUbicacionEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones per) {
         Ubicacion obj = new Ubicacion();
         if (per != null) {
@@ -322,7 +331,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         }
         return obj;
     }
-    
+
     public static CntPrestadorSedes castPrestadorSedesEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes per) {
         CntPrestadorSedes obj = new CntPrestadorSedes();
         if (per != null) {
@@ -339,6 +348,39 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
             obj.setDescClasePrestador(per.getDescClasePrestador());
         }
         return obj;
+    }
+    
+    public static com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad castNegocioEntidad(AsegPortabilidad obj) {
+        com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad asegPortabilidad = new com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad();
+        
+        asegPortabilidad.setId(obj.getId());
+        asegPortabilidad.setDireccion(obj.getDireccion());
+        asegPortabilidad.setEstadoPortabilidad(obj.getEstadoPortabilidad());
+        asegPortabilidad.setObservacionAseguramiento(obj.getObservacionAseguramiento());
+        asegPortabilidad.setObservacionUsuario(obj.getObservacionUsuario());
+        asegPortabilidad.setOrigenSolicitud(obj.getOrigenSolicitud());
+        asegPortabilidad.setPeriodoFinal(obj.getPeriodoInicial());
+        asegPortabilidad.setPeriodoInicial(obj.getPeriodoInicial());
+        asegPortabilidad.setTelefonoContacto(obj.getTelefonoContacto());
+        asegPortabilidad.setTelefonoContacto2(obj.getTelefonoContacto2());
+        asegPortabilidad.setTipoPortabilidad(obj.getTipoPortabilidad());
+        asegPortabilidad.setTerminalCrea(obj.getTerminalCrea());
+        asegPortabilidad.setFechaHoraCrea(obj.getFechaHoraCrea());
+        asegPortabilidad.setUsuarioCrea(obj.getUsuarioCrea());
+        
+        if(obj.getCntPrestadorSedesId() != null) {
+            asegPortabilidad.setCntPrestadorSedesId(new com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes(obj.getCntPrestadorSedesId().getId()));
+        }
+        
+        if (obj.getAsegAfiliadosId() != null) {
+            asegPortabilidad.setAsegAfiliadosId(new com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados(obj.getAsegAfiliadosId().getId()));
+        }
+        
+        if (obj.getUbicacionesId() != null) {
+            asegPortabilidad.setUbicacionesId(new com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones(obj.getUbicacionesId().getId()));
+        }
+        
+        return asegPortabilidad;
     }
 
     @Override

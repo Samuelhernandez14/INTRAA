@@ -260,7 +260,7 @@ public class PrestadoresServicio extends GenericoServicio implements Prestadores
         int i = 0;
         try {
             String strQuery = "FROM CntPrestadorSedes p "
-                 + " WHERE p.municipioDivipola = '" + divipola + "' "
+                 + " WHERE p.municipioDivipola LIKE '" + divipola + "%' "
                  + " AND p.estadoSede LIKE 'ACTIVO'"
                  + " ORDER BY p.id ";
             List<com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes> list = getEntityManager().createQuery(strQuery).getResultList();

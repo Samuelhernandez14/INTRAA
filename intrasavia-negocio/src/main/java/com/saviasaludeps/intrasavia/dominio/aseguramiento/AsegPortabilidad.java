@@ -18,16 +18,16 @@ public class AsegPortabilidad extends Auditoria {
     public static final int ESTADO_EN_TRAMITE = 1;
     public static final int ESTADO_APROBADA = 2;
     public static final int ESTADO_RECHAZADA = 3;
-    public static final int ESTADO_CANCELADA_USUARIO =4;
+    public static final int ESTADO_CANCELADA_USUARIO = 4;
     public static final int ESTADO_FINALIZADA = 5;
-    public static final String TIPO_TRANSITORIA = "transitoria";
-    public static final String TIPO_TEMPORTAL = "temporal";
-    public static final String TIPO_PERMANENTE = "permanente";
+    public static final String TIPO_TRANSITORIA = "1";
+    public static final String TIPO_TEMPORTAL = "2";
+    public static final String TIPO_PERMANENTE = "3";
     public static final String ORIGEN_PAGINA_WEB = "pagina web";
     public static final String ORIGEN_MAIL = "mail";
     public static final String ORIGEN_PERSONAL = "personal";
     public static final String ORIGEN_TELEFONICA = "telefonica";
-    
+
     private Integer id;
     private Date periodoInicial;
     private Date periodoFinal;
@@ -52,6 +52,16 @@ public class AsegPortabilidad extends Auditoria {
     private AsegAfiliados asegAfiliadosId;
     private CntPrestadorSedes cntPrestadorSedesId;
     private Ubicacion ubicacionesId;
+
+    // Campos para Manejo de Dirección
+    private String direccionVia;
+    private String direccionNro;
+    private String direccionOrd1;
+    private String direccionOrientacion;
+    private String direccionPlaca1;
+    private String direccionOrd2;
+    private String direccionPlaca2;
+    private String direccionDescripcion;
 
     public AsegPortabilidad() {
     }
@@ -279,6 +289,70 @@ public class AsegPortabilidad extends Auditoria {
         this.ubicacionesId = ubicacionesId;
     }
 
+    public String getDireccionVia() {
+        return direccionVia;
+    }
+
+    public void setDireccionVia(String direccionVia) {
+        this.direccionVia = direccionVia;
+    }
+
+    public String getDireccionNro() {
+        return direccionNro;
+    }
+
+    public void setDireccionNro(String direccionNro) {
+        this.direccionNro = direccionNro;
+    }
+
+    public String getDireccionOrd1() {
+        return direccionOrd1;
+    }
+
+    public void setDireccionOrd1(String direccionOrd1) {
+        this.direccionOrd1 = direccionOrd1;
+    }
+
+    public String getDireccionOrientacion() {
+        return direccionOrientacion;
+    }
+
+    public void setDireccionOrientacion(String direccionOrientacion) {
+        this.direccionOrientacion = direccionOrientacion;
+    }
+
+    public String getDireccionPlaca1() {
+        return direccionPlaca1;
+    }
+
+    public void setDireccionPlaca1(String direccionPlaca1) {
+        this.direccionPlaca1 = direccionPlaca1;
+    }
+
+    public String getDireccionOrd2() {
+        return direccionOrd2;
+    }
+
+    public void setDireccionOrd2(String direccionOrd2) {
+        this.direccionOrd2 = direccionOrd2;
+    }
+
+    public String getDireccionPlaca2() {
+        return direccionPlaca2;
+    }
+
+    public void setDireccionPlaca2(String direccionPlaca2) {
+        this.direccionPlaca2 = direccionPlaca2;
+    }
+
+    public String getDireccionDescripcion() {
+        return direccionDescripcion;
+    }
+
+    public void setDireccionDescripcion(String direccionDescripcion) {
+        this.direccionDescripcion = direccionDescripcion;
+    }
+
     @Override
     public int hashCode() {
         int hash = 0;
@@ -303,5 +377,5 @@ public class AsegPortabilidad extends Auditoria {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad[ id=" + id + " ]";
     }
-    
+
 }

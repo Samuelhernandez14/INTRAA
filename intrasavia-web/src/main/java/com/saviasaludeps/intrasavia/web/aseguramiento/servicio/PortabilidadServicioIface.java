@@ -19,4 +19,8 @@ public interface PortabilidadServicioIface {
      * @param bean 
      */
     void cargaInial(PortabilidadBean bean);
+    
+    void listarSedesMunicpio(PortabilidadBean bean, String divipoliMunicipio);
+    
+    void consultarAfiliado(PortabilidadBean bean);
 }
