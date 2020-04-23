@@ -307,7 +307,7 @@ public final class CmFacturaConciliacionBean extends Url {
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
                     crearLog(getObjeto().toString());
-                    RequestContext.getCurrentInstance().update("frmSolicitudes");
+                    RequestContext.getCurrentInstance().update("frmConciliaciones");
                     break;
                 case Url.ACCION_LISTAR:
                     crearLog(getObjeto().toString());
@@ -321,7 +321,7 @@ public final class CmFacturaConciliacionBean extends Url {
                             crearLog("Crear Gestión", "Creación de Registro");
                             break;
                     }
-                    RequestContext.getCurrentInstance().update("frmSolicitudes");
+                    RequestContext.getCurrentInstance().update("frmConciliaciones");
                     break;
             }
         }
@@ -379,9 +379,16 @@ public final class CmFacturaConciliacionBean extends Url {
         if (valorPropuesto != null && valorLimite != null) {
             if (valorPropuesto.compareTo(valorLimite) > 0) {
                 String msgError = ( TIPO_CAMPO_VALOR_PAGADO_EPS ==  tipoCampo) ? 
-                          "El valor pagado EPS no puede ser mayor que valor suma pendiente" :
-                          "El valor aceptado IPS no puede ser mayor que valor suma pendiente";
+                          "El valor pagado EPS no puede ser mayor que valor suma pendiente actual" :
+                          "El valor aceptado IPS no puede ser mayor que valor suma pendiente actual";
                 this.addError(msgError);
+                
+                if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
+                    cmConciliacion.setValor(null);
+                } else {
+                    cmConciliacion.setValorAceptadoIps(null);
+                }
+                RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
             } else {
                 promedio = valorPropuesto.divide(valorLimite, 4, RoundingMode.CEILING);
                 procentajeCalculado = promedio.multiply(new BigDecimal(100), mc).setScale(4, RoundingMode.HALF_UP);
@@ -434,11 +441,11 @@ public final class CmFacturaConciliacionBean extends Url {
         CmConciliacion conciliacion  =  this.getCmConciliacion();  
         
         BigDecimal valorIPS =  conciliacion.getValorAceptadoIps();
-        BigDecimal valorEPS =  conciliacion.getValorPagadoEps();
+        BigDecimal valorEPS =  conciliacion.getValor();
         BigDecimal valorSumaReponder  =  new BigDecimal("0");
       
          if( valorIPS == null && valorEPS == null){
-             this.addError("Debe ingresar ( Valor pagado EPS o Valor aceptado IPS) para continuar el proceso.");
+             this.addError("Debe ingresar ( Valor pagado EPS o Valor aceptado IPS válidos) para continuar el proceso.");
              validacionProceso = false;
          }
          
@@ -467,13 +474,13 @@ public final class CmFacturaConciliacionBean extends Url {
          }
 
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoResponderConciliaciones').hide();"); 
+            RequestContext.getCurrentInstance().execute("PF('dialogoGestionarConciliaciones').hide();");
         } else {
             RequestContext.getCurrentInstance().reset("frmResponderConciliaciones");
             RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
+            procesoFinal();
         
         }
-         procesoFinal();
     }
     
     public void habilitarBusquedaUsuarioMultiple(){
@@ -494,6 +501,7 @@ public final class CmFacturaConciliacionBean extends Url {
         RequestContext.getCurrentInstance().reset("frmConciliaciones");
         RequestContext.getCurrentInstance().update("frmConciliaciones");
         RequestContext.getCurrentInstance().execute("PF('tablaWidgetFacturas').unselectAllRows();");
+        procesoFinal();
     }
     
      public void limpiarFormularioResponderConciliacion(){
