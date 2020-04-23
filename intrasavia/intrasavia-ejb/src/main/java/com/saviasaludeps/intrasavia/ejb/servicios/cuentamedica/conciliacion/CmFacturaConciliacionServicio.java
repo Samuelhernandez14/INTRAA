@@ -55,8 +55,10 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(cmf) FROM CmFacturas cmf ";         
-            strQuery += " WHERE cmf.empresasId.id = :empresaid  ";
+            String strQuery = "SELECT COUNT(cmf) FROM CmFacturas cmf  ";         
+                    strQuery += " LEFT JOIN  CmGlosaRespuestas cmg on cmg.cmFacturasId.id = cmf.id  ";
+                    strQuery += " WHERE cmf.empresasId.id = :empresaid  ";
+                    strQuery += " AND cmg.cmConciliacionesId IS EMPTY  ";
             
             if (paramConsulta.getParametroConsulta1() != null && 
                 paramConsulta.getParametroConsulta2() != null) {
@@ -138,8 +140,10 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
     public List<CmFactura> consultarLista(ParamConsulta paramConsulta) throws Exception {
          List<CmFactura> listResult = new ArrayList();
         try {
-            String strQuery = "FROM CmFacturas cmf ";        
+            String strQuery = "SELECT cmf FROM CmFacturas cmf ";  
+            strQuery += " LEFT JOIN  CmGlosaRespuestas cmg on cmg.cmFacturasId.id = cmf.id  ";
             strQuery += " WHERE cmf.empresasId.id = :empresaid  ";
+            strQuery += " AND cmg.cmConciliacionesId IS EMPTY  ";
             
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
@@ -199,7 +203,7 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
             strQuery += " AND cmf.cmDetallesList IS NOT EMPTY ";
           
             obtenerIdFacturasMonoUsuario(paramConsulta);
-                           
+              
             strQuery += " ORDER BY ";
             if (paramConsulta.getOrden() != null) {
                 
@@ -616,7 +620,7 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
             Exception(CONSULTAR_TODOS, e);
         }
     }
-    
+      
     private void asignarMonoUsuario(CmFacturas neg , CmFactura ent){
        String nombre = null, documento = null; 
        if ( getHashFacturasMonoUsuario().get(ent.getId()) != null ) {
