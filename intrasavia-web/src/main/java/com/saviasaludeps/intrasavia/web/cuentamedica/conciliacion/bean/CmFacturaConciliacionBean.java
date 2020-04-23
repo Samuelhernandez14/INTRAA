@@ -12,6 +12,7 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFacturaConciliacionServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -41,6 +42,12 @@ public final class CmFacturaConciliacionBean extends Url {
     private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
     private boolean habilitarBusquedaMuliUsuario;
     private Date fechaMaximaCalendario;
+    
+    private List<CmFactura> registrosFacturaSelected;
+    
+    private boolean seleccionarTodasFacturas;
+    
+    private String mensajeGeneral;
 
     public CmFacturaConciliacionBean() {
         this.objeto = new CmFactura();
@@ -165,7 +172,32 @@ public final class CmFacturaConciliacionBean extends Url {
     public void setFechaMaximaCalendario(Date fechaMaximaCalendario) {
         this.fechaMaximaCalendario = fechaMaximaCalendario;
     }
+
+    public List<CmFactura> getRegistrosFacturaSelected() {
+        return registrosFacturaSelected;
+    }
+
+    public void setRegistrosFacturaSelected(List<CmFactura> registrosFacturaSelected) {
+        this.registrosFacturaSelected = registrosFacturaSelected;
+    }
+
     
+    public boolean isSeleccionarTodasFacturas() {
+        return seleccionarTodasFacturas;
+    }
+
+    public void setSeleccionarTodasFacturas(boolean seleccionarTodasFacturas) {
+        this.seleccionarTodasFacturas = seleccionarTodasFacturas;
+    }
+
+    public String getMensajeGeneral() {
+        return mensajeGeneral;
+    }
+
+    public void setMensajeGeneral(String mensajeGeneral) {
+        this.mensajeGeneral = mensajeGeneral;
+    }
+ 
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
         procesoFinal();
@@ -194,21 +226,25 @@ public final class CmFacturaConciliacionBean extends Url {
         procesoFinal();
     }
     
-    public void gestionarConciliaciones( int _id ) {
-        RequestContext.getCurrentInstance().update("frmGestionarConciliaciones");
-        RequestContext.getCurrentInstance().execute("PF('dialogoGestionarConciliaciones').show()");
+    public void gestionarConciliaciones(  ) {
+        
+        List<CmFactura> factuasSeleccionadas = this.getRegistrosFacturaSelected();
+         if( isSeleccionarTodasFacturas() ){
+         
+         }
+         
+        if (factuasSeleccionadas == null || factuasSeleccionadas.isEmpty()) {
+            this.addError("Para realizar la operación debe seleccionar servicios");
+        } else {
+            RequestContext.getCurrentInstance().update("frmGestionarConciliaciones");
+            RequestContext.getCurrentInstance().execute("PF('dialogoGestionarConciliaciones').show()");
+        }
+
+
+        
         procesoFinal();
     }
 
-    public void crear() {
-
-        super.setAccion(ACCION_CREAR);
-        getCmFacturaConciliacionServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrear");
-        RequestContext.getCurrentInstance().update("frmCrear");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
-        procesoFinal();
-    }
 
     public void guardar() {
         super.setAccion(ACCION_GUARDAR);
@@ -218,64 +254,7 @@ public final class CmFacturaConciliacionBean extends Url {
         }
     }
 
-    public void editar(int id) {
-        getObjeto().setId(id);
-        super.setAccion(ACCION_EDITAR);
-        getCmFacturaConciliacionServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
-        procesoFinal();
-    }
-
-    public void modificar() {
-        super.setAccion(ACCION_MODIFICAR);
-        getCmFacturaConciliacionServicio().Accion(this);
-        if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
-        }
-        procesoFinal();
-    }
-
-    public void borrar(int id) {
-        getObjeto().setId(id);
-        super.setAccion(ACCION_BORRAR);
-        getCmFacturaConciliacionServicio().Accion(this);
-        procesoFinal();
-    }
-
-    public void gestionar(int id) {
-        super.setAccion(ACCION_ADICIONAL_2);
-        super.setDoAccion(ACCION_LISTAR);
-        getObjeto().setId(id);
-        getCmFacturaConciliacionServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmGestionar");
-        RequestContext.getCurrentInstance().update("frmGestionar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoGestionar').show()");
-        procesoFinal();
-    }
-
-    public void crearGestion() {
-        super.setAccion(ACCION_ADICIONAL_2);
-        super.setDoAccion(ACCION_CREAR);
-        getCmFacturaConciliacionServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrearGestion");
-        RequestContext.getCurrentInstance().update("frmCrearGestion");
-
-        procesoFinal();
-    }
-
-    public void guardarGestion() {
-        super.setAccion(ACCION_ADICIONAL_2);
-        super.setDoAccion(ACCION_GUARDAR);
-        getCmFacturaConciliacionServicio().Accion(this);
-        if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrearGestion').hide();");
-            RequestContext.getCurrentInstance().reset("frmGestionar");
-            RequestContext.getCurrentInstance().update("frmGestionar");
-        }
-        procesoFinal();
-    }
+   
 
     private void procesoFinal() {
         if (!super.isError()) {
@@ -349,6 +328,28 @@ public final class CmFacturaConciliacionBean extends Url {
     public void habilitarBusquedaUsuarioMultiple(){
         RequestContext.getCurrentInstance().reset("frmConciliaciones");
         RequestContext.getCurrentInstance().update("frmConciliaciones"); 
+    }
+    
+    public void seleccionarTodos(){
+        if (isSeleccionarTodasFacturas()) {
+            RequestContext.getCurrentInstance().execute("PF('tablaWidgetFacturas').selectAllRows();");
+        } else {
+            RequestContext.getCurrentInstance().execute("PF('tablaWidgetFacturas').unselectAllRows();");
+        }
+    }
+    
+    public void mostrarMensajeGeneral(String mensaje) {
+        setMensajeGeneral(mensaje);
+        RequestContext.getCurrentInstance().reset("frmObservacion");
+        RequestContext.getCurrentInstance().update("frmObservacion");
+        RequestContext.getCurrentInstance().execute("PF('dlgMsg').show();");
+    }
+    
+    public void cerrarVentanaGestionarConciliaciones(){
+        setSeleccionarTodasFacturas(false);
+        RequestContext.getCurrentInstance().reset("frmConciliaciones");
+        RequestContext.getCurrentInstance().update("frmConciliaciones");
+        RequestContext.getCurrentInstance().execute("PF('tablaWidgetFacturas').unselectAllRows();");
     }
 
 }
