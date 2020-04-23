@@ -14,7 +14,6 @@ import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsZona;
 import com.saviasaludeps.intrasavia.web.solicitud.servicio.GsSolicitudServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import com.saviasaludeps.intrasavia.web.solicitud.mensajes.sms.SMSSolicitudesWeb;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.OutputStream;
@@ -280,8 +279,8 @@ public final class GsSolicitudBean extends Url {
     public void crearReasignacion(int id) {
         setObjeto(getGsSolicitudServicio().consultarSolicitud(id));
         switch (getObjeto().getEstado()) {
-            case GsSolicitud.ESTADO_EN_TRAMITE:
-                addError("Esta solicitud esta EN TRAMITE, por lo cual no se puede reasignar");
+            case GsSolicitud.ESTADO_RESUELTO:
+                addError("Esta solicitud esta en RESUELTO, por lo cual no se puede reasignar");
                 break;
             case GsSolicitud.ESTADO_NO_TRAMITADO:
                 addError("Esta solicitud esta NO TRAMITADO, por lo cual no se puede reasignar");
@@ -302,11 +301,11 @@ public final class GsSolicitudBean extends Url {
         GsZona zona = getObjeto().getGsZona();
         setObjeto(getGsSolicitudServicio().consultarSolicitud(getObjeto().getId()));
         switch (getObjeto().getEstado()) {
-            case GsSolicitud.ESTADO_EN_TRAMITE:
-                addError("Esta solicitud esta EN TRAMITE, por lo cual no se puede reasignar");
+            case GsSolicitud.ESTADO_RESUELTO:
+                addError("Esta solicitud esta en RESUELTO, por lo cual no se puede reasignar");
                 break;
             case GsSolicitud.ESTADO_NO_TRAMITADO:
-                addError("Esta solicitud esta NO TRAMITADO, por lo cual no se puede reasignar");
+                addError("Esta solicitud esta en NO TRAMITADO, por lo cual no se puede reasignar");
                 break;
             default:
                 super.setAccion(ACCION_ADICIONAL_3);

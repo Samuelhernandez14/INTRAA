@@ -27,7 +27,7 @@ public class GsSolicitud implements Serializable {
 
     public static final int ESTADO_REGISTRADO = 0;
     public static final int ESTADO_GESTION = 1;
-    public static final int ESTADO_EN_TRAMITE = 2;
+    public static final int ESTADO_RESUELTO = 2;
     public static final int ESTADO_NO_TRAMITADO = 3;
 
     public static final int TIPO_NOTIFICACION_NINGUNA = 0;
@@ -154,8 +154,8 @@ public class GsSolicitud implements Serializable {
                 return "Registrado";
             case ESTADO_GESTION:
                 return "En Gestión";
-            case ESTADO_EN_TRAMITE:
-                return "En Trámite";
+            case ESTADO_RESUELTO:
+                return "Resuelto";
             case ESTADO_NO_TRAMITADO:
                 return "No Tramitado";
             default:

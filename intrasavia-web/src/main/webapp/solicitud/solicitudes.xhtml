@@ -146,7 +146,7 @@
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItem itemLabel="Registrado" itemValue="0" />
                                 <f:selectItem itemLabel="En Gestión" itemValue="1" />
-                                <f:selectItem itemLabel="En Tramite" itemValue="2" />
+                                <f:selectItem itemLabel="Resuelto" itemValue="2" />
                                 <f:selectItem itemLabel="No Tramitado" itemValue="3" />
                             </p:selectOneMenu>
                         </f:facet>
@@ -798,7 +798,7 @@
                                         <p:ajax listener="#{gsSolicitudBean.cargarMensajes}" update="mensajeRespuestaTexto, mensajeRespuesta" />
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItem itemLabel="En Gestión" itemValue="1" />
-                                        <f:selectItem itemLabel="En Tramite (CIERRE)" itemValue="2" />
+                                        <f:selectItem itemLabel="Resuelto (CIERRE)" itemValue="2" />
                                         <f:selectItem itemLabel="No Tramitado (CIERRE)" itemValue="3" />
                                     </p:selectOneMenu>
                                 </p:column>

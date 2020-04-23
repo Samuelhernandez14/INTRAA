@@ -297,10 +297,10 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
 
     private void reasignacionGuardar(GsSolicitudBean bean) {
         try {
-            if (bean.getObjeto().getEstado() == GsSolicitud.ESTADO_EN_TRAMITE) {
-                bean.addError("Esta solicitud esta EN TRAMITE, por lo cual no se puede reasignar");
+            if (bean.getObjeto().getEstado() == GsSolicitud.ESTADO_RESUELTO) {
+                bean.addError("Esta solicitud esta en RESUELTO, por lo cual no se puede reasignar");
             } else if (bean.getGsGestion().getEstado() == GsGestion.ESTADO_NO_TRAMITADO) {
-                bean.addError("Esta solicitud esta NO TRAMITADO, por lo cual no se puede reasignar");
+                bean.addError("Esta solicitud esta en NO TRAMITADO, por lo cual no se puede reasignar");
             } else {
                 //Consultar nueva asignación
                 GsZona zona = getGsZonaRemoto().consultar(bean.getObjeto().getGsZona().getId());
