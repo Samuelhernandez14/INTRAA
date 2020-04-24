@@ -8,11 +8,15 @@ package com.saviasaludeps.intrasavia.web.aseguramiento.bean;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
 import com.saviasaludeps.intrasavia.dominio.registro.Sede;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.PortabilidadServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.time.Duration;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -32,10 +36,10 @@ import org.primefaces.model.SortOrder;
 @ManagedBean
 @ViewScoped
 public class PortabilidadBean extends Url {
-    
+
     private PortabilidadServicioIface portabilidadServicio;
     private AsegPortabilidad objeto;
-    private List<AsegPortabilidad> registros;    
+    private List<AsegPortabilidad> registros;
     private LazyDataModel<AsegPortabilidad> lazyPortabilidad;
     private List<Maestro> listaTiposDocumento;
     private List<Maestro> listaTiposGenero;
@@ -49,12 +53,15 @@ public class PortabilidadBean extends Url {
     private List<Ubicacion> ubicaciones;
     private List<CntPrestadorSedes> listCntPrestadorSedes;
     private List<Maestro> listaEstadosAfiliacion;
+    private boolean estaHabilitadoCampo;
     public final static int IDENTIFICADOR_DEPARTAMENTO_POR_DEFECTO = 2;
     public final static String IDENTIFICADOR_DIVIPOLA_POR_DEFECTO = "05001";
-    
+    public final static int IDENTIFICADOR_ESTADO_ACTIVO_AFILIACION = 134;
+    public final static String IDENTIFICADOR_REGIMEN_SUBSIDIADO = "1";
 
     public PortabilidadBean() {
         this.objeto = new AsegPortabilidad();
+        objeto.setAsegAfiliadosId(new AsegAfiliados());
         Modulo mod = super.validarModulo(Modulo.ID_ASEGURAMIENTO_GESTION_PORTABILIDAD);
         fechaHastaHoy = new Date();
         if (mod == null) {
@@ -99,6 +106,51 @@ public class PortabilidadBean extends Url {
         }
     }
     
+    public void actualizarDireccion() {
+        // concatenamos los campos en la dirección del objeto afiliado
+        StringBuilder direccionCompleta = new StringBuilder();
+                direccionCompleta.append(retornarCadena(this.objeto.getDireccionVia()));
+                direccionCompleta.append(retornarCadena(this.objeto.getDireccionNro()));
+                direccionCompleta.append(retornarCadena(this.objeto.getDireccionOrd1()));
+                direccionCompleta.append(retornarCadena(this.objeto.getDireccionOrientacion()));
+                direccionCompleta.append(retornarCadena(this.objeto.getDireccionPlaca1()));
+                direccionCompleta.append(retornarCadena(this.objeto.getDireccionOrd2()));
+                direccionCompleta.append(retornarCadena(this.objeto.getDireccionPlaca2()));
+                direccionCompleta.append(retornarCadena(this.objeto.getDireccionDescripcion()));
+        this.objeto.setDireccion(direccionCompleta.toString());
+        // Se refresca unicamente el panel donde se encuentra el componente de la dirección
+        RequestContext.getCurrentInstance().update("frmCrear:txtDireccion");
+        RequestContext.getCurrentInstance().execute("PF('dialogoDireccion').hide()");
+        //procesoFinal();
+    }
+    
+    public void verDireccion() {
+        getObjeto().setDireccionVia("");
+        getObjeto().setDireccionNro("");
+        getObjeto().setDireccionOrd1("");
+        getObjeto().setDireccionOrientacion("");
+        getObjeto().setDireccionPlaca1("");
+        getObjeto().setDireccionOrd2("");
+        getObjeto().setDireccionPlaca2("");
+        getObjeto().setDireccionDescripcion("");
+        RequestContext.getCurrentInstance().update("frmDireccion");
+        RequestContext.getCurrentInstance().execute("PF('dialogoDireccion').show()");
+    }
+    
+    /**
+     * Utilidad para validar que un campo en nulo entregue una cadena vacia.
+     * @param campo
+     * @return cadena vacia si el campo es nulo, de lo contrario el valor del campo
+     */
+    public String retornarCadena(String campo) {
+        if (campo == null || campo.trim().equals("")) {
+        return "";
+        } else {
+            campo = campo + " ";
+            return campo;
+        }
+    }
+
     @PostConstruct
     public void postConstruct() {
         getPortabilidadServicio().cargaInial(this);
@@ -143,7 +195,7 @@ public class PortabilidadBean extends Url {
 
     public void setListaTiposDocumento(List<Maestro> listaTiposDocumento) {
         this.listaTiposDocumento = listaTiposDocumento;
-    } 
+    }
 
     public List<Maestro> getListaTiposGenero() {
         return listaTiposGenero;
@@ -224,11 +276,11 @@ public class PortabilidadBean extends Url {
     public void setUbicaciones(List<Ubicacion> ubicaciones) {
         this.ubicaciones = ubicaciones;
     }
-    
+
     public String getTipoGenero(String id) {
-        try{
+        try {
             return hashTiposGenero.get(Integer.parseInt(id)).getNombre();
-        }catch(Exception e){
+        } catch (Exception e) {
             return "";
         }
     }
@@ -240,50 +292,50 @@ public class PortabilidadBean extends Url {
     public void setListCntPrestadorSedes(List<CntPrestadorSedes> listCntPrestadorSedes) {
         this.listCntPrestadorSedes = listCntPrestadorSedes;
     }
-    
+
     public String getTipoDocumento(Integer id) {
-        try{
+        try {
             return hashTiposDocumento.get(id).getNombre();
-        }catch(Exception e){
+        } catch (Exception e) {
             return "";
         }
     }
-    
+
     public String getTipoPortabilidad(Integer id) {
-        try{
+        try {
             return hashTipoPortabilidad.get(id);
-        }catch(Exception e){
+        } catch (Exception e) {
             return "";
         }
     }
-    
+
     public String getEstadoPortabilidad(Integer id) {
-        try{
+        try {
             return hashEstadoPortabilidad.get(id);
-        }catch(Exception e){
+        } catch (Exception e) {
             return "";
         }
     }
-    
+
     public String getUbicacionMunicipio(int id) {
         String ubicacionStr = "";
-        
+
         Ubicacion _municipio = null;
         if (getHashMapMunicipio() != null) {
-                _municipio = getHashMapMunicipio().get(id);
+            _municipio = getHashMapMunicipio().get(id);
         }
         if (_municipio != null && _municipio.getUbicacionPadre() != null) {
             Ubicacion _departamento = _municipio.getUbicacionPadre();
             if (_departamento.getUbicacionPadre() != null) {
                 Ubicacion _pais = _departamento.getUbicacionPadre();
-               // ubicacionStr = _pais.getNombre();
+                // ubicacionStr = _pais.getNombre();
             }
             ubicacionStr = _departamento.getNombre();
             ubicacionStr = _municipio.getNombre() + " - " + ubicacionStr;
-        }        
+        }
         return ubicacionStr;
     }
-    
+
     public List<Ubicacion> completarUbicacion(String query) {
         List<Ubicacion> ubicacionesFiltradas = new ArrayList<>();
         for (Ubicacion ubicacion : this.getUbicaciones()) {
@@ -292,57 +344,185 @@ public class PortabilidadBean extends Url {
             }
         }
         if (ubicacionesFiltradas.size() == 1) {
-            getObjeto().getAsegAfiliadosId().setAfiliacionUbicacionesId(ubicacionesFiltradas.get(0)); 
+            getObjeto().getAsegAfiliadosId().setAfiliacionUbicacionesId(ubicacionesFiltradas.get(0));
         }
         return ubicacionesFiltradas;
     }
-    
+
     public String getOrigenPortabilidad(Integer id) {
-        try{
+        try {
             return hashOrigenPortabilidad.get(id);
-        }catch(Exception e){
+        } catch (Exception e) {
             return "";
         }
     }
-    
+
+    public void consultarSedesMunicipios() {
+        if (objeto.getUbicacionesId() != null) {
+            getPortabilidadServicio().listarSedesMunicpio(this, objeto.getUbicacionesId().getPrefijo());
+        }
+    }
+
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getPortabilidadServicio().Accion(this);
         procesoFinal();
     }
-    
+
     public void crear() {
-        super.setAccion(ACCION_CREAR);
-        getPortabilidadServicio().Accion(this);        
-        procesoFinal();
+        setObjeto(new AsegPortabilidad());
+        this.objeto.setAsegAfiliadosId(new AsegAfiliados());
+        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show();");
+    }
+
+    public void guardar() {
+        boolean validado = true;
+
+        if (objeto.getAsegAfiliadosId() == null || 
+                objeto.getAsegAfiliadosId().getNumeroDocumento() == null ||
+                objeto.getAsegAfiliadosId().getNumeroDocumento().trim().isEmpty()) {
+            addError("Número Documento: Este campo es obligatorio.");
+            validado = false;
+        }
+
+        if (objeto.getAsegAfiliadosId().getMaeTipoDocumentoId() == 0) {
+            addError("Tipo Documento: Este campo es obligatorio.");
+            validado = false;
+        }
+
+        if (objeto.getPeriodoInicial() == null) {
+            addError("Periodo Inicial: Este campo es obligatorio.");
+            validado = false;
+        }
+
+        if (objeto.getPeriodoFinal() == null) {
+            addError("Periodo Final: Este campo es obligatorio.");
+            validado = false;
+        }
+
+        if (objeto.getOrigenSolicitud() == null || objeto.getOrigenSolicitud().trim().isEmpty()) {
+            addError("Origen: Este campo es obligatorio.");
+            validado = false;
+        }
+        
+        if (objeto.getUbicacionesId() == null
+                || objeto.getUbicacionesId().getId() == null
+                || objeto.getUbicacionesId().getId() == 0) {
+            addError("Municipio Portabilidad: Este campo es obligatorio.");
+            validado = false;
+        }
+        
+        if (objeto.getOrigenSolicitud() == null || objeto.getOrigenSolicitud().trim().isEmpty()) {
+            addError("Origen: Este campo es obligatorio.");
+            validado = false;
+        }
+        
+        if (objeto.getTipoPortabilidad() == null || objeto.getTipoPortabilidad().trim().isEmpty()) {
+            addError("Tipo Portabilidad: Este campo es obligatorio.");
+            validado = false;
+        }
+        
+        if (objeto.getDireccion() == null || objeto.getDireccion().trim().isEmpty()) {
+            addError("Dirección: Este campo es obligatorio.");
+            validado = false;
+        }
+        
+        if (objeto.getCntPrestadorSedesId() == null 
+                || objeto.getCntPrestadorSedesId().getId() == null
+                || objeto.getCntPrestadorSedesId().getId() == 0) {
+            addError("Sede IPS Asignada: Este campo es obligatorio.");
+            validado = false;
+        }
+        
+        if (objeto.getEstadoPortabilidad() == null ||objeto.getEstadoPortabilidad().trim().isEmpty()) {
+            addError("Estado Portabilidad: Este campo es obligatorio.");
+            validado = false;
+        }
+        
+        if ((objeto.getTelefonoContacto() == null || objeto.getTelefonoContacto().trim().isEmpty())
+                && (objeto.getTelefonoContacto2() == null || objeto.getTelefonoContacto2().trim().isEmpty())) {
+            addError("Debe diligenciar el telefono o celular.");
+            validado = false;
+        }
+
+        if (validado) {
+            super.setAccion(ACCION_GUARDAR);
+            getPortabilidadServicio().Accion(this);
+            procesoFinal();
+        } else {
+            generarMensajes();
+        }
+    }
+
+    public void consultarAfiliado() {
+        boolean validado = true;
+
+        if (objeto.getAsegAfiliadosId().getNumeroDocumento().trim().isEmpty()) {
+            addError("Número Documento: Este campo es obligatorio.");
+            validado = false;
+        }
+
+        if (objeto.getAsegAfiliadosId().getMaeTipoDocumentoId() == 0) {
+            addError("Tipo Documento: Este campo es obligatorio.");
+            validado = false;
+        }
+
+        if (validado) {
+            super.setAccion(ACCION_ADICIONAL_2);
+            getPortabilidadServicio().Accion(this);
+            procesoFinal();
+        } else {
+            generarMensajes();
+        }
     }
     
+    public void calcularTipoPortabilidad() {
+        
+        if (objeto.getPeriodoInicial() != null
+                && objeto.getPeriodoFinal() != null) {
+            LocalDate periodoInicio = objeto.getPeriodoInicial().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+            LocalDate periodoFinal = objeto.getPeriodoFinal().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+            Long diasDuracion = Duration.between(periodoInicio.atStartOfDay(), periodoFinal.atStartOfDay()).toDays();
+
+            if (diasDuracion <= 30) {
+                getObjeto().setTipoPortabilidad(AsegPortabilidad.TIPO_TRANSITORIA);
+            } else if (diasDuracion > 30 && diasDuracion <= 365) {
+                getObjeto().setTipoPortabilidad(AsegPortabilidad.TIPO_TEMPORTAL);
+            } else if (diasDuracion > 365) {
+                getObjeto().setTipoPortabilidad(AsegPortabilidad.TIPO_PERMANENTE);
+            }
+        }
+    }
+
     public void editar(int _id) {
-        
+
     }
-    
+
     public void generar(int _id) {
-        
+
     }
-    
+
     private void procesoFinal() {
         if (!super.isError()) {
             crearLog(getObjeto().toString());
             switch (getAccion()) {
-                case Url.ACCION_CREAR:
-                    RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show();");
+                case Url.ACCION_GUARDAR:
+                    refrescar();
+                    RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide()");
+                    RequestContext.getCurrentInstance().update("frmPortabilidad");
+                    break;
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
                     RequestContext.getCurrentInstance().update("frmPortabilidad");
                     break;
                 case Url.ACCION_LISTAR:
                     break;
+                case Url.ACCION_ADICIONAL_2:
+                    RequestContext.getCurrentInstance().update("frmCrear");
+                    break;
             }
         }
         generarMensajes();
     }
 
-    
-    
-    
 }
