@@ -18,8 +18,6 @@ public class CmConciliacion extends Auditoria {
 
  
     private Integer id;
-    private BigDecimal valor;
-    private int porcentaje;
     private CntPrestador cntPrestadores;
     private List<CmGlosaRespuesta> cmGlosaRespuestas;
     private BigDecimal valorFacturasPrecalculado;
@@ -45,22 +43,6 @@ public class CmConciliacion extends Auditoria {
 
     public void setId(Integer id) {
         this.id = id;
-    }
-
-    public BigDecimal getValor() {
-        return valor;
-    }
-
-    public void setValor(BigDecimal valor) {
-        this.valor = valor;
-    }
-
-    public int getPorcentaje() {
-        return porcentaje;
-    }
-
-    public void setPorcentaje(int porcentaje) {
-        this.porcentaje = porcentaje;
     }
 
     public CntPrestador getCntPrestadores() {
@@ -153,7 +135,9 @@ public class CmConciliacion extends Auditoria {
 
     @Override
     public String toString() {
-        return "CmConciliacion{" + "id=" + id + ", valor=" + valor + ", porcentaje=" + porcentaje + ", cntPrestadores=" + cntPrestadores + ", cmGlosaRespuestas=" + cmGlosaRespuestas + ", valorFacturasPrecalculado=" + valorFacturasPrecalculado + ", valorFacturasGlosaInicialPrecalculado=" + valorFacturasGlosaInicialPrecalculado + ", valorFacturasPendienteActualPrecalculado=" + valorFacturasPendienteActualPrecalculado + '}';
+        return "CmConciliacion{" + "id=" + id + ", cntPrestadores=" + cntPrestadores + ", cmGlosaRespuestas=" + cmGlosaRespuestas + ", valorFacturasPrecalculado=" + valorFacturasPrecalculado + ", valorFacturasGlosaInicialPrecalculado=" + valorFacturasGlosaInicialPrecalculado + ", valorFacturasPendienteActualPrecalculado=" + valorFacturasPendienteActualPrecalculado + ", tipoEstadoRespuesta=" + tipoEstadoRespuesta + ", porcentajeAceptadoIps=" + porcentajeAceptadoIps + ", valorAceptadoIps=" + valorAceptadoIps + ", porcentajePagadoEps=" + porcentajePagadoEps + ", valorPagadoEps=" + valorPagadoEps + ", observacion=" + observacion + '}';
     }
+
+   
   
 }
