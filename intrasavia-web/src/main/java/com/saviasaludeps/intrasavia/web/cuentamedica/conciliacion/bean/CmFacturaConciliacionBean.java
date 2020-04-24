@@ -224,7 +224,7 @@ public final class CmFacturaConciliacionBean extends Url {
         getCmFacturaConciliacionServicio().Accion(this);
     }
 
-    public void verDetalles(int _id) {
+    public void verFactura(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_VER);
@@ -235,7 +235,9 @@ public final class CmFacturaConciliacionBean extends Url {
         procesoFinal();
     }
     
-    public void gestionarConciliaciones(  ) {
+    public void verGestionarConciliaciones(  ) {
+        
+        limpiarFormularioResponderConciliacion();
         
         List<CmFactura> factuasSeleccionadas = this.getRegistrosFacturaSelected();
         boolean esValidoProceso = true;
@@ -442,6 +444,10 @@ public final class CmFacturaConciliacionBean extends Url {
         
         BigDecimal valorIPS =  conciliacion.getValorAceptadoIps();
         BigDecimal valorEPS =  conciliacion.getValorPagadoEps();
+        BigDecimal porcentajeIPS =  conciliacion.getPorcentajeAceptadoIps() == null ? 
+                                    new BigDecimal("0") :conciliacion.getPorcentajeAceptadoIps() ;
+        BigDecimal porcentajeEPS =  conciliacion.getPorcentajePagadoEps() == null ? 
+                                    new BigDecimal("0") :conciliacion.getPorcentajePagadoEps();
         BigDecimal valorSumaReponder  =  new BigDecimal("0");
       
          if( valorIPS == null && valorEPS == null){
@@ -457,8 +463,12 @@ public final class CmFacturaConciliacionBean extends Url {
          if( validacionProceso ){
              valorIPS = valorIPS == null ? new BigDecimal("0") : valorIPS;
              valorEPS = valorEPS == null ? new BigDecimal("0") : valorEPS;
+ 
              conciliacion.setValorAceptadoIps(valorIPS);
              conciliacion.setValorPagadoEps(valorEPS);
+             conciliacion.setPorcentajeAceptadoIps(porcentajeIPS);
+             conciliacion.setPorcentajePagadoEps(porcentajeEPS);
+             
              valorSumaReponder =  valorSumaReponder.add(valorIPS).
                                   add(valorEPS).setScale(4, RoundingMode.HALF_UP);     
             if( valorSumaReponder.compareTo(conciliacion.getValorFacturasPendienteActualPrecalculado()) > 0 ){
@@ -475,7 +485,7 @@ public final class CmFacturaConciliacionBean extends Url {
 
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoGestionarConciliaciones').hide();");
-            refrescar();
+            RequestContext.getCurrentInstance().update("frmConciliaciones");
         } else {
             RequestContext.getCurrentInstance().reset("frmResponderConciliaciones");
             RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
@@ -497,8 +507,6 @@ public final class CmFacturaConciliacionBean extends Url {
     }
     
     public void cerrarVentanaGestionarConciliaciones(){
-        limpiarFormularioResponderConciliacion();
-        RequestContext.getCurrentInstance().reset("frmConciliaciones");
         RequestContext.getCurrentInstance().update("frmConciliaciones");
         RequestContext.getCurrentInstance().execute("PF('tablaWidgetFacturas').unselectAllRows();");
     }
@@ -510,8 +518,6 @@ public final class CmFacturaConciliacionBean extends Url {
         this.getCmConciliacion().setPorcentajeAceptadoIps(null);
         this.getCmConciliacion().setObservacion(null);
         this.getCmConciliacion().setTipoEstadoRespuesta(0);
-        RequestContext.getCurrentInstance().reset("frmResponderConciliaciones");
-        RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
     }
 
 }

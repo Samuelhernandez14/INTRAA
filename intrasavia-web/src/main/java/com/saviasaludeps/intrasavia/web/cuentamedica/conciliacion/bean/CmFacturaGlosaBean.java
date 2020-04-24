@@ -390,6 +390,10 @@ public final class CmFacturaGlosaBean extends Url {
         
         BigDecimal valorIPS =  respuestaGlosa.getValorAceptadoIps();
         BigDecimal valorEPS =  respuestaGlosa.getValorPagadoEps();
+        BigDecimal porcentajeIPS =  respuestaGlosa.getPorcentajeAceptadoIps() == null ? 
+                                    new BigDecimal("0") : respuestaGlosa.getPorcentajeAceptadoIps() ;
+        BigDecimal porcentajeEPS =  respuestaGlosa.getPorcentajePagadoEps() == null ? 
+                                    new BigDecimal("0") : respuestaGlosa.getPorcentajePagadoEps() ;;
         BigDecimal valorSumaReponder  =  new BigDecimal("0");
       
          if( valorIPS == null && valorEPS == null){
@@ -407,6 +411,8 @@ public final class CmFacturaGlosaBean extends Url {
              valorEPS = valorEPS == null ? new BigDecimal("0") : valorEPS;
              respuestaGlosa.setValorAceptadoIps(valorIPS);
              respuestaGlosa.setValorPagadoEps(valorEPS);
+             respuestaGlosa.setPorcentajeAceptadoIps(porcentajeIPS);
+             respuestaGlosa.setPorcentajePagadoEps(porcentajeEPS);
              valorSumaReponder =  valorSumaReponder.add(valorIPS).
                                   add(valorEPS).setScale(4, RoundingMode.HALF_UP);     
             if( valorSumaReponder.compareTo(respuestaGlosa.getValorPendienteActualPrecalculado()) > 0 ){
