@@ -196,8 +196,8 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
          CmConciliacion ent = new CmConciliacion();
          ent.setId(neg.getId());   
          ent.setCntPrestadores(new CntPrestador(neg.getCntPrestadoresId().getId()));
-         ent.setValor(neg.getValor());
-         ent.setPorcentaje(neg.getPorcentaje());
+         ent.setValorPagadoEps(neg.getValor());
+         ent.setPorcentajePagadoEps(neg.getPorcentaje());
          ent.setUsuarioCrea(neg.getUsuarioCrea());
          ent.setTerminalCrea(neg.getTerminalCrea());
          ent.setFechaHoraCrea(neg.getFechaHoraCrea());
@@ -208,8 +208,8 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
          CmConciliaciones neg = new CmConciliaciones();
          neg.setId(ent.getId());      
          neg.setCntPrestadoresId(new CntPrestadores(ent.getCntPrestadores().getId()));
-         neg.setValor(ent.getValor());
-         neg.setPorcentaje(ent.getPorcentaje());
+         neg.setValor(ent.getValorPagadoEps());
+         neg.setPorcentaje(ent.getPorcentajePagadoEps());
          neg.setUsuarioCrea(ent.getUsuarioCrea());
          neg.setTerminalCrea(ent.getTerminalCrea());
          neg.setFechaHoraCrea(ent.getFechaHoraCrea());
