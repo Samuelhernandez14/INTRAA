@@ -7,7 +7,7 @@ import com.saviasaludeps.intrasavia.web.aseguramiento.bean.AfiliadosBean;
 
 /**
  *
- * @author Fabian Coronel
+ * @author Jose Perez Hernandez
  */
 public interface AfiliadosServicioIface {
     
@@ -30,5 +30,11 @@ public interface AfiliadosServicioIface {
      * @param bean 
      */
     public void consultarAfiliadoExistente(AfiliadosBean bean);
+    
+    /**
+     * 
+     * @param bean 
+     */
+    public void consultarAfiliadoCabezaFamilia(AfiliadosBean bean);
     
 }

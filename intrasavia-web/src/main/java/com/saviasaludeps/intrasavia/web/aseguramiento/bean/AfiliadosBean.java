@@ -24,6 +24,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -56,7 +58,26 @@ public class AfiliadosBean extends Url {
     
     // municipio Medellín por defecto para cargar la lista de Sedes
     public final static String IDENTIFICADOR_DIVIPOLA_POR_DEFECTO = "05001";
-
+    
+    public final static String TIPO_AFILIADO_BENEFICIARIO = "102";
+    public final static String ORIGEN_AFILIADO_NACIMIENTO = "NPNA";
+    
+    public final static String TIPO_DOCUMENTO_CEDULA_DE_CIUDADANIA = "CC";
+    public final static String TIPO_DOCUMENTO_ADULTO_SIN_IDENTIFICACION = "AS";
+    public final static String TIPO_DOCUMENTO_CARNE_DIPLOMATICO = "CD";
+    public final static String TIPO_DOCUMENTO_CEDULA_EXTRANGERIA = "CE";
+    public final static String TIPO_DOCUMENTO_CERTIFICADO_NACIDO_VIVO = "CN";
+    public final static String TIPO_DOCUMENTO_MENOR_SIN_IDENTIFICACION = "MS";
+    public final static String TIPO_DOCUMENTO_NIT = "NI";
+    public final static String TIPO_DOCUMENTO_NIUP = "NU";
+    public final static String TIPO_DOCUMENTO_PASAPORTE = "PA";
+    public final static String TIPO_DOCUMENTO_PERMISO_ESPECIAL_PERMANENCIA = "PE";
+    public final static String TIPO_DOCUMENTO_REGISTRO_CIVIL = "RC";
+    public final static String TIPO_DOCUMENTO_RUT = "RUT";
+    public final static String TIPO_DOCUMENTO_SALVOCONDUCTO = "SC";
+    public final static String TIPO_DOCUMENTO_TARJETA_IDENTIDAD = "TI";
+    public final static String GRUPO_POBLACIONAL_POBLACION_SISBENIZADA = "5";
+    
     private AfiliadosServicioIface afiliadoServicio;
     private AsegAfiliados objeto;
     private AsegTraslados objetoTraslado;
@@ -114,6 +135,9 @@ public class AfiliadosBean extends Url {
     //variables control validaciones
     private boolean afiliadoExistente;
     private String mensajeAfiliadoExistente;
+    
+    private boolean afiliadoCFExistente;
+    private String mensajeAfiliadoCFExistente;
     
            
     public AfiliadosBean() {
@@ -604,6 +628,15 @@ public class AfiliadosBean extends Url {
         // solo se actualiza el panelGrid donde está incluido los componentes que llaman a la funcionalidad
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear1");
     }
+
+        /**
+     * funcion para consultar si un afiliado ya existe en la base de datos
+     */
+    public void validarAfiliadoCFExistente() {
+        getAfiliadosServicio().consultarAfiliadoCabezaFamilia(this);
+        // solo se actualiza el panelGrid donde está incluido los componentes que llaman a la funcionalidad
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrear7");
+    }
     
     /**
      * función que realizara la actualización de todos los panelGrid que hacen parte del formulario de Crear
@@ -615,6 +648,8 @@ public class AfiliadosBean extends Url {
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear4");
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear5");
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear6");
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrear7");
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrear8");
     }
     
     /**
@@ -627,6 +662,8 @@ public class AfiliadosBean extends Url {
         RequestContext.getCurrentInstance().reset("frmCrear:panelCrear4");
         RequestContext.getCurrentInstance().reset("frmCrear:panelCrear5");
         RequestContext.getCurrentInstance().reset("frmCrear:panelCrear6");
+        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear7");
+        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear8");
     }
     
     /**
@@ -1300,5 +1337,325 @@ public class AfiliadosBean extends Url {
             this.ListaEncuestaAfiliado.add(obj);
         }
     }
+    
+    /**
+     * Función para validar el tipo afiliado Beneficiario y su relación no los otros datos necesarios
+     */
+    public String validarTipoAfiliadoBeneficiario() {
+        String mensaje = "";
+        if (this.objeto.getTipoBeneficiario().equals(TIPO_AFILIADO_BENEFICIARIO) &&
+                (this.objeto.getMaeTipoDocumentoCfId() != null && this.objeto.getMaeTipoDocumentoCfId() != 0) &&  
+                        (this.objeto.getNumeroDocumentoCf() != null && this.objeto.getNumeroDocumentoCf().trim() != "")) {
+                mensaje = "";
+        }else if(!this.objeto.getTipoBeneficiario().equals(TIPO_AFILIADO_BENEFICIARIO)) {
+            mensaje = "";
+        }else {
+            mensaje = "Si Tipo de Afiliado es Beneficiario, deben ingresarse los campos Tipo Documento CF y Número Documento CF";
+        }
+        return mensaje;
+    }
+    
+    /**
+     * Funcion para validar que cuando se seleccione Nacimiento, los valores de Tipo Documento CF y Numero Documento CF 
+     * tengan valores
+     * @return 
+     */
+    public String validarOrigenAfiliadoNacimiento() {
+        String mensaje = "";
+        if (hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliadoId()).getValor().equals(ORIGEN_AFILIADO_NACIMIENTO)
+                && (this.objeto.getMaeTipoDocumentoCfId() != null && this.objeto.getMaeTipoDocumentoCfId() != 0)
+                && (this.objeto.getNumeroDocumentoCf() != null && this.objeto.getNumeroDocumentoCf().trim() != "")
+                ) {
+            mensaje = "";
+        }else if(!hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliadoId()).getValor().equals(ORIGEN_AFILIADO_NACIMIENTO)) {
+            mensaje = "";
+        }else {
+            mensaje = "Si Origen Afiliado es "
+                    + hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliadoId()).getNombre()
+                    +", deben ingresarse los campos Tipo Documento CF y Número Documento CF";
+        }
+        
+        return mensaje;
+    }
+    
+    /**
+     * Funcion para validar que cuando se seleccione Nacimiento, los valores de Fecha de Nacimiento y Fecha Afiliacion SFSSS
+     * sean iguales
+     * @return 
+     */
+    public String validarOrigenAfiliadoFechaNacimiento() {
+        String mensaje = "";
+        if (hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliadoId()).getValor().equals(ORIGEN_AFILIADO_NACIMIENTO)
+                && this.objeto.getFechaNacimiento() == this.objeto.getFechaAfiliacionSgsss()
+                ) {
+            mensaje = "";
+        }else if(!hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliadoId()).getValor().equals(ORIGEN_AFILIADO_NACIMIENTO)) {
+            mensaje = "";
+        }else {
+            mensaje = "Si Origen Afiliado es "
+                    + hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliadoId()).getNombre()
+                    +", los campos Fecha Nacimiento y Fecha Afiliacion SGSSS deben ser iguales";
+        }
+        
+        return mensaje;
+    }
+    
+    /**
+     * Función para validar que se ingrese la Fecha de Expedición, si se seleccionó
+     * Tipo de Documento "Cedula de Ciudadania"
+     * @return 
+     */
+    public String validarFechaExpedicionCedulaCiudadania() {
+        
+         String mensaje = "";
+        if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_CEDULA_DE_CIUDADANIA)
+                && objeto.getFechaExpedicionCedula() != null){
+            mensaje = "";
+        }else if(!hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_CEDULA_DE_CIUDADANIA)) {
+            mensaje = "";
+        } else {
+            mensaje = "Si el Tipo Documento es " + 
+                    hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getNombre()
+                    +" Fecha exp Documento es obligatorio";
+        }
+        return mensaje;
+    }
+    
+    /**
+     * 
+     * @return 
+     */
+    public String validarRegistroBDUA (){
+        String mensaje = "";
+        if (this.objeto.getRegistroBdua() &&
+                (this.objetoTraslado.getTipoDocumentoBdua() != null && !this.objetoTraslado.getTipoDocumentoBdua().trim().equals("")) &&
+                (this.objetoTraslado.getNumeroDocumentoBdua() != null && !this.objetoTraslado.getNumeroDocumentoBdua().trim().equals("")) &&
+                (this.objetoTraslado.getPrimerApellidoBdua()!= null && !this.objetoTraslado.getPrimerApellidoBdua().trim().equals("")) &&
+                (this.objetoTraslado.getPrimerNombreBdua()!= null && !this.objetoTraslado.getPrimerNombreBdua().trim().equals("")) &&
+                (this.objetoTraslado.getFechaNacimientoBdua()!= null)
+                ) {
+            mensaje = "";
+        } else if (!this.objeto.getRegistroBdua()) {
+            mensaje = "";
+        } else {
+            mensaje = "Si seleccionaste 'Si' en Registra en BDUA, los campos Tipo Documento,Número Documento,"
+                    + "Primer Apellido, Primer Nombre y Fecha Nacimiento es esa sección deben tener valores";
+        }
+                
+        return mensaje;
+    
+    }
+    
+    /**
+     * Función para validar que se ingrese por lo menos, uno de los siguientes campos:
+     * Telefono o Celular
+     * @return 
+     */
+    public String validarIngresoCelularTelefono() {
+        String mensaje = "";
+        if (this.objeto.getTelefonoFijo() == null  && this.objeto.getTelefonoMovil()== null) {
+            mensaje = "Se debe ingresar al menos uno de los dos campos: Teléfono Fijo o Teléfono Móvil";
+        }
+        
+        return mensaje;
+    }
+    
+    /**
+     * Se debe validar que la fecha de afiliación de la EPS sea mayor o igual que la fecha de afiliacion al SGSSS
+     * @return 
+     */
+    public String validarFechaAfiliacionFechaIngreso() {
+        String mensaje = "";
+        if (this.objeto.getFechaAfiliacionEps().compareTo(this.objeto.getFechaAfiliacionSgsss()) < 0  ) {
+            mensaje = "La Fecha Afiliación EPS debe ser mayor o igual a la Fecha Afiliación SGSSS";
+        } 
+        return mensaje;
+    }
+    
+    /**
+     * Se debe validar que cuando se escoja el valor de grupo poblacional diferente a población sisbenizada,
+     * el valor del nivel de sisben sea No aplica
+     * @return 
+     */
+    public String validarGrupoPoblacional() {
+        String mensaje = "";
+        
+        if (!hashGrupoPoblacional.get(this.objeto.getMaeGrupoPoblacionalId()).getValor().equals(GRUPO_POBLACIONAL_POBLACION_SISBENIZADA) &&
+                this.objeto.getNivelSisben().equals("NA")
+                ) {
+            mensaje = "";
+        } else if (!hashGrupoPoblacional.get(this.objeto.getMaeGrupoPoblacionalId()).getValor().equals(GRUPO_POBLACIONAL_POBLACION_SISBENIZADA)) {
+            mensaje = "El valor del Nivel de Sisben debe ser No Aplica si el Grupo Poblacional es "+ hashGrupoPoblacional.get(this.objeto.getMaeGrupoPoblacionalId()).getNombre();
+        } else {
+            mensaje = "";
+        }
+        return mensaje;
+    }
+    
+    /**
+     * Se debe validar que el tipo Documento coincida en Longitud y Edad a los valores predefinidos para ello
+     * @return 
+     */
+    public String validarTipoDocumentoEdad() {
+        String mensaje = "";
+        
+        if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_REGISTRO_CIVIL) &&
+                (this.objeto.getNumeroDocumento().length() == 10 || this.objeto.getNumeroDocumento().length() == 11) &&
+                (calcularEdad(this.objeto.getFechaNacimiento()) < 7)
+                ) {
+            mensaje = "";
+        }else if(hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_REGISTRO_CIVIL)){
+            mensaje = "No se cumplen las  condiciones para Tipo Documento " +
+                    hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getNombre()+
+                    ": Numero Documento debe estar entre 10 y 11 dígitos, Edad del Afiliado debe ser menor a 7 años";
+        }
+        
+        if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_CERTIFICADO_NACIDO_VIVO) &&
+                (this.objeto.getNumeroDocumento().length() == 9) &&
+                (calcularEdad(this.objeto.getFechaNacimiento()) < 7)) {
+            mensaje = "";
+        } else if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_CERTIFICADO_NACIDO_VIVO)) {
+            mensaje = "No se cumplen las  condiciones para Tipo Documento " +
+                    hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getNombre()+
+                    ": Numero Documento debe ser de 9 dígitos, Edad del Afiliado debe ser 0 años";
+        }
+        
+        if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_TARJETA_IDENTIDAD) &&
+                (this.objeto.getNumeroDocumento().length() == 10 || this.objeto.getNumeroDocumento().length() == 11) &&
+                ( calcularEdad(this.objeto.getFechaNacimiento()) >= 7 || calcularEdad(this.objeto.getFechaNacimiento()) < 18)) {
+            mensaje = "";
+        } else if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_TARJETA_IDENTIDAD)) {
+            mensaje = "No se cumplen las  condiciones para Tipo Documento " +
+                    hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getNombre()+
+                    ": Numero Documento debe estar entre 10 y 11 dígitos, Edad del Afiliado debe estar entre 7 y 17 años";
+        }
+        
+        if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_CEDULA_DE_CIUDADANIA) &&
+                (this.objeto.getNumeroDocumento().length() > 6 && this.objeto.getNumeroDocumento().length() < 10) &&
+                (this.objeto.getNumeroDocumento().length() != 9) &&
+                ( calcularEdad(this.objeto.getFechaNacimiento()) >= 18)) {
+            mensaje = "";
+        } else if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_CEDULA_DE_CIUDADANIA)) {
+            mensaje = "No se cumplen las  condiciones para Tipo Documento " +
+                    hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getNombre()+
+                    ": Numero Documento debe estar entre 6 y 10 dígitos excluyendo 9 dígitos, Edad del Afiliado debe ser mayor o igual a 18 años";
+        }
+        
+        if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_PERMISO_ESPECIAL_PERMANENCIA) &&
+                (this.objeto.getNumeroDocumento().length() == 15)) {
+            mensaje = "";
+        } else if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_PERMISO_ESPECIAL_PERMANENCIA)) {
+            mensaje = "No se cumplen las  condiciones para Tipo Documento " +
+                    hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getNombre()+
+                    ": Numero Documento debe ser de 15 dígitos";
+        }
+        
+        if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_CEDULA_EXTRANGERIA) &&
+                (this.objeto.getNumeroDocumento().length() >= 3 && this.objeto.getNumeroDocumento().length() <= 6)) {
+            mensaje = "";
+        } else if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_CEDULA_EXTRANGERIA)) {
+            mensaje = "No se cumplen las  condiciones para Tipo Documento " +
+                    hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getNombre()+
+                    ": Numero Documento debe estar entre 3 y 6 dígitos";
+        }
+        
+        if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_PASAPORTE) &&
+                (this.objeto.getNumeroDocumento().length() >= 3 && this.objeto.getNumeroDocumento().length() <= 16)) {
+            mensaje = "";
+        } else if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_PASAPORTE)) {
+            mensaje = "No se cumplen las  condiciones para Tipo Documento " +
+                    hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getNombre()+
+                    ": Numero Documento debe estar entre 3 y 16 dígitos";
+        }
+        
+        if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_MENOR_SIN_IDENTIFICACION) &&
+                (this.objeto.getNumeroDocumento().length() == 10 || this.objeto.getNumeroDocumento().length() == 12)) {
+            mensaje = "";
+        } else if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_MENOR_SIN_IDENTIFICACION)) {
+            mensaje = "No se cumplen las  condiciones para Tipo Documento " +
+                    hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getNombre()+
+                    ": Numero Documento debe ser de 10 o 12 dígitos";
+        }
+        
+        if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_SALVOCONDUCTO) &&
+                (this.objeto.getNumeroDocumento().length() == 9)) {
+            mensaje = "";
+        } else if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_SALVOCONDUCTO)) {
+            mensaje = "No se cumplen las  condiciones para Tipo Documento " +
+                    hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getNombre()+
+                    ": Numero Documento debe ser de 9 dígitos";
+        }
+        
+        if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_ADULTO_SIN_IDENTIFICACION) &&
+                (this.objeto.getNumeroDocumento().length() == 6 || this.objeto.getNumeroDocumento().length() == 10)) {
+            mensaje = "";
+        } else if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_ADULTO_SIN_IDENTIFICACION)) {
+            mensaje = "No se cumplen las  condiciones para Tipo Documento " +
+                    hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getNombre()+
+                    ": Numero Documento debe ser de 6 o 10 dígitos";
+        }
+        
+        if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_CARNE_DIPLOMATICO) &&
+                (this.objeto.getNumeroDocumento().length() >= 3 && this.objeto.getNumeroDocumento().length() <= 11)) {
+            mensaje = "";
+        } else if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_CARNE_DIPLOMATICO)) {
+            mensaje = "No se cumplen las  condiciones para Tipo Documento " +
+                    hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getNombre()+
+                    ": Numero Documento debe estar 3 y 11 dígitos";
+        }
+        
+        return mensaje;
+    }
+    
+    public static int calcularEdad(Date fecha) {
+        Calendar fechaNac = Calendar.getInstance();
+        Calendar fechaActual = Calendar.getInstance();
+        
+        // cargamos la fecha a evaluar
+        fechaNac.setTime(fecha);
+        // Cálculo de las diferencias.
+        int years = fechaActual.get(Calendar.YEAR) - fechaNac.get(Calendar.YEAR);
+        int months = fechaActual.get(Calendar.MONTH) - fechaNac.get(Calendar.MONTH);
+        int days = fechaActual.get(Calendar.DAY_OF_MONTH) - fechaNac.get(Calendar.DAY_OF_MONTH);
+ 
+        // Hay que comprobar si el día de su cumpleaños es posterior
+        // a la fecha actual, para restar 1 a la diferencia de años,
+        // pues aún no ha sido su cumpleaños.
+ 
+        if(months < 0 // Aún no es el mes de su cumpleaños
+           || (months==0 && days < 0)) { // o es el mes pero no ha llegado el día.
+            years--;
+        }
+        return years;
+    }
+
+    /**
+     * @return the afiliadoCFExistente
+     */
+    public boolean isAfiliadoCFExistente() {
+        return afiliadoCFExistente;
+    }
+
+    /**
+     * @param afiliadoCFExistente the afiliadoCFExistente to set
+     */
+    public void setAfiliadoCFExistente(boolean afiliadoCFExistente) {
+        this.afiliadoCFExistente = afiliadoCFExistente;
+    }
+
+    /**
+     * @return the mensajeAfiliadoCFExistente
+     */
+    public String getMensajeAfiliadoCFExistente() {
+        return mensajeAfiliadoCFExistente;
+    }
+
+    /**
+     * @param mensajeAfiliadoCFExistente the mensajeAfiliadoCFExistente to set
+     */
+    public void setMensajeAfiliadoCFExistente(String mensajeAfiliadoCFExistente) {
+        this.mensajeAfiliadoCFExistente = mensajeAfiliadoCFExistente;
+    }
+    
 
 }

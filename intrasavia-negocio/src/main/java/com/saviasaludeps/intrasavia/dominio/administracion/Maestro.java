@@ -44,11 +44,14 @@ public class Maestro extends Auditoria {
     public static final String ASEG_ESTADO_AFILIACION = "21";
     public static final String ASEG_GRUPO_POBLACIONAL = "22";
     public static final String ASEG_ORIGEN_AFILIADO = "23";//23
-    public static final String ASEG_CAUSA_NOVEDAD = "24";//24
+    public static final String ASEG_CAUSA_NOVEDAD_ACTIVACION = "24";//24
     public static final String ASEG_CAJA_COMPENSACION = "25";//25
     public static final String ASEG_ARL = "26";//26
     public static final String ASEG_AFP = "27";//27
     public static final String ASEG_ACTIVIDAD_ECONOMICA = "28";//28
+    public static final String ASEG_CAUSA_NOVEDAD_RETIRO = "29";//29
+    public static final String ASEG_CAUSA_NOVEDAD_SUSPENSION = "30";//30
+    public static final String ASEG_CAUSA_NOVEDAD_FALLECIDO = "31";//31
 
 private Integer id;
     private String tipo = "";
@@ -153,7 +156,16 @@ private Integer id;
             case ASEG_ORIGEN_AFILIADO:
                 _str = "Origen Afiliado";
                 break;
-            case ASEG_CAUSA_NOVEDAD:
+            case ASEG_CAUSA_NOVEDAD_ACTIVACION:
+                _str = "Causa Novedad";
+                break;
+            case ASEG_CAUSA_NOVEDAD_RETIRO:
+                _str = "Causa Novedad";
+                break;
+            case ASEG_CAUSA_NOVEDAD_SUSPENSION:
+                _str = "Causa Novedad";
+                break;
+            case ASEG_CAUSA_NOVEDAD_FALLECIDO:
                 _str = "Causa Novedad";
                 break;
             case ASEG_CAJA_COMPENSACION:
@@ -204,7 +216,10 @@ private Integer id;
         tipos.put(Maestro.getTipoStr(Maestro.ASEG_ESTADO_AFILIACION), Maestro.ASEG_ESTADO_AFILIACION);
         tipos.put(Maestro.getTipoStr(Maestro.ASEG_GRUPO_POBLACIONAL), Maestro.ASEG_GRUPO_POBLACIONAL);
         tipos.put(Maestro.getTipoStr(Maestro.ASEG_ORIGEN_AFILIADO), Maestro.ASEG_ORIGEN_AFILIADO);
-        tipos.put(Maestro.getTipoStr(Maestro.ASEG_CAUSA_NOVEDAD), Maestro.ASEG_CAUSA_NOVEDAD);
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_CAUSA_NOVEDAD_ACTIVACION), Maestro.ASEG_CAUSA_NOVEDAD_ACTIVACION);
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_CAUSA_NOVEDAD_RETIRO), Maestro.ASEG_CAUSA_NOVEDAD_RETIRO);
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_CAUSA_NOVEDAD_SUSPENSION), Maestro.ASEG_CAUSA_NOVEDAD_SUSPENSION);
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_CAUSA_NOVEDAD_FALLECIDO), Maestro.ASEG_CAUSA_NOVEDAD_FALLECIDO);
         tipos.put(Maestro.getTipoStr(Maestro.ASEG_CAJA_COMPENSACION), Maestro.ASEG_CAJA_COMPENSACION);
         tipos.put(Maestro.getTipoStr(Maestro.ASEG_ARL), Maestro.ASEG_ARL);
         tipos.put(Maestro.getTipoStr(Maestro.ASEG_AFP), Maestro.ASEG_AFP);

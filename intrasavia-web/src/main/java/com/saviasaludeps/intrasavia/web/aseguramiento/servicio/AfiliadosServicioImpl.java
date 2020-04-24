@@ -154,33 +154,77 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             int id = 0;
             int idTraslado = 0;
             int idEncuesta = 0;
-            bean.auditoriaGuardar(bean.getObjeto());
-            bean.auditoriaGuardar(bean.getObjetoTraslado());
-            // 2020-04-15  jyperez aca se debe realizar la inserción del afiliado, la inserción de la encuesta
-            //   y la inserción del objeto de Traslado, en caso de que exista la BDUA seleccionada
-            id = getAfiliadoRemoto().insertar(bean.getObjeto());
-            if (bean.getObjeto().getRegistroBdua()) {
-                bean.getObjetoTraslado().setAsegAfiliadosId(new AsegAfiliados(id));
-                idTraslado = getTrasladoRemoto().insertar(bean.getObjetoTraslado());
-            }
-            // aca se insertaria tambien la capa para la creación de la encuesta
-            if(bean.getListaEncuestaAfiliado() != null && !bean.getListaEncuestaAfiliado().isEmpty()) {
-                for (AsegTabulacionEncuestas enc : bean.getListaEncuestaAfiliado()) {
-                    enc.setAsegAfiliadosId(new AsegAfiliados(id));
-                    enc.setPrimerApellido(bean.getObjeto().getPrimerApellido());
-                    enc.setSegundoApellido(bean.getObjeto().getSegundoApellido());
-                    enc.setPrimerNombre(bean.getObjeto().getPrimerNombre());
-                    enc.setSegundoNombre(bean.getObjeto().getSegundoNombre());
-                    enc.setFechaNacimiento(bean.getObjeto().getFechaNacimiento());
-                    //adicionar datos de auditoría
-                    bean.auditoriaGuardar(enc);
-                    idEncuesta = getEncuestaRemoto().insertar(enc);
+            String mensaje = "";
+            // sección validaciones
+            if (!bean.isAfiliadoExistente()){
+                mensaje = bean.validarTipoAfiliadoBeneficiario();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
+                mensaje = bean.validarOrigenAfiliadoNacimiento();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
+                mensaje = bean.validarOrigenAfiliadoFechaNacimiento();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
+                mensaje = bean.validarFechaExpedicionCedulaCiudadania();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
+                mensaje = bean.validarRegistroBDUA();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
+                mensaje = bean.validarIngresoCelularTelefono();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
+                mensaje = bean.validarFechaAfiliacionFechaIngreso();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
+                mensaje = bean.validarTipoDocumentoEdad();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                // validamos el vector de errores asi como lo preguntamos al inicio
+                if (!bean.isError()) {
+                    bean.auditoriaGuardar(bean.getObjeto());
+                    bean.auditoriaGuardar(bean.getObjetoTraslado());
+                    // 2020-04-15  jyperez aca se debe realizar la inserción del afiliado, la inserción de la encuesta
+                    //   y la inserción del objeto de Traslado, en caso de que exista la BDUA seleccionada
+                    id = getAfiliadoRemoto().insertar(bean.getObjeto());
+                    if (bean.getObjeto().getRegistroBdua()) {
+                        bean.getObjetoTraslado().setAsegAfiliadosId(new AsegAfiliados(id));
+                        idTraslado = getTrasladoRemoto().insertar(bean.getObjetoTraslado());
+                    }
+                    // aca se insertaria tambien la capa para la creación de la encuesta
+                    if(bean.getListaEncuestaAfiliado() != null && !bean.getListaEncuestaAfiliado().isEmpty()) {
+                        for (AsegTabulacionEncuestas enc : bean.getListaEncuestaAfiliado()) {
+                            enc.setAsegAfiliadosId(new AsegAfiliados(id));
+                            enc.setPrimerApellido(bean.getObjeto().getPrimerApellido());
+                            enc.setSegundoApellido(bean.getObjeto().getSegundoApellido());
+                            enc.setPrimerNombre(bean.getObjeto().getPrimerNombre());
+                            enc.setSegundoNombre(bean.getObjeto().getSegundoNombre());
+                            enc.setFechaNacimiento(bean.getObjeto().getFechaNacimiento());
+                            //adicionar datos de auditoría
+                            bean.auditoriaGuardar(enc);
+                            idEncuesta = getEncuestaRemoto().insertar(enc);
+                        }
+                    }
+                    bean.addMensaje("Se creo un registro de manera exitosa");
                 }
+            } else {
+                bean.addError("Existe un afiliado registrado con los datos ingresados");
             }
             
-            bean.addMensaje("Se creo un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
+        }
+    }
+    
+    private void mostrarMensajePantalla(AfiliadosBean bean,String msj){
+        if (msj != null && !msj.trim().equals("")) {
+            bean.addMensaje(msj);
+        }
+    }
+    
+    private void mostrarMensajeErrorPantalla(AfiliadosBean bean,String msj){
+        if (msj != null && !msj.trim().equals("")) {
+            bean.addError(msj);
         }
     }
 
@@ -236,8 +280,8 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
            bean.setHashOrigenAfiliado(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ORIGEN_AFILIADO));
            bean.setListaGrupoPoblacional(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_GRUPO_POBLACIONAL));
            bean.setHashGrupoPoblacional(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_GRUPO_POBLACIONAL));
-           bean.setListaCausaNovedad(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_CAUSA_NOVEDAD));
-           bean.setHashCausaNovedad(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAUSA_NOVEDAD));
+           bean.setListaCausaNovedad(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_ACTIVACION));
+           bean.setHashCausaNovedad(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_ACTIVACION));
            bean.setListaCajaCompensacion(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_CAJA_COMPENSACION));
            bean.setHashCajaCompensacion(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAJA_COMPENSACION));
            bean.setListaARL(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_ARL));
@@ -306,7 +350,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                 afiliadoResultado = getAfiliadoRemoto().consultar(bean.getObjeto().getMaeTipoDocumentoId(),bean.getObjeto().getNumeroDocumento());
                 if (afiliadoResultado.getId() != null && afiliadoResultado.getId()!= 0) {
                     //se encontró un afiliado
-                    //bean.addMensaje("Existe un afiliado registrado con los datos ingresados");
+                    bean.addError("Existe un afiliado registrado con los datos ingresados");
                     bean.setMensajeAfiliadoExistente("Existe un afiliado registrado con los datos ingresados");
                     bean.setAfiliadoExistente(true);
                 }else {
@@ -318,6 +362,30 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                 bean.addError(ex.getMessage());
                 bean.setMensajeAfiliadoExistente("");
                 bean.setAfiliadoExistente(false);
+            }
+        }
+    }
+    
+    @Override
+    public void consultarAfiliadoCabezaFamilia(AfiliadosBean bean) {
+        AsegAfiliados afiliadoResultado = null;
+        if (bean.getObjeto() != null) {
+            try {
+                afiliadoResultado = getAfiliadoRemoto().consultar(bean.getObjeto().getMaeTipoDocumentoCfId(),bean.getObjeto().getNumeroDocumentoCf());
+                if (afiliadoResultado.getId() != null && afiliadoResultado.getId()!= 0) {
+                    //se encontró un afiliado
+                    bean.setMensajeAfiliadoCFExistente("");
+                    bean.setAfiliadoCFExistente(false);
+                }else {
+                    bean.addError("El afiliado registrado como Cabeza de Familia no se encuentra registrado en el Sistema");
+                    bean.setMensajeAfiliadoCFExistente("El afiliado registrado como Cabeza de Familia no se encuentra registrado en el Sistema");
+                    bean.setAfiliadoCFExistente(true);
+                }
+                
+            } catch (Exception ex) {
+                bean.addError(ex.getMessage());
+                bean.setMensajeAfiliadoCFExistente("");
+                bean.setAfiliadoCFExistente(false);
             }
         }
     }

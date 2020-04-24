@@ -512,7 +512,7 @@
                             </p:row>
                             
                         </p:panelGrid>
-                        <p:panelGrid id="panelVer2" style="width:98%;height:auto; border:1px" columns="5">
+                        <p:panelGrid id="panelVer2" style="width:98%;height:auto; border:1px" columns="7">
                             <p:row>
                                 <p:column style="width:50%">
                                     <p:panel header="Grupo Familiar Afiliado" toggleable="true" style="height:auto; position:upper;">
@@ -539,6 +539,12 @@
                                                 </p:column>
                                                 <p:column headerText="Parentesco Cotizante">
                                                     <h:outputText value="#{afiliadosBean.getParentescoCotizante(objGrupoFamiliar.parentescoCotizante)}"/>
+                                                </p:column>
+                                                <p:column headerText="Estado Afiliado">
+                                                    <h:outputText value="#{afiliadosBean.getEstadoAfiliacion(objGrupoFamiliar.maeEstadoAfiliacionId)}"/>
+                                                </p:column>
+                                                <p:column headerText="Regimén">
+                                                    <h:outputText value="#{afiliadosBean.getRegimen(objGrupoFamiliar.regimen)}"/>
                                                 </p:column>
                                             </p:dataTable>
                                         </p:scrollPanel>
@@ -647,9 +653,9 @@
                                     <p:outputLabel value="Fecha exp Documento " for="fechaExpDoc"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaExpDoc" label="Fecha exp Documento" navigator="true" pattern="MM/dd/yyyy"  
+                                    <p:calendar id="fechaExpDoc" label="Fecha exp Documento" navigator="false" pattern="MM/dd/yyyy"  
                                                 value="#{afiliadosBean.objeto.fechaExpedicionCedula}" 
-                                                size="30" maxlength="10" required="true" requiredMessage="Fecha exp Documento: Este campo es obligatorio." >
+                                                size="30" maxlength="10" required="false" >
                                     </p:calendar>
                                 </p:column>
                                 <p:column colspan="2" >
@@ -760,7 +766,8 @@
                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>
-
+                        </p:panelGrid>
+                        <p:panelGrid id="panelCrear7" style="width:98%;margin:5px 5px">
                             <!--  validar que este se indica que se debe mostrar si el tipo afiliado es Beneficiario -->
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
@@ -771,6 +778,7 @@
                                                      effect="fold" editable="fase" style="width: 170px;" >
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaTiposDocumento}" var="TIPO_DOCUMENTOCF" itemValue="#{TIPO_DOCUMENTOCF.id}" itemLabel="#{TIPO_DOCUMENTOCF.nombre}" itemDescription="#{TIPO_DOCUMENTOCF.descripcion}" />
+                                        <p:ajax event="change" listener="#{afiliadosBean.validarAfiliadoCFExistente()}" update="panelCrear7"/>
                                     </p:selectOneMenu>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -780,10 +788,19 @@
                                     <p:inputText id="numeroDocumentoCF" label="Número Documento CF" value="#{afiliadosBean.objeto.numeroDocumentoCf}" 
                                                  size="30" maxlength="45" >
                                         <p:keyFilter regEx="/[\d\.]/"/>
+                                        <p:ajax event="change" listener="#{afiliadosBean.validarAfiliadoCFExistente()}" update="panelCrear7"/>
                                     </p:inputText>
                                 </p:column>
                             </p:row>
-
+                            <p:row>
+                                <p:column colspan="4">
+                                    <b>
+                                        <h:outputLabel id="afiliadoCFNoExiste" rendered="#{afiliadosBean.afiliadoCFExistente}" value="#{afiliadosBean.mensajeAfiliadoCFExistente}" style="color:red;" />
+                                    </b>
+                                </p:column>                                
+                            </p:row>
+                        </p:panelGrid>
+                        <p:panelGrid id="panelCrear8" style="width:98%;margin:5px 5px">
                             <!-- Formulario en BDUA  -->
                             <p:row>
                                 <p:column>
@@ -879,7 +896,7 @@
                                     <p:outputLabel value="Fecha Afiliacion SGSSS " for="fechaAfilSGSSS"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaAfilSGSSS" label="Fecha Afiliacion SGSSS" navigator="true" pattern="MM/dd/yyyy"  
+                                    <p:calendar id="fechaAfilSGSSS" label="Fecha Afiliación SGSSS" navigator="true" pattern="MM/dd/yyyy"  
                                                 value="#{afiliadosBean.objeto.fechaAfiliacionSgsss}" 
                                                 size="30" maxlength="10" required="true" requiredMessage="Fecha Afiliacion SGSSS: Este campo es obligatorio." >
                                     </p:calendar>
@@ -1106,7 +1123,7 @@
                             </p:row>
                         </p:panelGrid>
                        <!-- Encuesta nuevo afiliado -->
-                       <p:panelGrid id="panelCrear5" style="width:98%;height:auto; border:1px" columns="2">
+                       <p:panelGrid id="panelCrear5" style="width:98%;height:auto; border:1px" columns="3">
                             <p:row>
                                 <p:column style="width:50%">
                                     <p:panel header="Encuesta Afiliado" toggleable="true" style="height:auto; position:upper;">
@@ -1118,6 +1135,9 @@
                                                         rowKey="#{objEncuesta.id}" reflow="true" >
                                             <p:column headerText="Pregunta">
                                                 <h:outputText value="#{objEncuesta.encuestaPreguntasId.pregunta}"/>
+                                            </p:column>
+                                            <p:column headerText="Norma">
+                                                <h:outputText value="#{objEncuesta.encuestaPreguntasId.norma}"/>
                                             </p:column>
                                             <p:column headerText="Respuesta">
                                                 <p:selectOneRadio id="respuesta" value="#{objEncuesta.respuesta}" >
@@ -1137,7 +1157,7 @@
                                 <p:column colspan="4" style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
                                         <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
-                                        <p:remoteCommand name="guardarRemote" action ="#{afiliadosBean.guardar}" update="panelCrear1,panelCrear2,panelCrear3,panelCrear4,panelCrear5,panelCrear6"/>
+                                        <p:remoteCommand name="guardarRemote" action ="#{afiliadosBean.guardar}" update="panelCrear1,panelCrear2,panelCrear3,panelCrear4,panelCrear5,panelCrear6,panelCrear7,panelCrear8"/>
                                         <p:commandButton value="Cerrar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true"/>
                                     </h:panelGroup>
                                 </p:column>
