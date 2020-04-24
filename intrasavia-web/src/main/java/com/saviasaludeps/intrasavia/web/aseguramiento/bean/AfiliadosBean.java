@@ -139,8 +139,10 @@ public class AfiliadosBean extends Url {
     private boolean afiliadoCFExistente;
     private String mensajeAfiliadoCFExistente;
     
+    private Date fechaActual;
            
     public AfiliadosBean() {
+        fechaActual = new Date();
         this.objeto = new AsegAfiliados();
         this.objeto.setPrimariaPrestadorSedesId(new CntPrestadorSedes());
         this.objetoTraslado = new AsegTraslados();
@@ -348,6 +350,8 @@ public class AfiliadosBean extends Url {
         super.setAccion(ACCION_CREAR);
         getAfiliadosServicio().Accion(this);
         cargarPreguntasEncuesta();
+        this.setAfiliadoExistente(false);
+        this.setAfiliadoCFExistente(false);
         //RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
         resetearFormularioCrear();
         //RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
@@ -379,6 +383,8 @@ public class AfiliadosBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
         getAfiliadosServicio().Accion(this);
+        this.setAfiliadoExistente(false);
+        this.setAfiliadoCFExistente(false);
         //RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
         resetearFormularioEditar();
         //RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
@@ -627,6 +633,8 @@ public class AfiliadosBean extends Url {
         getAfiliadosServicio().consultarAfiliadoExistente(this);
         // solo se actualiza el panelGrid donde está incluido los componentes que llaman a la funcionalidad
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear1");
+        //probamos si esto no afecta la estabilidad de la pantalla.. independiente de cual dialog esté abierto
+        RequestContext.getCurrentInstance().update("frmCrear:panelEditar1");
     }
 
         /**
@@ -636,6 +644,7 @@ public class AfiliadosBean extends Url {
         getAfiliadosServicio().consultarAfiliadoCabezaFamilia(this);
         // solo se actualiza el panelGrid donde está incluido los componentes que llaman a la funcionalidad
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear7");
+        RequestContext.getCurrentInstance().update("frmCrear:panelEditar3");
     }
     
     /**
@@ -675,6 +684,9 @@ public class AfiliadosBean extends Url {
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar3");
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar4");
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar5");
+        RequestContext.getCurrentInstance().update("frmEditar:panelEditar6");
+        RequestContext.getCurrentInstance().update("frmEditar:panelEditar7");
+        RequestContext.getCurrentInstance().update("frmEditar:panelEditar8");
     }
     
     /**
@@ -685,7 +697,10 @@ public class AfiliadosBean extends Url {
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar2");
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar3");
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar4");
-        RequestContext.getCurrentInstance().update("frmEditar:panelEditar5");
+        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar5");
+        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar6");
+        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar7");
+        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar8");
     }
 
     /**
@@ -1655,6 +1670,20 @@ public class AfiliadosBean extends Url {
      */
     public void setMensajeAfiliadoCFExistente(String mensajeAfiliadoCFExistente) {
         this.mensajeAfiliadoCFExistente = mensajeAfiliadoCFExistente;
+    }
+
+    /**
+     * @return the fechaActual
+     */
+    public Date getFechaActual() {
+        return fechaActual;
+    }
+
+    /**
+     * @param fechaActual the fechaActual to set
+     */
+    public void setFechaActual(Date fechaActual) {
+        this.fechaActual = fechaActual;
     }
     
 
