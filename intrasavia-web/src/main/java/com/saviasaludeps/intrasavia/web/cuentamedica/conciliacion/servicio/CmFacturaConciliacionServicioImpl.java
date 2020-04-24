@@ -18,12 +18,9 @@ import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaC
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRespuestaDetalleRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRespuestaRemoto;
-import com.saviasaludeps.intrasavia.negocio.solicitud.GsAdjuntoRemoto;
-import com.saviasaludeps.intrasavia.negocio.solicitud.GsGestionRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import com.saviasaludeps.intrasavia.negocio.solicitud.GsSolicitudRemoto;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CmFacturaConciliacionBean;
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -152,9 +149,9 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
         try {
            
             CmConciliacion cmConciliacion = new CmConciliacion();
-            cmConciliacion.setValor(bean.getCmConciliacion().getValor());
+            cmConciliacion.setValorPagadoEps(bean.getCmConciliacion().getValorPagadoEps());
             cmConciliacion.setCntPrestadores(new CntPrestador(1));
-            cmConciliacion.setPorcentaje(bean.getCmConciliacion().getPorcentaje());
+            cmConciliacion.setPorcentajePagadoEps(bean.getCmConciliacion().getPorcentajePagadoEps());
             bean.auditoriaGuardar(cmConciliacion);
             int idConciliacion =  getCmConciliacionRemoto().insertar(cmConciliacion);
            
@@ -165,16 +162,16 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                 respuesta.setCmConciliacion(new CmConciliacion(idConciliacion));
                 respuesta.setTipoRespuesta(bean.getCmConciliacion().getTipoEstadoRespuesta());
                 respuesta.setValorCobroDetalle(new BigDecimal("0"));
-                respuesta.setValorFacturado(cmFactura.getValorFactura());
                 respuesta.setValorPagado(new BigDecimal("0"));
-                respuesta.setValorPagadoEps(bean.getCmConciliacion().getValor());
                 respuesta.setValorPendiente(new BigDecimal("0"));
-                respuesta.setValorAceptadoIps(bean.getCmConciliacion().getValorAceptadoIps());
+                respuesta.setValorFacturado(cmFactura.getValorFactura());
                 respuesta.setObservacion(bean.getCmConciliacion().getObservacion());
                 respuesta.setEstadoSincronizacion(CmGlosaRespuesta.ESTADO_SINCRONIZACION_ACEPTADA);
+                //calcula valor pagado Eps, valor aceptado IPS
+                calculaValoresRespuestaGlosa(respuesta, cmFactura, cmConciliacion);
                 bean.auditoriaGuardar(respuesta);
-
                 int idRespuestaGlosa = getCmGlosaRespuestaRemoto().insertar(respuesta);
+                
                 CmGlosaRespuestaDetalle respuestaDetalle = new CmGlosaRespuestaDetalle();
                 respuestaDetalle.setPorcentajePagadoEps(bean.getCmConciliacion().getPorcentajePagadoEps());
                 respuestaDetalle.setPorcentajeAceptadoIps(bean.getCmConciliacion().getPorcentajeAceptadoIps());
@@ -190,10 +187,11 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                         respuestaDetalle.setValorCobroDetalle(detalle.getValorTotalDetalle());
                         respuestaDetalle.setValorFacturado(detalle.getValorFacturado());
 
-                        //se calculan y asignan valores como (valor pagadoEps, valoraceptadoIps, valorPagado, valor pendiente)
+                        //se calculan y asignan valores para CMGLOSA_RESPUESTA_DETALLE
+                        //(valor pagadoEps, valoraceptadoIps, valorPagado, valor pendiente)
                         calcularPorcentajesRespuestaDetalle(detalle, respuestaDetalle);
-                        //se calcula valor a (valor pendiente actual)
-                        calcularPorcentajesDetalle(detalle, respuestaDetalle);
+                        //se calcula valor pendinte actual a CM_DETALLES
+                        actualizarPendienteActualDetalles(detalle, respuestaDetalle);
 
                         bean.auditoriaGuardar(respuestaDetalle);
                         getCmGlosaRespuestaDetalleRemoto().insertar(respuestaDetalle);
@@ -201,7 +199,8 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                         getCmDetalleRemoto().actualizar(detalle);
                     }
                 }
-                calcularPorcentajesFacturaDetalle(cmFactura, cmConciliacion);
+                //actualizo pendiente actual CMFACTURAS
+                actualizarPendienteActualFactura(cmFactura, cmConciliacion);
                 bean.auditoriaModificar(cmFactura);
                 getCmFacturaRemoto().actualizar(cmFactura);
             }
@@ -212,16 +211,56 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
         }
     }
      
-    private void calcularPorcentajesFacturaDetalle(CmFactura factura, CmConciliacion cmConciliacion){
+    private void calculaValoresRespuestaGlosa(CmGlosaRespuesta respuesta, CmFactura cmFactura, CmConciliacion cmConciliacion ){
+       
+        //Sumo los valores pendientes de la factura y aplico el porcentaje 
+        //para conocer el valor pagado eps
+        
+        MathContext mc  = new MathContext(4);
+        BigDecimal valorSumatoriaPendienteActual = new BigDecimal(BigInteger.ZERO);
+        for (CmDetalle detalle : cmFactura.getListaCmDetalles()) {
+            if (detalle.getValorPendienteActual().compareTo(new BigDecimal(BigInteger.ZERO)) > 0) {
+                valorSumatoriaPendienteActual =
+                        valorSumatoriaPendienteActual.
+                                add(detalle.getValorPendienteActual()).
+                                setScale(4, RoundingMode.HALF_UP);
+                
+            }
+        }
+        
+        BigDecimal porcentajeEPS = cmConciliacion.getPorcentajePagadoEps() == null ? 
+                                new BigDecimal("0") : cmConciliacion.getPorcentajePagadoEps();
+        
+        BigDecimal porcentajeIPS = cmConciliacion.getPorcentajeAceptadoIps() == null ? 
+                                new BigDecimal("0") : cmConciliacion.getPorcentajeAceptadoIps();
+            
+        
+        BigDecimal promedioEPS = porcentajeEPS.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
+        BigDecimal valorPagadoEps = promedioEPS.multiply(valorSumatoriaPendienteActual, mc);
+        respuesta.setValorPagadoEps(valorPagadoEps);
+        
+        BigDecimal promedioIPS = porcentajeIPS.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
+        BigDecimal valorAceptadoIPS = promedioIPS.multiply(valorSumatoriaPendienteActual, mc);
+        respuesta.setValorAceptadoIps(valorAceptadoIPS);
+        
+    }
+     
+    private void actualizarPendienteActualFactura(CmFactura factura, CmConciliacion cmConciliacion){
             MathContext mc  = new MathContext(4);
             BigDecimal valorPendienteActual = factura.getValorPendienteActual() == null ? 
                                               new BigDecimal("0") : factura.getValorPendienteActual();
-            BigDecimal nuevoPendientaActual = valorPendienteActual.subtract(cmConciliacion.getValor(), mc)
+            BigDecimal porcentajeEPS = cmConciliacion.getPorcentajePagadoEps() == null ? 
+                                new BigDecimal("0") : cmConciliacion.getPorcentajePagadoEps();
+
+             BigDecimal promedioEPS = porcentajeEPS.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
+             BigDecimal nuevoValorPagadoEps = promedioEPS.multiply(valorPendienteActual, mc);
+        
+             BigDecimal nuevoPendientaActual = valorPendienteActual.subtract(nuevoValorPagadoEps, mc)
                                              .setScale(4, RoundingMode.HALF_UP);
-            factura.setValorPendienteActual(nuevoPendientaActual);
+             factura.setValorPendienteActual(nuevoPendientaActual);
      }
      
-     private void calcularPorcentajesDetalle(CmDetalle detalle, CmGlosaRespuestaDetalle respuestaDetalle){
+     private void actualizarPendienteActualDetalles(CmDetalle detalle, CmGlosaRespuestaDetalle respuestaDetalle){
             MathContext mc  = new MathContext(4);
             BigDecimal valorPendienteActual = detalle.getValorPendienteActual() == null ? 
                                               new BigDecimal("0") : detalle.getValorPendienteActual();
@@ -241,7 +280,10 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
         BigDecimal valorPagadoDetalle  = detalle.getValorPagado() == null ?
                                           new BigDecimal("0") : detalle.getValorPagado() ;
         
-        //se calcula porcentaje genera con base al valor pendiente de cada detlle
+        respuestaDetalle.setValorPagadoEps ( new BigDecimal(BigInteger.ZERO));
+        respuestaDetalle.setValorAceptadoIps( new BigDecimal(BigInteger.ZERO));
+
+        //se calcula porcentaje(ips,eps)  con base al valor pendiente de cada detalle
         if( porcentajePagadoEPS != null ){
             BigDecimal promedio = porcentajePagadoEPS.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
             respuestaDetalle.setValorPagadoEps(promedio.multiply(valorPendientePagoDetalle, mc).setScale(4, RoundingMode.HALF_UP));

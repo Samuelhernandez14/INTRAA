@@ -10,7 +10,6 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
-import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CntPrestador;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmDetalleRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaGlosaRemoto;
@@ -182,10 +181,10 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
             respuesta.setCmFactura(new CmFactura(bean.getObjeto().getId()));
             respuesta.setTipoRespuesta(respuestaDetalle.getTipoEstadoRespuesta());
             respuesta.setValorCobroDetalle(new BigDecimal("0"));
-            respuesta.setValorFacturado(bean.getObjeto().getValorFactura());
-            respuesta.setValorPagado(new BigDecimal("0"));
-            respuesta.setValorPagadoEps(respuestaDetalle.getValorPagadoEps());
             respuesta.setValorPendiente(new BigDecimal("0"));
+            respuesta.setValorPagado(new BigDecimal("0"));
+            respuesta.setValorFacturado(bean.getObjeto().getValorFactura());
+            respuesta.setValorPagadoEps(respuestaDetalle.getValorPagadoEps());
             respuesta.setValorAceptadoIps(respuestaDetalle.getValorAceptadoIps());
             respuesta.setObservacion(respuestaDetalle.getObservacion());
             respuesta.setEstadoSincronizacion(CmGlosaRespuesta.ESTADO_SINCRONIZACION_ACEPTADA);
@@ -203,10 +202,11 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                     respuestaDetalle.setValorCobroDetalle(detalle.getValorTotalDetalle());
                     respuestaDetalle.setValorFacturado(detalle.getValorFacturado());
 
-                    //se calculan y asignan valores como (valor pagadoEps, valoraceptadoIps, valorPagado, valor pendiente)
+                    //se calculan y asignan valores para CMGLOSA_RESPUESTA_DETALLE
+                    //(valor pagadoEps, valoraceptadoIps, valorPagado, valor pendiente)
                     calcularPorcentajesRespuestaDetalle(detalle, respuestaDetalle);
-                    //se calcula valor a (valor pendiente actual)
-                    calcularPorcentajesDetalle(detalle, respuestaDetalle);
+                    //se calcula valor pendinte actual a CM_DETALLES
+                    actualizarPendienteActualDetalles(detalle, respuestaDetalle);
 
                     bean.auditoriaGuardar(respuestaDetalle);
                     getCmGlosaRespuestaDetalleRemoto().insertar(respuestaDetalle);
@@ -216,17 +216,16 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                 }
             }
             CmFactura factura = bean.getObjeto();
-            calcularPorcentajesFacturaDetalle(factura, respuesta);
+            actualizarPendienteActualFactura(factura, respuesta);
             bean.auditoriaModificar(factura);
             getCmFacturaRemoto().actualizar(factura);
-
             bean.addMensaje(" Se creo la respuesta glosa de manera exitosa con id " + idRespuesta );
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
      
-    private void calcularPorcentajesFacturaDetalle(CmFactura factura, CmGlosaRespuesta glosaRespuesta){
+    private void actualizarPendienteActualFactura(CmFactura factura, CmGlosaRespuesta glosaRespuesta){
             MathContext mc  = new MathContext(4);
             BigDecimal valorPendienteActual = factura.getValorPendienteActual() == null ? 
                                               new BigDecimal("0") : factura.getValorPendienteActual();
@@ -235,7 +234,7 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
             factura.setValorPendienteActual(nuevoPendientaActual);
      }
      
-     private void calcularPorcentajesDetalle(CmDetalle detalle, CmGlosaRespuestaDetalle respuestaDetalle){
+     private void actualizarPendienteActualDetalles(CmDetalle detalle, CmGlosaRespuestaDetalle respuestaDetalle){
             MathContext mc  = new MathContext(4);
             BigDecimal valorPendienteActual = detalle.getValorPendienteActual() == null ? 
                                               new BigDecimal("0") : detalle.getValorPendienteActual();
@@ -255,7 +254,10 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
         BigDecimal valorPagadoDetalle  = detalle.getValorPagado() == null ?
                                           new BigDecimal("0") : detalle.getValorPagado() ;
         
-        //se calcula porcentaje genera con base al valor pendiente de cada detlle
+        respuestaDetalle.setValorPagadoEps  ( new BigDecimal(BigInteger.ZERO));
+        respuestaDetalle.setValorAceptadoIps( new BigDecimal(BigInteger.ZERO));
+
+        //se calcula porcentaje(ips,eps)  con base al valor pendiente de cada detalle
         if( porcentajePagadoEPS != null ){
             BigDecimal promedio = porcentajePagadoEPS.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
             respuestaDetalle.setValorPagadoEps(promedio.multiply(valorPendientePagoDetalle, mc).setScale(4, RoundingMode.HALF_UP));
