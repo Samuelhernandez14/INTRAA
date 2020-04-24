@@ -214,7 +214,6 @@ public final class CmFacturaConciliacionBean extends Url {
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getCmFacturaConciliacionServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmConciliaciones");
         procesoFinal();
     }
     
@@ -236,6 +235,9 @@ public final class CmFacturaConciliacionBean extends Url {
     }
     
     public void verGestionarConciliaciones(  ) {
+        
+        super.setAccion(ACCION_ADICIONAL_2);
+        super.setDoAccion(ACCION_LISTAR);
         
         limpiarFormularioResponderConciliacion();
         
@@ -287,13 +289,6 @@ public final class CmFacturaConciliacionBean extends Url {
     }
 
 
-    public void guardar() {
-        super.setAccion(ACCION_GUARDAR);
-        getCmFacturaConciliacionServicio().Accion(this);
-        if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
-        }
-    }
 
    
 
@@ -317,13 +312,13 @@ public final class CmFacturaConciliacionBean extends Url {
                 case Url.ACCION_ADICIONAL_2:
                     switch (getDoAccion()) {
                         case Url.ACCION_LISTAR:
-                            crearLog("Gestionar", "Lista de Registro");
+                            crearLog("Gestionar", "Lista de Registros a conciliar");
                             break;
-                        case Url.ACCION_CREAR:
-                            crearLog("Crear Gestión", "Creación de Registro");
+                        case Url.ACCION_GUARDAR:
+                              crearLog("Crear conciliacion", "Creación de Conciliacion");
+                              RequestContext.getCurrentInstance().update("frmConciliaciones");
                             break;
                     }
-                    RequestContext.getCurrentInstance().update("frmConciliaciones");
                     break;
             }
         }
@@ -406,7 +401,6 @@ public final class CmFacturaConciliacionBean extends Url {
          } else {
              cmConciliacion.setPorcentajeAceptadoIps(procentajeCalculado);
          }
-         procesoFinal();
     }
     
     public void conversionValor(int tipoCampo ){
@@ -485,12 +479,12 @@ public final class CmFacturaConciliacionBean extends Url {
 
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoGestionarConciliaciones').hide();");
-            RequestContext.getCurrentInstance().update("frmConciliaciones");
         } else {
             RequestContext.getCurrentInstance().reset("frmResponderConciliaciones");
             RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
             procesoFinal();
         }
+   
     }
     
     public void habilitarBusquedaUsuarioMultiple(){
@@ -507,8 +501,11 @@ public final class CmFacturaConciliacionBean extends Url {
     }
     
     public void cerrarVentanaGestionarConciliaciones(){
-        RequestContext.getCurrentInstance().update("frmConciliaciones");
         RequestContext.getCurrentInstance().execute("PF('tablaWidgetFacturas').unselectAllRows();");
+        if (super.getMensajes() != null && (super.getMensajes().size() > 0 || super.isError())) {
+              procesoFinal();
+        }
+      
     }
     
      public void limpiarFormularioResponderConciliacion(){
@@ -518,6 +515,12 @@ public final class CmFacturaConciliacionBean extends Url {
         this.getCmConciliacion().setPorcentajeAceptadoIps(null);
         this.getCmConciliacion().setObservacion(null);
         this.getCmConciliacion().setTipoEstadoRespuesta(0);
+    }
+     
+    public void refrescarPantallaResponderConciliacion() {
+        limpiarFormularioResponderConciliacion();
+        RequestContext.getCurrentInstance().reset("frmResponderConciliaciones");
+        RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
     }
 
 }
