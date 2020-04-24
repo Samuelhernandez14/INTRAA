@@ -377,7 +377,7 @@
             </p:dialog>
             
             <p:dialog header="Gestionar Conciliaciones" id="dialogoResponderConciliaciones" widgetVar="dialogoGestionarConciliaciones" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
-                <p:ajax event="close" listener="#{cmFacturaConciliacionBean.cerrarVentanaGestionarConciliaciones}" />
+                <p:ajax event="close" oncomplete="" listener="#{cmFacturaConciliacionBean.cerrarVentanaGestionarConciliaciones}" />
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmResponderConciliaciones">
                         <p:panel id="pDetalles" header="Facturas Seleccionadas" style="margin-bottom:10px;">                               
@@ -517,7 +517,7 @@
                                 <p:row>
                                     <p:column colspan="4">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                            <p:commandButton value="Limpiar Datos"  actionListener="#{cmFacturaConciliacionBean.limpiarFormularioResponderConciliacion( )}"  immediate="true"/>
+                                            <p:commandButton value="Limpiar Datos"  actionListener="#{cmFacturaConciliacionBean.refrescarPantallaResponderConciliacion( )}"  immediate="true"/>
                                             <p:commandButton value="Responder" process="@form" actionListener="#{cmFacturaConciliacionBean.responderConciliacion( )}" />
                                         </h:panelGroup>
                                     </p:column>
