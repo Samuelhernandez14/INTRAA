@@ -8,7 +8,6 @@ package com.saviasaludeps.intrasavia.ejb.entidades;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
-import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -19,14 +18,12 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
-import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
@@ -59,7 +56,7 @@ public class CmConciliaciones implements Serializable {
     @Basic(optional = false)
     @NotNull
     @Column(name = "porcentaje")
-    private int porcentaje;
+    private BigDecimal porcentaje;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -78,8 +75,6 @@ public class CmConciliaciones implements Serializable {
     @JoinColumn(name = "cnt_prestadores_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private CntPrestadores cntPrestadoresId;
-    @OneToMany(mappedBy = "cmConciliacionesId")
-    private List<CmGlosaRespuestas> cmGlosaRespuestasList;
 
     public CmConciliaciones() {
     }
@@ -88,7 +83,7 @@ public class CmConciliaciones implements Serializable {
         this.id = id;
     }
 
-    public CmConciliaciones(Integer id, BigDecimal valor, int porcentaje, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public CmConciliaciones(Integer id, BigDecimal valor, BigDecimal porcentaje, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.valor = valor;
         this.porcentaje = porcentaje;
@@ -113,11 +108,11 @@ public class CmConciliaciones implements Serializable {
         this.valor = valor;
     }
 
-    public int getPorcentaje() {
+    public BigDecimal getPorcentaje() {
         return porcentaje;
     }
 
-    public void setPorcentaje(int porcentaje) {
+    public void setPorcentaje(BigDecimal porcentaje) {
         this.porcentaje = porcentaje;
     }
 
@@ -151,15 +146,6 @@ public class CmConciliaciones implements Serializable {
 
     public void setCntPrestadoresId(CntPrestadores cntPrestadoresId) {
         this.cntPrestadoresId = cntPrestadoresId;
-    }
-
-    @XmlTransient
-    public List<CmGlosaRespuestas> getCmGlosaRespuestasList() {
-        return cmGlosaRespuestasList;
-    }
-
-    public void setCmGlosaRespuestasList(List<CmGlosaRespuestas> cmGlosaRespuestasList) {
-        this.cmGlosaRespuestasList = cmGlosaRespuestasList;
     }
 
     @Override
