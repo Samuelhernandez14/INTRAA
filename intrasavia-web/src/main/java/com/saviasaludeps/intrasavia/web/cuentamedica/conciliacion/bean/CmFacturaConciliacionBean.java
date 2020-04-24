@@ -212,7 +212,7 @@ public final class CmFacturaConciliacionBean extends Url {
     }
 
     public void refrescar() {
-        super.setDoAccion(Url.ACCION_LISTAR);
+        super.setAccion(Url.ACCION_LISTAR);
         getCmFacturaConciliacionServicio().Accion(this);
         RequestContext.getCurrentInstance().update("frmConciliaciones");
         procesoFinal();
@@ -370,7 +370,7 @@ public final class CmFacturaConciliacionBean extends Url {
 
         BigDecimal valorLimite =  cmConciliacion.getValorFacturasPendienteActualPrecalculado();
         BigDecimal valorPropuesto  = ( TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo ) ? 
-                                       cmConciliacion.getValor() : 
+                                       cmConciliacion.getValorPagadoEps() : 
                                        cmConciliacion.getValorAceptadoIps();
 
         BigDecimal promedio;
@@ -384,7 +384,7 @@ public final class CmFacturaConciliacionBean extends Url {
                 this.addError(msgError);
                 
                 if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
-                    cmConciliacion.setValor(null);
+                    cmConciliacion.setValorPagadoEps(null);
                 } else {
                     cmConciliacion.setValorAceptadoIps(null);
                 }
@@ -429,7 +429,7 @@ public final class CmFacturaConciliacionBean extends Url {
         }
         
         if(TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo){
-            cmConciliacion.setValor(valorFinal);
+            cmConciliacion.setValorPagadoEps(valorFinal);
         }else{
             cmConciliacion.setValorAceptadoIps(valorFinal);
         }
@@ -441,7 +441,7 @@ public final class CmFacturaConciliacionBean extends Url {
         CmConciliacion conciliacion  =  this.getCmConciliacion();  
         
         BigDecimal valorIPS =  conciliacion.getValorAceptadoIps();
-        BigDecimal valorEPS =  conciliacion.getValor();
+        BigDecimal valorEPS =  conciliacion.getValorPagadoEps();
         BigDecimal valorSumaReponder  =  new BigDecimal("0");
       
          if( valorIPS == null && valorEPS == null){
@@ -475,11 +475,11 @@ public final class CmFacturaConciliacionBean extends Url {
 
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoGestionarConciliaciones').hide();");
+            refrescar();
         } else {
             RequestContext.getCurrentInstance().reset("frmResponderConciliaciones");
             RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
             procesoFinal();
-        
         }
     }
     
@@ -501,11 +501,10 @@ public final class CmFacturaConciliacionBean extends Url {
         RequestContext.getCurrentInstance().reset("frmConciliaciones");
         RequestContext.getCurrentInstance().update("frmConciliaciones");
         RequestContext.getCurrentInstance().execute("PF('tablaWidgetFacturas').unselectAllRows();");
-        procesoFinal();
     }
     
      public void limpiarFormularioResponderConciliacion(){
-        this.getCmConciliacion().setValor(null);
+        this.getCmConciliacion().setValorPagadoEps(null);
         this.getCmConciliacion().setPorcentajePagadoEps(null);
         this.getCmConciliacion().setValorAceptadoIps(null);
         this.getCmConciliacion().setPorcentajeAceptadoIps(null);
