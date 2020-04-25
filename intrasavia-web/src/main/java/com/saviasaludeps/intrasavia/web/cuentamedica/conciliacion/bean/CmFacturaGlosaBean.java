@@ -392,7 +392,6 @@ public final class CmFacturaGlosaBean extends Url {
     private void actualizaBloqueoFactura( boolean bloquear) {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_MODIFICAR);
-        this.auditoriaModificar(this.getObjeto());
         String usuarioGestiona =  this.getConexion().getUsuario().getUsuario() +
                                            " (" + getConexion().getUsuario().getNombre() + ")" ;
         String estadoGestion = bloquear ? usuarioGestiona : "" ;
