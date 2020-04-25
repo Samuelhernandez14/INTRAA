@@ -255,15 +255,29 @@ public final class CmFacturaConciliacionBean extends Url {
             esValidoProceso = false;
         }
         
+        if (esValidoProceso) {
+            String nitUnificado = "";
+            for (CmFactura factura : factuasSeleccionadas) {
+                if (nitUnificado.equals("")) {
+                    nitUnificado = factura.getNit();
+                }
+                if (!factura.getNit().equals(nitUnificado)) {
+                    addError("Las facturas deben tener el mismo Nit para ser procesadas");
+                    esValidoProceso = false;
+                    break;
+                }
+            }
+        }
+        
+        
         if(esValidoProceso){
             
-           
             CmConciliacion conciliacion =   this.getCmConciliacion();
             
              conciliacion.setValorFacturasGlosaInicialPrecalculado(BigDecimal.ZERO);
              conciliacion.setValorFacturasPendienteActualPrecalculado(BigDecimal.ZERO);
              conciliacion.setValorFacturasPrecalculado(BigDecimal.ZERO);
-             
+                    
               for (CmFactura factura : factuasSeleccionadas) {
                 conciliacion.setValorFacturasGlosaInicialPrecalculado(
                         conciliacion.getValorFacturasGlosaInicialPrecalculado().
@@ -292,10 +306,6 @@ public final class CmFacturaConciliacionBean extends Url {
         }
         procesoFinal();
     }
-
-
-
-   
 
     private void procesoFinal() {
         if (!super.isError()) {
