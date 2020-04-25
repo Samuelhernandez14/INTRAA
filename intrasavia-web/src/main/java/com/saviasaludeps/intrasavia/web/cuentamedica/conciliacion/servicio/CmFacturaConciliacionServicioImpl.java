@@ -139,7 +139,7 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
     @Override
     public void cargaInial(CmFacturaConciliacionBean bean) {
         try {
-            bean.setUbicacionesRecursiva(getUbicacionRemoto().consultarMunicipios());
+            //bean.setUbicacionesRecursiva(getUbicacionRemoto().consultarMunicipios());
         } catch (Exception ex) {
             bean.addError(ex.getMessage());
         }

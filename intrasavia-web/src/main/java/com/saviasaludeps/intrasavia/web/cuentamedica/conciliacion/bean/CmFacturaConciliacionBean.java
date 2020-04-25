@@ -102,7 +102,6 @@ public final class CmFacturaConciliacionBean extends Url {
 
     @PostConstruct
     public void postConstruct() {
-        getCmFacturaConciliacionServicio().cargaInial(this);
         listar();
     }
 
