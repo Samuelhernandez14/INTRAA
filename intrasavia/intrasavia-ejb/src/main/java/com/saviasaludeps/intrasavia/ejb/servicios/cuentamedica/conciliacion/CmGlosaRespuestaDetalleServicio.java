@@ -210,7 +210,10 @@ public class CmGlosaRespuestaDetalleServicio extends GenericoServicio implements
         CmGlosaRespuestaDetalle ent = new CmGlosaRespuestaDetalle(); 
         ent.setId(neg.getId());
         if(neg.getCmGlosaRespuestasId() != null){
-            ent.setCmGlosaRespuesta(new CmGlosaRespuesta(neg.getCmGlosaRespuestasId().getId()));
+            ent.setCmGlosaRespuesta(new CmGlosaRespuesta( 
+                                         neg.getCmGlosaRespuestasId().getId(), 
+                                         neg.getCmGlosaRespuestasId().getTipoRespuesta() 
+            ));
         }
         if(neg.getCmDetallesId() != null){
           ent.setCmDetalle(new CmDetalle(neg.getCmDetallesId().getId()));
