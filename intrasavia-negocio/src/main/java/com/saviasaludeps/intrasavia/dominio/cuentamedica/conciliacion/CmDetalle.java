@@ -37,6 +37,7 @@ public class CmDetalle extends Auditoria {
     private BigDecimal valorPendienteActual;
              
     public static final int TAMANIO_OBSERVACION = 20;
+    public static final int TAMANIO_NOMBRE_SERVICIO= 20;
 
     public CmDetalle() {
     }
@@ -180,6 +181,15 @@ public class CmDetalle extends Auditoria {
         this.valorPendienteActual = valorPendienteActual;
     }
     
+    
+     public String getNombreServicioCorto() {
+        if (nombreServicio != null && nombreServicio.length() >= TAMANIO_NOMBRE_SERVICIO) {
+            return nombreServicio.substring(0, TAMANIO_NOMBRE_SERVICIO) + "...   ";
+        } else {
+            return nombreServicio;
+        }
+        
+    }
    
     public String getObservacionCorto() {
         if (observacion != null && observacion.length() >= TAMANIO_OBSERVACION) {
