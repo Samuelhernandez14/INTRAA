@@ -693,6 +693,14 @@
                                           </h:outputText>
                                       </p:column>
                               </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Usuario que procesa actualmente la factura"  />
+                                    </p:column>
+                                    <p:column colspan="5">
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.usuarioGestiona}"/>
+                                    </p:column>
+                                </p:row>
                             </p:panelGrid> 
                         </p:panel>
                               
