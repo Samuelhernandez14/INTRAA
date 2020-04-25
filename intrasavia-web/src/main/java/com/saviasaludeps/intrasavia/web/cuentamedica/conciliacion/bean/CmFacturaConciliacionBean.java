@@ -257,6 +257,7 @@ public final class CmFacturaConciliacionBean extends Url {
         
         if(esValidoProceso){
             
+           
             CmConciliacion conciliacion =   this.getCmConciliacion();
             
              conciliacion.setValorFacturasGlosaInicialPrecalculado(BigDecimal.ZERO);
@@ -281,8 +282,13 @@ public final class CmFacturaConciliacionBean extends Url {
                 );
 
             } 
-            RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
-            RequestContext.getCurrentInstance().execute("PF('dialogoGestionarConciliaciones').show()");
+              
+            actualizaBloqueoFacturas(true);
+            if (!this.isError()) {
+                RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
+                RequestContext.getCurrentInstance().execute("PF('dialogoGestionarConciliaciones').show()");
+            }
+   
         }
         procesoFinal();
     }
@@ -502,6 +508,8 @@ public final class CmFacturaConciliacionBean extends Url {
     
     public void cerrarVentanaGestionarConciliaciones(){
         RequestContext.getCurrentInstance().execute("PF('tablaWidgetFacturas').unselectAllRows();");
+        actualizaBloqueoFacturas( false );
+        super.setDoAccion(ACCION_GUARDAR);
         if (super.getMensajes() != null && (super.getMensajes().size() > 0 || super.isError())) {
               procesoFinal();
         }
@@ -521,6 +529,17 @@ public final class CmFacturaConciliacionBean extends Url {
         limpiarFormularioResponderConciliacion();
         RequestContext.getCurrentInstance().reset("frmResponderConciliaciones");
         RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
+    }
+
+    private void actualizaBloqueoFacturas(boolean bloquear) {
+        super.setAccion(ACCION_ADICIONAL_2);
+        super.setDoAccion(ACCION_MODIFICAR);
+        String usuarioGestiona =  this.getConexion().getUsuario().getUsuario() +
+                                           " (" + getConexion().getUsuario().getNombre() + ")" ;
+        String estadoGestion = bloquear ? usuarioGestiona : "" ;
+        super.getParamConsulta().setParametroConsulta5(estadoGestion);
+        super.getParamConsulta().setParametroConsulta6(usuarioGestiona);
+        getCmFacturaConciliacionServicio().Accion(this);
     }
 
 }
