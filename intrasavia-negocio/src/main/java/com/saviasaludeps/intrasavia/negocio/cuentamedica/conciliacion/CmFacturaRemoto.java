@@ -63,4 +63,11 @@ public interface CmFacturaRemoto {
      */
     CmFactura eliminar(int id) throws Exception;
     
+    /**
+     * Metodo que permite actualizar el estado de asignacion de quien esta utilizando la plantilla
+     * @param paramConsulta
+     * @throws Exception 
+     */
+    public void actualizarEstadoGestion(ParamConsulta paramConsulta) throws Exception ;
+    
 }
