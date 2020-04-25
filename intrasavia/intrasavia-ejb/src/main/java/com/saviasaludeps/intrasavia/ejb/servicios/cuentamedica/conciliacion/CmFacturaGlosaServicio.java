@@ -58,7 +58,10 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
         int cant = 0;
         try {
             String strQuery = "SELECT COUNT(cmf) FROM CmFacturas cmf ";         
-            strQuery += " WHERE cmf.empresasId.id = :empresaid  ";
+            strQuery += " WHERE cmf.empresasId.id = :empresaid AND 0 =  " +
+                         "( SELECT COUNT(cmg) FROM CmGlosaRespuestas cmg WHERE cmg.cmFacturasId.id = cmf.id "+
+                                    " AND cmg.cmConciliacionesId IS NOT EMPTY "+
+                                "  ) ";
             
             if (paramConsulta.getParametroConsulta1() != null && 
                 paramConsulta.getParametroConsulta2() != null) {
@@ -141,7 +144,9 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
         List<CmFactura> listResult = new ArrayList();
         try {
             String strQuery = "FROM CmFacturas cmf ";        
-            strQuery += " WHERE cmf.empresasId.id = :empresaid  ";
+            strQuery += " WHERE cmf.empresasId.id = :empresaid  AND 0 = " ;
+            strQuery += "( SELECT COUNT(cmg) FROM CmGlosaRespuestas cmg WHERE cmg.cmFacturasId.id = cmf.id "+
+                                    " AND cmg.cmConciliacionesId IS NOT EMPTY ) ";
             
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
