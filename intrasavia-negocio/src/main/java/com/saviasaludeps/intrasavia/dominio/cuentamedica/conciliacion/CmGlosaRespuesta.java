@@ -37,8 +37,9 @@ public class CmGlosaRespuesta extends Auditoria {
     public static final int ESTADO_SINCRONIZACION_MANUAL    = 4;
     
     public static final int TIPO_RESPUESTA_RESPUESTA       = 1;
+    public static final int TIPO_RESPUESTA_RATIFICACION    = 2;
     public static final int TIPO_RESPUESTA_CONCILIACION    = 3;
-    public static final int TIPO_RESPUESTA_RATIFICACION    = 4;
+    
     
     public static final int TAMANIO_OBSERVACION = 20;
     
@@ -50,6 +51,12 @@ public class CmGlosaRespuesta extends Auditoria {
     public CmGlosaRespuesta(Integer id) {
         this.id = id;
     }
+    
+    public CmGlosaRespuesta(Integer id ,Integer tipoRespuesta) {
+        this.id = id;
+        this.tipoRespuesta = tipoRespuesta;
+    }
+
 
     public CmGlosaRespuesta(Integer id, BigDecimal valorCobroDetalle, BigDecimal valorFacturado, BigDecimal valorPagado, BigDecimal vaorPagadoEps, BigDecimal valorPendiente, BigDecimal valorAceptadoIps, String observacion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
