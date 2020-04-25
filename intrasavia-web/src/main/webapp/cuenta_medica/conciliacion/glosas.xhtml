@@ -271,9 +271,10 @@
                                <p:column  headerText="Códigio servicio" sortBy="#{obj.codigoServicio}">
                                         <h:outputText value="#{obj.codigoServicio}" title="#{obj.codigoServicio}"/>
                               </p:column>
-                               <p:column  headerText="Nombre servicio" sortBy="#{obj.nombreServicio}">
-                                        <h:outputText value="#{obj.nombreServicio}" title="#{obj.nombreServicio}"/>
-                               </p:column>
+                                <p:column  headerText="Nombre servicio" sortBy="#{obj.nombreServicio}">
+                                    <h:outputText value="#{obj.nombreServicioCorto}" title="#{obj.nombreServicioCorto}"/>
+                                    <p:commandButton rendered="#{obj.nombreServicioCorto.length() > 0 }" actionListener="#{cmFacturaGlosaBean.mostrarMensaje(obj.nombreServicio)}" icon="ui-icon-comment" title="Ver completo"/>
+                                </p:column>
                                <p:column  headerText="Radicado Glosa" sortBy="#{obj.radicadoGlosa}">
                                        <h:outputText value="#{obj.radicadoGlosa}" title="#{obj.radicadoGlosa}"/>
                                </p:column>
@@ -318,7 +319,7 @@
                                     </p:column>
                                 <p:column  headerText="Observación" sortBy="#{obj.observacion}">
                                         <h:outputText value="#{obj.observacionCorto}" />
-                                        <p:commandButton actionListener="#{cmFacturaGlosaBean.mostrarMensaje(obj.observacion)}" icon="ui-icon-comment" title="Ver completo"/>
+                                        <p:commandButton  rendered="#{obj.observacionCorto.length() > 0 }" actionListener="#{cmFacturaGlosaBean.mostrarMensaje(obj.observacion)}" icon="ui-icon-comment" title="Ver completo"/>
                                     </p:column>
                             </p:dataTable>                             
                         </p:panel>
@@ -387,7 +388,7 @@
                                  </p:column>
                                  <p:column  headerText="Observación" sortBy="#{obj.observacion}">
                                      <h:outputText value="#{obj.observacionCorto}" />
-                                     <p:commandButton actionListener="#{cmFacturaGlosaBean.mostrarMensaje(obj.observacion)}" icon="ui-icon-comment" title="Ver completo"/> 
+                                     <p:commandButton  rendered="#{obj.observacionCorto.length() > 0 }" actionListener="#{cmFacturaGlosaBean.mostrarMensaje(obj.observacion)}" icon="ui-icon-comment" title="Ver completo"/> 
                                  </p:column>
                                  <p:column  headerText="Fecha hora creación" sortBy="#{obj.fechaHoraCrea}">
                                      <h:outputText value="#{obj.fechaHoraCrea}" title="#{obj.fechaHoraCrea}"/>
@@ -497,7 +498,8 @@
                                         <h:outputText value="#{obj.codigoServicio}" title="#{obj.codigoServicio}"/>
                                     </p:column>
                                <p:column  headerText="Nombre servicio" sortBy="#{obj.nombreServicio}">
-                                        <h:outputText value="#{obj.nombreServicio}" title="#{obj.nombreServicio}"/>
+                                   <h:outputText value="#{obj.nombreServicioCorto}" title="#{obj.nombreServicioCorto}"/>
+                                        <p:commandButton rendered="#{obj.nombreServicioCorto.length() > 0 }" actionListener="#{cmFacturaGlosaBean.mostrarMensaje(obj.nombreServicio)}" icon="ui-icon-comment" title="Ver completo"/>
                                </p:column>
                                 
                                 <p:column  headerText="Radicado Glosa" sortBy="#{obj.radicadoGlosa}">
@@ -545,7 +547,7 @@
                                     </p:column>
                                 <p:column  headerText="Observación" sortBy="#{obj.observacion}">
                                         <h:outputText value="#{obj.observacionCorto}" />
-                                        <p:commandButton actionListener="#{cmFacturaGlosaBean.mostrarMensaje(obj.observacion)}" icon="ui-icon-comment" title="Ver completo"/>       
+                                        <p:commandButton  rendered="#{obj.observacionCorto.length() > 0 }" actionListener="#{cmFacturaGlosaBean.mostrarMensaje(obj.observacion)}" icon="ui-icon-comment" title="Ver completo"/>       
                                 </p:column>
                             </p:dataTable>
                             <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
@@ -616,7 +618,7 @@
                                  </p:column>
                                  <p:column  headerText="Observación" sortBy="#{obj.observacion}">
                                      <h:outputText value="#{obj.observacionCorto}" />
-                                     <p:commandButton actionListener="#{cmFacturaGlosaBean.mostrarMensaje(obj.observacion)}" icon="ui-icon-comment" title="Ver completo"/>               
+                                     <p:commandButton  rendered="#{obj.observacionCorto.length() > 0 }" actionListener="#{cmFacturaGlosaBean.mostrarMensaje(obj.observacion)}" icon="ui-icon-comment" title="Ver completo"/>               
                                  </p:column>
                                  <p:column  headerText="Fecha hora creación" sortBy="#{obj.fechaHoraCrea}">
                                      <h:outputText value="#{obj.fechaHoraCrea}" title="#{obj.fechaHoraCrea}"/>
@@ -714,7 +716,8 @@
                                         <h:outputText value="#{obj.codigoServicio}" title="#{obj.codigoServicio}"/>
                                     </p:column>
                                <p:column  headerText="Nombre servicio" sortBy="#{obj.nombreServicio}">
-                                        <h:outputText value="#{obj.nombreServicio}" title="#{obj.nombreServicio}"/>
+                                        <h:outputText value="#{obj.nombreServicioCorto}" title="#{obj.nombreServicioCorto}"/>
+                                        <p:commandButton rendered="#{obj.nombreServicioCorto.length() > 0 }" actionListener="#{cmFacturaGlosaBean.mostrarMensaje(obj.nombreServicio)}"  immediate="true" icon="ui-icon-comment" title="Ver completo"/>
                                </p:column>
                                 
                                 <p:column  headerText="Radicado Glosa" sortBy="#{obj.radicadoGlosa}" >
@@ -727,42 +730,42 @@
                                 
                                 <p:column  headerText="Valor cobro detalle glosa" sortBy="#{obj.valorTotalDetalle}">
                                     <h:outputText value="#{obj.valorTotalDetalle}" title="#{obj.valorTotalDetalle}">
-                                       <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                       <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                     </h:outputText>
                                </p:column>
                                <p:column  headerText="Valor copago" sortBy="#{obj.valorCopago}">
                                         <h:outputText value="#{obj.valorCopago}" title="#{obj.valorCopago}">
-                                             <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                             <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                     </h:outputText>
                                     </p:column>
                                <p:column  headerText="Valor facturado" sortBy="#{obj.valorFacturado}">
                                         <h:outputText value="#{obj.valorFacturado}" title="#{obj.valorFacturado}">
-                                             <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                             <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                        </h:outputText>
                                     </p:column>
                                <p:column  headerText="Valor pagado" sortBy="#{obj.valorPagado}">
                                         <h:outputText value="#{obj.valorPagado}" title="#{obj.valorPagado}">
-                                             <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                             <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                        </h:outputText>
                                </p:column>                          
                                 <p:column  headerText="Valor pendiente inicial" sortBy="#{obj.valorPendiente}">
                                         <h:outputText value="#{obj.valorPendiente}" title="#{obj.valorPendiente}">
-                                             <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                             <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                        </h:outputText>
                                  </p:column>
                                 <p:column  headerText="Valor pendiente actual" sortBy="#{obj.valorPendienteActual}">
                                         <h:outputText value="#{obj.valorPendienteActual}" title="#{obj.valorPendienteActual}">
-                                             <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                             <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                        </h:outputText>
                                 </p:column>
                                 <p:column  headerText="Valor aceptado Ips" sortBy="#{obj.valorAceptadoIps}">
                                         <h:outputText value="#{obj.valorAceptadoIps}" title="#{obj.valorAceptadoIps}">
-                                             <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                             <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                     </h:outputText>
                                     </p:column>
                                 <p:column  headerText="Observación">
                                        <h:outputText value="#{obj.observacionCorto}" />
-                                       <p:commandButton actionListener="#{cmFacturaGlosaBean.mostrarMensaje(obj.observacion)}" icon="ui-icon-comment" immediate="true" title="Ver completo"/>   
+                                       <p:commandButton rendered="#{obj.observacionCorto.length() > 0 }" actionListener="#{cmFacturaGlosaBean.mostrarMensaje(obj.observacion)}" icon="ui-icon-comment" immediate="true" title="Ver completo"/>   
                                     </p:column>
                             </p:dataTable>
                         </p:panel>
@@ -1019,7 +1022,7 @@
                 </p:scrollPanel> 
             </p:dialog>
             
-            <p:dialog header="Observación" widgetVar="dlgMsg" minHeight="50" appendTo="@(body)" modal="true"  width="80%" dynamic="true">           
+            <p:dialog header="Descripción" widgetVar="dlgMsg" minHeight="50" appendTo="@(body)" modal="true"  width="80%" dynamic="true">           
                 <p:scrollPanel mode="native" style="height:100px">
                     <h:form id="frmObservacion" style="padding: 10px;">          
                         <h:outputText id="mensaje" value="#{cmFacturaGlosaBean.mensaje}" />

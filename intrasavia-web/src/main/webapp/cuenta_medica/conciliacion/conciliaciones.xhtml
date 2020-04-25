@@ -282,6 +282,7 @@
                                              rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
                                              widgetVar="tablaWidgetDetalles"
                                              scrollable="true"
+                                             scrollHeight="250"
                                              scrollWidth="100%"
                                              rowKey="#{obj.id}" >
                               <p:column  headerText="Id descripción" sortBy="#{obj.id}">
@@ -291,7 +292,8 @@
                                         <h:outputText value="#{obj.codigoServicio}" title="#{obj.codigoServicio}"/>
                               </p:column>
                                <p:column  headerText="Nombre servicio" sortBy="#{obj.nombreServicio}">
-                                        <h:outputText value="#{obj.nombreServicio}" title="#{obj.nombreServicio}"/>
+                                   <h:outputText value="#{obj.nombreServicioCorto}" title="#{obj.nombreServicioCorto}"/>
+                                         <p:commandButton rendered="#{obj.nombreServicioCorto.length() > 0 }" actionListener="#{cmFacturaConciliacionBean.mostrarMensajeGeneral(obj.nombreServicio)}" icon="ui-icon-comment" immediate="true" title="Ver completo"/>   
                                </p:column>
                                <p:column  headerText="Radicado Glosa" sortBy="#{obj.radicadoGlosa}">
                                        <h:outputText value="#{obj.radicadoGlosa}" title="#{obj.radicadoGlosa}"/>
@@ -337,7 +339,7 @@
                                     </p:column>
                                 <p:column  headerText="Observación" sortBy="#{obj.observacion}">
                                         <h:outputText value="#{obj.observacionCorto}" />
-                                        <p:commandButton actionListener="#{cmFacturaConciliacionBean.mostrarMensajeGeneral(obj.observacion)}" icon="ui-icon-comment" title="Ver completo"/>
+                                        <p:commandButton  rendered="#{obj.observacionCorto.length() > 0 }" actionListener="#{cmFacturaConciliacionBean.mostrarMensajeGeneral(obj.observacion)}" icon="ui-icon-comment" title="Ver completo"/>
                                     </p:column>
                             </p:dataTable>                             
                         </p:panel>
@@ -357,7 +359,7 @@
                 </p:scrollPanel> 
             </p:dialog>
 
-          <p:dialog header="Observación" widgetVar="dlgMsg" minHeight="50" appendTo="@(body)" modal="true"  width="80%" dynamic="true">           
+          <p:dialog header="Descripción" widgetVar="dlgMsg" minHeight="50" appendTo="@(body)" modal="true"  width="80%" dynamic="true">           
                 <p:scrollPanel mode="native" style="height:100px">
                     <h:form id="frmObservacion" style="padding: 10px;">          
                         <h:outputText id="mensaje" value="#{cmFacturaConciliacionBean.mensajeGeneral}" />
