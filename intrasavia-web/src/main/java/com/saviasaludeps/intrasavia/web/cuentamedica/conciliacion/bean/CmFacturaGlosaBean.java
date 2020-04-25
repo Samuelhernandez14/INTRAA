@@ -445,13 +445,8 @@ public final class CmFacturaGlosaBean extends Url {
         this.getObjeto().getCmGlosaRespuestaDetalle().setPorcentajePagadoEps(null);
         this.getObjeto().getCmGlosaRespuestaDetalle().setValorAceptadoIps(null);
         this.getObjeto().getCmGlosaRespuestaDetalle().setPorcentajeAceptadoIps(null);
-        RequestContext.getCurrentInstance().reset("frmRespuestaGlosas");
-        RequestContext.getCurrentInstance().update("frmRespuestaGlosas");
     }
     
-    public void cerrarVentanaResponderGlosa() {
-        verGestionarGlosas(this.getObjeto().getId());
-    }
     
     public void conversionPorcentaje(int tipoCampo ){
         MathContext mc  = new MathContext(4);
@@ -493,7 +488,6 @@ public final class CmFacturaGlosaBean extends Url {
          } else {
              respuesta.setPorcentajeAceptadoIps(procentajeCalculado);
          }
-         procesoFinal();
     }
     
     public void conversionValor(int tipoCampo ){
@@ -696,5 +690,17 @@ public final class CmFacturaGlosaBean extends Url {
             generarMensajes();
             setMensajeFaceGeneral("");
        }
+    }
+    
+     public void cerrarVentanaResponderGlosa() {
+         
+         if (!getMensajeFaceGeneral().isEmpty()) {
+             verGestionarGlosas(this.getObjeto().getId());
+         } else {
+             setSeleccionarTodosDetalles(false);
+             RequestContext.getCurrentInstance().execute("PF('tablaWidgetDetalles').unselectAllRows();");
+             RequestContext.getCurrentInstance().update("frmGestionarGlosas");
+         } 
+        
     }
 }
