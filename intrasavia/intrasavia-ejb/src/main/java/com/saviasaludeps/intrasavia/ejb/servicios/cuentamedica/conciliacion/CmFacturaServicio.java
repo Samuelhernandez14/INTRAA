@@ -344,7 +344,7 @@ public class CmFacturaServicio extends GenericoServicio implements CmFacturaLoca
                String hql = "UPDATE CmFacturas f SET"
                        + " f.usuarioGestiona =:valor"
                        + " WHERE f.id =:idFactura and (f.usuarioGestiona = :usuarioGestionaIn or "+
-                         " f.usuarioGestiona = '' or  f.usuarioGestiona = 'NULL' ) ";
+                         " f.usuarioGestiona = '' or  f.usuarioGestiona = 'NULL'  or f.usuarioGestiona IS NULL ) ";
                Query query = getEntityManager().createQuery(hql);
                query.setParameter("valor", paramConsulta.getParametroConsulta5());
                query.setParameter("usuarioGestionaIn", paramConsulta.getParametroConsulta6());
