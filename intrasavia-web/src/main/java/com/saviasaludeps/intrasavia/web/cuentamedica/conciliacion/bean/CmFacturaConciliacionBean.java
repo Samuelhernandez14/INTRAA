@@ -394,6 +394,7 @@ public final class CmFacturaConciliacionBean extends Url {
         
         if (procentajeCalculado.equals(new BigDecimal(BigInteger.ZERO))) {
             procentajeCalculado = null;
+            generarMensajes();
         }
         
         if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
