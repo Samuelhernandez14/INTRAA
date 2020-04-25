@@ -475,7 +475,10 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
              ent.setEmpresa(new Empresa(neg.getEmpresasId().getId()));
         }
         if(neg.getCntPrestadoresId() != null){
-            ent.setCntPrestador(new CntPrestador(neg.getCntPrestadoresId().getId()));
+            ent.setCntPrestador(new CntPrestador(neg.getCntPrestadoresId().getId(),
+                                  neg.getCntPrestadoresId().getNombreRazonSocial(),
+                                  neg.getCntPrestadoresId().getNombreRepresentanteLegal() 
+                            ));
         }
         ent.setNumeroRadicado(neg.getNumeroRadicado());
         ent.setNit(neg.getNit());
