@@ -55,11 +55,12 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(cmf) FROM CmFacturas cmf  ";         
-                    strQuery += " LEFT JOIN  CmGlosaRespuestas cmg on cmg.cmFacturasId.id = cmf.id  ";
-                    strQuery += " WHERE cmf.empresasId.id = :empresaid  ";
-                    strQuery += " AND cmg.cmConciliacionesId IS EMPTY  ";
-            
+            String strQuery = "SELECT  COUNT(cmf)  FROM CmFacturas cmf  ";         
+                   strQuery += " WHERE cmf.empresasId.id = :empresaid and 0 = "+ 
+                                "( SELECT COUNT(cmg) FROM CmGlosaRespuestas cmg WHERE cmg.cmFacturasId.id = cmf.id "+
+                                    " AND cmg.cmConciliacionesId IS NOT EMPTY "+
+                                "  ) ";
+               
             if (paramConsulta.getParametroConsulta1() != null && 
                 paramConsulta.getParametroConsulta2() != null) {
                 strQuery += " AND cmf.fechaRadicacion BETWEEN :fhInicio AND :fhFin ";
@@ -116,16 +117,15 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
             
             //validar al menos una glosa en la consulta 
             strQuery += " AND cmf.cmDetallesList IS NOT EMPTY ";
-      
+                  
             Query query = getEntityManager().createQuery(strQuery).setParameter("empresaid", paramConsulta.getEmpresaId());   
             
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
                 query.setParameter("fhInicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
                 query.setParameter("fhFin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
-            }
-                       
-            cant = (int) (long) query.getSingleResult();
+            }  
+             cant = (int) (long) query.getSingleResult();
         } catch (NoResultException e) {
             cant = 0;
         } catch (Exception e) {
@@ -141,9 +141,10 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
          List<CmFactura> listResult = new ArrayList();
         try {
             String strQuery = "SELECT cmf FROM CmFacturas cmf ";  
-            strQuery += " LEFT JOIN  CmGlosaRespuestas cmg on cmg.cmFacturasId.id = cmf.id  ";
-            strQuery += " WHERE cmf.empresasId.id = :empresaid  ";
-            strQuery += " AND cmg.cmConciliacionesId IS EMPTY  ";
+            strQuery += " WHERE cmf.empresasId.id = :empresaid AND 0 = ";
+            strQuery += "( SELECT COUNT(cmg) FROM CmGlosaRespuestas cmg WHERE cmg.cmFacturasId.id = cmf.id "+
+                                    " AND cmg.cmConciliacionesId IS NOT EMPTY ) ";
+               
             
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
