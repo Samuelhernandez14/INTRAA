@@ -694,7 +694,7 @@ public final class CmFacturaGlosaBean extends Url {
     
      public void cerrarVentanaResponderGlosa() {
          
-         if (!getMensajeFaceGeneral().isEmpty()) {
+         if ( getMensajeFaceGeneral()!= null && !getMensajeFaceGeneral().isEmpty()) {
              verGestionarGlosas(this.getObjeto().getId());
          } else {
              setSeleccionarTodosDetalles(false);
