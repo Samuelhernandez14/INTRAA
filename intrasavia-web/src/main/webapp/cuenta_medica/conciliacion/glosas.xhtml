@@ -275,6 +275,12 @@
                                     <h:outputText value="#{obj.nombreServicioCorto}" title="#{obj.nombreServicioCorto}"/>
                                     <p:commandButton rendered="#{obj.nombreServicioCorto.length() > 0 }" actionListener="#{cmFacturaGlosaBean.mostrarMensaje(obj.nombreServicio)}" icon="ui-icon-comment" title="Ver completo"/>
                                 </p:column>
+                                <p:column  headerText="Documento afiliado" sortBy="#{obj.documento}">
+                                       <h:outputText value="#{obj.documento}" title="#{obj.documento}"/>
+                               </p:column>
+                                <p:column  headerText="Nombre afiliado" sortBy="#{obj.nombreCompletoAfiliado}">
+                                       <h:outputText value="#{obj.nombreCompletoAfiliado}" title="#{obj.nombreCompletoAfiliado}"/>
+                               </p:column>
                                <p:column  headerText="Radicado Glosa" sortBy="#{obj.radicadoGlosa}">
                                        <h:outputText value="#{obj.radicadoGlosa}" title="#{obj.radicadoGlosa}"/>
                                </p:column>
@@ -500,6 +506,13 @@
                                <p:column  headerText="Nombre servicio" sortBy="#{obj.nombreServicio}">
                                    <h:outputText value="#{obj.nombreServicioCorto}" title="#{obj.nombreServicioCorto}"/>
                                         <p:commandButton rendered="#{obj.nombreServicioCorto.length() > 0 }" actionListener="#{cmFacturaGlosaBean.mostrarMensaje(obj.nombreServicio)}" icon="ui-icon-comment" title="Ver completo"/>
+                               </p:column>
+                              
+                                <p:column  headerText="Documento afiliado" sortBy="#{obj.documento}">
+                                       <h:outputText value="#{obj.documento}" title="#{obj.documento}"/>
+                               </p:column>
+                                <p:column  headerText="Nombre afiliado" sortBy="#{obj.nombreCompletoAfiliado}">
+                                       <h:outputText value="#{obj.nombreCompletoAfiliado}" title="#{obj.nombreCompletoAfiliado}"/>
                                </p:column>
                                 
                                 <p:column  headerText="Radicado Glosa" sortBy="#{obj.radicadoGlosa}">
