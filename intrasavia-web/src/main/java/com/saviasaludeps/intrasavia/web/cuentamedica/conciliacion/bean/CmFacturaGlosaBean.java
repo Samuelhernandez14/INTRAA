@@ -112,7 +112,6 @@ public final class CmFacturaGlosaBean extends Url {
 
     @PostConstruct
     public void postConstruct() {
-        getCmFacturaGlosaServicio().cargaInial(this);
         listar();
     }
 
@@ -375,12 +374,33 @@ public final class CmFacturaGlosaBean extends Url {
                                          setScale(4, RoundingMode.HALF_UP)
                                );
                 
-            }            
-            RequestContext.getCurrentInstance().update("frmRespuestaGlosas");      
-            RequestContext.getCurrentInstance().execute("PF('dialogoRespuestaGlosas').show()");
+            } 
+            
+            actualizaBloqueoFactura( true );
+            
+            if ( !this.isError() ) {
+                RequestContext.getCurrentInstance().update("frmRespuestaGlosas");
+                RequestContext.getCurrentInstance().execute("PF('dialogoRespuestaGlosas').show()");
+            }else{
+                 RequestContext.getCurrentInstance().update("frmGestionarGlosas");
+            }         
         } 
         procesoFinal();
         
+    }
+ 
+    private void actualizaBloqueoFactura( boolean bloquear) {
+        super.setAccion(ACCION_ADICIONAL_2);
+        super.setDoAccion(ACCION_MODIFICAR);
+        this.auditoriaModificar(this.getObjeto());
+        String usuarioGestiona =  this.getConexion().getUsuario().getUsuario() +
+                                           " (" + getConexion().getUsuario().getNombre() + ")" ;
+        String estadoGestion = bloquear ? usuarioGestiona : "" ;
+        super.getParamConsulta().setParametroConsulta5(estadoGestion);
+        super.getParamConsulta().setParametroConsulta6(usuarioGestiona);
+        super.getParamConsulta().setParametroConsulta7(this.getObjeto().getId());
+        this.getObjeto().setUsuarioGestiona(usuarioGestiona);
+        getCmFacturaGlosaServicio().Accion(this);
     }
     
     public void responderGlosa() {
@@ -481,6 +501,7 @@ public final class CmFacturaGlosaBean extends Url {
         
         if (procentajeCalculado.equals(new BigDecimal(BigInteger.ZERO))) {
             procentajeCalculado = null;
+            generarMensajes();
         }
         
         if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
@@ -693,6 +714,8 @@ public final class CmFacturaGlosaBean extends Url {
     }
     
      public void cerrarVentanaResponderGlosa() {
+         
+         actualizaBloqueoFactura( false );
          
          if ( getMensajeFaceGeneral()!= null && !getMensajeFaceGeneral().isEmpty()) {
              verGestionarGlosas(this.getObjeto().getId());
