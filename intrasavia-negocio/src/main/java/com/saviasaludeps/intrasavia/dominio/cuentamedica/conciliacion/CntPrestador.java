@@ -42,6 +42,11 @@ public class CntPrestador extends Auditoria  {
     public CntPrestador(Integer id) {
         this.id = id;
     }
+     public CntPrestador(Integer id, String nombreRazonSocial, String nombreRepresentanteLegal ) {
+        this.id = id;
+        this.nombreRazonSocial = nombreRazonSocial;
+        this.nombreRepresentanteLegal = nombreRepresentanteLegal;
+    }
 
     public Integer getId() {
         return id;
