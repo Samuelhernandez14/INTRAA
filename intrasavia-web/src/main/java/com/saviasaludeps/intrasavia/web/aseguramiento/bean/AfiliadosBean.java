@@ -552,6 +552,7 @@ public class AfiliadosBean extends Url {
         this.objeto.setDireccionResidencia(direccionCompleta);
         // Se refresca unicamente el panel donde se encuentra el componente de la dirección
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear3");
+        RequestContext.getCurrentInstance().update("frmEditar:panelEditar5");
         RequestContext.getCurrentInstance().execute("PF('dialogoDireccion').hide()");
         //procesoFinal();
     }
@@ -634,7 +635,7 @@ public class AfiliadosBean extends Url {
         // solo se actualiza el panelGrid donde está incluido los componentes que llaman a la funcionalidad
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear1");
         //probamos si esto no afecta la estabilidad de la pantalla.. independiente de cual dialog esté abierto
-        RequestContext.getCurrentInstance().update("frmCrear:panelEditar1");
+        RequestContext.getCurrentInstance().update("frmEditar:panelEditar1");
     }
 
         /**
@@ -644,7 +645,7 @@ public class AfiliadosBean extends Url {
         getAfiliadosServicio().consultarAfiliadoCabezaFamilia(this);
         // solo se actualiza el panelGrid donde está incluido los componentes que llaman a la funcionalidad
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear7");
-        RequestContext.getCurrentInstance().update("frmCrear:panelEditar3");
+        RequestContext.getCurrentInstance().update("frmEditar:panelEditar3");
     }
     
     /**

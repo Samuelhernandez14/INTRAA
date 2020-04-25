@@ -144,6 +144,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         try {
             bean.setObjeto(getAfiliadoRemoto().consultar(bean.getObjeto().getId()));
             // consultal la ips primaria y cargarla. Asi con todos los objetos que necesite editar
+            consultarSedesMunicipio(bean);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -230,9 +231,37 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
     private void modificar(AfiliadosBean bean) {
         try {
-            bean.auditoriaModificar(bean.getObjeto());
-            getAfiliadoRemoto().actualizar(bean.getObjeto());
-            bean.addMensaje("Se actualizó un registro de manera exitosa");
+            int id = 0;
+            int idTraslado = 0;
+            int idEncuesta = 0;
+            String mensaje = "";
+            // sección validaciones
+                mensaje = bean.validarTipoAfiliadoBeneficiario();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
+                mensaje = bean.validarOrigenAfiliadoNacimiento();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
+                mensaje = bean.validarOrigenAfiliadoFechaNacimiento();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
+                mensaje = bean.validarFechaExpedicionCedulaCiudadania();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
+                mensaje = bean.validarIngresoCelularTelefono();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
+                mensaje = bean.validarFechaAfiliacionFechaIngreso();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
+                mensaje = bean.validarTipoDocumentoEdad();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                // validamos el vector de errores asi como lo preguntamos al inicio
+                if (!bean.isError()) {
+                    bean.auditoriaModificar(bean.getObjeto());
+                    getAfiliadoRemoto().actualizar(bean.getObjeto());
+                    bean.addMensaje("Se actualizó un registro de manera exitosa");
+                }
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

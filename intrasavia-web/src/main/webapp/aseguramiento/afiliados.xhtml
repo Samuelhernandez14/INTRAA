@@ -1624,9 +1624,8 @@
                                     <p:selectOneMenu id="condicionDiscapacidad" label="Condición Discapacidad" required="#{afiliadosBean.objeto.discapacidad}" value="#{afiliadosBean.objeto.tipoDiscapacidad}" 
                                                      effect="fold" editable="fase" style="width: 170px;" requiredMessage="Condición Discapacidad: Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
-                                        <f:selectItem itemLabel="Física" itemValue="1" />
-                                        <f:selectItem itemLabel="Neuro-Sensorial" itemValue="2" />
-                                        <f:selectItem itemLabel="Mental" itemValue="3" />
+                                        <f:selectItem itemLabel="Permanente" itemValue="1" />
+                                        <f:selectItem itemLabel="Temporal" itemValue="2" />
                                     </p:selectOneMenu>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -1635,7 +1634,7 @@
                                 <p:column>   
                                     <p:calendar id="fechaInicioDiscapacidad" label="Fecha Inicio Discapacidad" navigator="true" pattern="yyyy/MM/dd" maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaIniciodiscapacidad}" 
-                                                size="30" maxlength="10" required="true" requiredMessage="Fecha Inicio Discapacidad: Este campo es obligatorio." >
+                                                size="30" maxlength="10" required="false" >
                                     </p:calendar>
                                 </p:column>
                             </p:row>
@@ -1644,9 +1643,9 @@
                                     <p:outputLabel value="Fecha Fin Discapacidad" for="fechaFinDiscapacidad"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaFinDiscapacidad" label="Fecha Fin Discapacidad" navigator="true" pattern="yyyy/MM/dd" maxdate="#{afiliadosBean.fechaActual}"
+                                    <p:calendar id="fechaFinDiscapacidad" label="Fecha Fin Discapacidad" navigator="false" pattern="yyyy/MM/dd" maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaFinDiscapacidad}" 
-                                                size="30" maxlength="10" required="true" requiredMessage="Fecha Fin Discapacidad: Este campo es obligatorio." >
+                                                size="30" maxlength="10" required="false" >
                                     </p:calendar>
                                 </p:column>
                             </p:row>
