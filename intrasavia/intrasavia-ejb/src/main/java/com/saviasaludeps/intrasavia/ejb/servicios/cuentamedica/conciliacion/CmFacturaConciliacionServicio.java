@@ -253,50 +253,20 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
-                        case "numeroRadicado":
-                            strQuery += " AND cmd.numeroRadicado LIKE '%" + e.getValue() + "%' ";
+                         case "codigoServicio":
+                            strQuery += " AND cmd.codigoServicio LIKE '%" + e.getValue() + "%' ";
                             break;
-                        case "nit":
-                            strQuery += " AND cmd.nit LIKE '%" + e.getValue() + "%' ";
+                        case "nombreServicio":
+                            strQuery += " AND cmd.nombreServicio LIKE '%" + e.getValue() + "%' ";
                             break;
-                        case "ips":
-                            strQuery += " AND cmd.ips LIKE '%" + e.getValue() + "%' ";
+                        case "documento":
+                            strQuery += " AND cmd.documento LIKE '%" + e.getValue() + "%' ";
                             break;
-                        case "numeroFacturado":
-                            strQuery += " AND cmd.numeroFacturado LIKE '%" + e.getValue() + "%' ";
+                        case "radicadoGlosa":
+                            strQuery += " AND cmd.radicadoGlosa LIKE '%" + e.getValue() + "%' ";
                             break;
-                        case "fechaPrestacion":
-                            strQuery += " AND cmd.fechaPrestacion = " + e.getValue() + " ";
-                            break;
-                        case "tipoContrato":
-                            strQuery += " AND cmd.tipoContrato = " + e.getValue() + " ";
-                            break;
-                        case "regimen":
-                            strQuery += " AND cmd.regimen = " + e.getValue() + " ";
-                            break;
-                        case "valorFactura":
-                            strQuery += " AND cmd.valorFactura = " + e.getValue() + " ";
-                            break;
-                        case "valorInicialGlosa":
-                            strQuery += " AND cmd.valorInicialGlosa = " + e.getValue() + " ";
-                            break;
-                        case "valorPendienteGlosa":
-                            strQuery += " AND cmd.cmGlosasList.valorPendiente = " + e.getValue() + " ";
-                            break;
-                        case "valorPendienteActual":
-                            strQuery += " AND cmd.valorPendienteActual = " + e.getValue() + " ";
-                            break;
-                        case "estadoFactura":
-                            strQuery += " AND cmd.estado.estadoFactura = " + e.getValue() + " ";
-                            break;           
-                        case "idGlosa":
-                            strQuery += " AND cmd.cmGlosasList.id = " + e.getValue() + " ";
-                            break;
-                        case "cmDetalleFactura.nombreCompletoAfiliado":
-                            strQuery += "";
-                            break;
-                        case "cmDetalleFactura.documento":
-                            strQuery += "";
+                        case "motivoGlosa":
+                            strQuery += " AND cmd.motivoGlosa LIKE '%" + e.getValue() + "%' ";
                             break;
                     }
                 }
@@ -325,47 +295,20 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
-                        case "numeroRadicado":
-                            strQuery += " AND cmd.numeroRadicado LIKE '%" + e.getValue() + "%' ";
+                         case "codigoServicio":
+                            strQuery += " AND cmd.codigoServicio LIKE '%" + e.getValue() + "%' ";
                             break;
-                        case "nit":
-                            strQuery += " AND cmd.nit LIKE '%" + e.getValue() + "%' ";
+                        case "nombreServicio":
+                            strQuery += " AND cmd.nombreServicio LIKE '%" + e.getValue() + "%' ";
                             break;
-                        case "ips":
-                            strQuery += " AND cmd.ips LIKE '%" + e.getValue() + "%' ";
+                        case "documento":
+                            strQuery += " AND cmd.documento LIKE '%" + e.getValue() + "%' ";
                             break;
-                        case "numeroFacturado":
-                            strQuery += " AND cmd.numeroFacturado LIKE '%" + e.getValue() + "%' ";
+                        case "radicadoGlosa":
+                            strQuery += " AND cmd.radicadoGlosa LIKE '%" + e.getValue() + "%' ";
                             break;
-                        case "fechaPrestacion":
-                            strQuery += " AND cmd.fechaPrestacion = " + e.getValue() + " ";
-                            break;
-                        case "tipoContrato":
-                            strQuery += " AND cmd.tipoContrato = " + e.getValue() + " ";
-                            break;
-                        case "regimen":
-                            strQuery += " AND cmd.regimen = " + e.getValue() + " ";
-                            break;
-                        case "valorFactura":
-                            strQuery += " AND cmd.valorFactura = " + e.getValue() + " ";
-                            break;
-                        case "valorInicialGlosa":
-                            strQuery += " AND cmd.valorInicialGlosa = " + e.getValue() + " ";
-                            break;
-                        case "valorPendienteGlosa":
-                            strQuery += " AND cmd.cmGlosasList.valorPendiente = " + e.getValue() + " ";
-                            break;
-                         case "valorPendienteActual":
-                            strQuery += " AND cmd.valorPendienteActual = " + e.getValue() + " ";
-                            break;
-                        case "estadoFactura":
-                            strQuery += " AND cmd.estado.estadoFactura = " + e.getValue() + " ";
-                            break;
-                        case "cmDetalleFactura.nombreCompletoAfiliado":
-                            strQuery += "";
-                            break;
-                        case "cmDetalleFactura.documento":
-                            strQuery += "";
+                        case "motivoGlosa":
+                            strQuery += " AND cmd.motivoGlosa LIKE '%" + e.getValue() + "%' ";
                             break;
                     }
                 }
