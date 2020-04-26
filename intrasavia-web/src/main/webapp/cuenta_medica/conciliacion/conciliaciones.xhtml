@@ -288,27 +288,57 @@
                               <p:column  headerText="Id descripción" sortBy="#{obj.id}">
                                   <h:outputText value="#{obj.id}" title="#{obj.id}"/>
                               </p:column>
-                               <p:column  headerText="Códigio servicio" sortBy="#{obj.codigoServicio}">
-                                        <h:outputText value="#{obj.codigoServicio}" title="#{obj.codigoServicio}"/>
+                               <p:column  headerText="Códigio servicio" sortBy="#{obj.codigoServicio}" filterBy="#{obj.codigoServicio}">
+                                    <f:facet name="filter">
+                                        <p:inputText label="Códigio servicio" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                        }"  onchange="PF('tablaWidgetDetalles').filter()" />
+                                    </f:facet>
+                                    <h:outputText value="#{obj.codigoServicio}" title="#{obj.codigoServicio}"/>
                               </p:column>
-                               <p:column  headerText="Nombre servicio" sortBy="#{obj.nombreServicio}">
-                                   <h:outputText value="#{obj.nombreServicioCorto}" title="#{obj.nombreServicioCorto}"/>
-                                         <p:commandButton rendered="#{obj.nombreServicioCorto.length() > 0 }" actionListener="#{cmFacturaConciliacionBean.mostrarMensajeGeneral(obj.nombreServicio)}" icon="ui-icon-comment" immediate="true" title="Ver completo"/>   
+                               <p:column  headerText="Nombre servicio" sortBy="#{obj.nombreServicio}" filterBy="#{obj.nombreServicio}">
+                                   <f:facet name="filter">
+                                        <p:inputText label="Nombre servicio" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                        }"  onchange="PF('tablaWidgetDetalles').filter()" />
+                                    </f:facet>
+                                      <h:outputText value="#{obj.nombreServicioCorto}" title="#{obj.nombreServicioCorto}"/>
+                                      <p:commandButton rendered="#{obj.nombreServicioCorto.length() > 0 }" actionListener="#{cmFacturaConciliacionBean.mostrarMensajeGeneral(obj.nombreServicio)}" icon="ui-icon-comment" immediate="true" title="Ver completo"/>   
                                </p:column>
                                 
-                               <p:column  headerText="Documento afiliado" sortBy="#{obj.documento}">
-                                       <h:outputText value="#{obj.documento}" title="#{obj.documento}"/>
+                               <p:column  headerText="Documento afiliado" sortBy="#{obj.documento}" filterBy="#{obj.documento}">
+                                   <f:facet name="filter">
+                                        <p:inputText label="Documento afiliado" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                        }"  onchange="PF('tablaWidgetDetalles').filter()" />
+                                    </f:facet>
+                                   <h:outputText value="#{obj.documento}" title="#{obj.documento}"/>
                                </p:column>
                                 <p:column  headerText="Nombre afiliado" sortBy="#{obj.nombreCompletoAfiliado}">
                                        <h:outputText value="#{obj.nombreCompletoAfiliado}" title="#{obj.nombreCompletoAfiliado}"/>
                                </p:column>
                                 
-                               <p:column  headerText="Radicado glosa" sortBy="#{obj.radicadoGlosa}">
-                                       <h:outputText value="#{obj.radicadoGlosa}" title="#{obj.radicadoGlosa}"/>
+                               <p:column  headerText="Radicado glosa" sortBy="#{obj.radicadoGlosa}" filterBy="#{obj.radicadoGlosa}">
+                                   <f:facet name="filter">
+                                        <p:inputText label="Radicado glosa" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                        }"  onchange="PF('tablaWidgetDetalles').filter()" />
+                                    </f:facet>    
+                                   <h:outputText value="#{obj.radicadoGlosa}" title="#{obj.radicadoGlosa}"/>
                                </p:column>
                                 
-                                <p:column  headerText="Motivos glosa" sortBy="#{obj.motivoGlosa}">
-                                       <h:outputText value="#{obj.motivoGlosa}" title="#{obj.motivoGlosa}"/>
+                                <p:column  headerText="Motivos glosa" sortBy="#{obj.motivoGlosa}" filterBy="#{obj.motivoGlosa}">
+                                     <f:facet name="filter">
+                                        <p:inputText label="Motivos glosa" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                        }"  onchange="PF('tablaWidgetDetalles').filter()" />
+                                    </f:facet>   
+                                    <h:outputText value="#{obj.motivoGlosa}" title="#{obj.motivoGlosa}"/>
                                </p:column>
                                 <p:column  headerText="Valor cobro detalle glosa" sortBy="#{obj.valorTotalDetalle}">
                                     <h:outputText value="#{obj.valorTotalDetalle}" title="#{obj.valorTotalDetalle}">
@@ -403,17 +433,17 @@
                                              scrollHeight="250"
                                              rowKey="#{obj.id}">
                                         
-                              <p:column  headerText="Id facura"  sortBy="#{obj.id}">
+                              <p:column  headerText="Id facura"  sortBy="#{obj.id}" filterBy="#{obj.id}">
                                   <h:outputText value="#{obj.id}" title="#{obj.id}"/>
                               </p:column>
-                                <p:column  headerText="Prestador" sortBy="#{obj.cntPrestador.nombreRazonSocial}">
+                                <p:column  headerText="Prestador" sortBy="#{obj.cntPrestador.nombreRazonSocial}" filterBy="#{obj.ips}">
                                         <h:outputText value="#{obj.cntPrestador.nombreRazonSocial}" title="#{obj.cntPrestador.nombreRazonSocial}"/>
                                     </p:column>
-                                <p:column  headerText="Nit" sortBy="#{obj.nit}">
+                                <p:column  headerText="Nit" sortBy="#{obj.nit}" filterBy="#{obj.nit}">
                                         <h:outputText value="#{obj.nit}" title="#{obj.nit}"/>
                                </p:column>
                                 
-                                <p:column  headerText="IPS" sortBy="#{obj.ips}" >
+                                <p:column  headerText="IPS" sortBy="#{obj.ips}" filterBy="#{obj.ips}" >
                                        <h:outputText value="#{obj.ips}" title="#{obj.ips}"/>
                                </p:column>
                                 
