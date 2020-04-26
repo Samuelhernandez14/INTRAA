@@ -22,5 +22,5 @@ public interface PortabilidadServicioIface {
     
     void listarSedesMunicpio(PortabilidadBean bean, String divipoliMunicipio);
     
-    void consultarAfiliado(PortabilidadBean bean);
+    void consultarAfiliado(PortabilidadBean bean);  
 }
