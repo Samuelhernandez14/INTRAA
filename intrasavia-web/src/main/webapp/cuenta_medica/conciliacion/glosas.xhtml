@@ -7,14 +7,28 @@
                 xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR"> 
-        <script>
-            function valueForInput(wInput){
-                if (PF(wInput)) {
-                    PF(wInput).filter();
-                }
-            }    
-        </script>
-
+        <style type="text/css">
+            .old {
+                background-color: #fca752 !important;
+                background-image: none !important;
+                color: #000000 !important;
+            }
+            .yellow{
+                background-color: #ffff00 !important;
+                background-image: none !important;
+                color: #000000 !important;
+            }
+            .green{
+                background-color: #009900 !important;
+                background-image: none !important;
+                color: #ffffff !important;
+            }
+            .red{
+                background-color: #ff0000 !important;
+                background-image: none !important;
+                color: #ffffff !important;
+            }
+        </style>
         <center>
 
             <h:form id="frmGlosas">
@@ -55,8 +69,14 @@
                         <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional1}" title="Ver Factura" actionListener="#{cmFacturaGlosaBean.verFactura(obj.id)}" icon="ui-icon-search"/>
                         <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional2}" title="Gestionar Glosas" actionListener="#{cmFacturaGlosaBean.verGestionarGlosas(obj.id)}" icon="ui-icon-script"/>
                     </p:column>
-                    
-                    <p:column width="120"  headerText="Estado factura" sortBy="#{obj.estadoFactura}">
+   
+                    <p:column width="120" headerText="Estado de factura" sortBy="#{obj.estadoFactura}" filterBy="#{obj.estadoFactura}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="INTERFAZ" itemValue="INTERFAZ" />
+                            </p:selectOneMenu>
+                        </f:facet>
                         <h:outputText value="#{obj.estadoFactura}"/>
                     </p:column>
 
@@ -112,8 +132,7 @@
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItem itemLabel="Contrato 1" itemValue="Contrato1" />
-                                <f:selectItem itemLabel="Contrato 2" itemValue="Contrato2" />
+                                <f:selectItem itemLabel="EVENTO" itemValue="EVENTO" />
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{obj.tipoContrato}"/>
@@ -123,8 +142,8 @@
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItem itemLabel="Contributivo" itemValue="Contributivo" />
-                                <f:selectItem itemLabel="Subsidiado" itemValue="Subsidiado" />
+                                <f:selectItem itemLabel="CONTRIBUTIVO" itemValue="CONTRIBUTIVO" />
+                                <f:selectItem itemLabel="SUBSIDIADO" itemValue="SUBSIDIADO" />
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{obj.regimen}"/>
@@ -166,16 +185,6 @@
                         </h:outputText>
                     </p:column>
                     
-                    <p:column width="120" headerText="Estado de factura" sortBy="#{obj.estadoFactura}" filterBy="#{obj.estadoFactura}">
-                        <f:facet name="filter">
-                            <p:selectOneMenu onchange="PF('tablaWidget').filter()">
-                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItem itemLabel="Creada" itemValue="Creada" />
-                                <f:selectItem itemLabel="Pendiente" itemValue="Pendiente" />
-                            </p:selectOneMenu>
-                        </f:facet>
-                        <h:outputText value="#{obj.estadoFactura}"/>
-                    </p:column>
                     
                     <p:column width="120" headerText="MultiUsuario" filterBy="#{obj.multiUsuario}">
                         <f:facet name="filter">
@@ -816,6 +825,7 @@
                                              widgetVar="tablaWidgetDetallesResponder"
                                              scrollable="true"
                                              scrollWidth="99%"
+                                             rowStyleClass="#{obj.valorPendienteActual le 0 ? 'red' : null}"
                                              scrollHeight="250"
                                              rowKey="#{obj.id}">
                                         
@@ -879,8 +889,13 @@
                                     </p:column>
                             </p:dataTable>
                         </p:panel>
-                        
-                        
+                        <p:panelGrid id="panelgNota" style="width:100%;margin:10px">
+                            <p:row>
+                                <p:column>
+                                    Nota : Los servicios o detalles en rojo no serán tenidas en cuenta en la respuesta glosa por poseer valor pendiente actual en cero.
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
                         <p:panel id="pDetallesSumatoria" header="Sumatoria Valores Servicios" style="margin-bottom:10px;">                               
                              <p:panelGrid id="panelDetallesSumatoria" style="width:100%;margin:10px 0px;">
                                 <p:row>
