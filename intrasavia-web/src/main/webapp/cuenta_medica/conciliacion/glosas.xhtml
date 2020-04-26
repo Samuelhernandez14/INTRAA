@@ -55,6 +55,10 @@
                         <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional1}" title="Ver Factura" actionListener="#{cmFacturaGlosaBean.verFactura(obj.id)}" icon="ui-icon-search"/>
                         <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional2}" title="Gestionar Glosas" actionListener="#{cmFacturaGlosaBean.verGestionarGlosas(obj.id)}" icon="ui-icon-script"/>
                     </p:column>
+                    
+                    <p:column width="120"  headerText="Estado factura" sortBy="#{obj.estadoFactura}">
+                        <h:outputText value="#{obj.estadoFactura}"/>
+                    </p:column>
 
                     <p:column width="120" headerText="Número Radicado" sortBy="#{obj.numeroRadicado}" filterBy="#{obj.numeroRadicado}">
                         <f:facet name="filter">
@@ -207,6 +211,12 @@
                             <p:panelGrid id="panelVerFactura" style="width:100%;margin:10px 0px;">
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Estado factura"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.estadoFactura}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Número radicado"  />
                                     </p:column>
                                     <p:column>
@@ -218,14 +228,14 @@
                                     <p:column>
                                         <h:outputText value="#{cmFacturaGlosaBean.objeto.numeroFacturado}"/>
                                     </p:column>
+                                </p:row>
+                                <p:row>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Fecha radicación"  />
                                     </p:column>
                                     <p:column>
                                         <h:outputText value="#{cmFacturaGlosaBean.objeto.fechaRadicacion}"/>
                                     </p:column>
-                                </p:row>
-                                <p:row>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Valor inicial glosa"  />
                                     </p:column>
@@ -242,15 +252,18 @@
                                           <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                         </h:outputText>
                                     </p:column>
-                                    <p:column styleClass="ui-widget-header">
+                                    
+                                </p:row>    
+                                <p:row>
+                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Valor factura" ></p:outputLabel>
                                     </p:column>
-                                    <p:column>
+                                    <p:column colspan="5">
                                         <h:outputText value="#{cmFacturaGlosaBean.objeto.valorFactura}">
                                             <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                         </h:outputText>
                                     </p:column>
-                                </p:row>      
+                                </p:row>
                             </p:panelGrid>
                         </p:panel>
 
@@ -454,6 +467,12 @@
                         <p:panel id="pGlosasFactura" header="Factura" style="margin-bottom:10px;">
                             <p:panelGrid id="panelFacturaGlosa" style="width:100%;margin:10px 0px;">
                               <p:row>
+                                   <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Estado factura"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.estadoFactura}"/>
+                                    </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Número radicado"  />
                                     </p:column>
@@ -466,15 +485,15 @@
                                     <p:column>
                                         <h:outputText value="#{cmFacturaGlosaBean.objeto.numeroFacturado}"/>
                                     </p:column>
+                                         
+                                </p:row>
+                                <p:row>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Fecha radicación"  />
                                     </p:column>
                                     <p:column>
                                         <h:outputText value="#{cmFacturaGlosaBean.objeto.fechaRadicacion}"/>
-                                    </p:column>
-                                    
-                                </p:row>
-                                <p:row>
+                                    </p:column>  
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Valor inicial glosa"  />
                                     </p:column>
@@ -491,10 +510,12 @@
                                             <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                         </h:outputText>
                                     </p:column>
+                                </p:row>
+                                <p:row>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Valor factura"  />
                                     </p:column>
-                                    <p:column>
+                                    <p:column colspan="5">
                                         <h:outputText value="#{cmFacturaGlosaBean.objeto.valorFactura}">
                                             <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                         </h:outputText>
@@ -721,7 +742,13 @@
                     <h:form id="frmRespuestaGlosas">
                         <p:panel id="pRespuestaGlosas" header="Factura" style="margin-bottom:10px;">
                             <p:panelGrid id="panelFacturaGlosa" style="width:100%;margin:10px 0px;">
-                              <p:row>
+                              <p:row>   
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Estado factura"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.estadoFactura}"/>
+                                    </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Número radicado"  />
                                     </p:column>
@@ -733,15 +760,15 @@
                                     </p:column>
                                     <p:column>
                                         <h:outputText value="#{cmFacturaGlosaBean.objeto.numeroFacturado}"/>
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
+                                    </p:column>                               
+                              </p:row>
+                              <p:row>
+                                   <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Fecha radicación"  />
                                     </p:column>
                                     <p:column>
                                         <h:outputText value="#{cmFacturaGlosaBean.objeto.fechaRadicacion}"/>
                                     </p:column>
-                              </p:row>
-                              <p:row>
                                   <p:column styleClass="ui-widget-header">
                                       <p:outputLabel value="Valor inicial glosa"/>
                                   </p:column>
@@ -758,22 +785,23 @@
                                               <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
                                           </h:outputText>
                                       </p:column>
-                                      <p:column styleClass="ui-widget-header">
-                                          <p:outputLabel value="Valor factura"  />
-                                      </p:column>
-                                      <p:column>
-                                          <h:outputText value="#{cmFacturaGlosaBean.objeto.valorFactura}" title="#{cmFacturaGlosaBean.objeto.valorFactura}">
-                                              <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
-                                          </h:outputText>
-                                      </p:column>
+                                     
                               </p:row>
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Usuario que procesa actualmente la factura"  />
                                     </p:column>
-                                    <p:column colspan="5">
+                                    <p:column >
                                         <h:outputText value="#{cmFacturaGlosaBean.objeto.usuarioGestiona}"/>
                                     </p:column>
+                                     <p:column styleClass="ui-widget-header">
+                                          <p:outputLabel value="Valor factura"  />
+                                      </p:column>
+                                      <p:column colspan="3">
+                                          <h:outputText value="#{cmFacturaGlosaBean.objeto.valorFactura}" title="#{cmFacturaGlosaBean.objeto.valorFactura}">
+                                              <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                          </h:outputText>
+                                      </p:column>
                                 </p:row>
                             </p:panelGrid> 
                         </p:panel>

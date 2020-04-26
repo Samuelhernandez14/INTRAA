@@ -86,8 +86,11 @@
                         </f:facet>
                         <p:commandButton rendered="#{cmFacturaConciliacionBean.accionAdicional1}" title="Ver Factura" actionListener="#{cmFacturaConciliacionBean.verFactura(obj.id)}" icon="ui-icon-search"/>
                     </p:column>
-
                     
+                    <p:column width="120"  headerText="Estado factura" sortBy="#{obj.estadoFactura}">
+                        <h:outputText value="#{obj.estadoFactura}"/>
+                    </p:column>
+                                        
                     <p:column width="120" headerText="Número Radicado" sortBy="#{obj.numeroRadicado}" filterBy="#{obj.numeroRadicado}">
                         <f:facet name="filter">
                             <p:inputText label="Número Radicado" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
@@ -226,6 +229,12 @@
                             <p:panelGrid id="panelFactura" style="width:100%;margin:10px 0px;">
                                <p:row>
                                     <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Estado factura"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.estadoFactura}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Número radicado"  />
                                     </p:column>
                                     <p:column>
@@ -237,14 +246,14 @@
                                     <p:column>
                                         <h:outputText value="#{cmFacturaConciliacionBean.objeto.numeroFacturado}"/>
                                     </p:column>
+                                </p:row>
+                                <p:row>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Fecha radicación"  />
                                     </p:column>
                                     <p:column>
                                         <h:outputText value="#{cmFacturaConciliacionBean.objeto.fechaRadicacion}"/>
                                     </p:column>
-                                </p:row>
-                                <p:row>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Valor inicial glosa"  />
                                     </p:column>
@@ -261,15 +270,17 @@
                                           <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                         </h:outputText>
                                     </p:column>
-                                    <p:column styleClass="ui-widget-header">
+                                </p:row> 
+                               <p:row>
+                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Valor factura" ></p:outputLabel>
                                     </p:column>
-                                    <p:column>
+                                    <p:column colspan="5">
                                         <h:outputText value="#{cmFacturaConciliacionBean.objeto.valorFactura}">
                                             <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                         </h:outputText>
                                     </p:column>
-                                </p:row> 
+                                </p:row>
                                  
                             </p:panelGrid>
                         </p:panel>
