@@ -46,7 +46,12 @@ import org.primefaces.model.StreamedContent;
 @ViewScoped
 public class AfiliadosBean extends Url {
     
-    public final static String ESTADO_AFILIACION_PENDIENTE_SOPORTE = "707";
+    public final static String ESTADO_AFILIACION_PENDIENTE_SOPORTE = "777";
+    public final static String ESTADO_AFILIACION_ACTIVO = "101";
+    public final static String ESTADO_AFILIACION_INACTIVO = "102";
+    public final static String ESTADO_AFILIACION_SUSPENDIDO = "103";
+    public final static String ESTADO_AFILIACION_RETIRADO = "104";
+    public final static String ESTADO_AFILIACION_FALLECIDO = "107";
     
     public static final String REGIMEN_SUBSIDIADO = "1";
     public static final String REGIMEN_CONTRIBUTIVO = "2";
@@ -54,10 +59,18 @@ public class AfiliadosBean extends Url {
     public static final String MODELO_LIQUIDACION_CAPITA = "0";
     public static final String MODELO_LIQUIDACION_EVENTO = "1";
     
-    public final static int IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO = 2;
+    public final static int IDENTIFICADOR_DEPARTAMENTO_POR_DEFECTO = 2;
+    public final static int IDENTIFICADOR_MEDELLIN = 3;
+    
+    public final static String NIVEL_1_SISBEN = "1";
+    public final static String NIVEL_2_SISBEN = "2";
+    
+    public final static String ZONA_URBANA = "U";
+    public final static String ZONA_RURAL = "R";
     
     // municipio Medellín por defecto para cargar la lista de Sedes
-    public final static String IDENTIFICADOR_DIVIPOLA_POR_DEFECTO = "05001";
+    // enviamos NULO para cargar todos las sedes del prestador
+    public final static String IDENTIFICADOR_DIVIPOLA_POR_DEFECTO = "";
     
     public final static String TIPO_AFILIADO_BENEFICIARIO = "102";
     public final static String ORIGEN_AFILIADO_NACIMIENTO = "NPNA";
@@ -77,6 +90,8 @@ public class AfiliadosBean extends Url {
     public final static String TIPO_DOCUMENTO_SALVOCONDUCTO = "SC";
     public final static String TIPO_DOCUMENTO_TARJETA_IDENTIDAD = "TI";
     public final static String GRUPO_POBLACIONAL_POBLACION_SISBENIZADA = "5";
+
+    
     
     private AfiliadosServicioIface afiliadoServicio;
     private AsegAfiliados objeto;
@@ -146,6 +161,7 @@ public class AfiliadosBean extends Url {
         this.objeto = new AsegAfiliados();
         this.objeto.setPrimariaPrestadorSedesId(new CntPrestadorSedes());
         this.objetoTraslado = new AsegTraslados();
+        this.prestadorSedeConsulta = new CntPrestadorSedes();
         ListaEncuestaAfiliado = new ArrayList<>();
         listaGrupoFamiliarAfiliado = new ArrayList<AsegAfiliados>();
         listaPortabilidadAfiliado= new ArrayList<AsegPortabilidad>();
@@ -383,8 +399,10 @@ public class AfiliadosBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
         getAfiliadosServicio().Accion(this);
+        this.prestadorSedeConsulta = objeto.getPrimariaPrestadorSedesId();
         this.setAfiliadoExistente(false);
         this.setAfiliadoCFExistente(false);
+        actualizarListaCausaNovedad();
         //RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
         resetearFormularioEditar();
         //RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
@@ -601,7 +619,9 @@ public class AfiliadosBean extends Url {
             }
             ubicacionStr = _departamento.getNombre();
             ubicacionStr = _municipio.getNombre() + " - " + ubicacionStr;
-        }        
+        }
+        // realizamos un update sobre el panel de Editar donde se encuentra el campo de prestadorSede
+        //RequestContext.getCurrentInstance().update("frmEditar:panelEditar6");
         return ubicacionStr;
     }
     
@@ -646,6 +666,15 @@ public class AfiliadosBean extends Url {
         // solo se actualiza el panelGrid donde está incluido los componentes que llaman a la funcionalidad
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear7");
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar3");
+    }
+    
+    /**
+     * función para actualizar la lista de causas novedades una vez se cambie el valor en la lista de estados afiliacion
+     */
+    public void actualizarListaCausaNovedad() {
+        getAfiliadosServicio().consultarListaCausaNovedad(this);
+        // solo se actualiza el panelGrid donde está incluido los componentes que llaman a la funcionalidad
+        RequestContext.getCurrentInstance().update("frmEditar:panelEditar7");
     }
     
     /**
@@ -1190,7 +1219,7 @@ public class AfiliadosBean extends Url {
     
     /**
      * 
-     * @param id
+     * @param valor
      * @return 
      */
     public Integer getIdEstadoAfiliacion(String valor) {
@@ -1213,6 +1242,20 @@ public class AfiliadosBean extends Url {
             return "";
         }
     }
+    
+    /**
+     * Función para obtener el valor del registro de EstadoAfiliación
+     * @param id
+     * @return 
+     */
+    public String getValorEstadoAfiliacion(Integer id) {
+        try{
+            return hashEstadosAfiliacion.get(id).getValor();
+        }catch(Exception e){
+            return "";
+        }
+    }
+    
     
     //objetos de consulta
 
@@ -1395,7 +1438,7 @@ public class AfiliadosBean extends Url {
     }
     
     /**
-     * Funcion para validar que cuando se seleccione Nacimiento, los valores de Fecha de Nacimiento y Fecha Afiliacion SFSSS
+     * Funcion para validar que cuando se seleccione Nacimiento, los valores de Fecha de Nacimiento, Fecha Afiliacion SFSSS y Fecha afiliación EPS
      * sean iguales
      * @return 
      */
@@ -1403,6 +1446,7 @@ public class AfiliadosBean extends Url {
         String mensaje = "";
         if (hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliadoId()).getValor().equals(ORIGEN_AFILIADO_NACIMIENTO)
                 && this.objeto.getFechaNacimiento() == this.objeto.getFechaAfiliacionSgsss()
+                && this.objeto.getFechaNacimiento() == this.objeto.getFechaAfiliacionEps()
                 ) {
             mensaje = "";
         }else if(!hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliadoId()).getValor().equals(ORIGEN_AFILIADO_NACIMIENTO)) {
@@ -1410,7 +1454,99 @@ public class AfiliadosBean extends Url {
         }else {
             mensaje = "Si Origen Afiliado es "
                     + hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliadoId()).getNombre()
-                    +", los campos Fecha Nacimiento y Fecha Afiliacion SGSSS deben ser iguales";
+                    +", los campos Fecha Nacimiento, Fecha Afiliacion SGSSS y Fecha Afiliación EPS deben ser iguales";
+        }
+        
+        return mensaje;
+    }
+    
+    /**
+     * Función para validar el puntaje del sisben teniendo en cuenta:
+     * la Zona- Rural o Urbana y el nivel seleccionado
+     * Si el municipio es Medellín
+     * La validación aplica para Población Sisbenizada
+     * @return 
+     */
+    public String validarPuntajeSisben() {
+        String mensaje = "";
+        double puntajeMinimo = 0.0;
+        double puntajeNivel1Medellin = 47.99;
+        double puntajeNivel2MedellinMin = 48;
+        double puntajeNivel2MedellinMax = 54.86;
+        double puntajeNivel1Urbano = 44.79;
+        double puntajeNivel2UrbanoMin = 48.80;
+        double puntajeNivel2UrbanoMax = 51.57;
+        double puntajeNivel1Rural = 32.98;
+        double puntajeNivel2RuralMin = 32.99;
+        double puntajeNivel2RuralMax = 37.80;
+        // validar inicialmente si el grupo poblacional seleccionado es Población Sisbenizada
+        if (hashGrupoPoblacional.get(this.objeto.getMaeGrupoPoblacionalId()).getValor().equals(GRUPO_POBLACIONAL_POBLACION_SISBENIZADA)) {
+            //validamos si el municipio de afiliacion es medellin
+            if (this.objeto.getAfiliacionUbicacionesId().getId()==IDENTIFICADOR_MEDELLIN) {
+                
+                if (this.objeto.getNivelSisben().equals(NIVEL_1_SISBEN) &&
+                        (this.objeto.getPuntajeSisben() >= puntajeMinimo && this.objeto.getPuntajeSisben() <= puntajeNivel1Medellin)) {
+                    mensaje = "";
+                } if (this.objeto.getNivelSisben().equals(NIVEL_1_SISBEN)) {
+                    mensaje = "El puntaje del Sisben para Nivel 1 - Medellín debe estar entre "+puntajeMinimo +" y "+puntajeNivel1Medellin;
+                } else if(this.objeto.getNivelSisben().equals(NIVEL_2_SISBEN) &&
+                        (this.objeto.getPuntajeSisben() >= puntajeNivel2MedellinMin && this.objeto.getPuntajeSisben() <= puntajeNivel2MedellinMax)) {
+                    mensaje = "";
+                } if (this.objeto.getNivelSisben().equals(NIVEL_2_SISBEN)) {
+                    mensaje = "El puntaje del Sisben para Nivel 2 - Medellín debe estar entre "+puntajeNivel2MedellinMin +" y "+puntajeNivel2MedellinMax;
+                }
+                
+            }else {
+                // sino es medelin, validamos la zona
+                if (this.objeto.getZona().equals(ZONA_URBANA)) {
+                    if (this.objeto.getNivelSisben().equals(NIVEL_1_SISBEN) &&
+                        (this.objeto.getPuntajeSisben() >= puntajeMinimo && this.objeto.getPuntajeSisben() <= puntajeNivel1Urbano)) {
+                        mensaje = "";
+                    } if (this.objeto.getNivelSisben().equals(NIVEL_1_SISBEN)) {
+                        mensaje = "El puntaje del Sisben para Nivel 1 - Otras Cabeceras debe estar entre "+puntajeMinimo +" y "+puntajeNivel1Urbano;
+                    } else if(this.objeto.getNivelSisben().equals(NIVEL_2_SISBEN) &&
+                            (this.objeto.getPuntajeSisben() >= puntajeNivel2UrbanoMin && this.objeto.getPuntajeSisben() <= puntajeNivel2UrbanoMax)) {
+                        mensaje = "";
+                    } if (this.objeto.getNivelSisben().equals(NIVEL_2_SISBEN)) {
+                        mensaje = "El puntaje del Sisben para Nivel 2 - Otras Cabeceras debe estar entre "+puntajeNivel2UrbanoMin +" y "+puntajeNivel2UrbanoMax;
+                    }
+                } else if (this.objeto.getZona().equals(ZONA_RURAL)) {
+                    if (this.objeto.getNivelSisben().equals(NIVEL_1_SISBEN) &&
+                        (this.objeto.getPuntajeSisben() >= puntajeMinimo && this.objeto.getPuntajeSisben() <= puntajeNivel1Rural)) {
+                        mensaje = "";
+                    } if (this.objeto.getNivelSisben().equals(NIVEL_1_SISBEN)) {
+                        mensaje = "El puntaje del Sisben para Nivel 1 - Rural debe estar entre "+puntajeMinimo +" y "+puntajeNivel1Rural;
+                    } else if(this.objeto.getNivelSisben().equals(NIVEL_2_SISBEN) &&
+                            (this.objeto.getPuntajeSisben() >= puntajeNivel2RuralMin && this.objeto.getPuntajeSisben() <= puntajeNivel2RuralMax)) {
+                        mensaje = "";
+                    } if (this.objeto.getNivelSisben().equals(NIVEL_2_SISBEN)) {
+                        mensaje = "El puntaje del Sisben para Nivel 2 - Rural debe estar entre "+puntajeNivel2RuralMin +" y "+puntajeNivel2RuralMax;
+                    }
+                }
+            }
+        }
+        
+        return mensaje;
+    
+    }
+    
+    /**
+     * Funcion para validar que cuando se seleccione Nacimiento, la fecha de actual no sea mayor
+     * en un año que la fecha de nacimiento
+     * @return 
+     */
+    public String validarFechaNacimientoNoMayorAnio() {
+        String mensaje = "";
+        if (hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliadoId()).getValor().equals(ORIGEN_AFILIADO_NACIMIENTO) &&
+                this.getFechaActual().compareTo(calcularFechaCumpleanos(1,this.objeto.getFechaNacimiento())) < 0
+                ) {
+            mensaje = "";
+        }else if(!hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliadoId()).getValor().equals(ORIGEN_AFILIADO_NACIMIENTO)) {
+            mensaje = "";
+        }else {
+            mensaje = "Si Origen Afiliado es "
+                    + hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliadoId()).getNombre()
+                    +", la fecha de nacimiento no debe superar en 1 año a la fecha actual.";
         }
         
         return mensaje;
@@ -1504,6 +1640,30 @@ public class AfiliadosBean extends Url {
             mensaje = "El valor del Nivel de Sisben debe ser No Aplica si el Grupo Poblacional es "+ hashGrupoPoblacional.get(this.objeto.getMaeGrupoPoblacionalId()).getNombre();
         } else {
             mensaje = "";
+        }
+        return mensaje;
+    }
+    
+     /**
+     * Función para validar que si se ingresó la Fecha de Expedición y si se seleccionó
+     * Tipo de Documento "Cedula de Ciudadania", la fecha de expedición no sea 
+     * inferior a la fecha del cumpleaños numero 18 del usuario
+     * @return 
+     */
+    public String validarFechaExpedicionCedulaCiudadFechaNac() {
+        
+         String mensaje = "";
+        if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_CEDULA_DE_CIUDADANIA) &&
+                objeto.getFechaExpedicionCedula() != null &&
+                objeto.getFechaExpedicionCedula().compareTo(calcularFechaCumpleanos(18,objeto.getFechaNacimiento())) > 0
+                ){
+            mensaje = "";
+        }else if(!hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_CEDULA_DE_CIUDADANIA)) {
+            mensaje = "";
+        } else {
+            mensaje = "Si el Tipo Documento es " + 
+                    hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getNombre()
+                    +"la Fecha exp Documento debe ser mayor a la fecha del cumpleaños 18 : " + calcularFechaCumpleanos(18,objeto.getFechaNacimiento()).toString();
         }
         return mensaje;
     }
@@ -1621,6 +1781,28 @@ public class AfiliadosBean extends Url {
         }
         
         return mensaje;
+    }
+    
+    /**
+     * Calcular fecha en la que se cumplio el cumpleaños 18
+     * @return 
+     */
+    public static Date calcularFechaCumpleanos(int anio,Date fecha){
+        Date cumpleanos18 = null;
+         Calendar fechaNac = Calendar.getInstance();
+         Calendar fechaCumpleanos18 = Calendar.getInstance();
+        //Calendar fechaActual = Calendar.getInstance();
+        
+        // cargamos la fecha a evaluar
+        fechaNac.setTime(fecha);
+        // Cálculo de las diferencias.
+        int years = fechaNac.get(Calendar.YEAR) + anio;
+        int months = fechaNac.get(Calendar.MONTH);
+        int days = fechaNac.get(Calendar.DAY_OF_MONTH);
+        
+        fechaCumpleanos18.set(years, months, days);
+        cumpleanos18 = fechaCumpleanos18.getTime();
+        return cumpleanos18;
     }
     
     public static int calcularEdad(Date fecha) {

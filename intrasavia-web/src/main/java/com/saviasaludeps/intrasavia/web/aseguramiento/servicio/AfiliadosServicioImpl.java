@@ -21,7 +21,8 @@ import com.saviasaludeps.intrasavia.negocio.aseguramiento.EncuestaRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.PortabilidadRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.PrestadoresRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.TrasladoRemoto;
-import java.util.Iterator;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -181,6 +182,16 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                 
                 mensaje = bean.validarTipoDocumentoEdad();
                 mostrarMensajeErrorPantalla(bean,mensaje);
+                
+                mensaje = bean.validarFechaExpedicionCedulaCiudadFechaNac();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
+                mensaje = bean.validarFechaNacimientoNoMayorAnio();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
+                mensaje = bean.validarPuntajeSisben();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
                 // validamos el vector de errores asi como lo preguntamos al inicio
                 if (!bean.isError()) {
                     bean.auditoriaGuardar(bean.getObjeto());
@@ -231,9 +242,6 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
     private void modificar(AfiliadosBean bean) {
         try {
-            int id = 0;
-            int idTraslado = 0;
-            int idEncuesta = 0;
             String mensaje = "";
             // sección validaciones
                 mensaje = bean.validarTipoAfiliadoBeneficiario();
@@ -256,8 +264,27 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                 
                 mensaje = bean.validarTipoDocumentoEdad();
                 mostrarMensajeErrorPantalla(bean,mensaje);
+                
+                mensaje = bean.validarFechaExpedicionCedulaCiudadFechaNac();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
+                mensaje = bean.validarFechaNacimientoNoMayorAnio();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
+                mensaje = bean.validarPuntajeSisben();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
                 // validamos el vector de errores asi como lo preguntamos al inicio
                 if (!bean.isError()) {
+                    //actualizamos el prestadorSede si el objeto de consulta se modificó
+                    if (bean.getPrestadorSedeConsulta() != null
+                            && bean.getPrestadorSedeConsulta().getId() != null
+                            && bean.getPrestadorSedeConsulta().getId() != 0
+                            && bean.getPrestadorSedeConsulta().getId() != bean.getObjeto().getPrimariaPrestadorSedesId().getId()
+                            ) {
+                                bean.getObjeto().setPrimariaPrestadorSedesId(bean.getPrestadorSedeConsulta());
+                    }
+                    
                     bean.auditoriaModificar(bean.getObjeto());
                     getAfiliadoRemoto().actualizar(bean.getObjeto());
                     bean.addMensaje("Se actualizó un registro de manera exitosa");
@@ -322,9 +349,9 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
            
            // carga de lista de valores de ubicacion
            bean.setUbicaciones(getUbicacionRemoto().consultarHijosSegunIdPadreCobertura(AfiliadosBean.
-                    IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO));
+                    IDENTIFICADOR_DEPARTAMENTO_POR_DEFECTO));
            bean.setUbicacionesRecursiva(getUbicacionRemoto().consultarMunicipiosSegunIdPadreCobertura(AfiliadosBean.
-                    IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO));
+                    IDENTIFICADOR_DEPARTAMENTO_POR_DEFECTO));
            //carga de listas de prestadores sedes prestadores, por defecto los de Medellin
            bean.setListaPrestadoresSedes(getPrestadoresRemoto().consultarListaSedes(AfiliadosBean.IDENTIFICADOR_DIVIPOLA_POR_DEFECTO));
            bean.setHashPrestadoresSedes(getPrestadoresRemoto().consultarHashSedesPorId(AfiliadosBean.IDENTIFICADOR_DIVIPOLA_POR_DEFECTO));
@@ -356,7 +383,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             
             if (bean.getObjeto().getAfiliacionUbicacionesId() != null) {
                 // obtenemos valor del padre
-                padre = getUbicacionRemoto().consultar(AfiliadosBean.IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO);
+                padre = getUbicacionRemoto().consultar(AfiliadosBean.IDENTIFICADOR_DEPARTAMENTO_POR_DEFECTO);
                 //obtenemos el valor de divipola sumando padre.prefijo + hijo.prefijo, en este caso el hijo es el municipio de afiliación seleccionado
                 divipola = padre.getPrefijo() + bean.getObjeto().getAfiliacionUbicacionesId().getPrefijo();            
                 // una vez obtenido el valor, recargamos nuevamente las listas
@@ -401,13 +428,14 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         if (bean.getObjeto() != null) {
             try {
                 afiliadoResultado = getAfiliadoRemoto().consultar(bean.getObjeto().getMaeTipoDocumentoCfId(),bean.getObjeto().getNumeroDocumentoCf());
-                if (afiliadoResultado.getId() != null && afiliadoResultado.getId()!= 0) {
+                if ( afiliadoResultado.getId() != null && afiliadoResultado.getId()!= 0 && 
+                        bean.getValorEstadoAfiliacion(afiliadoResultado.getMaeEstadoAfiliacionId()).equals(AfiliadosBean.ESTADO_AFILIACION_ACTIVO) ) {
                     //se encontró un afiliado
                     bean.setMensajeAfiliadoCFExistente("");
                     bean.setAfiliadoCFExistente(false);
                 }else {
-                    bean.addError("El afiliado registrado como Cabeza de Familia no se encuentra registrado en el Sistema");
-                    bean.setMensajeAfiliadoCFExistente("El afiliado registrado como Cabeza de Familia no se encuentra registrado en el Sistema");
+                    //bean.addError("El afiliado registrado como Cabeza de Familia no se encuentra activo o registrado en el Sistema");
+                    bean.setMensajeAfiliadoCFExistente("El afiliado registrado como Cabeza de Familia no se encuentra activo o registrado en el sistema");
                     bean.setAfiliadoCFExistente(true);
                 }
                 
@@ -417,6 +445,39 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                 bean.setAfiliadoCFExistente(false);
             }
         }
+    }
+
+    @Override
+    public void consultarListaCausaNovedad(AfiliadosBean bean) {
+       
+        try {
+            switch( bean.getValorEstadoAfiliacion(bean.getObjeto().getMaeEstadoAfiliacionId())) {
+
+                case AfiliadosBean.ESTADO_AFILIACION_ACTIVO:
+                    bean.setListaCausaNovedad(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_ACTIVACION));
+                    bean.setHashCausaNovedad(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_ACTIVACION));
+                    break;
+                case AfiliadosBean.ESTADO_AFILIACION_FALLECIDO:
+                    bean.setListaCausaNovedad(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_FALLECIDO));
+                    bean.setHashCausaNovedad(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_FALLECIDO));
+                    break;
+                case AfiliadosBean.ESTADO_AFILIACION_RETIRADO:
+                    bean.setListaCausaNovedad(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_RETIRO));
+                    bean.setHashCausaNovedad(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_RETIRO));
+                    break;
+                case AfiliadosBean.ESTADO_AFILIACION_SUSPENDIDO:
+                    bean.setListaCausaNovedad(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_SUSPENSION));
+                    bean.setHashCausaNovedad(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_SUSPENSION));
+                    break;
+                default:
+                    bean.setListaCausaNovedad(new ArrayList<>());
+                    bean.setHashCausaNovedad(new HashMap<>());
+                    break;
+            }
+        } catch ( Exception e) {
+            bean.addError(e.getMessage());
+        }
+        
     }
 
 }

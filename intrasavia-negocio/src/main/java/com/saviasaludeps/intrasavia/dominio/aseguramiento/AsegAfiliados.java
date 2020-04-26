@@ -41,16 +41,16 @@ public class AsegAfiliados extends Auditoria {
     private String parentescoCotizante;
     private Boolean autorizaEnvioSms;
     private Boolean autorizaEnvioEmail;
-    private Integer telefonoFijo;
-    private Integer telefonoMovil;
+    private String telefonoFijo;
+    private String telefonoMovil;
     private String email;
     private String zona;
     private String direccionResidencia;
     private String barrio;
     private String regimen;
     private String nivelSisben;
-    private Short puntajeSisben;
-    private Integer fichaSisben;
+    private Double puntajeSisben;
+    private String fichaSisben;
     private Date fechaSisben;
     private String categoriaIbc;
     private Boolean tienePortabilidad;
@@ -102,6 +102,8 @@ public class AsegAfiliados extends Auditoria {
     private String direccionOrd2;
     private String direccionPlaca2;
     private String direccionDescripcion;
+    private String observacionNovedad;
+    private Date fechaNovedad;
 
     public AsegAfiliados() {
     }
@@ -352,19 +354,19 @@ public class AsegAfiliados extends Auditoria {
         this.autorizaEnvioEmail = autorizaEnvioEmail;
     }
 
-    public Integer getTelefonoFijo() {
+    public String getTelefonoFijo() {
         return telefonoFijo;
     }
 
-    public void setTelefonoFijo(Integer telefonoFijo) {
+    public void setTelefonoFijo(String telefonoFijo) {
         this.telefonoFijo = telefonoFijo;
     }
 
-    public Integer getTelefonoMovil() {
+    public String getTelefonoMovil() {
         return telefonoMovil;
     }
 
-    public void setTelefonoMovil(Integer telefonoMovil) {
+    public void setTelefonoMovil(String telefonoMovil) {
         this.telefonoMovil = telefonoMovil;
     }
 
@@ -416,19 +418,19 @@ public class AsegAfiliados extends Auditoria {
         this.nivelSisben = nivelSisben;
     }
 
-    public Short getPuntajeSisben() {
+    public Double getPuntajeSisben() {
         return puntajeSisben;
     }
 
-    public void setPuntajeSisben(Short puntajeSisben) {
+    public void setPuntajeSisben(Double puntajeSisben) {
         this.puntajeSisben = puntajeSisben;
     }
 
-    public Integer getFichaSisben() {
+    public String getFichaSisben() {
         return fichaSisben;
     }
 
-    public void setFichaSisben(Integer fichaSisben) {
+    public void setFichaSisben(String fichaSisben) {
         this.fichaSisben = fichaSisben;
     }
 
@@ -700,14 +702,6 @@ public class AsegAfiliados extends Auditoria {
         this.asegReporteNovedadesList = asegReporteNovedadesList;
     }
 
-    public CntPrestadorSedes getPrimariaPrestadorSedesId() {
-        return primariaPrestadorSedesId;
-    }
-
-    public void setPrimariaPrestadorSedesId(CntPrestadorSedes primariaPrestadorSedesId) {
-        this.primariaPrestadorSedesId = primariaPrestadorSedesId;
-    }
-
     public CntPrestadorSedes getPortabilidadPrestadorSedesId() {
         return portabilidadPrestadorSedesId;
     }
@@ -891,6 +885,48 @@ public class AsegAfiliados extends Auditoria {
      */
     public void setDireccionDescripcion(String direccionDescripcion) {
         this.direccionDescripcion = direccionDescripcion;
+    }
+
+    /**
+     * @return the observacionNovedad
+     */
+    public String getObservacionNovedad() {
+        return observacionNovedad;
+    }
+
+    /**
+     * @param observacionNovedad the observacionNovedad to set
+     */
+    public void setObservacionNovedad(String observacionNovedad) {
+        this.observacionNovedad = observacionNovedad;
+    }
+
+    /**
+     * @return the fechaNovedad
+     */
+    public Date getFechaNovedad() {
+        return fechaNovedad;
+    }
+
+    /**
+     * @param fechaNovedad the fechaNovedad to set
+     */
+    public void setFechaNovedad(Date fechaNovedad) {
+        this.fechaNovedad = fechaNovedad;
+    }
+
+    /**
+     * @return the primariaPrestadorSedesId
+     */
+    public CntPrestadorSedes getPrimariaPrestadorSedesId() {
+        return primariaPrestadorSedesId;
+    }
+
+    /**
+     * @param primariaPrestadorSedesId the primariaPrestadorSedesId to set
+     */
+    public void setPrimariaPrestadorSedesId(CntPrestadorSedes primariaPrestadorSedesId) {
+        this.primariaPrestadorSedesId = primariaPrestadorSedesId;
     }
     
 }

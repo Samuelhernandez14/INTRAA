@@ -380,16 +380,24 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         obj.setParentescoCotizante(per.getParentescoCotizante());
         obj.setAutorizaEnvioSms(per.getAutorizaEnvioSms());
         obj.setAutorizaEnvioEmail(per.getAutorizaEnvioEmail());
-        obj.setTelefonoFijo(per.getTelefonoFijo());
-        obj.setTelefonoMovil(per.getTelefonoMovil());
+        if (per.getTelefonoFijo() != null) {
+                obj.setTelefonoFijo(per.getTelefonoFijo().toString());
+        }
+        if (per.getTelefonoMovil() != null) {
+                obj.setTelefonoMovil(per.getTelefonoMovil().toString());
+        }
         obj.setEmail(per.getEmail());
         obj.setZona(per.getZona());
         obj.setDireccionResidencia(per.getDireccionResidencia());
         obj.setBarrio(per.getBarrio());
         obj.setRegimen(per.getRegimen());
         obj.setNivelSisben(per.getNivelSisben());
-        obj.setPuntajeSisben(per.getPuntajeSisben());
-        obj.setFichaSisben(per.getFichaSisben());
+        if (per.getPuntajeSisben() != null) {
+            obj.setPuntajeSisben(per.getPuntajeSisben().doubleValue());
+        }
+        if (per.getFichaSisben() != null) {
+                obj.setFichaSisben(per.getFichaSisben().toString());
+        }
         obj.setFechaSisben(per.getFechaSisben());
         obj.setCategoriaIbc(per.getCategoriaIbc());
         obj.setTienePortabilidad(per.getTienePortabilidad());
@@ -492,16 +500,33 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         per.setParentescoCotizante(obj.getParentescoCotizante());
         per.setAutorizaEnvioSms(obj.getAutorizaEnvioSms());
         per.setAutorizaEnvioEmail(obj.getAutorizaEnvioEmail());
-        per.setTelefonoFijo(obj.getTelefonoFijo());
-        per.setTelefonoMovil(obj.getTelefonoMovil());
+        if (obj.getTelefonoFijo() != null && !obj.getTelefonoFijo().trim().equals("")) {
+            try {
+            per.setTelefonoFijo(Integer.valueOf(obj.getTelefonoFijo()));
+            } catch (Exception e) {
+            }
+        }
+        if (obj.getTelefonoMovil() != null && !obj.getTelefonoMovil().trim().equals("")) {
+            try {
+            per.setTelefonoMovil(Integer.valueOf(obj.getTelefonoMovil()));
+            } catch (Exception e) {
+            }
+        }
         per.setEmail(obj.getEmail());
         per.setZona(obj.getZona());
         per.setDireccionResidencia(obj.getDireccionResidencia());
         per.setBarrio(obj.getBarrio());
         per.setRegimen(obj.getRegimen());
         per.setNivelSisben(obj.getNivelSisben());
-        per.setPuntajeSisben(obj.getPuntajeSisben());
-        per.setFichaSisben(obj.getFichaSisben());
+        if (obj.getPuntajeSisben() != null) {
+            per.setPuntajeSisben(obj.getPuntajeSisben().shortValue());
+        }
+        if (obj.getFichaSisben() != null && !obj.getFichaSisben().trim().equals("")) {
+            try {
+            per.setFichaSisben(Integer.valueOf(obj.getFichaSisben()));
+            } catch (Exception e) {
+            }
+        }
         per.setFechaSisben(obj.getFechaSisben());
         per.setCategoriaIbc(obj.getCategoriaIbc());
         per.setTienePortabilidad(obj.getTienePortabilidad());
