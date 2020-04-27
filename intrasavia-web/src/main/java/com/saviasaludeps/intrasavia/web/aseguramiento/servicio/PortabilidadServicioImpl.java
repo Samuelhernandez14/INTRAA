@@ -146,10 +146,10 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
                     bean.addError("El afiliado con número de documento " + asegAfiliados.getNumeroDocumento() + ", no se encuentra en estado activo.");
                 }
 
-                if (!asegAfiliados.getRegimen().equals(PortabilidadBean.IDENTIFICADOR_REGIMEN_SUBSIDIADO)) {
-                    validado = false;
-                    bean.addError("El afiliado con número de documento " + asegAfiliados.getNumeroDocumento() + ", no es regimen Subsidiado");
-                }
+//                if (!asegAfiliados.getRegimen().equals(PortabilidadBean.IDENTIFICADOR_REGIMEN_SUBSIDIADO)) {
+//                    validado = false;
+//                    bean.addError("El afiliado con número de documento " + asegAfiliados.getNumeroDocumento() + ", no es regimen Subsidiado");
+//                }
 
                 List<AsegPortabilidad> listPortabilidad = getPortabilidadRemoto().consultarPorAfiliado(asegAfiliados.getId());
                 if (listPortabilidad.size() != 0) {

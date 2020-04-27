@@ -13,6 +13,7 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.PortabilidadServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import com.saviasaludeps.intrasavia.web.utilidades.Util;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -393,6 +394,23 @@ public class PortabilidadBean extends Url {
             return "";
         }
     }
+    
+    public String getEstadoAfiliacion(int id) {
+        try{
+            String estado = "";
+            
+            for (Maestro item : listaEstadosAfiliacion) {
+                if (item.getId().intValue() == id) {
+                    estado = item.getDescripcion();
+                    break;
+                }
+            }
+            
+            return estado;
+        }catch(Exception e){
+            return "";
+        }
+    }
 
     public String getUbicacionMunicipio(int id) {
         String ubicacionStr = "";
@@ -429,6 +447,14 @@ public class PortabilidadBean extends Url {
     public String getOrigenPortabilidad(Integer id) {
         try {
             return hashOrigenPortabilidad.get(id);
+        } catch (Exception e) {
+            return "";
+        }
+    }
+    
+    public String getFechaString(Date fecha) {
+        try {
+            return Util.fechaDateAString(fecha);
         } catch (Exception e) {
             return "";
         }
