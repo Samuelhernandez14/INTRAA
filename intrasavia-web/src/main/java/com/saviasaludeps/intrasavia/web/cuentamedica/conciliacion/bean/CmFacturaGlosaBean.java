@@ -58,6 +58,7 @@ public final class CmFacturaGlosaBean extends Url {
 
     public static int TIPO_CAMPO_VALOR_PAGADO_EPS = 1;
     
+    public static final char ACCION_VER_FACTURA = 'T';
     public static final char ACCION_LISTAR_GLOSA_RESPUESTA = 'U';
     public static final char ACCION_LISTAR_RESPUESTA_DETALLES = 'W';
     public static final char ACCION_LISTAR_DETALLES = 'X';
@@ -274,27 +275,30 @@ public final class CmFacturaGlosaBean extends Url {
     }
     
     public void refrescarDetalles() {
-        super.setAccion(ACCION_LISTAR_DETALLES);
+        super.setAccion(ACCION_VER);
+        super.setDoAccion(ACCION_LISTAR_DETALLES);
         getCmFacturaGlosaServicio().Accion(this);
         procesoFinal();
     }
     
     public void refrescarGlosaRespuesta() {
-        super.setAccion(ACCION_LISTAR_GLOSA_RESPUESTA);
+        super.setAccion(ACCION_VER);
+        super.setDoAccion(ACCION_LISTAR_GLOSA_RESPUESTA);
         getCmFacturaGlosaServicio().Accion(this);
         procesoFinal();
     }
     
     public void refrescarGlosaRespuestaDetalle() {
-        super.setAccion(ACCION_LISTAR_RESPUESTA_DETALLES);
+        super.setAccion(ACCION_VER);
+        super.setDoAccion(ACCION_LISTAR_RESPUESTA_DETALLES);
         getCmFacturaGlosaServicio().Accion(this);
         procesoFinal();
     }
     
     public void verFactura(int _idFactura) {
         getObjeto().setId(_idFactura);
-        super.setAccion(ACCION_ADICIONAL_1);
-        super.setDoAccion(ACCION_VER);
+        super.setAccion(ACCION_VER);
+        super.setDoAccion(ACCION_VER_FACTURA);
         super.getParamConsulta().setParametroConsulta3(_idFactura);
         getCmFacturaGlosaServicio().Accion(this);
         inicializarTableDetalles( );
@@ -307,7 +311,7 @@ public final class CmFacturaGlosaBean extends Url {
     public void verGestionarGlosas(int _idFactura) {
         getObjeto().setId(_idFactura); 
         super.getParamConsulta().setParametroConsulta3(_idFactura);
-        super.setAccion(ACCION_ADICIONAL_2);
+        super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_VER);
         setSeleccionarTodosDetalles(false);
         getCmFacturaGlosaServicio().Accion(this);
@@ -323,7 +327,8 @@ public final class CmFacturaGlosaBean extends Url {
     
     public void verRespuestaDestallesGlosa(int _idGlosaRespuesta) {
         super.getParamConsulta().setParametroConsulta4(_idGlosaRespuesta);
-        super.setAccion(ACCION_LISTAR_RESPUESTA_DETALLES);
+        super.setAccion(ACCION_VER);
+        super.setDoAccion(ACCION_LISTAR_RESPUESTA_DETALLES);
         getCmFacturaGlosaServicio().Accion(this);
         inicializarTablaGlosaRespuestaDetalles( );
         RequestContext.getCurrentInstance().reset("frmVerGlosaRespuesas");
@@ -390,7 +395,7 @@ public final class CmFacturaGlosaBean extends Url {
     }
  
     private void actualizaBloqueoFactura( boolean bloquear) {
-        super.setAccion(ACCION_ADICIONAL_2);
+        super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_MODIFICAR);
         String usuarioGestiona =  this.getConexion().getUsuario().getUsuario() +
                                            " (" + getConexion().getUsuario().getNombre() + ")" ;
@@ -441,7 +446,7 @@ public final class CmFacturaGlosaBean extends Url {
          }
          
          if (validacionProceso) {
-             super.setAccion(ACCION_ADICIONAL_2);
+             super.setAccion(ACCION_ADICIONAL_1);
              super.setDoAccion(ACCION_GUARDAR);
              getCmFacturaGlosaServicio().Accion(this);
          }
@@ -557,15 +562,6 @@ public final class CmFacturaGlosaBean extends Url {
                     break;
                 case Url.ACCION_ADICIONAL_1:
                     switch (getDoAccion()) {
-                            case Url.ACCION_VER:
-                            crearLog("Ver facturas", "Ver factura");
-                            break;
-                        case Url.ACCION_CREAR:
-                            crearLog("Crear Gestión", "Creación de Registro");
-                            break;
-                    }
-                 case Url.ACCION_ADICIONAL_2:
-                    switch (getDoAccion()) {
                         case Url.ACCION_VER:
                             crearLog("Ver facturas", "Ver factura");
                             break;
@@ -573,6 +569,8 @@ public final class CmFacturaGlosaBean extends Url {
                             crearLog("Guardar Respuseta Glosa", "Guardar glosa");
                             break;
                     }
+                    break;
+                 case Url.ACCION_ADICIONAL_2:
                     break;
             }
         }
