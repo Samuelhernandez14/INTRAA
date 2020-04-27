@@ -160,7 +160,9 @@
                                         return false;
                                     }"  onchange="PF('tablaWidgetFacturas').filter()" />
                         </f:facet>
-                        <h:outputText value="#{obj.valorFactura}" title="#{obj.valorFactura}"/>
+                        <h:outputText value="#{obj.valorFactura}" title="#{obj.valorFactura}">
+                         <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                        </h:outputText>
                     </p:column>
                     
                     <p:column width="120" headerText="Valor inicial glosa" sortBy="#{obj.valorInicialGlosa}" filterBy="#{obj.valorInicialGlosa}">
@@ -170,8 +172,23 @@
                                         return false;
                                     }"  onchange="PF('tablaWidgetFacturas').filter()" />
                         </f:facet>
-                        <h:outputText value="#{obj.valorInicialGlosa}" title="#{obj.valorInicialGlosa}"/>
+                        <h:outputText value="#{obj.valorInicialGlosa}" title="#{obj.valorInicialGlosa}">
+                             <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                        </h:outputText>
                     </p:column>
+                    
+                     <p:column width="120" headerText="Valor pendiente actual" sortBy="#{obj.valorPendienteActual}" filterBy="#{obj.valorPendienteActual}">
+                        <f:facet name="filter">
+                            <p:inputText label="Valor pendiente actual" maxlength="24" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.valorPendienteActual}" title="#{obj.valorPendienteActual}">
+                         <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                        </h:outputText>
+                    </p:column>
+                    
                     
                     
                     <p:column width="120" headerText="MultiUsuario" filterBy="#{obj.multiUsuario}">
