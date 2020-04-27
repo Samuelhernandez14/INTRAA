@@ -69,6 +69,20 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                     listar(bean);
                     break;
                 case Url.ACCION_VER:
+                      switch (bean.getDoAccion()) {
+                          case CmFacturaConciliacionBean.ACCION_VER_FACTURA:
+                              ver(bean);
+                            break;
+                           case CmFacturaConciliacionBean.ACCION_LISTAR_DETALLES:
+                              listarDetalles(bean);
+                            break;
+                          case CmFacturaConciliacionBean.ACCION_LISTAR_GLOSA_RESPUESTA:
+                              listarGlosaRespuesta(bean);
+                              break;
+                          case CmFacturaConciliacionBean.ACCION_LISTAR_RESPUESTA_DETALLES:
+                              listarGlosaRespuestaDetalles(bean);
+                              break;
+                    }
                     break;
                 case Url.ACCION_CREAR:          
                     break;
@@ -80,31 +94,17 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                     break;
                 case Url.ACCION_BORRAR:
                     break;
-                case CmFacturaConciliacionBean.ACCION_LISTAR_GLOSA_RESPUESTA:
-                    listarGlosaRespuesta(bean);
-                    break;
-                case CmFacturaConciliacionBean.ACCION_LISTAR_RESPUESTA_DETALLES:
-                    listarGlosaRespuestaDetalles(bean);
-                    break;
                  case Url.ACCION_ADICIONAL_1:   
-                    switch (bean.getDoAccion()) {
-                          case Url.ACCION_VER:
-                              ver(bean);
-                            break;
-                            case Url.ACCION_LISTAR:
-                              listarDetalles(bean);
-                            break;
-                    }
+                     switch (bean.getDoAccion()) {
+                         case Url.ACCION_GUARDAR:
+                             guardarConciliacionRespuesta(bean);
+                             break;
+                         case Url.ACCION_MODIFICAR:
+                             actualizarBloqueoFacturas(bean);
+                             break;
+                     }
                     break;
                 case Url.ACCION_ADICIONAL_2:
-                    switch (bean.getDoAccion()) {
-                        case Url.ACCION_GUARDAR:    
-                              guardarConciliacionRespuesta(bean);
-                            break;
-                            case Url.ACCION_MODIFICAR:    
-                              actualizarBloqueoFacturas(bean);
-                            break;    
-                    }
                     break;
                 case Url.ACCION_ADICIONAL_3:
                     break;
@@ -355,9 +355,11 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
         try {
             for (CmFactura cmFactura : bean.getRegistrosFacturaSelected()) {
                 CmFactura facturaActual = getCmFacturaConciliacionRemoto().consultar(cmFactura.getId());
-                if (!facturaActual.getUsuarioGestiona().equals(bean.getParamConsulta().getParametroConsulta6()) &&
+                if (     facturaActual.getUsuarioGestiona() != null && (
+                         !facturaActual.getUsuarioGestiona().equals(bean.getParamConsulta().getParametroConsulta6()) &&
                          !facturaActual.getUsuarioGestiona().equals("") &&  
                          !facturaActual.getUsuarioGestiona().equals("NULL")
+                        )
                     ) {
                     facturaPermitida = false;
                     bean.addError("La Factura de id " + facturaActual.getId() + " y número de radicado " + facturaActual.getNumeroRadicado() + ", esta bloqueda por el usuario : " + facturaActual.getUsuarioGestiona());

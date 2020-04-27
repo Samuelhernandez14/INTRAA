@@ -288,8 +288,10 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
         boolean facturaPermitida = false;
         try {
             CmFactura facturaActual = getCmFacturaGlosaRemoto().consultar(bean.getObjeto().getId());
-            if (facturaActual.getUsuarioGestiona().equals(bean.getParamConsulta().getParametroConsulta6()) || 
-                    (facturaActual.getUsuarioGestiona().equals("") || facturaActual.getUsuarioGestiona().equals("NULL"))
+            if ( facturaActual.getUsuarioGestiona()== null || (
+                   facturaActual.getUsuarioGestiona().equals(bean.getParamConsulta().getParametroConsulta6()) || 
+                  (facturaActual.getUsuarioGestiona().equals("") || facturaActual.getUsuarioGestiona().equals("NULL"))
+                 )
                ) {
                 facturaPermitida = true;
             }else{
