@@ -18,6 +18,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.EncuestaRemoto;
+import com.saviasaludeps.intrasavia.negocio.aseguramiento.NovedadAfiliadoRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.PortabilidadRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.PrestadoresRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.TrasladoRemoto;
@@ -59,6 +60,10 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     private EncuestaRemoto getEncuestaRemoto() throws Exception {
         return (EncuestaRemoto) RemotoEJB.getEJBRemoto("EncuestaServicio", EncuestaRemoto.class.getName());
     }
+    
+    private NovedadAfiliadoRemoto getNovedadAfiliadoRemoto() throws Exception {
+        return (NovedadAfiliadoRemoto) RemotoEJB.getEJBRemoto("NovedadAfiliadoServicio", NovedadAfiliadoRemoto.class.getName());
+    }
 
     @Override
     public void Accion(AfiliadosBean bean) {
@@ -86,10 +91,9 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                     borrar(bean);
                     break;
                 case Url.ACCION_ADICIONAL_1:
-                    ver(bean);
+                    verHistorialNovedades(bean);
                     break;
                 case Url.ACCION_ADICIONAL_2:
-                    verHistorialNovedades(bean);
                     break;
                 case Url.ACCION_ADICIONAL_3:
                     break;
@@ -125,8 +129,8 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     
      private void verHistorialNovedades(AfiliadosBean bean) {
         try {
-            asignarParametroConsultaHistorialNovedad( bean );
-            //bean.setListaHistorialNovedad(getAfiliadoRemoto().consultarHistorialNovedad(bean.getParamConsulta()));
+            bean.getParamConsulta().setCantidadRegistros(getNovedadAfiliadoRemoto().consultarCantidadLista(bean.getParamConsulta()));
+            bean.setListaHistorialNovedad(getNovedadAfiliadoRemoto().consultarLista(bean.getParamConsulta()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

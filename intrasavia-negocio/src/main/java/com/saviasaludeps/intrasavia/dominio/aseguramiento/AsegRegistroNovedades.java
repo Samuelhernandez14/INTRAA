@@ -22,6 +22,7 @@ public class AsegRegistroNovedades extends Auditoria {
     private Date fechaMarcacion;
     private String maeEstadoNovedad;
     private String observacion;
+    private Integer sincronizado;
     private String usuarioCrea;
     private Date fechaHoraCrea;
     private String terminalCrea;
@@ -218,6 +219,20 @@ public class AsegRegistroNovedades extends Auditoria {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.AsegRegistroNovedades[ id=" + id + " ]";
+    }
+
+    /**
+     * @return the sincronizado
+     */
+    public Integer getSincronizado() {
+        return sincronizado;
+    }
+
+    /**
+     * @param sincronizado the sincronizado to set
+     */
+    public void setSincronizado(Integer sincronizado) {
+        this.sincronizado = sincronizado;
     }
     
 }

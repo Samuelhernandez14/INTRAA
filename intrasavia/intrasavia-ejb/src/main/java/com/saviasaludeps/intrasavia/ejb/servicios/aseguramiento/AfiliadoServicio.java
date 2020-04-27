@@ -18,6 +18,7 @@ import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
+import java.math.BigDecimal;
 
 /**
  *
@@ -391,9 +392,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         if (per.getPuntajeSisben() != null) {
             obj.setPuntajeSisben(per.getPuntajeSisben().doubleValue());
         }
-        if (per.getFichaSisben() != null) {
-                obj.setFichaSisben(per.getFichaSisben().toString());
-        }
+        obj.setFichaSisben(per.getFichaSisben());
         obj.setFechaSisben(per.getFechaSisben());
         obj.setCategoriaIbc(per.getCategoriaIbc());
         obj.setTienePortabilidad(per.getTienePortabilidad());
@@ -421,7 +420,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         obj.setUsuarioCrea(per.getUsuarioCrea());
         obj.setFechaHoraCrea(per.getFechaHoraCrea());
         obj.setTerminalCrea(per.getTerminalCrea());
-        obj.setUsuarioModifica(per.getTerminalModifica());
+        obj.setUsuarioModifica(per.getUsuarioModifica());
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
         obj.setTerminalModifica(per.getTerminalModifica());
         if(per.getPrimariaCntPrestadorSedesId() != null) {
@@ -505,14 +504,10 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         per.setRegimen(obj.getRegimen());
         per.setNivelSisben(obj.getNivelSisben());
         if (obj.getPuntajeSisben() != null) {
-            per.setPuntajeSisben(obj.getPuntajeSisben().shortValue());
+            //per.setPuntajeSisben(obj.getPuntajeSisben().floatValue());
+            per.setPuntajeSisben(new BigDecimal(obj.getPuntajeSisben()));
         }
-        if (obj.getFichaSisben() != null && !obj.getFichaSisben().trim().equals("")) {
-            try {
-            per.setFichaSisben(Integer.valueOf(obj.getFichaSisben()));
-            } catch (Exception e) {
-            }
-        }
+        per.setFichaSisben(obj.getFichaSisben());
         per.setFechaSisben(obj.getFechaSisben());
         per.setCategoriaIbc(obj.getCategoriaIbc());
         per.setTienePortabilidad(obj.getTienePortabilidad());
