@@ -16,6 +16,7 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.Lob;
 import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
@@ -98,6 +99,7 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "AsegAfiliados.findByMaeAfpId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeAfpId = :maeAfpId"),
     @NamedQuery(name = "AsegAfiliados.findByMaeCajaCompensacionId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeCajaCompensacionId = :maeCajaCompensacionId"),
     @NamedQuery(name = "AsegAfiliados.findBySincronizado", query = "SELECT a FROM AsegAfiliados a WHERE a.sincronizado = :sincronizado"),
+    @NamedQuery(name = "AsegAfiliados.findByObservacion", query = "SELECT a FROM AsegAfiliados a WHERE a.observacion = :observacion"),
     @NamedQuery(name = "AsegAfiliados.findByUsuarioCrea", query = "SELECT a FROM AsegAfiliados a WHERE a.usuarioCrea = :usuarioCrea"),
     @NamedQuery(name = "AsegAfiliados.findByFechaHoraCrea", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaHoraCrea = :fechaHoraCrea"),
     @NamedQuery(name = "AsegAfiliados.findByTerminalCrea", query = "SELECT a FROM AsegAfiliados a WHERE a.terminalCrea = :terminalCrea"),
@@ -204,10 +206,12 @@ public class AsegAfiliados implements Serializable {
     private Boolean autorizaEnvioSms;
     @Column(name = "autoriza_envio_email")
     private Boolean autorizaEnvioEmail;
+    @Size(max = 16)
     @Column(name = "telefono_fijo")
-    private Integer telefonoFijo;
+    private String telefonoFijo;
+    @Size(max = 16)
     @Column(name = "telefono_movil")
-    private Integer telefonoMovil;
+    private String telefonoMovil;
     // @Pattern(regexp="[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?", message="Invalid email")//if the field contains email address consider using this annotation to enforce field validation
     @Size(max = 512)
     @Column(name = "email")
@@ -315,6 +319,13 @@ public class AsegAfiliados implements Serializable {
     private Integer maeCajaCompensacionId;
     @Column(name = "sincronizado")
     private Integer sincronizado;
+    @Size(max = 1024)
+    @Column(name = "observacion")
+    private String observacion;
+    @Lob
+    @Size(max = 2147483647)
+    @Column(name = "historico_afiliado")
+    private String historicoAfiliado;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 64)
@@ -341,8 +352,6 @@ public class AsegAfiliados implements Serializable {
     private String terminalModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
     private List<AsegPortabilidad> asegPortabilidadList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
-    private List<AsegReporteNovedades> asegReporteNovedadesList;
     @JoinColumn(name = "primaria_cnt_prestador_sedes_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private CntPrestadorSedes primariaCntPrestadorSedesId;
@@ -355,12 +364,6 @@ public class AsegAfiliados implements Serializable {
     @JoinColumn(name = "afiliacion_ubicaciones_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Ubicaciones afiliacionUbicacionesId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
-    private List<AsegRadicadoNovedades> asegRadicadoNovedadesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
-    private List<AsegTabulacionEncuestas> asegTabulacionEncuestasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
-    private List<AsegTraslados> asegTrasladosList;
 
     public AsegAfiliados() {
     }
@@ -607,19 +610,19 @@ public class AsegAfiliados implements Serializable {
         this.autorizaEnvioEmail = autorizaEnvioEmail;
     }
 
-    public Integer getTelefonoFijo() {
+    public String getTelefonoFijo() {
         return telefonoFijo;
     }
 
-    public void setTelefonoFijo(Integer telefonoFijo) {
+    public void setTelefonoFijo(String telefonoFijo) {
         this.telefonoFijo = telefonoFijo;
     }
 
-    public Integer getTelefonoMovil() {
+    public String getTelefonoMovil() {
         return telefonoMovil;
     }
 
-    public void setTelefonoMovil(Integer telefonoMovil) {
+    public void setTelefonoMovil(String telefonoMovil) {
         this.telefonoMovil = telefonoMovil;
     }
 
@@ -887,6 +890,22 @@ public class AsegAfiliados implements Serializable {
         this.sincronizado = sincronizado;
     }
 
+    public String getObservacion() {
+        return observacion;
+    }
+
+    public void setObservacion(String observacion) {
+        this.observacion = observacion;
+    }
+
+    public String getHistoricoAfiliado() {
+        return historicoAfiliado;
+    }
+
+    public void setHistoricoAfiliado(String historicoAfiliado) {
+        this.historicoAfiliado = historicoAfiliado;
+    }
+
     public String getUsuarioCrea() {
         return usuarioCrea;
     }
@@ -944,15 +963,6 @@ public class AsegAfiliados implements Serializable {
         this.asegPortabilidadList = asegPortabilidadList;
     }
 
-    @XmlTransient
-    public List<AsegReporteNovedades> getAsegReporteNovedadesList() {
-        return asegReporteNovedadesList;
-    }
-
-    public void setAsegReporteNovedadesList(List<AsegReporteNovedades> asegReporteNovedadesList) {
-        this.asegReporteNovedadesList = asegReporteNovedadesList;
-    }
-
     public CntPrestadorSedes getPrimariaCntPrestadorSedesId() {
         return primariaCntPrestadorSedesId;
     }
@@ -983,33 +993,6 @@ public class AsegAfiliados implements Serializable {
 
     public void setAfiliacionUbicacionesId(Ubicaciones afiliacionUbicacionesId) {
         this.afiliacionUbicacionesId = afiliacionUbicacionesId;
-    }
-
-    @XmlTransient
-    public List<AsegRadicadoNovedades> getAsegRadicadoNovedadesList() {
-        return asegRadicadoNovedadesList;
-    }
-
-    public void setAsegRadicadoNovedadesList(List<AsegRadicadoNovedades> asegRadicadoNovedadesList) {
-        this.asegRadicadoNovedadesList = asegRadicadoNovedadesList;
-    }
-
-    @XmlTransient
-    public List<AsegTabulacionEncuestas> getAsegTabulacionEncuestasList() {
-        return asegTabulacionEncuestasList;
-    }
-
-    public void setAsegTabulacionEncuestasList(List<AsegTabulacionEncuestas> asegTabulacionEncuestasList) {
-        this.asegTabulacionEncuestasList = asegTabulacionEncuestasList;
-    }
-
-    @XmlTransient
-    public List<AsegTraslados> getAsegTrasladosList() {
-        return asegTrasladosList;
-    }
-
-    public void setAsegTrasladosList(List<AsegTraslados> asegTrasladosList) {
-        this.asegTrasladosList = asegTrasladosList;
     }
 
     @Override

@@ -380,12 +380,8 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         obj.setParentescoCotizante(per.getParentescoCotizante());
         obj.setAutorizaEnvioSms(per.getAutorizaEnvioSms());
         obj.setAutorizaEnvioEmail(per.getAutorizaEnvioEmail());
-        if (per.getTelefonoFijo() != null) {
-                obj.setTelefonoFijo(per.getTelefonoFijo().toString());
-        }
-        if (per.getTelefonoMovil() != null) {
-                obj.setTelefonoMovil(per.getTelefonoMovil().toString());
-        }
+        obj.setTelefonoFijo(per.getTelefonoFijo());
+        obj.setTelefonoMovil(per.getTelefonoMovil());
         obj.setEmail(per.getEmail());
         obj.setZona(per.getZona());
         obj.setDireccionResidencia(per.getDireccionResidencia());
@@ -500,18 +496,8 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         per.setParentescoCotizante(obj.getParentescoCotizante());
         per.setAutorizaEnvioSms(obj.getAutorizaEnvioSms());
         per.setAutorizaEnvioEmail(obj.getAutorizaEnvioEmail());
-        if (obj.getTelefonoFijo() != null && !obj.getTelefonoFijo().trim().equals("")) {
-            try {
-            per.setTelefonoFijo(Integer.valueOf(obj.getTelefonoFijo()));
-            } catch (Exception e) {
-            }
-        }
-        if (obj.getTelefonoMovil() != null && !obj.getTelefonoMovil().trim().equals("")) {
-            try {
-            per.setTelefonoMovil(Integer.valueOf(obj.getTelefonoMovil()));
-            } catch (Exception e) {
-            }
-        }
+        per.setTelefonoFijo(obj.getTelefonoFijo());
+        per.setTelefonoMovil(obj.getTelefonoMovil());
         per.setEmail(obj.getEmail());
         per.setZona(obj.getZona());
         per.setDireccionResidencia(obj.getDireccionResidencia());

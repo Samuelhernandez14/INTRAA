@@ -90,14 +90,10 @@ public class AsegPortabilidad implements Serializable {
     @Size(min = 1, max = 256)
     @Column(name = "direccion")
     private String direccion;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 10)
+    @Size(max = 16)
     @Column(name = "telefono_contacto")
     private String telefonoContacto;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 10)
+    @Size(max = 16)
     @Column(name = "telefono_contacto_2")
     private String telefonoContacto2;
     @Lob
@@ -162,7 +158,7 @@ public class AsegPortabilidad implements Serializable {
         this.id = id;
     }
 
-    public AsegPortabilidad(Integer id, Date periodoInicial, Date periodoFinal, String origenSolicitud, String tipoPortabilidad, String estadoPortabilidad, String direccion, String telefonoContacto, String telefonoContacto2, String usuarioCrea, Date fechaHoraCrea, String terminalCrea) {
+    public AsegPortabilidad(Integer id, Date periodoInicial, Date periodoFinal, String origenSolicitud, String tipoPortabilidad, String estadoPortabilidad, String direccion, String usuarioCrea, Date fechaHoraCrea, String terminalCrea) {
         this.id = id;
         this.periodoInicial = periodoInicial;
         this.periodoFinal = periodoFinal;
@@ -170,8 +166,6 @@ public class AsegPortabilidad implements Serializable {
         this.tipoPortabilidad = tipoPortabilidad;
         this.estadoPortabilidad = estadoPortabilidad;
         this.direccion = direccion;
-        this.telefonoContacto = telefonoContacto;
-        this.telefonoContacto2 = telefonoContacto2;
         this.usuarioCrea = usuarioCrea;
         this.fechaHoraCrea = fechaHoraCrea;
         this.terminalCrea = terminalCrea;
