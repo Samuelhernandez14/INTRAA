@@ -59,6 +59,20 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                     listar(bean);
                     break;
                 case Url.ACCION_VER:
+                      switch (bean.getDoAccion()) {
+                          case CmFacturaGlosaBean.ACCION_VER_FACTURA:
+                               verFactura(bean);
+                            break;
+                           case CmFacturaGlosaBean.ACCION_LISTAR_DETALLES:
+                              listarDetalles(bean);
+                            break;
+                          case CmFacturaGlosaBean.ACCION_LISTAR_GLOSA_RESPUESTA:
+                              listarGlosaRespuesta(bean);
+                              break;
+                          case CmFacturaGlosaBean.ACCION_LISTAR_RESPUESTA_DETALLES:
+                              listarGlosaRespuestaDetalles(bean);
+                              break;
+                    }
                     break;
                 case Url.ACCION_CREAR:              
                     break;
@@ -70,23 +84,7 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                     break;
                 case Url.ACCION_BORRAR:
                     break;
-                case CmFacturaGlosaBean.ACCION_LISTAR_GLOSA_RESPUESTA:
-                    listarGlosaRespuesta(bean);
-                    break;
-                case CmFacturaGlosaBean.ACCION_LISTAR_RESPUESTA_DETALLES:
-                    listarGlosaRespuestaDetalles(bean);
-                    break;
-                case CmFacturaGlosaBean.ACCION_LISTAR_DETALLES:
-                    listarDetalles(bean);
-                    break;
-                case Url.ACCION_ADICIONAL_1:   
-                    switch (bean.getDoAccion()) {
-                            case Url.ACCION_VER:
-                              verFactura(bean);
-                            break;
-                    }
-                    break;
-                case Url.ACCION_ADICIONAL_2:
+                case Url.ACCION_ADICIONAL_1:
                     switch (bean.getDoAccion()) {
                         case Url.ACCION_VER:
                               verFactura(bean);
@@ -97,8 +95,6 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                          case Url.ACCION_MODIFICAR:    
                               actualizarBloqueoFactura(bean);
                             break;    
-                            
-             
                     }
                     break;
                 case Url.ACCION_ADICIONAL_3:
