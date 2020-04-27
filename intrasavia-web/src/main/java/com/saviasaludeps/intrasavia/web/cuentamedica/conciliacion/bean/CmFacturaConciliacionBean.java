@@ -57,6 +57,7 @@ public final class CmFacturaConciliacionBean extends Url {
     
     public static int TIPO_CAMPO_VALOR_PAGADO_EPS = 1;
     
+    public static final char ACCION_VER_FACTURA = 'T';
     public static final char ACCION_LISTAR_GLOSA_RESPUESTA = 'U';
     public static final char ACCION_LISTAR_RESPUESTA_DETALLES = 'W';
     public static final char ACCION_LISTAR_DETALLES = 'X';
@@ -268,27 +269,29 @@ public final class CmFacturaConciliacionBean extends Url {
     }
     
     public void refrescarGlosaRespuesta() {
-        super.setAccion(ACCION_LISTAR_GLOSA_RESPUESTA);
+        super.setAccion(ACCION_VER);
+        super.setDoAccion(ACCION_LISTAR_GLOSA_RESPUESTA);
         getCmFacturaConciliacionServicio().Accion(this);
         procesoFinal();
     }
     
     public void refrescarDetalles() {
-        super.setAccion(Url.ACCION_ADICIONAL_1);
-        super.setDoAccion(ACCION_LISTAR);
+        super.setAccion(ACCION_VER);
+        super.setDoAccion(ACCION_LISTAR_DETALLES);
         getCmFacturaConciliacionServicio().Accion(this);
     }
     
      public void refrescarGlosaRespuestaDetalle() {
-        super.setAccion(ACCION_LISTAR_RESPUESTA_DETALLES);
+        super.setAccion(ACCION_VER);
+        super.setDoAccion(ACCION_LISTAR_RESPUESTA_DETALLES);
         getCmFacturaConciliacionServicio().Accion(this);
         procesoFinal();
     }
 
     public void verFactura(int _id) {
         getObjeto().setId(_id);
-        super.setAccion(ACCION_ADICIONAL_1);
-        super.setDoAccion(ACCION_VER);
+        super.setAccion(ACCION_VER);
+        super.setDoAccion(ACCION_VER_FACTURA);
         getCmFacturaConciliacionServicio().Accion(this);
         inicializarTableDetalles(_id);
         inicializarTablaGlosaRespuesta( );
@@ -299,7 +302,8 @@ public final class CmFacturaConciliacionBean extends Url {
     
      public void verRespuestaDestallesGlosa(int _idGlosaRespuesta) {
         super.getParamConsulta().setParametroConsulta4(_idGlosaRespuesta);
-        super.setAccion(ACCION_LISTAR_RESPUESTA_DETALLES);
+        super.setAccion(ACCION_VER);
+        super.setDoAccion(ACCION_LISTAR_RESPUESTA_DETALLES);
         getCmFacturaConciliacionServicio().Accion(this);
         inicializarTablaGlosaRespuestaDetalles( );
         RequestContext.getCurrentInstance().reset("frmVerGlosaRespuesas");
@@ -309,8 +313,8 @@ public final class CmFacturaConciliacionBean extends Url {
     }
     
     public void verGestionarConciliaciones(  ) {
-        
-        super.setAccion(ACCION_ADICIONAL_2);
+
+        super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_LISTAR);
         
         limpiarFormularioResponderConciliacion();
@@ -399,7 +403,7 @@ public final class CmFacturaConciliacionBean extends Url {
                 case Url.ACCION_LISTAR:
                     crearLog(getObjeto().toString());
                     break;
-                case Url.ACCION_ADICIONAL_2:
+                case Url.ACCION_ADICIONAL_1:
                     switch (getDoAccion()) {
                         case Url.ACCION_LISTAR:
                             crearLog("Gestionar", "Lista de Registros a conciliar");
@@ -631,7 +635,7 @@ public final class CmFacturaConciliacionBean extends Url {
          }
          
          if (validacionProceso) {
-             super.setAccion(ACCION_ADICIONAL_2);
+             super.setAccion(ACCION_ADICIONAL_1);
              super.setDoAccion(ACCION_GUARDAR);
              getCmFacturaConciliacionServicio().Accion(this);
          }
@@ -684,7 +688,7 @@ public final class CmFacturaConciliacionBean extends Url {
     }
 
     private void actualizaBloqueoFacturas(boolean bloquear) {
-        super.setAccion(ACCION_ADICIONAL_2);
+        super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_MODIFICAR);
         String usuarioGestiona =  this.getConexion().getUsuario().getUsuario() +
                                            " (" + getConexion().getUsuario().getNombre() + ")" ;
