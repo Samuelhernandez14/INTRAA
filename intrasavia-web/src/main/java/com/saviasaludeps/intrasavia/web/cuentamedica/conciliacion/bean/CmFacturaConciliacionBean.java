@@ -413,8 +413,10 @@ public final class CmFacturaConciliacionBean extends Url {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_VER_FACTURA);
         setSeleccionarTodosDetalles(false);
-        //RequestContext.getCurrentInstance().execute("PF('tablaWidgetDetalles').unselectAllRows();");
         getCmFacturaConciliacionServicio().Accion(this);
+        if(getRegistrosDetallesSelected() != null){
+              getRegistrosDetallesSelected().clear();
+        }
         inicializarTableDetalles( _idFactura);
         inicializarTablaGlosaRespuesta( );
         RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual");
@@ -950,13 +952,13 @@ public final class CmFacturaConciliacionBean extends Url {
         }
     }
     
-    public void cerrarVentanaConciliarRespuesta() {
+    public void cerrarVentanaConciliarRespuestaIndividual() {
         actualizaBloqueoFactura(false);
         setSeleccionarTodosDetalles(false);
+        RequestContext.getCurrentInstance().execute("PF('tablaWidgetDetallesConciliacionIndividual').unselectAllRows();");
         if(this.getMensajes().size() > 0){
         refrescar();
         }else{
-             RequestContext.getCurrentInstance().execute("PF('tablaWidgetDetalles').unselectAllRows();");
              RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual");
         }
     }

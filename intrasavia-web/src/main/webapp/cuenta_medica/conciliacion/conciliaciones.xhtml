@@ -867,7 +867,7 @@
                         <p:panel id="pDetalles" header="Servicios" style="margin-bottom:10px;">   
                              <p:outputLabel value="Seleccionar todos los servicios de la factura : "  />
                             <p:inputSwitch value="#{cmFacturaConciliacionBean.seleccionarTodosDetalles}" onLabel="Si" offLabel="No" >
-                                    <p:ajax onstart="if (PF('tablaWidgetDetalles').getSelectedRowsCount() == 0) PF('tablaWidgetDetalles').selectAllRows(); else PF('tablaWidgetDetalles').unselectAllRows();" />        
+                                    <p:ajax onstart="if (PF('tablaWidgetDetallesConciliacionIndividual').getSelectedRowsCount() == 0) PF('tablaWidgetDetallesConciliacionIndividual').selectAllRows(); else PF('tablaWidgetDetallesConciliacionIndividual').unselectAllRows();" />        
                             </p:inputSwitch>
                            
                             <p:dataTable var="obj" value="#{cmFacturaConciliacionBean.lazyDetalles}" paginator="true"                
@@ -877,15 +877,15 @@
                                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                                              rowsPerPageTemplate="30,50,100,200"  lazy="true"
-                                             widgetVar="tablaWidgetDetalles"
+                                             widgetVar="tablaWidgetDetallesConciliacionIndividual"
                                              scrollable="true"
                                              scrollWidth="100%"
                                              scrollHeight="250"
                                              reflow="true"
-                                             id="tablaDetalles"
+                                             id="tablaDetallesConciliacionIndividual"
                                              rowKey="#{obj.id}" style="margin-top: 10px;">
                                                               
-                              <p:ajax event="page" update="frmVerConciliacionIndividual:tablaDetalles"  listener="#{cmFacturaConciliacionBean.seleccionarTodos}"  />
+                              <p:ajax event="page" update="frmVerConciliacionIndividual:tablaDetallesConciliacionIndividual"  listener="#{cmFacturaConciliacionBean.seleccionarTodos}"  />
                               <p:column selectionMode="multiple" style="text-align: center;"  />
                                         
                               <p:column  headerText="Id descripción" sortBy="#{obj.id}">
@@ -1077,7 +1077,7 @@
             </p:dialog>
             
              <p:dialog header="Ver Conciliar Respuesta" id="dialogoConciliacionIndividualResponder" widgetVar="dialogoConciliacionIndividualResponder" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
-                 <p:ajax event="close" listener="#{cmFacturaConciliacionBean.cerrarVentanaConciliarRespuesta}" />
+                 <p:ajax event="close" listener="#{cmFacturaConciliacionBean.cerrarVentanaConciliarRespuestaIndividual}" />
                  <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmConciliacionIndividualResponder">
                         <p:panel id="pRespuestaGlosas" header="Factura" style="margin-bottom:10px;">
