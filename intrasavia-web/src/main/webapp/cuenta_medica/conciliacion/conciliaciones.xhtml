@@ -65,13 +65,13 @@
                              scrollHeight="250"
                              rowKey="#{obj.id}" reflow="true">
                     
-                    <p:column width="120" selectionMode="multiple" style="text-align: center;" rendered="#{cmFacturaConciliacionBean.accionAdicional2}" />
+                    <p:column width="120" selectionMode="multiple" style="text-align: center;" rendered="#{cmFacturaConciliacionBean.accionAdicional1}" />
                     
                     <p:column width="120" style="text-align: center;">
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>
-                        <p:commandButton rendered="#{cmFacturaConciliacionBean.accionAdicional1}" title="Ver Factura" actionListener="#{cmFacturaConciliacionBean.verFactura(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{cmFacturaConciliacionBean.accionVer}" title="Ver Factura" actionListener="#{cmFacturaConciliacionBean.verFactura(obj.id)}" icon="ui-icon-search"/>
                     </p:column>
                     
                     <p:column width="120" headerText="Estado de factura" sortBy="#{obj.estadoFactura}" filterBy="#{obj.estadoFactura}">
@@ -200,7 +200,7 @@
                     <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
                 </p:confirmDialog>
                 <h:panelGroup id="pBotonConciliar" style="display:block; text-align:center; margin-top: 10px;">
-                    <p:commandButton value="Conciliar Facturas" process="@form" action="#{cmFacturaConciliacionBean.verGestionarConciliaciones( )}" rendered="#{cmFacturaConciliacionBean.registros.size() > 0  and cmFacturaConciliacionBean.accionAdicional2}"/>
+                    <p:commandButton value="Conciliar Facturas" process="@form" action="#{cmFacturaConciliacionBean.verGestionarConciliaciones( )}" rendered="#{cmFacturaConciliacionBean.registros.size() > 0  and cmFacturaConciliacionBean.accionAdicional1}"/>
                 </h:panelGroup>
             </h:form>
 
