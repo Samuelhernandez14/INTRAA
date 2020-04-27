@@ -11,6 +11,8 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConciliacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFacturaConciliacionServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.math.BigDecimal;
@@ -42,7 +44,11 @@ public final class CmFacturaConciliacionBean extends Url {
     private List<CmDetalle> registrosDetalles;
     private LazyDataModel<CmFactura> lazyRegistro;
     private LazyDataModel<CmDetalle> lazyDetalles;
-
+    private LazyDataModel<CmGlosaRespuesta> lazyGlosaRespuesta;
+    private List<CmGlosaRespuesta> registrosGlosaRespuesta;
+    private List<CmGlosaRespuestaDetalle> registrosGlosaRespuestaDetalle;
+    private CmGlosaRespuesta cmGlosaRespuesta;
+    private LazyDataModel<CmGlosaRespuestaDetalle> lazyGlosaRespuestaDetalle;
     private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
     private boolean habilitarBusquedaMuliUsuario;
     private Date fechaMaximaCalendario;
@@ -50,6 +56,10 @@ public final class CmFacturaConciliacionBean extends Url {
     private List<CmFactura> registrosFacturaSelected;
     
     public static int TIPO_CAMPO_VALOR_PAGADO_EPS = 1;
+    
+    public static final char ACCION_LISTAR_GLOSA_RESPUESTA = 'U';
+    public static final char ACCION_LISTAR_RESPUESTA_DETALLES = 'W';
+    public static final char ACCION_LISTAR_DETALLES = 'X';
     
     private String mensajeGeneral;
     
@@ -186,6 +196,47 @@ public final class CmFacturaConciliacionBean extends Url {
         this.registrosFacturaSelected = registrosFacturaSelected;
     }
 
+    public LazyDataModel<CmGlosaRespuesta> getLazyGlosaRespuesta() {
+        return lazyGlosaRespuesta;
+    }
+
+    public void setLazyGlosaRespuesta(LazyDataModel<CmGlosaRespuesta> lazyGlosaRespuesta) {
+        this.lazyGlosaRespuesta = lazyGlosaRespuesta;
+    }
+
+    public List<CmGlosaRespuesta> getRegistrosGlosaRespuesta() {
+        return registrosGlosaRespuesta;
+    }
+
+    public void setRegistrosGlosaRespuesta(List<CmGlosaRespuesta> registrosGlosaRespuesta) {
+        this.registrosGlosaRespuesta = registrosGlosaRespuesta;
+    }
+
+    public List<CmGlosaRespuestaDetalle> getRegistrosGlosaRespuestaDetalle() {
+        return registrosGlosaRespuestaDetalle;
+    }
+
+    public void setRegistrosGlosaRespuestaDetalle(List<CmGlosaRespuestaDetalle> registrosGlosaRespuestaDetalle) {
+        this.registrosGlosaRespuestaDetalle = registrosGlosaRespuestaDetalle;
+    }
+
+    public CmGlosaRespuesta getCmGlosaRespuesta() {
+        return cmGlosaRespuesta;
+    }
+
+    public void setCmGlosaRespuesta(CmGlosaRespuesta cmGlosaRespuesta) {
+        this.cmGlosaRespuesta = cmGlosaRespuesta;
+    }
+
+    public LazyDataModel<CmGlosaRespuestaDetalle> getLazyGlosaRespuestaDetalle() {
+        return lazyGlosaRespuestaDetalle;
+    }
+
+    public void setLazyGlosaRespuestaDetalle(LazyDataModel<CmGlosaRespuestaDetalle> lazyGlosaRespuestaDetalle) {
+        this.lazyGlosaRespuestaDetalle = lazyGlosaRespuestaDetalle;
+    }
+    
+    
     public CmConciliacion getCmConciliacion() {
         if(cmConciliacion == null){
             cmConciliacion = new CmConciliacion();
@@ -216,10 +267,22 @@ public final class CmFacturaConciliacionBean extends Url {
         procesoFinal();
     }
     
+    public void refrescarGlosaRespuesta() {
+        super.setAccion(ACCION_LISTAR_GLOSA_RESPUESTA);
+        getCmFacturaConciliacionServicio().Accion(this);
+        procesoFinal();
+    }
+    
     public void refrescarDetalles() {
         super.setAccion(Url.ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_LISTAR);
         getCmFacturaConciliacionServicio().Accion(this);
+    }
+    
+     public void refrescarGlosaRespuestaDetalle() {
+        super.setAccion(ACCION_LISTAR_RESPUESTA_DETALLES);
+        getCmFacturaConciliacionServicio().Accion(this);
+        procesoFinal();
     }
 
     public void verFactura(int _id) {
@@ -228,8 +291,20 @@ public final class CmFacturaConciliacionBean extends Url {
         super.setDoAccion(ACCION_VER);
         getCmFacturaConciliacionServicio().Accion(this);
         inicializarTableDetalles(_id);
+        inicializarTablaGlosaRespuesta( );
         RequestContext.getCurrentInstance().update("frmVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        procesoFinal();
+    }
+    
+     public void verRespuestaDestallesGlosa(int _idGlosaRespuesta) {
+        super.getParamConsulta().setParametroConsulta4(_idGlosaRespuesta);
+        super.setAccion(ACCION_LISTAR_RESPUESTA_DETALLES);
+        getCmFacturaConciliacionServicio().Accion(this);
+        inicializarTablaGlosaRespuestaDetalles( );
+        RequestContext.getCurrentInstance().reset("frmVerGlosaRespuesas");
+        RequestContext.getCurrentInstance().update("frmVerGlosaRespuesas");
+        RequestContext.getCurrentInstance().execute("PF('dialogoVerGlosaRespuestaDetalles').show()");
         procesoFinal();
     }
     
@@ -340,8 +415,7 @@ public final class CmFacturaConciliacionBean extends Url {
         generarMensajes();
     }
     
-    public void inicializarTableDetalles(Integer idFactura){
-        
+    public void inicializarTableDetalles(Integer idFactura){    
         super.getParamConsulta().setParametroConsulta3(idFactura);
          lazyDetalles = new LazyDataModel<CmDetalle>() {
                 private List<CmDetalle> lista;
@@ -376,7 +450,76 @@ public final class CmFacturaConciliacionBean extends Url {
             };
     }
     
-     public void conversionPorcentaje(int tipoCampo ){
+    public void inicializarTablaGlosaRespuesta( ){ 
+         lazyGlosaRespuesta = new LazyDataModel<CmGlosaRespuesta>() {
+             private List<CmGlosaRespuesta> lista;
+
+             @Override
+             public List<CmGlosaRespuesta> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                 getParamConsulta().setPrimerRegistro(primerRegistro);
+                 getParamConsulta().setRegistrosPagina(registrosPagina);
+                 getParamConsulta().setOrden(orden);
+                 getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                 getParamConsulta().setFiltros(filtros);
+                 refrescarGlosaRespuesta();
+                 lista = getRegistrosGlosaRespuesta();
+                 setRowCount(getParamConsulta().getCantidadRegistros());
+                 return lista;
+             }
+
+             @Override
+             public Object getRowKey(CmGlosaRespuesta respuesta) {
+                 return respuesta.getId();
+             }
+
+             @Override
+             public CmGlosaRespuesta getRowData(String respuestaId) {
+                 Integer id = Integer.valueOf(respuestaId);
+                 for (CmGlosaRespuesta cmRespuesta : lista) {
+                     if (id.equals(cmRespuesta.getId())) {
+                         return cmRespuesta;
+                     }
+                 }
+                 return null;
+             }
+         };
+    }
+    
+    public void inicializarTablaGlosaRespuestaDetalles( ){   
+         lazyGlosaRespuestaDetalle = new LazyDataModel<CmGlosaRespuestaDetalle>() {
+                private List<CmGlosaRespuestaDetalle> lista;
+                @Override
+                public List<CmGlosaRespuestaDetalle> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                    getParamConsulta().setPrimerRegistro(primerRegistro);
+                    getParamConsulta().setRegistrosPagina(registrosPagina);
+                    getParamConsulta().setOrden(orden);
+                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setFiltros(filtros);
+                    refrescarGlosaRespuestaDetalle();
+                    lista = getRegistrosGlosaRespuestaDetalle();
+                    setRowCount(getParamConsulta().getCantidadRegistros());
+                    return lista;
+                }
+
+                @Override
+                public Object getRowKey(CmGlosaRespuestaDetalle cmGlosaRespuestaDetalle) {
+                    return cmGlosaRespuestaDetalle.getId();
+                }
+
+                @Override
+                public CmGlosaRespuestaDetalle getRowData(String personaId) {
+                    Integer id = Integer.valueOf(personaId);
+                    for (CmGlosaRespuestaDetalle cmGlosaRespuestaDetalle : lista) {
+                        if (id.equals(cmGlosaRespuestaDetalle.getId())) {
+                            return cmGlosaRespuestaDetalle;
+                        }
+                    }
+                    return null;
+                }
+            };
+    }
+    
+    public void conversionPorcentaje(int tipoCampo ){
         MathContext mc  = new MathContext(4);
         CmConciliacion cmConciliacion =  this.getCmConciliacion();  
 
@@ -447,7 +590,7 @@ public final class CmFacturaConciliacionBean extends Url {
         }
     }
     
-     public void responderConciliacion() {
+    public void responderConciliacion() {
          
         boolean validacionProceso = true ;
         CmConciliacion conciliacion  =  this.getCmConciliacion();  
@@ -507,7 +650,6 @@ public final class CmFacturaConciliacionBean extends Url {
         RequestContext.getCurrentInstance().reset("frmConciliaciones");
         RequestContext.getCurrentInstance().update("frmConciliaciones"); 
     }
-    
     
     public void mostrarMensajeGeneral(String mensaje) {
         setMensajeGeneral(mensaje);
