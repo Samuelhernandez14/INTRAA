@@ -35,7 +35,7 @@
                         </f:facet>    
                         <p:commandButton rendered="#{afiliadosBean.accionVer}" title="Detalle Afiliado" actionListener="#{afiliadosBean.ver(obj.id)}" icon="ui-icon-search"/>
                         <p:commandButton rendered="#{actividadBean.accionEditar}" title="Realizar Novedad" actionListener="#{afiliadosBean.editar(obj.id)}" icon="ui-icon-pencil"/>
-                        <p:commandButton rendered="#{afiliadosBean.accionVer}" title="Histórico Registro Novedades" actionListener="#{afiliadosBean.ver(obj.id)}" icon="ui-icon-comment"/>
+                        <p:commandButton rendered="#{afiliadosBean.accionAdicional1}" title="Histórico Registro Novedades" actionListener="#{afiliadosBean.verHistorialNovedades(obj.id)}" icon="ui-icon-comment"/>
                         <p:commandButton rendered="#{actividadBean.accionBorrar}" title="Borrar" action="#{afiliadosBean.borrar(obj.id)}" icon="ui-icon-trash">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
@@ -1718,10 +1718,123 @@
                 </p:scrollPanel>
                 
             </p:dialog>
+            
+            <!-- HISTORIAL NOVEDADES  -->
+            <p:dialog header="Historial de Novedades" widgetVar="dialogoHistorial" appendTo="@(body)" modal="true" width="60%" dynamic="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmHistorial">
+                        <p:dataTable var="objHistorial" value="#{afiliadosBean.lazyHistorial}" paginator="true" rows="#{afiliadosBean.tamanoPagina}" 
+                             emptyMessage="No se encontraron registros"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                             widgetVar="tablaHistorialWidget"
+                             style="font-size:11px;"
+                             scrollable="true"
+                             scrollWidth="100%"
+                             rowKey="#{objHistorial.id}" reflow="true">
+                            
+                            <p:column width="120" headerText="Código de la Novedad" sortBy="#{objHistorial.asegMaNovedadesId.codigoNovedad}" filterBy="#{objHistorial.asegMaNovedadesId.codigoNovedad}">
+                                <f:facet name="filter">
+                                    <p:inputText label="Código de la Novedad" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                                onchange();
+                                                return false;
+                                            }"  onchange="PF('tablaHistorialWidget').filter()" />
+                                </f:facet>
+                                <h:outputText value="#{objHistorial.asegMaNovedadesId.codigoNovedad}" title="#{objHistorial.asegMaNovedadesId.codigoNovedad}"/>
+                            </p:column>
+                            <p:column width="120" headerText="Descripción de la Novedad" sortBy="#{objHistorial.asegMaNovedadesId.descripcionNovedad}" filterBy="#{objHistorial.asegMaNovedadesId.descripcionNovedad}">
+                                <f:facet name="filter">
+                                    <p:inputText label="Descripción de la Novedad" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                                onchange();
+                                                return false;
+                                            }"  onchange="PF('tablaHistorialWidget').filter()" />
+                                </f:facet>
+                                <h:outputText value="#{objHistorial.asegMaNovedadesId.descripcionNovedad}" title="#{objHistorial.asegMaNovedadesId.descripcionNovedad}"/>
+                            </p:column>
+                            
+                            <p:column width="120" headerText="Número de Radicado" sortBy="#{objHistorial.radicadoNovedadesId.id}" filterBy="#{objHistorial.radicadoNovedadesId.id}">
+                                <f:facet name="filter">
+                                    <p:inputText label="Número de Radicado" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                                onchange();
+                                                return false;
+                                            }"  onchange="PF('tablaHistorialWidget').filter()" />
+                                </f:facet>
+                                <h:outputText value="#{objHistorial.radicadoNovedadesId.id}" title="#{objHistorial.radicadoNovedadesId.id}"/>
+                            </p:column>
+                            
+                            <p:column width="120" headerText="Fecha Novedad" sortBy="#{objHistorial.fechaNovedad}">
+                                <h:outputText value="#{objHistorial.fechaNovedad}" title="#{objHistorial.fechaNovedad}">
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </h:outputText>
+                            </p:column>
+                            
+                            <p:column width="120" headerText="Valor Anterior" sortBy="#{objHistorial.valorAnterior}" filterBy="#{objHistorial.valorAnterior}">
+                                <f:facet name="filter">
+                                    <p:inputText label="Valor Anterior" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                                onchange();
+                                                return false;
+                                            }"  onchange="PF('tablaHistorialWidget').filter()" />
+                                </f:facet>
+                                <h:outputText value="#{objHistorial.valorAnterior}" title="#{objHistorial.valorAnterior}"/>
+                            </p:column>
+                            
+                            <p:column width="120" headerText="Valor Nuevo" sortBy="#{objHistorial.valorNuevo}" filterBy="#{objHistorial.valorNuevo}">
+                                <f:facet name="filter">
+                                    <p:inputText label="Valor Nuevo" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                                onchange();
+                                                return false;
+                                            }"  onchange="PF('tablaHistorialWidget').filter()" />
+                                </f:facet>
+                                <h:outputText value="#{objHistorial.valorNuevo}" title="#{objHistorial.valorNuevo}"/>
+                            </p:column>
+                            
+                            <p:column width="120" headerText="Observación" >
+                                <h:outputText value="#{objHistorial.observacion}" title="#{objHistorial.observacion}"/>
+                            </p:column>
+                            
+                            <p:column width="120" headerText="Fecha Regisro Novedad" sortBy="#{objHistorial.fechaHoraCrea}">
+                                <h:outputText value="#{objHistorial.fechaHoraCrea}" title="#{objHistorial.fechaHoraCrea}">
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </h:outputText>
+                            </p:column>
+                            
+                            <p:column width="120" headerText="Usuario" sortBy="#{objHistorial.usuarioCrea}" filterBy="#{objHistorial.usuarioCrea}">
+                                <f:facet name="filter">
+                                    <p:inputText label="Usuario" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                                onchange();
+                                                return false;
+                                            }"  onchange="PF('tablaHistorialWidget').filter()" />
+                                </f:facet>
+                                <h:outputText value="#{objHistorial.usuarioCrea}" title="#{objHistorial.usuarioCrea}"/>
+                            </p:column>
+                            
+                            <p:column width="120" headerText="Fecha Reporte" sortBy="#{objHistorial.fechaMarcacion}">
+                                <h:outputText value="#{objHistorial.fechaMarcacion}" title="#{objHistorial.fechaMarcacion}">
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </h:outputText>
+                            </p:column>
+                            
+                        </p:dataTable>
+                        <panelGrid id="panelHistorial" style="width:98%;height:auto; border:1px">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column colspan="4" style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                            <p:commandButton value="Cerrar" type="button" onclick="PF('dialogoHistorial').hide()" immediate="true"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </panelGrid>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+            
             <!-- Componente Direccion -->
             
             <p:dialog header="Dirección" widgetVar="dialogoDireccion" appendTo="@(body)" modal="true" width="60%" dynamic="true">
-                <p:scrollPanel mode="native" style="height:300px">
+                <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmDireccion">
 
                             <p:panelGrid style="width: 100%;" id="panelGridDireccion" >
@@ -1875,6 +1988,7 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
+            
             
         </center>
     </ui:define>

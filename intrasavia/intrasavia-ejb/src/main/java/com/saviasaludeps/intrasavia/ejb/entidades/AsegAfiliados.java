@@ -6,10 +6,9 @@
 package com.saviasaludeps.intrasavia.ejb.entidades;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.Date;
-import java.util.List;
 import javax.persistence.Basic;
-import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -20,14 +19,12 @@ import javax.persistence.Lob;
 import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
-import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
@@ -239,10 +236,12 @@ public class AsegAfiliados implements Serializable {
     @Size(min = 1, max = 8)
     @Column(name = "nivel_sisben")
     private String nivelSisben;
+    // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
     @Column(name = "puntaje_sisben")
-    private Short puntajeSisben;
+    private BigDecimal puntajeSisben;
+    @Size(max = 16)
     @Column(name = "ficha_sisben")
-    private Integer fichaSisben;
+    private String fichaSisben;
     @Column(name = "fecha_sisben")
     @Temporal(TemporalType.DATE)
     private Date fechaSisben;
@@ -350,8 +349,6 @@ public class AsegAfiliados implements Serializable {
     @Size(max = 64)
     @Column(name = "terminal_modifica")
     private String terminalModifica;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
-    private List<AsegPortabilidad> asegPortabilidadList;
     @JoinColumn(name = "primaria_cnt_prestador_sedes_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private CntPrestadorSedes primariaCntPrestadorSedesId;
@@ -674,19 +671,19 @@ public class AsegAfiliados implements Serializable {
         this.nivelSisben = nivelSisben;
     }
 
-    public Short getPuntajeSisben() {
+    public BigDecimal getPuntajeSisben() {
         return puntajeSisben;
     }
 
-    public void setPuntajeSisben(Short puntajeSisben) {
+    public void setPuntajeSisben(BigDecimal puntajeSisben) {
         this.puntajeSisben = puntajeSisben;
     }
 
-    public Integer getFichaSisben() {
+    public String getFichaSisben() {
         return fichaSisben;
     }
 
-    public void setFichaSisben(Integer fichaSisben) {
+    public void setFichaSisben(String fichaSisben) {
         this.fichaSisben = fichaSisben;
     }
 
@@ -952,15 +949,6 @@ public class AsegAfiliados implements Serializable {
 
     public void setTerminalModifica(String terminalModifica) {
         this.terminalModifica = terminalModifica;
-    }
-
-    @XmlTransient
-    public List<AsegPortabilidad> getAsegPortabilidadList() {
-        return asegPortabilidadList;
-    }
-
-    public void setAsegPortabilidadList(List<AsegPortabilidad> asegPortabilidadList) {
-        this.asegPortabilidadList = asegPortabilidadList;
     }
 
     public CntPrestadorSedes getPrimariaCntPrestadorSedesId() {

@@ -16,7 +16,6 @@ import java.util.List;
 public class AsegRadicadoNovedades extends Auditoria {
 
     private Integer id;
-    private int afiliadosId;
     private Boolean soporteNovedad;
     private String historicoAfiliado;
     private String usuarioCrea;
@@ -36,25 +35,12 @@ public class AsegRadicadoNovedades extends Auditoria {
         this.id = id;
     }
 
-    public AsegRadicadoNovedades(Integer id, int afiliadosId) {
-        this.id = id;
-        this.afiliadosId = afiliadosId;
-    }
-
     public Integer getId() {
         return id;
     }
 
     public void setId(Integer id) {
         this.id = id;
-    }
-
-    public int getAfiliadosId() {
-        return afiliadosId;
-    }
-
-    public void setAfiliadosId(int afiliadosId) {
-        this.afiliadosId = afiliadosId;
     }
 
     public Boolean getSoporteNovedad() {

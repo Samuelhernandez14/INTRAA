@@ -18,8 +18,10 @@ public class AsegMaNovedades extends Auditoria {
     private Integer id;
     private String codigoNovedad;
     private String descripcionNovedad;
-    private String maeRegimenNovedad;
-    private boolean estado;
+    private Integer regimen;
+    private boolean activo;
+    private String codigoNovedadPadre;
+    private Boolean reporteNormativo;
     private String usuarioCrea;
     private Date fechaHoraCrea;
     private String terminalCrea;
@@ -35,12 +37,12 @@ public class AsegMaNovedades extends Auditoria {
         this.id = id;
     }
 
-    public AsegMaNovedades(Integer id, String codigoNovedad, String descripcionNovedad, String maeRegimenNovedad, boolean estado, String usuarioCrea, Date fechaHoraCrea, String terminalCrea) {
+    public AsegMaNovedades(Integer id, String codigoNovedad, String descripcionNovedad, Integer regimen, boolean activo, String usuarioCrea, Date fechaHoraCrea, String terminalCrea) {
         this.id = id;
         this.codigoNovedad = codigoNovedad;
         this.descripcionNovedad = descripcionNovedad;
-        this.maeRegimenNovedad = maeRegimenNovedad;
-        this.estado = estado;
+        this.regimen = regimen;
+        this.activo = activo;
         this.usuarioCrea = usuarioCrea;
         this.fechaHoraCrea = fechaHoraCrea;
         this.terminalCrea = terminalCrea;
@@ -70,20 +72,8 @@ public class AsegMaNovedades extends Auditoria {
         this.descripcionNovedad = descripcionNovedad;
     }
 
-    public String getMaeRegimenNovedad() {
-        return maeRegimenNovedad;
-    }
-
-    public void setMaeRegimenNovedad(String maeRegimenNovedad) {
-        this.maeRegimenNovedad = maeRegimenNovedad;
-    }
-
-    public boolean getEstado() {
-        return estado;
-    }
-
-    public void setEstado(boolean estado) {
-        this.estado = estado;
+    public void setActivo(boolean activo) {
+        this.activo = activo;
     }
 
     public String getUsuarioCrea() {
@@ -165,6 +155,52 @@ public class AsegMaNovedades extends Auditoria {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.AsegMaNovedades[ id=" + id + " ]";
+    }
+
+    /**
+     * @return the activo
+     */
+    public boolean isActivo() {
+        return activo;
+    }
+
+    /**
+     * @return the codigoNovedadPadre
+     */
+    public String getCodigoNovedadPadre() {
+        return codigoNovedadPadre;
+    }
+
+    /**
+     * @param codigoNovedadPadre the codigoNovedadPadre to set
+     */
+    public void setCodigoNovedadPadre(String codigoNovedadPadre) {
+        this.codigoNovedadPadre = codigoNovedadPadre;
+    }
+
+    /**
+     * @return the reporteNormativo
+     */
+    public Boolean getReporteNormativo() {
+        return reporteNormativo;
+    }
+
+    /**
+     * @param reporteNormativo the reporteNormativo to set
+     */
+    public void setReporteNormativo(Boolean reporteNormativo) {
+        this.reporteNormativo = reporteNormativo;
+    }
+
+    /**
+     * @param regimen the regimen to set
+     */
+    public void setRegimen(Integer regimen) {
+        this.regimen = regimen;
+    }
+    
+        public Integer getRegimen() {
+        return getRegimen();
     }
     
 }

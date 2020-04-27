@@ -11,9 +11,11 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegEncuestaPreguntas;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRegistroNovedades;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTabulacionEncuestas;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslados;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicioIface;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicioImpl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -155,6 +157,12 @@ public class AfiliadosBean extends Url {
     private String mensajeAfiliadoCFExistente;
     
     private Date fechaActual;
+    
+    // objetos Historial Novedades
+    
+    private List<AsegRegistroNovedades> listaHistorialNovedad;
+    //private ParamConsulta historialNovedadParamConsulta;
+    private LazyDataModel<AsegRegistroNovedades> lazyHistorial;
            
     public AfiliadosBean() {
         fechaActual = new Date();
@@ -311,6 +319,11 @@ public class AfiliadosBean extends Url {
         super.setAccion(Url.ACCION_LISTAR);
         getAfiliadosServicio().Accion(this);
     }
+    
+    public void refrescarHistorial() {
+        super.setAccion(Url.ACCION_ADICIONAL_1);
+        getAfiliadosServicio().Accion(this);
+    }
 
     public void ver(int _id) {
         getObjeto().setId(_id);
@@ -335,14 +348,55 @@ public class AfiliadosBean extends Url {
     }
     
     public void verHistorialNovedades(int _id) {
-        getObjeto().setId(_id);
-        super.setAccion(ACCION_ADICIONAL_2);
+        //getObjeto().setId(_id);
+        super.setAccion(ACCION_ADICIONAL_1);
+        inicializarTablaHistorialAfiliados(_id);
         getAfiliadosServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().update("frmVerHistorialNovedades");
-            RequestContext.getCurrentInstance().execute("PF('dialogoHistoarialNovedades').show()");
+            RequestContext.getCurrentInstance().update("frmHistorial");
+            RequestContext.getCurrentInstance().execute("PF('dialogoHistorial').show()");
         }
         procesoFinal();
+    }
+    
+    public void inicializarTablaHistorialAfiliados(int id) {
+        super.getParamConsulta().setEmpresaId(id);// este valor será nuestro diferenciador a nivel de afiliado
+        lazyHistorial = new LazyDataModel<AsegRegistroNovedades>() {
+
+                private List<AsegRegistroNovedades> novedades;
+
+                @Override
+                public List<AsegRegistroNovedades> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                    //usamos el mismo getParamConsulta pero validamos si debemos cambiarlo
+                    getParamConsulta().setPrimerRegistro(primerRegistro);
+                    getParamConsulta().setRegistrosPagina(registrosPagina);
+                    getParamConsulta().setOrden(orden);
+                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setFiltros(filtros);
+                    refrescarHistorial();
+                    novedades = getListaHistorialNovedad();
+                    setRowCount(getParamConsulta().getCantidadRegistros());
+                    return novedades;
+                }
+
+                @Override
+                public Object getRowKey(AsegRegistroNovedades novedades) {
+                    return novedades.getId();
+                }
+
+                @Override
+                public AsegRegistroNovedades getRowData(String novedadesId) {
+                    Integer id = Integer.valueOf(novedadesId);
+                    for (AsegRegistroNovedades novedad : novedades) {
+                        if (id.equals(novedad.getId())) {
+                            return novedad;
+                        }
+                    }
+                    return null;
+                }
+
+            };
+    
     }
     
     public StreamedContent descargarAdjunto(String ruta, String nombre) {
@@ -1867,6 +1921,34 @@ public class AfiliadosBean extends Url {
      */
     public void setFechaActual(Date fechaActual) {
         this.fechaActual = fechaActual;
+    }
+
+    /**
+     * @return the listaHistorialNovedad
+     */
+    public List<AsegRegistroNovedades> getListaHistorialNovedad() {
+        return listaHistorialNovedad;
+    }
+
+    /**
+     * @param listaHistorialNovedad the listaHistorialNovedad to set
+     */
+    public void setListaHistorialNovedad(List<AsegRegistroNovedades> listaHistorialNovedad) {
+        this.listaHistorialNovedad = listaHistorialNovedad;
+    }
+
+    /**
+     * @return the lazyHistorial
+     */
+    public LazyDataModel<AsegRegistroNovedades> getLazyHistorial() {
+        return lazyHistorial;
+    }
+
+    /**
+     * @param lazyHistorial the lazyHistorial to set
+     */
+    public void setLazyHistorial(LazyDataModel<AsegRegistroNovedades> lazyHistorial) {
+        this.lazyHistorial = lazyHistorial;
     }
     
 
