@@ -18,6 +18,7 @@
                         <p:commandButton rendered="#{portabilidadBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{portabilidadBean.refrescar}" icon="ui-icon-refresh"/>
                     </f:facet>
                 </p:toolbar>
+                <p:remoteCommand name="abrirDireccion" action ="#{portabilidadBean.verDireccion()}" />
                 <p:dataTable var="obj" value="#{portabilidadBean.lazyPortabilidad}" paginator="true" rows="#{portabilidadBean.tamanoPagina}" 
                              emptyMessage="No se encontraron registros"
                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
@@ -158,7 +159,8 @@
 
                     <p:column width="200" headerText="Tipo Portabilidad" sortBy="#{obj.tipoPortabilidad}" filterBy="#{obj.tipoPortabilidad}">
                         <f:facet name="filter">
-                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" effect="fold" editable="false" style="margin-right: 10px; width: 90%;" >
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" effect="fold" editable="false" 
+                                             style="margin-right: 10px; width: 90%;">
                                 <f:selectItem itemLabel="--" itemValue="#{null}" />
                                 <f:selectItem itemLabel="Transitoria" itemValue="1" />
                                 <f:selectItem itemLabel="Temporal" itemValue="2" />
@@ -337,7 +339,7 @@
                                     <p:outputLabel value="Periodo Inicial*" for="calPeriodoInicial" />
                                 </p:column>
                                 <p:column>
-                                    <p:calendar id="calPeriodoInicial"
+                                    <p:calendar id="calPeriodoInicial" autocomplete="off"
                                                 navigator="true"
                                                 pattern="yyyy-MM-dd"
                                                 size="30"
@@ -353,7 +355,7 @@
                                     <p:outputLabel value="Periodo Final*" for="calPeriodoFinal" />
                                 </p:column>
                                 <p:column>
-                                    <p:calendar id="calPeriodoFinal"
+                                    <p:calendar id="calPeriodoFinal" autocomplete="off"
                                                 navigator="true"
                                                 pattern="yyyy-MM-dd"
                                                 size="30"
@@ -368,17 +370,28 @@
                                     </p:calendar>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Origen*" for="somOrigen"/>
+                                    <p:outputLabel value="Origen*" for="somOrigenCrear"/>
                                 </p:column>
                                 <p:column>
                                     <p:selectOneMenu value="#{portabilidadBean.objeto.origenSolicitud}" 
                                                      effect="fold" editable="false" id="somOrigen"
-                                                     disabled="#{!portabilidadBean.funcionCrear || portabilidadBean.funcionVer}"
+                                                     rendered="#{!portabilidadBean.funcionCrear || portabilidadBean.funcionVer}"
+                                                     disabled="true"
                                                      style="margin-right: 10px; width: 181px;">
                                         <f:selectItem itemLabel="--" itemValue="#{null}" />
                                         <f:selectItem itemLabel="Correo electronico" itemValue="1" />
                                         <f:selectItem itemLabel="Telefonica" itemValue="2" />
-                                        <f:selectItem itemLabel="Pagina web" itemValue="3" />                                
+                                        <f:selectItem itemLabel="Pagina web" itemValue="3"/>                                
+                                        <f:selectItem itemLabel="Solicitud Personal" itemValue="4" />                                                     
+                                    </p:selectOneMenu>
+                                    
+                                    <p:selectOneMenu value="#{portabilidadBean.objeto.origenSolicitud}" 
+                                                     effect="fold" editable="false" id="somOrigenCrear"
+                                                     rendered="#{portabilidadBean.funcionCrear}"
+                                                     style="margin-right: 10px; width: 181px;">
+                                        <f:selectItem itemLabel="--" itemValue="#{null}" />
+                                        <f:selectItem itemLabel="Correo electronico" itemValue="1" />
+                                        <f:selectItem itemLabel="Telefonica" itemValue="2" />                               
                                         <f:selectItem itemLabel="Solicitud Personal" itemValue="4" />                                                     
                                     </p:selectOneMenu>
                                 </p:column>
@@ -406,7 +419,7 @@
                                 <p:column>
                                     <p:selectOneMenu value="#{portabilidadBean.objeto.tipoPortabilidad}" 
                                                      effect="fold" editable="false" id="somTipoPortabilidad"
-                                                     disabled="#{!portabilidadBean.funcionCrear || portabilidadBean.funcionVer}"
+                                                     disabled="true"
                                                      style="margin-right: 10px; width: 181px;">
                                         <f:selectItem itemLabel="--" itemValue="#{null}" />
                                         <f:selectItem itemLabel="Transitoria" itemValue="1" />
@@ -418,10 +431,10 @@
                                     <p:outputLabel value="Dirección*" />
                                 </p:column>
                                 <p:column>
-                                    <p:inputText value="#{portabilidadBean.objeto.direccion}"
+                                    <p:inputText value="#{portabilidadBean.objeto.direccion}" readonly="true"
+                                                 onfocus="abrirDireccion()" onclick="abrirDireccion()"
                                                  disabled="#{!portabilidadBean.funcionCrear || portabilidadBean.funcionVer}"
                                                  style="width: 181px;" id="txtDireccion">
-                                        <p:ajax event="click"  listener="#{portabilidadBean.verDireccion()}" />
                                     </p:inputText>
                                 </p:column>
                             </p:row>
@@ -494,7 +507,7 @@
                                 <p:column colspan="2">
                                     <p:selectOneMenu effect="fold" id="somEstadoPortabilidad"
                                                      editable="false"
-                                                     disabled="#{portabilidadBean.funcionVer}"
+                                                     disabled="#{portabilidadBean.funcionVer || portabilidadBean.inhabilitarEstado}"
                                                      value="#{portabilidadBean.objeto.estadoPortabilidad}" 
                                                      style="margin-right: 10px; width: 181px;" >
                                         <f:selectItem itemLabel="--" itemValue="#{null}" />
