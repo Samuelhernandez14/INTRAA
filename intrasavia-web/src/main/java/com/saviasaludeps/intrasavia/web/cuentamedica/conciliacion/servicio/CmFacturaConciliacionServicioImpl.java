@@ -82,6 +82,9 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                           case CmFacturaConciliacionBean.ACCION_LISTAR_RESPUESTA_DETALLES:
                               listarGlosaRespuestaDetalles(bean);
                               break;
+                           case CmFacturaConciliacionBean.ACCION_BUSCAR_TODAS_FACTURAS:
+                              listarTodasFacturas(bean);
+                               break;
                     }
                     break;
                 case Url.ACCION_CREAR:          
@@ -133,7 +136,16 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
         }
     }
     
-    private void listar(CmFacturaConciliacionBean bean) {
+    private void listarTodasFacturas(CmFacturaConciliacionBean bean) {
+        try {
+            bean.getParamConsulta().setCantidadRegistros(getCmFacturaConciliacionRemoto().consultarCantidadLista(bean.getParamConsulta()));
+            bean.setRegistrosConsultaTodasFacturas(getCmFacturaConciliacionRemoto().consultarLista(bean.getParamConsulta()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+     private void listar(CmFacturaConciliacionBean bean) {
         try {
             bean.getParamConsulta().setParametroConsulta4(bean.isHabilitarBusquedaMuliUsuario());
             bean.getParamConsulta().setCantidadRegistros(getCmFacturaConciliacionRemoto().consultarCantidadLista(bean.getParamConsulta()));

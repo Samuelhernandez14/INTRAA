@@ -7,7 +7,6 @@ package com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean;
 
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
-import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConciliacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
@@ -27,6 +26,7 @@ import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import org.primefaces.context.RequestContext;
+import org.primefaces.event.ToggleSelectEvent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 
@@ -49,7 +49,6 @@ public final class CmFacturaConciliacionBean extends Url {
     private List<CmGlosaRespuestaDetalle> registrosGlosaRespuestaDetalle;
     private CmGlosaRespuesta cmGlosaRespuesta;
     private LazyDataModel<CmGlosaRespuestaDetalle> lazyGlosaRespuestaDetalle;
-    private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
     private boolean habilitarBusquedaMuliUsuario;
     private Date fechaMaximaCalendario;
     
@@ -57,6 +56,7 @@ public final class CmFacturaConciliacionBean extends Url {
     
     public static int TIPO_CAMPO_VALOR_PAGADO_EPS = 1;
     
+    public static final char ACCION_BUSCAR_TODAS_FACTURAS = 'S';
     public static final char ACCION_VER_FACTURA = 'T';
     public static final char ACCION_LISTAR_GLOSA_RESPUESTA = 'U';
     public static final char ACCION_LISTAR_RESPUESTA_DETALLES = 'W';
@@ -73,15 +73,19 @@ public final class CmFacturaConciliacionBean extends Url {
     
     private List<CmDetalle> registrosDetallesSelected;
     
+    public boolean seleccionTodasFacturas = false;
+    
+    private List<CmFactura> registrosConsultaTodasFacturas;
+    
     public CmFacturaConciliacionBean() {
         this.objeto = new CmFactura();
         Modulo mod = super.validarModulo(Modulo.ID_FACTURA_CONCILIACIONES);
         super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
-        this.fechaMaximaCalendario = new Date();
+        this.fechaMaximaCalendario = new Date();      
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
-            super.setModulo(mod);
+            super.setModulo(mod);       
             lazyRegistro = new LazyDataModel<CmFactura>() {
 
                 private List<CmFactura> lista;
@@ -154,14 +158,6 @@ public final class CmFacturaConciliacionBean extends Url {
 
     public void setRegistros(List<CmFactura> registros) {
         this.registros = registros;
-    }
-
-    public HashMap<Integer, Ubicacion> getUbicacionesRecursiva() {
-        return ubicacionesRecursiva;
-    }
-
-    public void setUbicacionesRecursiva(HashMap<Integer, Ubicacion> ubicacionesRecursiva) {
-        this.ubicacionesRecursiva = ubicacionesRecursiva;
     }
 
     public boolean isHabilitarBusquedaMuliUsuario() {
@@ -287,6 +283,23 @@ public final class CmFacturaConciliacionBean extends Url {
     public void setMensajeFaceGeneral(String mensajeFaceGeneral) {
         this.mensajeFaceGeneral = mensajeFaceGeneral;
     }
+
+    public boolean isSeleccionTodasFacturas() {
+        return seleccionTodasFacturas;
+    }
+
+    public void setSeleccionTodasFacturas(boolean seleccionTodasFacturas) {
+        this.seleccionTodasFacturas = seleccionTodasFacturas;
+    }
+
+    public List<CmFactura> getRegistrosConsultaTodasFacturas() {
+        return registrosConsultaTodasFacturas;
+    }
+
+    public void setRegistrosConsultaTodasFacturas(List<CmFactura> registrosConsultaTodasFacturas) {
+        this.registrosConsultaTodasFacturas = registrosConsultaTodasFacturas;
+    }
+     
      
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
@@ -296,6 +309,7 @@ public final class CmFacturaConciliacionBean extends Url {
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getCmFacturaConciliacionServicio().Accion(this);
+        RequestContext.getCurrentInstance().update("frmConciliaciones");        
     }
     
     public void refrescarGlosaRespuesta() {
@@ -351,6 +365,16 @@ public final class CmFacturaConciliacionBean extends Url {
         
         List<CmFactura> factuasSeleccionadas = this.getRegistrosFacturaSelected();
         boolean esValidoProceso = true;
+        
+        if(isSeleccionTodasFacturas()){
+            super.setAccion(ACCION_VER);
+            super.setDoAccion(ACCION_BUSCAR_TODAS_FACTURAS);
+            this.getParamConsulta().setParametroConsulta9(1);
+            getCmFacturaConciliacionServicio().Accion(this);
+            factuasSeleccionadas  = getRegistrosConsultaTodasFacturas();
+            setRegistrosFacturaSelected(factuasSeleccionadas);
+            this.getParamConsulta().setParametroConsulta9(null);
+        }
      
    
         if (factuasSeleccionadas == null || factuasSeleccionadas.isEmpty()) {
@@ -982,6 +1006,23 @@ public final class CmFacturaConciliacionBean extends Url {
             generarMensajes();
         }else{
              RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual");
+        }
+    }
+    
+    
+    public void habilitarSeleccionTodasFacturas(ToggleSelectEvent event) {
+        if (event.isSelected()) {
+            setSeleccionTodasFacturas(true);
+        } else {
+            setSeleccionTodasFacturas(false);
+        }
+    }
+    
+    public void seleccionarTodasFacturaVisual(){
+        if (isSeleccionTodasFacturas()) {
+            RequestContext.getCurrentInstance().execute("PF('tablaWidgetFacturas').selectAllRows();");
+        } else {
+            RequestContext.getCurrentInstance().execute("PF('tablaWidgetFacturas').unselectAllRows();");
         }
     }
     
