@@ -65,6 +65,8 @@ public final class CmFacturaConciliacionBean extends Url {
     
     private String mensajeGeneral;
     
+    private String mensajeFaceGeneral;
+    
     CmConciliacion cmConciliacion;
     
     private boolean seleccionarTodosDetalles;
@@ -276,6 +278,14 @@ public final class CmFacturaConciliacionBean extends Url {
 
     public void setRegistrosDetallesSelected(List<CmDetalle> registrosDetallesSelected) {
         this.registrosDetallesSelected = registrosDetallesSelected;
+    }
+
+    public String getMensajeFaceGeneral() {
+        return mensajeFaceGeneral;
+    }
+
+    public void setMensajeFaceGeneral(String mensajeFaceGeneral) {
+        this.mensajeFaceGeneral = mensajeFaceGeneral;
     }
      
     public void listar() {
@@ -880,12 +890,14 @@ public final class CmFacturaConciliacionBean extends Url {
              super.setAccion(ACCION_ADICIONAL_2);
              super.setDoAccion(ACCION_GUARDAR_CONCILIACION_IN);
              getCmFacturaConciliacionServicio().Accion(this);
+             setMensajeFaceGeneral(this.getMensajes().toString());
+             this.getMensajes().clear();
+             procesoFinal();
          }
 
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoConciliacionIndividualResponder').hide();"); 
             RequestContext.getCurrentInstance().execute("PF('dialogoVerConciliacionIndividual').hide();");
-            procesoFinal();
         } else {
             RequestContext.getCurrentInstance().reset("frmConciliacionIndividualResponder");
             RequestContext.getCurrentInstance().update("frmConciliacionIndividualResponder");
@@ -973,8 +985,11 @@ public final class CmFacturaConciliacionBean extends Url {
         actualizaBloqueoFactura(false);
         setSeleccionarTodosDetalles(false);
         RequestContext.getCurrentInstance().execute("PF('tablaWidgetDetallesConciliacionIndividual').unselectAllRows();");
-        if(this.getMensajes().size() > 0){
-        refrescar();
+        if(!getMensajeFaceGeneral().isEmpty()){
+            this.addMensaje(getMensajeFaceGeneral());
+            RequestContext.getCurrentInstance().reset("frmConciliaciones");
+            RequestContext.getCurrentInstance().update("frmConciliaciones");
+            generarMensajes();
         }else{
              RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual");
         }
