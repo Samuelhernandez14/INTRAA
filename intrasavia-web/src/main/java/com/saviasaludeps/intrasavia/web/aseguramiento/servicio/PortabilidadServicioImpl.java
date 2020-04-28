@@ -141,7 +141,7 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
                     bean.addError("No se encontro ningún afiliado.");
                 }
 
-                if (asegAfiliados.getMaeEstadoAfiliacionId() != PortabilidadBean.IDENTIFICADOR_ESTADO_ACTIVO_AFILIACION) {
+                if (asegAfiliados.getId() != null && asegAfiliados.getMaeEstadoAfiliacionId() != PortabilidadBean.IDENTIFICADOR_ESTADO_ACTIVO_AFILIACION) {
                     validado = false;
                     bean.addError("El afiliado con número de documento " + asegAfiliados.getNumeroDocumento() + ", no se encuentra en estado activo.");
                 }
@@ -156,7 +156,7 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
                     for (AsegPortabilidad asegPortabilidad : listPortabilidad) {
                         if (asegPortabilidad.getEstadoPortabilidad().equals("" + AsegPortabilidad.ESTADO_APROBADA)) {
                             validado = false;
-                            bean.addError("El Afiliado con número de documento " + asegAfiliados.getNumeroDocumento() + ", tiene una portabilidad en estado aprobada.");
+                            bean.addError("El Afiliado con número de documento " + asegAfiliados.getNumeroDocumento() + ", tiene una portabilidad en estado aprobada; si desea generar una nueva portabilidad deberá cancelar la actual.");
                             break;
                         }
                     }
@@ -179,13 +179,13 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
             bean.auditoriaGuardar(bean.getObjeto());
             id = getPortabilidadRemoto().insertar(bean.getObjeto());
 
-            if (id != 0 && bean.getObjeto().getEstadoPortabilidad().equals("" + AsegPortabilidad.ESTADO_APROBADA)) {
-                bean.auditoriaModificar(bean.getObjeto().getAsegAfiliadosId());
+            bean.auditoriaModificar(bean.getObjeto().getAsegAfiliadosId());
+            if (id != 0 && bean.getObjeto().getEstadoPortabilidad().equals("" + AsegPortabilidad.ESTADO_APROBADA)) {                
                 bean.getObjeto().getAsegAfiliadosId().setTienePortabilidad(Boolean.TRUE);
                 bean.getObjeto().getAsegAfiliadosId().setFechaPortabilidad(bean.getObjeto().getPeriodoFinal());
-                bean.getObjeto().getAsegAfiliadosId().setPortabilidadPrestadorSedesId(new CntPrestadorSedes(bean.getObjeto().getCntPrestadorSedesId().getId()));
-                getAfiliadoRemoto().actualizar(bean.getObjeto().getAsegAfiliadosId());
+                bean.getObjeto().getAsegAfiliadosId().setPortabilidadPrestadorSedesId(new CntPrestadorSedes(bean.getObjeto().getCntPrestadorSedesId().getId()));           
             }
+            getAfiliadoRemoto().actualizar(bean.getObjeto().getAsegAfiliadosId());
 
             if (id != 0) {
                 String estado = "";

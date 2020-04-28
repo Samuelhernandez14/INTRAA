@@ -535,7 +535,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setFechaHoraCrea(obj.getFechaHoraCrea());
         per.setTerminalCrea(obj.getTerminalCrea());
-        per.setUsuarioModifica(obj.getTerminalModifica());
+        per.setUsuarioModifica(obj.getUsuarioModifica());
         per.setFechaHoraModifica(obj.getFechaHoraModifica());
         per.setTerminalModifica(obj.getTerminalModifica());
         if(obj.getPrimariaPrestadorSedesId() != null) {
