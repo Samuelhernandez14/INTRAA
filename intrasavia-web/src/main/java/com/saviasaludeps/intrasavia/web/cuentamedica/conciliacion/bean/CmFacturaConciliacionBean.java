@@ -822,7 +822,12 @@ public final class CmFacturaConciliacionBean extends Url {
         this.getObjeto().getCmGlosaRespuestaDetalle().setPorcentajeAceptadoIps(null);
         this.getObjeto().getCmGlosaRespuestaDetalle().setTipoEstadoRespuesta(0);
         this.getObjeto().getCmGlosaRespuestaDetalle().setObservacion("");
+    }
+    
+    public void refrescarPantallaResponpuestaConcilicionIndividual() {
+        limpiarFormularioRepuestaIndividual();
         RequestContext.getCurrentInstance().reset("frmConciliacionIndividualResponder");
+        RequestContext.getCurrentInstance().update("frmConciliacionIndividualResponder");
     }
      
     public void responderConciliacionIndividual() {
