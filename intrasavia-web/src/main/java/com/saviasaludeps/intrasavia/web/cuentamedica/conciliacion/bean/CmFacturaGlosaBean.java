@@ -346,6 +346,8 @@ public final class CmFacturaGlosaBean extends Url {
           this.setRegistrosDetallesSelected(detallesSeleccionados);
         }
         
+        limpiarFormularioResponderGlosa();
+        
         if( detallesSeleccionados.isEmpty() ){
             this.addError("Para realizar la operación debe seleccionar servicios");
         } else {
@@ -384,6 +386,7 @@ public final class CmFacturaGlosaBean extends Url {
             actualizaBloqueoFactura( true );
             
             if ( !this.isError() ) {
+                RequestContext.getCurrentInstance().reset("frmRespuestaGlosas");
                 RequestContext.getCurrentInstance().update("frmRespuestaGlosas");
                 RequestContext.getCurrentInstance().execute("PF('dialogoRespuestaGlosas').show()");
             }else{
@@ -469,6 +472,14 @@ public final class CmFacturaGlosaBean extends Url {
         this.getObjeto().getCmGlosaRespuestaDetalle().setPorcentajePagadoEps(null);
         this.getObjeto().getCmGlosaRespuestaDetalle().setValorAceptadoIps(null);
         this.getObjeto().getCmGlosaRespuestaDetalle().setPorcentajeAceptadoIps(null);
+        this.getObjeto().getCmGlosaRespuestaDetalle().setTipoEstadoRespuesta(0);
+        this.getObjeto().getCmGlosaRespuestaDetalle().setObservacion("");
+    }
+    
+    public void refrescarLimpiarFormulario(){
+        limpiarFormularioResponderGlosa();
+        RequestContext.getCurrentInstance().reset("frmRespuestaGlosas");
+        RequestContext.getCurrentInstance().update("frmRespuestaGlosas");
     }
     
     

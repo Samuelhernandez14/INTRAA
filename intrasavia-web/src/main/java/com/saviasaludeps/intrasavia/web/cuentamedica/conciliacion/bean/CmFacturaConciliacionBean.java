@@ -473,6 +473,7 @@ public final class CmFacturaConciliacionBean extends Url {
             actualizaBloqueoFactura( true );
             
             if ( !this.isError() ) {
+                RequestContext.getCurrentInstance().reset("frmConciliacionIndividualResponder");
                 RequestContext.getCurrentInstance().update("frmConciliacionIndividualResponder");
                 RequestContext.getCurrentInstance().execute("PF('dialogoConciliacionIndividualResponder').show()");
             }else{
