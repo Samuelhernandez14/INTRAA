@@ -65,8 +65,10 @@
                              scrollHeight="250"
                              rowKey="#{obj.id}" reflow="true">
                     
-                    <p:column width="120" selectionMode="multiple" style="text-align: center;" rendered="#{cmFacturaConciliacionBean.accionAdicional1}" />
-                    
+                    <p:column width="120"  selectionMode="multiple"  style="text-align: center;" rendered="#{cmFacturaConciliacionBean.accionAdicional1}" />
+                    <p:ajax event="page" update="tablaRegistros"  listener="#{cmFacturaConciliacionBean.seleccionarTodasFacturaVisual}"  />
+                    <p:ajax event="toggleSelect" listener="#{cmFacturaConciliacionBean.habilitarSeleccionTodasFacturas}" process="@this"  />
+                     
                     <p:column width="120" style="text-align: center;">
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
@@ -650,7 +652,7 @@
                                     <p:column colspan="4">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
                                             <p:commandButton value="Limpiar Datos"  actionListener="#{cmFacturaConciliacionBean.refrescarPantallaResponderConciliacion( )}"  immediate="true"/>
-                                            <p:commandButton value="Responder"  process="@form" update="@form" resetValues="true" actionListener="#{cmFacturaConciliacionBean.responderConciliacion( )}" />
+                                            <p:commandButton value="Responder" process="@form" actionListener="#{cmFacturaConciliacionBean.responderConciliacion( )}" />
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -1328,7 +1330,7 @@
                                     <p:column colspan="4">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
                                             <p:commandButton value="Limpiar Datos"  actionListener="#{cmFacturaConciliacionBean.refrescarPantallaResponpuestaConcilicionIndividual( )}"  immediate="true"/>
-                                            <p:commandButton value="Responder"  process="@form" update="@form" resetValues="true" actionListener="#{cmFacturaConciliacionBean.responderConciliacionIndividual( )}" />
+                                            <p:commandButton value="Responder" process="@form" actionListener="#{cmFacturaConciliacionBean.responderConciliacionIndividual( )}" />
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
