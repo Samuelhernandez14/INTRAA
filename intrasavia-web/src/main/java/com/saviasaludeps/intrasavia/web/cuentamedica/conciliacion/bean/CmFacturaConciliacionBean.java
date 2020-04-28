@@ -296,7 +296,6 @@ public final class CmFacturaConciliacionBean extends Url {
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getCmFacturaConciliacionServicio().Accion(this);
-        procesoFinal();
     }
     
     public void refrescarGlosaRespuesta() {

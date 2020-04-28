@@ -271,7 +271,6 @@ public final class CmFacturaGlosaBean extends Url {
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getCmFacturaGlosaServicio().Accion(this);
-        procesoFinal();
     }
     
     public void refrescarDetalles() {
