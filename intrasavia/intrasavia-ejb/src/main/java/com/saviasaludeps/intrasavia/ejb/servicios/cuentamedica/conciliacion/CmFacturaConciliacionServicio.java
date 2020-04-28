@@ -224,10 +224,18 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
                 query.setParameter("fhFin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
             }
             
-            List<CmFacturas> list = query
+            List<CmFacturas> list = null;
+            
+            if(paramConsulta.getParametroConsulta9() != null ){
+              list = query
+                    .getResultList();
+            }else{
+               list = query
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .getResultList();
+            }    
+            
             for (CmFacturas neg : list) {
                 CmFactura ent = castEntidadNegocio(neg);
                 asignarMonoUsuario( neg, ent );
