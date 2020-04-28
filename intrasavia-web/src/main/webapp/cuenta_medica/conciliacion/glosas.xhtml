@@ -945,7 +945,7 @@
                                     </p:column>
                                     <p:column>
                                         <p:inputNumber  id="valorPagadoEps" value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorPagadoEps}" decimalPlaces="4" >  
-                                            <p:ajax event="blur" update="porcentajeEps" listener="#{cmFacturaGlosaBean.conversionPorcentaje( 1 )}" /> 
+                                            <p:ajax event="blur" update="porcentajeEps"  listener="#{cmFacturaGlosaBean.conversionPorcentaje( 1 )}" /> 
                                         </p:inputNumber>    
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
@@ -963,7 +963,7 @@
                                     </p:column>
                                     <p:column>
                                         <p:inputNumber id="valorAceptadoIps" value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorAceptadoIps}" decimalPlaces="4" emptyValue="empty">  
-                                         <p:ajax event="blur" update="porcentajeIps" listener="#{cmFacturaGlosaBean.conversionPorcentaje( 2 )}" /> 
+                                            <p:ajax event="blur"  update="porcentajeIps" listener="#{cmFacturaGlosaBean.conversionPorcentaje( 2 )}" /> 
                                         </p:inputNumber> 
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
@@ -971,7 +971,7 @@
                                     </p:column>
                                     <p:column>
                                         <p:inputNumber id="porcentajeIps" value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.porcentajeAceptadoIps}" maxValue="100" symbol="%" symbolPosition="s" emptyValue="empty">  
-                                            <p:ajax event="blur" update="valorAceptadoIps" listener="#{cmFacturaGlosaBean.conversionValor( 2 )}" /> 
+                                            <p:ajax event="blur" update="valorAceptadoIps"  listener="#{cmFacturaGlosaBean.conversionValor( 2 )}" /> 
                                         </p:inputNumber> 
                                     </p:column>
                                 </p:row>
@@ -998,7 +998,7 @@
                                     <p:column colspan="4">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
                                             <p:commandButton value="Limpiar Datos"  actionListener="#{cmFacturaGlosaBean.refrescarLimpiarFormulario( )}"  immediate="true"/>
-                                            <p:commandButton value="Responder" process="@form" actionListener="#{cmFacturaGlosaBean.responderGlosa( )}" />
+                                            <p:commandButton value="Responder"  actionListener="#{cmFacturaGlosaBean.responderGlosa( )}" process="@form" update="@form" resetValues="true"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>

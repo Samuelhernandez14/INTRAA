@@ -524,8 +524,6 @@ public final class CmFacturaGlosaBean extends Url {
          } else {
              respuesta.setPorcentajeAceptadoIps(procentajeCalculado);
          }
-         RequestContext.getCurrentInstance().reset("frmRespuestaGlosas");
-         RequestContext.getCurrentInstance().update("frmRespuestaGlosas");
     }
     
     public void conversionValor(int tipoCampo ){
@@ -554,8 +552,6 @@ public final class CmFacturaGlosaBean extends Url {
         }else{
             respuesta.setValorAceptadoIps(valorFinal);
         }
-        RequestContext.getCurrentInstance().reset("frmRespuestaGlosas");
-        RequestContext.getCurrentInstance().update("frmRespuestaGlosas");
     }
 
     private void procesoFinal() {

@@ -680,9 +680,6 @@ public final class CmFacturaConciliacionBean extends Url {
          } else {
              cmConciliacion.setPorcentajeAceptadoIps(procentajeCalculado);
          }
-        
-         RequestContext.getCurrentInstance().reset("frmResponderConciliaciones");
-         RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
     }
     
     public void conversionValor(int tipoCampo ){
@@ -711,8 +708,6 @@ public final class CmFacturaConciliacionBean extends Url {
         }else{
             cmConciliacion.setValorAceptadoIps(valorFinal);
         }
-        RequestContext.getCurrentInstance().reset("frmResponderConciliaciones");
-        RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
        
     }
     
@@ -947,8 +942,6 @@ public final class CmFacturaConciliacionBean extends Url {
          } else {
              respuesta.setPorcentajeAceptadoIps(procentajeCalculado);
          }
-        RequestContext.getCurrentInstance().reset("frmConciliacionIndividualResponder");
-        RequestContext.getCurrentInstance().update("frmConciliacionIndividualResponder");
     }
     
     public void conversionValorConciliacionIndividual(int tipoCampo ){
@@ -977,8 +970,6 @@ public final class CmFacturaConciliacionBean extends Url {
         }else{
             respuesta.setValorAceptadoIps(valorFinal);
         }
-        RequestContext.getCurrentInstance().reset("frmConciliacionIndividualResponder");
-        RequestContext.getCurrentInstance().update("frmConciliacionIndividualResponder");
     }
     
     public void cerrarVentanaConciliarRespuestaIndividual() {

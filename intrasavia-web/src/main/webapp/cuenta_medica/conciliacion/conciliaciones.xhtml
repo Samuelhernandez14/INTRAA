@@ -650,7 +650,7 @@
                                     <p:column colspan="4">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
                                             <p:commandButton value="Limpiar Datos"  actionListener="#{cmFacturaConciliacionBean.refrescarPantallaResponderConciliacion( )}"  immediate="true"/>
-                                            <p:commandButton value="Responder" process="@form" actionListener="#{cmFacturaConciliacionBean.responderConciliacion( )}" />
+                                            <p:commandButton value="Responder"  process="@form" update="@form" resetValues="true" actionListener="#{cmFacturaConciliacionBean.responderConciliacion( )}" />
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -1328,7 +1328,7 @@
                                     <p:column colspan="4">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
                                             <p:commandButton value="Limpiar Datos"  actionListener="#{cmFacturaConciliacionBean.refrescarPantallaResponpuestaConcilicionIndividual( )}"  immediate="true"/>
-                                            <p:commandButton value="Responder" process="@form" actionListener="#{cmFacturaConciliacionBean.responderConciliacionIndividual( )}" />
+                                            <p:commandButton value="Responder"  process="@form" update="@form" resetValues="true" actionListener="#{cmFacturaConciliacionBean.responderConciliacionIndividual( )}" />
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
