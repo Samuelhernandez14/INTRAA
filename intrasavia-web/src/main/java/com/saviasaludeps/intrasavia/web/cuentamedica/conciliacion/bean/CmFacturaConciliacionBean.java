@@ -433,6 +433,8 @@ public final class CmFacturaConciliacionBean extends Url {
           this.setRegistrosDetallesSelected(detallesSeleccionados);
         }
         
+        limpiarFormularioRepuestaIndividual();
+        
         if( detallesSeleccionados.isEmpty() ){
             this.addError("Para realizar la operación debe seleccionar servicios");
         } else {
@@ -651,7 +653,6 @@ public final class CmFacturaConciliacionBean extends Url {
                 } else {
                     cmConciliacion.setValorAceptadoIps(null);
                 }
-                RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
             } else {
                 promedio = valorPropuesto.divide(valorLimite, 4, RoundingMode.CEILING);
                 procentajeCalculado = promedio.multiply(new BigDecimal(100), mc).setScale(4, RoundingMode.HALF_UP);
@@ -668,6 +669,9 @@ public final class CmFacturaConciliacionBean extends Url {
          } else {
              cmConciliacion.setPorcentajeAceptadoIps(procentajeCalculado);
          }
+        
+         RequestContext.getCurrentInstance().reset("frmResponderConciliaciones");
+         RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
     }
     
     public void conversionValor(int tipoCampo ){
@@ -696,6 +700,9 @@ public final class CmFacturaConciliacionBean extends Url {
         }else{
             cmConciliacion.setValorAceptadoIps(valorFinal);
         }
+        RequestContext.getCurrentInstance().reset("frmResponderConciliaciones");
+        RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
+       
     }
     
     public void responderConciliacion() {
@@ -923,10 +930,12 @@ public final class CmFacturaConciliacionBean extends Url {
         }
         
         if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
-             respuesta.setPorcentajePagadoEps(procentajeCalculado);
+            respuesta.setPorcentajePagadoEps(procentajeCalculado);
          } else {
              respuesta.setPorcentajeAceptadoIps(procentajeCalculado);
          }
+        RequestContext.getCurrentInstance().reset("frmConciliacionIndividualResponder");
+        RequestContext.getCurrentInstance().update("frmConciliacionIndividualResponder");
     }
     
     public void conversionValorConciliacionIndividual(int tipoCampo ){
@@ -955,6 +964,8 @@ public final class CmFacturaConciliacionBean extends Url {
         }else{
             respuesta.setValorAceptadoIps(valorFinal);
         }
+        RequestContext.getCurrentInstance().reset("frmConciliacionIndividualResponder");
+        RequestContext.getCurrentInstance().update("frmConciliacionIndividualResponder");
     }
     
     public void cerrarVentanaConciliarRespuestaIndividual() {
