@@ -8,14 +8,15 @@ package com.saviasaludeps.intrasavia.web.aseguramiento.bean;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAdjuntos;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegEncuestaPreguntas;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRadicadoNovedades;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRegistroNovedades;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTabulacionEncuestas;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslados;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
-import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicioIface;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicioImpl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -31,18 +32,23 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import org.apache.commons.io.FilenameUtils;
 import org.primefaces.context.RequestContext;
+import org.primefaces.event.FileUploadEvent;
 import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import org.primefaces.model.StreamedContent;
+import org.primefaces.model.UploadedFile;
 
 /**
  *
- * @author Fabian Coronel
+ * @author José Pérez Hernández
  */
 @ManagedBean
 @ViewScoped
@@ -72,10 +78,12 @@ public class AfiliadosBean extends Url {
     
     // municipio Medellín por defecto para cargar la lista de Sedes
     // enviamos NULO para cargar todos las sedes del prestador
-    public final static String IDENTIFICADOR_DIVIPOLA_POR_DEFECTO = "";
+    public final static String IDENTIFICADOR_DIVIPOLA_POR_DEFECTO = "05001";
     
     public final static String TIPO_AFILIADO_BENEFICIARIO = "102";
     public final static String ORIGEN_AFILIADO_NACIMIENTO = "NPNA";
+    public final static String ORIGEN_AFILIADO_TRASLADO_OTRA_EPS = "TSOE";
+    public final static String ORIGEN_AFILIADO_AFILIACION_TRANSACCIONAL_SAT = "ASAT";
     
     public final static String TIPO_DOCUMENTO_CEDULA_DE_CIUDADANIA = "CC";
     public final static String TIPO_DOCUMENTO_ADULTO_SIN_IDENTIFICACION = "AS";
@@ -163,6 +171,16 @@ public class AfiliadosBean extends Url {
     private List<AsegRegistroNovedades> listaHistorialNovedad;
     //private ParamConsulta historialNovedadParamConsulta;
     private LazyDataModel<AsegRegistroNovedades> lazyHistorial;
+    
+    // Objetos carga de archivos
+    //private List<UploadedFile> listArchivo;
+    private UploadedFile archivo;
+    private List<AsegAdjuntos> listaArchivos;
+    private int tipoArchivo;
+    private Date fechaNovedad;
+    
+    private List<AsegRadicadoNovedades> listaRadicadoAfiliado;
+    private AsegRadicadoNovedades objetoRadicado;
            
     public AfiliadosBean() {
         fechaActual = new Date();
@@ -173,6 +191,9 @@ public class AfiliadosBean extends Url {
         ListaEncuestaAfiliado = new ArrayList<>();
         listaGrupoFamiliarAfiliado = new ArrayList<AsegAfiliados>();
         listaPortabilidadAfiliado= new ArrayList<AsegPortabilidad>();
+        this.objetoRadicado = new AsegRadicadoNovedades();
+        listaRadicadoAfiliado = new ArrayList<>();
+        listaArchivos = new ArrayList<>();
         Modulo mod = super.validarModulo(Modulo.ID_ASEGURAMIENTO_GESTION_AFILIADOS);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
@@ -334,19 +355,6 @@ public class AfiliadosBean extends Url {
         procesoFinal();
     }
     
-    public void verArchivosAnexos(int _id) {
-        getObjeto().setId(_id);
-        super.setAccion(ACCION_ADICIONAL_1);
-        getAfiliadosServicio().Accion(this);/*
-        if (this.objeto.getAfAfiliadosAnexosList() != null && this.objeto.getAfAfiliadosAnexosList().size() > 0) {
-            RequestContext.getCurrentInstance().update("frmVerArchivosAnexos");
-            RequestContext.getCurrentInstance().execute("PF('dialogoVerArchivosAnexos').show()");
-        } else {
-            addMensaje("No hay información archivos anexos");
-        } */
-        procesoFinal();
-    }
-    
     public void verHistorialNovedades(int _id) {
         //getObjeto().setId(_id);
         super.setAccion(ACCION_ADICIONAL_1);
@@ -397,6 +405,51 @@ public class AfiliadosBean extends Url {
 
             };
     
+    }
+    
+    public void adjuntarArchivosNovedad(int id) {
+        getObjeto().setId(id);
+        super.setAccion(ACCION_ADICIONAL_2);
+        this.objetoRadicado = new AsegRadicadoNovedades();
+        getAfiliadosServicio().Accion(this);
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().reset("frmCargaArchivos");
+            RequestContext.getCurrentInstance().update("frmCargaArchivos");
+            RequestContext.getCurrentInstance().execute("PF('dialogoCargaArchivos').show()");
+        }
+        procesoFinal();
+    }
+    
+    public void guardarArchivosNovedad() {
+        // validaciones
+        // actualizaciones de variables de fecha, teniendo en cuenta la fecha de la novedad.
+        /*
+            •	‘estado_afiliacion’
+            •	fecha_cambio_estado_eps
+            •	fecha_reactivacion
+
+        */
+        
+        if ( hashEstadosAfiliacion.get(this.objeto.getMaeEstadoAfiliacionId()).getValor().equals(ESTADO_AFILIACION_PENDIENTE_SOPORTE)) {
+            this.objeto.setFechaCambioEstadoEps(this.objetoRadicado.getFechaHoraCrea());
+            this.objeto.setFechaReactivacion(this.objetoRadicado.getFechaHoraCrea());
+            
+            // evaluamos el origen del afiliado
+            if (this.objeto.getMaeOrigenAfiliadoId() != 0 &&
+                    (hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliadoId()).getValor().equals(ORIGEN_AFILIADO_TRASLADO_OTRA_EPS) ||
+                    hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliadoId()).getValor().equals(ORIGEN_AFILIADO_AFILIACION_TRANSACCIONAL_SAT))
+                    ) {
+                    this.objeto.setMaeEstadoAfiliacionId(hashValorEstadosAfiliacion.get(ESTADO_AFILIACION_INACTIVO).getId());
+            }else {
+                this.objeto.setMaeEstadoAfiliacionId(hashValorEstadosAfiliacion.get(ESTADO_AFILIACION_ACTIVO).getId());
+            }
+        }
+        
+        getAfiliadosServicio().guardarAnexosNovedades(this);
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().execute("PF('dialogoCargaArchivos').hide();");
+        }
+        procesoFinal();
     }
     
     public StreamedContent descargarAdjunto(String ruta, String nombre) {
@@ -1951,5 +2004,109 @@ public class AfiliadosBean extends Url {
         this.lazyHistorial = lazyHistorial;
     }
     
+    // funcionalidad carga de archivos
+    
+    public void cargarArchivoDocumento(FileUploadEvent event) throws IOException {
+        //borrarArchivo(tipoAdjuntoDocumento);
+        setArchivo(event.getFile());
+        try {
+            AsegAdjuntos adjuntoDocumento = new AsegAdjuntos();
+            adjuntoDocumento.setAdjuntoStream(getArchivo().getInputstream());
+            String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
+            adjuntoDocumento.setNombreArchivo(nombreAdjunto);
+            //el siguiente obtenerlo de la lista de tipos de documento
+            adjuntoDocumento.setTipoArchivo(0);
+            adjuntoDocumento.setRuta("");
+            adjuntoDocumento.setObservacion("");
+            this.getListaArchivos().add(adjuntoDocumento);
+
+        } catch (IOException ex) {
+            Logger.getLogger(AfiliadosBean.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+
+    /**
+     * @return the archivo
+     */
+    public UploadedFile getArchivo() {
+        return archivo;
+    }
+
+    /**
+     * @param archivo the archivo to set
+     */
+    public void setArchivo(UploadedFile archivo) {
+        this.archivo = archivo;
+    }
+
+    /**
+     * @return the listaArchivos
+     */
+    public List<AsegAdjuntos> getListaArchivos() {
+        return listaArchivos;
+    }
+
+    /**
+     * @param listaArchivos the listaArchivos to set
+     */
+    public void setListaArchivos(List<AsegAdjuntos> listaArchivos) {
+        this.listaArchivos = listaArchivos;
+    }
+
+    /**
+     * @return the tipoArchivo
+     */
+    public int getTipoArchivo() {
+        return tipoArchivo;
+    }
+
+    /**
+     * @param tipoArchivo the tipoArchivo to set
+     */
+    public void setTipoArchivo(int tipoArchivo) {
+        this.tipoArchivo = tipoArchivo;
+    }
+
+    /**
+     * @return the fechaNovedad
+     */
+    public Date getFechaNovedad() {
+        return fechaNovedad;
+    }
+
+    /**
+     * @param fechaNovedad the fechaNovedad to set
+     */
+    public void setFechaNovedad(Date fechaNovedad) {
+        this.fechaNovedad = fechaNovedad;
+    }
+
+    /**
+     * @return the listaRadicadoAfiliado
+     */
+    public List<AsegRadicadoNovedades> getListaRadicadoAfiliado() {
+        return listaRadicadoAfiliado;
+    }
+
+    /**
+     * @param listaRadicadoAfiliado the listaRadicadoAfiliado to set
+     */
+    public void setListaRadicadoAfiliado(List<AsegRadicadoNovedades> listaRadicadoAfiliado) {
+        this.listaRadicadoAfiliado = listaRadicadoAfiliado;
+    }
+
+    /**
+     * @return the objetoRadicado
+     */
+    public AsegRadicadoNovedades getObjetoRadicado() {
+        return objetoRadicado;
+    }
+
+    /**
+     * @param objetoRadicado the objetoRadicado to set
+     */
+    public void setObjetoRadicado(AsegRadicadoNovedades objetoRadicado) {
+        this.objetoRadicado = objetoRadicado;
+    }
 
 }

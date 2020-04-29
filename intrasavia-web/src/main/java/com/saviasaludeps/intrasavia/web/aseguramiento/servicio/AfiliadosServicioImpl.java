@@ -7,11 +7,13 @@ package com.saviasaludeps.intrasavia.web.aseguramiento.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAdjuntos;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTabulacionEncuestas;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
+import com.saviasaludeps.intrasavia.negocio.aseguramiento.AdjuntoRemoto;
 import com.saviasaludeps.intrasavia.web.aseguramiento.bean.AfiliadosBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
@@ -64,6 +66,11 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     private NovedadAfiliadoRemoto getNovedadAfiliadoRemoto() throws Exception {
         return (NovedadAfiliadoRemoto) RemotoEJB.getEJBRemoto("NovedadAfiliadoServicio", NovedadAfiliadoRemoto.class.getName());
     }
+    
+    private AdjuntoRemoto getAdjuntoRemoto() throws Exception {
+        return (AdjuntoRemoto) RemotoEJB.getEJBRemoto("AdjuntoServicio", AdjuntoRemoto.class.getName());
+    }
+    
 
     @Override
     public void Accion(AfiliadosBean bean) {
@@ -94,6 +101,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                     verHistorialNovedades(bean);
                     break;
                 case Url.ACCION_ADICIONAL_2:
+                    adjuntarAnexosNovedades(bean);
                     break;
                 case Url.ACCION_ADICIONAL_3:
                     break;
@@ -127,7 +135,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         }
     }
     
-     private void verHistorialNovedades(AfiliadosBean bean) {
+    private void verHistorialNovedades(AfiliadosBean bean) {
         try {
             bean.getParamConsulta().setCantidadRegistros(getNovedadAfiliadoRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setListaHistorialNovedad(getNovedadAfiliadoRemoto().consultarLista(bean.getParamConsulta()));
@@ -136,6 +144,17 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         }
     }
      
+    private void adjuntarAnexosNovedades(AfiliadosBean bean) {
+        try {
+            bean.setObjeto(getAfiliadoRemoto().consultar(bean.getObjeto().getId()));
+            bean.setListaRadicadoAfiliado(getNovedadAfiliadoRemoto().consultarPorAfiliado(bean.getObjeto().getId()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+
+    
     private void crear(AfiliadosBean bean) {
         try {
             bean.setObjeto(new AsegAfiliados());
@@ -366,11 +385,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         } catch (Exception ex) {
         }
     }
-    
-    private void asignarParametroConsultaHistorialNovedad(AfiliadosBean bean) {
-        bean.getParamConsulta().setParametroConsulta1(bean.getObjeto().getId());
-    }
-    
+
     // Funcionalidades adicionales - ASEGURAMIENTO
     
     /**
@@ -484,4 +499,20 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         
     }
 
+    @Override
+    public void guardarAnexosNovedades(AfiliadosBean bean) {
+        try {
+            // actualizar afiliado - Estado
+            getAfiliadoRemoto().actualizar(bean.getObjeto());
+            // funcionalidad de crear el archivo en la carpeta que me van a enviar.. evaluar si dentro del que guarda..
+            // crear Adjuntos asociados al radicado Novedad - no olvida
+            bean.getObjetoRadicado().setAsegAfiliadosId(bean.getObjeto());
+            for (AsegAdjuntos adj: bean.getListaArchivos() ) {
+                adj.setRadicadoNovedadesId(bean.getObjetoRadicado());
+                getAdjuntoRemoto().insertar(adj);
+            }
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
 }

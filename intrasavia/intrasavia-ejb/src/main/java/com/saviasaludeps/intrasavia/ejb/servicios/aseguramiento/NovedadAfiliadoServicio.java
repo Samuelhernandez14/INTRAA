@@ -317,16 +317,16 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
     }
 
     @Override
-    public List<AsegRegistroNovedades> consultarPorAfiliado(int id) throws java.lang.Exception {
-        List<AsegRegistroNovedades> listResult = new ArrayList();
+    public List<AsegRadicadoNovedades> consultarPorAfiliado(int id) throws java.lang.Exception {
+        List<AsegRadicadoNovedades> listResult = new ArrayList();
         try {
-            String strQuery = "FROM AsegRegistroNovedades a "
+            String strQuery = "FROM AsegRadicadoNovedades a "
                     + " WHERE a.asegAfiliadosId.id = " + id
-                    + " ORDER BY a.fechaHoraCrea ASC";
-            List<com.saviasaludeps.intrasavia.ejb.entidades.AsegRegistroNovedades> list = getEntityManager().createQuery(strQuery)
+                    + " ORDER BY a.fechaHoraCrea DESC";
+            List<com.saviasaludeps.intrasavia.ejb.entidades.AsegRadicadoNovedades> list = getEntityManager().createQuery(strQuery)
                     .getResultList();
-            for (com.saviasaludeps.intrasavia.ejb.entidades.AsegRegistroNovedades per : list) {
-                listResult.add(castEntidadNegocio(per));
+            for (com.saviasaludeps.intrasavia.ejb.entidades.AsegRadicadoNovedades per : list) {
+                listResult.add(castRadicadoNovedadesEntidadNegocio(per));
             }
         } catch (NoResultException e) {
             listResult = new ArrayList();
@@ -353,7 +353,7 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
         }
     }
     
-    private static AsegRadicadoNovedades castRadicadoNovedadesEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.AsegRadicadoNovedades per) {
+    public static AsegRadicadoNovedades castRadicadoNovedadesEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.AsegRadicadoNovedades per) {
         AsegRadicadoNovedades obj = new AsegRadicadoNovedades();
         obj.setId(per.getId());
         obj.setSoporteNovedad(per.getSoporteNovedad());
@@ -370,7 +370,7 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
         return obj;
     }
 
-    private static AsegMaNovedades castMaestroNovedadesEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.AsegMaNovedades per) {
+    public static AsegMaNovedades castMaestroNovedadesEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.AsegMaNovedades per) {
         AsegMaNovedades obj = new AsegMaNovedades();
         obj.setId(per.getId());
         obj.setCodigoNovedad(per.getCodigoNovedad());
