@@ -19,7 +19,6 @@ import java.math.BigInteger;
 import java.math.MathContext;
 import java.math.RoundingMode;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
@@ -999,7 +998,7 @@ public final class CmFacturaConciliacionBean extends Url {
         actualizaBloqueoFactura(false);
         setSeleccionarTodosDetalles(false);
         RequestContext.getCurrentInstance().execute("PF('tablaWidgetDetallesConciliacionIndividual').unselectAllRows();");
-        if(!getMensajeFaceGeneral().isEmpty()){
+        if( getMensajeFaceGeneral() != null &&  !getMensajeFaceGeneral().isEmpty()){
             this.addMensaje(getMensajeFaceGeneral());
             RequestContext.getCurrentInstance().reset("frmConciliaciones");
             RequestContext.getCurrentInstance().update("frmConciliaciones");
@@ -1008,7 +1007,6 @@ public final class CmFacturaConciliacionBean extends Url {
              RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual");
         }
     }
-    
     
     public void habilitarSeleccionTodasFacturas(ToggleSelectEvent event) {
         if (event.isSelected()) {
@@ -1025,5 +1023,5 @@ public final class CmFacturaConciliacionBean extends Url {
             RequestContext.getCurrentInstance().execute("PF('tablaWidgetFacturas').unselectAllRows();");
         }
     }
-    
+     
 }
