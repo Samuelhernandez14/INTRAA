@@ -311,16 +311,23 @@ public class CmFacturaServicio extends GenericoServicio implements CmFacturaLoca
          if (ent.getCntPrestador() != null) {
              neg.setCntPrestadoresId(new CntPrestadores(ent.getCntPrestador().getId()));
          }
-         neg.setNit(ent.getNit());
-         neg.setIps(ent.getIps());
+         
+         String Nit = ent.getNit().equals("")? " " : ent.getNit();
+         neg.setNit(Nit);
+         String ips = ent.getIps().equals("")? " " : ent.getIps();
+         neg.setIps(ips);
          neg.setNumeroRadicado(ent.getNumeroRadicado());
          neg.setFechaRadicacion(ent.getFechaRadicacion());
-         neg.setNumeroFacturado(ent.getNumeroFacturado());
+         String numeroFacturado = ent.getNumeroFacturado().equals("")? " " : ent.getNumeroFacturado();
+         neg.setNumeroFacturado(numeroFacturado);
          neg.setFechaPrestacion(ent.getFechaPrestacion());
-         neg.setTipoContrato(ent.getTipoContrato());
-         neg.setRegimen(ent.getRegimen());
+         String tipoContrato = ent.getTipoContrato().equals("")? " " : ent.getTipoContrato();
+         neg.setTipoContrato(tipoContrato);
+         String regimen = ent.getRegimen().equals("")? " " : ent.getRegimen();
+         neg.setRegimen(regimen);
          neg.setValorFactura(ent.getValorFactura());
-         neg.setEstadoFactura(ent.getEstadoFactura());
+         String estadoFactura = ent.getEstadoFactura().equals("")? " " : ent.getEstadoFactura();
+         neg.setEstadoFactura(estadoFactura);
          neg.setMultiusuario(ent.isMultiUsuario());
          neg.setValorInicialGlosa(ent.getValorInicialGlosa());
          neg.setValorPendienteActual(ent.getValorPendienteActual());
