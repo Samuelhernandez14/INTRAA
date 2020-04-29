@@ -13,6 +13,7 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.PortabilidadServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import com.saviasaludeps.intrasavia.web.utilidades.Util;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -59,6 +60,7 @@ public class PortabilidadBean extends Url {
     private boolean estaHabilitadoCampo;
     private boolean inhabilitarEstado;
     private AsegPortabilidad portabilidadSeleccionada;
+    private Map<String,String> estadosPortabilidad;
     public final static int IDENTIFICADOR_DEPARTAMENTO_POR_DEFECTO = 2;
     public final static String IDENTIFICADOR_DIVIPOLA_POR_DEFECTO = "05001";
     public final static int IDENTIFICADOR_ESTADO_ACTIVO_AFILIACION = 134;
@@ -175,6 +177,7 @@ public class PortabilidadBean extends Url {
         getPortabilidadServicio().cargaInial(this);
         setFuncionCrear(true);
         setFuncionVer(false);
+        estadosPortabilidad = new HashMap<String, String>();
         procesoFinal();
     }
 
@@ -354,6 +357,14 @@ public class PortabilidadBean extends Url {
         this.inhabilitarEstado = inhabilitarEstado;
     }
 
+    public Map<String, String> getEstadosPortabilidad() {
+        return estadosPortabilidad;
+    }
+
+    public void setEstadosPortabilidad(Map<String, String> estadosPortabilidad) {
+        this.estadosPortabilidad = estadosPortabilidad;
+    }
+
     public String getTipoGenero(String id) {
         try {
             return hashTiposGenero.get(Integer.parseInt(id)).getNombre();
@@ -389,6 +400,23 @@ public class PortabilidadBean extends Url {
     public String getEstadoPortabilidad(Integer id) {
         try {
             return hashEstadoPortabilidad.get(id);
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    public String getEstadoAfiliacion(int id) {
+        try {
+            String estado = "";
+
+            for (Maestro item : listaEstadosAfiliacion) {
+                if (item.getId().intValue() == id) {
+                    estado = item.getDescripcion();
+                    break;
+                }
+            }
+
+            return estado;
         } catch (Exception e) {
             return "";
         }
@@ -434,6 +462,14 @@ public class PortabilidadBean extends Url {
         }
     }
 
+    public String getFechaString(Date fecha) {
+        try {
+            return Util.fechaDateAString(fecha);
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
     public void consultarSedesMunicipios() {
         if (objeto.getUbicacionesId() != null) {
             for (Ubicacion ubi : ubicaciones) {
@@ -457,6 +493,9 @@ public class PortabilidadBean extends Url {
         setFuncionVer(false);
         setTituloDialogo("Crear");
         setObjeto(new AsegPortabilidad());
+        estadosPortabilidad = new HashMap<String, String>();
+        estadosPortabilidad.put("1", "En Trámite");
+        estadosPortabilidad.put("2", "Aprobada");
         this.objeto.setAsegAfiliadosId(new AsegAfiliados());
         RequestContext.getCurrentInstance().update("frmCrear");
         RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show();");
@@ -487,7 +526,9 @@ public class PortabilidadBean extends Url {
             validado = false;
         }
 
-        if (objeto.getPeriodoInicial().after(objeto.getPeriodoFinal())) {
+        if (objeto.getPeriodoInicial() != null
+                && objeto.getPeriodoFinal() != null
+                && objeto.getPeriodoInicial().after(objeto.getPeriodoFinal())) {
             addError("El periodo inicial debe ser menor al periodo final.");
             validado = false;
         }
@@ -518,6 +559,11 @@ public class PortabilidadBean extends Url {
             addError("Dirección: Este campo es obligatorio.");
             validado = false;
         }
+        
+        if (objeto.getAsegAfiliadosId() != null && objeto.getAsegAfiliadosId().getEmail().trim().isEmpty()) {
+            addError("Correo Electrónico: Este campo es obligatorio.");
+            validado = false;
+        }
 
         if (objeto.getCntPrestadorSedesId() == null
                 || objeto.getCntPrestadorSedesId().getId() == null
@@ -533,7 +579,7 @@ public class PortabilidadBean extends Url {
 
         if ((objeto.getTelefonoContacto() == null || objeto.getTelefonoContacto().trim().isEmpty())
                 && (objeto.getTelefonoContacto2() == null || objeto.getTelefonoContacto2().trim().isEmpty())) {
-            addError("Debe diligenciar el telefono o celular.");
+            addError("Debe diligenciar el teléfono o celular.");
             validado = false;
         }
 
@@ -562,6 +608,11 @@ public class PortabilidadBean extends Url {
         if (validado) {
             super.setAccion(ACCION_ADICIONAL_2);
             getPortabilidadServicio().Accion(this);
+
+            if (super.isError()) {
+                RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide()");
+            }
+
             procesoFinal();
         } else {
             generarMensajes();
@@ -601,6 +652,18 @@ public class PortabilidadBean extends Url {
         if (objeto.getEstadoPortabilidad().equals("" + AsegPortabilidad.ESTADO_EN_TRAMITE)
                 || objeto.getEstadoPortabilidad().equals("" + AsegPortabilidad.ESTADO_APROBADA)) {
             setInhabilitarEstado(false);
+        }
+        estadosPortabilidad = new HashMap<String, String>();
+        switch (getObjeto().getEstadoPortabilidad()) {
+            case "" + AsegPortabilidad.ESTADO_EN_TRAMITE:
+                estadosPortabilidad.put("2", "Aprobada");
+                estadosPortabilidad.put("3", "Rechazada");
+                estadosPortabilidad.put("4", "Cancelada x Usuario");
+                break;
+            case "" + AsegPortabilidad.ESTADO_APROBADA:
+                estadosPortabilidad.put("4", "Cancelada x Usuario");
+                break;
+
         }
         RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show();");
         RequestContext.getCurrentInstance().update("frmCrear");
