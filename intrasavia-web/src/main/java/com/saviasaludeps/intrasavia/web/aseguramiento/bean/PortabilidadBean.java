@@ -494,6 +494,7 @@ public class PortabilidadBean extends Url {
         setFuncionCrear(true);
         setFuncionVer(false);
         setTituloDialogo("Crear");
+        setFuncionCancelacion(false);
         setObjeto(new AsegPortabilidad());
         getObjeto().setAsegAfiliadosId(new AsegAfiliados());
         estadosPortabilidad = new HashMap<String, String>();
