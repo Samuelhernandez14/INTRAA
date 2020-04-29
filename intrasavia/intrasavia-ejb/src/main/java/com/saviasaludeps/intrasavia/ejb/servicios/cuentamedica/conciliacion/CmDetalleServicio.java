@@ -323,6 +323,10 @@ public class CmDetalleServicio extends GenericoServicio implements CmDetalleLoca
          neg.setValorAceptadoIps(ent.getValorAceptadoIps());
          neg.setValorPagado(ent.getValorPagado());
          neg.setValorPendienteActual(ent.getValorPendienteActual());
+         String observacion = ent.getObservacion() == null ||
+                              ent.getObservacion().equals("")? " " : 
+                              ent.getObservacion();
+         ent.setObservacion(observacion);
          neg.setObservacion(ent.getObservacion());
          neg.setUsuarioCrea(ent.getUsuarioCrea());
          neg.setTerminalCrea(ent.getTerminalCrea());
