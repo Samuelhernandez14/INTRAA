@@ -898,7 +898,7 @@
                                         <p:inputText label="Códigio servicio" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
                                         return false;
-                                        }"  onchange="PF('tablaWidgetDetalles').filter()" />
+                                        }"  onchange="PF('tablaWidgetDetallesConciliacionIndividual').filter()" />
                                     </f:facet>
                                     <h:outputText value="#{obj.codigoServicio}" title="#{obj.codigoServicio}"/>
                                </p:column>
@@ -908,7 +908,7 @@
                                         <p:inputText label="Nombre servicio" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
                                         return false;
-                                        }"  onchange="PF('tablaWidgetDetalles').filter()" />
+                                        }"  onchange="PF('tablaWidgetDetallesConciliacionIndividual').filter()" />
                                     </f:facet>     
                                    <h:outputText value="#{obj.nombreServicioCorto}" title="#{obj.nombreServicioCorto}"/>
                                         <p:commandButton rendered="#{obj.nombreServicioCorto.length() > 0 }" actionListener="#{cmFacturaConciliacionBean.mostrarMensajeGeneral(obj.nombreServicio)}" icon="ui-icon-comment" title="Ver completo"/>
@@ -919,7 +919,7 @@
                                         <p:inputText label="Documento afiliado" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
                                         return false;
-                                        }"  onchange="PF('tablaWidgetDetalles').filter()" />
+                                        }"  onchange="PF('tablaWidgetDetallesConciliacionIndividual').filter()" />
                                     </f:facet>
                                     <h:outputText value="#{obj.documento}" title="#{obj.documento}"/>
                                </p:column>
@@ -932,7 +932,7 @@
                                         <p:inputText label="Radicado Glosa" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
                                         return false;
-                                        }"  onchange="PF('tablaWidgetDetalles').filter()" />
+                                        }"  onchange="PF('tablaWidgetDetallesConciliacionIndividual').filter()" />
                                     </f:facet>
                                     <h:outputText value="#{obj.radicadoGlosa}" title="#{obj.radicadoGlosa}"/>
                                </p:column>
@@ -942,7 +942,7 @@
                                         <p:inputText label="Motivos Glosa" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
                                         return false;
-                                        }"  onchange="PF('tablaWidgetDetalles').filter()" />
+                                        }"  onchange="PF('tablaWidgetDetallesConciliacionIndividual').filter()" />
                                     </f:facet>
                                     <h:outputText value="#{obj.motivoGlosa}" title="#{obj.motivoGlosa}"/>
                                </p:column>
