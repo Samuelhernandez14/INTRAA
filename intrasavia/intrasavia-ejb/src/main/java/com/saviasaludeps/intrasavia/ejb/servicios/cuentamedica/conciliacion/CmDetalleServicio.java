@@ -309,11 +309,21 @@ public class CmDetalleServicio extends GenericoServicio implements CmDetalleLoca
          if(ent.getCmFacturas() != null){
              neg.setCmFacturasId( new CmFacturas(ent.getCmFacturas().getId()) );
          }
-         neg.setDocumento(ent.getDocumento());
-         neg.setTipoDocumento(ent.getTipoDocumento());
-         neg.setNombreCompletoAfiliado(ent.getNombreCompletoAfiliado());
-         neg.setCodigoServicio(ent.getCodigoServicio());
-         neg.setNombreServicio(ent.getNombreServicio());
+         String documento = ent.getDocumento().equals("")? " " : 
+                            ent.getDocumento();
+         neg.setDocumento(documento);
+         String tipoDocumento = ent.getTipoDocumento().equals("")? " " :
+                                ent.getTipoDocumento();
+         neg.setTipoDocumento(tipoDocumento);
+         String nombreCompleto = ent.getNombreCompletoAfiliado().equals("")? " " : 
+                                 ent.getNombreCompletoAfiliado();
+         neg.setNombreCompletoAfiliado(nombreCompleto);
+         String codigoServicio = ent.getCodigoServicio().equals("")? " " : 
+                                 ent.getCodigoServicio();
+         neg.setCodigoServicio(codigoServicio);
+         String nombreServicio = ent.getNombreServicio().equals("")? " " : 
+                                 ent.getNombreServicio();
+         neg.setNombreServicio(nombreServicio);
          neg.setRadicadoGlosa(ent.getRadicadoGlosa());
          neg.setMotivoGlosa(ent.getMotivoGlosa());
          neg.setValorTotalDetalle(ent.getValorTotalDetalle());
@@ -323,11 +333,8 @@ public class CmDetalleServicio extends GenericoServicio implements CmDetalleLoca
          neg.setValorAceptadoIps(ent.getValorAceptadoIps());
          neg.setValorPagado(ent.getValorPagado());
          neg.setValorPendienteActual(ent.getValorPendienteActual());
-         String observacion = ent.getObservacion() == null ||
-                              ent.getObservacion().equals("")? " " : 
-                              ent.getObservacion();
-         ent.setObservacion(observacion);
-         neg.setObservacion(ent.getObservacion());
+         String observacion = ent.getObservacion().equals("")? " " : ent.getObservacion();
+         neg.setObservacion(observacion);
          neg.setUsuarioCrea(ent.getUsuarioCrea());
          neg.setTerminalCrea(ent.getTerminalCrea());
          neg.setFechaHoraCrea(ent.getFechaHoraCrea());
