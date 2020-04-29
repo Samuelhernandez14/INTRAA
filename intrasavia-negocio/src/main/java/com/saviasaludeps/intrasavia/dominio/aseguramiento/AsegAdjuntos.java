@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.dominio.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import java.io.InputStream;
 import java.util.Date;
 
 /**
@@ -18,6 +19,8 @@ public class AsegAdjuntos extends Auditoria {
     private int tipoArchivo;
     private String nombreArchivo;
     private String ruta;
+    private String observacion;
+    private transient InputStream adjuntoStream;
     private String usuarioCrea;
     private Date fechaHoraCrea;
     private String terminalCrea;
@@ -133,6 +136,34 @@ public class AsegAdjuntos extends Auditoria {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.AsegAdjuntos[ id=" + id + " ]";
+    }
+
+    /**
+     * @return the observacion
+     */
+    public String getObservacion() {
+        return observacion;
+    }
+
+    /**
+     * @param observacion the observacion to set
+     */
+    public void setObservacion(String observacion) {
+        this.observacion = observacion;
+    }
+
+    /**
+     * @return the adjuntoStream
+     */
+    public InputStream getAdjuntoStream() {
+        return adjuntoStream;
+    }
+
+    /**
+     * @param adjuntoStream the adjuntoStream to set
+     */
+    public void setAdjuntoStream(InputStream adjuntoStream) {
+        this.adjuntoStream = adjuntoStream;
     }
     
 }

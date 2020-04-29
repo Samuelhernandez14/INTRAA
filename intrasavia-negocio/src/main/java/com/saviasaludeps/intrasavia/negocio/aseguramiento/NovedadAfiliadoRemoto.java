@@ -5,6 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.negocio.aseguramiento;
 
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRadicadoNovedades;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRegistroNovedades;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import java.util.List;
@@ -28,10 +29,10 @@ public interface NovedadAfiliadoRemoto {
     AsegRegistroNovedades eliminar(int id) throws Exception;
     
     /**
-     * Función para consultar la lista de RegistroNovedades asociadas a un afiliado
+     * Función para consultar la lista de RadicadoNovedades asociadas a un afiliado
      * @param id Id del Afiliado
      * @return
      * @throws Exception 
      */
-    List<AsegRegistroNovedades> consultarPorAfiliado(int id)throws Exception;
+    List<AsegRadicadoNovedades> consultarPorAfiliado(int id)throws Exception;
 }

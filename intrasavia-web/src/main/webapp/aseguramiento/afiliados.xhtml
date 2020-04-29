@@ -36,6 +36,7 @@
                         <p:commandButton rendered="#{afiliadosBean.accionVer}" title="Detalle Afiliado" actionListener="#{afiliadosBean.ver(obj.id)}" icon="ui-icon-search"/>
                         <p:commandButton rendered="#{actividadBean.accionEditar}" title="Realizar Novedad" actionListener="#{afiliadosBean.editar(obj.id)}" icon="ui-icon-pencil"/>
                         <p:commandButton rendered="#{afiliadosBean.accionAdicional1}" title="Histórico Registro Novedades" actionListener="#{afiliadosBean.verHistorialNovedades(obj.id)}" icon="ui-icon-comment"/>
+                        <p:commandButton rendered="#{afiliadosBean.accionAdicional2}" title="Adjuntar Archivos Novedades" actionListener="#{afiliadosBean.adjuntarArchivosNovedad(obj.id)}" icon="ui-icon-circle-arrow-n"/>
                         <p:commandButton rendered="#{actividadBean.accionBorrar}" title="Borrar" action="#{afiliadosBean.borrar(obj.id)}" icon="ui-icon-trash">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
@@ -1019,7 +1020,7 @@
                                     <p:selectOneMenu id="sedeIpsPrimaria" label="Sede IPS Primaria" required="true" value="#{afiliadosBean.objeto.primariaPrestadorSedesId.id}" 
                                                      effect="fold" editable="fase" style="width: 170px;" >
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                        <f:selectItems value="#{afiliadosBean.listaPrestadoresSedes}" var="PRESTADOR_SEDE" itemValue="#{PRESTADOR_SEDE.id}" itemLabel="#{PRESTADOR_SEDE.nombreSede}" itemDescription="#{TIPO_DOCUMENTOBDUA.nombreSede}" />
+                                        <f:selectItems value="#{afiliadosBean.listaPrestadoresSedes}" var="PRESTADOR_SEDE" itemValue="#{PRESTADOR_SEDE.id}" itemLabel="#{PRESTADOR_SEDE.nombreSede}" itemDescription="#{PRESTADOR_SEDE.nombreSede}" />
                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>
@@ -1831,6 +1832,69 @@
                 </p:scrollPanel>
             </p:dialog>
             
+            <!-- componente Carga de Archivos -->
+            <p:dialog header="Carga de Archivos" widgetVar="dialogoCargaArchivos" appendTo="@(body)" modal="true" >
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmCargaArchivos" >
+                        <p:panelGrid id="panelArchivos1" style="width:98%;margin:5px 5px">
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Tipo Archivo" for="tipoArchivo"/>
+                                </p:column>
+                                <p:column>
+                                    <p:selectOneMenu id="tipoArchivo" label="Tipo Archivo" required="true" value="#{afiliadosBean.tipoArchivo}" 
+                                                    effect="fold" editable="fase" style="width: 170px;" requiredMessage="Tipo Archivo: Este campo es obligatorio.">
+                                        <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItem itemLabel="Activación - Afiliaciones" itemValue="1" />
+                                        <f:selectItem itemLabel="Carnetización - Afiliaciones" itemValue="8" />
+                                        <f:selectItem itemLabel="Contrato con municipio" itemValue="9" />
+                                        <f:selectItem itemLabel="Inactivar - Afiliaciones" itemValue="16" />
+                                        <f:selectItem itemLabel="Ingresos - Afiliaciones" itemValue="17" />
+                                        <f:selectItem itemLabel="Modificación - Afiliaciones" itemValue="21" />
+                                        <f:selectItem itemLabel="Modificación Afiliación " itemValue="22" />
+                                        <f:selectItem itemLabel="Modificación Datos Personales " itemValue="23" />
+                                        <f:selectItem itemLabel="Modificación Datos Residencia" itemValue="24" />
+                                        <f:selectItem itemLabel="Ocultar - Afiliaciones" itemValue="25" />
+                                        <f:selectItem itemLabel="Portabilidad" itemValue="27" />
+                                        <f:selectItem itemLabel="Retiro - Afiliaciones" itemValue="29" />
+                                        <f:selectItem itemLabel="Suspensión - Afiliaciones" itemValue="30" />
+                                        <f:selectItem itemLabel="Suspensión Contributivo - Afiliaciones" itemValue="31" />
+                                    </p:selectOneMenu>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha de Novedad" for="fechaNovedadArc"/>
+                                </p:column>
+                                <p:column>
+                                    <p:selectOneMenu id="fechaNovedadArc" label="Fecha de Novedad" required="true" value="#{afiliadosBean.objetoRadicado}"  converter="asegRadicadoNovedadAfiliadoConverter"
+                                                    effect="fold" editable="fase" style="width: 170px;" requiredMessage="Fecha de Novedad : Este campo es obligatorio.">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{afiliadosBean.listaRadicadoAfiliado}" var="RADICADO_NOVEDAD" itemValue="#{RADICADO_NOVEDAD}" itemLabel="#{RADICADO_NOVEDAD.fechaHoraCrea}" />
+                                    </p:selectOneMenu>
+                                </p:column>
+                            </p:row>
+                                <p:column colspan="4">
+                                    <p:fileUpload id="cargarDocumento" label="Agregar Documento" uploadLabel="Subir"  cancelLabel="Cancelar"
+                                                    fileLimitMessage="Máximo número de archivos excedido, los permitidos son: 10" 
+                                                    invalidFileMessage="Tipo inválido de archivo"   
+                                                    fileUploadListener="#{afiliadosBean.cargarArchivoDocumento}" mode="advanced" dragDropSupport="false"
+                                                    multiple="true"
+                                         sizeLimit="100000" fileLimit="10" allowTypes="/(\.|\/)(gif|jpe?g|png)$/" />
+                                </p:column>
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column colspan="4" style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                            <p:commandButton value="Modificar" type="button" onclick="guardarAnexoRemote()" validateClient="true"/>
+                                                <p:remoteCommand name="guardarAnexoRemote" action ="#{afiliadosBean.guardarArchivosNovedad}" update="panelArchivos1"/>
+                                            <p:commandButton value="Cerrar" type="button" onclick="PF('dialogoCargaArchivos').hide()" immediate="true"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
             <!-- Componente Direccion -->
             
             <p:dialog header="Dirección" widgetVar="dialogoDireccion" appendTo="@(body)" modal="true" width="60%" dynamic="true">
