@@ -101,7 +101,7 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
             bean.getHashOrigenPortabilidad().put(3, "Página web");
             bean.getHashOrigenPortabilidad().put(4, "Solicitud Personal");
             bean.setHashTipoPortabilidad(new HashMap<Integer, String>());
-            bean.getHashTipoPortabilidad().put(1, "Transitoria");
+            bean.getHashTipoPortabilidad().put(1, "Ocasional");
             bean.getHashTipoPortabilidad().put(2, "Temporal");
             bean.getHashTipoPortabilidad().put(3, "Permenente");
 

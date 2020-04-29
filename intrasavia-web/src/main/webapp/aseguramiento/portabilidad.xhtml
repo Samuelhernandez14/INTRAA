@@ -175,7 +175,7 @@
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" effect="fold" editable="false" 
                                              style="margin-right: 10px; width: 90%;">
                                 <f:selectItem itemLabel="--" itemValue="#{null}" />
-                                <f:selectItem itemLabel="Transitoria" itemValue="1" />
+                                <f:selectItem itemLabel="Ocasional" itemValue="1" />
                                 <f:selectItem itemLabel="Temporal" itemValue="2" />
                                 <f:selectItem itemLabel="Permanente" itemValue="3" />                              
                             </p:selectOneMenu>
@@ -345,7 +345,7 @@
                                                 value="#{portabilidadBean.objeto.periodoFinal}">
                                         <p:ajax event="dateSelect" 
                                                 listener="#{portabilidadBean.calcularTipoPortabilidad()}" 
-                                                update="somTipoPortabilidad" />
+                                                update="lblTipoPortabilidad" />
                                     </p:calendar>
                                     <p:outputLabel rendered="#{portabilidadBean.funcionVer || !portabilidadBean.funcionCrear}" 
                                                    value="#{portabilidadBean.getFechaString(portabilidadBean.objeto.periodoFinal)}"/>
@@ -390,22 +390,10 @@
                                                    rendered="#{portabilidadBean.funcionVer || !portabilidadBean.funcionCrear}"/>
                                 </p:column>                                
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Tipo Portabilidad#{portabilidadBean.funcionVer ? '' : '*'}" for="somTipoPortabilidad" />
+                                    <p:outputLabel value="Tipo Portabilidad#{portabilidadBean.funcionVer ? '' : '*'}"/>
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu value="#{portabilidadBean.objeto.tipoPortabilidad}" 
-                                                     effect="fold" editable="false" id="somTipoPortabilidad"
-                                                     disabled="true"
-                                                     rendered="#{portabilidadBean.funcionCrear}"
-                                                     style="margin-right: 10px; width: 181px;">
-                                        <f:selectItem itemLabel="--" itemValue="#{null}" />
-                                        <f:selectItem itemLabel="Transitoria" itemValue="1" />
-                                        <f:selectItem itemLabel="Temporal" itemValue="2" />
-                                        <f:selectItem itemLabel="Permanente" itemValue="3" />                              
-                                    </p:selectOneMenu>
-
-                                    <p:outputLabel value="#{portabilidadBean.getTipoPortabilidad(portabilidadBean.objeto.tipoPortabilidad)}" 
-                                                   rendered="#{portabilidadBean.funcionVer || !portabilidadBean.funcionCrear}"/>
+                                    <p:outputLabel id="lblTipoPortabilidad" value="#{portabilidadBean.getTipoPortabilidad(portabilidadBean.objeto.tipoPortabilidad)}"/>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Dirección#{portabilidadBean.funcionVer ? '' : '*'}" />
@@ -563,7 +551,6 @@
                                                 style="width: 181px;"
                                                 maxdate="#{portabilidadBean.fechaHastaHoy}"
                                                 value="#{portabilidadBean.objeto.fechaSolicitudCancelacion}">
-                                        <p:ajax event="dateSelect" update="calFechaCan" />
                                     </p:calendar>                                    
                                     <p:outputLabel value="#{portabilidadBean.getFechaString(portabilidadBean.objeto.fechaSolicitudCancelacion)}" 
                                                    rendered="#{portabilidadBean.funcionVer}"/>
@@ -572,19 +559,7 @@
                                     <p:outputLabel value="Fecha Cancelación" />
                                 </p:column>
                                 <p:column>
-                                    <p:calendar navigator="true"
-                                                id="calFechaCan"
-                                                pattern="yyyy-MM-dd"
-                                                size="30"
-                                                required="true"
-                                                requiredMessage="Periodo Final: Este campo es obligatorio."
-                                                disabled="true"
-                                                rendered="#{!portabilidadBean.funcionVer}"
-                                                maxlength="10"
-                                                style="width: 181px;"
-                                                value="#{portabilidadBean.objeto.fechaCancelacion}"/>
-                                    <p:outputLabel value="#{portabilidadBean.getFechaString(portabilidadBean.objeto.fechaCancelacion)}" 
-                                                   rendered="#{portabilidadBean.funcionVer}"/>
+                                    <p:outputLabel value="#{portabilidadBean.getFechaString(portabilidadBean.objeto.fechaCancelacion)}"/>
                                 </p:column>
 
                                 <p:column styleClass="ui-widget-header">
