@@ -784,7 +784,7 @@
                                 </p:column>
                                 <p:column  headerText="Observación" sortBy="#{obj.observacion}">
                                     <h:outputText value="#{obj.observacionCorto}" />
-                                    <p:commandButton rendered="#{obj.observacionCorto.length() > 1 }"actionListener="#{cmFacturaConciliacionBean.mostrarMensajeGeneral(obj.observacion)}" icon="ui-icon-comment" title="Ver completo"/>                                
+                                    <p:commandButton rendered="#{obj.observacionCorto.length() > 1 }" actionListener="#{cmFacturaConciliacionBean.mostrarMensajeGeneral(obj.observacion)}" icon="ui-icon-comment" title="Ver completo"/>                                
                                 </p:column>
                             </p:dataTable>                             
                         </p:panel>
@@ -1170,7 +1170,7 @@
                                     </p:column>
                                <p:column  headerText="Nombre servicio" sortBy="#{obj.nombreServicio}" filterBy="#{obj.nombreServicio}">
                                         <h:outputText value="#{obj.nombreServicioCorto}" title="#{obj.nombreServicioCorto}"/>
-                                        <p:commandButton rendered="#{obj.nombreServicioCorto.length() > 0 }" actionListener="#{cmFacturaConciliacionBean.mostrarMensaje(obj.nombreServicio)}"  immediate="true" icon="ui-icon-comment" title="Ver completo"/>
+                                        <p:commandButton rendered="#{obj.nombreServicioCorto.length() > 0 }" actionListener="#{cmFacturaConciliacionBean.mostrarMensajeGeneral(obj.nombreServicio)}"  immediate="true" icon="ui-icon-comment" title="Ver completo"/>
                                </p:column>
                                 
                                 <p:column  headerText="Radicado Glosa" sortBy="#{obj.radicadoGlosa}" filterBy="#{obj.radicadoGlosa}">
@@ -1218,7 +1218,7 @@
                                     </p:column>
                                 <p:column  headerText="Observación">
                                        <h:outputText value="#{obj.observacionCorto}" />
-                                       <p:commandButton rendered="#{obj.observacionCorto.length() > 1 }" actionListener="#{cmFacturaConciliacionBean.mostrarMensaje(obj.observacion)}" icon="ui-icon-comment" immediate="true" title="Ver completo"/>   
+                                       <p:commandButton rendered="#{obj.observacionCorto.length() > 1 }" actionListener="#{cmFacturaConciliacionBean.mostrarMensajeGeneral(obj.observacion)}" icon="ui-icon-comment" immediate="true" title="Ver completo"/>   
                                     </p:column>
                             </p:dataTable>
                         </p:panel>
