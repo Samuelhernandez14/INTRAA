@@ -454,11 +454,11 @@
                                 <p:column width="300px" colspan="5">
                                     <p:inputText value="#{portabilidadBean.objeto.observacionUsuario}"
                                                  disabled="#{!portabilidadBean.funcionCrear}"
-                                                 rendered="#{!portabilidadBean.funcionVer}"
+                                                 rendered="#{portabilidadBean.funcionCrear}"
                                                  style="width: 95%;"
                                                  onkeypress="return noPuntuacion(event)"/>
                                     <p:outputLabel value="#{portabilidadBean.objeto.observacionUsuario}" 
-                                                   rendered="#{portabilidadBean.funcionVer}"/>
+                                                   rendered="#{portabilidadBean.funcionVer || !portabilidadBean.funcionCrear}"/>
                                 </p:column>                                
                             </p:row>
                             <p:row>
@@ -544,9 +544,7 @@
                                     <p:calendar navigator="true"
                                                 pattern="yyyy-MM-dd"
                                                 size="30"
-                                                required="true"
                                                 rendered="#{!portabilidadBean.funcionVer}"
-                                                requiredMessage="Periodo Final: Este campo es obligatorio."
                                                 maxlength="10"
                                                 style="width: 181px;"
                                                 maxdate="#{portabilidadBean.fechaHastaHoy}"
