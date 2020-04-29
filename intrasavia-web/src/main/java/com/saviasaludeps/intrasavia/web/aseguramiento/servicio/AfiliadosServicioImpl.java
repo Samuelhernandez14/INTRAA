@@ -24,14 +24,24 @@ import com.saviasaludeps.intrasavia.negocio.aseguramiento.NovedadAfiliadoRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.PortabilidadRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.PrestadoresRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.TrasladoRemoto;
+import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.Date;
+import org.apache.commons.io.IOUtils;
 
 /**
  *
- * @author Fabian Coronel
+ * @author José Pérez Hernández
  */
 public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServicioIface {
 
@@ -502,17 +512,74 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     @Override
     public void guardarAnexosNovedades(AfiliadosBean bean) {
         try {
+            PropApl propiedades = new PropApl();
+            String ruta = propiedades.get(PropApl.RUTA_ASEGURAMIENTO);
             // actualizar afiliado - Estado
+            bean.auditoriaModificar(bean.getObjeto());
             getAfiliadoRemoto().actualizar(bean.getObjeto());
             // funcionalidad de crear el archivo en la carpeta que me van a enviar.. evaluar si dentro del que guarda..
             // crear Adjuntos asociados al radicado Novedad - no olvida
             bean.getObjetoRadicado().setAsegAfiliadosId(bean.getObjeto());
             for (AsegAdjuntos adj: bean.getListaArchivos() ) {
-                adj.setRadicadoNovedadesId(bean.getObjetoRadicado());
-                getAdjuntoRemoto().insertar(adj);
+                //generamos el nombre del archivo
+                String nombre = generarNombreArchivo(bean.getObjeto().getNumeroDocumento(), 1, adj, "");
+                // almacenamos el archivo en la ruta
+                boolean esGuardado = guardarAdjuntoEnSistema(ruta, nombre, adj.getAdjuntoStream(), bean);
+                if (esGuardado) {
+                    bean.auditoriaGuardar(adj);
+                    adj.setAdjuntoStream(null);//borramos el objeto para no enviarlo al servicio
+                    adj.setNombreArchivo(nombre);// gaurdamos el nombre del archivo como quedo ej. 10307320_1_1_202004291007.pdf
+                    adj.setTipoArchivo(bean.getTipoArchivo()); // Tipo Archivo seleccionado de la lista
+                    adj.setRuta(ruta);
+                    adj.setRadicadoNovedadesId(bean.getObjetoRadicado());
+                    getAdjuntoRemoto().insertar(adj);
+                    
+                    mostrarMensajePantalla(bean, "El archivo " + adj.getObservacion() + " se cargó con éxito.");
+                } else {
+                    mostrarMensajeErrorPantalla(bean,"El archivo " + adj.getObservacion() + " no fué cargado con éxito.");
+                }
             }
+            mostrarMensajePantalla(bean, "Se actualizó un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
+    }
+    
+    private String generarNombreArchivo(String numeroDocumento, int idSolicitud,
+            AsegAdjuntos adjunto, String indice) {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmm");
+        Date fecha = new Date();
+        String nombre = numeroDocumento + "_" + idSolicitud + "_" + adjunto.getTipoArchivo() + "_" + indice + sdf.format(fecha)+ adjunto.getExtensionAdjunto();
+        
+        // ejemplo 10307320_1_1_202004291007.pdf;
+        return nombre;
+    }
+    
+
+    private boolean guardarAdjuntoEnSistema(String ruta, String nombre, InputStream adjuntoStream, AfiliadosBean bean) {
+        boolean esArchivoGuardado = false;
+        OutputStream destino = null;
+        try {
+            File archivo = new File(ruta, nombre);
+            destino = new FileOutputStream(archivo);
+            IOUtils.copy(adjuntoStream, destino);
+            IOUtils.closeQuietly(adjuntoStream);
+            IOUtils.closeQuietly(destino);
+            esArchivoGuardado = true;
+        } catch (FileNotFoundException ex) {
+            bean.addError("Error al subir un adjunto " + ex.getMessage());
+            Logger.getLogger(AfiliadosServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+        } catch (IOException ex) {
+            bean.addError("Error al subir un adjunto " + ex.getMessage());
+            Logger.getLogger(AfiliadosServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            try {
+                destino.close();
+            } catch (IOException ex) {
+                Logger.getLogger(AfiliadosServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+
+        return esArchivoGuardado;
     }
 }

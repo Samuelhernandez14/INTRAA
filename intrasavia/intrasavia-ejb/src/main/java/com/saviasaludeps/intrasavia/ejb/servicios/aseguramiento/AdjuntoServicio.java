@@ -115,6 +115,7 @@ public class AdjuntoServicio extends GenericoServicio implements AdjuntoRemoto {
         AsegAdjuntos obj = new AsegAdjuntos();
         obj.setId(per.getId());
         obj.setTipoArchivo(per.getTipoArchivo());
+        obj.setNombreArchivo(per.getNombreArchivo());
         obj.setRuta(per.getRuta());
         obj.setObservacion(per.getObservacion());
         obj.setUsuarioCrea(per.getUsuarioCrea());
@@ -159,7 +160,7 @@ public class AdjuntoServicio extends GenericoServicio implements AdjuntoRemoto {
     public static com.saviasaludeps.intrasavia.ejb.entidades.AsegAdjuntos castNegocioEntidad(AsegAdjuntos obj) {
         com.saviasaludeps.intrasavia.ejb.entidades.AsegAdjuntos per = new com.saviasaludeps.intrasavia.ejb.entidades.AsegAdjuntos();
         per.setId(obj.getId());
-        per.setId(obj.getId());
+        per.setNombreArchivo(obj.getNombreArchivo());
         per.setTipoArchivo(obj.getTipoArchivo());
         per.setRuta(obj.getRuta());
         per.setObservacion(obj.getObservacion());

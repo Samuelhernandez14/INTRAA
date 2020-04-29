@@ -409,6 +409,8 @@ public class AfiliadosBean extends Url {
     
     public void adjuntarArchivosNovedad(int id) {
         getObjeto().setId(id);
+        this.objetoRadicado = new AsegRadicadoNovedades();
+        this.listaArchivos = new ArrayList<>();
         super.setAccion(ACCION_ADICIONAL_2);
         this.objetoRadicado = new AsegRadicadoNovedades();
         getAfiliadosServicio().Accion(this);
@@ -429,7 +431,6 @@ public class AfiliadosBean extends Url {
             •	fecha_reactivacion
 
         */
-        
         if ( hashEstadosAfiliacion.get(this.objeto.getMaeEstadoAfiliacionId()).getValor().equals(ESTADO_AFILIACION_PENDIENTE_SOPORTE)) {
             this.objeto.setFechaCambioEstadoEps(this.objetoRadicado.getFechaHoraCrea());
             this.objeto.setFechaReactivacion(this.objetoRadicado.getFechaHoraCrea());
@@ -2007,19 +2008,17 @@ public class AfiliadosBean extends Url {
     // funcionalidad carga de archivos
     
     public void cargarArchivoDocumento(FileUploadEvent event) throws IOException {
-        //borrarArchivo(tipoAdjuntoDocumento);
-        setArchivo(event.getFile());
         try {
+            setArchivo(event.getFile());
             AsegAdjuntos adjuntoDocumento = new AsegAdjuntos();
             adjuntoDocumento.setAdjuntoStream(getArchivo().getInputstream());
             String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
-            adjuntoDocumento.setNombreArchivo(nombreAdjunto);
-            //el siguiente obtenerlo de la lista de tipos de documento
-            adjuntoDocumento.setTipoArchivo(0);
-            adjuntoDocumento.setRuta("");
-            adjuntoDocumento.setObservacion("");
+            int indiceExtension = nombreAdjunto.lastIndexOf(".");
+            String extension = nombreAdjunto.substring(indiceExtension, nombreAdjunto.length());
+            //adjuntoDocumento.setNombreArchivo(nombreAdjunto);
+            adjuntoDocumento.setObservacion(nombreAdjunto);
+            adjuntoDocumento.setExtensionAdjunto(extension);
             this.getListaArchivos().add(adjuntoDocumento);
-
         } catch (IOException ex) {
             Logger.getLogger(AfiliadosBean.class.getName()).log(Level.SEVERE, null, ex);
         }

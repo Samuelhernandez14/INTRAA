@@ -20,7 +20,9 @@ public class AsegAdjuntos extends Auditoria {
     private String nombreArchivo;
     private String ruta;
     private String observacion;
+    // campos adicionados para gestión del archivo en la ruta
     private transient InputStream adjuntoStream;
+    private String extensionAdjunto;
     private String usuarioCrea;
     private Date fechaHoraCrea;
     private String terminalCrea;
@@ -164,6 +166,20 @@ public class AsegAdjuntos extends Auditoria {
      */
     public void setAdjuntoStream(InputStream adjuntoStream) {
         this.adjuntoStream = adjuntoStream;
+    }
+
+    /**
+     * @return the extensionAdjunto
+     */
+    public String getExtensionAdjunto() {
+        return extensionAdjunto;
+    }
+
+    /**
+     * @param extensionAdjunto the extensionAdjunto to set
+     */
+    public void setExtensionAdjunto(String extensionAdjunto) {
+        this.extensionAdjunto = extensionAdjunto;
     }
     
 }

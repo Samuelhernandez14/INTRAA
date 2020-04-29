@@ -1872,14 +1872,16 @@
                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>
+                            <p:row>
                                 <p:column colspan="4">
-                                    <p:fileUpload id="cargarDocumento" label="Agregar Documento" uploadLabel="Subir"  cancelLabel="Cancelar"
-                                                    fileLimitMessage="Máximo número de archivos excedido, los permitidos son: 10" 
+                                    <p:fileUpload id="cargarDocumento" label="Agregar Documento" 
+                                                    fileLimitMessage="Máximo número de archivos excedido, los permitidos son: 1" 
                                                     invalidFileMessage="Tipo inválido de archivo"   
-                                                    fileUploadListener="#{afiliadosBean.cargarArchivoDocumento}" mode="advanced" dragDropSupport="false"
-                                                    multiple="true"
-                                         sizeLimit="100000" fileLimit="10" allowTypes="/(\.|\/)(gif|jpe?g|png)$/" />
+                                                    fileUploadListener="#{afiliadosBean.cargarArchivoDocumento}" mode="advanced" dragDropSupport="true" auto="true"
+                                                    required="true" requiredMessage="Se debe agregar un Documento."
+                                         sizeLimit="10000000" fileLimit="1" allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/" />
                                 </p:column>
+                            </p:row>
                             <f:facet name="footer">
                                 <p:row>
                                     <p:column colspan="4" style="text-align: center">
