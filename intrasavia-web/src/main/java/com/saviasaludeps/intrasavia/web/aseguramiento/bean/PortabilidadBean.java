@@ -483,6 +483,8 @@ public class PortabilidadBean extends Url {
     }
 
     public void refrescar() {
+        setObjeto(new AsegPortabilidad());
+        getObjeto().setAsegAfiliadosId(new AsegAfiliados());
         super.setAccion(Url.ACCION_LISTAR);
         getPortabilidadServicio().Accion(this);
         procesoFinal();
@@ -493,6 +495,7 @@ public class PortabilidadBean extends Url {
         setFuncionVer(false);
         setTituloDialogo("Crear");
         setObjeto(new AsegPortabilidad());
+        getObjeto().setAsegAfiliadosId(new AsegAfiliados());
         estadosPortabilidad = new HashMap<String, String>();
         estadosPortabilidad.put("1", "En Trámite");
         estadosPortabilidad.put("2", "Aprobada");
@@ -628,7 +631,7 @@ public class PortabilidadBean extends Url {
             Long diasDuracion = Duration.between(periodoInicio.atStartOfDay(), periodoFinal.atStartOfDay()).toDays();
 
             if (diasDuracion <= 30) {
-                getObjeto().setTipoPortabilidad(AsegPortabilidad.TIPO_TRANSITORIA);
+                getObjeto().setTipoPortabilidad(AsegPortabilidad.TIPO_OCASIONAL);
             } else if (diasDuracion > 30 && diasDuracion <= 365) {
                 getObjeto().setTipoPortabilidad(AsegPortabilidad.TIPO_TEMPORTAL);
             } else if (diasDuracion > 365) {

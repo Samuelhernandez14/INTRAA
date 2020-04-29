@@ -20,7 +20,7 @@ public class AsegPortabilidad extends Auditoria {
     public static final int ESTADO_RECHAZADA = 3;
     public static final int ESTADO_CANCELADA_USUARIO = 4;
     public static final int ESTADO_FINALIZADA = 5;
-    public static final String TIPO_TRANSITORIA = "1";
+    public static final String TIPO_OCASIONAL = "1";
     public static final String TIPO_TEMPORTAL = "2";
     public static final String TIPO_PERMANENTE = "3";
     public static final String ORIGEN_PAGINA_WEB = "pagina web";
