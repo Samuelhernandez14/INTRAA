@@ -654,7 +654,7 @@
                                     <p:outputLabel value="Fecha exp Documento " for="fechaExpDoc"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaExpDoc" label="Fecha exp Documento" navigator="true" pattern="yyyy/MM/dd"  
+                                    <p:calendar id="fechaExpDoc" label="Fecha exp Documento" navigator="true" pattern="yyyy/MM/dd" maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaExpedicionCedula}" 
                                                 size="30" maxlength="10" required="false" >
                                     </p:calendar>
@@ -675,6 +675,7 @@
                                 <p:column>   
                                     <p:inputText id="primerApellido" label="Primer Apellido" value="#{afiliadosBean.objeto.primerApellido}" 
                                                  size="30" maxlength="64" required="true" requiredMessage="Primer Apellido: Este campo es obligatorio.">
+                                        <p:keyFilter regEx="/[A-Z0-9_]/i" />
                                     </p:inputText>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -683,6 +684,7 @@
                                 <p:column>   
                                     <p:inputText id="segundoApellido" label="Segundo Apellido*" value="#{afiliadosBean.objeto.segundoApellido}" 
                                                  size="30" maxlength="64" >
+                                        <p:keyFilter regEx="/[A-Z0-9_]/i" />
                                     </p:inputText>
                                 </p:column>
                             </p:row>
@@ -693,6 +695,7 @@
                                 <p:column>   
                                     <p:inputText id="primerNombre" label="Primer Nombre" value="#{afiliadosBean.objeto.primerNombre}" 
                                                  size="30" maxlength="64" required="true" requiredMessage="Primer Nombre: Este campo es obligatorio.">
+                                        <p:keyFilter regEx="/[A-Z0-9_]/i" />
                                     </p:inputText>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -701,6 +704,7 @@
                                 <p:column>   
                                     <p:inputText id="segundoNombre" label="Segundo Nombre" value="#{afiliadosBean.objeto.segundoNombre}" 
                                                  size="30" maxlength="64" >
+                                        <p:keyFilter regEx="/[A-Z0-9_]/i" />
                                     </p:inputText>
                                 </p:column>
                             </p:row>
@@ -709,7 +713,7 @@
                                     <p:outputLabel value="Fecha Nacimiento" for="fechaNacimiento"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="yyyy/MM/dd"  
+                                    <p:calendar id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="yyyy/MM/dd"  maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaNacimiento}" 
                                                 size="30" maxlength="10" required="true" requiredMessage="Fecha Nacimiento: Este campo es obligatorio." >
                                     </p:calendar>
@@ -731,7 +735,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:selectOneMenu id="estadoCivil" label="Estado Civil" required="true" value="#{afiliadosBean.objeto.estadoCivil}" 
-                                                     effect="fold" editable="fase" style="width: 170px;" requiredMessage="Género : Este campo es obligatorio.">
+                                                     effect="fold" editable="fase" style="width: 170px;" requiredMessage="Estado Civil : Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItem itemLabel="Soltero" itemValue="1" />
                                         <f:selectItem itemLabel="Casado" itemValue="2" />
@@ -846,6 +850,7 @@
                                 <p:column>   
                                     <p:inputText id="primerApellidoBDUA" label="Primer Apellido BDUA*" value="#{afiliadosBean.objetoTraslado.primerApellidoBdua}" 
                                                  size="30" maxlength="64" required="false" requiredMessage="Primer Apellido BDUA: Este campo es obligatorio.">
+                                        <p:keyFilter regEx="/[A-Z0-9_]/i" />
                                     </p:inputText>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -854,6 +859,7 @@
                                 <p:column>   
                                     <p:inputText id="segundoApellidoBDUA" label="Segundo Apellido BDUA*" value="#{afiliadosBean.objetoTraslado.segundoApellidoBdua}" 
                                                  size="30" maxlength="64" >
+                                        <p:keyFilter regEx="/[A-Z0-9_]/i" />
                                     </p:inputText>
                                 </p:column>
                             </p:row>
@@ -864,6 +870,7 @@
                                 <p:column>
                                     <p:inputText id="primerNombreBDUA" label="Primer Nombre BDUA" value="#{afiliadosBean.objetoTraslado.primerNombreBdua}" 
                                                  size="30" maxlength="64" required="false" requiredMessage="Primer Nombre BDUA: Este campo es obligatorio.">
+                                        <p:keyFilter regEx="/[A-Z0-9_]/i" />
                                     </p:inputText>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -872,6 +879,7 @@
                                 <p:column>
                                     <p:inputText id="segundoNombreBDUA" label="Segundo Nombre BDUA" value="#{afiliadosBean.objetoTraslado.segundoNombreBdua}" 
                                                  size="30" maxlength="64" >
+                                        <p:keyFilter regEx="/[A-Z0-9_]/i" />
                                     </p:inputText>
                                 </p:column>
                             </p:row>
@@ -880,7 +888,7 @@
                                     <p:outputLabel value="Fecha Nacimiento " for="fechaNacimiento"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaNacimientoBDUA" label="Fecha Nacimiento BDUA" navigator="true" pattern="yyyy/MM/dd"  
+                                    <p:calendar id="fechaNacimientoBDUA" label="Fecha Nacimiento BDUA" navigator="true" pattern="yyyy/MM/dd"  maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objetoTraslado.fechaNacimientoBdua}" 
                                                 size="30" maxlength="10" required="false" requiredMessage="Fecha Nacimiento BDUA: Este campo es obligatorio." >
                                     </p:calendar>
@@ -897,7 +905,7 @@
                                     <p:outputLabel value="Fecha Afiliacion SGSSS " for="fechaAfilSGSSS"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaAfilSGSSS" label="Fecha Afiliación SGSSS" navigator="true" pattern="yyyy/MM/dd"  
+                                    <p:calendar id="fechaAfilSGSSS" label="Fecha Afiliación SGSSS" navigator="true" pattern="yyyy/MM/dd"  maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaAfiliacionSgsss}" 
                                                 size="30" maxlength="10" required="true" requiredMessage="Fecha Afiliacion SGSSS: Este campo es obligatorio." >
                                     </p:calendar>
@@ -906,7 +914,7 @@
                                     <p:outputLabel value="Fecha Afiliación EPS " for="fechaAfilEPS"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaAfilEPS" label="Fecha Afiliación EPS" navigator="true" pattern="yyyy/MM/dd"  
+                                    <p:calendar id="fechaAfilEPS" label="Fecha Afiliación EPS" navigator="true" pattern="yyyy/MM/dd"  maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaAfiliacionEps}" 
                                                 size="30" maxlength="10" required="true" requiredMessage="Fecha Afiliación EPS: Este campo es obligatorio." >
                                     </p:calendar>
@@ -940,10 +948,8 @@
                                 </p:column>
                                 <p:column>
                                     <!-- PENDIENTE cambiar dirección por el botón que abriráel popup de dirección -->
-                                    <p:inputText id="direccion" label="Dirección" value="#{afiliadosBean.objeto.direccionResidencia}" 
-                                                 size="30" maxlength="45" required="false" >
-                                        <p:ajax event="click"  listener="#{afiliadosBean.verDireccion()}" />
-                                    </p:inputText>
+                                    <p:outputLabel id="direccion" value="#{afiliadosBean.objeto.direccionResidencia}" >
+                                    </p:outputLabel>
                                 </p:column>
                             </p:row>
                         </p:panelGrid>
@@ -1232,6 +1238,7 @@
                                 <p:column>   
                                     <p:inputText id="primerApellido" label="Primer Apellido" value="#{afiliadosBean.objeto.primerApellido}" 
                                                  size="30" maxlength="64" required="true" requiredMessage="Primer Apellido: Este campo es obligatorio.">
+                                        <p:keyFilter regEx="/[A-Z0-9_]/i" />
                                     </p:inputText>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -1240,6 +1247,7 @@
                                 <p:column>   
                                     <p:inputText id="segundoApellido" label="Segundo Apellido*" value="#{afiliadosBean.objeto.segundoApellido}" 
                                                  size="30" maxlength="64" >
+                                        <p:keyFilter regEx="/[A-Z0-9_]/i" />
                                     </p:inputText>
                                 </p:column>
                             </p:row>
@@ -1250,6 +1258,7 @@
                                 <p:column>   
                                     <p:inputText id="primerNombre" label="Primer Nombre" value="#{afiliadosBean.objeto.primerNombre}" 
                                                  size="30" maxlength="64" required="true" requiredMessage="Primer Nombre: Este campo es obligatorio.">
+                                        <p:keyFilter regEx="/[A-Z0-9_]/i" />
                                     </p:inputText>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -1258,6 +1267,7 @@
                                 <p:column>   
                                     <p:inputText id="segundoNombre" label="Segundo Nombre" value="#{afiliadosBean.objeto.segundoNombre}" 
                                                  size="30" maxlength="64" >
+                                        <p:keyFilter regEx="/[A-Z0-9_]/i" />
                                     </p:inputText>
                                 </p:column>
                             </p:row>
@@ -1288,7 +1298,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:selectOneMenu id="estadoCivil" label="Estado Civil" required="true" value="#{afiliadosBean.objeto.estadoCivil}" 
-                                                     effect="fold" editable="fase" style="width: 170px;" requiredMessage="Género : Este campo es obligatorio.">
+                                                     effect="fold" editable="fase" style="width: 170px;" requiredMessage="Estado Civil : Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItem itemLabel="Soltero" itemValue="1" />
                                         <f:selectItem itemLabel="Casado" itemValue="2" />
@@ -1435,10 +1445,8 @@
                                 </p:column>
                                 <p:column>
                                     <!-- PENDIENTE cambiar dirección por el botón que abriráel popup de dirección -->
-                                    <p:inputText id="direccion" label="Dirección" value="#{afiliadosBean.objeto.direccionResidencia}" readonly="true"
-                                                 size="30" maxlength="45" required="false" >
-                                        <p:ajax event="click"  listener="#{afiliadosBean.verDireccion()}" />
-                                    </p:inputText>
+                                    <p:outputLabel id="direccion" value="#{afiliadosBean.objeto.direccionResidencia}" >
+                                    </p:outputLabel>
                                 </p:column>
                             </p:row>
                         </p:panelGrid>
