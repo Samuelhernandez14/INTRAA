@@ -198,6 +198,15 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
             }
         }
 
+        strQuery.append(" ORDER BY ");
+        if (paramConsulta.getOrden() != null) {
+            strQuery.append("a.");
+            strQuery.append(paramConsulta.getOrden());
+            strQuery.append(paramConsulta.isAscendente() ? " ASC" : " DESC");
+        } else {
+            strQuery.append("a.id DESC");
+        }
+
         Query query = getEntityManager().createQuery(strQuery.toString());
 
         if (paramConsulta.getFiltros() != null && !paramConsulta.getFiltros().isEmpty()) {
@@ -271,9 +280,9 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
             Query query = getEntityManager().createQuery(sql.toString());
             query.setParameter("id", id);
 
-            com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad resultado = 
-                    (com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad) query.getSingleResult();
-            
+            com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad resultado
+                    = (com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad) query.getSingleResult();
+
             asegPortabilidad = castEntidadNegocioLargo(resultado);
         } catch (NoResultException ex) {
             return null;
@@ -304,7 +313,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         try {
             getEntityManager().merge(castNegocioEntidad(obj)).getId();
         } catch (NoResultException e) {
-            
+
         } catch (Exception e) {
             Exception(ACTUALIZAR, e);
         } finally {
@@ -313,7 +322,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
     }
 
     @Override
-    public AsegPortabilidad eliminar(int id) throws java.lang.Exception {        
+    public AsegPortabilidad eliminar(int id) throws java.lang.Exception {
         AsegPortabilidad obj = null;
         try {
             com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad ent = getEntityManager().find(com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad.class, id);
@@ -357,7 +366,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
 
         return asegPortabilidad;
     }
-    
+
     public static AsegPortabilidad castEntidadNegocioLargo(com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad per) {
         AsegPortabilidad asegPortabilidad = new AsegPortabilidad();
 
@@ -448,14 +457,13 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         asegPortabilidad.setTerminalCrea(obj.getTerminalCrea());
         asegPortabilidad.setFechaHoraCrea(obj.getFechaHoraCrea());
         asegPortabilidad.setUsuarioCrea(obj.getUsuarioCrea());
-        asegPortabilidad.setFechaCancelacion(obj.getFechaCancelacion());        
+        asegPortabilidad.setFechaCancelacion(obj.getFechaCancelacion());
         asegPortabilidad.setUsuarioCancela(obj.getUsuarioCancela());
         asegPortabilidad.setObservacionCancelacion(obj.getObservacionCancelacion());
         asegPortabilidad.setFechaSolicitudCancelacion(obj.getFechaSolicitudCancelacion());
         asegPortabilidad.setFechaHoraModifica(obj.getFechaHoraModifica());
         asegPortabilidad.setTerminalModifica(obj.getTerminalModifica());
         asegPortabilidad.setUsuarioModifica(obj.getUsuarioModifica());
-        
 
         if (obj.getCntPrestadorSedesId() != null) {
             asegPortabilidad.setCntPrestadorSedesId(new com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes(obj.getCntPrestadorSedesId().getId()));
