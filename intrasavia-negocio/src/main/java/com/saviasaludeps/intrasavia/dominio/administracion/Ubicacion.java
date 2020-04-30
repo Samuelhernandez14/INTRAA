@@ -20,6 +20,8 @@ public class Ubicacion extends Auditoria{
     private String nombre = "";
     private String coordenadas = "";
     private String descripcion = "";
+    // 2020-05-18 se adicionan campos requeridos por el proyecto de Aseguramiento - afiliaciones
+    private String prefijo = "";
     
     public Ubicacion() {
     }
@@ -120,6 +122,20 @@ public class Ubicacion extends Auditoria{
     @Override
     public String toString() {
         return "Ubicacion{" + "ubicacionPadre=" + ubicacionPadre + ", id=" + id + ", tipo=" + getTipoStr() + ", nombre=" + nombre + ", coordenadas=" + coordenadas + ", descripcion=" + descripcion + '}';
+    }
+
+    /**
+     * @return the divipola
+     */
+    public String getPrefijo() {
+        return prefijo;
+    }
+
+    /**
+     * @param divipola the divipola to set
+     */
+    public void setPrefijo(String prefijo) {
+        this.prefijo = prefijo;
     }
     
 }

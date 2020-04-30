@@ -114,6 +114,10 @@
         <filter-name>SessionValidator</filter-name>
         <url-pattern>/tutela/*</url-pattern>
     </filter-mapping>
+    <filter-mapping>
+        <filter-name>SessionValidator</filter-name>
+        <url-pattern>/aseguramiento/*</url-pattern>
+    </filter-mapping>
     
     <session-config>
         <session-timeout>

@@ -30,21 +30,21 @@ public class Util {
         output = output.replace("--", "-");
         return output;
     }
-    
+
     public static String reemplazarCaracteresEspeciales(String palabra) {
-        String[] caracteresMalos = {" ","ñ","|","à","á","À","Á","è","é","È","É","ì","í","Ì","Í","ò","ó","Ò","Ó","ù","ú","Ù","Ú","\b","/",":","<","*","?",">"};
-        String[] caracteresBuenos = {"-","n","","a","a","A","A","e","e","E","E","i","i","I","I","o","o","O","O","u","u","U","U","","","","","","",""};
+        String[] caracteresMalos = {" ", "ñ", "|", "à", "á", "À", "Á", "è", "é", "È", "É", "ì", "í", "Ì", "Í", "ò", "ó", "Ò", "Ó", "ù", "ú", "Ù", "Ú", "\b", "/", ":", "<", "*", "?", ">"};
+        String[] caracteresBuenos = {"-", "n", "", "a", "a", "A", "A", "e", "e", "E", "E", "i", "i", "I", "I", "o", "o", "O", "O", "u", "u", "U", "U", "", "", "", "", "", "", ""};
         for (String letraMala : caracteresMalos) {
-            if(palabra.contains(letraMala)){
-                palabra = palabra.replace(letraMala,caracteresBuenos[Arrays.asList(caracteresMalos).indexOf(letraMala)]);
+            if (palabra.contains(letraMala)) {
+                palabra = palabra.replace(letraMala, caracteresBuenos[Arrays.asList(caracteresMalos).indexOf(letraMala)]);
             }
         }
         return palabra;
     }
-    
-    public static String calcularEdad(Date fechaNacimientoIn){
+
+    public static String calcularEdad(Date fechaNacimientoIn) {
         String edad = "";
-        Date fechaNacimiento ;
+        Date fechaNacimiento;
         try {
             if (fechaNacimientoIn != null) {
                 fechaNacimiento = new SimpleDateFormat("yyyy-MM-dd").parse(fechaNacimientoIn.toString());
@@ -72,6 +72,12 @@ public class Util {
         } catch (ParseException e) {
         }
         return edad;
+    }
+
+    public static String fechaDateAString(Date fecha) {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        String fechaComoCadena = sdf.format(fecha);
+        return fechaComoCadena;
     }
 
 }

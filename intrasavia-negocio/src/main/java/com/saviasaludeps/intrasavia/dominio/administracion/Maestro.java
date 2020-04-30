@@ -39,8 +39,21 @@ public class Maestro extends Auditoria {
     public static final String DECISION_RECOBRO = "18";
     public static final String PRESCRIPCION_FORMULA = "19";
     public static final String TIPO_ESTADO_SOLICITUD = "20";
+    
+    //2020-04-13 jyperez Aseguramiento
+    public static final String ASEG_ESTADO_AFILIACION = "21";
+    public static final String ASEG_GRUPO_POBLACIONAL = "22";
+    public static final String ASEG_ORIGEN_AFILIADO = "23";//23
+    public static final String ASEG_CAUSA_NOVEDAD_ACTIVACION = "24";//24
+    public static final String ASEG_CAJA_COMPENSACION = "25";//25
+    public static final String ASEG_ARL = "26";//26
+    public static final String ASEG_AFP = "27";//27
+    public static final String ASEG_ACTIVIDAD_ECONOMICA = "28";//28
+    public static final String ASEG_CAUSA_NOVEDAD_RETIRO = "29";//29
+    public static final String ASEG_CAUSA_NOVEDAD_SUSPENSION = "30";//30
+    public static final String ASEG_CAUSA_NOVEDAD_FALLECIDO = "31";//31
 
-    private Integer id;
+private Integer id;
     private String tipo = "";
     private String valor = "";
     private String nombre = "";
@@ -134,7 +147,39 @@ public class Maestro extends Auditoria {
             case TIPO_ESTADO_SOLICITUD:
                 _str = "Tipo Estado Solicitud";
                 break;
-                
+            case ASEG_ESTADO_AFILIACION:
+                _str = "Estado Afiliación";
+                break;
+            case ASEG_GRUPO_POBLACIONAL:
+                _str = "Grupo Poblacional";
+                break;
+            case ASEG_ORIGEN_AFILIADO:
+                _str = "Origen Afiliado";
+                break;
+            case ASEG_CAUSA_NOVEDAD_ACTIVACION:
+                _str = "Causa Novedad";
+                break;
+            case ASEG_CAUSA_NOVEDAD_RETIRO:
+                _str = "Causa Novedad";
+                break;
+            case ASEG_CAUSA_NOVEDAD_SUSPENSION:
+                _str = "Causa Novedad";
+                break;
+            case ASEG_CAUSA_NOVEDAD_FALLECIDO:
+                _str = "Causa Novedad";
+                break;
+            case ASEG_CAJA_COMPENSACION:
+                _str = "Caja de Compensación";
+                break;
+            case ASEG_ARL:
+                _str = "ARL";
+                break;
+            case ASEG_AFP:
+                _str = "AFP";
+                break;
+            case ASEG_ACTIVIDAD_ECONOMICA:
+                _str = "Actividad Económica";
+                break;
             default:
                 _str = "Ninguno";
                 break;
@@ -167,6 +212,18 @@ public class Maestro extends Auditoria {
         tipos.put(Maestro.getTipoStr(Maestro.DECISION_RECOBRO), Maestro.DECISION_RECOBRO);
         tipos.put(Maestro.getTipoStr(Maestro.PRESCRIPCION_FORMULA), Maestro.PRESCRIPCION_FORMULA);
         tipos.put(Maestro.getTipoStr(Maestro.TIPO_ESTADO_SOLICITUD), Maestro.TIPO_ESTADO_SOLICITUD);
+        // 2020-04-16 jyperez Aseguramiento
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_ESTADO_AFILIACION), Maestro.ASEG_ESTADO_AFILIACION);
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_GRUPO_POBLACIONAL), Maestro.ASEG_GRUPO_POBLACIONAL);
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_ORIGEN_AFILIADO), Maestro.ASEG_ORIGEN_AFILIADO);
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_CAUSA_NOVEDAD_ACTIVACION), Maestro.ASEG_CAUSA_NOVEDAD_ACTIVACION);
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_CAUSA_NOVEDAD_RETIRO), Maestro.ASEG_CAUSA_NOVEDAD_RETIRO);
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_CAUSA_NOVEDAD_SUSPENSION), Maestro.ASEG_CAUSA_NOVEDAD_SUSPENSION);
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_CAUSA_NOVEDAD_FALLECIDO), Maestro.ASEG_CAUSA_NOVEDAD_FALLECIDO);
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_CAJA_COMPENSACION), Maestro.ASEG_CAJA_COMPENSACION);
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_ARL), Maestro.ASEG_ARL);
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_AFP), Maestro.ASEG_AFP);
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_ACTIVIDAD_ECONOMICA), Maestro.ASEG_ACTIVIDAD_ECONOMICA);
         
         return tipos;
     }

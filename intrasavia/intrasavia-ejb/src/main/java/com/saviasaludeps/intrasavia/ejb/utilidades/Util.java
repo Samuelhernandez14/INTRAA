@@ -5,14 +5,19 @@
  */
 package com.saviasaludeps.intrasavia.ejb.utilidades;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+
 /**
  *
  * @author Admin
  */
 public class Util {
-    
-    public static String convertirArrayToString(String[] array, String separador){				
-	String result = "";
+
+    public static String convertirArrayToString(String[] array, String separador) {
+        String result = "";
         if (array.length > 0) {
             StringBuilder sb = new StringBuilder();
             for (String s : array) {
@@ -21,5 +26,49 @@ public class Util {
             result = sb.deleteCharAt(sb.length() - 1).toString();
         }
         return result;
+    }
+
+    public static String calcularEdad(Date fechaNacimientoIn) {
+        String edad = "";
+        Date fechaNacimiento;
+        try {
+            if (fechaNacimientoIn != null) {
+                fechaNacimiento = new SimpleDateFormat("yyyy-MM-dd").parse(fechaNacimientoIn.toString());
+                Calendar fechaNac = Calendar.getInstance();
+                Calendar fechaAct = Calendar.getInstance();
+                fechaNac.setTime(fechaNacimiento);
+                int anio = fechaAct.get(Calendar.YEAR) - fechaNac.get(Calendar.YEAR);
+                int mes = fechaAct.get(Calendar.MONTH) - fechaNac.get(Calendar.MONTH);
+                int dia = fechaAct.get(Calendar.DATE) - fechaNac.get(Calendar.DATE);
+                if (mes < 0 || (mes == 0 && dia < 0)) {
+                    anio--;
+                }
+                if (anio == 0) {
+                    if (mes == 0) {
+                        if (dia > 0) {
+                            edad = String.valueOf(dia) + " Dias";
+                        }
+                    } else {
+                        edad = String.valueOf(mes) + " Meses";
+                    }
+                } else {
+                    edad = String.valueOf(anio) + " Años";
+                }
+            }
+        } catch (ParseException e) {
+        }
+        return edad;
+    }
+
+    public static Date fechaStringADate(String fecha) {
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+        Date date = null;
+        try {
+            date = formatter.parse(fecha);
+
+        } catch (ParseException e) {
+            e.printStackTrace();
+        }
+        return date;
     }
 }
