@@ -184,6 +184,7 @@ public class AfiliadosBean extends Url {
     
     private List<AsegRadicadoNovedades> listaRadicadoAfiliado;
     private AsegRadicadoNovedades objetoRadicado;
+    private boolean beneficiario;
            
     public AfiliadosBean() {
         fechaActual = new Date();
@@ -197,6 +198,7 @@ public class AfiliadosBean extends Url {
         this.objetoRadicado = new AsegRadicadoNovedades();
         listaRadicadoAfiliado = new ArrayList<>();
         listaArchivos = new ArrayList<>();
+        beneficiario = false;
         Modulo mod = super.validarModulo(Modulo.ID_ASEGURAMIENTO_GESTION_AFILIADOS);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
@@ -2103,6 +2105,30 @@ public class AfiliadosBean extends Url {
             streamedContent2 = null;
         }
         return streamedContent2;
+    }
+    
+    // funcion para generar un evento en los campos CF
+    
+    public void marcarBeneficiario() {
+        if (this.objeto.getTipoBeneficiario().equals("102")) {
+            beneficiario = false;
+        }else {
+            beneficiario = true;
+        }
+    }
+
+    /**
+     * @return the beneficiario
+     */
+    public boolean isBeneficiario() {
+        return beneficiario;
+    }
+
+    /**
+     * @param beneficiario the beneficiario to set
+     */
+    public void setBeneficiario(boolean beneficiario) {
+        this.beneficiario = beneficiario;
     }
 
 }
