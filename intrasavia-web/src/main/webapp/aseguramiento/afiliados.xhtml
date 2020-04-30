@@ -34,10 +34,10 @@
                             <h:outputText value="Acciones"/>
                         </f:facet>    
                         <p:commandButton rendered="#{afiliadosBean.accionVer}" title="Detalle Afiliado" actionListener="#{afiliadosBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{actividadBean.accionEditar}" title="Realizar Novedad" actionListener="#{afiliadosBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{afiliadosBean.accionEditar}" title="Realizar Novedad" actionListener="#{afiliadosBean.editar(obj.id)}" icon="ui-icon-pencil"/>
                         <p:commandButton rendered="#{afiliadosBean.accionAdicional1}" title="Histórico Registro Novedades" actionListener="#{afiliadosBean.verHistorialNovedades(obj.id)}" icon="ui-icon-comment"/>
                         <p:commandButton rendered="#{afiliadosBean.accionAdicional2}" title="Adjuntar Archivos Novedades" actionListener="#{afiliadosBean.adjuntarArchivosNovedad(obj.id)}" icon="ui-icon-circle-arrow-n"/>
-                        <p:commandButton rendered="#{actividadBean.accionBorrar}" title="Borrar" action="#{afiliadosBean.borrar(obj.id)}" icon="ui-icon-trash">
+                        <p:commandButton rendered="#{afiliadosBean.accionBorrar}" title="Borrar" action="#{afiliadosBean.borrar(obj.id)}" icon="ui-icon-trash">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>
