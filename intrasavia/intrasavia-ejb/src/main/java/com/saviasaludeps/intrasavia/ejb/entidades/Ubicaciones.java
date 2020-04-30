@@ -9,6 +9,7 @@ import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.Basic;
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -54,6 +55,21 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Ubicaciones.findByCobertura", query = "SELECT u FROM Ubicaciones u WHERE u.cobertura = :cobertura")})
 
 public class Ubicaciones implements Serializable {
+
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
+    private List<Sedes> sedesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
+    private List<Proveedores> proveedoresList;
+    @OneToMany(mappedBy = "residenciaUbicacionesId")
+    private List<GsAfiliados> gsAfiliadosList;
+    @OneToMany(mappedBy = "atencionUbicacionesId")
+    private List<GsAfiliados> gsAfiliadosList1;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
+    private List<Empresas> empresasList;
+    @OneToMany(mappedBy = "ubicacionesId")
+    private List<FeProveedores> feProveedoresList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
+    private List<GsZonas> gsZonasList;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -113,11 +129,11 @@ public class Ubicaciones implements Serializable {
     private Date fechaHoraModifica;
     @Column(name = "cobertura")
     private Boolean cobertura;
-    //@OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
     private List<AsegPortabilidad> asegPortabilidadList;
     @OneToMany(mappedBy = "nacimientoUbicacionesId")
     private List<AsegAfiliados> asegAfiliadosList;
-    //@OneToMany(cascade = CascadeType.ALL, mappedBy = "afiliacionUbicacionesId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "afiliacionUbicacionesId")
     private List<AsegAfiliados> asegAfiliadosList1;
     @OneToMany(mappedBy = "ubicacionesId")
     private List<Ubicaciones> ubicacionesList;
@@ -347,6 +363,69 @@ public class Ubicaciones implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones[ id=" + id + " ]";
+    }
+
+    @XmlTransient
+    public List<Sedes> getSedesList() {
+        return sedesList;
+    }
+
+    public void setSedesList(List<Sedes> sedesList) {
+        this.sedesList = sedesList;
+    }
+
+    @XmlTransient
+    public List<Proveedores> getProveedoresList() {
+        return proveedoresList;
+    }
+
+    public void setProveedoresList(List<Proveedores> proveedoresList) {
+        this.proveedoresList = proveedoresList;
+    }
+
+    @XmlTransient
+    public List<GsAfiliados> getGsAfiliadosList() {
+        return gsAfiliadosList;
+    }
+
+    public void setGsAfiliadosList(List<GsAfiliados> gsAfiliadosList) {
+        this.gsAfiliadosList = gsAfiliadosList;
+    }
+
+    @XmlTransient
+    public List<GsAfiliados> getGsAfiliadosList1() {
+        return gsAfiliadosList1;
+    }
+
+    public void setGsAfiliadosList1(List<GsAfiliados> gsAfiliadosList1) {
+        this.gsAfiliadosList1 = gsAfiliadosList1;
+    }
+
+    @XmlTransient
+    public List<Empresas> getEmpresasList() {
+        return empresasList;
+    }
+
+    public void setEmpresasList(List<Empresas> empresasList) {
+        this.empresasList = empresasList;
+    }
+
+    @XmlTransient
+    public List<FeProveedores> getFeProveedoresList() {
+        return feProveedoresList;
+    }
+
+    public void setFeProveedoresList(List<FeProveedores> feProveedoresList) {
+        this.feProveedoresList = feProveedoresList;
+    }
+
+    @XmlTransient
+    public List<GsZonas> getGsZonasList() {
+        return gsZonasList;
+    }
+
+    public void setGsZonasList(List<GsZonas> gsZonasList) {
+        this.gsZonasList = gsZonasList;
     }
     
 }

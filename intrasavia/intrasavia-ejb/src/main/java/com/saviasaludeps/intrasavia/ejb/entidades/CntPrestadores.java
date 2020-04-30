@@ -117,7 +117,7 @@ public class CntPrestadores implements Serializable {
     private String nombreRepresentanteLegal;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "cntPrestadoresId")
     private List<CntPrestadorSedes> cntPrestadorSedesList;
-    
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cntPrestadoresId")
     private List<CmConciliaciones> cmConciliacionesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "cntPrestadoresId")
     private List<CmFacturas> cmFacturasList;
