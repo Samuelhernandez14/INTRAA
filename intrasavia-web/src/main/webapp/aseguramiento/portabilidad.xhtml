@@ -325,7 +325,7 @@
                                                 style="width: 181px;"
                                                 maxdate="#{portabilidadBean.fechaHastaHoy}"
                                                 value="#{portabilidadBean.objeto.periodoInicial}">
-                                        <p:ajax event="dateSelect" update="calPeriodoFinal" />  
+                                        <p:ajax event="dateSelect" listener="#{portabilidadBean.calcularTipoPortabilidad()}" update="calPeriodoFinal lblTipoPortabilidad" />  
                                     </p:calendar>
                                     <p:outputLabel rendered="#{portabilidadBean.funcionVer || !portabilidadBean.funcionCrear}" 
                                                    value="#{portabilidadBean.getFechaString(portabilidadBean.objeto.periodoInicial)}"/>
@@ -343,9 +343,7 @@
                                                 style="width: 181px;"
                                                 mindate="#{portabilidadBean.objeto.periodoInicial}"
                                                 value="#{portabilidadBean.objeto.periodoFinal}">
-                                        <p:ajax event="dateSelect" 
-                                                listener="#{portabilidadBean.calcularTipoPortabilidad()}" 
-                                                update="lblTipoPortabilidad" />
+                                        <p:ajax event="dateSelect" listener="#{portabilidadBean.calcularTipoPortabilidad()}" update="lblTipoPortabilidad" />
                                     </p:calendar>
                                     <p:outputLabel rendered="#{portabilidadBean.funcionVer || !portabilidadBean.funcionCrear}" 
                                                    value="#{portabilidadBean.getFechaString(portabilidadBean.objeto.periodoFinal)}"/>
@@ -536,7 +534,7 @@
                                     <hr color="blue" />
                                 </p:column>
                             </p:row>
-                            <p:row rendered="#{portabilidadBean.funcionCancelacion || portabilidadBean.funcionVer}">
+                            <p:row rendered="#{portabilidadBean.funcionCancelacion}">
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Fecha Solicitud Cancelación" />
                                 </p:column>
@@ -569,7 +567,7 @@
                                                    rendered="#{portabilidadBean.funcionVer}"/>
                                 </p:column>
                             </p:row>
-                            <p:row rendered="#{portabilidadBean.funcionCancelacion || portabilidadBean.funcionVer}">                                
+                            <p:row rendered="#{portabilidadBean.funcionCancelacion}">                                
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Observación Cancelación" />
                                 </p:column>
