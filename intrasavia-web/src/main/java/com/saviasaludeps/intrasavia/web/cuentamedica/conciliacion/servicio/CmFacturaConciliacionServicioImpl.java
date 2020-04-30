@@ -260,7 +260,7 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
         //Sumo los valores pendientes de la factura y aplico el porcentaje 
         //para conocer el valor pagado eps
         
-        MathContext mc  = new MathContext(4);
+        //MathContext mc  = new MathContext(4);
         BigDecimal valorSumatoriaPendienteActual = new BigDecimal(BigInteger.ZERO);
         for (CmDetalle detalle : cmFactura.getListaCmDetalles()) {
             if (detalle.getValorPendienteActual().compareTo(new BigDecimal(BigInteger.ZERO)) > 0) {
@@ -280,35 +280,35 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
             
         
         BigDecimal promedioEPS = porcentajeEPS.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
-        BigDecimal valorPagadoEps = promedioEPS.multiply(valorSumatoriaPendienteActual, mc);
+        BigDecimal valorPagadoEps = promedioEPS.multiply(valorSumatoriaPendienteActual);
         respuesta.setValorPagadoEps(valorPagadoEps);
         
         BigDecimal promedioIPS = porcentajeIPS.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
-        BigDecimal valorAceptadoIPS = promedioIPS.multiply(valorSumatoriaPendienteActual, mc);
+        BigDecimal valorAceptadoIPS = promedioIPS.multiply(valorSumatoriaPendienteActual);
         respuesta.setValorAceptadoIps(valorAceptadoIPS);
         
     }
      
     private void actualizarPendienteActualFactura(CmFactura factura, CmConciliacion cmConciliacion){
-            MathContext mc  = new MathContext(4);
+           // MathContext mc  = new MathContext(4);
             BigDecimal valorPendienteActual = factura.getValorPendienteActual() == null ? 
                                               new BigDecimal("0") : factura.getValorPendienteActual();
             BigDecimal porcentajeEPS = cmConciliacion.getPorcentajePagadoEps() == null ? 
                                 new BigDecimal("0") : cmConciliacion.getPorcentajePagadoEps();
 
              BigDecimal promedioEPS = porcentajeEPS.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
-             BigDecimal nuevoValorPagadoEps = promedioEPS.multiply(valorPendienteActual, mc);
+             BigDecimal nuevoValorPagadoEps = promedioEPS.multiply(valorPendienteActual);
         
-             BigDecimal nuevoPendientaActual = valorPendienteActual.subtract(nuevoValorPagadoEps, mc)
+             BigDecimal nuevoPendientaActual = valorPendienteActual.subtract(nuevoValorPagadoEps)
                                              .setScale(4, RoundingMode.HALF_UP);
              factura.setValorPendienteActual(nuevoPendientaActual);
      }
      
      private void actualizarPendienteActualDetalles(CmDetalle detalle, CmGlosaRespuestaDetalle respuestaDetalle){
-            MathContext mc  = new MathContext(4);
+            //MathContext mc  = new MathContext(4);
             BigDecimal valorPendienteActual = detalle.getValorPendienteActual() == null ? 
                                               new BigDecimal("0") : detalle.getValorPendienteActual();
-            BigDecimal nuevoPendientaActual = valorPendienteActual.subtract(respuestaDetalle.getValorPagadoEps(), mc)
+            BigDecimal nuevoPendientaActual = valorPendienteActual.subtract(respuestaDetalle.getValorPagadoEps())
                                              .setScale(4, RoundingMode.HALF_UP);
             detalle.setValorPendienteActual(nuevoPendientaActual);
      }
@@ -318,7 +318,7 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
 
         BigDecimal porcentajePagadoEPS =  respuestaDetalle.getPorcentajePagadoEps();
         BigDecimal porcentajeAceptadoIPS =  respuestaDetalle.getPorcentajeAceptadoIps();
-        MathContext mc  = new MathContext(4);
+       // MathContext mc  = new MathContext(4);
         BigDecimal valorPendientePagoDetalle = detalle.getValorPendienteActual() == null ? 
                                          new BigDecimal("0") : detalle.getValorPendienteActual() ;
         BigDecimal valorPagadoDetalle  = detalle.getValorPagado() == null ?
@@ -330,11 +330,11 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
         //se calcula porcentaje(ips,eps)  con base al valor pendiente de cada detalle
         if( porcentajePagadoEPS != null ){
             BigDecimal promedio = porcentajePagadoEPS.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
-            respuestaDetalle.setValorPagadoEps(promedio.multiply(valorPendientePagoDetalle, mc).setScale(4, RoundingMode.HALF_UP));
+            respuestaDetalle.setValorPagadoEps(promedio.multiply(valorPendientePagoDetalle).setScale(4, RoundingMode.HALF_UP));
         }
         if( porcentajeAceptadoIPS != null ){
             BigDecimal promedio = porcentajeAceptadoIPS.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
-            respuestaDetalle.setValorAceptadoIps( promedio.multiply(valorPendientePagoDetalle, mc).setScale(4, RoundingMode.HALF_UP));
+            respuestaDetalle.setValorAceptadoIps( promedio.multiply(valorPendientePagoDetalle).setScale(4, RoundingMode.HALF_UP));
         }
         
         // Valor pagado = valor pagado en detalle + valor pagado eps
@@ -343,7 +343,7 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
          respuestaDetalle.setValorPagado(valorPagado);
         
          //Valor pendiente = valor pendiente en detalle -  valor pagado eps
-         BigDecimal valorPendiente = valorPendientePagoDetalle.subtract(respuestaDetalle.getValorPagadoEps(), mc)
+         BigDecimal valorPendiente = valorPendientePagoDetalle.subtract(respuestaDetalle.getValorPagadoEps())
                                      .setScale(4, RoundingMode.HALF_UP);
          respuestaDetalle.setValorPendiente(valorPendiente);
               
@@ -488,10 +488,10 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
     }
        
     private void actualizarPendienteActualFactura(CmFactura factura, CmGlosaRespuesta glosaRespuesta){
-            MathContext mc  = new MathContext(4);
+            //MathContext mc  = new MathContext(4);
             BigDecimal valorPendienteActual = factura.getValorPendienteActual() == null ? 
                                               new BigDecimal("0") : factura.getValorPendienteActual();
-            BigDecimal nuevoPendientaActual = valorPendienteActual.subtract(glosaRespuesta.getValorPagadoEps(), mc)
+            BigDecimal nuevoPendientaActual = valorPendienteActual.subtract(glosaRespuesta.getValorPagadoEps())
                                              .setScale(4, RoundingMode.HALF_UP);
             factura.setValorPendienteActual(nuevoPendientaActual);
      }
