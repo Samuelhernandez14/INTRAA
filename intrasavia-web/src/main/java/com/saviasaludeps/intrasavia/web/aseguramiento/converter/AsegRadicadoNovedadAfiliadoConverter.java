@@ -23,22 +23,22 @@ public class AsegRadicadoNovedadAfiliadoConverter implements Converter {
     @Override
     public AsegRadicadoNovedades getAsObject(FacesContext context, UIComponent component, String value) {
         AsegRadicadoNovedades obj = null;
-        if(value != null && value.trim().length() > 0) {
-            try {
-                Map<String, Object> viewMap = FacesContext.getCurrentInstance().getViewRoot().getViewMap();
-                AfiliadosBean service = (AfiliadosBean) viewMap.get("afiliadosBean");
-                for(AsegRadicadoNovedades _obj : service.getListaRadicadoAfiliado()){
-                    if(Integer.parseInt(value) == _obj.getId()){
-                        obj = _obj;
-                        break;
-                    }
-                }
-            } catch(Exception e) {
-//                throw new ConverterException(new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error de Conversión", "Ubicación Inválida."));
-            }
-        }else {
-            return null;
-        }
+//        if(value != null && value.trim().length() > 0) {
+//            try {
+//                Map<String, Object> viewMap = FacesContext.getCurrentInstance().getViewRoot().getViewMap();
+//                AfiliadosBean service = (AfiliadosBean) viewMap.get("afiliadosBean");
+//                for(AsegRadicadoNovedades _obj : service.getListaRadicadoAfiliado()){
+//                    if(Integer.parseInt(value) == _obj.getId()){
+//                        obj = _obj;
+//                        break;
+//                    }
+//                }
+//            } catch(Exception e) {
+////                throw new ConverterException(new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error de Conversión", "Ubicación Inválida."));
+//            }
+//        }else {
+//            return null;
+//        }
         return obj;
     }
 

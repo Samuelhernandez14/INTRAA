@@ -2023,7 +2023,7 @@
                             </f:facet>
                             <p:commandButton rendered="false" title="Ver" actionListener="#{gestionBean.verAdjunto(adj.id)}" icon="ui-icon-search">
                             </p:commandButton>
-                            <p:commandButton rendered="#{gestionBean.accionAdicional3}" title="Descargar" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
+                            <p:commandButton rendered="#{gestionBean.accionAdicional2}" title="Descargar" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
                                 <p:fileDownload value="#{gestionBean.descargarAdjunto(adj.id)}" />
                             </p:commandButton>
                             <p:commandButton rendered="#{gestionBean.permisoOperacionAnexo}" title="Borrar" action="#{gestionBean.borrarAdjunto(adj.id)}" icon="ui-icon-trash">
@@ -2035,6 +2035,26 @@
                         <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
                         <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
                     </p:confirmDialog>
+                </h:form>
+            </p:dialog>
+            
+            <p:dialog header="Ver Adjunto" widgetVar="dialogoVerAdjunto" appendTo="@(body)" modal="true" style="overflow: scroll;height: 98vh;" class="responsivefix">
+                <h:form id="frmVerAdjunto" style="width: 99%; table-layout: fixed; margin-left: -2px;">
+                    <p:toolbar>
+                        <f:facet name="left" >
+                            <span title="#{afiliadosBean.objeto.idRecibido}">Id Recibido: #{afiliadosBean.objeto.idRecibido} Tipo: #{afiliadosBean.objeto.tipoStr}</span>
+                        </f:facet>
+                        <f:facet name="right">
+
+                        </f:facet>
+                    </p:toolbar>
+                    <p:commandButton value="Download" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);" icon="pi pi-arrow-down">
+                        <p:fileDownload value="#{afiliadosBean.archivoPDF}" />
+                    </p:commandButton> 
+                    <!--<p:media value="/resources/guide.pdf" width="800px" height="600px" player="pdf" >-->
+                    <p:media value="#{afiliadosBean.archivoPDF}" width="800px" height="600px" player="pdf" >
+                        Su navegador no puede mostrar el pdf, <h:outputLink value="/resources/demo/media/guide.pdf">click</h:outputLink> para descargar el archivo.
+                    </p:media> 
                 </h:form>
             </p:dialog>
             

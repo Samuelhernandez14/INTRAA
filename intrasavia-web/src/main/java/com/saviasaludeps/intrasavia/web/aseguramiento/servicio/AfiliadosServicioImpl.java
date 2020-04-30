@@ -536,7 +536,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     private void listarAdjuntos(AfiliadosBean bean) {
         try {
             bean.setObjeto(getAfiliadoRemoto().consultar(bean.getObjeto().getId()));
-            bean.setListaRadicadoAfiliado(getNovedadAfiliadoRemoto().consultarPorAfiliado(bean.getObjeto().getId()));
+//            bean.setListaRadicadoAfiliado(getNovedadAfiliadoRemoto().consultarPorAfiliado(bean.getObjeto().getId()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -568,26 +568,26 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             getAfiliadoRemoto().actualizar(bean.getObjeto());
             // funcionalidad de crear el archivo en la carpeta que me van a enviar.. evaluar si dentro del que guarda..
             // crear Adjuntos asociados al radicado Novedad - no olvida
-            bean.getObjetoRadicado().setAsegAfiliadosId(bean.getObjeto());
-            for (AsegAdjuntos adj: bean.getListaArchivos() ) {
-                //generamos el nombre del archivo
-                String nombre = generarNombreArchivo(bean.getObjeto().getNumeroDocumento(), 1, adj, "");
-                // almacenamos el archivo en la ruta
-                boolean esGuardado = guardarAdjuntoEnSistema(ruta, nombre, adj.getAdjuntoStream(), bean);
-                if (esGuardado) {
-                    bean.auditoriaGuardar(adj);
-                    adj.setAdjuntoStream(null);//borramos el objeto para no enviarlo al servicio
-                    adj.setNombreArchivo(nombre);// gaurdamos el nombre del archivo como quedo ej. 10307320_1_1_202004291007.pdf
-                    adj.setTipoArchivo(bean.getTipoArchivo()); // Tipo Archivo seleccionado de la lista
-                    adj.setRuta(ruta);
-                    adj.setRadicadoNovedadesId(bean.getObjetoRadicado());
-                    getAdjuntoRemoto().insertar(adj);
-                    
-                    mostrarMensajePantalla(bean, "El archivo " + adj.getObservacion() + " se cargó con éxito.");
-                } else {
-                    mostrarMensajeErrorPantalla(bean,"El archivo " + adj.getObservacion() + " no fué cargado con éxito.");
-                }
-            }
+//            bean.getObjetoRadicado().setAsegAfiliadosId(bean.getObjeto());
+//            for (AsegAdjuntos adj: bean.getListaArchivos() ) {
+//                //generamos el nombre del archivo
+//                String nombre = generarNombreArchivo(bean.getObjeto().getNumeroDocumento(), 1, adj, "");
+//                // almacenamos el archivo en la ruta
+//                boolean esGuardado = guardarAdjuntoEnSistema(ruta, nombre, adj.getAdjuntoStream(), bean);
+//                if (esGuardado) {
+//                    bean.auditoriaGuardar(adj);
+//                    adj.setAdjuntoStream(null);//borramos el objeto para no enviarlo al servicio
+//                    adj.setNombreArchivo(nombre);// gaurdamos el nombre del archivo como quedo ej. 10307320_1_1_202004291007.pdf
+//                    adj.setTipoArchivo(bean.getTipoArchivo()); // Tipo Archivo seleccionado de la lista
+//                    adj.setRuta(ruta);
+//                    adj.setRadicadoNovedadesId(bean.getObjetoRadicado());
+//                    getAdjuntoRemoto().insertar(adj);
+//                    
+//                    mostrarMensajePantalla(bean, "El archivo " + adj.getObservacion() + " se cargó con éxito.");
+//                } else {
+//                    mostrarMensajeErrorPantalla(bean,"El archivo " + adj.getObservacion() + " no fué cargado con éxito.");
+//                }
+//            }
             mostrarMensajePantalla(bean, "Se actualizó un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());

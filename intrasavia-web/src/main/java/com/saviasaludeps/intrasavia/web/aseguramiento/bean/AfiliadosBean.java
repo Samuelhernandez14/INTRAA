@@ -12,7 +12,6 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAdjuntos;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegEncuestaPreguntas;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRadicadoNovedades;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRegistroNovedades;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTabulacionEncuestas;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslados;
@@ -21,6 +20,7 @@ import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicio
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicioImpl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.ByteArrayInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -178,12 +178,12 @@ public class AfiliadosBean extends Url {
     // Objetos carga de archivos
     //private List<UploadedFile> listArchivo;
     private UploadedFile archivo;
-    private List<AsegAdjuntos> listaArchivos;
+//    private List<AsegAdjuntos> listaArchivos;
     private int tipoArchivo;
     private Date fechaNovedad;
     
-    private List<AsegRadicadoNovedades> listaRadicadoAfiliado;
-    private AsegRadicadoNovedades objetoRadicado;
+//    private List<AsegRadicadoNovedades> listaRadicadoAfiliado;
+//    private AsegRadicadoNovedades objetoRadicado;
            
     public AfiliadosBean() {
         fechaActual = new Date();
@@ -194,9 +194,9 @@ public class AfiliadosBean extends Url {
         ListaEncuestaAfiliado = new ArrayList<>();
         listaGrupoFamiliarAfiliado = new ArrayList<AsegAfiliados>();
         listaPortabilidadAfiliado= new ArrayList<AsegPortabilidad>();
-        this.objetoRadicado = new AsegRadicadoNovedades();
-        listaRadicadoAfiliado = new ArrayList<>();
-        listaArchivos = new ArrayList<>();
+//        this.objetoRadicado = new AsegRadicadoNovedades();
+//        listaRadicadoAfiliado = new ArrayList<>();
+//        listaArchivos = new ArrayList<>();
         Modulo mod = super.validarModulo(Modulo.ID_ASEGURAMIENTO_GESTION_AFILIADOS);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
@@ -1974,7 +1974,7 @@ public class AfiliadosBean extends Url {
             //adjuntoDocumento.setNombreArchivo(nombreAdjunto);
             adjuntoDocumento.setObservacion(nombreAdjunto);
             adjuntoDocumento.setExtensionAdjunto(extension);
-            this.getListaArchivos().add(adjuntoDocumento);
+//            this.getListaArchivos().add(adjuntoDocumento);
         } catch (IOException ex) {
             Logger.getLogger(AfiliadosBean.class.getName()).log(Level.SEVERE, null, ex);
         }
@@ -1986,45 +1986,19 @@ public class AfiliadosBean extends Url {
     public UploadedFile getArchivo() {
         return archivo;
     }
-
-    /**
-     * @param archivo the archivo to set
-     */
+    
     public void setArchivo(UploadedFile archivo) {
         this.archivo = archivo;
     }
-
-    /**
-     * @return the listaArchivos
-     */
-    public List<AsegAdjuntos> getListaArchivos() {
-        return listaArchivos;
-    }
-
-    /**
-     * @param listaArchivos the listaArchivos to set
-     */
-    public void setListaArchivos(List<AsegAdjuntos> listaArchivos) {
-        this.listaArchivos = listaArchivos;
-    }
-
-    /**
-     * @return the tipoArchivo
-     */
+    
     public int getTipoArchivo() {
         return tipoArchivo;
     }
-
-    /**
-     * @param tipoArchivo the tipoArchivo to set
-     */
+    
     public void setTipoArchivo(int tipoArchivo) {
         this.tipoArchivo = tipoArchivo;
     }
-
-    /**
-     * @return the fechaNovedad
-     */
+    
     public Date getFechaNovedad() {
         return fechaNovedad;
     }
@@ -2033,30 +2007,29 @@ public class AfiliadosBean extends Url {
         this.fechaNovedad = fechaNovedad;
     }
     
-    public List<AsegRadicadoNovedades> getListaRadicadoAfiliado() {
-        return listaRadicadoAfiliado;
-    }
-    
-    public void setListaRadicadoAfiliado(List<AsegRadicadoNovedades> listaRadicadoAfiliado) {
-        this.listaRadicadoAfiliado = listaRadicadoAfiliado;
-    }
-    
-    public AsegRadicadoNovedades getObjetoRadicado() {
-        return objetoRadicado;
-    }
-    
-    public void setObjetoRadicado(AsegRadicadoNovedades objetoRadicado) {
-        this.objetoRadicado = objetoRadicado;
-    }
+//    public List<AsegRadicadoNovedades> getListaRadicadoAfiliado() {
+//        return listaRadicadoAfiliado;
+//    }
+//    
+//    public void setListaRadicadoAfiliado(List<AsegRadicadoNovedades> listaRadicadoAfiliado) {
+//        this.listaRadicadoAfiliado = listaRadicadoAfiliado;
+//    }
+//    
+//    public AsegRadicadoNovedades getObjetoRadicado() {
+//        return objetoRadicado;
+//    }
+//    
+//    public void setObjetoRadicado(AsegRadicadoNovedades objetoRadicado) {
+//        this.objetoRadicado = objetoRadicado;
+//    }
     
     public void listarAdjuntos(int id) {
         getObjeto().setId(id);
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_LISTAR);
-        this.objetoRadicado = new AsegRadicadoNovedades();
-        this.listaArchivos = new ArrayList<>();
-        
-        this.objetoRadicado = new AsegRadicadoNovedades();
+//        this.objetoRadicado = new AsegRadicadoNovedades();
+//        this.listaArchivos = new ArrayList();        
+//        this.objetoRadicado = new AsegRadicadoNovedades();
         getAfiliadosServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().reset("frmCargaArchivos");
@@ -2070,8 +2043,8 @@ public class AfiliadosBean extends Url {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_GUARDAR);
         if ( hashEstadosAfiliacion.get(this.objeto.getMaeEstadoAfiliacionId()).getValor().equals(ESTADO_AFILIACION_PENDIENTE_SOPORTE)) {
-            this.objeto.setFechaCambioEstadoEps(this.objetoRadicado.getFechaHoraCrea());
-            this.objeto.setFechaReactivacion(this.objetoRadicado.getFechaHoraCrea());
+//            this.objeto.setFechaCambioEstadoEps(this.objetoRadicado.getFechaHoraCrea());
+//            this.objeto.setFechaReactivacion(this.objetoRadicado.getFechaHoraCrea());
             // evaluamos el origen del afiliado
             if (this.objeto.getMaeOrigenAfiliadoId() != 0 &&
                     (hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliadoId()).getValor().equals(ORIGEN_AFILIADO_TRASLADO_OTRA_EPS) ||
@@ -2089,20 +2062,42 @@ public class AfiliadosBean extends Url {
         procesoFinal();
     }
     
-    public StreamedContent descargarAdjunto(String ruta, String nombre) {
-        StreamedContent streamedContent2 = null;
+    public StreamedContent descargarAdjunto(int id) throws FileNotFoundException {
+        StreamedContent streamedContent = null;
+        getAdjunto().setId(id);
+        super.setAccion(ACCION_ADICIONAL_2);
+        super.setDoAccion(ACCION_VER);
+        getAfiliadosServicio().Accion(this);
+        if(!getAdjunto().getNombreArchivo().contains(".pdf")){
+            getAdjunto().setNombreArchivo(getAdjunto().getNombreArchivo()+ ".pdf");
+        }
         try {
-            String archivo = ruta + nombre;
-//            archivo = "E:\\SERVICIOS\\intersavia\\adjuntos_enviar\\envio_01.pdf";
-            Path path = Paths.get(archivo);
+            Path path = Paths.get(getAdjunto().getRuta());
             byte[] bytes = Files.readAllBytes(path);
             InputStream stream = new ByteArrayInputStream(bytes);
             stream.mark(0); //remember to this position!
-            streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", nombre);
+            streamedContent = new DefaultStreamedContent(stream, "application/pdf", getAdjunto().getNombreArchivo());
+//            setArchivoPDF(streamedContent);
         } catch (IOException ex) {
-            streamedContent2 = null;
+
         }
-        return streamedContent2;
+        return streamedContent;
     }
+    
+//    public StreamedContent descargarAdjunto(String ruta, String nombre) {
+//        StreamedContent streamedContent2 = null;
+//        try {
+//            String archivo = ruta + nombre;
+////            archivo = "E:\\SERVICIOS\\intersavia\\adjuntos_enviar\\envio_01.pdf";
+//            Path path = Paths.get(archivo);
+//            byte[] bytes = Files.readAllBytes(path);
+//            InputStream stream = new ByteArrayInputStream(bytes);
+//            stream.mark(0); //remember to this position!
+//            streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", nombre);
+//        } catch (IOException ex) {
+//            streamedContent2 = null;
+//        }
+//        return streamedContent2;
+//    }
 
 }
