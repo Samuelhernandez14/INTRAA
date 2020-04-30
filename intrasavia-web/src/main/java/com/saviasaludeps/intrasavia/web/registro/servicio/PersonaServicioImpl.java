@@ -12,6 +12,7 @@ import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.PerfilRemoto;
+import com.saviasaludeps.intrasavia.negocio.administracion.RolRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.UsuarioRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
@@ -19,9 +20,12 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.registro.bean.PersonaBean;
+import com.saviasaludeps.intrasavia.web.utilidades.Correo;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
+import javax.faces.context.FacesContext;
+import javax.servlet.http.HttpServletRequest;
 
 /**
  *
@@ -43,6 +47,10 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
 
     private PerfilRemoto getPerfilRemoto() throws Exception {
         return (PerfilRemoto) RemotoEJB.getEJBRemoto("PerfilServicio", PerfilRemoto.class.getName());
+    }
+
+    private RolRemoto getRolRemoto() throws Exception {
+        return (RolRemoto) RemotoEJB.getEJBRemoto("RolServicio", RolRemoto.class.getName());
     }
 
     private MaestroRemoto getMaestroRemoto() throws Exception {
@@ -158,11 +166,15 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
                 bean.auditoriaGuardar(usu);
                 usu.setId(getUsuarioRemoto().insertar(usu));
                 bean.getObjeto().setUsuario(usu);
+                bean.addMensaje("Se creo un usuario de manera exitosa. "
+                    + "En los póximos minutos el usuario recibirá un correo "
+                    + "con los datos de acceso al sistema");
+                enviarCorreoInsert(usu);
             }
             //Generador de códigos
             bean.auditoriaGuardar(bean.getObjeto());
             getPersonaRemoto().insertar(bean.getObjeto());
-            bean.addMensaje("Se creo un registro de manera exitosa");
+            bean.addMensaje("Se creo una persona de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -196,21 +208,21 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
         try {
             switch (bean.getAccion()) {
                 case Url.ACCION_LISTAR:
-                    bean.setHashUsuarios(getUsuarioRemoto().consultarHashTodos(bean.getConexion().getEmpresa().getId()));
+//                    bean.setHashUsuarios(getUsuarioRemoto().consultarHashTodos(bean.getConexion().getEmpresa().getId()));
                     break;
                 case Url.ACCION_VER:
-                    bean.setHashUsuarios(getUsuarioRemoto().consultarHashTodos(bean.getConexion().getEmpresa().getId()));
+//                    bean.setHashUsuarios(getUsuarioRemoto().consultarHashTodos(bean.getConexion().getEmpresa().getId()));
                     break;
                 case Url.ACCION_CREAR:
                 case Url.ACCION_EDITAR:
-                    //CARGAR USUARIOS
-                    HashMap<Integer, Usuario> hashUsuarios = new HashMap();
-                    List<Usuario> listaUsuarios = getUsuarioRemoto().consultarPorEmpresa(bean.getConexion().getEmpresa().getId());
-                    for (Usuario usuario : listaUsuarios) {
-                        hashUsuarios.put(usuario.getId(), usuario);
-                    }
-                    bean.setListaUsuarios(listaUsuarios);
-                    bean.setHashUsuarios(hashUsuarios);
+//                    //CARGAR USUARIOS
+//                    HashMap<Integer, Usuario> hashUsuarios = new HashMap();
+//                    List<Usuario> listaUsuarios = getUsuarioRemoto().consultarPorEmpresa(bean.getConexion().getEmpresa().getId());
+//                    for (Usuario usuario : listaUsuarios) {
+//                        hashUsuarios.put(usuario.getId(), usuario);
+//                    }
+//                    bean.setListaUsuarios(listaUsuarios);
+//                    bean.setHashUsuarios(hashUsuarios);
                     break;
                 default:
                     break;
@@ -229,7 +241,6 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
             bean.setHashCargos(getMaestroRemoto().consultarHashPorTipo(Maestro.CARGO));
             bean.setListaTiposPersona(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_PERSONA));
             bean.setHashTiposPersona(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_PERSONA));
-            bean.setListaAmbito(getMaestroRemoto().consultarPorTipo(Maestro.AMBITO));
             //CARGAR AREAS
             HashMap<Integer, Area> hashAreas = new HashMap();
             List<Area> listaAreas = getAreaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
@@ -239,12 +250,39 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
             bean.setListaAreas(listaAreas);
             bean.setHashAreas(hashAreas);
             bean.setListaPerfiles(getPerfilRemoto().consultarTodos());
+            bean.setListaRoles(getRolRemoto().consultarTodos());
 //            bean.setListaAreas(getAreaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId()));
 //            bean.setHashAreas(getAreaRemoto().consultarHashTodos(bean.getConexion().getEmpresa().getId()));
 //            bean.setListaUsuarios(getUsuarioRemoto().consultarPorEmpresa(bean.getConexion().getEmpresa().getId()));
 //            bean.setHashUsuarios(getUsuarioRemoto().consultarHashTodos(bean.getConexion().getEmpresa().getId()));
+            //CARGAR USUARIOS
+            HashMap<Integer, Usuario> hashUsuarios = new HashMap();
+            List<Usuario> listaUsuarios = getUsuarioRemoto().consultarPorEmpresa(bean.getConexion().getEmpresa().getId());
+            for (Usuario usuario : listaUsuarios) {
+                hashUsuarios.put(usuario.getId(), usuario);
+            }
+            bean.setListaUsuarios(listaUsuarios);
+            bean.setHashUsuarios(hashUsuarios);
         } catch (Exception ex) {
         }
+    }
+    
+    private void enviarCorreoInsert(Usuario usuario) {
+        HttpServletRequest request = (HttpServletRequest) FacesContext.getCurrentInstance().getExternalContext().getRequest();
+        String RequestURI = request.getRequestURI();
+        String requiestURL = String.valueOf(request.getRequestURL());
+        String ContextPath = request.getContextPath();
+        String url = requiestURL.replace(RequestURI, "") + ContextPath + "/";
+        String correo = usuario.getCorreoElectronico();
+        String encabezado = "IntraSavia: Creación de nuevo Usuario";
+        String mensaje = "Sr(a) " + usuario.getNombre() + "."
+                + " El sistema intrasavia ha detectado la creación de un nuevo"
+                + " Usuario, el cual tiene asignado este correo electrónico."
+                + " Sus datos son. Usuario: " + "'" + usuario.getUsuario() + "'"
+                + " y Contraseña: " + "'" + usuario.getContrasena() + "'."
+                + " Para acceder al sistema lo puede hacer por la siguiente dirección '" + url + "'";
+        //Se arranca el hilo, para que comiencen su ejecución
+        new Thread(new Correo(correo, encabezado, mensaje)).start();
     }
 
 }

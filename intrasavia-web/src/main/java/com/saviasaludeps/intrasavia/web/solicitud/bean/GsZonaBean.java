@@ -36,7 +36,7 @@ public class GsZonaBean extends Url {
     private GsZonaServicioIface gsZonaServicio;
     private GsZona objeto;
     private List<GsZona> registros;
-    private LazyDataModel<GsZona> lazyGsZona;
+    private LazyDataModel<GsZona> lazyRegistros;
     private GsZonaUsuario zonaUsuario;
 
     private List<Ubicacion> ubicaciones;
@@ -52,7 +52,7 @@ public class GsZonaBean extends Url {
             super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(_mod);
-            lazyGsZona = new LazyDataModel<GsZona>() {
+            lazyRegistros = new LazyDataModel<GsZona>() {
 
                 private List<GsZona> lista;
 
@@ -119,12 +119,12 @@ public class GsZonaBean extends Url {
         this.registros = registros;
     }
 
-    public LazyDataModel<GsZona> getLazyGsZona() {
-        return lazyGsZona;
+    public LazyDataModel<GsZona> getLazyRegistros() {
+        return lazyRegistros;
     }
 
-    public void setLazyGsZona(LazyDataModel<GsZona> lazyGsZona) {
-        this.lazyGsZona = lazyGsZona;
+    public void setLazyRegistros(LazyDataModel<GsZona> lazyRegistros) {
+        this.lazyRegistros = lazyRegistros;
     }
 
     public GsZonaUsuario getZonaUsuario() {
@@ -274,11 +274,8 @@ public class GsZonaBean extends Url {
         getGsZonaServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoZonaUsuarioEditar').hide();");
-            RequestContext.getCurrentInstance().reset("frmZonaUsuarios");
-            RequestContext.getCurrentInstance().update("frmZonaUsuarios");
-        } else {
-            procesoFinal();
         }
+        procesoFinal();
     }
 
     public void borrarUsuario(int id) {
@@ -314,7 +311,8 @@ public class GsZonaBean extends Url {
                         case Url.ACCION_MODIFICAR:
                         case Url.ACCION_CREAR:
                         case Url.ACCION_EDITAR:
-                            RequestContext.getCurrentInstance().update("frmZonaUsuarios");
+                            RequestContext.getCurrentInstance().reset("frmZonaUsuarios:tablaRegistros");
+                            RequestContext.getCurrentInstance().update("frmZonaUsuarios:tablaRegistros");
                             crearLog(getAccionStr(getDoAccion()) + " ZonaUsuario", getZonaUsuario().toString());
                             break;
                         case Url.ACCION_LISTAR:

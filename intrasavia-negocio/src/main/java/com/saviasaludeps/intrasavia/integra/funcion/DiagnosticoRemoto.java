@@ -17,7 +17,7 @@ public interface DiagnosticoRemoto {
     
     List<Diagnostico> consultarDiagnosticos(ParamConsulta paramConsulta, BaseDatos baseDatos) throws  Exception;
     
-    Integer contarDiagnosticos(BaseDatos baseDatos) throws Exception;
+    Integer contarDiagnosticos(ParamConsulta paramConsulta, BaseDatos baseDatos) throws Exception;
     
     String consultarByCodigo(String codigo, BaseDatos baseDatos);
     

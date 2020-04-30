@@ -595,6 +595,7 @@
     </managed-bean>
     
     <managed-bean>
+<<<<<<< intrasavia-web/src/main/webapp/WEB-INF/faces-config.xml
         <managed-bean-name>portabilidadBean</managed-bean-name>
         <managed-bean-class>com.saviasaludeps.intrasavia.web.aseguramiento.bean.PortabilidadBean</managed-bean-class>
         <managed-bean-scope>view</managed-bean-scope>
@@ -603,5 +604,36 @@
             <value>#{portabilidadServicio}</value>
         </managed-property>
     </managed-bean>
+=======
+        <managed-bean-name>tecnologiaBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.funcion.bean.TecnologiaBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>tecnologiaServicio</property-name>
+            <value>#{tecnologiaServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>fechaContratoBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.funcion.bean.FechaContratoBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>fechaContratoServicio</property-name>
+            <value>#{fechaContratoServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>habilitarContratoBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.funcion.bean.HabilitarContratoBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>habilitarContratoServicio</property-name>
+            <value>#{habilitarContratoServicio}</value>
+        </managed-property>
+    </managed-bean>
+
+>>>>>>> intrasavia-web/src/main/webapp/WEB-INF/faces-config.xml
 
 </faces-config>

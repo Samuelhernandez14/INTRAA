@@ -3,7 +3,6 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-
 package com.saviasaludeps.intrasavia.ejb.entidades;
 
 import java.io.Serializable;
@@ -266,5 +265,5 @@ public class BasesDatos implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.BasesDatos[ id=" + id + " ]";
     }
-
+    
 }

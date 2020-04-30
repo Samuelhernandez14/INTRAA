@@ -9,12 +9,15 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAdjunto;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsGestion;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsMensaje;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
+import com.saviasaludeps.intrasavia.dominio.solicitud.GsZona;
 import com.saviasaludeps.intrasavia.web.solicitud.servicio.GsSolicitudServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.OutputStream;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -41,7 +44,11 @@ public final class GsSolicitudBean extends Url {
     private LazyDataModel<GsSolicitud> lazyRegistro;
 
     private GsGestion gsGestion;
+    private GsMensaje gsMensaje;
+
     private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
+
+    private List<GsZona> listaZonas;
 
     public GsSolicitudBean() {
         this.objeto = new GsSolicitud();
@@ -90,6 +97,7 @@ public final class GsSolicitudBean extends Url {
 
     @PostConstruct
     public void postConstruct() {
+//        new Thread(new SMS("3008332118", "Prueba")).start();
         getGsSolicitudServicio().cargaInial(this);
         listar();
     }
@@ -134,12 +142,28 @@ public final class GsSolicitudBean extends Url {
         this.gsGestion = gsGestion;
     }
 
+    public GsMensaje getGsMensaje() {
+        return gsMensaje;
+    }
+
+    public void setGsMensaje(GsMensaje gsMensaje) {
+        this.gsMensaje = gsMensaje;
+    }
+
     public HashMap<Integer, Ubicacion> getUbicacionesRecursiva() {
         return ubicacionesRecursiva;
     }
 
     public void setUbicacionesRecursiva(HashMap<Integer, Ubicacion> ubicacionesRecursiva) {
         this.ubicacionesRecursiva = ubicacionesRecursiva;
+    }
+
+    public List<GsZona> getListaZonas() {
+        return listaZonas;
+    }
+
+    public void setListaZonas(List<GsZona> listaZonas) {
+        this.listaZonas = listaZonas;
     }
 
     public void listar() {
@@ -162,7 +186,6 @@ public final class GsSolicitudBean extends Url {
     }
 
     public void crear() {
-
         super.setAccion(ACCION_CREAR);
         getGsSolicitudServicio().Accion(this);
         RequestContext.getCurrentInstance().reset("frmCrear");
@@ -220,7 +243,8 @@ public final class GsSolicitudBean extends Url {
         int activarGestion = 0;
         if (objeto.getListaGsGestiones() != null) {
             for (GsGestion gs : objeto.getListaGsGestiones()) {
-                if (gs.getEstado() == GsGestion.ESTADO_RESUELTO || gs.getEstado() == GsGestion.ESTADO_RECHAZADO) {
+                if (gs.getEstado() == GsGestion.ESTADO_EN_TRAMITE
+                        || gs.getEstado() == GsGestion.ESTADO_NO_TRAMITADO) {
                     activarGestion = 1;
                 }
             }
@@ -228,6 +252,8 @@ public final class GsSolicitudBean extends Url {
         if (activarGestion != 0) {
             this.addError("La solicitud ya finalizo su gestión");
         } else {
+            gsGestion = new GsGestion();
+            listaMensajes = new ArrayList();
             super.setAccion(ACCION_ADICIONAL_2);
             super.setDoAccion(ACCION_CREAR);
             getGsSolicitudServicio().Accion(this);
@@ -248,6 +274,50 @@ public final class GsSolicitudBean extends Url {
             RequestContext.getCurrentInstance().update("frmGestionar");
         }
         procesoFinal();
+    }
+
+    public void crearReasignacion(int id) {
+        setObjeto(getGsSolicitudServicio().consultarSolicitud(id));
+        switch (getObjeto().getEstado()) {
+            case GsSolicitud.ESTADO_RESUELTO:
+                addError("Esta solicitud esta en RESUELTO, por lo cual no se puede reasignar");
+                break;
+            case GsSolicitud.ESTADO_NO_TRAMITADO:
+                addError("Esta solicitud esta NO TRAMITADO, por lo cual no se puede reasignar");
+                break;
+            default:
+                super.setAccion(ACCION_ADICIONAL_3);
+                super.setDoAccion(ACCION_CREAR);
+                getGsSolicitudServicio().Accion(this);
+                RequestContext.getCurrentInstance().reset("frmReasignar");
+                RequestContext.getCurrentInstance().update("frmReasignar");
+                RequestContext.getCurrentInstance().execute("PF('dialogoReasignar').show()");
+                break;
+        }
+        procesoFinal();
+    }
+
+    public void guardarReasignacion() {
+        GsZona zona = getObjeto().getGsZona();
+        setObjeto(getGsSolicitudServicio().consultarSolicitud(getObjeto().getId()));
+        switch (getObjeto().getEstado()) {
+            case GsSolicitud.ESTADO_RESUELTO:
+                addError("Esta solicitud esta en RESUELTO, por lo cual no se puede reasignar");
+                break;
+            case GsSolicitud.ESTADO_NO_TRAMITADO:
+                addError("Esta solicitud esta en NO TRAMITADO, por lo cual no se puede reasignar");
+                break;
+            default:
+                super.setAccion(ACCION_ADICIONAL_3);
+                super.setDoAccion(ACCION_GUARDAR);
+                getObjeto().setGsZona(new GsZona(zona.getId()));
+                getGsSolicitudServicio().Accion(this);
+                if (!super.isError()) {
+                    RequestContext.getCurrentInstance().execute("PF('dialogoReasignar').hide();");
+                }
+                procesoFinal();
+                break;
+        }
     }
 
     private void procesoFinal() {
@@ -277,6 +347,14 @@ public final class GsSolicitudBean extends Url {
                             break;
                         case Url.ACCION_GUARDAR:
                             crearLog("Guardar Gestión", getGsGestion().toString());
+                            break;
+                    }
+                    RequestContext.getCurrentInstance().update("frmSolicitudes");
+                    break;
+                case Url.ACCION_ADICIONAL_3:
+                    switch (getDoAccion()) {
+                        case Url.ACCION_GUARDAR:
+                            crearLog("Reasignación", getObjeto().toString());
                             break;
                     }
                     RequestContext.getCurrentInstance().update("frmSolicitudes");
@@ -336,6 +414,29 @@ public final class GsSolicitudBean extends Url {
             ubicacionStr = _municipio.getNombre() + " - " + ubicacionStr;
         }
         return ubicacionStr;
+    }
+
+    private List<GsMensaje> listaMensajes;
+
+    public List<GsMensaje> getListaMensajes() {
+        return listaMensajes;
+    }
+
+    public void setListaMensajes(List<GsMensaje> listaMensajes) {
+        this.listaMensajes = listaMensajes;
+    }
+
+    public void cargarMensajes() {
+        listaMensajes = new ArrayList();
+        if (getGsGestion().getEstado() == GsGestion.ESTADO_EN_TRAMITE
+                || getGsGestion().getEstado() == GsGestion.ESTADO_NO_TRAMITADO) {
+            listaMensajes = getGsSolicitudServicio().consultarMenajesPorTipoEstado(getObjeto().getTipo(), getGsGestion().getEstado());
+        }
+    }
+
+    public boolean isObligatorioPorCierre() {
+        return getGsGestion().getEstado() == GsGestion.ESTADO_EN_TRAMITE
+                || getGsGestion().getEstado() == GsGestion.ESTADO_NO_TRAMITADO;
     }
 
 }

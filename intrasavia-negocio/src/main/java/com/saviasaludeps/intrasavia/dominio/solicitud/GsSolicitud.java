@@ -28,7 +28,7 @@ public class GsSolicitud implements Serializable {
     public static final int ESTADO_REGISTRADO = 0;
     public static final int ESTADO_GESTION = 1;
     public static final int ESTADO_RESUELTO = 2;
-    public static final int ESTADO_RECHAZADO = 3;
+    public static final int ESTADO_NO_TRAMITADO = 3;
 
     public static final int TIPO_NOTIFICACION_NINGUNA = 0;
     public static final int TIPO_NOTIFICACION_EMAIL = 1;
@@ -51,18 +51,22 @@ public class GsSolicitud implements Serializable {
     private Date fechaHoraCrea;
     private Date fechaHoraAtiende;
     private String usuarioAtiende;
+    private Date fechaHoraReasigna;
+    private String usuarioReasigna;
     private Date fechaHoraFinaliza;
     private String usuarioFinaliza;
     private GsAfiliado gsAfiliado;
     private GsZona gsZona;
     private Usuario usuario;
     private String tramiteInterno;
-    
+
     private Boolean enviarMensaje;
     private Boolean enviarCorreo;
 
     private Integer diasVencimiento;
     private String colorVencimiento;
+    
+    private GsMensaje gsMensaje;
 
     private List<GsNotificacion> listaGsNotificacion;
     private List<GsAdjunto> listaGsAdjuntos;
@@ -86,28 +90,28 @@ public class GsSolicitud implements Serializable {
     public int getTipo() {
         return tipo;
     }
-    
-     public String getTipoStr() {
-         switch (tipo) {
-             case TIPO_SOLICITUD_AFILIACION:
-                 return "Afiliación";
-             case TIPO_SOLICITUD_AUTORIZACION:
-                 return "Autorización";
-             case TIPO_SOLICITUD_DESAFILIACION:
-                 return "Desafiliación";
-             case TIPO_SOLICITUD_ACTUALIZACION_DATOS:
-                 return "Actualización de datos";
-             case TIPO_SOLICITUD_PORTABILIDAD:
-                 return "Portabilidad";
-             case TIPO_SOLICITUD_MOVILIDAD:
-                 return "Movilidad";
-             case TIPO_SOLICITUD_INCAPACIDAD:
-                 return "Incapacidad";
-             case TIPO_SOLICITUD_REGISTRO_EMPLEADOR:
-                 return "Registro Empleador";
-             case TIPO_SOLICITUD_MIPRES:
-                 return "Mipres";
-             default:
+
+    public String getTipoStr() {
+        switch (tipo) {
+            case TIPO_SOLICITUD_AFILIACION:
+                return "Afiliación";
+            case TIPO_SOLICITUD_AUTORIZACION:
+                return "Autorización";
+            case TIPO_SOLICITUD_DESAFILIACION:
+                return "Desafiliación";
+            case TIPO_SOLICITUD_ACTUALIZACION_DATOS:
+                return "Actualización de datos";
+            case TIPO_SOLICITUD_PORTABILIDAD:
+                return "Portabilidad";
+            case TIPO_SOLICITUD_MOVILIDAD:
+                return "Movilidad";
+            case TIPO_SOLICITUD_INCAPACIDAD:
+                return "Incapacidad";
+            case TIPO_SOLICITUD_REGISTRO_EMPLEADOR:
+                return "Registro Empleador";
+            case TIPO_SOLICITUD_MIPRES:
+                return "Mipres";
+            default:
                 return "";
         }
     }
@@ -143,7 +147,7 @@ public class GsSolicitud implements Serializable {
     public int getEstado() {
         return estado;
     }
-     
+
     public String getEstadoStr() {
         switch (estado) {
             case ESTADO_REGISTRADO:
@@ -152,8 +156,8 @@ public class GsSolicitud implements Serializable {
                 return "En Gestión";
             case ESTADO_RESUELTO:
                 return "Resuelto";
-            case ESTADO_RECHAZADO:
-                return "Rechazado";
+            case ESTADO_NO_TRAMITADO:
+                return "No Tramitado";
             default:
                 return "";
         }
@@ -166,7 +170,7 @@ public class GsSolicitud implements Serializable {
     public int getNotificacion() {
         return notificacion;
     }
-    
+
     public String getNotificacionStr() {
         switch (notificacion) {
             case TIPO_NOTIFICACION_NINGUNA:
@@ -240,6 +244,22 @@ public class GsSolicitud implements Serializable {
 
     public void setUsuarioAtiende(String usuarioAtiende) {
         this.usuarioAtiende = usuarioAtiende;
+    }
+
+    public Date getFechaHoraReasigna() {
+        return fechaHoraReasigna;
+    }
+
+    public void setFechaHoraReasigna(Date fechaHoraReasigna) {
+        this.fechaHoraReasigna = fechaHoraReasigna;
+    }
+
+    public String getUsuarioReasigna() {
+        return usuarioReasigna;
+    }
+
+    public void setUsuarioReasigna(String usuarioReasigna) {
+        this.usuarioReasigna = usuarioReasigna;
     }
 
     public Date getFechaHoraFinaliza() {
@@ -332,6 +352,14 @@ public class GsSolicitud implements Serializable {
         this.colorVencimiento = colorVencimiento;
     }
 
+    public GsMensaje getGsMensaje() {
+        return gsMensaje;
+    }
+
+    public void setGsMensaje(GsMensaje gsMensaje) {
+        this.gsMensaje = gsMensaje;
+    }
+
     public List<GsAdjunto> getListaGsAdjuntos() {
         if (listaGsAdjuntos == null) {
             listaGsAdjuntos = new ArrayList<>();
@@ -377,7 +405,7 @@ public class GsSolicitud implements Serializable {
 
     @Override
     public String toString() {
-        return "GsSolicitud{" + "id=" + id + ", tipo=" + tipo + ", nombre=" + nombre + ", descripcion=" + descripcion + ", observacion=" + observacion + ", estado=" + estado + ", notificacion=" + notificacion + ", contactoTelefono=" + contactoTelefono + ", contactoCelular=" + contactoCelular + ", contactoCorreoElectronico=" + contactoCorreoElectronico + ", respuestaReferencia=" + respuestaReferencia + ", fechaHoraCrea=" + fechaHoraCrea + ", fechaHoraAtiende=" + fechaHoraAtiende + ", usuarioAtiende=" + usuarioAtiende + ", fechaHoraFinaliza=" + fechaHoraFinaliza + ", usuarioFinaliza=" + usuarioFinaliza + ", listaGsNotificacion=" + listaGsNotificacion + ", gsAfiliado=" + gsAfiliado + ", gsZona=" + gsZona + ", usuario=" + usuario + ", listaGsAdjuntos=" + listaGsAdjuntos + ", listaGsGestiones=" + listaGsGestiones + '}';
+        return "GsSolicitud{" + "id=" + id + ", tipo=" + tipo + ", nombre=" + nombre + ", descripcion=" + descripcion + ", observacion=" + observacion + ", estado=" + estado + ", notificacion=" + notificacion + ", contactoTelefono=" + contactoTelefono + ", contactoCelular=" + contactoCelular + ", contactoCorreoElectronico=" + contactoCorreoElectronico + ", respuestaReferencia=" + respuestaReferencia + ", fechaHoraCrea=" + fechaHoraCrea + ", fechaHoraAtiende=" + fechaHoraAtiende + ", usuarioAtiende=" + usuarioAtiende + ", fechaHoraReasigna=" + fechaHoraReasigna + ", usuarioReasigna=" + usuarioReasigna + ", fechaHoraFinaliza=" + fechaHoraFinaliza + ", usuarioFinaliza=" + usuarioFinaliza + ", listaGsNotificacion=" + listaGsNotificacion + ", gsAfiliado=" + gsAfiliado + ", gsZona=" + gsZona + ", usuario=" + usuario + ", listaGsAdjuntos=" + listaGsAdjuntos + ", listaGsGestiones=" + listaGsGestiones + '}';
     }
 
 }

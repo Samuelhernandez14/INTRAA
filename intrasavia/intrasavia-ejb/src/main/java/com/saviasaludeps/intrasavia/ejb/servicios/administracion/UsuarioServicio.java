@@ -14,10 +14,11 @@ import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.negocio.administracion.UsuarioRemoto;
 import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
 import com.saviasaludeps.intrasavia.ejb.entidades.Perfiles;
+import com.saviasaludeps.intrasavia.ejb.entidades.Personas;
 import com.saviasaludeps.intrasavia.ejb.entidades.Roles;
 import com.saviasaludeps.intrasavia.ejb.entidades.Usuarios;
 import com.saviasaludeps.intrasavia.ejb.mensajes.Correo;
-import com.saviasaludeps.intrasavia.ejb.servicios.registro.PersonaServicio;
+//import com.saviasaludeps.intrasavia.ejb.servicios.registro.PersonaServicio;
 import com.saviasaludeps.intrasavia.ejb.utilidades.Encrypt;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import java.util.ArrayList;
@@ -471,32 +472,41 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         obj.setFechaFin(per.getFechaFin());
         if (per.getPerfilesId() != null) {
             obj.setPerfil(
-                new Perfil(
-                        per.getPerfilesId().getId(),
-                        per.getPerfilesId().getNombre(),
-                        per.getPerfilesId().getDescripcion(),
-                        per.getPerfilesId().getActivo()
-                )
+                    new Perfil(
+                            per.getPerfilesId().getId(),
+                            per.getPerfilesId().getNombre(),
+                            per.getPerfilesId().getDescripcion(),
+                            per.getPerfilesId().getActivo()
+                    )
             );
         } else {
             obj.setPerfil(new Perfil(0));
         }
         if (per.getRolesId() != null) {
             obj.setRol(
-                new Rol(
-                        per.getRolesId().getId(),
-                        per.getRolesId().getNombre(),
-                        per.getRolesId().getDescripcion(),
-                        per.getRolesId().getActivo()
-                )
+                    new Rol(
+                            per.getRolesId().getId(),
+                            per.getRolesId().getNombre(),
+                            per.getRolesId().getDescripcion(),
+                            per.getRolesId().getActivo()
+                    )
             );
         } else {
             obj.setRol(new Rol(0));
         }
         obj.setFechaUltimoIngreso(per.getFechaUltimoIngreso());
         if (!per.getPersonasList().isEmpty()) {
-            Persona persona = PersonaServicio.castEntidadNegocio(per.getPersonasList().get(0));
-            obj.setPersona(persona);
+            Personas personas = per.getPersonasList().get(0);
+            obj.setPersona(
+                    new Persona(
+                            personas.getId(),
+                            personas.getMaeTipoDocumento(),
+                            personas.getDocumento(),
+                            personas.getNombreCompleto()
+                    )
+            );
+//            Persona persona = PersonaServicio.castEntidadNegocio(per.getPersonasList().get(0));
+//            obj.setPersona(persona);
         }
         //Auditoría
         obj.setUsuarioCrea(per.getUsuarioCrea());
@@ -520,11 +530,11 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         per.setActivo(obj.isActivo());
         per.setFechaInicio(obj.getFechaInicio());
         per.setFechaFin(obj.getFechaFin());
-        per.setPerfilesId(PerfilServicio.castNegocioEntidad(obj.getPerfil()));
-        if (obj.getPerfil() != null) {
+//        per.setPerfilesId(PerfilServicio.castNegocioEntidad(obj.getPerfil()));
+        if (obj.getPerfil() != null && obj.getPerfil().getId() != null) {
             per.setPerfilesId(new Perfiles(obj.getPerfil().getId()));
         }
-        if (obj.getRol() != null) {
+        if (obj.getRol() != null && obj.getRol().getId() != null) {
             per.setRolesId(new Roles(obj.getRol().getId()));
         }
         per.setContrasena(Encrypt.sha512(obj.getContrasena()));

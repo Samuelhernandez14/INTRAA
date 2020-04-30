@@ -25,11 +25,18 @@ public class Correo implements Runnable {
     }
 
     private static final String SEPARADOR_CORREOS = ",";
-    private static final String SERVER_TYPE = "smtps";
-    private static final String SMTP_HOST_NAME = "smtp.gmail.com";
-    private static final int SMTP_HOST_PORT = 465;
-    private static final String SMTP_AUTH_USER = "soportesavia@saviasaludeps.com";
-    private static final String SMTP_AUTH_PWD = "daiLwT:76s7A";
+    
+//    private static final String SMTP_AUTH_USER = "soportesavia@saviasaludeps.com";
+//    private static final String SMTP_AUTH_PWD = "daiLwT:76s7A";
+//    private static final String SMTP_HOST_NAME = "smtp.gmail.com";
+//    private static final int SMTP_HOST_PORT = 465;
+//    private static final String SERVER_TYPE = "smtps";
+    
+    private static final String SMTP_AUTH_USER = PropApl.getInstance().get(PropApl.SMTP_BASE_AUTH_USER);
+    private static final String SMTP_AUTH_PWD = PropApl.getInstance().get(PropApl.SMTP_BASE_AUTH_PWD);
+    private static final String SMTP_HOST_NAME = PropApl.getInstance().get(PropApl.SMTP_BASE_HOST_NAME);
+    private static final String SMTP_HOST_PORT = PropApl.getInstance().get(PropApl.SMTP_BASE_HOST_PORT);
+    private static final String SERVER_TYPE = PropApl.getInstance().get(PropApl.SMTP_BASE_SECURITY);
 
     String destinos = "";
     String asunto = "";
@@ -43,7 +50,7 @@ public class Correo implements Runnable {
 //        final String SMTP_AUTH_PWD = PropApl.getInstance().get("password_smtp");
 //        switch (PropApl.getInstance().get("tipo_servidor")) {
         switch (SERVER_TYPE) {
-            case "smtps":
+            case "SMTPS":
                 Transport transport = null;
                 try {
                     Properties props = new Properties();
@@ -62,7 +69,7 @@ public class Correo implements Runnable {
                         for (String dest : destino) {
                             message.addRecipient(Message.RecipientType.TO, new InternetAddress(dest));
                         }
-                        transport.connect(SMTP_HOST_NAME, SMTP_HOST_PORT, SMTP_AUTH_USER, SMTP_AUTH_PWD);
+                        transport.connect(SMTP_HOST_NAME, Integer.parseInt(SMTP_HOST_PORT), SMTP_AUTH_USER, SMTP_AUTH_PWD);
                         transport.sendMessage(message, message.getRecipients(Message.RecipientType.TO));
                     }
                 } catch (MessagingException e) {
@@ -76,7 +83,7 @@ public class Correo implements Runnable {
                     }
                 }
                 break;
-            case "smtp":
+            case "SMTP":
                 Properties properties = new Properties();
                 properties.put("mail.smtp.host", SMTP_HOST_NAME);
                 properties.put("mail.smtp.starttls.enable", "true");
@@ -105,4 +112,5 @@ public class Correo implements Runnable {
                 break;
         }
     }
+    
 }

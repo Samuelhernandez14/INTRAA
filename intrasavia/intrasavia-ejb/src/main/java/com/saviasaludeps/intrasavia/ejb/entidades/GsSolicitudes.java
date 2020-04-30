@@ -52,6 +52,8 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "GsSolicitudes.findByFechaHoraCrea", query = "SELECT g FROM GsSolicitudes g WHERE g.fechaHoraCrea = :fechaHoraCrea")
     , @NamedQuery(name = "GsSolicitudes.findByFechaHoraAtiende", query = "SELECT g FROM GsSolicitudes g WHERE g.fechaHoraAtiende = :fechaHoraAtiende")
     , @NamedQuery(name = "GsSolicitudes.findByUsuarioAtiende", query = "SELECT g FROM GsSolicitudes g WHERE g.usuarioAtiende = :usuarioAtiende")
+    , @NamedQuery(name = "GsSolicitudes.findByFechaHoraReasigna", query = "SELECT g FROM GsSolicitudes g WHERE g.fechaHoraReasigna = :fechaHoraReasigna")
+    , @NamedQuery(name = "GsSolicitudes.findByUsuarioReasigna", query = "SELECT g FROM GsSolicitudes g WHERE g.usuarioReasigna = :usuarioReasigna")
     , @NamedQuery(name = "GsSolicitudes.findByFechaHoraFinaliza", query = "SELECT g FROM GsSolicitudes g WHERE g.fechaHoraFinaliza = :fechaHoraFinaliza")
     , @NamedQuery(name = "GsSolicitudes.findByUsuarioFinaliza", query = "SELECT g FROM GsSolicitudes g WHERE g.usuarioFinaliza = :usuarioFinaliza")})
 public class GsSolicitudes implements Serializable {
@@ -109,6 +111,12 @@ public class GsSolicitudes implements Serializable {
     @Size(max = 128)
     @Column(name = "usuario_atiende")
     private String usuarioAtiende;
+    @Column(name = "fecha_hora_reasigna")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaHoraReasigna;
+    @Size(max = 128)
+    @Column(name = "usuario_reasigna")
+    private String usuarioReasigna;
     @Column(name = "fecha_hora_finaliza")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraFinaliza;
@@ -120,6 +128,9 @@ public class GsSolicitudes implements Serializable {
     @JoinColumn(name = "gs_afiliados_id", referencedColumnName = "id")
     @ManyToOne
     private GsAfiliados gsAfiliadosId;
+    @JoinColumn(name = "gs_mensajes_id", referencedColumnName = "id")
+    @ManyToOne
+    private GsMensajes gsMensajesId;
     @JoinColumn(name = "gs_zonas_id", referencedColumnName = "id")
     @ManyToOne
     private GsZonas gsZonasId;
@@ -266,6 +277,22 @@ public class GsSolicitudes implements Serializable {
         this.usuarioAtiende = usuarioAtiende;
     }
 
+    public Date getFechaHoraReasigna() {
+        return fechaHoraReasigna;
+    }
+
+    public void setFechaHoraReasigna(Date fechaHoraReasigna) {
+        this.fechaHoraReasigna = fechaHoraReasigna;
+    }
+
+    public String getUsuarioReasigna() {
+        return usuarioReasigna;
+    }
+
+    public void setUsuarioReasigna(String usuarioReasigna) {
+        this.usuarioReasigna = usuarioReasigna;
+    }
+
     public Date getFechaHoraFinaliza() {
         return fechaHoraFinaliza;
     }
@@ -297,6 +324,14 @@ public class GsSolicitudes implements Serializable {
 
     public void setGsAfiliadosId(GsAfiliados gsAfiliadosId) {
         this.gsAfiliadosId = gsAfiliadosId;
+    }
+
+    public GsMensajes getGsMensajesId() {
+        return gsMensajesId;
+    }
+
+    public void setGsMensajesId(GsMensajes gsMensajesId) {
+        this.gsMensajesId = gsMensajesId;
     }
 
     public GsZonas getGsZonasId() {

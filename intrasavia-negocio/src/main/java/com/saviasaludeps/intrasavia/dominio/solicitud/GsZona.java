@@ -14,6 +14,7 @@ public class GsZona extends Auditoria{
     private Integer id;
     private String nombre;
     private String descripcion;
+    private Boolean porDefecto;
     private Ubicacion ubicacion;
     private List<GsZonaUsuario> listaGsZonaUsuarios;
     private List<GsSolicitud> listaGsSolicitudes;
@@ -60,6 +61,14 @@ public class GsZona extends Auditoria{
 
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
+    }
+
+    public Boolean getPorDefecto() {
+        return porDefecto;
+    }
+
+    public void setPorDefecto(Boolean porDefecto) {
+        this.porDefecto = porDefecto;
     }
 
     public Ubicacion getUbicacion() {

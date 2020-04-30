@@ -12,14 +12,11 @@ import com.saviasaludeps.intrasavia.negocio.externo.AfiliadoActualizacionRemoto;
 import com.saviasaludeps.intrasavia.web.externo.bean.AfiliadoActualizacionBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
-
 import com.saviasaludeps.intrasavia.dominio.webservices.Afiliado;
 import com.saviasaludeps.intrasavia.web.utilidades.UtilsRest;
-;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAdjunto;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAfiliado;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAsignacionUsuario;
-import com.saviasaludeps.intrasavia.dominio.solicitud.GsNotificacion;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsZona;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
@@ -29,7 +26,6 @@ import com.saviasaludeps.intrasavia.negocio.solicitud.GsNotificacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.solicitud.GsSolicitudRemoto;
 import com.saviasaludeps.intrasavia.web.externo.bean.SolicitudAfiliacionBean;
 import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
-import com.saviasaludeps.intrasavia.web.utilidades.Validacion;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -121,38 +117,30 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
 
     private void guardarAfiliado(SolicitudAfiliacionBean bean) {
         try {
-
             String rutaDescarga = PropApl.getInstance().get(PropApl.RUTA_ADJUNTOS_SOLICITUDES);
-
             if (rutaDescarga == null || rutaDescarga == "") {
                 bean.addError("Error configure la ruta adjunto de solicitudes en tabla parametros");
                 return;
             }
-
             GsAfiliado afiliado = bean.getObjeto().getGsAfiliado();
             afiliado.setResidenciaDireccion(afiliado.getResidenciaDireccionGenerar());
             GsSolicitud solitud = bean.getObjeto();
             int idAfiliado = getGsAfiliadoRemoto().insertar(afiliado);
-
             solitud.setGsAfiliado(new GsAfiliado(idAfiliado));
             solitud.setUsuario(new Usuario(GsSolicitud.USUARIO_ID_DEFECTO));
             solitud.setTipo(GsSolicitud.TIPO_SOLICITUD_AFILIACION);
             solitud.setNombre(solitud.getTipoStr());
             solitud.setEstado(GsSolicitud.ESTADO_REGISTRADO);
             verificarTipoNotificacion(bean);
-
             GsAsignacionUsuario asignacion = getGsSolicitudRemoto().
                     proximaAsignacion(GsSolicitud.TIPO_SOLICITUD_AFILIACION, afiliado.getAtencionUbicacion().getId());
-
             if (asignacion != null) {
                 solitud.setUsuario(new Usuario(asignacion.getUsuarioId()));
                 solitud.setGsZona(new GsZona(asignacion.getZonasId()));
             }
-
             solitud.setFechaHoraCrea(new Date());
             int idSolicitud = getGsSolicitudRemoto().insertar(solitud);
             StringBuilder sbuilder = new StringBuilder();
-
             int indiceCertificados = 1;
             for (GsAdjunto gsAdjunto : bean.getObjeto().getListaGsAdjuntos()) {
                 String prefijoCertificados = (gsAdjunto.getTipo() == GsAdjunto.TIPO_ADJUNTO_CERTIFICADO)
@@ -169,20 +157,15 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
                     sbuilder.append(gsAdjunto.getArchivo());
                     sbuilder.append(" no se pudo guardar en disco");
                 }
-
                 if (gsAdjunto.getTipo() == GsAdjunto.TIPO_ADJUNTO_CERTIFICADO) {
                     indiceCertificados++;
                 }
             }
-
-            asignarNotificaciones(bean, idSolicitud);
-
+//            asignarNotificaciones(bean, idSolicitud);
             if (sbuilder.length() > 0) {
                 bean.addError(sbuilder.toString());
             }
-
             bean.addMensaje("Se creo el registro de manera exitosa con el identificador de radicado: " + idSolicitud);
-
         } catch (Exception e) {
             bean.addError("Error al guardar un afiliado :" + e.getMessage());
         }
@@ -220,7 +203,6 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
                 Logger.getLogger(SolicitudAfiliacionServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
-
         return esArchivoGuardado;
     }
 
@@ -230,15 +212,12 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
         if (bean.getNotificacionCorreo() && bean.getNotificacionSMS()) {
             tipoNotificacion = GsSolicitud.TIPO_NOTIFICACION_AMBOS;
         }
-
         if (!bean.getNotificacionCorreo() && !bean.getNotificacionSMS()) {
             tipoNotificacion = GsSolicitud.TIPO_NOTIFICACION_NINGUNA;
         }
-
         if (bean.getNotificacionCorreo() && !bean.getNotificacionSMS()) {
             tipoNotificacion = GsSolicitud.TIPO_NOTIFICACION_EMAIL;
         }
-
         if (!bean.getNotificacionCorreo() && bean.getNotificacionSMS()) {
             tipoNotificacion = GsSolicitud.TIPO_NOTIFICACION_SMS;
         }
@@ -263,36 +242,36 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
         afiliado.setSegundoNombre(afiliadoService.getSegundoNombre());
         afiliado.setPrimerApellido(afiliadoService.getPrimerApellido());
         afiliado.setSegundoApellido(afiliadoService.getSegundoApellido());
-        afiliado.setFechaNacimiento(afiliadoService.getFechaNacimiento());
+//        afiliado.setFechaNacimiento(afiliadoService.getFechaNacimiento());
         afiliado.setSexo(afiliadoService.getSexoDescripcion());
     }
-
-    private void asignarNotificaciones(SolicitudAfiliacionBean bean, int idSolicitud) {
-        GsNotificacion notificacion = new GsNotificacion();
-        notificacion.setFechaHoraCrea(new Date());
-        try {
-            if (bean.getNotificacionSMS()) {
-                notificacion.setId(null);
-                notificacion.setTipo(GsNotificacion.TIPO_SMS);
-                notificacion.setEstado(GsNotificacion.ESTADO_CREADO);
-                notificacion.setGsSolicitudesId(new GsSolicitud(idSolicitud));
-                notificacion.setEncabezado("Notificación Afiliación ");
-                notificacion.setDetalle("Se ha reportado nueva solicitud  :  " + idSolicitud);
-                getGsNotificacionRemoto().insertar(notificacion);
-            }
-            if (bean.getNotificacionCorreo()) {
-                notificacion.setId(null);
-                notificacion.setTipo(GsNotificacion.TIPO_CORREO);
-                notificacion.setEstado(GsNotificacion.ESTADO_CREADO);
-                notificacion.setGsSolicitudesId(new GsSolicitud(idSolicitud));
-                notificacion.setEncabezado("Notificación Afiliación");
-                notificacion.setDetalle("Se ha reportado nueva solicitud : " + idSolicitud);
-                getGsNotificacionRemoto().insertar(notificacion);
-            }
-        } catch (Exception ex) {
-            bean.addError("Error al insertar notificaciones " + ex.getMessage());
-            Logger.getLogger(SolicitudAfiliacionServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
-        }
-    }
+    
+//    private void asignarNotificaciones(SolicitudAfiliacionBean bean, int idSolicitud) {
+//        GsNotificacion notificacion = new GsNotificacion();
+//        notificacion.setFechaHoraCrea(new Date());
+//        try {
+//            if (bean.getNotificacionSMS()) {
+//                notificacion.setId(null);
+//                notificacion.setTipo(GsNotificacion.TIPO_SMS);
+//                notificacion.setEstado(GsNotificacion.ESTADO_CREADO);
+//                notificacion.setGsSolicitudesId(new GsSolicitud(idSolicitud));
+//                notificacion.setEncabezado("Notificación Afiliación ");
+//                notificacion.setDetalle("Se ha reportado nueva solicitud  :  " + idSolicitud);
+//                getGsNotificacionRemoto().insertar(notificacion);
+//            }
+//            if (bean.getNotificacionCorreo()) {
+//                notificacion.setId(null);
+//                notificacion.setTipo(GsNotificacion.TIPO_CORREO);
+//                notificacion.setEstado(GsNotificacion.ESTADO_CREADO);
+//                notificacion.setGsSolicitudesId(new GsSolicitud(idSolicitud));
+//                notificacion.setEncabezado("Notificación Afiliación");
+//                notificacion.setDetalle("Se ha reportado nueva solicitud : " + idSolicitud);
+//                getGsNotificacionRemoto().insertar(notificacion);
+//            }
+//        } catch (Exception ex) {
+//            bean.addError("Error al insertar notificaciones " + ex.getMessage());
+//            Logger.getLogger(SolicitudAfiliacionServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+//        }
+//    }
 
 }

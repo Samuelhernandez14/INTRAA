@@ -279,17 +279,14 @@
                         <p:inputText  label="Observacion" value="#{solicitudAfiliacionBean.objeto.gsAfiliado.observacionDireccion}"   maxlength="100" style="margin: 0 5px;width: 233px;" />
 
                     </p:panelGrid>
-                    <p:panelGrid  columns="4" id="panelDatosEncontradosAfiliado2" style="margin-top: 20px; width: 100%;" layout="grid" styleClass=" ui-fluid" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" rendered="#{solicitudAfiliacionBean.habilitarSeccionResultados}">
-
-
+                    <p:panelGrid columns="4" id="panelDatosEncontradosAfiliado2" style="margin-top: 20px; width: 100%;" layout="grid" styleClass=" ui-fluid" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" rendered="#{solicitudAfiliacionBean.habilitarSeccionResultados}">
                         <p:outputLabel value="Teléfono" for="telefonoi" />
-                        <p:inputMask id="telefonoi"
+                        <p:inputText id="telefonoi"
                                      label="telefono"
-                                     mask="999-9999" 
                                      value="#{solicitudAfiliacionBean.objeto.contactoTelefono}" 
                                      required="true"
                                      requiredMessage="Teléfono : Este campo es obligatorio"
-                                     maxlength="10" />
+                                     maxlength="7" />
                         <p:outputLabel value="Deseo recibir notificaciones mediante:"/>
                         <p:column>
                             <p:selectBooleanCheckbox value="#{solicitudAfiliacionBean.notificacionSMS}" itemLabel="Mensaje de texto"/>
@@ -297,10 +294,10 @@
                         </p:column>
 
                         <p:outputLabel value="Celular" for="celulari" />
-                        <p:inputMask id="celulari"
+                        
+                        <p:inputText id="celulari"
                                      label="Celular"
                                      value="#{solicitudAfiliacionBean.objeto.contactoCelular}" 
-                                     mask="(999) 999-9999"
                                      maxlength="10"
                                      required="true"
                                      requiredMessage="Celular : Este campo es obligatorio"/>
@@ -391,8 +388,6 @@
                                                  update="nombreCertificado3 cmdCertificado3"  immediate="true" />
                             </p:row>
                         </p:column>
-
-
                     </p:panelGrid>
                     <p:spacer></p:spacer>
                     <p:panelGrid id="panelObservacion" style="margin-top: 20px; width: 100%;" 
