@@ -64,7 +64,10 @@
 
                     <p:column width="200" headerText="Número Portabilidad" sortBy="#{obj.id}" filterBy="#{obj.id}">
                         <f:facet name="filter">
-                            <p:inputText maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()" />
+                            <p:inputText maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }" onchange="PF('tablaWidget').filter()" />
                         </f:facet>
                         <h:outputText value="#{obj.id}" title="#{obj.id}"/>
                     </p:column>
@@ -145,7 +148,7 @@
                         <h:outputText value="#{obj.asegAfiliadosId.segundoApellido} " title="#{obj.asegAfiliadosId.segundoApellido}"/>
                     </p:column>
 
-                    <p:column width="200" headerText="Género"  filterBy="#{obj.asegAfiliadosId.genero}">
+                    <p:column width="200" headerText="Género" sortBy="#{obj.asegAfiliadosId.genero}" filterBy="#{obj.asegAfiliadosId.genero}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
@@ -158,14 +161,20 @@
 
                     <p:column width="200" headerText="Periodo Inicial" sortBy="#{obj.periodoInicial}" filterBy="#{obj.periodoInicial}">
                         <f:facet name="filter">
-                            <p:inputText maxlength="30" style="width: 95%;" onchange="PF('tablaWidget').filter()" />
+                            <p:inputText maxlength="30" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }" onchange="PF('tablaWidget').filter()" />
                         </f:facet>
                         <h:outputText value="#{obj.periodoInicial}" title="#{obj.periodoInicial}"/>
                     </p:column>
 
                     <p:column width="200" headerText="Periodo Final" sortBy="#{obj.periodoFinal}" filterBy="#{obj.periodoFinal}">
                         <f:facet name="filter">
-                            <p:inputText maxlength="30" style="width: 95%;" onchange="PF('tablaWidget').filter()" />
+                            <p:inputText maxlength="30" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }" onchange="PF('tablaWidget').filter()" />
                         </f:facet>
                         <h:outputText value="#{obj.periodoFinal}" title="#{obj.periodoFinal}"/>
                     </p:column>
