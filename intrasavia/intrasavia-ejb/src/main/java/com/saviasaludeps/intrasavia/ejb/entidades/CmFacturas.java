@@ -161,6 +161,8 @@ public class CmFacturas implements Serializable {
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Empresas empresasId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmFacturasId")
+    private List<CmGlosaRespuestas> cmGlosaRespuestasList;
 
     public CmFacturas() {
     }
@@ -404,6 +406,15 @@ public class CmFacturas implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.CmFacturas[ id=" + id + " ]";
+    }
+
+    @XmlTransient
+    public List<CmGlosaRespuestas> getCmGlosaRespuestasList() {
+        return cmGlosaRespuestasList;
+    }
+
+    public void setCmGlosaRespuestasList(List<CmGlosaRespuestas> cmGlosaRespuestasList) {
+        this.cmGlosaRespuestasList = cmGlosaRespuestasList;
     }
     
 }

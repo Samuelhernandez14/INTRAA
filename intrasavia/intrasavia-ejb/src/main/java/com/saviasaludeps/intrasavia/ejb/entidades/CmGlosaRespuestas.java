@@ -53,6 +53,9 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "CmGlosaRespuestas.findByFechaHoraCrea", query = "SELECT c FROM CmGlosaRespuestas c WHERE c.fechaHoraCrea = :fechaHoraCrea")})
 public class CmGlosaRespuestas implements Serializable {
 
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmGlosaRespuestasId")
+    private List<CmSincronizaciones> cmSincronizacionesList;
+
     private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -294,6 +297,15 @@ public class CmGlosaRespuestas implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.CmGlosaRespuestas[ id=" + id + " ]";
+    }
+
+    @XmlTransient
+    public List<CmSincronizaciones> getCmSincronizacionesList() {
+        return cmSincronizacionesList;
+    }
+
+    public void setCmSincronizacionesList(List<CmSincronizaciones> cmSincronizacionesList) {
+        this.cmSincronizacionesList = cmSincronizacionesList;
     }
     
 }
