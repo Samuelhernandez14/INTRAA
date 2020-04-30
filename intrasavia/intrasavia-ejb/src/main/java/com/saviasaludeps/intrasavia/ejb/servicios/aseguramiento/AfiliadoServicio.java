@@ -60,7 +60,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                         case "numeroDocumento":
                             strQuery += retornarConector(i);
                             i++;
-                            strQuery += "p.numeroDocumento LIKE '%" + (String) e.getValue() + "&' ";
+                            strQuery += "p.numeroDocumento LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "primerNombre":
                             strQuery += retornarConector(i);
