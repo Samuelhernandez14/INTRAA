@@ -90,9 +90,8 @@ public class AsegAfiliados extends Auditoria {
     private List<AsegRadicadoNovedades> asegRadicadoNovedadesList;
     private List<AsegTabulacionEncuestas> asegTabulacionEncuestasList;
     private List<AsegTraslados> asegTrasladosList;
-    
+
     // CAMPOS ADICIONALES
-    
     // Campos para Manejo de Dirección
     private String direccionVia;
     private String direccionNro;
@@ -141,7 +140,7 @@ public class AsegAfiliados extends Auditoria {
         this.fechaHoraCrea = fechaHoraCrea;
         this.terminalCrea = terminalCrea;
     }
-    
+
     public AsegAfiliados(Integer id, String idAfiliado, String primerNombre, String segundoNombre, String primerApellido, String segundoApellido, String genero, int maeTipoDocumentoId, String numeroDocumento) {
         this.id = id;
         this.idAfiliado = idAfiliado;
@@ -216,6 +215,15 @@ public class AsegAfiliados extends Auditoria {
 
     public void setSegundoApellido(String segundoApellido) {
         this.segundoApellido = segundoApellido;
+    }
+
+    public String getNombreCompleto() {
+        String str = "";
+        str += (primerNombre == null) ? "" : primerNombre;
+        str += (segundoNombre == null) ? "" : " " + segundoNombre;
+        str += (primerApellido == null) ? "" : " " + primerApellido;
+        str += (segundoApellido == null) ? "" : " " + segundoApellido;
+        return str;
     }
 
     public Date getFechaNacimiento() {
@@ -928,5 +936,5 @@ public class AsegAfiliados extends Auditoria {
     public void setPrimariaPrestadorSedesId(CntPrestadorSedes primariaPrestadorSedesId) {
         this.primariaPrestadorSedesId = primariaPrestadorSedesId;
     }
-    
+
 }

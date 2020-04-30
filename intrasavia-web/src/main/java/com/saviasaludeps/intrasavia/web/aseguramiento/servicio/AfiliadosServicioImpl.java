@@ -111,7 +111,24 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                     verHistorialNovedades(bean);
                     break;
                 case Url.ACCION_ADICIONAL_2:
-                    adjuntarAnexosNovedades(bean);
+                    switch (bean.getDoAccion()) {
+                        case Url.ACCION_LISTAR:
+                            listarAdjuntos(bean);
+                            break;
+                        case Url.ACCION_VER:
+                            verAdjunto(bean);
+                            break;
+                        case Url.ACCION_CREAR:
+                            crearAdjunto(bean);
+                            break;
+                        case Url.ACCION_GUARDAR:
+                            guardarAdjunto(bean);
+                            break;
+                        case Url.ACCION_BORRAR:
+
+                            break;
+                    }
+                    
                     break;
                 case Url.ACCION_ADICIONAL_3:
                     break;
@@ -153,17 +170,6 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             bean.addError(e.getMessage());
         }
     }
-     
-    private void adjuntarAnexosNovedades(AfiliadosBean bean) {
-        try {
-            bean.setObjeto(getAfiliadoRemoto().consultar(bean.getObjeto().getId()));
-            bean.setListaRadicadoAfiliado(getNovedadAfiliadoRemoto().consultarPorAfiliado(bean.getObjeto().getId()));
-        } catch (Exception e) {
-            bean.addError(e.getMessage());
-        }
-    }
-    
-
     
     private void crear(AfiliadosBean bean) {
         try {
@@ -515,8 +521,45 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         
     }
 
-    @Override
-    public void guardarAnexosNovedades(AfiliadosBean bean) {
+    
+    
+    private String generarNombreArchivo(String numeroDocumento, int idSolicitud,
+            AsegAdjuntos adjunto, String indice) {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmm");
+        Date fecha = new Date();
+        String nombre = numeroDocumento + "_" + idSolicitud + "_" + adjunto.getTipoArchivo() + "_" + indice + sdf.format(fecha)+ adjunto.getExtensionAdjunto();
+        
+        // ejemplo 10307320_1_1_202004291007.pdf;
+        return nombre;
+    }
+    
+    private void listarAdjuntos(AfiliadosBean bean) {
+        try {
+            bean.setObjeto(getAfiliadoRemoto().consultar(bean.getObjeto().getId()));
+            bean.setListaRadicadoAfiliado(getNovedadAfiliadoRemoto().consultarPorAfiliado(bean.getObjeto().getId()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void verAdjunto(AfiliadosBean bean) {
+        try {
+            
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void crearAdjunto(AfiliadosBean bean) {
+        try {
+            bean.setAdjunto(new AsegAdjuntos());
+            
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    public void guardarAdjunto(AfiliadosBean bean) {
         try {
             PropApl propiedades = new PropApl();
             String ruta = propiedades.get(PropApl.RUTA_ASEGURAMIENTO);
@@ -549,18 +592,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
-    }
-    
-    private String generarNombreArchivo(String numeroDocumento, int idSolicitud,
-            AsegAdjuntos adjunto, String indice) {
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmm");
-        Date fecha = new Date();
-        String nombre = numeroDocumento + "_" + idSolicitud + "_" + adjunto.getTipoArchivo() + "_" + indice + sdf.format(fecha)+ adjunto.getExtensionAdjunto();
-        
-        // ejemplo 10307320_1_1_202004291007.pdf;
-        return nombre;
-    }
-    
+    }    
 
     private boolean guardarAdjuntoEnSistema(String ruta, String nombre, InputStream adjuntoStream, AfiliadosBean bean) {
         boolean esArchivoGuardado = false;

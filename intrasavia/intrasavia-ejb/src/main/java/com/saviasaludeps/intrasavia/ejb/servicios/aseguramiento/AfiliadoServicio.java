@@ -7,7 +7,6 @@ package com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRadicadoNovedades;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
@@ -31,101 +30,65 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
     @Override
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
-        int i=0;
         try {
-            String strQuery = "SELECT COUNT(p) FROM AsegAfiliados p ";
+            String strQuery = "SELECT COUNT(p) FROM AsegAfiliados p "
+                    + "WHERE 1 = 1 ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "maeEstadoAfiliacionId":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.maeEstadoAfiliacionId = " + e.getValue() + " ";
+                            strQuery += "AND p.maeEstadoAfiliacionId = " + e.getValue() + " ";
                             break;
                         case "regimen":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.regimen LIKE '%" + e.getValue() + "%' ";
+                            strQuery += "AND p.regimen LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "idAfiliado":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.idAfiliado LIKE '%" + e.getValue() + "%' ";
+                            strQuery += "AND p.idAfiliado LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "maeTipoDocumentoId":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.maeTipoDocumentoId = " + (String) e.getValue() + " ";
+                            strQuery += "AND p.maeTipoDocumentoId = " + (String) e.getValue() + " ";
                             break;
                         case "numeroDocumento":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.numeroDocumento LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.numeroDocumento LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "primerNombre":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.primerNombre LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.primerNombre LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "segundoNombre":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.segundoNombre LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.segundoNombre LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "primerApellido":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.primerApellido LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.primerApellido LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "segundoApellido":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.segundoApellido LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.segundoApellido LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "genero":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.genero LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.genero LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "fechaNacimiento":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.fechaNacimiento = '" + (String) e.getValue() + "' ";
+                            strQuery += "AND p.fechaNacimiento = '" + (String) e.getValue() + "' ";
                             break;
                         case "afiliacionUbicacionesId.nombre":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "UPPER(p.afiliacionUbicacionesId.nombre) LIKE UPPER('%" + (String) e.getValue() + "%') ";
+                            strQuery += "AND UPPER(p.afiliacionUbicacionesId.nombre) LIKE UPPER('%" + (String) e.getValue() + "%') ";
                             break;
                         case "nivelSisben":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.nivelSisben LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.nivelSisben LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "categoriaIbc"://validar
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.categoriaIbc LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.categoriaIbc LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "fechaAfiliacionEps":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.fechaAfiliacionEps = '" + (String) e.getValue() + "' ";
+                            strQuery += "AND p.fechaAfiliacionEps = '" + (String) e.getValue() + "' ";
                             break;
                         case "fechaEgresoEps":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.fechaEgresoEps = '" + (String) e.getValue() + "' ";
+                            strQuery += "AND p.fechaEgresoEps = '" + (String) e.getValue() + "' ";
                             break;
                         case "modeloLiquidacion":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.modeloLiquidacion LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.modeloLiquidacion LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "primariaPrestadorSedesId.nombreSede":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += " UPPER(p.primariaCntPrestadorSedesId.nombreSede) LIKE  UPPER('%" + (String) e.getValue() + "%') ";
+                            strQuery += "AND UPPER(p.primariaCntPrestadorSedesId.nombreSede) LIKE  UPPER('%" + (String) e.getValue() + "%') ";
                             break;
                     }
                 }
@@ -153,94 +116,58 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "maeEstadoAfiliacionId":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.maeEstadoAfiliacionId = " + e.getValue() + " ";
+                            strQuery += "AND p.maeEstadoAfiliacionId = " + e.getValue() + " ";
                             break;
                         case "regimen":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.regimen LIKE '%" + e.getValue() + "%' ";
+                            strQuery += "AND p.regimen LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "idAfiliado":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.idAfiliado LIKE '%" + e.getValue() + "%' ";
+                            strQuery += "AND p.idAfiliado LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "maeTipoDocumentoId":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.maeTipoDocumentoId = " + (String) e.getValue() + " ";
+                            strQuery += "AND p.maeTipoDocumentoId = " + (String) e.getValue() + " ";
                             break;
                         case "numeroDocumento":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.numeroDocumento LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.numeroDocumento LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "primerNombre":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.primerNombre LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.primerNombre LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "segundoNombre":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.segundoNombre LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.segundoNombre LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "primerApellido":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.primerApellido LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.primerApellido LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "segundoApellido":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.segundoApellido LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.segundoApellido LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "genero":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.genero LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.genero LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "fechaNacimiento":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.fechaNacimiento = '" + (String) e.getValue() + "' ";
+                            strQuery += "AND p.fechaNacimiento = '" + (String) e.getValue() + "' ";
                             break;
                         case "afiliacionUbicacionesId.nombre":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "UPPER(p.afiliacionUbicacionesId.nombre) LIKE UPPER('%" + (String) e.getValue() + "%') ";
+                            strQuery += "AND UPPER(p.afiliacionUbicacionesId.nombre) LIKE UPPER('%" + (String) e.getValue() + "%') ";
                             break;
                         case "nivelSisben":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.nivelSisben LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.nivelSisben LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "categoriaIbc"://validar
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.categoriaIbc LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.categoriaIbc LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "fechaAfiliacionEps":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.fechaAfiliacionEps = '" + (String) e.getValue() + "' ";
+                            strQuery += "AND p.fechaAfiliacionEps = '" + (String) e.getValue() + "' ";
                             break;
                         case "fechaEgresoEps":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.fechaEgresoEps = '" + (String) e.getValue() + "' ";
+                            strQuery += "AND p.fechaEgresoEps = '" + (String) e.getValue() + "' ";
                             break;
                         case "modeloLiquidacion":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.modeloLiquidacion LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.modeloLiquidacion LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "primariaPrestadorSedesId.nombreSede":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += " UPPER(p.primariaCntPrestadorSedesId.nombreSede) LIKE  UPPER('%" + (String) e.getValue() + "%') ";
+                            strQuery += "AND UPPER(p.primariaCntPrestadorSedesId.nombreSede) LIKE  UPPER('%" + (String) e.getValue() + "%') ";
                             break;
                     }
                 }
@@ -551,16 +478,6 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
             per.setAfiliacionUbicacionesId(new com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones(obj.getAfiliacionUbicacionesId().getId()));
         }        
         return per;
-    }
-
-    //funciones utliidad
-    
-    public String retornarConector(int i) {
-        if (i == 0) {
-            return "WHERE ";
-        } else {
-            return "AND ";
-        }
     }
 
     @Override

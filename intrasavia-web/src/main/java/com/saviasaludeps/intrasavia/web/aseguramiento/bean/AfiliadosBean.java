@@ -106,6 +106,10 @@ public class AfiliadosBean extends Url {
     private AfiliadosServicioIface afiliadoServicio;
     private AsegAfiliados objeto;
     private AsegTraslados objetoTraslado;
+    
+    private List<AsegAdjuntos> listaAdjuntos = new ArrayList();
+    AsegAdjuntos adjunto;
+    
     private List<AsegTabulacionEncuestas> ListaEncuestaAfiliado;
     private List<AsegEncuestaPreguntas> listaPreguntasEncuesta;
     private List<AsegAfiliados> registros;
@@ -131,7 +135,6 @@ public class AfiliadosBean extends Url {
     private HashMap<Integer, Maestro> hashAFP;
     private List<Maestro> listaActividadEconomica;
     private HashMap<Integer, Maestro> hashActividadEconomica;
-    
     
     // campos manejo Dirección
     private boolean estaHabilitadoCampo = false;
@@ -251,6 +254,22 @@ public class AfiliadosBean extends Url {
 
     public void setObjeto(AsegAfiliados objeto) {
         this.objeto = objeto;
+    }
+
+    public List<AsegAdjuntos> getListaAdjuntos() {
+        return listaAdjuntos;
+    }
+
+    public void setListaAdjuntos(List<AsegAdjuntos> listaAdjuntos) {
+        this.listaAdjuntos = listaAdjuntos;
+    }
+
+    public AsegAdjuntos getAdjunto() {
+        return adjunto;
+    }
+
+    public void setAdjunto(AsegAdjuntos adjunto) {
+        this.adjunto = adjunto;
     }
 
     public List<AsegAfiliados> getRegistros() {
@@ -406,69 +425,6 @@ public class AfiliadosBean extends Url {
             };
     
     }
-    
-    public void adjuntarArchivosNovedad(int id) {
-        getObjeto().setId(id);
-        this.objetoRadicado = new AsegRadicadoNovedades();
-        this.listaArchivos = new ArrayList<>();
-        super.setAccion(ACCION_ADICIONAL_2);
-        this.objetoRadicado = new AsegRadicadoNovedades();
-        getAfiliadosServicio().Accion(this);
-        if (!super.isError()) {
-            RequestContext.getCurrentInstance().reset("frmCargaArchivos");
-            RequestContext.getCurrentInstance().update("frmCargaArchivos");
-            RequestContext.getCurrentInstance().execute("PF('dialogoCargaArchivos').show()");
-        }
-        procesoFinal();
-    }
-    
-    public void guardarArchivosNovedad() {
-        // validaciones
-        // actualizaciones de variables de fecha, teniendo en cuenta la fecha de la novedad.
-        /*
-            •	‘estado_afiliacion’
-            •	fecha_cambio_estado_eps
-            •	fecha_reactivacion
-
-        */
-        if ( hashEstadosAfiliacion.get(this.objeto.getMaeEstadoAfiliacionId()).getValor().equals(ESTADO_AFILIACION_PENDIENTE_SOPORTE)) {
-            this.objeto.setFechaCambioEstadoEps(this.objetoRadicado.getFechaHoraCrea());
-            this.objeto.setFechaReactivacion(this.objetoRadicado.getFechaHoraCrea());
-            
-            // evaluamos el origen del afiliado
-            if (this.objeto.getMaeOrigenAfiliadoId() != 0 &&
-                    (hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliadoId()).getValor().equals(ORIGEN_AFILIADO_TRASLADO_OTRA_EPS) ||
-                    hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliadoId()).getValor().equals(ORIGEN_AFILIADO_AFILIACION_TRANSACCIONAL_SAT))
-                    ) {
-                    this.objeto.setMaeEstadoAfiliacionId(hashValorEstadosAfiliacion.get(ESTADO_AFILIACION_INACTIVO).getId());
-            }else {
-                this.objeto.setMaeEstadoAfiliacionId(hashValorEstadosAfiliacion.get(ESTADO_AFILIACION_ACTIVO).getId());
-            }
-        }
-        
-        getAfiliadosServicio().guardarAnexosNovedades(this);
-        if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCargaArchivos').hide();");
-        }
-        procesoFinal();
-    }
-    
-    public StreamedContent descargarAdjunto(String ruta, String nombre) {
-        StreamedContent streamedContent2 = null;
-        try {
-            String archivo = ruta + nombre;
-//            archivo = "E:\\SERVICIOS\\intersavia\\adjuntos_enviar\\envio_01.pdf";
-            Path path = Paths.get(archivo);
-            byte[] bytes = Files.readAllBytes(path);
-            InputStream stream = new ByteArrayInputStream(bytes);
-            stream.mark(0); //remember to this position!
-            streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", nombre);
-        } catch (IOException ex) {
-            streamedContent2 = null;
-        }
-        return streamedContent2;
-    }
-
     
     public void crear() {
         super.setAccion(ACCION_CREAR);
@@ -2072,40 +2028,81 @@ public class AfiliadosBean extends Url {
     public Date getFechaNovedad() {
         return fechaNovedad;
     }
-
-    /**
-     * @param fechaNovedad the fechaNovedad to set
-     */
+    
     public void setFechaNovedad(Date fechaNovedad) {
         this.fechaNovedad = fechaNovedad;
     }
-
-    /**
-     * @return the listaRadicadoAfiliado
-     */
+    
     public List<AsegRadicadoNovedades> getListaRadicadoAfiliado() {
         return listaRadicadoAfiliado;
     }
-
-    /**
-     * @param listaRadicadoAfiliado the listaRadicadoAfiliado to set
-     */
+    
     public void setListaRadicadoAfiliado(List<AsegRadicadoNovedades> listaRadicadoAfiliado) {
         this.listaRadicadoAfiliado = listaRadicadoAfiliado;
     }
-
-    /**
-     * @return the objetoRadicado
-     */
+    
     public AsegRadicadoNovedades getObjetoRadicado() {
         return objetoRadicado;
     }
-
-    /**
-     * @param objetoRadicado the objetoRadicado to set
-     */
+    
     public void setObjetoRadicado(AsegRadicadoNovedades objetoRadicado) {
         this.objetoRadicado = objetoRadicado;
+    }
+    
+    public void listarAdjuntos(int id) {
+        getObjeto().setId(id);
+        super.setAccion(ACCION_ADICIONAL_2);
+        super.setDoAccion(ACCION_LISTAR);
+        this.objetoRadicado = new AsegRadicadoNovedades();
+        this.listaArchivos = new ArrayList<>();
+        
+        this.objetoRadicado = new AsegRadicadoNovedades();
+        getAfiliadosServicio().Accion(this);
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().reset("frmCargaArchivos");
+            RequestContext.getCurrentInstance().update("frmCargaArchivos");
+            RequestContext.getCurrentInstance().execute("PF('dialogoCargaArchivos').show()");
+        }
+        procesoFinal();
+    }
+    
+    public void guardarAdjunto() {
+        super.setAccion(ACCION_ADICIONAL_2);
+        super.setDoAccion(ACCION_GUARDAR);
+        if ( hashEstadosAfiliacion.get(this.objeto.getMaeEstadoAfiliacionId()).getValor().equals(ESTADO_AFILIACION_PENDIENTE_SOPORTE)) {
+            this.objeto.setFechaCambioEstadoEps(this.objetoRadicado.getFechaHoraCrea());
+            this.objeto.setFechaReactivacion(this.objetoRadicado.getFechaHoraCrea());
+            // evaluamos el origen del afiliado
+            if (this.objeto.getMaeOrigenAfiliadoId() != 0 &&
+                    (hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliadoId()).getValor().equals(ORIGEN_AFILIADO_TRASLADO_OTRA_EPS) ||
+                    hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliadoId()).getValor().equals(ORIGEN_AFILIADO_AFILIACION_TRANSACCIONAL_SAT))
+                    ) {
+                    this.objeto.setMaeEstadoAfiliacionId(hashValorEstadosAfiliacion.get(ESTADO_AFILIACION_INACTIVO).getId());
+            }else {
+                this.objeto.setMaeEstadoAfiliacionId(hashValorEstadosAfiliacion.get(ESTADO_AFILIACION_ACTIVO).getId());
+            }
+        }
+        getAfiliadosServicio().Accion(this);
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().execute("PF('dialogoCargaArchivos').hide();");
+        }
+        procesoFinal();
+    }
+    
+    public StreamedContent descargarAdjunto(String ruta, String nombre) {
+        StreamedContent streamedContent2 = null;
+        try {
+            String archivo = ruta + nombre;
+//            archivo = "E:\\SERVICIOS\\intersavia\\adjuntos_enviar\\envio_01.pdf";
+            Path path = Paths.get(archivo);
+            byte[] bytes = Files.readAllBytes(path);
+            InputStream stream = new ByteArrayInputStream(bytes);
+            stream.mark(0); //remember to this position!
+            streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", nombre);
+        } catch (IOException ex) {
+            streamedContent2 = null;
+        }
+        return streamedContent2;
     }
 
 }
