@@ -36,25 +36,6 @@ import javax.xml.bind.annotation.XmlTransient;
 @Table(name = "ubicaciones")
 @XmlRootElement
 @NamedQueries({
-<<<<<<< intrasavia/intrasavia-ejb/src/main/java/com/saviasaludeps/intrasavia/ejb/entidades/Ubicaciones.java
-    @NamedQuery(name = "Ubicaciones.findAll", query = "SELECT u FROM Ubicaciones u"),
-    @NamedQuery(name = "Ubicaciones.findById", query = "SELECT u FROM Ubicaciones u WHERE u.id = :id"),
-    @NamedQuery(name = "Ubicaciones.findByNombre", query = "SELECT u FROM Ubicaciones u WHERE u.nombre = :nombre"),
-    @NamedQuery(name = "Ubicaciones.findByTipo", query = "SELECT u FROM Ubicaciones u WHERE u.tipo = :tipo"),
-    @NamedQuery(name = "Ubicaciones.findByDescripcion", query = "SELECT u FROM Ubicaciones u WHERE u.descripcion = :descripcion"),
-    @NamedQuery(name = "Ubicaciones.findByPrefijo", query = "SELECT u FROM Ubicaciones u WHERE u.prefijo = :prefijo"),
-    @NamedQuery(name = "Ubicaciones.findByIndicativo", query = "SELECT u FROM Ubicaciones u WHERE u.indicativo = :indicativo"),
-    @NamedQuery(name = "Ubicaciones.findByCodigoPostal", query = "SELECT u FROM Ubicaciones u WHERE u.codigoPostal = :codigoPostal"),
-    @NamedQuery(name = "Ubicaciones.findByGpsCoordenadas", query = "SELECT u FROM Ubicaciones u WHERE u.gpsCoordenadas = :gpsCoordenadas"),
-    @NamedQuery(name = "Ubicaciones.findByGpsProfundidad", query = "SELECT u FROM Ubicaciones u WHERE u.gpsProfundidad = :gpsProfundidad"),
-    @NamedQuery(name = "Ubicaciones.findByUsuarioCrea", query = "SELECT u FROM Ubicaciones u WHERE u.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "Ubicaciones.findByTerminalCrea", query = "SELECT u FROM Ubicaciones u WHERE u.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "Ubicaciones.findByFechaHoraCrea", query = "SELECT u FROM Ubicaciones u WHERE u.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "Ubicaciones.findByUsuarioModifica", query = "SELECT u FROM Ubicaciones u WHERE u.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "Ubicaciones.findByTerminalModifica", query = "SELECT u FROM Ubicaciones u WHERE u.terminalModifica = :terminalModifica"),
-    @NamedQuery(name = "Ubicaciones.findByFechaHoraModifica", query = "SELECT u FROM Ubicaciones u WHERE u.fechaHoraModifica = :fechaHoraModifica"),
-    @NamedQuery(name = "Ubicaciones.findByCobertura", query = "SELECT u FROM Ubicaciones u WHERE u.cobertura = :cobertura")})
-=======
     @NamedQuery(name = "Ubicaciones.findAll", query = "SELECT u FROM Ubicaciones u")
     , @NamedQuery(name = "Ubicaciones.findById", query = "SELECT u FROM Ubicaciones u WHERE u.id = :id")
     , @NamedQuery(name = "Ubicaciones.findByNombre", query = "SELECT u FROM Ubicaciones u WHERE u.nombre = :nombre")
@@ -72,7 +53,7 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Ubicaciones.findByTerminalModifica", query = "SELECT u FROM Ubicaciones u WHERE u.terminalModifica = :terminalModifica")
     , @NamedQuery(name = "Ubicaciones.findByFechaHoraModifica", query = "SELECT u FROM Ubicaciones u WHERE u.fechaHoraModifica = :fechaHoraModifica")
     , @NamedQuery(name = "Ubicaciones.findByCobertura", query = "SELECT u FROM Ubicaciones u WHERE u.cobertura = :cobertura")})
->>>>>>> intrasavia/intrasavia-ejb/src/main/java/com/saviasaludeps/intrasavia/ejb/entidades/Ubicaciones.java
+
 public class Ubicaciones implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -286,45 +267,6 @@ public class Ubicaciones implements Serializable {
 
     public Boolean getCobertura() {
         return cobertura;
-<<<<<<< intrasavia/intrasavia-ejb/src/main/java/com/saviasaludeps/intrasavia/ejb/entidades/Ubicaciones.java
-=======
-    }
-
-    public void setCobertura(Boolean cobertura) {
-        this.cobertura = cobertura;
-    }
-
-    @XmlTransient
-    public List<Sedes> getSedesList() {
-        return sedesList;
-    }
-
-    public void setSedesList(List<Sedes> sedesList) {
-        this.sedesList = sedesList;
-    }
-
-    @XmlTransient
-    public List<Proveedores> getProveedoresList() {
-        return proveedoresList;
-    }
-
-    public void setProveedoresList(List<Proveedores> proveedoresList) {
-        this.proveedoresList = proveedoresList;
-    }
-
-    @XmlTransient
-    public List<FeProveedores> getFeProveedoresList() {
-        return feProveedoresList;
-    }
-
-    public void setFeProveedoresList(List<FeProveedores> feProveedoresList) {
-        this.feProveedoresList = feProveedoresList;
-    }
-
-    @XmlTransient
-    public List<GsZonas> getGsZonasList() {
-        return gsZonasList;
->>>>>>> intrasavia/intrasavia-ejb/src/main/java/com/saviasaludeps/intrasavia/ejb/entidades/Ubicaciones.java
     }
 
     public void setCobertura(Boolean cobertura) {

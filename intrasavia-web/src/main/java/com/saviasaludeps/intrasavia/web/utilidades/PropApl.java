@@ -47,6 +47,8 @@ public class PropApl {
     public static final int SMS_REST_TIGO_USER = 21;
     public static final int SMS_REST_TIGO_PWD = 22;
     public static final int SMS_WS_TIGO_CONSUMO = 23;
+    
+    public static final int RUTA_ASEGURAMIENTO = 25;
 
     public PropApl() {
         try {

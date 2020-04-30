@@ -153,10 +153,9 @@
     <bean id="solicitudConsultaServicio" class="com.saviasaludeps.intrasavia.web.externo.servicio.SolicitudConsultaServicioImpl">
     </bean>
     
-<<<<<<< intrasavia-web/src/main/webapp/WEB-INF/applicationContext.xml
     <bean id="portabilidadServicio" class="com.saviasaludeps.intrasavia.web.aseguramiento.servicio.PortabilidadServicioImpl">
     </bean>
-=======
+
     <bean id="tecnologiaServicio" class="com.saviasaludeps.intrasavia.web.funcion.servicio.TecnologiaServicioImpl">
     </bean>
     
@@ -166,7 +165,6 @@
     <bean id="habilitarContratoServicio" class="com.saviasaludeps.intrasavia.web.funcion.servicio.HabilitarContratoServicioImpl">
     </bean>
     
->>>>>>> intrasavia-web/src/main/webapp/WEB-INF/applicationContext.xml
     <!--bean id="propertyConfigurer"
           class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"
           p:location="/WEB-INF/jdbc.properties" />

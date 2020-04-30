@@ -595,7 +595,6 @@
     </managed-bean>
     
     <managed-bean>
-<<<<<<< intrasavia-web/src/main/webapp/WEB-INF/faces-config.xml
         <managed-bean-name>portabilidadBean</managed-bean-name>
         <managed-bean-class>com.saviasaludeps.intrasavia.web.aseguramiento.bean.PortabilidadBean</managed-bean-class>
         <managed-bean-scope>view</managed-bean-scope>
@@ -604,7 +603,8 @@
             <value>#{portabilidadServicio}</value>
         </managed-property>
     </managed-bean>
-=======
+
+    <managed-bean>
         <managed-bean-name>tecnologiaBean</managed-bean-name>
         <managed-bean-class>com.saviasaludeps.intrasavia.web.funcion.bean.TecnologiaBean</managed-bean-class>
         <managed-bean-scope>view</managed-bean-scope>
@@ -633,7 +633,5 @@
             <value>#{habilitarContratoServicio}</value>
         </managed-property>
     </managed-bean>
-
->>>>>>> intrasavia-web/src/main/webapp/WEB-INF/faces-config.xml
 
 </faces-config>
