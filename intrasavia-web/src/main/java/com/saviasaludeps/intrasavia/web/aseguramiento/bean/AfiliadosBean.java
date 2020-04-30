@@ -1815,7 +1815,7 @@ public class AfiliadosBean extends Url {
         }
         
         if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_CEDULA_DE_CIUDADANIA) &&
-                (this.objeto.getNumeroDocumento().length() > 6 && this.objeto.getNumeroDocumento().length() < 10) &&
+                (this.objeto.getNumeroDocumento().length() >= 6 && this.objeto.getNumeroDocumento().length() <= 10) &&
                 (this.objeto.getNumeroDocumento().length() != 9) &&
                 ( calcularEdad(this.objeto.getFechaNacimiento()) >= 18)) {
             mensaje = "";
