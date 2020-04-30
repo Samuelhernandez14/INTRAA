@@ -663,7 +663,7 @@ public final class CmFacturaConciliacionBean extends Url {
     }
     
     public void conversionPorcentaje(int tipoCampo ){
-        MathContext mc  = new MathContext(4);
+        //MathContext mc  = new MathContext(4);
         CmConciliacion cmConciliacion =  this.getCmConciliacion();  
 
         BigDecimal valorLimite =  cmConciliacion.getValorFacturasPendienteActualPrecalculado();
@@ -688,7 +688,7 @@ public final class CmFacturaConciliacionBean extends Url {
                 }
             } else {
                 promedio = valorPropuesto.divide(valorLimite, 4, RoundingMode.CEILING);
-                procentajeCalculado = promedio.multiply(new BigDecimal(100), mc).setScale(4, RoundingMode.HALF_UP);
+                procentajeCalculado = promedio.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
             }
         }
         
@@ -705,7 +705,7 @@ public final class CmFacturaConciliacionBean extends Url {
     }
     
     public void conversionValor(int tipoCampo ){
-        MathContext mc  = new MathContext(4);
+        //MathContext mc  = new MathContext(4);
         CmConciliacion cmConciliacion =  this.getCmConciliacion();  
         
         BigDecimal valorFinal = new BigDecimal("0");
@@ -718,7 +718,7 @@ public final class CmFacturaConciliacionBean extends Url {
         
         if( porcentaje != null && valorLimite != null && !porcentaje.equals(new BigDecimal(BigInteger.ZERO)) ){
             BigDecimal promedio = porcentaje.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
-            valorFinal = promedio.multiply(valorLimite, mc);
+            valorFinal = promedio.multiply(valorLimite).setScale(4, RoundingMode.HALF_UP);
         }
         
         if (valorFinal.equals(new BigDecimal(BigInteger.ZERO))) {
@@ -924,7 +924,7 @@ public final class CmFacturaConciliacionBean extends Url {
     }
      
     public void conversionPorcentajeConciliacionIndividual(int tipoCampo ){
-        MathContext mc  = new MathContext(4);
+        //MathContext mc  = new MathContext(4);
         CmGlosaRespuestaDetalle respuesta  =  this.getObjeto().getCmGlosaRespuestaDetalle();  
 
         BigDecimal valorLimite =  respuesta.getValorPendienteActualPrecalculado();
@@ -950,7 +950,7 @@ public final class CmFacturaConciliacionBean extends Url {
                 RequestContext.getCurrentInstance().update("dialogoConciliacionIndividualResponder");
             } else {
                 promedio = valorPropuesto.divide(valorLimite, 4, RoundingMode.CEILING);
-                procentajeCalculado = promedio.multiply(new BigDecimal(100), mc).setScale(4, RoundingMode.HALF_UP);
+                procentajeCalculado = promedio.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
             }
         }
         
@@ -967,7 +967,7 @@ public final class CmFacturaConciliacionBean extends Url {
     }
     
     public void conversionValorConciliacionIndividual(int tipoCampo ){
-        MathContext mc  = new MathContext(4);
+        //MathContext mc  = new MathContext(4);
         CmGlosaRespuestaDetalle respuesta  =  this.getObjeto().getCmGlosaRespuestaDetalle(); 
         
         BigDecimal valorFinal = new BigDecimal("0");
@@ -980,7 +980,7 @@ public final class CmFacturaConciliacionBean extends Url {
         
         if( porcentaje != null && valorLimite != null && !porcentaje.equals(new BigDecimal(BigInteger.ZERO)) ){
             BigDecimal promedio = porcentaje.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
-            valorFinal = promedio.multiply(valorLimite, mc);
+            valorFinal = promedio.multiply(valorLimite).setScale(4, RoundingMode.HALF_UP);
         }
         
         if (valorFinal.equals(new BigDecimal(BigInteger.ZERO))) {
