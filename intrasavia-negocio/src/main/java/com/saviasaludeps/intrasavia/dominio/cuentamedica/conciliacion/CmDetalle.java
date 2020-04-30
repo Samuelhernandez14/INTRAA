@@ -1,0 +1,270 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion;
+
+import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import java.math.BigDecimal;
+import java.util.Date;
+
+
+/**
+ *
+ * @author rpalacios
+ */
+public class CmDetalle extends Auditoria {
+
+    private Integer id;
+    private String tipoDocumento;
+    private String documento;
+    private String nombreCompletoAfiliado;
+    private String codigoServicio;
+    private String nombreServicio;
+    private BigDecimal valorTotalDetalle;
+    private BigDecimal valorCopago;
+    private BigDecimal valorFacturado;
+    private BigDecimal valorPagado;
+    private BigDecimal valorPendiente;
+    private BigDecimal valorAceptadoIps;
+    private String observacion;
+    private String cmDetallescol;
+    private CmFactura cmFacturas;
+    private CmGlosa cmGlosas;
+    private Integer radicadoGlosa;
+    private String motivoGlosa;
+    private BigDecimal valorPendienteActual;
+             
+    public static final int TAMANIO_OBSERVACION = 20;
+    public static final int TAMANIO_NOMBRE_SERVICIO= 20;
+
+    public CmDetalle() {
+    }
+
+    public CmDetalle(Integer id) {
+        this.id = id;
+    }
+    
+    public CmDetalle(Integer id,String documento, String nombreCompletoAfiliado ) {
+        this.id = id;
+        this.documento = documento;
+        this.nombreCompletoAfiliado = nombreCompletoAfiliado;
+    }
+
+    public CmDetalle(Integer id, String tipoDocumento, String documento, String nombreCompletoAfiliado, String codigoServicio, String nombreServicio, BigDecimal valorTotalDetalle, BigDecimal valorCopago, BigDecimal valorFacturado, BigDecimal valorPagado, BigDecimal valorPendiente, BigDecimal valorAceptadoIps, String observacion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea, String usuarioModifica, String terminalModifica, Date fechaHoraModifica, String cmDetallescol) {
+        this.id = id;
+        this.tipoDocumento = tipoDocumento;
+        this.documento = documento;
+        this.nombreCompletoAfiliado = nombreCompletoAfiliado;
+        this.codigoServicio = codigoServicio;
+        this.nombreServicio = nombreServicio;
+        this.valorTotalDetalle = valorTotalDetalle;
+        this.valorCopago = valorCopago;
+        this.valorFacturado = valorFacturado;
+        this.valorPagado = valorPagado;
+        this.valorPendiente = valorPendiente;
+        this.valorAceptadoIps = valorAceptadoIps;
+        this.observacion = observacion;
+        this.cmDetallescol = cmDetallescol;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public String getTipoDocumento() {
+        return tipoDocumento;
+    }
+
+    public void setTipoDocumento(String tipoDocumento) {
+        this.tipoDocumento = tipoDocumento;
+    }
+
+    public String getDocumento() {
+        return documento;
+    }
+
+    public void setDocumento(String documento) {
+        this.documento = documento;
+    }
+
+    public String getNombreCompletoAfiliado() {
+        return nombreCompletoAfiliado;
+    }
+
+    public void setNombreCompletoAfiliado(String nombreCompletoAfiliado) {
+        this.nombreCompletoAfiliado = nombreCompletoAfiliado;
+    }
+
+    public String getCodigoServicio() {
+        return codigoServicio;
+    }
+
+    public void setCodigoServicio(String codigoServicio) {
+        this.codigoServicio = codigoServicio;
+    }
+
+    public String getNombreServicio() {
+        return nombreServicio;
+    }
+
+    public void setNombreServicio(String nombreServicio) {
+        this.nombreServicio = nombreServicio;
+    }
+
+    public BigDecimal getValorTotalDetalle() {
+        return valorTotalDetalle;
+    }
+
+    public void setValorTotalDetalle(BigDecimal valorTotalDetalle) {
+        this.valorTotalDetalle = valorTotalDetalle;
+    }
+
+    public BigDecimal getValorCopago() {
+        return valorCopago;
+    }
+
+    public void setValorCopago(BigDecimal valorCopago) {
+        this.valorCopago = valorCopago;
+    }
+
+    public BigDecimal getValorFacturado() {
+        return valorFacturado;
+    }
+
+    public void setValorFacturado(BigDecimal valorFacturado) {
+        this.valorFacturado = valorFacturado;
+    }
+
+    public BigDecimal getValorPagado() {
+        return valorPagado;
+    }
+
+    public void setValorPagado(BigDecimal valorPagado) {
+        this.valorPagado = valorPagado;
+    }
+
+    public BigDecimal getValorPendiente() {
+        return valorPendiente;
+    }
+
+    public void setValorPendiente(BigDecimal valorPendiente) {
+        this.valorPendiente = valorPendiente;
+    }
+
+    public BigDecimal getValorAceptadoIps() {
+        return valorAceptadoIps;
+    }
+
+    public void setValorAceptadoIps(BigDecimal valorAceptadoIps) {
+        this.valorAceptadoIps = valorAceptadoIps;
+    }
+
+    public String getObservacion() {
+        return observacion;
+    }
+
+    public void setObservacion(String observacion) {
+        this.observacion = observacion;
+    }
+
+    public BigDecimal getValorPendienteActual() {
+        return valorPendienteActual;
+    }
+
+    public void setValorPendienteActual(BigDecimal valorPendienteActual) {
+        this.valorPendienteActual = valorPendienteActual;
+    }
+    
+    
+     public String getNombreServicioCorto() {
+        if (nombreServicio != null && nombreServicio.length() >= TAMANIO_NOMBRE_SERVICIO) {
+            return nombreServicio.substring(0, TAMANIO_NOMBRE_SERVICIO) + "...   ";
+        } else {
+            return nombreServicio;
+        }
+        
+    }
+   
+    public String getObservacionCorto() {
+        if (observacion != null && observacion.length() >= TAMANIO_OBSERVACION) {
+            return observacion.substring(0, TAMANIO_OBSERVACION) + "...   ";
+        } else {
+            return observacion;
+        }
+        
+    }
+
+    public String getCmDetallescol() {
+        return cmDetallescol;
+    }
+
+    public void setCmDetallescol(String cmDetallescol) {
+        this.cmDetallescol = cmDetallescol;
+    }
+
+    public CmFactura getCmFacturas() {
+        return cmFacturas;
+    }
+
+    public void setCmFacturas(CmFactura cmFacturas) {
+        this.cmFacturas = cmFacturas;
+    }
+
+    public CmGlosa getCmGlosas() {
+        return cmGlosas;
+    }
+
+    public void setCmGlosas(CmGlosa cmGlosas) {
+        this.cmGlosas = cmGlosas;
+    }
+
+    public Integer getRadicadoGlosa() {
+        return radicadoGlosa;
+    }
+
+    public void setRadicadoGlosa(Integer radicadoGlosa) {
+        this.radicadoGlosa = radicadoGlosa;
+    }
+
+    public String getMotivoGlosa() {
+        return motivoGlosa;
+    }
+
+    public void setMotivoGlosa(String motivoGlosa) {
+        this.motivoGlosa = motivoGlosa;
+    }
+    
+
+    @Override
+    public int hashCode() {
+        int hash = 0;
+        hash += (id != null ? id.hashCode() : 0);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        // TODO: Warning - this method won't work in the case the id fields are not set
+        if (!(object instanceof CmDetalle)) {
+            return false;
+        }
+        CmDetalle other = (CmDetalle) object;
+        if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return "CmDetalle{" + "id=" + id + ", tipoDocumento=" + tipoDocumento + ", documento=" + documento + ", nombreCompletoAfiliado=" + nombreCompletoAfiliado + ", codigoServicio=" + codigoServicio + ", nombreServicio=" + nombreServicio + ", valorTotalDetalle=" + valorTotalDetalle + ", valorCopago=" + valorCopago + ", valorFacturado=" + valorFacturado + ", valorPagado=" + valorPagado + ", valorPendiente=" + valorPendiente + ", valorAceptadoIps=" + valorAceptadoIps + ", observacion=" + observacion + ", cmDetallescol=" + cmDetallescol + ", cmFacturas=" + cmFacturas + ", cmGlosas=" + cmGlosas + '}';
+    }
+
+   
+}

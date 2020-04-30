@@ -1,0 +1,736 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean;
+
+import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
+
+import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFacturaGlosaServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.math.MathContext;
+import java.math.RoundingMode;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import javax.annotation.PostConstruct;
+import javax.faces.bean.ManagedBean;
+import javax.faces.bean.ViewScoped;
+import org.primefaces.context.RequestContext;
+import org.primefaces.model.LazyDataModel;
+import org.primefaces.model.SortOrder;
+
+/**
+ *
+ * @author rpalacic (SystemTech Integral)
+ */
+@ManagedBean
+@ViewScoped
+public final class CmFacturaGlosaBean extends Url {
+
+    private CmFacturaGlosaServicioIface cmFacturaGlosaServicio;
+    private CmFactura objeto;
+    private List<CmFactura> registros;
+    private List<CmDetalle> registrosDetalles;
+    private List<CmDetalle> registrosDetallesSelected;
+    private List<CmGlosaRespuestaDetalle> registrosGlosaRespuestaDetalle;
+    private List<CmGlosaRespuesta> registrosGlosaRespuesta;
+    private LazyDataModel<CmFactura> lazyRegistro;
+    private LazyDataModel<CmDetalle> lazyDetalles;
+    private LazyDataModel<CmGlosaRespuestaDetalle> lazyGlosaRespuestaDetalle;
+    private LazyDataModel<CmGlosaRespuesta> lazyGlosaRespuesta;
+    private CmGlosaRespuesta cmGlosaRespuesta;
+
+    private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
+    private boolean habilitarBusquedaMuliUsuario;
+    
+    private Date fechaMaximaCalendario;
+    
+
+    public static int TIPO_CAMPO_VALOR_PAGADO_EPS = 1;
+    
+    public static final char ACCION_VER_FACTURA = 'T';
+    public static final char ACCION_LISTAR_GLOSA_RESPUESTA = 'U';
+    public static final char ACCION_LISTAR_RESPUESTA_DETALLES = 'W';
+    public static final char ACCION_LISTAR_DETALLES = 'X';
+    
+    private boolean seleccionarTodosDetalles;
+  
+    private String mensaje;
+    private String mensajeFaceGeneral;
+
+    public CmFacturaGlosaBean() {
+        this.objeto = new CmFactura();
+        Modulo mod = super.validarModulo(Modulo.ID_FACTURA_GLOSAS);
+        super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
+        this.fechaMaximaCalendario = new Date();
+        if (mod == null) {
+            super.redireccionar("/intrasavia/home.faces");
+        } else {
+            super.setModulo(mod);
+            lazyRegistro = new LazyDataModel<CmFactura>() {
+                private List<CmFactura> lista;
+                @Override
+                public List<CmFactura> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                    getParamConsulta().setPrimerRegistro(primerRegistro);
+                    getParamConsulta().setRegistrosPagina(registrosPagina);
+                    getParamConsulta().setOrden(orden);
+                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setFiltros(filtros);
+                    refrescar();
+                    lista = getRegistros();
+                    setRowCount(getParamConsulta().getCantidadRegistros());
+                    return lista;
+                }
+
+                @Override
+                public Object getRowKey(CmFactura caso) {
+                    return caso.getId();
+                }
+
+                @Override
+                public CmFactura getRowData(String personaId) {
+                    Integer id = Integer.valueOf(personaId);
+                    for (CmFactura cmFactura : lista) {
+                        if (id.equals(cmFactura.getId())) {
+                            return cmFactura;
+                        }
+                    }
+                    return null;
+                }
+            };       
+        }
+    }
+
+    @PostConstruct
+    public void postConstruct() {
+        listar();
+    }
+
+    public CmFacturaGlosaServicioIface getCmFacturaGlosaServicio() {
+        return cmFacturaGlosaServicio;
+    }
+
+    public void setCmFacturaGlosaServicio(CmFacturaGlosaServicioIface cmFacturaGlosaServicio) {
+        this.cmFacturaGlosaServicio = cmFacturaGlosaServicio;
+    }
+
+    public CmFactura getObjeto() {
+        return objeto;
+    }
+
+    public void setObjeto(CmFactura objeto) {
+        this.objeto = objeto;
+    }
+
+    public LazyDataModel<CmFactura> getLazyRegistro() {
+        return lazyRegistro;
+    }
+
+    public void setLazyRegistro(LazyDataModel<CmFactura> lazyRegistro) {
+        this.lazyRegistro = lazyRegistro;
+    }
+
+    public List<CmDetalle> getRegistrosDetalles() {
+        return registrosDetalles;
+    }
+
+    public void setRegistrosDetalles(List<CmDetalle> registrosDetalles) {
+        this.registrosDetalles = registrosDetalles;
+    }
+
+    public LazyDataModel<CmDetalle> getLazyDetalles() {
+        return lazyDetalles;
+    }
+
+    public void setLazyDetalles(LazyDataModel<CmDetalle> lazyDetalles) {
+        this.lazyDetalles = lazyDetalles;
+    }
+
+    public List<CmDetalle> getRegistrosDetallesSelected() {
+        return registrosDetallesSelected;
+    }
+
+    public void setRegistrosDetallesSelected(List<CmDetalle> registrosDetallesSelected) {
+        this.registrosDetallesSelected = registrosDetallesSelected;
+    }
+
+    public LazyDataModel<CmGlosaRespuestaDetalle> getLazyGlosaRespuestaDetalle() {
+        return lazyGlosaRespuestaDetalle;
+    }
+
+    public void setLazyGlosaRespuestaDetalle(LazyDataModel<CmGlosaRespuestaDetalle> 
+            lazyGlosaRespuestaDetalle) {
+        this.lazyGlosaRespuestaDetalle = lazyGlosaRespuestaDetalle;
+    }
+
+    public LazyDataModel<CmGlosaRespuesta> getLazyGlosaRespuesta() {
+        return lazyGlosaRespuesta;
+    }
+
+    public void setLazyGlosaRespuesta(LazyDataModel<CmGlosaRespuesta> lazyGlosaRespuesta) {
+        this.lazyGlosaRespuesta = lazyGlosaRespuesta;
+    }
+
+    public List<CmGlosaRespuestaDetalle> getRegistrosGlosaRespuestaDetalle() {
+        return registrosGlosaRespuestaDetalle;
+    }
+
+    public void setRegistrosGlosaRespuestaDetalle(List<CmGlosaRespuestaDetalle> 
+            registrosGlosaRespuestaDetalle) {
+        this.registrosGlosaRespuestaDetalle = registrosGlosaRespuestaDetalle;
+    }
+
+    public List<CmGlosaRespuesta> getRegistrosGlosaRespuesta() {
+        return registrosGlosaRespuesta;
+    }
+
+    public void setRegistrosGlosaRespuesta(List<CmGlosaRespuesta> registrosGlosaRespuesta) {
+        this.registrosGlosaRespuesta = registrosGlosaRespuesta;
+    }
+    
+    public List<CmFactura> getRegistros() {
+        return registros;
+    }
+
+    public void setRegistros(List<CmFactura> registros) {
+        this.registros = registros;
+    }
+    
+    public boolean isHabilitarBusquedaMuliUsuario() {
+        return habilitarBusquedaMuliUsuario;
+    }
+
+    public void setHabilitarBusquedaMuliUsuario(boolean habilitarBusquedaMuliUsuario) {
+        this.habilitarBusquedaMuliUsuario = habilitarBusquedaMuliUsuario;
+    }
+
+    public HashMap<Integer, Ubicacion> getUbicacionesRecursiva() {
+        return ubicacionesRecursiva;
+    }
+
+    public void setUbicacionesRecursiva(HashMap<Integer, Ubicacion> ubicacionesRecursiva) {
+        this.ubicacionesRecursiva = ubicacionesRecursiva;
+    }
+
+    public Date getFechaMaximaCalendario() {
+        return fechaMaximaCalendario;
+    }
+
+    public void setFechaMaximaCalendario(Date fechaMaximaCalendario) {
+        this.fechaMaximaCalendario = fechaMaximaCalendario;
+    }
+
+    public CmGlosaRespuesta getCmGlosaRespuesta() {
+        return cmGlosaRespuesta;
+    }
+
+    public void setCmGlosaRespuesta(CmGlosaRespuesta cmGlosaRespuesta) {
+        this.cmGlosaRespuesta = cmGlosaRespuesta;
+    }
+    
+    public boolean isSeleccionarTodosDetalles() {
+        return seleccionarTodosDetalles;
+    }
+
+    public void setSeleccionarTodosDetalles(boolean seleccionarTodosDetalles) {
+        this.seleccionarTodosDetalles = seleccionarTodosDetalles;
+    }
+
+    public String getMensaje() {
+        return mensaje;
+    }
+
+    public void setMensaje(String mensaje) {
+        this.mensaje = mensaje;
+    }
+
+    public String getMensajeFaceGeneral() {
+        return mensajeFaceGeneral;
+    }
+
+    public void setMensajeFaceGeneral(String mensajeFaceGeneral) {
+        this.mensajeFaceGeneral = mensajeFaceGeneral;
+    }
+    
+    public void listar() {
+        super.setAccion(Url.ACCION_LISTAR);
+        procesoFinal();
+    }
+    
+
+    public void refrescar() {
+        super.setAccion(Url.ACCION_LISTAR);
+        getCmFacturaGlosaServicio().Accion(this);
+    }
+    
+    public void refrescarDetalles() {
+        super.setAccion(ACCION_VER);
+        super.setDoAccion(ACCION_LISTAR_DETALLES);
+        getCmFacturaGlosaServicio().Accion(this);
+        procesoFinal();
+    }
+    
+    public void refrescarGlosaRespuesta() {
+        super.setAccion(ACCION_VER);
+        super.setDoAccion(ACCION_LISTAR_GLOSA_RESPUESTA);
+        getCmFacturaGlosaServicio().Accion(this);
+        procesoFinal();
+    }
+    
+    public void refrescarGlosaRespuestaDetalle() {
+        super.setAccion(ACCION_VER);
+        super.setDoAccion(ACCION_LISTAR_RESPUESTA_DETALLES);
+        getCmFacturaGlosaServicio().Accion(this);
+        procesoFinal();
+    }
+    
+    public void verFactura(int _idFactura) {
+        getObjeto().setId(_idFactura);
+        super.setAccion(ACCION_VER);
+        super.setDoAccion(ACCION_VER_FACTURA);
+        super.getParamConsulta().setParametroConsulta3(_idFactura);
+        getCmFacturaGlosaServicio().Accion(this);
+        inicializarTableDetalles( );
+        inicializarTablaGlosaRespuesta( );
+        RequestContext.getCurrentInstance().update("frmVer");
+        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        procesoFinal();
+    }
+    
+    public void verGestionarGlosas(int _idFactura) {
+        getObjeto().setId(_idFactura); 
+        super.getParamConsulta().setParametroConsulta3(_idFactura);
+        super.setAccion(ACCION_ADICIONAL_1);
+        super.setDoAccion(ACCION_VER);
+        setSeleccionarTodosDetalles(false);
+        getCmFacturaGlosaServicio().Accion(this);
+        inicializarTableDetalles( );
+        inicializarTablaGlosaRespuesta( );
+        if(getRegistrosDetallesSelected() != null){
+              getRegistrosDetallesSelected().clear();
+        }
+        RequestContext.getCurrentInstance().update("frmGestionarGlosas");
+        RequestContext.getCurrentInstance().execute("PF('dialogoGestionarGlosas').show()");
+        procesoFinal();
+    }
+    
+    public void verRespuestaDestallesGlosa(int _idGlosaRespuesta) {
+        super.getParamConsulta().setParametroConsulta4(_idGlosaRespuesta);
+        super.setAccion(ACCION_VER);
+        super.setDoAccion(ACCION_LISTAR_RESPUESTA_DETALLES);
+        getCmFacturaGlosaServicio().Accion(this);
+        inicializarTablaGlosaRespuestaDetalles( );
+        RequestContext.getCurrentInstance().reset("frmVerGlosaRespuesas");
+        RequestContext.getCurrentInstance().update("frmVerGlosaRespuesas");
+        RequestContext.getCurrentInstance().execute("PF('dialogoVerGlosaRespuestaDetalles').show()");
+        procesoFinal();
+    }
+        
+    public void verResponderGlosa(int _id) {
+        
+        List<CmDetalle> detallesSeleccionados = this.getRegistrosDetallesSelected();
+        
+        if( isSeleccionarTodosDetalles() ){
+          detallesSeleccionados = this.getObjeto().getListaCmDetalles();
+          this.setRegistrosDetallesSelected(detallesSeleccionados);
+        }
+        
+        limpiarFormularioResponderGlosa();
+        
+        if( detallesSeleccionados.isEmpty() ){
+            this.addError("Para realizar la operación debe seleccionar servicios");
+        } else {
+            
+             CmGlosaRespuestaDetalle respuestaDetalle =   this.getObjeto().getCmGlosaRespuestaDetalle();
+  
+             respuestaDetalle.setValorAceptadoIpsPrecalculado(BigDecimal.ZERO);
+             respuestaDetalle.setValorPagadoEpsPrecalculado(BigDecimal.ZERO);
+             respuestaDetalle.setValorFacturadoPrecalculado(BigDecimal.ZERO);
+             respuestaDetalle.setValorPendienteActualPrecalculado(BigDecimal.ZERO);
+                      
+            for (CmDetalle detallesSeleccionado : detallesSeleccionados) {
+                respuestaDetalle.setValorAceptadoIpsPrecalculado( 
+                                 respuestaDetalle.getValorAceptadoIpsPrecalculado().
+                                 add(detallesSeleccionado.getValorAceptadoIps() ).
+                                         setScale(4, RoundingMode.HALF_UP)
+                               );
+                 respuestaDetalle.setValorPagadoEpsPrecalculado(
+                                 respuestaDetalle.getValorPagadoEpsPrecalculado().
+                                 add( detallesSeleccionado.getValorPagado()).
+                                         setScale(4, RoundingMode.HALF_UP)
+                                );
+                respuestaDetalle.setValorFacturadoPrecalculado(
+                                  respuestaDetalle.getValorFacturadoPrecalculado().
+                                  add(detallesSeleccionado.getValorFacturado()).
+                                          setScale(4, RoundingMode.HALF_UP)
+                                );
+                respuestaDetalle.setValorPendienteActualPrecalculado(
+                                 respuestaDetalle.getValorPendienteActualPrecalculado().
+                                 add(detallesSeleccionado.getValorPendienteActual()).
+                                         setScale(4, RoundingMode.HALF_UP)
+                               );
+                
+            } 
+            
+            actualizaBloqueoFactura( true );
+            
+            if ( !this.isError() ) {
+                RequestContext.getCurrentInstance().reset("frmRespuestaGlosas");
+                RequestContext.getCurrentInstance().update("frmRespuestaGlosas");
+                RequestContext.getCurrentInstance().execute("PF('dialogoRespuestaGlosas').show()");
+            }else{
+                 RequestContext.getCurrentInstance().update("frmGestionarGlosas");
+            }         
+        } 
+        procesoFinal();
+        
+    }
+ 
+    private void actualizaBloqueoFactura( boolean bloquear) {
+        super.setAccion(ACCION_ADICIONAL_1);
+        super.setDoAccion(ACCION_MODIFICAR);
+        String usuarioGestiona =  this.getConexion().getUsuario().getUsuario() +
+                                           " (" + getConexion().getUsuario().getNombre() + ")" ;
+        String estadoGestion = bloquear ? usuarioGestiona : "" ;
+        super.getParamConsulta().setParametroConsulta5(estadoGestion);
+        super.getParamConsulta().setParametroConsulta6(usuarioGestiona);
+        super.getParamConsulta().setParametroConsulta7(this.getObjeto().getId());
+        this.getObjeto().setUsuarioGestiona(usuarioGestiona);
+        getCmFacturaGlosaServicio().Accion(this);
+    }
+    
+    public void responderGlosa() {
+         
+        boolean validacionProceso = true ;
+        CmGlosaRespuestaDetalle respuestaGlosa  =  this.getObjeto().getCmGlosaRespuestaDetalle();  
+        
+        BigDecimal valorIPS =  respuestaGlosa.getValorAceptadoIps();
+        BigDecimal valorEPS =  respuestaGlosa.getValorPagadoEps();
+        BigDecimal porcentajeIPS =  respuestaGlosa.getPorcentajeAceptadoIps() == null ? 
+                                    new BigDecimal("0") : respuestaGlosa.getPorcentajeAceptadoIps() ;
+        BigDecimal porcentajeEPS =  respuestaGlosa.getPorcentajePagadoEps() == null ? 
+                                    new BigDecimal("0") : respuestaGlosa.getPorcentajePagadoEps() ;;
+        BigDecimal valorSumaReponder  =  new BigDecimal("0");
+      
+         if( valorIPS == null && valorEPS == null){
+             this.addError("Debe ingresar ( Valor pagado EPS o Valor aceptado IPS válidos) para continuar el proceso.");
+             validacionProceso = false;
+         }
+         
+          if( respuestaGlosa.getValorPendienteActualPrecalculado().compareTo( new BigDecimal("0")) == 0 ){
+             this.addError("El valor suma pendiente actual debe ser mayor a cero.");
+             validacionProceso = false;
+          }
+         
+         if( validacionProceso ){
+             valorIPS = valorIPS == null ? new BigDecimal("0") : valorIPS;
+             valorEPS = valorEPS == null ? new BigDecimal("0") : valorEPS;
+             respuestaGlosa.setValorAceptadoIps(valorIPS);
+             respuestaGlosa.setValorPagadoEps(valorEPS);
+             respuestaGlosa.setPorcentajeAceptadoIps(porcentajeIPS);
+             respuestaGlosa.setPorcentajePagadoEps(porcentajeEPS);
+             valorSumaReponder =  valorSumaReponder.add(valorIPS).
+                                  add(valorEPS).setScale(4, RoundingMode.HALF_UP);     
+            if( valorSumaReponder.compareTo(respuestaGlosa.getValorPendienteActualPrecalculado()) > 0 ){
+               this.addError("La sumatora de los valores ingresados no debe superar el Valor suma pendiente actual.");
+               validacionProceso = false;
+            }    
+         }
+         
+         if (validacionProceso) {
+             super.setAccion(ACCION_ADICIONAL_1);
+             super.setDoAccion(ACCION_GUARDAR);
+             getCmFacturaGlosaServicio().Accion(this);
+         }
+
+        if (!super.isError()) {
+            setMensajeFaceGeneral(this.getMensajes().toString());
+            this.getMensajes().clear();
+            RequestContext.getCurrentInstance().execute("PF('dialogoGestionarGlosas').hide();"); 
+            RequestContext.getCurrentInstance().execute("PF('dialogoRespuestaGlosas').hide();");
+        } else {
+            RequestContext.getCurrentInstance().reset("frmGestionarGlosas");
+            RequestContext.getCurrentInstance().update("frmGestionarGlosas");
+            procesoFinal();
+        }
+
+    }
+    
+    public void limpiarFormularioResponderGlosa(){
+        this.getObjeto().getCmGlosaRespuestaDetalle().setValorPagadoEps(null);
+        this.getObjeto().getCmGlosaRespuestaDetalle().setPorcentajePagadoEps(null);
+        this.getObjeto().getCmGlosaRespuestaDetalle().setValorAceptadoIps(null);
+        this.getObjeto().getCmGlosaRespuestaDetalle().setPorcentajeAceptadoIps(null);
+        this.getObjeto().getCmGlosaRespuestaDetalle().setTipoEstadoRespuesta(0);
+        this.getObjeto().getCmGlosaRespuestaDetalle().setObservacion("");
+    }
+    
+    public void refrescarLimpiarFormulario(){
+        limpiarFormularioResponderGlosa();
+        RequestContext.getCurrentInstance().reset("frmRespuestaGlosas");
+        RequestContext.getCurrentInstance().update("frmRespuestaGlosas");
+    }
+    
+    
+    public void conversionPorcentaje(int tipoCampo ){
+        MathContext mc  = new MathContext(4);
+        CmGlosaRespuestaDetalle respuesta  =  this.getObjeto().getCmGlosaRespuestaDetalle();  
+
+        BigDecimal valorLimite =  respuesta.getValorPendienteActualPrecalculado();
+        BigDecimal valorPropuesto  = ( TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo ) ? 
+                                       respuesta.getValorPagadoEps() : 
+                                       respuesta.getValorAceptadoIps();
+
+        BigDecimal promedio;
+        BigDecimal procentajeCalculado = new BigDecimal("0");
+       
+        if (valorPropuesto != null && valorLimite != null) {
+            if (valorPropuesto.compareTo(valorLimite) > 0) {
+                String msgError = ( TIPO_CAMPO_VALOR_PAGADO_EPS ==  tipoCampo) ? 
+                          "El valor pagado EPS no puede ser mayor que valor suma pendiente actual" :
+                          "El valor aceptado IPS no puede ser mayor que valor suma pendiente actual";
+                this.addError(msgError);
+                
+                if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
+                     respuesta.setValorPagadoEps(null);
+                } else {
+                    respuesta.setValorAceptadoIps(null);
+                }
+                RequestContext.getCurrentInstance().update("frmRespuestaGlosas");
+            } else {
+                promedio = valorPropuesto.divide(valorLimite, 4, RoundingMode.CEILING);
+                procentajeCalculado = promedio.multiply(new BigDecimal(100), mc).setScale(4, RoundingMode.HALF_UP);
+            }
+        }
+        
+        if (procentajeCalculado.equals(new BigDecimal(BigInteger.ZERO))) {
+            procentajeCalculado = null;
+            generarMensajes();
+        }
+        
+        if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
+             respuesta.setPorcentajePagadoEps(procentajeCalculado);
+         } else {
+             respuesta.setPorcentajeAceptadoIps(procentajeCalculado);
+         }
+    }
+    
+    public void conversionValor(int tipoCampo ){
+        MathContext mc  = new MathContext(4);
+        CmGlosaRespuestaDetalle respuesta  =  this.getObjeto().getCmGlosaRespuestaDetalle(); 
+        
+        BigDecimal valorFinal = new BigDecimal("0");
+ 
+        BigDecimal porcentaje = (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) ? 
+                                respuesta.getPorcentajePagadoEps() :
+                                respuesta.getPorcentajeAceptadoIps();
+        
+        BigDecimal valorLimite = respuesta.getValorPendienteActualPrecalculado();
+        
+        if( porcentaje != null && valorLimite != null && !porcentaje.equals(new BigDecimal(BigInteger.ZERO)) ){
+            BigDecimal promedio = porcentaje.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
+            valorFinal = promedio.multiply(valorLimite, mc);
+        }
+        
+        if (valorFinal.equals(new BigDecimal(BigInteger.ZERO))) {
+            valorFinal = null;
+        }
+        
+        if(TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo){
+            respuesta.setValorPagadoEps(valorFinal);
+        }else{
+            respuesta.setValorAceptadoIps(valorFinal);
+        }
+    }
+
+    private void procesoFinal() {
+        if (!super.isError()) {
+            switch (getAccion()) {
+                case Url.ACCION_VER:
+                case Url.ACCION_CREAR:
+                case Url.ACCION_EDITAR:
+                    crearLog(getObjeto().toString());
+                    break;
+                case Url.ACCION_GUARDAR:
+                case Url.ACCION_MODIFICAR:
+                case Url.ACCION_BORRAR:
+                    crearLog(getObjeto().toString());
+                    RequestContext.getCurrentInstance().update("frmGlosas");
+                    break;
+                case Url.ACCION_LISTAR:
+                    crearLog(getObjeto().toString());
+                    break;
+                case Url.ACCION_ADICIONAL_1:
+                    switch (getDoAccion()) {
+                        case Url.ACCION_VER:
+                            crearLog("Ver facturas", "Ver factura");
+                            break;
+                        case Url.ACCION_GUARDAR:
+                            crearLog("Guardar Respuseta Glosa", "Guardar glosa");
+                            break;
+                    }
+                    break;
+                 case Url.ACCION_ADICIONAL_2:
+                    break;
+            }
+        }
+        generarMensajes();
+    }
+    
+    public void inicializarTableDetalles( ){
+         lazyDetalles = new LazyDataModel<CmDetalle>() {
+                private List<CmDetalle> lista;
+                @Override
+                public List<CmDetalle> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                    getParamConsulta().setPrimerRegistro(primerRegistro);
+                    getParamConsulta().setRegistrosPagina(registrosPagina);
+                    getParamConsulta().setOrden(orden);
+                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setFiltros(filtros);
+                    refrescarDetalles();
+                    lista = getRegistrosDetalles();
+                    setRowCount(getParamConsulta().getCantidadRegistros());
+                    return lista;
+                }
+
+                @Override
+                public Object getRowKey(CmDetalle caso) {
+                    return caso.getId();
+                }
+
+                @Override
+                public CmDetalle getRowData(String personaId) {
+                    Integer id = Integer.valueOf(personaId);
+                    for (CmDetalle cmDetalle : lista) {
+                        if (id.equals(cmDetalle.getId())) {
+                            return cmDetalle;
+                        }
+                    }
+                    return null;
+                }
+            };
+    }
+    
+    public void inicializarTablaGlosaRespuesta( ){ 
+
+         lazyGlosaRespuesta = new LazyDataModel<CmGlosaRespuesta>() {
+             private List<CmGlosaRespuesta> lista;
+
+             @Override
+             public List<CmGlosaRespuesta> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                 getParamConsulta().setPrimerRegistro(primerRegistro);
+                 getParamConsulta().setRegistrosPagina(registrosPagina);
+                 getParamConsulta().setOrden(orden);
+                 getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                 getParamConsulta().setFiltros(filtros);
+                 refrescarGlosaRespuesta();
+                 lista = getRegistrosGlosaRespuesta();
+                 setRowCount(getParamConsulta().getCantidadRegistros());
+                 return lista;
+             }
+
+             @Override
+             public Object getRowKey(CmGlosaRespuesta respuesta) {
+                 return respuesta.getId();
+             }
+
+             @Override
+             public CmGlosaRespuesta getRowData(String respuestaId) {
+                 Integer id = Integer.valueOf(respuestaId);
+                 for (CmGlosaRespuesta cmRespuesta : lista) {
+                     if (id.equals(cmRespuesta.getId())) {
+                         return cmRespuesta;
+                     }
+                 }
+                 return null;
+             }
+         };
+     }
+    
+    public void inicializarTablaGlosaRespuestaDetalles( ){   
+         lazyGlosaRespuestaDetalle = new LazyDataModel<CmGlosaRespuestaDetalle>() {
+                private List<CmGlosaRespuestaDetalle> lista;
+                @Override
+                public List<CmGlosaRespuestaDetalle> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                    getParamConsulta().setPrimerRegistro(primerRegistro);
+                    getParamConsulta().setRegistrosPagina(registrosPagina);
+                    getParamConsulta().setOrden(orden);
+                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setFiltros(filtros);
+                    refrescarGlosaRespuestaDetalle();
+                    lista = getRegistrosGlosaRespuestaDetalle();
+                    setRowCount(getParamConsulta().getCantidadRegistros());
+                    return lista;
+                }
+
+                @Override
+                public Object getRowKey(CmGlosaRespuestaDetalle cmGlosaRespuestaDetalle) {
+                    return cmGlosaRespuestaDetalle.getId();
+                }
+
+                @Override
+                public CmGlosaRespuestaDetalle getRowData(String personaId) {
+                    Integer id = Integer.valueOf(personaId);
+                    for (CmGlosaRespuestaDetalle cmGlosaRespuestaDetalle : lista) {
+                        if (id.equals(cmGlosaRespuestaDetalle.getId())) {
+                            return cmGlosaRespuestaDetalle;
+                        }
+                    }
+                    return null;
+                }
+            };
+    }
+    
+    public void habilitarBusquedaUsuarioMultiple(){
+        RequestContext.getCurrentInstance().reset("frmGlosas");
+        RequestContext.getCurrentInstance().update("frmGlosas"); 
+    }
+    
+    public void seleccionarTodos(){
+        if (isSeleccionarTodosDetalles()) {
+            RequestContext.getCurrentInstance().execute("PF('tablaWidgetDetalles').selectAllRows();");
+        } else {
+            RequestContext.getCurrentInstance().execute("PF('tablaWidgetDetalles').unselectAllRows();");
+        }
+    }
+    
+    public void mostrarMensaje(String mensaje) {
+        setMensaje(mensaje);
+        RequestContext.getCurrentInstance().reset("frmObservacion");
+        RequestContext.getCurrentInstance().update("frmObservacion");
+        RequestContext.getCurrentInstance().execute("PF('dlgMsg').show();");
+    }
+    
+    public void mostrarFaceMensajeGeneral(){   
+       if( getMensajeFaceGeneral() != null &&  ! getMensajeFaceGeneral().isEmpty()){
+            this.addMensaje(getMensajeFaceGeneral());
+            RequestContext.getCurrentInstance().update("frmGestionarGlosas");
+            generarMensajes();
+            setMensajeFaceGeneral("");
+       }
+    }
+    
+    public void cerrarVentanaResponderGlosa() {
+         
+         actualizaBloqueoFactura( false );
+         
+         if ( getMensajeFaceGeneral()!= null && !getMensajeFaceGeneral().isEmpty()) {
+             verGestionarGlosas(this.getObjeto().getId());
+         } else {
+             setSeleccionarTodosDetalles(false);
+             RequestContext.getCurrentInstance().execute("PF('tablaWidgetDetalles').unselectAllRows();");
+             RequestContext.getCurrentInstance().update("frmGestionarGlosas");
+         } 
+        
+    }
+}

@@ -9,7 +9,6 @@ import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.Basic;
-import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -114,11 +113,11 @@ public class Ubicaciones implements Serializable {
     private Date fechaHoraModifica;
     @Column(name = "cobertura")
     private Boolean cobertura;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
+    //@OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
     private List<AsegPortabilidad> asegPortabilidadList;
     @OneToMany(mappedBy = "nacimientoUbicacionesId")
     private List<AsegAfiliados> asegAfiliadosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "afiliacionUbicacionesId")
+    //@OneToMany(cascade = CascadeType.ALL, mappedBy = "afiliacionUbicacionesId")
     private List<AsegAfiliados> asegAfiliadosList1;
     @OneToMany(mappedBy = "ubicacionesId")
     private List<Ubicaciones> ubicacionesList;

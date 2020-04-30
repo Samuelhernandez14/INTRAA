@@ -1,0 +1,219 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
+
+
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConciliacion;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CntPrestador;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmConciliaciones;
+import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
+import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmConciliacionRemoto;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+import javax.ejb.Local;
+import javax.ejb.Remote;
+import javax.ejb.Stateless;
+import javax.persistence.NoResultException;
+import javax.persistence.Query;
+import javax.persistence.TemporalType;
+
+/**
+ *
+ * @author raul-palacios
+ */
+@Stateless
+@Remote(CmConciliacionRemoto.class)
+@Local(CmConciliacionLocal.class)
+public class CmConciliacionServicio extends GenericoServicio implements CmConciliacionLocal, CmConciliacionRemoto {
+    
+    @Override
+    public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
+        int cant = 0;
+        try {
+            String strQuery = "SELECT COUNT(cmd) FROM CmConciliaciones cmd ";         
+            strQuery += " WHERE 1 = 1 ";
+                          
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "numeroRadicado":
+                            strQuery += " AND cmd.numeroRadicado LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "nit":
+                            strQuery += " AND cmd.nit LIKE '%" + e.getValue() + "%' ";
+                            break;
+                    }
+                }
+            }
+      
+            Query query = getEntityManager().createQuery(strQuery);   
+            
+            if (paramConsulta.getParametroConsulta1() != null
+                    && paramConsulta.getParametroConsulta2() != null) {
+                query.setParameter("fhInicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
+                query.setParameter("fhFin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
+            }
+                       
+            cant = (int) (long) query.getSingleResult();
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cant;
+    }
+
+    @Override
+    public List<CmConciliacion> consultarLista(ParamConsulta paramConsulta) throws Exception {
+        List<CmConciliacion> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM CmConciliaciones cmd ";        
+            strQuery += " WHERE 1= 1  ";
+            
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                     switch ((String) e.getKey()) {
+                        case "numeroRadicado":
+                            strQuery += " AND cmd.numeroRadicado LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "nit":
+                            strQuery += " AND cmd.nit LIKE '%" + e.getValue() + "%' ";
+                            break;
+                    }
+                }
+            }
+                 
+            strQuery += " ORDER BY ";
+            if (paramConsulta.getOrden() != null) {
+                
+                String order = paramConsulta.getOrden().replace("gsAfiliado", "gsAfiliadosId").
+                                                        replace("gsZona", "gsZonasId");
+
+                strQuery += " cmd." + order + " "
+                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+            } else {
+                strQuery += " cmd.fechaHoraCrea DESC";
+            }
+            Query query = getEntityManager().createQuery(strQuery);          
+           
+            if (paramConsulta.getParametroConsulta1() != null
+                    && paramConsulta.getParametroConsulta2() != null) {
+                query.setParameter("fhInicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
+                query.setParameter("fhFin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
+            }
+            
+            List<CmConciliaciones> list = query
+                    .setFirstResult(paramConsulta.getPrimerRegistro())
+                    .setMaxResults(paramConsulta.getRegistrosPagina())
+                    .getResultList();
+            for (CmConciliaciones neg : list) {
+                listResult.add(castEntidadNegocio(neg));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+    
+    @Override
+    public CmConciliacion consultar(int id) throws Exception {
+        CmConciliacion obj = null;
+        try {
+            CmConciliaciones per = (CmConciliaciones) getEntityManager().find(CmConciliaciones.class, id);
+            obj = castEntidadNegocio(per);
+        } catch (NoResultException e) {
+            obj = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return obj;
+    }
+
+    @Override
+    public int insertar(CmConciliacion obj) throws Exception {
+        int id = 0;
+        try {
+            id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
+            obj.setId(id);
+        } catch (NoResultException e) {
+            id = 0;
+        } catch (Exception e) {
+            Exception(INSERTAR, e, "Error al insertar la detalle");
+        } finally {
+            cerrarEntityManager();
+        }
+        return id;
+    }
+
+    @Override
+    public void actualizar(CmConciliacion obj) throws Exception {
+        try {
+            obj.setId((int) getEntityManager().merge(castNegocioEntidad(obj)).getId());
+        } catch (NoResultException e) {
+
+        } catch (Exception e) {
+            Exception(ACTUALIZAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+    }
+
+    @Override
+    public CmConciliacion eliminar(int id) throws Exception {
+        CmConciliacion obj = null;
+        try {
+            CmConciliaciones per = getEntityManager().find(CmConciliaciones.class, id);
+            if (per != null) {
+                obj = castEntidadNegocio(per);
+                getEntityManager().remove(per);
+            }
+        } catch (NoResultException e) {
+            obj = null;
+        } catch (Exception e) {
+            Exception(ELIMINAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return obj;
+    }
+
+    public static CmConciliacion castEntidadNegocio(CmConciliaciones neg) {
+         CmConciliacion ent = new CmConciliacion();
+         ent.setId(neg.getId());   
+         ent.setCntPrestadores(new CntPrestador(neg.getCntPrestadoresId().getId()));
+         ent.setValorPagadoEps(neg.getValor());
+         ent.setPorcentajePagadoEps(neg.getPorcentaje());
+         ent.setUsuarioCrea(neg.getUsuarioCrea());
+         ent.setTerminalCrea(neg.getTerminalCrea());
+         ent.setFechaHoraCrea(neg.getFechaHoraCrea());
+         return ent;
+     }
+     
+     public static CmConciliaciones castNegocioEntidad(CmConciliacion ent) {
+         CmConciliaciones neg = new CmConciliaciones();
+         neg.setId(ent.getId());      
+         neg.setCntPrestadoresId(new CntPrestadores(ent.getCntPrestadores().getId()));
+         neg.setValor(ent.getValorPagadoEps());
+         neg.setPorcentaje(ent.getPorcentajePagadoEps());
+         neg.setUsuarioCrea(ent.getUsuarioCrea());
+         neg.setTerminalCrea(ent.getTerminalCrea());
+         neg.setFechaHoraCrea(ent.getFechaHoraCrea());
+        return neg;
+     }
+     
+}

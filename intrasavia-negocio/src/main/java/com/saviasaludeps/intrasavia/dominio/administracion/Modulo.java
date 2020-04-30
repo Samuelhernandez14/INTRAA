@@ -89,6 +89,9 @@ public class Modulo extends Auditoria {
     
     public static final int ID_SOLICITUD_ZONAS = 83;
     public static final int ID_SOLICITUD_SOLICITUDES = 84;
+    
+    public static final int ID_FACTURA_CONCILIACIONES = 85;
+    public static final int ID_FACTURA_GLOSAS = 86;
 
     public Modulo() {
     }

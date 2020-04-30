@@ -163,6 +163,10 @@
     </bean>
     
     <bean id="habilitarContratoServicio" class="com.saviasaludeps.intrasavia.web.funcion.servicio.HabilitarContratoServicioImpl">
+    <bean id="cmFacturaConciliacionServicio" class="com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFacturaConciliacionServicioImpl">
+    </bean>
+    
+    <bean id="cmFacturaGlosaServicio" class="com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFacturaGlosaServicioImpl">
     </bean>
     
     <!--bean id="propertyConfigurer"

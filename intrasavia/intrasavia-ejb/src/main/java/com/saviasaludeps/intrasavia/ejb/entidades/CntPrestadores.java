@@ -117,6 +117,10 @@ public class CntPrestadores implements Serializable {
     private String nombreRepresentanteLegal;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "cntPrestadoresId")
     private List<CntPrestadorSedes> cntPrestadorSedesList;
+    
+    private List<CmConciliaciones> cmConciliacionesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cntPrestadoresId")
+    private List<CmFacturas> cmFacturasList;
 
     public CntPrestadores() {
     }
@@ -292,6 +296,24 @@ public class CntPrestadores implements Serializable {
 
     public void setCntPrestadorSedesList(List<CntPrestadorSedes> cntPrestadorSedesList) {
         this.cntPrestadorSedesList = cntPrestadorSedesList;
+    }
+    
+    @XmlTransient
+    public List<CmConciliaciones> getCmConciliacionesList() {
+        return cmConciliacionesList;
+    }
+
+    public void setCmConciliacionesList(List<CmConciliaciones> cmConciliacionesList) {
+        this.cmConciliacionesList = cmConciliacionesList;
+    }
+
+    @XmlTransient
+    public List<CmFacturas> getCmFacturasList() {
+        return cmFacturasList;
+    }
+
+    public void setCmFacturasList(List<CmFacturas> cmFacturasList) {
+        this.cmFacturasList = cmFacturasList;
     }
 
     @Override

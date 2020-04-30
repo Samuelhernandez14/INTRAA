@@ -7,9 +7,7 @@ package com.saviasaludeps.intrasavia.ejb.entidades;
 
 import java.io.Serializable;
 import java.util.Date;
-import java.util.List;
 import javax.persistence.Basic;
-import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -19,18 +17,16 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
-import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author Admin}
  */
 @Entity
 @Table(name = "empresas")
@@ -141,39 +137,9 @@ public class Empresas implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<FeFacturas> feFacturasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<Sedes> sedesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<Areas> areasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<Usuarios> usuariosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<FiOrdenes> fiOrdenesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<Proveedores> proveedoresList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<FeProveedores> feProveedoresList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<Zonas> zonasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<Personas> personasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<GpProyectos> gpProyectosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<Proyectos> proyectosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<CmCierre> cmCierreList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<PcContratos> pcContratosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<Sistemas> sistemasList;
     @JoinColumn(name = "ubicaciones_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Ubicaciones ubicacionesId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<Informes> informesList;
 
     public Empresas() {
     }
@@ -365,147 +331,12 @@ public class Empresas implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
-    @XmlTransient
-    public List<FeFacturas> getFeFacturasList() {
-        return feFacturasList;
-    }
-
-    public void setFeFacturasList(List<FeFacturas> feFacturasList) {
-        this.feFacturasList = feFacturasList;
-    }
-
-    @XmlTransient
-    public List<Sedes> getSedesList() {
-        return sedesList;
-    }
-
-    public void setSedesList(List<Sedes> sedesList) {
-        this.sedesList = sedesList;
-    }
-
-    @XmlTransient
-    public List<Areas> getAreasList() {
-        return areasList;
-    }
-
-    public void setAreasList(List<Areas> areasList) {
-        this.areasList = areasList;
-    }
-
-    @XmlTransient
-    public List<Usuarios> getUsuariosList() {
-        return usuariosList;
-    }
-
-    public void setUsuariosList(List<Usuarios> usuariosList) {
-        this.usuariosList = usuariosList;
-    }
-
-    @XmlTransient
-    public List<FiOrdenes> getFiOrdenesList() {
-        return fiOrdenesList;
-    }
-
-    public void setFiOrdenesList(List<FiOrdenes> fiOrdenesList) {
-        this.fiOrdenesList = fiOrdenesList;
-    }
-
-    @XmlTransient
-    public List<Proveedores> getProveedoresList() {
-        return proveedoresList;
-    }
-
-    public void setProveedoresList(List<Proveedores> proveedoresList) {
-        this.proveedoresList = proveedoresList;
-    }
-
-    @XmlTransient
-    public List<FeProveedores> getFeProveedoresList() {
-        return feProveedoresList;
-    }
-
-    public void setFeProveedoresList(List<FeProveedores> feProveedoresList) {
-        this.feProveedoresList = feProveedoresList;
-    }
-
-    @XmlTransient
-    public List<Zonas> getZonasList() {
-        return zonasList;
-    }
-
-    public void setZonasList(List<Zonas> zonasList) {
-        this.zonasList = zonasList;
-    }
-
-    @XmlTransient
-    public List<Personas> getPersonasList() {
-        return personasList;
-    }
-
-    public void setPersonasList(List<Personas> personasList) {
-        this.personasList = personasList;
-    }
-
-    @XmlTransient
-    public List<GpProyectos> getGpProyectosList() {
-        return gpProyectosList;
-    }
-
-    public void setGpProyectosList(List<GpProyectos> gpProyectosList) {
-        this.gpProyectosList = gpProyectosList;
-    }
-
-    @XmlTransient
-    public List<Proyectos> getProyectosList() {
-        return proyectosList;
-    }
-
-    public void setProyectosList(List<Proyectos> proyectosList) {
-        this.proyectosList = proyectosList;
-    }
-
-    @XmlTransient
-    public List<CmCierre> getCmCierreList() {
-        return cmCierreList;
-    }
-
-    public void setCmCierreList(List<CmCierre> cmCierreList) {
-        this.cmCierreList = cmCierreList;
-    }
-
-    @XmlTransient
-    public List<PcContratos> getPcContratosList() {
-        return pcContratosList;
-    }
-
-    public void setPcContratosList(List<PcContratos> pcContratosList) {
-        this.pcContratosList = pcContratosList;
-    }
-
-    @XmlTransient
-    public List<Sistemas> getSistemasList() {
-        return sistemasList;
-    }
-
-    public void setSistemasList(List<Sistemas> sistemasList) {
-        this.sistemasList = sistemasList;
-    }
-
     public Ubicaciones getUbicacionesId() {
         return ubicacionesId;
     }
 
     public void setUbicacionesId(Ubicaciones ubicacionesId) {
         this.ubicacionesId = ubicacionesId;
-    }
-
-    @XmlTransient
-    public List<Informes> getInformesList() {
-        return informesList;
-    }
-
-    public void setInformesList(List<Informes> informesList) {
-        this.informesList = informesList;
     }
 
     @Override
