@@ -225,6 +225,9 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                 mensaje = bean.validarPuntajeSisben();
                 mostrarMensajeErrorPantalla(bean,mensaje);
                 
+                mensaje = bean.validarGrupoPoblacional();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
                 // validamos el vector de errores asi como lo preguntamos al inicio
                 if (!bean.isError()) {
                     bean.auditoriaGuardar(bean.getObjeto());
@@ -305,6 +308,9 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                 mostrarMensajeErrorPantalla(bean,mensaje);
                 
                 mensaje = bean.validarPuntajeSisben();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
+                mensaje = bean.validarGrupoPoblacional();
                 mostrarMensajeErrorPantalla(bean,mensaje);
                 
                 // validamos el vector de errores asi como lo preguntamos al inicio

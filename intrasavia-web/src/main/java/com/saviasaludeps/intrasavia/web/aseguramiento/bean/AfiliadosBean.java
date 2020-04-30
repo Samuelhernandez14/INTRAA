@@ -1595,12 +1595,12 @@ public class AfiliadosBean extends Url {
                 if (this.objeto.getNivelSisben().equals(NIVEL_1_SISBEN) &&
                         (this.objeto.getPuntajeSisben() >= puntajeMinimo && this.objeto.getPuntajeSisben() <= puntajeNivel1Medellin)) {
                     mensaje = "";
-                } if (this.objeto.getNivelSisben().equals(NIVEL_1_SISBEN)) {
+                }else if (this.objeto.getNivelSisben().equals(NIVEL_1_SISBEN)) {
                     mensaje = "El puntaje del Sisben para Nivel 1 - Medellín debe estar entre "+puntajeMinimo +" y "+puntajeNivel1Medellin;
                 } else if(this.objeto.getNivelSisben().equals(NIVEL_2_SISBEN) &&
                         (this.objeto.getPuntajeSisben() >= puntajeNivel2MedellinMin && this.objeto.getPuntajeSisben() <= puntajeNivel2MedellinMax)) {
                     mensaje = "";
-                } if (this.objeto.getNivelSisben().equals(NIVEL_2_SISBEN)) {
+                } else if (this.objeto.getNivelSisben().equals(NIVEL_2_SISBEN)) {
                     mensaje = "El puntaje del Sisben para Nivel 2 - Medellín debe estar entre "+puntajeNivel2MedellinMin +" y "+puntajeNivel2MedellinMax;
                 }
                 
@@ -1610,24 +1610,24 @@ public class AfiliadosBean extends Url {
                     if (this.objeto.getNivelSisben().equals(NIVEL_1_SISBEN) &&
                         (this.objeto.getPuntajeSisben() >= puntajeMinimo && this.objeto.getPuntajeSisben() <= puntajeNivel1Urbano)) {
                         mensaje = "";
-                    } if (this.objeto.getNivelSisben().equals(NIVEL_1_SISBEN)) {
+                    } else if (this.objeto.getNivelSisben().equals(NIVEL_1_SISBEN)) {
                         mensaje = "El puntaje del Sisben para Nivel 1 - Otras Cabeceras debe estar entre "+puntajeMinimo +" y "+puntajeNivel1Urbano;
                     } else if(this.objeto.getNivelSisben().equals(NIVEL_2_SISBEN) &&
                             (this.objeto.getPuntajeSisben() >= puntajeNivel2UrbanoMin && this.objeto.getPuntajeSisben() <= puntajeNivel2UrbanoMax)) {
                         mensaje = "";
-                    } if (this.objeto.getNivelSisben().equals(NIVEL_2_SISBEN)) {
+                    }else if (this.objeto.getNivelSisben().equals(NIVEL_2_SISBEN)) {
                         mensaje = "El puntaje del Sisben para Nivel 2 - Otras Cabeceras debe estar entre "+puntajeNivel2UrbanoMin +" y "+puntajeNivel2UrbanoMax;
                     }
                 } else if (this.objeto.getZona().equals(ZONA_RURAL)) {
                     if (this.objeto.getNivelSisben().equals(NIVEL_1_SISBEN) &&
                         (this.objeto.getPuntajeSisben() >= puntajeMinimo && this.objeto.getPuntajeSisben() <= puntajeNivel1Rural)) {
                         mensaje = "";
-                    } if (this.objeto.getNivelSisben().equals(NIVEL_1_SISBEN)) {
+                    }else if (this.objeto.getNivelSisben().equals(NIVEL_1_SISBEN)) {
                         mensaje = "El puntaje del Sisben para Nivel 1 - Rural debe estar entre "+puntajeMinimo +" y "+puntajeNivel1Rural;
                     } else if(this.objeto.getNivelSisben().equals(NIVEL_2_SISBEN) &&
                             (this.objeto.getPuntajeSisben() >= puntajeNivel2RuralMin && this.objeto.getPuntajeSisben() <= puntajeNivel2RuralMax)) {
                         mensaje = "";
-                    } if (this.objeto.getNivelSisben().equals(NIVEL_2_SISBEN)) {
+                    } else if (this.objeto.getNivelSisben().equals(NIVEL_2_SISBEN)) {
                         mensaje = "El puntaje del Sisben para Nivel 2 - Rural debe estar entre "+puntajeNivel2RuralMin +" y "+puntajeNivel2RuralMax;
                     }
                 }
@@ -1741,7 +1741,7 @@ public class AfiliadosBean extends Url {
         String mensaje = "";
         
         if (!hashGrupoPoblacional.get(this.objeto.getMaeGrupoPoblacionalId()).getValor().equals(GRUPO_POBLACIONAL_POBLACION_SISBENIZADA) &&
-                this.objeto.getNivelSisben().equals("NA")
+                this.objeto.getNivelSisben().equals("N")
                 ) {
             mensaje = "";
         } else if (!hashGrupoPoblacional.get(this.objeto.getMaeGrupoPoblacionalId()).getValor().equals(GRUPO_POBLACIONAL_POBLACION_SISBENIZADA)) {
@@ -1806,7 +1806,7 @@ public class AfiliadosBean extends Url {
         
         if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_TARJETA_IDENTIDAD) &&
                 (this.objeto.getNumeroDocumento().length() == 10 || this.objeto.getNumeroDocumento().length() == 11) &&
-                ( calcularEdad(this.objeto.getFechaNacimiento()) >= 7 || calcularEdad(this.objeto.getFechaNacimiento()) < 18)) {
+                ( calcularEdad(this.objeto.getFechaNacimiento()) >= 7 && calcularEdad(this.objeto.getFechaNacimiento()) < 18)) {
             mensaje = "";
         } else if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_TARJETA_IDENTIDAD)) {
             mensaje = "No se cumplen las  condiciones para Tipo Documento " +
