@@ -103,7 +103,7 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
             bean.setHashTipoPortabilidad(new HashMap<Integer, String>());
             bean.getHashTipoPortabilidad().put(1, "Ocasional");
             bean.getHashTipoPortabilidad().put(2, "Temporal");
-            bean.getHashTipoPortabilidad().put(3, "Permenente");
+            bean.getHashTipoPortabilidad().put(3, "Permanente");
 
         } catch (Exception ex) {
             Logger.getLogger(PortabilidadServicioImpl.class.getName()).log(Level.SEVERE, null, ex);

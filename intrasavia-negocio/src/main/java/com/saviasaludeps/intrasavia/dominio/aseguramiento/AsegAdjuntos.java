@@ -15,17 +15,28 @@ import java.util.Date;
  */
 public class AsegAdjuntos extends Auditoria {
 
+    public static final int TIPO_ACTIVACION_AFILIACION = 1;
+    public static final int TIPO_CARNETIZACION_AFILIADO = 8;
+    public static final int TIPO_CONTRATO_MUNICIPIO = 9;
+    public static final int TIPO_INACTIVAR_AFILIACION = 16;
+    public static final int TIPO_INGRESO_AFILIACION = 17;
+    public static final int TIPO_MODIFICACION_AFILIACION = 21;
+    public static final int TIPO_MODIFICACION_AFILIACION_2 = 22;
+    public static final int TIPO_MODIFICACION_DATOS_PERSONALES = 23;
+    public static final int TIPO_MODIFICACION_DATOS_RESIDENCIA = 24;
+    public static final int TIPO_OCULTAR_AFILIACION = 25;
+    public static final int TIPO_PORTABILIDAD = 27;
+    public static final int TIPO_RETIRO_AFILIACION = 29;
+    public static final int TIPO_SUSPENCION_AFILIACION = 30;
+    public static final int TIPO_SUSPENCION_CONTRIBUTIVO_AFILIACION = 31;
+
     private Integer id;
     private int tipoArchivo;
     private String nombreArchivo;
     private String ruta;
     private String observacion;
-    // campos adicionados para gestión del archivo en la ruta
     private transient InputStream adjuntoStream;
     private String extensionAdjunto;
-    private String usuarioCrea;
-    private Date fechaHoraCrea;
-    private String terminalCrea;
     private AsegRadicadoNovedades radicadoNovedadesId;
 
     public AsegAdjuntos() {
@@ -40,9 +51,9 @@ public class AsegAdjuntos extends Auditoria {
         this.tipoArchivo = tipoArchivo;
         this.nombreArchivo = nombreArchivo;
         this.ruta = ruta;
-        this.usuarioCrea = usuarioCrea;
-        this.fechaHoraCrea = fechaHoraCrea;
-        this.terminalCrea = terminalCrea;
+        super.setUsuarioCrea(usuarioCrea);
+        super.setFechaHoraCrea(fechaHoraCrea);
+        super.setTerminalCrea(terminalCrea);
     }
 
     public Integer getId() {
@@ -55,6 +66,58 @@ public class AsegAdjuntos extends Auditoria {
 
     public int getTipoArchivo() {
         return tipoArchivo;
+    }
+
+    public String getTipoArchivoStr() {
+        String str = "";
+        switch (tipoArchivo) {
+            case TIPO_ACTIVACION_AFILIACION:
+                str = "Afiliación - Activación";
+                break;
+            case TIPO_CARNETIZACION_AFILIADO:
+                str = "Carnetización";
+                break;
+            case TIPO_CONTRATO_MUNICIPIO:
+                str = "Contrato Municipio";
+                break;
+            case TIPO_INACTIVAR_AFILIACION:
+                str = "Afiliación - Inactivación";
+                break;
+            case TIPO_INGRESO_AFILIACION:
+                str = "Afiliación - Ingreso";
+                break;
+            case TIPO_MODIFICACION_AFILIACION:
+                str = "Afiliación - Modificación";
+                break;
+            case TIPO_MODIFICACION_AFILIACION_2:
+                str = "Afiliación - Modificación";
+                break;
+            case TIPO_MODIFICACION_DATOS_PERSONALES:
+                str = "Datos personales - Modificación";
+                break;
+            case TIPO_MODIFICACION_DATOS_RESIDENCIA:
+                str = "Datos residencia - Modificación";
+                break;
+            case TIPO_OCULTAR_AFILIACION:
+                str = "Afiliación - Ocultar";
+                break;
+            case TIPO_PORTABILIDAD:
+                str = "Portabilidad";
+                break;
+            case TIPO_RETIRO_AFILIACION:
+                str = "Afiliación - Retiro";
+                break;
+            case TIPO_SUSPENCION_AFILIACION:
+                str = "Afiliació - Sustención";
+                break;
+            case TIPO_SUSPENCION_CONTRIBUTIVO_AFILIACION:
+                str = "Afiliación contributivo - Suspención";
+                break;
+            default:
+                str = "DESCONOCIDO";
+                break;
+        }
+        return str;
     }
 
     public void setTipoArchivo(int tipoArchivo) {
@@ -75,36 +138,6 @@ public class AsegAdjuntos extends Auditoria {
 
     public void setRuta(String ruta) {
         this.ruta = ruta;
-    }
-
-    @Override
-    public String getUsuarioCrea() {
-        return usuarioCrea;
-    }
-
-    @Override
-    public void setUsuarioCrea(String usuarioCrea) {
-        this.usuarioCrea = usuarioCrea;
-    }
-
-    @Override
-    public Date getFechaHoraCrea() {
-        return fechaHoraCrea;
-    }
-
-    @Override
-    public void setFechaHoraCrea(Date fechaHoraCrea) {
-        this.fechaHoraCrea = fechaHoraCrea;
-    }
-
-    @Override
-    public String getTerminalCrea() {
-        return terminalCrea;
-    }
-
-    @Override
-    public void setTerminalCrea(String terminalCrea) {
-        this.terminalCrea = terminalCrea;
     }
 
     public AsegRadicadoNovedades getRadicadoNovedadesId() {
@@ -133,11 +166,6 @@ public class AsegAdjuntos extends Auditoria {
             return false;
         }
         return true;
-    }
-
-    @Override
-    public String toString() {
-        return "com.saviasaludeps.intrasavia.ejb.entidades.AsegAdjuntos[ id=" + id + " ]";
     }
 
     /**
@@ -181,5 +209,10 @@ public class AsegAdjuntos extends Auditoria {
     public void setExtensionAdjunto(String extensionAdjunto) {
         this.extensionAdjunto = extensionAdjunto;
     }
-    
+
+    @Override
+    public String toString() {
+        return "AsegAdjuntos{" + "id=" + id + ", tipoArchivo=" + tipoArchivo + ", nombreArchivo=" + nombreArchivo + ", ruta=" + ruta + ", observacion=" + observacion + '}';
+    }
+
 }

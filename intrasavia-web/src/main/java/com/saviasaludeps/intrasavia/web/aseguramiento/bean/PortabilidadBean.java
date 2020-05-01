@@ -631,7 +631,7 @@ public class PortabilidadBean extends Url {
             LocalDate periodoFinal = objeto.getPeriodoFinal().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
             Long diasDuracion = Duration.between(periodoInicio.atStartOfDay(), periodoFinal.atStartOfDay()).toDays();
 
-            if (diasDuracion <= 30) {
+            if (diasDuracion > 0 && diasDuracion <= 30) {
                 getObjeto().setTipoPortabilidad(AsegPortabilidad.TIPO_OCASIONAL);
             } else if (diasDuracion > 30 && diasDuracion <= 365) {
                 getObjeto().setTipoPortabilidad(AsegPortabilidad.TIPO_TEMPORTAL);
@@ -735,11 +735,16 @@ public class PortabilidadBean extends Url {
     public void ver() {
         setFuncionCrear(false);
         setFuncionVer(true);
+        setFuncionCancelacion(false);
         setTituloDialogo("Ver");
         super.setAccion(Url.ACCION_VER);
         getPortabilidadServicio().Accion(this);
         if (getObjeto().getUbicacionesId() != null) {
             consultarSedesMunicipios();
+        }
+        
+        if (getObjeto().getEstadoPortabilidad().equals("" + AsegPortabilidad.ESTADO_CANCELADA_USUARIO)) {
+            setFuncionCancelacion(true);
         }
         RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show();");
         RequestContext.getCurrentInstance().update("frmCrear");

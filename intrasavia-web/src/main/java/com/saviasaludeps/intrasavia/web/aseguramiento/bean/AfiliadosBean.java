@@ -106,6 +106,10 @@ public class AfiliadosBean extends Url {
     private AfiliadosServicioIface afiliadoServicio;
     private AsegAfiliados objeto;
     private AsegTraslados objetoTraslado;
+    
+    private List<AsegAdjuntos> listaAdjuntos = new ArrayList();
+    AsegAdjuntos adjunto;
+    
     private List<AsegTabulacionEncuestas> ListaEncuestaAfiliado;
     private List<AsegEncuestaPreguntas> listaPreguntasEncuesta;
     private List<AsegAfiliados> registros;
@@ -131,7 +135,6 @@ public class AfiliadosBean extends Url {
     private HashMap<Integer, Maestro> hashAFP;
     private List<Maestro> listaActividadEconomica;
     private HashMap<Integer, Maestro> hashActividadEconomica;
-    
     
     // campos manejo Dirección
     private boolean estaHabilitadoCampo = false;
@@ -181,6 +184,7 @@ public class AfiliadosBean extends Url {
     
     private List<AsegRadicadoNovedades> listaRadicadoAfiliado;
     private AsegRadicadoNovedades objetoRadicado;
+    private boolean beneficiario;
            
     public AfiliadosBean() {
         fechaActual = new Date();
@@ -194,6 +198,7 @@ public class AfiliadosBean extends Url {
         this.objetoRadicado = new AsegRadicadoNovedades();
         listaRadicadoAfiliado = new ArrayList<>();
         listaArchivos = new ArrayList<>();
+        beneficiario = false;
         Modulo mod = super.validarModulo(Modulo.ID_ASEGURAMIENTO_GESTION_AFILIADOS);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
@@ -251,6 +256,22 @@ public class AfiliadosBean extends Url {
 
     public void setObjeto(AsegAfiliados objeto) {
         this.objeto = objeto;
+    }
+
+    public List<AsegAdjuntos> getListaAdjuntos() {
+        return listaAdjuntos;
+    }
+
+    public void setListaAdjuntos(List<AsegAdjuntos> listaAdjuntos) {
+        this.listaAdjuntos = listaAdjuntos;
+    }
+
+    public AsegAdjuntos getAdjunto() {
+        return adjunto;
+    }
+
+    public void setAdjunto(AsegAdjuntos adjunto) {
+        this.adjunto = adjunto;
     }
 
     public List<AsegAfiliados> getRegistros() {
@@ -406,69 +427,6 @@ public class AfiliadosBean extends Url {
             };
     
     }
-    
-    public void adjuntarArchivosNovedad(int id) {
-        getObjeto().setId(id);
-        this.objetoRadicado = new AsegRadicadoNovedades();
-        this.listaArchivos = new ArrayList<>();
-        super.setAccion(ACCION_ADICIONAL_2);
-        this.objetoRadicado = new AsegRadicadoNovedades();
-        getAfiliadosServicio().Accion(this);
-        if (!super.isError()) {
-            RequestContext.getCurrentInstance().reset("frmCargaArchivos");
-            RequestContext.getCurrentInstance().update("frmCargaArchivos");
-            RequestContext.getCurrentInstance().execute("PF('dialogoCargaArchivos').show()");
-        }
-        procesoFinal();
-    }
-    
-    public void guardarArchivosNovedad() {
-        // validaciones
-        // actualizaciones de variables de fecha, teniendo en cuenta la fecha de la novedad.
-        /*
-            •	‘estado_afiliacion’
-            •	fecha_cambio_estado_eps
-            •	fecha_reactivacion
-
-        */
-        if ( hashEstadosAfiliacion.get(this.objeto.getMaeEstadoAfiliacionId()).getValor().equals(ESTADO_AFILIACION_PENDIENTE_SOPORTE)) {
-            this.objeto.setFechaCambioEstadoEps(this.objetoRadicado.getFechaHoraCrea());
-            this.objeto.setFechaReactivacion(this.objetoRadicado.getFechaHoraCrea());
-            
-            // evaluamos el origen del afiliado
-            if (this.objeto.getMaeOrigenAfiliadoId() != 0 &&
-                    (hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliadoId()).getValor().equals(ORIGEN_AFILIADO_TRASLADO_OTRA_EPS) ||
-                    hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliadoId()).getValor().equals(ORIGEN_AFILIADO_AFILIACION_TRANSACCIONAL_SAT))
-                    ) {
-                    this.objeto.setMaeEstadoAfiliacionId(hashValorEstadosAfiliacion.get(ESTADO_AFILIACION_INACTIVO).getId());
-            }else {
-                this.objeto.setMaeEstadoAfiliacionId(hashValorEstadosAfiliacion.get(ESTADO_AFILIACION_ACTIVO).getId());
-            }
-        }
-        
-        getAfiliadosServicio().guardarAnexosNovedades(this);
-        if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCargaArchivos').hide();");
-        }
-        procesoFinal();
-    }
-    
-    public StreamedContent descargarAdjunto(String ruta, String nombre) {
-        StreamedContent streamedContent2 = null;
-        try {
-            String archivo = ruta + nombre;
-//            archivo = "E:\\SERVICIOS\\intersavia\\adjuntos_enviar\\envio_01.pdf";
-            Path path = Paths.get(archivo);
-            byte[] bytes = Files.readAllBytes(path);
-            InputStream stream = new ByteArrayInputStream(bytes);
-            stream.mark(0); //remember to this position!
-            streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", nombre);
-        } catch (IOException ex) {
-            streamedContent2 = null;
-        }
-        return streamedContent2;
-    }
-
     
     public void crear() {
         super.setAccion(ACCION_CREAR);
@@ -1595,12 +1553,12 @@ public class AfiliadosBean extends Url {
                 if (this.objeto.getNivelSisben().equals(NIVEL_1_SISBEN) &&
                         (this.objeto.getPuntajeSisben() >= puntajeMinimo && this.objeto.getPuntajeSisben() <= puntajeNivel1Medellin)) {
                     mensaje = "";
-                } if (this.objeto.getNivelSisben().equals(NIVEL_1_SISBEN)) {
+                }else if (this.objeto.getNivelSisben().equals(NIVEL_1_SISBEN)) {
                     mensaje = "El puntaje del Sisben para Nivel 1 - Medellín debe estar entre "+puntajeMinimo +" y "+puntajeNivel1Medellin;
                 } else if(this.objeto.getNivelSisben().equals(NIVEL_2_SISBEN) &&
                         (this.objeto.getPuntajeSisben() >= puntajeNivel2MedellinMin && this.objeto.getPuntajeSisben() <= puntajeNivel2MedellinMax)) {
                     mensaje = "";
-                } if (this.objeto.getNivelSisben().equals(NIVEL_2_SISBEN)) {
+                } else if (this.objeto.getNivelSisben().equals(NIVEL_2_SISBEN)) {
                     mensaje = "El puntaje del Sisben para Nivel 2 - Medellín debe estar entre "+puntajeNivel2MedellinMin +" y "+puntajeNivel2MedellinMax;
                 }
                 
@@ -1610,24 +1568,24 @@ public class AfiliadosBean extends Url {
                     if (this.objeto.getNivelSisben().equals(NIVEL_1_SISBEN) &&
                         (this.objeto.getPuntajeSisben() >= puntajeMinimo && this.objeto.getPuntajeSisben() <= puntajeNivel1Urbano)) {
                         mensaje = "";
-                    } if (this.objeto.getNivelSisben().equals(NIVEL_1_SISBEN)) {
+                    } else if (this.objeto.getNivelSisben().equals(NIVEL_1_SISBEN)) {
                         mensaje = "El puntaje del Sisben para Nivel 1 - Otras Cabeceras debe estar entre "+puntajeMinimo +" y "+puntajeNivel1Urbano;
                     } else if(this.objeto.getNivelSisben().equals(NIVEL_2_SISBEN) &&
                             (this.objeto.getPuntajeSisben() >= puntajeNivel2UrbanoMin && this.objeto.getPuntajeSisben() <= puntajeNivel2UrbanoMax)) {
                         mensaje = "";
-                    } if (this.objeto.getNivelSisben().equals(NIVEL_2_SISBEN)) {
+                    }else if (this.objeto.getNivelSisben().equals(NIVEL_2_SISBEN)) {
                         mensaje = "El puntaje del Sisben para Nivel 2 - Otras Cabeceras debe estar entre "+puntajeNivel2UrbanoMin +" y "+puntajeNivel2UrbanoMax;
                     }
                 } else if (this.objeto.getZona().equals(ZONA_RURAL)) {
                     if (this.objeto.getNivelSisben().equals(NIVEL_1_SISBEN) &&
                         (this.objeto.getPuntajeSisben() >= puntajeMinimo && this.objeto.getPuntajeSisben() <= puntajeNivel1Rural)) {
                         mensaje = "";
-                    } if (this.objeto.getNivelSisben().equals(NIVEL_1_SISBEN)) {
+                    }else if (this.objeto.getNivelSisben().equals(NIVEL_1_SISBEN)) {
                         mensaje = "El puntaje del Sisben para Nivel 1 - Rural debe estar entre "+puntajeMinimo +" y "+puntajeNivel1Rural;
                     } else if(this.objeto.getNivelSisben().equals(NIVEL_2_SISBEN) &&
                             (this.objeto.getPuntajeSisben() >= puntajeNivel2RuralMin && this.objeto.getPuntajeSisben() <= puntajeNivel2RuralMax)) {
                         mensaje = "";
-                    } if (this.objeto.getNivelSisben().equals(NIVEL_2_SISBEN)) {
+                    } else if (this.objeto.getNivelSisben().equals(NIVEL_2_SISBEN)) {
                         mensaje = "El puntaje del Sisben para Nivel 2 - Rural debe estar entre "+puntajeNivel2RuralMin +" y "+puntajeNivel2RuralMax;
                     }
                 }
@@ -1741,7 +1699,7 @@ public class AfiliadosBean extends Url {
         String mensaje = "";
         
         if (!hashGrupoPoblacional.get(this.objeto.getMaeGrupoPoblacionalId()).getValor().equals(GRUPO_POBLACIONAL_POBLACION_SISBENIZADA) &&
-                this.objeto.getNivelSisben().equals("NA")
+                this.objeto.getNivelSisben().equals("N")
                 ) {
             mensaje = "";
         } else if (!hashGrupoPoblacional.get(this.objeto.getMaeGrupoPoblacionalId()).getValor().equals(GRUPO_POBLACIONAL_POBLACION_SISBENIZADA)) {
@@ -1806,7 +1764,7 @@ public class AfiliadosBean extends Url {
         
         if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_TARJETA_IDENTIDAD) &&
                 (this.objeto.getNumeroDocumento().length() == 10 || this.objeto.getNumeroDocumento().length() == 11) &&
-                ( calcularEdad(this.objeto.getFechaNacimiento()) >= 7 || calcularEdad(this.objeto.getFechaNacimiento()) < 18)) {
+                ( calcularEdad(this.objeto.getFechaNacimiento()) >= 7 && calcularEdad(this.objeto.getFechaNacimiento()) < 18)) {
             mensaje = "";
         } else if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_TARJETA_IDENTIDAD)) {
             mensaje = "No se cumplen las  condiciones para Tipo Documento " +
@@ -1815,7 +1773,7 @@ public class AfiliadosBean extends Url {
         }
         
         if (hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getValor().equals(TIPO_DOCUMENTO_CEDULA_DE_CIUDADANIA) &&
-                (this.objeto.getNumeroDocumento().length() > 6 && this.objeto.getNumeroDocumento().length() < 10) &&
+                (this.objeto.getNumeroDocumento().length() >= 6 && this.objeto.getNumeroDocumento().length() <= 10) &&
                 (this.objeto.getNumeroDocumento().length() != 9) &&
                 ( calcularEdad(this.objeto.getFechaNacimiento()) >= 18)) {
             mensaje = "";
@@ -2072,40 +2030,105 @@ public class AfiliadosBean extends Url {
     public Date getFechaNovedad() {
         return fechaNovedad;
     }
-
-    /**
-     * @param fechaNovedad the fechaNovedad to set
-     */
+    
     public void setFechaNovedad(Date fechaNovedad) {
         this.fechaNovedad = fechaNovedad;
     }
-
-    /**
-     * @return the listaRadicadoAfiliado
-     */
+    
     public List<AsegRadicadoNovedades> getListaRadicadoAfiliado() {
         return listaRadicadoAfiliado;
     }
-
-    /**
-     * @param listaRadicadoAfiliado the listaRadicadoAfiliado to set
-     */
+    
     public void setListaRadicadoAfiliado(List<AsegRadicadoNovedades> listaRadicadoAfiliado) {
         this.listaRadicadoAfiliado = listaRadicadoAfiliado;
     }
-
-    /**
-     * @return the objetoRadicado
-     */
+    
     public AsegRadicadoNovedades getObjetoRadicado() {
         return objetoRadicado;
     }
-
-    /**
-     * @param objetoRadicado the objetoRadicado to set
-     */
+    
     public void setObjetoRadicado(AsegRadicadoNovedades objetoRadicado) {
         this.objetoRadicado = objetoRadicado;
+    }
+    
+    public void listarAdjuntos(int id) {
+        getObjeto().setId(id);
+        super.setAccion(ACCION_ADICIONAL_2);
+        super.setDoAccion(ACCION_LISTAR);
+        this.objetoRadicado = new AsegRadicadoNovedades();
+        this.listaArchivos = new ArrayList<>();
+        
+        this.objetoRadicado = new AsegRadicadoNovedades();
+        getAfiliadosServicio().Accion(this);
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().reset("frmCargaArchivos");
+            RequestContext.getCurrentInstance().update("frmCargaArchivos");
+            RequestContext.getCurrentInstance().execute("PF('dialogoCargaArchivos').show()");
+        }
+        procesoFinal();
+    }
+    
+    public void guardarAdjunto() {
+        super.setAccion(ACCION_ADICIONAL_2);
+        super.setDoAccion(ACCION_GUARDAR);
+        if ( hashEstadosAfiliacion.get(this.objeto.getMaeEstadoAfiliacionId()).getValor().equals(ESTADO_AFILIACION_PENDIENTE_SOPORTE)) {
+            this.objeto.setFechaCambioEstadoEps(this.objetoRadicado.getFechaHoraCrea());
+            this.objeto.setFechaReactivacion(this.objetoRadicado.getFechaHoraCrea());
+            // evaluamos el origen del afiliado
+            if (this.objeto.getMaeOrigenAfiliadoId() != 0 &&
+                    (hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliadoId()).getValor().equals(ORIGEN_AFILIADO_TRASLADO_OTRA_EPS) ||
+                    hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliadoId()).getValor().equals(ORIGEN_AFILIADO_AFILIACION_TRANSACCIONAL_SAT))
+                    ) {
+                    this.objeto.setMaeEstadoAfiliacionId(hashValorEstadosAfiliacion.get(ESTADO_AFILIACION_INACTIVO).getId());
+            }else {
+                this.objeto.setMaeEstadoAfiliacionId(hashValorEstadosAfiliacion.get(ESTADO_AFILIACION_ACTIVO).getId());
+            }
+        }
+        getAfiliadosServicio().Accion(this);
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().execute("PF('dialogoCargaArchivos').hide();");
+        }
+        procesoFinal();
+    }
+    
+    public StreamedContent descargarAdjunto(String ruta, String nombre) {
+        StreamedContent streamedContent2 = null;
+        try {
+            String archivo = ruta + nombre;
+//            archivo = "E:\\SERVICIOS\\intersavia\\adjuntos_enviar\\envio_01.pdf";
+            Path path = Paths.get(archivo);
+            byte[] bytes = Files.readAllBytes(path);
+            InputStream stream = new ByteArrayInputStream(bytes);
+            stream.mark(0); //remember to this position!
+            streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", nombre);
+        } catch (IOException ex) {
+            streamedContent2 = null;
+        }
+        return streamedContent2;
+    }
+    
+    // funcion para generar un evento en los campos CF
+    
+    public void marcarBeneficiario() {
+        if (this.objeto.getTipoBeneficiario().equals("102")) {
+            beneficiario = false;
+        }else {
+            beneficiario = true;
+        }
+    }
+
+    /**
+     * @return the beneficiario
+     */
+    public boolean isBeneficiario() {
+        return beneficiario;
+    }
+
+    /**
+     * @param beneficiario the beneficiario to set
+     */
+    public void setBeneficiario(boolean beneficiario) {
+        this.beneficiario = beneficiario;
     }
 
 }

@@ -6,8 +6,6 @@
 package com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegEncuestaPreguntas;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAdjuntos;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegRadicadoNovedades;
@@ -171,16 +169,6 @@ public class AdjuntoServicio extends GenericoServicio implements AdjuntoRemoto {
             per.setRadicadoNovedadesId(new AsegRadicadoNovedades(obj.getRadicadoNovedadesId().getId()));
         }
         return per;
-    }
-
-    //funciones utliidad
-    
-    public String retornarConector(int i) {
-        if (i == 0) {
-            return "WHERE ";
-        } else {
-            return "AND ";
-        }
     }
 
 }
