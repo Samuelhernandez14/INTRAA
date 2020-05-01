@@ -48,39 +48,38 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     private AfiliadoRemoto getAfiliadoRemoto() throws Exception {
         return (AfiliadoRemoto) RemotoEJB.getEJBRemoto("AfiliadoServicio", AfiliadoRemoto.class.getName());
     }
-    
+
     private MaestroRemoto getMaestroRemoto() throws Exception {
         return (MaestroRemoto) RemotoEJB.getEJBRemoto("MaestroServicio", MaestroRemoto.class.getName());
     }
-    
+
     private UbicacionRemoto getUbicacionRemoto() throws Exception {
         return (UbicacionRemoto) RemotoEJB.getEJBRemoto("UbicacionServicio", UbicacionRemoto.class.getName());
     }
-    
+
     private PrestadoresRemoto getPrestadoresRemoto() throws Exception {
         return (PrestadoresRemoto) RemotoEJB.getEJBRemoto("PrestadoresServicio", PrestadoresRemoto.class.getName());
     }
-    
+
     private PortabilidadRemoto getPortabilidadRemoto() throws Exception {
         return (PortabilidadRemoto) RemotoEJB.getEJBRemoto("PortabilidadServicio", PortabilidadRemoto.class.getName());
     }
-    
+
     private TrasladoRemoto getTrasladoRemoto() throws Exception {
         return (TrasladoRemoto) RemotoEJB.getEJBRemoto("TrasladoServicio", TrasladoRemoto.class.getName());
     }
-    
+
     private EncuestaRemoto getEncuestaRemoto() throws Exception {
         return (EncuestaRemoto) RemotoEJB.getEJBRemoto("EncuestaServicio", EncuestaRemoto.class.getName());
     }
-    
+
     private NovedadAfiliadoRemoto getNovedadAfiliadoRemoto() throws Exception {
         return (NovedadAfiliadoRemoto) RemotoEJB.getEJBRemoto("NovedadAfiliadoServicio", NovedadAfiliadoRemoto.class.getName());
     }
-    
+
     private AdjuntoRemoto getAdjuntoRemoto() throws Exception {
         return (AdjuntoRemoto) RemotoEJB.getEJBRemoto("AdjuntoServicio", AdjuntoRemoto.class.getName());
     }
-    
 
     @Override
     public void Accion(AfiliadosBean bean) {
@@ -128,7 +127,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
                             break;
                     }
-                    
+
                     break;
                 case Url.ACCION_ADICIONAL_3:
                     break;
@@ -154,14 +153,14 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         try {
             bean.setObjeto(getAfiliadoRemoto().consultar(bean.getObjeto().getId()));
             //obtenemos la información adicional a cargar para el afiliado
-            bean.setListaGrupoFamiliarAfiliado(getAfiliadoRemoto().consultarGrupoFamiliar(bean.getObjeto().getMaeTipoDocumentoId(),bean.getObjeto().getNumeroDocumento()));
+            bean.setListaGrupoFamiliarAfiliado(getAfiliadoRemoto().consultarGrupoFamiliar(bean.getObjeto().getMaeTipoDocumentoId(), bean.getObjeto().getNumeroDocumento()));
             bean.setListaPortabilidadAfiliado(getPortabilidadRemoto().consultarPorAfiliado(bean.getObjeto().getId()));
-            
+
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void verHistorialNovedades(AfiliadosBean bean) {
         try {
             bean.getParamConsulta().setCantidadRegistros(getNovedadAfiliadoRemoto().consultarCantidadLista(bean.getParamConsulta()));
@@ -170,7 +169,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void crear(AfiliadosBean bean) {
         try {
             bean.setObjeto(new AsegAfiliados());
@@ -197,43 +196,43 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             int idEncuesta = 0;
             String mensaje = "";
             // sección validaciones
-            if (!bean.isAfiliadoExistente()){
+            if (!bean.isAfiliadoExistente()) {
                 mensaje = bean.validarTipoAfiliadoBeneficiario();
-                mostrarMensajeErrorPantalla(bean,mensaje);
-                
+                mostrarMensajeErrorPantalla(bean, mensaje);
+
                 mensaje = bean.validarOrigenAfiliadoNacimiento();
-                mostrarMensajeErrorPantalla(bean,mensaje);
-                
+                mostrarMensajeErrorPantalla(bean, mensaje);
+
                 mensaje = bean.validarOrigenAfiliadoFechaNacimiento();
-                mostrarMensajeErrorPantalla(bean,mensaje);
-                
+                mostrarMensajeErrorPantalla(bean, mensaje);
+
                 mensaje = bean.validarFechaExpedicionCedulaCiudadania();
-                mostrarMensajeErrorPantalla(bean,mensaje);
-                
+                mostrarMensajeErrorPantalla(bean, mensaje);
+
                 mensaje = bean.validarRegistroBDUA();
-                mostrarMensajeErrorPantalla(bean,mensaje);
-                
+                mostrarMensajeErrorPantalla(bean, mensaje);
+
                 mensaje = bean.validarIngresoCelularTelefono();
-                mostrarMensajeErrorPantalla(bean,mensaje);
-                
+                mostrarMensajeErrorPantalla(bean, mensaje);
+
                 mensaje = bean.validarFechaAfiliacionFechaIngreso();
-                mostrarMensajeErrorPantalla(bean,mensaje);
-                
+                mostrarMensajeErrorPantalla(bean, mensaje);
+
                 mensaje = bean.validarTipoDocumentoEdad();
-                mostrarMensajeErrorPantalla(bean,mensaje);
-                
+                mostrarMensajeErrorPantalla(bean, mensaje);
+
                 mensaje = bean.validarFechaExpedicionCedulaCiudadFechaNac();
-                mostrarMensajeErrorPantalla(bean,mensaje);
-                
+                mostrarMensajeErrorPantalla(bean, mensaje);
+
                 mensaje = bean.validarFechaNacimientoNoMayorAnio();
-                mostrarMensajeErrorPantalla(bean,mensaje);
-                
+                mostrarMensajeErrorPantalla(bean, mensaje);
+
                 mensaje = bean.validarPuntajeSisben();
-                mostrarMensajeErrorPantalla(bean,mensaje);
-                
+                mostrarMensajeErrorPantalla(bean, mensaje);
+
                 mensaje = bean.validarGrupoPoblacional();
-                mostrarMensajeErrorPantalla(bean,mensaje);
-                
+                mostrarMensajeErrorPantalla(bean, mensaje);
+
                 // validamos el vector de errores asi como lo preguntamos al inicio
                 if (!bean.isError()) {
                     bean.auditoriaGuardar(bean.getObjeto());
@@ -246,7 +245,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                         idTraslado = getTrasladoRemoto().insertar(bean.getObjetoTraslado());
                     }
                     // aca se insertaria tambien la capa para la creación de la encuesta
-                    if(bean.getListaEncuestaAfiliado() != null && !bean.getListaEncuestaAfiliado().isEmpty()) {
+                    if (bean.getListaEncuestaAfiliado() != null && !bean.getListaEncuestaAfiliado().isEmpty()) {
                         for (AsegTabulacionEncuestas enc : bean.getListaEncuestaAfiliado()) {
                             enc.setAsegAfiliadosId(new AsegAfiliados(id));
                             enc.setPrimerApellido(bean.getObjeto().getPrimerApellido());
@@ -264,19 +263,19 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             } else {
                 bean.addError("Existe un afiliado registrado con los datos ingresados");
             }
-            
+
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
-    
-    private void mostrarMensajePantalla(AfiliadosBean bean,String msj){
+
+    private void mostrarMensajePantalla(AfiliadosBean bean, String msj) {
         if (msj != null && !msj.trim().equals("")) {
             bean.addMensaje(msj);
         }
     }
-    
-    private void mostrarMensajeErrorPantalla(AfiliadosBean bean,String msj){
+
+    private void mostrarMensajeErrorPantalla(AfiliadosBean bean, String msj) {
         if (msj != null && !msj.trim().equals("")) {
             bean.addError(msj);
         }
@@ -286,54 +285,53 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         try {
             String mensaje = "";
             // sección validaciones
-                mensaje = bean.validarTipoAfiliadoBeneficiario();
-                mostrarMensajeErrorPantalla(bean,mensaje);
-                
-                mensaje = bean.validarOrigenAfiliadoNacimiento();
-                mostrarMensajeErrorPantalla(bean,mensaje);
-                
-                mensaje = bean.validarOrigenAfiliadoFechaNacimiento();
-                mostrarMensajeErrorPantalla(bean,mensaje);
-                
-                mensaje = bean.validarFechaExpedicionCedulaCiudadania();
-                mostrarMensajeErrorPantalla(bean,mensaje);
-                
-                mensaje = bean.validarIngresoCelularTelefono();
-                mostrarMensajeErrorPantalla(bean,mensaje);
-                
-                mensaje = bean.validarFechaAfiliacionFechaIngreso();
-                mostrarMensajeErrorPantalla(bean,mensaje);
-                
-                mensaje = bean.validarTipoDocumentoEdad();
-                mostrarMensajeErrorPantalla(bean,mensaje);
-                
-                mensaje = bean.validarFechaExpedicionCedulaCiudadFechaNac();
-                mostrarMensajeErrorPantalla(bean,mensaje);
-                
-                mensaje = bean.validarFechaNacimientoNoMayorAnio();
-                mostrarMensajeErrorPantalla(bean,mensaje);
-                
-                mensaje = bean.validarPuntajeSisben();
-                mostrarMensajeErrorPantalla(bean,mensaje);
-                
-                mensaje = bean.validarGrupoPoblacional();
-                mostrarMensajeErrorPantalla(bean,mensaje);
-                
-                // validamos el vector de errores asi como lo preguntamos al inicio
-                if (!bean.isError()) {
-                    //actualizamos el prestadorSede si el objeto de consulta se modificó
-                    if (bean.getPrestadorSedeConsulta() != null
-                            && bean.getPrestadorSedeConsulta().getId() != null
-                            && bean.getPrestadorSedeConsulta().getId() != 0
-                            && bean.getPrestadorSedeConsulta().getId() != bean.getObjeto().getPrimariaPrestadorSedesId().getId()
-                            ) {
-                                bean.getObjeto().setPrimariaPrestadorSedesId(bean.getPrestadorSedeConsulta());
-                    }
-                    
-                    bean.auditoriaModificar(bean.getObjeto());
-                    getAfiliadoRemoto().actualizar(bean.getObjeto());
-                    bean.addMensaje("Se actualizó un registro de manera exitosa");
+            mensaje = bean.validarTipoAfiliadoBeneficiario();
+            mostrarMensajeErrorPantalla(bean, mensaje);
+
+            mensaje = bean.validarOrigenAfiliadoNacimiento();
+            mostrarMensajeErrorPantalla(bean, mensaje);
+
+            mensaje = bean.validarOrigenAfiliadoFechaNacimiento();
+            mostrarMensajeErrorPantalla(bean, mensaje);
+
+            mensaje = bean.validarFechaExpedicionCedulaCiudadania();
+            mostrarMensajeErrorPantalla(bean, mensaje);
+
+            mensaje = bean.validarIngresoCelularTelefono();
+            mostrarMensajeErrorPantalla(bean, mensaje);
+
+            mensaje = bean.validarFechaAfiliacionFechaIngreso();
+            mostrarMensajeErrorPantalla(bean, mensaje);
+
+            mensaje = bean.validarTipoDocumentoEdad();
+            mostrarMensajeErrorPantalla(bean, mensaje);
+
+            mensaje = bean.validarFechaExpedicionCedulaCiudadFechaNac();
+            mostrarMensajeErrorPantalla(bean, mensaje);
+
+            mensaje = bean.validarFechaNacimientoNoMayorAnio();
+            mostrarMensajeErrorPantalla(bean, mensaje);
+
+            mensaje = bean.validarPuntajeSisben();
+            mostrarMensajeErrorPantalla(bean, mensaje);
+
+            mensaje = bean.validarGrupoPoblacional();
+            mostrarMensajeErrorPantalla(bean, mensaje);
+
+            // validamos el vector de errores asi como lo preguntamos al inicio
+            if (!bean.isError()) {
+                //actualizamos el prestadorSede si el objeto de consulta se modificó
+                if (bean.getPrestadorSedeConsulta() != null
+                        && bean.getPrestadorSedeConsulta().getId() != null
+                        && bean.getPrestadorSedeConsulta().getId() != 0
+                        && bean.getPrestadorSedeConsulta().getId() != bean.getObjeto().getPrimariaPrestadorSedesId().getId()) {
+                    bean.getObjeto().setPrimariaPrestadorSedesId(bean.getPrestadorSedeConsulta());
                 }
+
+                bean.auditoriaModificar(bean.getObjeto());
+                getAfiliadoRemoto().actualizar(bean.getObjeto());
+                bean.addMensaje("Se actualizó un registro de manera exitosa");
+            }
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -370,91 +368,88 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     public void cargaInial(AfiliadosBean bean) {
         try {
             // carga de listas maestras
-           bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO));
-           bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_DOCUMENTO));
-           bean.setListaTiposGenero(getMaestroRemoto().consultarPorTipo(Maestro.SEXO));
-           bean.setHashTiposGenero(getMaestroRemoto().consultarHashPorTipo(Maestro.SEXO));
-           bean.setListaEstadosAfiliacion(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_ESTADO_AFILIACION));
-           bean.setHashEstadosAfiliacion(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ESTADO_AFILIACION));
-           bean.setHashValorEstadosAfiliacion(getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_ESTADO_AFILIACION));
-           bean.setListaOrigenAfiliado(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_ORIGEN_AFILIADO));
-           bean.setHashOrigenAfiliado(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ORIGEN_AFILIADO));
-           bean.setListaGrupoPoblacional(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_GRUPO_POBLACIONAL));
-           bean.setHashGrupoPoblacional(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_GRUPO_POBLACIONAL));
-           bean.setListaCausaNovedad(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_ACTIVACION));
-           bean.setHashCausaNovedad(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_ACTIVACION));
-           bean.setListaCajaCompensacion(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_CAJA_COMPENSACION));
-           bean.setHashCajaCompensacion(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAJA_COMPENSACION));
-           bean.setListaARL(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_ARL));
-           bean.setHashARL(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ARL));
-           bean.setListaAFP(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_AFP));
-           bean.setHashAFP(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_AFP));
-           bean.setListaActividadEconomica(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_ACTIVIDAD_ECONOMICA));
-           bean.setHashActividadEconomica(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ACTIVIDAD_ECONOMICA));
-           
-           // carga de lista de valores de ubicacion
-           bean.setUbicaciones(getUbicacionRemoto().consultarHijosSegunIdPadreCobertura(AfiliadosBean.
-                    IDENTIFICADOR_DEPARTAMENTO_POR_DEFECTO));
-           bean.setUbicacionesRecursiva(getUbicacionRemoto().consultarMunicipiosSegunIdPadreCobertura(AfiliadosBean.
-                    IDENTIFICADOR_DEPARTAMENTO_POR_DEFECTO));
-           //carga de listas de prestadores sedes prestadores, por defecto los de Medellin
-           bean.setListaPrestadoresSedes(getPrestadoresRemoto().consultarListaSedes(AfiliadosBean.IDENTIFICADOR_DIVIPOLA_POR_DEFECTO));
-           bean.setHashPrestadoresSedes(getPrestadoresRemoto().consultarHashSedesPorId(AfiliadosBean.IDENTIFICADOR_DIVIPOLA_POR_DEFECTO));
-           
-           // carga de listas para encuesta
-           bean.setListaPreguntasEncuesta(getEncuestaRemoto().consultarPreguntasEncuesta());
-           
+            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO));
+            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_DOCUMENTO));
+            bean.setListaTiposGenero(getMaestroRemoto().consultarPorTipo(Maestro.SEXO));
+            bean.setHashTiposGenero(getMaestroRemoto().consultarHashPorTipo(Maestro.SEXO));
+            bean.setListaEstadosAfiliacion(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_ESTADO_AFILIACION));
+            bean.setHashEstadosAfiliacion(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ESTADO_AFILIACION));
+            bean.setHashValorEstadosAfiliacion(getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_ESTADO_AFILIACION));
+            bean.setListaOrigenAfiliado(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_ORIGEN_AFILIADO));
+            bean.setHashOrigenAfiliado(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ORIGEN_AFILIADO));
+            bean.setListaGrupoPoblacional(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_GRUPO_POBLACIONAL));
+            bean.setHashGrupoPoblacional(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_GRUPO_POBLACIONAL));
+            bean.setListaCausaNovedad(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_ACTIVACION));
+            bean.setHashCausaNovedad(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_ACTIVACION));
+            bean.setListaCajaCompensacion(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_CAJA_COMPENSACION));
+            bean.setHashCajaCompensacion(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAJA_COMPENSACION));
+            bean.setListaARL(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_ARL));
+            bean.setHashARL(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ARL));
+            bean.setListaAFP(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_AFP));
+            bean.setHashAFP(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_AFP));
+            bean.setListaActividadEconomica(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_ACTIVIDAD_ECONOMICA));
+            bean.setHashActividadEconomica(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ACTIVIDAD_ECONOMICA));
+
+            // carga de lista de valores de ubicacion
+            bean.setUbicaciones(getUbicacionRemoto().consultarHijosSegunIdPadreCobertura(AfiliadosBean.IDENTIFICADOR_DEPARTAMENTO_POR_DEFECTO));
+            bean.setUbicacionesRecursiva(getUbicacionRemoto().consultarMunicipiosSegunIdPadreCobertura(AfiliadosBean.IDENTIFICADOR_DEPARTAMENTO_POR_DEFECTO));
+            //carga de listas de prestadores sedes prestadores, por defecto los de Medellin
+            bean.setListaPrestadoresSedes(getPrestadoresRemoto().consultarListaSedes(AfiliadosBean.IDENTIFICADOR_DIVIPOLA_POR_DEFECTO));
+            bean.setHashPrestadoresSedes(getPrestadoresRemoto().consultarHashSedesPorId(AfiliadosBean.IDENTIFICADOR_DIVIPOLA_POR_DEFECTO));
+
+            // carga de listas para encuesta
+            bean.setListaPreguntasEncuesta(getEncuestaRemoto().consultarPreguntasEncuesta());
+
         } catch (Exception ex) {
         }
     }
 
     // Funcionalidades adicionales - ASEGURAMIENTO
-    
     /**
      * Funcionalidad que permite recargar la lista y el hash de Sedes teniendo
      * en cuenta el valor de divipola del municipio seleccionado por el usuario
-     * @param bean 
+     *
+     * @param bean
      */
     @Override
     public void consultarSedesMunicipio(AfiliadosBean bean) {
         String divipola = "";
         Ubicacion padre = new Ubicacion();
-        
+
         try {
-            
+
             if (bean.getObjeto().getAfiliacionUbicacionesId() != null) {
                 // obtenemos valor del padre
                 padre = getUbicacionRemoto().consultar(AfiliadosBean.IDENTIFICADOR_DEPARTAMENTO_POR_DEFECTO);
                 //obtenemos el valor de divipola sumando padre.prefijo + hijo.prefijo, en este caso el hijo es el municipio de afiliación seleccionado
-                divipola = padre.getPrefijo() + bean.getObjeto().getAfiliacionUbicacionesId().getPrefijo();            
+                divipola = padre.getPrefijo() + bean.getObjeto().getAfiliacionUbicacionesId().getPrefijo();
                 // una vez obtenido el valor, recargamos nuevamente las listas
                 bean.setListaPrestadoresSedes(getPrestadoresRemoto().consultarListaSedes(divipola));
                 bean.setHashPrestadoresSedes(getPrestadoresRemoto().consultarHashSedesPorId(divipola));
             }
-            
+
         } catch (Exception ex) {
             Logger.getLogger(AfiliadosServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
         }
-        
-    }
 
+    }
 
     @Override
     public void consultarAfiliadoExistente(AfiliadosBean bean) {
         AsegAfiliados afiliadoResultado = null;
         if (bean.getObjeto() != null) {
             try {
-                afiliadoResultado = getAfiliadoRemoto().consultar(bean.getObjeto().getMaeTipoDocumentoId(),bean.getObjeto().getNumeroDocumento());
-                if (afiliadoResultado.getId() != null && afiliadoResultado.getId()!= 0) {
+                afiliadoResultado = getAfiliadoRemoto().consultar(bean.getObjeto().getMaeTipoDocumentoId(), bean.getObjeto().getNumeroDocumento());
+                if (afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0) {
                     //se encontró un afiliado
                     bean.addError("Existe un afiliado registrado con los datos ingresados");
                     bean.setMensajeAfiliadoExistente("Existe un afiliado registrado con los datos ingresados");
                     bean.setAfiliadoExistente(true);
-                }else {
+                } else {
                     bean.setMensajeAfiliadoExistente("");
                     bean.setAfiliadoExistente(false);
                 }
-                
+
             } catch (Exception ex) {
                 bean.addError(ex.getMessage());
                 bean.setMensajeAfiliadoExistente("");
@@ -462,24 +457,24 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             }
         }
     }
-    
+
     @Override
     public void consultarAfiliadoCabezaFamilia(AfiliadosBean bean) {
         AsegAfiliados afiliadoResultado = null;
         if (bean.getObjeto() != null) {
             try {
-                afiliadoResultado = getAfiliadoRemoto().consultar(bean.getObjeto().getMaeTipoDocumentoCfId(),bean.getObjeto().getNumeroDocumentoCf());
-                if ( afiliadoResultado.getId() != null && afiliadoResultado.getId()!= 0 && 
-                        bean.getValorEstadoAfiliacion(afiliadoResultado.getMaeEstadoAfiliacionId()).equals(AfiliadosBean.ESTADO_AFILIACION_ACTIVO) ) {
+                afiliadoResultado = getAfiliadoRemoto().consultar(bean.getObjeto().getMaeTipoDocumentoCfId(), bean.getObjeto().getNumeroDocumentoCf());
+                if (afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0
+                        && bean.getValorEstadoAfiliacion(afiliadoResultado.getMaeEstadoAfiliacionId()).equals(AfiliadosBean.ESTADO_AFILIACION_ACTIVO)) {
                     //se encontró un afiliado
                     bean.setMensajeAfiliadoCFExistente("");
                     bean.setAfiliadoCFExistente(false);
-                }else {
+                } else {
                     //bean.addError("El afiliado registrado como Cabeza de Familia no se encuentra activo o registrado en el Sistema");
                     bean.setMensajeAfiliadoCFExistente("El afiliado registrado como Cabeza de Familia no se encuentra activo o registrado en el sistema");
                     bean.setAfiliadoCFExistente(true);
                 }
-                
+
             } catch (Exception ex) {
                 bean.addError(ex.getMessage());
                 bean.setMensajeAfiliadoCFExistente("");
@@ -490,9 +485,9 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
     @Override
     public void consultarListaCausaNovedad(AfiliadosBean bean) {
-       
+
         try {
-            switch( bean.getValorEstadoAfiliacion(bean.getObjeto().getMaeEstadoAfiliacionId())) {
+            switch (bean.getValorEstadoAfiliacion(bean.getObjeto().getMaeEstadoAfiliacionId())) {
 
                 case AfiliadosBean.ESTADO_AFILIACION_ACTIVO:
                     bean.setListaCausaNovedad(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_ACTIVACION));
@@ -515,24 +510,12 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                     bean.setHashCausaNovedad(new HashMap<>());
                     break;
             }
-        } catch ( Exception e) {
+        } catch (Exception e) {
             bean.addError(e.getMessage());
         }
-        
+
     }
 
-    
-    
-    private String generarNombreArchivo(String numeroDocumento, int idSolicitud,
-            AsegAdjuntos adjunto, String indice) {
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmm");
-        Date fecha = new Date();
-        String nombre = numeroDocumento + "_" + idSolicitud + "_" + adjunto.getTipoArchivo() + "_" + indice + sdf.format(fecha)+ adjunto.getExtensionAdjunto();
-        
-        // ejemplo 10307320_1_1_202004291007.pdf;
-        return nombre;
-    }
-    
     private void listarAdjuntos(AfiliadosBean bean) {
         try {
             bean.setObjeto(getAfiliadoRemoto().consultar(bean.getObjeto().getId()));
@@ -541,75 +524,72 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void verAdjunto(AfiliadosBean bean) {
         try {
-            
+
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void crearAdjunto(AfiliadosBean bean) {
         try {
             bean.setAdjunto(new AsegAdjuntos());
-            
+
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
-    
+
     public void guardarAdjunto(AfiliadosBean bean) {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmm");
+        Date fecha = new Date();
         try {
             PropApl propiedades = new PropApl();
             String ruta = propiedades.get(PropApl.RUTA_ASEGURAMIENTO);
-            // actualizar afiliado - Estado
-            bean.auditoriaModificar(bean.getObjeto());
-            getAfiliadoRemoto().actualizar(bean.getObjeto());
-            // funcionalidad de crear el archivo en la carpeta que me van a enviar.. evaluar si dentro del que guarda..
-            // crear Adjuntos asociados al radicado Novedad - no olvida
-//            bean.getObjetoRadicado().setAsegAfiliadosId(bean.getObjeto());
-//            for (AsegAdjuntos adj: bean.getListaArchivos() ) {
-//                //generamos el nombre del archivo
-//                String nombre = generarNombreArchivo(bean.getObjeto().getNumeroDocumento(), 1, adj, "");
-//                // almacenamos el archivo en la ruta
-//                boolean esGuardado = guardarAdjuntoEnSistema(ruta, nombre, adj.getAdjuntoStream(), bean);
-//                if (esGuardado) {
-//                    bean.auditoriaGuardar(adj);
-//                    adj.setAdjuntoStream(null);//borramos el objeto para no enviarlo al servicio
-//                    adj.setNombreArchivo(nombre);// gaurdamos el nombre del archivo como quedo ej. 10307320_1_1_202004291007.pdf
-//                    adj.setTipoArchivo(bean.getTipoArchivo()); // Tipo Archivo seleccionado de la lista
-//                    adj.setRuta(ruta);
-//                    adj.setRadicadoNovedadesId(bean.getObjetoRadicado());
-//                    getAdjuntoRemoto().insertar(adj);
-//                    
-//                    mostrarMensajePantalla(bean, "El archivo " + adj.getObservacion() + " se cargó con éxito.");
-//                } else {
-//                    mostrarMensajeErrorPantalla(bean,"El archivo " + adj.getObservacion() + " no fué cargado con éxito.");
-//                }
-//            }
+            //Validar origen de afiliado y actualizar 
+            if (bean.getHashEstadosAfiliacion().get(bean.getObjeto().getMaeEstadoAfiliacionId()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_PENDIENTE_SOPORTE)) {
+                if (bean.getObjeto().getMaeOrigenAfiliadoId() != 0
+                        && (bean.getHashOrigenAfiliado()).get(bean.getObjeto().getMaeOrigenAfiliadoId()).getValor().equals(AfiliadosBean.ORIGEN_AFILIADO_TRASLADO_OTRA_EPS)
+                        || bean.getHashOrigenAfiliado().get(bean.getObjeto().getMaeOrigenAfiliadoId()).getValor().equals(AfiliadosBean.ORIGEN_AFILIADO_AFILIACION_TRANSACCIONAL_SAT)) {
+                    bean.getObjeto().setMaeEstadoAfiliacionId(bean.getHashValorEstadosAfiliacion().get(AfiliadosBean.ESTADO_AFILIACION_INACTIVO).getId());
+                } else {
+                    bean.getObjeto().setMaeEstadoAfiliacionId(bean.getHashValorEstadosAfiliacion().get(AfiliadosBean.ESTADO_AFILIACION_ACTIVO).getId());
+                }
+                bean.auditoriaModificar(bean.getObjeto());
+                getAfiliadoRemoto().actualizar(bean.getObjeto());
+            }
+            String nombreArchivo = bean.getObjeto().getNumeroDocumento() + "_" + bean.getAdjunto().getTipoArchivo() + "_" + sdf.format(fecha) + bean.getAdjunto().getExtensionAdjunto();
+            bean.getAdjunto().setArchivo(nombreArchivo);
+            generarArchivo(bean.getAdjunto());
+            
+            bean.auditoriaGuardar(bean.getAdjunto());
+            bean.getAdjunto().setAdjuntoStream(null);
+            bean.getAdjunto().setRuta(ruta);
+//            bean.getAdjunto().setRadicadoNovedadesId(bean.getObjetoRadicado());
+            getAdjuntoRemoto().insertar(bean.getAdjunto());
+            mostrarMensajePantalla(bean, "El archivo " + bean.getAdjunto().getNombreArchivo() + " se cargó con éxito.");
             mostrarMensajePantalla(bean, "Se actualizó un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
-    }    
+    }
 
-    private boolean guardarAdjuntoEnSistema(String ruta, String nombre, InputStream adjuntoStream, AfiliadosBean bean) {
+    private boolean generarArchivo(AsegAdjuntos adjunto) throws Exception {
         boolean esArchivoGuardado = false;
         OutputStream destino = null;
         try {
-            File archivo = new File(ruta, nombre);
+            File archivo = new File(adjunto.getRuta(), adjunto.getArchivo());
             destino = new FileOutputStream(archivo);
-            IOUtils.copy(adjuntoStream, destino);
-            IOUtils.closeQuietly(adjuntoStream);
+            IOUtils.copy(adjunto.getAdjuntoStream(), destino);
+            IOUtils.closeQuietly(adjunto.getAdjuntoStream());
             IOUtils.closeQuietly(destino);
             esArchivoGuardado = true;
         } catch (FileNotFoundException ex) {
-            bean.addError("Error al subir un adjunto " + ex.getMessage());
-            Logger.getLogger(AfiliadosServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+            throw new Exception("Error al subir un adjunto " + ex.getMessage());
         } catch (IOException ex) {
-            bean.addError("Error al subir un adjunto " + ex.getMessage());
-            Logger.getLogger(AfiliadosServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+            throw new Exception("Error al subir un adjunto " + ex.getMessage());
         } finally {
             try {
                 destino.close();

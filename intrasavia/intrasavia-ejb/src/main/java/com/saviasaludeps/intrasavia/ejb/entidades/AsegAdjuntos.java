@@ -60,9 +60,14 @@ public class AsegAdjuntos implements Serializable {
     private String nombreArchivo;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 256)
+    @Size(min = 1, max = 512)
     @Column(name = "ruta")
     private String ruta;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 128)
+    @Column(name = "archivo")
+    private String archivo;
     @Size(max = 256)
     @Column(name = "observacion")
     private String observacion;
@@ -92,11 +97,12 @@ public class AsegAdjuntos implements Serializable {
         this.id = id;
     }
 
-    public AsegAdjuntos(Integer id, int tipoArchivo, String nombreArchivo, String ruta, String usuarioCrea, Date fechaHoraCrea, String terminalCrea) {
+    public AsegAdjuntos(Integer id, int tipoArchivo, String nombreArchivo, String ruta, String archivo, String usuarioCrea, Date fechaHoraCrea, String terminalCrea) {
         this.id = id;
         this.tipoArchivo = tipoArchivo;
         this.nombreArchivo = nombreArchivo;
         this.ruta = ruta;
+        this.archivo = archivo;
         this.usuarioCrea = usuarioCrea;
         this.fechaHoraCrea = fechaHoraCrea;
         this.terminalCrea = terminalCrea;
@@ -132,6 +138,14 @@ public class AsegAdjuntos implements Serializable {
 
     public void setRuta(String ruta) {
         this.ruta = ruta;
+    }
+
+    public String getArchivo() {
+        return archivo;
+    }
+
+    public void setArchivo(String archivo) {
+        this.archivo = archivo;
     }
 
     public String getObservacion() {

@@ -763,16 +763,17 @@
                                     <p:outputLabel value="Tipo Afiliado" for="tipoAfiliado" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="tipoAfiliado" label="Tipo Afiliado" required="true" value="#{afiliadosBean.objeto.tipoBeneficiario}" 
-                                                     effect="fold" editable="fase" style="width: 170px;" requiredMessage="Tipo Afiliado : Este campo es obligatorio.">
+                                    <p:selectOneMenu id="tipoAfiliado" label="Tipo Afiliado" required="false" value="#{afiliadosBean.objeto.tipoBeneficiario}" 
+                                                     effect="fold" editable="fase" style="width: 170px;" >
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItem itemLabel="Beneficiario" itemValue="102" />
                                         <f:selectItem itemLabel="Cabeza de Hogar" itemValue="103" />
+                                        <p:ajax event="blur" listener="#{afiliadosBean.marcarBeneficiario()}" update="panelCrear7"/>
                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>
                         </p:panelGrid>
-                        <p:panelGrid id="panelCrear7" style="width:98%;margin:5px 5px">
+                        <p:panelGrid id="panelCrear7" style="width:98%;margin:5px 5px" >
                             <!--  validar que este se indica que se debe mostrar si el tipo afiliado es Beneficiario -->
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
@@ -780,7 +781,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:selectOneMenu id="tipoDocumentoCF" label="Tipo Documento CF" required="false" value="#{afiliadosBean.objeto.maeTipoDocumentoCfId}" 
-                                                     effect="fold" editable="fase" style="width: 170px;" >
+                                                     effect="fold" editable="fase" style="width: 170px;" disabled="#{afiliadosBean.beneficiario}" >
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaTiposDocumento}" var="TIPO_DOCUMENTOCF" itemValue="#{TIPO_DOCUMENTOCF.id}" itemLabel="#{TIPO_DOCUMENTOCF.nombre}" itemDescription="#{TIPO_DOCUMENTOCF.descripcion}" />
                                         <p:ajax event="change" listener="#{afiliadosBean.validarAfiliadoCFExistente()}" update="panelCrear7"/>
@@ -791,7 +792,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="numeroDocumentoCF" label="Número Documento CF" value="#{afiliadosBean.objeto.numeroDocumentoCf}" 
-                                                 size="30" maxlength="45" >
+                                                 size="30" maxlength="45" disabled="#{afiliadosBean.beneficiario}" >
                                         <p:keyFilter regEx="/[\d\.]/"/>
                                         <p:ajax event="change" listener="#{afiliadosBean.validarAfiliadoCFExistente()}" update="panelCrear7"/>
                                     </p:inputText>
@@ -991,8 +992,8 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="email" label="Email" value="#{afiliadosBean.objeto.email}" 
-                                                 size="30" maxlength="64" required="false">
-                                        <p:keyFilter regEx="/[a-z0-9_\.\-@]/i"/>
+                                                 size="30" maxlength="64" required="false" >
+                                        <f:validateRegex pattern="/\S+@\S+/" />
                                     </p:inputText>
                                 </p:column>
                             </p:row>
@@ -1488,8 +1489,8 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="email" label="Email" value="#{afiliadosBean.objeto.email}" 
-                                                 size="30" maxlength="64" required="false">
-                                        <p:keyFilter regEx="/[a-z0-9_\.\-@]/i"/>
+                                                 size="30" maxlength="64" required="false" >
+                                        <p:keyFilter regEx="/[a-z0-9_\.\-@]/i" mask="email"/>
                                     </p:inputText>
                                 </p:column>
                             </p:row>
@@ -2103,7 +2104,7 @@
                                     <p:fileUpload id="cargarDocumento" label="Agregar Documento" 
                                                     fileLimitMessage="Máximo número de archivos excedido, los permitidos son: 1" 
                                                     invalidFileMessage="Tipo inválido de archivo"   
-                                                    fileUploadListener="#{afiliadosBean.cargarArchivoDocumento}" mode="advanced" dragDropSupport="true" auto="true"
+                                                    fileUploadListener="#{afiliadosBean.cargarAdjunto}" mode="advanced" dragDropSupport="true" auto="true"
                                                     required="true" requiredMessage="Se debe agregar un Documento."
                                          sizeLimit="10000000" fileLimit="1" allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/" />
                                 </p:column>
