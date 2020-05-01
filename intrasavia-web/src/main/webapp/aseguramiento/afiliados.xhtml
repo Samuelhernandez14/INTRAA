@@ -819,7 +819,10 @@
                                     <p:outputLabel value="Registra en BDUA?" for="registraBDUA" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectBooleanCheckbox id="registraBDUA" value="#{afiliadosBean.objeto.registroBdua}" itemLabel="Si"/>
+                                    <p:selectBooleanCheckbox id="registraBDUA" value="#{afiliadosBean.objeto.registroBdua}" itemLabel="Si">
+                                        <p:ajax event="change" update="panelCrear8"/>
+                                    </p:selectBooleanCheckbox>
+                                    
                                 </p:column>
                             </p:row>
                             <!-- CAMPOS QUE DEBEN APARECER CUANDO SE SELECCIONE EL BOTÓN DE SI-->
@@ -829,7 +832,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:selectOneMenu id="tipoDocumentoBDUA" label="Tipo Documento BDUA" required="false" value="#{afiliadosBean.objetoTraslado.tipoDocumentoBdua}" 
-                                                     effect="fold" editable="fase" style="width: 170px;" >
+                                                     effect="fold" editable="fase" style="width: 170px;" disabled="#{!afiliadosBean.objeto.registroBdua}" >
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaTiposDocumento}" var="TIPO_DOCUMENTOBDUA" itemValue="#{TIPO_DOCUMENTOBDUA.id}" itemLabel="#{TIPO_DOCUMENTOBDUA.nombre}" itemDescription="#{TIPO_DOCUMENTOBDUA.descripcion}" />
                                     </p:selectOneMenu>
@@ -839,7 +842,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="numeroDocumentoBDUA" label="Número Documento BDUA" value="#{afiliadosBean.objetoTraslado.numeroDocumentoBdua}" 
-                                                 size="30" maxlength="45" >
+                                                 size="30" maxlength="45" disabled="#{!afiliadosBean.objeto.registroBdua}">
                                         <p:keyFilter regEx="/[\d\.]/"/>
                                     </p:inputText>
                                 </p:column>
@@ -849,7 +852,7 @@
                                     <p:outputLabel value="Primer Apellido BDUA*" for="primerApellidoBDUA"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:inputText id="primerApellidoBDUA" label="Primer Apellido BDUA*" value="#{afiliadosBean.objetoTraslado.primerApellidoBdua}" 
+                                    <p:inputText id="primerApellidoBDUA" label="Primer Apellido BDUA*" value="#{afiliadosBean.objetoTraslado.primerApellidoBdua}" disabled="#{!afiliadosBean.objeto.registroBdua}"
                                                  size="30" maxlength="64" required="false" requiredMessage="Primer Apellido BDUA: Este campo es obligatorio.">
                                         <p:keyFilter regEx="/[A-Z0-9_]/i" />
                                     </p:inputText>
@@ -858,7 +861,7 @@
                                     <p:outputLabel value="Segundo Apellido BDUA" for="segundoApellidoBDUA"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:inputText id="segundoApellidoBDUA" label="Segundo Apellido BDUA*" value="#{afiliadosBean.objetoTraslado.segundoApellidoBdua}" 
+                                    <p:inputText id="segundoApellidoBDUA" label="Segundo Apellido BDUA*" value="#{afiliadosBean.objetoTraslado.segundoApellidoBdua}" disabled="#{!afiliadosBean.objeto.registroBdua}"
                                                  size="30" maxlength="64" >
                                         <p:keyFilter regEx="/[A-Z0-9_]/i" />
                                     </p:inputText>
@@ -869,7 +872,7 @@
                                     <p:outputLabel value="Primer Nombre BDUA*" for="primerNombreBDUA"/>
                                 </p:column>
                                 <p:column>
-                                    <p:inputText id="primerNombreBDUA" label="Primer Nombre BDUA" value="#{afiliadosBean.objetoTraslado.primerNombreBdua}" 
+                                    <p:inputText id="primerNombreBDUA" label="Primer Nombre BDUA" value="#{afiliadosBean.objetoTraslado.primerNombreBdua}" disabled="#{!afiliadosBean.objeto.registroBdua}"
                                                  size="30" maxlength="64" required="false" requiredMessage="Primer Nombre BDUA: Este campo es obligatorio.">
                                         <p:keyFilter regEx="/[A-Z0-9_]/i" />
                                     </p:inputText>
@@ -878,7 +881,7 @@
                                     <p:outputLabel value="Segundo Nombre BDUA" for="segundoNombreBDUA"/>
                                 </p:column>
                                 <p:column>
-                                    <p:inputText id="segundoNombreBDUA" label="Segundo Nombre BDUA" value="#{afiliadosBean.objetoTraslado.segundoNombreBdua}" 
+                                    <p:inputText id="segundoNombreBDUA" label="Segundo Nombre BDUA" value="#{afiliadosBean.objetoTraslado.segundoNombreBdua}" disabled="#{!afiliadosBean.objeto.registroBdua}"
                                                  size="30" maxlength="64" >
                                         <p:keyFilter regEx="/[A-Z0-9_]/i" />
                                     </p:inputText>
@@ -886,15 +889,17 @@
                             </p:row>
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Fecha Nacimiento " for="fechaNacimiento"/>
+                                    <p:outputLabel value="Fecha Nacimiento*" for="fechaNacimientoBDUA"/>
                                 </p:column>
                                 <p:column>   
                                     <p:calendar id="fechaNacimientoBDUA" label="Fecha Nacimiento BDUA" navigator="true" pattern="yyyy/MM/dd"  maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objetoTraslado.fechaNacimientoBdua}" 
-                                                size="30" maxlength="10" required="false" requiredMessage="Fecha Nacimiento BDUA: Este campo es obligatorio." >
+                                                size="30" maxlength="10" required="false" disabled="#{!afiliadosBean.objeto.registroBdua}" >
                                     </p:calendar>
                                 </p:column>
                             </p:row>
+                        </p:panelGrid>
+                        <p:panelGrid id="panelCrear9" style="width:98%;margin:5px 5px">
                             <p:row>
                                 <p:column>
                                     <b>Datos Afiliación</b>
@@ -938,7 +943,7 @@
                                 <p:column>
                                     <p:autoComplete id="municipioAfiliacion" dropdown="false" value="#{afiliadosBean.objeto.afiliacionUbicacionesId}" completeMethod="#{afiliadosBean.completarUbicacion}"
                                             var="ubica" itemLabel="#{afiliadosBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterAfiliado" forceSelection="true" size="30" required="false" > 
-                                        <p:ajax event="blur" update="sedeIpsPrimaria"/>
+                                        <p:ajax event="change" update="sedeIpsPrimaria"/>
                                     </p:autoComplete>
                                 </p:column>
 
@@ -1164,7 +1169,7 @@
                                 <p:column colspan="4" style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
                                         <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
-                                        <p:remoteCommand name="guardarRemote" action ="#{afiliadosBean.guardar}" update="panelCrear1,panelCrear2,panelCrear3,panelCrear4,panelCrear5,panelCrear6,panelCrear7,panelCrear8"/>
+                                        <p:remoteCommand name="guardarRemote" action ="#{afiliadosBean.guardar}" update="panelCrear1,panelCrear2,panelCrear3,panelCrear4,panelCrear5,panelCrear6,panelCrear7,panelCrear8,panelCrear9"/>
                                         <p:commandButton value="Cerrar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true"/>
                                     </h:panelGroup>
                                 </p:column>
@@ -1435,7 +1440,7 @@
                                 <p:column>
                                     <p:autoComplete id="municipioAfiliacion" dropdown="false" value="#{afiliadosBean.objeto.afiliacionUbicacionesId}" completeMethod="#{afiliadosBean.completarUbicacion}"
                                             var="ubica" itemLabel="#{afiliadosBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterAfiliado" forceSelection="true" size="30" required="false" > 
-                                        <p:ajax event="blur" update="sedeIpsPrimaria"/>
+                                        <p:ajax event="change" update="sedeIpsPrimaria"/>
                                     </p:autoComplete>
                                 </p:column>
 
@@ -1860,7 +1865,7 @@
                                             <f:selectItem itemLabel="Diagonal" itemValue="DG" />
                                             <f:selectItem itemLabel="Sin Direcci&#243;n" itemValue="SD" />
                                             <f:selectItem itemLabel="Transversal" itemValue="TR"/>
-                                            <p:ajax event="change"  listener="#{afiliadosBean.cambiarExigenciaDatosSegunVia}"></p:ajax>
+                                            <p:ajax event="change"  listener="#{afiliadosBean.cambiarExigenciaDatosSegunVia}" update="panelGridDireccion"></p:ajax>
                                         </p:selectOneMenu>
                                     </p:column>                    
                                     <p:column>

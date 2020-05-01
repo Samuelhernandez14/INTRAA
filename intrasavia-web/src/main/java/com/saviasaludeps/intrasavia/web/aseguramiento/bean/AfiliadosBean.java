@@ -604,7 +604,7 @@ public class AfiliadosBean extends Url {
     
     public void cambiarExigenciaDatosSegunVia(){
         String tipoVia = this.getObjeto().getDireccionVia();
-        if (!"".equals(tipoVia)) {
+        if (tipoVia != null && !"".equals(tipoVia)) {
             if (tipoVia.equalsIgnoreCase("SD")) {
                 cambiarEstadoCamposSinDireccion(true);
             }else{
@@ -612,17 +612,18 @@ public class AfiliadosBean extends Url {
             }
 
         } else {
-            cambiarEstadoCamposSinDireccion(false);
+            cambiarEstadoCamposSinDireccion(true);
         }
-        RequestContext.getCurrentInstance().update("frmDireccion:contentPanelDireccion");// validar
-        RequestContext.getCurrentInstance().reset("frmDireccion:contentPanelDireccion");// validar
+        RequestContext.getCurrentInstance().update("frmDireccion");// validar
+        RequestContext.getCurrentInstance().reset("frmDireccion");// validar
     }
     
-        private void cambiarEstadoCamposSinDireccion(boolean tipoHabilitacion){
+    private void cambiarEstadoCamposSinDireccion(boolean tipoHabilitacion){
         setEstaHabilitadoCampo(tipoHabilitacion);
     }
         
     public void verDireccion() {
+        this.estaHabilitadoCampo = true;
         RequestContext.getCurrentInstance().update("frmDireccion");
         RequestContext.getCurrentInstance().execute("PF('dialogoDireccion').show()");
         //procesoFinal();
@@ -760,6 +761,7 @@ public class AfiliadosBean extends Url {
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear6");
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear7");
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear8");
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrear9");
     }
     
     /**
@@ -774,6 +776,7 @@ public class AfiliadosBean extends Url {
         RequestContext.getCurrentInstance().reset("frmCrear:panelCrear6");
         RequestContext.getCurrentInstance().reset("frmCrear:panelCrear7");
         RequestContext.getCurrentInstance().reset("frmCrear:panelCrear8");
+        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear9");
     }
     
     /**
