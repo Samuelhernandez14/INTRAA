@@ -27,31 +27,31 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author jyperez
+ * @author rpalacios
  */
 @Entity
 @Table(name = "aseg_portabilidad")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "AsegPortabilidad.findAll", query = "SELECT a FROM AsegPortabilidad a"),
-    @NamedQuery(name = "AsegPortabilidad.findById", query = "SELECT a FROM AsegPortabilidad a WHERE a.id = :id"),
-    @NamedQuery(name = "AsegPortabilidad.findByPeriodoInicial", query = "SELECT a FROM AsegPortabilidad a WHERE a.periodoInicial = :periodoInicial"),
-    @NamedQuery(name = "AsegPortabilidad.findByPeriodoFinal", query = "SELECT a FROM AsegPortabilidad a WHERE a.periodoFinal = :periodoFinal"),
-    @NamedQuery(name = "AsegPortabilidad.findByOrigenSolicitud", query = "SELECT a FROM AsegPortabilidad a WHERE a.origenSolicitud = :origenSolicitud"),
-    @NamedQuery(name = "AsegPortabilidad.findByTipoPortabilidad", query = "SELECT a FROM AsegPortabilidad a WHERE a.tipoPortabilidad = :tipoPortabilidad"),
-    @NamedQuery(name = "AsegPortabilidad.findByEstadoPortabilidad", query = "SELECT a FROM AsegPortabilidad a WHERE a.estadoPortabilidad = :estadoPortabilidad"),
-    @NamedQuery(name = "AsegPortabilidad.findByDireccion", query = "SELECT a FROM AsegPortabilidad a WHERE a.direccion = :direccion"),
-    @NamedQuery(name = "AsegPortabilidad.findByTelefonoContacto", query = "SELECT a FROM AsegPortabilidad a WHERE a.telefonoContacto = :telefonoContacto"),
-    @NamedQuery(name = "AsegPortabilidad.findByTelefonoContacto2", query = "SELECT a FROM AsegPortabilidad a WHERE a.telefonoContacto2 = :telefonoContacto2"),
-    @NamedQuery(name = "AsegPortabilidad.findByFechaSolicitudCancelacion", query = "SELECT a FROM AsegPortabilidad a WHERE a.fechaSolicitudCancelacion = :fechaSolicitudCancelacion"),
-    @NamedQuery(name = "AsegPortabilidad.findByFechaCancelacion", query = "SELECT a FROM AsegPortabilidad a WHERE a.fechaCancelacion = :fechaCancelacion"),
-    @NamedQuery(name = "AsegPortabilidad.findByUsuarioCancela", query = "SELECT a FROM AsegPortabilidad a WHERE a.usuarioCancela = :usuarioCancela"),
-    @NamedQuery(name = "AsegPortabilidad.findByUsuarioCrea", query = "SELECT a FROM AsegPortabilidad a WHERE a.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "AsegPortabilidad.findByFechaHoraCrea", query = "SELECT a FROM AsegPortabilidad a WHERE a.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "AsegPortabilidad.findByTerminalCrea", query = "SELECT a FROM AsegPortabilidad a WHERE a.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "AsegPortabilidad.findByUsuarioModifica", query = "SELECT a FROM AsegPortabilidad a WHERE a.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "AsegPortabilidad.findByFechaHoraModifica", query = "SELECT a FROM AsegPortabilidad a WHERE a.fechaHoraModifica = :fechaHoraModifica"),
-    @NamedQuery(name = "AsegPortabilidad.findByTerminalModifica", query = "SELECT a FROM AsegPortabilidad a WHERE a.terminalModifica = :terminalModifica")})
+    @NamedQuery(name = "AsegPortabilidad.findAll", query = "SELECT a FROM AsegPortabilidad a")
+    , @NamedQuery(name = "AsegPortabilidad.findById", query = "SELECT a FROM AsegPortabilidad a WHERE a.id = :id")
+    , @NamedQuery(name = "AsegPortabilidad.findByPeriodoInicial", query = "SELECT a FROM AsegPortabilidad a WHERE a.periodoInicial = :periodoInicial")
+    , @NamedQuery(name = "AsegPortabilidad.findByPeriodoFinal", query = "SELECT a FROM AsegPortabilidad a WHERE a.periodoFinal = :periodoFinal")
+    , @NamedQuery(name = "AsegPortabilidad.findByOrigenSolicitud", query = "SELECT a FROM AsegPortabilidad a WHERE a.origenSolicitud = :origenSolicitud")
+    , @NamedQuery(name = "AsegPortabilidad.findByTipoPortabilidad", query = "SELECT a FROM AsegPortabilidad a WHERE a.tipoPortabilidad = :tipoPortabilidad")
+    , @NamedQuery(name = "AsegPortabilidad.findByEstadoPortabilidad", query = "SELECT a FROM AsegPortabilidad a WHERE a.estadoPortabilidad = :estadoPortabilidad")
+    , @NamedQuery(name = "AsegPortabilidad.findByDireccion", query = "SELECT a FROM AsegPortabilidad a WHERE a.direccion = :direccion")
+    , @NamedQuery(name = "AsegPortabilidad.findByTelefonoContacto", query = "SELECT a FROM AsegPortabilidad a WHERE a.telefonoContacto = :telefonoContacto")
+    , @NamedQuery(name = "AsegPortabilidad.findByTelefonoContacto2", query = "SELECT a FROM AsegPortabilidad a WHERE a.telefonoContacto2 = :telefonoContacto2")
+    , @NamedQuery(name = "AsegPortabilidad.findByFechaSolicitudCancelacion", query = "SELECT a FROM AsegPortabilidad a WHERE a.fechaSolicitudCancelacion = :fechaSolicitudCancelacion")
+    , @NamedQuery(name = "AsegPortabilidad.findByFechaCancelacion", query = "SELECT a FROM AsegPortabilidad a WHERE a.fechaCancelacion = :fechaCancelacion")
+    , @NamedQuery(name = "AsegPortabilidad.findByUsuarioCancela", query = "SELECT a FROM AsegPortabilidad a WHERE a.usuarioCancela = :usuarioCancela")
+    , @NamedQuery(name = "AsegPortabilidad.findByUsuarioCrea", query = "SELECT a FROM AsegPortabilidad a WHERE a.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "AsegPortabilidad.findByFechaHoraCrea", query = "SELECT a FROM AsegPortabilidad a WHERE a.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "AsegPortabilidad.findByTerminalCrea", query = "SELECT a FROM AsegPortabilidad a WHERE a.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "AsegPortabilidad.findByUsuarioModifica", query = "SELECT a FROM AsegPortabilidad a WHERE a.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "AsegPortabilidad.findByFechaHoraModifica", query = "SELECT a FROM AsegPortabilidad a WHERE a.fechaHoraModifica = :fechaHoraModifica")
+    , @NamedQuery(name = "AsegPortabilidad.findByTerminalModifica", query = "SELECT a FROM AsegPortabilidad a WHERE a.terminalModifica = :terminalModifica")})
 public class AsegPortabilidad implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -90,10 +90,10 @@ public class AsegPortabilidad implements Serializable {
     @Size(min = 1, max = 256)
     @Column(name = "direccion")
     private String direccion;
-    @Size(max = 16)
+    @Size(max = 10)
     @Column(name = "telefono_contacto")
     private String telefonoContacto;
-    @Size(max = 16)
+    @Size(max = 10)
     @Column(name = "telefono_contacto_2")
     private String telefonoContacto2;
     @Lob

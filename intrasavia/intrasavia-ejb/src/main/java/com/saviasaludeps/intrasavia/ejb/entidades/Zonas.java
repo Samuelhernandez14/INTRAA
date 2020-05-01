@@ -90,8 +90,6 @@ public class Zonas implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(mappedBy = "zonasId")
-    private List<Usuarios> usuariosList;
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Empresas empresasId;
@@ -100,6 +98,8 @@ public class Zonas implements Serializable {
     private Sedes sedesId;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "zonasId")
     private List<InformesZonas> informesZonasList;
+    @OneToMany(mappedBy = "zonasId")
+    private List<Usuarios> usuariosList;
 
     public Zonas() {
     }
@@ -196,15 +196,6 @@ public class Zonas implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
-    @XmlTransient
-    public List<Usuarios> getUsuariosList() {
-        return usuariosList;
-    }
-
-    public void setUsuariosList(List<Usuarios> usuariosList) {
-        this.usuariosList = usuariosList;
-    }
-
     public Empresas getEmpresasId() {
         return empresasId;
     }
@@ -228,6 +219,15 @@ public class Zonas implements Serializable {
 
     public void setInformesZonasList(List<InformesZonas> informesZonasList) {
         this.informesZonasList = informesZonasList;
+    }
+
+    @XmlTransient
+    public List<Usuarios> getUsuariosList() {
+        return usuariosList;
+    }
+
+    public void setUsuariosList(List<Usuarios> usuariosList) {
+        this.usuariosList = usuariosList;
     }
 
     @Override

@@ -104,11 +104,11 @@ public class HistoricosInforme implements Serializable {
     @Column(name = "fecha_hora_crea")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraCrea;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "historicosInformeId")
+    private List<ArchivosInforme> archivosInformeList;
     @JoinColumn(name = "informes_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Informes informesId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "historicosInformeId")
-    private List<ArchivosInforme> archivosInformeList;
 
     public HistoricosInforme() {
     }
@@ -226,14 +226,6 @@ public class HistoricosInforme implements Serializable {
         this.fechaHoraCrea = fechaHoraCrea;
     }
 
-    public Informes getInformesId() {
-        return informesId;
-    }
-
-    public void setInformesId(Informes informesId) {
-        this.informesId = informesId;
-    }
-
     @XmlTransient
     public List<ArchivosInforme> getArchivosInformeList() {
         return archivosInformeList;
@@ -241,6 +233,14 @@ public class HistoricosInforme implements Serializable {
 
     public void setArchivosInformeList(List<ArchivosInforme> archivosInformeList) {
         this.archivosInformeList = archivosInformeList;
+    }
+
+    public Informes getInformesId() {
+        return informesId;
+    }
+
+    public void setInformesId(Informes informesId) {
+        this.informesId = informesId;
     }
 
     @Override

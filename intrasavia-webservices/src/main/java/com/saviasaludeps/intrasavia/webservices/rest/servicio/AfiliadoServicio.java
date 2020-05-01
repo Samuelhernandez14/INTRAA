@@ -9,14 +9,24 @@ import com.saviasaludeps.intrasavia.dominio.webservice.WsConexion;
 import com.saviasaludeps.intrasavia.webservices.rest.dominio.AfiliadoLargoDTO;
 import com.saviasaludeps.intrasavia.webservices.rest.dominio.AfiliadoCortoDTO;
 import com.saviasaludeps.intrasavia.webservices.rest.dominio.RespuestaAfiliadoDTO;
+import com.saviasaludeps.intrasavia.webservices.rest.portabilidad.SolicitudConsultaPortabilidad;
+import com.saviasaludeps.intrasavia.webservices.rest.portabilidad.SolicitudPortabilidad;
+import com.saviasaludeps.intrasavia.webservices.servicio.AfiliadoServicioIface;
+import com.saviasaludeps.intrasavia.webservices.servicio.AfiliadoServicioImpl;
 import com.saviasaludeps.intrasavia.webservices.servicio.IntegraServicioIface;
 import com.saviasaludeps.intrasavia.webservices.servicio.IntegraServicioImpl;
+import java.io.IOException;
+import javax.ws.rs.Consumes;
 import javax.ws.rs.Produces;
 import javax.ws.rs.GET;
 import javax.ws.rs.HeaderParam;
+import javax.ws.rs.POST;
 import javax.ws.rs.Path;
 import javax.ws.rs.PathParam;
 import javax.ws.rs.core.MediaType;
+import javax.ws.rs.core.Response;
+import org.json.JSONException;
+import static org.primefaces.component.focus.Focus.PropertyKeys.context;
 
 /**
  * REST Web Service
@@ -60,10 +70,10 @@ public class AfiliadoServicio {
                 afiliadoDto.setRespuesta(RespuestaAfiliadoDTO.CODIGO_RESPUESTA_ERROR_AUTENTICACION);
             } else {
                 afiliadoDto = servicio.consultarAfiliadoCorto(tipoDocumento, documento, conexion.getServicio().getWsExternoServicio().getBasesDatos());
-                if(afiliadoDto == null){
+                if (afiliadoDto == null) {
                     afiliadoDto = new AfiliadoCortoDTO();
                     afiliadoDto.setRespuesta(RespuestaAfiliadoDTO.CODIGO_RESPUESTA_AFILIADO_NO_ENCONTRADO);
-                }else{
+                } else {
                     afiliadoDto.setRespuesta(RespuestaAfiliadoDTO.CODIGO_RESPUESTA_AFILIADO_ENCONTRADO);
                 }
             }
@@ -89,10 +99,10 @@ public class AfiliadoServicio {
                 respuesta.setRespuesta(RespuestaAfiliadoDTO.CODIGO_RESPUESTA_ERROR_AUTENTICACION);
             } else {
                 AfiliadoLargoDTO afiliadoDTO = servicio.consultarAfiliadoLargo(tipoDocumento, documento, conexion.getServicio().getWsExternoServicio().getBasesDatos());
-                if(afiliadoDTO == null){
+                if (afiliadoDTO == null) {
                     respuesta.setAfiliado(null);
                     respuesta.setRespuesta(RespuestaAfiliadoDTO.CODIGO_RESPUESTA_AFILIADO_NO_ENCONTRADO);
-                }else{
+                } else {
                     respuesta.setAfiliado(afiliadoDTO);
                     respuesta.setRespuesta(RespuestaAfiliadoDTO.CODIGO_RESPUESTA_AFILIADO_ENCONTRADO);
                 }
@@ -101,5 +111,60 @@ public class AfiliadoServicio {
             respuesta.setRespuesta(RespuestaAfiliadoDTO.CODIGO_RESPUESTA_ERROR_COMUNICACION, ex.getMessage());
         }
         return respuesta;
+    }
+
+    @POST
+    @Path("/portabilidad")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response solicitudPortabilidad(
+            SolicitudPortabilidad solicitudPortabilidad,
+            @HeaderParam("authorization") String bearerToken
+    ) throws Exception {
+
+        try {
+            try {
+                AfiliadoServicioIface servicioAfiliado = new AfiliadoServicioImpl();
+                String ipDevice = "127.0.0.1";
+                return servicioAfiliado.solicitudPortabilidad(solicitudPortabilidad, bearerToken.replace("Bearer", "").trim(), ipDevice);
+
+            } catch (JSONException exception) {
+                return Response.status(200).entity("Sin respuesta 1 - MENSAJE: " + exception.getMessage()).build();
+            } catch (IOException exception) {
+                return Response.status(400).entity(exception.getMessage()).build();
+            } catch (Exception exception) {
+                return Response.status(401).entity("Sin respuesta 2 - MENSAJE: " + exception.getMessage()).build();
+            }
+        } catch (NullPointerException e) {
+            return Response.status(200).entity("Inicie Sesión").build();
+        }
+
+    }
+
+    @POST
+    @Path("/consultaPortabilidad")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response consultaPortabilidad(
+            SolicitudConsultaPortabilidad solicitudConsultaPortabilidad,
+            @HeaderParam("authorization") String bearerToken
+    ) throws Exception {
+
+        try {
+            try {
+                AfiliadoServicioIface servicioAfiliado = new AfiliadoServicioImpl();
+                String ipDevice = "127.0.0.1";
+                return servicioAfiliado.consultarSolicitudPortabilidad(solicitudConsultaPortabilidad, bearerToken.replace("Bearer", "").trim(), ipDevice);
+
+            } catch (JSONException exception) {
+                return Response.status(200).entity("Sin respuesta 1 - MENSAJE: " + exception.getMessage()).build();
+            } catch (IOException exception) {
+                return Response.status(400).entity(exception.getMessage()).build();
+            } catch (Exception exception) {
+                return Response.status(401).entity("Sin respuesta 2 - MENSAJE: " + exception.getMessage()).build();
+            }
+        } catch (NullPointerException e) {
+            return Response.status(200).entity("Inicie Sesión").build();
+        }
     }
 }

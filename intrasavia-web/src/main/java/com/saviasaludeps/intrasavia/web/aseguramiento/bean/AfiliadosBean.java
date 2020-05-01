@@ -231,6 +231,14 @@ public class AfiliadosBean extends Url {
         this.objeto = objeto;
     }
 
+    public List<AsegRadicadoNovedades> getListaRadicados() {
+        return listaRadicados;
+    }
+
+    public void setListaRadicados(List<AsegRadicadoNovedades> listaRadicados) {
+        this.listaRadicados = listaRadicados;
+    }
+
     public List<AsegAdjuntos> getListaAdjuntos() {
         return listaAdjuntos;
     }
@@ -402,8 +410,10 @@ public class AfiliadosBean extends Url {
     }
 
     public void crear() {
+        
         super.setAccion(ACCION_CREAR);
         getAfiliadosServicio().Accion(this);
+        marcarBeneficiario();
         cargarPreguntasEncuesta();
         this.setAfiliadoExistente(false);
         this.setAfiliadoCFExistente(false);
@@ -438,6 +448,7 @@ public class AfiliadosBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
         getAfiliadosServicio().Accion(this);
+        marcarBeneficiario();
         this.prestadorSedeConsulta = objeto.getPrimariaPrestadorSedesId();
         this.setAfiliadoExistente(false);
         this.setAfiliadoCFExistente(false);

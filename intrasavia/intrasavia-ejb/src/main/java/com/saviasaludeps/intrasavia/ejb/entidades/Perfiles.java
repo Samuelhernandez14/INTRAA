@@ -89,14 +89,14 @@ public class Perfiles implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(mappedBy = "perfilesId")
-    private List<Usuarios> usuariosList;
-    @OneToMany(mappedBy = "perfilesId")
-    private List<FeProveedores> feProveedoresList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "perfiles")
     private List<Permisos> permisosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "perfilesId")
     private List<RolesPerfiles> rolesPerfilesList;
+    @OneToMany(mappedBy = "perfilesId")
+    private List<Usuarios> usuariosList;
+    @OneToMany(mappedBy = "perfilesId")
+    private List<FeProveedores> feProveedoresList;
 
     public Perfiles() {
     }
@@ -195,24 +195,6 @@ public class Perfiles implements Serializable {
     }
 
     @XmlTransient
-    public List<Usuarios> getUsuariosList() {
-        return usuariosList;
-    }
-
-    public void setUsuariosList(List<Usuarios> usuariosList) {
-        this.usuariosList = usuariosList;
-    }
-
-    @XmlTransient
-    public List<FeProveedores> getFeProveedoresList() {
-        return feProveedoresList;
-    }
-
-    public void setFeProveedoresList(List<FeProveedores> feProveedoresList) {
-        this.feProveedoresList = feProveedoresList;
-    }
-
-    @XmlTransient
     public List<Permisos> getPermisosList() {
         return permisosList;
     }
@@ -228,6 +210,24 @@ public class Perfiles implements Serializable {
 
     public void setRolesPerfilesList(List<RolesPerfiles> rolesPerfilesList) {
         this.rolesPerfilesList = rolesPerfilesList;
+    }
+
+    @XmlTransient
+    public List<Usuarios> getUsuariosList() {
+        return usuariosList;
+    }
+
+    public void setUsuariosList(List<Usuarios> usuariosList) {
+        this.usuariosList = usuariosList;
+    }
+
+    @XmlTransient
+    public List<FeProveedores> getFeProveedoresList() {
+        return feProveedoresList;
+    }
+
+    public void setFeProveedoresList(List<FeProveedores> feProveedoresList) {
+        this.feProveedoresList = feProveedoresList;
     }
 
     @Override

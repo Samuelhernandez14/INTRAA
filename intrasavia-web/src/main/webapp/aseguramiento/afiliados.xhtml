@@ -768,7 +768,7 @@
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItem itemLabel="Beneficiario" itemValue="102" />
                                         <f:selectItem itemLabel="Cabeza de Hogar" itemValue="103" />
-                                        <p:ajax event="blur" listener="#{afiliadosBean.marcarBeneficiario()}" update="panelCrear7"/>
+                                        <p:ajax event="itemSelect" listener="#{afiliadosBean.marcarBeneficiario()}" update="panelCrear7"/>
                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>
@@ -1333,6 +1333,7 @@
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItem itemLabel="Beneficiario" itemValue="102" />
                                         <f:selectItem itemLabel="Cabeza de Hogar" itemValue="103" />
+                                        <p:ajax event="itemSelect" listener="#{afiliadosBean.marcarBeneficiario()}" update="panelEditar3"/>
                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>
@@ -1345,7 +1346,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:selectOneMenu id="tipoDocumentoCF" label="Tipo Documento CF" required="false" value="#{afiliadosBean.objeto.maeTipoDocumentoCfId}" 
-                                                     effect="fold" editable="fase" style="width: 170px;" >
+                                                     effect="fold" editable="fase" style="width: 170px;" disabled="#{afiliadosBean.beneficiario}">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaTiposDocumento}" var="TIPO_DOCUMENTOCF" itemValue="#{TIPO_DOCUMENTOCF.id}" itemLabel="#{TIPO_DOCUMENTOCF.nombre}" itemDescription="#{TIPO_DOCUMENTOCF.descripcion}" />
                                     </p:selectOneMenu>
@@ -1355,7 +1356,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="numeroDocumentoCF" label="Número Documento CF" value="#{afiliadosBean.objeto.numeroDocumentoCf}" 
-                                                 size="30" maxlength="45" >
+                                                 size="30" maxlength="45" disabled="#{afiliadosBean.beneficiario}">
                                         <p:keyFilter regEx="/[\d\.]/"/>
                                         <p:ajax event="change" listener="#{afiliadosBean.validarAfiliadoCFExistente()}" update="panelEditar3"/>
                                     </p:inputText>
@@ -2039,26 +2040,6 @@
                 </h:form>
             </p:dialog>
             
-            <p:dialog header="Ver Adjunto" widgetVar="dialogoVerAdjunto" appendTo="@(body)" modal="true" style="overflow: scroll;height: 98vh;" class="responsivefix">
-                <h:form id="frmVerAdjunto" style="width: 99%; table-layout: fixed; margin-left: -2px;">
-                    <p:toolbar>
-                        <f:facet name="left" >
-                            <span title="#{afiliadosBean.objeto.idRecibido}">Id Recibido: #{afiliadosBean.objeto.idRecibido} Tipo: #{afiliadosBean.objeto.tipoStr}</span>
-                        </f:facet>
-                        <f:facet name="right">
-
-                        </f:facet>
-                    </p:toolbar>
-                    <p:commandButton value="Download" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);" icon="pi pi-arrow-down">
-                        <p:fileDownload value="#{afiliadosBean.archivoPDF}" />
-                    </p:commandButton> 
-                    <!--<p:media value="/resources/guide.pdf" width="800px" height="600px" player="pdf" >-->
-                    <p:media value="#{afiliadosBean.archivoPDF}" width="800px" height="600px" player="pdf" >
-                        Su navegador no puede mostrar el pdf, <h:outputLink value="/resources/demo/media/guide.pdf">click</h:outputLink> para descargar el archivo.
-                    </p:media> 
-                </h:form>
-            </p:dialog>
-            
             <!-- componente Carga de Archivos -->
             <p:dialog header="Crear Adjunto" widgetVar="dialogoCrearAdjunto" appendTo="@(body)" modal="true" >
                 <p:scrollPanel mode="native" style="height:500px">
@@ -2069,7 +2050,7 @@
                                         <p:outputLabel value="Tipo Archivo" for="tipoArchivo"/>
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="tipoArchivo" label="Tipo Archivo" required="true" value="#{afiliadosBean.tipoArchivo}" 
+                                    <p:selectOneMenu id="tipoArchivo" label="Tipo Archivo" required="true" value="#{afiliadosBean.adjunto.tipoArchivo}" 
                                                     effect="fold" editable="fase" style="width: 170px;" requiredMessage="Tipo Archivo: Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItem itemLabel="Activación - Afiliaciones" itemValue="1" />
@@ -2092,10 +2073,10 @@
                                         <p:outputLabel value="Fecha de Novedad" for="fechaNovedadArc"/>
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="fechaNovedadArc" label="Fecha de Novedad" required="true" value="#{afiliadosBean.objetoRadicado}"  converter="asegRadicadoNovedadAfiliadoConverter"
+                                    <p:selectOneMenu id="fechaNovedadArc" label="Fecha de Novedad" required="true" value="#{afiliadosBean.adjunto.radicadoNovedadesId}"  converter="asegRadicadoNovedadAfiliadoConverter"
                                                     effect="fold" editable="fase" style="width: 170px;" requiredMessage="Fecha de Novedad : Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                        <f:selectItems value="#{afiliadosBean.listaRadicadoAfiliado}" var="RADICADO_NOVEDAD" itemValue="#{RADICADO_NOVEDAD}" itemLabel="#{RADICADO_NOVEDAD.fechaHoraCrea}" />
+                                        <f:selectItems value="#{afiliadosBean.listaRadicados}" var="RADICADO_NOVEDAD" itemValue="#{RADICADO_NOVEDAD}" itemLabel="#{RADICADO_NOVEDAD.fechaHoraCrea}" />
                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>

@@ -96,14 +96,14 @@ public class GsAfiliados implements Serializable {
     @Size(max = 512)
     @Column(name = "atencion_ubicacion_nombre")
     private String atencionUbicacionNombre;
-    @OneToMany(mappedBy = "gsAfiliadosId")
-    private List<GsSolicitudes> gsSolicitudesList;
     @JoinColumn(name = "residencia_ubicaciones_id", referencedColumnName = "id")
     @ManyToOne
     private Ubicaciones residenciaUbicacionesId;
     @JoinColumn(name = "atencion_ubicaciones_id", referencedColumnName = "id")
     @ManyToOne
     private Ubicaciones atencionUbicacionesId;
+    @OneToMany(mappedBy = "gsAfiliadosId")
+    private List<GsSolicitudes> gsSolicitudesList;
 
     public GsAfiliados() {
     }
@@ -224,15 +224,6 @@ public class GsAfiliados implements Serializable {
         this.atencionUbicacionNombre = atencionUbicacionNombre;
     }
 
-    @XmlTransient
-    public List<GsSolicitudes> getGsSolicitudesList() {
-        return gsSolicitudesList;
-    }
-
-    public void setGsSolicitudesList(List<GsSolicitudes> gsSolicitudesList) {
-        this.gsSolicitudesList = gsSolicitudesList;
-    }
-
     public Ubicaciones getResidenciaUbicacionesId() {
         return residenciaUbicacionesId;
     }
@@ -247,6 +238,15 @@ public class GsAfiliados implements Serializable {
 
     public void setAtencionUbicacionesId(Ubicaciones atencionUbicacionesId) {
         this.atencionUbicacionesId = atencionUbicacionesId;
+    }
+
+    @XmlTransient
+    public List<GsSolicitudes> getGsSolicitudesList() {
+        return gsSolicitudesList;
+    }
+
+    public void setGsSolicitudesList(List<GsSolicitudes> gsSolicitudesList) {
+        this.gsSolicitudesList = gsSolicitudesList;
     }
 
     @Override

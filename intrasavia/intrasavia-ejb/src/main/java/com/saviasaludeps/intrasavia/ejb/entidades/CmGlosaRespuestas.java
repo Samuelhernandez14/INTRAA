@@ -32,7 +32,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Admin}
+ * @author rpalacios
  */
 @Entity
 @Table(name = "cm_glosa_respuestas")
@@ -52,9 +52,6 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "CmGlosaRespuestas.findByTerminalCrea", query = "SELECT c FROM CmGlosaRespuestas c WHERE c.terminalCrea = :terminalCrea")
     , @NamedQuery(name = "CmGlosaRespuestas.findByFechaHoraCrea", query = "SELECT c FROM CmGlosaRespuestas c WHERE c.fechaHoraCrea = :fechaHoraCrea")})
 public class CmGlosaRespuestas implements Serializable {
-
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmGlosaRespuestasId")
-    private List<CmSincronizaciones> cmSincronizacionesList;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -114,14 +111,16 @@ public class CmGlosaRespuestas implements Serializable {
     @Column(name = "fecha_hora_crea")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraCrea;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmGlosaRespuestasId")
-    private List<CmGlosaRespuestaDetalles> cmGlosaRespuestaDetallesList;
     @JoinColumn(name = "cm_conciliaciones_id", referencedColumnName = "id")
     @ManyToOne
     private CmConciliaciones cmConciliacionesId;
     @JoinColumn(name = "cm_facturas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private CmFacturas cmFacturasId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmGlosaRespuestasId")
+    private List<CmGlosaRespuestaDetalles> cmGlosaRespuestaDetallesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmGlosaRespuestasId")
+    private List<CmSincronizaciones> cmSincronizacionesList;
 
     public CmGlosaRespuestas() {
     }
@@ -249,15 +248,6 @@ public class CmGlosaRespuestas implements Serializable {
         this.fechaHoraCrea = fechaHoraCrea;
     }
 
-    @XmlTransient
-    public List<CmGlosaRespuestaDetalles> getCmGlosaRespuestaDetallesList() {
-        return cmGlosaRespuestaDetallesList;
-    }
-
-    public void setCmGlosaRespuestaDetallesList(List<CmGlosaRespuestaDetalles> cmGlosaRespuestaDetallesList) {
-        this.cmGlosaRespuestaDetallesList = cmGlosaRespuestaDetallesList;
-    }
-
     public CmConciliaciones getCmConciliacionesId() {
         return cmConciliacionesId;
     }
@@ -272,6 +262,24 @@ public class CmGlosaRespuestas implements Serializable {
 
     public void setCmFacturasId(CmFacturas cmFacturasId) {
         this.cmFacturasId = cmFacturasId;
+    }
+
+    @XmlTransient
+    public List<CmGlosaRespuestaDetalles> getCmGlosaRespuestaDetallesList() {
+        return cmGlosaRespuestaDetallesList;
+    }
+
+    public void setCmGlosaRespuestaDetallesList(List<CmGlosaRespuestaDetalles> cmGlosaRespuestaDetallesList) {
+        this.cmGlosaRespuestaDetallesList = cmGlosaRespuestaDetallesList;
+    }
+
+    @XmlTransient
+    public List<CmSincronizaciones> getCmSincronizacionesList() {
+        return cmSincronizacionesList;
+    }
+
+    public void setCmSincronizacionesList(List<CmSincronizaciones> cmSincronizacionesList) {
+        this.cmSincronizacionesList = cmSincronizacionesList;
     }
 
     @Override
@@ -297,15 +305,6 @@ public class CmGlosaRespuestas implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.CmGlosaRespuestas[ id=" + id + " ]";
-    }
-
-    @XmlTransient
-    public List<CmSincronizaciones> getCmSincronizacionesList() {
-        return cmSincronizacionesList;
-    }
-
-    public void setCmSincronizacionesList(List<CmSincronizaciones> cmSincronizacionesList) {
-        this.cmSincronizacionesList = cmSincronizacionesList;
     }
     
 }

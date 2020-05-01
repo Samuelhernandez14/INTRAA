@@ -11,8 +11,6 @@ import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -20,46 +18,47 @@ import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
+import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author jyperez
+ * @author rpalacios
  */
 @Entity
 @Table(name = "cnt_prestador_sedes")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "CntPrestadorSedes.findAll", query = "SELECT c FROM CntPrestadorSedes c"),
-    @NamedQuery(name = "CntPrestadorSedes.findById", query = "SELECT c FROM CntPrestadorSedes c WHERE c.id = :id"),
-    @NamedQuery(name = "CntPrestadorSedes.findByMunicipioDivipola", query = "SELECT c FROM CntPrestadorSedes c WHERE c.municipioDivipola = :municipioDivipola"),
-    @NamedQuery(name = "CntPrestadorSedes.findByCodigoPrestador", query = "SELECT c FROM CntPrestadorSedes c WHERE c.codigoPrestador = :codigoPrestador"),
-    @NamedQuery(name = "CntPrestadorSedes.findByDireccion", query = "SELECT c FROM CntPrestadorSedes c WHERE c.direccion = :direccion"),
-    @NamedQuery(name = "CntPrestadorSedes.findByNombreSede", query = "SELECT c FROM CntPrestadorSedes c WHERE c.nombreSede = :nombreSede"),
-    @NamedQuery(name = "CntPrestadorSedes.findByCodigoSede", query = "SELECT c FROM CntPrestadorSedes c WHERE c.codigoSede = :codigoSede"),
-    @NamedQuery(name = "CntPrestadorSedes.findByCodigoHabilitacionSede", query = "SELECT c FROM CntPrestadorSedes c WHERE c.codigoHabilitacionSede = :codigoHabilitacionSede"),
-    @NamedQuery(name = "CntPrestadorSedes.findByZonaPrecedencia", query = "SELECT c FROM CntPrestadorSedes c WHERE c.zonaPrecedencia = :zonaPrecedencia"),
-    @NamedQuery(name = "CntPrestadorSedes.findByEstadoSede", query = "SELECT c FROM CntPrestadorSedes c WHERE c.estadoSede = :estadoSede"),
-    @NamedQuery(name = "CntPrestadorSedes.findByNivelAtencion", query = "SELECT c FROM CntPrestadorSedes c WHERE c.nivelAtencion = :nivelAtencion"),
-    @NamedQuery(name = "CntPrestadorSedes.findByClasePrestador", query = "SELECT c FROM CntPrestadorSedes c WHERE c.clasePrestador = :clasePrestador"),
-    @NamedQuery(name = "CntPrestadorSedes.findByDescMunicipio", query = "SELECT c FROM CntPrestadorSedes c WHERE c.descMunicipio = :descMunicipio"),
-    @NamedQuery(name = "CntPrestadorSedes.findByDescDepartamento", query = "SELECT c FROM CntPrestadorSedes c WHERE c.descDepartamento = :descDepartamento"),
-    @NamedQuery(name = "CntPrestadorSedes.findByDescZonaPrecedencia", query = "SELECT c FROM CntPrestadorSedes c WHERE c.descZonaPrecedencia = :descZonaPrecedencia"),
-    @NamedQuery(name = "CntPrestadorSedes.findByDescEstadoSede", query = "SELECT c FROM CntPrestadorSedes c WHERE c.descEstadoSede = :descEstadoSede"),
-    @NamedQuery(name = "CntPrestadorSedes.findByDescNivelAtencion", query = "SELECT c FROM CntPrestadorSedes c WHERE c.descNivelAtencion = :descNivelAtencion"),
-    @NamedQuery(name = "CntPrestadorSedes.findByDescClasePrestador", query = "SELECT c FROM CntPrestadorSedes c WHERE c.descClasePrestador = :descClasePrestador"),
-    @NamedQuery(name = "CntPrestadorSedes.findByFax", query = "SELECT c FROM CntPrestadorSedes c WHERE c.fax = :fax"),
-    @NamedQuery(name = "CntPrestadorSedes.findByTelefonoCitas", query = "SELECT c FROM CntPrestadorSedes c WHERE c.telefonoCitas = :telefonoCitas"),
-    @NamedQuery(name = "CntPrestadorSedes.findByCorreoElectronico", query = "SELECT c FROM CntPrestadorSedes c WHERE c.correoElectronico = :correoElectronico"),
-    @NamedQuery(name = "CntPrestadorSedes.findByTelefonoAdministrativo", query = "SELECT c FROM CntPrestadorSedes c WHERE c.telefonoAdministrativo = :telefonoAdministrativo")})
+    @NamedQuery(name = "CntPrestadorSedes.findAll", query = "SELECT c FROM CntPrestadorSedes c")
+    , @NamedQuery(name = "CntPrestadorSedes.findById", query = "SELECT c FROM CntPrestadorSedes c WHERE c.id = :id")
+    , @NamedQuery(name = "CntPrestadorSedes.findByMunicipioDivipola", query = "SELECT c FROM CntPrestadorSedes c WHERE c.municipioDivipola = :municipioDivipola")
+    , @NamedQuery(name = "CntPrestadorSedes.findByCodigoPrestador", query = "SELECT c FROM CntPrestadorSedes c WHERE c.codigoPrestador = :codigoPrestador")
+    , @NamedQuery(name = "CntPrestadorSedes.findByDireccion", query = "SELECT c FROM CntPrestadorSedes c WHERE c.direccion = :direccion")
+    , @NamedQuery(name = "CntPrestadorSedes.findByNombreSede", query = "SELECT c FROM CntPrestadorSedes c WHERE c.nombreSede = :nombreSede")
+    , @NamedQuery(name = "CntPrestadorSedes.findByCodigoSede", query = "SELECT c FROM CntPrestadorSedes c WHERE c.codigoSede = :codigoSede")
+    , @NamedQuery(name = "CntPrestadorSedes.findByCodigoHabilitacionSede", query = "SELECT c FROM CntPrestadorSedes c WHERE c.codigoHabilitacionSede = :codigoHabilitacionSede")
+    , @NamedQuery(name = "CntPrestadorSedes.findByZonaPrecedencia", query = "SELECT c FROM CntPrestadorSedes c WHERE c.zonaPrecedencia = :zonaPrecedencia")
+    , @NamedQuery(name = "CntPrestadorSedes.findByEstadoSede", query = "SELECT c FROM CntPrestadorSedes c WHERE c.estadoSede = :estadoSede")
+    , @NamedQuery(name = "CntPrestadorSedes.findByNivelAtencion", query = "SELECT c FROM CntPrestadorSedes c WHERE c.nivelAtencion = :nivelAtencion")
+    , @NamedQuery(name = "CntPrestadorSedes.findByClasePrestador", query = "SELECT c FROM CntPrestadorSedes c WHERE c.clasePrestador = :clasePrestador")
+    , @NamedQuery(name = "CntPrestadorSedes.findByDescMunicipio", query = "SELECT c FROM CntPrestadorSedes c WHERE c.descMunicipio = :descMunicipio")
+    , @NamedQuery(name = "CntPrestadorSedes.findByDescDepartamento", query = "SELECT c FROM CntPrestadorSedes c WHERE c.descDepartamento = :descDepartamento")
+    , @NamedQuery(name = "CntPrestadorSedes.findByDescZonaPrecedencia", query = "SELECT c FROM CntPrestadorSedes c WHERE c.descZonaPrecedencia = :descZonaPrecedencia")
+    , @NamedQuery(name = "CntPrestadorSedes.findByDescEstadoSede", query = "SELECT c FROM CntPrestadorSedes c WHERE c.descEstadoSede = :descEstadoSede")
+    , @NamedQuery(name = "CntPrestadorSedes.findByDescNivelAtencion", query = "SELECT c FROM CntPrestadorSedes c WHERE c.descNivelAtencion = :descNivelAtencion")
+    , @NamedQuery(name = "CntPrestadorSedes.findByDescClasePrestador", query = "SELECT c FROM CntPrestadorSedes c WHERE c.descClasePrestador = :descClasePrestador")
+    , @NamedQuery(name = "CntPrestadorSedes.findByFax", query = "SELECT c FROM CntPrestadorSedes c WHERE c.fax = :fax")
+    , @NamedQuery(name = "CntPrestadorSedes.findByTelefonoCitas", query = "SELECT c FROM CntPrestadorSedes c WHERE c.telefonoCitas = :telefonoCitas")
+    , @NamedQuery(name = "CntPrestadorSedes.findByCorreoElectronico", query = "SELECT c FROM CntPrestadorSedes c WHERE c.correoElectronico = :correoElectronico")
+    , @NamedQuery(name = "CntPrestadorSedes.findByTelefonoAdministrativo", query = "SELECT c FROM CntPrestadorSedes c WHERE c.telefonoAdministrativo = :telefonoAdministrativo")})
 public class CntPrestadorSedes implements Serializable {
 
     private static final long serialVersionUID = 1L;
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Basic(optional = false)
+    @NotNull
     @Column(name = "id")
     private Integer id;
     @Size(max = 8)
@@ -123,15 +122,15 @@ public class CntPrestadorSedes implements Serializable {
     @Size(max = 50)
     @Column(name = "telefono_administrativo")
     private String telefonoAdministrativo;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cntPrestadorSedesId")
-    private List<AsegPortabilidad> asegPortabilidadList;
+    @JoinColumn(name = "cnt_prestadores_id", referencedColumnName = "id")
+    @ManyToOne(optional = false)
+    private CntPrestadores cntPrestadoresId;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "primariaCntPrestadorSedesId")
     private List<AsegAfiliados> asegAfiliadosList;
     @OneToMany(mappedBy = "portabilidadCntPrestadorSedesId")
     private List<AsegAfiliados> asegAfiliadosList1;
-    @JoinColumn(name = "cnt_prestadores_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
-    private CntPrestadores cntPrestadoresId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cntPrestadorSedesId")
+    private List<AsegPortabilidad> asegPortabilidadList;
 
     public CntPrestadorSedes() {
     }
@@ -308,13 +307,12 @@ public class CntPrestadorSedes implements Serializable {
         this.telefonoAdministrativo = telefonoAdministrativo;
     }
 
-    @XmlTransient
-    public List<AsegPortabilidad> getAsegPortabilidadList() {
-        return asegPortabilidadList;
+    public CntPrestadores getCntPrestadoresId() {
+        return cntPrestadoresId;
     }
 
-    public void setAsegPortabilidadList(List<AsegPortabilidad> asegPortabilidadList) {
-        this.asegPortabilidadList = asegPortabilidadList;
+    public void setCntPrestadoresId(CntPrestadores cntPrestadoresId) {
+        this.cntPrestadoresId = cntPrestadoresId;
     }
 
     @XmlTransient
@@ -335,12 +333,13 @@ public class CntPrestadorSedes implements Serializable {
         this.asegAfiliadosList1 = asegAfiliadosList1;
     }
 
-    public CntPrestadores getCntPrestadoresId() {
-        return cntPrestadoresId;
+    @XmlTransient
+    public List<AsegPortabilidad> getAsegPortabilidadList() {
+        return asegPortabilidadList;
     }
 
-    public void setCntPrestadoresId(CntPrestadores cntPrestadoresId) {
-        this.cntPrestadoresId = cntPrestadoresId;
+    public void setAsegPortabilidadList(List<AsegPortabilidad> asegPortabilidadList) {
+        this.asegPortabilidadList = asegPortabilidadList;
     }
 
     @Override

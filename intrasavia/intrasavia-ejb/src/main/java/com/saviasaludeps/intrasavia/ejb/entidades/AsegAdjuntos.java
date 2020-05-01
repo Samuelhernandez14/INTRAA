@@ -26,21 +26,22 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author jyperez
+ * @author rpalacios
  */
 @Entity
 @Table(name = "aseg_adjuntos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "AsegAdjuntos.findAll", query = "SELECT a FROM AsegAdjuntos a"),
-    @NamedQuery(name = "AsegAdjuntos.findById", query = "SELECT a FROM AsegAdjuntos a WHERE a.id = :id"),
-    @NamedQuery(name = "AsegAdjuntos.findByTipoArchivo", query = "SELECT a FROM AsegAdjuntos a WHERE a.tipoArchivo = :tipoArchivo"),
-    @NamedQuery(name = "AsegAdjuntos.findByNombreArchivo", query = "SELECT a FROM AsegAdjuntos a WHERE a.nombreArchivo = :nombreArchivo"),
-    @NamedQuery(name = "AsegAdjuntos.findByRuta", query = "SELECT a FROM AsegAdjuntos a WHERE a.ruta = :ruta"),
-    @NamedQuery(name = "AsegAdjuntos.findByObservacion", query = "SELECT a FROM AsegAdjuntos a WHERE a.observacion = :observacion"),
-    @NamedQuery(name = "AsegAdjuntos.findByUsuarioCrea", query = "SELECT a FROM AsegAdjuntos a WHERE a.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "AsegAdjuntos.findByFechaHoraCrea", query = "SELECT a FROM AsegAdjuntos a WHERE a.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "AsegAdjuntos.findByTerminalCrea", query = "SELECT a FROM AsegAdjuntos a WHERE a.terminalCrea = :terminalCrea")})
+    @NamedQuery(name = "AsegAdjuntos.findAll", query = "SELECT a FROM AsegAdjuntos a")
+    , @NamedQuery(name = "AsegAdjuntos.findById", query = "SELECT a FROM AsegAdjuntos a WHERE a.id = :id")
+    , @NamedQuery(name = "AsegAdjuntos.findByTipoArchivo", query = "SELECT a FROM AsegAdjuntos a WHERE a.tipoArchivo = :tipoArchivo")
+    , @NamedQuery(name = "AsegAdjuntos.findByNombreArchivo", query = "SELECT a FROM AsegAdjuntos a WHERE a.nombreArchivo = :nombreArchivo")
+    , @NamedQuery(name = "AsegAdjuntos.findByRuta", query = "SELECT a FROM AsegAdjuntos a WHERE a.ruta = :ruta")
+    , @NamedQuery(name = "AsegAdjuntos.findByArchivo", query = "SELECT a FROM AsegAdjuntos a WHERE a.archivo = :archivo")
+    , @NamedQuery(name = "AsegAdjuntos.findByObservacion", query = "SELECT a FROM AsegAdjuntos a WHERE a.observacion = :observacion")
+    , @NamedQuery(name = "AsegAdjuntos.findByUsuarioCrea", query = "SELECT a FROM AsegAdjuntos a WHERE a.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "AsegAdjuntos.findByFechaHoraCrea", query = "SELECT a FROM AsegAdjuntos a WHERE a.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "AsegAdjuntos.findByTerminalCrea", query = "SELECT a FROM AsegAdjuntos a WHERE a.terminalCrea = :terminalCrea")})
 public class AsegAdjuntos implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -87,7 +88,7 @@ public class AsegAdjuntos implements Serializable {
     @Column(name = "terminal_crea")
     private String terminalCrea;
     @JoinColumn(name = "radicado_novedades_id", referencedColumnName = "id")
-    @ManyToOne
+    @ManyToOne(optional = false)
     private AsegRadicadoNovedades radicadoNovedadesId;
 
     public AsegAdjuntos() {

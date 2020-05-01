@@ -32,93 +32,82 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author jyperez
+ * @author rpalacios
  */
 @Entity
 @Table(name = "aseg_afiliados")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "AsegAfiliados.findAll", query = "SELECT a FROM AsegAfiliados a"),
-    @NamedQuery(name = "AsegAfiliados.findById", query = "SELECT a FROM AsegAfiliados a WHERE a.id = :id"),
-    @NamedQuery(name = "AsegAfiliados.findByIdAfiliado", query = "SELECT a FROM AsegAfiliados a WHERE a.idAfiliado = :idAfiliado"),
-    @NamedQuery(name = "AsegAfiliados.findBySerialBdua", query = "SELECT a FROM AsegAfiliados a WHERE a.serialBdua = :serialBdua"),
-    @NamedQuery(name = "AsegAfiliados.findByRegistroBdua", query = "SELECT a FROM AsegAfiliados a WHERE a.registroBdua = :registroBdua"),
-    @NamedQuery(name = "AsegAfiliados.findByPrimerNombre", query = "SELECT a FROM AsegAfiliados a WHERE a.primerNombre = :primerNombre"),
-    @NamedQuery(name = "AsegAfiliados.findBySegundoNombre", query = "SELECT a FROM AsegAfiliados a WHERE a.segundoNombre = :segundoNombre"),
-    @NamedQuery(name = "AsegAfiliados.findByPrimerApellido", query = "SELECT a FROM AsegAfiliados a WHERE a.primerApellido = :primerApellido"),
-    @NamedQuery(name = "AsegAfiliados.findBySegundoApellido", query = "SELECT a FROM AsegAfiliados a WHERE a.segundoApellido = :segundoApellido"),
-    @NamedQuery(name = "AsegAfiliados.findByFechaNacimiento", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaNacimiento = :fechaNacimiento"),
-    @NamedQuery(name = "AsegAfiliados.findByGenero", query = "SELECT a FROM AsegAfiliados a WHERE a.genero = :genero"),
-    @NamedQuery(name = "AsegAfiliados.findByFechaExpedicionCedula", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaExpedicionCedula = :fechaExpedicionCedula"),
-    @NamedQuery(name = "AsegAfiliados.findByMaeTipoDocumentoId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeTipoDocumentoId = :maeTipoDocumentoId"),
-    @NamedQuery(name = "AsegAfiliados.findByNumeroDocumento", query = "SELECT a FROM AsegAfiliados a WHERE a.numeroDocumento = :numeroDocumento"),
-    @NamedQuery(name = "AsegAfiliados.findByMaeTipoDocumentoCfId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeTipoDocumentoCfId = :maeTipoDocumentoCfId"),
-    @NamedQuery(name = "AsegAfiliados.findByNumeroDocumentoCf", query = "SELECT a FROM AsegAfiliados a WHERE a.numeroDocumentoCf = :numeroDocumentoCf"),
-    @NamedQuery(name = "AsegAfiliados.findByFechaAfiliacionSgsss", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaAfiliacionSgsss = :fechaAfiliacionSgsss"),
-    @NamedQuery(name = "AsegAfiliados.findByFechaAfiliacionEps", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaAfiliacionEps = :fechaAfiliacionEps"),
-    @NamedQuery(name = "AsegAfiliados.findByAfiliacionLegalizada", query = "SELECT a FROM AsegAfiliados a WHERE a.afiliacionLegalizada = :afiliacionLegalizada"),
-    @NamedQuery(name = "AsegAfiliados.findByFechaEgresoEps", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaEgresoEps = :fechaEgresoEps"),
-    @NamedQuery(name = "AsegAfiliados.findByFechaCambioEstadoEps", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaCambioEstadoEps = :fechaCambioEstadoEps"),
-    @NamedQuery(name = "AsegAfiliados.findByTipoBeneficiario", query = "SELECT a FROM AsegAfiliados a WHERE a.tipoBeneficiario = :tipoBeneficiario"),
-    @NamedQuery(name = "AsegAfiliados.findByMaeEstadoAfiliacionId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeEstadoAfiliacionId = :maeEstadoAfiliacionId"),
-    @NamedQuery(name = "AsegAfiliados.findByMaeOrigenAfiliadoId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeOrigenAfiliadoId = :maeOrigenAfiliadoId"),
-    @NamedQuery(name = "AsegAfiliados.findByParentescoCotizante", query = "SELECT a FROM AsegAfiliados a WHERE a.parentescoCotizante = :parentescoCotizante"),
-    @NamedQuery(name = "AsegAfiliados.findByAutorizaEnvioSms", query = "SELECT a FROM AsegAfiliados a WHERE a.autorizaEnvioSms = :autorizaEnvioSms"),
-    @NamedQuery(name = "AsegAfiliados.findByAutorizaEnvioEmail", query = "SELECT a FROM AsegAfiliados a WHERE a.autorizaEnvioEmail = :autorizaEnvioEmail"),
-    @NamedQuery(name = "AsegAfiliados.findByTelefonoFijo", query = "SELECT a FROM AsegAfiliados a WHERE a.telefonoFijo = :telefonoFijo"),
-    @NamedQuery(name = "AsegAfiliados.findByTelefonoMovil", query = "SELECT a FROM AsegAfiliados a WHERE a.telefonoMovil = :telefonoMovil"),
-    @NamedQuery(name = "AsegAfiliados.findByEmail", query = "SELECT a FROM AsegAfiliados a WHERE a.email = :email"),
-    @NamedQuery(name = "AsegAfiliados.findByZona", query = "SELECT a FROM AsegAfiliados a WHERE a.zona = :zona"),
-    @NamedQuery(name = "AsegAfiliados.findByDireccionResidencia", query = "SELECT a FROM AsegAfiliados a WHERE a.direccionResidencia = :direccionResidencia"),
-    @NamedQuery(name = "AsegAfiliados.findByBarrio", query = "SELECT a FROM AsegAfiliados a WHERE a.barrio = :barrio"),
-    @NamedQuery(name = "AsegAfiliados.findByRegimen", query = "SELECT a FROM AsegAfiliados a WHERE a.regimen = :regimen"),
-    @NamedQuery(name = "AsegAfiliados.findByNivelSisben", query = "SELECT a FROM AsegAfiliados a WHERE a.nivelSisben = :nivelSisben"),
-    @NamedQuery(name = "AsegAfiliados.findByPuntajeSisben", query = "SELECT a FROM AsegAfiliados a WHERE a.puntajeSisben = :puntajeSisben"),
-    @NamedQuery(name = "AsegAfiliados.findByFichaSisben", query = "SELECT a FROM AsegAfiliados a WHERE a.fichaSisben = :fichaSisben"),
-    @NamedQuery(name = "AsegAfiliados.findByFechaSisben", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaSisben = :fechaSisben"),
-    @NamedQuery(name = "AsegAfiliados.findByCategoriaIbc", query = "SELECT a FROM AsegAfiliados a WHERE a.categoriaIbc = :categoriaIbc"),
-    @NamedQuery(name = "AsegAfiliados.findByTienePortabilidad", query = "SELECT a FROM AsegAfiliados a WHERE a.tienePortabilidad = :tienePortabilidad"),
-    @NamedQuery(name = "AsegAfiliados.findByFechaPortabilidad", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaPortabilidad = :fechaPortabilidad"),
-    @NamedQuery(name = "AsegAfiliados.findByTipoCotizante", query = "SELECT a FROM AsegAfiliados a WHERE a.tipoCotizante = :tipoCotizante"),
-    @NamedQuery(name = "AsegAfiliados.findByDiscapacidad", query = "SELECT a FROM AsegAfiliados a WHERE a.discapacidad = :discapacidad"),
-    @NamedQuery(name = "AsegAfiliados.findByTipoDiscapacidad", query = "SELECT a FROM AsegAfiliados a WHERE a.tipoDiscapacidad = :tipoDiscapacidad"),
-    @NamedQuery(name = "AsegAfiliados.findByCondicionDiscapacidad", query = "SELECT a FROM AsegAfiliados a WHERE a.condicionDiscapacidad = :condicionDiscapacidad"),
-    @NamedQuery(name = "AsegAfiliados.findByFechaIniciodiscapacidad", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaIniciodiscapacidad = :fechaIniciodiscapacidad"),
-    @NamedQuery(name = "AsegAfiliados.findByFechaFinDiscapacidad", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaFinDiscapacidad = :fechaFinDiscapacidad"),
-    @NamedQuery(name = "AsegAfiliados.findByMaeGrupoPoblacionalId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeGrupoPoblacionalId = :maeGrupoPoblacionalId"),
-    @NamedQuery(name = "AsegAfiliados.findByVictima", query = "SELECT a FROM AsegAfiliados a WHERE a.victima = :victima"),
-    @NamedQuery(name = "AsegAfiliados.findByEtnia", query = "SELECT a FROM AsegAfiliados a WHERE a.etnia = :etnia"),
-    @NamedQuery(name = "AsegAfiliados.findByMaeCausaNovedadId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeCausaNovedadId = :maeCausaNovedadId"),
-    @NamedQuery(name = "AsegAfiliados.findByFechaReactivacion", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaReactivacion = :fechaReactivacion"),
-    @NamedQuery(name = "AsegAfiliados.findByEstadoCivil", query = "SELECT a FROM AsegAfiliados a WHERE a.estadoCivil = :estadoCivil"),
-    @NamedQuery(name = "AsegAfiliados.findByFechaMovilidad", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaMovilidad = :fechaMovilidad"),
-    @NamedQuery(name = "AsegAfiliados.findByModeloLiquidacion", query = "SELECT a FROM AsegAfiliados a WHERE a.modeloLiquidacion = :modeloLiquidacion"),
-    @NamedQuery(name = "AsegAfiliados.findByMaeTipoDocumentoAportanteId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeTipoDocumentoAportanteId = :maeTipoDocumentoAportanteId"),
-    @NamedQuery(name = "AsegAfiliados.findByNumeroDocumentoAportante", query = "SELECT a FROM AsegAfiliados a WHERE a.numeroDocumentoAportante = :numeroDocumentoAportante"),
-    @NamedQuery(name = "AsegAfiliados.findByMaeActividadEconomicaId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeActividadEconomicaId = :maeActividadEconomicaId"),
-    @NamedQuery(name = "AsegAfiliados.findByMaeArlId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeArlId = :maeArlId"),
-    @NamedQuery(name = "AsegAfiliados.findByMaeAfpId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeAfpId = :maeAfpId"),
-    @NamedQuery(name = "AsegAfiliados.findByMaeCajaCompensacionId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeCajaCompensacionId = :maeCajaCompensacionId"),
-    @NamedQuery(name = "AsegAfiliados.findBySincronizado", query = "SELECT a FROM AsegAfiliados a WHERE a.sincronizado = :sincronizado"),
-    @NamedQuery(name = "AsegAfiliados.findByObservacion", query = "SELECT a FROM AsegAfiliados a WHERE a.observacion = :observacion"),
-    @NamedQuery(name = "AsegAfiliados.findByUsuarioCrea", query = "SELECT a FROM AsegAfiliados a WHERE a.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "AsegAfiliados.findByFechaHoraCrea", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "AsegAfiliados.findByTerminalCrea", query = "SELECT a FROM AsegAfiliados a WHERE a.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "AsegAfiliados.findByUsuarioModifica", query = "SELECT a FROM AsegAfiliados a WHERE a.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "AsegAfiliados.findByFechaHoraModifica", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaHoraModifica = :fechaHoraModifica"),
-    @NamedQuery(name = "AsegAfiliados.findByTerminalModifica", query = "SELECT a FROM AsegAfiliados a WHERE a.terminalModifica = :terminalModifica")})
+    @NamedQuery(name = "AsegAfiliados.findAll", query = "SELECT a FROM AsegAfiliados a")
+    , @NamedQuery(name = "AsegAfiliados.findById", query = "SELECT a FROM AsegAfiliados a WHERE a.id = :id")
+    , @NamedQuery(name = "AsegAfiliados.findByIdAfiliado", query = "SELECT a FROM AsegAfiliados a WHERE a.idAfiliado = :idAfiliado")
+    , @NamedQuery(name = "AsegAfiliados.findBySerialBdua", query = "SELECT a FROM AsegAfiliados a WHERE a.serialBdua = :serialBdua")
+    , @NamedQuery(name = "AsegAfiliados.findByRegistroBdua", query = "SELECT a FROM AsegAfiliados a WHERE a.registroBdua = :registroBdua")
+    , @NamedQuery(name = "AsegAfiliados.findByPrimerNombre", query = "SELECT a FROM AsegAfiliados a WHERE a.primerNombre = :primerNombre")
+    , @NamedQuery(name = "AsegAfiliados.findBySegundoNombre", query = "SELECT a FROM AsegAfiliados a WHERE a.segundoNombre = :segundoNombre")
+    , @NamedQuery(name = "AsegAfiliados.findByPrimerApellido", query = "SELECT a FROM AsegAfiliados a WHERE a.primerApellido = :primerApellido")
+    , @NamedQuery(name = "AsegAfiliados.findBySegundoApellido", query = "SELECT a FROM AsegAfiliados a WHERE a.segundoApellido = :segundoApellido")
+    , @NamedQuery(name = "AsegAfiliados.findByFechaNacimiento", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaNacimiento = :fechaNacimiento")
+    , @NamedQuery(name = "AsegAfiliados.findByGenero", query = "SELECT a FROM AsegAfiliados a WHERE a.genero = :genero")
+    , @NamedQuery(name = "AsegAfiliados.findByFechaExpedicionCedula", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaExpedicionCedula = :fechaExpedicionCedula")
+    , @NamedQuery(name = "AsegAfiliados.findByMaeTipoDocumentoId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeTipoDocumentoId = :maeTipoDocumentoId")
+    , @NamedQuery(name = "AsegAfiliados.findByNumeroDocumento", query = "SELECT a FROM AsegAfiliados a WHERE a.numeroDocumento = :numeroDocumento")
+    , @NamedQuery(name = "AsegAfiliados.findByMaeTipoDocumentoCfId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeTipoDocumentoCfId = :maeTipoDocumentoCfId")
+    , @NamedQuery(name = "AsegAfiliados.findByNumeroDocumentoCf", query = "SELECT a FROM AsegAfiliados a WHERE a.numeroDocumentoCf = :numeroDocumentoCf")
+    , @NamedQuery(name = "AsegAfiliados.findByFechaAfiliacionSgsss", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaAfiliacionSgsss = :fechaAfiliacionSgsss")
+    , @NamedQuery(name = "AsegAfiliados.findByFechaAfiliacionEps", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaAfiliacionEps = :fechaAfiliacionEps")
+    , @NamedQuery(name = "AsegAfiliados.findByAfiliacionLegalizada", query = "SELECT a FROM AsegAfiliados a WHERE a.afiliacionLegalizada = :afiliacionLegalizada")
+    , @NamedQuery(name = "AsegAfiliados.findByFechaEgresoEps", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaEgresoEps = :fechaEgresoEps")
+    , @NamedQuery(name = "AsegAfiliados.findByFechaCambioEstadoEps", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaCambioEstadoEps = :fechaCambioEstadoEps")
+    , @NamedQuery(name = "AsegAfiliados.findByTipoBeneficiario", query = "SELECT a FROM AsegAfiliados a WHERE a.tipoBeneficiario = :tipoBeneficiario")
+    , @NamedQuery(name = "AsegAfiliados.findByMaeEstadoAfiliacionId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeEstadoAfiliacionId = :maeEstadoAfiliacionId")
+    , @NamedQuery(name = "AsegAfiliados.findByMaeOrigenAfiliadoId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeOrigenAfiliadoId = :maeOrigenAfiliadoId")
+    , @NamedQuery(name = "AsegAfiliados.findByParentescoCotizante", query = "SELECT a FROM AsegAfiliados a WHERE a.parentescoCotizante = :parentescoCotizante")
+    , @NamedQuery(name = "AsegAfiliados.findByAutorizaEnvioSms", query = "SELECT a FROM AsegAfiliados a WHERE a.autorizaEnvioSms = :autorizaEnvioSms")
+    , @NamedQuery(name = "AsegAfiliados.findByAutorizaEnvioEmail", query = "SELECT a FROM AsegAfiliados a WHERE a.autorizaEnvioEmail = :autorizaEnvioEmail")
+    , @NamedQuery(name = "AsegAfiliados.findByTelefonoFijo", query = "SELECT a FROM AsegAfiliados a WHERE a.telefonoFijo = :telefonoFijo")
+    , @NamedQuery(name = "AsegAfiliados.findByTelefonoMovil", query = "SELECT a FROM AsegAfiliados a WHERE a.telefonoMovil = :telefonoMovil")
+    , @NamedQuery(name = "AsegAfiliados.findByEmail", query = "SELECT a FROM AsegAfiliados a WHERE a.email = :email")
+    , @NamedQuery(name = "AsegAfiliados.findByZona", query = "SELECT a FROM AsegAfiliados a WHERE a.zona = :zona")
+    , @NamedQuery(name = "AsegAfiliados.findByDireccionResidencia", query = "SELECT a FROM AsegAfiliados a WHERE a.direccionResidencia = :direccionResidencia")
+    , @NamedQuery(name = "AsegAfiliados.findByBarrio", query = "SELECT a FROM AsegAfiliados a WHERE a.barrio = :barrio")
+    , @NamedQuery(name = "AsegAfiliados.findByRegimen", query = "SELECT a FROM AsegAfiliados a WHERE a.regimen = :regimen")
+    , @NamedQuery(name = "AsegAfiliados.findByNivelSisben", query = "SELECT a FROM AsegAfiliados a WHERE a.nivelSisben = :nivelSisben")
+    , @NamedQuery(name = "AsegAfiliados.findByPuntajeSisben", query = "SELECT a FROM AsegAfiliados a WHERE a.puntajeSisben = :puntajeSisben")
+    , @NamedQuery(name = "AsegAfiliados.findByFichaSisben", query = "SELECT a FROM AsegAfiliados a WHERE a.fichaSisben = :fichaSisben")
+    , @NamedQuery(name = "AsegAfiliados.findByFechaSisben", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaSisben = :fechaSisben")
+    , @NamedQuery(name = "AsegAfiliados.findByCategoriaIbc", query = "SELECT a FROM AsegAfiliados a WHERE a.categoriaIbc = :categoriaIbc")
+    , @NamedQuery(name = "AsegAfiliados.findByTienePortabilidad", query = "SELECT a FROM AsegAfiliados a WHERE a.tienePortabilidad = :tienePortabilidad")
+    , @NamedQuery(name = "AsegAfiliados.findByFechaPortabilidad", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaPortabilidad = :fechaPortabilidad")
+    , @NamedQuery(name = "AsegAfiliados.findByTipoCotizante", query = "SELECT a FROM AsegAfiliados a WHERE a.tipoCotizante = :tipoCotizante")
+    , @NamedQuery(name = "AsegAfiliados.findByDiscapacidad", query = "SELECT a FROM AsegAfiliados a WHERE a.discapacidad = :discapacidad")
+    , @NamedQuery(name = "AsegAfiliados.findByTipoDiscapacidad", query = "SELECT a FROM AsegAfiliados a WHERE a.tipoDiscapacidad = :tipoDiscapacidad")
+    , @NamedQuery(name = "AsegAfiliados.findByCondicionDiscapacidad", query = "SELECT a FROM AsegAfiliados a WHERE a.condicionDiscapacidad = :condicionDiscapacidad")
+    , @NamedQuery(name = "AsegAfiliados.findByFechaIniciodiscapacidad", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaIniciodiscapacidad = :fechaIniciodiscapacidad")
+    , @NamedQuery(name = "AsegAfiliados.findByFechaFinDiscapacidad", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaFinDiscapacidad = :fechaFinDiscapacidad")
+    , @NamedQuery(name = "AsegAfiliados.findByMaeGrupoPoblacionalId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeGrupoPoblacionalId = :maeGrupoPoblacionalId")
+    , @NamedQuery(name = "AsegAfiliados.findByVictima", query = "SELECT a FROM AsegAfiliados a WHERE a.victima = :victima")
+    , @NamedQuery(name = "AsegAfiliados.findByEtnia", query = "SELECT a FROM AsegAfiliados a WHERE a.etnia = :etnia")
+    , @NamedQuery(name = "AsegAfiliados.findByMaeCausaNovedadId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeCausaNovedadId = :maeCausaNovedadId")
+    , @NamedQuery(name = "AsegAfiliados.findByFechaReactivacion", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaReactivacion = :fechaReactivacion")
+    , @NamedQuery(name = "AsegAfiliados.findByEstadoCivil", query = "SELECT a FROM AsegAfiliados a WHERE a.estadoCivil = :estadoCivil")
+    , @NamedQuery(name = "AsegAfiliados.findByFechaMovilidad", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaMovilidad = :fechaMovilidad")
+    , @NamedQuery(name = "AsegAfiliados.findByModeloLiquidacion", query = "SELECT a FROM AsegAfiliados a WHERE a.modeloLiquidacion = :modeloLiquidacion")
+    , @NamedQuery(name = "AsegAfiliados.findByMaeTipoDocumentoAportanteId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeTipoDocumentoAportanteId = :maeTipoDocumentoAportanteId")
+    , @NamedQuery(name = "AsegAfiliados.findByNumeroDocumentoAportante", query = "SELECT a FROM AsegAfiliados a WHERE a.numeroDocumentoAportante = :numeroDocumentoAportante")
+    , @NamedQuery(name = "AsegAfiliados.findByMaeActividadEconomicaId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeActividadEconomicaId = :maeActividadEconomicaId")
+    , @NamedQuery(name = "AsegAfiliados.findByMaeArlId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeArlId = :maeArlId")
+    , @NamedQuery(name = "AsegAfiliados.findByMaeAfpId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeAfpId = :maeAfpId")
+    , @NamedQuery(name = "AsegAfiliados.findByMaeCajaCompensacionId", query = "SELECT a FROM AsegAfiliados a WHERE a.maeCajaCompensacionId = :maeCajaCompensacionId")
+    , @NamedQuery(name = "AsegAfiliados.findBySincronizado", query = "SELECT a FROM AsegAfiliados a WHERE a.sincronizado = :sincronizado")
+    , @NamedQuery(name = "AsegAfiliados.findByObservacion", query = "SELECT a FROM AsegAfiliados a WHERE a.observacion = :observacion")
+    , @NamedQuery(name = "AsegAfiliados.findByUsuarioCrea", query = "SELECT a FROM AsegAfiliados a WHERE a.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "AsegAfiliados.findByFechaHoraCrea", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "AsegAfiliados.findByTerminalCrea", query = "SELECT a FROM AsegAfiliados a WHERE a.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "AsegAfiliados.findByUsuarioModifica", query = "SELECT a FROM AsegAfiliados a WHERE a.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "AsegAfiliados.findByFechaHoraModifica", query = "SELECT a FROM AsegAfiliados a WHERE a.fechaHoraModifica = :fechaHoraModifica")
+    , @NamedQuery(name = "AsegAfiliados.findByTerminalModifica", query = "SELECT a FROM AsegAfiliados a WHERE a.terminalModifica = :terminalModifica")})
 public class AsegAfiliados implements Serializable {
-
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
-    private List<AsegTraslados> asegTrasladosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
-    private List<AsegPortabilidad> asegPortabilidadList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
-    private List<AsegReporteNovedades> asegReporteNovedadesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
-    private List<AsegRadicadoNovedades> asegRadicadoNovedadesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
-    private List<AsegTabulacionEncuestas> asegTabulacionEncuestasList;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -218,10 +207,10 @@ public class AsegAfiliados implements Serializable {
     private Boolean autorizaEnvioSms;
     @Column(name = "autoriza_envio_email")
     private Boolean autorizaEnvioEmail;
-    @Size(max = 16)
+    @Size(max = 32)
     @Column(name = "telefono_fijo")
     private String telefonoFijo;
-    @Size(max = 16)
+    @Size(max = 32)
     @Column(name = "telefono_movil")
     private String telefonoMovil;
     // @Pattern(regexp="[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?", message="Invalid email")//if the field contains email address consider using this annotation to enforce field validation
@@ -376,6 +365,16 @@ public class AsegAfiliados implements Serializable {
     @JoinColumn(name = "afiliacion_ubicaciones_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Ubicaciones afiliacionUbicacionesId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
+    private List<AsegTraslados> asegTrasladosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
+    private List<AsegPortabilidad> asegPortabilidadList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
+    private List<AsegReporteNovedades> asegReporteNovedadesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
+    private List<AsegRadicadoNovedades> asegRadicadoNovedadesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
+    private List<AsegTabulacionEncuestas> asegTabulacionEncuestasList;
 
     public AsegAfiliados() {
     }
@@ -998,31 +997,6 @@ public class AsegAfiliados implements Serializable {
         this.afiliacionUbicacionesId = afiliacionUbicacionesId;
     }
 
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (id != null ? id.hashCode() : 0);
-        return hash;
-    }
-
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof AsegAfiliados)) {
-            return false;
-        }
-        AsegAfiliados other = (AsegAfiliados) object;
-        if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public String toString() {
-        return "com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados[ id=" + id + " ]";
-    }
-
     @XmlTransient
     public List<AsegTraslados> getAsegTrasladosList() {
         return asegTrasladosList;
@@ -1066,6 +1040,31 @@ public class AsegAfiliados implements Serializable {
 
     public void setAsegTabulacionEncuestasList(List<AsegTabulacionEncuestas> asegTabulacionEncuestasList) {
         this.asegTabulacionEncuestasList = asegTabulacionEncuestasList;
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 0;
+        hash += (id != null ? id.hashCode() : 0);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        // TODO: Warning - this method won't work in the case the id fields are not set
+        if (!(object instanceof AsegAfiliados)) {
+            return false;
+        }
+        AsegAfiliados other = (AsegAfiliados) object;
+        if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return "com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados[ id=" + id + " ]";
     }
     
 }
