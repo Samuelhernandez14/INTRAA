@@ -242,7 +242,56 @@ public class CmDetalleServicio extends GenericoServicio implements CmDetalleLoca
     @Override
     public void actualizar(CmDetalle obj) throws Exception {
         try {
-            obj.setId((int) getEntityManager().merge(castNegocioEntidad(obj)).getId());
+            //obj.setId((int) getEntityManager().merge(castNegocioEntidad(obj)).getId());
+            
+            CmDetalles detalles = castNegocioEntidad(obj);
+            
+            String hql = "UPDATE CmDetalles SET"
+                    + " cmFacturasId.id = :cmFacturasId,"
+                    + " tipoDocumento = :tipoDocumento,"
+                    + " documento  = :documento,"
+                    + " nombreCompletoAfiliado = :nombreCompletoAfiliado,"
+                    + " codigoServicio = :codigoServicio,"
+                    + " nombreServicio = :nombreServicio,"
+                    + " radicadoGlosa = :radicadoGlosa,"
+                    + " motivoGlosa = :motivoGlosa,"
+                    + " valorTotalDetalle = :valorTotalDetalle,"
+                    + " valorCopago = :valorCopago,"
+                    + " valorFacturado = :valorFacturado,"
+                    + " valorPagado = :valorPagado,"
+                    + " valorPendiente = :valorPendiente,"
+                    + " valorPendienteActual = :valorPendienteActual,"
+                    + " valorAceptadoIps = :valorAceptadoIps,"
+                    + " observacion = :observacion,"
+                    + " usuarioModifica = :usuarioModifica,"
+                    + " terminalModifica = :terminalModifica,"
+                    + " fechaHoraModifica = :fechaHoraModifica"
+                    + " WHERE id = :id";
+            
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("cmFacturasId", detalles.getCmFacturasId().getId());
+            query.setParameter("tipoDocumento", detalles.getTipoDocumento());
+            query.setParameter("documento", detalles.getDocumento());
+            query.setParameter("nombreCompletoAfiliado", detalles.getNombreCompletoAfiliado());
+            query.setParameter("codigoServicio", detalles.getCodigoServicio());
+            query.setParameter("nombreServicio", detalles.getNombreServicio());
+            query.setParameter("radicadoGlosa", detalles.getRadicadoGlosa());
+            query.setParameter("motivoGlosa", detalles.getMotivoGlosa());
+            query.setParameter("valorTotalDetalle", detalles.getValorTotalDetalle());
+            query.setParameter("valorCopago", detalles.getValorCopago());
+            query.setParameter("valorFacturado", detalles.getValorFacturado());
+            query.setParameter("valorPagado", detalles.getValorPagado());
+            query.setParameter("valorPendiente", detalles.getValorPendiente());
+            query.setParameter("valorPendienteActual", detalles.getValorPendienteActual());
+            query.setParameter("valorAceptadoIps", detalles.getValorAceptadoIps());
+            query.setParameter("observacion", detalles.getObservacion());
+            query.setParameter("usuarioModifica", detalles.getUsuarioModifica());
+            query.setParameter("terminalModifica", detalles.getTerminalModifica());
+            query.setParameter("fechaHoraModifica", detalles.getFechaHoraModifica());
+
+            query.setParameter("id", obj.getId());
+            query.executeUpdate();
+
         } catch (NoResultException e) {
 
         } catch (Exception e) {
