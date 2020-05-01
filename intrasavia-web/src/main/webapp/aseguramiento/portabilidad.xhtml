@@ -159,23 +159,11 @@
                                       title="#{portabilidadBean.getTipoGenero(obj.asegAfiliadosId.genero)}"/>
                     </p:column>
 
-                    <p:column width="200" headerText="Periodo Inicial" sortBy="#{obj.periodoInicial}" filterBy="#{obj.periodoInicial}">
-                        <f:facet name="filter">
-                            <p:inputText maxlength="30" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
-                                        onchange();
-                                        return false;
-                                    }" onchange="PF('tablaWidget').filter()" />
-                        </f:facet>
+                    <p:column width="200" headerText="Periodo Inicial" sortBy="#{obj.periodoInicial}">
                         <h:outputText value="#{obj.periodoInicial}" title="#{obj.periodoInicial}"/>
                     </p:column>
 
-                    <p:column width="200" headerText="Periodo Final" sortBy="#{obj.periodoFinal}" filterBy="#{obj.periodoFinal}">
-                        <f:facet name="filter">
-                            <p:inputText maxlength="30" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
-                                        onchange();
-                                        return false;
-                                    }" onchange="PF('tablaWidget').filter()" />
-                        </f:facet>
+                    <p:column width="200" headerText="Periodo Final" sortBy="#{obj.periodoFinal}">
                         <h:outputText value="#{obj.periodoFinal}" title="#{obj.periodoFinal}"/>
                     </p:column>
 
