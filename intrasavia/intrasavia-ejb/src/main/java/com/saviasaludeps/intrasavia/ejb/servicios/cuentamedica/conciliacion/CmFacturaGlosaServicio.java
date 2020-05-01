@@ -216,7 +216,7 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
                 strQuery += " cmf." + order + " "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             } else {
-                strQuery += " cmf.fechaHoraCrea DESC";
+                strQuery += " cmf.fechaHoraCrea DESC , cmf.id  DESC";
             }
             Query query = getEntityManager().createQuery(strQuery).setParameter("empresaid", paramConsulta.getEmpresaId());          
            
@@ -325,7 +325,7 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
                 strQuery += " cmd." + order + " "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             } else {
-                strQuery += " cmd.fechaHoraCrea DESC";
+                strQuery += " cmd.fechaHoraCrea DESC , cmd.id DESC";
             }
             Query query = getEntityManager().createQuery(strQuery);
          
