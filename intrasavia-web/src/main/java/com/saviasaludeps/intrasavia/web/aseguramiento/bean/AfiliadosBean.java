@@ -34,6 +34,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
@@ -1847,6 +1849,46 @@ public class AfiliadosBean extends Url {
             mensaje = "No se cumplen las  condiciones para Tipo Documento " +
                     hashTiposDocumento.get(this.objeto.getMaeTipoDocumentoId()).getNombre()+
                     ": Numero Documento debe estar 3 y 11 dígitos";
+        }
+        
+        return mensaje;
+    }
+    
+    public String validarMunicipioAfiliacion() {
+        String mensaje = "";
+        if (this.objeto.getAfiliacionUbicacionesId() == null ) {
+           mensaje = "Municipio Afiliación: Este campo es obligatorio";
+        }
+        
+        return mensaje;
+    }
+    
+    public String validarDireccion() {
+        String mensaje = "";
+        if (!(this.objeto.getDireccionResidencia() == null) &&
+                !this.objeto.getDireccionResidencia().trim().equals("")) {
+           mensaje = "";
+        } else {
+            mensaje = "Dirección: Este campo es obligatorio.";
+        }
+        
+        return mensaje;
+    }
+    
+    public String validarEmailCorrecto() {
+        String mensaje = "";
+        Pattern pattern = Pattern
+				.compile("^[_A-Za-z0-9-\\+]+(\\.[_A-Za-z0-9-]+)*@"
+						+ "[A-Za-z0-9-]+(\\.[A-Za-z0-9]+)*(\\.[A-Za-z]{2,})$");
+        Matcher mather = pattern.matcher(this.objeto.getEmail());
+        if(this.objeto.getEmail() != null &&
+                !this.objeto.getEmail().trim().equals("") &&
+                mather.find()) {
+            mensaje = "";
+        
+        }else if (this.objeto.getEmail() != null &&
+                !this.objeto.getEmail().trim().equals("")) {
+            mensaje = "Email: Debe ingresarse un email válido.";
         }
         
         return mensaje;

@@ -198,6 +198,17 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             String mensaje = "";
             // sección validaciones
             if (!bean.isAfiliadoExistente()){
+                
+                
+                mensaje = bean.validarDireccion();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
+                mensaje = bean.validarEmailCorrecto();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
+                mensaje = bean.validarMunicipioAfiliacion();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
                 mensaje = bean.validarTipoAfiliadoBeneficiario();
                 mostrarMensajeErrorPantalla(bean,mensaje);
                 
@@ -286,6 +297,15 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         try {
             String mensaje = "";
             // sección validaciones
+                mensaje = bean.validarDireccion();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
+                mensaje = bean.validarEmailCorrecto();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
+                mensaje = bean.validarMunicipioAfiliacion();
+                mostrarMensajeErrorPantalla(bean,mensaje);
+                
                 mensaje = bean.validarTipoAfiliadoBeneficiario();
                 mostrarMensajeErrorPantalla(bean,mensaje);
                 

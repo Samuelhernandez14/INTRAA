@@ -763,8 +763,8 @@
                                     <p:outputLabel value="Tipo Afiliado" for="tipoAfiliado" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="tipoAfiliado" label="Tipo Afiliado" required="false" value="#{afiliadosBean.objeto.tipoBeneficiario}" 
-                                                     effect="fold" editable="fase" style="width: 170px;" >
+                                    <p:selectOneMenu id="tipoAfiliado" label="Tipo Afiliado" required="true" value="#{afiliadosBean.objeto.tipoBeneficiario}" 
+                                                     effect="fold" editable="fase" style="width: 170px;" requiredMessage="Tipo Afiliado : Este campo es obligatorio." >
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItem itemLabel="Beneficiario" itemValue="102" />
                                         <f:selectItem itemLabel="Cabeza de Hogar" itemValue="103" />
@@ -875,7 +875,7 @@
                                     </p:inputText>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Segundo Nombre BDUA*" for="segundoNombreBDUA"/>
+                                    <p:outputLabel value="Segundo Nombre BDUA" for="segundoNombreBDUA"/>
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="segundoNombreBDUA" label="Segundo Nombre BDUA" value="#{afiliadosBean.objetoTraslado.segundoNombreBdua}" 
@@ -937,7 +937,7 @@
 
                                 <p:column>
                                     <p:autoComplete id="municipioAfiliacion" dropdown="false" value="#{afiliadosBean.objeto.afiliacionUbicacionesId}" completeMethod="#{afiliadosBean.completarUbicacion}"
-                                            var="ubica" itemLabel="#{afiliadosBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterAfiliado" forceSelection="true" size="30" required="false" requiredMessage="Municipio Afiliación: Este campo es obligatorio."> 
+                                            var="ubica" itemLabel="#{afiliadosBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterAfiliado" forceSelection="true" size="30" required="false" > 
                                         <p:ajax event="blur" update="sedeIpsPrimaria"/>
                                     </p:autoComplete>
                                 </p:column>
@@ -945,7 +945,7 @@
                                 <p:column styleClass="ui-widget-header">
                                     <!-- <p:outputLabel value="Dirección" for="direccion" /> -->
                                      <!-- <p:remoteCommand name="rc" update="direccion" action="# {afiliadosBean.verDireccion()}" /> -->
-                                     <p:commandButton process="@this,direccion" title="Dirección" action="#{afiliadosBean.verDireccion()}" value="Dirección"/>
+                                     <p:commandButton process="@this,direccion" title="Dirección*" action="#{afiliadosBean.verDireccion()}" value="Dirección"/>
                                 </p:column>
                                 <p:column>
                                     <!-- PENDIENTE cambiar dirección por el botón que abriráel popup de dirección -->
@@ -993,7 +993,6 @@
                                 <p:column>
                                     <p:inputText id="email" label="Email" value="#{afiliadosBean.objeto.email}" 
                                                  size="30" maxlength="64" required="false" >
-                                        <f:validateRegex pattern="/\S+@\S+/" />
                                     </p:inputText>
                                 </p:column>
                             </p:row>
@@ -1435,7 +1434,7 @@
 
                                 <p:column>
                                     <p:autoComplete id="municipioAfiliacion" dropdown="false" value="#{afiliadosBean.objeto.afiliacionUbicacionesId}" completeMethod="#{afiliadosBean.completarUbicacion}"
-                                            var="ubica" itemLabel="#{afiliadosBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterAfiliado" forceSelection="true" size="30" required="false" requiredMessage="Municipio Afiliación: Este campo es obligatorio."> 
+                                            var="ubica" itemLabel="#{afiliadosBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterAfiliado" forceSelection="true" size="30" required="false" > 
                                         <p:ajax event="blur" update="sedeIpsPrimaria"/>
                                     </p:autoComplete>
                                 </p:column>
@@ -1491,7 +1490,6 @@
                                 <p:column>
                                     <p:inputText id="email" label="Email" value="#{afiliadosBean.objeto.email}" 
                                                  size="30" maxlength="64" required="false" >
-                                        <p:keyFilter regEx="/[a-z0-9_\.\-@]/i" mask="email"/>
                                     </p:inputText>
                                 </p:column>
                             </p:row>
