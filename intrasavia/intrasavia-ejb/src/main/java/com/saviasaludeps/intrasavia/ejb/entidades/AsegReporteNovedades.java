@@ -29,39 +29,39 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author jyperez
+ * @author rpalacios
  */
 @Entity
 @Table(name = "aseg_reporte_novedades")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "AsegReporteNovedades.findAll", query = "SELECT a FROM AsegReporteNovedades a"),
-    @NamedQuery(name = "AsegReporteNovedades.findById", query = "SELECT a FROM AsegReporteNovedades a WHERE a.id = :id"),
-    @NamedQuery(name = "AsegReporteNovedades.findByCodigoEps", query = "SELECT a FROM AsegReporteNovedades a WHERE a.codigoEps = :codigoEps"),
-    @NamedQuery(name = "AsegReporteNovedades.findByTipoDocumento", query = "SELECT a FROM AsegReporteNovedades a WHERE a.tipoDocumento = :tipoDocumento"),
-    @NamedQuery(name = "AsegReporteNovedades.findByNumeroDocumento", query = "SELECT a FROM AsegReporteNovedades a WHERE a.numeroDocumento = :numeroDocumento"),
-    @NamedQuery(name = "AsegReporteNovedades.findByPrimerApellido", query = "SELECT a FROM AsegReporteNovedades a WHERE a.primerApellido = :primerApellido"),
-    @NamedQuery(name = "AsegReporteNovedades.findBySegundoApellido", query = "SELECT a FROM AsegReporteNovedades a WHERE a.segundoApellido = :segundoApellido"),
-    @NamedQuery(name = "AsegReporteNovedades.findByPrimerNombre", query = "SELECT a FROM AsegReporteNovedades a WHERE a.primerNombre = :primerNombre"),
-    @NamedQuery(name = "AsegReporteNovedades.findBySegundoNombre", query = "SELECT a FROM AsegReporteNovedades a WHERE a.segundoNombre = :segundoNombre"),
-    @NamedQuery(name = "AsegReporteNovedades.findByFechaNacimiento", query = "SELECT a FROM AsegReporteNovedades a WHERE a.fechaNacimiento = :fechaNacimiento"),
-    @NamedQuery(name = "AsegReporteNovedades.findByCodigoDepartamento", query = "SELECT a FROM AsegReporteNovedades a WHERE a.codigoDepartamento = :codigoDepartamento"),
-    @NamedQuery(name = "AsegReporteNovedades.findByCodigoMunicipio", query = "SELECT a FROM AsegReporteNovedades a WHERE a.codigoMunicipio = :codigoMunicipio"),
-    @NamedQuery(name = "AsegReporteNovedades.findByCodigoNovedad", query = "SELECT a FROM AsegReporteNovedades a WHERE a.codigoNovedad = :codigoNovedad"),
-    @NamedQuery(name = "AsegReporteNovedades.findByFechaNovedad", query = "SELECT a FROM AsegReporteNovedades a WHERE a.fechaNovedad = :fechaNovedad"),
-    @NamedQuery(name = "AsegReporteNovedades.findByValor1", query = "SELECT a FROM AsegReporteNovedades a WHERE a.valor1 = :valor1"),
-    @NamedQuery(name = "AsegReporteNovedades.findByValor2", query = "SELECT a FROM AsegReporteNovedades a WHERE a.valor2 = :valor2"),
-    @NamedQuery(name = "AsegReporteNovedades.findByValor3", query = "SELECT a FROM AsegReporteNovedades a WHERE a.valor3 = :valor3"),
-    @NamedQuery(name = "AsegReporteNovedades.findByValor4", query = "SELECT a FROM AsegReporteNovedades a WHERE a.valor4 = :valor4"),
-    @NamedQuery(name = "AsegReporteNovedades.findByValor5", query = "SELECT a FROM AsegReporteNovedades a WHERE a.valor5 = :valor5"),
-    @NamedQuery(name = "AsegReporteNovedades.findByValor6", query = "SELECT a FROM AsegReporteNovedades a WHERE a.valor6 = :valor6"),
-    @NamedQuery(name = "AsegReporteNovedades.findByFechaReporte", query = "SELECT a FROM AsegReporteNovedades a WHERE a.fechaReporte = :fechaReporte"),
-    @NamedQuery(name = "AsegReporteNovedades.findByUsuarioCrea", query = "SELECT a FROM AsegReporteNovedades a WHERE a.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "AsegReporteNovedades.findByFechaHoraCrea", query = "SELECT a FROM AsegReporteNovedades a WHERE a.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "AsegReporteNovedades.findByTerminalCrea", query = "SELECT a FROM AsegReporteNovedades a WHERE a.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "AsegReporteNovedades.findByUsuarioModifica", query = "SELECT a FROM AsegReporteNovedades a WHERE a.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "AsegReporteNovedades.findByFechaHoraModifica", query = "SELECT a FROM AsegReporteNovedades a WHERE a.fechaHoraModifica = :fechaHoraModifica"),
-    @NamedQuery(name = "AsegReporteNovedades.findByTerminalModifica", query = "SELECT a FROM AsegReporteNovedades a WHERE a.terminalModifica = :terminalModifica")})
+    @NamedQuery(name = "AsegReporteNovedades.findAll", query = "SELECT a FROM AsegReporteNovedades a")
+    , @NamedQuery(name = "AsegReporteNovedades.findById", query = "SELECT a FROM AsegReporteNovedades a WHERE a.id = :id")
+    , @NamedQuery(name = "AsegReporteNovedades.findByCodigoEps", query = "SELECT a FROM AsegReporteNovedades a WHERE a.codigoEps = :codigoEps")
+    , @NamedQuery(name = "AsegReporteNovedades.findByTipoDocumento", query = "SELECT a FROM AsegReporteNovedades a WHERE a.tipoDocumento = :tipoDocumento")
+    , @NamedQuery(name = "AsegReporteNovedades.findByNumeroDocumento", query = "SELECT a FROM AsegReporteNovedades a WHERE a.numeroDocumento = :numeroDocumento")
+    , @NamedQuery(name = "AsegReporteNovedades.findByPrimerApellido", query = "SELECT a FROM AsegReporteNovedades a WHERE a.primerApellido = :primerApellido")
+    , @NamedQuery(name = "AsegReporteNovedades.findBySegundoApellido", query = "SELECT a FROM AsegReporteNovedades a WHERE a.segundoApellido = :segundoApellido")
+    , @NamedQuery(name = "AsegReporteNovedades.findByPrimerNombre", query = "SELECT a FROM AsegReporteNovedades a WHERE a.primerNombre = :primerNombre")
+    , @NamedQuery(name = "AsegReporteNovedades.findBySegundoNombre", query = "SELECT a FROM AsegReporteNovedades a WHERE a.segundoNombre = :segundoNombre")
+    , @NamedQuery(name = "AsegReporteNovedades.findByFechaNacimiento", query = "SELECT a FROM AsegReporteNovedades a WHERE a.fechaNacimiento = :fechaNacimiento")
+    , @NamedQuery(name = "AsegReporteNovedades.findByCodigoDepartamento", query = "SELECT a FROM AsegReporteNovedades a WHERE a.codigoDepartamento = :codigoDepartamento")
+    , @NamedQuery(name = "AsegReporteNovedades.findByCodigoMunicipio", query = "SELECT a FROM AsegReporteNovedades a WHERE a.codigoMunicipio = :codigoMunicipio")
+    , @NamedQuery(name = "AsegReporteNovedades.findByCodigoNovedad", query = "SELECT a FROM AsegReporteNovedades a WHERE a.codigoNovedad = :codigoNovedad")
+    , @NamedQuery(name = "AsegReporteNovedades.findByFechaNovedad", query = "SELECT a FROM AsegReporteNovedades a WHERE a.fechaNovedad = :fechaNovedad")
+    , @NamedQuery(name = "AsegReporteNovedades.findByValor1", query = "SELECT a FROM AsegReporteNovedades a WHERE a.valor1 = :valor1")
+    , @NamedQuery(name = "AsegReporteNovedades.findByValor2", query = "SELECT a FROM AsegReporteNovedades a WHERE a.valor2 = :valor2")
+    , @NamedQuery(name = "AsegReporteNovedades.findByValor3", query = "SELECT a FROM AsegReporteNovedades a WHERE a.valor3 = :valor3")
+    , @NamedQuery(name = "AsegReporteNovedades.findByValor4", query = "SELECT a FROM AsegReporteNovedades a WHERE a.valor4 = :valor4")
+    , @NamedQuery(name = "AsegReporteNovedades.findByValor5", query = "SELECT a FROM AsegReporteNovedades a WHERE a.valor5 = :valor5")
+    , @NamedQuery(name = "AsegReporteNovedades.findByValor6", query = "SELECT a FROM AsegReporteNovedades a WHERE a.valor6 = :valor6")
+    , @NamedQuery(name = "AsegReporteNovedades.findByFechaReporte", query = "SELECT a FROM AsegReporteNovedades a WHERE a.fechaReporte = :fechaReporte")
+    , @NamedQuery(name = "AsegReporteNovedades.findByUsuarioCrea", query = "SELECT a FROM AsegReporteNovedades a WHERE a.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "AsegReporteNovedades.findByFechaHoraCrea", query = "SELECT a FROM AsegReporteNovedades a WHERE a.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "AsegReporteNovedades.findByTerminalCrea", query = "SELECT a FROM AsegReporteNovedades a WHERE a.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "AsegReporteNovedades.findByUsuarioModifica", query = "SELECT a FROM AsegReporteNovedades a WHERE a.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "AsegReporteNovedades.findByFechaHoraModifica", query = "SELECT a FROM AsegReporteNovedades a WHERE a.fechaHoraModifica = :fechaHoraModifica")
+    , @NamedQuery(name = "AsegReporteNovedades.findByTerminalModifica", query = "SELECT a FROM AsegReporteNovedades a WHERE a.terminalModifica = :terminalModifica")})
 public class AsegReporteNovedades implements Serializable {
 
     private static final long serialVersionUID = 1L;

@@ -27,25 +27,25 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author jyperez
+ * @author rpalacios
  */
 @Entity
 @Table(name = "aseg_registro_novedades")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "AsegRegistroNovedades.findAll", query = "SELECT a FROM AsegRegistroNovedades a"),
-    @NamedQuery(name = "AsegRegistroNovedades.findById", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.id = :id"),
-    @NamedQuery(name = "AsegRegistroNovedades.findByIdAfiliado", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.idAfiliado = :idAfiliado"),
-    @NamedQuery(name = "AsegRegistroNovedades.findByFechaNovedad", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.fechaNovedad = :fechaNovedad"),
-    @NamedQuery(name = "AsegRegistroNovedades.findByFechaMarcacion", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.fechaMarcacion = :fechaMarcacion"),
-    @NamedQuery(name = "AsegRegistroNovedades.findByMaeEstadoNovedad", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.maeEstadoNovedad = :maeEstadoNovedad"),
-    @NamedQuery(name = "AsegRegistroNovedades.findBySincronizado", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.sincronizado = :sincronizado"),
-    @NamedQuery(name = "AsegRegistroNovedades.findByUsuarioCrea", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "AsegRegistroNovedades.findByFechaHoraCrea", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "AsegRegistroNovedades.findByTerminalCrea", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "AsegRegistroNovedades.findByUsuarioModifica", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "AsegRegistroNovedades.findByFechaHoraModifica", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.fechaHoraModifica = :fechaHoraModifica"),
-    @NamedQuery(name = "AsegRegistroNovedades.findByTerminalModifica", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.terminalModifica = :terminalModifica")})
+    @NamedQuery(name = "AsegRegistroNovedades.findAll", query = "SELECT a FROM AsegRegistroNovedades a")
+    , @NamedQuery(name = "AsegRegistroNovedades.findById", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.id = :id")
+    , @NamedQuery(name = "AsegRegistroNovedades.findByIdAfiliado", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.idAfiliado = :idAfiliado")
+    , @NamedQuery(name = "AsegRegistroNovedades.findByFechaNovedad", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.fechaNovedad = :fechaNovedad")
+    , @NamedQuery(name = "AsegRegistroNovedades.findByFechaMarcacion", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.fechaMarcacion = :fechaMarcacion")
+    , @NamedQuery(name = "AsegRegistroNovedades.findByMaeEstadoNovedad", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.maeEstadoNovedad = :maeEstadoNovedad")
+    , @NamedQuery(name = "AsegRegistroNovedades.findBySincronizado", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.sincronizado = :sincronizado")
+    , @NamedQuery(name = "AsegRegistroNovedades.findByUsuarioCrea", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "AsegRegistroNovedades.findByFechaHoraCrea", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "AsegRegistroNovedades.findByTerminalCrea", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "AsegRegistroNovedades.findByUsuarioModifica", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "AsegRegistroNovedades.findByFechaHoraModifica", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.fechaHoraModifica = :fechaHoraModifica")
+    , @NamedQuery(name = "AsegRegistroNovedades.findByTerminalModifica", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.terminalModifica = :terminalModifica")})
 public class AsegRegistroNovedades implements Serializable {
 
     private static final long serialVersionUID = 1L;

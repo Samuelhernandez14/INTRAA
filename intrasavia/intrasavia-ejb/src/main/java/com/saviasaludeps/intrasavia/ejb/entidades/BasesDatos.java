@@ -103,10 +103,10 @@ public class BasesDatos implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(mappedBy = "basesDatosId")
-    private List<WsExternoServicios> wsExternoServiciosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "basesDatosId")
     private List<Informes> informesList;
+    @OneToMany(mappedBy = "basesDatosId")
+    private List<WsExternoServicios> wsExternoServiciosList;
 
     public BasesDatos() {
     }
@@ -224,21 +224,21 @@ public class BasesDatos implements Serializable {
     }
 
     @XmlTransient
-    public List<WsExternoServicios> getWsExternoServiciosList() {
-        return wsExternoServiciosList;
-    }
-
-    public void setWsExternoServiciosList(List<WsExternoServicios> wsExternoServiciosList) {
-        this.wsExternoServiciosList = wsExternoServiciosList;
-    }
-
-    @XmlTransient
     public List<Informes> getInformesList() {
         return informesList;
     }
 
     public void setInformesList(List<Informes> informesList) {
         this.informesList = informesList;
+    }
+
+    @XmlTransient
+    public List<WsExternoServicios> getWsExternoServiciosList() {
+        return wsExternoServiciosList;
+    }
+
+    public void setWsExternoServiciosList(List<WsExternoServicios> wsExternoServiciosList) {
+        this.wsExternoServiciosList = wsExternoServiciosList;
     }
 
     @Override

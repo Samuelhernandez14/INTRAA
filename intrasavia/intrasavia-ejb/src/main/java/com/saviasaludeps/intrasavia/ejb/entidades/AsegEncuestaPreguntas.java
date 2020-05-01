@@ -12,8 +12,6 @@ import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
@@ -28,26 +26,26 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author jyperez
+ * @author rpalacios
  */
 @Entity
 @Table(name = "aseg_encuesta_preguntas")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "AsegEncuestaPreguntas.findAll", query = "SELECT a FROM AsegEncuestaPreguntas a"),
-    @NamedQuery(name = "AsegEncuestaPreguntas.findById", query = "SELECT a FROM AsegEncuestaPreguntas a WHERE a.id = :id"),
-    @NamedQuery(name = "AsegEncuestaPreguntas.findByPregunta", query = "SELECT a FROM AsegEncuestaPreguntas a WHERE a.pregunta = :pregunta"),
-    @NamedQuery(name = "AsegEncuestaPreguntas.findByNorma", query = "SELECT a FROM AsegEncuestaPreguntas a WHERE a.norma = :norma"),
-    @NamedQuery(name = "AsegEncuestaPreguntas.findByEstado", query = "SELECT a FROM AsegEncuestaPreguntas a WHERE a.estado = :estado"),
-    @NamedQuery(name = "AsegEncuestaPreguntas.findByFechaHoraCrea", query = "SELECT a FROM AsegEncuestaPreguntas a WHERE a.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "AsegEncuestaPreguntas.findByTerminalCrea", query = "SELECT a FROM AsegEncuestaPreguntas a WHERE a.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "AsegEncuestaPreguntas.findByUsuarioCrea", query = "SELECT a FROM AsegEncuestaPreguntas a WHERE a.usuarioCrea = :usuarioCrea")})
+    @NamedQuery(name = "AsegEncuestaPreguntas.findAll", query = "SELECT a FROM AsegEncuestaPreguntas a")
+    , @NamedQuery(name = "AsegEncuestaPreguntas.findById", query = "SELECT a FROM AsegEncuestaPreguntas a WHERE a.id = :id")
+    , @NamedQuery(name = "AsegEncuestaPreguntas.findByPregunta", query = "SELECT a FROM AsegEncuestaPreguntas a WHERE a.pregunta = :pregunta")
+    , @NamedQuery(name = "AsegEncuestaPreguntas.findByNorma", query = "SELECT a FROM AsegEncuestaPreguntas a WHERE a.norma = :norma")
+    , @NamedQuery(name = "AsegEncuestaPreguntas.findByEstado", query = "SELECT a FROM AsegEncuestaPreguntas a WHERE a.estado = :estado")
+    , @NamedQuery(name = "AsegEncuestaPreguntas.findByFechaHoraCrea", query = "SELECT a FROM AsegEncuestaPreguntas a WHERE a.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "AsegEncuestaPreguntas.findByTerminalCrea", query = "SELECT a FROM AsegEncuestaPreguntas a WHERE a.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "AsegEncuestaPreguntas.findByUsuarioCrea", query = "SELECT a FROM AsegEncuestaPreguntas a WHERE a.usuarioCrea = :usuarioCrea")})
 public class AsegEncuestaPreguntas implements Serializable {
 
     private static final long serialVersionUID = 1L;
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Basic(optional = false)
+    @NotNull
     @Column(name = "id")
     private Integer id;
     @Basic(optional = false)

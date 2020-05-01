@@ -7,7 +7,6 @@ package com.saviasaludeps.intrasavia.dominio.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.io.InputStream;
-import java.util.Date;
 
 /**
  *
@@ -34,6 +33,7 @@ public class AsegAdjuntos extends Auditoria {
     private int tipoArchivo;
     private String nombreArchivo;
     private String ruta;
+    private String archivo;
     private String observacion;
     private transient InputStream adjuntoStream;
     private String extensionAdjunto;
@@ -44,16 +44,6 @@ public class AsegAdjuntos extends Auditoria {
 
     public AsegAdjuntos(Integer id) {
         this.id = id;
-    }
-
-    public AsegAdjuntos(Integer id, int tipoArchivo, String nombreArchivo, String ruta, String usuarioCrea, Date fechaHoraCrea, String terminalCrea) {
-        this.id = id;
-        this.tipoArchivo = tipoArchivo;
-        this.nombreArchivo = nombreArchivo;
-        this.ruta = ruta;
-        super.setUsuarioCrea(usuarioCrea);
-        super.setFechaHoraCrea(fechaHoraCrea);
-        super.setTerminalCrea(terminalCrea);
     }
 
     public Integer getId() {
@@ -140,6 +130,38 @@ public class AsegAdjuntos extends Auditoria {
         this.ruta = ruta;
     }
 
+    public String getArchivo() {
+        return archivo;
+    }
+
+    public void setArchivo(String archivo) {
+        this.archivo = archivo;
+    }
+
+    public String getObservacion() {
+        return observacion;
+    }
+
+    public void setObservacion(String observacion) {
+        this.observacion = observacion;
+    }
+
+    public InputStream getAdjuntoStream() {
+        return adjuntoStream;
+    }
+
+    public void setAdjuntoStream(InputStream adjuntoStream) {
+        this.adjuntoStream = adjuntoStream;
+    }
+
+    public String getExtensionAdjunto() {
+        return extensionAdjunto;
+    }
+
+    public void setExtensionAdjunto(String extensionAdjunto) {
+        this.extensionAdjunto = extensionAdjunto;
+    }
+
     public AsegRadicadoNovedades getRadicadoNovedadesId() {
         return radicadoNovedadesId;
     }
@@ -149,70 +171,10 @@ public class AsegAdjuntos extends Auditoria {
     }
 
     @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (id != null ? id.hashCode() : 0);
-        return hash;
-    }
-
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof AsegAdjuntos)) {
-            return false;
-        }
-        AsegAdjuntos other = (AsegAdjuntos) object;
-        if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
-            return false;
-        }
-        return true;
-    }
-
-    /**
-     * @return the observacion
-     */
-    public String getObservacion() {
-        return observacion;
-    }
-
-    /**
-     * @param observacion the observacion to set
-     */
-    public void setObservacion(String observacion) {
-        this.observacion = observacion;
-    }
-
-    /**
-     * @return the adjuntoStream
-     */
-    public InputStream getAdjuntoStream() {
-        return adjuntoStream;
-    }
-
-    /**
-     * @param adjuntoStream the adjuntoStream to set
-     */
-    public void setAdjuntoStream(InputStream adjuntoStream) {
-        this.adjuntoStream = adjuntoStream;
-    }
-
-    /**
-     * @return the extensionAdjunto
-     */
-    public String getExtensionAdjunto() {
-        return extensionAdjunto;
-    }
-
-    /**
-     * @param extensionAdjunto the extensionAdjunto to set
-     */
-    public void setExtensionAdjunto(String extensionAdjunto) {
-        this.extensionAdjunto = extensionAdjunto;
-    }
-
-    @Override
     public String toString() {
-        return "AsegAdjuntos{" + "id=" + id + ", tipoArchivo=" + tipoArchivo + ", nombreArchivo=" + nombreArchivo + ", ruta=" + ruta + ", observacion=" + observacion + '}';
+        return "AsegAdjuntos{" + "id=" + id + ", tipoArchivo=" + tipoArchivo + ", nombreArchivo=" + nombreArchivo + ", ruta=" + ruta + ", archivo=" + archivo + ", observacion=" + observacion + ", adjuntoStream=" + adjuntoStream + ", extensionAdjunto=" + extensionAdjunto + '}';
     }
+
+    
 
 }

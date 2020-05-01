@@ -30,21 +30,21 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author jyperez
+ * @author rpalacios
  */
 @Entity
 @Table(name = "aseg_radicado_novedades")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "AsegRadicadoNovedades.findAll", query = "SELECT a FROM AsegRadicadoNovedades a"),
-    @NamedQuery(name = "AsegRadicadoNovedades.findById", query = "SELECT a FROM AsegRadicadoNovedades a WHERE a.id = :id"),
-    @NamedQuery(name = "AsegRadicadoNovedades.findBySoporteNovedad", query = "SELECT a FROM AsegRadicadoNovedades a WHERE a.soporteNovedad = :soporteNovedad"),
-    @NamedQuery(name = "AsegRadicadoNovedades.findByUsuarioCrea", query = "SELECT a FROM AsegRadicadoNovedades a WHERE a.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "AsegRadicadoNovedades.findByFechaHoraCrea", query = "SELECT a FROM AsegRadicadoNovedades a WHERE a.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "AsegRadicadoNovedades.findByTerminalCrea", query = "SELECT a FROM AsegRadicadoNovedades a WHERE a.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "AsegRadicadoNovedades.findByUsuarioModifica", query = "SELECT a FROM AsegRadicadoNovedades a WHERE a.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "AsegRadicadoNovedades.findByFechaHoraModifica", query = "SELECT a FROM AsegRadicadoNovedades a WHERE a.fechaHoraModifica = :fechaHoraModifica"),
-    @NamedQuery(name = "AsegRadicadoNovedades.findByTerminalModifica", query = "SELECT a FROM AsegRadicadoNovedades a WHERE a.terminalModifica = :terminalModifica")})
+    @NamedQuery(name = "AsegRadicadoNovedades.findAll", query = "SELECT a FROM AsegRadicadoNovedades a")
+    , @NamedQuery(name = "AsegRadicadoNovedades.findById", query = "SELECT a FROM AsegRadicadoNovedades a WHERE a.id = :id")
+    , @NamedQuery(name = "AsegRadicadoNovedades.findBySoporteNovedad", query = "SELECT a FROM AsegRadicadoNovedades a WHERE a.soporteNovedad = :soporteNovedad")
+    , @NamedQuery(name = "AsegRadicadoNovedades.findByUsuarioCrea", query = "SELECT a FROM AsegRadicadoNovedades a WHERE a.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "AsegRadicadoNovedades.findByFechaHoraCrea", query = "SELECT a FROM AsegRadicadoNovedades a WHERE a.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "AsegRadicadoNovedades.findByTerminalCrea", query = "SELECT a FROM AsegRadicadoNovedades a WHERE a.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "AsegRadicadoNovedades.findByUsuarioModifica", query = "SELECT a FROM AsegRadicadoNovedades a WHERE a.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "AsegRadicadoNovedades.findByFechaHoraModifica", query = "SELECT a FROM AsegRadicadoNovedades a WHERE a.fechaHoraModifica = :fechaHoraModifica")
+    , @NamedQuery(name = "AsegRadicadoNovedades.findByTerminalModifica", query = "SELECT a FROM AsegRadicadoNovedades a WHERE a.terminalModifica = :terminalModifica")})
 public class AsegRadicadoNovedades implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -77,7 +77,7 @@ public class AsegRadicadoNovedades implements Serializable {
     @Size(max = 64)
     @Column(name = "terminal_modifica")
     private String terminalModifica;
-    @OneToMany(mappedBy = "radicadoNovedadesId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "radicadoNovedadesId")
     private List<AsegAdjuntos> asegAdjuntosList;
     @JoinColumn(name = "aseg_afiliados_id", referencedColumnName = "id")
     @ManyToOne(optional = false)

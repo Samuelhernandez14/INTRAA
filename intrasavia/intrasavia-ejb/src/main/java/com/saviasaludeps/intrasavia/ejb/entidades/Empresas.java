@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Admin}
+ * @author rpalacios
  */
 @Entity
 @Table(name = "empresas")
@@ -59,39 +59,6 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Empresas.findByTerminalModifica", query = "SELECT e FROM Empresas e WHERE e.terminalModifica = :terminalModifica")
     , @NamedQuery(name = "Empresas.findByFechaHoraModifica", query = "SELECT e FROM Empresas e WHERE e.fechaHoraModifica = :fechaHoraModifica")})
 public class Empresas implements Serializable {
-
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<Sedes> sedesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<Areas> areasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<FiOrdenes> fiOrdenesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<Proveedores> proveedoresList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<Zonas> zonasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<Personas> personasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<GpProyectos> gpProyectosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<Proyectos> proyectosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<PcContratos> pcContratosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<Informes> informesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<FeFacturas> feFacturasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<Usuarios> usuariosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<FeProveedores> feProveedoresList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<CmFacturas> cmFacturasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<CmCierre> cmCierreList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
-    private List<Sistemas> sistemasList;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -174,9 +141,41 @@ public class Empresas implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
+    private List<Sedes> sedesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
+    private List<Areas> areasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
+    private List<FiOrdenes> fiOrdenesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
+    private List<Proveedores> proveedoresList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
+    private List<Zonas> zonasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
+    private List<Personas> personasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
+    private List<GpProyectos> gpProyectosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
+    private List<Proyectos> proyectosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
+    private List<PcContratos> pcContratosList;
     @JoinColumn(name = "ubicaciones_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Ubicaciones ubicacionesId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
+    private List<Informes> informesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
+    private List<FeFacturas> feFacturasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
+    private List<Usuarios> usuariosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
+    private List<FeProveedores> feProveedoresList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
+    private List<CmFacturas> cmFacturasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
+    private List<CmCierre> cmCierreList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
+    private List<Sistemas> sistemasList;
 
     public Empresas() {
     }
@@ -368,39 +367,6 @@ public class Empresas implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
-    public Ubicaciones getUbicacionesId() {
-        return ubicacionesId;
-    }
-
-    public void setUbicacionesId(Ubicaciones ubicacionesId) {
-        this.ubicacionesId = ubicacionesId;
-    }
-
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (id != null ? id.hashCode() : 0);
-        return hash;
-    }
-
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof Empresas)) {
-            return false;
-        }
-        Empresas other = (Empresas) object;
-        if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public String toString() {
-        return "com.saviasaludeps.intrasavia.ejb.entidades.Empresas[ id=" + id + " ]";
-    }
-
     @XmlTransient
     public List<Sedes> getSedesList() {
         return sedesList;
@@ -482,6 +448,14 @@ public class Empresas implements Serializable {
         this.pcContratosList = pcContratosList;
     }
 
+    public Ubicaciones getUbicacionesId() {
+        return ubicacionesId;
+    }
+
+    public void setUbicacionesId(Ubicaciones ubicacionesId) {
+        this.ubicacionesId = ubicacionesId;
+    }
+
     @XmlTransient
     public List<Informes> getInformesList() {
         return informesList;
@@ -543,6 +517,31 @@ public class Empresas implements Serializable {
 
     public void setSistemasList(List<Sistemas> sistemasList) {
         this.sistemasList = sistemasList;
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 0;
+        hash += (id != null ? id.hashCode() : 0);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        // TODO: Warning - this method won't work in the case the id fields are not set
+        if (!(object instanceof Empresas)) {
+            return false;
+        }
+        Empresas other = (Empresas) object;
+        if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return "com.saviasaludeps.intrasavia.ejb.entidades.Empresas[ id=" + id + " ]";
     }
     
 }

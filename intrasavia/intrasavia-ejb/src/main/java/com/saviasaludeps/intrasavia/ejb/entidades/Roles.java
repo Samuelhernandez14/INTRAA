@@ -89,12 +89,12 @@ public class Roles implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "rolesId")
+    private List<RolesPerfiles> rolesPerfilesList;
     @OneToMany(mappedBy = "rolesId")
     private List<Usuarios> usuariosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "rolesId")
     private List<RolesUsuario> rolesUsuarioList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "rolesId")
-    private List<RolesPerfiles> rolesPerfilesList;
 
     public Roles() {
     }
@@ -193,6 +193,15 @@ public class Roles implements Serializable {
     }
 
     @XmlTransient
+    public List<RolesPerfiles> getRolesPerfilesList() {
+        return rolesPerfilesList;
+    }
+
+    public void setRolesPerfilesList(List<RolesPerfiles> rolesPerfilesList) {
+        this.rolesPerfilesList = rolesPerfilesList;
+    }
+
+    @XmlTransient
     public List<Usuarios> getUsuariosList() {
         return usuariosList;
     }
@@ -208,15 +217,6 @@ public class Roles implements Serializable {
 
     public void setRolesUsuarioList(List<RolesUsuario> rolesUsuarioList) {
         this.rolesUsuarioList = rolesUsuarioList;
-    }
-
-    @XmlTransient
-    public List<RolesPerfiles> getRolesPerfilesList() {
-        return rolesPerfilesList;
-    }
-
-    public void setRolesPerfilesList(List<RolesPerfiles> rolesPerfilesList) {
-        this.rolesPerfilesList = rolesPerfilesList;
     }
 
     @Override

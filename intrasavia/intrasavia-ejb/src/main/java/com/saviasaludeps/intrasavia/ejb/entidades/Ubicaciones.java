@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author jyperez
+ * @author rpalacios
  */
 @Entity
 @Table(name = "ubicaciones")
@@ -40,6 +40,7 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Ubicaciones.findById", query = "SELECT u FROM Ubicaciones u WHERE u.id = :id")
     , @NamedQuery(name = "Ubicaciones.findByNombre", query = "SELECT u FROM Ubicaciones u WHERE u.nombre = :nombre")
     , @NamedQuery(name = "Ubicaciones.findByTipo", query = "SELECT u FROM Ubicaciones u WHERE u.tipo = :tipo")
+    , @NamedQuery(name = "Ubicaciones.findByCobertura", query = "SELECT u FROM Ubicaciones u WHERE u.cobertura = :cobertura")
     , @NamedQuery(name = "Ubicaciones.findByDescripcion", query = "SELECT u FROM Ubicaciones u WHERE u.descripcion = :descripcion")
     , @NamedQuery(name = "Ubicaciones.findByPrefijo", query = "SELECT u FROM Ubicaciones u WHERE u.prefijo = :prefijo")
     , @NamedQuery(name = "Ubicaciones.findByIndicativo", query = "SELECT u FROM Ubicaciones u WHERE u.indicativo = :indicativo")
@@ -51,25 +52,8 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Ubicaciones.findByFechaHoraCrea", query = "SELECT u FROM Ubicaciones u WHERE u.fechaHoraCrea = :fechaHoraCrea")
     , @NamedQuery(name = "Ubicaciones.findByUsuarioModifica", query = "SELECT u FROM Ubicaciones u WHERE u.usuarioModifica = :usuarioModifica")
     , @NamedQuery(name = "Ubicaciones.findByTerminalModifica", query = "SELECT u FROM Ubicaciones u WHERE u.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "Ubicaciones.findByFechaHoraModifica", query = "SELECT u FROM Ubicaciones u WHERE u.fechaHoraModifica = :fechaHoraModifica")
-    , @NamedQuery(name = "Ubicaciones.findByCobertura", query = "SELECT u FROM Ubicaciones u WHERE u.cobertura = :cobertura")})
-
+    , @NamedQuery(name = "Ubicaciones.findByFechaHoraModifica", query = "SELECT u FROM Ubicaciones u WHERE u.fechaHoraModifica = :fechaHoraModifica")})
 public class Ubicaciones implements Serializable {
-
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
-    private List<Sedes> sedesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
-    private List<Proveedores> proveedoresList;
-    @OneToMany(mappedBy = "residenciaUbicacionesId")
-    private List<GsAfiliados> gsAfiliadosList;
-    @OneToMany(mappedBy = "atencionUbicacionesId")
-    private List<GsAfiliados> gsAfiliadosList1;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
-    private List<Empresas> empresasList;
-    @OneToMany(mappedBy = "ubicacionesId")
-    private List<FeProveedores> feProveedoresList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
-    private List<GsZonas> gsZonasList;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -86,6 +70,8 @@ public class Ubicaciones implements Serializable {
     @NotNull
     @Column(name = "tipo")
     private int tipo;
+    @Column(name = "cobertura")
+    private Boolean cobertura;
     @Size(max = 512)
     @Column(name = "descripcion")
     private String descripcion;
@@ -127,14 +113,20 @@ public class Ubicaciones implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @Column(name = "cobertura")
-    private Boolean cobertura;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
-    private List<AsegPortabilidad> asegPortabilidadList;
+    private List<Sedes> sedesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
+    private List<Proveedores> proveedoresList;
+    @OneToMany(mappedBy = "residenciaUbicacionesId")
+    private List<GsAfiliados> gsAfiliadosList;
+    @OneToMany(mappedBy = "atencionUbicacionesId")
+    private List<GsAfiliados> gsAfiliadosList1;
     @OneToMany(mappedBy = "nacimientoUbicacionesId")
     private List<AsegAfiliados> asegAfiliadosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "afiliacionUbicacionesId")
     private List<AsegAfiliados> asegAfiliadosList1;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
+    private List<Empresas> empresasList;
     @OneToMany(mappedBy = "ubicacionesId")
     private List<Ubicaciones> ubicacionesList;
     @JoinColumn(name = "ubicaciones_id", referencedColumnName = "id")
@@ -143,6 +135,12 @@ public class Ubicaciones implements Serializable {
     @JoinColumn(name = "zonas_horarias_id", referencedColumnName = "id")
     @ManyToOne
     private ZonasHorarias zonasHorariasId;
+    @OneToMany(mappedBy = "ubicacionesId")
+    private List<FeProveedores> feProveedoresList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
+    private List<AsegPortabilidad> asegPortabilidadList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
+    private List<GsZonas> gsZonasList;
 
     public Ubicaciones() {
     }
@@ -182,6 +180,14 @@ public class Ubicaciones implements Serializable {
 
     public void setTipo(int tipo) {
         this.tipo = tipo;
+    }
+
+    public Boolean getCobertura() {
+        return cobertura;
+    }
+
+    public void setCobertura(Boolean cobertura) {
+        this.cobertura = cobertura;
     }
 
     public String getDescripcion() {
@@ -280,91 +286,6 @@ public class Ubicaciones implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
-    public Boolean getCobertura() {
-        return cobertura;
-    }
-
-    public void setCobertura(Boolean cobertura) {
-        this.cobertura = cobertura;
-    }
-
-    @XmlTransient
-    public List<AsegPortabilidad> getAsegPortabilidadList() {
-        return asegPortabilidadList;
-    }
-
-    public void setAsegPortabilidadList(List<AsegPortabilidad> asegPortabilidadList) {
-        this.asegPortabilidadList = asegPortabilidadList;
-    }
-
-    @XmlTransient
-    public List<AsegAfiliados> getAsegAfiliadosList() {
-        return asegAfiliadosList;
-    }
-
-    public void setAsegAfiliadosList(List<AsegAfiliados> asegAfiliadosList) {
-        this.asegAfiliadosList = asegAfiliadosList;
-    }
-
-    @XmlTransient
-    public List<AsegAfiliados> getAsegAfiliadosList1() {
-        return asegAfiliadosList1;
-    }
-
-    public void setAsegAfiliadosList1(List<AsegAfiliados> asegAfiliadosList1) {
-        this.asegAfiliadosList1 = asegAfiliadosList1;
-    }
-
-    @XmlTransient
-    public List<Ubicaciones> getUbicacionesList() {
-        return ubicacionesList;
-    }
-
-    public void setUbicacionesList(List<Ubicaciones> ubicacionesList) {
-        this.ubicacionesList = ubicacionesList;
-    }
-
-    public Ubicaciones getUbicacionesId() {
-        return ubicacionesId;
-    }
-
-    public void setUbicacionesId(Ubicaciones ubicacionesId) {
-        this.ubicacionesId = ubicacionesId;
-    }
-
-    public ZonasHorarias getZonasHorariasId() {
-        return zonasHorariasId;
-    }
-
-    public void setZonasHorariasId(ZonasHorarias zonasHorariasId) {
-        this.zonasHorariasId = zonasHorariasId;
-    }
-
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (id != null ? id.hashCode() : 0);
-        return hash;
-    }
-
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof Ubicaciones)) {
-            return false;
-        }
-        Ubicaciones other = (Ubicaciones) object;
-        if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public String toString() {
-        return "com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones[ id=" + id + " ]";
-    }
-
     @XmlTransient
     public List<Sedes> getSedesList() {
         return sedesList;
@@ -402,12 +323,55 @@ public class Ubicaciones implements Serializable {
     }
 
     @XmlTransient
+    public List<AsegAfiliados> getAsegAfiliadosList() {
+        return asegAfiliadosList;
+    }
+
+    public void setAsegAfiliadosList(List<AsegAfiliados> asegAfiliadosList) {
+        this.asegAfiliadosList = asegAfiliadosList;
+    }
+
+    @XmlTransient
+    public List<AsegAfiliados> getAsegAfiliadosList1() {
+        return asegAfiliadosList1;
+    }
+
+    public void setAsegAfiliadosList1(List<AsegAfiliados> asegAfiliadosList1) {
+        this.asegAfiliadosList1 = asegAfiliadosList1;
+    }
+
+    @XmlTransient
     public List<Empresas> getEmpresasList() {
         return empresasList;
     }
 
     public void setEmpresasList(List<Empresas> empresasList) {
         this.empresasList = empresasList;
+    }
+
+    @XmlTransient
+    public List<Ubicaciones> getUbicacionesList() {
+        return ubicacionesList;
+    }
+
+    public void setUbicacionesList(List<Ubicaciones> ubicacionesList) {
+        this.ubicacionesList = ubicacionesList;
+    }
+
+    public Ubicaciones getUbicacionesId() {
+        return ubicacionesId;
+    }
+
+    public void setUbicacionesId(Ubicaciones ubicacionesId) {
+        this.ubicacionesId = ubicacionesId;
+    }
+
+    public ZonasHorarias getZonasHorariasId() {
+        return zonasHorariasId;
+    }
+
+    public void setZonasHorariasId(ZonasHorarias zonasHorariasId) {
+        this.zonasHorariasId = zonasHorariasId;
     }
 
     @XmlTransient
@@ -420,12 +384,46 @@ public class Ubicaciones implements Serializable {
     }
 
     @XmlTransient
+    public List<AsegPortabilidad> getAsegPortabilidadList() {
+        return asegPortabilidadList;
+    }
+
+    public void setAsegPortabilidadList(List<AsegPortabilidad> asegPortabilidadList) {
+        this.asegPortabilidadList = asegPortabilidadList;
+    }
+
+    @XmlTransient
     public List<GsZonas> getGsZonasList() {
         return gsZonasList;
     }
 
     public void setGsZonasList(List<GsZonas> gsZonasList) {
         this.gsZonasList = gsZonasList;
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 0;
+        hash += (id != null ? id.hashCode() : 0);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        // TODO: Warning - this method won't work in the case the id fields are not set
+        if (!(object instanceof Ubicaciones)) {
+            return false;
+        }
+        Ubicaciones other = (Ubicaciones) object;
+        if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return "com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones[ id=" + id + " ]";
     }
     
 }

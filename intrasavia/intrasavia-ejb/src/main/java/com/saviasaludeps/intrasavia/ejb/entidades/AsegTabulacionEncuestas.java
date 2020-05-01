@@ -26,28 +26,28 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author jyperez
+ * @author rpalacios
  */
 @Entity
 @Table(name = "aseg_tabulacion_encuestas")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "AsegTabulacionEncuestas.findAll", query = "SELECT a FROM AsegTabulacionEncuestas a"),
-    @NamedQuery(name = "AsegTabulacionEncuestas.findById", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.id = :id"),
-    @NamedQuery(name = "AsegTabulacionEncuestas.findByPrimerApellido", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.primerApellido = :primerApellido"),
-    @NamedQuery(name = "AsegTabulacionEncuestas.findBySegundoApellido", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.segundoApellido = :segundoApellido"),
-    @NamedQuery(name = "AsegTabulacionEncuestas.findByPrimerNombre", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.primerNombre = :primerNombre"),
-    @NamedQuery(name = "AsegTabulacionEncuestas.findBySegundoNombre", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.segundoNombre = :segundoNombre"),
-    @NamedQuery(name = "AsegTabulacionEncuestas.findByFechaNacimiento", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.fechaNacimiento = :fechaNacimiento"),
-    @NamedQuery(name = "AsegTabulacionEncuestas.findByUbicacionesId", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.ubicacionesId = :ubicacionesId"),
-    @NamedQuery(name = "AsegTabulacionEncuestas.findByRespuesta", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.respuesta = :respuesta"),
-    @NamedQuery(name = "AsegTabulacionEncuestas.findByObservacion", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.observacion = :observacion"),
-    @NamedQuery(name = "AsegTabulacionEncuestas.findByUsuarioCrea", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "AsegTabulacionEncuestas.findByFechaHoraCrea", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "AsegTabulacionEncuestas.findByTerminalCrea", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "AsegTabulacionEncuestas.findByUsuarioModifica", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "AsegTabulacionEncuestas.findByFechaHoraModifica", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.fechaHoraModifica = :fechaHoraModifica"),
-    @NamedQuery(name = "AsegTabulacionEncuestas.findByTerminalModifica", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.terminalModifica = :terminalModifica")})
+    @NamedQuery(name = "AsegTabulacionEncuestas.findAll", query = "SELECT a FROM AsegTabulacionEncuestas a")
+    , @NamedQuery(name = "AsegTabulacionEncuestas.findById", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.id = :id")
+    , @NamedQuery(name = "AsegTabulacionEncuestas.findByPrimerApellido", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.primerApellido = :primerApellido")
+    , @NamedQuery(name = "AsegTabulacionEncuestas.findBySegundoApellido", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.segundoApellido = :segundoApellido")
+    , @NamedQuery(name = "AsegTabulacionEncuestas.findByPrimerNombre", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.primerNombre = :primerNombre")
+    , @NamedQuery(name = "AsegTabulacionEncuestas.findBySegundoNombre", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.segundoNombre = :segundoNombre")
+    , @NamedQuery(name = "AsegTabulacionEncuestas.findByFechaNacimiento", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.fechaNacimiento = :fechaNacimiento")
+    , @NamedQuery(name = "AsegTabulacionEncuestas.findByUbicacionesId", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.ubicacionesId = :ubicacionesId")
+    , @NamedQuery(name = "AsegTabulacionEncuestas.findByRespuesta", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.respuesta = :respuesta")
+    , @NamedQuery(name = "AsegTabulacionEncuestas.findByObservacion", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.observacion = :observacion")
+    , @NamedQuery(name = "AsegTabulacionEncuestas.findByUsuarioCrea", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "AsegTabulacionEncuestas.findByFechaHoraCrea", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "AsegTabulacionEncuestas.findByTerminalCrea", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "AsegTabulacionEncuestas.findByUsuarioModifica", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "AsegTabulacionEncuestas.findByFechaHoraModifica", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.fechaHoraModifica = :fechaHoraModifica")
+    , @NamedQuery(name = "AsegTabulacionEncuestas.findByTerminalModifica", query = "SELECT a FROM AsegTabulacionEncuestas a WHERE a.terminalModifica = :terminalModifica")})
 public class AsegTabulacionEncuestas implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -77,8 +77,10 @@ public class AsegTabulacionEncuestas implements Serializable {
     @Column(name = "fecha_nacimiento")
     @Temporal(TemporalType.DATE)
     private Date fechaNacimiento;
+    @Basic(optional = false)
+    @NotNull
     @Column(name = "ubicaciones_id")
-    private Integer ubicacionesId;
+    private int ubicacionesId;
     @Basic(optional = false)
     @NotNull
     @Column(name = "respuesta")
@@ -124,11 +126,12 @@ public class AsegTabulacionEncuestas implements Serializable {
         this.id = id;
     }
 
-    public AsegTabulacionEncuestas(Integer id, String primerApellido, String primerNombre, Date fechaNacimiento, boolean respuesta, String usuarioCrea, Date fechaHoraCrea, String terminalCrea) {
+    public AsegTabulacionEncuestas(Integer id, String primerApellido, String primerNombre, Date fechaNacimiento, int ubicacionesId, boolean respuesta, String usuarioCrea, Date fechaHoraCrea, String terminalCrea) {
         this.id = id;
         this.primerApellido = primerApellido;
         this.primerNombre = primerNombre;
         this.fechaNacimiento = fechaNacimiento;
+        this.ubicacionesId = ubicacionesId;
         this.respuesta = respuesta;
         this.usuarioCrea = usuarioCrea;
         this.fechaHoraCrea = fechaHoraCrea;
@@ -183,11 +186,11 @@ public class AsegTabulacionEncuestas implements Serializable {
         this.fechaNacimiento = fechaNacimiento;
     }
 
-    public Integer getUbicacionesId() {
+    public int getUbicacionesId() {
         return ubicacionesId;
     }
 
-    public void setUbicacionesId(Integer ubicacionesId) {
+    public void setUbicacionesId(int ubicacionesId) {
         this.ubicacionesId = ubicacionesId;
     }
 

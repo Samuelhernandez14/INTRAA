@@ -135,8 +135,6 @@ public class Informes implements Serializable {
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "informesId")
-    private List<HistoricosInforme> historicosInformeList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "informesId")
     private List<InformesZonas> informesZonasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "informesId")
     private List<Campos> camposList;
@@ -146,6 +144,8 @@ public class Informes implements Serializable {
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Empresas empresasId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "informesId")
+    private List<HistoricosInforme> historicosInformeList;
 
     public Informes() {
     }
@@ -321,15 +321,6 @@ public class Informes implements Serializable {
     }
 
     @XmlTransient
-    public List<HistoricosInforme> getHistoricosInformeList() {
-        return historicosInformeList;
-    }
-
-    public void setHistoricosInformeList(List<HistoricosInforme> historicosInformeList) {
-        this.historicosInformeList = historicosInformeList;
-    }
-
-    @XmlTransient
     public List<InformesZonas> getInformesZonasList() {
         return informesZonasList;
     }
@@ -361,6 +352,15 @@ public class Informes implements Serializable {
 
     public void setEmpresasId(Empresas empresasId) {
         this.empresasId = empresasId;
+    }
+
+    @XmlTransient
+    public List<HistoricosInforme> getHistoricosInformeList() {
+        return historicosInformeList;
+    }
+
+    public void setHistoricosInformeList(List<HistoricosInforme> historicosInformeList) {
+        this.historicosInformeList = historicosInformeList;
     }
 
     @Override

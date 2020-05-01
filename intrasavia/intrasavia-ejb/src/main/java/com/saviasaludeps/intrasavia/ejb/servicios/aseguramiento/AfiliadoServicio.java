@@ -111,7 +111,8 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         List<AsegAfiliados> listResult = new ArrayList();
         int i = 0;
         try {
-            String strQuery = "FROM AsegAfiliados p ";
+            String strQuery = "FROM AsegAfiliados p "
+                    + "WHERE 1 = 1 ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {

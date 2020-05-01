@@ -2028,7 +2028,7 @@
                             </f:facet>
                             <p:commandButton rendered="false" title="Ver" actionListener="#{gestionBean.verAdjunto(adj.id)}" icon="ui-icon-search">
                             </p:commandButton>
-                            <p:commandButton rendered="#{gestionBean.accionAdicional3}" title="Descargar" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
+                            <p:commandButton rendered="#{gestionBean.accionAdicional2}" title="Descargar" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
                                 <p:fileDownload value="#{gestionBean.descargarAdjunto(adj.id)}" />
                             </p:commandButton>
                             <p:commandButton rendered="#{gestionBean.permisoOperacionAnexo}" title="Borrar" action="#{gestionBean.borrarAdjunto(adj.id)}" icon="ui-icon-trash">
@@ -2053,7 +2053,7 @@
                                         <p:outputLabel value="Tipo Archivo" for="tipoArchivo"/>
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="tipoArchivo" label="Tipo Archivo" required="true" value="#{afiliadosBean.tipoArchivo}" 
+                                    <p:selectOneMenu id="tipoArchivo" label="Tipo Archivo" required="true" value="#{afiliadosBean.adjunto.tipoArchivo}" 
                                                     effect="fold" editable="fase" style="width: 170px;" requiredMessage="Tipo Archivo: Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItem itemLabel="Activación - Afiliaciones" itemValue="1" />
@@ -2076,10 +2076,10 @@
                                         <p:outputLabel value="Fecha de Novedad" for="fechaNovedadArc"/>
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="fechaNovedadArc" label="Fecha de Novedad" required="true" value="#{afiliadosBean.objetoRadicado}"  converter="asegRadicadoNovedadAfiliadoConverter"
+                                    <p:selectOneMenu id="fechaNovedadArc" label="Fecha de Novedad" required="true" value="#{afiliadosBean.adjunto.radicadoNovedadesId}"  converter="asegRadicadoNovedadAfiliadoConverter"
                                                     effect="fold" editable="fase" style="width: 170px;" requiredMessage="Fecha de Novedad : Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                        <f:selectItems value="#{afiliadosBean.listaRadicadoAfiliado}" var="RADICADO_NOVEDAD" itemValue="#{RADICADO_NOVEDAD}" itemLabel="#{RADICADO_NOVEDAD.fechaHoraCrea}" />
+                                        <f:selectItems value="#{afiliadosBean.listaRadicados}" var="RADICADO_NOVEDAD" itemValue="#{RADICADO_NOVEDAD}" itemLabel="#{RADICADO_NOVEDAD.fechaHoraCrea}" />
                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>
@@ -2088,7 +2088,7 @@
                                     <p:fileUpload id="cargarDocumento" label="Agregar Documento" 
                                                     fileLimitMessage="Máximo número de archivos excedido, los permitidos son: 1" 
                                                     invalidFileMessage="Tipo inválido de archivo"   
-                                                    fileUploadListener="#{afiliadosBean.cargarArchivoDocumento}" mode="advanced" dragDropSupport="true" auto="true"
+                                                    fileUploadListener="#{afiliadosBean.cargarAdjunto}" mode="advanced" dragDropSupport="true" auto="true"
                                                     required="true" requiredMessage="Se debe agregar un Documento."
                                          sizeLimit="10000000" fileLimit="1" allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/" />
                                 </p:column>
