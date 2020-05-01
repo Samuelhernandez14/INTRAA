@@ -198,7 +198,7 @@ public class AfiliadosBean extends Url {
         this.objetoRadicado = new AsegRadicadoNovedades();
         listaRadicadoAfiliado = new ArrayList<>();
         listaArchivos = new ArrayList<>();
-        beneficiario = false;
+        beneficiario = true;
         Modulo mod = super.validarModulo(Modulo.ID_ASEGURAMIENTO_GESTION_AFILIADOS);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
@@ -429,8 +429,10 @@ public class AfiliadosBean extends Url {
     }
     
     public void crear() {
+        
         super.setAccion(ACCION_CREAR);
         getAfiliadosServicio().Accion(this);
+        marcarBeneficiario();
         cargarPreguntasEncuesta();
         this.setAfiliadoExistente(false);
         this.setAfiliadoCFExistente(false);
@@ -465,6 +467,7 @@ public class AfiliadosBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
         getAfiliadosServicio().Accion(this);
+        marcarBeneficiario();
         this.prestadorSedeConsulta = objeto.getPrimariaPrestadorSedesId();
         this.setAfiliadoExistente(false);
         this.setAfiliadoCFExistente(false);
@@ -2110,7 +2113,8 @@ public class AfiliadosBean extends Url {
     // funcion para generar un evento en los campos CF
     
     public void marcarBeneficiario() {
-        if (this.objeto.getTipoBeneficiario().equals("102")) {
+        if (this.objeto.getTipoBeneficiario() != null &&
+                this.objeto.getTipoBeneficiario().equals("102")) {
             beneficiario = false;
         }else {
             beneficiario = true;

@@ -768,7 +768,7 @@
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItem itemLabel="Beneficiario" itemValue="102" />
                                         <f:selectItem itemLabel="Cabeza de Hogar" itemValue="103" />
-                                        <p:ajax event="blur" listener="#{afiliadosBean.marcarBeneficiario()}" update="panelCrear7"/>
+                                        <p:ajax event="itemSelect" listener="#{afiliadosBean.marcarBeneficiario()}" update="panelCrear7"/>
                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>
@@ -1333,6 +1333,7 @@
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItem itemLabel="Beneficiario" itemValue="102" />
                                         <f:selectItem itemLabel="Cabeza de Hogar" itemValue="103" />
+                                        <p:ajax event="itemSelect" listener="#{afiliadosBean.marcarBeneficiario()}" update="panelEditar3"/>
                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>
@@ -1345,7 +1346,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:selectOneMenu id="tipoDocumentoCF" label="Tipo Documento CF" required="false" value="#{afiliadosBean.objeto.maeTipoDocumentoCfId}" 
-                                                     effect="fold" editable="fase" style="width: 170px;" >
+                                                     effect="fold" editable="fase" style="width: 170px;" disabled="#{afiliadosBean.beneficiario}">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaTiposDocumento}" var="TIPO_DOCUMENTOCF" itemValue="#{TIPO_DOCUMENTOCF.id}" itemLabel="#{TIPO_DOCUMENTOCF.nombre}" itemDescription="#{TIPO_DOCUMENTOCF.descripcion}" />
                                     </p:selectOneMenu>
@@ -1355,7 +1356,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="numeroDocumentoCF" label="Número Documento CF" value="#{afiliadosBean.objeto.numeroDocumentoCf}" 
-                                                 size="30" maxlength="45" >
+                                                 size="30" maxlength="45" disabled="#{afiliadosBean.beneficiario}">
                                         <p:keyFilter regEx="/[\d\.]/"/>
                                         <p:ajax event="change" listener="#{afiliadosBean.validarAfiliadoCFExistente()}" update="panelEditar3"/>
                                     </p:inputText>
