@@ -631,7 +631,7 @@ public class PortabilidadBean extends Url {
             LocalDate periodoFinal = objeto.getPeriodoFinal().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
             Long diasDuracion = Duration.between(periodoInicio.atStartOfDay(), periodoFinal.atStartOfDay()).toDays();
 
-            if (diasDuracion > 0 && diasDuracion <= 30) {
+            if (diasDuracion >= 0 && diasDuracion <= 30) {
                 getObjeto().setTipoPortabilidad(AsegPortabilidad.TIPO_OCASIONAL);
             } else if (diasDuracion > 30 && diasDuracion <= 365) {
                 getObjeto().setTipoPortabilidad(AsegPortabilidad.TIPO_TEMPORTAL);
