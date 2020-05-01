@@ -178,7 +178,7 @@ public class CmFacturaServicio extends GenericoServicio implements CmFacturaLoca
                 strQuery += " cmf." + order + " "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             } else {
-                strQuery += " cmf.fechaHoraCrea DESC";
+                strQuery += " cmf.fechaHoraCrea DESC , cmf.id DESC ";
             }
             Query query = getEntityManager().createQuery(strQuery);          
            

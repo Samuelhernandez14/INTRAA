@@ -14,10 +14,8 @@ import com.saviasaludeps.intrasavia.ejb.entidades.CmDetalles;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmFacturas;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmDetalleRemoto;
-import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaGlosaRemoto;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.ejb.Local;
@@ -179,7 +177,7 @@ public class CmDetalleServicio extends GenericoServicio implements CmDetalleLoca
                 strQuery += " cmd." + order + " "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             } else {
-                strQuery += " cmd.fechaHoraCrea DESC";
+                strQuery += " cmd.fechaHoraCrea DESC,  cmd.id DESC ";
             }
             Query query = getEntityManager().createQuery(strQuery);          
            
