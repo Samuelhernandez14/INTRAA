@@ -21,7 +21,6 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CmFacturaGlosaBean;
 import java.math.BigDecimal;
 import java.math.BigInteger;
-import java.math.MathContext;
 import java.math.RoundingMode;
 
 /**
@@ -147,7 +146,7 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
           
     private void verFactura(CmFacturaGlosaBean bean) {
         try {
-            bean.setObjeto( getCmFacturaGlosaRemoto().consultar(bean.getObjeto().getId()) );
+            bean.setObjeto( getCmFacturaRemoto().consultar(bean.getObjeto().getId()) );
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
