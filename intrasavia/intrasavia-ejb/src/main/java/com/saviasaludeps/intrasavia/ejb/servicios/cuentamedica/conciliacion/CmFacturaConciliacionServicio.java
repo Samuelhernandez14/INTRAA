@@ -56,10 +56,13 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
         int cant = 0;
         try {
             String strQuery = "SELECT  COUNT(cmf)  FROM CmFacturas cmf  ";         
-                   strQuery += " WHERE cmf.empresasId.id = :empresaid and 0 = "+ 
+                  // strQuery += " WHERE cmf.empresasId.id = :empresaid ";
+                   
+                    strQuery += " WHERE cmf.empresasId.id = :empresaid and 0 = "+ 
                                 "( SELECT COUNT(cmg) FROM CmGlosaRespuestas cmg WHERE cmg.cmFacturasId.id = cmf.id "+
                                     " AND cmg.cmConciliacionesId IS NOT EMPTY "+
                                 "  ) ";
+                    
                
             if (paramConsulta.getParametroConsulta1() != null && 
                 paramConsulta.getParametroConsulta2() != null) {
@@ -141,10 +144,11 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
          List<CmFactura> listResult = new ArrayList();
         try {
             String strQuery = "SELECT cmf FROM CmFacturas cmf ";  
-            strQuery += " WHERE cmf.empresasId.id = :empresaid AND 0 = ";
-            strQuery += "( SELECT COUNT(cmg) FROM CmGlosaRespuestas cmg WHERE cmg.cmFacturasId.id = cmf.id "+
-                                    " AND cmg.cmConciliacionesId IS NOT EMPTY ) ";
-               
+            //strQuery += " WHERE cmf.empresasId.id = :empresaid  ";
+            strQuery += " WHERE cmf.empresasId.id = :empresaid and 0 = "+ 
+                                "( SELECT COUNT(cmg) FROM CmGlosaRespuestas cmg WHERE cmg.cmFacturasId.id = cmf.id "+
+                                    " AND cmg.cmConciliacionesId IS NOT EMPTY "+
+                                "  ) ";
             
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
@@ -223,19 +227,12 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
                 query.setParameter("fhInicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
                 query.setParameter("fhFin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
             }
-            
-            List<CmFacturas> list = null;
-            
-            if(paramConsulta.getParametroConsulta9() != null ){
-              list = query
-                    .getResultList();
-            }else{
-               list = query
+              
+            List<CmFacturas> list = query
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .getResultList();
-            }    
-            
+           
             for (CmFacturas neg : list) {
                 CmFactura ent = castEntidadNegocio(neg);
                 asignarMonoUsuario( neg, ent );
@@ -444,14 +441,7 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
         ent.setMultiUsuario(neg.getMultiusuario());
         ent.setValorInicialGlosa(neg.getValorInicialGlosa());   
         ent.setValorPendienteActual(neg.getValorPendienteActual());
-        ent.setUsuarioGestiona(neg.getUsuarioGestiona());
-        
-        ArrayList<CmDetalle> listaDetalle= new ArrayList<>();
-        for ( CmDetalles detalle : neg.getCmDetallesList() ) {
-            listaDetalle.add(castEntidadNegocio(detalle));
-        }
-        ent.setListaCmDetalles(listaDetalle);
-              
+        ent.setUsuarioGestiona(neg.getUsuarioGestiona());           
         ent.setUsuarioCrea(neg.getUsuarioCrea());
         ent.setTerminalCrea(neg.getTerminalCrea());
         ent.setFechaHoraCrea(neg.getFechaHoraCrea());
