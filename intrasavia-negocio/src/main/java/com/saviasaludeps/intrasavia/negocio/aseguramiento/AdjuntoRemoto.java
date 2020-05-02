@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.negocio.aseguramiento;
 
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAdjuntos;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAdjunto;
 import java.util.List;
 
 /**
@@ -15,12 +15,20 @@ import java.util.List;
 public interface AdjuntoRemoto {
     
     /**
+     * 
+     * @param afiliadoId
+     * @return
+     * @throws Exception 
+     */
+    List<AsegAdjunto> consultarListaPorAfiliado(int afiliadoId) throws Exception;
+    
+    /**
      * Método para consultar un registro por ID
      * @param id
      * @return (AsegAdjuntos) cargado
      * @throws java.lang.Exception
      */
-    AsegAdjuntos consultar(int id) throws Exception;
+    AsegAdjunto consultar(int id) throws Exception;
     
     /**
      * Método para crear una nuevo registro
@@ -28,14 +36,14 @@ public interface AdjuntoRemoto {
      * @return (int) id del registro generado
      * @throws java.lang.Exception
      */
-    int insertar(AsegAdjuntos obj) throws Exception;
+    int insertar(AsegAdjunto obj) throws Exception;
     
     /**
      * Método para actualizar la información de un registro
      * @param obj (AsegAdjuntos)
      * @throws java.lang.Exception
      */
-    void actualizar(AsegAdjuntos obj) throws Exception;
+    void actualizar(AsegAdjunto obj) throws Exception;
     
     /**
      * Método para eliminar un registro
@@ -43,7 +51,7 @@ public interface AdjuntoRemoto {
      * @return (AsegAdjuntos) La persistencia del objeto eliminado
      * @throws java.lang.Exception
      */
-    AsegAdjuntos eliminar(int id) throws Exception;
+    AsegAdjunto eliminar(int id) throws Exception;
     
     /**
      * Consultar todos las Traslados
@@ -51,6 +59,6 @@ public interface AdjuntoRemoto {
      * @return
      * @throws Exception 
      */
-    List<AsegAdjuntos> consultarTodos() throws Exception;
+    List<AsegAdjunto> consultarTodos() throws Exception;
     
 }

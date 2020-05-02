@@ -6,10 +6,15 @@
 package com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegEncuestaPreguntas;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTabulacionEncuestas;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegEncuestaPregunta;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTabulacionEncuesta;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
+import com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados;
+import com.saviasaludeps.intrasavia.ejb.entidades.AsegEncuestaPreguntas;
+import com.saviasaludeps.intrasavia.ejb.entidades.AsegTabulacionEncuestas;
+import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes;
+import com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import java.util.ArrayList;
 import java.util.List;
@@ -27,10 +32,10 @@ import com.saviasaludeps.intrasavia.negocio.aseguramiento.EncuestaRemoto;
 public class EncuestaServicio extends GenericoServicio implements EncuestaRemoto {
 
     @Override
-    public AsegTabulacionEncuestas consultar(int id) throws Exception {
-        AsegTabulacionEncuestas objRes = null;
+    public AsegTabulacionEncuesta consultar(int id) throws Exception {
+        AsegTabulacionEncuesta objRes = null;
         try {
-            objRes = castEntidadNegocio((com.saviasaludeps.intrasavia.ejb.entidades.AsegTabulacionEncuestas) getEntityManager().find(com.saviasaludeps.intrasavia.ejb.entidades.AsegTabulacionEncuestas.class, id));
+            objRes = castEntidadNegocio((AsegTabulacionEncuestas) getEntityManager().find(AsegTabulacionEncuestas.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -42,7 +47,7 @@ public class EncuestaServicio extends GenericoServicio implements EncuestaRemoto
     }
 
     @Override
-    public int insertar(AsegTabulacionEncuestas obj) throws Exception {
+    public int insertar(AsegTabulacionEncuesta obj) throws Exception {
         int _id = 0;
         try {
             _id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
@@ -58,7 +63,7 @@ public class EncuestaServicio extends GenericoServicio implements EncuestaRemoto
     }
 
     @Override
-    public void actualizar(AsegTabulacionEncuestas obj) throws Exception {
+    public void actualizar(AsegTabulacionEncuesta obj) throws Exception {
         try {
             getEntityManager().merge(castNegocioEntidad(obj));
         } catch (NoResultException e) {
@@ -71,10 +76,10 @@ public class EncuestaServicio extends GenericoServicio implements EncuestaRemoto
     }
 
     @Override
-    public AsegTabulacionEncuestas eliminar(int id) throws Exception {
-        AsegTabulacionEncuestas obj = null;
+    public AsegTabulacionEncuesta eliminar(int id) throws Exception {
+        AsegTabulacionEncuesta obj = null;
         try {
-            com.saviasaludeps.intrasavia.ejb.entidades.AsegTabulacionEncuestas ent = getEntityManager().find(com.saviasaludeps.intrasavia.ejb.entidades.AsegTabulacionEncuestas.class, id);
+            AsegTabulacionEncuestas ent = getEntityManager().find(AsegTabulacionEncuestas.class, id);
             if (ent != null) {
                 obj = castEntidadNegocio(ent);
                 getEntityManager().remove(ent);
@@ -90,14 +95,14 @@ public class EncuestaServicio extends GenericoServicio implements EncuestaRemoto
     }
 
     @Override
-    public List<AsegTabulacionEncuestas> consultarTodos() throws Exception {
-        List<AsegTabulacionEncuestas> listResult = new ArrayList();
+    public List<AsegTabulacionEncuesta> consultarTodos() throws Exception {
+        List<AsegTabulacionEncuesta> listResult = new ArrayList();
         try {
             String strQuery = "FROM AsegTabulacionEncuestas p "
                     + "ORDER BY p.fechaHoraCrea DESC";
-            List<com.saviasaludeps.intrasavia.ejb.entidades.AsegTabulacionEncuestas> list = getEntityManager().createQuery(strQuery)
+            List<AsegTabulacionEncuestas> list = getEntityManager().createQuery(strQuery)
                     .getResultList();
-            for (com.saviasaludeps.intrasavia.ejb.entidades.AsegTabulacionEncuestas per : list) {
+            for (AsegTabulacionEncuestas per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -110,8 +115,8 @@ public class EncuestaServicio extends GenericoServicio implements EncuestaRemoto
         return listResult;
     }
 
-    public static AsegTabulacionEncuestas castEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.AsegTabulacionEncuestas per) {
-        AsegTabulacionEncuestas obj = new AsegTabulacionEncuestas();
+    public static AsegTabulacionEncuesta castEntidadNegocio(AsegTabulacionEncuestas per) {
+        AsegTabulacionEncuesta obj = new AsegTabulacionEncuesta();
         obj.setId(per.getId());
         obj.setPrimerApellido(per.getPrimerApellido());
         obj.setSegundoApellido(per.getSegundoApellido());
@@ -129,15 +134,15 @@ public class EncuestaServicio extends GenericoServicio implements EncuestaRemoto
         obj.setTerminalModifica(per.getTerminalModifica());
         obj.setUbicacionesId(per.getUbicacionesId());
         if (per.getAsegAfiliadosId()!= null) {
-            obj.setAsegAfiliadosId(new AsegAfiliados(per.getAsegAfiliadosId().getId()));
+            obj.setAsegAfiliado(new AsegAfiliado(per.getAsegAfiliadosId().getId()));
         }
         if (per.getAsegEncuestaPreguntasId()!= null) {
-            obj.setEncuestaPreguntasId(castEncuestaPreguntasEntidadNegocio(per.getAsegEncuestaPreguntasId()));
+            obj.setEncuestaPregunta(castEncuestaPreguntasEntidadNegocio(per.getAsegEncuestaPreguntasId()));
         }
         return obj;
     }
     
-    public static Ubicacion castUbicacionEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones per) {
+    public static Ubicacion castUbicacionEntidadNegocio(Ubicaciones per) {
         Ubicacion obj = new Ubicacion();
         if (per != null) {
             obj.setId(per.getId());
@@ -148,8 +153,8 @@ public class EncuestaServicio extends GenericoServicio implements EncuestaRemoto
         return obj;
     }
     
-    public static CntPrestadorSedes castPrestadorSedesEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes per) {
-        CntPrestadorSedes obj = new CntPrestadorSedes();
+    public static CntPrestadorSede castPrestadorSedesEntidadNegocio(CntPrestadorSedes per) {
+        CntPrestadorSede obj = new CntPrestadorSede();
         if (per != null) {
             obj.setId(Integer.SIZE);
             obj.setCodigoPrestador(per.getCodigoPrestador());
@@ -166,8 +171,8 @@ public class EncuestaServicio extends GenericoServicio implements EncuestaRemoto
         return obj;
     }
 
-    public static com.saviasaludeps.intrasavia.ejb.entidades.AsegTabulacionEncuestas castNegocioEntidad(AsegTabulacionEncuestas obj) {
-        com.saviasaludeps.intrasavia.ejb.entidades.AsegTabulacionEncuestas per = new com.saviasaludeps.intrasavia.ejb.entidades.AsegTabulacionEncuestas();
+    public static AsegTabulacionEncuestas castNegocioEntidad(AsegTabulacionEncuesta obj) {
+        AsegTabulacionEncuestas per = new AsegTabulacionEncuestas();
         per.setId(obj.getId());
         per.setPrimerApellido(obj.getPrimerApellido());
         per.setSegundoApellido(obj.getSegundoApellido());
@@ -175,7 +180,7 @@ public class EncuestaServicio extends GenericoServicio implements EncuestaRemoto
         per.setSegundoNombre(obj.getSegundoNombre());
         per.setFechaNacimiento(obj.getFechaNacimiento());
         per.setUbicacionesId(obj.getUbicacionesId());
-        per.setRespuesta(obj.getRespuesta());
+        per.setRespuesta(obj.isRespuesta());
         per.setObservacion(obj.getObservacion());
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setFechaHoraCrea(obj.getFechaHoraCrea());
@@ -184,11 +189,11 @@ public class EncuestaServicio extends GenericoServicio implements EncuestaRemoto
         per.setFechaHoraModifica(obj.getFechaHoraModifica());
         per.setTerminalModifica(obj.getTerminalModifica());
         per.setUbicacionesId(obj.getUbicacionesId());
-        if (obj.getAsegAfiliadosId()!= null) {
-            per.setAsegAfiliadosId(new com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados(obj.getAsegAfiliadosId().getId()));
+        if (obj.getAsegAfiliado()!= null) {
+            per.setAsegAfiliadosId(new AsegAfiliados(obj.getAsegAfiliado().getId()));
         }
-        if (obj.getEncuestaPreguntasId()!= null) {
-            per.setAsegEncuestaPreguntasId(new com.saviasaludeps.intrasavia.ejb.entidades.AsegEncuestaPreguntas(obj.getEncuestaPreguntasId().getId()));
+        if (obj.getEncuestaPregunta()!= null) {
+            per.setAsegEncuestaPreguntasId(new AsegEncuestaPreguntas(obj.getEncuestaPregunta().getId()));
         }
         return per;
     }
@@ -204,14 +209,14 @@ public class EncuestaServicio extends GenericoServicio implements EncuestaRemoto
     }
     
     @Override
-    public List<AsegEncuestaPreguntas> consultarPreguntasEncuesta() throws Exception {
-        List<AsegEncuestaPreguntas> listResult = new ArrayList();
+    public List<AsegEncuestaPregunta> consultarPreguntasEncuesta() throws Exception {
+        List<AsegEncuestaPregunta> listResult = new ArrayList();
         try {
             String strQuery = "FROM AsegEncuestaPreguntas p WHERE p.estado = 1 "
                     + "ORDER BY p.fechaHoraCrea DESC";
-            List<com.saviasaludeps.intrasavia.ejb.entidades.AsegEncuestaPreguntas> list = getEntityManager().createQuery(strQuery)
+            List<AsegEncuestaPreguntas> list = getEntityManager().createQuery(strQuery)
                     .getResultList();
-            for (com.saviasaludeps.intrasavia.ejb.entidades.AsegEncuestaPreguntas per : list) {
+            for (AsegEncuestaPreguntas per : list) {
                 listResult.add(castEncuestaPreguntasEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -224,8 +229,8 @@ public class EncuestaServicio extends GenericoServicio implements EncuestaRemoto
         return listResult;
     }
 
-    public static AsegEncuestaPreguntas castEncuestaPreguntasEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.AsegEncuestaPreguntas per) {
-        AsegEncuestaPreguntas obj = new AsegEncuestaPreguntas();
+    public static AsegEncuestaPregunta castEncuestaPreguntasEntidadNegocio(AsegEncuestaPreguntas per) {
+        AsegEncuestaPregunta obj = new AsegEncuestaPregunta();
         obj.setId(per.getId());
         obj.setPregunta(per.getPregunta());
         obj.setNorma(per.getNorma());
@@ -237,15 +242,15 @@ public class EncuestaServicio extends GenericoServicio implements EncuestaRemoto
     }
     
     @Override
-    public List<AsegTabulacionEncuestas> consultarPorAfiliado(int id) throws Exception {
-        List<AsegTabulacionEncuestas> listResult = new ArrayList();
+    public List<AsegTabulacionEncuesta> consultarPorAfiliado(int id) throws Exception {
+        List<AsegTabulacionEncuesta> listResult = new ArrayList();
         try {
             String strQuery = "FROM AsegTabulacionEncuestas p "
                     + " WHERE p.asegAfiliadosId.id = " + id
                     + "ORDER BY p.fechaHoraCrea DESC";
-            List<com.saviasaludeps.intrasavia.ejb.entidades.AsegTabulacionEncuestas> list = getEntityManager().createQuery(strQuery)
+            List<AsegTabulacionEncuestas> list = getEntityManager().createQuery(strQuery)
                     .getResultList();
-            for (com.saviasaludeps.intrasavia.ejb.entidades.AsegTabulacionEncuestas per : list) {
+            for (AsegTabulacionEncuestas per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {

@@ -12,7 +12,7 @@ import java.util.Date;
  *
  * @author jyperez
  */
-public class AsegTraslados extends Auditoria {
+public class AsegTraslado extends Auditoria {
 
     private Integer id;
     private String codigoEps;
@@ -25,23 +25,17 @@ public class AsegTraslados extends Auditoria {
     private Date fechaNacimientoBdua;
     private String generoBdua;
     private Date fechaReporte;
-    private String usuarioCrea;
-    private String terminalCrea;
-    private Date fechaHoraCrea;
-    private String usuarioModifica;
-    private String terminalModifica;
-    private Date fechaHoraModifica;
-    private int ubicacionesId;
-    private AsegAfiliados asegAfiliadosId;
+    private int ubicacion;
+    private AsegAfiliado asegAfiliado;
 
-    public AsegTraslados() {
+    public AsegTraslado() {
     }
 
-    public AsegTraslados(Integer id) {
+    public AsegTraslado(Integer id) {
         this.id = id;
     }
 
-    public AsegTraslados(Integer id, String tipoDocumentoBdua, String numeroDocumentoBdua, String primerApellidoBdua, String primerNombreBdua, Date fechaNacimientoBdua, String generoBdua, String usuarioCrea, String terminalCrea, Date fechaHoraCrea, int ubicacionesId) {
+    public AsegTraslado(Integer id, String tipoDocumentoBdua, String numeroDocumentoBdua, String primerApellidoBdua, String primerNombreBdua, Date fechaNacimientoBdua, String generoBdua, int ubicacion) {
         this.id = id;
         this.tipoDocumentoBdua = tipoDocumentoBdua;
         this.numeroDocumentoBdua = numeroDocumentoBdua;
@@ -49,10 +43,6 @@ public class AsegTraslados extends Auditoria {
         this.primerNombreBdua = primerNombreBdua;
         this.fechaNacimientoBdua = fechaNacimientoBdua;
         this.generoBdua = generoBdua;
-        this.usuarioCrea = usuarioCrea;
-        this.terminalCrea = terminalCrea;
-        this.fechaHoraCrea = fechaHoraCrea;
-        this.ubicacionesId = ubicacionesId;
     }
 
     public Integer getId() {
@@ -143,105 +133,25 @@ public class AsegTraslados extends Auditoria {
         this.fechaReporte = fechaReporte;
     }
 
-    @Override
-    public String getUsuarioCrea() {
-        return usuarioCrea;
+    public int getUbicacion() {
+        return ubicacion;
     }
 
-    @Override
-    public void setUsuarioCrea(String usuarioCrea) {
-        this.usuarioCrea = usuarioCrea;
+    public void setUbicacion(int ubicacion) {
+        this.ubicacion = ubicacion;
     }
 
-    @Override
-    public String getTerminalCrea() {
-        return terminalCrea;
+    public AsegAfiliado getAsegAfiliado() {
+        return asegAfiliado;
     }
 
-    @Override
-    public void setTerminalCrea(String terminalCrea) {
-        this.terminalCrea = terminalCrea;
-    }
-
-    @Override
-    public Date getFechaHoraCrea() {
-        return fechaHoraCrea;
-    }
-
-    @Override
-    public void setFechaHoraCrea(Date fechaHoraCrea) {
-        this.fechaHoraCrea = fechaHoraCrea;
-    }
-
-    @Override
-    public String getUsuarioModifica() {
-        return usuarioModifica;
-    }
-
-    @Override
-    public void setUsuarioModifica(String usuarioModifica) {
-        this.usuarioModifica = usuarioModifica;
-    }
-
-    @Override
-    public String getTerminalModifica() {
-        return terminalModifica;
-    }
-
-    @Override
-    public void setTerminalModifica(String terminalModifica) {
-        this.terminalModifica = terminalModifica;
-    }
-
-    @Override
-    public Date getFechaHoraModifica() {
-        return fechaHoraModifica;
-    }
-
-    @Override
-    public void setFechaHoraModifica(Date fechaHoraModifica) {
-        this.fechaHoraModifica = fechaHoraModifica;
-    }
-
-    public int getUbicacionesId() {
-        return ubicacionesId;
-    }
-
-    public void setUbicacionesId(int ubicacionesId) {
-        this.ubicacionesId = ubicacionesId;
-    }
-
-    public AsegAfiliados getAsegAfiliadosId() {
-        return asegAfiliadosId;
-    }
-
-    public void setAsegAfiliadosId(AsegAfiliados asegAfiliadosId) {
-        this.asegAfiliadosId = asegAfiliadosId;
-    }
-
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (id != null ? id.hashCode() : 0);
-        return hash;
-    }
-
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof AsegTraslados)) {
-            return false;
-        }
-        AsegTraslados other = (AsegTraslados) object;
-        if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
-            return false;
-        }
-        return true;
+    public void setAsegAfiliado(AsegAfiliado asegAfiliado) {
+        this.asegAfiliado = asegAfiliado;
     }
 
     @Override
     public String toString() {
-        return "com.saviasaludeps.intrasavia.ejb.entidades.AsegTraslados[ id=" + id + " ]";
+        return "AsegTraslado{" + "id=" + id + ", codigoEps=" + codigoEps + ", tipoDocumentoBdua=" + tipoDocumentoBdua + ", numeroDocumentoBdua=" + numeroDocumentoBdua + ", primerApellidoBdua=" + primerApellidoBdua + ", segundoApellidoBdua=" + segundoApellidoBdua + ", primerNombreBdua=" + primerNombreBdua + ", segundoNombreBdua=" + segundoNombreBdua + ", fechaNacimientoBdua=" + fechaNacimientoBdua + ", generoBdua=" + generoBdua + ", fechaReporte=" + fechaReporte + ", ubicacion=" + ubicacion + ", asegAfiliado=" + asegAfiliado + '}';
     }
     
 }

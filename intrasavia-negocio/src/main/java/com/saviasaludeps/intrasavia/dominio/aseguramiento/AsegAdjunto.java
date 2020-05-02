@@ -12,7 +12,7 @@ import java.io.InputStream;
  *
  * @author jyperez
  */
-public class AsegAdjuntos extends Auditoria {
+public class AsegAdjunto extends Auditoria {
 
     public static final int TIPO_ACTIVACION_AFILIACION = 1;
     public static final int TIPO_CARNETIZACION_AFILIADO = 8;
@@ -37,12 +37,12 @@ public class AsegAdjuntos extends Auditoria {
     private String observacion;
     private transient InputStream adjuntoStream;
     private String extensionAdjunto;
-    private AsegRadicadoNovedades radicadoNovedadesId;
+    private AsegRadicadoNovedad radicadoNovedad;
 
-    public AsegAdjuntos() {
+    public AsegAdjunto() {
     }
 
-    public AsegAdjuntos(Integer id) {
+    public AsegAdjunto(Integer id) {
         this.id = id;
     }
 
@@ -162,19 +162,17 @@ public class AsegAdjuntos extends Auditoria {
         this.extensionAdjunto = extensionAdjunto;
     }
 
-    public AsegRadicadoNovedades getRadicadoNovedadesId() {
-        return radicadoNovedadesId;
+    public AsegRadicadoNovedad getRadicadoNovedad() {
+        return radicadoNovedad;
     }
 
-    public void setRadicadoNovedadesId(AsegRadicadoNovedades radicadoNovedadesId) {
-        this.radicadoNovedadesId = radicadoNovedadesId;
+    public void setRadicadoNovedad(AsegRadicadoNovedad radicadoNovedad) {
+        this.radicadoNovedad = radicadoNovedad;
     }
 
     @Override
     public String toString() {
-        return "AsegAdjuntos{" + "id=" + id + ", tipoArchivo=" + tipoArchivo + ", nombreArchivo=" + nombreArchivo + ", ruta=" + ruta + ", archivo=" + archivo + ", observacion=" + observacion + ", adjuntoStream=" + adjuntoStream + ", extensionAdjunto=" + extensionAdjunto + '}';
+        return "AsegAdjunto{" + "id=" + id + ", tipoArchivo=" + tipoArchivo + ", nombreArchivo=" + nombreArchivo + ", ruta=" + ruta + ", archivo=" + archivo + ", observacion=" + observacion + ", adjuntoStream=" + adjuntoStream + ", extensionAdjunto=" + extensionAdjunto + ", radicadoNovedad=" + radicadoNovedad + '}';
     }
-
-    
 
 }

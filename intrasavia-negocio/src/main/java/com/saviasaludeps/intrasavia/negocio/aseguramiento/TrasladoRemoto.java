@@ -6,7 +6,7 @@
 package com.saviasaludeps.intrasavia.negocio.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslados;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslado;
 import java.util.List;
 
 /**
@@ -29,7 +29,7 @@ public interface TrasladoRemoto {
      * @return
      * @throws Exception 
      */
-    List<AsegTraslados> consultarLista(ParamConsulta paramConsulta) throws Exception;
+    List<AsegTraslado> consultarLista(ParamConsulta paramConsulta) throws Exception;
     
     /**
      * Método para consultar un registro por ID
@@ -37,7 +37,7 @@ public interface TrasladoRemoto {
      * @return (AsegTraslados) cargado
      * @throws java.lang.Exception
      */
-    AsegTraslados consultar(int id) throws Exception;
+    AsegTraslado consultar(int id) throws Exception;
     
     /**
      * Método para crear una nuevo registro
@@ -45,14 +45,14 @@ public interface TrasladoRemoto {
      * @return (int) id del registro generado
      * @throws java.lang.Exception
      */
-    int insertar(AsegTraslados obj) throws Exception;
+    int insertar(AsegTraslado obj) throws Exception;
     
     /**
      * Método para actualizar la información de un registro
      * @param obj (AsegTraslados)
      * @throws java.lang.Exception
      */
-    void actualizar(AsegTraslados obj) throws Exception;
+    void actualizar(AsegTraslado obj) throws Exception;
     
     /**
      * Método para eliminar un registro
@@ -60,7 +60,7 @@ public interface TrasladoRemoto {
      * @return (AsegTraslados) La persistencia del objeto eliminado
      * @throws java.lang.Exception
      */
-    AsegTraslados eliminar(int id) throws Exception;
+    AsegTraslado eliminar(int id) throws Exception;
     
     /**
      * Consultar todos las Traslados
@@ -68,7 +68,7 @@ public interface TrasladoRemoto {
      * @return
      * @throws Exception 
      */
-    List<AsegTraslados> consultarTodos() throws Exception;
+    List<AsegTraslado> consultarTodos() throws Exception;
 
     /**
      * Método que permite consultar el traslado de un afiliado por su tipo de documento y numero de documento
@@ -77,6 +77,6 @@ public interface TrasladoRemoto {
      * @return
      * @throws Exception 
      */
-    AsegTraslados consultar(Integer tipodocumento,String numeroDocumento) throws Exception;
+    AsegTraslado consultar(Integer tipodocumento,String numeroDocumento) throws Exception;
     
 }

@@ -14,7 +14,7 @@ import java.util.List;
  *
  * @author jyperez
  */
-public class AsegAfiliados extends Auditoria {
+public class AsegAfiliado extends Auditoria {
 
     private Integer id;
     private String idAfiliado;
@@ -75,21 +75,15 @@ public class AsegAfiliados extends Auditoria {
     private Integer maeArlId;
     private Integer maeAfpId;
     private Integer maeCajaCompensacionId;
-    private String usuarioCrea;
-    private Date fechaHoraCrea;
-    private String terminalCrea;
-    private String usuarioModifica;
-    private Date fechaHoraModifica;
-    private String terminalModifica;
-    private List<AsegPortabilidad> asegPortabilidadList;
-    private List<AsegReporteNovedades> asegReporteNovedadesList;
-    private CntPrestadorSedes primariaPrestadorSedesId;
-    private CntPrestadorSedes portabilidadPrestadorSedesId;
-    private Ubicacion nacimientoUbicacionesId;
-    private Ubicacion afiliacionUbicacionesId;
-    private List<AsegRadicadoNovedades> asegRadicadoNovedadesList;
-    private List<AsegTabulacionEncuestas> asegTabulacionEncuestasList;
-    private List<AsegTraslados> asegTrasladosList;
+    private CntPrestadorSede primariaPrestadorSede;
+    private CntPrestadorSede portabilidadPrestadorSede;
+    private Ubicacion nacimientoUbicacion;
+    private Ubicacion afiliacionUbicacion;
+    private List<AsegPortabilidad> listaAsegPortabilidades;
+    private List<AsegReporteNovedad> listaAsegReporteNovedades;
+    private List<AsegRadicadoNovedad> listaAsegRadicadoNovedades;
+    private List<AsegTabulacionEncuesta> listaAsegTabulacionEncuestas;
+    private List<AsegTraslado> listaAsegTraslados;
 
     // CAMPOS ADICIONALES
     // Campos para Manejo de Dirección
@@ -104,14 +98,14 @@ public class AsegAfiliados extends Auditoria {
     private String observacionNovedad;
     private Date fechaNovedad;
 
-    public AsegAfiliados() {
+    public AsegAfiliado() {
     }
 
-    public AsegAfiliados(Integer id) {
+    public AsegAfiliado(Integer id) {
         this.id = id;
     }
 
-    public AsegAfiliados(Integer id, String idAfiliado, boolean registroBdua, String primerNombre, String primerApellido, Date fechaNacimiento, String genero, int maeTipoDocumentoId, String numeroDocumento, Date fechaAfiliacionSgsss, Date fechaAfiliacionEps, String tipoBeneficiario, int maeEstadoAfiliacionId, int maeOrigenAfiliadoId, String zona, String direccionResidencia, String regimen, String nivelSisben, boolean discapacidad, int maeGrupoPoblacionalId, String etnia, int maeCausaNovedadId, String estadoCivil, String modeloLiquidacion, String usuarioCrea, Date fechaHoraCrea, String terminalCrea) {
+    public AsegAfiliado(Integer id, String idAfiliado, boolean registroBdua, String primerNombre, String primerApellido, Date fechaNacimiento, String genero, int maeTipoDocumentoId, String numeroDocumento, Date fechaAfiliacionSgsss, Date fechaAfiliacionEps, String tipoBeneficiario, int maeEstadoAfiliacionId, int maeOrigenAfiliadoId, String zona, String direccionResidencia, String regimen, String nivelSisben, boolean discapacidad, int maeGrupoPoblacionalId, String etnia, int maeCausaNovedadId, String estadoCivil, String modeloLiquidacion) {
         this.id = id;
         this.idAfiliado = idAfiliado;
         this.registroBdua = registroBdua;
@@ -136,12 +130,9 @@ public class AsegAfiliados extends Auditoria {
         this.maeCausaNovedadId = maeCausaNovedadId;
         this.estadoCivil = estadoCivil;
         this.modeloLiquidacion = modeloLiquidacion;
-        this.usuarioCrea = usuarioCrea;
-        this.fechaHoraCrea = fechaHoraCrea;
-        this.terminalCrea = terminalCrea;
     }
 
-    public AsegAfiliados(Integer id, String idAfiliado, String primerNombre, String segundoNombre, String primerApellido, String segundoApellido, String genero, int maeTipoDocumentoId, String numeroDocumento) {
+    public AsegAfiliado(Integer id, String idAfiliado, String primerNombre, String segundoNombre, String primerApellido, String segundoApellido, String genero, int maeTipoDocumentoId, String numeroDocumento) {
         this.id = id;
         this.idAfiliado = idAfiliado;
         this.primerNombre = primerNombre;
@@ -177,7 +168,7 @@ public class AsegAfiliados extends Auditoria {
         this.serialBdua = serialBdua;
     }
 
-    public boolean getRegistroBdua() {
+    public boolean isRegistroBdua() {
         return registroBdua;
     }
 
@@ -216,7 +207,7 @@ public class AsegAfiliados extends Auditoria {
     public void setSegundoApellido(String segundoApellido) {
         this.segundoApellido = segundoApellido;
     }
-
+    
     public String getNombreCompleto() {
         String str = "";
         str += (primerNombre == null) ? "" : primerNombre;
@@ -482,7 +473,7 @@ public class AsegAfiliados extends Auditoria {
         this.tipoCotizante = tipoCotizante;
     }
 
-    public boolean getDiscapacidad() {
+    public boolean isDiscapacidad() {
         return discapacidad;
     }
 
@@ -634,307 +625,161 @@ public class AsegAfiliados extends Auditoria {
         this.maeCajaCompensacionId = maeCajaCompensacionId;
     }
 
-    @Override
-    public String getUsuarioCrea() {
-        return usuarioCrea;
+    public CntPrestadorSede getPrimariaPrestadorSede() {
+        return primariaPrestadorSede;
     }
 
-    @Override
-    public void setUsuarioCrea(String usuarioCrea) {
-        this.usuarioCrea = usuarioCrea;
+    public void setPrimariaPrestadorSede(CntPrestadorSede primariaPrestadorSede) {
+        this.primariaPrestadorSede = primariaPrestadorSede;
     }
 
-    @Override
-    public Date getFechaHoraCrea() {
-        return fechaHoraCrea;
+    public CntPrestadorSede getPortabilidadPrestadorSede() {
+        return portabilidadPrestadorSede;
     }
 
-    @Override
-    public void setFechaHoraCrea(Date fechaHoraCrea) {
-        this.fechaHoraCrea = fechaHoraCrea;
+    public void setPortabilidadPrestadorSede(CntPrestadorSede portabilidadPrestadorSede) {
+        this.portabilidadPrestadorSede = portabilidadPrestadorSede;
     }
 
-    @Override
-    public String getTerminalCrea() {
-        return terminalCrea;
+    public Ubicacion getNacimientoUbicacion() {
+        return nacimientoUbicacion;
     }
 
-    @Override
-    public void setTerminalCrea(String terminalCrea) {
-        this.terminalCrea = terminalCrea;
+    public void setNacimientoUbicacion(Ubicacion nacimientoUbicacion) {
+        this.nacimientoUbicacion = nacimientoUbicacion;
     }
 
-    @Override
-    public String getUsuarioModifica() {
-        return usuarioModifica;
+    public Ubicacion getAfiliacionUbicacion() {
+        return afiliacionUbicacion;
     }
 
-    @Override
-    public void setUsuarioModifica(String usuarioModifica) {
-        this.usuarioModifica = usuarioModifica;
+    public void setAfiliacionUbicacion(Ubicacion afiliacionUbicacion) {
+        this.afiliacionUbicacion = afiliacionUbicacion;
     }
 
-    @Override
-    public Date getFechaHoraModifica() {
-        return fechaHoraModifica;
+    public List<AsegPortabilidad> getListaAsegPortabilidades() {
+        return listaAsegPortabilidades;
     }
 
-    @Override
-    public void setFechaHoraModifica(Date fechaHoraModifica) {
-        this.fechaHoraModifica = fechaHoraModifica;
+    public void setListaAsegPortabilidades(List<AsegPortabilidad> listaAsegPortabilidades) {
+        this.listaAsegPortabilidades = listaAsegPortabilidades;
     }
 
-    @Override
-    public String getTerminalModifica() {
-        return terminalModifica;
+    public List<AsegReporteNovedad> getListaAsegReporteNovedades() {
+        return listaAsegReporteNovedades;
     }
 
-    @Override
-    public void setTerminalModifica(String terminalModifica) {
-        this.terminalModifica = terminalModifica;
+    public void setListaAsegReporteNovedades(List<AsegReporteNovedad> listaAsegReporteNovedades) {
+        this.listaAsegReporteNovedades = listaAsegReporteNovedades;
     }
 
-    public List<AsegPortabilidad> getAsegPortabilidadList() {
-        return asegPortabilidadList;
+    public List<AsegRadicadoNovedad> getListaAsegRadicadoNovedades() {
+        return listaAsegRadicadoNovedades;
     }
 
-    public void setAsegPortabilidadList(List<AsegPortabilidad> asegPortabilidadList) {
-        this.asegPortabilidadList = asegPortabilidadList;
+    public void setListaAsegRadicadoNovedades(List<AsegRadicadoNovedad> listaAsegRadicadoNovedades) {
+        this.listaAsegRadicadoNovedades = listaAsegRadicadoNovedades;
     }
 
-    public List<AsegReporteNovedades> getAsegReporteNovedadesList() {
-        return asegReporteNovedadesList;
+    public List<AsegTabulacionEncuesta> getListaAsegTabulacionEncuestas() {
+        return listaAsegTabulacionEncuestas;
     }
 
-    public void setAsegReporteNovedadesList(List<AsegReporteNovedades> asegReporteNovedadesList) {
-        this.asegReporteNovedadesList = asegReporteNovedadesList;
+    public void setListaAsegTabulacionEncuestas(List<AsegTabulacionEncuesta> listaAsegTabulacionEncuestas) {
+        this.listaAsegTabulacionEncuestas = listaAsegTabulacionEncuestas;
     }
 
-    public CntPrestadorSedes getPortabilidadPrestadorSedesId() {
-        return portabilidadPrestadorSedesId;
+    public List<AsegTraslado> getListaAsegTraslados() {
+        return listaAsegTraslados;
     }
 
-    public void setPortabilidadPrestadorSedesId(CntPrestadorSedes portabilidadPrestadorSedesId) {
-        this.portabilidadPrestadorSedesId = portabilidadPrestadorSedesId;
+    public void setListaAsegTraslados(List<AsegTraslado> listaAsegTraslados) {
+        this.listaAsegTraslados = listaAsegTraslados;
     }
 
-    public Ubicacion getNacimientoUbicacionesId() {
-        return nacimientoUbicacionesId;
-    }
-
-    public void setNacimientoUbicacionesId(Ubicacion nacimientoUbicacionesId) {
-        this.nacimientoUbicacionesId = nacimientoUbicacionesId;
-    }
-
-    public Ubicacion getAfiliacionUbicacionesId() {
-        return afiliacionUbicacionesId;
-    }
-
-    public void setAfiliacionUbicacionesId(Ubicacion afiliacionUbicacionesId) {
-        this.afiliacionUbicacionesId = afiliacionUbicacionesId;
-    }
-
-    public List<AsegRadicadoNovedades> getAsegRadicadoNovedadesList() {
-        return asegRadicadoNovedadesList;
-    }
-
-    public void setAsegRadicadoNovedadesList(List<AsegRadicadoNovedades> asegRadicadoNovedadesList) {
-        this.asegRadicadoNovedadesList = asegRadicadoNovedadesList;
-    }
-
-    public List<AsegTabulacionEncuestas> getAsegTabulacionEncuestasList() {
-        return asegTabulacionEncuestasList;
-    }
-
-    public void setAsegTabulacionEncuestasList(List<AsegTabulacionEncuestas> asegTabulacionEncuestasList) {
-        this.asegTabulacionEncuestasList = asegTabulacionEncuestasList;
-    }
-
-    public List<AsegTraslados> getAsegTrasladosList() {
-        return asegTrasladosList;
-    }
-
-    public void setAsegTrasladosList(List<AsegTraslados> asegTrasladosList) {
-        this.asegTrasladosList = asegTrasladosList;
-    }
-
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (id != null ? id.hashCode() : 0);
-        return hash;
-    }
-
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof AsegAfiliados)) {
-            return false;
-        }
-        AsegAfiliados other = (AsegAfiliados) object;
-        if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public String toString() {
-        return "com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados[ id=" + id + " ]";
-    }
-
-    /**
-     * @return the direccionVia
-     */
     public String getDireccionVia() {
         return direccionVia;
     }
 
-    /**
-     * @param direccionVia the direccionVia to set
-     */
     public void setDireccionVia(String direccionVia) {
         this.direccionVia = direccionVia;
     }
 
-    /**
-     * @return the direccionNro
-     */
     public String getDireccionNro() {
         return direccionNro;
     }
 
-    /**
-     * @param direccionNro the direccionNro to set
-     */
     public void setDireccionNro(String direccionNro) {
         this.direccionNro = direccionNro;
     }
 
-    /**
-     * @return the direccionOrd1
-     */
     public String getDireccionOrd1() {
         return direccionOrd1;
     }
 
-    /**
-     * @param direccionOrd1 the direccionOrd1 to set
-     */
     public void setDireccionOrd1(String direccionOrd1) {
         this.direccionOrd1 = direccionOrd1;
     }
 
-    /**
-     * @return the direccionOrientacion
-     */
     public String getDireccionOrientacion() {
         return direccionOrientacion;
     }
 
-    /**
-     * @param direccionOrientacion the direccionOrientacion to set
-     */
     public void setDireccionOrientacion(String direccionOrientacion) {
         this.direccionOrientacion = direccionOrientacion;
     }
 
-    /**
-     * @return the direccionPlaca1
-     */
     public String getDireccionPlaca1() {
         return direccionPlaca1;
     }
 
-    /**
-     * @param direccionPlaca1 the direccionPlaca1 to set
-     */
     public void setDireccionPlaca1(String direccionPlaca1) {
         this.direccionPlaca1 = direccionPlaca1;
     }
 
-    /**
-     * @return the direccionOrd2
-     */
     public String getDireccionOrd2() {
         return direccionOrd2;
     }
 
-    /**
-     * @param direccionOrd2 the direccionOrd2 to set
-     */
     public void setDireccionOrd2(String direccionOrd2) {
         this.direccionOrd2 = direccionOrd2;
     }
 
-    /**
-     * @return the direccionPlaca2
-     */
     public String getDireccionPlaca2() {
         return direccionPlaca2;
     }
 
-    /**
-     * @param direccionPlaca2 the direccionPlaca2 to set
-     */
     public void setDireccionPlaca2(String direccionPlaca2) {
         this.direccionPlaca2 = direccionPlaca2;
     }
 
-    /**
-     * @return the direccionDescripcion
-     */
     public String getDireccionDescripcion() {
         return direccionDescripcion;
     }
 
-    /**
-     * @param direccionDescripcion the direccionDescripcion to set
-     */
     public void setDireccionDescripcion(String direccionDescripcion) {
         this.direccionDescripcion = direccionDescripcion;
     }
 
-    /**
-     * @return the observacionNovedad
-     */
     public String getObservacionNovedad() {
         return observacionNovedad;
     }
 
-    /**
-     * @param observacionNovedad the observacionNovedad to set
-     */
     public void setObservacionNovedad(String observacionNovedad) {
         this.observacionNovedad = observacionNovedad;
     }
 
-    /**
-     * @return the fechaNovedad
-     */
     public Date getFechaNovedad() {
         return fechaNovedad;
     }
 
-    /**
-     * @param fechaNovedad the fechaNovedad to set
-     */
     public void setFechaNovedad(Date fechaNovedad) {
         this.fechaNovedad = fechaNovedad;
     }
 
-    /**
-     * @return the primariaPrestadorSedesId
-     */
-    public CntPrestadorSedes getPrimariaPrestadorSedesId() {
-        return primariaPrestadorSedesId;
-    }
-
-    /**
-     * @param primariaPrestadorSedesId the primariaPrestadorSedesId to set
-     */
-    public void setPrimariaPrestadorSedesId(CntPrestadorSedes primariaPrestadorSedesId) {
-        this.primariaPrestadorSedesId = primariaPrestadorSedesId;
+    @Override
+    public String toString() {
+        return "AsegAfiliado{" + "id=" + id + ", idAfiliado=" + idAfiliado + ", serialBdua=" + serialBdua + ", registroBdua=" + registroBdua + ", primerNombre=" + primerNombre + ", segundoNombre=" + segundoNombre + ", primerApellido=" + primerApellido + ", segundoApellido=" + segundoApellido + ", fechaNacimiento=" + fechaNacimiento + ", genero=" + genero + ", fechaExpedicionCedula=" + fechaExpedicionCedula + ", maeTipoDocumentoId=" + maeTipoDocumentoId + ", numeroDocumento=" + numeroDocumento + ", maeTipoDocumentoCfId=" + maeTipoDocumentoCfId + ", numeroDocumentoCf=" + numeroDocumentoCf + ", fechaAfiliacionSgsss=" + fechaAfiliacionSgsss + ", fechaAfiliacionEps=" + fechaAfiliacionEps + ", fechaEgresoEps=" + fechaEgresoEps + ", fechaCambioEstadoEps=" + fechaCambioEstadoEps + ", tipoBeneficiario=" + tipoBeneficiario + ", maeEstadoAfiliacionId=" + maeEstadoAfiliacionId + ", maeOrigenAfiliadoId=" + maeOrigenAfiliadoId + ", parentescoCotizante=" + parentescoCotizante + ", autorizaEnvioSms=" + autorizaEnvioSms + ", autorizaEnvioEmail=" + autorizaEnvioEmail + ", telefonoFijo=" + telefonoFijo + ", telefonoMovil=" + telefonoMovil + ", email=" + email + ", zona=" + zona + ", direccionResidencia=" + direccionResidencia + ", barrio=" + barrio + ", regimen=" + regimen + ", nivelSisben=" + nivelSisben + ", puntajeSisben=" + puntajeSisben + ", fichaSisben=" + fichaSisben + ", fechaSisben=" + fechaSisben + ", categoriaIbc=" + categoriaIbc + ", tienePortabilidad=" + tienePortabilidad + ", fechaPortabilidad=" + fechaPortabilidad + ", tipoCotizante=" + tipoCotizante + ", discapacidad=" + discapacidad + ", tipoDiscapacidad=" + tipoDiscapacidad + ", condicionDiscapacidad=" + condicionDiscapacidad + ", fechaIniciodiscapacidad=" + fechaIniciodiscapacidad + ", fechaFinDiscapacidad=" + fechaFinDiscapacidad + ", maeGrupoPoblacionalId=" + maeGrupoPoblacionalId + ", victima=" + victima + ", etnia=" + etnia + ", maeCausaNovedadId=" + maeCausaNovedadId + ", fechaReactivacion=" + fechaReactivacion + ", estadoCivil=" + estadoCivil + ", fechaMovilidad=" + fechaMovilidad + ", modeloLiquidacion=" + modeloLiquidacion + ", maeTipoDocumentoAportanteId=" + maeTipoDocumentoAportanteId + ", numeroDocumentoAportante=" + numeroDocumentoAportante + ", maeActividadEconomicaId=" + maeActividadEconomicaId + ", maeArlId=" + maeArlId + ", maeAfpId=" + maeAfpId + ", maeCajaCompensacionId=" + maeCajaCompensacionId + ", primariaPrestadorSede=" + primariaPrestadorSede + ", portabilidadPrestadorSede=" + portabilidadPrestadorSede + ", nacimientoUbicacion=" + nacimientoUbicacion + ", afiliacionUbicacion=" + afiliacionUbicacion + ", observacionNovedad=" + observacionNovedad + ", fechaNovedad=" + fechaNovedad + '}';
     }
 
 }
