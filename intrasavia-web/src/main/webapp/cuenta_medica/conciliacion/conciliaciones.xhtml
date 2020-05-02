@@ -57,18 +57,24 @@
                              emptyMessage="No se encontraron registros"
                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                             rowsPerPageTemplate="30,50,100,200" id="tablaRegistros" lazy="true"
+                             rowsPerPageTemplate="30,50,100,200" lazy="true"
                              widgetVar="tablaWidgetFacturas"
+                             id="tablaRegistros" 
                              selection="#{cmFacturaConciliacionBean.registrosFacturaSelected}"
                              scrollable="true"
                              scrollWidth="100%"
                              scrollHeight="250"
+                             rowIndexVar="rowIndex"
                              rowKey="#{obj.id}" reflow="true">
                     
                     <p:column width="120"  selectionMode="multiple"  style="text-align: center;" rendered="#{cmFacturaConciliacionBean.accionAdicional1}" />
-                    <p:ajax event="page" update="tablaRegistros"  listener="#{cmFacturaConciliacionBean.seleccionarTodasFacturaVisual}"  />
-                    <p:ajax event="toggleSelect" listener="#{cmFacturaConciliacionBean.habilitarSeleccionTodasFacturas}" process="@this"  />
-                     
+                   
+                    <p:ajax event="toggleSelect" listener="#{cmFacturaConciliacionBean.procesarFacturasSeleccionadas}" />
+                    <p:ajax event="rowSelectCheckbox" listener="#{cmFacturaConciliacionBean.selectCheckbox}"/>
+                    <p:ajax event="rowUnselectCheckbox" listener="#{cmFacturaConciliacionBean.unSelectCheckbox}" />
+                    <p:ajax event="rowSelect" listener="#{cmFacturaConciliacionBean.onRowSelect}"  />
+                    <p:ajax event="rowUnselect" listener="#{cmFacturaConciliacionBean.onRowUnselect}" /> 
+                    
                     <p:column width="120" style="text-align: center;">
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
@@ -886,7 +892,7 @@
                                              reflow="true"
                                              id="tablaDetallesConciliacionIndividual"
                                              rowKey="#{obj.id}" style="margin-top: 10px;">
-                                                              
+                                                             
                               <p:ajax event="page" update="frmVerConciliacionIndividual:tablaDetallesConciliacionIndividual"  listener="#{cmFacturaConciliacionBean.seleccionarTodos}"  />
                               <p:column selectionMode="multiple" style="text-align: center;"  />
                                         
