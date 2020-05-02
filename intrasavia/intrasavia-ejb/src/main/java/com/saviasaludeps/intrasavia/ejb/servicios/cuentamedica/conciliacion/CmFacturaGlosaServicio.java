@@ -439,14 +439,7 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
         ent.setMultiUsuario(neg.getMultiusuario());
         ent.setValorInicialGlosa(neg.getValorInicialGlosa());   
         ent.setValorPendienteActual(neg.getValorPendienteActual());
-        ent.setUsuarioGestiona(neg.getUsuarioGestiona());
-        
-        ArrayList<CmDetalle> listaDetalle= new ArrayList<>();
-        for ( CmDetalles detalle : neg.getCmDetallesList() ) {
-            listaDetalle.add(castEntidadNegocio(detalle));
-        }
-        ent.setListaCmDetalles(listaDetalle);
-              
+        ent.setUsuarioGestiona(neg.getUsuarioGestiona());      
         ent.setUsuarioCrea(neg.getUsuarioCrea());
         ent.setTerminalCrea(neg.getTerminalCrea());
         ent.setFechaHoraCrea(neg.getFechaHoraCrea());
