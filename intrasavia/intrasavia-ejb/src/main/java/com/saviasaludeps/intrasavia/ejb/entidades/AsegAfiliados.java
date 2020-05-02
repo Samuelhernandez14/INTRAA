@@ -353,6 +353,8 @@ public class AsegAfiliados implements Serializable {
     @Size(max = 64)
     @Column(name = "terminal_modifica")
     private String terminalModifica;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
+    private List<AsegPortabilidades> asegPortabilidadesList;
     @JoinColumn(name = "primaria_cnt_prestador_sedes_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private CntPrestadorSedes primariaCntPrestadorSedesId;
@@ -367,8 +369,6 @@ public class AsegAfiliados implements Serializable {
     private Ubicaciones afiliacionUbicacionesId;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
     private List<AsegTraslados> asegTrasladosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
-    private List<AsegPortabilidad> asegPortabilidadList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
     private List<AsegReporteNovedades> asegReporteNovedadesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
@@ -965,6 +965,15 @@ public class AsegAfiliados implements Serializable {
         this.terminalModifica = terminalModifica;
     }
 
+    @XmlTransient
+    public List<AsegPortabilidades> getAsegPortabilidadesList() {
+        return asegPortabilidadesList;
+    }
+
+    public void setAsegPortabilidadesList(List<AsegPortabilidades> asegPortabilidadesList) {
+        this.asegPortabilidadesList = asegPortabilidadesList;
+    }
+
     public CntPrestadorSedes getPrimariaCntPrestadorSedesId() {
         return primariaCntPrestadorSedesId;
     }
@@ -1004,15 +1013,6 @@ public class AsegAfiliados implements Serializable {
 
     public void setAsegTrasladosList(List<AsegTraslados> asegTrasladosList) {
         this.asegTrasladosList = asegTrasladosList;
-    }
-
-    @XmlTransient
-    public List<AsegPortabilidad> getAsegPortabilidadList() {
-        return asegPortabilidadList;
-    }
-
-    public void setAsegPortabilidadList(List<AsegPortabilidad> asegPortabilidadList) {
-        this.asegPortabilidadList = asegPortabilidadList;
     }
 
     @XmlTransient

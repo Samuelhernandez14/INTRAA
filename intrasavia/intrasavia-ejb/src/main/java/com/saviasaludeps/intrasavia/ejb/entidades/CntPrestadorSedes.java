@@ -122,6 +122,8 @@ public class CntPrestadorSedes implements Serializable {
     @Size(max = 50)
     @Column(name = "telefono_administrativo")
     private String telefonoAdministrativo;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cntPrestadorSedesId")
+    private List<AsegPortabilidades> asegPortabilidadesList;
     @JoinColumn(name = "cnt_prestadores_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private CntPrestadores cntPrestadoresId;
@@ -129,8 +131,6 @@ public class CntPrestadorSedes implements Serializable {
     private List<AsegAfiliados> asegAfiliadosList;
     @OneToMany(mappedBy = "portabilidadCntPrestadorSedesId")
     private List<AsegAfiliados> asegAfiliadosList1;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cntPrestadorSedesId")
-    private List<AsegPortabilidad> asegPortabilidadList;
 
     public CntPrestadorSedes() {
     }
@@ -307,6 +307,15 @@ public class CntPrestadorSedes implements Serializable {
         this.telefonoAdministrativo = telefonoAdministrativo;
     }
 
+    @XmlTransient
+    public List<AsegPortabilidades> getAsegPortabilidadesList() {
+        return asegPortabilidadesList;
+    }
+
+    public void setAsegPortabilidadesList(List<AsegPortabilidades> asegPortabilidadesList) {
+        this.asegPortabilidadesList = asegPortabilidadesList;
+    }
+
     public CntPrestadores getCntPrestadoresId() {
         return cntPrestadoresId;
     }
@@ -331,15 +340,6 @@ public class CntPrestadorSedes implements Serializable {
 
     public void setAsegAfiliadosList1(List<AsegAfiliados> asegAfiliadosList1) {
         this.asegAfiliadosList1 = asegAfiliadosList1;
-    }
-
-    @XmlTransient
-    public List<AsegPortabilidad> getAsegPortabilidadList() {
-        return asegPortabilidadList;
-    }
-
-    public void setAsegPortabilidadList(List<AsegPortabilidad> asegPortabilidadList) {
-        this.asegPortabilidadList = asegPortabilidadList;
     }
 
     @Override
