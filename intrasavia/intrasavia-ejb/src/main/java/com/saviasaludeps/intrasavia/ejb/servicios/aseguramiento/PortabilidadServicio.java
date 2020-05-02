@@ -11,6 +11,7 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados;
+import com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidades;
 import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes;
 import com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
@@ -147,7 +148,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
 
     @Override
     public List<AsegPortabilidad> consultarLista(ParamConsulta paramConsulta) throws java.lang.Exception {
-        List<com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad> list;
+        List<AsegPortabilidades> list;
         List<AsegPortabilidad> resultado = new ArrayList<>();
 
         StringBuilder strQuery = new StringBuilder();
@@ -258,7 +259,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
                 .setMaxResults(paramConsulta.getRegistrosPagina())
                 .getResultList();
         if (list != null && !list.isEmpty()) {
-            for (com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad asegPortabilidad : list) {
+            for (AsegPortabilidades asegPortabilidad : list) {
                 resultado.add(castEntidadNegocio(asegPortabilidad));
             }
         }
@@ -276,8 +277,8 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
             Query query = getEntityManager().createQuery(sql.toString());
             query.setParameter("id", id);
 
-            com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad resultado
-                    = (com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad) query.getSingleResult();
+            AsegPortabilidades resultado
+                    = (AsegPortabilidades) query.getSingleResult();
             asegPortabilidad = castEntidadNegocioLargo(resultado);
         } catch (NoResultException ex) {
             return null;
@@ -319,7 +320,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
     public AsegPortabilidad eliminar(int id) throws java.lang.Exception {
         AsegPortabilidad obj = null;
         try {
-            com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad ent = getEntityManager().find(com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad.class, id);
+            AsegPortabilidades ent = getEntityManager().find(AsegPortabilidades.class, id);
             if (ent != null) {
                 obj = castEntidadNegocio(ent);
                 getEntityManager().remove(ent);
@@ -334,7 +335,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         return obj;
     }
 
-    public static AsegPortabilidad castEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad per) {
+    public static AsegPortabilidad castEntidadNegocio(AsegPortabilidades per) {
         AsegPortabilidad asegPortabilidad = new AsegPortabilidad();
         asegPortabilidad.setId(per.getId());
         asegPortabilidad.setEstadoPortabilidad(per.getEstadoPortabilidad());
@@ -358,7 +359,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         return asegPortabilidad;
     }
 
-    public static AsegPortabilidad castEntidadNegocioLargo(com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad per) {
+    public static AsegPortabilidad castEntidadNegocioLargo(AsegPortabilidades per) {
         AsegPortabilidad asegPortabilidad = new AsegPortabilidad();
         asegPortabilidad.setId(per.getId());
         asegPortabilidad.setEstadoPortabilidad(per.getEstadoPortabilidad());
@@ -427,8 +428,8 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         return obj;
     }
 
-    public static com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad castNegocioEntidad(AsegPortabilidad obj) {
-        com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad asegPortabilidad = new com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad();
+    public static AsegPortabilidades castNegocioEntidad(AsegPortabilidad obj) {
+        AsegPortabilidades asegPortabilidad = new AsegPortabilidades();
 
         asegPortabilidad.setId(obj.getId());
         asegPortabilidad.setDireccion(obj.getDireccion());
@@ -470,9 +471,9 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
             String strQuery = "FROM AsegPortabilidad a "
                     + " WHERE a.asegAfiliadosId.id = " + id
                     + " ORDER BY a.fechaHoraCrea DESC";
-            List<com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad> list = getEntityManager().createQuery(strQuery)
+            List<AsegPortabilidades> list = getEntityManager().createQuery(strQuery)
                     .getResultList();
-            for (com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad per : list) {
+            for (AsegPortabilidades per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
