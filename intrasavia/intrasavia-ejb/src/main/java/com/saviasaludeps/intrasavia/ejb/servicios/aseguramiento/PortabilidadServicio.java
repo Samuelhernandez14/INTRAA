@@ -42,48 +42,47 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
             StringBuilder strQuery = new StringBuilder();
             strQuery.append(" SELECT COUNT(a) FROM AsegPortabilidades a "
                     + "WHERE 1 = 1 ");
-
             if (paramConsulta.getFiltros() != null && !paramConsulta.getFiltros().isEmpty()) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "id":
-                            strQuery.append(" and a.id = :id");
+                            strQuery.append(" AND a.id = :id");
                             break;
                         case "estadoPortabilidad":
-                            strQuery.append(" and a.estadoPortabilidad = :estadoPortabilidad");
+                            strQuery.append(" AND a.estadoPortabilidad = :estadoPortabilidad");
                             break;
                         case "asegAfiliadosId.maeTipoDocumentoId":
-                            strQuery.append(" and a.asegAfiliadosId.maeTipoDocumentoId = :maeTipoDocumentoId");
+                            strQuery.append(" AND a.asegAfiliadosId.maeTipoDocumentoId = :maeTipoDocumentoId");
                             break;
                         case "asegAfiliadosId.numeroDocumento":
-                            strQuery.append(" and a.asegAfiliadosId.numeroDocumento = :numeroDocumento");
+                            strQuery.append(" AND a.asegAfiliadosId.numeroDocumento = :numeroDocumento");
                             break;
                         case "asegAfiliadosId.primerNombre":
-                            strQuery.append(" and a.asegAfiliadosId.primerNombre LIKE :primerNombre");
+                            strQuery.append(" AND a.asegAfiliadosId.primerNombre LIKE :primerNombre");
                             break;
                         case "asegAfiliadosId.segundoNombre":
-                            strQuery.append(" and a.asegAfiliadosId.segundoNombre LIKE :segundoNombre");
+                            strQuery.append(" AND a.asegAfiliadosId.segundoNombre LIKE :segundoNombre");
                             break;
                         case "asegAfiliadosId.primerApellido":
-                            strQuery.append(" and a.asegAfiliadosId.primerApellido LIKE :primerApellido");
+                            strQuery.append(" AND a.asegAfiliadosId.primerApellido LIKE :primerApellido");
                             break;
                         case "asegAfiliadosId.segundoApellido":
-                            strQuery.append(" and a.asegAfiliadosId.segundoApellido LIKE :segundoApellido");
+                            strQuery.append(" AND a.asegAfiliadosId.segundoApellido LIKE :segundoApellido");
                             break;
                         case "asegAfiliadosId.genero":
-                            strQuery.append(" and a.asegAfiliadosId.genero = :genero");
+                            strQuery.append(" AND a.asegAfiliadosId.genero = :genero");
                             break;
                         case "periodoInicial":
-                            strQuery.append(" and a.periodoInicial = :periodoInicial");
+                            strQuery.append(" AND a.periodoInicial = :periodoInicial");
                             break;
                         case "periodoFinal":
-                            strQuery.append(" and a.periodoFinal = :periodoFinal");
+                            strQuery.append(" AND a.periodoFinal = :periodoFinal");
                             break;
                         case "tipoPortabilidad":
-                            strQuery.append(" and a.tipoPortabilidad = :tipoPortabilidad");
+                            strQuery.append(" AND a.tipoPortabilidad = :tipoPortabilidad");
                             break;
                         case "origenSolicitud":
-                            strQuery.append(" and a.origenSolicitud = :origenSolicitud");
+                            strQuery.append(" AND a.origenSolicitud = :origenSolicitud");
                             break;
                     }
                 }
@@ -149,51 +148,50 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
     public List<AsegPortabilidad> consultarLista(ParamConsulta paramConsulta) throws Exception {
         List<AsegPortabilidades> list;
         List<AsegPortabilidad> resultado = new ArrayList<>();
-
         StringBuilder strQuery = new StringBuilder();
-        strQuery.append("SELECT a FROM AsegPortabilidades a WHERE 1 = 1 ");
-
+        strQuery.append("SELECT a FROM AsegPortabilidades a "
+                + "WHERE 1 = 1 ");
         if (paramConsulta.getFiltros() != null && !paramConsulta.getFiltros().isEmpty()) {
             for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                 switch ((String) e.getKey()) {
                     case "id":
-                        strQuery.append(" and a.id = :id");
+                        strQuery.append(" AND a.id = :id");
                         break;
                     case "estadoPortabilidad":
-                        strQuery.append(" and a.estadoPortabilidad = :estadoPortabilidad");
+                        strQuery.append(" AND a.estadoPortabilidad = :estadoPortabilidad");
                         break;
                     case "asegAfiliadosId.maeTipoDocumentoId":
-                        strQuery.append(" and a.asegAfiliadosId.maeTipoDocumentoId = :maeTipoDocumentoId");
+                        strQuery.append(" AND a.asegAfiliadosId.maeTipoDocumentoId = :maeTipoDocumentoId");
                         break;
                     case "asegAfiliadosId.numeroDocumento":
-                        strQuery.append(" and a.asegAfiliadosId.numeroDocumento = :numeroDocumento");
+                        strQuery.append(" AND a.asegAfiliadosId.numeroDocumento = :numeroDocumento");
                         break;
                     case "asegAfiliadosId.primerNombre":
-                        strQuery.append(" and a.asegAfiliadosId.primerNombre LIKE :primerNombre");
+                        strQuery.append(" AND a.asegAfiliadosId.primerNombre LIKE :primerNombre");
                         break;
                     case "asegAfiliadosId.segundoNombre":
-                        strQuery.append(" and a.asegAfiliadosId.segundoNombre LIKE :segundoNombre");
+                        strQuery.append(" AND a.asegAfiliadosId.segundoNombre LIKE :segundoNombre");
                         break;
                     case "asegAfiliadosId.primerApellido":
-                        strQuery.append(" and a.asegAfiliadosId.primerApellido LIKE :primerApellido");
+                        strQuery.append(" AND a.asegAfiliadosId.primerApellido LIKE :primerApellido");
                         break;
                     case "asegAfiliadosId.segundoApellido":
-                        strQuery.append(" and a.asegAfiliadosId.segundoApellido LIKE :segundoApellido");
+                        strQuery.append(" AND a.asegAfiliadosId.segundoApellido LIKE :segundoApellido");
                         break;
                     case "asegAfiliadosId.genero":
-                        strQuery.append(" and a.asegAfiliadosId.genero = :genero");
+                        strQuery.append(" AND a.asegAfiliadosId.genero = :genero");
                         break;
                     case "periodoInicial":
-                        strQuery.append(" and a.periodoInicial = :periodoInicial");
+                        strQuery.append(" AND a.periodoInicial = :periodoInicial");
                         break;
                     case "periodoFinal":
-                        strQuery.append(" and a.periodoFinal = :periodoFinal");
+                        strQuery.append(" AND a.periodoFinal = :periodoFinal");
                         break;
                     case "tipoPortabilidad":
-                        strQuery.append(" and a.tipoPortabilidad = :tipoPortabilidad");
+                        strQuery.append(" AND a.tipoPortabilidad = :tipoPortabilidad");
                         break;
                     case "origenSolicitud":
-                        strQuery.append(" and a.origenSolicitud = :origenSolicitud");
+                        strQuery.append(" AND a.origenSolicitud = :origenSolicitud");
                         break;
                 }
             }
