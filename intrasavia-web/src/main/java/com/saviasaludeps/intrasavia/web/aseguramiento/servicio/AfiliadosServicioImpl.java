@@ -7,10 +7,10 @@ package com.saviasaludeps.intrasavia.web.aseguramiento.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAdjuntos;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTabulacionEncuestas;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAdjunto;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTabulacionEncuesta;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AdjuntoRemoto;
@@ -172,8 +172,8 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
     private void crear(AfiliadosBean bean) {
         try {
-            bean.setObjeto(new AsegAfiliados());
-            bean.getObjeto().setPrimariaPrestadorSedesId(new CntPrestadorSedes());
+            bean.setObjeto(new AsegAfiliado());
+            bean.getObjeto().setPrimariaPrestadorSede(new CntPrestadorSede());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -251,14 +251,14 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                     // 2020-04-15  jyperez aca se debe realizar la inserción del afiliado, la inserción de la encuesta
                     //   y la inserción del objeto de Traslado, en caso de que exista la BDUA seleccionada
                     id = getAfiliadoRemoto().insertar(bean.getObjeto());
-                    if (bean.getObjeto().getRegistroBdua()) {
-                        bean.getObjetoTraslado().setAsegAfiliadosId(new AsegAfiliados(id));
+                    if (bean.getObjeto().isRegistroBdua()) {
+                        bean.getObjetoTraslado().setAsegAfiliado(new AsegAfiliado(id));
                         idTraslado = getTrasladoRemoto().insertar(bean.getObjetoTraslado());
                     }
                     // aca se insertaria tambien la capa para la creación de la encuesta
                     if (bean.getListaEncuestaAfiliado() != null && !bean.getListaEncuestaAfiliado().isEmpty()) {
-                        for (AsegTabulacionEncuestas enc : bean.getListaEncuestaAfiliado()) {
-                            enc.setAsegAfiliadosId(new AsegAfiliados(id));
+                        for (AsegTabulacionEncuesta enc : bean.getListaEncuestaAfiliado()) {
+                            enc.setAsegAfiliado(new AsegAfiliado(id));
                             enc.setPrimerApellido(bean.getObjeto().getPrimerApellido());
                             enc.setSegundoApellido(bean.getObjeto().getSegundoApellido());
                             enc.setPrimerNombre(bean.getObjeto().getPrimerNombre());
@@ -344,9 +344,9 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                     if (bean.getPrestadorSedeConsulta() != null
                             && bean.getPrestadorSedeConsulta().getId() != null
                             && bean.getPrestadorSedeConsulta().getId() != 0
-                            && bean.getPrestadorSedeConsulta().getId() != bean.getObjeto().getPrimariaPrestadorSedesId().getId()
+                            && bean.getPrestadorSedeConsulta().getId() != bean.getObjeto().getPrimariaPrestadorSede().getId()
                             ) {
-                                bean.getObjeto().setPrimariaPrestadorSedesId(bean.getPrestadorSedeConsulta());
+                                bean.getObjeto().setPrimariaPrestadorSede(bean.getPrestadorSedeConsulta());
                     }
                     
                     bean.auditoriaModificar(bean.getObjeto());
@@ -439,11 +439,11 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
         try {
 
-            if (bean.getObjeto().getAfiliacionUbicacionesId() != null) {
+            if (bean.getObjeto().getAfiliacionUbicacion() != null) {
                 // obtenemos valor del padre
                 padre = getUbicacionRemoto().consultar(AfiliadosBean.IDENTIFICADOR_DEPARTAMENTO_POR_DEFECTO);
                 //obtenemos el valor de divipola sumando padre.prefijo + hijo.prefijo, en este caso el hijo es el municipio de afiliación seleccionado
-                divipola = padre.getPrefijo() + bean.getObjeto().getAfiliacionUbicacionesId().getPrefijo();
+                divipola = padre.getPrefijo() + bean.getObjeto().getAfiliacionUbicacion().getPrefijo();
                 // una vez obtenido el valor, recargamos nuevamente las listas
                 bean.setListaPrestadoresSedes(getPrestadoresRemoto().consultarListaSedes(divipola));
                 bean.setHashPrestadoresSedes(getPrestadoresRemoto().consultarHashSedesPorId(divipola));
@@ -457,7 +457,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
     @Override
     public void consultarAfiliadoExistente(AfiliadosBean bean) {
-        AsegAfiliados afiliadoResultado = null;
+        AsegAfiliado afiliadoResultado = null;
         if (bean.getObjeto() != null) {
             try {
                 afiliadoResultado = getAfiliadoRemoto().consultar(bean.getObjeto().getMaeTipoDocumentoId(), bean.getObjeto().getNumeroDocumento());
@@ -481,7 +481,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
     @Override
     public void consultarAfiliadoCabezaFamilia(AfiliadosBean bean) {
-        AsegAfiliados afiliadoResultado = null;
+        AsegAfiliado afiliadoResultado = null;
         if (bean.getObjeto() != null) {
             try {
                 afiliadoResultado = getAfiliadoRemoto().consultar(bean.getObjeto().getMaeTipoDocumentoCfId(), bean.getObjeto().getNumeroDocumentoCf());
@@ -540,7 +540,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     private void listarAdjuntos(AfiliadosBean bean) {
         try {
             bean.setObjeto(getAfiliadoRemoto().consultar(bean.getObjeto().getId()));
-//            bean.setListaRadicadoAfiliado(getNovedadAfiliadoRemoto().consultarPorAfiliado(bean.getObjeto().getId()));
+            bean.setListaAdjuntos(getAdjuntoRemoto().consultarListaPorAfiliado(bean.getObjeto().getId()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -556,7 +556,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
     private void crearAdjunto(AfiliadosBean bean) {
         try {
-            bean.setAdjunto(new AsegAdjuntos());
+            bean.setAdjunto(new AsegAdjunto());
 
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -597,7 +597,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         }
     }
 
-    private boolean generarArchivo(AsegAdjuntos adjunto) throws Exception {
+    private boolean generarArchivo(AsegAdjunto adjunto) throws Exception {
         boolean esArchivoGuardado = false;
         OutputStream destino = null;
         try {
