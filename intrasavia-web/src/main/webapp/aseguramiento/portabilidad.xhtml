@@ -87,76 +87,76 @@
                         <h:outputText value="#{portabilidadBean.getEstadoPortabilidad(obj.estadoPortabilidad)}" title="#{portabilidadBean.getEstadoPortabilidad(obj.estadoPortabilidad)}"/>
                     </p:column>
 
-                    <p:column width="200" headerText="Tipo Documento" sortBy="#{obj.asegAfiliadosId.maeTipoDocumentoId}" filterBy="#{obj.asegAfiliadosId.maeTipoDocumentoId}">
+                    <p:column width="200" headerText="Tipo Documento" sortBy="#{obj.asegAfiliado.maeTipoDocumentoId}" filterBy="#{obj.asegAfiliado.maeTipoDocumentoId}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{portabilidadBean.listaTiposDocumento}" var="tipo" itemValue="#{tipo.id}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
                             </p:selectOneMenu>
                         </f:facet>
-                        <h:outputText value="#{portabilidadBean.getTipoDocumento(obj.asegAfiliadosId.maeTipoDocumentoId)}"/>
+                        <h:outputText value="#{portabilidadBean.getTipoDocumento(obj.asegAfiliado.maeTipoDocumentoId)}"/>
                     </p:column>
 
 
-                    <p:column width="200" headerText="Documento" sortBy="#{obj.asegAfiliadosId.numeroDocumento}" filterBy="#{obj.asegAfiliadosId.numeroDocumento}">
+                    <p:column width="200" headerText="Documento" sortBy="#{obj.asegAfiliado.numeroDocumento}" filterBy="#{obj.asegAfiliado.numeroDocumento}">
                         <f:facet name="filter">
                             <p:inputText label="Documento" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
                                         return false;
                                     }"  onchange="PF('tablaWidget').filter()" />
                         </f:facet>
-                        <h:outputText value="#{obj.asegAfiliadosId.numeroDocumento}" title="#{obj.asegAfiliadosId.numeroDocumento}"/>
+                        <h:outputText value="#{obj.asegAfiliado.numeroDocumento}" title="#{obj.asegAfiliado.numeroDocumento}"/>
                     </p:column>
 
-                    <p:column width="200" headerText="Primer Nombre" sortBy="#{obj.asegAfiliadosId.primerNombre}" filterBy="#{obj.asegAfiliadosId.primerNombre}">
+                    <p:column width="200" headerText="Primer Nombre" sortBy="#{obj.asegAfiliado.primerNombre}" filterBy="#{obj.asegAfiliado.primerNombre}">
                         <f:facet name="filter">
                             <p:inputText label="Primer Nombre" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
                                         return false;
                                     }"  onchange="PF('tablaWidget').filter()" />
                         </f:facet>
-                        <h:outputText value="#{obj.asegAfiliadosId.primerNombre} " title="#{obj.asegAfiliadosId.primerNombre}"/>
+                        <h:outputText value="#{obj.asegAfiliado.primerNombre} " title="#{obj.asegAfiliado.primerNombre}"/>
                     </p:column>
 
-                    <p:column width="200" headerText="Segundo Nombre" sortBy="#{obj.asegAfiliadosId.segundoNombre}" filterBy="#{obj.asegAfiliadosId.segundoNombre}">
+                    <p:column width="200" headerText="Segundo Nombre" sortBy="#{obj.asegAfiliado.segundoNombre}" filterBy="#{obj.asegAfiliado.segundoNombre}">
                         <f:facet name="filter">
                             <p:inputText label="Segundo Nombre" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
                                         return false;
                                     }"  onchange="PF('tablaWidget').filter()" />
                         </f:facet>
-                        <h:outputText value="#{obj.asegAfiliadosId.segundoNombre} " title="#{obj.asegAfiliadosId.segundoNombre}"/>
+                        <h:outputText value="#{obj.asegAfiliado.segundoNombre} " title="#{obj.asegAfiliado.segundoNombre}"/>
                     </p:column>
 
-                    <p:column width="200" headerText="Primer Apellido" sortBy="#{obj.asegAfiliadosId.primerApellido}" filterBy="#{obj.asegAfiliadosId.primerApellido}">
+                    <p:column width="200" headerText="Primer Apellido" sortBy="#{obj.asegAfiliado.primerApellido}" filterBy="#{obj.asegAfiliado.primerApellido}">
                         <f:facet name="filter">
                             <p:inputText label="Primer Apellido" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
                                         return false;
                                     }"  onchange="PF('tablaWidget').filter()" />
                         </f:facet>
-                        <h:outputText value="#{obj.asegAfiliadosId.primerApellido} " title="#{obj.asegAfiliadosId.primerApellido}"/>
+                        <h:outputText value="#{obj.asegAfiliado.primerApellido} " title="#{obj.asegAfiliado.primerApellido}"/>
                     </p:column>
 
-                    <p:column width="200" headerText="Segundo Apellido" sortBy="#{obj.asegAfiliadosId.segundoApellido}" filterBy="#{obj.asegAfiliadosId.segundoApellido}">
+                    <p:column width="200" headerText="Segundo Apellido" sortBy="#{obj.asegAfiliado.segundoApellido}" filterBy="#{obj.asegAfiliado.segundoApellido}">
                         <f:facet name="filter">
                             <p:inputText maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
                                         return false;
                                     }"  onchange="PF('tablaWidget').filter()" />
                         </f:facet>
-                        <h:outputText value="#{obj.asegAfiliadosId.segundoApellido} " title="#{obj.asegAfiliadosId.segundoApellido}"/>
+                        <h:outputText value="#{obj.asegAfiliado.segundoApellido} " title="#{obj.asegAfiliado.segundoApellido}"/>
                     </p:column>
 
-                    <p:column width="200" headerText="Género" sortBy="#{obj.asegAfiliadosId.genero}" filterBy="#{obj.asegAfiliadosId.genero}">
+                    <p:column width="200" headerText="Género" sortBy="#{obj.asegAfiliado.genero}" filterBy="#{obj.asegAfiliado.genero}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{portabilidadBean.listaTiposGenero}" var="tipo" itemValue="#{tipo.id}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
                             </p:selectOneMenu>
                         </f:facet>
-                        <h:outputText value="#{portabilidadBean.getTipoGenero(obj.asegAfiliadosId.genero)}" 
-                                      title="#{portabilidadBean.getTipoGenero(obj.asegAfiliadosId.genero)}"/>
+                        <h:outputText value="#{portabilidadBean.getTipoGenero(obj.asegAfiliado.genero)}" 
+                                      title="#{portabilidadBean.getTipoGenero(obj.asegAfiliado.genero)}"/>
                     </p:column>
 
                     <p:column width="200" headerText="Periodo Inicial" sortBy="#{obj.periodoInicial}" filterBy="#{obj.periodoInicial}">
@@ -229,23 +229,23 @@
                                 </p:column>
                                 <p:column>
                                     <p:selectOneMenu id="somTipoDocumento" 
-                                                     value="#{portabilidadBean.objeto.asegAfiliadosId.maeTipoDocumentoId}" 
+                                                     value="#{portabilidadBean.objeto.asegAfiliado.maeTipoDocumentoId}" 
                                                      style="width: 181px;"
                                                      rendered="#{portabilidadBean.funcionCrear}">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{portabilidadBean.listaTiposDocumento}" var="tipo" itemValue="#{tipo.id}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
                                     </p:selectOneMenu>
                                     <p:outputLabel rendered="#{portabilidadBean.funcionVer || !portabilidadBean.funcionCrear}" 
-                                                   value="#{portabilidadBean.getTipoDocumento(portabilidadBean.objeto.asegAfiliadosId.maeTipoDocumentoId)}"/> 
+                                                   value="#{portabilidadBean.getTipoDocumento(portabilidadBean.objeto.asegAfiliado.maeTipoDocumentoId)}"/> 
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Número Documento#{portabilidadBean.funcionVer ? '' : '*'}" for="txtNumeroDocumento" />
                                 </p:column>
                                 <p:column>
-                                    <p:inputText id="txtNumeroDocumento" value="#{portabilidadBean.objeto.asegAfiliadosId.numeroDocumento}"
+                                    <p:inputText id="txtNumeroDocumento" value="#{portabilidadBean.objeto.asegAfiliado.numeroDocumento}"
                                                  rendered="#{portabilidadBean.funcionCrear}"
                                                  style="width: 181px;"/>
-                                    <p:outputLabel value="#{portabilidadBean.objeto.asegAfiliadosId.numeroDocumento}" 
+                                    <p:outputLabel value="#{portabilidadBean.objeto.asegAfiliado.numeroDocumento}" 
                                                    rendered="#{portabilidadBean.funcionVer || !portabilidadBean.funcionCrear}"/>
                                 </p:column>
                                 <p:column colspan="2">
@@ -259,19 +259,19 @@
                                     <p:outputLabel value="Fecha Nacimiento" />
                                 </p:column>
                                 <p:column>                                
-                                    <p:outputLabel value="#{portabilidadBean.getFechaString(portabilidadBean.objeto.asegAfiliadosId.fechaNacimiento)}"/>
+                                    <p:outputLabel value="#{portabilidadBean.getFechaString(portabilidadBean.objeto.asegAfiliado.fechaNacimiento)}"/>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Primer Nombre" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{portabilidadBean.objeto.asegAfiliadosId.primerNombre}"/>
+                                    <p:outputLabel value="#{portabilidadBean.objeto.asegAfiliado.primerNombre}"/>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Segundo Nombre" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{portabilidadBean.objeto.asegAfiliadosId.segundoNombre}"/>
+                                    <p:outputLabel value="#{portabilidadBean.objeto.asegAfiliado.segundoNombre}"/>
                                 </p:column>                                
                             </p:row>
                             <p:row>
@@ -279,19 +279,19 @@
                                     <p:outputLabel value="Primer Apellido" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{portabilidadBean.objeto.asegAfiliadosId.primerApellido}"/>
+                                    <p:outputLabel value="#{portabilidadBean.objeto.asegAfiliado.primerApellido}"/>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Segundo Apellido" />
                                 </p:column>
                                 <p:column>                                
-                                    <p:outputLabel value="#{portabilidadBean.objeto.asegAfiliadosId.segundoApellido}"/>
+                                    <p:outputLabel value="#{portabilidadBean.objeto.asegAfiliado.segundoApellido}"/>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Municipio Afiliación" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{portabilidadBean.getUbicacionMunicipio(portabilidadBean.objeto.asegAfiliadosId.afiliacionUbicacionesId.id)}"/>
+                                    <p:outputLabel value="#{portabilidadBean.getUbicacionMunicipio(portabilidadBean.objeto.asegAfiliado.afiliacionUbicacion.id)}"/>
                                 </p:column>                                
                             </p:row>
                             <p:row>
@@ -299,13 +299,13 @@
                                     <p:outputLabel value="Estado Afiliación" />
                                 </p:column>
                                 <p:column>                                
-                                    <p:outputLabel value="#{portabilidadBean.getEstadoAfiliacion(portabilidadBean.objeto.asegAfiliadosId.maeEstadoAfiliacionId)}"/>
+                                    <p:outputLabel value="#{portabilidadBean.getEstadoAfiliacion(portabilidadBean.objeto.asegAfiliado.maeEstadoAfiliacionId)}"/>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Régimen" />
                                 </p:column>
                                 <p:column>                                
-                                    <p:outputLabel value="#{portabilidadBean.objeto.asegAfiliadosId.regimen == '1' ? 'Subsidiado' : portabilidadBean.objeto.asegAfiliadosId.regimen == '2' ? 'Contributivo' : ''}"/>
+                                    <p:outputLabel value="#{portabilidadBean.objeto.asegAfiliado.regimen == '1' ? 'Subsidiado' : portabilidadBean.objeto.asegAfiliado.regimen == '2' ? 'Contributivo' : ''}"/>
                                 </p:column>
                                 <p:column>
 
@@ -382,7 +382,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:autoComplete dropdown="false" 
-                                                    value="#{portabilidadBean.objeto.ubicacionesId}"
+                                                    value="#{portabilidadBean.objeto.ubicacion}"
                                                     completeMethod="#{portabilidadBean.completarUbicacion}"
                                                     rendered="#{portabilidadBean.funcionCrear}"
                                                     var="ubica" 
@@ -393,7 +393,7 @@
                                         <p:ajax event="blur" listener="#{portabilidadBean.consultarSedesMunicipios()}" update="sedeIpsPrimaria"/>
                                     </p:autoComplete>
 
-                                    <p:outputLabel value="#{portabilidadBean.getUbicacionMunicipio(portabilidadBean.objeto.ubicacionesId.id)}" 
+                                    <p:outputLabel value="#{portabilidadBean.getUbicacionMunicipio(portabilidadBean.objeto.ubicacion.id)}" 
                                                    rendered="#{portabilidadBean.funcionVer || !portabilidadBean.funcionCrear}"/>
                                 </p:column>                                
                                 <p:column styleClass="ui-widget-header">
@@ -443,13 +443,13 @@
                                     <p:outputLabel value="Correo Electrónico#{portabilidadBean.funcionVer ? '' : '*'}" />
                                 </p:column>
                                 <p:column>
-                                    <p:inputText value="#{portabilidadBean.objeto.asegAfiliadosId.email}"
+                                    <p:inputText value="#{portabilidadBean.objeto.asegAfiliado.email}"
                                                  rendered="#{portabilidadBean.funcionCrear}"
                                                  label="Correo electrónico"
                                                  style="width: 181px;">
                                         <f:validator validatorId="validarCorreo"/>
                                     </p:inputText>
-                                    <p:outputLabel value="#{portabilidadBean.objeto.asegAfiliadosId.email}" 
+                                    <p:outputLabel value="#{portabilidadBean.objeto.asegAfiliado.email}" 
                                                    rendered="#{portabilidadBean.funcionVer || !portabilidadBean.funcionCrear}"/>
                                 </p:column>
                             </p:row>
@@ -479,7 +479,7 @@
                                 </p:column>
                                 <p:column colspan="2">
                                     <p:selectOneMenu id="sedeIpsPrimaria"
-                                                     value="#{portabilidadBean.objeto.cntPrestadorSedesId}"
+                                                     value="#{portabilidadBean.objeto.cntPrestadorSede}"
                                                      converter="cntPrestadorSedesConverter"
                                                      effect="fold"
                                                      rendered="#{!portabilidadBean.funcionVer}"
@@ -490,7 +490,7 @@
                                                        itemValue="#{PRESTADOR_SEDE}" 
                                                        itemLabel="#{PRESTADOR_SEDE.nombreSede}" />
                                     </p:selectOneMenu>
-                                    <p:outputLabel value="#{portabilidadBean.objeto.cntPrestadorSedesId.nombreSede}" 
+                                    <p:outputLabel value="#{portabilidadBean.objeto.cntPrestadorSede.nombreSede}" 
                                                    rendered="#{portabilidadBean.funcionVer}"/>
                                 </p:column>                                
                                 <p:column styleClass="ui-widget-header">

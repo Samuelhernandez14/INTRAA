@@ -5,9 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.aseguramiento.converter;
 
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRadicadoNovedades;
-import com.saviasaludeps.intrasavia.web.aseguramiento.bean.AfiliadosBean;
-import java.util.Map;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRadicadoNovedad;
 import javax.faces.component.UIComponent;
 import javax.faces.context.FacesContext;
 import javax.faces.convert.Converter;
@@ -21,8 +19,8 @@ import javax.faces.convert.FacesConverter;
 public class AsegRadicadoNovedadAfiliadoConverter implements Converter {
 
     @Override
-    public AsegRadicadoNovedades getAsObject(FacesContext context, UIComponent component, String value) {
-        AsegRadicadoNovedades obj = null;
+    public AsegRadicadoNovedad getAsObject(FacesContext context, UIComponent component, String value) {
+        AsegRadicadoNovedad obj = null;
 //        if(value != null && value.trim().length() > 0) {
 //            try {
 //                Map<String, Object> viewMap = FacesContext.getCurrentInstance().getViewRoot().getViewMap();
@@ -45,7 +43,7 @@ public class AsegRadicadoNovedadAfiliadoConverter implements Converter {
     @Override
     public String getAsString(FacesContext context, UIComponent component, Object value) {
         if(value != null) {
-            return String.valueOf(((AsegRadicadoNovedades) value).getId());
+            return String.valueOf(((AsegRadicadoNovedad) value).getId());
         }else {
             return null;
         }

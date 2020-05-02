@@ -30,7 +30,7 @@ public interface PrestadoresRemoto {
      * @return
      * @throws Exception 
      */
-    List<CntPrestadores> consultarLista(ParamConsulta paramConsulta) throws Exception;
+    List<CntPrestador> consultarLista(ParamConsulta paramConsulta) throws Exception;
     
     /**
      * Método para consultar un registro por ID
@@ -38,7 +38,7 @@ public interface PrestadoresRemoto {
      * @return (ReConciliacionRecobros) cargado
      * @throws java.lang.Exception
      */
-    CntPrestadores consultar(int id) throws Exception;
+    CntPrestador consultar(int id) throws Exception;
     
     /**
      * Método para crear una nuevo registro
@@ -46,14 +46,14 @@ public interface PrestadoresRemoto {
      * @return (int) id del registro generado
      * @throws java.lang.Exception
      */
-    int insertar(CntPrestadores obj) throws Exception;
+    int insertar(CntPrestador obj) throws Exception;
     
     /**
      * Método para actualizar la información de un registro
      * @param obj (AfAfiliados)
      * @throws java.lang.Exception
      */
-    void actualizar(CntPrestadores obj) throws Exception;
+    void actualizar(CntPrestador obj) throws Exception;
     
     /**
      * Método para eliminar un registro
@@ -61,7 +61,7 @@ public interface PrestadoresRemoto {
      * @return (AfAfiliados) La persistencia del objeto eliminado
      * @throws java.lang.Exception
      */
-    CntPrestadores eliminar(int id) throws Exception;
+    CntPrestador eliminar(int id) throws Exception;
     
     /**
      * Consultar todos los registros
@@ -69,7 +69,7 @@ public interface PrestadoresRemoto {
      * @return
      * @throws Exception 
      */
-    List<CntPrestadores> consultarTodos() throws Exception;
+    List<CntPrestador> consultarTodos() throws Exception;
 
     /**
      * Método que permite obtener las sedes pertenecientes a un prestador
@@ -77,13 +77,13 @@ public interface PrestadoresRemoto {
      * @return
      * @throws Exception 
      */
-    public List<CntPrestadorSedes> consultarListaSedes(String divipola) throws Exception;
+    public List<CntPrestadorSede> consultarListaSedes(String divipola) throws Exception;
     
     /**
      * 
      * @return
      * @throws Exception 
      */
-    public HashMap<String, CntPrestadorSedes> consultarHashSedesPorId(String divipola) throws Exception;
+    public HashMap<String, CntPrestadorSede> consultarHashSedesPorId(String divipola) throws Exception;
     
 }

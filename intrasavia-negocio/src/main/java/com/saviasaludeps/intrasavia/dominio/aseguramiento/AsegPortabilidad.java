@@ -1,18 +1,9 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package com.saviasaludeps.intrasavia.dominio.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.util.Date;
 
-/**
- *
- * @author jyperez
- */
 public class AsegPortabilidad extends Auditoria {
 
     public static final int ESTADO_EN_TRAMITE = 1;
@@ -43,16 +34,9 @@ public class AsegPortabilidad extends Auditoria {
     private Date fechaCancelacion;
     private String usuarioCancela;
     private String observacionCancelacion;
-    private String usuarioCrea;
-    private Date fechaHoraCrea;
-    private String terminalCrea;
-    private String usuarioModifica;
-    private Date fechaHoraModifica;
-    private String terminalModifica;
-    private AsegAfiliados asegAfiliadosId;
-    private CntPrestadorSedes cntPrestadorSedesId;
-    private Ubicacion ubicacionesId;
-
+    private AsegAfiliado asegAfiliado;
+    private CntPrestadorSede cntPrestadorSede;
+    private Ubicacion ubicacion;
     // Campos para Manejo de Dirección
     private String direccionVia;
     private String direccionNro;
@@ -70,7 +54,7 @@ public class AsegPortabilidad extends Auditoria {
         this.id = id;
     }
 
-    public AsegPortabilidad(Integer id, Date periodoInicial, Date periodoFinal, String origenSolicitud, String tipoPortabilidad, String estadoPortabilidad, String direccion, String telefonoContacto, String telefonoContacto2, String usuarioCrea, Date fechaHoraCrea, String terminalCrea) {
+    public AsegPortabilidad(Integer id, Date periodoInicial, Date periodoFinal, String origenSolicitud, String tipoPortabilidad, String estadoPortabilidad, String direccion, String telefonoContacto, String telefonoContacto2) {
         this.id = id;
         this.periodoInicial = periodoInicial;
         this.periodoFinal = periodoFinal;
@@ -80,9 +64,6 @@ public class AsegPortabilidad extends Auditoria {
         this.direccion = direccion;
         this.telefonoContacto = telefonoContacto;
         this.telefonoContacto2 = telefonoContacto2;
-        this.usuarioCrea = usuarioCrea;
-        this.fechaHoraCrea = fechaHoraCrea;
-        this.terminalCrea = terminalCrea;
     }
 
     public Integer getId() {
@@ -205,88 +186,28 @@ public class AsegPortabilidad extends Auditoria {
         this.observacionCancelacion = observacionCancelacion;
     }
 
-    @Override
-    public String getUsuarioCrea() {
-        return usuarioCrea;
+    public AsegAfiliado getAsegAfiliado() {
+        return asegAfiliado;
     }
 
-    @Override
-    public void setUsuarioCrea(String usuarioCrea) {
-        this.usuarioCrea = usuarioCrea;
+    public void setAsegAfiliado(AsegAfiliado asegAfiliado) {
+        this.asegAfiliado = asegAfiliado;
     }
 
-    @Override
-    public Date getFechaHoraCrea() {
-        return fechaHoraCrea;
+    public CntPrestadorSede getCntPrestadorSede() {
+        return cntPrestadorSede;
     }
 
-    @Override
-    public void setFechaHoraCrea(Date fechaHoraCrea) {
-        this.fechaHoraCrea = fechaHoraCrea;
+    public void setCntPrestadorSede(CntPrestadorSede cntPrestadorSede) {
+        this.cntPrestadorSede = cntPrestadorSede;
     }
 
-    @Override
-    public String getTerminalCrea() {
-        return terminalCrea;
+    public Ubicacion getUbicacion() {
+        return ubicacion;
     }
 
-    @Override
-    public void setTerminalCrea(String terminalCrea) {
-        this.terminalCrea = terminalCrea;
-    }
-
-    @Override
-    public String getUsuarioModifica() {
-        return usuarioModifica;
-    }
-
-    @Override
-    public void setUsuarioModifica(String usuarioModifica) {
-        this.usuarioModifica = usuarioModifica;
-    }
-
-    @Override
-    public Date getFechaHoraModifica() {
-        return fechaHoraModifica;
-    }
-
-    @Override
-    public void setFechaHoraModifica(Date fechaHoraModifica) {
-        this.fechaHoraModifica = fechaHoraModifica;
-    }
-
-    @Override
-    public String getTerminalModifica() {
-        return terminalModifica;
-    }
-
-    @Override
-    public void setTerminalModifica(String terminalModifica) {
-        this.terminalModifica = terminalModifica;
-    }
-
-    public AsegAfiliados getAsegAfiliadosId() {
-        return asegAfiliadosId;
-    }
-
-    public void setAsegAfiliadosId(AsegAfiliados asegAfiliadosId) {
-        this.asegAfiliadosId = asegAfiliadosId;
-    }
-
-    public CntPrestadorSedes getCntPrestadorSedesId() {
-        return cntPrestadorSedesId;
-    }
-
-    public void setCntPrestadorSedesId(CntPrestadorSedes cntPrestadorSedesId) {
-        this.cntPrestadorSedesId = cntPrestadorSedesId;
-    }
-
-    public Ubicacion getUbicacionesId() {
-        return ubicacionesId;
-    }
-
-    public void setUbicacionesId(Ubicacion ubicacionesId) {
-        this.ubicacionesId = ubicacionesId;
+    public void setUbicacion(Ubicacion ubicacion) {
+        this.ubicacion = ubicacion;
     }
 
     public String getDireccionVia() {
@@ -354,28 +275,8 @@ public class AsegPortabilidad extends Auditoria {
     }
 
     @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (id != null ? id.hashCode() : 0);
-        return hash;
-    }
-
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof AsegPortabilidad)) {
-            return false;
-        }
-        AsegPortabilidad other = (AsegPortabilidad) object;
-        if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
     public String toString() {
-        return "com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad[ id=" + id + " ]";
+        return "AsegPortabilidad{" + "id=" + id + ", periodoInicial=" + periodoInicial + ", periodoFinal=" + periodoFinal + ", origenSolicitud=" + origenSolicitud + ", tipoPortabilidad=" + tipoPortabilidad + ", estadoPortabilidad=" + estadoPortabilidad + ", direccion=" + direccion + ", telefonoContacto=" + telefonoContacto + ", telefonoContacto2=" + telefonoContacto2 + ", observacionUsuario=" + observacionUsuario + ", observacionAseguramiento=" + observacionAseguramiento + ", fechaSolicitudCancelacion=" + fechaSolicitudCancelacion + ", fechaCancelacion=" + fechaCancelacion + ", usuarioCancela=" + usuarioCancela + ", observacionCancelacion=" + observacionCancelacion + ", asegAfiliado=" + asegAfiliado + ", cntPrestadorSede=" + cntPrestadorSede + ", ubicacion=" + ubicacion + '}';
     }
 
 }

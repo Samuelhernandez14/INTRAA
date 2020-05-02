@@ -1,0 +1,146 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.dominio.aseguramiento;
+
+import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import java.util.Date;
+
+/**
+ *
+ * @author jyperez
+ */
+public class AsegRegistroNovedad extends Auditoria {
+
+    private Integer id;
+    private String idAfiliado;
+    private Date fechaNovedad;
+    private String valorAnterior;
+    private String valorNuevo;
+    private Date fechaMarcacion;
+    private String maeEstadoNovedad;
+    private String observacion;
+    private Integer sincronizado;
+    private AsegRadicadoNovedad radicadoNovedad;
+    private AsegMaNovedad asegMaNovedad;
+    private AsegReporteNovedad asegReporteNovedad;
+
+    public AsegRegistroNovedad() {
+    }
+
+    public AsegRegistroNovedad(Integer id) {
+        this.id = id;
+    }
+
+    public AsegRegistroNovedad(Integer id, String idAfiliado, Date fechaNovedad, String maeEstadoNovedad, String usuarioCrea) {
+        this.id = id;
+        this.idAfiliado = idAfiliado;
+        this.fechaNovedad = fechaNovedad;
+        this.maeEstadoNovedad = maeEstadoNovedad;
+        super.setUsuarioCrea(usuarioCrea);
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public String getIdAfiliado() {
+        return idAfiliado;
+    }
+
+    public void setIdAfiliado(String idAfiliado) {
+        this.idAfiliado = idAfiliado;
+    }
+
+    public Date getFechaNovedad() {
+        return fechaNovedad;
+    }
+
+    public void setFechaNovedad(Date fechaNovedad) {
+        this.fechaNovedad = fechaNovedad;
+    }
+
+    public String getValorAnterior() {
+        return valorAnterior;
+    }
+
+    public void setValorAnterior(String valorAnterior) {
+        this.valorAnterior = valorAnterior;
+    }
+
+    public String getValorNuevo() {
+        return valorNuevo;
+    }
+
+    public void setValorNuevo(String valorNuevo) {
+        this.valorNuevo = valorNuevo;
+    }
+
+    public Date getFechaMarcacion() {
+        return fechaMarcacion;
+    }
+
+    public void setFechaMarcacion(Date fechaMarcacion) {
+        this.fechaMarcacion = fechaMarcacion;
+    }
+
+    public String getMaeEstadoNovedad() {
+        return maeEstadoNovedad;
+    }
+
+    public void setMaeEstadoNovedad(String maeEstadoNovedad) {
+        this.maeEstadoNovedad = maeEstadoNovedad;
+    }
+
+    public String getObservacion() {
+        return observacion;
+    }
+
+    public void setObservacion(String observacion) {
+        this.observacion = observacion;
+    }
+
+    public Integer getSincronizado() {
+        return sincronizado;
+    }
+
+    public void setSincronizado(Integer sincronizado) {
+        this.sincronizado = sincronizado;
+    }
+
+    public AsegRadicadoNovedad getRadicadoNovedad() {
+        return radicadoNovedad;
+    }
+
+    public void setRadicadoNovedad(AsegRadicadoNovedad radicadoNovedad) {
+        this.radicadoNovedad = radicadoNovedad;
+    }
+
+    public AsegMaNovedad getAsegMaNovedad() {
+        return asegMaNovedad;
+    }
+
+    public void setAsegMaNovedad(AsegMaNovedad asegMaNovedad) {
+        this.asegMaNovedad = asegMaNovedad;
+    }
+
+    public AsegReporteNovedad getAsegReporteNovedad() {
+        return asegReporteNovedad;
+    }
+
+    public void setAsegReporteNovedad(AsegReporteNovedad asegReporteNovedad) {
+        this.asegReporteNovedad = asegReporteNovedad;
+    }
+
+    @Override
+    public String toString() {
+        return "AsegRegistroNovedad{" + "id=" + id + ", idAfiliado=" + idAfiliado + ", fechaNovedad=" + fechaNovedad + ", valorAnterior=" + valorAnterior + ", valorNuevo=" + valorNuevo + ", fechaMarcacion=" + fechaMarcacion + ", maeEstadoNovedad=" + maeEstadoNovedad + ", observacion=" + observacion + ", sincronizado=" + sincronizado + ", radicadoNovedad=" + radicadoNovedad + ", asegMaNovedad=" + asegMaNovedad + ", asegReporteNovedad=" + asegReporteNovedad + '}';
+    }
+    
+}
