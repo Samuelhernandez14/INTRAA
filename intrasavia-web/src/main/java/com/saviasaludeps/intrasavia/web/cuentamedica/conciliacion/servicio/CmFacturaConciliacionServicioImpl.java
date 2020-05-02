@@ -11,7 +11,6 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CntPrestador;
-import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmConciliacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmDetalleRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaConciliacionRemoto;
@@ -66,7 +65,7 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                 case Url.ACCION_VER:
                       switch (bean.getDoAccion()) {
                           case CmFacturaConciliacionBean.ACCION_VER_FACTURA:
-                              ver(bean);
+                              verFactura(bean);
                             break;
                            case CmFacturaConciliacionBean.ACCION_LISTAR_DETALLES:
                               listarDetalles(bean);
@@ -102,7 +101,7 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                 case Url.ACCION_ADICIONAL_2:
                         switch (bean.getDoAccion()) {
                           case CmFacturaConciliacionBean.ACCION_VER_FACTURA:
-                              ver(bean);
+                              verFactura(bean);
                             break;
                            case CmFacturaConciliacionBean.ACCION_LISTAR_DETALLES:
                               listarDetalles(bean);
@@ -148,9 +147,9 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
         }
     }
     
-    private void ver(CmFacturaConciliacionBean bean) {
+    private void verFactura(CmFacturaConciliacionBean bean) {
         try {
-          bean.setObjeto( getCmFacturaConciliacionRemoto().consultar(bean.getObjeto().getId()) ) ;
+          bean.setObjeto( getCmFacturaRemoto().consultar(bean.getObjeto().getId()) ) ;
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
