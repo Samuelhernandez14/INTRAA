@@ -12,14 +12,17 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAdjunto;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegEncuestaPregunta;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRadicadoNovedad;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRegistroNovedad;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTabulacionEncuesta;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslado;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRadicadoNovedades;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRegistroNovedades;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTabulacionEncuestas;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslados;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteEncuesta016;
+import com.saviasaludeps.intrasavia.dominio.financiero.OrdenReporte;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicioIface;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicioImpl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_1;
 import java.io.ByteArrayInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -32,6 +35,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -40,6 +44,10 @@ import java.util.regex.Pattern;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JRParameter;
+import net.sf.jasperreports.engine.JasperRunManager;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.io.FilenameUtils;
 import org.primefaces.context.RequestContext;
 import org.primefaces.event.FileUploadEvent;
@@ -161,9 +169,23 @@ public class AfiliadosBean extends Url {
 
     private Date fechaActual;
 
-    private List<AsegRegistroNovedad> listaHistorialNovedad;
-    private LazyDataModel<AsegRegistroNovedad> lazyHistorial;
-
+    private List<AsegRegistroNovedades> listaHistorialNovedad;
+    private LazyDataModel<AsegRegistroNovedades> lazyHistorial;
+    
+    // Objetos carga de archivos
+    //private List<UploadedFile> listArchivo;
+    private UploadedFile archivo;
+    private List<AsegAdjuntos> listaArchivos;
+    private int tipoArchivo;
+    private Date fechaNovedad;
+    
+    private List<AsegRadicadoNovedades> listaRadicadoAfiliado;
+    private AsegRadicadoNovedades objetoRadicado;
+    
+    //Objetos reporte 016
+    private ReporteEncuesta016 reporte;
+    private List<ReporteEncuesta016> listaReporte016;
+           
     public AfiliadosBean() {
         fechaActual = new Date();
         this.objeto = new AsegAfiliado();
@@ -171,9 +193,12 @@ public class AfiliadosBean extends Url {
         this.objetoTraslado = new AsegTraslado();
         this.prestadorSedeConsulta = new CntPrestadorSede();
         ListaEncuestaAfiliado = new ArrayList<>();
-        listaGrupoFamiliarAfiliado = new ArrayList();
-        listaPortabilidadAfiliado = new ArrayList();
-        beneficiario = true;
+        listaGrupoFamiliarAfiliado = new ArrayList<AsegAfiliados>();
+        listaPortabilidadAfiliado= new ArrayList<AsegPortabilidad>();
+        this.objetoRadicado = new AsegRadicadoNovedades();
+        listaRadicadoAfiliado = new ArrayList<>();
+        listaArchivos = new ArrayList<>();
+        this.reporte = new ReporteEncuesta016();
         Modulo mod = super.validarModulo(Modulo.ID_ASEGURAMIENTO_GESTION_AFILIADOS);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
@@ -1848,19 +1873,126 @@ public class AfiliadosBean extends Url {
         return streamedContent;
     }
 
-//    public StreamedContent descargarAdjunto(String ruta, String nombre) {
-//        StreamedContent streamedContent2 = null;
-//        try {
-//            String archivo = ruta + nombre;
-////            archivo = "E:\\SERVICIOS\\intersavia\\adjuntos_enviar\\envio_01.pdf";
-//            Path path = Paths.get(archivo);
-//            byte[] bytes = Files.readAllBytes(path);
-//            InputStream stream = new ByteArrayInputStream(bytes);
-//            stream.mark(0); //remember to this position!
-//            streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", nombre);
-//        } catch (IOException ex) {
-//            streamedContent2 = null;
-//        }
-//        return streamedContent2;
-//    }
+    /**
+     * @param archivo the archivo to set
+     */
+    public void setArchivo(UploadedFile archivo) {
+        this.archivo = archivo;
+    }
+
+    /**
+     * @return the listaArchivos
+     */
+    public List<AsegAdjuntos> getListaArchivos() {
+        return listaArchivos;
+    }
+
+    /**
+     * @param listaArchivos the listaArchivos to set
+     */
+    public void setListaArchivos(List<AsegAdjuntos> listaArchivos) {
+        this.listaArchivos = listaArchivos;
+    }
+
+    /**
+     * @return the tipoArchivo
+     */
+    public int getTipoArchivo() {
+        return tipoArchivo;
+    }
+
+    /**
+     * @param tipoArchivo the tipoArchivo to set
+     */
+    public void setTipoArchivo(int tipoArchivo) {
+        this.tipoArchivo = tipoArchivo;
+    }
+
+    /**
+     * @return the fechaNovedad
+     */
+    public Date getFechaNovedad() {
+        return fechaNovedad;
+    }
+
+    /**
+     * @param fechaNovedad the fechaNovedad to set
+     */
+    public void setFechaNovedad(Date fechaNovedad) {
+        this.fechaNovedad = fechaNovedad;
+    }
+
+    /**
+     * @return the listaRadicadoAfiliado
+     */
+    public List<AsegRadicadoNovedades> getListaRadicadoAfiliado() {
+        return listaRadicadoAfiliado;
+    }
+
+    /**
+     * @param listaRadicadoAfiliado the listaRadicadoAfiliado to set
+     */
+    public void setListaRadicadoAfiliado(List<AsegRadicadoNovedades> listaRadicadoAfiliado) {
+        this.listaRadicadoAfiliado = listaRadicadoAfiliado;
+    }
+
+    /**
+     * @return the objetoRadicado
+     */
+    public AsegRadicadoNovedades getObjetoRadicado() {
+        return objetoRadicado;
+    }
+
+    /**
+     * @param objetoRadicado the objetoRadicado to set
+     */
+    public void setObjetoRadicado(AsegRadicadoNovedades objetoRadicado) {
+        this.objetoRadicado = objetoRadicado;
+    }
+
+    public ReporteEncuesta016 getReporte() {
+        return reporte;
+    }
+
+    public void setReporte(ReporteEncuesta016 reporte) {
+        this.reporte = reporte;
+    }
+
+    public List<ReporteEncuesta016> getListaReporte016() {
+        return listaReporte016;
+    }
+
+    public void setListaReporte016(List<ReporteEncuesta016> listaReporte016) {
+        this.listaReporte016 = listaReporte016;
+    }
+    
+    
+    public StreamedContent generarReporte016(String id) {
+        StreamedContent streamedContent2;
+        try {
+            getReporte().setId(id);
+            super.setAccion(ACCION_ADICIONAL_3);
+            getAfiliadosServicio().Accion(this);
+            listaReporte016 = new ArrayList();
+            listaReporte016.add(getReporte());
+            
+            //Estrucutra de JasperReport
+            InputStream is = getClass().getResourceAsStream("/reportes/encuesta_derechos_deberes.jasper");
+            JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReporte016);
+            
+            Map parameters = new HashMap();
+            parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO")); 
+            
+            byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, beanColDataSource);
+            InputStream stream = new ByteArrayInputStream(bytes);
+            stream.mark(0); //remember to this position!
+            streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");
+            
+        } catch (JRException ex) {
+            streamedContent2 = null;
+            System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
+        }
+        return streamedContent2;
+    }
+
 }

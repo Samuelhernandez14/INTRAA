@@ -36,12 +36,11 @@ public interface PortabilidadServicioIface {
      */
     List<CntPrestadorSede> listarSedesPorMunicipio(String divipoliMunicipio) throws Exception;
     
+    void consultarAfiliado(PortabilidadBean bean);  
+    
     /**
-     * Consultya de un afiliado por documento
-     * @param tipoDocumento
-     * @param numeroDocumento
-     * @return
-     * @throws Exception 
+     * 
+     * @param bean 
      */
-    AsegAfiliado consultarAfiliado(int tipoDocumento, String numeroDocumento) throws Exception;  
+    public void reportePortabilidad(PortabilidadBean bean);
 }

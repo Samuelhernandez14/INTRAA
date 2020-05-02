@@ -84,4 +84,11 @@ public interface AfiliadoRemoto {
      */
     AsegAfiliado consultar(Integer tipodocumento,String numeroDocumento) throws Exception;
     
+    /**
+     * Metodo que trae los datos para el reporte 016
+     * @param id
+     * @return 
+     */
+    ReporteEncuesta016 reporte016(String id);
+    
 }
