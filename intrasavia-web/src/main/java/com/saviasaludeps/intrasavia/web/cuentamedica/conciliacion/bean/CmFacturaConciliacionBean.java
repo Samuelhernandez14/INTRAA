@@ -16,16 +16,19 @@ import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFac
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.math.BigDecimal;
 import java.math.BigInteger;
-import java.math.MathContext;
 import java.math.RoundingMode;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import org.primefaces.context.RequestContext;
+import org.primefaces.event.SelectEvent;
 import org.primefaces.event.ToggleSelectEvent;
+import org.primefaces.event.UnselectEvent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 
@@ -76,6 +79,9 @@ public final class CmFacturaConciliacionBean extends Url {
     
     private List<CmFactura> registrosConsultaTodasFacturas;
     
+    private HashMap<Integer, CmFactura> hashFacturasSelecionadas;
+    private HashMap<Integer, CmDetalle> hashDetallesSelecionados;
+    
     public CmFacturaConciliacionBean() {
         this.objeto = new CmFactura();
         Modulo mod = super.validarModulo(Modulo.ID_FACTURA_CONCILIACIONES);
@@ -99,6 +105,13 @@ public final class CmFacturaConciliacionBean extends Url {
                     refrescar();
                     lista = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
+                    //agrega registros hash datos
+                    for (CmFactura factura : lista) {
+                        if (getHashFacturasSelecionadas().get(factura.getId()) != null) {
+                            getRegistrosFacturaSelected().add(factura);
+                        }
+                    }
+                    
                     return lista;
                 }
 
@@ -298,8 +311,30 @@ public final class CmFacturaConciliacionBean extends Url {
     public void setRegistrosConsultaTodasFacturas(List<CmFactura> registrosConsultaTodasFacturas) {
         this.registrosConsultaTodasFacturas = registrosConsultaTodasFacturas;
     }
-     
-     
+
+    public HashMap<Integer, CmFactura> getHashFacturasSelecionadas() {
+        if (hashFacturasSelecionadas == null) {
+            hashFacturasSelecionadas = new HashMap<>();
+        }
+        return hashFacturasSelecionadas;
+    }
+
+    public void setHashFacturasSelecionadas(HashMap<Integer, CmFactura> hashFacturasSelecionadas) {
+        this.hashFacturasSelecionadas = hashFacturasSelecionadas;
+    }
+
+    public HashMap<Integer, CmDetalle> getHashDetallesSelecionados() {
+        if (hashDetallesSelecionados == null) {
+            hashDetallesSelecionados = new HashMap<>();
+        }
+        return hashDetallesSelecionados;
+    }
+
+    public void setHashDetallesSelecionados(HashMap<Integer, CmDetalle> hashDetallesSelecionados) {
+        this.hashDetallesSelecionados = hashDetallesSelecionados;
+    }
+
+    
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
         procesoFinal();
@@ -362,24 +397,21 @@ public final class CmFacturaConciliacionBean extends Url {
         
         limpiarFormularioResponderConciliacion();
         
-        List<CmFactura> factuasSeleccionadas = this.getRegistrosFacturaSelected();
+      //  List<CmFactura> factuasSeleccionadas = this.getRegistrosFacturaSelected();
+        List<CmFactura> factuasSeleccionadas = new ArrayList<>();
         boolean esValidoProceso = true;
-        
-        if(isSeleccionTodasFacturas()){
-            super.setAccion(ACCION_VER);
-            super.setDoAccion(ACCION_BUSCAR_TODAS_FACTURAS);
-            this.getParamConsulta().setParametroConsulta9(1);
-            getCmFacturaConciliacionServicio().Accion(this);
-            factuasSeleccionadas  = getRegistrosConsultaTodasFacturas();
-            setRegistrosFacturaSelected(factuasSeleccionadas);
-            this.getParamConsulta().setParametroConsulta9(null);
-        }
-     
    
-        if (factuasSeleccionadas == null || factuasSeleccionadas.isEmpty()) {
+        if (getHashFacturasSelecionadas() == null || getHashFacturasSelecionadas().isEmpty()) {
             this.addError("Para realizar la operación debe seleccionar facturas");
             esValidoProceso = false;
         }
+        
+        for (Map.Entry<Integer, CmFactura> entry : getHashFacturasSelecionadas().entrySet()) {
+            Integer key = entry.getKey();
+            CmFactura value = entry.getValue();
+            factuasSeleccionadas.add(value);
+        }
+        
         
         if( esValidoProceso && this.getParamConsulta().getFiltros() != null &&
             this.getParamConsulta().getFiltros().size() > 2){
@@ -431,6 +463,7 @@ public final class CmFacturaConciliacionBean extends Url {
               
             actualizaBloqueoFacturas(true);
             if (!this.isError()) {
+                getHashFacturasSelecionadas().clear();
                 RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
                 RequestContext.getCurrentInstance().execute("PF('dialogoGestionarConciliaciones').show()");
             }
@@ -1008,20 +1041,65 @@ public final class CmFacturaConciliacionBean extends Url {
         }
     }
     
-    public void habilitarSeleccionTodasFacturas(ToggleSelectEvent event) {
+    public void procesarFacturasSeleccionadas(ToggleSelectEvent event) {
         if (event.isSelected()) {
+            for (CmFactura factura : getRegistrosFacturaSelected()) {
+                if (getHashFacturasSelecionadas().get(factura.getId()) == null) {
+                    getHashFacturasSelecionadas().put(factura.getId(), factura);
+                }
+            }     
+            
             setSeleccionTodasFacturas(true);
+            
         } else {
+             for (CmFactura factura : getRegistros()) {
+                if (getHashFacturasSelecionadas().get(factura.getId()) != null) {
+                    getHashFacturasSelecionadas().remove(factura.getId());
+                }
+            }
             setSeleccionTodasFacturas(false);
         }
     }
     
-    public void seleccionarTodasFacturaVisual(){
-        if (isSeleccionTodasFacturas()) {
-            RequestContext.getCurrentInstance().execute("PF('tablaWidgetFacturas').selectAllRows();");
-        } else {
-            RequestContext.getCurrentInstance().execute("PF('tablaWidgetFacturas').unselectAllRows();");
+    
+    public void onRowSelect(SelectEvent event) {
+        CmFactura facturaIn = (CmFactura) event.getObject();
+        
+        if(isSeleccionTodasFacturas()){
+           for (CmFactura factura : getRegistros()) {
+                if (getHashFacturasSelecionadas().get(factura.getId()) != null) {
+                    getHashFacturasSelecionadas().remove(factura.getId());
+                }
+            }
+            setSeleccionTodasFacturas(false);
+        }  
+        if (getHashFacturasSelecionadas().get(facturaIn.getId()) == null) {
+            getHashFacturasSelecionadas().put(facturaIn.getId(), facturaIn);
         }
     }
+
+    public void onRowUnselect(SelectEvent event) {
+        CmFactura factura = (CmFactura) event.getObject();
+        if (getHashFacturasSelecionadas().get(factura.getId()) != null) {
+            getHashFacturasSelecionadas().remove(factura.getId());
+        }
+    }
+    
+    
+    public void selectCheckbox(SelectEvent event) {
+        CmFactura factura = (CmFactura) event.getObject();
+        if (getHashFacturasSelecionadas().get(factura.getId()) == null) {
+            getHashFacturasSelecionadas().put(factura.getId(), factura);
+        }
+    }
+     
+     public void unSelectCheckbox(UnselectEvent event) {
+        CmFactura factura = (CmFactura) event.getObject();
+        if (getHashFacturasSelecionadas().get(factura.getId()) != null) {
+            getHashFacturasSelecionadas().remove(factura.getId());
+        }
+    }
+    
+    
      
 }
