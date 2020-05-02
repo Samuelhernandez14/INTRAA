@@ -37,8 +37,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
 
     @Override
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
-        Long cant = 0L;
-
+        int cant = 0;
         try {
             StringBuilder strQuery = new StringBuilder();
             strQuery.append(" SELECT COUNT(a) FROM AsegPortabilidad a "
@@ -48,43 +47,43 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "id":
-                            strQuery.append(" and a.id = :id");
+                            strQuery += "AND a.id = " + e.getValue() + " ";
                             break;
                         case "estadoPortabilidad":
-                            strQuery.append(" and a.estadoPortabilidad = :estadoPortabilidad");
+                            strQuery += "AND a.estadoPortabilidad = " + e.getValue() + " ";
                             break;
                         case "asegAfiliadosId.maeTipoDocumentoId":
-                            strQuery.append(" and a.asegAfiliadosId.maeTipoDocumentoId = :maeTipoDocumentoId");
+                            strQuery += "AND a.asegAfiliadosId.maeTipoDocumentoId = " + e.getValue() + " ";
                             break;
                         case "asegAfiliadosId.numeroDocumento":
-                            strQuery.append(" and a.asegAfiliadosId.numeroDocumento = :numeroDocumento");
+                            strQuery += "AND a.asegAfiliadosId.numeroDocumento = " + e.getValue() + " ";
                             break;
                         case "asegAfiliadosId.primerNombre":
-                            strQuery.append(" and a.asegAfiliadosId.primerNombre LIKE :primerNombre");
+                            strQuery += "AND a.asegAfiliadosId.primerNombre LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "asegAfiliadosId.segundoNombre":
-                            strQuery.append(" and a.asegAfiliadosId.segundoNombre LIKE :segundoNombre");
+                            strQuery += "AND a.asegAfiliadosId.segundoNombre LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "asegAfiliadosId.primerApellido":
-                            strQuery.append(" and a.asegAfiliadosId.primerApellido LIKE :primerApellido");
+                            strQuery += "AND a.asegAfiliadosId.primerApellido LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "asegAfiliadosId.segundoApellido":
-                            strQuery.append(" and a.asegAfiliadosId.segundoApellido LIKE :segundoApellido");
+                            strQuery += "AND a.asegAfiliadosId.segundoApellido LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "asegAfiliadosId.genero":
-                            strQuery.append(" and a.asegAfiliadosId.genero = :genero");
+                            strQuery += "AND a.asegAfiliadosId.genero = " + e.getValue() + " ";
                             break;
                         case "periodoInicial":
-                            strQuery.append(" and a.periodoInicial = :periodoInicial");
+                            strQuery += "AND a.periodoInicial = " + e.getValue() + " ";
                             break;
                         case "periodoFinal":
-                            strQuery.append(" and a.periodoFinal = :periodoFinal");
+                            strQuery += "AND a.periodoFinal = " + e.getValue() + " ";
                             break;
                         case "tipoPortabilidad":
-                            strQuery.append(" and a.tipoPortabilidad = :tipoPortabilidad");
+                            strQuery += "AND a.tipoPortabilidad = " + e.getValue() + " ";
                             break;
                         case "origenSolicitud":
-                            strQuery.append(" and a.origenSolicitud = :origenSolicitud");
+                            strQuery += "AND a.origenSolicitud = " + e.getValue() + " ";
                             break;
                     }
                 }
@@ -143,7 +142,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         } finally {
             cerrarEntityManager();
         }
-        return cant.intValue();
+        return cant;
     }
 
     @Override
@@ -158,54 +157,53 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
             for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                 switch ((String) e.getKey()) {
                     case "id":
-                        strQuery.append(" and a.id = :id");
+                        strQuery += "AND a.id = " + e.getValue() + " ";
                         break;
                     case "estadoPortabilidad":
-                        strQuery.append(" and a.estadoPortabilidad = :estadoPortabilidad");
+                        strQuery += "AND a.estadoPortabilidad = " + e.getValue() + " ";
                         break;
                     case "asegAfiliadosId.maeTipoDocumentoId":
-                        strQuery.append(" and a.asegAfiliadosId.maeTipoDocumentoId = :maeTipoDocumentoId");
+                        strQuery += "AND a.asegAfiliadosId.maeTipoDocumentoId = " + e.getValue() + " ";
                         break;
                     case "asegAfiliadosId.numeroDocumento":
-                        strQuery.append(" and a.asegAfiliadosId.numeroDocumento = :numeroDocumento");
+                        strQuery += "AND a.asegAfiliadosId.numeroDocumento = " + e.getValue() + " ";
                         break;
                     case "asegAfiliadosId.primerNombre":
-                        strQuery.append(" and a.asegAfiliadosId.primerNombre LIKE :primerNombre");
+                        strQuery += "AND a.asegAfiliadosId.primerNombre LIKE '%" + e.getValue() + "%' ";
                         break;
                     case "asegAfiliadosId.segundoNombre":
-                        strQuery.append(" and a.asegAfiliadosId.segundoNombre LIKE :segundoNombre");
+                        strQuery += "AND a.asegAfiliadosId.segundoNombre LIKE '%" + e.getValue() + "%' ";
                         break;
                     case "asegAfiliadosId.primerApellido":
-                        strQuery.append(" and a.asegAfiliadosId.primerApellido LIKE :primerApellido");
+                        strQuery += "AND a.asegAfiliadosId.primerApellido LIKE '%" + e.getValue() + "%' ";
                         break;
                     case "asegAfiliadosId.segundoApellido":
-                        strQuery.append(" and a.asegAfiliadosId.segundoApellido LIKE :segundoApellido");
+                        strQuery += "AND a.asegAfiliadosId.segundoApellido LIKE '%" + e.getValue() + "%' ";
                         break;
                     case "asegAfiliadosId.genero":
-                        strQuery.append(" and a.asegAfiliadosId.genero = :genero");
+                        strQuery += "AND a.asegAfiliadosId.genero = " + e.getValue() + " ";
                         break;
                     case "periodoInicial":
-                        strQuery.append(" and a.periodoInicial = :periodoInicial");
+                        strQuery += "AND a.periodoInicial = " + e.getValue() + " ";
                         break;
                     case "periodoFinal":
-                        strQuery.append(" and a.periodoFinal = :periodoFinal");
+                        strQuery += "AND a.periodoFinal = " + e.getValue() + " ";
                         break;
                     case "tipoPortabilidad":
-                        strQuery.append(" and a.tipoPortabilidad = :tipoPortabilidad");
+                        strQuery += "AND a.tipoPortabilidad = " + e.getValue() + " ";
                         break;
                     case "origenSolicitud":
-                        strQuery.append(" and a.origenSolicitud = :origenSolicitud");
+                        strQuery += "AND a.origenSolicitud = " + e.getValue() + " ";
                         break;
                 }
             }
         }
         strQuery.append(" ORDER BY ");
         if (paramConsulta.getOrden() != null) {
-            strQuery.append("a.");
-            strQuery.append(paramConsulta.getOrden());
-            strQuery.append(paramConsulta.isAscendente() ? " ASC" : " DESC");
+            strQuery += "a." + paramConsulta.getOrden() + " "
+                    + (paramConsulta.isAscendente() ? "ASC" : "DESC");
         } else {
-            strQuery.append("a.id DESC");
+            strQuery += "a.fechaHoraCrea DESC";
         }
 
         Query query = getEntityManager().createQuery(strQuery.toString());
@@ -267,11 +265,11 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
     }
 
     @Override
-    public AsegPortabilidad consultar(int id) throws java.lang.Exception {
+    public AsegPortabilidad consultar(int id) throws Exception {
         AsegPortabilidad asegPortabilidad = null;
         try {
             StringBuilder sql = new StringBuilder();
-            sql.append(" SELECT p FROM AsegPortabilidad p");
+            sql.append(" SELECT p FROM AsegPortabilidades p");
             sql.append(" WHERE p.id = :id ");
 
             Query query = getEntityManager().createQuery(sql.toString());
@@ -287,7 +285,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
     }
 
     @Override
-    public int insertar(AsegPortabilidad obj) throws java.lang.Exception {
+    public int insertar(AsegPortabilidad obj) throws Exception {
         int _id = 0;
         try {
             _id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
@@ -303,7 +301,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
     }
 
     @Override
-    public void actualizar(AsegPortabilidad obj) throws java.lang.Exception {
+    public void actualizar(AsegPortabilidad obj) throws Exception {
 
         try {
             getEntityManager().merge(castNegocioEntidad(obj)).getId();
@@ -317,7 +315,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
     }
 
     @Override
-    public AsegPortabilidad eliminar(int id) throws java.lang.Exception {
+    public AsegPortabilidad eliminar(int id) throws Exception {
         AsegPortabilidad obj = null;
         try {
             AsegPortabilidades ent = getEntityManager().find(AsegPortabilidades.class, id);
@@ -465,7 +463,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
     }
 
     @Override
-    public List<AsegPortabilidad> consultarPorAfiliado(int id) throws java.lang.Exception {
+    public List<AsegPortabilidad> consultarPorAfiliado(int id) throws Exception {
         List<AsegPortabilidad> listResult = new ArrayList();
         try {
             String strQuery = "FROM AsegPortabilidad a "

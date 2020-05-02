@@ -464,6 +464,19 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         per.setMaeArlId(obj.getMaeArlId());
         per.setMaeAfpId(obj.getMaeAfpId());
         per.setMaeCajaCompensacionId(obj.getMaeCajaCompensacionId());
+        per.setObservacion(obj.getObservacionNovedad());
+        if(obj.getPrimariaPrestadorSede() != null) {
+            per.setPrimariaCntPrestadorSedesId(new CntPrestadorSedes(obj.getPrimariaPrestadorSede().getId()));
+        }
+        if (obj.getPortabilidadPrestadorSede() != null) {
+            per.setPortabilidadCntPrestadorSedesId(new CntPrestadorSedes(obj.getPortabilidadPrestadorSede().getId()));
+        }
+        if (obj.getNacimientoUbicacion()!= null) {
+            per.setNacimientoUbicacionesId(new Ubicaciones(obj.getNacimientoUbicacion().getId()));
+        }
+        if (obj.getAfiliacionUbicacion()!= null) {
+            per.setAfiliacionUbicacionesId(new Ubicaciones(obj.getAfiliacionUbicacion().getId()));
+        }
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setFechaHoraCrea(obj.getFechaHoraCrea());
         per.setTerminalCrea(obj.getTerminalCrea());
