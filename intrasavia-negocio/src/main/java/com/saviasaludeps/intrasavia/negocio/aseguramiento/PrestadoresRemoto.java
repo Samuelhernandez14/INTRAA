@@ -10,10 +10,6 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.*;
 import java.util.HashMap;
 import java.util.List;
 
-/**
- *
- * @author Fabian Coronel
- */
 public interface PrestadoresRemoto {
     
     /**
@@ -65,7 +61,6 @@ public interface PrestadoresRemoto {
     
     /**
      * Consultar todos los registros
-     * @param empresaId
      * @return
      * @throws Exception 
      */
@@ -73,7 +68,7 @@ public interface PrestadoresRemoto {
 
     /**
      * Método que permite obtener las sedes pertenecientes a un prestador
-     * @param paramConsulta
+     * @param divipola
      * @return
      * @throws Exception 
      */
@@ -81,6 +76,7 @@ public interface PrestadoresRemoto {
     
     /**
      * 
+     * @param divipola
      * @return
      * @throws Exception 
      */

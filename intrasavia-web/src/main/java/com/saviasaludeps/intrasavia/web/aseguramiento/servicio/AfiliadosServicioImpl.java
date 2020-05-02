@@ -46,7 +46,8 @@ import org.apache.commons.io.IOUtils;
 public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServicioIface {
 
     private AfiliadoRemoto getAfiliadoRemoto() throws Exception {
-        return (AfiliadoRemoto) RemotoEJB.getEJBRemoto("AfiliadoServicio", AfiliadoRemoto.class.getName());
+        Object object = RemotoEJB.getEJBRemoto("AfiliadoServicio", AfiliadoRemoto.class.getName());
+        return (AfiliadoRemoto) object;
     }
 
     private MaestroRemoto getMaestroRemoto() throws Exception {
@@ -74,7 +75,8 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     }
 
     private NovedadAfiliadoRemoto getNovedadAfiliadoRemoto() throws Exception {
-        return (NovedadAfiliadoRemoto) RemotoEJB.getEJBRemoto("NovedadAfiliadoServicio", NovedadAfiliadoRemoto.class.getName());
+        Object object = RemotoEJB.getEJBRemoto("NovedadAfiliadoServicio", NovedadAfiliadoRemoto.class.getName());
+        return (NovedadAfiliadoRemoto) object;
     }
 
     private AdjuntoRemoto getAdjuntoRemoto() throws Exception {

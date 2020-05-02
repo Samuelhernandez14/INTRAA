@@ -9,10 +9,6 @@ import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslado;
 import java.util.List;
 
-/**
- *
- * @author Jose Perez Hernandez
- */
 public interface TrasladoRemoto {
     
     /**
@@ -64,7 +60,6 @@ public interface TrasladoRemoto {
     
     /**
      * Consultar todos las Traslados
-     * @param empresaId
      * @return
      * @throws Exception 
      */

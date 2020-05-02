@@ -15,7 +15,6 @@ import com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidades;
 import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes;
 import com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
-import com.saviasaludeps.intrasavia.ejb.utilidades.Util;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.PortabilidadRemoto;
 import java.util.ArrayList;
 import java.util.List;
@@ -39,10 +38,8 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            StringBuilder strQuery = new StringBuilder();
-            strQuery.append(" SELECT COUNT(a) FROM AsegPortabilidad a "
-                    + "WHERE 1 = 1 ");
-
+            String strQuery = "SELECT COUNT(a) FROM AsegPortabilidades a "
+                    + "WHERE 1 = 1 ";
             if (paramConsulta.getFiltros() != null && !paramConsulta.getFiltros().isEmpty()) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -88,55 +85,10 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
                     }
                 }
             }
-            Query query = getEntityManager().createQuery(strQuery.toString());
-            if (paramConsulta.getFiltros() != null && !paramConsulta.getFiltros().isEmpty()) {
-                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
-                    switch ((String) e.getKey()) {
-                        case "id":
-                            query.setParameter("id", Integer.parseInt(e.getValue().toString()));
-                            break;
-                        case "estadoPortabilidad":
-                            query.setParameter("estadoPortabilidad", e.getValue());
-                            break;
-                        case "asegAfiliadosId.maeTipoDocumentoId":
-                            query.setParameter("maeTipoDocumentoId", Integer.parseInt(e.getValue().toString()));
-                            break;
-                        case "asegAfiliadosId.numeroDocumento":
-                            query.setParameter("numeroDocumento", e.getValue());
-                            break;
-                        case "asegAfiliadosId.primerNombre":
-                            query.setParameter("primerNombre", "%" + e.getValue() + "%");
-                            break;
-                        case "asegAfiliadosId.segundoNombre":
-                            query.setParameter("segundoNombre", "%" + e.getValue() + "%");
-                            break;
-                        case "asegAfiliadosId.primerApellido":
-                            query.setParameter("primerApellido", "%" + e.getValue() + "%");
-                            break;
-                        case "asegAfiliadosId.segundoApellido":
-                            query.setParameter("segundoApellido", "%" + e.getValue() + "%");
-                            break;
-                        case "asegAfiliadosId.genero":
-                            query.setParameter("genero", e.getValue());
-                            break;
-                        case "periodoInicial":
-                            query.setParameter("periodoInicial", Util.fechaStringADate(e.getValue().toString()));
-                            break;
-                        case "periodoFinal":
-                            query.setParameter("periodoFinal", Util.fechaStringADate(e.getValue().toString()));
-                            break;
-                        case "tipoPortabilidad":
-                            query.setParameter("tipoPortabilidad", e.getValue());
-                            break;
-                        case "origenSolicitud":
-                            query.setParameter("origenSolicitud", e.getValue());
-                            break;
-                    }
-                }
-            }
-            cant = (Long) query.getSingleResult();
+            Query query = getEntityManager().createQuery(strQuery);
+            cant = (int) query.getSingleResult();
         } catch (NoResultException e) {
-            cant = 0L;
+            cant = 0;
         } catch (NumberFormatException e) {
             Exception(CONSULTAR_TODOS, e);
         } finally {
@@ -147,12 +99,9 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
 
     @Override
     public List<AsegPortabilidad> consultarLista(ParamConsulta paramConsulta) throws java.lang.Exception {
-        List<AsegPortabilidades> list;
-        List<AsegPortabilidad> resultado = new ArrayList<>();
-
-        StringBuilder strQuery = new StringBuilder();
-        strQuery.append("SELECT a FROM AsegPortabilidad a WHERE 1 = 1 ");
-
+        List<AsegPortabilidad> listResult = new ArrayList();
+        String strQuery = "SELECT a FROM AsegPortabilidades a "
+                + "WHERE 1 = 1 ";
         if (paramConsulta.getFiltros() != null && !paramConsulta.getFiltros().isEmpty()) {
             for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                 switch ((String) e.getKey()) {
@@ -198,70 +147,21 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
                 }
             }
         }
-        strQuery.append(" ORDER BY ");
+        strQuery += "ORDER BY ";
         if (paramConsulta.getOrden() != null) {
             strQuery += "a." + paramConsulta.getOrden() + " "
                     + (paramConsulta.isAscendente() ? "ASC" : "DESC");
         } else {
             strQuery += "a.fechaHoraCrea DESC";
         }
-
-        Query query = getEntityManager().createQuery(strQuery.toString());
-
-        if (paramConsulta.getFiltros() != null && !paramConsulta.getFiltros().isEmpty()) {
-            for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
-                switch ((String) e.getKey()) {
-                    case "id":
-                        query.setParameter("id", Integer.parseInt(e.getValue().toString()));
-                        break;
-                    case "estadoPortabilidad":
-                        query.setParameter("estadoPortabilidad", e.getValue());
-                        break;
-                    case "asegAfiliadosId.maeTipoDocumentoId":
-                        query.setParameter("maeTipoDocumentoId", Integer.parseInt(e.getValue().toString()));
-                        break;
-                    case "asegAfiliadosId.numeroDocumento":
-                        query.setParameter("numeroDocumento", e.getValue());
-                        break;
-                    case "asegAfiliadosId.primerNombre":
-                        query.setParameter("primerNombre", "%" + e.getValue() + "%");
-                        break;
-                    case "asegAfiliadosId.segundoNombre":
-                        query.setParameter("segundoNombre", "%" + e.getValue() + "%");
-                        break;
-                    case "asegAfiliadosId.primerApellido":
-                        query.setParameter("primerApellido", "%" + e.getValue() + "%");
-                        break;
-                    case "asegAfiliadosId.segundoApellido":
-                        query.setParameter("segundoApellido", "%" + e.getValue() + "%");
-                        break;
-                    case "asegAfiliadosId.genero":
-                        query.setParameter("genero", e.getValue());
-                        break;
-                    case "periodoInicial":
-                        query.setParameter("periodoInicial", Util.fechaStringADate(e.getValue().toString()));
-                        break;
-                    case "periodoFinal":
-                        query.setParameter("periodoFinal", Util.fechaStringADate(e.getValue().toString()));
-                        break;
-                    case "tipoPortabilidad":
-                        query.setParameter("tipoPortabilidad", e.getValue());
-                        break;
-                    case "origenSolicitud":
-                        query.setParameter("origenSolicitud", e.getValue());
-                        break;
-                }
-            }
-        }
-        list = query.setFirstResult(paramConsulta.getPrimerRegistro())
+        List<AsegPortabilidades> list = getEntityManager().createQuery(strQuery)
+                .setFirstResult(paramConsulta.getPrimerRegistro())
                 .setMaxResults(paramConsulta.getRegistrosPagina())
                 .getResultList();
-        if (list != null && !list.isEmpty()) {
-            for (AsegPortabilidades asegPortabilidad : list) {
-                resultado.add(castEntidadNegocio(asegPortabilidad));
-            }
+        for (AsegPortabilidades per : list) {
+            listResult.add(castEntidadNegocio(per));
         }
-        return resultado;
+        return listResult;
     }
 
     @Override
@@ -466,7 +366,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
     public List<AsegPortabilidad> consultarPorAfiliado(int id) throws Exception {
         List<AsegPortabilidad> listResult = new ArrayList();
         try {
-            String strQuery = "FROM AsegPortabilidad a "
+            String strQuery = "FROM AsegPortabilidades a "
                     + " WHERE a.asegAfiliadosId.id = " + id
                     + " ORDER BY a.fechaHoraCrea DESC";
             List<AsegPortabilidades> list = getEntityManager().createQuery(strQuery)

@@ -10,10 +10,6 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRegistroNovedad;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import java.util.List;
 
-/**
- *
- * @author Jaime Andres Olarte
- */
 public interface NovedadAfiliadoRemoto {    
     
     int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception;

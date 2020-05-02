@@ -181,7 +181,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                 strQuery += "p." + paramConsulta.getOrden() + " "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             } else {
-                strQuery += "p.fechaHoraCrea DESC";
+                strQuery += "p.id DESC";
             }
             List<AsegAfiliados> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())

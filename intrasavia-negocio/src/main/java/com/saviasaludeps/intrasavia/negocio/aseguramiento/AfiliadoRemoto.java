@@ -7,13 +7,8 @@ package com.saviasaludeps.intrasavia.negocio.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.*;
 import java.util.List;
 
-/**
- *
- * @author Fabian Coronel
- */
 public interface AfiliadoRemoto {
     
     /**
@@ -65,7 +60,6 @@ public interface AfiliadoRemoto {
     
     /**
      * Consultar todas las AfAfiliados
-     * @param empresaId
      * @return
      * @throws Exception 
      */
@@ -73,8 +67,8 @@ public interface AfiliadoRemoto {
     
     /**
      * Método que permite consultar el grupo Familiar asociado al Afiliado
-     * @param tipoDocumento
-     * @param numeroDocumento
+     * @param tipoDocumentoCF
+     * @param numeroDocumentoCF
      * @return
      * @throws Exception 
      */
