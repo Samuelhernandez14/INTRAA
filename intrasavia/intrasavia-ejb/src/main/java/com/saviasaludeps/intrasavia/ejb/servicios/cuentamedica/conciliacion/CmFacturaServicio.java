@@ -178,7 +178,7 @@ public class CmFacturaServicio extends GenericoServicio implements CmFacturaLoca
                 strQuery += " cmf." + order + " "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             } else {
-                strQuery += " cmf.fechaHoraCrea DESC";
+                strQuery += " cmf.fechaHoraCrea DESC , cmf.id DESC ";
             }
             Query query = getEntityManager().createQuery(strQuery);          
            
@@ -241,7 +241,53 @@ public class CmFacturaServicio extends GenericoServicio implements CmFacturaLoca
     @Override
     public void actualizar(CmFactura obj) throws Exception {
         try {
-            obj.setId((int) getEntityManager().merge(castNegocioEntidad(obj)).getId());
+            //obj.setId((int) getEntityManager().merge(castNegocioEntidad(obj)).getId());
+            CmFacturas facturas = castNegocioEntidad(obj);
+            String hql = "UPDATE CmFacturas SET"
+                    + " empresasId.id = :empresasId,"
+                    + " cntPrestadoresId.id  = :cntPrestadoresId,"
+                    + " nit = :nit,"
+                    + " ips  = :ips,"       
+                    + " numeroRadicado = :numeroRadicado,"
+                    + " fechaRadicacion = :fechaRadicacion,"
+                    + " numeroFacturado = :numeroFacturado,"
+                    + " fechaPrestacion = :fechaPrestacion,"   
+                    + " tipoContrato = :tipoContrato,"
+                    + " regimen = :regimen,"
+                    + " valorFactura = :valorFactura,"
+                    + " estadoFactura = :estadoFactura,"
+                    + " multiusuario = :multiusuario,"
+                    + " valorInicialGlosa = :valorInicialGlosa,"
+                    + " valorPendienteActual = :valorPendienteActual,"
+                    + " usuarioGestiona = :usuarioGestiona,"  
+                    + " usuarioModifica = :usuarioModifica,"
+                    + " terminalModifica = :terminalModifica,"
+                    + " fechaHoraModifica = :fechaHoraModifica"
+                    + " WHERE id = :id";
+            
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("empresasId", facturas.getEmpresasId().getId());
+            query.setParameter("cntPrestadoresId", facturas.getCntPrestadoresId().getId());
+            query.setParameter("nit", facturas.getNit());
+            query.setParameter("ips", facturas.getIps());
+            query.setParameter("numeroRadicado", facturas.getNumeroRadicado());
+            query.setParameter("fechaRadicacion", facturas.getFechaRadicacion());
+            query.setParameter("numeroFacturado", facturas.getNumeroFacturado());
+            query.setParameter("fechaPrestacion", facturas.getFechaPrestacion());
+            query.setParameter("tipoContrato",facturas.getTipoContrato());
+            query.setParameter("regimen", facturas.getRegimen());
+            query.setParameter("valorFactura", facturas.getValorFactura());
+            query.setParameter("estadoFactura", facturas.getEstadoFactura());
+            query.setParameter("multiusuario", facturas.getMultiusuario());
+            query.setParameter("valorInicialGlosa", facturas.getValorInicialGlosa());
+            query.setParameter("valorPendienteActual", facturas.getValorPendienteActual());
+            query.setParameter("usuarioGestiona", facturas.getUsuarioGestiona()); 
+            query.setParameter("usuarioModifica", facturas.getUsuarioModifica());
+            query.setParameter("terminalModifica", facturas.getTerminalModifica());
+            query.setParameter("fechaHoraModifica", facturas.getFechaHoraModifica());
+            query.setParameter("id", obj.getId());
+            query.executeUpdate();
+            
         } catch (NoResultException e) {
 
         } catch (Exception e) {

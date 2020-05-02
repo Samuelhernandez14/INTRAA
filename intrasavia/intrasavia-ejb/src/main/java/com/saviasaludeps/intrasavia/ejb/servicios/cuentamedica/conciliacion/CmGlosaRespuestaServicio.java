@@ -191,7 +191,45 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
     @Override
     public void actualizar(CmGlosaRespuesta obj) throws Exception {
         try {
-            obj.setId((int) getEntityManager().merge(castNegocioEntidad(obj)).getId());
+            //obj.setId((int) getEntityManager().merge(castNegocioEntidad(obj)).getId());
+            
+            CmGlosaRespuestas respuestasGlosa  = castNegocioEntidad(obj);
+            
+             String hql = "UPDATE CmGlosaRespuestas SET"
+                    + " cmFacturasId.id = :cmFacturasId,"
+                      + ((respuestasGlosa.getCmConciliacionesId() != null &&
+                        respuestasGlosa.getCmConciliacionesId().getId() != null &&
+                        respuestasGlosa.getCmConciliacionesId().getId() > 0) ? 
+                       " cmConciliacionesId.id = :cmConciliacionesId," : "")
+                    + " tipoRespuesta  = :tipoRespuesta,"
+                    + " valorCobroDetalle = :valorCobroDetalle,"           
+                    + " valorFacturado = :valorFacturado,"               
+                    + " valorPagado = :valorPagado,"      
+                    + " vaorPagadoEps = :vaorPagadoEps,"            
+                    + " valorPendiente = :valorPendiente,"
+                    + " valorAceptadoIps = :valorAceptadoIps,"     
+                    + " observacion = :observacion,"
+                    + " estadoSincronizacion = :estadoSincronizacion"
+                    + " WHERE id = :id";
+            
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("cmFacturasId", respuestasGlosa.getCmFacturasId().getId());
+            if ( respuestasGlosa.getCmConciliacionesId() != null && respuestasGlosa.getCmConciliacionesId().getId() != null &&
+                 respuestasGlosa.getCmConciliacionesId().getId() > 0) {
+                 query.setParameter("cmConciliacionesId", respuestasGlosa.getCmConciliacionesId().getId());
+            }   
+            query.setParameter("tipoRespuesta", respuestasGlosa.getTipoRespuesta());
+            query.setParameter("valorCobroDetalle", respuestasGlosa.getValorCobroDetalle());
+            query.setParameter("valorFacturado", respuestasGlosa.getValorFacturado());
+            query.setParameter("valorPagado", respuestasGlosa.getValorPagado());
+            query.setParameter("vaorPagadoEps",respuestasGlosa.getVaorPagadoEps());
+            query.setParameter("valorPendiente", respuestasGlosa.getValorPagado());
+            query.setParameter("valorAceptadoIps", respuestasGlosa.getValorAceptadoIps());
+            query.setParameter("observacion", respuestasGlosa.getObservacion());
+            query.setParameter("estadoSincronizacion", respuestasGlosa.getEstadoSincronizacion());
+            query.setParameter("id", obj.getId());
+            query.executeUpdate();   
+            
         } catch (NoResultException e) {
 
         } catch (Exception e) {
