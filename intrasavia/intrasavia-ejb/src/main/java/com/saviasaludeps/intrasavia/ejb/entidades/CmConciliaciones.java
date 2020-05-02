@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Admin}
+ * @author rpalacios
  */
 @Entity
 @Table(name = "cm_conciliaciones")
@@ -44,9 +44,6 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "CmConciliaciones.findByTerminalCrea", query = "SELECT c FROM CmConciliaciones c WHERE c.terminalCrea = :terminalCrea")
     , @NamedQuery(name = "CmConciliaciones.findByFechaHoraCrea", query = "SELECT c FROM CmConciliaciones c WHERE c.fechaHoraCrea = :fechaHoraCrea")})
 public class CmConciliaciones implements Serializable {
-
-    @OneToMany(mappedBy = "cmConciliacionesId")
-    private List<CmGlosaRespuestas> cmGlosaRespuestasList;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -78,6 +75,8 @@ public class CmConciliaciones implements Serializable {
     @Column(name = "fecha_hora_crea")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraCrea;
+    @OneToMany(mappedBy = "cmConciliacionesId")
+    private List<CmGlosaRespuestas> cmGlosaRespuestasList;
     @JoinColumn(name = "cnt_prestadores_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private CntPrestadores cntPrestadoresId;
@@ -146,6 +145,15 @@ public class CmConciliaciones implements Serializable {
         this.fechaHoraCrea = fechaHoraCrea;
     }
 
+    @XmlTransient
+    public List<CmGlosaRespuestas> getCmGlosaRespuestasList() {
+        return cmGlosaRespuestasList;
+    }
+
+    public void setCmGlosaRespuestasList(List<CmGlosaRespuestas> cmGlosaRespuestasList) {
+        this.cmGlosaRespuestasList = cmGlosaRespuestasList;
+    }
+
     public CntPrestadores getCntPrestadoresId() {
         return cntPrestadoresId;
     }
@@ -177,15 +185,6 @@ public class CmConciliaciones implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.CmConciliaciones[ id=" + id + " ]";
-    }
-
-    @XmlTransient
-    public List<CmGlosaRespuestas> getCmGlosaRespuestasList() {
-        return cmGlosaRespuestasList;
-    }
-
-    public void setCmGlosaRespuestasList(List<CmGlosaRespuestas> cmGlosaRespuestasList) {
-        this.cmGlosaRespuestasList = cmGlosaRespuestasList;
     }
     
 }

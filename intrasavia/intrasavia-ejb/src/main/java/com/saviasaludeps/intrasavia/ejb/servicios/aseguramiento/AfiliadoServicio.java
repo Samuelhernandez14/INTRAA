@@ -111,7 +111,8 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         List<AsegAfiliados> listResult = new ArrayList();
         int i = 0;
         try {
-            String strQuery = "FROM AsegAfiliados p ";
+            String strQuery = "FROM AsegAfiliados p "
+                    + "WHERE 1 = 1 ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -350,6 +351,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         obj.setUsuarioModifica(per.getUsuarioModifica());
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
         obj.setTerminalModifica(per.getTerminalModifica());
+        obj.setObservacionNovedad(per.getObservacion());
         if(per.getPrimariaCntPrestadorSedesId() != null) {
             obj.setPrimariaPrestadorSedesId(castPrestadorSedesEntidadNegocio(per.getPrimariaCntPrestadorSedesId()));
         }
@@ -465,6 +467,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         per.setUsuarioModifica(obj.getUsuarioModifica());
         per.setFechaHoraModifica(obj.getFechaHoraModifica());
         per.setTerminalModifica(obj.getTerminalModifica());
+        per.setObservacion(obj.getObservacionNovedad());
         if(obj.getPrimariaPrestadorSedesId() != null) {
             per.setPrimariaCntPrestadorSedesId(new com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes(obj.getPrimariaPrestadorSedesId().getId()));
         }

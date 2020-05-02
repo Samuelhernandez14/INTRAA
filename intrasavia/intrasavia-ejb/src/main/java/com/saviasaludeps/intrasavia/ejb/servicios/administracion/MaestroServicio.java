@@ -28,7 +28,7 @@ import javax.persistence.Query;
 @Stateless
 @Remote(MaestroRemoto.class)
 public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
-    
+
     @Override
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
@@ -118,6 +118,23 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
         Maestro objRes = null;
         try {
             objRes = castEntidadNegocio((Maestros) getEntityManager().find(Maestros.class, id));
+        } catch (NoResultException e) {
+            objRes = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return objRes;
+    }
+
+    @Override
+    public Maestro consultarPorValor(String valor) throws Exception {
+        Maestro objRes = null;
+        try {
+            String strQuery = "FROM Maestros m "
+                    + "WHERE m.valor ='" + valor + "'";
+            objRes = castEntidadNegocio((Maestros) getEntityManager().createQuery(strQuery).getSingleResult());
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -241,7 +258,7 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
         }
         return hashResult;
     }
-    
+
     @Override
     public HashMap<String, Maestro> consultarHashPorTipoValor(String tipo) throws Exception {
         HashMap<String, Maestro> hashResult = new HashMap();
@@ -264,7 +281,7 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
         }
         return hashResult;
     }
-    
+
     @Override
     public HashMap<Integer, Maestro> consultarHash() throws Exception {
         HashMap<Integer, Maestro> hashResult = new HashMap();
@@ -285,7 +302,7 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
         }
         return hashResult;
     }
-    
+
     @Override
     public HashMap<Integer, Maestro> consultarAnexosHash() throws Exception {
         HashMap<Integer, Maestro> hashResult = new HashMap();
@@ -306,7 +323,7 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
         }
         return hashResult;
     }
-    
+
     @Override
     public List<Maestro> consultarLista() throws Exception {
         List<Maestro> listResult = new ArrayList();

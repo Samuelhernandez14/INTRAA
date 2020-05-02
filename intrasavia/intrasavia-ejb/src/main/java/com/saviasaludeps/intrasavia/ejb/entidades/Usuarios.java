@@ -133,6 +133,10 @@ public class Usuarios implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @OneToMany(mappedBy = "usuariosId")
+    private List<Personas> personasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId")
+    private List<HistDescargas> histDescargasList;
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Empresas empresasId;
@@ -152,10 +156,6 @@ public class Usuarios implements Serializable {
     private List<RolesUsuario> rolesUsuarioList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId")
     private List<GsZonaUsuarios> gsZonaUsuariosList;
-    @OneToMany(mappedBy = "usuariosId")
-    private List<Personas> personasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId")
-    private List<HistDescargas> histDescargasList;
     @OneToMany(mappedBy = "gestor")
     private List<RecobrosTutela> recobrosTutelaList;
     @OneToMany(mappedBy = "evaluador")
@@ -339,6 +339,24 @@ public class Usuarios implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
+    @XmlTransient
+    public List<Personas> getPersonasList() {
+        return personasList;
+    }
+
+    public void setPersonasList(List<Personas> personasList) {
+        this.personasList = personasList;
+    }
+
+    @XmlTransient
+    public List<HistDescargas> getHistDescargasList() {
+        return histDescargasList;
+    }
+
+    public void setHistDescargasList(List<HistDescargas> histDescargasList) {
+        this.histDescargasList = histDescargasList;
+    }
+
     public Empresas getEmpresasId() {
         return empresasId;
     }
@@ -395,24 +413,6 @@ public class Usuarios implements Serializable {
 
     public void setGsZonaUsuariosList(List<GsZonaUsuarios> gsZonaUsuariosList) {
         this.gsZonaUsuariosList = gsZonaUsuariosList;
-    }
-
-    @XmlTransient
-    public List<Personas> getPersonasList() {
-        return personasList;
-    }
-
-    public void setPersonasList(List<Personas> personasList) {
-        this.personasList = personasList;
-    }
-
-    @XmlTransient
-    public List<HistDescargas> getHistDescargasList() {
-        return histDescargasList;
-    }
-
-    public void setHistDescargasList(List<HistDescargas> histDescargasList) {
-        this.histDescargasList = histDescargasList;
     }
 
     @XmlTransient

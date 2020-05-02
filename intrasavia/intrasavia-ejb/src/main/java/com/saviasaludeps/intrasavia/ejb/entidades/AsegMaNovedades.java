@@ -28,26 +28,26 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author jyperez
+ * @author rpalacios
  */
 @Entity
 @Table(name = "aseg_ma_novedades")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "AsegMaNovedades.findAll", query = "SELECT a FROM AsegMaNovedades a"),
-    @NamedQuery(name = "AsegMaNovedades.findById", query = "SELECT a FROM AsegMaNovedades a WHERE a.id = :id"),
-    @NamedQuery(name = "AsegMaNovedades.findByCodigoNovedad", query = "SELECT a FROM AsegMaNovedades a WHERE a.codigoNovedad = :codigoNovedad"),
-    @NamedQuery(name = "AsegMaNovedades.findByDescripcionNovedad", query = "SELECT a FROM AsegMaNovedades a WHERE a.descripcionNovedad = :descripcionNovedad"),
-    @NamedQuery(name = "AsegMaNovedades.findByRegimen", query = "SELECT a FROM AsegMaNovedades a WHERE a.regimen = :regimen"),
-    @NamedQuery(name = "AsegMaNovedades.findByActivo", query = "SELECT a FROM AsegMaNovedades a WHERE a.activo = :activo"),
-    @NamedQuery(name = "AsegMaNovedades.findByCodigoNovedadPadre", query = "SELECT a FROM AsegMaNovedades a WHERE a.codigoNovedadPadre = :codigoNovedadPadre"),
-    @NamedQuery(name = "AsegMaNovedades.findByReporteNormativo", query = "SELECT a FROM AsegMaNovedades a WHERE a.reporteNormativo = :reporteNormativo"),
-    @NamedQuery(name = "AsegMaNovedades.findByUsuarioCrea", query = "SELECT a FROM AsegMaNovedades a WHERE a.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "AsegMaNovedades.findByFechaHoraCrea", query = "SELECT a FROM AsegMaNovedades a WHERE a.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "AsegMaNovedades.findByTerminalCrea", query = "SELECT a FROM AsegMaNovedades a WHERE a.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "AsegMaNovedades.findByUsuarioModifica", query = "SELECT a FROM AsegMaNovedades a WHERE a.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "AsegMaNovedades.findByFechaHoraModifica", query = "SELECT a FROM AsegMaNovedades a WHERE a.fechaHoraModifica = :fechaHoraModifica"),
-    @NamedQuery(name = "AsegMaNovedades.findByTerminalMofica", query = "SELECT a FROM AsegMaNovedades a WHERE a.terminalMofica = :terminalMofica")})
+    @NamedQuery(name = "AsegMaNovedades.findAll", query = "SELECT a FROM AsegMaNovedades a")
+    , @NamedQuery(name = "AsegMaNovedades.findById", query = "SELECT a FROM AsegMaNovedades a WHERE a.id = :id")
+    , @NamedQuery(name = "AsegMaNovedades.findByCodigoNovedad", query = "SELECT a FROM AsegMaNovedades a WHERE a.codigoNovedad = :codigoNovedad")
+    , @NamedQuery(name = "AsegMaNovedades.findByDescripcionNovedad", query = "SELECT a FROM AsegMaNovedades a WHERE a.descripcionNovedad = :descripcionNovedad")
+    , @NamedQuery(name = "AsegMaNovedades.findByRegimen", query = "SELECT a FROM AsegMaNovedades a WHERE a.regimen = :regimen")
+    , @NamedQuery(name = "AsegMaNovedades.findByActivo", query = "SELECT a FROM AsegMaNovedades a WHERE a.activo = :activo")
+    , @NamedQuery(name = "AsegMaNovedades.findByCodigoNovedadPadre", query = "SELECT a FROM AsegMaNovedades a WHERE a.codigoNovedadPadre = :codigoNovedadPadre")
+    , @NamedQuery(name = "AsegMaNovedades.findByReporteNormativo", query = "SELECT a FROM AsegMaNovedades a WHERE a.reporteNormativo = :reporteNormativo")
+    , @NamedQuery(name = "AsegMaNovedades.findByUsuarioCrea", query = "SELECT a FROM AsegMaNovedades a WHERE a.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "AsegMaNovedades.findByFechaHoraCrea", query = "SELECT a FROM AsegMaNovedades a WHERE a.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "AsegMaNovedades.findByTerminalCrea", query = "SELECT a FROM AsegMaNovedades a WHERE a.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "AsegMaNovedades.findByUsuarioModifica", query = "SELECT a FROM AsegMaNovedades a WHERE a.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "AsegMaNovedades.findByFechaHoraModifica", query = "SELECT a FROM AsegMaNovedades a WHERE a.fechaHoraModifica = :fechaHoraModifica")
+    , @NamedQuery(name = "AsegMaNovedades.findByTerminalMofica", query = "SELECT a FROM AsegMaNovedades a WHERE a.terminalMofica = :terminalMofica")})
 public class AsegMaNovedades implements Serializable {
 
     private static final long serialVersionUID = 1L;

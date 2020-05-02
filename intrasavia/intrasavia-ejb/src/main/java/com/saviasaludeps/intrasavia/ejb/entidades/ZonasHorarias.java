@@ -60,9 +60,9 @@ public class ZonasHorarias implements Serializable {
     @Column(name = "UTC")
     private BigDecimal utc;
     @OneToMany(mappedBy = "zonasHorariasId")
-    private List<Usuarios> usuariosList;
-    @OneToMany(mappedBy = "zonasHorariasId")
     private List<Ubicaciones> ubicacionesList;
+    @OneToMany(mappedBy = "zonasHorariasId")
+    private List<Usuarios> usuariosList;
 
     public ZonasHorarias() {
     }
@@ -111,21 +111,21 @@ public class ZonasHorarias implements Serializable {
     }
 
     @XmlTransient
-    public List<Usuarios> getUsuariosList() {
-        return usuariosList;
-    }
-
-    public void setUsuariosList(List<Usuarios> usuariosList) {
-        this.usuariosList = usuariosList;
-    }
-
-    @XmlTransient
     public List<Ubicaciones> getUbicacionesList() {
         return ubicacionesList;
     }
 
     public void setUbicacionesList(List<Ubicaciones> ubicacionesList) {
         this.ubicacionesList = ubicacionesList;
+    }
+
+    @XmlTransient
+    public List<Usuarios> getUsuariosList() {
+        return usuariosList;
+    }
+
+    public void setUsuariosList(List<Usuarios> usuariosList) {
+        this.usuariosList = usuariosList;
     }
 
     @Override

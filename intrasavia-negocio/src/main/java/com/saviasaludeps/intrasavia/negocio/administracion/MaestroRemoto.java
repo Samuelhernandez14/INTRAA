@@ -117,4 +117,13 @@ public interface MaestroRemoto {
      */
     List<Maestro> consultarLista() throws Exception;
     
+    /**
+     * Consultar maestro por valor
+     *
+     * @param valor
+     * @return
+     * @throws Exception
+     */
+    public Maestro consultarPorValor(String valor) throws Exception;
+    
 }

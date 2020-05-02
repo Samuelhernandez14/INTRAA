@@ -26,31 +26,31 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author jyperez
+ * @author rpalacios
  */
 @Entity
 @Table(name = "aseg_traslados")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "AsegTraslados.findAll", query = "SELECT a FROM AsegTraslados a"),
-    @NamedQuery(name = "AsegTraslados.findById", query = "SELECT a FROM AsegTraslados a WHERE a.id = :id"),
-    @NamedQuery(name = "AsegTraslados.findByCodigoEps", query = "SELECT a FROM AsegTraslados a WHERE a.codigoEps = :codigoEps"),
-    @NamedQuery(name = "AsegTraslados.findByTipoDocumentoBdua", query = "SELECT a FROM AsegTraslados a WHERE a.tipoDocumentoBdua = :tipoDocumentoBdua"),
-    @NamedQuery(name = "AsegTraslados.findByNumeroDocumentoBdua", query = "SELECT a FROM AsegTraslados a WHERE a.numeroDocumentoBdua = :numeroDocumentoBdua"),
-    @NamedQuery(name = "AsegTraslados.findByPrimerApellidoBdua", query = "SELECT a FROM AsegTraslados a WHERE a.primerApellidoBdua = :primerApellidoBdua"),
-    @NamedQuery(name = "AsegTraslados.findBySegundoApellidoBdua", query = "SELECT a FROM AsegTraslados a WHERE a.segundoApellidoBdua = :segundoApellidoBdua"),
-    @NamedQuery(name = "AsegTraslados.findByPrimerNombreBdua", query = "SELECT a FROM AsegTraslados a WHERE a.primerNombreBdua = :primerNombreBdua"),
-    @NamedQuery(name = "AsegTraslados.findBySegundoNombreBdua", query = "SELECT a FROM AsegTraslados a WHERE a.segundoNombreBdua = :segundoNombreBdua"),
-    @NamedQuery(name = "AsegTraslados.findByFechaNacimientoBdua", query = "SELECT a FROM AsegTraslados a WHERE a.fechaNacimientoBdua = :fechaNacimientoBdua"),
-    @NamedQuery(name = "AsegTraslados.findByGeneroBdua", query = "SELECT a FROM AsegTraslados a WHERE a.generoBdua = :generoBdua"),
-    @NamedQuery(name = "AsegTraslados.findByFechaReporte", query = "SELECT a FROM AsegTraslados a WHERE a.fechaReporte = :fechaReporte"),
-    @NamedQuery(name = "AsegTraslados.findByUbicacionesId", query = "SELECT a FROM AsegTraslados a WHERE a.ubicacionesId = :ubicacionesId"),
-    @NamedQuery(name = "AsegTraslados.findByUsuarioCrea", query = "SELECT a FROM AsegTraslados a WHERE a.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "AsegTraslados.findByTerminalCrea", query = "SELECT a FROM AsegTraslados a WHERE a.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "AsegTraslados.findByFechaHoraCrea", query = "SELECT a FROM AsegTraslados a WHERE a.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "AsegTraslados.findByUsuarioModifica", query = "SELECT a FROM AsegTraslados a WHERE a.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "AsegTraslados.findByTerminalModifica", query = "SELECT a FROM AsegTraslados a WHERE a.terminalModifica = :terminalModifica"),
-    @NamedQuery(name = "AsegTraslados.findByFechaHoraModifica", query = "SELECT a FROM AsegTraslados a WHERE a.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "AsegTraslados.findAll", query = "SELECT a FROM AsegTraslados a")
+    , @NamedQuery(name = "AsegTraslados.findById", query = "SELECT a FROM AsegTraslados a WHERE a.id = :id")
+    , @NamedQuery(name = "AsegTraslados.findByCodigoEps", query = "SELECT a FROM AsegTraslados a WHERE a.codigoEps = :codigoEps")
+    , @NamedQuery(name = "AsegTraslados.findByTipoDocumentoBdua", query = "SELECT a FROM AsegTraslados a WHERE a.tipoDocumentoBdua = :tipoDocumentoBdua")
+    , @NamedQuery(name = "AsegTraslados.findByNumeroDocumentoBdua", query = "SELECT a FROM AsegTraslados a WHERE a.numeroDocumentoBdua = :numeroDocumentoBdua")
+    , @NamedQuery(name = "AsegTraslados.findByPrimerApellidoBdua", query = "SELECT a FROM AsegTraslados a WHERE a.primerApellidoBdua = :primerApellidoBdua")
+    , @NamedQuery(name = "AsegTraslados.findBySegundoApellidoBdua", query = "SELECT a FROM AsegTraslados a WHERE a.segundoApellidoBdua = :segundoApellidoBdua")
+    , @NamedQuery(name = "AsegTraslados.findByPrimerNombreBdua", query = "SELECT a FROM AsegTraslados a WHERE a.primerNombreBdua = :primerNombreBdua")
+    , @NamedQuery(name = "AsegTraslados.findBySegundoNombreBdua", query = "SELECT a FROM AsegTraslados a WHERE a.segundoNombreBdua = :segundoNombreBdua")
+    , @NamedQuery(name = "AsegTraslados.findByFechaNacimientoBdua", query = "SELECT a FROM AsegTraslados a WHERE a.fechaNacimientoBdua = :fechaNacimientoBdua")
+    , @NamedQuery(name = "AsegTraslados.findByGeneroBdua", query = "SELECT a FROM AsegTraslados a WHERE a.generoBdua = :generoBdua")
+    , @NamedQuery(name = "AsegTraslados.findByFechaReporte", query = "SELECT a FROM AsegTraslados a WHERE a.fechaReporte = :fechaReporte")
+    , @NamedQuery(name = "AsegTraslados.findByUbicacionesId", query = "SELECT a FROM AsegTraslados a WHERE a.ubicacionesId = :ubicacionesId")
+    , @NamedQuery(name = "AsegTraslados.findByUsuarioCrea", query = "SELECT a FROM AsegTraslados a WHERE a.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "AsegTraslados.findByTerminalCrea", query = "SELECT a FROM AsegTraslados a WHERE a.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "AsegTraslados.findByFechaHoraCrea", query = "SELECT a FROM AsegTraslados a WHERE a.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "AsegTraslados.findByUsuarioModifica", query = "SELECT a FROM AsegTraslados a WHERE a.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "AsegTraslados.findByTerminalModifica", query = "SELECT a FROM AsegTraslados a WHERE a.terminalModifica = :terminalModifica")
+    , @NamedQuery(name = "AsegTraslados.findByFechaHoraModifica", query = "SELECT a FROM AsegTraslados a WHERE a.fechaHoraModifica = :fechaHoraModifica")})
 public class AsegTraslados implements Serializable {
 
     private static final long serialVersionUID = 1L;

@@ -32,7 +32,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Admin}
+ * @author rpalacios
  */
 @Entity
 @Table(name = "cm_detalles")
@@ -61,9 +61,6 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "CmDetalles.findByTerminalModifica", query = "SELECT c FROM CmDetalles c WHERE c.terminalModifica = :terminalModifica")
     , @NamedQuery(name = "CmDetalles.findByFechaHoraModifica", query = "SELECT c FROM CmDetalles c WHERE c.fechaHoraModifica = :fechaHoraModifica")})
 public class CmDetalles implements Serializable {
-
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmDetallesId")
-    private List<CmGlosaRespuestaDetalles> cmGlosaRespuestaDetallesList;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -158,6 +155,8 @@ public class CmDetalles implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmDetallesId")
+    private List<CmGlosaRespuestaDetalles> cmGlosaRespuestaDetallesList;
     @JoinColumn(name = "cm_facturas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private CmFacturas cmFacturasId;
@@ -364,6 +363,15 @@ public class CmDetalles implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
+    @XmlTransient
+    public List<CmGlosaRespuestaDetalles> getCmGlosaRespuestaDetallesList() {
+        return cmGlosaRespuestaDetallesList;
+    }
+
+    public void setCmGlosaRespuestaDetallesList(List<CmGlosaRespuestaDetalles> cmGlosaRespuestaDetallesList) {
+        this.cmGlosaRespuestaDetallesList = cmGlosaRespuestaDetallesList;
+    }
+
     public CmFacturas getCmFacturasId() {
         return cmFacturasId;
     }
@@ -395,15 +403,6 @@ public class CmDetalles implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.CmDetalles[ id=" + id + " ]";
-    }
-
-    @XmlTransient
-    public List<CmGlosaRespuestaDetalles> getCmGlosaRespuestaDetallesList() {
-        return cmGlosaRespuestaDetallesList;
-    }
-
-    public void setCmGlosaRespuestaDetallesList(List<CmGlosaRespuestaDetalles> cmGlosaRespuestaDetallesList) {
-        this.cmGlosaRespuestaDetallesList = cmGlosaRespuestaDetallesList;
     }
     
 }

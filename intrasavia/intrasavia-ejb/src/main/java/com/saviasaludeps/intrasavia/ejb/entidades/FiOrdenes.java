@@ -216,9 +216,9 @@ public class FiOrdenes implements Serializable {
     @ManyToOne(optional = false)
     private Proveedores proveedoresId;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "fiOrdenesId")
-    private List<FiAdjuntos> fiAdjuntosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "fiOrdenesId")
     private List<FiOrdenDetalles> fiOrdenDetallesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "fiOrdenesId")
+    private List<FiAdjuntos> fiAdjuntosList;
 
     public FiOrdenes() {
     }
@@ -562,21 +562,21 @@ public class FiOrdenes implements Serializable {
     }
 
     @XmlTransient
-    public List<FiAdjuntos> getFiAdjuntosList() {
-        return fiAdjuntosList;
-    }
-
-    public void setFiAdjuntosList(List<FiAdjuntos> fiAdjuntosList) {
-        this.fiAdjuntosList = fiAdjuntosList;
-    }
-
-    @XmlTransient
     public List<FiOrdenDetalles> getFiOrdenDetallesList() {
         return fiOrdenDetallesList;
     }
 
     public void setFiOrdenDetallesList(List<FiOrdenDetalles> fiOrdenDetallesList) {
         this.fiOrdenDetallesList = fiOrdenDetallesList;
+    }
+
+    @XmlTransient
+    public List<FiAdjuntos> getFiAdjuntosList() {
+        return fiAdjuntosList;
+    }
+
+    public void setFiAdjuntosList(List<FiAdjuntos> fiAdjuntosList) {
+        this.fiAdjuntosList = fiAdjuntosList;
     }
 
     @Override

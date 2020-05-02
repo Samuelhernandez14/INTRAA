@@ -153,9 +153,9 @@ public class CmRevAutorizaciones implements Serializable {
     @Column(name = "cantidad_recibida")
     private int cantidadRecibida;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmRevAutorizacionesId")
-    private List<CmRevTecnologias> cmRevTecnologiasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmRevAutorizacionesId")
     private List<CmRevEntregas> cmRevEntregasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmRevAutorizacionesId")
+    private List<CmRevTecnologias> cmRevTecnologiasList;
 
     public CmRevAutorizaciones() {
     }
@@ -346,21 +346,21 @@ public class CmRevAutorizaciones implements Serializable {
     }
 
     @XmlTransient
-    public List<CmRevTecnologias> getCmRevTecnologiasList() {
-        return cmRevTecnologiasList;
-    }
-
-    public void setCmRevTecnologiasList(List<CmRevTecnologias> cmRevTecnologiasList) {
-        this.cmRevTecnologiasList = cmRevTecnologiasList;
-    }
-
-    @XmlTransient
     public List<CmRevEntregas> getCmRevEntregasList() {
         return cmRevEntregasList;
     }
 
     public void setCmRevEntregasList(List<CmRevEntregas> cmRevEntregasList) {
         this.cmRevEntregasList = cmRevEntregasList;
+    }
+
+    @XmlTransient
+    public List<CmRevTecnologias> getCmRevTecnologiasList() {
+        return cmRevTecnologiasList;
+    }
+
+    public void setCmRevTecnologiasList(List<CmRevTecnologias> cmRevTecnologiasList) {
+        this.cmRevTecnologiasList = cmRevTecnologiasList;
     }
 
     @Override

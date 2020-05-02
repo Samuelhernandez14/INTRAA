@@ -160,13 +160,13 @@ public class Modulos implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "modulos")
+    private List<Permisos> permisosList;
     @OneToMany(mappedBy = "modulosId")
     private List<Modulos> modulosList;
     @JoinColumn(name = "modulos_id", referencedColumnName = "id")
     @ManyToOne
     private Modulos modulosId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "modulos")
-    private List<Permisos> permisosList;
 
     public Modulos() {
     }
@@ -396,6 +396,15 @@ public class Modulos implements Serializable {
     }
 
     @XmlTransient
+    public List<Permisos> getPermisosList() {
+        return permisosList;
+    }
+
+    public void setPermisosList(List<Permisos> permisosList) {
+        this.permisosList = permisosList;
+    }
+
+    @XmlTransient
     public List<Modulos> getModulosList() {
         return modulosList;
     }
@@ -410,15 +419,6 @@ public class Modulos implements Serializable {
 
     public void setModulosId(Modulos modulosId) {
         this.modulosId = modulosId;
-    }
-
-    @XmlTransient
-    public List<Permisos> getPermisosList() {
-        return permisosList;
-    }
-
-    public void setPermisosList(List<Permisos> permisosList) {
-        this.permisosList = permisosList;
     }
 
     @Override

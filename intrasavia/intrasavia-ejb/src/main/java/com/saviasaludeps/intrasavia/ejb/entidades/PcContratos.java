@@ -125,17 +125,11 @@ public class PcContratos implements Serializable {
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
     private List<PcContratoHistoricos> pcContratoHistoricosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
-    private List<PcContratoAdjuntos> pcContratoAdjuntosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
     private List<PcContratoSupervisiones> pcContratoSupervisionesList;
     @OneToMany(mappedBy = "pcContratosId")
     private List<GpProyectos> gpProyectosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
-    private List<PcContratoObligaciones> pcContratoObligacionesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
     private List<PcContratoPagos> pcContratoPagosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
-    private List<PcContratoSupervisores> pcContratoSupervisoresList;
     @OneToMany(mappedBy = "pcContratosId")
     private List<Proyectos> proyectosList;
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
@@ -147,6 +141,12 @@ public class PcContratos implements Serializable {
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Personas personasId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
+    private List<PcContratoAdjuntos> pcContratoAdjuntosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
+    private List<PcContratoObligaciones> pcContratoObligacionesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
+    private List<PcContratoSupervisores> pcContratoSupervisoresList;
 
     public PcContratos() {
     }
@@ -299,15 +299,6 @@ public class PcContratos implements Serializable {
     }
 
     @XmlTransient
-    public List<PcContratoAdjuntos> getPcContratoAdjuntosList() {
-        return pcContratoAdjuntosList;
-    }
-
-    public void setPcContratoAdjuntosList(List<PcContratoAdjuntos> pcContratoAdjuntosList) {
-        this.pcContratoAdjuntosList = pcContratoAdjuntosList;
-    }
-
-    @XmlTransient
     public List<PcContratoSupervisiones> getPcContratoSupervisionesList() {
         return pcContratoSupervisionesList;
     }
@@ -326,30 +317,12 @@ public class PcContratos implements Serializable {
     }
 
     @XmlTransient
-    public List<PcContratoObligaciones> getPcContratoObligacionesList() {
-        return pcContratoObligacionesList;
-    }
-
-    public void setPcContratoObligacionesList(List<PcContratoObligaciones> pcContratoObligacionesList) {
-        this.pcContratoObligacionesList = pcContratoObligacionesList;
-    }
-
-    @XmlTransient
     public List<PcContratoPagos> getPcContratoPagosList() {
         return pcContratoPagosList;
     }
 
     public void setPcContratoPagosList(List<PcContratoPagos> pcContratoPagosList) {
         this.pcContratoPagosList = pcContratoPagosList;
-    }
-
-    @XmlTransient
-    public List<PcContratoSupervisores> getPcContratoSupervisoresList() {
-        return pcContratoSupervisoresList;
-    }
-
-    public void setPcContratoSupervisoresList(List<PcContratoSupervisores> pcContratoSupervisoresList) {
-        this.pcContratoSupervisoresList = pcContratoSupervisoresList;
     }
 
     @XmlTransient
@@ -383,6 +356,33 @@ public class PcContratos implements Serializable {
 
     public void setPersonasId(Personas personasId) {
         this.personasId = personasId;
+    }
+
+    @XmlTransient
+    public List<PcContratoAdjuntos> getPcContratoAdjuntosList() {
+        return pcContratoAdjuntosList;
+    }
+
+    public void setPcContratoAdjuntosList(List<PcContratoAdjuntos> pcContratoAdjuntosList) {
+        this.pcContratoAdjuntosList = pcContratoAdjuntosList;
+    }
+
+    @XmlTransient
+    public List<PcContratoObligaciones> getPcContratoObligacionesList() {
+        return pcContratoObligacionesList;
+    }
+
+    public void setPcContratoObligacionesList(List<PcContratoObligaciones> pcContratoObligacionesList) {
+        this.pcContratoObligacionesList = pcContratoObligacionesList;
+    }
+
+    @XmlTransient
+    public List<PcContratoSupervisores> getPcContratoSupervisoresList() {
+        return pcContratoSupervisoresList;
+    }
+
+    public void setPcContratoSupervisoresList(List<PcContratoSupervisores> pcContratoSupervisoresList) {
+        this.pcContratoSupervisoresList = pcContratoSupervisoresList;
     }
 
     @Override

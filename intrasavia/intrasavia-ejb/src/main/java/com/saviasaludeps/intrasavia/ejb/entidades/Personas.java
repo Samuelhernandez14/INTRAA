@@ -165,8 +165,6 @@ public class Personas implements Serializable {
     @OneToMany(mappedBy = "apruebaId")
     private List<FiOrdenes> fiOrdenesList2;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
-    private List<IntTareas> intTareasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<IntPersonaHistoricos> intPersonaHistoricosList;
     @JoinColumn(name = "areas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
@@ -182,6 +180,14 @@ public class Personas implements Serializable {
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<GpProyectos> gpProyectosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
+    private List<Proyectos> proyectosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
+    private List<GpTareas> gpTareasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
+    private List<PcContratos> pcContratosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
+    private List<IntTareas> intTareasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<GpActividades> gpActividadesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<PcContratoSupervisores> pcContratoSupervisoresList;
@@ -189,12 +195,6 @@ public class Personas implements Serializable {
     private List<GpSolicitudHistoricos> gpSolicitudHistoricosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<Actividades> actividadesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
-    private List<Proyectos> proyectosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
-    private List<GpTareas> gpTareasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
-    private List<PcContratos> pcContratosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "asignadoPersonasId")
     private List<GpSolicitudes> gpSolicitudesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "solicitantePersonasId")
@@ -457,15 +457,6 @@ public class Personas implements Serializable {
     }
 
     @XmlTransient
-    public List<IntTareas> getIntTareasList() {
-        return intTareasList;
-    }
-
-    public void setIntTareasList(List<IntTareas> intTareasList) {
-        this.intTareasList = intTareasList;
-    }
-
-    @XmlTransient
     public List<IntPersonaHistoricos> getIntPersonaHistoricosList() {
         return intPersonaHistoricosList;
     }
@@ -517,6 +508,42 @@ public class Personas implements Serializable {
     }
 
     @XmlTransient
+    public List<Proyectos> getProyectosList() {
+        return proyectosList;
+    }
+
+    public void setProyectosList(List<Proyectos> proyectosList) {
+        this.proyectosList = proyectosList;
+    }
+
+    @XmlTransient
+    public List<GpTareas> getGpTareasList() {
+        return gpTareasList;
+    }
+
+    public void setGpTareasList(List<GpTareas> gpTareasList) {
+        this.gpTareasList = gpTareasList;
+    }
+
+    @XmlTransient
+    public List<PcContratos> getPcContratosList() {
+        return pcContratosList;
+    }
+
+    public void setPcContratosList(List<PcContratos> pcContratosList) {
+        this.pcContratosList = pcContratosList;
+    }
+
+    @XmlTransient
+    public List<IntTareas> getIntTareasList() {
+        return intTareasList;
+    }
+
+    public void setIntTareasList(List<IntTareas> intTareasList) {
+        this.intTareasList = intTareasList;
+    }
+
+    @XmlTransient
     public List<GpActividades> getGpActividadesList() {
         return gpActividadesList;
     }
@@ -550,33 +577,6 @@ public class Personas implements Serializable {
 
     public void setActividadesList(List<Actividades> actividadesList) {
         this.actividadesList = actividadesList;
-    }
-
-    @XmlTransient
-    public List<Proyectos> getProyectosList() {
-        return proyectosList;
-    }
-
-    public void setProyectosList(List<Proyectos> proyectosList) {
-        this.proyectosList = proyectosList;
-    }
-
-    @XmlTransient
-    public List<GpTareas> getGpTareasList() {
-        return gpTareasList;
-    }
-
-    public void setGpTareasList(List<GpTareas> gpTareasList) {
-        this.gpTareasList = gpTareasList;
-    }
-
-    @XmlTransient
-    public List<PcContratos> getPcContratosList() {
-        return pcContratosList;
-    }
-
-    public void setPcContratosList(List<PcContratos> pcContratosList) {
-        this.pcContratosList = pcContratosList;
     }
 
     @XmlTransient
