@@ -24,7 +24,6 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CmFacturaConciliacionBean;
 import java.math.BigDecimal;
 import java.math.BigInteger;
-import java.math.MathContext;
 import java.math.RoundingMode;
 
 /**
@@ -33,10 +32,6 @@ import java.math.RoundingMode;
  */
 public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmFacturaConciliacionServicioIface {
       
-    private UbicacionRemoto getUbicacionRemoto() throws Exception {
-        return (UbicacionRemoto) RemotoEJB.getEJBRemoto("UbicacionServicio", UbicacionRemoto.class.getName());
-    }
-    
     private CmGlosaRespuestaDetalleRemoto getCmGlosaRespuestaDetalleRemoto() throws Exception {
         return (CmGlosaRespuestaDetalleRemoto) RemotoEJB.getEJBRemoto("CmGlosaRespuestaDetalleServicio", CmGlosaRespuestaDetalleRemoto.class.getName());
     }
@@ -82,9 +77,6 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                           case CmFacturaConciliacionBean.ACCION_LISTAR_RESPUESTA_DETALLES:
                               listarGlosaRespuestaDetalles(bean);
                               break;
-                           case CmFacturaConciliacionBean.ACCION_BUSCAR_TODAS_FACTURAS:
-                              listarTodasFacturas(bean);
-                               break;
                     }
                     break;
                 case Url.ACCION_CREAR:          
@@ -136,14 +128,6 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
         }
     }
     
-    private void listarTodasFacturas(CmFacturaConciliacionBean bean) {
-        try {
-            bean.getParamConsulta().setCantidadRegistros(getCmFacturaConciliacionRemoto().consultarCantidadLista(bean.getParamConsulta()));
-            bean.setRegistrosConsultaTodasFacturas(getCmFacturaConciliacionRemoto().consultarLista(bean.getParamConsulta()));
-        } catch (Exception e) {
-            bean.addError(e.getMessage());
-        }
-    }
     
      private void listar(CmFacturaConciliacionBean bean) {
         try {
