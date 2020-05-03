@@ -42,14 +42,14 @@
                         </p:commandButton>
                     </p:column>
 
-                    <p:column width="120" headerText="Estado Afiliación" filterBy="#{obj.maeEstadoAfiliacionId}">
+                    <p:column width="120" headerText="Estado Afiliación" filterBy="#{obj.maeEstadoAfiliacion}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{afiliadosBean.listaEstadosAfiliacion}" var="tipo" itemValue="#{tipo.id}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
                             </p:selectOneMenu>
                         </f:facet>
-                        <h:outputText value="#{afiliadosBean.getEstadoAfiliacion(obj.maeEstadoAfiliacionId)}" title="#{afiliadosBean.getEstadoAfiliacion(obj.maeEstadoAfiliacionId)}"/>
+                        <h:outputText value="#{afiliadosBean.getEstadoAfiliacion(obj.maeEstadoAfiliacion)}" title="#{afiliadosBean.getEstadoAfiliacion(obj.maeEstadoAfiliacion)}"/>
                     </p:column>
 
                     <p:column width="120" headerText="Regimén Afiliación" filterBy="#{obj.regimen}">
@@ -73,14 +73,14 @@
                         <h:outputText value="#{obj.idAfiliado} " title="#{obj.idAfiliado}"/>
                     </p:column>
 
-                    <p:column width="200" headerText="Tipo Documento" filterBy="#{obj.maeTipoDocumentoId}">
+                    <p:column width="200" headerText="Tipo Documento" filterBy="#{obj.maeTipoDocumento}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{afiliadosBean.listaTiposDocumento}" var="tipo" itemValue="#{tipo.id}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
                             </p:selectOneMenu>
                         </f:facet>
-                        <h:outputText value="#{afiliadosBean.getTipoDocumento(obj.maeTipoDocumentoId)}" title="#{afiliadosBean.getTipoDocumento(obj.maeTipoDocumentoId)}"/>
+                        <h:outputText value="#{afiliadosBean.getTipoDocumento(obj.maeTipoDocumento)}" title="#{afiliadosBean.getTipoDocumento(obj.maeTipoDocumento)}"/>
                     </p:column>
 
 
@@ -243,7 +243,7 @@
                                     <p:outputLabel value="Tipo Documento" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{afiliadosBean.getTipoDocumento(afiliadosBean.objeto.maeTipoDocumentoId)}" />
+                                    <p:outputLabel value="#{afiliadosBean.getTipoDocumento(afiliadosBean.objeto.maeTipoDocumento)}" />
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Número Documento" />
@@ -258,7 +258,7 @@
                                 </p:column>
                                 <p:column>   
                                     <p:outputLabel value="#{afiliadosBean.objeto.fechaExpedicionCedula}" >
-                                        <f:convertDateTime type="date" pattern="yyyy/MM/dd" timeZone="America/Bogota"/>
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                     </p:outputLabel>
                                 </p:column>
                             </p:row>
@@ -296,7 +296,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{afiliadosBean.objeto.fechaNacimiento}" >
-                                        <f:convertDateTime type="date" pattern="yyyy/MM/dd" timeZone="America/Bogota"/>
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                     </p:outputLabel>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -319,7 +319,7 @@
                                     <p:outputLabel value="Origen Afiliado" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{afiliadosBean.getOrigenAfiliado(afiliadosBean.objeto.maeOrigenAfiliadoId)}" />
+                                    <p:outputLabel value="#{afiliadosBean.getOrigenAfiliado(afiliadosBean.objeto.maeOrigenAfiliado)}" />
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Tipo Afiliado"  />
@@ -335,7 +335,7 @@
                                     <p:outputLabel value="Tipo Documento CF"  />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{afiliadosBean.getTipoDocumento(afiliadosBean.objeto.maeTipoDocumentoCfId)}" />
+                                    <p:outputLabel value="#{afiliadosBean.getTipoDocumento(afiliadosBean.objeto.maeTipoDocumentoCf)}" />
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Número Documento CF" />
@@ -356,7 +356,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{afiliadosBean.objeto.fechaAfiliacionSgsss}" >
-                                        <f:convertDateTime type="date" pattern="yyyy/MM/dd" timeZone="America/Bogota"/>
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                     </p:outputLabel>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -364,7 +364,7 @@
                                 </p:column>
                                 <p:column>   
                                     <p:outputLabel value="#{afiliadosBean.objeto.fechaAfiliacionEps}" >
-                                        <f:convertDateTime type="date" pattern="yyyy/MM/dd" timeZone="America/Bogota"/>
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                     </p:outputLabel>
                                 </p:column>
                             </p:row>
@@ -458,7 +458,7 @@
                                     <p:outputLabel value="Grupo Poblacional" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{afiliadosBean.getGrupoPoblacional(afiliadosBean.objeto.maeGrupoPoblacionalId)}"/>
+                                    <p:outputLabel value="#{afiliadosBean.getGrupoPoblacional(afiliadosBean.objeto.maeGrupoPoblacional)}"/>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Grupo Etnico" />
@@ -493,7 +493,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{afiliadosBean.objeto.fechaSisben}" >
-                                        <f:convertDateTime type="date" pattern="yyyy/MM/dd" timeZone="America/Bogota"/>
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                     </p:outputLabel>
                                 </p:column>
                             </p:row>
@@ -527,7 +527,7 @@
                                                          scrollWidth="100%"
                                                          rowKey="#{objGrupoFamiliar.id}" >
                                                 <p:column headerText="Tipo Documento">                        
-                                                    <h:outputText value="#{afiliadosBean.getTipoDocumento(objGrupoFamiliar.maeTipoDocumentoId)}"/>
+                                                    <h:outputText value="#{afiliadosBean.getTipoDocumento(objGrupoFamiliar.maeTipoDocumento)}"/>
                                                 </p:column>
                                                 <p:column headerText="Número Documento">
                                                     <h:outputText value="#{objGrupoFamiliar.numeroDocumento}"/>
@@ -542,7 +542,7 @@
                                                     <h:outputText value="#{afiliadosBean.getParentescoCotizante(objGrupoFamiliar.parentescoCotizante)}"/>
                                                 </p:column>
                                                 <p:column headerText="Estado Afiliado">
-                                                    <h:outputText value="#{afiliadosBean.getEstadoAfiliacion(objGrupoFamiliar.maeEstadoAfiliacionId)}"/>
+                                                    <h:outputText value="#{afiliadosBean.getEstadoAfiliacion(objGrupoFamiliar.maeEstadoAfiliacion)}"/>
                                                 </p:column>
                                                 <p:column headerText="Regimén">
                                                     <h:outputText value="#{afiliadosBean.getRegimen(objGrupoFamiliar.regimen)}"/>
@@ -574,12 +574,12 @@
                                                 </p:column>
                                                 <p:column headerText="Fecha Inicio Portabilidad">
                                                     <h:outputText value="#{objPortabilidad.periodoInicial}">
-                                                        <f:convertDateTime type="date" pattern="yyyy/MM/dd" timeZone="America/Bogota"/>
+                                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                                     </h:outputText>
                                                 </p:column>
                                                 <p:column headerText="Fecha Fin Portabilidad">
                                                     <h:outputText value="#{objPortabilidad.periodoFinal}">
-                                                        <f:convertDateTime type="date" pattern="yyyy/MM/dd" timeZone="America/Bogota"/>
+                                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                                     </h:outputText>
                                                 </p:column>
                                                 <p:column headerText="Tipo Portabilidad">
@@ -630,7 +630,7 @@
                                     <p:outputLabel value="Tipo Documento" for="tipoDocumento" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" required="true" value="#{afiliadosBean.objeto.maeTipoDocumentoId}" 
+                                    <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" required="true" value="#{afiliadosBean.objeto.maeTipoDocumento}" 
                                                      effect="fold" editable="fase" style="width: 170px;" requiredMessage="Tipo Documento : Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaTiposDocumento}" var="TIPO_DOCUMENTO" itemValue="#{TIPO_DOCUMENTO.id}" itemLabel="#{TIPO_DOCUMENTO.nombre}" itemDescription="#{TIPO_DOCUMENTO.descripcion}" />
@@ -654,7 +654,7 @@
                                     <p:outputLabel value="Fecha exp Documento " for="fechaExpDoc"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaExpDoc" label="Fecha exp Documento" navigator="true" pattern="yyyy/MM/dd" maxdate="#{afiliadosBean.fechaActual}"
+                                    <p:calendar id="fechaExpDoc" label="Fecha exp Documento" navigator="true" pattern="yyyy-MM-dd" maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaExpedicionCedula}" 
                                                 size="30" maxlength="10" required="false" >
                                     </p:calendar>
@@ -713,7 +713,7 @@
                                     <p:outputLabel value="Fecha Nacimiento" for="fechaNacimiento"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="yyyy/MM/dd"  maxdate="#{afiliadosBean.fechaActual}"
+                                    <p:calendar id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="yyyy-MM-dd"  maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaNacimiento}" 
                                                 size="30" maxlength="10" required="true" requiredMessage="Fecha Nacimiento: Este campo es obligatorio." >
                                     </p:calendar>
@@ -753,7 +753,7 @@
                                     <p:outputLabel value="Origen Afiliado" for="origenAfiliado" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="origenAfiliado" label="Origen Afiliado" required="true" value="#{afiliadosBean.objeto.maeOrigenAfiliadoId}" 
+                                    <p:selectOneMenu id="origenAfiliado" label="Origen Afiliado" required="true" value="#{afiliadosBean.objeto.maeOrigenAfiliado}" 
                                                      effect="fold" editable="fase" style="width: 170px;" requiredMessage="Origen Afiliado : Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaOrigenAfiliado}" var="TIPO_ORIGENAF" itemValue="#{TIPO_ORIGENAF.id}" itemLabel="#{TIPO_ORIGENAF.nombre}" itemDescription="#{TIPO_ORIGENAF.descripcion}" />
@@ -780,7 +780,7 @@
                                     <p:outputLabel value="Tipo Documento CF" for="tipoDocumentoCF" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="tipoDocumentoCF" label="Tipo Documento CF" required="false" value="#{afiliadosBean.objeto.maeTipoDocumentoCfId}" 
+                                    <p:selectOneMenu id="tipoDocumentoCF" label="Tipo Documento CF" required="false" value="#{afiliadosBean.objeto.maeTipoDocumentoCf}" 
                                                      effect="fold" editable="fase" style="width: 170px;" disabled="#{afiliadosBean.beneficiario}" >
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaTiposDocumento}" var="TIPO_DOCUMENTOCF" itemValue="#{TIPO_DOCUMENTOCF.id}" itemLabel="#{TIPO_DOCUMENTOCF.nombre}" itemDescription="#{TIPO_DOCUMENTOCF.descripcion}" />
@@ -892,7 +892,7 @@
                                     <p:outputLabel value="Fecha Nacimiento*" for="fechaNacimientoBDUA"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaNacimientoBDUA" label="Fecha Nacimiento BDUA" navigator="true" pattern="yyyy/MM/dd"  maxdate="#{afiliadosBean.fechaActual}"
+                                    <p:calendar id="fechaNacimientoBDUA" label="Fecha Nacimiento BDUA" navigator="true" pattern="yyyy-MM-dd"  maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objetoTraslado.fechaNacimientoBdua}" 
                                                 size="30" maxlength="10" required="false" disabled="#{!afiliadosBean.objeto.registroBdua}" >
                                     </p:calendar>
@@ -911,7 +911,7 @@
                                     <p:outputLabel value="Fecha Afiliacion SGSSS " for="fechaAfilSGSSS"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaAfilSGSSS" label="Fecha Afiliación SGSSS" navigator="true" pattern="yyyy/MM/dd"  maxdate="#{afiliadosBean.fechaActual}"
+                                    <p:calendar id="fechaAfilSGSSS" label="Fecha Afiliación SGSSS" navigator="true" pattern="yyyy-MM-dd"  maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaAfiliacionSgsss}" 
                                                 size="30" maxlength="10" required="true" requiredMessage="Fecha Afiliacion SGSSS: Este campo es obligatorio." >
                                     </p:calendar>
@@ -920,7 +920,7 @@
                                     <p:outputLabel value="Fecha Afiliación EPS " for="fechaAfilEPS"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaAfilEPS" label="Fecha Afiliación EPS" navigator="true" pattern="yyyy/MM/dd"  maxdate="#{afiliadosBean.fechaActual}"
+                                    <p:calendar id="fechaAfilEPS" label="Fecha Afiliación EPS" navigator="true" pattern="yyyy-MM-dd"  maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaAfiliacionEps}" 
                                                 size="30" maxlength="10" required="true" requiredMessage="Fecha Afiliación EPS: Este campo es obligatorio." >
                                     </p:calendar>
@@ -1047,7 +1047,7 @@
                                     <p:outputLabel value="Grupo Poblacional" for="grupoPoblacional" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="grupoPoblacional" label="Grupo Poblacional" required="true" value="#{afiliadosBean.objeto.maeGrupoPoblacionalId}" 
+                                    <p:selectOneMenu id="grupoPoblacional" label="Grupo Poblacional" required="true" value="#{afiliadosBean.objeto.maeGrupoPoblacional}" 
                                                      effect="fold" editable="fase" style="width: 170px;" requiredMessage="Grupo Poblacional: Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaGrupoPoblacional}" var="GRUPO_POBLACIONAL" itemValue="#{GRUPO_POBLACIONAL.id}" itemLabel="#{GRUPO_POBLACIONAL.nombre}" itemDescription="#{GRUPO_POBLACIONAL.descripcion}" />
@@ -1107,7 +1107,7 @@
                                     <p:outputLabel value="Fecha Ficha" for="fechaFicha"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaFicha" label="Fecha Ficha" navigator="true" pattern="yyyy/MM/dd"  
+                                    <p:calendar id="fechaFicha" label="Fecha Ficha" navigator="true" pattern="yyyy-MM-dd"  
                                                 value="#{afiliadosBean.objeto.fechaSisben}" 
                                                 size="30" maxlength="10" required="false" >
                                     </p:calendar>
@@ -1198,7 +1198,7 @@
                                     <p:outputLabel value="Tipo Documento" for="tipoDocumento" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" required="true" value="#{afiliadosBean.objeto.maeTipoDocumentoId}" 
+                                    <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" required="true" value="#{afiliadosBean.objeto.maeTipoDocumento}" 
                                                      effect="fold" editable="fase" style="width: 170px;" requiredMessage="Tipo Documento : Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaTiposDocumento}" var="TIPO_DOCUMENTO" itemValue="#{TIPO_DOCUMENTO.id}" itemLabel="#{TIPO_DOCUMENTO.nombre}" itemDescription="#{TIPO_DOCUMENTO.descripcion}" />
@@ -1222,7 +1222,7 @@
                                     <p:outputLabel value="Fecha exp Documento " for="fechaExpDoc"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaExpDoc" label="Fecha exp Documento" navigator="true" pattern="yyyy/MM/dd"  maxdate="#{afiliadosBean.fechaActual}"
+                                    <p:calendar id="fechaExpDoc" label="Fecha exp Documento" navigator="true" pattern="yyyy-MM-dd"  maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaExpedicionCedula}" 
                                                 size="30" maxlength="10" required="false" >
                                     </p:calendar>
@@ -1281,7 +1281,7 @@
                                     <p:outputLabel value="Fecha Nacimiento" for="fechaNacimiento"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="yyyy/MM/dd" maxdate="#{afiliadosBean.fechaActual}"
+                                    <p:calendar id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="yyyy-MM-dd" maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaNacimiento}" 
                                                 size="30" maxlength="10" required="true" requiredMessage="Fecha Nacimiento: Este campo es obligatorio." >
                                     </p:calendar>
@@ -1321,12 +1321,12 @@
                                     <p:outputLabel value="Origen Afiliado" for="origenAfiliado" />
                                 </p:column>
                                 <p:column>
-                                    <!-- <p:selectOneMenu id="origenAfiliado" label="Origen Afiliado" required="true" value="# {afiliadosBean.objeto.maeOrigenAfiliadoId}" 
+                                    <!-- <p:selectOneMenu id="origenAfiliado" label="Origen Afiliado" required="true" value="# {afiliadosBean.objeto.maeOrigenAfiliado}" 
                                                      effect="fold" editable="fase" style="width: 170px;" requiredMessage="Origen Afiliado : Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" -  -  " itemValue="# {null}" noSelectionOption="true" />
                                         <f:selectItems value="# {afiliadosBean.listaOrigenAfiliado}" var="TIPO_ORIGENAF" itemValue="# {TIPO_ORIGENAF.id}" itemLabel="# {TIPO_ORIGENAF.nombre}" itemDescription="# {TIPO_ORIGENAF.descripcion}" />
                                     </p:selectOneMenu> -->
-                                    <p:outputLabel id="origenAfiliado" value="#{afiliadosBean.getOrigenAfiliado(afiliadosBean.objeto.maeOrigenAfiliadoId)}" style="width: 170px;" />
+                                    <p:outputLabel id="origenAfiliado" value="#{afiliadosBean.getOrigenAfiliado(afiliadosBean.objeto.maeOrigenAfiliado)}" style="width: 170px;" />
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Tipo Afiliado" for="tipoAfiliado" />
@@ -1349,7 +1349,7 @@
                                     <p:outputLabel value="Tipo Documento CF" for="tipoDocumentoCF" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="tipoDocumentoCF" label="Tipo Documento CF" required="false" value="#{afiliadosBean.objeto.maeTipoDocumentoCfId}" 
+                                    <p:selectOneMenu id="tipoDocumentoCF" label="Tipo Documento CF" required="false" value="#{afiliadosBean.objeto.maeTipoDocumentoCf}" 
                                                      effect="fold" editable="fase" style="width: 170px;" disabled="#{afiliadosBean.beneficiario}">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaTiposDocumento}" var="TIPO_DOCUMENTOCF" itemValue="#{TIPO_DOCUMENTOCF.id}" itemLabel="#{TIPO_DOCUMENTOCF.nombre}" itemDescription="#{TIPO_DOCUMENTOCF.descripcion}" />
@@ -1397,7 +1397,7 @@
                                     <p:outputLabel value="Fecha Movilidad" for="fechaMovilidad"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaMovilidad" label="Fecha Movilidad" navigator="true" pattern="yyyy/MM/dd"  
+                                    <p:calendar id="fechaMovilidad" label="Fecha Movilidad" navigator="true" pattern="yyyy-MM-dd"  
                                                 value="#{afiliadosBean.objeto.fechaMovilidad}" 
                                                 size="30" maxlength="10" >
                                     </p:calendar>
@@ -1408,7 +1408,7 @@
                                     <p:outputLabel value="Fecha Afiliacion SGSSS " for="fechaAfilSGSSS"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaAfilSGSSS" label="Fecha Afiliación SGSSS" navigator="true" pattern="yyyy/MM/dd" maxdate="#{afiliadosBean.fechaActual}"
+                                    <p:calendar id="fechaAfilSGSSS" label="Fecha Afiliación SGSSS" navigator="true" pattern="yyyy-MM-dd" maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaAfiliacionSgsss}" 
                                                 size="30" maxlength="10" required="true" requiredMessage="Fecha Afiliacion SGSSS: Este campo es obligatorio." >
                                     </p:calendar>
@@ -1417,7 +1417,7 @@
                                     <p:outputLabel value="Fecha Afiliación EPS " for="fechaAfilEPS"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaAfilEPS" label="Fecha Afiliación EPS" navigator="true" pattern="yyyy/MM/dd" maxdate="#{afiliadosBean.fechaActual}"
+                                    <p:calendar id="fechaAfilEPS" label="Fecha Afiliación EPS" navigator="true" pattern="yyyy-MM-dd" maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaAfiliacionEps}" 
                                                 size="30" maxlength="10" required="true" requiredMessage="Fecha Afiliación EPS: Este campo es obligatorio." >
                                     </p:calendar>
@@ -1550,7 +1550,7 @@
                                     <p:outputLabel value="Grupo Poblacional" for="grupoPoblacional" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="grupoPoblacional" label="Grupo Poblacional" required="true" value="#{afiliadosBean.objeto.maeGrupoPoblacionalId}" 
+                                    <p:selectOneMenu id="grupoPoblacional" label="Grupo Poblacional" required="true" value="#{afiliadosBean.objeto.maeGrupoPoblacional}" 
                                                      effect="fold" editable="fase" style="width: 170px;" requiredMessage="Grupo Poblacional: Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaGrupoPoblacional}" var="GRUPO_POBLACIONAL" itemValue="#{GRUPO_POBLACIONAL.id}" itemLabel="#{GRUPO_POBLACIONAL.nombre}" itemDescription="#{GRUPO_POBLACIONAL.descripcion}" />
@@ -1610,7 +1610,7 @@
                                     <p:outputLabel value="Fecha Ficha" for="fechaFicha"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaFicha" label="Fecha Ficha" navigator="true" pattern="yyyy/MM/dd" maxdate="#{afiliadosBean.fechaActual}"
+                                    <p:calendar id="fechaFicha" label="Fecha Ficha" navigator="true" pattern="yyyy-MM-dd" maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaSisben}" 
                                                 size="30" maxlength="10" required="false" >
                                     </p:calendar>
@@ -1652,7 +1652,7 @@
                                     <p:outputLabel value="Fecha Inicio Discapacidad" for="fechaInicioDiscapacidad"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaInicioDiscapacidad" label="Fecha Inicio Discapacidad" navigator="true" pattern="yyyy/MM/dd" maxdate="#{afiliadosBean.fechaActual}"
+                                    <p:calendar id="fechaInicioDiscapacidad" label="Fecha Inicio Discapacidad" navigator="true" pattern="yyyy-MM-dd" maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaIniciodiscapacidad}" 
                                                 size="30" maxlength="10" required="false" >
                                     </p:calendar>
@@ -1663,7 +1663,7 @@
                                     <p:outputLabel value="Fecha Fin Discapacidad" for="fechaFinDiscapacidad"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaFinDiscapacidad" label="Fecha Fin Discapacidad" navigator="true" pattern="yyyy/MM/dd" maxdate="#{afiliadosBean.fechaActual}"
+                                    <p:calendar id="fechaFinDiscapacidad" label="Fecha Fin Discapacidad" navigator="true" pattern="yyyy-MM-dd" maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaFinDiscapacidad}" 
                                                 size="30" maxlength="10" required="false" >
                                     </p:calendar>
@@ -1676,7 +1676,7 @@
                                     <p:outputLabel value="Estado Afiliado" for="estadoAfiliado" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="estadoAfiliado" label="Estado Afiliado" required="false" value="#{afiliadosBean.objeto.maeEstadoAfiliacionId}" 
+                                    <p:selectOneMenu id="estadoAfiliado" label="Estado Afiliado" required="false" value="#{afiliadosBean.objeto.maeEstadoAfiliacion}" 
                                                      effect="fold" editable="fase" style="width: 170px;" >
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaEstadosAfiliacion}" var="ESTADO_AFILIADO" itemValue="#{ESTADO_AFILIADO.id}" itemLabel="#{ESTADO_AFILIADO.nombre}" itemDescription="#{ESTADO_AFILIADO.descripcion}" />
@@ -1687,7 +1687,7 @@
                                     <p:outputLabel value="Fecha Novedad" for="fechaNovedad"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaNovedad" label="Fecha Fin Discapacidad" navigator="true" pattern="yyyy/MM/dd" maxdate="#{afiliadosBean.fechaActual}"
+                                    <p:calendar id="fechaNovedad" label="Fecha Fin Discapacidad" navigator="true" pattern="yyyy-MM-dd" maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaFinDiscapacidad}" 
                                                 size="30" maxlength="10" required="false" >
                                     </p:calendar>
@@ -1698,7 +1698,7 @@
                                     <p:outputLabel value="Causa Novedad" for="causaNovedad"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:selectOneMenu id="causaNovedad" label="Causa Novedad" required="false" value="#{afiliadosBean.objeto.maeCausaNovedadId}" 
+                                    <p:selectOneMenu id="causaNovedad" label="Causa Novedad" required="false" value="#{afiliadosBean.objeto.maeCausaNovedad}" 
                                                      effect="fold" editable="fase" style="width: 170px;" >
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaCausaNovedad}" var="CAUSA_NOVEDAD" itemValue="#{CAUSA_NOVEDAD.id}" itemLabel="#{CAUSA_NOVEDAD.nombre}" itemDescription="#{CAUSA_NOVEDAD.descripcion}" />

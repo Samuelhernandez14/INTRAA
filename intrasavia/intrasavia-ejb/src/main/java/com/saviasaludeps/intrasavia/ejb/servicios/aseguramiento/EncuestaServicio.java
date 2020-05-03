@@ -123,7 +123,7 @@ public class EncuestaServicio extends GenericoServicio implements EncuestaRemoto
         obj.setPrimerNombre(per.getPrimerNombre());
         obj.setSegundoNombre(per.getSegundoNombre());
         obj.setFechaNacimiento(per.getFechaNacimiento());
-        obj.setUbicacionesId(per.getUbicacionesId());
+        obj.setUbicacion(per.getUbicacionesId());
         obj.setRespuesta(per.getRespuesta());
         obj.setObservacion(per.getObservacion());
         obj.setUsuarioCrea(per.getUsuarioCrea());
@@ -132,7 +132,7 @@ public class EncuestaServicio extends GenericoServicio implements EncuestaRemoto
         obj.setUsuarioModifica(per.getTerminalModifica());
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
         obj.setTerminalModifica(per.getTerminalModifica());
-        obj.setUbicacionesId(per.getUbicacionesId());
+        obj.setUbicacion(per.getUbicacionesId());
         if (per.getAsegAfiliadosId()!= null) {
             obj.setAsegAfiliado(new AsegAfiliado(per.getAsegAfiliadosId().getId()));
         }
@@ -179,7 +179,7 @@ public class EncuestaServicio extends GenericoServicio implements EncuestaRemoto
         per.setPrimerNombre(obj.getPrimerNombre());
         per.setSegundoNombre(obj.getSegundoNombre());
         per.setFechaNacimiento(obj.getFechaNacimiento());
-        per.setUbicacionesId(obj.getUbicacionesId());
+        per.setUbicacionesId(obj.getUbicacion());
         per.setRespuesta(obj.isRespuesta());
         per.setObservacion(obj.getObservacion());
         per.setUsuarioCrea(obj.getUsuarioCrea());
@@ -188,7 +188,7 @@ public class EncuestaServicio extends GenericoServicio implements EncuestaRemoto
         per.setUsuarioModifica(obj.getTerminalModifica());
         per.setFechaHoraModifica(obj.getFechaHoraModifica());
         per.setTerminalModifica(obj.getTerminalModifica());
-        per.setUbicacionesId(obj.getUbicacionesId());
+        per.setUbicacionesId(obj.getUbicacion());
         if (obj.getAsegAfiliado()!= null) {
             per.setAsegAfiliadosId(new AsegAfiliados(obj.getAsegAfiliado().getId()));
         }

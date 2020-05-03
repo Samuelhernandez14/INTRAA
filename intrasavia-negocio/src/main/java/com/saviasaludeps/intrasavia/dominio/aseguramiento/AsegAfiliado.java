@@ -27,17 +27,17 @@ public class AsegAfiliado extends Auditoria {
     private Date fechaNacimiento;
     private String genero;
     private Date fechaExpedicionCedula;
-    private int maeTipoDocumentoId;
+    private int maeTipoDocumento;
     private String numeroDocumento;
-    private Integer maeTipoDocumentoCfId;
+    private Integer maeTipoDocumentoCf;
     private String numeroDocumentoCf;
     private Date fechaAfiliacionSgsss;
     private Date fechaAfiliacionEps;
     private Date fechaEgresoEps;
     private Date fechaCambioEstadoEps;
     private String tipoBeneficiario;
-    private int maeEstadoAfiliacionId;
-    private int maeOrigenAfiliadoId;
+    private int maeEstadoAfiliacion;
+    private int maeOrigenAfiliado;
     private String parentescoCotizante;
     private Boolean autorizaEnvioSms;
     private Boolean autorizaEnvioEmail;
@@ -61,20 +61,20 @@ public class AsegAfiliado extends Auditoria {
     private String condicionDiscapacidad;
     private Date fechaIniciodiscapacidad;
     private Date fechaFinDiscapacidad;
-    private int maeGrupoPoblacionalId;
+    private int maeGrupoPoblacional;
     private Boolean victima;
     private String etnia;
-    private int maeCausaNovedadId;
+    private int maeCausaNovedad;
     private Date fechaReactivacion;
     private String estadoCivil;
     private Date fechaMovilidad;
     private String modeloLiquidacion;
-    private Integer maeTipoDocumentoAportanteId;
+    private Integer maeTipoDocumentoAportante;
     private String numeroDocumentoAportante;
-    private Integer maeActividadEconomicaId;
-    private Integer maeArlId;
-    private Integer maeAfpId;
-    private Integer maeCajaCompensacionId;
+    private Integer maeActividadEconomica;
+    private Integer maeArl;
+    private Integer maeAfp;
+    private Integer maeCajaCompensacion;
     private CntPrestadorSede primariaPrestadorSede;
     private CntPrestadorSede portabilidadPrestadorSede;
     private Ubicacion nacimientoUbicacion;
@@ -105,7 +105,7 @@ public class AsegAfiliado extends Auditoria {
         this.id = id;
     }
 
-    public AsegAfiliado(Integer id, String idAfiliado, boolean registroBdua, String primerNombre, String primerApellido, Date fechaNacimiento, String genero, int maeTipoDocumentoId, String numeroDocumento, Date fechaAfiliacionSgsss, Date fechaAfiliacionEps, String tipoBeneficiario, int maeEstadoAfiliacionId, int maeOrigenAfiliadoId, String zona, String direccionResidencia, String regimen, String nivelSisben, boolean discapacidad, int maeGrupoPoblacionalId, String etnia, int maeCausaNovedadId, String estadoCivil, String modeloLiquidacion) {
+    public AsegAfiliado(Integer id, String idAfiliado, boolean registroBdua, String primerNombre, String primerApellido, Date fechaNacimiento, String genero, int maeTipoDocumento, String numeroDocumento, Date fechaAfiliacionSgsss, Date fechaAfiliacionEps, String tipoBeneficiario, int maeEstadoAfiliacion, int maeOrigenAfiliado, String zona, String direccionResidencia, String regimen, String nivelSisben, boolean discapacidad, int maeGrupoPoblacional, String etnia, int maeCausaNovedad, String estadoCivil, String modeloLiquidacion) {
         this.id = id;
         this.idAfiliado = idAfiliado;
         this.registroBdua = registroBdua;
@@ -113,32 +113,32 @@ public class AsegAfiliado extends Auditoria {
         this.primerApellido = primerApellido;
         this.fechaNacimiento = fechaNacimiento;
         this.genero = genero;
-        this.maeTipoDocumentoId = maeTipoDocumentoId;
+        this.maeTipoDocumento = maeTipoDocumento;
         this.numeroDocumento = numeroDocumento;
         this.fechaAfiliacionSgsss = fechaAfiliacionSgsss;
         this.fechaAfiliacionEps = fechaAfiliacionEps;
         this.tipoBeneficiario = tipoBeneficiario;
-        this.maeEstadoAfiliacionId = maeEstadoAfiliacionId;
-        this.maeOrigenAfiliadoId = maeOrigenAfiliadoId;
+        this.maeEstadoAfiliacion = maeEstadoAfiliacion;
+        this.maeOrigenAfiliado = maeOrigenAfiliado;
         this.zona = zona;
         this.direccionResidencia = direccionResidencia;
         this.regimen = regimen;
         this.nivelSisben = nivelSisben;
         this.discapacidad = discapacidad;
-        this.maeGrupoPoblacionalId = maeGrupoPoblacionalId;
+        this.maeGrupoPoblacional = maeGrupoPoblacional;
         this.etnia = etnia;
-        this.maeCausaNovedadId = maeCausaNovedadId;
+        this.maeCausaNovedad = maeCausaNovedad;
         this.estadoCivil = estadoCivil;
         this.modeloLiquidacion = modeloLiquidacion;
     }
 
-    public AsegAfiliado(Integer id, String idAfiliado, String primerNombre, String segundoNombre, String primerApellido, String segundoApellido, String genero, int maeTipoDocumentoId, String numeroDocumento) {
+    public AsegAfiliado(Integer id, String idAfiliado, String primerNombre, String segundoNombre, String primerApellido, String segundoApellido, String genero, int maeTipoDocumento, String numeroDocumento) {
         this.id = id;
         this.idAfiliado = idAfiliado;
         this.primerNombre = primerNombre;
         this.primerApellido = primerApellido;
         this.genero = genero;
-        this.maeTipoDocumentoId = maeTipoDocumentoId;
+        this.maeTipoDocumento = maeTipoDocumento;
         this.numeroDocumento = numeroDocumento;
         this.segundoApellido = segundoApellido;
         this.segundoNombre = segundoNombre;
@@ -184,6 +184,10 @@ public class AsegAfiliado extends Auditoria {
         this.primerNombre = primerNombre;
     }
 
+    public String getNombres() {
+        return ((primerNombre == null || primerNombre.equals("")) ? "" : primerNombre) + ((segundoNombre == null || segundoNombre.equals("")) ? "" : " " + segundoNombre);
+    }
+
     public String getSegundoNombre() {
         return segundoNombre;
     }
@@ -207,7 +211,11 @@ public class AsegAfiliado extends Auditoria {
     public void setSegundoApellido(String segundoApellido) {
         this.segundoApellido = segundoApellido;
     }
-    
+
+    public String getApellidos() {
+        return ((primerApellido == null || primerApellido.equals("")) ? "" : primerApellido) + ((segundoApellido == null || segundoApellido.equals("")) ? "" : " " + segundoApellido);
+    }
+
     public String getNombreCompleto() {
         String str = "";
         str += (primerNombre == null) ? "" : primerNombre;
@@ -241,12 +249,12 @@ public class AsegAfiliado extends Auditoria {
         this.fechaExpedicionCedula = fechaExpedicionCedula;
     }
 
-    public int getMaeTipoDocumentoId() {
-        return maeTipoDocumentoId;
+    public int getMaeTipoDocumento() {
+        return maeTipoDocumento;
     }
 
-    public void setMaeTipoDocumentoId(int maeTipoDocumentoId) {
-        this.maeTipoDocumentoId = maeTipoDocumentoId;
+    public void setMaeTipoDocumento(int maeTipoDocumento) {
+        this.maeTipoDocumento = maeTipoDocumento;
     }
 
     public String getNumeroDocumento() {
@@ -257,12 +265,12 @@ public class AsegAfiliado extends Auditoria {
         this.numeroDocumento = numeroDocumento;
     }
 
-    public Integer getMaeTipoDocumentoCfId() {
-        return maeTipoDocumentoCfId;
+    public Integer getMaeTipoDocumentoCf() {
+        return maeTipoDocumentoCf;
     }
 
-    public void setMaeTipoDocumentoCfId(Integer maeTipoDocumentoCfId) {
-        this.maeTipoDocumentoCfId = maeTipoDocumentoCfId;
+    public void setMaeTipoDocumentoCf(Integer maeTipoDocumentoCf) {
+        this.maeTipoDocumentoCf = maeTipoDocumentoCf;
     }
 
     public String getNumeroDocumentoCf() {
@@ -313,20 +321,20 @@ public class AsegAfiliado extends Auditoria {
         this.tipoBeneficiario = tipoBeneficiario;
     }
 
-    public int getMaeEstadoAfiliacionId() {
-        return maeEstadoAfiliacionId;
+    public int getMaeEstadoAfiliacion() {
+        return maeEstadoAfiliacion;
     }
 
-    public void setMaeEstadoAfiliacionId(int maeEstadoAfiliacionId) {
-        this.maeEstadoAfiliacionId = maeEstadoAfiliacionId;
+    public void setMaeEstadoAfiliacion(int maeEstadoAfiliacion) {
+        this.maeEstadoAfiliacion = maeEstadoAfiliacion;
     }
 
-    public int getMaeOrigenAfiliadoId() {
-        return maeOrigenAfiliadoId;
+    public int getMaeOrigenAfiliado() {
+        return maeOrigenAfiliado;
     }
 
-    public void setMaeOrigenAfiliadoId(int maeOrigenAfiliadoId) {
-        this.maeOrigenAfiliadoId = maeOrigenAfiliadoId;
+    public void setMaeOrigenAfiliado(int maeOrigenAfiliado) {
+        this.maeOrigenAfiliado = maeOrigenAfiliado;
     }
 
     public String getParentescoCotizante() {
@@ -513,12 +521,12 @@ public class AsegAfiliado extends Auditoria {
         this.fechaFinDiscapacidad = fechaFinDiscapacidad;
     }
 
-    public int getMaeGrupoPoblacionalId() {
-        return maeGrupoPoblacionalId;
+    public int getMaeGrupoPoblacional() {
+        return maeGrupoPoblacional;
     }
 
-    public void setMaeGrupoPoblacionalId(int maeGrupoPoblacionalId) {
-        this.maeGrupoPoblacionalId = maeGrupoPoblacionalId;
+    public void setMaeGrupoPoblacional(int maeGrupoPoblacional) {
+        this.maeGrupoPoblacional = maeGrupoPoblacional;
     }
 
     public Boolean getVictima() {
@@ -537,12 +545,12 @@ public class AsegAfiliado extends Auditoria {
         this.etnia = etnia;
     }
 
-    public int getMaeCausaNovedadId() {
-        return maeCausaNovedadId;
+    public int getMaeCausaNovedad() {
+        return maeCausaNovedad;
     }
 
-    public void setMaeCausaNovedadId(int maeCausaNovedadId) {
-        this.maeCausaNovedadId = maeCausaNovedadId;
+    public void setMaeCausaNovedad(int maeCausaNovedad) {
+        this.maeCausaNovedad = maeCausaNovedad;
     }
 
     public Date getFechaReactivacion() {
@@ -577,12 +585,12 @@ public class AsegAfiliado extends Auditoria {
         this.modeloLiquidacion = modeloLiquidacion;
     }
 
-    public Integer getMaeTipoDocumentoAportanteId() {
-        return maeTipoDocumentoAportanteId;
+    public Integer getMaeTipoDocumentoAportante() {
+        return maeTipoDocumentoAportante;
     }
 
-    public void setMaeTipoDocumentoAportanteId(Integer maeTipoDocumentoAportanteId) {
-        this.maeTipoDocumentoAportanteId = maeTipoDocumentoAportanteId;
+    public void setMaeTipoDocumentoAportante(Integer maeTipoDocumentoAportante) {
+        this.maeTipoDocumentoAportante = maeTipoDocumentoAportante;
     }
 
     public String getNumeroDocumentoAportante() {
@@ -593,36 +601,36 @@ public class AsegAfiliado extends Auditoria {
         this.numeroDocumentoAportante = numeroDocumentoAportante;
     }
 
-    public Integer getMaeActividadEconomicaId() {
-        return maeActividadEconomicaId;
+    public Integer getMaeActividadEconomica() {
+        return maeActividadEconomica;
     }
 
-    public void setMaeActividadEconomicaId(Integer maeActividadEconomicaId) {
-        this.maeActividadEconomicaId = maeActividadEconomicaId;
+    public void setMaeActividadEconomica(Integer maeActividadEconomica) {
+        this.maeActividadEconomica = maeActividadEconomica;
     }
 
-    public Integer getMaeArlId() {
-        return maeArlId;
+    public Integer getMaeArl() {
+        return maeArl;
     }
 
-    public void setMaeArlId(Integer maeArlId) {
-        this.maeArlId = maeArlId;
+    public void setMaeArl(Integer maeArl) {
+        this.maeArl = maeArl;
     }
 
-    public Integer getMaeAfpId() {
-        return maeAfpId;
+    public Integer getMaeAfp() {
+        return maeAfp;
     }
 
-    public void setMaeAfpId(Integer maeAfpId) {
-        this.maeAfpId = maeAfpId;
+    public void setMaeAfp(Integer maeAfp) {
+        this.maeAfp = maeAfp;
     }
 
-    public Integer getMaeCajaCompensacionId() {
-        return maeCajaCompensacionId;
+    public Integer getMaeCajaCompensacion() {
+        return maeCajaCompensacion;
     }
 
-    public void setMaeCajaCompensacionId(Integer maeCajaCompensacionId) {
-        this.maeCajaCompensacionId = maeCajaCompensacionId;
+    public void setMaeCajaCompensacion(Integer maeCajaCompensacion) {
+        this.maeCajaCompensacion = maeCajaCompensacion;
     }
 
     public CntPrestadorSede getPrimariaPrestadorSede() {
@@ -779,7 +787,7 @@ public class AsegAfiliado extends Auditoria {
 
     @Override
     public String toString() {
-        return "AsegAfiliado{" + "id=" + id + ", idAfiliado=" + idAfiliado + ", serialBdua=" + serialBdua + ", registroBdua=" + registroBdua + ", primerNombre=" + primerNombre + ", segundoNombre=" + segundoNombre + ", primerApellido=" + primerApellido + ", segundoApellido=" + segundoApellido + ", fechaNacimiento=" + fechaNacimiento + ", genero=" + genero + ", fechaExpedicionCedula=" + fechaExpedicionCedula + ", maeTipoDocumentoId=" + maeTipoDocumentoId + ", numeroDocumento=" + numeroDocumento + ", maeTipoDocumentoCfId=" + maeTipoDocumentoCfId + ", numeroDocumentoCf=" + numeroDocumentoCf + ", fechaAfiliacionSgsss=" + fechaAfiliacionSgsss + ", fechaAfiliacionEps=" + fechaAfiliacionEps + ", fechaEgresoEps=" + fechaEgresoEps + ", fechaCambioEstadoEps=" + fechaCambioEstadoEps + ", tipoBeneficiario=" + tipoBeneficiario + ", maeEstadoAfiliacionId=" + maeEstadoAfiliacionId + ", maeOrigenAfiliadoId=" + maeOrigenAfiliadoId + ", parentescoCotizante=" + parentescoCotizante + ", autorizaEnvioSms=" + autorizaEnvioSms + ", autorizaEnvioEmail=" + autorizaEnvioEmail + ", telefonoFijo=" + telefonoFijo + ", telefonoMovil=" + telefonoMovil + ", email=" + email + ", zona=" + zona + ", direccionResidencia=" + direccionResidencia + ", barrio=" + barrio + ", regimen=" + regimen + ", nivelSisben=" + nivelSisben + ", puntajeSisben=" + puntajeSisben + ", fichaSisben=" + fichaSisben + ", fechaSisben=" + fechaSisben + ", categoriaIbc=" + categoriaIbc + ", tienePortabilidad=" + tienePortabilidad + ", fechaPortabilidad=" + fechaPortabilidad + ", tipoCotizante=" + tipoCotizante + ", discapacidad=" + discapacidad + ", tipoDiscapacidad=" + tipoDiscapacidad + ", condicionDiscapacidad=" + condicionDiscapacidad + ", fechaIniciodiscapacidad=" + fechaIniciodiscapacidad + ", fechaFinDiscapacidad=" + fechaFinDiscapacidad + ", maeGrupoPoblacionalId=" + maeGrupoPoblacionalId + ", victima=" + victima + ", etnia=" + etnia + ", maeCausaNovedadId=" + maeCausaNovedadId + ", fechaReactivacion=" + fechaReactivacion + ", estadoCivil=" + estadoCivil + ", fechaMovilidad=" + fechaMovilidad + ", modeloLiquidacion=" + modeloLiquidacion + ", maeTipoDocumentoAportanteId=" + maeTipoDocumentoAportanteId + ", numeroDocumentoAportante=" + numeroDocumentoAportante + ", maeActividadEconomicaId=" + maeActividadEconomicaId + ", maeArlId=" + maeArlId + ", maeAfpId=" + maeAfpId + ", maeCajaCompensacionId=" + maeCajaCompensacionId + ", primariaPrestadorSede=" + primariaPrestadorSede + ", portabilidadPrestadorSede=" + portabilidadPrestadorSede + ", nacimientoUbicacion=" + nacimientoUbicacion + ", afiliacionUbicacion=" + afiliacionUbicacion + ", observacionNovedad=" + observacionNovedad + ", fechaNovedad=" + fechaNovedad + '}';
+        return "AsegAfiliado{" + "id=" + id + ", idAfiliado=" + idAfiliado + ", serialBdua=" + serialBdua + ", registroBdua=" + registroBdua + ", primerNombre=" + primerNombre + ", segundoNombre=" + segundoNombre + ", primerApellido=" + primerApellido + ", segundoApellido=" + segundoApellido + ", fechaNacimiento=" + fechaNacimiento + ", genero=" + genero + ", fechaExpedicionCedula=" + fechaExpedicionCedula + ", maeTipoDocumento=" + maeTipoDocumento + ", numeroDocumento=" + numeroDocumento + ", maeTipoDocumentoCf=" + maeTipoDocumentoCf + ", numeroDocumentoCf=" + numeroDocumentoCf + ", fechaAfiliacionSgsss=" + fechaAfiliacionSgsss + ", fechaAfiliacionEps=" + fechaAfiliacionEps + ", fechaEgresoEps=" + fechaEgresoEps + ", fechaCambioEstadoEps=" + fechaCambioEstadoEps + ", tipoBeneficiario=" + tipoBeneficiario + ", maeEstadoAfiliacion=" + maeEstadoAfiliacion + ", maeOrigenAfiliado=" + maeOrigenAfiliado + ", parentescoCotizante=" + parentescoCotizante + ", autorizaEnvioSms=" + autorizaEnvioSms + ", autorizaEnvioEmail=" + autorizaEnvioEmail + ", telefonoFijo=" + telefonoFijo + ", telefonoMovil=" + telefonoMovil + ", email=" + email + ", zona=" + zona + ", direccionResidencia=" + direccionResidencia + ", barrio=" + barrio + ", regimen=" + regimen + ", nivelSisben=" + nivelSisben + ", puntajeSisben=" + puntajeSisben + ", fichaSisben=" + fichaSisben + ", fechaSisben=" + fechaSisben + ", categoriaIbc=" + categoriaIbc + ", tienePortabilidad=" + tienePortabilidad + ", fechaPortabilidad=" + fechaPortabilidad + ", tipoCotizante=" + tipoCotizante + ", discapacidad=" + discapacidad + ", tipoDiscapacidad=" + tipoDiscapacidad + ", condicionDiscapacidad=" + condicionDiscapacidad + ", fechaIniciodiscapacidad=" + fechaIniciodiscapacidad + ", fechaFinDiscapacidad=" + fechaFinDiscapacidad + ", maeGrupoPoblacional=" + maeGrupoPoblacional + ", victima=" + victima + ", etnia=" + etnia + ", maeCausaNovedad=" + maeCausaNovedad + ", fechaReactivacion=" + fechaReactivacion + ", estadoCivil=" + estadoCivil + ", fechaMovilidad=" + fechaMovilidad + ", modeloLiquidacion=" + modeloLiquidacion + ", maeTipoDocumentoAportante=" + maeTipoDocumentoAportante + ", numeroDocumentoAportante=" + numeroDocumentoAportante + ", maeActividadEconomica=" + maeActividadEconomica + ", maeArl=" + maeArl + ", maeAfp=" + maeAfp + ", maeCajaCompensacion=" + maeCajaCompensacion + ", primariaPrestadorSede=" + primariaPrestadorSede + ", portabilidadPrestadorSede=" + portabilidadPrestadorSede + ", nacimientoUbicacion=" + nacimientoUbicacion + ", afiliacionUbicacion=" + afiliacionUbicacion + ", observacionNovedad=" + observacionNovedad + ", fechaNovedad=" + fechaNovedad + '}';
     }
 
 }

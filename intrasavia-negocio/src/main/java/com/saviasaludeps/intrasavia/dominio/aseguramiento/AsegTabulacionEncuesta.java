@@ -11,7 +11,7 @@ public class AsegTabulacionEncuesta extends Auditoria {
     private String primerNombre;
     private String segundoNombre;
     private Date fechaNacimiento;
-    private int ubicacionesId;
+    private int ubicacion;
     private boolean respuesta;
     private String observacion;
     private AsegAfiliado asegAfiliado;
@@ -24,12 +24,12 @@ public class AsegTabulacionEncuesta extends Auditoria {
         this.id = id;
     }
 
-    public AsegTabulacionEncuesta(Integer id, String primerApellido, String primerNombre, Date fechaNacimiento, int ubicacionesId, boolean respuesta) {
+    public AsegTabulacionEncuesta(Integer id, String primerApellido, String primerNombre, Date fechaNacimiento, int ubicacion, boolean respuesta) {
         this.id = id;
         this.primerApellido = primerApellido;
         this.primerNombre = primerNombre;
         this.fechaNacimiento = fechaNacimiento;
-        this.ubicacionesId = ubicacionesId;
+        this.ubicacion = ubicacion;
         this.respuesta = respuesta;
     }
 
@@ -81,12 +81,12 @@ public class AsegTabulacionEncuesta extends Auditoria {
         this.fechaNacimiento = fechaNacimiento;
     }
 
-    public int getUbicacionesId() {
-        return ubicacionesId;
+    public int getUbicacion() {
+        return ubicacion;
     }
 
-    public void setUbicacionesId(int ubicacionesId) {
-        this.ubicacionesId = ubicacionesId;
+    public void setUbicacion(int ubicacion) {
+        this.ubicacion = ubicacion;
     }
 
     public boolean isRespuesta() {
@@ -123,7 +123,7 @@ public class AsegTabulacionEncuesta extends Auditoria {
 
     @Override
     public String toString() {
-        return "AsegTabulacionEncuesta{" + "id=" + id + ", primerApellido=" + primerApellido + ", segundoApellido=" + segundoApellido + ", primerNombre=" + primerNombre + ", segundoNombre=" + segundoNombre + ", fechaNacimiento=" + fechaNacimiento + ", ubicacionesId=" + ubicacionesId + ", respuesta=" + respuesta + ", observacion=" + observacion + ", asegAfiliado=" + asegAfiliado + ", encuestaPregunta=" + encuestaPregunta + '}';
+        return "AsegTabulacionEncuesta{" + "id=" + id + ", primerApellido=" + primerApellido + ", segundoApellido=" + segundoApellido + ", primerNombre=" + primerNombre + ", segundoNombre=" + segundoNombre + ", fechaNacimiento=" + fechaNacimiento + ", ubicacion=" + ubicacion + ", respuesta=" + respuesta + ", observacion=" + observacion + ", asegAfiliado=" + asegAfiliado + ", encuestaPregunta=" + encuestaPregunta + '}';
     }
     
 }

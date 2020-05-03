@@ -19,8 +19,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import javax.ejb.Remote;
+import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
 
+@Stateless
 @Remote(NovedadAfiliadoRemoto.class)
 public class NovedadAfiliadoServicio extends GenericoServicio implements NovedadAfiliadoRemoto {
 

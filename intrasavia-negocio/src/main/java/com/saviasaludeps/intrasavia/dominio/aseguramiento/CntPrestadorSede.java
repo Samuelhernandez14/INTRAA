@@ -1,7 +1,6 @@
 package com.saviasaludeps.intrasavia.dominio.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
-import java.util.List;
 
 public class CntPrestadorSede extends Auditoria {
 
@@ -33,6 +32,12 @@ public class CntPrestadorSede extends Auditoria {
 
     public CntPrestadorSede(Integer id) {
         this.id = id;
+    }
+
+    public CntPrestadorSede(Integer id, String nombreSede, CntPrestador cntPrestador) {
+        this.id = id;
+        this.nombreSede = nombreSede;
+        this.cntPrestador = cntPrestador;
     }
 
     public Integer getId() {

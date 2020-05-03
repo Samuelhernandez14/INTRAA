@@ -72,19 +72,16 @@ public class AsegPortabilidades implements Serializable {
     private Date periodoFinal;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 8)
     @Column(name = "origen_solicitud")
-    private String origenSolicitud;
+    private int origenSolicitud;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 8)
     @Column(name = "tipo_portabilidad")
-    private String tipoPortabilidad;
+    private int tipoPortabilidad;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 8)
     @Column(name = "estado_portabilidad")
-    private String estadoPortabilidad;
+    private int estadoPortabilidad;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 256)
@@ -158,7 +155,7 @@ public class AsegPortabilidades implements Serializable {
         this.id = id;
     }
 
-    public AsegPortabilidades(Integer id, Date periodoInicial, Date periodoFinal, String origenSolicitud, String tipoPortabilidad, String estadoPortabilidad, String direccion, String usuarioCrea, Date fechaHoraCrea, String terminalCrea) {
+    public AsegPortabilidades(Integer id, Date periodoInicial, Date periodoFinal, int origenSolicitud, int tipoPortabilidad, int estadoPortabilidad, String direccion, String usuarioCrea, Date fechaHoraCrea, String terminalCrea) {
         this.id = id;
         this.periodoInicial = periodoInicial;
         this.periodoFinal = periodoFinal;
@@ -195,27 +192,27 @@ public class AsegPortabilidades implements Serializable {
         this.periodoFinal = periodoFinal;
     }
 
-    public String getOrigenSolicitud() {
+    public int getOrigenSolicitud() {
         return origenSolicitud;
     }
 
-    public void setOrigenSolicitud(String origenSolicitud) {
+    public void setOrigenSolicitud(int origenSolicitud) {
         this.origenSolicitud = origenSolicitud;
     }
 
-    public String getTipoPortabilidad() {
+    public int getTipoPortabilidad() {
         return tipoPortabilidad;
     }
 
-    public void setTipoPortabilidad(String tipoPortabilidad) {
+    public void setTipoPortabilidad(int tipoPortabilidad) {
         this.tipoPortabilidad = tipoPortabilidad;
     }
 
-    public String getEstadoPortabilidad() {
+    public int getEstadoPortabilidad() {
         return estadoPortabilidad;
     }
 
-    public void setEstadoPortabilidad(String estadoPortabilidad) {
+    public void setEstadoPortabilidad(int estadoPortabilidad) {
         this.estadoPortabilidad = estadoPortabilidad;
     }
 

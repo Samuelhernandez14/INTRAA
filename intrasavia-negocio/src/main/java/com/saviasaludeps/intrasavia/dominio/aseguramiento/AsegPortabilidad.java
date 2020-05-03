@@ -11,20 +11,22 @@ public class AsegPortabilidad extends Auditoria {
     public static final int ESTADO_RECHAZADA = 3;
     public static final int ESTADO_CANCELADA_USUARIO = 4;
     public static final int ESTADO_FINALIZADA = 5;
-    public static final String TIPO_OCASIONAL = "1";
-    public static final String TIPO_TEMPORTAL = "2";
-    public static final String TIPO_PERMANENTE = "3";
-    public static final String ORIGEN_PAGINA_WEB = "pagina web";
-    public static final String ORIGEN_MAIL = "mail";
-    public static final String ORIGEN_PERSONAL = "personal";
-    public static final String ORIGEN_TELEFONICA = "telefonica";
+    
+    public static final int TIPO_OCASIONAL = 1;
+    public static final int TIPO_TEMPORTAL = 2;
+    public static final int TIPO_PERMANENTE = 3;
+    
+    public static final int ORIGEN_CORREO_ELECTRONICO = 1;
+    public static final int ORIGEN_TELEFOO = 2;
+    public static final int ORIGEN_PAGINA_WEB = 3;
+    public static final int ORIGEN_SOLICITUD_PERSONAL = 4;
 
     private Integer id;
     private Date periodoInicial;
     private Date periodoFinal;
-    private String origenSolicitud;
-    private String tipoPortabilidad;
-    private String estadoPortabilidad;
+    private int origenSolicitud;
+    private int tipoPortabilidad;
+    private int estadoPortabilidad;
     private String direccion;
     private String telefonoContacto;
     private String telefonoContacto2;
@@ -54,7 +56,7 @@ public class AsegPortabilidad extends Auditoria {
         this.id = id;
     }
 
-    public AsegPortabilidad(Integer id, Date periodoInicial, Date periodoFinal, String origenSolicitud, String tipoPortabilidad, String estadoPortabilidad, String direccion, String telefonoContacto, String telefonoContacto2) {
+    public AsegPortabilidad(Integer id, Date periodoInicial, Date periodoFinal, int origenSolicitud, int tipoPortabilidad, int estadoPortabilidad, String direccion, String telefonoContacto, String telefonoContacto2) {
         this.id = id;
         this.periodoInicial = periodoInicial;
         this.periodoFinal = periodoFinal;
@@ -90,27 +92,67 @@ public class AsegPortabilidad extends Auditoria {
         this.periodoFinal = periodoFinal;
     }
 
-    public String getOrigenSolicitud() {
+    public int getOrigenSolicitud() {
         return origenSolicitud;
     }
+    
+    public String getOrigenSolicitudStr() {
+        switch (origenSolicitud){
+            case ORIGEN_CORREO_ELECTRONICO:
+                return "Correo Electrónico";
+            case ORIGEN_TELEFOO:
+                return "Teléfono";
+            case ORIGEN_PAGINA_WEB:
+                return "Página Web";
+            case ORIGEN_SOLICITUD_PERSONAL:
+                return "Solicitud Personal";
+            default:
+                return "";
+        }
+    }
 
-    public void setOrigenSolicitud(String origenSolicitud) {
+    public void setOrigenSolicitud(int origenSolicitud) {
         this.origenSolicitud = origenSolicitud;
     }
 
-    public String getTipoPortabilidad() {
+    public int getTipoPortabilidad() {
         return tipoPortabilidad;
     }
 
-    public void setTipoPortabilidad(String tipoPortabilidad) {
+    public void setTipoPortabilidad(int tipoPortabilidad) {
         this.tipoPortabilidad = tipoPortabilidad;
     }
 
-    public String getEstadoPortabilidad() {
+    public int getEstadoPortabilidad() {
         return estadoPortabilidad;
     }
 
-    public void setEstadoPortabilidad(String estadoPortabilidad) {
+    public String getEstadoPortabilidadStr() {
+        String str;
+        switch (getEstadoPortabilidad()) {
+            case AsegPortabilidad.ESTADO_EN_TRAMITE:
+                str = "En Trámite";
+                break;
+            case AsegPortabilidad.ESTADO_APROBADA:
+                str = "Aprobada";
+                break;
+            case AsegPortabilidad.ESTADO_RECHAZADA:
+                str = "Rechazada";
+                break;
+            case AsegPortabilidad.ESTADO_CANCELADA_USUARIO:
+                str = "Cancelada x Usuario";
+                break;
+            case AsegPortabilidad.ESTADO_FINALIZADA:
+                str = "Finalizada";
+                break;
+            default:
+                str = "";
+                break;
+        }
+        return str;
+    }
+
+    public void setEstadoPortabilidad(int estadoPortabilidad) {
         this.estadoPortabilidad = estadoPortabilidad;
     }
 

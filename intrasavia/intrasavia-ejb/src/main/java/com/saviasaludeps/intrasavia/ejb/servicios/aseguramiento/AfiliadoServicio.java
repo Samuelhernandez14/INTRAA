@@ -298,17 +298,17 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         obj.setFechaNacimiento(per.getFechaNacimiento());
         obj.setGenero(per.getGenero());
         obj.setFechaExpedicionCedula(per.getFechaExpedicionCedula());
-        obj.setMaeTipoDocumentoId(per.getMaeTipoDocumentoId());
+        obj.setMaeTipoDocumento(per.getMaeTipoDocumentoId());
         obj.setNumeroDocumento(per.getNumeroDocumento());
-        obj.setMaeTipoDocumentoCfId(per.getMaeTipoDocumentoCfId());
+        obj.setMaeTipoDocumentoCf(per.getMaeTipoDocumentoCfId());
         obj.setNumeroDocumentoCf(per.getNumeroDocumentoCf());
         obj.setFechaAfiliacionSgsss(per.getFechaAfiliacionSgsss());
         obj.setFechaAfiliacionEps(per.getFechaAfiliacionEps());
         obj.setFechaEgresoEps(per.getFechaEgresoEps());
         obj.setFechaCambioEstadoEps(per.getFechaCambioEstadoEps());
         obj.setTipoBeneficiario(per.getTipoBeneficiario());
-        obj.setMaeEstadoAfiliacionId(per.getMaeEstadoAfiliacionId());
-        obj.setMaeOrigenAfiliadoId(per.getMaeOrigenAfiliadoId());
+        obj.setMaeEstadoAfiliacion(per.getMaeEstadoAfiliacionId());
+        obj.setMaeOrigenAfiliado(per.getMaeOrigenAfiliadoId());
         obj.setParentescoCotizante(per.getParentescoCotizante());
         obj.setAutorizaEnvioSms(per.getAutorizaEnvioSms());
         obj.setAutorizaEnvioEmail(per.getAutorizaEnvioEmail());
@@ -334,20 +334,20 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         obj.setCondicionDiscapacidad(per.getCondicionDiscapacidad());
         obj.setFechaIniciodiscapacidad(per.getFechaIniciodiscapacidad());
         obj.setFechaFinDiscapacidad(per.getFechaFinDiscapacidad());
-        obj.setMaeGrupoPoblacionalId(per.getMaeGrupoPoblacionalId());
+        obj.setMaeGrupoPoblacional(per.getMaeGrupoPoblacionalId());
         obj.setVictima(per.getVictima());
         obj.setEtnia(per.getEtnia());
-        obj.setMaeCausaNovedadId(per.getMaeCausaNovedadId());
+        obj.setMaeCausaNovedad(per.getMaeCausaNovedadId());
         obj.setFechaReactivacion(per.getFechaReactivacion());
         obj.setEstadoCivil(per.getEstadoCivil());
         obj.setFechaMovilidad(per.getFechaMovilidad());
         obj.setModeloLiquidacion(per.getModeloLiquidacion());
-        obj.setMaeTipoDocumentoAportanteId(per.getMaeTipoDocumentoAportanteId());
+        obj.setMaeTipoDocumentoAportante(per.getMaeTipoDocumentoAportanteId());
         obj.setNumeroDocumentoAportante(per.getNumeroDocumentoAportante());
-        obj.setMaeActividadEconomicaId(per.getMaeActividadEconomicaId());
-        obj.setMaeArlId(per.getMaeArlId());
-        obj.setMaeAfpId(per.getMaeAfpId());
-        obj.setMaeCajaCompensacionId(per.getMaeCajaCompensacionId());
+        obj.setMaeActividadEconomica(per.getMaeActividadEconomicaId());
+        obj.setMaeArl(per.getMaeArlId());
+        obj.setMaeAfp(per.getMaeAfpId());
+        obj.setMaeCajaCompensacion(per.getMaeCajaCompensacionId());
         obj.setUsuarioCrea(per.getUsuarioCrea());
         obj.setFechaHoraCrea(per.getFechaHoraCrea());
         obj.setTerminalCrea(per.getTerminalCrea());
@@ -413,17 +413,17 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         per.setFechaNacimiento(obj.getFechaNacimiento());
         per.setGenero(obj.getGenero());
         per.setFechaExpedicionCedula(obj.getFechaExpedicionCedula());
-        per.setMaeTipoDocumentoId(obj.getMaeTipoDocumentoId());
+        per.setMaeTipoDocumentoId(obj.getMaeTipoDocumento());
         per.setNumeroDocumento(obj.getNumeroDocumento());
-        per.setMaeTipoDocumentoCfId(obj.getMaeTipoDocumentoCfId());
+        per.setMaeTipoDocumentoCfId(obj.getMaeTipoDocumentoCf());
         per.setNumeroDocumentoCf(obj.getNumeroDocumentoCf());
         per.setFechaAfiliacionSgsss(obj.getFechaAfiliacionSgsss());
         per.setFechaAfiliacionEps(obj.getFechaAfiliacionEps());
         per.setFechaEgresoEps(obj.getFechaEgresoEps());
         per.setFechaCambioEstadoEps(obj.getFechaCambioEstadoEps());
         per.setTipoBeneficiario(obj.getTipoBeneficiario());
-        per.setMaeEstadoAfiliacionId(obj.getMaeEstadoAfiliacionId());
-        per.setMaeOrigenAfiliadoId(obj.getMaeOrigenAfiliadoId());
+        per.setMaeEstadoAfiliacionId(obj.getMaeEstadoAfiliacion());
+        per.setMaeOrigenAfiliadoId(obj.getMaeOrigenAfiliado());
         per.setParentescoCotizante(obj.getParentescoCotizante());
         per.setAutorizaEnvioSms(obj.getAutorizaEnvioSms());
         per.setAutorizaEnvioEmail(obj.getAutorizaEnvioEmail());
@@ -450,20 +450,20 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         per.setCondicionDiscapacidad(obj.getCondicionDiscapacidad());
         per.setFechaIniciodiscapacidad(obj.getFechaIniciodiscapacidad());
         per.setFechaFinDiscapacidad(obj.getFechaFinDiscapacidad());
-        per.setMaeGrupoPoblacionalId(obj.getMaeGrupoPoblacionalId());
+        per.setMaeGrupoPoblacionalId(obj.getMaeGrupoPoblacional());
         per.setVictima(obj.getVictima());
         per.setEtnia(obj.getEtnia());
-        per.setMaeCausaNovedadId(obj.getMaeCausaNovedadId());
+        per.setMaeCausaNovedadId(obj.getMaeCausaNovedad());
         per.setFechaReactivacion(obj.getFechaReactivacion());
         per.setEstadoCivil(obj.getEstadoCivil());
         per.setFechaMovilidad(obj.getFechaMovilidad());
         per.setModeloLiquidacion(obj.getModeloLiquidacion());
-        per.setMaeTipoDocumentoAportanteId(obj.getMaeTipoDocumentoAportanteId());
+        per.setMaeTipoDocumentoAportanteId(obj.getMaeTipoDocumentoAportante());
         per.setNumeroDocumentoAportante(obj.getNumeroDocumentoAportante());
-        per.setMaeActividadEconomicaId(obj.getMaeActividadEconomicaId());
-        per.setMaeArlId(obj.getMaeArlId());
-        per.setMaeAfpId(obj.getMaeAfpId());
-        per.setMaeCajaCompensacionId(obj.getMaeCajaCompensacionId());
+        per.setMaeActividadEconomicaId(obj.getMaeActividadEconomica());
+        per.setMaeArlId(obj.getMaeArl());
+        per.setMaeAfpId(obj.getMaeAfp());
+        per.setMaeCajaCompensacionId(obj.getMaeCajaCompensacion());
         per.setObservacion(obj.getObservacionNovedad());
         if(obj.getPrimariaPrestadorSede() != null) {
             per.setPrimariaCntPrestadorSedesId(new CntPrestadorSedes(obj.getPrimariaPrestadorSede().getId()));
@@ -524,7 +524,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
 
     @Override
     public AsegAfiliado consultar(Integer tipodocumento, String numeroDocumento) throws java.lang.Exception {
-        AsegAfiliado afiliadoResult = new AsegAfiliado();
+        AsegAfiliado afiliadoResult = null;
         try {
             String strQuery = "FROM AsegAfiliados p "
                     + " WHERE p.maeTipoDocumentoId = " + tipodocumento
@@ -532,9 +532,9 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
             AsegAfiliados obj = (AsegAfiliados) getEntityManager().createQuery(strQuery).getSingleResult();
             afiliadoResult = castEntidadNegocio(obj);
         } catch (NoResultException e) {
-            afiliadoResult = new AsegAfiliado();
+            afiliadoResult = null;
         } catch (Exception e) {
-            Exception(CONSULTAR, e);
+            afiliadoResult = null;
         } finally {
             cerrarEntityManager();
         }
