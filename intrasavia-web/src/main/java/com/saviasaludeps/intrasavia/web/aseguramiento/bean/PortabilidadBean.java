@@ -296,7 +296,6 @@ public class PortabilidadBean extends Url {
 //    public void setEstadosPortabilidad(Map<String, String> estadosPortabilidad) {
 //        this.estadosPortabilidad = estadosPortabilidad;
 //    }
-
     public String getTipoGenero(String id) {
         try {
             return hashTiposGenero.get(Integer.parseInt(id)).getNombre();
@@ -419,9 +418,9 @@ public class PortabilidadBean extends Url {
     }
 
     public void modificar() {
-            Date fechaActual = new Date();
-        if(getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_CANCELADA_USUARIO
-                && objeto.getFechaSolicitudCancelacion().after(fechaActual)){
+        Date fechaActual = new Date();
+        if (getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_CANCELADA_USUARIO
+                && objeto.getFechaSolicitudCancelacion().after(fechaActual)) {
             addError("La Fecha de Solicitud de Cancelación no puede ser superior a la fecha actual");
         }
         if (!super.isError()) {
@@ -513,7 +512,7 @@ public class PortabilidadBean extends Url {
 
     public void cargarSedes() {
         this.setListaCntPrestadorSedes(new ArrayList());
-        
+
         getObjeto().getUbicacion().getId();
         if (objeto.getUbicacion() != null) {
             for (Ubicacion ubi : ubicaciones) {
@@ -537,8 +536,8 @@ public class PortabilidadBean extends Url {
         RequestContext.getCurrentInstance().update("frmCrear");
         RequestContext.getCurrentInstance().update("frmEditar");
     }
-    
-    public boolean isCancelacion(){
+
+    public boolean isCancelacion() {
         return (getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_CANCELADA_USUARIO);
     }
 
@@ -557,8 +556,8 @@ public class PortabilidadBean extends Url {
         RequestContext.getCurrentInstance().update("frmDireccion");// validar
     }
 
-    public void generarCertificado(int _id) {
-
+    public void generarCertificado(int id) {
+        
     }
 
     private void procesoFinal() {
@@ -580,5 +579,5 @@ public class PortabilidadBean extends Url {
         }
         generarMensajes();
     }
-    
+
 }

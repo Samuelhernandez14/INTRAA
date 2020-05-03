@@ -75,7 +75,7 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
                     borrar(bean);
                     break;
                 case Url.ACCION_ADICIONAL_1:
-
+                    generarCertificado(bean);
                     break;
             }
             cargas(bean);
@@ -204,6 +204,14 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
             bean.addError(e.getMessage());
         }
     }
+    
+    private void generarCertificado(PortabilidadBean bean) {
+        try {
+            
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
 
     private void cargas(PortabilidadBean bean) {
         try {
@@ -228,7 +236,6 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
                         bean.getHashEstadoPortabilidadInterno().put(AsegPortabilidad.ESTADO_RECHAZADA, "Rechazada");
                         bean.getHashEstadoPortabilidadInterno().put(AsegPortabilidad.ESTADO_CANCELADA_USUARIO, "Cancelada x Usuario");
                     }
-//                    bean.getHashEstadoPortabilidadInterno().put(AsegPortabilidad.ESTADO_FINALIZADA, "Finalizada");
                     break;
                 default:
                     break;
@@ -259,7 +266,6 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
             //Ubicaciones
             bean.setHashMapMunicipio(getUbicacionRemoto().consultarMunicipios());
             bean.setUbicaciones(getUbicacionRemoto().consultarTodosMunicipios());
-
 //            bean.setListCntPrestadorSedes(getPrestadoresRemoto().consultarListaSedes(PortabilidadBean.IDENTIFICADOR_DIVIPOLA_POR_DEFECTO));
             bean.setListaEstadosAfiliacion(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_ESTADO_AFILIACION));
 
