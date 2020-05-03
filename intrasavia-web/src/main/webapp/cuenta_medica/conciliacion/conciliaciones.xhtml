@@ -518,14 +518,17 @@
                                              emptyMessage="No se encontraron registros"
                                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                                             rowsPerPageTemplate="30,50,100,200" id="tablaRegistros" lazy="false"
+                                             rowsPerPageTemplate="30,50,100,200" 
+                                             id="tablaRegistros" lazy="false"
                                              widgetVar="tablaWidgetDetallesResponder"
                                              scrollable="true"
                                              scrollWidth="99%"
                                              scrollHeight="250"
+                                             editable="true"
                                              rowKey="#{obj.id}">
-                                        
-                              <p:column  headerText="Id facura"  sortBy="#{obj.id}" filterBy="#{obj.id}">
+                                <p:ajax event="rowEdit" listener="#{cmFacturaConciliacionBean.onRowEdit}" />
+                               <p:column selectionMode="multiple" style="text-align: center;"  />
+                                <p:column  headerText="Id facura"  sortBy="#{obj.id}" filterBy="#{obj.id}">
                                   <h:outputText value="#{obj.id}" title="#{obj.id}"/>
                               </p:column>
                                 <p:column  headerText="Prestador" sortBy="#{obj.cntPrestador.nombreRazonSocial}" filterBy="#{obj.ips}">
@@ -551,12 +554,60 @@
                                     </h:outputText>
                                </p:column>
                                 <p:column  headerText="Valor pendiente actual" sortBy="#{obj.valorPendienteActual}">
-                                        <h:outputText value="#{obj.valorPendienteActual}" title="#{obj.valorPendienteActual}">
-                                             <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                    <h:outputText value="#{obj.valorPendienteActual}" title="#{obj.valorPendienteActual}">
+                                        <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                     </h:outputText>
-                               </p:column>
-                              
-                            </p:dataTable>
+                                </p:column>
+                              <p:column  headerText="Valor pagado EPS" sortBy="#{obj.valorPagadoEPS}">
+                                    <p:cellEditor>       
+                                        <f:facet name="output">
+                                           <h:outputText value="#{obj.valorPagadoEPS}" title="#{obj.valorPagadoEPS}">
+                                              <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
+                                          </h:outputText>
+                                        </f:facet>
+                                        <f:facet name="input"><p:inputText  value="#{obj.valorPagadoEPS}" style="width:100%"/></f:facet>
+                                    </p:cellEditor>
+                                </p:column>
+                                 <p:column  headerText="Porcentaje pagado EPS" sortBy="#{obj.porcentajePagadoEPS}">
+                                  <p:cellEditor id="nombreCell">       
+                                        <f:facet name="output">
+                                          <h:outputText value="#{obj.porcentajePagadoEPS}" title="#{obj.porcentajePagadoEPS}">
+                                                <f:convertNumber locale="es_CO" currencySymbol="%" type="currency" maxFractionDigits="2"/>
+                                            </h:outputText>
+                                        </f:facet>
+                                        <f:facet name="input">
+                                            <p:inputNumber value="#{obj.porcentajePagadoEPS}" maxValue="100" symbol="%" symbolPosition="s" ></p:inputNumber>
+                                        </f:facet>
+                                    </p:cellEditor>
+                                </p:column>
+                                 
+                                 <p:column  headerText="Valor Aceptado IPS" sortBy="#{obj.valorAceptadoIPS}">
+                                    <p:cellEditor>       
+                                        <f:facet name="output">
+                                           <h:outputText value="#{obj.valorAceptadoIPS}" title="#{obj.valorAceptadoIPS}">
+                                              <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
+                                           </h:outputText>
+                                        </f:facet>
+                                        <f:facet name="input"><p:inputText  value="#{obj.valorAceptadoIPS}" style="width:100%"/></f:facet>
+                                    </p:cellEditor>
+                                </p:column>
+                                 
+                                 <p:column  headerText="Porcentaje Aceptado IPS" sortBy="#{obj.porcentajeAceptadoIPS}">
+                                    <p:cellEditor>       
+                                        <f:facet name="output">
+                                            <h:outputText value="#{obj.porcentajeAceptadoIPS}" title="#{obj.porcentajeAceptadoIPS}">
+                                                <f:convertNumber locale="es_CO" currencySymbol="%" type="currency" maxFractionDigits="2"/>
+                                            </h:outputText>
+                                        </f:facet>
+                                        <f:facet name="input">
+                                             <p:inputNumber value="#{obj.porcentajeAceptadoIPS}" maxValue="100" symbol="%" symbolPosition="s" ></p:inputNumber>
+                                        </f:facet>
+                                    </p:cellEditor>
+                                </p:column>      
+                                <p:column style="width:35px">
+                                    <p:rowEditor />
+                                </p:column>
+                            </p:dataTable> 
                         </p:panel>
                         
                         <p:panelGrid id="panelgNota" style="width:100%;margin:10px">
