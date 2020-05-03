@@ -25,7 +25,11 @@ import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import javax.faces.context.FacesContext;
+import org.primefaces.component.datatable.DataTable;
 import org.primefaces.context.RequestContext;
+import org.primefaces.event.CellEditEvent;
+import org.primefaces.event.RowEditEvent;
 import org.primefaces.event.SelectEvent;
 import org.primefaces.event.ToggleSelectEvent;
 import org.primefaces.event.UnselectEvent;
@@ -397,7 +401,7 @@ public final class CmFacturaConciliacionBean extends Url {
         
         limpiarFormularioResponderConciliacion();
         
-      //  List<CmFactura> factuasSeleccionadas = this.getRegistrosFacturaSelected();
+        this.getRegistrosFacturaSelected().clear();
         List<CmFactura> factuasSeleccionadas = new ArrayList<>();
         boolean esValidoProceso = true;
    
@@ -408,8 +412,13 @@ public final class CmFacturaConciliacionBean extends Url {
         
         for (Map.Entry<Integer, CmFactura> entry : getHashFacturasSelecionadas().entrySet()) {
             Integer key = entry.getKey();
-            CmFactura value = entry.getValue();
-            factuasSeleccionadas.add(value);
+            CmFactura factura = entry.getValue();
+            factura.setValorAceptadoIPS(null);
+            factura.setValorPagadoEPS(null);
+            factura.setPorcentajePagadoEPS(null);
+            factura.setPorcentajeAceptadoIPS(null);
+            factuasSeleccionadas.add(factura);
+            this.getRegistrosFacturaSelected().add(factura);
         }
         
         
@@ -836,6 +845,8 @@ public final class CmFacturaConciliacionBean extends Url {
     
     public void cerrarVentanaGestionarConciliaciones(){
         RequestContext.getCurrentInstance().execute("PF('tablaWidgetFacturas').unselectAllRows();");
+        getHashFacturasSelecionadas().clear();
+        getRegistrosFacturaSelected().clear();
         actualizaBloqueoFacturas( false );
         super.setDoAccion(ACCION_GUARDAR);
         if (super.getMensajes() != null && (super.getMensajes().size() > 0 || super.isError())) {
@@ -1099,7 +1110,116 @@ public final class CmFacturaConciliacionBean extends Url {
             getHashFacturasSelecionadas().remove(factura.getId());
         }
     }
-    
-    
      
+ 
+    public void onRowEdit(RowEditEvent event ){
+        CmFactura factura = (CmFactura) event.getObject();
+        if( factura.getValorPagadoEPS() != null && 
+            factura.getValorPagadoEPS().compareTo(new BigDecimal("0")) >= 0){
+                conversionPorcentajeRow(factura, 1);
+        }
+        if( factura.getValorAceptadoIPS() != null && 
+            factura.getValorAceptadoIPS().compareTo(new BigDecimal("0")) >= 0){
+                conversionPorcentajeRow(factura, 2);
+        }
+        
+        if( factura.getValorPagadoEPS() == null &&
+            ( factura.getPorcentajePagadoEPS() != null &&
+              factura.getPorcentajePagadoEPS().compareTo(new BigDecimal("0")) >= 0)){
+                conversionValorRow(factura, 1);
+        }
+        
+        if( factura.getValorAceptadoIPS()== null && 
+            ( factura.getPorcentajeAceptadoIPS() != null &&
+              factura.getPorcentajeAceptadoIPS().compareTo(new BigDecimal("0")) >= 0)){
+                conversionValorRow(factura, 2);
+        }
+        
+        
+        BigDecimal valorIPS = factura.getValorAceptadoIPS() == null ? new BigDecimal("0") : factura.getValorAceptadoIPS();
+        BigDecimal valorEPS = factura.getValorPagadoEPS() == null ? new BigDecimal("0") : factura.getValorPagadoEPS();
+        
+        BigDecimal valorSumaReponder  =  new BigDecimal("0");
+        valorSumaReponder =  valorSumaReponder.add(valorIPS).
+                               add(valorEPS).setScale(4, RoundingMode.HALF_UP);     
+         if( valorSumaReponder.compareTo(factura.getValorPendienteActual()) > 0 ){
+            this.addError("La sumatora de valor EPS e IPS no debe superar el valor pendiente actual.");
+            generarMensajes();
+            factura.setValorAceptadoIPS(null);
+            factura.setValorPagadoEPS(null);
+            factura.setPorcentajeAceptadoIPS(null);
+            factura.setPorcentajePagadoEPS(null);
+         } 
+        
+        if ( super.isError() ) {
+               RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
+        }
+
+    }
+    
+    public void conversionPorcentajeRow(CmFactura factura, int tipoCampo){
+
+        BigDecimal valorLimite =  factura.getValorPendienteActual();
+        BigDecimal valorPropuesto  = ( TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo ) ? 
+                                       factura.getValorPagadoEPS() : 
+                                       factura.getValorAceptadoIPS();
+        BigDecimal promedio;
+        BigDecimal procentajeCalculado = new BigDecimal("0");
+       
+        if (valorPropuesto != null && valorLimite != null) {
+            if (valorPropuesto.compareTo(valorLimite) > 0) {
+                String msgError = ( TIPO_CAMPO_VALOR_PAGADO_EPS ==  tipoCampo) ? 
+                          "El valor pagado EPS no puede ser mayor que valor pendiente actual" :
+                          "El valor aceptado IPS no puede ser mayor que valor pendiente actual";
+                this.addError(msgError);
+                
+                if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
+                     factura.setValorPagadoEPS(null);
+                } else {
+                    factura.setValorAceptadoIPS(null);
+                }
+            } else {
+                promedio = valorPropuesto.divide(valorLimite, 4, RoundingMode.CEILING);
+                procentajeCalculado = promedio.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
+            }
+        }
+        
+        if (procentajeCalculado.equals(new BigDecimal(BigInteger.ZERO))) {
+            procentajeCalculado = null;
+            generarMensajes();
+        }
+        
+        if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
+            factura.setPorcentajePagadoEPS(procentajeCalculado);
+         } else {
+             factura.setPorcentajeAceptadoIPS(procentajeCalculado);
+         }
+    }
+    
+    public void conversionValorRow(CmFactura factura, int tipoCampo){
+        
+        BigDecimal valorFinal = new BigDecimal("0");
+ 
+        BigDecimal porcentaje = (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) ? 
+                                factura.getPorcentajePagadoEPS() :
+                                factura.getPorcentajeAceptadoIPS();
+        
+        BigDecimal valorLimite = factura.getValorPendienteActual();
+        
+        if( porcentaje != null && valorLimite != null && !porcentaje.equals(new BigDecimal(BigInteger.ZERO)) ){
+            BigDecimal promedio = porcentaje.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
+            valorFinal = promedio.multiply(valorLimite).setScale(4, RoundingMode.HALF_UP);
+        }
+        
+        if (valorFinal.equals(new BigDecimal(BigInteger.ZERO))) {
+            valorFinal = null;
+        }
+        
+        if(TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo){
+            factura.setValorPagadoEPS(valorFinal);
+        }else{
+            factura.setValorAceptadoIPS(valorFinal);
+        }
+    }
+        
 }
