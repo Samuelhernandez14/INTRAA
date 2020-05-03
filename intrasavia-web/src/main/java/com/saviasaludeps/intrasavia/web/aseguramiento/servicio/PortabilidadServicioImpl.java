@@ -18,6 +18,7 @@ import com.saviasaludeps.intrasavia.web.aseguramiento.bean.PortabilidadBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -164,6 +165,10 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
 
     private void modificar(PortabilidadBean bean) {
         try {
+            if(bean.getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_CANCELADA_USUARIO){
+                bean.getObjeto().setFechaCancelacion(new Date());
+                bean.getObjeto().setUsuarioCancela(bean.getConexion().getUsuario().getUsuarioNombre());
+            }
             bean.auditoriaModificar(bean.getObjeto());
             getPortabilidadRemoto().actualizar(bean.getObjeto());
             switch (bean.getObjeto().getEstadoPortabilidad()) {
@@ -209,9 +214,9 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
                     break;
                 case Url.ACCION_CREAR:
                     //Estado
-                    bean.setHashEstadoPortabilidad(new LinkedHashMap());
-                    bean.getHashEstadoPortabilidad().put(AsegPortabilidad.ESTADO_EN_TRAMITE, "En Trámite");
-                    bean.getHashEstadoPortabilidad().put(AsegPortabilidad.ESTADO_APROBADA, "Aprobada");
+                    bean.setHashEstadoPortabilidadInterno(new LinkedHashMap());
+                    bean.getHashEstadoPortabilidadInterno().put(AsegPortabilidad.ESTADO_EN_TRAMITE, "En Trámite");
+                    bean.getHashEstadoPortabilidadInterno().put(AsegPortabilidad.ESTADO_APROBADA, "Aprobada");
                     break;
                 case Url.ACCION_EDITAR:
                     //Estado

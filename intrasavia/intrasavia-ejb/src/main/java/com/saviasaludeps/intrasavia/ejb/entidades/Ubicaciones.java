@@ -127,6 +127,8 @@ public class Ubicaciones implements Serializable {
     private List<AsegAfiliados> asegAfiliadosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "afiliacionUbicacionesId")
     private List<AsegAfiliados> asegAfiliadosList1;
+    @OneToMany(mappedBy = "residenciaUbicacionId")
+    private List<AsegAfiliados> asegAfiliadosList2;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
     private List<Empresas> empresasList;
     @OneToMany(mappedBy = "ubicacionesId")
@@ -347,6 +349,15 @@ public class Ubicaciones implements Serializable {
 
     public void setAsegAfiliadosList1(List<AsegAfiliados> asegAfiliadosList1) {
         this.asegAfiliadosList1 = asegAfiliadosList1;
+    }
+
+    @XmlTransient
+    public List<AsegAfiliados> getAsegAfiliadosList2() {
+        return asegAfiliadosList2;
+    }
+
+    public void setAsegAfiliadosList2(List<AsegAfiliados> asegAfiliadosList2) {
+        this.asegAfiliadosList2 = asegAfiliadosList2;
     }
 
     @XmlTransient

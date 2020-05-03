@@ -43,6 +43,7 @@ import javax.xml.bind.annotation.XmlRootElement;
     , @NamedQuery(name = "AsegPortabilidades.findByDireccion", query = "SELECT a FROM AsegPortabilidades a WHERE a.direccion = :direccion")
     , @NamedQuery(name = "AsegPortabilidades.findByTelefonoContacto", query = "SELECT a FROM AsegPortabilidades a WHERE a.telefonoContacto = :telefonoContacto")
     , @NamedQuery(name = "AsegPortabilidades.findByTelefonoContacto2", query = "SELECT a FROM AsegPortabilidades a WHERE a.telefonoContacto2 = :telefonoContacto2")
+    , @NamedQuery(name = "AsegPortabilidades.findByCorreoElectronico", query = "SELECT a FROM AsegPortabilidades a WHERE a.correoElectronico = :correoElectronico")
     , @NamedQuery(name = "AsegPortabilidades.findByFechaSolicitudCancelacion", query = "SELECT a FROM AsegPortabilidades a WHERE a.fechaSolicitudCancelacion = :fechaSolicitudCancelacion")
     , @NamedQuery(name = "AsegPortabilidades.findByFechaCancelacion", query = "SELECT a FROM AsegPortabilidades a WHERE a.fechaCancelacion = :fechaCancelacion")
     , @NamedQuery(name = "AsegPortabilidades.findByUsuarioCancela", query = "SELECT a FROM AsegPortabilidades a WHERE a.usuarioCancela = :usuarioCancela")
@@ -93,6 +94,9 @@ public class AsegPortabilidades implements Serializable {
     @Size(max = 10)
     @Column(name = "telefono_contacto_2")
     private String telefonoContacto2;
+    @Size(max = 512)
+    @Column(name = "correo_electronico")
+    private String correoElectronico;
     @Lob
     @Size(max = 65535)
     @Column(name = "observacion_usuario")
@@ -238,6 +242,14 @@ public class AsegPortabilidades implements Serializable {
 
     public void setTelefonoContacto2(String telefonoContacto2) {
         this.telefonoContacto2 = telefonoContacto2;
+    }
+
+    public String getCorreoElectronico() {
+        return correoElectronico;
+    }
+
+    public void setCorreoElectronico(String correoElectronico) {
+        this.correoElectronico = correoElectronico;
     }
 
     public String getObservacionUsuario() {

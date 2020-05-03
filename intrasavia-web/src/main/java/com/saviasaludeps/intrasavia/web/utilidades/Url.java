@@ -467,13 +467,13 @@ public class Url {
     }
 
     public void auditoriaGuardar(Auditoria au) {
-        au.setUsuarioCrea(getConexion().getUsuario().getUsuario() + " (" + getConexion().getUsuario().getNombre() + ")");
+        au.setUsuarioCrea(getConexion().getUsuario().getUsuarioNombre());
         au.setTerminalCrea(getConexion().getIp());
         au.setFechaHoraCrea(new Date());
     }
 
     public void auditoriaModificar(Auditoria au) {
-        au.setUsuarioModifica(getConexion().getUsuario().getUsuario() + " (" + getConexion().getUsuario().getNombre() + ")");
+        au.setUsuarioModifica(getConexion().getUsuario().getUsuarioNombre());
         au.setTerminalModifica(getConexion().getIp());
         au.setFechaHoraModifica(new Date());
     }

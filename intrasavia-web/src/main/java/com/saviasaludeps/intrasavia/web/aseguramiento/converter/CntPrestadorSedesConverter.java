@@ -27,7 +27,7 @@ public class CntPrestadorSedesConverter implements Converter {
             try {
                 Map<String, Object> viewMap = FacesContext.getCurrentInstance().getViewRoot().getViewMap();
                 PortabilidadBean service = (PortabilidadBean) viewMap.get("portabilidadBean");
-                for(CntPrestadorSede _obj : service.getListCntPrestadorSedes()){
+                for(CntPrestadorSede _obj : service.getListaCntPrestadorSedes()){
                     if(Integer.parseInt(value) == _obj.getId()){
                         obj = _obj;
                         break;

@@ -30,6 +30,7 @@ public class AsegPortabilidad extends Auditoria {
     private String direccion;
     private String telefonoContacto;
     private String telefonoContacto2;
+    private String correoElectronico;
     private String observacionUsuario;
     private String observacionAseguramiento;
     private Date fechaSolicitudCancelacion;
@@ -54,18 +55,6 @@ public class AsegPortabilidad extends Auditoria {
 
     public AsegPortabilidad(Integer id) {
         this.id = id;
-    }
-
-    public AsegPortabilidad(Integer id, Date periodoInicial, Date periodoFinal, int origenSolicitud, int tipoPortabilidad, int estadoPortabilidad, String direccion, String telefonoContacto, String telefonoContacto2) {
-        this.id = id;
-        this.periodoInicial = periodoInicial;
-        this.periodoFinal = periodoFinal;
-        this.origenSolicitud = origenSolicitud;
-        this.tipoPortabilidad = tipoPortabilidad;
-        this.estadoPortabilidad = estadoPortabilidad;
-        this.direccion = direccion;
-        this.telefonoContacto = telefonoContacto;
-        this.telefonoContacto2 = telefonoContacto2;
     }
 
     public Integer getId() {
@@ -178,6 +167,14 @@ public class AsegPortabilidad extends Auditoria {
 
     public void setTelefonoContacto2(String telefonoContacto2) {
         this.telefonoContacto2 = telefonoContacto2;
+    }
+
+    public String getCorreoElectronico() {
+        return correoElectronico;
+    }
+
+    public void setCorreoElectronico(String correoElectronico) {
+        this.correoElectronico = correoElectronico;
     }
 
     public String getObservacionUsuario() {
@@ -318,7 +315,7 @@ public class AsegPortabilidad extends Auditoria {
 
     @Override
     public String toString() {
-        return "AsegPortabilidad{" + "id=" + id + ", periodoInicial=" + periodoInicial + ", periodoFinal=" + periodoFinal + ", origenSolicitud=" + origenSolicitud + ", tipoPortabilidad=" + tipoPortabilidad + ", estadoPortabilidad=" + estadoPortabilidad + ", direccion=" + direccion + ", telefonoContacto=" + telefonoContacto + ", telefonoContacto2=" + telefonoContacto2 + ", observacionUsuario=" + observacionUsuario + ", observacionAseguramiento=" + observacionAseguramiento + ", fechaSolicitudCancelacion=" + fechaSolicitudCancelacion + ", fechaCancelacion=" + fechaCancelacion + ", usuarioCancela=" + usuarioCancela + ", observacionCancelacion=" + observacionCancelacion + ", asegAfiliado=" + asegAfiliado + ", cntPrestadorSede=" + cntPrestadorSede + ", ubicacion=" + ubicacion + '}';
+        return "AsegPortabilidad{" + "id=" + id + ", periodoInicial=" + periodoInicial + ", periodoFinal=" + periodoFinal + ", origenSolicitud=" + origenSolicitud + ", tipoPortabilidad=" + tipoPortabilidad + ", estadoPortabilidad=" + estadoPortabilidad + ", direccion=" + direccion + ", telefonoContacto=" + telefonoContacto + ", telefonoContacto2=" + telefonoContacto2 + ", correoElectronico=" + correoElectronico + ", observacionUsuario=" + observacionUsuario + ", observacionAseguramiento=" + observacionAseguramiento + ", fechaSolicitudCancelacion=" + fechaSolicitudCancelacion + ", fechaCancelacion=" + fechaCancelacion + ", usuarioCancela=" + usuarioCancela + ", observacionCancelacion=" + observacionCancelacion + ", asegAfiliado=" + asegAfiliado + ", cntPrestadorSede=" + cntPrestadorSede + ", ubicacion=" + ubicacion + '}';
     }
 
 }

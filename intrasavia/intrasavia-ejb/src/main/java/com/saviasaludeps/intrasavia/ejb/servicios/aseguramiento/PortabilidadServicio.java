@@ -298,17 +298,21 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
     public static AsegPortabilidad castEntidadNegocio(AsegPortabilidades per) {
         AsegPortabilidad obj = new AsegPortabilidad();
         obj.setId(per.getId());
-        obj.setPeriodoInicial(per.getPeriodoInicial());
-        obj.setPeriodoFinal(per.getPeriodoFinal());
-        obj.setOrigenSolicitud(per.getOrigenSolicitud());
-        obj.setTipoPortabilidad(per.getTipoPortabilidad());
-        obj.setEstadoPortabilidad(per.getEstadoPortabilidad());
         if (per.getAsegAfiliadosId() != null) {
             obj.setAsegAfiliado(AfiliadoServicio.castEntidadNegocio(per.getAsegAfiliadosId()));
         }
+        obj.setTipoPortabilidad(per.getTipoPortabilidad());
+        obj.setOrigenSolicitud(per.getOrigenSolicitud());
+        obj.setPeriodoInicial(per.getPeriodoInicial());
+        obj.setPeriodoFinal(per.getPeriodoFinal());        
         if (per.getUbicacionesId() != null) {
             obj.setUbicacion(new Ubicacion(per.getUbicacionesId().getId()));
         }
+        obj.setDireccion(per.getDireccion());
+        obj.setTelefonoContacto(per.getTelefonoContacto());
+        obj.setTelefonoContacto2(per.getTelefonoContacto2());
+        obj.setCorreoElectronico(per.getCorreoElectronico());
+        obj.setObservacionUsuario(per.getObservacionUsuario());        
         if (per.getCntPrestadorSedesId() != null) {
             CntPrestador prestador = new CntPrestador(
                     per.getCntPrestadorSedesId().getCntPrestadoresId().getId(),
@@ -322,35 +326,51 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
                     )
             );
         }
+        obj.setEstadoPortabilidad(per.getEstadoPortabilidad());
+        obj.setObservacionAseguramiento(per.getObservacionAseguramiento());
+        obj.setFechaSolicitudCancelacion(per.getFechaSolicitudCancelacion());
+        obj.setFechaCancelacion(per.getFechaCancelacion());
+        obj.setUsuarioCancela(per.getUsuarioCancela());
+        obj.setObservacionCancelacion(per.getObservacionCancelacion());
+        //Auditoría
+        obj.setTerminalCrea(per.getTerminalCrea());
+        obj.setFechaHoraCrea(per.getFechaHoraCrea());
+        obj.setUsuarioCrea(per.getUsuarioCrea());
+        obj.setFechaHoraModifica(per.getFechaHoraModifica());
+        obj.setTerminalModifica(per.getTerminalModifica());
+        obj.setUsuarioModifica(per.getUsuarioModifica());
         return obj;
     }
 
     public static AsegPortabilidades castNegocioEntidad(AsegPortabilidad obj) {
         AsegPortabilidades per = new AsegPortabilidades();
         per.setId(obj.getId());
-        per.setDireccion(obj.getDireccion());
-        per.setObservacionAseguramiento(obj.getObservacionAseguramiento());
-        per.setObservacionUsuario(obj.getObservacionUsuario());
-        per.setPeriodoFinal(obj.getPeriodoFinal());
-        per.setPeriodoInicial(obj.getPeriodoInicial());
-        per.setOrigenSolicitud(obj.getOrigenSolicitud());
-        per.setTipoPortabilidad(obj.getTipoPortabilidad());
-        per.setEstadoPortabilidad(obj.getEstadoPortabilidad());
-        per.setTelefonoContacto(obj.getTelefonoContacto());
-        per.setTelefonoContacto2(obj.getTelefonoContacto2());
-        per.setFechaCancelacion(obj.getFechaCancelacion());
-        per.setUsuarioCancela(obj.getUsuarioCancela());
-        per.setObservacionCancelacion(obj.getObservacionCancelacion());
-        per.setFechaSolicitudCancelacion(obj.getFechaSolicitudCancelacion());
-        if (obj.getCntPrestadorSede() != null) {
-            per.setCntPrestadorSedesId(new CntPrestadorSedes(obj.getCntPrestadorSede().getId()));
-        }
         if (obj.getAsegAfiliado() != null) {
             per.setAsegAfiliadosId(new AsegAfiliados(obj.getAsegAfiliado().getId()));
         }
+        per.setTipoPortabilidad(obj.getTipoPortabilidad());
+        per.setOrigenSolicitud(obj.getOrigenSolicitud());
+        per.setPeriodoInicial(obj.getPeriodoInicial());
+        per.setPeriodoFinal(obj.getPeriodoFinal());
         if (obj.getUbicacion() != null) {
             per.setUbicacionesId(new Ubicaciones(obj.getUbicacion().getId()));
         }
+        per.setDireccion(obj.getDireccion());
+        per.setTelefonoContacto(obj.getTelefonoContacto());
+        per.setTelefonoContacto2(obj.getTelefonoContacto2());
+        per.setCorreoElectronico(obj.getCorreoElectronico());
+        per.setObservacionUsuario(obj.getObservacionUsuario());        
+        
+        if (obj.getCntPrestadorSede() != null) {
+            per.setCntPrestadorSedesId(new CntPrestadorSedes(obj.getCntPrestadorSede().getId()));
+        }
+        per.setEstadoPortabilidad(obj.getEstadoPortabilidad());
+        per.setObservacionAseguramiento(obj.getObservacionAseguramiento());
+        per.setFechaSolicitudCancelacion(obj.getFechaSolicitudCancelacion());
+        per.setFechaCancelacion(obj.getFechaCancelacion());
+        per.setUsuarioCancela(obj.getUsuarioCancela());
+        per.setObservacionCancelacion(obj.getObservacionCancelacion());
+        //Audotiría
         per.setTerminalCrea(obj.getTerminalCrea());
         per.setFechaHoraCrea(obj.getFechaHoraCrea());
         per.setUsuarioCrea(obj.getUsuarioCrea());

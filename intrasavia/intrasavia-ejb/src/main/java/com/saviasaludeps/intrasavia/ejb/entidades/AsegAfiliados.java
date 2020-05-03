@@ -166,7 +166,7 @@ public class AsegAfiliados implements Serializable {
     private String numeroDocumento;
     @Column(name = "mae_tipo_documento_cf_id")
     private Integer maeTipoDocumentoCfId;
-    @Size(max = 16)
+    @Size(max = 32)
     @Column(name = "numero_documento_cf")
     private String numeroDocumentoCf;
     @Basic(optional = false)
@@ -227,7 +227,7 @@ public class AsegAfiliados implements Serializable {
     @Size(min = 1, max = 512)
     @Column(name = "direccion_residencia")
     private String direccionResidencia;
-    @Size(max = 16)
+    @Size(max = 64)
     @Column(name = "barrio")
     private String barrio;
     @Basic(optional = false)
@@ -243,7 +243,7 @@ public class AsegAfiliados implements Serializable {
     // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
     @Column(name = "puntaje_sisben")
     private BigDecimal puntajeSisben;
-    @Size(max = 16)
+    @Size(max = 32)
     @Column(name = "ficha_sisben")
     private String fichaSisben;
     @Column(name = "fecha_sisben")
@@ -264,7 +264,7 @@ public class AsegAfiliados implements Serializable {
     @NotNull
     @Column(name = "discapacidad")
     private boolean discapacidad;
-    @Size(max = 8)
+    @Size(max = 16)
     @Column(name = "tipo_discapacidad")
     private String tipoDiscapacidad;
     @Size(max = 8)
@@ -284,7 +284,7 @@ public class AsegAfiliados implements Serializable {
     private Boolean victima;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 8)
+    @Size(min = 1, max = 32)
     @Column(name = "etnia")
     private String etnia;
     @Basic(optional = false)
@@ -367,6 +367,9 @@ public class AsegAfiliados implements Serializable {
     @JoinColumn(name = "afiliacion_ubicaciones_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Ubicaciones afiliacionUbicacionesId;
+    @JoinColumn(name = "residencia_ubicacion_id", referencedColumnName = "id")
+    @ManyToOne
+    private Ubicaciones residenciaUbicacionId;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
     private List<AsegTraslados> asegTrasladosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
@@ -1004,6 +1007,14 @@ public class AsegAfiliados implements Serializable {
 
     public void setAfiliacionUbicacionesId(Ubicaciones afiliacionUbicacionesId) {
         this.afiliacionUbicacionesId = afiliacionUbicacionesId;
+    }
+
+    public Ubicaciones getResidenciaUbicacionId() {
+        return residenciaUbicacionId;
+    }
+
+    public void setResidenciaUbicacionId(Ubicaciones residenciaUbicacionId) {
+        this.residenciaUbicacionId = residenciaUbicacionId;
     }
 
     @XmlTransient
