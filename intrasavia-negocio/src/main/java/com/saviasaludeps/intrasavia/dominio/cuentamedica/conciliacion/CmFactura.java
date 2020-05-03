@@ -40,6 +40,10 @@ public class CmFactura extends Auditoria {
     private String usuarioGestiona;
     private Empresa empresa;
     private CntPrestador CntPrestador;
+    private BigDecimal valorPagadoEPS;
+    private BigDecimal porcentajePagadoEPS;
+    private BigDecimal valorAceptadoIPS;
+    private BigDecimal porcentajeAceptadoIPS;
     
     public static final int ID_PRESTADOR_DEFECTO = 1;
     
@@ -252,6 +256,40 @@ public class CmFactura extends Auditoria {
     public void setCntPrestador(CntPrestador CntPrestador) {
         this.CntPrestador = CntPrestador;
     }
+
+    public BigDecimal getValorPagadoEPS() {
+        return valorPagadoEPS;
+    }
+
+    public void setValorPagadoEPS(BigDecimal valorPagadoEPS) {
+        this.valorPagadoEPS = valorPagadoEPS;
+    }
+
+    public BigDecimal getPorcentajePagadoEPS() {
+        return porcentajePagadoEPS;
+    }
+
+    public void setPorcentajePagadoEPS(BigDecimal porcentajePagadoEPS) {
+        this.porcentajePagadoEPS = porcentajePagadoEPS;
+    }
+
+    public BigDecimal getValorAceptadoIPS() {
+        return valorAceptadoIPS;
+    }
+
+    public void setValorAceptadoIPS(BigDecimal valorAceptadoIPS) {
+        this.valorAceptadoIPS = valorAceptadoIPS;
+    }
+
+    public BigDecimal getPorcentajeAceptadoIPS() {
+        return porcentajeAceptadoIPS;
+    }
+
+    public void setPorcentajeAceptadoIPS(BigDecimal porcentajeAceptadoIPS) {
+        this.porcentajeAceptadoIPS = porcentajeAceptadoIPS;
+    }
+    
+    
     
     @Override
     public int hashCode() {
