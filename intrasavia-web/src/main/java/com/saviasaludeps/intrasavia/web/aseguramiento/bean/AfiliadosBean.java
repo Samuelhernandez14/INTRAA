@@ -1803,10 +1803,10 @@ public class AfiliadosBean extends Url {
     
     public void crearAdjunto() {
         super.setAccion(ACCION_ADICIONAL_2);
-        super.setAccion(ACCION_CREAR);
+        super.setDoAccion(ACCION_CREAR);
         getAfiliadosServicio().Accion(this);
-//        RequestContext.getCurrentInstance().reset("frmCrearAdjunto:panelCrearAdjunto");
-//        RequestContext.getCurrentInstance().update("frmCrearAdjunto:panelCrearAdjunto");
+        RequestContext.getCurrentInstance().reset("frmCrearAdjunto:panelCrearAdjunto");
+        RequestContext.getCurrentInstance().update("frmCrearAdjunto:panelCrearAdjunto");
         RequestContext.getCurrentInstance().execute("PF('dialogoCrearAdjunto').show()");
         procesoFinal();
     }
