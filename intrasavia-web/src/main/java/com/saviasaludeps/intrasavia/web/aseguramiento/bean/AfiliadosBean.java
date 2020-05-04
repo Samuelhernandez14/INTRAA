@@ -1870,80 +1870,47 @@ public class AfiliadosBean extends Url {
         }
         return streamedContent;
     }
-
-    /**
-     * @param archivo the archivo to set
-     */
+    
     public void setArchivo(UploadedFile archivo) {
         this.archivo = archivo;
     }
-
-    /**
-     * @return the listaArchivos
-     */
+    
     public List<AsegAdjunto> getListaArchivos() {
         return listaArchivos;
     }
-
-    /**
-     * @param listaArchivos the listaArchivos to set
-     */
+    
     public void setListaArchivos(List<AsegAdjunto> listaArchivos) {
         this.listaArchivos = listaArchivos;
     }
-
-    /**
-     * @return the tipoArchivo
-     */
+    
     public int getTipoArchivo() {
         return tipoArchivo;
     }
-
-    /**
-     * @param tipoArchivo the tipoArchivo to set
-     */
+    
     public void setTipoArchivo(int tipoArchivo) {
         this.tipoArchivo = tipoArchivo;
     }
-
-    /**
-     * @return the fechaNovedad
-     */
+    
     public Date getFechaNovedad() {
         return fechaNovedad;
     }
-
-    /**
-     * @param fechaNovedad the fechaNovedad to set
-     */
+    
     public void setFechaNovedad(Date fechaNovedad) {
         this.fechaNovedad = fechaNovedad;
     }
-
-    /**
-     * @return the listaRadicadoAfiliado
-     */
+    
     public List<AsegRadicadoNovedad> getListaRadicadoAfiliado() {
         return listaRadicadoAfiliado;
     }
-
-    /**
-     * @param listaRadicadoAfiliado the listaRadicadoAfiliado to set
-     */
+    
     public void setListaRadicadoAfiliado(List<AsegRadicadoNovedad> listaRadicadoAfiliado) {
         this.listaRadicadoAfiliado = listaRadicadoAfiliado;
     }
-
-    /**
-     * @return the objetoRadicado
-     */
+    
     public AsegRadicadoNovedad getObjetoRadicado() {
         return objetoRadicado;
     }
-
-    /**
-     * @param objetoRadicado the objetoRadicado to set
-     */
+    
     public void setObjetoRadicado(AsegRadicadoNovedad objetoRadicado) {
         this.objetoRadicado = objetoRadicado;
     }
@@ -1964,7 +1931,6 @@ public class AfiliadosBean extends Url {
         this.listaReporte016 = listaReporte016;
     }
     
-    
     public StreamedContent generarReporte016(String id) {
         StreamedContent streamedContent2;
         try {
@@ -1972,20 +1938,16 @@ public class AfiliadosBean extends Url {
             super.setAccion(ACCION_ADICIONAL_3);
             getAfiliadosServicio().Accion(this);
             listaReporte016 = new ArrayList();
-            listaReporte016.add(getReporte());
-            
+            listaReporte016.add(getReporte());            
             //Estrucutra de JasperReport
             InputStream is = getClass().getResourceAsStream("/reportes/encuesta_derechos_deberes.jasper");
-            JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReporte016);
-            
+            JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReporte016);            
             Map parameters = new HashMap();
-            parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO")); 
-            
+            parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO"));            
             byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, beanColDataSource);
             InputStream stream = new ByteArrayInputStream(bytes);
             stream.mark(0); //remember to this position!
-            streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");
-            
+            streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");            
         } catch (JRException ex) {
             streamedContent2 = null;
             System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
