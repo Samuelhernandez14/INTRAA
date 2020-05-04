@@ -28,7 +28,6 @@
                              scrollable="true"
                              scrollWidth="100%"
                              rowKey="#{obj.id}" reflow="true">
-
                     <p:column width="80" style="text-align: center;">
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
@@ -44,18 +43,16 @@
                             <p:fileDownload value="#{afiliadosBean.generarReporte016(obj.id)}" />
                         </p:commandButton>
                     </p:column>
-
-                    <p:column width="120" headerText="Estado Afiliación" filterBy="#{obj.maeEstadoAfiliacionId}">
+                    <p:column headerText="Estado Afiliación" filterBy="#{obj.maeEstadoAfiliacion}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{afiliadosBean.listaEstadosAfiliacion}" var="tipo" itemValue="#{tipo.id}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
                             </p:selectOneMenu>
                         </f:facet>
-                        <h:outputText value="#{afiliadosBean.getEstadoAfiliacion(obj.maeEstadoAfiliacionId)}" title="#{afiliadosBean.getEstadoAfiliacion(obj.maeEstadoAfiliacionId)}"/>
+                        <h:outputText value="#{afiliadosBean.getEstadoAfiliacion(obj.maeEstadoAfiliacion)}" title="#{afiliadosBean.getEstadoAfiliacion(obj.maeEstadoAfiliacion)}"/>
                     </p:column>
-
-                    <p:column width="120" headerText="Regimén Afiliación" filterBy="#{obj.regimen}">
+                    <p:column headerText="Regimén Afiliación" filterBy="#{obj.regimen}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
@@ -65,8 +62,7 @@
                         </f:facet>
                         <h:outputText value="#{afiliadosBean.getRegimen(obj.regimen)} " title="#{afiliadosBean.getRegimen(obj.regimen)}"/>
                     </p:column>
-
-                    <p:column width="120" headerText="Contrato" sortBy="#{obj.idAfiliado}" filterBy="#{obj.idAfiliado}">
+                    <p:column headerText="Contrato" sortBy="#{obj.idAfiliado}" filterBy="#{obj.idAfiliado}">
                         <f:facet name="filter">
                             <p:inputText label="Contrato" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
@@ -75,19 +71,16 @@
                         </f:facet>
                         <h:outputText value="#{obj.idAfiliado} " title="#{obj.idAfiliado}"/>
                     </p:column>
-
-                    <p:column width="200" headerText="Tipo Documento" filterBy="#{obj.maeTipoDocumentoId}">
+                    <p:column headerText="Tipo Documento" filterBy="#{obj.maeTipoDocumento}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{afiliadosBean.listaTiposDocumento}" var="tipo" itemValue="#{tipo.id}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
                             </p:selectOneMenu>
                         </f:facet>
-                        <h:outputText value="#{afiliadosBean.getTipoDocumento(obj.maeTipoDocumentoId)}" title="#{afiliadosBean.getTipoDocumento(obj.maeTipoDocumentoId)}"/>
+                        <h:outputText value="#{afiliadosBean.getTipoDocumento(obj.maeTipoDocumento)}" title="#{afiliadosBean.getTipoDocumento(obj.maeTipoDocumento)}"/>
                     </p:column>
-
-
-                    <p:column width="200" headerText="Documento" sortBy="#{obj.numeroDocumento}" filterBy="#{obj.numeroDocumento}">
+                    <p:column headerText="Documento" sortBy="#{obj.numeroDocumento}" filterBy="#{obj.numeroDocumento}">
                         <f:facet name="filter">
                             <p:inputText label="Documento" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
@@ -96,8 +89,7 @@
                         </f:facet>
                         <h:outputText value="#{obj.numeroDocumento}" title="#{obj.numeroDocumento}"/>
                     </p:column>
-
-                    <p:column width="120" headerText="Primer Nombre" sortBy="#{obj.primerNombre}" filterBy="#{obj.primerNombre}">
+                    <p:column headerText="Primer Nombre" sortBy="#{obj.primerNombre}" filterBy="#{obj.primerNombre}">
                         <f:facet name="filter">
                             <p:inputText label="Primer Nombre" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
@@ -106,8 +98,7 @@
                         </f:facet>
                         <h:outputText value="#{obj.primerNombre} " title="#{obj.primerNombre}"/>
                     </p:column>
-                    
-                    <p:column width="120" headerText="Segundo Nombre" sortBy="#{obj.segundoNombre}" filterBy="#{obj.segundoNombre}">
+                    <p:column headerText="Segundo Nombre" sortBy="#{obj.segundoNombre}" filterBy="#{obj.segundoNombre}">
                         <f:facet name="filter">
                             <p:inputText label="Segundo Nombre" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
@@ -116,8 +107,7 @@
                         </f:facet>
                         <h:outputText value="#{obj.segundoNombre} " title="#{obj.segundoNombre}"/>
                     </p:column>
-                    
-                    <p:column width="120" headerText="Primer Apellido" sortBy="#{obj.primerApellido}" filterBy="#{obj.primerApellido}">
+                    <p:column headerText="Primer Apellido" sortBy="#{obj.primerApellido}" filterBy="#{obj.primerApellido}">
                         <f:facet name="filter">
                             <p:inputText label="Primer Apellido" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
@@ -126,8 +116,7 @@
                         </f:facet>
                         <h:outputText value="#{obj.primerApellido} " title="#{obj.primerApellido}"/>
                     </p:column>
-
-                    <p:column width="120" headerText="Segundo Apellido" sortBy="#{obj.segundoApellido}" filterBy="#{obj.segundoApellido}">
+                    <p:column headerText="Segundo Apellido" sortBy="#{obj.segundoApellido}" filterBy="#{obj.segundoApellido}">
                         <f:facet name="filter">
                             <p:inputText label="Segundo Apellido" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
@@ -136,8 +125,7 @@
                         </f:facet>
                         <h:outputText value="#{obj.segundoApellido} " title="#{obj.segundoApellido}"/>
                     </p:column>
-                    
-                    <p:column width="120" headerText="Género"  filterBy="#{obj.genero}">
+                    <p:column headerText="Género"  filterBy="#{obj.genero}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
@@ -146,36 +134,33 @@
                         </f:facet>
                         <h:outputText value="#{afiliadosBean.getTipoGenero(obj.genero)}" title="#{afiliadosBean.getTipoGenero(obj.genero)}"/>
                     </p:column>
-                    
-                    <p:column width="120" headerText="Fecha de Nacimiento" sortBy="#{obj.fechaNacimiento}" >
+                    <p:column headerText="Fecha de Nacimiento" sortBy="#{obj.fechaNacimiento}" >
                         <h:outputText value="#{obj.fechaNacimiento}" >
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                         </h:outputText>
                     </p:column>
-
-                    <p:column width="120" headerText="Municipio Afiliación" sortBy="#{obj.afiliacionUbicacionesId.nombre}" filterBy="#{obj.afiliacionUbicacionesId.nombre}">
+                    <p:column headerText="Municipio Afiliación" filterBy="#{obj.afiliacionUbicacion.nombre}">
                         <f:facet name="filter">
                             <p:inputText label="Municipio Afiliación" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
                                         return false;
                                     }"  onchange="PF('tablaWidget').filter()" />
                         </f:facet>
-                        <h:outputText value="#{obj.afiliacionUbicacionesId.nombre}" title="#{obj.afiliacionUbicacionesId.nombre}"/>
+                        <h:outputText value="#{obj.afiliacionUbicacion.nombre}" title="#{obj.afiliacionUbicacion.nombre}"/>
                     </p:column>
-                    
-                    <p:column width="120" headerText="Nivel Sisbén" filterBy="#{obj.nivelSisben}">
+                    <p:column headerText="Nivel Sisbén" filterBy="#{obj.nivelSisben}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItem itemLabel="Nivel 1" itemValue="1"  />
                                 <f:selectItem itemLabel="Nivel 2" itemValue="2" />
+                                <f:selectItem itemLabel="Nivel 3" itemValue="3" />
                                 <f:selectItem itemLabel="No Aplica" itemValue="N" />
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{afiliadosBean.getNivelSisben(obj.nivelSisben)}" title="#{afiliadosBean.getNivelSisben(obj.nivelSisben)}"/>
                     </p:column>
-
-                    <p:column width="120" headerText="Rango Cotización" filterBy="#{obj.categoriaIbc}">
+                    <p:column headerText="Rango Cotización" filterBy="#{obj.categoriaIbc}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
@@ -186,56 +171,48 @@
                         </f:facet>
                         <h:outputText value="#{afiliadosBean.getCategoriaIbc(obj.categoriaIbc)}" title="#{afiliadosBean.getCategoriaIbc(obj.categoriaIbc)}"/>
                     </p:column>
-                    
-                    <p:column width="120" headerText="Fecha de Afiliación EPS" sortBy="#{obj.fechaAfiliacionEps}">
+                    <p:column headerText="Fecha de Afiliación EPS" sortBy="#{obj.fechaAfiliacionEps}">
                         <h:outputText value="#{obj.fechaAfiliacionEps}" >
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                         </h:outputText>
                     </p:column>
-                    
-                    <p:column width="120" headerText="Fecha de Retiro" sortBy="#{obj.fechaEgresoEps}">
+                    <p:column headerText="Fecha de Retiro" sortBy="#{obj.fechaEgresoEps}">
                         <h:outputText value="#{obj.fechaEgresoEps}" >
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                         </h:outputText>
                     </p:column>
-                    
-                    <p:column width="120" headerText="Modelo Contrato" filterBy="#{obj.modeloLiquidacion}">
+                    <p:column headerText="Modelo Contrato" filterBy="#{obj.modeloLiquidacion}">
                         <f:facet name="filter">
-                        <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItem itemLabel="CAPITA" itemValue="0"  />
                                 <f:selectItem itemLabel="EVENTO" itemValue="1" />
-                        </p:selectOneMenu>
+                            </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{afiliadosBean.getModeloLiquidacion(obj.modeloLiquidacion)}" title="#{afiliadosBean.getModeloLiquidacion(obj.modeloLiquidacion)}"/>
                     </p:column>
-                    
-                    <p:column width="120" headerText="IPS Capitación" sortBy="#{obj.primariaPrestadorSedesId.nombreSede}" filterBy="#{obj.primariaPrestadorSedesId.nombreSede}">
+                    <p:column headerText="IPS Capitación" filterBy="#{obj.primariaPrestadorSede.nombreSede}">
                         <f:facet name="filter">
                             <p:inputText label="IPS Capitación" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
                                         return false;
                                     }"  onchange="PF('tablaWidget').filter()" />
                         </f:facet>
-                        <h:outputText value="#{obj.primariaPrestadorSedesId.nombreSede}" title="#{obj.primariaPrestadorSedesId.nombreSede}"/>
+                        <h:outputText value="#{obj.primariaPrestadorSede.nombreSede}" title="#{obj.primariaPrestadorSede.nombreSede}"/>
                     </p:column>
-                    
-
                 </p:dataTable>
                 <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
                     <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
                     <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
                 </p:confirmDialog>
             </h:form>
-            
-            <!-- SECCION VER -->
-            
-            <p:dialog header="Detalle Afiliado" widgetVar="dialogoVer" appendTo="@(body)" width="60%" modal="true">
+
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" width="80%"  modal="true">
                 <p:scrollPanel mode="native" style="height:500px"> 
                     <h:form id="frmVer">
                         <p:panelGrid id="panelVer1" style="width:98%;margin:5px 5px">
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Datos Personales</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>
@@ -245,7 +222,7 @@
                                     <p:outputLabel value="Tipo Documento" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{afiliadosBean.getTipoDocumento(afiliadosBean.objeto.maeTipoDocumentoId)}" />
+                                    <p:outputLabel value="#{afiliadosBean.getTipoDocumento(afiliadosBean.objeto.maeTipoDocumento)}" />
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Número Documento" />
@@ -260,7 +237,7 @@
                                 </p:column>
                                 <p:column>   
                                     <p:outputLabel value="#{afiliadosBean.objeto.fechaExpedicionCedula}" >
-                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                     </p:outputLabel>
                                 </p:column>
                             </p:row>
@@ -298,7 +275,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{afiliadosBean.objeto.fechaNacimiento}" >
-                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                     </p:outputLabel>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -321,7 +298,7 @@
                                     <p:outputLabel value="Origen Afiliado" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{afiliadosBean.getOrigenAfiliado(afiliadosBean.objeto.maeOrigenAfiliadoId)}" />
+                                    <p:outputLabel value="#{afiliadosBean.getOrigenAfiliado(afiliadosBean.objeto.maeOrigenAfiliado)}" />
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Tipo Afiliado"  />
@@ -337,7 +314,7 @@
                                     <p:outputLabel value="Tipo Documento CF"  />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{afiliadosBean.getTipoDocumento(afiliadosBean.objeto.maeTipoDocumentoCfId)}" />
+                                    <p:outputLabel value="#{afiliadosBean.getTipoDocumento(afiliadosBean.objeto.maeTipoDocumentoCf)}" />
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Número Documento CF" />
@@ -347,7 +324,7 @@
                                 </p:column>
                             </p:row>
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Datos Afiliación</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>
@@ -358,7 +335,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{afiliadosBean.objeto.fechaAfiliacionSgsss}" >
-                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                     </p:outputLabel>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -366,12 +343,12 @@
                                 </p:column>
                                 <p:column>   
                                     <p:outputLabel value="#{afiliadosBean.objeto.fechaAfiliacionEps}" >
-                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                     </p:outputLabel>
                                 </p:column>
                             </p:row>
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Georeferenciación</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>
@@ -381,7 +358,7 @@
                                     <p:outputLabel value="Municipio Afiliación" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{afiliadosBean.objeto.afiliacionUbicacionesId.nombre}"/>
+                                    <p:outputLabel value="#{afiliadosBean.objeto.afiliacionUbicacion.nombre}"/>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Dirección"/>
@@ -435,7 +412,7 @@
 
                             <!-- FALTA IPS ATENCIÓN PRIMARIA-->
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>IPS Atención Primaria</b>
                                     <hr color="#0F6ED3" size="3" />
                                 </p:column>
@@ -445,12 +422,12 @@
                                     <p:outputLabel value="Sede IPS Primaria"  />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{afiliadosBean.objeto.primariaPrestadorSedesId.nombreSede}"/>
+                                    <p:outputLabel value="#{afiliadosBean.objeto.primariaPrestadorSede.nombreSede}"/>
                                 </p:column>
                             </p:row>
                             <!-- DATOS SOCIOECONOMICOS-->
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Datos Socioeconómicos</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>    
@@ -460,7 +437,7 @@
                                     <p:outputLabel value="Grupo Poblacional" />
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{afiliadosBean.getGrupoPoblacional(afiliadosBean.objeto.maeGrupoPoblacionalId)}"/>
+                                    <p:outputLabel value="#{afiliadosBean.getGrupoPoblacional(afiliadosBean.objeto.maeGrupoPoblacional)}"/>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Grupo Etnico" />
@@ -495,7 +472,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{afiliadosBean.objeto.fechaSisben}" >
-                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                     </p:outputLabel>
                                 </p:column>
                             </p:row>
@@ -513,23 +490,23 @@
                                     <p:outputLabel value="#{afiliadosBean.getTipoDiscapacidad(afiliadosBean.objeto.tipoDiscapacidad)}"/>
                                 </p:column>
                             </p:row>
-                            
+
                         </p:panelGrid>
                         <p:panelGrid id="panelVer2" style="width:98%;height:auto; border:1px" columns="7">
                             <p:row>
                                 <p:column style="width:50%">
                                     <p:panel header="Grupo Familiar Afiliado" toggleable="true" style="height:auto; position:upper;">
                                         <p:scrollPanel mode="native">                                    
-                                        <!-- Sección Grupo Familiar Afiliado -->
+                                            <!-- Sección Grupo Familiar Afiliado -->
                                             <p:dataTable var="objGrupoFamiliar" value="#{afiliadosBean.listaGrupoFamiliarAfiliado}" paginator="false"
-                                                        emptyMessage="No se encontraron registros"
-                                                        widgetVar="tablaWidgetGF"
-                                                        style="font-size:11px;"
-                                                        scrollable="true"
-                                                        scrollWidth="100%"
-                                                        rowKey="#{objGrupoFamiliar.id}" >
+                                                         emptyMessage="No se encontraron registros"
+                                                         widgetVar="tablaWidgetGF"
+                                                         style="font-size:11px;"
+                                                         scrollable="true"
+                                                         scrollWidth="100%"
+                                                         rowKey="#{objGrupoFamiliar.id}" >
                                                 <p:column headerText="Tipo Documento">                        
-                                                    <h:outputText value="#{afiliadosBean.getTipoDocumento(objGrupoFamiliar.maeTipoDocumentoId)}"/>
+                                                    <h:outputText value="#{afiliadosBean.getTipoDocumento(objGrupoFamiliar.maeTipoDocumento)}"/>
                                                 </p:column>
                                                 <p:column headerText="Número Documento">
                                                     <h:outputText value="#{objGrupoFamiliar.numeroDocumento}"/>
@@ -544,7 +521,7 @@
                                                     <h:outputText value="#{afiliadosBean.getParentescoCotizante(objGrupoFamiliar.parentescoCotizante)}"/>
                                                 </p:column>
                                                 <p:column headerText="Estado Afiliado">
-                                                    <h:outputText value="#{afiliadosBean.getEstadoAfiliacion(objGrupoFamiliar.maeEstadoAfiliacionId)}"/>
+                                                    <h:outputText value="#{afiliadosBean.getEstadoAfiliacion(objGrupoFamiliar.maeEstadoAfiliacion)}"/>
                                                 </p:column>
                                                 <p:column headerText="Regimén">
                                                     <h:outputText value="#{afiliadosBean.getRegimen(objGrupoFamiliar.regimen)}"/>
@@ -562,12 +539,12 @@
                                         <p:scrollPanel mode="native">
                                             <!-- Sección Portabilidad Afiliado -->
                                             <p:dataTable var="objPortabilidad" value="#{afiliadosBean.listaPortabilidadAfiliado}" paginator="false"
-                                                        emptyMessage="No se encontraron registros"
-                                                        widgetVar="tablaWidgetPortabilidad"
-                                                        style="font-size:11px;"
-                                                        scrollable="true"
-                                                        scrollWidth="100%"
-                                                        rowKey="#{objPortabilidad.id}" >
+                                                         emptyMessage="No se encontraron registros"
+                                                         widgetVar="tablaWidgetPortabilidad"
+                                                         style="font-size:11px;"
+                                                         scrollable="true"
+                                                         scrollWidth="100%"
+                                                         rowKey="#{objPortabilidad.id}" >
                                                 <p:column headerText="Portabilidad #">                        
                                                     <h:outputText value="#{objPortabilidad.id}"/>
                                                 </p:column>
@@ -588,10 +565,10 @@
                                                     <h:outputText value="#{objPortabilidad.tipoPortabilidad}"/>
                                                 </p:column>
                                                 <p:column headerText="Municipio Portabilidad">
-                                                    <h:outputText value="#{objPortabilidad.ubicacionesId.nombre}"/>
+                                                    <h:outputText value="#{objPortabilidad.ubicacion.nombre}"/>
                                                 </p:column>
                                                 <p:column headerText="IPS Portabilidad">
-                                                    <h:outputText value="#{objPortabilidad.cntPrestadorSedesId.nombreSede}"/>
+                                                    <h:outputText value="#{objPortabilidad.cntPrestadorSede.nombreSede}"/>
                                                 </p:column>
                                             </p:dataTable>
                                         </p:scrollPanel>
@@ -610,19 +587,19 @@
                                 </p:row>
                             </f:facet>
                         </p:panelGrid>
-                            <!-- tener en cuenta el tema de la encuesta, cómo debe ejecutarse -->
+                        <!-- tener en cuenta el tema de la encuesta, cómo debe ejecutarse -->
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-            
+
             <!-- SECCION CREAR -->
-            
-            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" width="60%" modal="true">
+
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" width="80%" modal="true">
                 <p:scrollPanel mode="native" style="height:500px"> 
                     <h:form id="frmCrear">
                         <p:panelGrid id="panelCrear1" style="width:98%;margin:5px 5px">
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Datos Personales</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>
@@ -632,7 +609,7 @@
                                     <p:outputLabel value="Tipo Documento" for="tipoDocumento" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" required="true" value="#{afiliadosBean.objeto.maeTipoDocumentoId}" 
+                                    <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" required="true" value="#{afiliadosBean.objeto.maeTipoDocumento}" 
                                                      effect="fold" editable="fase" style="width: 170px;" requiredMessage="Tipo Documento : Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaTiposDocumento}" var="TIPO_DOCUMENTO" itemValue="#{TIPO_DOCUMENTO.id}" itemLabel="#{TIPO_DOCUMENTO.nombre}" itemDescription="#{TIPO_DOCUMENTO.descripcion}" />
@@ -648,7 +625,7 @@
                                         <p:keyFilter regEx="/[\d\.]/"/>  
                                         <p:ajax event="blur" listener="#{afiliadosBean.validarAfiliadoExistente()}" update="panelCrear1"/>
                                     </p:inputText>
-                                    
+
                                 </p:column>
                             </p:row>
                             <p:row>
@@ -755,7 +732,7 @@
                                     <p:outputLabel value="Origen Afiliado" for="origenAfiliado" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="origenAfiliado" label="Origen Afiliado" required="true" value="#{afiliadosBean.objeto.maeOrigenAfiliadoId}" 
+                                    <p:selectOneMenu id="origenAfiliado" label="Origen Afiliado" required="true" value="#{afiliadosBean.objeto.maeOrigenAfiliado}" 
                                                      effect="fold" editable="fase" style="width: 170px;" requiredMessage="Origen Afiliado : Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaOrigenAfiliado}" var="TIPO_ORIGENAF" itemValue="#{TIPO_ORIGENAF.id}" itemLabel="#{TIPO_ORIGENAF.nombre}" itemDescription="#{TIPO_ORIGENAF.descripcion}" />
@@ -782,7 +759,7 @@
                                     <p:outputLabel value="Tipo Documento CF" for="tipoDocumentoCF" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="tipoDocumentoCF" label="Tipo Documento CF" required="false" value="#{afiliadosBean.objeto.maeTipoDocumentoCfId}" 
+                                    <p:selectOneMenu id="tipoDocumentoCF" label="Tipo Documento CF" required="false" value="#{afiliadosBean.objeto.maeTipoDocumentoCf}" 
                                                      effect="fold" editable="fase" style="width: 170px;" disabled="#{afiliadosBean.beneficiario}" >
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaTiposDocumento}" var="TIPO_DOCUMENTOCF" itemValue="#{TIPO_DOCUMENTOCF.id}" itemLabel="#{TIPO_DOCUMENTOCF.nombre}" itemDescription="#{TIPO_DOCUMENTOCF.descripcion}" />
@@ -811,7 +788,7 @@
                         <p:panelGrid id="panelCrear8" style="width:98%;margin:5px 5px">
                             <!-- Formulario en BDUA  -->
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Registrado en BDUA</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>
@@ -824,7 +801,7 @@
                                     <p:selectBooleanCheckbox id="registraBDUA" value="#{afiliadosBean.objeto.registroBdua}" itemLabel="Si">
                                         <p:ajax event="change" update="panelCrear8"/>
                                     </p:selectBooleanCheckbox>
-                                    
+
                                 </p:column>
                             </p:row>
                             <!-- CAMPOS QUE DEBEN APARECER CUANDO SE SELECCIONE EL BOTÓN DE SI-->
@@ -903,7 +880,7 @@
                         </p:panelGrid>
                         <p:panelGrid id="panelCrear9" style="width:98%;margin:5px 5px">
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Datos Afiliación</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>
@@ -931,7 +908,7 @@
                         </p:panelGrid>
                         <p:panelGrid id="panelCrear3" style="width:98%;margin:5px 5px">
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Georeferenciación</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>
@@ -943,16 +920,16 @@
                                 </p:column>
 
                                 <p:column>
-                                    <p:autoComplete id="municipioAfiliacion" dropdown="false" value="#{afiliadosBean.objeto.afiliacionUbicacionesId}" completeMethod="#{afiliadosBean.completarUbicacion}"
-                                            var="ubica" itemLabel="#{afiliadosBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterAfiliado" forceSelection="true" size="30" required="false" > 
+                                    <p:autoComplete id="municipioAfiliacion" dropdown="false" value="#{afiliadosBean.objeto.afiliacionUbicacion}" completeMethod="#{afiliadosBean.completarUbicacion}"
+                                                    var="ubica" itemLabel="#{afiliadosBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterAfiliado" forceSelection="true" size="30" required="false" > 
                                         <p:ajax event="change" update="sedeIpsPrimaria"/>
                                     </p:autoComplete>
                                 </p:column>
 
                                 <p:column styleClass="ui-widget-header">
                                     <!-- <p:outputLabel value="Dirección" for="direccion" /> -->
-                                     <!-- <p:remoteCommand name="rc" update="direccion" action="# {afiliadosBean.verDireccion()}" /> -->
-                                     <p:commandButton process="@this,direccion" title="Dirección*" action="#{afiliadosBean.verDireccion()}" value="Dirección"/>
+                                    <!-- <p:remoteCommand name="rc" update="direccion" action="# {afiliadosBean.verDireccion()}" /> -->
+                                    <p:commandButton process="@this,direccion" title="Dirección*" action="#{afiliadosBean.verDireccion()}" value="Dirección"/>
                                 </p:column>
                                 <p:column>
                                     <!-- PENDIENTE cambiar dirección por el botón que abriráel popup de dirección -->
@@ -1000,7 +977,6 @@
                                 <p:column>
                                     <p:inputText id="email" label="Email" value="#{afiliadosBean.objeto.email}" 
                                                  size="30" maxlength="64" required="false" >
-                                        <p:keyFilter regEx="/[a-z0-9_\.\-@]/i"/> 
                                     </p:inputText>
                                 </p:column>
                             </p:row>
@@ -1021,7 +997,7 @@
 
                             <!-- FALTA IPS ATENCIÓN PRIMARIA-->
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>IPS Atención Primaria</b>
                                     <hr color="#0F6ED3" size="3" />
                                 </p:column>
@@ -1031,7 +1007,7 @@
                                     <p:outputLabel value="Sede IPS Primaria" for="sedeIpsPrimaria" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="sedeIpsPrimaria" label="Sede IPS Primaria" required="true" value="#{afiliadosBean.objeto.primariaPrestadorSedesId.id}" 
+                                    <p:selectOneMenu id="sedeIpsPrimaria" label="Sede IPS Primaria" required="true" value="#{afiliadosBean.objeto.primariaPrestadorSede.id}" 
                                                      effect="fold" editable="fase" style="width: 170px;" >
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaPrestadoresSedes}" var="PRESTADOR_SEDE" itemValue="#{PRESTADOR_SEDE.id}" itemLabel="#{PRESTADOR_SEDE.nombreSede}" itemDescription="#{PRESTADOR_SEDE.nombreSede}" />
@@ -1040,7 +1016,7 @@
                             </p:row>
                             <!-- DATOS SOCIOECONOMICOS-->
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Datos Socioeconómicos</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>    
@@ -1050,7 +1026,7 @@
                                     <p:outputLabel value="Grupo Poblacional" for="grupoPoblacional" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="grupoPoblacional" label="Grupo Poblacional" required="true" value="#{afiliadosBean.objeto.maeGrupoPoblacionalId}" 
+                                    <p:selectOneMenu id="grupoPoblacional" label="Grupo Poblacional" required="true" value="#{afiliadosBean.objeto.maeGrupoPoblacional}" 
                                                      effect="fold" editable="fase" style="width: 170px;" requiredMessage="Grupo Poblacional: Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaGrupoPoblacional}" var="GRUPO_POBLACIONAL" itemValue="#{GRUPO_POBLACIONAL.id}" itemLabel="#{GRUPO_POBLACIONAL.nombre}" itemDescription="#{GRUPO_POBLACIONAL.descripcion}" />
@@ -1082,6 +1058,7 @@
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItem itemLabel="Nivel 1" itemValue="1" />
                                         <f:selectItem itemLabel="Nivel 2" itemValue="2" />
+                                        <f:selectItem itemLabel="Nivel 3" itemValue="3" />
                                         <f:selectItem itemLabel="No Aplica" itemValue="N" />
                                     </p:selectOneMenu>
                                 </p:column>
@@ -1136,61 +1113,61 @@
                                 </p:column>
                             </p:row>
                         </p:panelGrid>
-                       <!-- Encuesta nuevo afiliado -->
-                       <p:panelGrid id="panelCrear5" style="width:98%;height:auto; border:1px" columns="3">
+                        <!-- Encuesta nuevo afiliado -->
+                        <p:panelGrid id="panelCrear5" style="width:98%;height:auto; border:1px" columns="3">
                             <p:row>
                                 <p:column style="width:50%">
                                     <p:panel header="Encuesta Afiliado" toggleable="true" style="height:auto; position:upper;">
                                         <p:scrollPanel mode="native">
-                                        <p:dataTable var="objEncuesta" value="#{afiliadosBean.listaEncuestaAfiliado}" paginator="false"
-                                                        emptyMessage="No se encontraron registros"
-                                                        widgetVar="tablaWidgetPortabilidad"
-                                                        style="font-size:11px;"
-                                                        rowKey="#{objEncuesta.id}" reflow="true" >
-                                            <p:column headerText="Pregunta">
-                                                <h:outputText value="#{objEncuesta.encuestaPreguntasId.pregunta}"/>
-                                            </p:column>
-                                            <p:column headerText="Norma">
-                                                <h:outputText value="#{objEncuesta.encuestaPreguntasId.norma}"/>
-                                            </p:column>
-                                            <p:column headerText="Respuesta">
-                                                <p:selectOneRadio id="respuesta" value="#{objEncuesta.respuesta}" >
-                                                    <f:selectItem itemLabel="Si" itemValue="true" />
-                                                    <f:selectItem itemLabel="No" itemValue="false" />
-                                                </p:selectOneRadio>
-                                            </p:column>
-                                        </p:dataTable>
-                                    </p:scrollPanel>
+                                            <p:dataTable var="objEncuesta" value="#{afiliadosBean.listaEncuestaAfiliado}" paginator="false"
+                                                         emptyMessage="No se encontraron registros"
+                                                         widgetVar="tablaWidgetPortabilidad"
+                                                         style="font-size:11px;"
+                                                         rowKey="#{objEncuesta.id}" reflow="true" >
+                                                <p:column headerText="Pregunta">
+                                                    <h:outputText value="#{objEncuesta.encuestaPregunta.pregunta}"/>
+                                                </p:column>
+                                                <p:column headerText="Norma">
+                                                    <h:outputText value="#{objEncuesta.encuestaPregunta.norma}"/>
+                                                </p:column>
+                                                <p:column headerText="Respuesta">
+                                                    <p:selectOneRadio id="respuesta" value="#{objEncuesta.respuesta}" >
+                                                        <f:selectItem itemLabel="Si" itemValue="true" />
+                                                        <f:selectItem itemLabel="No" itemValue="false" />
+                                                    </p:selectOneRadio>
+                                                </p:column>
+                                            </p:dataTable>
+                                        </p:scrollPanel>
                                     </p:panel>
                                 </p:column>
                             </p:row>
                         </p:panelGrid>
                         <p:panelGrid id="panelCrear6" style="width:98%;margin:5px 5px">
                             <f:facet name="footer">
-                            <p:row>
-                                <p:column colspan="4" style="text-align: center">
-                                    <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                        <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
-                                        <p:remoteCommand name="guardarRemote" action ="#{afiliadosBean.guardar}" update="panelCrear1,panelCrear2,panelCrear3,panelCrear4,panelCrear5,panelCrear6,panelCrear7,panelCrear8,panelCrear9"/>
-                                        <p:commandButton value="Cerrar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true"/>
-                                    </h:panelGroup>
-                                </p:column>
+                                <p:row>
+                                    <p:column colspan="4" style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                            <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
+                                            <p:remoteCommand name="guardarRemote" action ="#{afiliadosBean.guardar}" update="panelCrear1,panelCrear2,panelCrear3,panelCrear4,panelCrear5,panelCrear6,panelCrear7,panelCrear8,panelCrear9"/>
+                                            <p:commandButton value="Cerrar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true"/>
+                                        </h:panelGroup>
+                                    </p:column>
                                 </p:row>
                             </f:facet>
                         </p:panelGrid>
-                        
+
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-            
+
             <!-- Seccion Editar -->
-            
-            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" >
+
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" width="80%" modal="true" >
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmEditar" >
                         <p:panelGrid id="panelEditar1" style="width:98%;margin:5px 5px">
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Datos Personales</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>
@@ -1200,11 +1177,11 @@
                                     <p:outputLabel value="Tipo Documento" for="tipoDocumento" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" required="true" value="#{afiliadosBean.objeto.maeTipoDocumentoId}" 
+                                    <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" required="true" value="#{afiliadosBean.objeto.maeTipoDocumento}" 
                                                      effect="fold" editable="fase" style="width: 170px;" requiredMessage="Tipo Documento : Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaTiposDocumento}" var="TIPO_DOCUMENTO" itemValue="#{TIPO_DOCUMENTO.id}" itemLabel="#{TIPO_DOCUMENTO.nombre}" itemDescription="#{TIPO_DOCUMENTO.descripcion}" />
-                                        
+
                                     </p:selectOneMenu>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -1214,9 +1191,9 @@
                                     <p:inputText id="numeroDocumento" label="Número Documento" value="#{afiliadosBean.objeto.numeroDocumento}" 
                                                  size="30" maxlength="45" required="true" requiredMessage="Número Documento: Este campo es obligatorio.">
                                         <p:keyFilter regEx="/[\d\.]/"/>  
-                                        
+
                                     </p:inputText>
-                                    
+
                                 </p:column>
                             </p:row>
                             <p:row>
@@ -1323,12 +1300,12 @@
                                     <p:outputLabel value="Origen Afiliado" for="origenAfiliado" />
                                 </p:column>
                                 <p:column>
-                                    <!-- <p:selectOneMenu id="origenAfiliado" label="Origen Afiliado" required="true" value="# {afiliadosBean.objeto.maeOrigenAfiliadoId}" 
+                                    <!-- <p:selectOneMenu id="origenAfiliado" label="Origen Afiliado" required="true" value="# {afiliadosBean.objeto.maeOrigenAfiliado}" 
                                                      effect="fold" editable="fase" style="width: 170px;" requiredMessage="Origen Afiliado : Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" -  -  " itemValue="# {null}" noSelectionOption="true" />
                                         <f:selectItems value="# {afiliadosBean.listaOrigenAfiliado}" var="TIPO_ORIGENAF" itemValue="# {TIPO_ORIGENAF.id}" itemLabel="# {TIPO_ORIGENAF.nombre}" itemDescription="# {TIPO_ORIGENAF.descripcion}" />
                                     </p:selectOneMenu> -->
-                                    <p:outputLabel id="origenAfiliado" value="#{afiliadosBean.getOrigenAfiliado(afiliadosBean.objeto.maeOrigenAfiliadoId)}" style="width: 170px;" />
+                                    <p:outputLabel id="origenAfiliado" value="#{afiliadosBean.getOrigenAfiliado(afiliadosBean.objeto.maeOrigenAfiliado)}" style="width: 170px;" />
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Tipo Afiliado" for="tipoAfiliado" />
@@ -1351,7 +1328,7 @@
                                     <p:outputLabel value="Tipo Documento CF" for="tipoDocumentoCF" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="tipoDocumentoCF" label="Tipo Documento CF" required="false" value="#{afiliadosBean.objeto.maeTipoDocumentoCfId}" 
+                                    <p:selectOneMenu id="tipoDocumentoCF" label="Tipo Documento CF" required="false" value="#{afiliadosBean.objeto.maeTipoDocumentoCf}" 
                                                      effect="fold" editable="fase" style="width: 170px;" disabled="#{afiliadosBean.beneficiario}">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaTiposDocumento}" var="TIPO_DOCUMENTOCF" itemValue="#{TIPO_DOCUMENTOCF.id}" itemLabel="#{TIPO_DOCUMENTOCF.nombre}" itemDescription="#{TIPO_DOCUMENTOCF.descripcion}" />
@@ -1378,7 +1355,7 @@
                         </p:panelGrid>
                         <p:panelGrid id="panelEditar4" style="width:98%;margin:5px 5px">
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Datos Afiliación</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>
@@ -1428,7 +1405,7 @@
                         </p:panelGrid>
                         <p:panelGrid id="panelEditar5" style="width:98%;margin:5px 5px">
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Georeferenciación</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>
@@ -1440,16 +1417,16 @@
                                 </p:column>
 
                                 <p:column>
-                                    <p:autoComplete id="municipioAfiliacion" dropdown="false" value="#{afiliadosBean.objeto.afiliacionUbicacionesId}" completeMethod="#{afiliadosBean.completarUbicacion}"
-                                            var="ubica" itemLabel="#{afiliadosBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterAfiliado" forceSelection="true" size="30" required="false" > 
+                                    <p:autoComplete id="municipioAfiliacion" dropdown="false" value="#{afiliadosBean.objeto.afiliacionUbicacion}" completeMethod="#{afiliadosBean.completarUbicacion}"
+                                                    var="ubica" itemLabel="#{afiliadosBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterAfiliado" forceSelection="true" size="30" required="false" > 
                                         <p:ajax event="change" update="sedeIpsPrimaria"/>
                                     </p:autoComplete>
                                 </p:column>
 
                                 <p:column styleClass="ui-widget-header">
                                     <!-- <p:outputLabel value="Dirección" for="direccion" /> -->
-                                     <!-- <p:remoteCommand name="rc" update="direccion" action="# {afiliadosBean.verDireccion()}" /> -->
-                                     <p:commandButton process="@this,direccion" title="Dirección" action="#{afiliadosBean.verDireccion()}" value="Dirección"/>
+                                    <!-- <p:remoteCommand name="rc" update="direccion" action="# {afiliadosBean.verDireccion()}" /> -->
+                                    <p:commandButton process="@this,direccion" title="Dirección" action="#{afiliadosBean.verDireccion()}" value="Dirección"/>
                                 </p:column>
                                 <p:column>
                                     <!-- PENDIENTE cambiar dirección por el botón que abriráel popup de dirección -->
@@ -1497,7 +1474,6 @@
                                 <p:column>
                                     <p:inputText id="email" label="Email" value="#{afiliadosBean.objeto.email}" 
                                                  size="30" maxlength="64" required="false" >
-                                        <p:keyFilter regEx="/[a-z0-9_\.\-@]/i"/> 
                                     </p:inputText>
                                 </p:column>
                             </p:row>
@@ -1518,7 +1494,7 @@
 
                             <!-- FALTA IPS ATENCIÓN PRIMARIA-->
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>IPS Atención Primaria</b>
                                     <hr color="#0F6ED3" size="3" />
                                 </p:column>
@@ -1528,7 +1504,7 @@
                                     <p:outputLabel value="Sede IPS Primaria Actual"/>
                                 </p:column>
                                 <p:column>
-                                    <p:outputLabel value="#{afiliadosBean.objeto.primariaPrestadorSedesId.nombreSede}"  />
+                                    <p:outputLabel value="#{afiliadosBean.objeto.primariaPrestadorSede.nombreSede}"  />
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Sede IPS Primaria a cambiar" for="sedeIpsPrimaria" />
@@ -1543,7 +1519,7 @@
                             </p:row>
                             <!-- DATOS SOCIOECONOMICOS-->
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Datos Socioeconómicos</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>    
@@ -1553,7 +1529,7 @@
                                     <p:outputLabel value="Grupo Poblacional" for="grupoPoblacional" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="grupoPoblacional" label="Grupo Poblacional" required="true" value="#{afiliadosBean.objeto.maeGrupoPoblacionalId}" 
+                                    <p:selectOneMenu id="grupoPoblacional" label="Grupo Poblacional" required="true" value="#{afiliadosBean.objeto.maeGrupoPoblacional}" 
                                                      effect="fold" editable="fase" style="width: 170px;" requiredMessage="Grupo Poblacional: Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaGrupoPoblacional}" var="GRUPO_POBLACIONAL" itemValue="#{GRUPO_POBLACIONAL.id}" itemLabel="#{GRUPO_POBLACIONAL.nombre}" itemDescription="#{GRUPO_POBLACIONAL.descripcion}" />
@@ -1585,6 +1561,7 @@
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItem itemLabel="Nivel 1" itemValue="1" />
                                         <f:selectItem itemLabel="Nivel 2" itemValue="2" />
+                                        <f:selectItem itemLabel="Nivel 3" itemValue="3" />
                                         <f:selectItem itemLabel="No Aplica" itemValue="N" />
                                     </p:selectOneMenu>
                                 </p:column>
@@ -1593,7 +1570,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputNumber id="puntajeSisben" label="Puntaje SISBEN" value="#{afiliadosBean.objeto.puntajeSisben}" decimalPlaces="2" 
-                                                 size="30" maxlength="4" required="false" minValue="0.00" maxValue="99.99" >
+                                                   size="30" maxlength="4" required="false" minValue="0.00" maxValue="99.99" >
                                         <p:keyFilter regEx="/[\d\-\.]/"/> 
                                     </p:inputNumber>
                                 </p:column>
@@ -1675,16 +1652,16 @@
                         <p:panelGrid id="panelEditar7" style="width:98%;margin:5px 5px">
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Estado Afiliado" for="estadoAfiliado" />
-                            </p:column>
-                            <p:column>
-                                <p:selectOneMenu id="estadoAfiliado" label="Estado Afiliado" required="false" value="#{afiliadosBean.objeto.maeEstadoAfiliacionId}" 
-                                                 effect="fold" editable="fase" style="width: 170px;" >
-                                    <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
-                                    <f:selectItems value="#{afiliadosBean.listaEstadosAfiliacion}" var="ESTADO_AFILIADO" itemValue="#{ESTADO_AFILIADO.id}" itemLabel="#{ESTADO_AFILIADO.nombre}" itemDescription="#{ESTADO_AFILIADO.descripcion}" />
-                                    <p:ajax event="itemSelect" listener="#{afiliadosBean.actualizarListaCausaNovedad}" update="panelEditar7"/>
-                                </p:selectOneMenu>
-                            </p:column>
+                                    <p:outputLabel value="Estado Afiliado" for="estadoAfiliado" />
+                                </p:column>
+                                <p:column>
+                                    <p:selectOneMenu id="estadoAfiliado" label="Estado Afiliado" required="false" value="#{afiliadosBean.objeto.maeEstadoAfiliacion}" 
+                                                     effect="fold" editable="fase" style="width: 170px;" >
+                                        <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{afiliadosBean.listaEstadosAfiliacion}" var="ESTADO_AFILIADO" itemValue="#{ESTADO_AFILIADO.id}" itemLabel="#{ESTADO_AFILIADO.nombre}" itemDescription="#{ESTADO_AFILIADO.descripcion}" />
+                                        <p:ajax event="itemSelect" listener="#{afiliadosBean.actualizarListaCausaNovedad}" update="panelEditar7"/>
+                                    </p:selectOneMenu>
+                                </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Fecha Novedad" for="fechaNovedad"/>
                                 </p:column>
@@ -1700,8 +1677,8 @@
                                     <p:outputLabel value="Causa Novedad" for="causaNovedad"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:selectOneMenu id="causaNovedad" label="Causa Novedad" required="false" value="#{afiliadosBean.objeto.maeCausaNovedadId}" 
-                                                 effect="fold" editable="fase" style="width: 170px;" >
+                                    <p:selectOneMenu id="causaNovedad" label="Causa Novedad" required="false" value="#{afiliadosBean.objeto.maeCausaNovedad}" 
+                                                     effect="fold" editable="fase" style="width: 170px;" >
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaCausaNovedad}" var="CAUSA_NOVEDAD" itemValue="#{CAUSA_NOVEDAD.id}" itemLabel="#{CAUSA_NOVEDAD.nombre}" itemDescription="#{CAUSA_NOVEDAD.descripcion}" />
                                     </p:selectOneMenu>
@@ -1712,8 +1689,7 @@
                                     <p:outputLabel value="Observación" for="observacion"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:inputTextarea id="observacion" value="#{afiliadosBean.objeto.observacionNovedad}"  required="false" rows="5" maxlength="1024" style="width: 400px;">
-                                    <p:keyFilter regEx="/[a-z0-9_ ]/i"/> 
+                                    <p:inputTextarea id="observacion" value="#{afiliadosBean.objeto.observacionNovedad}"  required="false" rows="5" maxlength="2000" style="width: 400px;">
                                     </p:inputTextarea>
                                 </p:column>
                             </p:row>
@@ -1733,60 +1709,56 @@
                         </p:panelGrid>
                     </h:form>
                 </p:scrollPanel>
-                
+
             </p:dialog>
-            
+
             <!-- HISTORIAL NOVEDADES  -->
-            <p:dialog header="Historial de Novedades" widgetVar="dialogoHistorial" appendTo="@(body)" modal="true" width="60%" dynamic="true">
+            <p:dialog header="Historial de Novedades" widgetVar="dialogoHistorial" appendTo="@(body)" modal="true" width="80%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmHistorial">
                         <p:dataTable var="objHistorial" value="#{afiliadosBean.lazyHistorial}" paginator="true" rows="#{afiliadosBean.tamanoPagina}" 
-                             emptyMessage="No se encontraron registros"
-                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
-                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
-                             widgetVar="tablaHistorialWidget"
-                             style="font-size:11px;"
-                             scrollable="true"
-                             scrollWidth="100%"
-                             rowKey="#{objHistorial.id}" reflow="true">
-                            
-                            <p:column width="120" headerText="Código de la Novedad" sortBy="#{objHistorial.asegMaNovedadesId.codigoNovedad}" filterBy="#{objHistorial.asegMaNovedadesId.codigoNovedad}">
+                                     emptyMessage="No se encontraron registros"
+                                     currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                     paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                     rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                                     widgetVar="tablaHistorialWidget"
+                                     style="font-size:11px;"
+                                     scrollable="true"
+                                     scrollWidth="100%"
+                                     rowKey="#{objHistorial.id}" reflow="true">
+                            <p:column headerText="Código" sortBy="#{objHistorial.asegMaNovedad.codigoNovedad}" filterBy="#{objHistorial.asegMaNovedad.codigoNovedad}">
                                 <f:facet name="filter">
-                                    <p:inputText label="Código de la Novedad" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                    <p:inputText label="Código" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                                 onchange();
                                                 return false;
                                             }"  onchange="PF('tablaHistorialWidget').filter()" />
                                 </f:facet>
-                                <h:outputText value="#{objHistorial.asegMaNovedadesId.codigoNovedad}" title="#{objHistorial.asegMaNovedadesId.codigoNovedad}"/>
-                            </p:column>
-                            <p:column width="120" headerText="Descripción de la Novedad" sortBy="#{objHistorial.asegMaNovedadesId.descripcionNovedad}" filterBy="#{objHistorial.asegMaNovedadesId.descripcionNovedad}">
+                                <h:outputText value="#{objHistorial.asegMaNovedad.codigoNovedad}" title="#{objHistorial.asegMaNovedad.codigoNovedad}"/>
+                            </p:column>                            
+                            <p:column headerText="Descripción" sortBy="#{objHistorial.asegMaNovedad.descripcionNovedad}" filterBy="#{objHistorial.asegMaNovedad.descripcionNovedad}">
                                 <f:facet name="filter">
-                                    <p:inputText label="Descripción de la Novedad" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                    <p:inputText label="Descripción" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                                 onchange();
                                                 return false;
                                             }"  onchange="PF('tablaHistorialWidget').filter()" />
                                 </f:facet>
-                                <h:outputText value="#{objHistorial.asegMaNovedadesId.descripcionNovedad}" title="#{objHistorial.asegMaNovedadesId.descripcionNovedad}"/>
+                                <h:outputText value="#{objHistorial.asegMaNovedad.descripcionNovedad}" title="#{objHistorial.asegMaNovedad.descripcionNovedad}"/>
                             </p:column>
-                            
-                            <p:column width="120" headerText="Número de Radicado" sortBy="#{objHistorial.radicadoNovedadesId.id}" filterBy="#{objHistorial.radicadoNovedadesId.id}">
+                            <p:column headerText="Radicado" sortBy="#{objHistorial.radicadoNovedad.id}" filterBy="#{objHistorial.radicadoNovedad.id}">
                                 <f:facet name="filter">
-                                    <p:inputText label="Número de Radicado" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                    <p:inputText label="Radicado" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                                 onchange();
                                                 return false;
                                             }"  onchange="PF('tablaHistorialWidget').filter()" />
                                 </f:facet>
-                                <h:outputText value="#{objHistorial.radicadoNovedadesId.id}" title="#{objHistorial.radicadoNovedadesId.id}"/>
+                                <h:outputText value="#{objHistorial.radicadoNovedad.id}" title="#{objHistorial.radicadoNovedad.id}"/>
                             </p:column>
-                            
-                            <p:column width="120" headerText="Fecha Novedad" sortBy="#{objHistorial.fechaNovedad}">
+                            <p:column headerText="Fecha Novedad" sortBy="#{objHistorial.fechaNovedad}">
                                 <h:outputText value="#{objHistorial.fechaNovedad}" title="#{objHistorial.fechaNovedad}">
                                     <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                 </h:outputText>
                             </p:column>
-                            
-                            <p:column width="120" headerText="Valor Anterior" sortBy="#{objHistorial.valorAnterior}" filterBy="#{objHistorial.valorAnterior}">
+                            <p:column headerText="Valor Anterior" sortBy="#{objHistorial.valorAnterior}" filterBy="#{objHistorial.valorAnterior}">
                                 <f:facet name="filter">
                                     <p:inputText label="Valor Anterior" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                                 onchange();
@@ -1795,8 +1767,7 @@
                                 </f:facet>
                                 <h:outputText value="#{objHistorial.valorAnterior}" title="#{objHistorial.valorAnterior}"/>
                             </p:column>
-                            
-                            <p:column width="120" headerText="Valor Nuevo" sortBy="#{objHistorial.valorNuevo}" filterBy="#{objHistorial.valorNuevo}">
+                            <p:column headerText="Valor Nuevo" sortBy="#{objHistorial.valorNuevo}" filterBy="#{objHistorial.valorNuevo}">
                                 <f:facet name="filter">
                                     <p:inputText label="Valor Nuevo" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                                 onchange();
@@ -1805,18 +1776,15 @@
                                 </f:facet>
                                 <h:outputText value="#{objHistorial.valorNuevo}" title="#{objHistorial.valorNuevo}"/>
                             </p:column>
-                            
-                            <p:column width="120" headerText="Observación" >
+                            <p:column headerText="Observación" >
                                 <h:outputText value="#{objHistorial.observacion}" title="#{objHistorial.observacion}"/>
                             </p:column>
-                            
-                            <p:column width="120" headerText="Fecha Regisro Novedad" sortBy="#{objHistorial.fechaHoraCrea}">
+                            <p:column headerText="Fecha Regisro" sortBy="#{objHistorial.fechaHoraCrea}">
                                 <h:outputText value="#{objHistorial.fechaHoraCrea}" title="#{objHistorial.fechaHoraCrea}">
                                     <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                 </h:outputText>
                             </p:column>
-                            
-                            <p:column width="120" headerText="Usuario" sortBy="#{objHistorial.usuarioCrea}" filterBy="#{objHistorial.usuarioCrea}">
+                            <p:column headerText="Usuario" sortBy="#{objHistorial.usuarioCrea}" filterBy="#{objHistorial.usuarioCrea}">
                                 <f:facet name="filter">
                                     <p:inputText label="Usuario" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                                 onchange();
@@ -1825,13 +1793,11 @@
                                 </f:facet>
                                 <h:outputText value="#{objHistorial.usuarioCrea}" title="#{objHistorial.usuarioCrea}"/>
                             </p:column>
-                            
-                            <p:column width="120" headerText="Fecha Reporte" sortBy="#{objHistorial.fechaMarcacion}">
+                            <p:column headerText="Fecha Reporte" sortBy="#{objHistorial.fechaMarcacion}">
                                 <h:outputText value="#{objHistorial.fechaMarcacion}" title="#{objHistorial.fechaMarcacion}">
                                     <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                 </h:outputText>
                             </p:column>
-                            
                         </p:dataTable>
                         <panelGrid id="panelHistorial" style="width:98%;height:auto; border:1px">
                             <f:facet name="footer">
@@ -1847,205 +1813,207 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-            
+
             <!-- Componente Direccion -->            
             <p:dialog header="Dirección" widgetVar="dialogoDireccion" appendTo="@(body)" modal="true" width="60%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmDireccion">
 
-                            <p:panelGrid style="width: 100%;" id="panelGridDireccion" >
+                        <p:panelGrid style="width: 100%;" id="panelGridDireccion" >
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel value="Tipo de Vía"/>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:selectOneMenu label="Tipo de Vía" effect="fold" editable="false" value="#{afiliadosBean.objeto.direccionVia}" >
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItem itemLabel="Avenida" itemValue="AV" />
+                                        <f:selectItem itemLabel="Calle" itemValue="CL" />
+                                        <f:selectItem itemLabel="Circular" itemValue="CQ" />
+                                        <f:selectItem itemLabel="Carrera" itemValue="CR" />
+                                        <f:selectItem itemLabel="Diagonal" itemValue="DG" />
+                                        <f:selectItem itemLabel="Sin Direcci&#243;n" itemValue="SD" />
+                                        <f:selectItem itemLabel="Transversal" itemValue="TR"/>
+                                        <p:ajax event="change"  listener="#{afiliadosBean.cambiarExigenciaDatosSegunVia}" update="panelGridDireccion"></p:ajax>
+                                    </p:selectOneMenu>
+                                </p:column>                    
+                                <p:column>
+                                    <p:outputLabel value="Nro"/>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:inputText label="Nro" value="#{afiliadosBean.objeto.direccionNro}" id="numeroDirecion" maxlength="25" disabled="#{afiliadosBean.estaHabilitadoCampo}" />
+                                </p:column>
+
+                                <p:column>
+                                    <p:outputLabel value="Ord."/>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:selectOneMenu value="#{afiliadosBean.objeto.direccionOrd1}" label="Ord." effect="fold" editable="false" disabled="#{afiliadosBean.estaHabilitadoCampo}" >
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItem itemLabel="A" itemValue="A" />
+                                        <f:selectItem itemLabel="AA" itemValue="AA" />
+                                        <f:selectItem itemLabel="AB" itemValue="AB" />
+                                        <f:selectItem itemLabel="AC" itemValue="AC" />
+                                        <f:selectItem itemLabel="AE" itemValue="AE" />
+                                        <f:selectItem itemLabel="AF" itemValue="AF" />
+                                        <f:selectItem itemLabel="B" itemValue="B" />   
+                                        <f:selectItem itemLabel="BB" itemValue="BB" />
+                                        <f:selectItem itemLabel="BC" itemValue="BC" />
+                                        <f:selectItem itemLabel="C" itemValue="C" />
+                                        <f:selectItem itemLabel="CC" itemValue="CC" />
+                                        <f:selectItem itemLabel="CCC" itemValue="CCC" />
+                                        <f:selectItem itemLabel="D" itemValue="D" />
+                                        <f:selectItem itemLabel="DA" itemValue="DA" />
+                                        <f:selectItem itemLabel="DD" itemValue="DD" />
+                                        <f:selectItem itemLabel="E" itemValue="E" />
+                                        <f:selectItem itemLabel="EE" itemValue="EE" />
+                                        <f:selectItem itemLabel="F" itemValue="F" />
+                                        <f:selectItem itemLabel="FF" itemValue="FF" />
+                                        <f:selectItem itemLabel="G" itemValue="G" />
+                                        <f:selectItem itemLabel="GG" itemValue="GG" />
+                                        <f:selectItem itemLabel="H" itemValue="H" />
+                                        <f:selectItem itemLabel="HA" itemValue="HA" />
+                                        <f:selectItem itemLabel="HB" itemValue="HB" />
+                                        <f:selectItem itemLabel="HC" itemValue="HC" />   
+                                        <f:selectItem itemLabel="HD" itemValue="HD" />
+                                        <f:selectItem itemLabel="HE" itemValue="HE" />
+                                        <f:selectItem itemLabel="HF" itemValue="HF" />
+                                        <f:selectItem itemLabel="HG" itemValue="HG" />
+                                    </p:selectOneMenu>
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="Orientación"/>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header" >
+                                    <p:selectOneMenu  value="#{afiliadosBean.objeto.direccionOrientacion}" label="Orientación." effect="fold" editable="false" disabled="#{afiliadosBean.estaHabilitadoCampo}"  >
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItem itemLabel="SUR" itemValue="SUR" />
+                                        <f:selectItem itemLabel="ESTE" itemValue="ESTE" />
+                                        <f:selectItem itemLabel="OESTE" itemValue="OESTE" />
+                                        <f:selectItem itemLabel="NORTE" itemValue="NORTE" />
+                                    </p:selectOneMenu>
+                                </p:column>
+
+                            </p:row>
+                            <p:row>
+                                <p:column >
+                                    <p:outputLabel value="Placa"/>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:inputText value="#{afiliadosBean.objeto.direccionPlaca1}" label="Placa" id="placa" maxlength="25" disabled="#{afiliadosBean.estaHabilitadoCampo}" />
+                                </p:column>  
+
+                                <p:column>
+                                    <p:outputLabel value="Ord."/>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header" >
+                                    <p:selectOneMenu value="#{afiliadosBean.objeto.direccionOrd2}" label="Ord."  effect="fold" editable="false" disabled="#{afiliadosBean.estaHabilitadoCampo}"  >
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItem itemLabel="A" itemValue="A" />
+                                        <f:selectItem itemLabel="AA" itemValue="AA" />
+                                        <f:selectItem itemLabel="AB" itemValue="AB" />
+                                        <f:selectItem itemLabel="AC" itemValue="AC" />
+                                        <f:selectItem itemLabel="AE" itemValue="AE" />
+                                        <f:selectItem itemLabel="AF" itemValue="AF" />
+                                        <f:selectItem itemLabel="B" itemValue="B" />   
+                                        <f:selectItem itemLabel="BB" itemValue="BB" />
+                                        <f:selectItem itemLabel="BC" itemValue="BC" />
+                                        <f:selectItem itemLabel="C" itemValue="C" />
+                                        <f:selectItem itemLabel="CC" itemValue="CC" />
+                                        <f:selectItem itemLabel="CCC" itemValue="CCC" />
+                                        <f:selectItem itemLabel="D" itemValue="D" />
+                                        <f:selectItem itemLabel="DA" itemValue="DA" />
+                                        <f:selectItem itemLabel="DD" itemValue="DD" />
+                                        <f:selectItem itemLabel="E" itemValue="E" />
+                                        <f:selectItem itemLabel="EE" itemValue="EE" />
+                                        <f:selectItem itemLabel="F" itemValue="F" />
+                                        <f:selectItem itemLabel="FF" itemValue="FF" />
+                                        <f:selectItem itemLabel="G" itemValue="G" />
+                                        <f:selectItem itemLabel="GG" itemValue="GG" />
+                                        <f:selectItem itemLabel="H" itemValue="H" />
+                                        <f:selectItem itemLabel="HA" itemValue="HA" />
+                                        <f:selectItem itemLabel="HB" itemValue="HB" />
+                                        <f:selectItem itemLabel="HC" itemValue="HC" />   
+                                        <f:selectItem itemLabel="HD" itemValue="HD" />
+                                        <f:selectItem itemLabel="HE" itemValue="HE" />
+                                        <f:selectItem itemLabel="HF" itemValue="HF" />
+                                        <f:selectItem itemLabel="HG" itemValue="HG" />
+                                    </p:selectOneMenu>
+                                </p:column> 
+                                <p:column>
+                                    <p:outputLabel value="Placa 2"/>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:inputText value="#{afiliadosBean.objeto.direccionPlaca2}" label="Placa2" id="placa2" maxlength="25" disabled="#{afiliadosBean.estaHabilitadoCampo}" />
+                                </p:column> 
+                                <p:column>
+                                    <p:outputLabel value="Descripción"/>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:inputText  value="#{afiliadosBean.objeto.direccionDescripcion}"  label="Descripcion" maxlength="35" />
+                                </p:column>
+                            </p:row>
+
+                            <f:facet name="footer" >
                                 <p:row>
-                                    <p:column>
-                                        <p:outputLabel value="Tipo de Vía"/>
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:selectOneMenu label="Tipo de Vía" effect="fold" editable="false" value="#{afiliadosBean.objeto.direccionVia}" >
-                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                            <f:selectItem itemLabel="Avenida" itemValue="AV" />
-                                            <f:selectItem itemLabel="Calle" itemValue="CL" />
-                                            <f:selectItem itemLabel="Circular" itemValue="CQ" />
-                                            <f:selectItem itemLabel="Carrera" itemValue="CR" />
-                                            <f:selectItem itemLabel="Diagonal" itemValue="DG" />
-                                            <f:selectItem itemLabel="Sin Direcci&#243;n" itemValue="SD" />
-                                            <f:selectItem itemLabel="Transversal" itemValue="TR"/>
-                                            <p:ajax event="change"  listener="#{afiliadosBean.cambiarExigenciaDatosSegunVia}" update="panelGridDireccion"></p:ajax>
-                                        </p:selectOneMenu>
-                                    </p:column>                    
-                                    <p:column>
-                                        <p:outputLabel value="Nro"/>
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:inputText label="Nro" value="#{afiliadosBean.objeto.direccionNro}" id="numeroDirecion" maxlength="25" disabled="#{afiliadosBean.estaHabilitadoCampo}" />
-                                    </p:column>
-
-                                    <p:column>
-                                        <p:outputLabel value="Ord."/>
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:selectOneMenu value="#{afiliadosBean.objeto.direccionOrd1}" label="Ord." effect="fold" editable="false" disabled="#{afiliadosBean.estaHabilitadoCampo}" >
-                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                            <f:selectItem itemLabel="A" itemValue="A" />
-                                            <f:selectItem itemLabel="AA" itemValue="AA" />
-                                            <f:selectItem itemLabel="AB" itemValue="AB" />
-                                            <f:selectItem itemLabel="AC" itemValue="AC" />
-                                            <f:selectItem itemLabel="AE" itemValue="AE" />
-                                            <f:selectItem itemLabel="AF" itemValue="AF" />
-                                            <f:selectItem itemLabel="B" itemValue="B" />   
-                                            <f:selectItem itemLabel="BB" itemValue="BB" />
-                                            <f:selectItem itemLabel="BC" itemValue="BC" />
-                                            <f:selectItem itemLabel="C" itemValue="C" />
-                                            <f:selectItem itemLabel="CC" itemValue="CC" />
-                                            <f:selectItem itemLabel="CCC" itemValue="CCC" />
-                                            <f:selectItem itemLabel="D" itemValue="D" />
-                                            <f:selectItem itemLabel="DA" itemValue="DA" />
-                                            <f:selectItem itemLabel="DD" itemValue="DD" />
-                                            <f:selectItem itemLabel="E" itemValue="E" />
-                                            <f:selectItem itemLabel="EE" itemValue="EE" />
-                                            <f:selectItem itemLabel="F" itemValue="F" />
-                                            <f:selectItem itemLabel="FF" itemValue="FF" />
-                                            <f:selectItem itemLabel="G" itemValue="G" />
-                                            <f:selectItem itemLabel="GG" itemValue="GG" />
-                                            <f:selectItem itemLabel="H" itemValue="H" />
-                                            <f:selectItem itemLabel="HA" itemValue="HA" />
-                                            <f:selectItem itemLabel="HB" itemValue="HB" />
-                                            <f:selectItem itemLabel="HC" itemValue="HC" />   
-                                            <f:selectItem itemLabel="HD" itemValue="HD" />
-                                            <f:selectItem itemLabel="HE" itemValue="HE" />
-                                            <f:selectItem itemLabel="HF" itemValue="HF" />
-                                            <f:selectItem itemLabel="HG" itemValue="HG" />
-                                        </p:selectOneMenu>
-                                    </p:column>
-                                    <p:column>
-                                        <p:outputLabel value="Orientación"/>
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header" >
-                                        <p:selectOneMenu  value="#{afiliadosBean.objeto.direccionOrientacion}" label="Orientación." effect="fold" editable="false" disabled="#{afiliadosBean.estaHabilitadoCampo}"  >
-                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                            <f:selectItem itemLabel="SUR" itemValue="SUR" />
-                                            <f:selectItem itemLabel="ESTE" itemValue="ESTE" />
-                                            <f:selectItem itemLabel="OESTE" itemValue="OESTE" />
-                                            <f:selectItem itemLabel="NORTE" itemValue="NORTE" />
-                                        </p:selectOneMenu>
-                                    </p:column>
-
-                                </p:row>
-                                <p:row>
-                                    <p:column >
-                                        <p:outputLabel value="Placa"/>
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:inputText value="#{afiliadosBean.objeto.direccionPlaca1}" label="Placa" id="placa" maxlength="25" disabled="#{afiliadosBean.estaHabilitadoCampo}" />
-                                    </p:column>  
-
-                                    <p:column>
-                                        <p:outputLabel value="Ord."/>
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header" >
-                                        <p:selectOneMenu value="#{afiliadosBean.objeto.direccionOrd2}" label="Ord."  effect="fold" editable="false" disabled="#{afiliadosBean.estaHabilitadoCampo}"  >
-                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                            <f:selectItem itemLabel="A" itemValue="A" />
-                                            <f:selectItem itemLabel="AA" itemValue="AA" />
-                                            <f:selectItem itemLabel="AB" itemValue="AB" />
-                                            <f:selectItem itemLabel="AC" itemValue="AC" />
-                                            <f:selectItem itemLabel="AE" itemValue="AE" />
-                                            <f:selectItem itemLabel="AF" itemValue="AF" />
-                                            <f:selectItem itemLabel="B" itemValue="B" />   
-                                            <f:selectItem itemLabel="BB" itemValue="BB" />
-                                            <f:selectItem itemLabel="BC" itemValue="BC" />
-                                            <f:selectItem itemLabel="C" itemValue="C" />
-                                            <f:selectItem itemLabel="CC" itemValue="CC" />
-                                            <f:selectItem itemLabel="CCC" itemValue="CCC" />
-                                            <f:selectItem itemLabel="D" itemValue="D" />
-                                            <f:selectItem itemLabel="DA" itemValue="DA" />
-                                            <f:selectItem itemLabel="DD" itemValue="DD" />
-                                            <f:selectItem itemLabel="E" itemValue="E" />
-                                            <f:selectItem itemLabel="EE" itemValue="EE" />
-                                            <f:selectItem itemLabel="F" itemValue="F" />
-                                            <f:selectItem itemLabel="FF" itemValue="FF" />
-                                            <f:selectItem itemLabel="G" itemValue="G" />
-                                            <f:selectItem itemLabel="GG" itemValue="GG" />
-                                            <f:selectItem itemLabel="H" itemValue="H" />
-                                            <f:selectItem itemLabel="HA" itemValue="HA" />
-                                            <f:selectItem itemLabel="HB" itemValue="HB" />
-                                            <f:selectItem itemLabel="HC" itemValue="HC" />   
-                                            <f:selectItem itemLabel="HD" itemValue="HD" />
-                                            <f:selectItem itemLabel="HE" itemValue="HE" />
-                                            <f:selectItem itemLabel="HF" itemValue="HF" />
-                                            <f:selectItem itemLabel="HG" itemValue="HG" />
-                                        </p:selectOneMenu>
-                                    </p:column> 
-                                    <p:column>
-                                        <p:outputLabel value="Placa 2"/>
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:inputText value="#{afiliadosBean.objeto.direccionPlaca2}" label="Placa2" id="placa2" maxlength="25" disabled="#{afiliadosBean.estaHabilitadoCampo}" />
-                                    </p:column> 
-                                    <p:column>
-                                        <p:outputLabel value="Descripción"/>
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:inputText  value="#{afiliadosBean.objeto.direccionDescripcion}"  label="Descripcion" maxlength="35" />
+                                    <p:column colspan="8" style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                            <p:remoteCommand name="guardarDireccionRemote" action ="#{afiliadosBean.actualizarDireccion()}" />
+                                            <p:commandButton value="Actualizar" type="button" onclick="guardarDireccionRemote()" validateClient="true"/>
+                                            <p:commandButton value="Cerrar" type="button" onclick="PF('dialogoDireccion').hide()" immediate="true"/>
+                                        </h:panelGroup>
                                     </p:column>
                                 </p:row>
-                                
-                                <f:facet name="footer" >
-                                    <p:row>
-                                        <p:column colspan="8" style="text-align: center">
-                                            <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                                <p:remoteCommand name="guardarDireccionRemote" action ="#{afiliadosBean.actualizarDireccion()}" />
-                                                <p:commandButton value="Actualizar" type="button" onclick="guardarDireccionRemote()" validateClient="true"/>
-                                                <p:commandButton value="Cerrar" type="button" onclick="PF('dialogoDireccion').hide()" immediate="true"/>
-                                            </h:panelGroup>
-                                        </p:column>
-                                    </p:row>
-                                </f:facet>
-                            </p:panelGrid>
+                            </f:facet>
+                        </p:panelGrid>
 
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-            
-            <p:dialog header="Adjuntos" widgetVar="dialogoAdjuntos" appendTo="@(body)" modal="true"  style="overflow: scroll;height: 98vh;" class="responsivefix">
-                <h:form id="frmAdjuntos" style="width: 99%;table-layout: fixed;margin-left: -2px;">
-                    <p:toolbar>
-                        <f:facet name="left" >
-                            <span title="Afiliado: #{afiliadosBean.objeto.nombreCompleto}">Afiliado: #{afiliadosBean.objeto.nombreCompleto}</span>
-                        </f:facet>
-                        <f:facet name="right">
-                        </f:facet>
-                    </p:toolbar>
-                    <p:dataTable id="tablaAdjuntos" widgetVar="tablaAdjuntosWidget" style="text-align:center;" var="adj" value="#{afiliadosBean.listaAdjuntos}"
-                                 emptyMessage="No se encontraron adjuntos">
-                        <p:column headerText="Tipo">
-                            <h:outputText value="#{adj.tipoArchivoStr}"/>
-                        </p:column>
-                        <p:column headerText="Tipo">
-                            <h:outputText value="#{adj.nombreArchivo}"/>
-                        </p:column>
-                        <p:column headerText="Fecha Hora">
-                            <h:outputText value="#{adj.fechaHoraCrea}"/>
-                        </p:column>
-                        <p:column style="text-align: center;">
-                            <f:facet name="header">
-                                <h:outputText value="Acciones"/>
+
+            <p:dialog header="Adjuntos" widgetVar="dialogoAdjuntos" appendTo="@(body)" modal="true" width="60%" dynamic="true" style="overflow: scroll; height: 70vh;" class="responsivefix">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmAdjuntos" style="width: 99%;table-layout: fixed;margin-left: -2px;">
+                        <p:toolbar>
+                            <f:facet name="left" >
+                                <span title="Afiliado: #{afiliadosBean.objeto.nombreCompleto}">Afiliado: #{afiliadosBean.objeto.nombreCompleto}</span>
                             </f:facet>
-                            <p:commandButton rendered="false" title="Ver" actionListener="#{gestionBean.verAdjunto(adj.id)}" icon="ui-icon-search">
-                            </p:commandButton>
-                            <p:commandButton rendered="#{gestionBean.accionAdicional2}" title="Descargar" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
-                                <p:fileDownload value="#{gestionBean.descargarAdjunto(adj.id)}" />
-                            </p:commandButton>
-                            <p:commandButton rendered="#{gestionBean.permisoOperacionAnexo}" title="Borrar" action="#{gestionBean.borrarAdjunto(adj.id)}" icon="ui-icon-trash">
-                                <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
-                            </p:commandButton>
-                        </p:column>
-                    </p:dataTable>
-                    <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
-                        <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
-                        <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
-                    </p:confirmDialog>
-                </h:form>
+                            <f:facet name="right">
+                            </f:facet>
+                        </p:toolbar>
+                        <p:dataTable id="tablaAdjuntos" widgetVar="tablaAdjuntosWidget" style="text-align:center;" var="adj" value="#{afiliadosBean.listaAdjuntos}"
+                                     emptyMessage="No se encontraron adjuntos">
+                            <p:column headerText="Tipo">
+                                <h:outputText value="#{adj.tipoArchivoStr}"/>
+                            </p:column>
+                            <p:column headerText="Tipo">
+                                <h:outputText value="#{adj.nombreArchivo}"/>
+                            </p:column>
+                            <p:column headerText="Fecha Hora">
+                                <h:outputText value="#{adj.fechaHoraCrea}"/>
+                            </p:column>
+                            <p:column style="text-align: center;">
+                                <f:facet name="header">
+                                    <h:outputText value="Acciones"/>
+                                </f:facet>
+                                <p:commandButton rendered="false" title="Ver" actionListener="#{gestionBean.verAdjunto(adj.id)}" icon="ui-icon-search">
+                                </p:commandButton>
+                                <p:commandButton rendered="#{gestionBean.accionAdicional2}" title="Descargar" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
+                                    <p:fileDownload value="#{gestionBean.descargarAdjunto(adj.id)}" />
+                                </p:commandButton>
+                                <p:commandButton rendered="#{gestionBean.permisoOperacionAnexo}" title="Borrar" action="#{gestionBean.borrarAdjunto(adj.id)}" icon="ui-icon-trash">
+                                    <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                                </p:commandButton>
+                            </p:column>
+                        </p:dataTable>
+                        <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                            <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
+                            <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
+                        </p:confirmDialog>
+                    </h:form>
+                </p:scrollPanel>
             </p:dialog>
-            
+
             <!-- componente Carga de Archivos -->
             <p:dialog header="Crear Adjunto" widgetVar="dialogoCrearAdjunto" appendTo="@(body)" modal="true" >
                 <p:scrollPanel mode="native" style="height:500px">
@@ -2053,11 +2021,11 @@
                         <p:panelGrid id="panelCrearAdjunto" style="width:98%;margin:5px 5px">
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Tipo Archivo" for="tipoArchivo"/>
+                                    <p:outputLabel value="Tipo Archivo" for="tipoArchivo"/>
                                 </p:column>
                                 <p:column>
                                     <p:selectOneMenu id="tipoArchivo" label="Tipo Archivo" required="true" value="#{afiliadosBean.adjunto.tipoArchivo}" 
-                                                    effect="fold" editable="fase" style="width: 170px;" requiredMessage="Tipo Archivo: Este campo es obligatorio.">
+                                                     effect="fold" editable="fase" style="width: 170px;" requiredMessage="Tipo Archivo: Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItem itemLabel="Activación - Afiliaciones" itemValue="1" />
                                         <f:selectItem itemLabel="Carnetización - Afiliaciones" itemValue="8" />
@@ -2076,11 +2044,11 @@
                                     </p:selectOneMenu>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha de Novedad" for="fechaNovedadArc"/>
+                                    <p:outputLabel value="Fecha de Novedad" for="fechaNovedadArc"/>
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="fechaNovedadArc" label="Fecha de Novedad" required="true" value="#{afiliadosBean.adjunto.radicadoNovedadesId}"  converter="asegRadicadoNovedadAfiliadoConverter"
-                                                    effect="fold" editable="fase" style="width: 170px;" requiredMessage="Fecha de Novedad : Este campo es obligatorio.">
+                                    <p:selectOneMenu id="fechaNovedadArc" label="Fecha de Novedad" required="true" value="#{afiliadosBean.adjunto.radicadoNovedad}"  converter="asegRadicadoNovedadAfiliadoConverter"
+                                                     effect="fold" editable="fase" style="width: 170px;" requiredMessage="Fecha de Novedad : Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaRadicados}" var="RADICADO_NOVEDAD" itemValue="#{RADICADO_NOVEDAD}" itemLabel="#{RADICADO_NOVEDAD.fechaHoraCrea}" />
                                     </p:selectOneMenu>
@@ -2089,11 +2057,11 @@
                             <p:row>
                                 <p:column colspan="4">
                                     <p:fileUpload id="cargarDocumento" label="Agregar Documento" 
-                                                    fileLimitMessage="Máximo número de archivos excedido, los permitidos son: 1" 
-                                                    invalidFileMessage="Tipo inválido de archivo"   
-                                                    fileUploadListener="#{afiliadosBean.cargarAdjunto}" mode="advanced" dragDropSupport="true" auto="true"
-                                                    required="true" requiredMessage="Se debe agregar un Documento."
-                                         sizeLimit="10000000" fileLimit="1" allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/" />
+                                                  fileLimitMessage="Máximo número de archivos excedido, los permitidos son: 1" 
+                                                  invalidFileMessage="Tipo inválido de archivo"   
+                                                  fileUploadListener="#{afiliadosBean.cargarAdjunto}" mode="advanced" dragDropSupport="true" auto="true"
+                                                  required="true" requiredMessage="Se debe agregar un Documento."
+                                                  sizeLimit="10000000" fileLimit="1" allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/" />
                                 </p:column>
                             </p:row>
                             <f:facet name="footer">
@@ -2101,7 +2069,7 @@
                                     <p:column colspan="4" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
                                             <p:commandButton value="Modificar" type="button" onclick="guardarAdjuntoRemote()" validateClient="true"/>
-                                                <p:remoteCommand name="guardarAdjuntoRemote" action ="#{afiliadosBean.guardarAdjunto}" update="panelCrearAdjunto"/>
+                                            <p:remoteCommand name="guardarAdjuntoRemote" action ="#{afiliadosBean.guardarAdjunto}" update="panelCrearAdjunto"/>
                                             <p:commandButton value="Cerrar" type="button" onclick="PF('dialogoCrearAdjunto').hide()" immediate="true"/>
                                         </h:panelGroup>
                                     </p:column>
@@ -2111,7 +2079,7 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-            
+
         </center>
     </ui:define>
 </ui:composition>

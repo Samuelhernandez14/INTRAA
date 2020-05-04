@@ -8,8 +8,8 @@ package com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteEncuesta016;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestador;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReportePortabilidad;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados;
@@ -18,6 +18,7 @@ import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes;
 import com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.PortabilidadRemoto;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -258,6 +259,132 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         return listResult;
     }
 
+    
+    public static AsegPortabilidad castEntidadNegocioLista(AsegPortabilidades per) {
+        AsegPortabilidad obj = new AsegPortabilidad();
+        obj.setId(per.getId());
+        obj.setPeriodoInicial(per.getPeriodoInicial());
+        obj.setPeriodoFinal(per.getPeriodoFinal());
+        obj.setOrigenSolicitud(per.getOrigenSolicitud());
+        obj.setTipoPortabilidad(per.getTipoPortabilidad());
+        obj.setEstadoPortabilidad(per.getEstadoPortabilidad());
+        if (per.getAsegAfiliadosId() != null) {
+            obj.setAsegAfiliado(
+                    new AsegAfiliado(
+                            per.getAsegAfiliadosId().getId(),
+                            per.getAsegAfiliadosId().getIdAfiliado(),
+                            per.getAsegAfiliadosId().getPrimerNombre(),
+                            per.getAsegAfiliadosId().getSegundoNombre(),
+                            per.getAsegAfiliadosId().getPrimerApellido(),
+                            per.getAsegAfiliadosId().getSegundoApellido(),
+                            per.getAsegAfiliadosId().getGenero(),
+                            per.getAsegAfiliadosId().getMaeTipoDocumentoId(),
+                            per.getAsegAfiliadosId().getNumeroDocumento()
+                    )
+            );
+        }
+        if (per.getUbicacionesId() != null) {
+            obj.setUbicacion(new Ubicacion(per.getUbicacionesId().getId()));
+        }
+        if (per.getCntPrestadorSedesId() != null) {
+            CntPrestador prestador = new CntPrestador(
+                    per.getCntPrestadorSedesId().getCntPrestadoresId().getId(),
+                    per.getCntPrestadorSedesId().getCntPrestadoresId().getNombreRazonSocial()
+            );
+            obj.setCntPrestadorSede(
+                    new CntPrestadorSede(
+                            per.getCntPrestadorSedesId().getId(),
+                            per.getCntPrestadorSedesId().getNombreSede(),
+                            prestador
+                    )
+            );
+        }
+        return obj;
+    }
+
+    public static AsegPortabilidad castEntidadNegocio(AsegPortabilidades per) {
+        AsegPortabilidad obj = new AsegPortabilidad();
+        obj.setId(per.getId());
+        if (per.getAsegAfiliadosId() != null) {
+            obj.setAsegAfiliado(AfiliadoServicio.castEntidadNegocio(per.getAsegAfiliadosId()));
+        }
+        obj.setTipoPortabilidad(per.getTipoPortabilidad());
+        obj.setOrigenSolicitud(per.getOrigenSolicitud());
+        obj.setPeriodoInicial(per.getPeriodoInicial());
+        obj.setPeriodoFinal(per.getPeriodoFinal());        
+        if (per.getUbicacionesId() != null) {
+            obj.setUbicacion(new Ubicacion(per.getUbicacionesId().getId()));
+        }
+        obj.setDireccion(per.getDireccion());
+        obj.setTelefonoContacto(per.getTelefonoContacto());
+        obj.setTelefonoContacto2(per.getTelefonoContacto2());
+        obj.setCorreoElectronico(per.getCorreoElectronico());
+        obj.setObservacionUsuario(per.getObservacionUsuario());        
+        if (per.getCntPrestadorSedesId() != null) {
+            CntPrestador prestador = new CntPrestador(
+                    per.getCntPrestadorSedesId().getCntPrestadoresId().getId(),
+                    per.getCntPrestadorSedesId().getCntPrestadoresId().getNombreRazonSocial()
+            );
+            obj.setCntPrestadorSede(
+                    new CntPrestadorSede(
+                            per.getCntPrestadorSedesId().getId(),
+                            per.getCntPrestadorSedesId().getNombreSede(),
+                            prestador
+                    )
+            );
+        }
+        obj.setEstadoPortabilidad(per.getEstadoPortabilidad());
+        obj.setObservacionAseguramiento(per.getObservacionAseguramiento());
+        obj.setFechaSolicitudCancelacion(per.getFechaSolicitudCancelacion());
+        obj.setFechaCancelacion(per.getFechaCancelacion());
+        obj.setUsuarioCancela(per.getUsuarioCancela());
+        obj.setObservacionCancelacion(per.getObservacionCancelacion());
+        //Auditoría
+        obj.setTerminalCrea(per.getTerminalCrea());
+        obj.setFechaHoraCrea(per.getFechaHoraCrea());
+        obj.setUsuarioCrea(per.getUsuarioCrea());
+        obj.setFechaHoraModifica(per.getFechaHoraModifica());
+        obj.setTerminalModifica(per.getTerminalModifica());
+        obj.setUsuarioModifica(per.getUsuarioModifica());
+        return obj;
+    }
+
+    public static AsegPortabilidades castNegocioEntidad(AsegPortabilidad obj) {
+        AsegPortabilidades per = new AsegPortabilidades();
+        per.setId(obj.getId());
+        if (obj.getAsegAfiliado() != null) {
+            per.setAsegAfiliadosId(new AsegAfiliados(obj.getAsegAfiliado().getId()));
+        }
+        per.setTipoPortabilidad(obj.getTipoPortabilidad());
+        per.setOrigenSolicitud(obj.getOrigenSolicitud());
+        per.setPeriodoInicial(obj.getPeriodoInicial());
+        per.setPeriodoFinal(obj.getPeriodoFinal());
+        if (obj.getUbicacion() != null) {
+            per.setUbicacionesId(new Ubicaciones(obj.getUbicacion().getId()));        }
+        per.setDireccion(obj.getDireccion());
+        per.setTelefonoContacto(obj.getTelefonoContacto());
+        per.setTelefonoContacto2(obj.getTelefonoContacto2());
+        per.setCorreoElectronico(obj.getCorreoElectronico());
+        per.setObservacionUsuario(obj.getObservacionUsuario());        
+        if (obj.getCntPrestadorSede() != null) {
+            per.setCntPrestadorSedesId(new CntPrestadorSedes(obj.getCntPrestadorSede().getId()));
+        }
+        per.setEstadoPortabilidad(obj.getEstadoPortabilidad());
+        per.setObservacionAseguramiento(obj.getObservacionAseguramiento());
+        per.setFechaSolicitudCancelacion(obj.getFechaSolicitudCancelacion());
+        per.setFechaCancelacion(obj.getFechaCancelacion());
+        per.setUsuarioCancela(obj.getUsuarioCancela());
+        per.setObservacionCancelacion(obj.getObservacionCancelacion());
+        //Audotiría
+        per.setTerminalCrea(obj.getTerminalCrea());
+        per.setFechaHoraCrea(obj.getFechaHoraCrea());
+        per.setUsuarioCrea(obj.getUsuarioCrea());
+        per.setFechaHoraModifica(obj.getFechaHoraModifica());
+        per.setTerminalModifica(obj.getTerminalModifica());
+        per.setUsuarioModifica(obj.getUsuarioModifica());
+        return per;
+    }
+
     @Override
     public ReportePortabilidad reportePortabilidad(String id) {
         ReportePortabilidad reporte = new ReportePortabilidad();
@@ -280,13 +407,13 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
                             +  "sdpr.nombre_sede AS ips_sede, "
                             +  "po.periodo_inicial AS fecha_inicial, "
                             +  "po.periodo_final AS fecha_final "
-                            +  "FROM intra_savia.aseg_portabilidad po " 
+                            +  "FROM intra_savia.aseg_portabilidades po " 
                             +  "INNER JOIN intra_savia.aseg_afiliados af ON po.aseg_afiliados_id = af.id "
                             +  "INNER JOIN intra_savia.ubicaciones ua ON po.ubicaciones_id = ua.id "
                             +  "INNER JOIN intra_savia.maestros ge ON af.genero = ge.id "
                             +  "INNER JOIN intra_savia.cnt_prestador_sedes sdpr ON po.cnt_prestador_sedes_id = sdpr.id "
                             +  "INNER JOIN intra_savia.cnt_prestadores ips ON sdpr.cnt_prestadores_id = ips.id "
-                            +  "WHERE po.id = 5 "
+                            +  "WHERE po.id = "+id+" "
                             +  "LIMIT 1; ";
             
             dbConnection = getConnection();

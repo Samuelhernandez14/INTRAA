@@ -54,6 +54,9 @@
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                         <p:commandButton rendered="#{portabilidadBean.accionAdicional1}" title="Generar Certificado Portabilidad" actionListener="#{portabilidadBean.generarCertificado(obj.id)}" icon="ui-icon-document"/>
+                        <p:commandButton rendered="#{portabilidadBean.accionAdicional3}" title="Descargar" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-document">
+                            <p:fileDownload value="#{portabilidadBean.generarReporte(obj.id)}" />
+                        </p:commandButton>
                     </p:column>
 
                     <p:column headerText="Radicado" sortBy="#{obj.id}" filterBy="#{obj.id}">

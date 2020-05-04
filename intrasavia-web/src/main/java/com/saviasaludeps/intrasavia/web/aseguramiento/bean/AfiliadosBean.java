@@ -12,11 +12,11 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAdjunto;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegEncuestaPregunta;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRadicadoNovedades;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRegistroNovedades;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTabulacionEncuestas;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslados;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRadicadoNovedad;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRegistroNovedad;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTabulacionEncuesta;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslado;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteEncuesta016;
 import com.saviasaludeps.intrasavia.dominio.financiero.OrdenReporte;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicioIface;
@@ -169,18 +169,18 @@ public class AfiliadosBean extends Url {
 
     private Date fechaActual;
 
-    private List<AsegRegistroNovedades> listaHistorialNovedad;
-    private LazyDataModel<AsegRegistroNovedades> lazyHistorial;
+    private List<AsegRegistroNovedad> listaHistorialNovedad;
+    private LazyDataModel<AsegRegistroNovedad> lazyHistorial;
     
     // Objetos carga de archivos
     //private List<UploadedFile> listArchivo;
     private UploadedFile archivo;
-    private List<AsegAdjuntos> listaArchivos;
+    private List<AsegAdjunto> listaArchivos;
     private int tipoArchivo;
     private Date fechaNovedad;
     
-    private List<AsegRadicadoNovedades> listaRadicadoAfiliado;
-    private AsegRadicadoNovedades objetoRadicado;
+    private List<AsegRadicadoNovedad> listaRadicadoAfiliado;
+    private AsegRadicadoNovedad objetoRadicado;
     
     //Objetos reporte 016
     private ReporteEncuesta016 reporte;
@@ -193,9 +193,9 @@ public class AfiliadosBean extends Url {
         this.objetoTraslado = new AsegTraslado();
         this.prestadorSedeConsulta = new CntPrestadorSede();
         ListaEncuestaAfiliado = new ArrayList<>();
-        listaGrupoFamiliarAfiliado = new ArrayList<AsegAfiliados>();
+        listaGrupoFamiliarAfiliado = new ArrayList<AsegAfiliado>();
         listaPortabilidadAfiliado= new ArrayList<AsegPortabilidad>();
-        this.objetoRadicado = new AsegRadicadoNovedades();
+        this.objetoRadicado = new AsegRadicadoNovedad();
         listaRadicadoAfiliado = new ArrayList<>();
         listaArchivos = new ArrayList<>();
         this.reporte = new ReporteEncuesta016();
@@ -1883,14 +1883,14 @@ public class AfiliadosBean extends Url {
     /**
      * @return the listaArchivos
      */
-    public List<AsegAdjuntos> getListaArchivos() {
+    public List<AsegAdjunto> getListaArchivos() {
         return listaArchivos;
     }
 
     /**
      * @param listaArchivos the listaArchivos to set
      */
-    public void setListaArchivos(List<AsegAdjuntos> listaArchivos) {
+    public void setListaArchivos(List<AsegAdjunto> listaArchivos) {
         this.listaArchivos = listaArchivos;
     }
 
@@ -1925,28 +1925,28 @@ public class AfiliadosBean extends Url {
     /**
      * @return the listaRadicadoAfiliado
      */
-    public List<AsegRadicadoNovedades> getListaRadicadoAfiliado() {
+    public List<AsegRadicadoNovedad> getListaRadicadoAfiliado() {
         return listaRadicadoAfiliado;
     }
 
     /**
      * @param listaRadicadoAfiliado the listaRadicadoAfiliado to set
      */
-    public void setListaRadicadoAfiliado(List<AsegRadicadoNovedades> listaRadicadoAfiliado) {
+    public void setListaRadicadoAfiliado(List<AsegRadicadoNovedad> listaRadicadoAfiliado) {
         this.listaRadicadoAfiliado = listaRadicadoAfiliado;
     }
 
     /**
      * @return the objetoRadicado
      */
-    public AsegRadicadoNovedades getObjetoRadicado() {
+    public AsegRadicadoNovedad getObjetoRadicado() {
         return objetoRadicado;
     }
 
     /**
      * @param objetoRadicado the objetoRadicado to set
      */
-    public void setObjetoRadicado(AsegRadicadoNovedades objetoRadicado) {
+    public void setObjetoRadicado(AsegRadicadoNovedad objetoRadicado) {
         this.objetoRadicado = objetoRadicado;
     }
 

@@ -10,12 +10,11 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReportePortabilidad;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.PortabilidadServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Direccion;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import com.saviasaludeps.intrasavia.web.utilidades.Util;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.time.Duration;
@@ -80,8 +79,7 @@ public class PortabilidadBean extends Url {
 
     public PortabilidadBean() {
         this.objeto = new AsegPortabilidad();
-        objeto.setAsegAfiliadosId(new AsegAfiliados());
-        estaHabilitadoCampo = false;
+        objeto.setAsegAfiliado(new AsegAfiliado());
         this.reporte = new ReportePortabilidad();
         Modulo mod = super.validarModulo(Modulo.ID_ASEGURAMIENTO_GESTION_PORTABILIDAD);
         if (mod == null) {
@@ -584,6 +582,8 @@ public class PortabilidadBean extends Url {
             System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
         }
         return streamedContent2;
+    }
+    
     /**
      * Método para la auto-completación de la ubicación a partir de un texto
      * ingresado

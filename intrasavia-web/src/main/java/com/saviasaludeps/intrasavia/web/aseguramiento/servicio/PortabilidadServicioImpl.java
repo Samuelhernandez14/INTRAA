@@ -8,7 +8,7 @@ package com.saviasaludeps.intrasavia.web.aseguramiento.servicio;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReportePortabilidad;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
@@ -75,14 +75,13 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
                 case Url.ACCION_BORRAR:
                     borrar(bean);
                     break;
-                case Url.ACCION_VER:
-                    ver(bean);
-                    break;
-                case Url.ACCION_ADICIONAL_3:
-                    reportePortabilidad(bean);
                 case Url.ACCION_ADICIONAL_1:
                     generarCertificado(bean);
                     break;
+                case Url.ACCION_ADICIONAL_3:
+                    reportePortabilidad(bean);
+                    break;
+                
             }
             cargas(bean);
         }
@@ -125,6 +124,7 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
             }
             return asegAfiliados;        
     }
+
 
     private void ver(PortabilidadBean bean) {
         try {
@@ -315,8 +315,11 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
             reporte = getPortabilidadRemoto().reportePortabilidad(bean.getReporte().getId());
             bean.setReporte(reporte);
         } catch (Exception ex) {
-            Logger.getLogger(AfiliadosServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+            //Logger.getLogger(AfiliadosServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+            System.out.println("Exception: "+ex);
         }
     }
+
+    
 
 }
