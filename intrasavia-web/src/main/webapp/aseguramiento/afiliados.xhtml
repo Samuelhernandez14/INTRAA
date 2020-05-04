@@ -28,7 +28,6 @@
                              scrollable="true"
                              scrollWidth="100%"
                              rowKey="#{obj.id}" reflow="true">
-
                     <p:column width="80" style="text-align: center;">
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
@@ -41,8 +40,7 @@
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>
-
-                    <p:column width="120" headerText="Estado Afiliación" filterBy="#{obj.maeEstadoAfiliacion}">
+                    <p:column headerText="Estado Afiliación" filterBy="#{obj.maeEstadoAfiliacion}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
@@ -51,8 +49,7 @@
                         </f:facet>
                         <h:outputText value="#{afiliadosBean.getEstadoAfiliacion(obj.maeEstadoAfiliacion)}" title="#{afiliadosBean.getEstadoAfiliacion(obj.maeEstadoAfiliacion)}"/>
                     </p:column>
-
-                    <p:column width="120" headerText="Regimén Afiliación" filterBy="#{obj.regimen}">
+                    <p:column headerText="Regimén Afiliación" filterBy="#{obj.regimen}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
@@ -62,8 +59,7 @@
                         </f:facet>
                         <h:outputText value="#{afiliadosBean.getRegimen(obj.regimen)} " title="#{afiliadosBean.getRegimen(obj.regimen)}"/>
                     </p:column>
-
-                    <p:column width="120" headerText="Contrato" sortBy="#{obj.idAfiliado}" filterBy="#{obj.idAfiliado}">
+                    <p:column headerText="Contrato" sortBy="#{obj.idAfiliado}" filterBy="#{obj.idAfiliado}">
                         <f:facet name="filter">
                             <p:inputText label="Contrato" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
@@ -72,8 +68,7 @@
                         </f:facet>
                         <h:outputText value="#{obj.idAfiliado} " title="#{obj.idAfiliado}"/>
                     </p:column>
-
-                    <p:column width="200" headerText="Tipo Documento" filterBy="#{obj.maeTipoDocumento}">
+                    <p:column headerText="Tipo Documento" filterBy="#{obj.maeTipoDocumento}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
@@ -82,9 +77,7 @@
                         </f:facet>
                         <h:outputText value="#{afiliadosBean.getTipoDocumento(obj.maeTipoDocumento)}" title="#{afiliadosBean.getTipoDocumento(obj.maeTipoDocumento)}"/>
                     </p:column>
-
-
-                    <p:column width="200" headerText="Documento" sortBy="#{obj.numeroDocumento}" filterBy="#{obj.numeroDocumento}">
+                    <p:column headerText="Documento" sortBy="#{obj.numeroDocumento}" filterBy="#{obj.numeroDocumento}">
                         <f:facet name="filter">
                             <p:inputText label="Documento" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
@@ -93,8 +86,7 @@
                         </f:facet>
                         <h:outputText value="#{obj.numeroDocumento}" title="#{obj.numeroDocumento}"/>
                     </p:column>
-
-                    <p:column width="120" headerText="Primer Nombre" sortBy="#{obj.primerNombre}" filterBy="#{obj.primerNombre}">
+                    <p:column headerText="Primer Nombre" sortBy="#{obj.primerNombre}" filterBy="#{obj.primerNombre}">
                         <f:facet name="filter">
                             <p:inputText label="Primer Nombre" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
@@ -103,8 +95,7 @@
                         </f:facet>
                         <h:outputText value="#{obj.primerNombre} " title="#{obj.primerNombre}"/>
                     </p:column>
-
-                    <p:column width="120" headerText="Segundo Nombre" sortBy="#{obj.segundoNombre}" filterBy="#{obj.segundoNombre}">
+                    <p:column headerText="Segundo Nombre" sortBy="#{obj.segundoNombre}" filterBy="#{obj.segundoNombre}">
                         <f:facet name="filter">
                             <p:inputText label="Segundo Nombre" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
@@ -113,8 +104,7 @@
                         </f:facet>
                         <h:outputText value="#{obj.segundoNombre} " title="#{obj.segundoNombre}"/>
                     </p:column>
-
-                    <p:column width="120" headerText="Primer Apellido" sortBy="#{obj.primerApellido}" filterBy="#{obj.primerApellido}">
+                    <p:column headerText="Primer Apellido" sortBy="#{obj.primerApellido}" filterBy="#{obj.primerApellido}">
                         <f:facet name="filter">
                             <p:inputText label="Primer Apellido" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
@@ -123,8 +113,7 @@
                         </f:facet>
                         <h:outputText value="#{obj.primerApellido} " title="#{obj.primerApellido}"/>
                     </p:column>
-
-                    <p:column width="120" headerText="Segundo Apellido" sortBy="#{obj.segundoApellido}" filterBy="#{obj.segundoApellido}">
+                    <p:column headerText="Segundo Apellido" sortBy="#{obj.segundoApellido}" filterBy="#{obj.segundoApellido}">
                         <f:facet name="filter">
                             <p:inputText label="Segundo Apellido" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
@@ -133,8 +122,7 @@
                         </f:facet>
                         <h:outputText value="#{obj.segundoApellido} " title="#{obj.segundoApellido}"/>
                     </p:column>
-
-                    <p:column width="120" headerText="Género"  filterBy="#{obj.genero}">
+                    <p:column headerText="Género"  filterBy="#{obj.genero}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
@@ -143,14 +131,12 @@
                         </f:facet>
                         <h:outputText value="#{afiliadosBean.getTipoGenero(obj.genero)}" title="#{afiliadosBean.getTipoGenero(obj.genero)}"/>
                     </p:column>
-
-                    <p:column width="120" headerText="Fecha de Nacimiento" sortBy="#{obj.fechaNacimiento}" >
+                    <p:column headerText="Fecha de Nacimiento" sortBy="#{obj.fechaNacimiento}" >
                         <h:outputText value="#{obj.fechaNacimiento}" >
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                         </h:outputText>
                     </p:column>
-
-                    <p:column width="120" headerText="Municipio Afiliación" sortBy="#{obj.afiliacionUbicacion.nombre}" filterBy="#{obj.afiliacionUbicacion.nombre}">
+                    <p:column headerText="Municipio Afiliación" filterBy="#{obj.afiliacionUbicacion.nombre}">
                         <f:facet name="filter">
                             <p:inputText label="Municipio Afiliación" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
@@ -159,8 +145,7 @@
                         </f:facet>
                         <h:outputText value="#{obj.afiliacionUbicacion.nombre}" title="#{obj.afiliacionUbicacion.nombre}"/>
                     </p:column>
-
-                    <p:column width="120" headerText="Nivel Sisbén" filterBy="#{obj.nivelSisben}">
+                    <p:column headerText="Nivel Sisbén" filterBy="#{obj.nivelSisben}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
@@ -172,8 +157,7 @@
                         </f:facet>
                         <h:outputText value="#{afiliadosBean.getNivelSisben(obj.nivelSisben)}" title="#{afiliadosBean.getNivelSisben(obj.nivelSisben)}"/>
                     </p:column>
-
-                    <p:column width="120" headerText="Rango Cotización" filterBy="#{obj.categoriaIbc}">
+                    <p:column headerText="Rango Cotización" filterBy="#{obj.categoriaIbc}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
@@ -184,20 +168,17 @@
                         </f:facet>
                         <h:outputText value="#{afiliadosBean.getCategoriaIbc(obj.categoriaIbc)}" title="#{afiliadosBean.getCategoriaIbc(obj.categoriaIbc)}"/>
                     </p:column>
-
-                    <p:column width="120" headerText="Fecha de Afiliación EPS" sortBy="#{obj.fechaAfiliacionEps}">
+                    <p:column headerText="Fecha de Afiliación EPS" sortBy="#{obj.fechaAfiliacionEps}">
                         <h:outputText value="#{obj.fechaAfiliacionEps}" >
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                         </h:outputText>
                     </p:column>
-
-                    <p:column width="120" headerText="Fecha de Retiro" sortBy="#{obj.fechaEgresoEps}">
+                    <p:column headerText="Fecha de Retiro" sortBy="#{obj.fechaEgresoEps}">
                         <h:outputText value="#{obj.fechaEgresoEps}" >
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                         </h:outputText>
                     </p:column>
-
-                    <p:column width="120" headerText="Modelo Contrato" filterBy="#{obj.modeloLiquidacion}">
+                    <p:column headerText="Modelo Contrato" filterBy="#{obj.modeloLiquidacion}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
@@ -207,8 +188,7 @@
                         </f:facet>
                         <h:outputText value="#{afiliadosBean.getModeloLiquidacion(obj.modeloLiquidacion)}" title="#{afiliadosBean.getModeloLiquidacion(obj.modeloLiquidacion)}"/>
                     </p:column>
-
-                    <p:column width="120" headerText="IPS Capitación" sortBy="#{obj.primariaPrestadorSede.nombreSede}" filterBy="#{obj.primariaPrestadorSede.nombreSede}">
+                    <p:column headerText="IPS Capitación" filterBy="#{obj.primariaPrestadorSede.nombreSede}">
                         <f:facet name="filter">
                             <p:inputText label="IPS Capitación" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
@@ -217,8 +197,6 @@
                         </f:facet>
                         <h:outputText value="#{obj.primariaPrestadorSede.nombreSede}" title="#{obj.primariaPrestadorSede.nombreSede}"/>
                     </p:column>
-
-
                 </p:dataTable>
                 <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
                     <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
@@ -226,14 +204,12 @@
                 </p:confirmDialog>
             </h:form>
 
-            <!-- SECCION VER -->
-
-            <p:dialog header="Detalle Afiliado" widgetVar="dialogoVer" appendTo="@(body)" width="60%" modal="true">
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" width="80%"  modal="true">
                 <p:scrollPanel mode="native" style="height:500px"> 
                     <h:form id="frmVer">
                         <p:panelGrid id="panelVer1" style="width:98%;margin:5px 5px">
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Datos Personales</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>
@@ -345,7 +321,7 @@
                                 </p:column>
                             </p:row>
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Datos Afiliación</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>
@@ -369,7 +345,7 @@
                                 </p:column>
                             </p:row>
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Georeferenciación</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>
@@ -433,7 +409,7 @@
 
                             <!-- FALTA IPS ATENCIÓN PRIMARIA-->
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>IPS Atención Primaria</b>
                                     <hr color="#0F6ED3" size="3" />
                                 </p:column>
@@ -448,7 +424,7 @@
                             </p:row>
                             <!-- DATOS SOCIOECONOMICOS-->
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Datos Socioeconómicos</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>    
@@ -615,12 +591,12 @@
 
             <!-- SECCION CREAR -->
 
-            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" width="60%" modal="true">
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" width="80%" modal="true">
                 <p:scrollPanel mode="native" style="height:500px"> 
                     <h:form id="frmCrear">
                         <p:panelGrid id="panelCrear1" style="width:98%;margin:5px 5px">
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Datos Personales</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>
@@ -809,7 +785,7 @@
                         <p:panelGrid id="panelCrear8" style="width:98%;margin:5px 5px">
                             <!-- Formulario en BDUA  -->
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Registrado en BDUA</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>
@@ -901,7 +877,7 @@
                         </p:panelGrid>
                         <p:panelGrid id="panelCrear9" style="width:98%;margin:5px 5px">
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Datos Afiliación</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>
@@ -929,7 +905,7 @@
                         </p:panelGrid>
                         <p:panelGrid id="panelCrear3" style="width:98%;margin:5px 5px">
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Georeferenciación</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>
@@ -1018,7 +994,7 @@
 
                             <!-- FALTA IPS ATENCIÓN PRIMARIA-->
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>IPS Atención Primaria</b>
                                     <hr color="#0F6ED3" size="3" />
                                 </p:column>
@@ -1037,7 +1013,7 @@
                             </p:row>
                             <!-- DATOS SOCIOECONOMICOS-->
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Datos Socioeconómicos</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>    
@@ -1183,12 +1159,12 @@
 
             <!-- Seccion Editar -->
 
-            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" >
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" width="80%" modal="true" >
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmEditar" >
                         <p:panelGrid id="panelEditar1" style="width:98%;margin:5px 5px">
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Datos Personales</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>
@@ -1376,7 +1352,7 @@
                         </p:panelGrid>
                         <p:panelGrid id="panelEditar4" style="width:98%;margin:5px 5px">
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Datos Afiliación</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>
@@ -1426,7 +1402,7 @@
                         </p:panelGrid>
                         <p:panelGrid id="panelEditar5" style="width:98%;margin:5px 5px">
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Georeferenciación</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>
@@ -1515,7 +1491,7 @@
 
                             <!-- FALTA IPS ATENCIÓN PRIMARIA-->
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>IPS Atención Primaria</b>
                                     <hr color="#0F6ED3" size="3" />
                                 </p:column>
@@ -1540,7 +1516,7 @@
                             </p:row>
                             <!-- DATOS SOCIOECONOMICOS-->
                             <p:row>
-                                <p:column>
+                                <p:column colspan="4">
                                     <b>Datos Socioeconómicos</b>
                                     <hr color="#0F6ED3" size="3"/>
                                 </p:column>    
@@ -1734,7 +1710,7 @@
             </p:dialog>
 
             <!-- HISTORIAL NOVEDADES  -->
-            <p:dialog header="Historial de Novedades" widgetVar="dialogoHistorial" appendTo="@(body)" modal="true" width="60%" dynamic="true">
+            <p:dialog header="Historial de Novedades" widgetVar="dialogoHistorial" appendTo="@(body)" modal="true" width="80%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmHistorial">
                         <p:dataTable var="objHistorial" value="#{afiliadosBean.lazyHistorial}" paginator="true" rows="#{afiliadosBean.tamanoPagina}" 
@@ -1747,43 +1723,39 @@
                                      scrollable="true"
                                      scrollWidth="100%"
                                      rowKey="#{objHistorial.id}" reflow="true">
-
-                            <p:column width="120" headerText="Código de la Novedad" sortBy="#{objHistorial.asegMaNovedade.codigoNovedad}" filterBy="#{objHistorial.asegMaNovedade.codigoNovedad}">
+                            <p:column headerText="Código" sortBy="#{objHistorial.asegMaNovedad.codigoNovedad}" filterBy="#{objHistorial.asegMaNovedad.codigoNovedad}">
                                 <f:facet name="filter">
-                                    <p:inputText label="Código de la Novedad" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                    <p:inputText label="Código" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                                 onchange();
                                                 return false;
                                             }"  onchange="PF('tablaHistorialWidget').filter()" />
                                 </f:facet>
-                                <h:outputText value="#{objHistorial.asegMaNovedade.codigoNovedad}" title="#{objHistorial.asegMaNovedade.codigoNovedad}"/>
-                            </p:column>
-                            <p:column width="120" headerText="Descripción de la Novedad" sortBy="#{objHistorial.asegMaNovedade.descripcionNovedad}" filterBy="#{objHistorial.asegMaNovedade.descripcionNovedad}">
+                                <h:outputText value="#{objHistorial.asegMaNovedad.codigoNovedad}" title="#{objHistorial.asegMaNovedad.codigoNovedad}"/>
+                            </p:column>                            
+                            <p:column headerText="Descripción" sortBy="#{objHistorial.asegMaNovedad.descripcionNovedad}" filterBy="#{objHistorial.asegMaNovedad.descripcionNovedad}">
                                 <f:facet name="filter">
-                                    <p:inputText label="Descripción de la Novedad" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                    <p:inputText label="Descripción" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                                 onchange();
                                                 return false;
                                             }"  onchange="PF('tablaHistorialWidget').filter()" />
                                 </f:facet>
-                                <h:outputText value="#{objHistorial.asegMaNovedade.descripcionNovedad}" title="#{objHistorial.asegMaNovedade.descripcionNovedad}"/>
+                                <h:outputText value="#{objHistorial.asegMaNovedad.descripcionNovedad}" title="#{objHistorial.asegMaNovedad.descripcionNovedad}"/>
                             </p:column>
-
-                            <p:column width="120" headerText="Número de Radicado" sortBy="#{objHistorial.radicadoNovedad.id}" filterBy="#{objHistorial.radicadoNovedad.id}">
+                            <p:column headerText="Radicado" sortBy="#{objHistorial.radicadoNovedad.id}" filterBy="#{objHistorial.radicadoNovedad.id}">
                                 <f:facet name="filter">
-                                    <p:inputText label="Número de Radicado" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                    <p:inputText label="Radicado" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                                 onchange();
                                                 return false;
                                             }"  onchange="PF('tablaHistorialWidget').filter()" />
                                 </f:facet>
                                 <h:outputText value="#{objHistorial.radicadoNovedad.id}" title="#{objHistorial.radicadoNovedad.id}"/>
                             </p:column>
-
-                            <p:column width="120" headerText="Fecha Novedad" sortBy="#{objHistorial.fechaNovedad}">
+                            <p:column headerText="Fecha Novedad" sortBy="#{objHistorial.fechaNovedad}">
                                 <h:outputText value="#{objHistorial.fechaNovedad}" title="#{objHistorial.fechaNovedad}">
                                     <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                 </h:outputText>
                             </p:column>
-
-                            <p:column width="120" headerText="Valor Anterior" sortBy="#{objHistorial.valorAnterior}" filterBy="#{objHistorial.valorAnterior}">
+                            <p:column headerText="Valor Anterior" sortBy="#{objHistorial.valorAnterior}" filterBy="#{objHistorial.valorAnterior}">
                                 <f:facet name="filter">
                                     <p:inputText label="Valor Anterior" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                                 onchange();
@@ -1792,8 +1764,7 @@
                                 </f:facet>
                                 <h:outputText value="#{objHistorial.valorAnterior}" title="#{objHistorial.valorAnterior}"/>
                             </p:column>
-
-                            <p:column width="120" headerText="Valor Nuevo" sortBy="#{objHistorial.valorNuevo}" filterBy="#{objHistorial.valorNuevo}">
+                            <p:column headerText="Valor Nuevo" sortBy="#{objHistorial.valorNuevo}" filterBy="#{objHistorial.valorNuevo}">
                                 <f:facet name="filter">
                                     <p:inputText label="Valor Nuevo" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                                 onchange();
@@ -1802,18 +1773,15 @@
                                 </f:facet>
                                 <h:outputText value="#{objHistorial.valorNuevo}" title="#{objHistorial.valorNuevo}"/>
                             </p:column>
-
-                            <p:column width="120" headerText="Observación" >
+                            <p:column headerText="Observación" >
                                 <h:outputText value="#{objHistorial.observacion}" title="#{objHistorial.observacion}"/>
                             </p:column>
-
-                            <p:column width="120" headerText="Fecha Regisro Novedad" sortBy="#{objHistorial.fechaHoraCrea}">
+                            <p:column headerText="Fecha Regisro" sortBy="#{objHistorial.fechaHoraCrea}">
                                 <h:outputText value="#{objHistorial.fechaHoraCrea}" title="#{objHistorial.fechaHoraCrea}">
                                     <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                 </h:outputText>
                             </p:column>
-
-                            <p:column width="120" headerText="Usuario" sortBy="#{objHistorial.usuarioCrea}" filterBy="#{objHistorial.usuarioCrea}">
+                            <p:column headerText="Usuario" sortBy="#{objHistorial.usuarioCrea}" filterBy="#{objHistorial.usuarioCrea}">
                                 <f:facet name="filter">
                                     <p:inputText label="Usuario" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                                 onchange();
@@ -1822,13 +1790,11 @@
                                 </f:facet>
                                 <h:outputText value="#{objHistorial.usuarioCrea}" title="#{objHistorial.usuarioCrea}"/>
                             </p:column>
-
-                            <p:column width="120" headerText="Fecha Reporte" sortBy="#{objHistorial.fechaMarcacion}">
+                            <p:column headerText="Fecha Reporte" sortBy="#{objHistorial.fechaMarcacion}">
                                 <h:outputText value="#{objHistorial.fechaMarcacion}" title="#{objHistorial.fechaMarcacion}">
                                     <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                 </h:outputText>
                             </p:column>
-
                         </p:dataTable>
                         <panelGrid id="panelHistorial" style="width:98%;height:auto; border:1px">
                             <f:facet name="footer">

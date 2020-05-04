@@ -914,32 +914,32 @@
                                         <f:selectItems value="#{portabilidadBean.direccion.mapVias.entrySet()}" var="entry" itemValue="#{entry.key}" itemLabel="#{entry.value}" />
                                         <p:ajax event="change" update="frmDireccion"/>
                                     </p:selectOneMenu>
-                                    <p:outputLabel style="width: 10px;" value=" "/>
+                                    <p:outputLabel value=" "/>
                                     <p:inputText style="width: 30px;" value="#{portabilidadBean.direccion.numero}" maxlength="3" disabled="#{portabilidadBean.direccion.sinDireccion}"/>
-                                    <p:outputLabel style="width: 10px;" value=" "/>
+                                    <p:outputLabel value=" "/>
                                     <p:selectOneMenu style="width:50px;" value="#{portabilidadBean.direccion.ord1}" effect="fold" editable="false" disabled="#{portabilidadBean.direccion.sinDireccion}">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{portabilidadBean.direccion.mapOrd.entrySet()}" var="entry" itemValue="#{entry.key}" itemLabel="#{entry.value}" />
                                     </p:selectOneMenu>
-                                    <p:outputLabel style="width: 10px;" value=" "/>
+                                    <p:outputLabel value=" "/>
                                     <p:selectOneMenu style="width:50px;" value="#{portabilidadBean.direccion.orientacion1}" effect="fold" editable="false" disabled="#{portabilidadBean.direccion.sinDireccion}">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{portabilidadBean.direccion.mapOrientacion.entrySet()}" var="entry" itemValue="#{entry.key}" itemLabel="#{entry.value}" />
                                     </p:selectOneMenu>
-                                    <p:outputLabel style="width: 10px;" value=" #"/>
-                                    <p:inputText style="width:30px;" value="#{portabilidadBean.direccion.placa1}" label="Placa" id="placa" maxlength="3" disabled="#{portabilidadBean.direccion.sinDireccion}"/>
-                                    <p:outputLabel style="width: 10px;" value=" "/>
-                                    <p:selectOneMenu style="width:50px;" value="#{portabilidadBean.direccion.ord2}" label="Ord."  effect="fold" editable="false" disabled="#{portabilidadBean.direccion.sinDireccion}">
+                                    <p:outputLabel value=" #"/>
+                                    <p:inputText style="width:30px;" value="#{portabilidadBean.direccion.placa1}" maxlength="3" disabled="#{portabilidadBean.direccion.sinDireccion}"/>
+                                    <p:outputLabel value=" "/>
+                                    <p:selectOneMenu style="width:50px;" value="#{portabilidadBean.direccion.ord2}" effect="fold" editable="false" disabled="#{portabilidadBean.direccion.sinDireccion}">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{portabilidadBean.direccion.mapOrd.entrySet()}" var="entry" itemValue="#{entry.key}" itemLabel="#{entry.value}" />
                                     </p:selectOneMenu>
-                                    <p:outputLabel style="width: 10px;" value=" "/>
+                                    <p:outputLabel value=" "/>
                                     <p:selectOneMenu style="width:50px;" value="#{portabilidadBean.direccion.orientacion2}" effect="fold" editable="false" disabled="#{portabilidadBean.direccion.sinDireccion}">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{portabilidadBean.direccion.mapOrientacion.entrySet()}" var="entry" itemValue="#{entry.key}" itemLabel="#{entry.value}" />
                                     </p:selectOneMenu>
-                                    <p:outputLabel style="width: 10px;" value=" - "/>
-                                    <p:inputText style="width:30px;" value="#{portabilidadBean.direccion.placa2}" label="Placa2" id="placa2" maxlength="3" disabled="#{portabilidadBean.direccion.sinDireccion}"/>
+                                    <p:outputLabel value=" - "/>
+                                    <p:inputText style="width:30px;" value="#{portabilidadBean.direccion.placa2}" maxlength="3" disabled="#{portabilidadBean.direccion.sinDireccion}"/>
                                 </p:column>
                             </p:row>
                             <p:row>
@@ -955,7 +955,7 @@
                                 <p:row>
                                     <p:column colspan="8" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                            <p:commandButton value="Actualizar" type="button" onclick="retornarDireccionRemote()" />
+                                            <p:commandButton value="Actualizar" type="button" onclick="retornarDireccionRemote()" validateClient="true"/>
                                             <p:remoteCommand name="retornarDireccionRemote" action ="#{portabilidadBean.retornarDireccion()}" />
                                             <p:commandButton value="Cerrar" type="button" onclick="PF('dialogoDireccion').hide()" immediate="true"/>
                                         </h:panelGroup>

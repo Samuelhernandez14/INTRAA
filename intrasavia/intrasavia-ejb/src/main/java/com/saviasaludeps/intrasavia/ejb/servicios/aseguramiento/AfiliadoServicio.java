@@ -39,7 +39,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
-                        case "maeEstadoAfiliacionId":
+                        case "maeEstadoAfiliacion":
                             strQuery += "AND p.maeEstadoAfiliacionId = " + e.getValue() + " ";
                             break;
                         case "regimen":
@@ -48,7 +48,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                         case "idAfiliado":
                             strQuery += "AND p.idAfiliado LIKE '%" + e.getValue() + "%' ";
                             break;
-                        case "maeTipoDocumentoId":
+                        case "maeTipoDocumento":
                             strQuery += "AND p.maeTipoDocumentoId = " + (String) e.getValue() + " ";
                             break;
                         case "numeroDocumento":
@@ -72,7 +72,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                         case "fechaNacimiento":
                             strQuery += "AND p.fechaNacimiento = '" + (String) e.getValue() + "' ";
                             break;
-                        case "afiliacionUbicacionesId.nombre":
+                        case "afiliacionUbicacion.nombre":
                             strQuery += "AND UPPER(p.afiliacionUbicacionesId.nombre) LIKE UPPER('%" + (String) e.getValue() + "%') ";
                             break;
                         case "nivelSisben":
@@ -90,7 +90,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                         case "modeloLiquidacion":
                             strQuery += "AND p.modeloLiquidacion LIKE '%" + (String) e.getValue() + "%' ";
                             break;
-                        case "primariaPrestadorSedesId.nombreSede":
+                        case "primariaPrestadorSede.nombreSede":
                             strQuery += "AND UPPER(p.primariaCntPrestadorSedesId.nombreSede) LIKE  UPPER('%" + (String) e.getValue() + "%') ";
                             break;
                     }
@@ -119,7 +119,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
-                        case "maeEstadoAfiliacionId":
+                        case "maeEstadoAfiliacion":
                             strQuery += "AND p.maeEstadoAfiliacionId = " + e.getValue() + " ";
                             break;
                         case "regimen":
@@ -128,7 +128,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                         case "idAfiliado":
                             strQuery += "AND p.idAfiliado LIKE '%" + e.getValue() + "%' ";
                             break;
-                        case "maeTipoDocumentoId":
+                        case "maeTipoDocumento":
                             strQuery += "AND p.maeTipoDocumentoId = " + (String) e.getValue() + " ";
                             break;
                         case "numeroDocumento":
@@ -152,7 +152,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                         case "fechaNacimiento":
                             strQuery += "AND p.fechaNacimiento = '" + (String) e.getValue() + "' ";
                             break;
-                        case "afiliacionUbicacionesId.nombre":
+                        case "afiliacionUbicacion.nombre":
                             strQuery += "AND UPPER(p.afiliacionUbicacionesId.nombre) LIKE UPPER('%" + (String) e.getValue() + "%') ";
                             break;
                         case "nivelSisben":
@@ -170,7 +170,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                         case "modeloLiquidacion":
                             strQuery += "AND p.modeloLiquidacion LIKE '%" + (String) e.getValue() + "%' ";
                             break;
-                        case "primariaPrestadorSedesId.nombreSede":
+                        case "primariaPrestadorSede.nombreSede":
                             strQuery += "AND UPPER(p.primariaCntPrestadorSedesId.nombreSede) LIKE  UPPER('%" + (String) e.getValue() + "%') ";
                             break;
                     }
