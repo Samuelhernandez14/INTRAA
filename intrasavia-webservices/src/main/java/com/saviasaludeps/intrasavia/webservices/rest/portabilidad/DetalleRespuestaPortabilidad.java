@@ -22,6 +22,8 @@ public class DetalleRespuestaPortabilidad {
     private String tipoPortabilidad;
     private String estadoSolicitud;
     private String codigoRespuesta;
+    
+    public static final String ESTADO_SOLICITUD_TRAMITE = "PERMANENTE";
 
     public String getSolicitudPortabilidad() {
         return solicitudPortabilidad;

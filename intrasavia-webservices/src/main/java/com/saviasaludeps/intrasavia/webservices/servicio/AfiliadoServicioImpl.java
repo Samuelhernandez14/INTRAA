@@ -8,9 +8,14 @@ package com.saviasaludeps.intrasavia.webservices.servicio;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
+import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
+import com.saviasaludeps.intrasavia.negocio.aseguramiento.PortabilidadRemoto;
 import com.saviasaludeps.intrasavia.webservices.rest.portabilidad.DetalleRespuestaPortabilidad;
 import com.saviasaludeps.intrasavia.webservices.rest.portabilidad.RespuestaPortabilidad;
 import com.saviasaludeps.intrasavia.webservices.rest.portabilidad.RespuestaSolicitudPortabilidad;
@@ -20,6 +25,9 @@ import com.saviasaludeps.intrasavia.webservices.utilidades.PropApl;
 import com.saviasaludeps.intrasavia.webservices.utilidades.RemotoEJB;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.time.Duration;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.Date;
 import javax.ws.rs.core.Response;
 
@@ -37,6 +45,15 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
         return (MaestroRemoto) RemotoEJB.getEJBRemoto("MaestroServicio", MaestroRemoto.class.getName());
     }
 
+    private PortabilidadRemoto getPortabilidadRemoto() throws Exception {
+        return (PortabilidadRemoto) RemotoEJB.getEJBRemoto("PortabilidadServicio", PortabilidadRemoto.class.getName());
+    }
+    
+    private UbicacionRemoto getUbicacionRemoto() throws Exception {
+        return (UbicacionRemoto) RemotoEJB.getEJBRemoto("UbicacionServicio", UbicacionRemoto.class.getName());
+    }
+    
+
     @Override
     public Response solicitudPortabilidad(SolicitudPortabilidad solicitud, String bearerToken, String ipUsuario) throws Exception {
         Response response = null;
@@ -46,6 +63,7 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
         gsonBuilderRespuesta.setDateFormat("yyyy-MM-dd"); //Formato fecha 
         gsonBuilderRespuesta.serializeNulls();
         Gson gson = gsonBuilderRespuesta.create();
+        AsegPortabilidad portabilidad = null;
         try {
             String tokenWs = PropApl.getInstance().get(PropApl.WS_SERVIDOR_TOKEN);
             if (bearerToken != null && bearerToken.equals(tokenWs)) {
@@ -55,11 +73,38 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
 
                         AsegAfiliado afiliado = getAfiliadoRemoto().consultar(mae.getId(), solicitud.getDocumento());
                         if (afiliado != null) {
+                            Date periodoInicial = new SimpleDateFormat("yyyy-MM-dd").parse(solicitud.getPeriodoInicial());
+                            Date periodoFinal = new SimpleDateFormat("yyyy-MM-dd").parse(solicitud.getPeriodoFinal());
+                            //construccion e insercion de objeto aseg portabilidad
+                            portabilidad = new AsegPortabilidad();
+                            CntPrestadorSede prestador = new CntPrestadorSede();
+                            prestador.setId(1);
+                            String departamentoPrefijo = solicitud.getMunicipioPortabilidad().substring(0, 2);
+                            String municipioPrefijo = solicitud.getMunicipioPortabilidad().substring(2, solicitud.getMunicipioPortabilidad().length());
+                            Ubicacion ubicacion = getUbicacionRemoto().consultarMunicipiosPorPrefijo(departamentoPrefijo,municipioPrefijo);
+                            portabilidad.setCntPrestadorSede(prestador);
+                            portabilidad.setAsegAfiliado(afiliado);
+                            portabilidad.setUbicacion(ubicacion);
+                            portabilidad.setPeriodoInicial(periodoInicial);
+                            portabilidad.setPeriodoFinal(periodoFinal);
+                            portabilidad.setOrigenSolicitud(3);
+                            portabilidad.setTipoPortabilidad(calcularTipoPortabilidadInt(periodoInicial, periodoFinal));
+                            portabilidad.setEstadoPortabilidad(1);
+                            portabilidad.setDireccion(solicitud.getDireccionContacto());
+                            portabilidad.setTelefonoContacto(solicitud.getTelefonoContacto());
+                            portabilidad.setTelefonoContacto2(solicitud.getTelefonoContacto2());
+                            portabilidad.setCorreoElectronico(solicitud.getCorreoContacto());
+                            portabilidad.setObservacionUsuario(solicitud.getObservacionPortabilidad());
+                            portabilidad.setUsuarioCrea("web services");
+                            portabilidad.setFechaHoraCrea(new Date());
+                            portabilidad.setTerminalCrea(ipUsuario);
+                            int idPortabilidad = getPortabilidadRemoto().insertar(portabilidad);
                             RespuestaPortabilidad respuesta = new RespuestaPortabilidad();
                             respuesta.setRc("0");
                             respuesta.setMsg("SUCCESS!!!");
                             respuesta.setFechaTransaccion(dateFormat.format(new Date()));
                             DetalleRespuestaPortabilidad detalle = new DetalleRespuestaPortabilidad();
+                            detalle.setSolicitudPortabilidad(String.valueOf(idPortabilidad));
                             detalle.setTipoDocumento(solicitud.getTipoDocumento());
                             detalle.setDocumento(solicitud.getDocumento());
                             detalle.setPrimerNombre(afiliado.getPrimerNombre());
@@ -67,8 +112,8 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
                             detalle.setPrimerApellido(afiliado.getPrimerApellido());
                             detalle.setSegundoApellido(afiliado.getSegundoApellido());
                             detalle.setFechaNacimiento(dateFormat2.format(afiliado.getFechaNacimiento()));
-                            detalle.setTipoPortabilidad("Temporal");
-                            detalle.setEstadoSolicitud("En Trámite");
+                            detalle.setTipoPortabilidad(calcularTipoPortabilidadString(periodoInicial, periodoFinal));
+                            detalle.setEstadoSolicitud(DetalleRespuestaPortabilidad.ESTADO_SOLICITUD_TRAMITE);
                             detalle.setCodigoRespuesta("1");
                             respuesta.setRespuesta(detalle);
                             response = Response.status(200).entity(gson.toJson(respuesta)).build();
@@ -129,6 +174,42 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
             throw new Exception("ERROR. " + "MENSAJE: " + e.getMessage());
         }
         return response;
+    }
+
+    public String calcularTipoPortabilidadString(Date periodoInicial, Date periodoFinal) {
+        String tipoPortabilidad = "";
+        if (periodoInicial != null
+                && periodoFinal != null && !periodoInicial.equals("") && !periodoFinal.equals("")) {
+            LocalDate periodoInicio = periodoInicial.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+            LocalDate periodoFin = periodoFinal.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+            Long diasDuracion = Duration.between(periodoInicio.atStartOfDay(), periodoFin.atStartOfDay()).toDays();
+            if (diasDuracion >= 0 && diasDuracion <= 30) {
+                tipoPortabilidad = AsegPortabilidad.TIPO_OCASIONAL_STRING;
+            } else if (diasDuracion > 30 && diasDuracion <= 365) {
+                tipoPortabilidad = AsegPortabilidad.TIPO_TEMPORAL_STRING;
+            } else if (diasDuracion > 365) {
+                tipoPortabilidad = AsegPortabilidad.TIPO_PERMANENTE_STRING;
+            }
+        }
+        return tipoPortabilidad;
+    }
+
+    public int calcularTipoPortabilidadInt(Date periodoInicial, Date periodoFinal) {
+        int tipoPortabilidad = 0;
+        if (periodoInicial != null
+                && periodoFinal != null && !periodoInicial.equals("") && !periodoFinal.equals("")) {
+            LocalDate periodoInicio = periodoInicial.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+            LocalDate periodoFin = periodoFinal.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+            Long diasDuracion = Duration.between(periodoInicio.atStartOfDay(), periodoFin.atStartOfDay()).toDays();
+            if (diasDuracion >= 0 && diasDuracion <= 30) {
+                tipoPortabilidad = AsegPortabilidad.TIPO_OCASIONAL;
+            } else if (diasDuracion > 30 && diasDuracion <= 365) {
+                tipoPortabilidad = AsegPortabilidad.TIPO_TEMPORTAL;
+            } else if (diasDuracion > 365) {
+                tipoPortabilidad = AsegPortabilidad.TIPO_PERMANENTE;
+            }
+        }
+        return tipoPortabilidad;
     }
 
 }

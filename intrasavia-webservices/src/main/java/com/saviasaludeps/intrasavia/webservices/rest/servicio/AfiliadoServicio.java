@@ -26,7 +26,6 @@ import javax.ws.rs.PathParam;
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
 import org.json.JSONException;
-import static org.primefaces.component.focus.Focus.PropertyKeys.context;
 
 /**
  * REST Web Service
