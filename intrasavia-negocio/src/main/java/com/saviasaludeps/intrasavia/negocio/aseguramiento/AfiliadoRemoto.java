@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.negocio.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteEncuesta016;
 import java.util.List;
 
 public interface AfiliadoRemoto {
