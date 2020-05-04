@@ -383,7 +383,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                 case Url.ACCION_ADICIONAL_2:
                     switch (bean.getDoAccion()) {
                         case ACCION_CREAR:
-                            bean.setListaRadicadoAfiliado(getNovedadAfiliadoRemoto().consultarPorAfiliado(bean.getObjeto().getId()));
+                            bean.setListaRadicados(getNovedadAfiliadoRemoto().consultarPorAfiliado(bean.getObjeto().getId()));
                             break;
                     }
                     break;

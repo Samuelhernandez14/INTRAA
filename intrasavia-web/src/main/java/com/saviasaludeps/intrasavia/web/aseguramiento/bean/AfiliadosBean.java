@@ -178,7 +178,7 @@ public class AfiliadosBean extends Url {
     private int tipoArchivo;
     private Date fechaNovedad;
     
-    private List<AsegRadicadoNovedad> listaRadicadoAfiliado;
+//    private List<AsegRadicadoNovedad> listaRadicadoAfiliado;
     private AsegRadicadoNovedad objetoRadicado;
     
     //Objetos reporte 016
@@ -195,7 +195,7 @@ public class AfiliadosBean extends Url {
         listaGrupoFamiliarAfiliado = new ArrayList<AsegAfiliado>();
         listaPortabilidadAfiliado= new ArrayList<AsegPortabilidad>();
         this.objetoRadicado = new AsegRadicadoNovedad();
-        listaRadicadoAfiliado = new ArrayList<>();
+//        listaRadicadoAfiliado = new ArrayList<>();
         listaArchivos = new ArrayList<>();
         this.reporte = new ReporteEncuesta016();
         Modulo mod = super.validarModulo(Modulo.ID_ASEGURAMIENTO_GESTION_AFILIADOS);
@@ -1899,13 +1899,13 @@ public class AfiliadosBean extends Url {
         this.fechaNovedad = fechaNovedad;
     }
     
-    public List<AsegRadicadoNovedad> getListaRadicadoAfiliado() {
-        return listaRadicadoAfiliado;
-    }
-    
-    public void setListaRadicadoAfiliado(List<AsegRadicadoNovedad> listaRadicadoAfiliado) {
-        this.listaRadicadoAfiliado = listaRadicadoAfiliado;
-    }
+//    public List<AsegRadicadoNovedad> getListaRadicadoAfiliado() {
+//        return listaRadicadoAfiliado;
+//    }
+//    
+//    public void setListaRadicadoAfiliado(List<AsegRadicadoNovedad> listaRadicadoAfiliado) {
+//        this.listaRadicadoAfiliado = listaRadicadoAfiliado;
+//    }
     
     public AsegRadicadoNovedad getObjetoRadicado() {
         return objetoRadicado;
