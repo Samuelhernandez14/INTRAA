@@ -14,8 +14,8 @@
                         <span title="#{afiliadosBean.modulo.descripcion}">#{afiliadosBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{afiliadosBean.accionCrear}" title="Nuevo" ajax="false" actionListener="#{afiliadosBean.crear}" icon="ui-icon-plus"/>
                         <p:commandButton rendered="#{afiliadosBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{afiliadosBean.refrescar}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{afiliadosBean.accionCrear}" title="Nuevo" ajax="false" actionListener="#{afiliadosBean.crear}" icon="ui-icon-document"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{afiliadosBean.lazyAfiliado}" paginator="true" rows="#{afiliadosBean.tamanoPagina}" 
@@ -591,8 +591,6 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-
-            <!-- SECCION CREAR -->
 
             <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" width="80%" modal="true">
                 <p:scrollPanel mode="native" style="height:500px"> 
@@ -1979,7 +1977,7 @@
                                 <span title="Afiliado: #{afiliadosBean.objeto.nombreCompleto}">Afiliado: #{afiliadosBean.objeto.nombreCompleto}</span>
                             </f:facet>
                             <f:facet name="right">
-                                <p:commandButton rendered="#{afiliadosBean.accionAdicional2}" title="Nuevo" ajax="false" actionListener="#{afiliadosBean.crearAdjunto}" icon="ui-icon-plus"/>
+                                <p:commandButton rendered="#{afiliadosBean.accionAdicional2}" title="Nuevo" ajax="false" actionListener="#{afiliadosBean.crearAdjunto}" icon="ui-icon-document"/>
                             </f:facet>
                         </p:toolbar>
                         <p:dataTable id="tablaAdjuntos" widgetVar="tablaAdjuntosWidget" style="text-align:center;" var="adj" value="#{afiliadosBean.listaAdjuntos}"
