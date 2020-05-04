@@ -1,18 +1,9 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package com.saviasaludeps.intrasavia.dominio.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.util.List;
 
-/**
- *
- * @author jyperez
- */
-public class CntPrestadores extends Auditoria {
+public class CntPrestador extends Auditoria {
 
     private Integer id;
     private String codigoMinSalud;
@@ -34,13 +25,18 @@ public class CntPrestadores extends Auditoria {
     private String descCategoriaPrestador;
     private String descTipDocumentoRepresentante;
     private String nombreRepresentanteLegal;
-    private List<CntPrestadorSedes> prestadorSedesList;
+    private List<CntPrestadorSede> listaPrestadorSedes;
 
-    public CntPrestadores() {
+    public CntPrestador() {
     }
 
-    public CntPrestadores(Integer id) {
+    public CntPrestador(Integer id) {
         this.id = id;
+    }
+
+    public CntPrestador(Integer id, String nombreRazonSocial) {
+        this.id = id;
+        this.nombreRazonSocial = nombreRazonSocial;
     }
 
     public Integer getId() {
@@ -203,37 +199,17 @@ public class CntPrestadores extends Auditoria {
         this.nombreRepresentanteLegal = nombreRepresentanteLegal;
     }
 
-    public List<CntPrestadorSedes> getPrestadorSedesList() {
-        return prestadorSedesList;
+    public List<CntPrestadorSede> getListaPrestadorSedes() {
+        return listaPrestadorSedes;
     }
 
-    public void setPrestadorSedesList(List<CntPrestadorSedes> prestadorSedesList) {
-        this.prestadorSedesList = prestadorSedesList;
-    }
-
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (id != null ? id.hashCode() : 0);
-        return hash;
-    }
-
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof CntPrestadores)) {
-            return false;
-        }
-        CntPrestadores other = (CntPrestadores) object;
-        if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
-            return false;
-        }
-        return true;
+    public void setListaPrestadorSedes(List<CntPrestadorSede> listaPrestadorSedes) {
+        this.listaPrestadorSedes = listaPrestadorSedes;
     }
 
     @Override
     public String toString() {
-        return "com.saviasaludeps.intrasavia.ejb.entidades.Prestadores[ id=" + id + " ]";
+        return "CntPrestador{" + "id=" + id + ", codigoMinSalud=" + codigoMinSalud + ", tipoDocumento=" + tipoDocumento + ", idnumeroDocumento=" + idnumeroDocumento + ", digitoDeVerificacion=" + digitoDeVerificacion + ", nombreRazonSocial=" + nombreRazonSocial + ", naturalezaJuridicaId=" + naturalezaJuridicaId + ", prefijo=" + prefijo + ", clasePrestadorId=" + clasePrestadorId + ", categoriaPrestador=" + categoriaPrestador + ", nivelAtencion=" + nivelAtencion + ", tipDocumentoRepresentante=" + tipDocumentoRepresentante + ", idnumeroDocumentoRepresentante=" + idnumeroDocumentoRepresentante + ", descTipoDocumento=" + descTipoDocumento + ", descNaturalezaJuridicaId=" + descNaturalezaJuridicaId + ", descClasePrestadorId=" + descClasePrestadorId + ", descNivelAtencion=" + descNivelAtencion + ", descCategoriaPrestador=" + descCategoriaPrestador + ", descTipDocumentoRepresentante=" + descTipDocumentoRepresentante + ", nombreRepresentanteLegal=" + nombreRepresentanteLegal + '}';
     }
     
 }

@@ -5,8 +5,8 @@
  */
 package com.saviasaludeps.intrasavia.negocio.aseguramiento;
 
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegEncuestaPreguntas;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTabulacionEncuestas;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegEncuestaPregunta;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTabulacionEncuesta;
 import java.util.List;
 
 /**
@@ -21,7 +21,7 @@ public interface EncuestaRemoto {
      * @return (AsegTabulacionEncuestas) cargado
      * @throws java.lang.Exception
      */
-    AsegTabulacionEncuestas consultar(int id) throws Exception;
+    AsegTabulacionEncuesta consultar(int id) throws Exception;
     
     /**
      * Método para crear una nuevo registro
@@ -29,14 +29,14 @@ public interface EncuestaRemoto {
      * @return (int) id del registro generado
      * @throws java.lang.Exception
      */
-    int insertar(AsegTabulacionEncuestas obj) throws Exception;
+    int insertar(AsegTabulacionEncuesta obj) throws Exception;
     
     /**
      * Método para actualizar la información de un registro
      * @param obj (AsegTabulacionEncuestas)
      * @throws java.lang.Exception
      */
-    void actualizar(AsegTabulacionEncuestas obj) throws Exception;
+    void actualizar(AsegTabulacionEncuesta obj) throws Exception;
     
     /**
      * Método para eliminar un registro
@@ -44,7 +44,7 @@ public interface EncuestaRemoto {
      * @return (AsegTabulacionEncuestas) La persistencia del objeto eliminado
      * @throws java.lang.Exception
      */
-    AsegTabulacionEncuestas eliminar(int id) throws Exception;
+    AsegTabulacionEncuesta eliminar(int id) throws Exception;
     
     /**
      * Consultar todos las Traslados
@@ -52,14 +52,14 @@ public interface EncuestaRemoto {
      * @return
      * @throws Exception 
      */
-    List<AsegTabulacionEncuestas> consultarTodos() throws Exception;
+    List<AsegTabulacionEncuesta> consultarTodos() throws Exception;
     
     /**
      * consultar preguntas de la encuesta de afiliación
      * @return
      * @throws Exception 
      */
-    public List<AsegEncuestaPreguntas> consultarPreguntasEncuesta() throws Exception;
+    public List<AsegEncuestaPregunta> consultarPreguntasEncuesta() throws Exception;
     
     /**
      * 
@@ -67,6 +67,6 @@ public interface EncuestaRemoto {
      * @return
      * @throws Exception 
      */
-    public List<AsegTabulacionEncuestas> consultarPorAfiliado(int id) throws Exception;
+    public List<AsegTabulacionEncuesta> consultarPorAfiliado(int id) throws Exception;
     
 }

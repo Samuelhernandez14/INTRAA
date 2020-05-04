@@ -30,29 +30,30 @@ import javax.xml.bind.annotation.XmlRootElement;
  * @author rpalacios
  */
 @Entity
-@Table(name = "aseg_portabilidad")
+@Table(name = "aseg_portabilidades")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "AsegPortabilidad.findAll", query = "SELECT a FROM AsegPortabilidad a")
-    , @NamedQuery(name = "AsegPortabilidad.findById", query = "SELECT a FROM AsegPortabilidad a WHERE a.id = :id")
-    , @NamedQuery(name = "AsegPortabilidad.findByPeriodoInicial", query = "SELECT a FROM AsegPortabilidad a WHERE a.periodoInicial = :periodoInicial")
-    , @NamedQuery(name = "AsegPortabilidad.findByPeriodoFinal", query = "SELECT a FROM AsegPortabilidad a WHERE a.periodoFinal = :periodoFinal")
-    , @NamedQuery(name = "AsegPortabilidad.findByOrigenSolicitud", query = "SELECT a FROM AsegPortabilidad a WHERE a.origenSolicitud = :origenSolicitud")
-    , @NamedQuery(name = "AsegPortabilidad.findByTipoPortabilidad", query = "SELECT a FROM AsegPortabilidad a WHERE a.tipoPortabilidad = :tipoPortabilidad")
-    , @NamedQuery(name = "AsegPortabilidad.findByEstadoPortabilidad", query = "SELECT a FROM AsegPortabilidad a WHERE a.estadoPortabilidad = :estadoPortabilidad")
-    , @NamedQuery(name = "AsegPortabilidad.findByDireccion", query = "SELECT a FROM AsegPortabilidad a WHERE a.direccion = :direccion")
-    , @NamedQuery(name = "AsegPortabilidad.findByTelefonoContacto", query = "SELECT a FROM AsegPortabilidad a WHERE a.telefonoContacto = :telefonoContacto")
-    , @NamedQuery(name = "AsegPortabilidad.findByTelefonoContacto2", query = "SELECT a FROM AsegPortabilidad a WHERE a.telefonoContacto2 = :telefonoContacto2")
-    , @NamedQuery(name = "AsegPortabilidad.findByFechaSolicitudCancelacion", query = "SELECT a FROM AsegPortabilidad a WHERE a.fechaSolicitudCancelacion = :fechaSolicitudCancelacion")
-    , @NamedQuery(name = "AsegPortabilidad.findByFechaCancelacion", query = "SELECT a FROM AsegPortabilidad a WHERE a.fechaCancelacion = :fechaCancelacion")
-    , @NamedQuery(name = "AsegPortabilidad.findByUsuarioCancela", query = "SELECT a FROM AsegPortabilidad a WHERE a.usuarioCancela = :usuarioCancela")
-    , @NamedQuery(name = "AsegPortabilidad.findByUsuarioCrea", query = "SELECT a FROM AsegPortabilidad a WHERE a.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "AsegPortabilidad.findByFechaHoraCrea", query = "SELECT a FROM AsegPortabilidad a WHERE a.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "AsegPortabilidad.findByTerminalCrea", query = "SELECT a FROM AsegPortabilidad a WHERE a.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "AsegPortabilidad.findByUsuarioModifica", query = "SELECT a FROM AsegPortabilidad a WHERE a.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "AsegPortabilidad.findByFechaHoraModifica", query = "SELECT a FROM AsegPortabilidad a WHERE a.fechaHoraModifica = :fechaHoraModifica")
-    , @NamedQuery(name = "AsegPortabilidad.findByTerminalModifica", query = "SELECT a FROM AsegPortabilidad a WHERE a.terminalModifica = :terminalModifica")})
-public class AsegPortabilidad implements Serializable {
+    @NamedQuery(name = "AsegPortabilidades.findAll", query = "SELECT a FROM AsegPortabilidades a")
+    , @NamedQuery(name = "AsegPortabilidades.findById", query = "SELECT a FROM AsegPortabilidades a WHERE a.id = :id")
+    , @NamedQuery(name = "AsegPortabilidades.findByPeriodoInicial", query = "SELECT a FROM AsegPortabilidades a WHERE a.periodoInicial = :periodoInicial")
+    , @NamedQuery(name = "AsegPortabilidades.findByPeriodoFinal", query = "SELECT a FROM AsegPortabilidades a WHERE a.periodoFinal = :periodoFinal")
+    , @NamedQuery(name = "AsegPortabilidades.findByOrigenSolicitud", query = "SELECT a FROM AsegPortabilidades a WHERE a.origenSolicitud = :origenSolicitud")
+    , @NamedQuery(name = "AsegPortabilidades.findByTipoPortabilidad", query = "SELECT a FROM AsegPortabilidades a WHERE a.tipoPortabilidad = :tipoPortabilidad")
+    , @NamedQuery(name = "AsegPortabilidades.findByEstadoPortabilidad", query = "SELECT a FROM AsegPortabilidades a WHERE a.estadoPortabilidad = :estadoPortabilidad")
+    , @NamedQuery(name = "AsegPortabilidades.findByDireccion", query = "SELECT a FROM AsegPortabilidades a WHERE a.direccion = :direccion")
+    , @NamedQuery(name = "AsegPortabilidades.findByTelefonoContacto", query = "SELECT a FROM AsegPortabilidades a WHERE a.telefonoContacto = :telefonoContacto")
+    , @NamedQuery(name = "AsegPortabilidades.findByTelefonoContacto2", query = "SELECT a FROM AsegPortabilidades a WHERE a.telefonoContacto2 = :telefonoContacto2")
+    , @NamedQuery(name = "AsegPortabilidades.findByCorreoElectronico", query = "SELECT a FROM AsegPortabilidades a WHERE a.correoElectronico = :correoElectronico")
+    , @NamedQuery(name = "AsegPortabilidades.findByFechaSolicitudCancelacion", query = "SELECT a FROM AsegPortabilidades a WHERE a.fechaSolicitudCancelacion = :fechaSolicitudCancelacion")
+    , @NamedQuery(name = "AsegPortabilidades.findByFechaCancelacion", query = "SELECT a FROM AsegPortabilidades a WHERE a.fechaCancelacion = :fechaCancelacion")
+    , @NamedQuery(name = "AsegPortabilidades.findByUsuarioCancela", query = "SELECT a FROM AsegPortabilidades a WHERE a.usuarioCancela = :usuarioCancela")
+    , @NamedQuery(name = "AsegPortabilidades.findByUsuarioCrea", query = "SELECT a FROM AsegPortabilidades a WHERE a.usuarioCrea = :usuarioCrea")
+    , @NamedQuery(name = "AsegPortabilidades.findByFechaHoraCrea", query = "SELECT a FROM AsegPortabilidades a WHERE a.fechaHoraCrea = :fechaHoraCrea")
+    , @NamedQuery(name = "AsegPortabilidades.findByTerminalCrea", query = "SELECT a FROM AsegPortabilidades a WHERE a.terminalCrea = :terminalCrea")
+    , @NamedQuery(name = "AsegPortabilidades.findByUsuarioModifica", query = "SELECT a FROM AsegPortabilidades a WHERE a.usuarioModifica = :usuarioModifica")
+    , @NamedQuery(name = "AsegPortabilidades.findByFechaHoraModifica", query = "SELECT a FROM AsegPortabilidades a WHERE a.fechaHoraModifica = :fechaHoraModifica")
+    , @NamedQuery(name = "AsegPortabilidades.findByTerminalModifica", query = "SELECT a FROM AsegPortabilidades a WHERE a.terminalModifica = :terminalModifica")})
+public class AsegPortabilidades implements Serializable {
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -72,19 +73,16 @@ public class AsegPortabilidad implements Serializable {
     private Date periodoFinal;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 8)
     @Column(name = "origen_solicitud")
-    private String origenSolicitud;
+    private int origenSolicitud;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 8)
     @Column(name = "tipo_portabilidad")
-    private String tipoPortabilidad;
+    private int tipoPortabilidad;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 8)
     @Column(name = "estado_portabilidad")
-    private String estadoPortabilidad;
+    private int estadoPortabilidad;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 256)
@@ -96,6 +94,9 @@ public class AsegPortabilidad implements Serializable {
     @Size(max = 10)
     @Column(name = "telefono_contacto_2")
     private String telefonoContacto2;
+    @Size(max = 512)
+    @Column(name = "correo_electronico")
+    private String correoElectronico;
     @Lob
     @Size(max = 65535)
     @Column(name = "observacion_usuario")
@@ -151,14 +152,14 @@ public class AsegPortabilidad implements Serializable {
     @ManyToOne(optional = false)
     private Ubicaciones ubicacionesId;
 
-    public AsegPortabilidad() {
+    public AsegPortabilidades() {
     }
 
-    public AsegPortabilidad(Integer id) {
+    public AsegPortabilidades(Integer id) {
         this.id = id;
     }
 
-    public AsegPortabilidad(Integer id, Date periodoInicial, Date periodoFinal, String origenSolicitud, String tipoPortabilidad, String estadoPortabilidad, String direccion, String usuarioCrea, Date fechaHoraCrea, String terminalCrea) {
+    public AsegPortabilidades(Integer id, Date periodoInicial, Date periodoFinal, int origenSolicitud, int tipoPortabilidad, int estadoPortabilidad, String direccion, String usuarioCrea, Date fechaHoraCrea, String terminalCrea) {
         this.id = id;
         this.periodoInicial = periodoInicial;
         this.periodoFinal = periodoFinal;
@@ -195,27 +196,27 @@ public class AsegPortabilidad implements Serializable {
         this.periodoFinal = periodoFinal;
     }
 
-    public String getOrigenSolicitud() {
+    public int getOrigenSolicitud() {
         return origenSolicitud;
     }
 
-    public void setOrigenSolicitud(String origenSolicitud) {
+    public void setOrigenSolicitud(int origenSolicitud) {
         this.origenSolicitud = origenSolicitud;
     }
 
-    public String getTipoPortabilidad() {
+    public int getTipoPortabilidad() {
         return tipoPortabilidad;
     }
 
-    public void setTipoPortabilidad(String tipoPortabilidad) {
+    public void setTipoPortabilidad(int tipoPortabilidad) {
         this.tipoPortabilidad = tipoPortabilidad;
     }
 
-    public String getEstadoPortabilidad() {
+    public int getEstadoPortabilidad() {
         return estadoPortabilidad;
     }
 
-    public void setEstadoPortabilidad(String estadoPortabilidad) {
+    public void setEstadoPortabilidad(int estadoPortabilidad) {
         this.estadoPortabilidad = estadoPortabilidad;
     }
 
@@ -241,6 +242,14 @@ public class AsegPortabilidad implements Serializable {
 
     public void setTelefonoContacto2(String telefonoContacto2) {
         this.telefonoContacto2 = telefonoContacto2;
+    }
+
+    public String getCorreoElectronico() {
+        return correoElectronico;
+    }
+
+    public void setCorreoElectronico(String correoElectronico) {
+        this.correoElectronico = correoElectronico;
     }
 
     public String getObservacionUsuario() {
@@ -373,10 +382,10 @@ public class AsegPortabilidad implements Serializable {
     @Override
     public boolean equals(Object object) {
         // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof AsegPortabilidad)) {
+        if (!(object instanceof AsegPortabilidades)) {
             return false;
         }
-        AsegPortabilidad other = (AsegPortabilidad) object;
+        AsegPortabilidades other = (AsegPortabilidades) object;
         if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
             return false;
         }
@@ -385,7 +394,7 @@ public class AsegPortabilidad implements Serializable {
 
     @Override
     public String toString() {
-        return "com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidad[ id=" + id + " ]";
+        return "com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidades[ id=" + id + " ]";
     }
     
 }

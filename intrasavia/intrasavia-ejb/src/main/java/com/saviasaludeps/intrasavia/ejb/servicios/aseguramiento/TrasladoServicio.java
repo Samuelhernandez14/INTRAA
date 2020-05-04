@@ -6,10 +6,14 @@
 package com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslados;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslado;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados;
+import com.saviasaludeps.intrasavia.ejb.entidades.AsegTraslados;
+import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes;
+import com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import java.util.ArrayList;
 import java.util.List;
@@ -155,8 +159,8 @@ public class TrasladoServicio extends GenericoServicio implements TrasladoRemoto
      * @throws Exception 
      */
     @Override
-    public List<AsegTraslados> consultarLista(ParamConsulta paramConsulta) throws Exception {
-        List<AsegTraslados> listResult = new ArrayList();
+    public List<AsegTraslado> consultarLista(ParamConsulta paramConsulta) throws Exception {
+        List<AsegTraslado> listResult = new ArrayList();
         int i = 0;
         try {
             String strQuery = "FROM AsegTraslados p ";
@@ -263,12 +267,12 @@ public class TrasladoServicio extends GenericoServicio implements TrasladoRemoto
             } else {
                 strQuery += "p.fechaHoraCrea DESC";
             }
-            List<com.saviasaludeps.intrasavia.ejb.entidades.AsegTraslados> list = getEntityManager().createQuery(strQuery)
+            List<AsegTraslados> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     //.setParameter("empresa_id", paramConsulta.getEmpresaId())
                     .getResultList();
-            for (com.saviasaludeps.intrasavia.ejb.entidades.AsegTraslados per : list) {
+            for (AsegTraslados per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -282,10 +286,10 @@ public class TrasladoServicio extends GenericoServicio implements TrasladoRemoto
     }
 
     @Override
-    public AsegTraslados consultar(int id) throws Exception {
-        AsegTraslados objRes = null;
+    public AsegTraslado consultar(int id) throws Exception {
+        AsegTraslado objRes = null;
         try {
-            objRes = castEntidadNegocio((com.saviasaludeps.intrasavia.ejb.entidades.AsegTraslados) getEntityManager().find(com.saviasaludeps.intrasavia.ejb.entidades.AsegTraslados.class, id));
+            objRes = castEntidadNegocio((AsegTraslados) getEntityManager().find(AsegTraslados.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -297,7 +301,7 @@ public class TrasladoServicio extends GenericoServicio implements TrasladoRemoto
     }
 
     @Override
-    public int insertar(AsegTraslados obj) throws Exception {
+    public int insertar(AsegTraslado obj) throws Exception {
         int _id = 0;
         try {
             _id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
@@ -313,7 +317,7 @@ public class TrasladoServicio extends GenericoServicio implements TrasladoRemoto
     }
 
     @Override
-    public void actualizar(AsegTraslados obj) throws Exception {
+    public void actualizar(AsegTraslado obj) throws Exception {
         try {
             getEntityManager().merge(castNegocioEntidad(obj));
         } catch (NoResultException e) {
@@ -326,10 +330,10 @@ public class TrasladoServicio extends GenericoServicio implements TrasladoRemoto
     }
 
     @Override
-    public AsegTraslados eliminar(int id) throws Exception {
-        AsegTraslados obj = null;
+    public AsegTraslado eliminar(int id) throws Exception {
+        AsegTraslado obj = null;
         try {
-            com.saviasaludeps.intrasavia.ejb.entidades.AsegTraslados ent = getEntityManager().find(com.saviasaludeps.intrasavia.ejb.entidades.AsegTraslados.class, id);
+            AsegTraslados ent = getEntityManager().find(AsegTraslados.class, id);
             if (ent != null) {
                 obj = castEntidadNegocio(ent);
                 getEntityManager().remove(ent);
@@ -345,14 +349,14 @@ public class TrasladoServicio extends GenericoServicio implements TrasladoRemoto
     }
 
     @Override
-    public List<AsegTraslados> consultarTodos() throws Exception {
-        List<AsegTraslados> listResult = new ArrayList();
+    public List<AsegTraslado> consultarTodos() throws Exception {
+        List<AsegTraslado> listResult = new ArrayList();
         try {
             String strQuery = "FROM AsegTraslados p "
                     + "ORDER BY p.fechaHoraCrea DESC";
-            List<com.saviasaludeps.intrasavia.ejb.entidades.AsegTraslados> list = getEntityManager().createQuery(strQuery)
+            List<AsegTraslados> list = getEntityManager().createQuery(strQuery)
                     .getResultList();
-            for (com.saviasaludeps.intrasavia.ejb.entidades.AsegTraslados per : list) {
+            for (AsegTraslados per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -365,8 +369,8 @@ public class TrasladoServicio extends GenericoServicio implements TrasladoRemoto
         return listResult;
     }
 
-    public static AsegTraslados castEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.AsegTraslados per) {
-        AsegTraslados obj = new AsegTraslados();
+    public static AsegTraslado castEntidadNegocio(AsegTraslados per) {
+        AsegTraslado obj = new AsegTraslado();
         obj.setId(per.getId());
         obj.setCodigoEps(per.getCodigoEps());
         obj.setTipoDocumentoBdua(per.getTipoDocumentoBdua());
@@ -384,14 +388,14 @@ public class TrasladoServicio extends GenericoServicio implements TrasladoRemoto
         obj.setUsuarioModifica(per.getTerminalModifica());
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
         obj.setTerminalModifica(per.getTerminalModifica());
-        obj.setUbicacionesId(per.getUbicacionesId());
+        obj.setUbicacion(per.getUbicacionesId());
         if (per.getAsegAfiliadosId()!= null) {
-            obj.setAsegAfiliadosId(new AsegAfiliados(per.getAsegAfiliadosId().getId()));
+            obj.setAsegAfiliado(new AsegAfiliado(per.getAsegAfiliadosId().getId()));
         }
         return obj;
     }
     
-    public static Ubicacion castUbicacionEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones per) {
+    public static Ubicacion castUbicacionEntidadNegocio(Ubicaciones per) {
         Ubicacion obj = new Ubicacion();
         if (per != null) {
             obj.setId(per.getId());
@@ -402,8 +406,8 @@ public class TrasladoServicio extends GenericoServicio implements TrasladoRemoto
         return obj;
     }
     
-    public static CntPrestadorSedes castPrestadorSedesEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes per) {
-        CntPrestadorSedes obj = new CntPrestadorSedes();
+    public static CntPrestadorSede castPrestadorSedesEntidadNegocio(CntPrestadorSedes per) {
+        CntPrestadorSede obj = new CntPrestadorSede();
         if (per != null) {
             obj.setId(Integer.SIZE);
             obj.setCodigoPrestador(per.getCodigoPrestador());
@@ -420,8 +424,8 @@ public class TrasladoServicio extends GenericoServicio implements TrasladoRemoto
         return obj;
     }
 
-    public static com.saviasaludeps.intrasavia.ejb.entidades.AsegTraslados castNegocioEntidad(AsegTraslados obj) {
-        com.saviasaludeps.intrasavia.ejb.entidades.AsegTraslados per = new com.saviasaludeps.intrasavia.ejb.entidades.AsegTraslados();
+    public static AsegTraslados castNegocioEntidad(AsegTraslado obj) {
+        AsegTraslados per = new AsegTraslados();
         per.setId(obj.getId());
         per.setCodigoEps(obj.getCodigoEps());
         per.setTipoDocumentoBdua(obj.getTipoDocumentoBdua());
@@ -439,9 +443,9 @@ public class TrasladoServicio extends GenericoServicio implements TrasladoRemoto
         per.setUsuarioModifica(obj.getTerminalModifica());
         per.setFechaHoraModifica(obj.getFechaHoraModifica());
         per.setTerminalModifica(obj.getTerminalModifica());
-        per.setUbicacionesId(obj.getUbicacionesId());
-        if (obj.getAsegAfiliadosId()!= null) {
-            per.setAsegAfiliadosId(new com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados(obj.getAsegAfiliadosId().getId()));
+        per.setUbicacionesId(obj.getUbicacion());
+        if (obj.getAsegAfiliado()!= null) {
+            per.setAsegAfiliadosId(new AsegAfiliados(obj.getAsegAfiliado().getId()));
         }
         return per;
     }
@@ -457,16 +461,16 @@ public class TrasladoServicio extends GenericoServicio implements TrasladoRemoto
     }
 
     @Override
-    public AsegTraslados consultar(Integer tipodocumento, String numeroDocumento) throws java.lang.Exception {
-        AsegTraslados afiliadoResult = new AsegTraslados();
+    public AsegTraslado consultar(Integer tipodocumento, String numeroDocumento) throws java.lang.Exception {
+        AsegTraslado afiliadoResult = new AsegTraslado();
         try {
             String strQuery = "FROM AsegTraslados p "
                     + " WHERE p.tipoDocumentoBdua = " + tipodocumento
                     + " AND p.numeroDocumentoBdua = '" + numeroDocumento + "' ";
-            com.saviasaludeps.intrasavia.ejb.entidades.AsegTraslados obj = (com.saviasaludeps.intrasavia.ejb.entidades.AsegTraslados) getEntityManager().createQuery(strQuery).getSingleResult();
+            AsegTraslados obj = (AsegTraslados) getEntityManager().createQuery(strQuery).getSingleResult();
             afiliadoResult = castEntidadNegocio(obj);
         } catch (NoResultException e) {
-            afiliadoResult = new AsegTraslados();
+            afiliadoResult = new AsegTraslado();
         } catch (Exception e) {
             Exception(CONSULTAR, e);
         } finally {

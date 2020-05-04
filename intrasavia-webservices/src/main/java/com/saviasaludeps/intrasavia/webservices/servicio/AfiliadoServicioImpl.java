@@ -8,7 +8,7 @@ package com.saviasaludeps.intrasavia.webservices.servicio;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
 import com.saviasaludeps.intrasavia.webservices.rest.portabilidad.DetalleRespuestaPortabilidad;
@@ -53,7 +53,7 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
                     Maestro mae = getMaestroRemoto().consultarPorValor(solicitud.getTipoDocumento());
                     if (mae != null) {
 
-                        AsegAfiliados afiliado = getAfiliadoRemoto().consultar(mae.getId(), solicitud.getDocumento());
+                        AsegAfiliado afiliado = getAfiliadoRemoto().consultar(mae.getId(), solicitud.getDocumento());
                         if (afiliado != null) {
                             RespuestaPortabilidad respuesta = new RespuestaPortabilidad();
                             respuesta.setRc("0");

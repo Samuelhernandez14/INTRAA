@@ -1,18 +1,8 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package com.saviasaludeps.intrasavia.dominio.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
-import java.util.List;
 
-/**
- *
- * @author jyperez
- */
-public class CntPrestadorSedes extends Auditoria {
+public class CntPrestadorSede extends Auditoria {
 
     private Integer id;
     private String municipioDivipola;
@@ -35,16 +25,19 @@ public class CntPrestadorSedes extends Auditoria {
     private String telefonoCitas;
     private String correoElectronico;
     private String telefonoAdministrativo;
-    private List<AsegPortabilidad> asegPortabilidadList;
-    private List<AsegAfiliados> asegAfiliadosList;
-    private List<AsegAfiliados> asegAfiliadosList1;
-    private CntPrestadores prestadoresId;
+    private CntPrestador cntPrestador;
 
-    public CntPrestadorSedes() {
+    public CntPrestadorSede() {
     }
 
-    public CntPrestadorSedes(Integer id) {
+    public CntPrestadorSede(Integer id) {
         this.id = id;
+    }
+
+    public CntPrestadorSede(Integer id, String nombreSede, CntPrestador cntPrestador) {
+        this.id = id;
+        this.nombreSede = nombreSede;
+        this.cntPrestador = cntPrestador;
     }
 
     public Integer getId() {
@@ -215,61 +208,17 @@ public class CntPrestadorSedes extends Auditoria {
         this.telefonoAdministrativo = telefonoAdministrativo;
     }
 
-    public List<AsegPortabilidad> getAsegPortabilidadList() {
-        return asegPortabilidadList;
+    public CntPrestador getCntPrestador() {
+        return cntPrestador;
     }
 
-    public void setAsegPortabilidadList(List<AsegPortabilidad> asegPortabilidadList) {
-        this.asegPortabilidadList = asegPortabilidadList;
-    }
-
-    public List<AsegAfiliados> getAsegAfiliadosList() {
-        return asegAfiliadosList;
-    }
-
-    public void setAsegAfiliadosList(List<AsegAfiliados> asegAfiliadosList) {
-        this.asegAfiliadosList = asegAfiliadosList;
-    }
-
-    public List<AsegAfiliados> getAsegAfiliadosList1() {
-        return asegAfiliadosList1;
-    }
-
-    public void setAsegAfiliadosList1(List<AsegAfiliados> asegAfiliadosList1) {
-        this.asegAfiliadosList1 = asegAfiliadosList1;
-    }
-
-    public CntPrestadores getPrestadoresId() {
-        return prestadoresId;
-    }
-
-    public void setPrestadoresId(CntPrestadores prestadoresId) {
-        this.prestadoresId = prestadoresId;
-    }
-
-    @Override
-    public int hashCode() {
-        int hash = 0;
-        hash += (id != null ? id.hashCode() : 0);
-        return hash;
-    }
-
-    @Override
-    public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof CntPrestadorSedes)) {
-            return false;
-        }
-        CntPrestadorSedes other = (CntPrestadorSedes) object;
-        if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
-            return false;
-        }
-        return true;
+    public void setCntPrestador(CntPrestador cntPrestador) {
+        this.cntPrestador = cntPrestador;
     }
 
     @Override
     public String toString() {
-        return "com.saviasaludeps.intrasavia.ejb.entidades.PrestadorSedes[ id=" + id + " ]";
+        return "CntPrestadorSede{" + "id=" + id + ", municipioDivipola=" + municipioDivipola + ", codigoPrestador=" + codigoPrestador + ", direccion=" + direccion + ", nombreSede=" + nombreSede + ", codigoSede=" + codigoSede + ", codigoHabilitacionSede=" + codigoHabilitacionSede + ", zonaPrecedencia=" + zonaPrecedencia + ", estadoSede=" + estadoSede + ", nivelAtencion=" + nivelAtencion + ", clasePrestador=" + clasePrestador + ", descMunicipio=" + descMunicipio + ", descDepartamento=" + descDepartamento + ", descZonaPrecedencia=" + descZonaPrecedencia + ", descEstadoSede=" + descEstadoSede + ", descNivelAtencion=" + descNivelAtencion + ", descClasePrestador=" + descClasePrestador + ", fax=" + fax + ", telefonoCitas=" + telefonoCitas + ", correoElectronico=" + correoElectronico + ", telefonoAdministrativo=" + telefonoAdministrativo + ", cntPrestador=" + cntPrestador + '}';
     }
     
 }

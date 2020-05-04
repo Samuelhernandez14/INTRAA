@@ -26,7 +26,7 @@ public class UbicacionConverterPortabilidad implements Converter {
             try {
                 Map<String, Object> viewMap = FacesContext.getCurrentInstance().getViewRoot().getViewMap();
                 PortabilidadBean service = (PortabilidadBean) viewMap.get("portabilidadBean");
-                for(Ubicacion _obj : service.getUbicaciones()){
+                for(Ubicacion _obj : service.getListaUbicaciones()){
                     if(Integer.parseInt(value) == _obj.getId()){
                         obj = _obj;
                         break;

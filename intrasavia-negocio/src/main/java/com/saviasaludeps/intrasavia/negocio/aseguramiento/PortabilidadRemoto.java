@@ -9,10 +9,6 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import java.util.List;
 
-/**
- *
- * @author Jaime Andres Olarte
- */
 public interface PortabilidadRemoto {    
     
     int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception;

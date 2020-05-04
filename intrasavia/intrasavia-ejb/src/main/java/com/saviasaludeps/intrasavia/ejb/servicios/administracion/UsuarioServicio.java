@@ -244,8 +244,8 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         Usuario objRes = null;
         try {
             String hql = "FROM Usuarios"
-                    + " WHERE id=:id"
-                    + " AND contrasena=:contrasena";
+                    + " WHERE id = :id"
+                    + " AND contrasena = :contrasena";
             Query query = getEntityManager().createQuery(hql);
             query.setParameter("id", per.getId());
             query.setParameter("contrasena", Encrypt.sha512(per.getContrasena()));
@@ -264,8 +264,8 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
     public void cambioContrasena(Usuario obj) throws Exception {
         try {
             String hql = "UPDATE Usuarios SET"
-                    + " contrasena=:contrasena"
-                    + " WHERE id=:id";
+                    + " contrasena = :contrasena"
+                    + " WHERE id = :id";
             Query query = getEntityManager().createQuery(hql);
             query.setParameter("id", obj.getId());
             query.setParameter("contrasena", Encrypt.sha512(obj.getContrasena()));
@@ -334,8 +334,8 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
     public void restaurarContrasena(Usuario obj) throws Exception {
         try {
             String hql = "UPDATE Usuarios SET"
-                    + " contrasena=:contrasena"
-                    + " WHERE id=:id";
+                    + " contrasena = :contrasena"
+                    + " WHERE id = :id";
             Query query = getEntityManager().createQuery(hql);
             query.setParameter("id", obj.getId());
             query.setParameter("contrasena", Encrypt.sha512(obj.getContrasena()));

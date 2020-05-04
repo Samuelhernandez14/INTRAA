@@ -6,9 +6,12 @@
 package com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados;
+import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes;
+import com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import java.util.ArrayList;
 import java.util.List;
@@ -107,8 +110,8 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
     }
 
     @Override
-    public List<AsegAfiliados> consultarLista(ParamConsulta paramConsulta) throws Exception {
-        List<AsegAfiliados> listResult = new ArrayList();
+    public List<AsegAfiliado> consultarLista(ParamConsulta paramConsulta) throws Exception {
+        List<AsegAfiliado> listResult = new ArrayList();
         int i = 0;
         try {
             String strQuery = "FROM AsegAfiliados p "
@@ -178,14 +181,14 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                 strQuery += "p." + paramConsulta.getOrden() + " "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             } else {
-                strQuery += "p.fechaHoraCrea DESC";
+                strQuery += "p.id DESC";
             }
-            List<com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados> list = getEntityManager().createQuery(strQuery)
+            List<AsegAfiliados> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     //.setParameter("empresa_id", paramConsulta.getEmpresaId())
                     .getResultList();
-            for (com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados per : list) {
+            for (AsegAfiliados per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -199,10 +202,10 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
     }
 
     @Override
-    public AsegAfiliados consultar(int id) throws Exception {
-        AsegAfiliados objRes = null;
+    public AsegAfiliado consultar(int id) throws Exception {
+        AsegAfiliado objRes = null;
         try {
-            objRes = castEntidadNegocio((com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados) getEntityManager().find(com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados.class, id));
+            objRes = castEntidadNegocio((AsegAfiliados) getEntityManager().find(AsegAfiliados.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -214,7 +217,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
     }
 
     @Override
-    public int insertar(AsegAfiliados obj) throws Exception {
+    public int insertar(AsegAfiliado obj) throws Exception {
         int _id = 0;
         try {
             _id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
@@ -230,7 +233,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
     }
 
     @Override
-    public void actualizar(AsegAfiliados obj) throws Exception {
+    public void actualizar(AsegAfiliado obj) throws Exception {
         try {
             getEntityManager().merge(castNegocioEntidad(obj));
         } catch (NoResultException e) {
@@ -243,10 +246,10 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
     }
 
     @Override
-    public AsegAfiliados eliminar(int id) throws Exception {
-        AsegAfiliados obj = null;
+    public AsegAfiliado eliminar(int id) throws Exception {
+        AsegAfiliado obj = null;
         try {
-            com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados ent = getEntityManager().find(com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados.class, id);
+            AsegAfiliados ent = getEntityManager().find(AsegAfiliados.class, id);
             if (ent != null) {
                 obj = castEntidadNegocio(ent);
                 getEntityManager().remove(ent);
@@ -262,14 +265,14 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
     }
 
     @Override
-    public List<AsegAfiliados> consultarTodos() throws Exception {
-        List<AsegAfiliados> listResult = new ArrayList();
+    public List<AsegAfiliado> consultarTodos() throws Exception {
+        List<AsegAfiliado> listResult = new ArrayList();
         try {
             String strQuery = "FROM AsegAfiliados p "
                     + "ORDER BY p.fechaHoraCrea DESC";
-            List<com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados> list = getEntityManager().createQuery(strQuery)
+            List<AsegAfiliados> list = getEntityManager().createQuery(strQuery)
                     .getResultList();
-            for (com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados per : list) {
+            for (AsegAfiliados per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -282,8 +285,8 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         return listResult;
     }
 
-    public static AsegAfiliados castEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados per) {
-        AsegAfiliados obj = new AsegAfiliados();
+    public static AsegAfiliado castEntidadNegocio(AsegAfiliados per) {
+        AsegAfiliado obj = new AsegAfiliado();
         obj.setId(per.getId());
         obj.setIdAfiliado(per.getIdAfiliado());
         obj.setSerialBdua(per.getSerialBdua());
@@ -295,17 +298,17 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         obj.setFechaNacimiento(per.getFechaNacimiento());
         obj.setGenero(per.getGenero());
         obj.setFechaExpedicionCedula(per.getFechaExpedicionCedula());
-        obj.setMaeTipoDocumentoId(per.getMaeTipoDocumentoId());
+        obj.setMaeTipoDocumento(per.getMaeTipoDocumentoId());
         obj.setNumeroDocumento(per.getNumeroDocumento());
-        obj.setMaeTipoDocumentoCfId(per.getMaeTipoDocumentoCfId());
+        obj.setMaeTipoDocumentoCf(per.getMaeTipoDocumentoCfId());
         obj.setNumeroDocumentoCf(per.getNumeroDocumentoCf());
         obj.setFechaAfiliacionSgsss(per.getFechaAfiliacionSgsss());
         obj.setFechaAfiliacionEps(per.getFechaAfiliacionEps());
         obj.setFechaEgresoEps(per.getFechaEgresoEps());
         obj.setFechaCambioEstadoEps(per.getFechaCambioEstadoEps());
         obj.setTipoBeneficiario(per.getTipoBeneficiario());
-        obj.setMaeEstadoAfiliacionId(per.getMaeEstadoAfiliacionId());
-        obj.setMaeOrigenAfiliadoId(per.getMaeOrigenAfiliadoId());
+        obj.setMaeEstadoAfiliacion(per.getMaeEstadoAfiliacionId());
+        obj.setMaeOrigenAfiliado(per.getMaeOrigenAfiliadoId());
         obj.setParentescoCotizante(per.getParentescoCotizante());
         obj.setAutorizaEnvioSms(per.getAutorizaEnvioSms());
         obj.setAutorizaEnvioEmail(per.getAutorizaEnvioEmail());
@@ -331,20 +334,20 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         obj.setCondicionDiscapacidad(per.getCondicionDiscapacidad());
         obj.setFechaIniciodiscapacidad(per.getFechaIniciodiscapacidad());
         obj.setFechaFinDiscapacidad(per.getFechaFinDiscapacidad());
-        obj.setMaeGrupoPoblacionalId(per.getMaeGrupoPoblacionalId());
+        obj.setMaeGrupoPoblacional(per.getMaeGrupoPoblacionalId());
         obj.setVictima(per.getVictima());
         obj.setEtnia(per.getEtnia());
-        obj.setMaeCausaNovedadId(per.getMaeCausaNovedadId());
+        obj.setMaeCausaNovedad(per.getMaeCausaNovedadId());
         obj.setFechaReactivacion(per.getFechaReactivacion());
         obj.setEstadoCivil(per.getEstadoCivil());
         obj.setFechaMovilidad(per.getFechaMovilidad());
         obj.setModeloLiquidacion(per.getModeloLiquidacion());
-        obj.setMaeTipoDocumentoAportanteId(per.getMaeTipoDocumentoAportanteId());
+        obj.setMaeTipoDocumentoAportante(per.getMaeTipoDocumentoAportanteId());
         obj.setNumeroDocumentoAportante(per.getNumeroDocumentoAportante());
-        obj.setMaeActividadEconomicaId(per.getMaeActividadEconomicaId());
-        obj.setMaeArlId(per.getMaeArlId());
-        obj.setMaeAfpId(per.getMaeAfpId());
-        obj.setMaeCajaCompensacionId(per.getMaeCajaCompensacionId());
+        obj.setMaeActividadEconomica(per.getMaeActividadEconomicaId());
+        obj.setMaeArl(per.getMaeArlId());
+        obj.setMaeAfp(per.getMaeAfpId());
+        obj.setMaeCajaCompensacion(per.getMaeCajaCompensacionId());
         obj.setUsuarioCrea(per.getUsuarioCrea());
         obj.setFechaHoraCrea(per.getFechaHoraCrea());
         obj.setTerminalCrea(per.getTerminalCrea());
@@ -353,21 +356,21 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         obj.setTerminalModifica(per.getTerminalModifica());
         obj.setObservacionNovedad(per.getObservacion());
         if(per.getPrimariaCntPrestadorSedesId() != null) {
-            obj.setPrimariaPrestadorSedesId(castPrestadorSedesEntidadNegocio(per.getPrimariaCntPrestadorSedesId()));
+            obj.setPrimariaPrestadorSede(castPrestadorSedesEntidadNegocio(per.getPrimariaCntPrestadorSedesId()));
         }
         if (per.getPortabilidadCntPrestadorSedesId()!= null) {
-            obj.setPortabilidadPrestadorSedesId(castPrestadorSedesEntidadNegocio(per.getPortabilidadCntPrestadorSedesId()));
+            obj.setPortabilidadPrestadorSede(castPrestadorSedesEntidadNegocio(per.getPortabilidadCntPrestadorSedesId()));
         }
         if (per.getNacimientoUbicacionesId()!= null) {
-            obj.setNacimientoUbicacionesId(castUbicacionEntidadNegocio(per.getNacimientoUbicacionesId()));
+            obj.setNacimientoUbicacion(castUbicacionEntidadNegocio(per.getNacimientoUbicacionesId()));
         }
         if (per.getAfiliacionUbicacionesId()!= null) {
-            obj.setAfiliacionUbicacionesId(castUbicacionEntidadNegocio(per.getAfiliacionUbicacionesId()));
+            obj.setAfiliacionUbicacion(castUbicacionEntidadNegocio(per.getAfiliacionUbicacionesId()));
         }        
         return obj;
     }
     
-    public static Ubicacion castUbicacionEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones per) {
+    public static Ubicacion castUbicacionEntidadNegocio(Ubicaciones per) {
         Ubicacion obj = new Ubicacion();
         if (per != null) {
             obj.setId(per.getId());
@@ -378,8 +381,8 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         return obj;
     }
     
-    public static CntPrestadorSedes castPrestadorSedesEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes per) {
-        CntPrestadorSedes obj = new CntPrestadorSedes();
+    public static CntPrestadorSede castPrestadorSedesEntidadNegocio(CntPrestadorSedes per) {
+        CntPrestadorSede obj = new CntPrestadorSede();
         if (per != null) {
             obj.setId(Integer.SIZE);
             obj.setCodigoPrestador(per.getCodigoPrestador());
@@ -396,13 +399,13 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         return obj;
     }
 
-    public static com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados castNegocioEntidad(AsegAfiliados obj) {
-        com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados per = new com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados();
+    public static AsegAfiliados castNegocioEntidad(AsegAfiliado obj) {
+        AsegAfiliados per = new AsegAfiliados();
         per.setId(obj.getId());
         per.setId(obj.getId());
         per.setIdAfiliado(obj.getIdAfiliado());
         per.setSerialBdua(obj.getSerialBdua());
-        per.setRegistroBdua(obj.getRegistroBdua());
+        per.setRegistroBdua(obj.isRegistroBdua());
         per.setPrimerNombre(obj.getPrimerNombre());
         per.setSegundoNombre(obj.getSegundoNombre());
         per.setPrimerApellido(obj.getPrimerApellido());
@@ -410,17 +413,17 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         per.setFechaNacimiento(obj.getFechaNacimiento());
         per.setGenero(obj.getGenero());
         per.setFechaExpedicionCedula(obj.getFechaExpedicionCedula());
-        per.setMaeTipoDocumentoId(obj.getMaeTipoDocumentoId());
+        per.setMaeTipoDocumentoId(obj.getMaeTipoDocumento());
         per.setNumeroDocumento(obj.getNumeroDocumento());
-        per.setMaeTipoDocumentoCfId(obj.getMaeTipoDocumentoCfId());
+        per.setMaeTipoDocumentoCfId(obj.getMaeTipoDocumentoCf());
         per.setNumeroDocumentoCf(obj.getNumeroDocumentoCf());
         per.setFechaAfiliacionSgsss(obj.getFechaAfiliacionSgsss());
         per.setFechaAfiliacionEps(obj.getFechaAfiliacionEps());
         per.setFechaEgresoEps(obj.getFechaEgresoEps());
         per.setFechaCambioEstadoEps(obj.getFechaCambioEstadoEps());
         per.setTipoBeneficiario(obj.getTipoBeneficiario());
-        per.setMaeEstadoAfiliacionId(obj.getMaeEstadoAfiliacionId());
-        per.setMaeOrigenAfiliadoId(obj.getMaeOrigenAfiliadoId());
+        per.setMaeEstadoAfiliacionId(obj.getMaeEstadoAfiliacion());
+        per.setMaeOrigenAfiliadoId(obj.getMaeOrigenAfiliado());
         per.setParentescoCotizante(obj.getParentescoCotizante());
         per.setAutorizaEnvioSms(obj.getAutorizaEnvioSms());
         per.setAutorizaEnvioEmail(obj.getAutorizaEnvioEmail());
@@ -442,25 +445,38 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         per.setTienePortabilidad(obj.getTienePortabilidad());
         per.setFechaPortabilidad(obj.getFechaPortabilidad());
         per.setTipoCotizante(obj.getTipoCotizante());
-        per.setDiscapacidad(obj.getDiscapacidad());
+        per.setDiscapacidad(obj.isDiscapacidad());
         per.setTipoDiscapacidad(obj.getTipoDiscapacidad());
         per.setCondicionDiscapacidad(obj.getCondicionDiscapacidad());
         per.setFechaIniciodiscapacidad(obj.getFechaIniciodiscapacidad());
         per.setFechaFinDiscapacidad(obj.getFechaFinDiscapacidad());
-        per.setMaeGrupoPoblacionalId(obj.getMaeGrupoPoblacionalId());
+        per.setMaeGrupoPoblacionalId(obj.getMaeGrupoPoblacional());
         per.setVictima(obj.getVictima());
         per.setEtnia(obj.getEtnia());
-        per.setMaeCausaNovedadId(obj.getMaeCausaNovedadId());
+        per.setMaeCausaNovedadId(obj.getMaeCausaNovedad());
         per.setFechaReactivacion(obj.getFechaReactivacion());
         per.setEstadoCivil(obj.getEstadoCivil());
         per.setFechaMovilidad(obj.getFechaMovilidad());
         per.setModeloLiquidacion(obj.getModeloLiquidacion());
-        per.setMaeTipoDocumentoAportanteId(obj.getMaeTipoDocumentoAportanteId());
+        per.setMaeTipoDocumentoAportanteId(obj.getMaeTipoDocumentoAportante());
         per.setNumeroDocumentoAportante(obj.getNumeroDocumentoAportante());
-        per.setMaeActividadEconomicaId(obj.getMaeActividadEconomicaId());
-        per.setMaeArlId(obj.getMaeArlId());
-        per.setMaeAfpId(obj.getMaeAfpId());
-        per.setMaeCajaCompensacionId(obj.getMaeCajaCompensacionId());
+        per.setMaeActividadEconomicaId(obj.getMaeActividadEconomica());
+        per.setMaeArlId(obj.getMaeArl());
+        per.setMaeAfpId(obj.getMaeAfp());
+        per.setMaeCajaCompensacionId(obj.getMaeCajaCompensacion());
+        per.setObservacion(obj.getObservacionNovedad());
+        if(obj.getPrimariaPrestadorSede() != null) {
+            per.setPrimariaCntPrestadorSedesId(new CntPrestadorSedes(obj.getPrimariaPrestadorSede().getId()));
+        }
+        if (obj.getPortabilidadPrestadorSede() != null) {
+            per.setPortabilidadCntPrestadorSedesId(new CntPrestadorSedes(obj.getPortabilidadPrestadorSede().getId()));
+        }
+        if (obj.getNacimientoUbicacion()!= null) {
+            per.setNacimientoUbicacionesId(new Ubicaciones(obj.getNacimientoUbicacion().getId()));
+        }
+        if (obj.getAfiliacionUbicacion()!= null) {
+            per.setAfiliacionUbicacionesId(new Ubicaciones(obj.getAfiliacionUbicacion().getId()));
+        }
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setFechaHoraCrea(obj.getFechaHoraCrea());
         per.setTerminalCrea(obj.getTerminalCrea());
@@ -468,32 +484,32 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         per.setFechaHoraModifica(obj.getFechaHoraModifica());
         per.setTerminalModifica(obj.getTerminalModifica());
         per.setObservacion(obj.getObservacionNovedad());
-        if(obj.getPrimariaPrestadorSedesId() != null) {
-            per.setPrimariaCntPrestadorSedesId(new com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes(obj.getPrimariaPrestadorSedesId().getId()));
+        if(obj.getPrimariaPrestadorSede() != null) {
+            per.setPrimariaCntPrestadorSedesId(new CntPrestadorSedes(obj.getPrimariaPrestadorSede().getId()));
         }
-        if (obj.getPortabilidadPrestadorSedesId() != null) {
-            per.setPortabilidadCntPrestadorSedesId(new com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes(obj.getPortabilidadPrestadorSedesId().getId()));
+        if (obj.getPortabilidadPrestadorSede() != null) {
+            per.setPortabilidadCntPrestadorSedesId(new CntPrestadorSedes(obj.getPortabilidadPrestadorSede().getId()));
         }
-        if (obj.getNacimientoUbicacionesId()!= null) {
-            per.setNacimientoUbicacionesId(new com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones(obj.getNacimientoUbicacionesId().getId()));
+        if (obj.getNacimientoUbicacion()!= null) {
+            per.setNacimientoUbicacionesId(new Ubicaciones(obj.getNacimientoUbicacion().getId()));
         }
-        if (obj.getAfiliacionUbicacionesId()!= null) {
-            per.setAfiliacionUbicacionesId(new com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones(obj.getAfiliacionUbicacionesId().getId()));
+        if (obj.getAfiliacionUbicacion()!= null) {
+            per.setAfiliacionUbicacionesId(new Ubicaciones(obj.getAfiliacionUbicacion().getId()));
         }        
         return per;
     }
 
     @Override
-    public List<AsegAfiliados> consultarGrupoFamiliar(Integer tipoDocumentoCF,String numeroDocumentoCF ) throws java.lang.Exception {
-        List<AsegAfiliados> listResult = new ArrayList();
+    public List<AsegAfiliado> consultarGrupoFamiliar(Integer tipoDocumentoCF,String numeroDocumentoCF ) throws java.lang.Exception {
+        List<AsegAfiliado> listResult = new ArrayList();
         try {
             String strQuery = "FROM AsegAfiliados p "
                     + " WHERE p.maeTipoDocumentoCfId = " + tipoDocumentoCF
                     + " AND p.numeroDocumentoCf = '" + numeroDocumentoCF + "' "
                     + " ORDER BY p.id ASC";
-            List<com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados> list = getEntityManager().createQuery(strQuery)
+            List<AsegAfiliados> list = getEntityManager().createQuery(strQuery)
                     .getResultList();
-            for (com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados per : list) {
+            for (AsegAfiliados per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -507,18 +523,18 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
     }
 
     @Override
-    public AsegAfiliados consultar(Integer tipodocumento, String numeroDocumento) throws java.lang.Exception {
-        AsegAfiliados afiliadoResult = new AsegAfiliados();
+    public AsegAfiliado consultar(Integer tipodocumento, String numeroDocumento) throws java.lang.Exception {
+        AsegAfiliado afiliadoResult = null;
         try {
             String strQuery = "FROM AsegAfiliados p "
                     + " WHERE p.maeTipoDocumentoId = " + tipodocumento
                     + " AND p.numeroDocumento = '" + numeroDocumento + "' ";
-            com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados obj = (com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados) getEntityManager().createQuery(strQuery).getSingleResult();
+            AsegAfiliados obj = (AsegAfiliados) getEntityManager().createQuery(strQuery).getSingleResult();
             afiliadoResult = castEntidadNegocio(obj);
         } catch (NoResultException e) {
-            afiliadoResult = new AsegAfiliados();
+            afiliadoResult = null;
         } catch (Exception e) {
-            Exception(CONSULTAR, e);
+            afiliadoResult = null;
         } finally {
             cerrarEntityManager();
         }

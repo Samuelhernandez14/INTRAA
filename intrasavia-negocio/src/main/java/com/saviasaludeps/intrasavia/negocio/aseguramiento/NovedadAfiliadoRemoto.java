@@ -5,28 +5,24 @@
  */
 package com.saviasaludeps.intrasavia.negocio.aseguramiento;
 
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRadicadoNovedades;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRegistroNovedades;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRadicadoNovedad;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRegistroNovedad;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import java.util.List;
 
-/**
- *
- * @author Jaime Andres Olarte
- */
 public interface NovedadAfiliadoRemoto {    
     
     int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception;
     
-    List<AsegRegistroNovedades> consultarLista(ParamConsulta paramConsulta) throws Exception;
+    List<AsegRegistroNovedad> consultarLista(ParamConsulta paramConsulta) throws Exception;
     
-    AsegRegistroNovedades consultar(int id) throws Exception;
+    AsegRegistroNovedad consultar(int id) throws Exception;
     
-    int insertar(AsegRegistroNovedades obj) throws Exception;
+    int insertar(AsegRegistroNovedad obj) throws Exception;
     
-    void actualizar(AsegRegistroNovedades obj) throws Exception;
+    void actualizar(AsegRegistroNovedad obj) throws Exception;
     
-    AsegRegistroNovedades eliminar(int id) throws Exception;
+    AsegRegistroNovedad eliminar(int id) throws Exception;
     
     /**
      * Función para consultar la lista de RadicadoNovedades asociadas a un afiliado
@@ -34,5 +30,5 @@ public interface NovedadAfiliadoRemoto {
      * @return
      * @throws Exception 
      */
-    List<AsegRadicadoNovedades> consultarPorAfiliado(int id)throws Exception;
+    List<AsegRadicadoNovedad> consultarPorAfiliado(int id)throws Exception;
 }

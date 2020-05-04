@@ -6,14 +6,9 @@
 package com.saviasaludeps.intrasavia.negocio.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliados;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.*;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import java.util.List;
 
-/**
- *
- * @author Fabian Coronel
- */
 public interface AfiliadoRemoto {
     
     /**
@@ -30,7 +25,7 @@ public interface AfiliadoRemoto {
      * @return
      * @throws Exception 
      */
-    List<AsegAfiliados> consultarLista(ParamConsulta paramConsulta) throws Exception;
+    List<AsegAfiliado> consultarLista(ParamConsulta paramConsulta) throws Exception;
     
     /**
      * Método para consultar un registro por ID
@@ -38,7 +33,7 @@ public interface AfiliadoRemoto {
      * @return (ReConciliacionRecobros) cargado
      * @throws java.lang.Exception
      */
-    AsegAfiliados consultar(int id) throws Exception;
+    AsegAfiliado consultar(int id) throws Exception;
     
     /**
      * Método para crear una nuevo registro
@@ -46,14 +41,14 @@ public interface AfiliadoRemoto {
      * @return (int) id del registro generado
      * @throws java.lang.Exception
      */
-    int insertar(AsegAfiliados obj) throws Exception;
+    int insertar(AsegAfiliado obj) throws Exception;
     
     /**
      * Método para actualizar la información de un registro
      * @param obj (AfAfiliados)
      * @throws java.lang.Exception
      */
-    void actualizar(AsegAfiliados obj) throws Exception;
+    void actualizar(AsegAfiliado obj) throws Exception;
     
     /**
      * Método para eliminar un registro
@@ -61,24 +56,23 @@ public interface AfiliadoRemoto {
      * @return (AfAfiliados) La persistencia del objeto eliminado
      * @throws java.lang.Exception
      */
-    AsegAfiliados eliminar(int id) throws Exception;
+    AsegAfiliado eliminar(int id) throws Exception;
     
     /**
      * Consultar todas las AfAfiliados
-     * @param empresaId
      * @return
      * @throws Exception 
      */
-    List<AsegAfiliados> consultarTodos() throws Exception;
+    List<AsegAfiliado> consultarTodos() throws Exception;
     
     /**
      * Método que permite consultar el grupo Familiar asociado al Afiliado
-     * @param tipoDocumento
-     * @param numeroDocumento
+     * @param tipoDocumentoCF
+     * @param numeroDocumentoCF
      * @return
      * @throws Exception 
      */
-    public List<AsegAfiliados> consultarGrupoFamiliar(Integer tipoDocumentoCF,String numeroDocumentoCF) throws Exception;
+    public List<AsegAfiliado> consultarGrupoFamiliar(Integer tipoDocumentoCF,String numeroDocumentoCF) throws Exception;
     
 
     /**
@@ -88,6 +82,6 @@ public interface AfiliadoRemoto {
      * @return
      * @throws Exception 
      */
-    AsegAfiliados consultar(Integer tipodocumento,String numeroDocumento) throws Exception;
+    AsegAfiliado consultar(Integer tipodocumento,String numeroDocumento) throws Exception;
     
 }

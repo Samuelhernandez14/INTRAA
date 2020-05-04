@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.aseguramiento.converter;
 
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSedes;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.web.aseguramiento.bean.PortabilidadBean;
 import java.util.Map;
 import javax.faces.component.UIComponent;
@@ -21,13 +21,13 @@ import javax.faces.convert.FacesConverter;
 public class CntPrestadorSedesConverter implements Converter {
 
     @Override
-    public CntPrestadorSedes getAsObject(FacesContext context, UIComponent component, String value) {
-        CntPrestadorSedes obj = null;
+    public CntPrestadorSede getAsObject(FacesContext context, UIComponent component, String value) {
+        CntPrestadorSede obj = null;
         if(value != null && value.trim().length() > 0) {
             try {
                 Map<String, Object> viewMap = FacesContext.getCurrentInstance().getViewRoot().getViewMap();
                 PortabilidadBean service = (PortabilidadBean) viewMap.get("portabilidadBean");
-                for(CntPrestadorSedes _obj : service.getListCntPrestadorSedes()){
+                for(CntPrestadorSede _obj : service.getListaCntPrestadorSedes()){
                     if(Integer.parseInt(value) == _obj.getId()){
                         obj = _obj;
                         break;
@@ -45,7 +45,7 @@ public class CntPrestadorSedesConverter implements Converter {
     @Override
     public String getAsString(FacesContext context, UIComponent component, Object value) {
         if(value != null) {
-            return String.valueOf(((CntPrestadorSedes) value).getId());
+            return String.valueOf(((CntPrestadorSede) value).getId());
         }else {
             return null;
         }
