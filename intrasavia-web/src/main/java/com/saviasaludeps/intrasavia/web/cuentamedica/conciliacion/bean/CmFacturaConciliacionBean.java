@@ -25,10 +25,7 @@ import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import javax.faces.context.FacesContext;
-import org.primefaces.component.datatable.DataTable;
 import org.primefaces.context.RequestContext;
-import org.primefaces.event.CellEditEvent;
 import org.primefaces.event.RowEditEvent;
 import org.primefaces.event.SelectEvent;
 import org.primefaces.event.ToggleSelectEvent;
@@ -523,7 +520,7 @@ public final class CmFacturaConciliacionBean extends Url {
             for (CmDetalle detallesSeleccionado : detallesSeleccionados) {
                 respuestaDetalle.setValorAceptadoIpsPrecalculado( 
                                  respuestaDetalle.getValorAceptadoIpsPrecalculado().
-                                 add(detallesSeleccionado.getValorAceptadoIps() ).
+                                 add(detallesSeleccionado.getValorAceptadoIPS() ).
                                          setScale(4, RoundingMode.HALF_UP)
                                );
                  respuestaDetalle.setValorPagadoEpsPrecalculado(

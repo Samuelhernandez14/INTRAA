@@ -11,9 +11,12 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReportePortabilidad;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.PortabilidadServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Direccion;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.io.ByteArrayInputStream;
+import java.io.InputStream;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -22,13 +25,20 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JRParameter;
+import net.sf.jasperreports.engine.JasperRunManager;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.primefaces.context.RequestContext;
+import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
+import org.primefaces.model.StreamedContent;
 
 @ManagedBean
 @ViewScoped
@@ -62,10 +72,15 @@ public class PortabilidadBean extends Url {
     public final static String IDENTIFICADOR_DIVIPOLA_POR_DEFECTO = "05001";
     public final static int IDENTIFICADOR_ESTADO_ACTIVO_AFILIACION = 134;
     public final static String IDENTIFICADOR_REGIMEN_SUBSIDIADO = "1";
+    
+    //Objetos para reporte portabilidad
+    private ReportePortabilidad reporte;
+    private List<ReportePortabilidad> listaReportesPortabilidad;
 
     public PortabilidadBean() {
         this.objeto = new AsegPortabilidad();
         objeto.setAsegAfiliado(new AsegAfiliado());
+        this.reporte = new ReportePortabilidad();
         Modulo mod = super.validarModulo(Modulo.ID_ASEGURAMIENTO_GESTION_PORTABILIDAD);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
@@ -524,6 +539,51 @@ public class PortabilidadBean extends Url {
         generarMensajes();
     }
 
+    public ReportePortabilidad getReporte() {
+        return reporte;
+    }
+
+    public void setReporte(ReportePortabilidad reporte) {
+        this.reporte = reporte;
+    }
+
+    public List<ReportePortabilidad> getListaReportesPortabilidad() {
+        return listaReportesPortabilidad;
+    }
+
+    public void setListaReportesPortabilidad(List<ReportePortabilidad> listaReportesPortabilidad) {
+        this.listaReportesPortabilidad = listaReportesPortabilidad;
+    }
+    
+    public StreamedContent generarReporte(String id) {
+        StreamedContent streamedContent2;
+        try {
+            getReporte().setId(id);
+            super.setAccion(ACCION_ADICIONAL_3);
+            getPortabilidadServicio().Accion(this);
+            getReporte().setStrUsuarioImprime(getConexion().getUsuario().getNombre());
+            listaReportesPortabilidad = new ArrayList();
+            listaReportesPortabilidad.add(getReporte());
+            
+            //Estrucutra de JasperReport
+            InputStream is = getClass().getResourceAsStream("/reportes/certificado_portabilidad.jasper");
+            JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReportesPortabilidad);
+            
+            Map parameters = new HashMap();
+            parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO")); 
+            
+            byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, beanColDataSource);
+            InputStream stream = new ByteArrayInputStream(bytes);
+            stream.mark(0); //remember to this position!
+            streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");
+            
+        } catch (JRException ex) {
+            streamedContent2 = null;
+            System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
+        }
+        return streamedContent2;
+    }
+    
     /**
      * Método para la auto-completación de la ubicación a partir de un texto
      * ingresado

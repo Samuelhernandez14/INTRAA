@@ -204,6 +204,115 @@ public class CmDetalleServicio extends GenericoServicio implements CmDetalleLoca
         return listResult;
     }
     
+    @Override
+    public int consultarCantidadListaDetallesPorFactura(ParamConsulta paramConsulta) throws Exception {
+        int cant = 0;
+        try {
+            String strQuery = "SELECT COUNT(cmd) FROM CmDetalles cmd ";         
+            strQuery += " WHERE cmd.cmFacturasId.id = :facuturaId ";
+
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "codigoServicio":
+                            strQuery += " AND cmd.codigoServicio LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "nombreServicio":
+                            strQuery += " AND cmd.nombreServicio LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "documento":
+                            strQuery += " AND cmd.documento LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "radicadoGlosa":
+                            strQuery += " AND cmd.radicadoGlosa LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "motivoGlosa":
+                            strQuery += " AND cmd.motivoGlosa LIKE '%" + e.getValue() + "%' ";
+                            break;
+                    }
+                }
+            }        
+            
+            cant = (int) (long)  getEntityManager().createQuery(strQuery).
+                          setParameter("facuturaId", paramConsulta.getParametroConsulta1()).getSingleResult();                
+
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cant;
+    }
+    
+    @Override
+    public List<CmDetalle> consultarListaDetallesPorFactura(ParamConsulta paramConsulta) throws java.lang.Exception {
+        List<CmDetalle> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM CmDetalles cmd ";
+            strQuery += " WHERE cmd.cmFacturasId.id = :facuturaId";
+            
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "codigoServicio":
+                            strQuery += " AND cmd.codigoServicio LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "nombreServicio":
+                            strQuery += " AND cmd.nombreServicio LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "documento":
+                            strQuery += " AND cmd.documento LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "radicadoGlosa":
+                            strQuery += " AND cmd.radicadoGlosa LIKE '%" + e.getValue() + "%' ";
+                            break;
+                        case "motivoGlosa":
+                            strQuery += " AND cmd.motivoGlosa LIKE '%" + e.getValue() + "%' ";
+                            break;
+                    }
+                }
+            }
+            
+            strQuery += " ORDER BY ";
+            if (paramConsulta.getOrden() != null) {
+                
+                String order = paramConsulta.getOrden().replace("cmGlosas", "cmGlosasId").
+                                                        replace("gsZona", "gsZonasId");
+                strQuery += " cmd." + order + " "
+                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+            } else {
+                strQuery += " cmd.fechaHoraCrea DESC , cmd.id DESC";
+            }
+            Query query = getEntityManager().createQuery(strQuery);
+         
+            query.setParameter("facuturaId", paramConsulta.getParametroConsulta1());
+           
+            List<CmDetalles> list;
+
+            if (paramConsulta.getParametroConsulta2() != null) {
+                list = query
+                        .getResultList();
+            } else {
+                list = query
+                        .setFirstResult(paramConsulta.getPrimerRegistro())
+                        .setMaxResults(paramConsulta.getRegistrosPagina())
+                        .getResultList();
+            }
+            
+            for (CmDetalles per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
    
     @Override
     public CmDetalle consultar(int id) throws Exception {
@@ -337,7 +446,7 @@ public class CmDetalleServicio extends GenericoServicio implements CmDetalleLoca
          ent.setValorCopago(neg.getValorCopago());
          ent.setValorFacturado(neg.getValorFacturado());
          ent.setValorPendiente(neg.getValorPendiente());
-         ent.setValorAceptadoIps(neg.getValorAceptadoIps());
+         ent.setValorAceptadoIPS(neg.getValorAceptadoIps());
          ent.setValorPagado(neg.getValorPagado());
          ent.setValorPendienteActual(neg.getValorPendienteActual());
          ent.setObservacion(neg.getObservacion());
@@ -377,7 +486,7 @@ public class CmDetalleServicio extends GenericoServicio implements CmDetalleLoca
          neg.setValorCopago(ent.getValorCopago());
          neg.setValorFacturado(ent.getValorFacturado());
          neg.setValorPendiente(ent.getValorPendiente());
-         neg.setValorAceptadoIps(ent.getValorAceptadoIps());
+         neg.setValorAceptadoIps(ent.getValorAceptadoIPS());
          neg.setValorPagado(ent.getValorPagado());
          neg.setValorPendienteActual(ent.getValorPendienteActual());
          String observacion = ent.getObservacion().equals("")? " " : ent.getObservacion();

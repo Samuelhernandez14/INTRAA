@@ -148,7 +148,7 @@ public class Direccion {
         return orientacion1;
     }
 
-    public void setOrientacion(String orientacion1) {
+    public void setOrientacion1(String orientacion1) {
         this.orientacion1 = orientacion1;
     }
 

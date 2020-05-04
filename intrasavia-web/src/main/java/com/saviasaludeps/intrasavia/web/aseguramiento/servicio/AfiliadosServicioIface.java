@@ -43,4 +43,15 @@ public interface AfiliadosServicioIface {
      */
     public void consultarListaCausaNovedad(AfiliadosBean bean);
     
+    /**
+     * 
+     * @param bean 
+     */
+    public void guardarAnexosNovedades(AfiliadosBean bean);
+    
+    /**
+     * 
+     * @param bean 
+     */
+    public void reporte016(AfiliadosBean bean);
 }

@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteEncuesta016;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados;
 import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes;
@@ -21,6 +22,13 @@ import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
 import java.math.BigDecimal;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.text.SimpleDateFormat;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  *
@@ -539,6 +547,80 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
             cerrarEntityManager();
         }
         return afiliadoResult;
+    }
+
+    @Override
+    public ReporteEncuesta016 reporte016(String id) {
+        ReporteEncuesta016 reporte = new ReporteEncuesta016();
+        Connection dbConnection = null;
+        try {
+            
+            String strQuery = "SELECT "
+                        +  "en.primer_nombre AS nombre, "
+                        +  "en.primer_apellido AS primer_apellido, "
+                        +  "en.segundo_apellido AS segundo_apellido, "
+                        +  "af.numero_documento AS documento, "
+                        +  "en.fecha_hora_crea AS fecha, "
+                        +  "ub.nombre AS ubicacion, "
+                        +  "en.observacion AS observacion, "
+                        +  "(SELECT respuesta FROM aseg_tabulacion_encuestas p1 "
+                        +  "WHERE p1.aseg_encuesta_preguntas_id = 8 AND p1.aseg_afiliados_id = en.aseg_afiliados_id) p1, "
+                        +  "(SELECT respuesta FROM aseg_tabulacion_encuestas p2 "
+                        +  "WHERE p2.aseg_encuesta_preguntas_id = 9 AND p2.aseg_afiliados_id = en.aseg_afiliados_id) p2, "
+                        +  "(SELECT respuesta FROM aseg_tabulacion_encuestas p3 "
+                        +  "WHERE p3.aseg_encuesta_preguntas_id = 10 AND p3.aseg_afiliados_id = en.aseg_afiliados_id) p3, "
+                        +  "(SELECT respuesta FROM aseg_tabulacion_encuestas p4 "
+                        +  "WHERE p4.aseg_encuesta_preguntas_id = 11 AND p4.aseg_afiliados_id = en.aseg_afiliados_id) p4, "
+                        +  "(SELECT respuesta FROM aseg_tabulacion_encuestas p5 "
+                        +  "WHERE p5.aseg_encuesta_preguntas_id = 12 AND p5.aseg_afiliados_id = en.aseg_afiliados_id) p5 "
+                        +  "FROM intra_savia.aseg_tabulacion_encuestas en "
+                        +  "INNER JOIN intra_savia.aseg_afiliados af ON en.aseg_afiliados_id = af.id "
+                        +  "INNER JOIN intra_savia.ubicaciones ub ON af.afiliacion_ubicaciones_id = ub.id "
+                        +  "WHERE en.aseg_afiliados_id = "+id+" "
+                        +  "LIMIT 1; ";
+            
+            dbConnection = getConnection();
+            PreparedStatement preparedStatement = dbConnection.prepareStatement(strQuery);
+            ResultSet resultSet = preparedStatement.executeQuery();
+
+            while(resultSet.next()){
+                reporte.setId(id);
+                String nombreCompleto = resultSet.getString("nombre") + " "
+                                        + resultSet.getString("primer_apellido") + " "
+                                        + resultSet.getString("segundo_apellido") + " ";
+                reporte.setStrNombre(nombreCompleto);
+                reporte.setDtmFecha(resultSet.getDate("fecha"));
+                reporte.setStrDocumento(resultSet.getString("documento"));
+                reporte.setStrMunicipio(resultSet.getString("ubicacion"));
+                String observacion = resultSet.getString("observacion");
+                if(observacion == null || observacion.equals("null")){
+                    observacion = "";
+                }
+                reporte.setStrObservaciones(observacion);
+                reporte.setBlnRespuesta1(resultSet.getBoolean("p1"));
+                reporte.setBlnRespuesta2(resultSet.getBoolean("p2"));
+                reporte.setBlnRespuesta3(resultSet.getBoolean("p3"));
+                reporte.setBlnRespuesta4(resultSet.getBoolean("p4"));
+                reporte.setBlnRespuesta5(resultSet.getBoolean("p5"));
+            }
+            
+            
+        } catch (NoResultException e) {
+            reporte = new ReporteEncuesta016();
+        } catch (Exception e) {
+            System.out.println(e);
+        }finally {
+            cerrarEntityManager();
+            if(dbConnection != null){
+                try {
+                    dbConnection.close();
+                } catch (SQLException ex) {
+                    Logger.getLogger(AfiliadoServicio.class.getName()).log(Level.SEVERE, null, ex);
+                }
+            }
+            
+        }
+        return reporte;
     }
 
 }

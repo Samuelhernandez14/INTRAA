@@ -65,6 +65,9 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                            case CmFacturaGlosaBean.ACCION_LISTAR_DETALLES:
                               listarDetalles(bean);
                             break;
+                            case CmFacturaGlosaBean.ACCION_LISTAR_DETALLES_SIN_PAGINAR:
+                              listarDetallesSinPaginar(bean);
+                            break;
                           case CmFacturaGlosaBean.ACCION_LISTAR_GLOSA_RESPUESTA:
                               listarGlosaRespuesta(bean);
                               break;
@@ -116,10 +119,22 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
         }
     }
     
+    private void listarDetallesSinPaginar(CmFacturaGlosaBean bean) {
+        try {
+            bean.getParamConsulta().setParametroConsulta1(bean.getObjeto().getId());
+            bean.getParamConsulta().setParametroConsulta2(1);
+            bean.getParamConsulta().setCantidadRegistros(getCmDetalleRemoto().consultarCantidadListaDetallesPorFactura(bean.getParamConsulta()));
+            bean.setRegistrosDetalles(getCmDetalleRemoto().consultarListaDetallesPorFactura(bean.getParamConsulta()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
     private void listarDetalles(CmFacturaGlosaBean bean) {
         try {
-            bean.getParamConsulta().setCantidadRegistros(getCmFacturaGlosaRemoto().consultarCantidadListaDetalles(bean.getParamConsulta()));
-            bean.setRegistrosDetalles(getCmFacturaGlosaRemoto().consultarListaDetalles(bean.getParamConsulta()));
+            bean.getParamConsulta().setParametroConsulta1(bean.getObjeto().getId());
+            bean.getParamConsulta().setCantidadRegistros(getCmDetalleRemoto().consultarCantidadListaDetallesPorFactura(bean.getParamConsulta()));
+            bean.setRegistrosDetalles(getCmDetalleRemoto().consultarListaDetallesPorFactura(bean.getParamConsulta()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

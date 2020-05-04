@@ -17,9 +17,11 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRegistroNovedad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTabulacionEncuesta;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteEncuesta016;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicioIface;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicioImpl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_1;
 import java.io.ByteArrayInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -32,6 +34,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -40,6 +43,10 @@ import java.util.regex.Pattern;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JRParameter;
+import net.sf.jasperreports.engine.JasperRunManager;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.io.FilenameUtils;
 import org.primefaces.context.RequestContext;
 import org.primefaces.event.FileUploadEvent;
@@ -163,7 +170,21 @@ public class AfiliadosBean extends Url {
 
     private List<AsegRegistroNovedad> listaHistorialNovedad;
     private LazyDataModel<AsegRegistroNovedad> lazyHistorial;
-
+    
+    // Objetos carga de archivos
+    //private List<UploadedFile> listArchivo;
+    private UploadedFile archivo;
+    private List<AsegAdjunto> listaArchivos;
+    private int tipoArchivo;
+    private Date fechaNovedad;
+    
+//    private List<AsegRadicadoNovedad> listaRadicadoAfiliado;
+    private AsegRadicadoNovedad objetoRadicado;
+    
+    //Objetos reporte 016
+    private ReporteEncuesta016 reporte;
+    private List<ReporteEncuesta016> listaReporte016;
+           
     public AfiliadosBean() {
         fechaActual = new Date();
         this.objeto = new AsegAfiliado();
@@ -171,9 +192,12 @@ public class AfiliadosBean extends Url {
         this.objetoTraslado = new AsegTraslado();
         this.prestadorSedeConsulta = new CntPrestadorSede();
         ListaEncuestaAfiliado = new ArrayList<>();
-        listaGrupoFamiliarAfiliado = new ArrayList();
-        listaPortabilidadAfiliado = new ArrayList();
-        beneficiario = true;
+        listaGrupoFamiliarAfiliado = new ArrayList<AsegAfiliado>();
+        listaPortabilidadAfiliado= new ArrayList<AsegPortabilidad>();
+        this.objetoRadicado = new AsegRadicadoNovedad();
+//        listaRadicadoAfiliado = new ArrayList<>();
+        listaArchivos = new ArrayList<>();
+        this.reporte = new ReporteEncuesta016();
         Modulo mod = super.validarModulo(Modulo.ID_ASEGURAMIENTO_GESTION_AFILIADOS);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
@@ -492,7 +516,6 @@ public class AfiliadosBean extends Url {
                 case Url.ACCION_LISTAR:
                     break;
             }
-
         }
         generarMensajes();
     }
@@ -1780,7 +1803,7 @@ public class AfiliadosBean extends Url {
     
     public void crearAdjunto() {
         super.setAccion(ACCION_ADICIONAL_2);
-        super.setAccion(ACCION_CREAR);
+        super.setDoAccion(ACCION_CREAR);
         getAfiliadosServicio().Accion(this);
         RequestContext.getCurrentInstance().reset("frmCrearAdjunto:panelCrearAdjunto");
         RequestContext.getCurrentInstance().update("frmCrearAdjunto:panelCrearAdjunto");
@@ -1828,7 +1851,7 @@ public class AfiliadosBean extends Url {
 
     public StreamedContent descargarAdjunto(int id) throws FileNotFoundException {
         StreamedContent streamedContent = null;
-        getAdjunto().setId(id);
+        setAdjunto(new AsegAdjunto(id));
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_VER);
         getAfiliadosServicio().Accion(this);
@@ -1843,24 +1866,93 @@ public class AfiliadosBean extends Url {
             streamedContent = new DefaultStreamedContent(stream, "application/pdf", getAdjunto().getNombreArchivo());
 //            setArchivoPDF(streamedContent);
         } catch (IOException ex) {
-
+            addError("Adjunto no encontrado");
         }
         return streamedContent;
     }
-
-//    public StreamedContent descargarAdjunto(String ruta, String nombre) {
-//        StreamedContent streamedContent2 = null;
-//        try {
-//            String archivo = ruta + nombre;
-////            archivo = "E:\\SERVICIOS\\intersavia\\adjuntos_enviar\\envio_01.pdf";
-//            Path path = Paths.get(archivo);
-//            byte[] bytes = Files.readAllBytes(path);
-//            InputStream stream = new ByteArrayInputStream(bytes);
-//            stream.mark(0); //remember to this position!
-//            streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", nombre);
-//        } catch (IOException ex) {
-//            streamedContent2 = null;
-//        }
-//        return streamedContent2;
+    
+    public void setArchivo(UploadedFile archivo) {
+        this.archivo = archivo;
+    }
+    
+    public List<AsegAdjunto> getListaArchivos() {
+        return listaArchivos;
+    }
+    
+    public void setListaArchivos(List<AsegAdjunto> listaArchivos) {
+        this.listaArchivos = listaArchivos;
+    }
+    
+    public int getTipoArchivo() {
+        return tipoArchivo;
+    }
+    
+    public void setTipoArchivo(int tipoArchivo) {
+        this.tipoArchivo = tipoArchivo;
+    }
+    
+    public Date getFechaNovedad() {
+        return fechaNovedad;
+    }
+    
+    public void setFechaNovedad(Date fechaNovedad) {
+        this.fechaNovedad = fechaNovedad;
+    }
+    
+//    public List<AsegRadicadoNovedad> getListaRadicadoAfiliado() {
+//        return listaRadicadoAfiliado;
 //    }
+//    
+//    public void setListaRadicadoAfiliado(List<AsegRadicadoNovedad> listaRadicadoAfiliado) {
+//        this.listaRadicadoAfiliado = listaRadicadoAfiliado;
+//    }
+    
+    public AsegRadicadoNovedad getObjetoRadicado() {
+        return objetoRadicado;
+    }
+    
+    public void setObjetoRadicado(AsegRadicadoNovedad objetoRadicado) {
+        this.objetoRadicado = objetoRadicado;
+    }
+
+    public ReporteEncuesta016 getReporte() {
+        return reporte;
+    }
+
+    public void setReporte(ReporteEncuesta016 reporte) {
+        this.reporte = reporte;
+    }
+
+    public List<ReporteEncuesta016> getListaReporte016() {
+        return listaReporte016;
+    }
+
+    public void setListaReporte016(List<ReporteEncuesta016> listaReporte016) {
+        this.listaReporte016 = listaReporte016;
+    }
+    
+    public StreamedContent generarReporte016(String id) {
+        StreamedContent streamedContent2;
+        try {
+            getReporte().setId(id);
+            super.setAccion(ACCION_ADICIONAL_3);
+            getAfiliadosServicio().Accion(this);
+            listaReporte016 = new ArrayList();
+            listaReporte016.add(getReporte());            
+            //Estrucutra de JasperReport
+            InputStream is = getClass().getResourceAsStream("/reportes/encuesta_derechos_deberes.jasper");
+            JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReporte016);            
+            Map parameters = new HashMap();
+            parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO"));            
+            byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, beanColDataSource);
+            InputStream stream = new ByteArrayInputStream(bytes);
+            stream.mark(0); //remember to this position!
+            streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");            
+        } catch (JRException ex) {
+            streamedContent2 = null;
+            System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
+        }
+        return streamedContent2;
+    }
+
 }
