@@ -446,7 +446,7 @@ public class CmDetalleServicio extends GenericoServicio implements CmDetalleLoca
          ent.setValorCopago(neg.getValorCopago());
          ent.setValorFacturado(neg.getValorFacturado());
          ent.setValorPendiente(neg.getValorPendiente());
-         ent.setValorAceptadoIps(neg.getValorAceptadoIps());
+         ent.setValorAceptadoIPS(neg.getValorAceptadoIps());
          ent.setValorPagado(neg.getValorPagado());
          ent.setValorPendienteActual(neg.getValorPendienteActual());
          ent.setObservacion(neg.getObservacion());
@@ -486,7 +486,7 @@ public class CmDetalleServicio extends GenericoServicio implements CmDetalleLoca
          neg.setValorCopago(ent.getValorCopago());
          neg.setValorFacturado(ent.getValorFacturado());
          neg.setValorPendiente(ent.getValorPendiente());
-         neg.setValorAceptadoIps(ent.getValorAceptadoIps());
+         neg.setValorAceptadoIps(ent.getValorAceptadoIPS());
          neg.setValorPagado(ent.getValorPagado());
          neg.setValorPendienteActual(ent.getValorPendienteActual());
          String observacion = ent.getObservacion().equals("")? " " : ent.getObservacion();

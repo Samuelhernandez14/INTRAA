@@ -18,6 +18,7 @@ import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.math.MathContext;
 import java.math.RoundingMode;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -26,6 +27,7 @@ import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import org.primefaces.context.RequestContext;
+import org.primefaces.event.RowEditEvent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 
@@ -142,6 +144,9 @@ public final class CmFacturaGlosaBean extends Url {
     }
 
     public List<CmDetalle> getRegistrosDetalles() {
+        if (registrosDetalles == null) {
+            registrosDetalles = new ArrayList<>();
+        }
         return registrosDetalles;
     }
 
@@ -322,10 +327,14 @@ public final class CmFacturaGlosaBean extends Url {
         super.setDoAccion(ACCION_VER);
         setSeleccionarTodosDetalles(false);
         getCmFacturaGlosaServicio().Accion(this);
-        inicializarTableDetalles( ACCION_LISTAR_DETALLES_SIN_PAGINAR );
+        inicializarTableDetallesSinPaginar();
+        //inicializarTableDetalles( ACCION_LISTAR_DETALLES_SIN_PAGINAR );
         if(getRegistrosDetallesSelected() != null){
               getRegistrosDetallesSelected().clear();
         }
+        
+        actualizarSumatoriaValores();
+         
         RequestContext.getCurrentInstance().update("frmGestionarGlosas");
         RequestContext.getCurrentInstance().execute("PF('dialogoGestionarGlosas').show()");
         procesoFinal();
@@ -368,7 +377,7 @@ public final class CmFacturaGlosaBean extends Url {
             for (CmDetalle detallesSeleccionado : detallesSeleccionados) {
                 respuestaDetalle.setValorAceptadoIpsPrecalculado( 
                                  respuestaDetalle.getValorAceptadoIpsPrecalculado().
-                                 add(detallesSeleccionado.getValorAceptadoIps() ).
+                                 add(detallesSeleccionado.getValorAceptadoIPS() ).
                                          setScale(4, RoundingMode.HALF_UP)
                                );
                  respuestaDetalle.setValorPagadoEpsPrecalculado(
@@ -594,6 +603,10 @@ public final class CmFacturaGlosaBean extends Url {
         generarMensajes();
     }
     
+    public void inicializarTableDetallesSinPaginar() {
+        refrescarDetallesSinPaginar();
+    }
+    
     public void inicializarTableDetalles( char tipoLista ){
          lazyDetalles = new LazyDataModel<CmDetalle>() {
                 private List<CmDetalle> lista;
@@ -745,5 +758,156 @@ public final class CmFacturaGlosaBean extends Url {
              RequestContext.getCurrentInstance().update("frmGestionarGlosas");
          } 
         
+    }
+    
+     public void onRowEdit(RowEditEvent event ){
+        CmDetalle detalle = (CmDetalle) event.getObject();
+        if( detalle.getValorPagadoEPS() != null && 
+            detalle.getValorPagadoEPS().compareTo(new BigDecimal("0")) >= 0){
+                conversionPorcentajeRow(detalle, 1);
+        }
+        if( detalle.getValorAceptadoIPS() != null && 
+            detalle.getValorAceptadoIPS().compareTo(new BigDecimal("0")) >= 0){
+                conversionPorcentajeRow(detalle, 2);
+        }
+        
+        if( detalle.getValorPagadoEPS() == null &&
+            ( detalle.getPorcentajePagadoEPS() != null &&
+              detalle.getPorcentajePagadoEPS().compareTo(new BigDecimal("0")) >= 0)){
+                conversionValorRow(detalle, 1);
+        }
+        
+        if( detalle.getValorAceptadoIPS()== null && 
+            ( detalle.getPorcentajeAceptadoIPS() != null &&
+              detalle.getPorcentajeAceptadoIPS().compareTo(new BigDecimal("0")) >= 0)){
+                conversionValorRow(detalle, 2);
+        }
+        
+        
+        BigDecimal valorIPS = detalle.getValorAceptadoIPS() == null ? new BigDecimal("0") : detalle.getValorAceptadoIPS();
+        BigDecimal valorEPS = detalle.getValorPagadoEPS() == null ? new BigDecimal("0") : detalle.getValorPagadoEPS();
+        
+        BigDecimal valorSumaReponder  =  new BigDecimal("0");
+        valorSumaReponder =  valorSumaReponder.add(valorIPS).
+                               add(valorEPS).setScale(4, RoundingMode.HALF_UP);     
+         if( valorSumaReponder.compareTo(detalle.getValorPendienteActual()) > 0 ){
+            this.addError("La sumatora de valor EPS e IPS no debe superar el valor pendiente actual.");
+            generarMensajes();
+            detalle.setValorAceptadoIPS(null);
+            detalle.setValorPagadoEPS(null);
+            detalle.setPorcentajeAceptadoIPS(null);
+            detalle.setPorcentajePagadoEPS(null);
+         } 
+        
+        if ( super.isError() ) {
+               RequestContext.getCurrentInstance().update("frmGestionarGlosas");
+        }
+        
+       actualizarSumatoriaValores();
+     }
+     
+    public void conversionPorcentajeRow(CmDetalle detalle, int tipoCampo){
+
+        BigDecimal valorLimite =  detalle.getValorPendienteActual();
+        BigDecimal valorPropuesto  = ( TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo ) ? 
+                                       detalle.getValorPagadoEPS() : 
+                                       detalle.getValorAceptadoIPS();
+        BigDecimal promedio;
+        BigDecimal procentajeCalculado = new BigDecimal("0");
+       
+        if (valorPropuesto != null && valorLimite != null) {
+            if (valorPropuesto.compareTo(valorLimite) > 0) {
+                String msgError = ( TIPO_CAMPO_VALOR_PAGADO_EPS ==  tipoCampo) ? 
+                          "El valor pagado EPS no puede ser mayor que valor pendiente actual" :
+                          "El valor aceptado IPS no puede ser mayor que valor pendiente actual";
+                this.addError(msgError);
+                
+                if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
+                     detalle.setValorPagadoEPS(null);
+                } else {
+                    detalle.setValorAceptadoIPS(null);
+                }
+            } else {
+                promedio = valorPropuesto.divide(valorLimite, 4, RoundingMode.CEILING);
+                procentajeCalculado = promedio.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
+            }
+        }
+        
+        if (procentajeCalculado.equals(new BigDecimal(BigInteger.ZERO))) {
+            procentajeCalculado = null;
+            generarMensajes();
+        }
+        
+        if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
+            detalle.setPorcentajePagadoEPS(procentajeCalculado);
+         } else {
+             detalle.setPorcentajeAceptadoIPS(procentajeCalculado);
+         }
+    }
+    
+    public void conversionValorRow(CmDetalle detalle, int tipoCampo){
+        
+        BigDecimal valorFinal = new BigDecimal("0");
+ 
+        BigDecimal porcentaje = (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) ? 
+                                detalle.getPorcentajePagadoEPS() :
+                                detalle.getPorcentajeAceptadoIPS();
+        
+        BigDecimal valorLimite = detalle.getValorPendienteActual();
+        
+        if( porcentaje != null && valorLimite != null && !porcentaje.equals(new BigDecimal(BigInteger.ZERO)) ){
+            BigDecimal promedio = porcentaje.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
+            valorFinal = promedio.multiply(valorLimite).setScale(4, RoundingMode.HALF_UP);
+        }
+        
+        if (valorFinal.equals(new BigDecimal(BigInteger.ZERO))) {
+            valorFinal = null;
+        }
+        
+        if(TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo){
+            detalle.setValorPagadoEPS(valorFinal);
+        }else{
+            detalle.setValorAceptadoIPS(valorFinal);
+        }
+    }
+    
+    public void actualizarSumatoriaValores(){
+        
+             CmGlosaRespuestaDetalle respuestaDetalle =   this.getObjeto().getCmGlosaRespuestaDetalle();
+             respuestaDetalle.setValorAceptadoIpsPrecalculado(BigDecimal.ZERO);
+             respuestaDetalle.setValorPagadoEpsPrecalculado(BigDecimal.ZERO);
+             respuestaDetalle.setValorFacturadoPrecalculado(BigDecimal.ZERO);
+             respuestaDetalle.setValorPendienteActualPrecalculado(BigDecimal.ZERO);
+                      
+            for (CmDetalle detallesSeleccionado : getRegistrosDetalles()) {
+                respuestaDetalle.setValorAceptadoIpsPrecalculado( 
+                                 respuestaDetalle.getValorAceptadoIpsPrecalculado().
+                                 add(detallesSeleccionado.getValorAceptadoIPS() ).
+                                         setScale(4, RoundingMode.HALF_UP)
+                               );
+                
+                 BigDecimal valorPagadoEps = detallesSeleccionado.getValorPagadoEPS() == null ? 
+                                             new BigDecimal(BigInteger.ZERO) :
+                                             detallesSeleccionado.getValorPagadoEPS();
+                 respuestaDetalle.setValorPagadoEpsPrecalculado(
+                                 respuestaDetalle.getValorPagadoEpsPrecalculado().
+                                 add( valorPagadoEps ).
+                                         setScale(4, RoundingMode.HALF_UP)
+                                );
+                respuestaDetalle.setValorFacturadoPrecalculado(
+                                  respuestaDetalle.getValorFacturadoPrecalculado().
+                                  add(detallesSeleccionado.getValorFacturado()).
+                                          setScale(4, RoundingMode.HALF_UP)
+                                );
+                respuestaDetalle.setValorPendienteActualPrecalculado(
+                                 respuestaDetalle.getValorPendienteActualPrecalculado().
+                                 add(detallesSeleccionado.getValorPendienteActual()).
+                                         setScale(4, RoundingMode.HALF_UP)
+                               );
+                
+            } 
+        
+           RequestContext.getCurrentInstance().reset("frmGestionarGlosas:pDetallesSumatoria");
+           RequestContext.getCurrentInstance().update("frmGestionarGlosas:pDetallesSumatoria");
     }
 }
