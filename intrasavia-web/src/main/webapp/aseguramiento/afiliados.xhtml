@@ -1968,7 +1968,7 @@
                 </p:scrollPanel>
             </p:dialog>
 
-            <p:dialog header="Adjuntos" widgetVar="dialogoAdjuntos" appendTo="@(body)" modal="true" width="60%" dynamic="true" style="overflow: scroll; height: 70vh;" class="responsivefix">
+            <p:dialog header="Adjuntos" widgetVar="dialogoAdjuntos" appendTo="@(body)" modal="true" width="80%" dynamic="true" style="overflow: scroll; height: 70vh;" class="responsivefix">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmAdjuntos" style="width: 99%;table-layout: fixed;margin-left: -2px;">
                         <p:toolbar>
@@ -1976,29 +1976,33 @@
                                 <span title="Afiliado: #{afiliadosBean.objeto.nombreCompleto}">Afiliado: #{afiliadosBean.objeto.nombreCompleto}</span>
                             </f:facet>
                             <f:facet name="right">
+                                <p:commandButton rendered="#{afiliadosBean.accionAdicional2}" title="Nuevo" ajax="false" actionListener="#{afiliadosBean.crearAdjunto}" icon="ui-icon-plus"/>
                             </f:facet>
                         </p:toolbar>
                         <p:dataTable id="tablaAdjuntos" widgetVar="tablaAdjuntosWidget" style="text-align:center;" var="adj" value="#{afiliadosBean.listaAdjuntos}"
                                      emptyMessage="No se encontraron adjuntos">
+                            <p:column headerText="Fecha Hora">
+                                <h:outputText value="#{adj.fechaHoraCrea}"/>
+                            </p:column>
                             <p:column headerText="Tipo">
                                 <h:outputText value="#{adj.tipoArchivoStr}"/>
                             </p:column>
-                            <p:column headerText="Tipo">
+                            <p:column headerText="Nombre">
                                 <h:outputText value="#{adj.nombreArchivo}"/>
                             </p:column>
-                            <p:column headerText="Fecha Hora">
-                                <h:outputText value="#{adj.fechaHoraCrea}"/>
+                            <p:column headerText="Archivo">
+                                <h:outputText value="#{adj.archivo}"/>
                             </p:column>
                             <p:column style="text-align: center;">
                                 <f:facet name="header">
                                     <h:outputText value="Acciones"/>
                                 </f:facet>
-                                <p:commandButton rendered="false" title="Ver" actionListener="#{gestionBean.verAdjunto(adj.id)}" icon="ui-icon-search">
+                                <p:commandButton rendered="#{afiliadosBean.accionAdicional2}" title="Ver" actionListener="#{afiliadosBean.verAdjunto(adj.id)}" icon="ui-icon-search">
                                 </p:commandButton>
-                                <p:commandButton rendered="#{gestionBean.accionAdicional2}" title="Descargar" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
-                                    <p:fileDownload value="#{gestionBean.descargarAdjunto(adj.id)}" />
+                                <p:commandButton rendered="#{afiliadosBean.accionAdicional2}" title="Descargar" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
+                                    <p:fileDownload value="#{afiliadosBean.descargarAdjunto(adj.id)}" />
                                 </p:commandButton>
-                                <p:commandButton rendered="#{gestionBean.permisoOperacionAnexo}" title="Borrar" action="#{gestionBean.borrarAdjunto(adj.id)}" icon="ui-icon-trash">
+                                <p:commandButton rendered="#{afiliadosBean.accionAdicional2}" title="Borrar" action="#{afiliadosBean.borrarAdjunto(adj.id)}" icon="ui-icon-trash">
                                     <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                                 </p:commandButton>
                             </p:column>

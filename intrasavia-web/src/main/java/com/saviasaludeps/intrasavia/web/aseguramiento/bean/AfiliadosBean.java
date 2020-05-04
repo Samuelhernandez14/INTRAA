@@ -492,7 +492,6 @@ public class AfiliadosBean extends Url {
                 case Url.ACCION_LISTAR:
                     break;
             }
-
         }
         generarMensajes();
     }
@@ -1782,8 +1781,8 @@ public class AfiliadosBean extends Url {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setAccion(ACCION_CREAR);
         getAfiliadosServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrearAdjunto:panelCrearAdjunto");
-        RequestContext.getCurrentInstance().update("frmCrearAdjunto:panelCrearAdjunto");
+//        RequestContext.getCurrentInstance().reset("frmCrearAdjunto:panelCrearAdjunto");
+//        RequestContext.getCurrentInstance().update("frmCrearAdjunto:panelCrearAdjunto");
         RequestContext.getCurrentInstance().execute("PF('dialogoCrearAdjunto').show()");
         procesoFinal();
     }
@@ -1828,7 +1827,7 @@ public class AfiliadosBean extends Url {
 
     public StreamedContent descargarAdjunto(int id) throws FileNotFoundException {
         StreamedContent streamedContent = null;
-        getAdjunto().setId(id);
+        setAdjunto(new AsegAdjunto(id));
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_VER);
         getAfiliadosServicio().Accion(this);
@@ -1843,7 +1842,7 @@ public class AfiliadosBean extends Url {
             streamedContent = new DefaultStreamedContent(stream, "application/pdf", getAdjunto().getNombreArchivo());
 //            setArchivoPDF(streamedContent);
         } catch (IOException ex) {
-
+            addError("Adjunto no encontrado");
         }
         return streamedContent;
     }

@@ -551,7 +551,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
     private void verAdjunto(AfiliadosBean bean) {
         try {
-
+            bean.setAdjunto(getAdjuntoRemoto().consultar(bean.getAdjunto().getId()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
