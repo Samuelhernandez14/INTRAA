@@ -7,7 +7,6 @@ package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
-import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CntPrestador;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
@@ -380,68 +379,7 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
         neg.setFechaHoraModifica(ent.getFechaHoraModifica());
         return neg;
     }
-    
-    
-     public static CmDetalle castEntidadNegocio(CmDetalles neg) {
-        CmDetalle ent = new CmDetalle();
-         ent.setId(neg.getId());
-         if(neg.getCmFacturasId() != null){
-             ent.setCmFacturas(new CmFactura(neg.getCmFacturasId().getId()));
-         }
-         ent.setDocumento(neg.getDocumento());
-         ent.setTipoDocumento(neg.getTipoDocumento());
-         ent.setNombreCompletoAfiliado(neg.getNombreCompletoAfiliado());
-         ent.setCodigoServicio(neg.getCodigoServicio());
-         ent.setNombreServicio(neg.getNombreServicio());
-         ent.setRadicadoGlosa(neg.getRadicadoGlosa());
-         ent.setMotivoGlosa(neg.getMotivoGlosa());
-         ent.setValorTotalDetalle(neg.getValorTotalDetalle());
-         ent.setValorCopago(neg.getValorCopago());
-         ent.setValorFacturado(neg.getValorFacturado());
-         ent.setValorPendiente(neg.getValorPendiente());
-         ent.setValorAceptadoIps(neg.getValorAceptadoIps());
-         ent.setValorPagado(neg.getValorPagado());
-         ent.setValorPendienteActual(neg.getValorPendienteActual());
-         ent.setObservacion(neg.getObservacion());
-         ent.setUsuarioCrea(neg.getUsuarioCrea());
-         ent.setTerminalCrea(neg.getTerminalCrea());
-         ent.setFechaHoraCrea(neg.getFechaHoraCrea());
-         ent.setUsuarioModifica(neg.getUsuarioModifica());
-         ent.setTerminalModifica(neg.getTerminalModifica());
-         ent.setFechaHoraModifica(neg.getFechaHoraModifica());
-         return ent;
-     }
-     
-     public static CmDetalles castNegocioEntidad(CmDetalle ent) {
-        CmDetalles neg = new CmDetalles();
-         neg.setId(ent.getId());
-         if(ent.getCmFacturas() != null){
-             neg.setCmFacturasId( new CmFacturas(ent.getCmFacturas().getId()) );
-         }
-         neg.setDocumento(ent.getDocumento());
-         neg.setTipoDocumento(ent.getTipoDocumento());
-         neg.setNombreCompletoAfiliado(ent.getNombreCompletoAfiliado());
-         neg.setCodigoServicio(ent.getCodigoServicio());
-         neg.setNombreServicio(ent.getNombreServicio());
-         neg.setRadicadoGlosa(ent.getRadicadoGlosa());
-         neg.setMotivoGlosa(ent.getMotivoGlosa());
-         neg.setValorTotalDetalle(ent.getValorTotalDetalle());
-         neg.setValorCopago(ent.getValorCopago());
-         neg.setValorFacturado(ent.getValorFacturado());
-         neg.setValorPendiente(ent.getValorPendiente());
-         neg.setValorAceptadoIps(ent.getValorAceptadoIps());
-         neg.setValorPagado(ent.getValorPagado());
-         neg.setValorPendienteActual(ent.getValorPendienteActual());
-         neg.setObservacion(ent.getObservacion());
-         neg.setUsuarioCrea(ent.getUsuarioCrea());
-         neg.setTerminalCrea(ent.getTerminalCrea());
-         neg.setFechaHoraCrea(ent.getFechaHoraCrea());
-         neg.setUsuarioModifica(ent.getUsuarioModifica());
-         neg.setTerminalModifica(ent.getTerminalModifica());
-         neg.setFechaHoraModifica(ent.getFechaHoraModifica());
-         return neg;
-     }
-
+   
     private void obtenerIdFacturasMonoUsuario(ParamConsulta paramConsulta) throws Exception {
         try {
              getHashFacturasMonoUsuario().clear();
