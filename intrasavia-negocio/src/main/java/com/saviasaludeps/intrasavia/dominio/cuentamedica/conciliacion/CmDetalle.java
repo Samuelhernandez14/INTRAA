@@ -27,15 +27,17 @@ public class CmDetalle extends Auditoria {
     private BigDecimal valorFacturado;
     private BigDecimal valorPagado;
     private BigDecimal valorPendiente;
-    private BigDecimal valorAceptadoIps;
     private String observacion;
-    private String cmDetallescol;
     private CmFactura cmFacturas;
     private CmGlosa cmGlosas;
     private Integer radicadoGlosa;
     private String motivoGlosa;
     private BigDecimal valorPendienteActual;
-             
+    private BigDecimal valorPagadoEPS;
+    private BigDecimal porcentajePagadoEPS;
+    private BigDecimal valorAceptadoIPS;
+    private BigDecimal porcentajeAceptadoIPS;
+    
     public static final int TAMANIO_OBSERVACION = 20;
     public static final int TAMANIO_NOMBRE_SERVICIO= 20;
 
@@ -52,7 +54,7 @@ public class CmDetalle extends Auditoria {
         this.nombreCompletoAfiliado = nombreCompletoAfiliado;
     }
 
-    public CmDetalle(Integer id, String tipoDocumento, String documento, String nombreCompletoAfiliado, String codigoServicio, String nombreServicio, BigDecimal valorTotalDetalle, BigDecimal valorCopago, BigDecimal valorFacturado, BigDecimal valorPagado, BigDecimal valorPendiente, BigDecimal valorAceptadoIps, String observacion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea, String usuarioModifica, String terminalModifica, Date fechaHoraModifica, String cmDetallescol) {
+    public CmDetalle(Integer id, String tipoDocumento, String documento, String nombreCompletoAfiliado, String codigoServicio, String nombreServicio, BigDecimal valorTotalDetalle, BigDecimal valorCopago, BigDecimal valorFacturado, BigDecimal valorPagado, BigDecimal valorPendiente, BigDecimal valorAceptadoIps, String observacion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea, String usuarioModifica, String terminalModifica, Date fechaHoraModifica) {
         this.id = id;
         this.tipoDocumento = tipoDocumento;
         this.documento = documento;
@@ -64,9 +66,8 @@ public class CmDetalle extends Auditoria {
         this.valorFacturado = valorFacturado;
         this.valorPagado = valorPagado;
         this.valorPendiente = valorPendiente;
-        this.valorAceptadoIps = valorAceptadoIps;
+        this.valorAceptadoIPS = valorAceptadoIps;
         this.observacion = observacion;
-        this.cmDetallescol = cmDetallescol;
     }
 
     public Integer getId() {
@@ -157,14 +158,6 @@ public class CmDetalle extends Auditoria {
         this.valorPendiente = valorPendiente;
     }
 
-    public BigDecimal getValorAceptadoIps() {
-        return valorAceptadoIps;
-    }
-
-    public void setValorAceptadoIps(BigDecimal valorAceptadoIps) {
-        this.valorAceptadoIps = valorAceptadoIps;
-    }
-
     public String getObservacion() {
         return observacion;
     }
@@ -200,14 +193,6 @@ public class CmDetalle extends Auditoria {
         
     }
 
-    public String getCmDetallescol() {
-        return cmDetallescol;
-    }
-
-    public void setCmDetallescol(String cmDetallescol) {
-        this.cmDetallescol = cmDetallescol;
-    }
-
     public CmFactura getCmFacturas() {
         return cmFacturas;
     }
@@ -239,8 +224,39 @@ public class CmDetalle extends Auditoria {
     public void setMotivoGlosa(String motivoGlosa) {
         this.motivoGlosa = motivoGlosa;
     }
-    
 
+    public BigDecimal getValorPagadoEPS() {
+        return valorPagadoEPS;
+    }
+
+    public void setValorPagadoEPS(BigDecimal valorPagadoEPS) {
+        this.valorPagadoEPS = valorPagadoEPS;
+    }
+
+    public BigDecimal getPorcentajePagadoEPS() {
+        return porcentajePagadoEPS;
+    }
+
+    public void setPorcentajePagadoEPS(BigDecimal porcentajePagadoEPS) {
+        this.porcentajePagadoEPS = porcentajePagadoEPS;
+    }
+
+    public BigDecimal getValorAceptadoIPS() {
+        return valorAceptadoIPS;
+    }
+
+    public void setValorAceptadoIPS(BigDecimal valorAceptadoIPS) {
+        this.valorAceptadoIPS = valorAceptadoIPS;
+    }
+
+    public BigDecimal getPorcentajeAceptadoIPS() {
+        return porcentajeAceptadoIPS;
+    }
+
+    public void setPorcentajeAceptadoIPS(BigDecimal porcentajeAceptadoIPS) {
+        this.porcentajeAceptadoIPS = porcentajeAceptadoIPS;
+    }
+   
     @Override
     public int hashCode() {
         int hash = 0;
@@ -263,7 +279,7 @@ public class CmDetalle extends Auditoria {
 
     @Override
     public String toString() {
-        return "CmDetalle{" + "id=" + id + ", tipoDocumento=" + tipoDocumento + ", documento=" + documento + ", nombreCompletoAfiliado=" + nombreCompletoAfiliado + ", codigoServicio=" + codigoServicio + ", nombreServicio=" + nombreServicio + ", valorTotalDetalle=" + valorTotalDetalle + ", valorCopago=" + valorCopago + ", valorFacturado=" + valorFacturado + ", valorPagado=" + valorPagado + ", valorPendiente=" + valorPendiente + ", valorAceptadoIps=" + valorAceptadoIps + ", observacion=" + observacion + ", cmDetallescol=" + cmDetallescol + ", cmFacturas=" + cmFacturas + ", cmGlosas=" + cmGlosas + '}';
+        return "CmDetalle{" + "id=" + id + ", tipoDocumento=" + tipoDocumento + ", documento=" + documento + ", nombreCompletoAfiliado=" + nombreCompletoAfiliado + ", codigoServicio=" + codigoServicio + ", nombreServicio=" + nombreServicio + ", valorTotalDetalle=" + valorTotalDetalle + ", valorCopago=" + valorCopago + ", valorFacturado=" + valorFacturado + ", valorPagado=" + valorPagado + ", valorPendiente=" + valorPendiente + ", valorAceptadoIps=" + valorAceptadoIPS + ", observacion=" + observacion + ", cmFacturas=" + cmFacturas + ", cmGlosas=" + cmGlosas + '}';
     }
 
    
