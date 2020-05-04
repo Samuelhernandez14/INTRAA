@@ -539,7 +539,7 @@
                                     <p:ajax onstart="if (PF('tablaWidgetDetalles').getSelectedRowsCount() == 0) PF('tablaWidgetDetalles').selectAllRows(); else PF('tablaWidgetDetalles').unselectAllRows();" />        
                             </p:inputSwitch>
                            
-                            <p:dataTable var="obj" value="#{cmFacturaGlosaBean.lazyDetalles}" paginator="true"                
+                            <p:dataTable var="obj" value="#{cmFacturaGlosaBean.lazyDetalles}" paginator="false"                
                                              rows="#{cmFacturaGlosaBean.tamanoPagina}" 
                                              emptyMessage="No se encontraron registros"
                                              selection="#{cmFacturaGlosaBean.registrosDetallesSelected}"
@@ -552,6 +552,7 @@
                                              scrollHeight="250"
                                              reflow="true"
                                              id="tablaDetalles"
+                                             rowStyleClass="#{obj.valorPendienteActual le 0 ? 'red' : null}"
                                              rowKey="#{obj.id}" style="margin-top: 10px;">
                                                               
                               <p:ajax event="page" update="frmGestionarGlosas:tablaDetalles"  listener="#{cmFacturaGlosaBean.seleccionarTodos}"  />
@@ -657,77 +658,6 @@
                             <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
                                 <p:commandButton value="Responder Glosas" process="@form" action="#{cmFacturaGlosaBean.verResponderGlosa(obj.id)}" />
                             </h:panelGroup>
-                        </p:panel>
-                        
-                        <p:panel id="pGestionarVerRespuestas" header="Respuesta Glosas" style="margin-bottom:10px;">                               
-                             <p:dataTable var="obj" value="#{cmFacturaGlosaBean.lazyGlosaRespuesta}" paginator="true" rows="#{cmFacturaGlosaBean.tamanoPagina}" 
-                                             emptyMessage="No se encontraron registros"
-                                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
-                                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                                             rowsPerPageTemplate="5,10,30,50,100" id="tablaWidgetRespuestaGlosas" lazy="true"
-                                             widgetVar="tablaWidgetRespuestaGlosas"
-                                             scrollable="true"
-                                             scrollWidth="100%"
-                                             rowKey="#{obj.id}">
-                                 <p:column width="120" style="text-align: center;">
-                                     <f:facet name="header">
-                                         <h:outputText value="Acciones"/>
-                                     </f:facet>
-                                     <p:commandButton title="Ver servicios glosados" actionListener="#{cmFacturaGlosaBean.verRespuestaDestallesGlosa(obj.id)}" icon="ui-icon-search"/>
-                                 </p:column>
-                                 <p:column  headerText="Id respuesta" sortBy="#{obj.id}">
-                                     <h:outputText value="#{obj.id}" title="#{obj.id}"/>
-                                 </p:column>
-                                 <p:column  headerText="Id factura" sortBy="#{obj.cmFactura.id}">
-                                     <h:outputText value="#{obj.cmFactura.id}" title="#{obj.cmFactura.id}"/>
-                                 </p:column>
-                                 <p:column  headerText="Tipo respuesta" sortBy="#{obj.tipoRespuesta}">
-                                     <h:outputText value="#{obj.tipoRespuesta}" title="#{obj.tipoRespuesta}"/>
-                                 </p:column>
-                                 <p:column  headerText="Id conciliación" sortBy="#{obj.cmConciliacion.id}">
-                                     <h:outputText value="#{obj.cmConciliacion.id}" title="#{obj.cmConciliacion.id}"/>
-                                 </p:column>
-                                 <p:column  headerText="Valor cobro detalle" sortBy="#{obj.valorCobroDetalle}">
-                                     <h:outputText value="#{obj.valorCobroDetalle}" title="#{obj.valorCobroDetalle}">
-                                         <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
-                                     </h:outputText>
-                                 </p:column>
-                                 <p:column  headerText="Valor facturado" sortBy="#{obj.valorFacturado}">
-                                     <h:outputText value="#{obj.valorFacturado}" title="#{obj.valorFacturado}">
-                                         <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
-                                     </h:outputText>
-                                 </p:column>
-                                 <p:column  headerText="Valor pagado" sortBy="#{obj.valorPagado}">
-                                     <h:outputText value="#{obj.valorPagado}" title="#{obj.valorPagado}">
-                                         <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
-                                     </h:outputText>
-                                 </p:column>                          
-                                 <p:column  headerText="Valor pagado EPS" sortBy="#{obj.valorPagadoEps}">
-                                     <h:outputText value="#{obj.valorPagadoEps}" title="#{obj.valorPagadoEps}">
-                                         <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
-                                     </h:outputText>
-                                 </p:column>
-                                 <p:column  headerText="Valor pendiente" sortBy="#{obj.valorPendiente}">
-                                     <h:outputText value="#{obj.valorPendiente}" title="#{obj.valorPendiente}">
-                                         <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
-                                     </h:outputText>
-                                 </p:column>
-                                 <p:column  headerText="Valor aceptado IPS" sortBy="#{obj.valorAceptadoIps}">
-                                     <h:outputText value="#{obj.valorAceptadoIps}" title="#{obj.valorAceptadoIps}">
-                                         <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
-                                     </h:outputText>
-                                 </p:column>
-                                 <p:column  headerText="Estado sincronización" sortBy="#{obj.estadoSincronizacion}">
-                                     <h:outputText value="#{obj.estadoSincronizacion}" title="#{obj.estadoSincronizacion}"/>
-                                 </p:column>
-                                 <p:column  headerText="Observación" sortBy="#{obj.observacion}">
-                                     <h:outputText value="#{obj.observacionCorto}" />
-                                     <p:commandButton  rendered="#{obj.observacionCorto.length() > 1 }" actionListener="#{cmFacturaGlosaBean.mostrarMensaje(obj.observacion)}" icon="ui-icon-comment" title="Ver completo"/>               
-                                 </p:column>
-                                 <p:column  headerText="Fecha hora creación" sortBy="#{obj.fechaHoraCrea}">
-                                     <h:outputText value="#{obj.fechaHoraCrea}" title="#{obj.fechaHoraCrea}"/>
-                                 </p:column>
-                            </p:dataTable>                             
                         </p:panel>
                                             
                          <p:panelGrid  style="width:100%;margin:10px 0px">
