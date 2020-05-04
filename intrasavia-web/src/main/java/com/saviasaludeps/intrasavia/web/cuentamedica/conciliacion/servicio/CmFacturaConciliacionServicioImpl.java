@@ -140,8 +140,9 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
     
     private void listarDetalles(CmFacturaConciliacionBean bean) {
         try {
-            bean.getParamConsulta().setCantidadRegistros(getCmFacturaConciliacionRemoto().consultarCantidadListaDetalles(bean.getParamConsulta()));
-            bean.setRegistrosDetalles(getCmFacturaConciliacionRemoto().consultarListaDetalles(bean.getParamConsulta()));
+            bean.getParamConsulta().setParametroConsulta1(bean.getObjeto().getId());
+            bean.getParamConsulta().setCantidadRegistros(getCmDetalleRemoto().consultarCantidadListaDetallesPorFactura(bean.getParamConsulta()));
+            bean.setRegistrosDetalles(getCmDetalleRemoto().consultarListaDetallesPorFactura(bean.getParamConsulta()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
