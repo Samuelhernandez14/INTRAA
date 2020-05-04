@@ -10,6 +10,7 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestador;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReportePortabilidad;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidades;
@@ -17,9 +18,17 @@ import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes;
 import com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.PortabilidadRemoto;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
@@ -250,6 +259,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         return listResult;
     }
 
+    
     public static AsegPortabilidad castEntidadNegocioLista(AsegPortabilidades per) {
         AsegPortabilidad obj = new AsegPortabilidad();
         obj.setId(per.getId());
@@ -373,6 +383,80 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         per.setTerminalModifica(obj.getTerminalModifica());
         per.setUsuarioModifica(obj.getUsuarioModifica());
         return per;
+    }
+
+    @Override
+    public ReportePortabilidad reportePortabilidad(String id) {
+        ReportePortabilidad reporte = new ReportePortabilidad();
+        Connection dbConnection = null;
+        try {
+            
+            String strQuery = "SELECT "
+                            +  "af.primer_nombre AS primer_nombre, "
+                            +  "af.segundo_nombre AS segundo_nombre, "
+                            +  "af.primer_apellido AS primer_apellido, "
+                            +  "af.segundo_apellido AS segundo_apellido, "
+                            +  "af.id_afiliado AS identificacion, "
+                            +  "ge.nombre AS genero, "
+                            +  "af.numero_documento AS documento, "
+                            +  "af.fecha_nacimiento AS fecha_nacimiento, "
+                            +  "af.fecha_sisben AS fecha_sisben, "
+                            +  "ua.nombre AS ubicacion, "
+                            +  "po.estado_portabilidad AS estado, "
+                            +  "ips.nombre_razon_social AS ips_nombre, "
+                            +  "sdpr.nombre_sede AS ips_sede, "
+                            +  "po.periodo_inicial AS fecha_inicial, "
+                            +  "po.periodo_final AS fecha_final "
+                            +  "FROM intra_savia.aseg_portabilidades po " 
+                            +  "INNER JOIN intra_savia.aseg_afiliados af ON po.aseg_afiliados_id = af.id "
+                            +  "INNER JOIN intra_savia.ubicaciones ua ON po.ubicaciones_id = ua.id "
+                            +  "INNER JOIN intra_savia.maestros ge ON af.genero = ge.id "
+                            +  "INNER JOIN intra_savia.cnt_prestador_sedes sdpr ON po.cnt_prestador_sedes_id = sdpr.id "
+                            +  "INNER JOIN intra_savia.cnt_prestadores ips ON sdpr.cnt_prestadores_id = ips.id "
+                            +  "WHERE po.id = "+id+" "
+                            +  "LIMIT 1; ";
+            
+            dbConnection = getConnection();
+            PreparedStatement preparedStatement = dbConnection.prepareStatement(strQuery);
+            ResultSet resultSet = preparedStatement.executeQuery();
+            
+            while(resultSet.next()){
+                reporte.setId(id);
+                String nombreCompleto = resultSet.getString("primer_nombre") + " "
+                                        + resultSet.getString("segundo_nombre") + " "
+                                        + resultSet.getString("primer_apellido") + " "
+                                        + resultSet.getString("segundo_apellido") + " ";
+                reporte.setStrAfiliado(nombreCompleto);
+                reporte.setStrIdentificacion(resultSet.getString("documento"));
+                reporte.setStrGenero(resultSet.getString("genero"));
+                reporte.setDtmFechaNacimiento(resultSet.getDate("fecha_nacimiento"));
+                reporte.setDtmFechaSisben(resultSet.getDate("fecha_sisben"));
+                reporte.setStrMunicipioAfiliacion(resultSet.getString("ubicacion"));
+                reporte.setStrEstadoAfiliacion(resultSet.getString("estado"));
+                reporte.setStrIpsPortabilidad(resultSet.getString("ips_nombre"));
+                reporte.setStrSedeIpsPortabilidad(resultSet.getString("ips_sede"));
+                reporte.setDtmFechaInicial(resultSet.getDate("fecha_inicial"));
+                reporte.setDtmFechaFinal(resultSet.getDate("fecha_final"));
+                
+            }
+            
+            
+        } catch (NoResultException e) {
+            reporte = new ReportePortabilidad();
+        } catch (Exception e) {
+            System.out.println(e);
+        }finally {
+            cerrarEntityManager();
+            if(dbConnection != null){
+                try {
+                    dbConnection.close();
+                } catch (SQLException ex) {
+                    Logger.getLogger(AfiliadoServicio.class.getName()).log(Level.SEVERE, null, ex);
+                }
+            }
+            
+        }
+        return reporte;
     }
 
 }

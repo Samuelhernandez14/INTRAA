@@ -56,12 +56,12 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
         int cant = 0;
         try {
             String strQuery = "SELECT  COUNT(cmf)  FROM CmFacturas cmf  ";         
-                  // strQuery += " WHERE cmf.empresasId.id = :empresaid ";
-                   
-                    strQuery += " WHERE cmf.empresasId.id = :empresaid and 0 = "+ 
-                                "( SELECT COUNT(cmg) FROM CmGlosaRespuestas cmg WHERE cmg.cmFacturasId.id = cmf.id "+
-                                    " AND cmg.cmConciliacionesId IS NOT EMPTY "+
-                                "  ) ";
+            // strQuery += " WHERE cmf.empresasId.id = :empresaid ";
+            //tipo respusta 3 : conciliada       
+            strQuery += " WHERE cmf.empresasId.id = :empresaid and 0 = "+ 
+                        "( SELECT COUNT(cmg) FROM CmGlosaRespuestas cmg WHERE cmg.cmFacturasId.id = cmf.id "+
+                            " AND cmg.tipoRespuesta = 3 "+
+                        "  ) ";
                     
                
             if (paramConsulta.getParametroConsulta1() != null && 
@@ -145,9 +145,10 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
         try {
             String strQuery = "SELECT cmf FROM CmFacturas cmf ";  
             //strQuery += " WHERE cmf.empresasId.id = :empresaid  ";
+            //tipo respusta 3 : conciliada
             strQuery += " WHERE cmf.empresasId.id = :empresaid and 0 = "+ 
                                 "( SELECT COUNT(cmg) FROM CmGlosaRespuestas cmg WHERE cmg.cmFacturasId.id = cmf.id "+
-                                    " AND cmg.cmConciliacionesId IS NOT EMPTY "+
+                                    " AND cmg.tipoRespuesta = 3 "+
                                 "  ) ";
             
             if (paramConsulta.getParametroConsulta1() != null
@@ -203,7 +204,7 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
                     }
                 }
             }
-            
+        
             //validar al menos una glosa en la consulta 
             strQuery += " AND cmf.cmDetallesList IS NOT EMPTY ";
           
@@ -248,109 +249,6 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
         return listResult;
     }
     
-    @Override
-    public int consultarCantidadListaDetalles(ParamConsulta paramConsulta) throws Exception {
-        int cant = 0;
-        try {
-            String strQuery = "SELECT COUNT(cmd) FROM CmDetalles cmd ";         
-            strQuery += " WHERE cmd.cmFacturasId.id = :facuturaId ";
-
-            if (paramConsulta.getFiltros() != null) {
-                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
-                    switch ((String) e.getKey()) {
-                         case "codigoServicio":
-                            strQuery += " AND cmd.codigoServicio LIKE '%" + e.getValue() + "%' ";
-                            break;
-                        case "nombreServicio":
-                            strQuery += " AND cmd.nombreServicio LIKE '%" + e.getValue() + "%' ";
-                            break;
-                        case "documento":
-                            strQuery += " AND cmd.documento LIKE '%" + e.getValue() + "%' ";
-                            break;
-                        case "radicadoGlosa":
-                            strQuery += " AND cmd.radicadoGlosa LIKE '%" + e.getValue() + "%' ";
-                            break;
-                        case "motivoGlosa":
-                            strQuery += " AND cmd.motivoGlosa LIKE '%" + e.getValue() + "%' ";
-                            break;
-                    }
-                }
-            }        
-            
-            cant = (int) (long)  getEntityManager().createQuery(strQuery).
-                          setParameter("facuturaId", paramConsulta.getParametroConsulta3()).getSingleResult();                
-
-        } catch (NoResultException e) {
-            cant = 0;
-        } catch (Exception e) {
-            Exception(CONSULTAR_TODOS, e);
-        } finally {
-            cerrarEntityManager();
-        }
-        return cant;
-    }
-
-    @Override
-    public List<CmDetalle> consultarListaDetalles(ParamConsulta paramConsulta) throws java.lang.Exception {
-        List<CmDetalle> listResult = new ArrayList();
-        try {
-            String strQuery = "FROM CmDetalles cmd ";
-            strQuery += " WHERE cmd.cmFacturasId.id = :facuturaId";
-            
-            if (paramConsulta.getFiltros() != null) {
-                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
-                    switch ((String) e.getKey()) {
-                         case "codigoServicio":
-                            strQuery += " AND cmd.codigoServicio LIKE '%" + e.getValue() + "%' ";
-                            break;
-                        case "nombreServicio":
-                            strQuery += " AND cmd.nombreServicio LIKE '%" + e.getValue() + "%' ";
-                            break;
-                        case "documento":
-                            strQuery += " AND cmd.documento LIKE '%" + e.getValue() + "%' ";
-                            break;
-                        case "radicadoGlosa":
-                            strQuery += " AND cmd.radicadoGlosa LIKE '%" + e.getValue() + "%' ";
-                            break;
-                        case "motivoGlosa":
-                            strQuery += " AND cmd.motivoGlosa LIKE '%" + e.getValue() + "%' ";
-                            break;
-                    }
-                }
-            }
-            
-            
-            strQuery += " ORDER BY ";
-            if (paramConsulta.getOrden() != null) {
-                
-                String order = paramConsulta.getOrden().replace("cmGlosas", "cmGlosasId").
-                                                        replace("gsZona", "gsZonasId");
-                strQuery += " cmd." + order + " "
-                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
-            } else {
-                strQuery += " cmd.fechaHoraCrea DESC, cmd.id DESC ";
-            }
-            Query query = getEntityManager().createQuery(strQuery);
-         
-            query.setParameter("facuturaId", paramConsulta.getParametroConsulta3());
-             
-            List<CmDetalles> list = query
-                    .setFirstResult(paramConsulta.getPrimerRegistro())
-                    .setMaxResults(paramConsulta.getRegistrosPagina())
-                    .getResultList();
-            for (CmDetalles per : list) {
-                listResult.add(castEntidadNegocio(per));
-            }
-        } catch (NoResultException e) {
-            listResult = new ArrayList();
-        } catch (Exception e) {
-            Exception(CONSULTAR_TODOS, e);
-        } finally {
-            cerrarEntityManager();
-        }
-        return listResult;
-    }
-
     @Override
     public CmFactura consultar(int id) throws Exception {
         CmFactura obj = null;

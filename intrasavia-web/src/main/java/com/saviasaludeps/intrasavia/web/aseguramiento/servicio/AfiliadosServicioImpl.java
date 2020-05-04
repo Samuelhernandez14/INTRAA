@@ -11,6 +11,7 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAdjunto;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTabulacionEncuesta;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteEncuesta016;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AdjuntoRemoto;
@@ -133,6 +134,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
                     break;
                 case Url.ACCION_ADICIONAL_3:
+                    reporte016(bean);
                     break;
                 default:
                     break;
@@ -624,4 +626,24 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
         return esArchivoGuardado;
     }
+
+    @Override
+    public void reporte016(AfiliadosBean bean) {
+        
+        ReporteEncuesta016 reporte = new ReporteEncuesta016();
+        
+        try {
+            reporte = getAfiliadoRemoto().reporte016(bean.getReporte().getId());
+            bean.setReporte(reporte);
+        } catch (Exception ex) {
+            Logger.getLogger(AfiliadosServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+
+    @Override
+    public void guardarAnexosNovedades(AfiliadosBean bean) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+    
+   
 }

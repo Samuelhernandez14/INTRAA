@@ -5,7 +5,6 @@
  */
 package com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion;
 
-import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import java.util.List;
@@ -63,21 +62,5 @@ public interface CmFacturaGlosaRemoto {
      */
     CmFactura eliminar(int id) throws Exception;
     
-     /**
-     * Consulta de cantidad de registros en una lista
-     * @param paramConsulta
-     * @return
-     * @throws Exception 
-     */
-    int consultarCantidadListaDetalles(ParamConsulta paramConsulta) throws Exception;
-    
-    /**
-     * Consultar lista de registros
-     * @param paramConsulta
-     * @return
-     * @throws Exception 
-     */
-    List<CmDetalle> consultarListaDetalles(ParamConsulta paramConsulta) throws Exception;
-
     
 }
