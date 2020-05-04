@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.negocio.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteEncuesta016;
 import java.util.List;
 
 public interface AfiliadoRemoto {
@@ -83,5 +84,12 @@ public interface AfiliadoRemoto {
      * @throws Exception 
      */
     AsegAfiliado consultar(Integer tipodocumento,String numeroDocumento) throws Exception;
+    
+    /**
+     * Metodo que trae los datos para el reporte 016
+     * @param id
+     * @return 
+     */
+    ReporteEncuesta016 reporte016(String id);
     
 }

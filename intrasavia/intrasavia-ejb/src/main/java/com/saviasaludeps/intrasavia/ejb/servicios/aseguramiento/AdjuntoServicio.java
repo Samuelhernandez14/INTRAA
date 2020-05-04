@@ -5,9 +5,8 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAdjunto;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
+import com.saviasaludeps.intrasavia.ejb.entidades.AsegAdjuntos;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegRadicadoNovedades;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import java.util.ArrayList;
@@ -31,12 +30,12 @@ public class AdjuntoServicio extends GenericoServicio implements AdjuntoRemoto {
         List<AsegAdjunto> listResult = new ArrayList();
         try {
             String strQuery = "FROM AsegAdjuntos a "
-                    + "WHERE a.radicadoNovedadesId.asegAfiliadosId.id = :afiliadoId"
+                    + "WHERE a.radicadoNovedadesId.asegAfiliadosId.id = :afiliadoId "
                     + "ORDER BY a.fechaHoraCrea DESC";
             Query query = getEntityManager().createQuery(strQuery);
             query.setParameter("afiliadoId", afiliadoId);
-            List<com.saviasaludeps.intrasavia.ejb.entidades.AsegAdjuntos> list = query.getResultList();
-            for (com.saviasaludeps.intrasavia.ejb.entidades.AsegAdjuntos per : list) {
+            List<AsegAdjuntos> list = query.getResultList();
+            for (AsegAdjuntos per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -53,7 +52,7 @@ public class AdjuntoServicio extends GenericoServicio implements AdjuntoRemoto {
     public AsegAdjunto consultar(int id) throws Exception {
         AsegAdjunto objRes = null;
         try {
-            objRes = castEntidadNegocio((com.saviasaludeps.intrasavia.ejb.entidades.AsegAdjuntos) getEntityManager().find(com.saviasaludeps.intrasavia.ejb.entidades.AsegAdjuntos.class, id));
+            objRes = castEntidadNegocio((AsegAdjuntos) getEntityManager().find(AsegAdjuntos.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -97,7 +96,7 @@ public class AdjuntoServicio extends GenericoServicio implements AdjuntoRemoto {
     public AsegAdjunto eliminar(int id) throws Exception {
         AsegAdjunto obj = null;
         try {
-            com.saviasaludeps.intrasavia.ejb.entidades.AsegAdjuntos ent = getEntityManager().find(com.saviasaludeps.intrasavia.ejb.entidades.AsegAdjuntos.class, id);
+            AsegAdjuntos ent = getEntityManager().find(AsegAdjuntos.class, id);
             if (ent != null) {
                 obj = castEntidadNegocio(ent);
                 getEntityManager().remove(ent);
@@ -118,9 +117,9 @@ public class AdjuntoServicio extends GenericoServicio implements AdjuntoRemoto {
         try {
             String strQuery = "FROM AsegAdjuntos p "
                     + "ORDER BY p.fechaHoraCrea DESC";
-            List<com.saviasaludeps.intrasavia.ejb.entidades.AsegAdjuntos> list = getEntityManager().createQuery(strQuery)
+            List<AsegAdjuntos> list = getEntityManager().createQuery(strQuery)
                     .getResultList();
-            for (com.saviasaludeps.intrasavia.ejb.entidades.AsegAdjuntos per : list) {
+            for (AsegAdjuntos per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -133,54 +132,25 @@ public class AdjuntoServicio extends GenericoServicio implements AdjuntoRemoto {
         return listResult;
     }
 
-    public static AsegAdjunto castEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.AsegAdjuntos per) {
+    public static AsegAdjunto castEntidadNegocio(AsegAdjuntos per) {
         AsegAdjunto obj = new AsegAdjunto();
         obj.setId(per.getId());
         obj.setTipoArchivo(per.getTipoArchivo());
         obj.setNombreArchivo(per.getNombreArchivo());
         obj.setRuta(per.getRuta());
+        obj.setArchivo(per.getArchivo());
         obj.setObservacion(per.getObservacion());
         obj.setUsuarioCrea(per.getUsuarioCrea());
         obj.setFechaHoraCrea(per.getFechaHoraCrea());
         obj.setTerminalCrea(per.getTerminalCrea());
-        if (per.getRadicadoNovedadesId()!= null) {
-            
+        if (per.getRadicadoNovedadesId()!= null) {            
             obj.setRadicadoNovedad(NovedadAfiliadoServicio.castRadicadoNovedadesEntidadNegocio(per.getRadicadoNovedadesId()));
         }
         return obj;
     }
     
-    public static Ubicacion castUbicacionEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones per) {
-        Ubicacion obj = new Ubicacion();
-        if (per != null) {
-            obj.setId(per.getId());
-            obj.setNombre(per.getNombre());
-            obj.setTipo(per.getTipo());
-            obj.setPrefijo(per.getPrefijo());
-        }
-        return obj;
-    }
-    
-    public static CntPrestadorSede castPrestadorSedesEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes per) {
-        CntPrestadorSede obj = new CntPrestadorSede();
-        if (per != null) {
-            obj.setId(Integer.SIZE);
-            obj.setCodigoPrestador(per.getCodigoPrestador());
-            obj.setNombreSede(per.getNombreSede());
-            obj.setCodigoSede(per.getCodigoSede());
-            obj.setEstadoSede(per.getEstadoSede());
-            obj.setMunicipioDivipola(per.getMunicipioDivipola());
-            obj.setClasePrestador(per.getClasePrestador());
-            obj.setCodigoHabilitacionSede(per.getCodigoHabilitacionSede());
-            obj.setNivelAtencion(per.getNivelAtencion());
-            obj.setDescEstadoSede(per.getDescEstadoSede());
-            obj.setDescClasePrestador(per.getDescClasePrestador());
-        }
-        return obj;
-    }
-
-    public static com.saviasaludeps.intrasavia.ejb.entidades.AsegAdjuntos castNegocioEntidad(AsegAdjunto obj) {
-        com.saviasaludeps.intrasavia.ejb.entidades.AsegAdjuntos per = new com.saviasaludeps.intrasavia.ejb.entidades.AsegAdjuntos();
+    public static AsegAdjuntos castNegocioEntidad(AsegAdjunto obj) {
+        AsegAdjuntos per = new AsegAdjuntos();
         per.setId(obj.getId());
         per.setNombreArchivo(obj.getNombreArchivo());
         per.setTipoArchivo(obj.getTipoArchivo());

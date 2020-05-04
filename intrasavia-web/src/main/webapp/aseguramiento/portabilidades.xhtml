@@ -28,7 +28,7 @@
                         <span title="#{portabilidadBean.modulo.descripcion}">#{portabilidadBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{gsSolicitudBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{gsSolicitudBean.refrescar()}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{gsSolicitudBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{gsSolicitudBean.refrescar}" icon="ui-icon-refresh"/>
                         <p:commandButton rendered="#{portabilidadBean.accionCrear}" title="Crear" ajax="false" actionListener="#{portabilidadBean.crear}" icon="ui-icon-document"/>
                     </f:facet>
                 </p:toolbar>
@@ -54,6 +54,9 @@
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                         <p:commandButton rendered="#{portabilidadBean.accionAdicional1}" title="Generar Certificado Portabilidad" actionListener="#{portabilidadBean.generarCertificado(obj.id)}" icon="ui-icon-document"/>
+                        <p:commandButton rendered="#{portabilidadBean.accionAdicional3}" title="Descargar" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-document">
+                            <p:fileDownload value="#{portabilidadBean.generarReporte(obj.id)}" />
+                        </p:commandButton>
                     </p:column>
 
                     <p:column headerText="Radicado" sortBy="#{obj.id}" filterBy="#{obj.id}">

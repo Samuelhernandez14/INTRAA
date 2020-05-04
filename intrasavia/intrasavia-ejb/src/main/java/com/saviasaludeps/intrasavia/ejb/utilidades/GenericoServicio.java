@@ -5,8 +5,11 @@
  */
 package com.saviasaludeps.intrasavia.ejb.utilidades;
 
+import java.sql.Connection;
+import java.sql.SQLException;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
+import javax.sql.DataSource;
 
 /**
  *
@@ -19,6 +22,7 @@ public class GenericoServicio {
     protected static final String INSERTAR = "INSERTAR";
     protected static final String ACTUALIZAR = "ACTUALIZAR";
     protected static final String ELIMINAR = "ELIMINAR";
+    protected static final String REPORTE = "REPORTE";
 
     @PersistenceContext(unitName = "mysqlConnection")
     protected EntityManager em;
@@ -34,6 +38,17 @@ public class GenericoServicio {
 //        SessionImplementor sessionImplementor = (SessionImplementor) session;
 //        return sessionImplementor.getJdbcConnectionAccess().obtainConnection();
 //    }
+    public Connection getConnection() throws java.lang.Exception{
+        Connection dbConnection = null;
+        try {
+            DataSource data = (DataSource) getEntityManager().getEntityManagerFactory().getProperties().get( "javax.persistence.jtaDataSource" );
+            dbConnection = (Connection) data.getConnection();
+        } catch (SQLException e) {
+             Exception("Error obtener conexion sql de GenericoServicio : ", e);
+        }
+          
+      return dbConnection;
+   }
     
     protected void Exception(String mensaje, String ...values) throws Exception {
         throw new Exception(getMessageException("", new Exception(mensaje), values));
