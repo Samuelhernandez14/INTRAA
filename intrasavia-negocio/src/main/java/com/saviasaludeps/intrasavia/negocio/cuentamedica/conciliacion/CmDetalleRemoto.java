@@ -61,5 +61,21 @@ public interface CmDetalleRemoto {
      * @throws java.lang.Exception
      */
     CmDetalle eliminar(int id) throws Exception;
+
+    /**
+     * Metodo consulta los detalles dada una factura(ParametroConsulta1 factura,ParametroConsulta2 todos sin paginar  )
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    List<CmDetalle> consultarListaDetallesPorFactura(ParamConsulta paramConsulta) throws Exception;
+
+    /**
+     * Metodo que cuanta las cantidad de detalles dada una factura
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    int consultarCantidadListaDetallesPorFactura(ParamConsulta paramConsulta) throws Exception;
     
 }
