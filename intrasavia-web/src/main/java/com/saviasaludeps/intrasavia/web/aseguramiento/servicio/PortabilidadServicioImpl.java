@@ -149,7 +149,7 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
                 bean.getObjeto().getAsegAfiliado().setPortabilidadPrestadorSede(new CntPrestadorSede(bean.getObjeto().getCntPrestadorSede().getId()));
             }
             getAfiliadoRemoto().actualizar(bean.getObjeto().getAsegAfiliado());
-            bean.addMensaje("Portabilidad #" + bean.getObjeto().getId() + " guardada de manera exitosa con estado " + bean.getObjeto().getEstadoPortabilidadStr());
+            bean.addMensaje("Portabilidad con radicado #" + bean.getObjeto().getId() + " fue guardada de manera exitosa con estado " + bean.getEstadoPortabilidad(bean.getObjeto().getEstadoPortabilidad()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -263,13 +263,20 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
             }
             bean.setListaTiposGenero(listaSexos);
             bean.setHashTiposGenero(hashSexos);
+            //Maestro Estado afiliación
+            List<Maestro> listaEstadoAfiliacion = getMaestroRemoto().consultarPorTipo(Maestro.ASEG_ESTADO_AFILIACION);
+            HashMap<Integer, Maestro> hashEstadoAfiliacion = new HashMap();
+            for (Maestro m : listaEstadoAfiliacion) {
+                hashEstadoAfiliacion.put(m.getId(), m);
+            }
+            bean.setListaEstadosAfiliacion(listaEstadoAfiliacion);
+            bean.setHashEstadosAfiliacion(hashEstadoAfiliacion);
+            
             //Ubicaciones
-            bean.setHashMapMunicipio(getUbicacionRemoto().consultarMunicipios());
-            bean.setUbicaciones(getUbicacionRemoto().consultarTodosMunicipios());
+            bean.setHashUbicaciones(getUbicacionRemoto().consultarMunicipios());
+            bean.setListaUbicaciones(getUbicacionRemoto().consultarTodosMunicipios());
 //            bean.setListCntPrestadorSedes(getPrestadoresRemoto().consultarListaSedes(PortabilidadBean.IDENTIFICADOR_DIVIPOLA_POR_DEFECTO));
-            bean.setListaEstadosAfiliacion(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_ESTADO_AFILIACION));
-
-            bean.setHashEstadoPortabilidad(new LinkedHashMap());
+            
             //Tipo
             bean.setHashTipoPortabilidad(new LinkedHashMap());
             bean.getHashTipoPortabilidad().put(AsegPortabilidad.TIPO_OCASIONAL, "Ocasional");

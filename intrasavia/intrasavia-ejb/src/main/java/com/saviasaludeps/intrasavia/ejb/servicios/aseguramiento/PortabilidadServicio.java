@@ -200,11 +200,8 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
 
     @Override
     public void actualizar(AsegPortabilidad obj) throws Exception {
-
         try {
             getEntityManager().merge(castNegocioEntidad(obj)).getId();
-        } catch (NoResultException e) {
-
         } catch (Exception e) {
             Exception(ACTUALIZAR, e);
         } finally {
@@ -353,14 +350,12 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         per.setPeriodoInicial(obj.getPeriodoInicial());
         per.setPeriodoFinal(obj.getPeriodoFinal());
         if (obj.getUbicacion() != null) {
-            per.setUbicacionesId(new Ubicaciones(obj.getUbicacion().getId()));
-        }
+            per.setUbicacionesId(new Ubicaciones(obj.getUbicacion().getId()));        }
         per.setDireccion(obj.getDireccion());
         per.setTelefonoContacto(obj.getTelefonoContacto());
         per.setTelefonoContacto2(obj.getTelefonoContacto2());
         per.setCorreoElectronico(obj.getCorreoElectronico());
         per.setObservacionUsuario(obj.getObservacionUsuario());        
-        
         if (obj.getCntPrestadorSede() != null) {
             per.setCntPrestadorSedesId(new CntPrestadorSedes(obj.getCntPrestadorSede().getId()));
         }

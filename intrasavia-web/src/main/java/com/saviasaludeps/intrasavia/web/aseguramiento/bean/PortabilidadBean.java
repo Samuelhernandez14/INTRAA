@@ -12,6 +12,7 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.PortabilidadServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.Direccion;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.time.Duration;
 import java.time.LocalDate;
@@ -37,6 +38,7 @@ public class PortabilidadBean extends Url {
     private AsegPortabilidad objeto;
     private List<AsegPortabilidad> registros;
     private LazyDataModel<AsegPortabilidad> lazyPortabilidad;
+    private Direccion direccion;
 
     private HashMap<Integer, Maestro> hashTiposDocumento;
     private List<Maestro> listaTiposDocumento;
@@ -44,8 +46,10 @@ public class PortabilidadBean extends Url {
     private HashMap<Integer, Maestro> hashTiposGenero;
 
     private List<Maestro> listaEstadosAfiliacion;
-    private HashMap<Integer, Ubicacion> hashMapMunicipio;
-    private List<Ubicacion> ubicaciones;
+    private HashMap<Integer, Maestro> hashEstadosAfiliacion;
+
+    private HashMap<Integer, Ubicacion> hashUbicaciones;
+    private List<Ubicacion> listaUbicaciones;
 
     private LinkedHashMap<Integer, String> hashEstadoPortabilidad;
     private LinkedHashMap<Integer, String> hashEstadoPortabilidadInterno;
@@ -53,9 +57,6 @@ public class PortabilidadBean extends Url {
     private LinkedHashMap<Integer, String> hashTipoPortabilidad;
 
     private List<CntPrestadorSede> listaCntPrestadorSedes;
-
-    private boolean estaHabilitadoCampo;
-//    private Map<String, String> estadosPortabilidad;
 
     public final static int IDENTIFICADOR_DEPARTAMENTO_POR_DEFECTO = 2;
     public final static String IDENTIFICADOR_DIVIPOLA_POR_DEFECTO = "05001";
@@ -65,7 +66,6 @@ public class PortabilidadBean extends Url {
     public PortabilidadBean() {
         this.objeto = new AsegPortabilidad();
         objeto.setAsegAfiliado(new AsegAfiliado());
-        estaHabilitadoCampo = false;
         Modulo mod = super.validarModulo(Modulo.ID_ASEGURAMIENTO_GESTION_PORTABILIDAD);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
@@ -108,53 +108,6 @@ public class PortabilidadBean extends Url {
         }
     }
 
-    public void actualizarDireccion() {
-        if (this.getObjeto().getDireccionVia().equalsIgnoreCase("SD")) {
-            if (getObjeto().getDireccionDescripcion().trim().isEmpty()) {
-                addError("Descripción: Este campo es obligatorio.");
-                generarMensajes();
-                return;
-            }
-        }
-        // concatenamos los campos en la dirección del objeto afiliado
-        StringBuilder direccionCompleta = new StringBuilder();
-        direccionCompleta.append(retornarCadena(this.objeto.getDireccionVia()));
-        direccionCompleta.append(retornarCadena(this.objeto.getDireccionNro()));
-        direccionCompleta.append(retornarCadena(this.objeto.getDireccionOrd1()));
-        direccionCompleta.append(retornarCadena(this.objeto.getDireccionOrientacion()));
-        direccionCompleta.append(retornarCadena(this.objeto.getDireccionPlaca1()));
-        direccionCompleta.append(retornarCadena(this.objeto.getDireccionOrd2()));
-        direccionCompleta.append(retornarCadena(this.objeto.getDireccionPlaca2()));
-        direccionCompleta.append(retornarCadena(this.objeto.getDireccionDescripcion()));
-        this.objeto.setDireccion(direccionCompleta.toString());
-        // Se refresca unicamente el panel donde se encuentra el componente de la dirección
-        RequestContext.getCurrentInstance().update("frmCrear:txtDireccion");
-        RequestContext.getCurrentInstance().execute("PF('dialogoDireccion').hide()");
-        //procesoFinal();
-    }
-
-    public void verDireccion() {
-        getObjeto().setDireccionVia("");
-        getObjeto().setDireccionNro("");
-        getObjeto().setDireccionOrd1("");
-        getObjeto().setDireccionOrientacion("");
-        getObjeto().setDireccionPlaca1("");
-        getObjeto().setDireccionOrd2("");
-        getObjeto().setDireccionPlaca2("");
-        getObjeto().setDireccionDescripcion("");
-        RequestContext.getCurrentInstance().update("frmDireccion");
-        RequestContext.getCurrentInstance().execute("PF('dialogoDireccion').show()");
-    }
-
-    public String retornarCadena(String campo) {
-        if (campo == null || campo.trim().equals("")) {
-            return "";
-        } else {
-            campo = campo + " ";
-            return campo;
-        }
-    }
-
     @PostConstruct
     public void postConstruct() {
         getPortabilidadServicio().cargaInial(this);
@@ -191,6 +144,14 @@ public class PortabilidadBean extends Url {
 
     public void setLazyPortabilidad(LazyDataModel<AsegPortabilidad> lazyPortabilidad) {
         this.lazyPortabilidad = lazyPortabilidad;
+    }
+
+    public Direccion getDireccion() {
+        return direccion;
+    }
+
+    public void setDireccion(Direccion direccion) {
+        this.direccion = direccion;
     }
 
     public List<Maestro> getListaTiposDocumento() {
@@ -265,43 +226,28 @@ public class PortabilidadBean extends Url {
         this.listaEstadosAfiliacion = listaEstadosAfiliacion;
     }
 
-    public HashMap<Integer, Ubicacion> getHashMapMunicipio() {
-        return hashMapMunicipio;
+    public HashMap<Integer, Maestro> getHashEstadosAfiliacion() {
+        return hashEstadosAfiliacion;
     }
 
-    public void setHashMapMunicipio(HashMap<Integer, Ubicacion> hashMapMunicipio) {
-        this.hashMapMunicipio = hashMapMunicipio;
+    public void setHashEstadosAfiliacion(HashMap<Integer, Maestro> hashEstadosAfiliacion) {
+        this.hashEstadosAfiliacion = hashEstadosAfiliacion;
     }
 
-    public List<Ubicacion> getUbicaciones() {
-        return ubicaciones;
+    public HashMap<Integer, Ubicacion> getHashUbicaciones() {
+        return hashUbicaciones;
     }
 
-    public void setUbicaciones(List<Ubicacion> ubicaciones) {
-        this.ubicaciones = ubicaciones;
+    public void setHashUbicaciones(HashMap<Integer, Ubicacion> hashUbicaciones) {
+        this.hashUbicaciones = hashUbicaciones;
     }
 
-    public boolean isEstaHabilitadoCampo() {
-        return estaHabilitadoCampo;
+    public List<Ubicacion> getListaUbicaciones() {
+        return listaUbicaciones;
     }
 
-    public void setEstaHabilitadoCampo(boolean estaHabilitadoCampo) {
-        this.estaHabilitadoCampo = estaHabilitadoCampo;
-    }
-
-//    public Map<String, String> getEstadosPortabilidad() {
-//        return estadosPortabilidad;
-//    }
-//
-//    public void setEstadosPortabilidad(Map<String, String> estadosPortabilidad) {
-//        this.estadosPortabilidad = estadosPortabilidad;
-//    }
-    public String getTipoGenero(String id) {
-        try {
-            return hashTiposGenero.get(Integer.parseInt(id)).getNombre();
-        } catch (Exception e) {
-            return "";
-        }
+    public void setListaUbicaciones(List<Ubicacion> listaUbicaciones) {
+        this.listaUbicaciones = listaUbicaciones;
     }
 
     public List<CntPrestadorSede> getListaCntPrestadorSedes() {
@@ -310,6 +256,14 @@ public class PortabilidadBean extends Url {
 
     public void setListaCntPrestadorSedes(List<CntPrestadorSede> listaCntPrestadorSedes) {
         this.listaCntPrestadorSedes = listaCntPrestadorSedes;
+    }
+
+    public String getTipoGenero(String id) {
+        try {
+            return hashTiposGenero.get(Integer.parseInt(id)).getNombre();
+        } catch (Exception e) {
+            return "";
+        }
     }
 
     public String getTipoDocumento(Integer id) {
@@ -338,16 +292,7 @@ public class PortabilidadBean extends Url {
 
     public String getEstadoAfiliacion(int id) {
         try {
-            String estado = "";
-
-            for (Maestro item : listaEstadosAfiliacion) {
-                if (item.getId() == id) {
-                    estado = item.getDescripcion();
-                    break;
-                }
-            }
-
-            return estado;
+            return hashEstadosAfiliacion.get(id).getNombre();
         } catch (Exception e) {
             return "";
         }
@@ -363,8 +308,8 @@ public class PortabilidadBean extends Url {
         getPortabilidadServicio().Accion(this);
     }
 
-    public void ver(int _id) {
-        getObjeto().setId(_id);
+    public void ver(int id) {
+        getObjeto().setId(id);
         super.setAccion(ACCION_VER);
         getPortabilidadServicio().Accion(this);
         RequestContext.getCurrentInstance().update("frmVer:panelVer");
@@ -406,8 +351,8 @@ public class PortabilidadBean extends Url {
         procesoFinal();
     }
 
-    public void editar(int _id) {
-        getObjeto().setId(_id);
+    public void editar(int id) {
+        getObjeto().setId(id);
         super.setAccion(ACCION_EDITAR);
         getPortabilidadServicio().Accion(this);
         cargarSedes();
@@ -418,24 +363,36 @@ public class PortabilidadBean extends Url {
     }
 
     public void modificar() {
-        Date fechaActual = new Date();
         if (getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_CANCELADA_USUARIO
-                && objeto.getFechaSolicitudCancelacion().after(fechaActual)) {
-            addError("La Fecha de Solicitud de Cancelación no puede ser superior a la fecha actual");
-        }
-        if (!super.isError()) {
-            super.setAccion(ACCION_MODIFICAR);
-            getPortabilidadServicio().Accion(this);
+                || getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_FINALIZADA
+                || getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_RECHAZADA) {
+            addError("Esta solicitud ya fue gestionada y se encuentra en estada");
+        } else {
+            if (getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_CANCELADA_USUARIO
+                    && objeto.getFechaSolicitudCancelacion().after(new Date())) {
+                addError("La Fecha de Solicitud de Cancelación no puede ser superior a la fecha actual");
+            }
             if (!super.isError()) {
-                RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+                super.setAccion(ACCION_MODIFICAR);
+                getPortabilidadServicio().Accion(this);
+                if (!super.isError()) {
+                    RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+                }
             }
         }
         procesoFinal();
     }
 
-    public void borrar(int _id) {
-        getObjeto().setId(_id);
+    public void borrar(int id) {
+        getObjeto().setId(id);
         super.setAccion(ACCION_BORRAR);
+        getPortabilidadServicio().Accion(this);
+        procesoFinal();
+    }
+
+    public void generarCertificado(int id) {
+        getObjeto().setId(id);
+        super.setAccion(ACCION_ADICIONAL_1);
         getPortabilidadServicio().Accion(this);
         procesoFinal();
     }
@@ -453,6 +410,28 @@ public class PortabilidadBean extends Url {
         generarMensajes();
     }
 
+    public void crearDireccion() {
+        direccion = new Direccion();
+        RequestContext.getCurrentInstance().update("frmDireccion");
+        RequestContext.getCurrentInstance().execute("PF('dialogoDireccion').show()");
+    }
+
+    public void retornarDireccion() {
+        if (this.getDireccion().getVia().equalsIgnoreCase("SD")) {
+            if (getDireccion().getDescripcion().trim().isEmpty()) {
+                addError("Descripción: Este campo es obligatorio.");
+                generarMensajes();
+                return;
+            }
+        }
+        this.objeto.setDireccion(direccion.getDireccion());
+        RequestContext.getCurrentInstance().update("frmCrear:txtDireccion");
+        RequestContext.getCurrentInstance().execute("PF('dialogoDireccion').hide()");
+    }
+
+    /**
+     * Método para calcular el TIPO DE PORTABILIDAD a partir de rango de fechas
+     */
     public void calcularTipoPortabilidad() {
         if (objeto.getPeriodoInicial() != null
                 && objeto.getPeriodoFinal() != null) {
@@ -470,38 +449,13 @@ public class PortabilidadBean extends Url {
         }
     }
 
-    public String getUbicacionMunicipio(int id) {
-        String ubicacionStr = "";
-
-        Ubicacion _municipio = null;
-        if (getHashMapMunicipio() != null) {
-            _municipio = getHashMapMunicipio().get(id);
-        }
-        if (_municipio != null && _municipio.getUbicacionPadre() != null) {
-            Ubicacion _departamento = _municipio.getUbicacionPadre();
-            if (_departamento.getUbicacionPadre() != null) {
-                Ubicacion _pais = _departamento.getUbicacionPadre();
-                // ubicacionStr = _pais.getNombre();
-            }
-            ubicacionStr = _departamento.getNombre();
-            ubicacionStr = _municipio.getNombre() + " - " + ubicacionStr;
-        }
-        return ubicacionStr;
-    }
-
-    public List<Ubicacion> completarUbicacion(String query) {
-        List<Ubicacion> ubicacionesFiltradas = new ArrayList<>();
-        for (Ubicacion ubicacion : this.getUbicaciones()) {
-            if (ubicacion.getNombre().toLowerCase().contains(query.toLowerCase())) {
-                ubicacionesFiltradas.add(ubicacion);
-            }
-        }
-        if (ubicacionesFiltradas.size() == 1) {
-            getObjeto().getAsegAfiliado().setAfiliacionUbicacion(ubicacionesFiltradas.get(0));
-        }
-        return ubicacionesFiltradas;
-    }
-
+    /**
+     * Método que retorna el nombre del maestro ORIGEN DE PORTABILIDAD a partir
+     * del ID
+     *
+     * @param id
+     * @return
+     */
     public String getOrigenPortabilidad(Integer id) {
         try {
             return hashOrigenPortabilidad.get(id);
@@ -510,14 +464,18 @@ public class PortabilidadBean extends Url {
         }
     }
 
+    /**
+     * Método quye carga lista de sedes a partir de una ubicación (Código
+     * ubicación)
+     */
     public void cargarSedes() {
         this.setListaCntPrestadorSedes(new ArrayList());
-
         getObjeto().getUbicacion().getId();
         if (objeto.getUbicacion() != null) {
-            for (Ubicacion ubi : ubicaciones) {
+            for (Ubicacion ubi : listaUbicaciones) {
                 if (objeto.getUbicacion().getId().intValue() == ubi.getId().intValue()) {
-                    objeto.getUbicacion().setUbicacionPadre(ubi.getUbicacionPadre());
+                    objeto.setUbicacion(ubi);
+//                    objeto.getUbicacion().setUbicacionPadre(ubi.getUbicacionPadre());
                     break;
                 }
             }
@@ -537,27 +495,13 @@ public class PortabilidadBean extends Url {
         RequestContext.getCurrentInstance().update("frmEditar");
     }
 
+    /**
+     * Valida si el estado de portabilidad es cancelado por usuario
+     *
+     * @return
+     */
     public boolean isCancelacion() {
         return (getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_CANCELADA_USUARIO);
-    }
-
-    public void cambiarExigenciaDatosSegunVia() {
-        String tipoVia = this.getObjeto().getDireccionVia();
-        if (!"".equals(tipoVia)) {
-            if (tipoVia.equalsIgnoreCase("SD")) {
-                setEstaHabilitadoCampo(true);
-            } else {
-                setEstaHabilitadoCampo(false);
-            }
-
-        } else {
-            setEstaHabilitadoCampo(false);
-        }
-        RequestContext.getCurrentInstance().update("frmDireccion");// validar
-    }
-
-    public void generarCertificado(int id) {
-        
     }
 
     private void procesoFinal() {
@@ -578,6 +522,51 @@ public class PortabilidadBean extends Url {
                 break;
         }
         generarMensajes();
+    }
+
+    /**
+     * Método para la auto-completación de la ubicación a partir de un texto
+     * ingresado
+     *
+     * @param query
+     * @return
+     */
+    public List<Ubicacion> completarUbicacion(String query) {
+        List<Ubicacion> ubicacionesFiltradas = new ArrayList<>();
+        for (Ubicacion ubicacion : this.getListaUbicaciones()) {
+            if (ubicacion.getNombre().toLowerCase().contains(query.toLowerCase())) {
+                ubicacionesFiltradas.add(ubicacion);
+            }
+        }
+        if (ubicacionesFiltradas.size() == 1) {
+            getObjeto().getAsegAfiliado().setAfiliacionUbicacion(ubicacionesFiltradas.get(0));
+        }
+        return ubicacionesFiltradas;
+    }
+
+    /**
+     * Metodo que retona el nombre completo mde la ubicacion a partir de un ID
+     *
+     * @param id
+     * @return
+     */
+    public String getUbicacionRecursiva(int id) {
+        String ubicacionStr = "";
+        Ubicacion municipio = null;
+        if (getHashUbicaciones() != null) {
+            municipio = getHashUbicaciones().get(id);
+        }
+        if (municipio != null && municipio.getUbicacionPadre() != null) {
+            Ubicacion departamento = municipio.getUbicacionPadre();
+//            if (departamento.getUbicacionPadre() != null) {
+//                Ubicacion pais = departamento.getUbicacionPadre();
+//                ubicacionStr = pais.getNombre();
+//            }
+            ubicacionStr = departamento.getNombre();
+//            ubicacionStr = departamento.getNombre() + " - " + ubicacionStr;
+            ubicacionStr = municipio.getNombre() + " - " + ubicacionStr;
+        }
+        return ubicacionStr;
     }
 
 }

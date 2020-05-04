@@ -41,14 +41,14 @@ public class AsegPortabilidad extends Auditoria {
     private CntPrestadorSede cntPrestadorSede;
     private Ubicacion ubicacion;
     // Campos para Manejo de Dirección
-    private String direccionVia;
-    private String direccionNro;
-    private String direccionOrd1;
-    private String direccionOrientacion;
-    private String direccionPlaca1;
-    private String direccionOrd2;
-    private String direccionPlaca2;
-    private String direccionDescripcion;
+//    private String direccionVia;
+//    private String direccionNro;
+//    private String direccionOrd1;
+//    private String direccionOrientacion;
+//    private String direccionPlaca1;
+//    private String direccionOrd2;
+//    private String direccionPlaca2;
+//    private String direccionDescripcion;
 
     public AsegPortabilidad() {
     }
@@ -84,21 +84,6 @@ public class AsegPortabilidad extends Auditoria {
     public int getOrigenSolicitud() {
         return origenSolicitud;
     }
-    
-    public String getOrigenSolicitudStr() {
-        switch (origenSolicitud){
-            case ORIGEN_CORREO_ELECTRONICO:
-                return "Correo Electrónico";
-            case ORIGEN_TELEFOO:
-                return "Teléfono";
-            case ORIGEN_PAGINA_WEB:
-                return "Página Web";
-            case ORIGEN_SOLICITUD_PERSONAL:
-                return "Solicitud Personal";
-            default:
-                return "";
-        }
-    }
 
     public void setOrigenSolicitud(int origenSolicitud) {
         this.origenSolicitud = origenSolicitud;
@@ -114,31 +99,6 @@ public class AsegPortabilidad extends Auditoria {
 
     public int getEstadoPortabilidad() {
         return estadoPortabilidad;
-    }
-
-    public String getEstadoPortabilidadStr() {
-        String str;
-        switch (getEstadoPortabilidad()) {
-            case AsegPortabilidad.ESTADO_EN_TRAMITE:
-                str = "En Trámite";
-                break;
-            case AsegPortabilidad.ESTADO_APROBADA:
-                str = "Aprobada";
-                break;
-            case AsegPortabilidad.ESTADO_RECHAZADA:
-                str = "Rechazada";
-                break;
-            case AsegPortabilidad.ESTADO_CANCELADA_USUARIO:
-                str = "Cancelada x Usuario";
-                break;
-            case AsegPortabilidad.ESTADO_FINALIZADA:
-                str = "Finalizada";
-                break;
-            default:
-                str = "";
-                break;
-        }
-        return str;
     }
 
     public void setEstadoPortabilidad(int estadoPortabilidad) {
@@ -249,69 +209,69 @@ public class AsegPortabilidad extends Auditoria {
         this.ubicacion = ubicacion;
     }
 
-    public String getDireccionVia() {
-        return direccionVia;
-    }
-
-    public void setDireccionVia(String direccionVia) {
-        this.direccionVia = direccionVia;
-    }
-
-    public String getDireccionNro() {
-        return direccionNro;
-    }
-
-    public void setDireccionNro(String direccionNro) {
-        this.direccionNro = direccionNro;
-    }
-
-    public String getDireccionOrd1() {
-        return direccionOrd1;
-    }
-
-    public void setDireccionOrd1(String direccionOrd1) {
-        this.direccionOrd1 = direccionOrd1;
-    }
-
-    public String getDireccionOrientacion() {
-        return direccionOrientacion;
-    }
-
-    public void setDireccionOrientacion(String direccionOrientacion) {
-        this.direccionOrientacion = direccionOrientacion;
-    }
-
-    public String getDireccionPlaca1() {
-        return direccionPlaca1;
-    }
-
-    public void setDireccionPlaca1(String direccionPlaca1) {
-        this.direccionPlaca1 = direccionPlaca1;
-    }
-
-    public String getDireccionOrd2() {
-        return direccionOrd2;
-    }
-
-    public void setDireccionOrd2(String direccionOrd2) {
-        this.direccionOrd2 = direccionOrd2;
-    }
-
-    public String getDireccionPlaca2() {
-        return direccionPlaca2;
-    }
-
-    public void setDireccionPlaca2(String direccionPlaca2) {
-        this.direccionPlaca2 = direccionPlaca2;
-    }
-
-    public String getDireccionDescripcion() {
-        return direccionDescripcion;
-    }
-
-    public void setDireccionDescripcion(String direccionDescripcion) {
-        this.direccionDescripcion = direccionDescripcion;
-    }
+//    public String getDireccionVia() {
+//        return direccionVia;
+//    }
+//
+//    public void setDireccionVia(String direccionVia) {
+//        this.direccionVia = direccionVia;
+//    }
+//
+//    public String getDireccionNro() {
+//        return direccionNro;
+//    }
+//
+//    public void setDireccionNro(String direccionNro) {
+//        this.direccionNro = direccionNro;
+//    }
+//
+//    public String getDireccionOrd1() {
+//        return direccionOrd1;
+//    }
+//
+//    public void setDireccionOrd1(String direccionOrd1) {
+//        this.direccionOrd1 = direccionOrd1;
+//    }
+//
+//    public String getDireccionOrientacion() {
+//        return direccionOrientacion;
+//    }
+//
+//    public void setDireccionOrientacion(String direccionOrientacion) {
+//        this.direccionOrientacion = direccionOrientacion;
+//    }
+//
+//    public String getDireccionPlaca1() {
+//        return direccionPlaca1;
+//    }
+//
+//    public void setDireccionPlaca1(String direccionPlaca1) {
+//        this.direccionPlaca1 = direccionPlaca1;
+//    }
+//
+//    public String getDireccionOrd2() {
+//        return direccionOrd2;
+//    }
+//
+//    public void setDireccionOrd2(String direccionOrd2) {
+//        this.direccionOrd2 = direccionOrd2;
+//    }
+//
+//    public String getDireccionPlaca2() {
+//        return direccionPlaca2;
+//    }
+//
+//    public void setDireccionPlaca2(String direccionPlaca2) {
+//        this.direccionPlaca2 = direccionPlaca2;
+//    }
+//
+//    public String getDireccionDescripcion() {
+//        return direccionDescripcion;
+//    }
+//
+//    public void setDireccionDescripcion(String direccionDescripcion) {
+//        this.direccionDescripcion = direccionDescripcion;
+//    }
 
     @Override
     public String toString() {

@@ -93,12 +93,12 @@ public class PrestadoresServicio extends GenericoServicio implements Prestadores
             } else {
                 strQuery += "p.id DESC";
             }
-            List<com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores> list = getEntityManager().createQuery(strQuery)
+            List<CntPrestadores> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     //.setParameter("empresa_id", paramConsulta.getEmpresaId())
                     .getResultList();
-            for (com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores per : list) {
+            for (CntPrestadores per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -115,7 +115,7 @@ public class PrestadoresServicio extends GenericoServicio implements Prestadores
     public CntPrestador consultar(int id) throws Exception {
         CntPrestador objRes = null;
         try {
-            objRes = castEntidadNegocio((com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores) getEntityManager().find(com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores.class, id));
+            objRes = castEntidadNegocio((CntPrestadores) getEntityManager().find(CntPrestadores.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -159,7 +159,7 @@ public class PrestadoresServicio extends GenericoServicio implements Prestadores
     public CntPrestador eliminar(int id) throws Exception {
         CntPrestador obj = null;
         try {
-            com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores ent = getEntityManager().find(com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores.class, id);
+            CntPrestadores ent = getEntityManager().find(CntPrestadores.class, id);
             if (ent != null) {
                 obj = castEntidadNegocio(ent);
                 getEntityManager().remove(ent);
@@ -180,9 +180,9 @@ public class PrestadoresServicio extends GenericoServicio implements Prestadores
         try {
             String strQuery = "FROM CntPrestadores p "
                     + "ORDER BY p.id ";
-            List<com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores> list = getEntityManager().createQuery(strQuery)
+            List<CntPrestadores> list = getEntityManager().createQuery(strQuery)
                     .getResultList();
-            for (com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores per : list) {
+            for (CntPrestadores per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -195,7 +195,7 @@ public class PrestadoresServicio extends GenericoServicio implements Prestadores
         return listResult;
     }
 
-    public static CntPrestador castEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores per) {
+    public static CntPrestador castEntidadNegocio(CntPrestadores per) {
         CntPrestador obj = new CntPrestador();
         obj.setId(per.getId());
         obj.setCodigoMinSalud(per.getCodigoMinSalud());
@@ -220,8 +220,8 @@ public class PrestadoresServicio extends GenericoServicio implements Prestadores
         return obj;
     }
 
-    public static com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores castNegocioEntidad(CntPrestador obj) {
-        com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores per = new com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores();
+    public static CntPrestadores castNegocioEntidad(CntPrestador obj) {
+        CntPrestadores per = new CntPrestadores();
         per.setId(obj.getId());
         per.setId(obj.getId());
         per.setCodigoMinSalud(obj.getCodigoMinSalud());
@@ -262,12 +262,12 @@ public class PrestadoresServicio extends GenericoServicio implements Prestadores
         int i = 0;
         try {
             String strQuery = "FROM CntPrestadorSedes p "
-                 + " WHERE p.municipioDivipola = '" + divipola + "' "
-                 + " AND p.estadoSede = '1' "
-                 + " AND p.nivelAtencion = 1"
-                 + " ORDER BY p.id ";
-            List<com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes> list = getEntityManager().createQuery(strQuery).getResultList();
-            for (com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes per : list) {
+                 + "WHERE p.municipioDivipola = '" + divipola + "' "
+                 + "AND p.estadoSede = '1' "
+                 + "AND p.nivelAtencion = 1"
+                 + "ORDER BY p.id ";
+            List<CntPrestadorSedes> list = getEntityManager().createQuery(strQuery).getResultList();
+            for (CntPrestadorSedes per : list) {
                 listResult.add(castPrestadorSedesEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -289,8 +289,8 @@ public class PrestadoresServicio extends GenericoServicio implements Prestadores
                                  + " ORDER BY p.id ";
         try {
             Query query = getEntityManager().createQuery(strQuery);
-            List<com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes> list = query.getResultList();
-            for (com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes per : list) {
+            List<CntPrestadorSedes> list = query.getResultList();
+            for (CntPrestadorSedes per : list) {
                 CntPrestadorSede obj = castPrestadorSedesEntidadNegocio(per);
                 hashResult.put(obj.getId().toString(), obj);
             }
@@ -304,7 +304,7 @@ public class PrestadoresServicio extends GenericoServicio implements Prestadores
         return hashResult;
     }
     
-    public CntPrestadorSede castPrestadorSedesEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes per) {
+    public CntPrestadorSede castPrestadorSedesEntidadNegocio(CntPrestadorSedes per) {
         CntPrestadorSede obj = new CntPrestadorSede();
         obj.setId(per.getId());
         obj.setMunicipioDivipola(per.getMunicipioDivipola());
@@ -328,12 +328,12 @@ public class PrestadoresServicio extends GenericoServicio implements Prestadores
         obj.setCorreoElectronico(per.getCorreoElectronico());
         obj.setTelefonoAdministrativo(per.getTelefonoAdministrativo());
         if (per.getCntPrestadoresId() != null) {
-            obj.setCntPrestador(new CntPrestador(per.getCntPrestadoresId().getId()));
+            obj.setCntPrestador(new CntPrestador(per.getCntPrestadoresId().getId(), per.getCntPrestadoresId().getNombreRazonSocial()));
         }
         return obj;
     }
     
-    public com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes castPrestadorSedesNegocioEntidad(CntPrestadorSede obj) {
+    public CntPrestadorSedes castPrestadorSedesNegocioEntidad(CntPrestadorSede obj) {
         CntPrestadorSedes per = new CntPrestadorSedes();
         per.setId(obj.getId());
         per.setMunicipioDivipola(obj.getMunicipioDivipola());

@@ -32,7 +32,7 @@
                         <p:commandButton rendered="#{portabilidadBean.accionCrear}" title="Crear" ajax="false" actionListener="#{portabilidadBean.crear}" icon="ui-icon-document"/>
                     </f:facet>
                 </p:toolbar>
-                <p:remoteCommand name="abrirDireccion" action ="#{portabilidadBean.verDireccion()}" />
+                <p:remoteCommand name="abrirDireccion" action ="#{portabilidadBean.crearDireccion()}" />
                 <p:dataTable var="obj" value="#{portabilidadBean.lazyPortabilidad}" paginator="true" rows="#{portabilidadBean.tamanoPagina}" 
                              emptyMessage="No se encontraron registros"
                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
@@ -233,7 +233,7 @@
                                 <p:outputLabel value="Municipio Afiliación" />
                             </p:column>
                             <p:column>
-                                <p:outputLabel value="#{portabilidadBean.getUbicacionMunicipio(portabilidadBean.objeto.asegAfiliado.afiliacionUbicacion.id)}"/>
+                                <p:outputLabel value="#{portabilidadBean.getUbicacionRecursiva(portabilidadBean.objeto.asegAfiliado.afiliacionUbicacion.id)}"/>
                             </p:column> 
                         </p:row>
                         <p:row>
@@ -253,7 +253,7 @@
                                 <p:outputLabel value="Origen"/>
                             </p:column>
                             <p:column>
-                                <p:outputLabel value="#{portabilidadBean.objeto.origenSolicitudStr}" />
+                                <p:outputLabel value="#{portabilidadBean.getOrigenPortabilidad(portabilidadBean.objeto.origenSolicitud)}" />
                             </p:column>
                         </p:row>
                         <p:row>
@@ -279,7 +279,7 @@
                                 <p:outputLabel value="Municipio Portabilidad" />
                             </p:column>
                             <p:column>
-                                <p:outputLabel value="#{portabilidadBean.getUbicacionMunicipio(portabilidadBean.objeto.ubicacion.id)}"/>
+                                <p:outputLabel value="#{portabilidadBean.getUbicacionRecursiva(portabilidadBean.objeto.ubicacion.id)}"/>
                             </p:column>                            
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Dirección" />
@@ -328,13 +328,13 @@
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Sede IPS Asignada" />
                             </p:column>
-                            <p:column colspan="2">
+                            <p:column colspan="3">
                                 <p:outputLabel value="#{portabilidadBean.objeto.cntPrestadorSede.nombreSede}" />
                             </p:column>                                
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Estado Portabilidad" />
                             </p:column>
-                            <p:column colspan="2">
+                            <p:column colspan="1">
                                 <p:outputLabel value="#{portabilidadBean.getEstadoPortabilidad(portabilidadBean.objeto.estadoPortabilidad)}"/>
                             </p:column>
                         </p:row>
@@ -346,13 +346,13 @@
                                 <p:outputLabel value="#{portabilidadBean.objeto.observacionAseguramiento}" />
                             </p:column>
                         </p:row>
-                        <p:row>
+                        <p:row rendered="#{portabilidadBean.cancelacion}">
                             <p:column colspan="6">
                                 <b>Cancelación de Portabilidad</b>
                                 <hr color="blue" />
                             </p:column>
                         </p:row>
-                        <p:row>
+                        <p:row rendered="#{portabilidadBean.cancelacion}">
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Fecha Solicitud Cancelación" />
                             </p:column>
@@ -377,7 +377,7 @@
                                 <p:outputLabel value="#{portabilidadBean.objeto.usuarioCancela}"/>
                             </p:column>
                         </p:row>
-                        <p:row>                                
+                        <p:row rendered="#{portabilidadBean.cancelacion}">                                
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Observación Cancelación" />
                             </p:column>
@@ -385,7 +385,6 @@
                                 <p:outputLabel value="#{portabilidadBean.objeto.observacionCancelacion}" />
                             </p:column>                                
                         </p:row>
-
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="6" style="text-align: center">
@@ -463,7 +462,7 @@
                                 <p:outputLabel value="Municipio Afiliación" />
                             </p:column>
                             <p:column>
-                                <p:outputLabel value="#{portabilidadBean.getUbicacionMunicipio(portabilidadBean.objeto.asegAfiliado.afiliacionUbicacion.id)}"/>
+                                <p:outputLabel value="#{portabilidadBean.getUbicacionRecursiva(portabilidadBean.objeto.asegAfiliado.afiliacionUbicacion.id)}"/>
                             </p:column> 
                         </p:row>
                     </p:panelGrid>
@@ -530,7 +529,7 @@
                                                 value="#{portabilidadBean.objeto.ubicacion}"
                                                 completeMethod="#{portabilidadBean.completarUbicacion}"
                                                 var="ubica" 
-                                                itemLabel="#{portabilidadBean.getUbicacionMunicipio(ubica.id)}" 
+                                                itemLabel="#{portabilidadBean.getUbicacionRecursiva(ubica.id)}" 
                                                 itemValue="#{ubica}" 
                                                 converter="ubicacionConverterPortabilidad" 
                                                 forceSelection="true" size="30"
@@ -604,20 +603,20 @@
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Sede IPS Asignada" for="sedeIpsPrimaria" />
                             </p:column>
-                            <p:column colspan="2">
+                            <p:column colspan="3">
                                 <p:selectOneMenu id="sedeIpsPrimaria"
                                                  value="#{portabilidadBean.objeto.cntPrestadorSede}"
-                                                 style="width: 181px;"
+                                                 style="width: 400px;"
                                                  converter="cntPrestadorSedesConverter"
                                                  effect="fold" editable="false" required="true">
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                    <f:selectItems value="#{portabilidadBean.listaCntPrestadorSedes}" var="sede" itemValue="#{sede}" itemLabel="#{sede.nombreSede}" />
+                                    <f:selectItems value="#{portabilidadBean.listaCntPrestadorSedes}" var="sede" itemValue="#{sede}" itemLabel="#{sede.cntPrestador.nombreRazonSocial} - #{sede.nombreSede}" />
                                 </p:selectOneMenu>
                             </p:column>                                
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Estado Portabilidad" for="somEstadoPortabilidad" />
                             </p:column>
-                            <p:column colspan="2">
+                            <p:column colspan="1">
                                 <p:selectOneMenu id="somEstadoPortabilidad"
                                                  value="#{portabilidadBean.objeto.estadoPortabilidad}" 
                                                  style="width: 181px;" 
@@ -637,7 +636,6 @@
                                              onkeypress="return noPuntuacion(event)"/>
                             </p:column>
                         </p:row>
-                        
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="6" style="text-align: center">
@@ -713,7 +711,7 @@
                                 <p:outputLabel value="Municipio Afiliación" />
                             </p:column>
                             <p:column>
-                                <p:outputLabel value="#{portabilidadBean.getUbicacionMunicipio(portabilidadBean.objeto.asegAfiliado.afiliacionUbicacion.id)}"/>
+                                <p:outputLabel value="#{portabilidadBean.getUbicacionRecursiva(portabilidadBean.objeto.asegAfiliado.afiliacionUbicacion.id)}"/>
                             </p:column> 
                         </p:row>
                         <p:row>
@@ -733,7 +731,7 @@
                                 <p:outputLabel value="Origen"/>
                             </p:column>
                             <p:column>
-                                <p:outputLabel value="#{portabilidadBean.objeto.origenSolicitudStr}" />
+                                <p:outputLabel value="#{portabilidadBean.getOrigenPortabilidad(portabilidadBean.objeto.origenSolicitud)}" />
                             </p:column>
                         </p:row>
                         <p:row>
@@ -759,7 +757,7 @@
                                 <p:outputLabel value="Municipio Portabilidad" />
                             </p:column>
                             <p:column>
-                                <p:outputLabel value="#{portabilidadBean.getUbicacionMunicipio(portabilidadBean.objeto.ubicacion.id)}"/>
+                                <p:outputLabel value="#{portabilidadBean.getUbicacionRecursiva(portabilidadBean.objeto.ubicacion.id)}"/>
                             </p:column>                            
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Dirección" />
@@ -808,20 +806,20 @@
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Sede IPS Asignada" for="sedeIpsPrimaria" />
                             </p:column>
-                            <p:column colspan="2">
+                            <p:column colspan="3">
                                 <p:selectOneMenu id="sedeIpsPrimaria"
                                                  value="#{portabilidadBean.objeto.cntPrestadorSede}"
-                                                 style="width: 181px;"
+                                                 style="width: 400px;"
                                                  converter="cntPrestadorSedesConverter"
                                                  effect="fold" editable="false" required="true">
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                    <f:selectItems value="#{portabilidadBean.listaCntPrestadorSedes}" var="sede" itemValue="#{sede}" itemLabel="#{sede.nombreSede}" />
+                                    <f:selectItems value="#{portabilidadBean.listaCntPrestadorSedes}" var="sede" itemValue="#{sede}" itemLabel="#{sede.cntPrestador.nombreRazonSocial} - #{sede.nombreSede}" />
                                 </p:selectOneMenu>
                             </p:column>                                
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Estado Portabilidad" for="somEstadoPortabilidad" />
                             </p:column>
-                            <p:column colspan="2">
+                            <p:column colspan="1">
                                 <p:selectOneMenu id="somEstadoPortabilidad"
                                                  value="#{portabilidadBean.objeto.estadoPortabilidad}" 
                                                  style="width: 181px;" 
@@ -902,144 +900,54 @@
                 </h:form>
             </p:dialog>
             
-            <!-- Componente Direccion -->
-            <p:dialog header="Dirección" widgetVar="dialogoDireccion" appendTo="@(body)" modal="true" width="90%" dynamic="true">
+            <p:dialog header="Dirección" widgetVar="dialogoDireccion" appendTo="@(body)" modal="true" width="60%" dynamic="true">
                 <p:scrollPanel mode="native">
                     <h:form id="frmDireccion">
-
                         <p:panelGrid style="width: 100%;" id="contentPanelDireccion" >
                             <p:row>
                                 <p:column>
-                                    <p:outputLabel value="Tipo de Vía"/>
+                                    <p:outputLabel value="Dirección"/>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:selectOneMenu label="Tipo de Vía" effect="fold" editable="false" value="#{portabilidadBean.objeto.direccionVia}" >
+                                    <p:selectOneMenu style="width:100px;" effect="fold" editable="false" value="#{portabilidadBean.direccion.via}" required="true" >
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                        <f:selectItem itemLabel="Avenida" itemValue="AV" />
-                                        <f:selectItem itemLabel="Calle" itemValue="CL" />
-                                        <f:selectItem itemLabel="Circular" itemValue="CQ" />
-                                        <f:selectItem itemLabel="Carrera" itemValue="CR" />
-                                        <f:selectItem itemLabel="Diagonal" itemValue="DG" />
-                                        <f:selectItem itemLabel="Sin Direcci&#243;n" itemValue="SD" />
-                                        <f:selectItem itemLabel="Transversal" itemValue="TR"/>
-                                        <p:ajax event="change"  listener="#{portabilidadBean.cambiarExigenciaDatosSegunVia}"/>
+                                        <f:selectItems value="#{portabilidadBean.direccion.mapVias.entrySet()}" var="entry" itemValue="#{entry.key}" itemLabel="#{entry.value}" />
+                                        <p:ajax event="change" update="frmDireccion"/>
                                     </p:selectOneMenu>
-                                </p:column>                    
-                                <p:column>
-                                    <p:outputLabel value="Nro"/>
-                                </p:column>
-                                <p:column styleClass="ui-widget-header">
-                                    <p:inputText label="Nro" value="#{portabilidadBean.objeto.direccionNro}" id="numeroDirecion" maxlength="25" disabled="#{portabilidadBean.estaHabilitadoCampo}"/>
-                                </p:column>
-
-                                <p:column>
-                                    <p:outputLabel value="Ord."/>
-                                </p:column>
-                                <p:column styleClass="ui-widget-header">
-                                    <p:selectOneMenu value="#{portabilidadBean.objeto.direccionOrd1}" label="Ord." effect="fold" editable="false" disabled="#{portabilidadBean.estaHabilitadoCampo}">
+                                    <p:outputLabel style="width: 10px;" value=" "/>
+                                    <p:inputText style="width: 30px;" value="#{portabilidadBean.direccion.numero}" maxlength="3" disabled="#{portabilidadBean.direccion.sinDireccion}"/>
+                                    <p:outputLabel style="width: 10px;" value=" "/>
+                                    <p:selectOneMenu style="width:50px;" value="#{portabilidadBean.direccion.ord1}" effect="fold" editable="false" disabled="#{portabilidadBean.direccion.sinDireccion}">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                        <f:selectItem itemLabel="A" itemValue="A" />
-                                        <f:selectItem itemLabel="AA" itemValue="AA" />
-                                        <f:selectItem itemLabel="AB" itemValue="AB" />
-                                        <f:selectItem itemLabel="AC" itemValue="AC" />
-                                        <f:selectItem itemLabel="AE" itemValue="AE" />
-                                        <f:selectItem itemLabel="AF" itemValue="AF" />
-                                        <f:selectItem itemLabel="B" itemValue="B" />   
-                                        <f:selectItem itemLabel="BB" itemValue="BB" />
-                                        <f:selectItem itemLabel="BC" itemValue="BC" />
-                                        <f:selectItem itemLabel="C" itemValue="C" />
-                                        <f:selectItem itemLabel="CC" itemValue="CC" />
-                                        <f:selectItem itemLabel="CCC" itemValue="CCC" />
-                                        <f:selectItem itemLabel="D" itemValue="D" />
-                                        <f:selectItem itemLabel="DA" itemValue="DA" />
-                                        <f:selectItem itemLabel="DD" itemValue="DD" />
-                                        <f:selectItem itemLabel="E" itemValue="E" />
-                                        <f:selectItem itemLabel="EE" itemValue="EE" />
-                                        <f:selectItem itemLabel="F" itemValue="F" />
-                                        <f:selectItem itemLabel="FF" itemValue="FF" />
-                                        <f:selectItem itemLabel="G" itemValue="G" />
-                                        <f:selectItem itemLabel="GG" itemValue="GG" />
-                                        <f:selectItem itemLabel="H" itemValue="H" />
-                                        <f:selectItem itemLabel="HA" itemValue="HA" />
-                                        <f:selectItem itemLabel="HB" itemValue="HB" />
-                                        <f:selectItem itemLabel="HC" itemValue="HC" />   
-                                        <f:selectItem itemLabel="HD" itemValue="HD" />
-                                        <f:selectItem itemLabel="HE" itemValue="HE" />
-                                        <f:selectItem itemLabel="HF" itemValue="HF" />
-                                        <f:selectItem itemLabel="HG" itemValue="HG" />
+                                        <f:selectItems value="#{portabilidadBean.direccion.mapOrd.entrySet()}" var="entry" itemValue="#{entry.key}" itemLabel="#{entry.value}" />
                                     </p:selectOneMenu>
-                                </p:column>
-                                <p:column>
-                                    <p:outputLabel value="Orientación"/>
-                                </p:column>
-                                <p:column styleClass="ui-widget-header" >
-                                    <p:selectOneMenu  value="#{portabilidadBean.objeto.direccionOrientacion}" label="Orientación." effect="fold" editable="false" disabled="#{portabilidadBean.estaHabilitadoCampo}">
+                                    <p:outputLabel style="width: 10px;" value=" "/>
+                                    <p:selectOneMenu style="width:50px;" value="#{portabilidadBean.direccion.orientacion1}" effect="fold" editable="false" disabled="#{portabilidadBean.direccion.sinDireccion}">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                        <f:selectItem itemLabel="SUR" itemValue="SUR" />
-                                        <f:selectItem itemLabel="ESTE" itemValue="ESTE" />
-                                        <f:selectItem itemLabel="OESTE" itemValue="OESTE" />
-                                        <f:selectItem itemLabel="NORTE" itemValue="NORTE" />
+                                        <f:selectItems value="#{portabilidadBean.direccion.mapOrientacion.entrySet()}" var="entry" itemValue="#{entry.key}" itemLabel="#{entry.value}" />
                                     </p:selectOneMenu>
+                                    <p:outputLabel style="width: 10px;" value=" #"/>
+                                    <p:inputText style="width:30px;" value="#{portabilidadBean.direccion.placa1}" label="Placa" id="placa" maxlength="3" disabled="#{portabilidadBean.direccion.sinDireccion}"/>
+                                    <p:outputLabel style="width: 10px;" value=" "/>
+                                    <p:selectOneMenu style="width:50px;" value="#{portabilidadBean.direccion.ord2}" label="Ord."  effect="fold" editable="false" disabled="#{portabilidadBean.direccion.sinDireccion}">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{portabilidadBean.direccion.mapOrd.entrySet()}" var="entry" itemValue="#{entry.key}" itemLabel="#{entry.value}" />
+                                    </p:selectOneMenu>
+                                    <p:outputLabel style="width: 10px;" value=" "/>
+                                    <p:selectOneMenu style="width:50px;" value="#{portabilidadBean.direccion.orientacion2}" effect="fold" editable="false" disabled="#{portabilidadBean.direccion.sinDireccion}">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{portabilidadBean.direccion.mapOrientacion.entrySet()}" var="entry" itemValue="#{entry.key}" itemLabel="#{entry.value}" />
+                                    </p:selectOneMenu>
+                                    <p:outputLabel style="width: 10px;" value=" - "/>
+                                    <p:inputText style="width:30px;" value="#{portabilidadBean.direccion.placa2}" label="Placa2" id="placa2" maxlength="3" disabled="#{portabilidadBean.direccion.sinDireccion}"/>
                                 </p:column>
-
                             </p:row>
                             <p:row>
-                                <p:column >
-                                    <p:outputLabel value="Placa"/>
-                                </p:column>
-                                <p:column styleClass="ui-widget-header">
-                                    <p:inputText value="#{portabilidadBean.objeto.direccionPlaca1}" label="Placa" id="placa" maxlength="25" disabled="#{portabilidadBean.estaHabilitadoCampo}"/>
-                                </p:column>  
-
-                                <p:column>
-                                    <p:outputLabel value="Ord."/>
-                                </p:column>
-                                <p:column styleClass="ui-widget-header" >
-                                    <p:selectOneMenu value="#{portabilidadBean.objeto.direccionOrd2}" label="Ord."  effect="fold" editable="false" disabled="#{portabilidadBean.estaHabilitadoCampo}">
-                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                        <f:selectItem itemLabel="A" itemValue="A" />
-                                        <f:selectItem itemLabel="AA" itemValue="AA" />
-                                        <f:selectItem itemLabel="AB" itemValue="AB" />
-                                        <f:selectItem itemLabel="AC" itemValue="AC" />
-                                        <f:selectItem itemLabel="AE" itemValue="AE" />
-                                        <f:selectItem itemLabel="AF" itemValue="AF" />
-                                        <f:selectItem itemLabel="B" itemValue="B" />   
-                                        <f:selectItem itemLabel="BB" itemValue="BB" />
-                                        <f:selectItem itemLabel="BC" itemValue="BC" />
-                                        <f:selectItem itemLabel="C" itemValue="C" />
-                                        <f:selectItem itemLabel="CC" itemValue="CC" />
-                                        <f:selectItem itemLabel="CCC" itemValue="CCC" />
-                                        <f:selectItem itemLabel="D" itemValue="D" />
-                                        <f:selectItem itemLabel="DA" itemValue="DA" />
-                                        <f:selectItem itemLabel="DD" itemValue="DD" />
-                                        <f:selectItem itemLabel="E" itemValue="E" />
-                                        <f:selectItem itemLabel="EE" itemValue="EE" />
-                                        <f:selectItem itemLabel="F" itemValue="F" />
-                                        <f:selectItem itemLabel="FF" itemValue="FF" />
-                                        <f:selectItem itemLabel="G" itemValue="G" />
-                                        <f:selectItem itemLabel="GG" itemValue="GG" />
-                                        <f:selectItem itemLabel="H" itemValue="H" />
-                                        <f:selectItem itemLabel="HA" itemValue="HA" />
-                                        <f:selectItem itemLabel="HB" itemValue="HB" />
-                                        <f:selectItem itemLabel="HC" itemValue="HC" />   
-                                        <f:selectItem itemLabel="HD" itemValue="HD" />
-                                        <f:selectItem itemLabel="HE" itemValue="HE" />
-                                        <f:selectItem itemLabel="HF" itemValue="HF" />
-                                        <f:selectItem itemLabel="HG" itemValue="HG" />
-                                    </p:selectOneMenu>
-                                </p:column> 
-                                <p:column>
-                                    <p:outputLabel value="Placa 2"/>
-                                </p:column>
-                                <p:column styleClass="ui-widget-header">
-                                    <p:inputText value="#{portabilidadBean.objeto.direccionPlaca2}" label="Placa2" id="placa2" maxlength="25" disabled="#{portabilidadBean.estaHabilitadoCampo}"/>
-                                </p:column> 
                                 <p:column>
                                     <p:outputLabel value="Descripción"/>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:inputText  value="#{portabilidadBean.objeto.direccionDescripcion}"  label="Descripcion" maxlength="35" 
-                                                  onkeypress="return noPuntuacion(event)"/>
+                                    <p:inputText value="#{portabilidadBean.direccion.descripcion}" label="Descripcion" maxlength="35" onkeypress="return noPuntuacion(event)"/>
                                 </p:column>
                             </p:row>
 
@@ -1047,15 +955,14 @@
                                 <p:row>
                                     <p:column colspan="8" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                            <p:remoteCommand name="guardarDireccionRemote" action ="#{portabilidadBean.actualizarDireccion()}" />
-                                            <p:commandButton value="Actualizar" type="button" onclick="guardarDireccionRemote()" validateClient="true"/>
+                                            <p:commandButton value="Actualizar" type="button" onclick="retornarDireccionRemote()" />
+                                            <p:remoteCommand name="retornarDireccionRemote" action ="#{portabilidadBean.retornarDireccion()}" />
                                             <p:commandButton value="Cerrar" type="button" onclick="PF('dialogoDireccion').hide()" immediate="true"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
                             </f:facet>
                         </p:panelGrid>
-
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
