@@ -58,10 +58,11 @@ public final class CmFacturaGlosaBean extends Url {
 
     public static int TIPO_CAMPO_VALOR_PAGADO_EPS = 1;
     
-    public static final char ACCION_VER_FACTURA = 'T';
-    public static final char ACCION_LISTAR_GLOSA_RESPUESTA = 'U';
-    public static final char ACCION_LISTAR_RESPUESTA_DETALLES = 'W';
-    public static final char ACCION_LISTAR_DETALLES = 'X';
+    public static final char ACCION_VER_FACTURA = 'U';
+    public static final char ACCION_LISTAR_GLOSA_RESPUESTA = 'W';
+    public static final char ACCION_LISTAR_RESPUESTA_DETALLES = 'X';
+    public static final char ACCION_LISTAR_DETALLES = 'Y';
+    public static final char ACCION_LISTAR_DETALLES_SIN_PAGINAR = 'Z';
     
     private boolean seleccionarTodosDetalles;
   
@@ -280,6 +281,13 @@ public final class CmFacturaGlosaBean extends Url {
         procesoFinal();
     }
     
+     public void refrescarDetallesSinPaginar() {
+        super.setAccion(ACCION_VER);
+        super.setDoAccion(ACCION_LISTAR_DETALLES_SIN_PAGINAR);
+        getCmFacturaGlosaServicio().Accion(this);
+        procesoFinal();
+    }
+    
     public void refrescarGlosaRespuesta() {
         super.setAccion(ACCION_VER);
         super.setDoAccion(ACCION_LISTAR_GLOSA_RESPUESTA);
@@ -300,7 +308,7 @@ public final class CmFacturaGlosaBean extends Url {
         super.setDoAccion(ACCION_VER_FACTURA);
         super.getParamConsulta().setParametroConsulta3(_idFactura);
         getCmFacturaGlosaServicio().Accion(this);
-        inicializarTableDetalles( );
+        inicializarTableDetalles( ACCION_LISTAR_DETALLES );
         inicializarTablaGlosaRespuesta( );
         RequestContext.getCurrentInstance().update("frmVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
@@ -314,8 +322,7 @@ public final class CmFacturaGlosaBean extends Url {
         super.setDoAccion(ACCION_VER);
         setSeleccionarTodosDetalles(false);
         getCmFacturaGlosaServicio().Accion(this);
-        inicializarTableDetalles( );
-        inicializarTablaGlosaRespuesta( );
+        inicializarTableDetalles( ACCION_LISTAR_DETALLES_SIN_PAGINAR );
         if(getRegistrosDetallesSelected() != null){
               getRegistrosDetallesSelected().clear();
         }
@@ -587,7 +594,7 @@ public final class CmFacturaGlosaBean extends Url {
         generarMensajes();
     }
     
-    public void inicializarTableDetalles( ){
+    public void inicializarTableDetalles( char tipoLista ){
          lazyDetalles = new LazyDataModel<CmDetalle>() {
                 private List<CmDetalle> lista;
                 @Override
@@ -597,8 +604,14 @@ public final class CmFacturaGlosaBean extends Url {
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
                     getParamConsulta().setFiltros(filtros);
-                    refrescarDetalles();
+                   
+                    if ( ACCION_LISTAR_DETALLES_SIN_PAGINAR == tipoLista) {
+                        refrescarDetallesSinPaginar();
+                    } else {
+                        refrescarDetalles();
+                    }
                     lista = getRegistrosDetalles();
+                   
                     setRowCount(getParamConsulta().getCantidadRegistros());
                     return lista;
                 }
