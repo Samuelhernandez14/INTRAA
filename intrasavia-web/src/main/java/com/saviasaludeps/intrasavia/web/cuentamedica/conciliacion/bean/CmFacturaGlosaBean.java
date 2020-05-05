@@ -25,6 +25,8 @@ import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import static org.primefaces.component.contextmenu.ContextMenu.PropertyKeys.event;
+import org.primefaces.component.datatable.DataTable;
 import org.primefaces.context.RequestContext;
 import org.primefaces.event.RowEditEvent;
 import org.primefaces.event.data.FilterEvent;
@@ -762,6 +764,13 @@ public final class CmFacturaGlosaBean extends Url {
        }
     }
     
+    public void cerrarVentanaGestionarGlosas(){
+        getRegistrosDetalles().clear();
+        getRegistrosDetallesFiltrados().clear();
+        RequestContext.getCurrentInstance().reset("frmGestionarGlosas:tablaDetalles");
+        RequestContext.getCurrentInstance().update("frmGestionarGlosas:tablaDetalles");
+    }
+    
     public void cerrarVentanaResponderGlosa() {
          
          actualizaBloqueoFactura( false );
@@ -1000,7 +1009,33 @@ public final class CmFacturaGlosaBean extends Url {
         }
     }
     
-   public void actualizarSumaValoreGenerales(FilterEvent filterEvent){
-         //actualizarSumatoriaValores();
+
+    public void actualizarSumaValorePorFiltro(){
+        
+        CmGlosaRespuestaDetalle respuestaDetalle = this.getObjeto().getCmGlosaRespuestaDetalle();
+        respuestaDetalle.setValorAceptadoIpsSeleccionados(BigDecimal.ZERO);
+        respuestaDetalle.setValorPagadoEpsSeleccionados(BigDecimal.ZERO);
+
+        for (CmDetalle registrosDetalle : getRegistrosDetallesFiltrados()) {
+            BigDecimal valorAceptadoIps = registrosDetalle.getValorAceptadoIPS() == null
+                    ? new BigDecimal(BigInteger.ZERO)
+                    : registrosDetalle.getValorAceptadoIPS();
+            BigDecimal valorPagadoEps = registrosDetalle.getValorPagadoEPS() == null
+                    ? new BigDecimal(BigInteger.ZERO)
+                    : registrosDetalle.getValorPagadoEPS();
+            respuestaDetalle.setValorAceptadoIpsSeleccionados(
+                    respuestaDetalle.getValorAceptadoIpsSeleccionados().
+                            add(valorAceptadoIps).
+                            setScale(4, RoundingMode.HALF_UP)
+            );
+
+            respuestaDetalle.setValorPagadoEpsSeleccionados(
+                    respuestaDetalle.getValorPagadoEpsSeleccionados().
+                            add(valorPagadoEps).
+                            setScale(4, RoundingMode.HALF_UP)
+            );
+        }
+        RequestContext.getCurrentInstance().update("frmGestionarGlosas:panelFormularioCalculoRespuestas");         
+ 
    }
 }
