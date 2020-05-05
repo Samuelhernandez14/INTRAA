@@ -29,6 +29,16 @@ public class AsegAdjunto extends Auditoria {
     public static final int TIPO_SUSPENCION_AFILIACION = 30;
     public static final int TIPO_SUSPENCION_CONTRIBUTIVO_AFILIACION = 31;
 
+    public static final int TIPO_FUA_NOVEDAD = 50;
+    public static final int TIPO_FUA_NOVEDAD_SOPORTE = 51;
+    public static final int TIPO_DOCUMENTO_IDENTIDAD = 52;
+    public static final int TIPO_DEBERES_DERECHOS = 53;
+    public static final int TIPO_CERTIFICADO_SISBEN = 54;
+    public static final int TIPO_ESTADO_BDUA = 55;
+    public static final int TIPO_CERTIFICADO_DEFUNCION = 56;
+    public static final int TIPO_CERTIFICADO_NACIDO_VIVO = 57;
+    public static final int TIPO_CERTIFICADO_DISCAPACIDAD = 58;
+
     private Integer id;
     private int tipoArchivo;
     private String nombreArchivo;
@@ -102,6 +112,33 @@ public class AsegAdjunto extends Auditoria {
                 break;
             case TIPO_SUSPENCION_CONTRIBUTIVO_AFILIACION:
                 str = "Afiliación contributivo - Suspención";
+                break;
+            case TIPO_FUA_NOVEDAD:
+                str = "FUA - Novedades";
+                break;
+            case TIPO_FUA_NOVEDAD_SOPORTE:
+                str = "FUA - Novedades con Soportes";
+                break;
+            case TIPO_DOCUMENTO_IDENTIDAD:
+                str = "Documento de Identidad";
+                break;
+            case TIPO_DEBERES_DERECHOS:
+                str = "Carta de Deberes y Derechos FO-GA-15";
+                break;
+            case TIPO_CERTIFICADO_SISBEN:
+                str = "Certificado Sisbén";
+                break;
+            case TIPO_ESTADO_BDUA:
+                str = "Estado usuario en la BDUA";
+                break;
+            case TIPO_CERTIFICADO_DEFUNCION:
+                str = "Certificado de Defunción";
+                break;
+            case TIPO_CERTIFICADO_NACIDO_VIVO:
+                str = "Certificado de Nacido Vivo";
+                break;
+            case TIPO_CERTIFICADO_DISCAPACIDAD:
+                str = "Certificado de Discapacidad";
                 break;
             default:
                 str = "DESCONOCIDO";

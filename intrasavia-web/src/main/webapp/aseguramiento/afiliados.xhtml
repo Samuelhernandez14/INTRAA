@@ -670,9 +670,9 @@
                                     <p:outputLabel value="Primer Nombre" for="primerNombre"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:inputText id="primerNombre" label="Primer Nombre" value="#{afiliadosBean.objeto.primerNombre}" 
+                                    <p:inputText id="primerNombre" label="Primer Nombre" style="text-transform: uppercase;" value="#{afiliadosBean.objeto.primerNombre}" 
                                                  size="30" maxlength="64" required="true" requiredMessage="Primer Nombre: Este campo es obligatorio.">
-                                        <p:keyFilter regEx="/[A-Z0-9_]/i" />
+                                        <p:keyFilter regEx="/[A-Z]/i" />
                                     </p:inputText>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -954,7 +954,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="telefono" label="Teléfono" value="#{afiliadosBean.objeto.telefonoFijo}"
-                                                 size="30" maxlength="11" required="false">
+                                                 size="30" maxlength="7" required="false">
                                         <p:keyFilter regEx="/[\d]/"/>
                                     </p:inputText>
                                 </p:column>
@@ -965,7 +965,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="celular" label="Celular" value="#{afiliadosBean.objeto.telefonoMovil}"
-                                                 size="30" maxlength="11" required="false">
+                                                 size="30" maxlength="10" required="false">
                                         <p:keyFilter regEx="/[\d]/"/>
                                     </p:inputText>
                                 </p:column>
@@ -1451,7 +1451,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="telefono" label="Teléfono" value="#{afiliadosBean.objeto.telefonoFijo}" 
-                                                 size="30" maxlength="11" required="false">
+                                                 size="30" maxlength="7" required="false">
                                         <p:keyFilter regEx="/[\d]/"/>
                                     </p:inputText>
                                 </p:column>
@@ -1462,7 +1462,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:inputText id="celular" label="Celular" value="#{afiliadosBean.objeto.telefonoMovil}" 
-                                                 size="30" maxlength="11" required="false">
+                                                 size="30" maxlength="10" required="false">
                                         <p:keyFilter regEx="/[\d]/"/>
                                     </p:inputText>
                                 </p:column>
@@ -1988,9 +1988,6 @@
                             <p:column headerText="Tipo">
                                 <h:outputText value="#{adj.tipoArchivoStr}"/>
                             </p:column>
-                            <p:column headerText="Nombre">
-                                <h:outputText value="#{adj.nombreArchivo}"/>
-                            </p:column>
                             <p:column headerText="Archivo">
                                 <h:outputText value="#{adj.archivo}"/>
                             </p:column>
@@ -2003,7 +2000,7 @@
                                 <p:commandButton rendered="#{afiliadosBean.accionAdicional2}" title="Descargar" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
                                     <p:fileDownload value="#{afiliadosBean.descargarAdjunto(adj.id)}" />
                                 </p:commandButton>
-                                <p:commandButton rendered="#{afiliadosBean.accionAdicional2}" title="Borrar" action="#{afiliadosBean.borrarAdjunto(adj.id)}" icon="ui-icon-trash">
+                                <p:commandButton rendered="#{afiliadosBean.accionAdicional3}" title="Borrar" action="#{afiliadosBean.borrarAdjunto(adj.id)}" icon="ui-icon-trash">
                                     <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                                 </p:commandButton>
                             </p:column>
@@ -2040,13 +2037,13 @@
                                     </p:selectOneMenu>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Fecha de Novedad" for="fechaNovedadArc"/>
+                                    <p:outputLabel value="Fecha de Novedad" for="fechaNovedad"/>
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="fechaNovedadArc" label="Fecha de Novedad" required="true" value="#{afiliadosBean.adjunto.radicadoNovedad}"  converter="asegRadicadoNovedadAfiliadoConverter"
+                                    <p:selectOneMenu id="fechaNovedad" label="Fecha de Novedad" required="true" value="#{afiliadosBean.adjunto.radicadoNovedad}"  converter="asegRadicadoNovedadAfiliadoConverter"
                                                      effect="fold" editable="fase" style="width: 170px;" requiredMessage="Fecha de Novedad : Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                        <f:selectItems value="#{afiliadosBean.listaRadicados}" var="RADICADO_NOVEDAD" itemValue="#{RADICADO_NOVEDAD}" itemLabel="#{RADICADO_NOVEDAD.fechaHoraCrea}" />
+                                        <f:selectItems value="#{afiliadosBean.listaRadicados}" var="nov" itemValue="#{nov}" itemLabel="#{nov.fechaHoraCrea}" />
                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>

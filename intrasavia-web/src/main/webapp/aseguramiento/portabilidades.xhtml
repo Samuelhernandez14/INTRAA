@@ -28,7 +28,7 @@
                         <span title="#{portabilidadBean.modulo.descripcion}">#{portabilidadBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{gsSolicitudBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{gsSolicitudBean.refrescar}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{portabilidadBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{portabilidadBean.refrescar}" icon="ui-icon-refresh"/>
                         <p:commandButton rendered="#{portabilidadBean.accionCrear}" title="Crear" ajax="false" actionListener="#{portabilidadBean.crear}" icon="ui-icon-document"/>
                     </f:facet>
                 </p:toolbar>

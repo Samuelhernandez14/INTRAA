@@ -590,14 +590,13 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                 bean.auditoriaModificar(bean.getObjeto());
                 getAfiliadoRemoto().actualizar(bean.getObjeto());
             }
-            String nombreArchivo = bean.getObjeto().getNumeroDocumento() + "_" + bean.getAdjunto().getTipoArchivo() + "_" + sdf.format(fecha) + bean.getAdjunto().getExtensionAdjunto();
-            bean.getAdjunto().setArchivo(nombreArchivo);
-            generarArchivo(bean.getAdjunto());
-
+            String archivo = bean.getObjeto().getNumeroDocumento() + "_" + bean.getAdjunto().getTipoArchivo() + "_" + sdf.format(fecha) + bean.getAdjunto().getExtensionAdjunto();
+            bean.getAdjunto().setArchivo(archivo);
             bean.auditoriaGuardar(bean.getAdjunto());
-            bean.getAdjunto().setAdjuntoStream(null);
             bean.getAdjunto().setRuta(ruta);
+            generarArchivo(bean.getAdjunto());
 //            bean.getAdjunto().setRadicadoNovedadesId(bean.getObjetoRadicado());
+            bean.getAdjunto().setAdjuntoStream(null);
             getAdjuntoRemoto().insertar(bean.getAdjunto());
             mostrarMensajePantalla(bean, "El archivo " + bean.getAdjunto().getNombreArchivo() + " se cargó con éxito.");
             mostrarMensajePantalla(bean, "Se actualizó un registro de manera exitosa");
