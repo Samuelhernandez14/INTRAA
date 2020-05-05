@@ -987,6 +987,7 @@
                                 <p:column>
                                     <p:inputText id="email" label="Email" value="#{afiliadosBean.objeto.email}" 
                                                  size="30" maxlength="64" required="false" >
+                                        <p:keyFilter regEx="/[a-z0-9_\.\-@]/i"/>
                                     </p:inputText>
                                 </p:column>
                             </p:row>
@@ -1490,6 +1491,7 @@
                                 <p:column>
                                     <p:inputText id="email" label="Email" value="#{afiliadosBean.objeto.email}" 
                                                  size="30" maxlength="64" required="false" >
+                                        <p:keyFilter regEx="/[a-z0-9_\.\-@]/i"/>
                                     </p:inputText>
                                 </p:column>
                             </p:row>
