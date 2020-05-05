@@ -32,6 +32,8 @@ import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.ws.rs.core.Response;
 
 /**
@@ -91,7 +93,7 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
                             portabilidad.setPeriodoFinal(periodoFinal);
                             portabilidad.setOrigenSolicitud(AsegPortabilidad.ORIGEN_PAGINA_WEB);
                             portabilidad.setTipoPortabilidad(calcularTipoPortabilidadInt(periodoInicial, periodoFinal));
-                            portabilidad.setEstadoPortabilidad(1);
+                            portabilidad.setEstadoPortabilidad(AsegPortabilidad.ESTADO_EN_TRAMITE);
                             portabilidad.setDireccion(solicitud.getDireccionContacto());
                             portabilidad.setTelefonoContacto(solicitud.getTelefonoContacto());
                             portabilidad.setTelefonoContacto2(solicitud.getTelefonoContacto2());
@@ -115,7 +117,7 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
                             detalle.setSegundoApellido(afiliado.getSegundoApellido());
                             detalle.setFechaNacimiento(dateFormat2.format(afiliado.getFechaNacimiento()));
                             detalle.setTipoPortabilidad(calcularTipoPortabilidadString(periodoInicial, periodoFinal));
-                            detalle.setEstadoSolicitud(DetalleRespuestaPortabilidad.ESTADO_SOLICITUD_TRAMITE);
+                            detalle.setEstadoSolicitud(AsegPortabilidad.ESTADO_EN_TRAMITE_STRING);
                             detalle.setCodigoRespuesta("1");
                             respuesta.setRespuesta(detalle);
                             response = Response.status(200).entity(gson.toJson(respuesta)).build();
@@ -158,7 +160,6 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
         Response response = null;
         GsonBuilder gsonBuilderRespuesta = new GsonBuilder();
         DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy hh:mm:ss");
-        DateFormat dateFormat2 = new SimpleDateFormat("dd/MM/yyyy");
         gsonBuilderRespuesta.setDateFormat("yyyy-MM-dd"); //Formato fecha 
         gsonBuilderRespuesta.serializeNulls();
         Gson gson = gsonBuilderRespuesta.create();
@@ -179,28 +180,84 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
                                 if (listaPortabilidad != null) {
                                     List<DetalleRespuestaSolicitudPortabilidad> respPortabilidades = new ArrayList<>();
                                     for (AsegPortabilidad asegPortabilidad : listaPortabilidad) {
-
+                                        respPortabilidades.add(castDetalleRespuestaSolicitudPortabilidad(asegPortabilidad, afiliado, solicitud.getTipoDocumento()));
                                     }
-
-                                } else {
                                     RespuestaSolicitudPortabilidad respuesta = new RespuestaSolicitudPortabilidad();
                                     respuesta.setRc("0");
                                     respuesta.setMsg("SUCCESS!!!");
                                     respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                                    respuesta.setRespuesta(respPortabilidades);
+                                    response = Response.status(200).entity(gson.toJson(respuesta)).build();
+
+                                } else {
+                                    RespuestaSolicitudPortabilidad respuesta = new RespuestaSolicitudPortabilidad();
+                                    respuesta.setRc("-1000");
+                                    respuesta.setMsg("No se encontraron resultados con la información recibida");
+                                    respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                                    response = Response.status(200).entity(gson.toJson(respuesta)).build();
                                 }
                             } else {
                                 RespuestaSolicitudPortabilidad respuesta = new RespuestaSolicitudPortabilidad();
-                                respuesta.setRc("2");
-                                respuesta.setMsg("AFILIADO NO ENCONTRADO");
+                                respuesta.setRc("-1000");
+                                respuesta.setMsg("No se encontraron resultados con la información recibida");
                                 respuesta.setFechaTransaccion(dateFormat.format(new Date()));
-                                response = Response.status(400).entity(gson.toJson(respuesta)).build();
+                                response = Response.status(200).entity(gson.toJson(respuesta)).build();
                             }
                         }
                     }
 
+                    if ((solicitud.getDocumento() == null || solicitud.getTipoDocumento() == null)
+                            || (solicitud.getDocumento().equals("") || solicitud.getTipoDocumento().equals(""))
+                            && (solicitud.getSolicitudPortabilidad() != null && !solicitud.getSolicitudPortabilidad().equals(""))) {
+
+                        AsegPortabilidad portabilidad = getPortabilidadRemoto().consultar(Integer.parseInt(solicitud.getSolicitudPortabilidad()));
+                        if (portabilidad != null) {
+                            List<DetalleRespuestaSolicitudPortabilidad> respPortabilidades = new ArrayList<>();
+                            Maestro mae = getMaestroRemoto().consultar(portabilidad.getAsegAfiliado().getMaeTipoDocumento());
+                            respPortabilidades.add(castDetalleRespuestaSolicitudPortabilidad(portabilidad, portabilidad.getAsegAfiliado(), mae.getValor()));
+                            RespuestaSolicitudPortabilidad respuesta = new RespuestaSolicitudPortabilidad();
+                            respuesta.setRc("0");
+                            respuesta.setMsg("SUCCESS!!!");
+                            respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                            respuesta.setRespuesta(respPortabilidades);
+                            response = Response.status(200).entity(gson.toJson(respuesta)).build();
+                        } else {
+                            RespuestaSolicitudPortabilidad respuesta = new RespuestaSolicitudPortabilidad();
+                            respuesta.setRc("-1000");
+                            respuesta.setMsg("No se encontraron resultados con la información recibida");
+                            respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                            response = Response.status(200).entity(gson.toJson(respuesta)).build();
+                        }
+
+                    }
+
+                    if ((solicitud.getDocumento() != null && solicitud.getTipoDocumento() != null)
+                            && (!solicitud.getDocumento().equals("") && !solicitud.getTipoDocumento().equals(""))
+                            && (solicitud.getSolicitudPortabilidad() != null && !solicitud.getSolicitudPortabilidad().equals(""))) {
+
+                        AsegPortabilidad portabilidad = getPortabilidadRemoto().consultar(Integer.parseInt(solicitud.getSolicitudPortabilidad()));
+                        if (portabilidad != null) {
+                            List<DetalleRespuestaSolicitudPortabilidad> respPortabilidades = new ArrayList<>();
+                            Maestro mae = getMaestroRemoto().consultar(portabilidad.getAsegAfiliado().getMaeTipoDocumento());
+                            respPortabilidades.add(castDetalleRespuestaSolicitudPortabilidad(portabilidad, portabilidad.getAsegAfiliado(), mae.getValor()));
+                            RespuestaSolicitudPortabilidad respuesta = new RespuestaSolicitudPortabilidad();
+                            respuesta.setRc("0");
+                            respuesta.setMsg("SUCCESS!!!");
+                            respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                            respuesta.setRespuesta(respPortabilidades);
+                            response = Response.status(200).entity(gson.toJson(respuesta)).build();
+                        } else {
+                            RespuestaSolicitudPortabilidad respuesta = new RespuestaSolicitudPortabilidad();
+                            respuesta.setRc("-1000");
+                            respuesta.setMsg("No se encontraron resultados con la información recibida");
+                            respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                            response = Response.status(200).entity(gson.toJson(respuesta)).build();
+                        }
+
+                    }
+
                 }
-                RespuestaSolicitudPortabilidad respuesta = new RespuestaSolicitudPortabilidad();
-                response = Response.status(200).entity(gson.toJson(respuesta)).build();
+                
             } else {
                 throw new Exception("Token inválido");
             }
@@ -248,26 +305,49 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
         return tipoPortabilidad;
     }
 
+    public String calcularDuracionDias(Date periodoInicial, Date periodoFinal) {
+        String dias = "";
+        if (periodoInicial != null && periodoFinal != null) {
+            LocalDate periodoInicio = periodoInicial.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+            LocalDate periodoFin = periodoFinal.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+            Long diasDuracion = Duration.between(periodoInicio.atStartOfDay(), periodoFin.atStartOfDay()).toDays();
+            dias = diasDuracion.toString();
+        }
+        return dias;
+    }
+
     public DetalleRespuestaSolicitudPortabilidad castDetalleRespuestaSolicitudPortabilidad(AsegPortabilidad asegPortabilidad, AsegAfiliado afiliado, String tipoDocumento) {
-        DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
         DetalleRespuestaSolicitudPortabilidad detalle = new DetalleRespuestaSolicitudPortabilidad();
-        detalle.setSolicitudPortabilidad(String.valueOf(asegPortabilidad.getId()));
-        detalle.setTipoDocumento(tipoDocumento);
-        detalle.setDocumento(afiliado.getNumeroDocumento());
-        detalle.setPrimerNombre(afiliado.getPrimerNombre());
-        detalle.setSegundoNombre(afiliado.getSegundoNombre());
-        detalle.setPrimerApellido(afiliado.getPrimerApellido());
-        detalle.setSegundoApellido(afiliado.getSegundoApellido());
-        detalle.setFechaNacimiento(dateFormat.format(afiliado.getFechaNacimiento()));
-        detalle.setFechaSolicitud(dateFormat.format(asegPortabilidad.getFechaHoraCrea()));
-        detalle.setTipoPortabilidad(asegPortabilidad.getTipoPortabilidadString());
-        detalle.setPeriodoInicial(dateFormat.format(asegPortabilidad.getPeriodoInicial()));
-        detalle.setOrigenSolicitud(asegPortabilidad.getOrigenSolicitudString());
-        detalle.setMunicipioPortabilidad(asegPortabilidad.getUbicacion().getNombre());
-        detalle.setIPSPortabilidad(asegPortabilidad.getCntPrestadorSede().getNombreSede());
-        detalle.setNombreDepartamento(asegPortabilidad.getUbicacion().getUbicacionPadre().getNombre());
-        detalle.setNombreMunicipio(asegPortabilidad.getUbicacion().getNombre());
-        detalle.setEstadoSolicitud(String.valueOf(asegPortabilidad.getEstadoPortabilidad()));
+        try {
+            java.util.Date periodoInicio = new java.util.Date(asegPortabilidad.getPeriodoInicial().getTime());
+            java.util.Date periodoFin = new java.util.Date(asegPortabilidad.getPeriodoFinal().getTime());
+            DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+            Ubicacion ubicacion = getUbicacionRemoto().consultar(asegPortabilidad.getUbicacion().getId());
+            String municipio = ubicacion.getUbicacionPadre().getPrefijo() + ubicacion.getPrefijo();
+            detalle.setSolicitudPortabilidad(String.valueOf(asegPortabilidad.getId()));
+            detalle.setTipoDocumento(tipoDocumento);
+            detalle.setDocumento(afiliado.getNumeroDocumento());
+            detalle.setPrimerNombre(afiliado.getPrimerNombre());
+            detalle.setSegundoNombre(afiliado.getSegundoNombre());
+            detalle.setPrimerApellido(afiliado.getPrimerApellido());
+            detalle.setSegundoApellido(afiliado.getSegundoApellido());
+            detalle.setFechaNacimiento(dateFormat.format(afiliado.getFechaNacimiento()));
+            detalle.setFechaSolicitud(dateFormat.format(asegPortabilidad.getFechaHoraCrea()));
+            detalle.setTipoPortabilidad(asegPortabilidad.getTipoPortabilidadString());
+            detalle.setPeriodoInicial(dateFormat.format(asegPortabilidad.getPeriodoInicial()));
+            detalle.setDuracion(calcularDuracionDias(periodoInicio, periodoFin));
+            detalle.setTipoSolcitud(AsegPortabilidad.TIPO_SOLICITUD_PRORROGA);
+            detalle.setOrigenSolicitud(asegPortabilidad.getOrigenSolicitudString());
+            detalle.setMunicipioPortabilidad(municipio);
+            detalle.setNombreDepartamento(ubicacion.getUbicacionPadre().getNombre());
+            detalle.setNombreMunicipio(ubicacion.getNombre());
+            detalle.setEstadoSolicitud(String.valueOf(asegPortabilidad.getEstadoPortabilidad()));
+            detalle.setCodigoRespuesta("0");
+
+        } catch (Exception ex) {
+            Logger.getLogger(AfiliadoServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+        }
+
         return detalle;
     }
 
