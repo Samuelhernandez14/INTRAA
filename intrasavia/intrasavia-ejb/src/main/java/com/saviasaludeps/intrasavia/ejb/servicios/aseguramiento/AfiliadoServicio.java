@@ -26,9 +26,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.text.SimpleDateFormat;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 /**
  *
@@ -508,7 +505,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
     }
 
     @Override
-    public List<AsegAfiliado> consultarGrupoFamiliar(Integer tipoDocumentoCF,String numeroDocumentoCF ) throws java.lang.Exception {
+    public List<AsegAfiliado> consultarGrupoFamiliar(Integer tipoDocumentoCF,String numeroDocumentoCF ) throws Exception {
         List<AsegAfiliado> listResult = new ArrayList();
         try {
             String strQuery = "FROM AsegAfiliados p "
@@ -531,7 +528,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
     }
 
     @Override
-    public AsegAfiliado consultar(Integer tipodocumento, String numeroDocumento) throws java.lang.Exception {
+    public AsegAfiliado consultar(Integer tipodocumento, String numeroDocumento) throws Exception {
         AsegAfiliado afiliadoResult = null;
         try {
             String strQuery = "FROM AsegAfiliados p "
@@ -550,11 +547,10 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
     }
 
     @Override
-    public ReporteEncuesta016 reporte016(String id) {
+    public ReporteEncuesta016 reporte016(String id) throws Exception{
         ReporteEncuesta016 reporte = new ReporteEncuesta016();
         Connection dbConnection = null;
-        try {
-            
+        try {            
             String strQuery = "SELECT "
                         +  "en.primer_nombre AS nombre, "
                         +  "en.primer_apellido AS primer_apellido, "
@@ -577,12 +573,10 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                         +  "INNER JOIN intra_savia.aseg_afiliados af ON en.aseg_afiliados_id = af.id "
                         +  "INNER JOIN intra_savia.ubicaciones ub ON af.afiliacion_ubicaciones_id = ub.id "
                         +  "WHERE en.aseg_afiliados_id = "+id+" "
-                        +  "LIMIT 1; ";
-            
+                        +  "LIMIT 1; ";            
             dbConnection = getConnection();
             PreparedStatement preparedStatement = dbConnection.prepareStatement(strQuery);
             ResultSet resultSet = preparedStatement.executeQuery();
-
             while(resultSet.next()){
                 reporte.setId(id);
                 String nombreCompleto = resultSet.getString("nombre") + " "
@@ -603,8 +597,6 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                 reporte.setBlnRespuesta4(resultSet.getBoolean("p4"));
                 reporte.setBlnRespuesta5(resultSet.getBoolean("p5"));
             }
-            
-            
         } catch (NoResultException e) {
             reporte = new ReporteEncuesta016();
         } catch (Exception e) {
@@ -615,7 +607,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                 try {
                     dbConnection.close();
                 } catch (SQLException ex) {
-                    Logger.getLogger(AfiliadoServicio.class.getName()).log(Level.SEVERE, null, ex);
+                    
                 }
             }
             
