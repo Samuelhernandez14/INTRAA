@@ -446,7 +446,7 @@ public final class CmFacturaGlosaBean extends Url {
         BigDecimal porcentajeIPS =  respuestaGlosa.getPorcentajeAceptadoIps() == null ? 
                                     new BigDecimal("0") : respuestaGlosa.getPorcentajeAceptadoIps() ;
         BigDecimal porcentajeEPS =  respuestaGlosa.getPorcentajePagadoEps() == null ? 
-                                    new BigDecimal("0") : respuestaGlosa.getPorcentajePagadoEps() ;;
+                                    new BigDecimal("0") : respuestaGlosa.getPorcentajePagadoEps() ;
         BigDecimal valorSumaReponder  =  new BigDecimal("0");
       
          if( valorIPS == null && valorEPS == null){
@@ -778,24 +778,26 @@ public final class CmFacturaGlosaBean extends Url {
     
      public void onRowEdit(RowEditEvent event ){
         CmDetalle detalle = (CmDetalle) event.getObject();
-        if( detalle.getValorPagadoEPS() != null && 
-            detalle.getValorPagadoEPS().compareTo(new BigDecimal("0")) >= 0){
+        if( detalle.getValorPagadoEPS() != null  && 
+            detalle.getValorPagadoEPS().compareTo(new BigDecimal("0")) > 0){
                 conversionPorcentajeRow(detalle, 1);
         }
         if( detalle.getValorAceptadoIPS() != null && 
-            detalle.getValorAceptadoIPS().compareTo(new BigDecimal("0")) >= 0){
+            detalle.getValorAceptadoIPS().compareTo(new BigDecimal("0")) > 0){
                 conversionPorcentajeRow(detalle, 2);
         }
-        
-        if( detalle.getValorPagadoEPS() == null &&
-            ( detalle.getPorcentajePagadoEPS() != null &&
-              detalle.getPorcentajePagadoEPS().compareTo(new BigDecimal("0")) >= 0)){
+ 
+        if( detalle.getValorPagadoEPS() == null || 
+                detalle.getValorPagadoEPS().compareTo(BigDecimal.ZERO) == 0 &&
+              ( detalle.getPorcentajePagadoEPS() != null &&
+                detalle.getPorcentajePagadoEPS().compareTo(new BigDecimal("0")) > 0)){
                 conversionValorRow(detalle, 1);
         }
         
-        if( detalle.getValorAceptadoIPS()== null && 
+        if( detalle.getValorAceptadoIPS()== null ||
+            detalle.getValorAceptadoIPS().compareTo(BigDecimal.ZERO) == 0 && 
             ( detalle.getPorcentajeAceptadoIPS() != null &&
-              detalle.getPorcentajeAceptadoIPS().compareTo(new BigDecimal("0")) >= 0)){
+              detalle.getPorcentajeAceptadoIPS().compareTo(new BigDecimal("0")) > 0)){
                 conversionValorRow(detalle, 2);
         }
         
@@ -904,15 +906,26 @@ public final class CmFacturaGlosaBean extends Url {
      
         if (!this.isError()) {
             for (CmDetalle detallesSeleccionado : registrosDetallesProcesar) {
-                respuestaDetalle.setValorAceptadoIpsPrecalculado(
-                        respuestaDetalle.getValorAceptadoIpsPrecalculado().
-                                add(detallesSeleccionado.getValorAceptadoIPS()).
-                                setScale(4, RoundingMode.HALF_UP)
-                );
-
+                
+                BigDecimal valorAceptadoIps = detallesSeleccionado.getValorAceptadoIPS() == null
+                        ? new BigDecimal(BigInteger.ZERO)
+                        : detallesSeleccionado.getValorAceptadoIPS();
                 BigDecimal valorPagadoEps = detallesSeleccionado.getValorPagadoEPS() == null
                         ? new BigDecimal(BigInteger.ZERO)
                         : detallesSeleccionado.getValorPagadoEPS();
+                BigDecimal valorFacturado = detallesSeleccionado.getValorFacturado() == null
+                        ? new BigDecimal(BigInteger.ZERO)
+                        : detallesSeleccionado.getValorFacturado();
+                BigDecimal valorPendienteActual = detallesSeleccionado.getValorPendienteActual() == null
+                        ? new BigDecimal(BigInteger.ZERO)
+                        : detallesSeleccionado.getValorPendienteActual();
+                
+                respuestaDetalle.setValorAceptadoIpsPrecalculado(
+                        respuestaDetalle.getValorAceptadoIpsPrecalculado().
+                                add(valorAceptadoIps).
+                                setScale(4, RoundingMode.HALF_UP)
+                );
+
                 respuestaDetalle.setValorPagadoEpsPrecalculado(
                         respuestaDetalle.getValorPagadoEpsPrecalculado().
                                 add(valorPagadoEps).
@@ -920,12 +933,12 @@ public final class CmFacturaGlosaBean extends Url {
                 );
                 respuestaDetalle.setValorFacturadoPrecalculado(
                         respuestaDetalle.getValorFacturadoPrecalculado().
-                                add(detallesSeleccionado.getValorFacturado()).
+                                add(valorFacturado).
                                 setScale(4, RoundingMode.HALF_UP)
                 );
                 respuestaDetalle.setValorPendienteActualPrecalculado(
                         respuestaDetalle.getValorPendienteActualPrecalculado().
-                                add(detallesSeleccionado.getValorPendienteActual()).
+                                add(valorPendienteActual).
                                 setScale(4, RoundingMode.HALF_UP)
                 );
 
