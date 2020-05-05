@@ -143,15 +143,15 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
         Map<Integer, permisosMap> permisosMap = new LinkedHashMap();
         try {
             String perfiles = "";
-            if (usuario.getListaRoles() != null && !usuario.getListaRoles().isEmpty()) {
-                for (UsuarioRol usuRol : usuario.getListaRoles()) {
-                    if (usuRol.getRol() != null && usuRol.getRol().getRolesPerfilesList() != null) {
-                        for (RolPerfil rolPerfil : usuRol.getRol().getRolesPerfilesList()) {
-                            perfiles += "," + rolPerfil.getPerfiles().getId();
-                        }
-                    }
-                }
-            }
+//            if (usuario.getListaRoles() != null && !usuario.getListaRoles().isEmpty()) {
+//                for (UsuarioRol usuRol : usuario.getListaRoles()) {
+//                    if (usuRol.getRol() != null && usuRol.getRol().getRolesPerfilesList() != null) {
+//                        for (RolPerfil rolPerfil : usuRol.getRol().getRolesPerfilesList()) {
+//                            perfiles += "," + rolPerfil.getPerfiles().getId();
+//                        }
+//                    }
+//                }
+//            }
             if (usuario.getRol() != null && usuario.getRol().getRolesPerfilesList() != null) {
                 for (RolPerfil rolPerfil : usuario.getRol().getRolesPerfilesList()) {
                     perfiles += "," + rolPerfil.getPerfiles().getId();
@@ -230,15 +230,15 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
         Map<Integer, permisosMap> permisosMap = new LinkedHashMap();
         try {
             String perfiles = "";
-            if (usuario.getListaRoles() != null && !usuario.getListaRoles().isEmpty()) {
-                for (UsuarioRol usuRol : usuario.getListaRoles()) {
-                    if (usuRol.getRol() != null && usuRol.getRol().getRolesPerfilesList() != null) {
-                        for (RolPerfil rolPerfil : usuRol.getRol().getRolesPerfilesList()) {
-                            perfiles += "," + rolPerfil.getPerfiles().getId();
-                        }
-                    }
-                }
-            }
+//            if (usuario.getListaRoles() != null && !usuario.getListaRoles().isEmpty()) {
+//                for (UsuarioRol usuRol : usuario.getListaRoles()) {
+//                    if (usuRol.getRol() != null && usuRol.getRol().getRolesPerfilesList() != null) {
+//                        for (RolPerfil rolPerfil : usuRol.getRol().getRolesPerfilesList()) {
+//                            perfiles += "," + rolPerfil.getPerfiles().getId();
+//                        }
+//                    }
+//                }
+//            }
             if (usuario.getRol() != null && usuario.getRol().getRolesPerfilesList() != null) {
                 for (RolPerfil rolPerfil : usuario.getRol().getRolesPerfilesList()) {
                     perfiles += "," + rolPerfil.getPerfiles().getId();
