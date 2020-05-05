@@ -36,7 +36,7 @@ public class RolBean extends Url{
     private List<Rol> registros;
     private LazyDataModel<Rol> lazyRol;
     private List<Perfil> perfilesList;
-    private List<Integer> selectedPerfiles = new ArrayList<Integer>();;
+    private List<Integer> selectedPerfiles = new ArrayList();
     private List<Maestro> maestros;
 
     public RolBean() {
@@ -101,15 +101,14 @@ public class RolBean extends Url{
     }
 
     public void setObjeto(Rol objeto) {
-        selectedPerfiles = new ArrayList<Integer>();
+        selectedPerfiles = new ArrayList();
         if(objeto != null && objeto.getRolesPerfilesList() != null && objeto.getRolesPerfilesList().size() > 0){
             for (RolPerfil perfil : objeto.getRolesPerfilesList()) {
                 selectedPerfiles.add(perfil.getPerfiles().getId());
             }
         }
         this.objeto = objeto;
-    }
-    
+    }    
 
     public List<Rol> getRegistros() {
         return registros;
@@ -149,7 +148,6 @@ public class RolBean extends Url{
     public void setSelectedPerfiles(List<Integer> selectedPerfiles) {
         this.selectedPerfiles = selectedPerfiles;
     }
-
     
     public void listar(){
         super.setAccion(ACCION_LISTAR);
@@ -240,4 +238,5 @@ public class RolBean extends Url{
         }
         generarMensajes();        
     }
+    
 }

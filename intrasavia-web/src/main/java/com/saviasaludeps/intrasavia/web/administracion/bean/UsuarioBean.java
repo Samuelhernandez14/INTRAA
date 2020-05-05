@@ -10,6 +10,7 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
 import com.saviasaludeps.intrasavia.dominio.administracion.Rol;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
+import com.saviasaludeps.intrasavia.dominio.administracion.UsuarioRol;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.UsuarioServicioImpl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.List;
@@ -18,13 +19,14 @@ import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import org.primefaces.context.RequestContext;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.UsuarioServicioIface;
+import java.util.ArrayList;
 import java.util.Map;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 
 /**
  *
- * @author rpalacic (SystemTech Integral)
+ * @author rpalacic SaviaSalud EPS
  */
 @ManagedBean
 @ViewScoped
@@ -34,6 +36,10 @@ public class UsuarioBean extends Url{
     private Usuario objeto;
     private List<Usuario> registros;
     private LazyDataModel<Usuario> lazyUsuario;
+    
+    private List<Rol> listaRoles;
+    private List<Integer> seleccionRoles = new ArrayList();
+    
     
     private List<Perfil> perfilesList;
     private List<Rol> rolesList;
@@ -78,7 +84,6 @@ public class UsuarioBean extends Url{
                     }
                     return null;
                 }
-
             };
         }
     }
@@ -102,6 +107,12 @@ public class UsuarioBean extends Url{
     }
 
     public void setObjeto(Usuario objeto) {
+        seleccionRoles = new ArrayList();
+        if(objeto != null && objeto.getListaRoles() != null && objeto.getListaRoles().size() > 0){
+            for (UsuarioRol rol : objeto.getListaRoles()) {
+                seleccionRoles.add(rol.getRol().getId());
+            }
+        }
         this.objeto = objeto;
     }
 
@@ -119,6 +130,22 @@ public class UsuarioBean extends Url{
 
     public void setLazyUsuario(LazyDataModel<Usuario> lazyUsuario) {
         this.lazyUsuario = lazyUsuario;
+    }
+
+    public List<Rol> getListaRoles() {
+        return listaRoles;
+    }
+
+    public void setListaRoles(List<Rol> listaRoles) {
+        this.listaRoles = listaRoles;
+    }
+
+    public List<Integer> getSeleccionRoles() {
+        return seleccionRoles;
+    }
+
+    public void setSeleccionRoles(List<Integer> seleccionRoles) {
+        this.seleccionRoles = seleccionRoles;
     }
 
     public List<Perfil> getPerfilesList() {

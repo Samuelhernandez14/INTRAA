@@ -23,9 +23,12 @@ import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicio
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_1;
 import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -43,6 +46,8 @@ import java.util.regex.Pattern;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import javax.faces.context.ExternalContext;
+import javax.faces.context.FacesContext;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JRParameter;
 import net.sf.jasperreports.engine.JasperRunManager;
@@ -85,7 +90,7 @@ public class AfiliadosBean extends Url {
 
     public final static String ZONA_URBANA = "U";
     public final static String ZONA_RURAL = "R";
-    
+
     public final static String IDENTIFICADOR_DIVIPOLA_POR_DEFECTO = "05001";
 
     public final static String TIPO_AFILIADO_BENEFICIARIO = "102";
@@ -170,21 +175,21 @@ public class AfiliadosBean extends Url {
 
     private List<AsegRegistroNovedad> listaHistorialNovedad;
     private LazyDataModel<AsegRegistroNovedad> lazyHistorial;
-    
+
     // Objetos carga de archivos
     //private List<UploadedFile> listArchivo;
     private UploadedFile archivo;
     private List<AsegAdjunto> listaArchivos;
     private int tipoArchivo;
     private Date fechaNovedad;
-    
+
 //    private List<AsegRadicadoNovedad> listaRadicadoAfiliado;
     private AsegRadicadoNovedad objetoRadicado;
-    
+
     //Objetos reporte 016
     private ReporteEncuesta016 reporte;
     private List<ReporteEncuesta016> listaReporte016;
-           
+
     public AfiliadosBean() {
         fechaActual = new Date();
         this.objeto = new AsegAfiliado();
@@ -193,7 +198,7 @@ public class AfiliadosBean extends Url {
         this.prestadorSedeConsulta = new CntPrestadorSede();
         ListaEncuestaAfiliado = new ArrayList<>();
         listaGrupoFamiliarAfiliado = new ArrayList<AsegAfiliado>();
-        listaPortabilidadAfiliado= new ArrayList<AsegPortabilidad>();
+        listaPortabilidadAfiliado = new ArrayList<AsegPortabilidad>();
         this.objetoRadicado = new AsegRadicadoNovedad();
 //        listaRadicadoAfiliado = new ArrayList<>();
         listaArchivos = new ArrayList<>();
@@ -436,7 +441,7 @@ public class AfiliadosBean extends Url {
     }
 
     public void crear() {
-        
+
         super.setAccion(ACCION_CREAR);
         getAfiliadosServicio().Accion(this);
         marcarBeneficiario();
@@ -622,7 +627,7 @@ public class AfiliadosBean extends Url {
         RequestContext.getCurrentInstance().reset("frmDireccion");// validar
     }
 
-    private void cambiarEstadoCamposSinDireccion(boolean tipoHabilitacion){
+    private void cambiarEstadoCamposSinDireccion(boolean tipoHabilitacion) {
 
         setEstaHabilitadoCampo(tipoHabilitacion);
     }
@@ -668,11 +673,11 @@ public class AfiliadosBean extends Url {
             return campo;
         }
     }
-    
+
     public boolean isEstaHabilitadoCampo() {
         return estaHabilitadoCampo;
     }
-    
+
     public void setEstaHabilitadoCampo(boolean estaHabilitadoCampo) {
         this.estaHabilitadoCampo = estaHabilitadoCampo;
     }
@@ -811,135 +816,135 @@ public class AfiliadosBean extends Url {
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar7");
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar8");
     }
-    
+
     public List<Ubicacion> getUbicaciones() {
         return ubicaciones;
     }
-    
+
     public void setUbicaciones(List<Ubicacion> ubicaciones) {
         this.ubicaciones = ubicaciones;
     }
-    
+
     public HashMap<Integer, Ubicacion> getUbicacionesRecursiva() {
         return ubicacionesRecursiva;
     }
-    
+
     public void setUbicacionesRecursiva(HashMap<Integer, Ubicacion> ubicacionesRecursiva) {
         this.ubicacionesRecursiva = ubicacionesRecursiva;
     }
-    
+
     public List<Maestro> getListaGrupoPoblacional() {
         return listaGrupoPoblacional;
     }
-    
+
     public void setListaGrupoPoblacional(List<Maestro> listaGrupoPoblacional) {
         this.listaGrupoPoblacional = listaGrupoPoblacional;
     }
-    
+
     public HashMap<Integer, Maestro> getHashGrupoPoblacional() {
         return hashGrupoPoblacional;
     }
-    
+
     public void setHashGrupoPoblacional(HashMap<Integer, Maestro> hashGrupoPoblacional) {
         this.hashGrupoPoblacional = hashGrupoPoblacional;
     }
-    
+
     public List<Maestro> getListaCausaNovedad() {
         return listaCausaNovedad;
     }
-    
+
     public void setListaCausaNovedad(List<Maestro> listaCausaNovedad) {
         this.listaCausaNovedad = listaCausaNovedad;
     }
-    
+
     public HashMap<Integer, Maestro> getHashCausaNovedad() {
         return hashCausaNovedad;
     }
-    
+
     public void setHashCausaNovedad(HashMap<Integer, Maestro> hashCausaNovedad) {
         this.hashCausaNovedad = hashCausaNovedad;
     }
-    
+
     public List<Maestro> getListaCajaCompensacion() {
         return listaCajaCompensacion;
     }
-    
+
     public void setListaCajaCompensacion(List<Maestro> listaCajaCompensacion) {
         this.listaCajaCompensacion = listaCajaCompensacion;
     }
-    
+
     public HashMap<Integer, Maestro> getHashCajaCompensacion() {
         return hashCajaCompensacion;
     }
-    
+
     public void setHashCajaCompensacion(HashMap<Integer, Maestro> hashCajaCompensacion) {
         this.hashCajaCompensacion = hashCajaCompensacion;
     }
-    
+
     public List<Maestro> getListaARL() {
         return listaARL;
     }
-    
+
     public void setListaARL(List<Maestro> listaARL) {
         this.listaARL = listaARL;
     }
-    
+
     public HashMap<Integer, Maestro> getHashARL() {
         return hashARL;
     }
-    
+
     public void setHashARL(HashMap<Integer, Maestro> hashARL) {
         this.hashARL = hashARL;
     }
-    
+
     public List<Maestro> getListaAFP() {
         return listaAFP;
     }
-    
+
     public void setListaAFP(List<Maestro> listaAFP) {
         this.listaAFP = listaAFP;
     }
-    
+
     public HashMap<Integer, Maestro> getHashAFP() {
         return hashAFP;
     }
-    
+
     public void setHashAFP(HashMap<Integer, Maestro> hashAFP) {
         this.hashAFP = hashAFP;
     }
-    
+
     public List<Maestro> getListaActividadEconomica() {
         return listaActividadEconomica;
     }
-    
+
     public void setListaActividadEconomica(List<Maestro> listaActividadEconomica) {
         this.listaActividadEconomica = listaActividadEconomica;
     }
-    
+
     public HashMap<Integer, Maestro> getHashActividadEconomica() {
         return hashActividadEconomica;
     }
-    
+
     public void setHashActividadEconomica(HashMap<Integer, Maestro> hashActividadEconomica) {
         this.hashActividadEconomica = hashActividadEconomica;
     }
-    
+
     public List<CntPrestadorSede> getListaPrestadoresSedes() {
         return listaPrestadoresSedes;
     }
-    
+
     public void setListaPrestadoresSedes(List<CntPrestadorSede> listaPrestadoresSedes) {
         this.listaPrestadoresSedes = listaPrestadoresSedes;
     }
-    
+
     public HashMap<String, CntPrestadorSede> getHashPrestadoresSedes() {
         return hashPrestadoresSedes;
     }
-    
+
     public void setHashPrestadoresSedes(HashMap<String, CntPrestadorSede> hashPrestadoresSedes) {
         this.hashPrestadoresSedes = hashPrestadoresSedes;
     }
-    
+
     public String getEstadoCivil(String valor) {
         String equivalente;
         switch (valor) {
@@ -973,7 +978,7 @@ public class AfiliadosBean extends Url {
         }
         return equivalente;
     }
-    
+
     public String getTipoAfiliado(String valor) {
         String equivalente;
         switch (valor) {
@@ -989,7 +994,7 @@ public class AfiliadosBean extends Url {
         }
         return equivalente;
     }
-    
+
     public String getZona(String valor) {
         String equivalente;
         switch (valor) {
@@ -1005,7 +1010,7 @@ public class AfiliadosBean extends Url {
         }
         return equivalente;
     }
-    
+
     public String getGrupoEtnico(String valor) {
         String equivalente;
         switch (valor) {
@@ -1033,7 +1038,7 @@ public class AfiliadosBean extends Url {
         }
         return equivalente;
     }
-    
+
     public String getNivelSisben(String valor) {
         String equivalente;
         switch (valor) {
@@ -1055,7 +1060,7 @@ public class AfiliadosBean extends Url {
         }
         return equivalente;
     }
-    
+
     public String getTipoDiscapacidad(String valor) {
         String equivalente;
         switch (valor) {
@@ -1074,7 +1079,7 @@ public class AfiliadosBean extends Url {
         }
         return equivalente;
     }
-    
+
     public String getCategoriaIbc(String valor) {
         String equivalente;
         switch (valor) {
@@ -1093,7 +1098,7 @@ public class AfiliadosBean extends Url {
         }
         return equivalente;
     }
-    
+
     public String getModeloLiquidacion(String valor) {
         String equivalente;
         switch (valor) {
@@ -1109,7 +1114,7 @@ public class AfiliadosBean extends Url {
         }
         return equivalente;
     }
-    
+
     public String getParentescoCotizante(String valor) {
         String equivalente;
         switch (valor) {
@@ -1168,6 +1173,7 @@ public class AfiliadosBean extends Url {
 
     /**
      * Función para obtener el identificador del registro de EstadoAfiliación
+     *
      * @param id
      * @return
      */
@@ -1181,6 +1187,7 @@ public class AfiliadosBean extends Url {
 
     /**
      * Función para obtener el valor del registro de EstadoAfiliación
+     *
      * @param id
      * @return
      */
@@ -1191,75 +1198,75 @@ public class AfiliadosBean extends Url {
             return "";
         }
     }
-    
+
     public List<AsegAfiliado> getListaGrupoFamiliarAfiliado() {
         return listaGrupoFamiliarAfiliado;
     }
-    
+
     public void setListaGrupoFamiliarAfiliado(List<AsegAfiliado> listaGrupoFamiliarAfiliado) {
         this.listaGrupoFamiliarAfiliado = listaGrupoFamiliarAfiliado;
     }
-    
+
     public Ubicacion getUbicacionConsulta() {
         return ubicacionConsulta;
     }
-    
+
     public void setUbicacionConsulta(Ubicacion ubicacionConsulta) {
         this.ubicacionConsulta = ubicacionConsulta;
     }
-    
+
     public CntPrestadorSede getPrestadorSedeConsulta() {
         return prestadorSedeConsulta;
     }
-    
+
     public void setPrestadorSedeConsulta(CntPrestadorSede prestadorSedeConsulta) {
         this.prestadorSedeConsulta = prestadorSedeConsulta;
     }
-    
+
     public List<AsegPortabilidad> getListaPortabilidadAfiliado() {
         return listaPortabilidadAfiliado;
     }
-    
+
     public void setListaPortabilidadAfiliado(List<AsegPortabilidad> listaPortabilidadAfiliado) {
         this.listaPortabilidadAfiliado = listaPortabilidadAfiliado;
     }
-    
+
     public boolean isAfiliadoExistente() {
         return afiliadoExistente;
     }
-    
+
     public void setAfiliadoExistente(boolean afiliadoExistente) {
         this.afiliadoExistente = afiliadoExistente;
     }
-    
+
     public HashMap<String, Maestro> getHashValorEstadosAfiliacion() {
         return hashValorEstadosAfiliacion;
     }
-    
+
     public void setHashValorEstadosAfiliacion(HashMap<String, Maestro> hashValorEstadosAfiliacion) {
         this.hashValorEstadosAfiliacion = hashValorEstadosAfiliacion;
     }
-    
+
     public String getMensajeAfiliadoExistente() {
         return mensajeAfiliadoExistente;
     }
-    
+
     public void setMensajeAfiliadoExistente(String mensajeAfiliadoExistente) {
         this.mensajeAfiliadoExistente = mensajeAfiliadoExistente;
     }
-    
+
     public List<AsegTabulacionEncuesta> getListaEncuestaAfiliado() {
         return ListaEncuestaAfiliado;
     }
-    
+
     public void setListaEncuestaAfiliado(List<AsegTabulacionEncuesta> ListaEncuestaAfiliado) {
         this.ListaEncuestaAfiliado = ListaEncuestaAfiliado;
     }
-    
+
     public List<AsegEncuestaPregunta> getListaPreguntasEncuesta() {
         return listaPreguntasEncuesta;
     }
-    
+
     public void setListaPreguntasEncuesta(List<AsegEncuestaPregunta> listaPreguntasEncuesta) {
         this.listaPreguntasEncuesta = listaPreguntasEncuesta;
     }
@@ -1280,7 +1287,8 @@ public class AfiliadosBean extends Url {
     /**
      * Función para validar el tipo afiliado Beneficiario y su relación no los
      * otros datos necesarios
-     * @return 
+     *
+     * @return
      */
     public String validarTipoAfiliadoBeneficiario() {
         String mensaje;
@@ -1651,50 +1659,49 @@ public class AfiliadosBean extends Url {
         return mensaje;
     }
 
-    
     public String validarMunicipioAfiliacion() {
         String mensaje = "";
-        if (this.objeto.getAfiliacionUbicacion() == null ) {
-           mensaje = "Municipio Afiliación: Este campo es obligatorio";
+        if (this.objeto.getAfiliacionUbicacion() == null) {
+            mensaje = "Municipio Afiliación: Este campo es obligatorio";
         }
-        
+
         return mensaje;
     }
-    
+
     public String validarDireccion() {
         String mensaje;
-        if (!(this.objeto.getDireccionResidencia() == null) &&
-                !this.objeto.getDireccionResidencia().trim().equals("")) {
-           mensaje = "";
+        if (!(this.objeto.getDireccionResidencia() == null)
+                && !this.objeto.getDireccionResidencia().trim().equals("")) {
+            mensaje = "";
         } else {
             mensaje = "Dirección: Este campo es obligatorio.";
         }
-        
+
         return mensaje;
     }
-    
+
     public String validarEmailCorrecto() {
         String mensaje = "";
         Pattern pattern = Pattern
-				.compile("^[_A-Za-z0-9-\\+]+(\\.[_A-Za-z0-9-]+)*@"
-						+ "[A-Za-z0-9-]+(\\.[A-Za-z0-9]+)*(\\.[A-Za-z]{2,})$");
+                .compile("^[_A-Za-z0-9-\\+]+(\\.[_A-Za-z0-9-]+)*@"
+                        + "[A-Za-z0-9-]+(\\.[A-Za-z0-9]+)*(\\.[A-Za-z]{2,})$");
         Matcher mather = pattern.matcher(this.objeto.getEmail());
-        if(this.objeto.getEmail() != null &&
-                !this.objeto.getEmail().trim().equals("") &&
-                mather.find()) {
+        if (this.objeto.getEmail() != null
+                && !this.objeto.getEmail().trim().equals("")
+                && mather.find()) {
             mensaje = "";
-        
-        }else if (this.objeto.getEmail() != null &&
-                !this.objeto.getEmail().trim().equals("")) {
+
+        } else if (this.objeto.getEmail() != null
+                && !this.objeto.getEmail().trim().equals("")) {
             mensaje = "Email: Debe ingresarse un email válido.";
         }
-        
+
         return mensaje;
     }
-    
-   
+
     /**
      * Calcular fecha en la que se cumplio el cumpleaños 18
+     *
      * @param anio
      * @param fecha
      * @return
@@ -1735,47 +1742,47 @@ public class AfiliadosBean extends Url {
         }
         return years;
     }
-    
+
     public boolean isAfiliadoCFExistente() {
         return afiliadoCFExistente;
     }
-    
+
     public void setAfiliadoCFExistente(boolean afiliadoCFExistente) {
         this.afiliadoCFExistente = afiliadoCFExistente;
     }
-    
+
     public String getMensajeAfiliadoCFExistente() {
         return mensajeAfiliadoCFExistente;
     }
-    
+
     public void setMensajeAfiliadoCFExistente(String mensajeAfiliadoCFExistente) {
         this.mensajeAfiliadoCFExistente = mensajeAfiliadoCFExistente;
     }
-    
+
     public Date getFechaActual() {
         return fechaActual;
     }
-    
+
     public void setFechaActual(Date fechaActual) {
         this.fechaActual = fechaActual;
     }
-    
+
     public List<AsegRegistroNovedad> getListaHistorialNovedad() {
         return listaHistorialNovedad;
     }
-    
+
     public void setListaHistorialNovedad(List<AsegRegistroNovedad> listaHistorialNovedad) {
         this.listaHistorialNovedad = listaHistorialNovedad;
     }
-    
+
     public LazyDataModel<AsegRegistroNovedad> getLazyHistorial() {
         return lazyHistorial;
     }
-    
+
     public void setLazyHistorial(LazyDataModel<AsegRegistroNovedad> lazyHistorial) {
         this.lazyHistorial = lazyHistorial;
     }
-    
+
     public void marcarBeneficiario() {
         beneficiario = !(this.objeto.getTipoBeneficiario() != null && this.objeto.getTipoBeneficiario().equals("102"));
     }
@@ -1800,7 +1807,7 @@ public class AfiliadosBean extends Url {
         }
         procesoFinal();
     }
-    
+
     public void crearAdjunto() {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_CREAR);
@@ -1832,7 +1839,7 @@ public class AfiliadosBean extends Url {
         }
         procesoFinal();
     }
-    
+
     public void cargarAdjunto(FileUploadEvent event) throws IOException {
         try {
             AsegAdjunto adjuntoDocumento = new AsegAdjunto();
@@ -1843,10 +1850,47 @@ public class AfiliadosBean extends Url {
             String extension = nombreAdjunto.substring(indiceExtension, nombreAdjunto.length());
             adjuntoDocumento.setObservacion(nombreAdjunto);
             adjuntoDocumento.setExtensionAdjunto(extension);
+            adjuntoDocumento.setNombreArchivo(nombreAdjunto);
             setAdjunto(adjuntoDocumento);
         } catch (IOException ex) {
             Logger.getLogger(AfiliadosBean.class.getName()).log(Level.SEVERE, null, ex);
         }
+    }
+    
+    public void descargarAdjunto(AsegAdjunto adjunto) {
+        String rutaCompleta = adjunto.getRuta() + adjunto.getArchivo();
+        try {
+            File file = new File(rutaCompleta);
+            byte[] exportContent = new byte[(int) file.length()];
+            FileInputStream fis = new FileInputStream(file);
+            fis.read(exportContent);
+            int i = rutaCompleta.lastIndexOf(".");
+            String ext = rutaCompleta.substring(i, rutaCompleta.length());
+            FacesContext fc = FacesContext.getCurrentInstance();
+            ExternalContext ec = fc.getExternalContext();
+            ec.responseReset();
+            ec.setResponseContentLength(exportContent.length);
+            String attachmentName = "attachment; filename=\"" + adjunto.getNombreArchivo()+ "\"";
+            ec.setResponseHeader("Content-Disposition", attachmentName);
+            if (ext.equalsIgnoreCase(".pdf")) {
+                ec.setResponseContentType("application/pdf");
+            } else if (ext.equalsIgnoreCase(".jpg")) {
+                ec.setResponseContentType("image/jpg");
+            } else if (ext.equalsIgnoreCase(".jpeg")) {
+                ec.setResponseContentType("image/jpeg");
+            } else if (ext.equalsIgnoreCase(".png")) {
+                ec.setResponseContentType("image/png");
+            } else {
+                throw new Exception();
+            }
+            OutputStream output = ec.getResponseOutputStream();
+            output.write(exportContent);
+            output.close();
+            fc.responseComplete();
+        } catch (Exception e) {
+            this.addError("Ocurrio un error al intentar descargar el archivo");
+        }
+        procesoFinal();
     }
 
     public StreamedContent descargarAdjunto(int id) throws FileNotFoundException {
@@ -1859,7 +1903,7 @@ public class AfiliadosBean extends Url {
             getAdjunto().setNombreArchivo(getAdjunto().getNombreArchivo() + ".pdf");
         }
         try {
-            Path path = Paths.get(getAdjunto().getRuta());
+            Path path = Paths.get(getAdjunto().getRuta()+getAdjunto().getArchivo());
             byte[] bytes = Files.readAllBytes(path);
             InputStream stream = new ByteArrayInputStream(bytes);
             stream.mark(0); //remember to this position!
@@ -1870,35 +1914,35 @@ public class AfiliadosBean extends Url {
         }
         return streamedContent;
     }
-    
+
     public void setArchivo(UploadedFile archivo) {
         this.archivo = archivo;
     }
-    
+
     public List<AsegAdjunto> getListaArchivos() {
         return listaArchivos;
     }
-    
+
     public void setListaArchivos(List<AsegAdjunto> listaArchivos) {
         this.listaArchivos = listaArchivos;
     }
-    
+
     public int getTipoArchivo() {
         return tipoArchivo;
     }
-    
+
     public void setTipoArchivo(int tipoArchivo) {
         this.tipoArchivo = tipoArchivo;
     }
-    
+
     public Date getFechaNovedad() {
         return fechaNovedad;
     }
-    
+
     public void setFechaNovedad(Date fechaNovedad) {
         this.fechaNovedad = fechaNovedad;
     }
-    
+
 //    public List<AsegRadicadoNovedad> getListaRadicadoAfiliado() {
 //        return listaRadicadoAfiliado;
 //    }
@@ -1906,11 +1950,10 @@ public class AfiliadosBean extends Url {
 //    public void setListaRadicadoAfiliado(List<AsegRadicadoNovedad> listaRadicadoAfiliado) {
 //        this.listaRadicadoAfiliado = listaRadicadoAfiliado;
 //    }
-    
     public AsegRadicadoNovedad getObjetoRadicado() {
         return objetoRadicado;
     }
-    
+
     public void setObjetoRadicado(AsegRadicadoNovedad objetoRadicado) {
         this.objetoRadicado = objetoRadicado;
     }
@@ -1930,7 +1973,7 @@ public class AfiliadosBean extends Url {
     public void setListaReporte016(List<ReporteEncuesta016> listaReporte016) {
         this.listaReporte016 = listaReporte016;
     }
-    
+
     public StreamedContent generarReporte016(String id) {
         StreamedContent streamedContent2;
         try {
@@ -1938,16 +1981,16 @@ public class AfiliadosBean extends Url {
             super.setAccion(ACCION_ADICIONAL_3);
             getAfiliadosServicio().Accion(this);
             listaReporte016 = new ArrayList();
-            listaReporte016.add(getReporte());            
+            listaReporte016.add(getReporte());
             //Estrucutra de JasperReport
             InputStream is = getClass().getResourceAsStream("/reportes/encuesta_derechos_deberes.jasper");
-            JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReporte016);            
+            JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReporte016);
             Map parameters = new HashMap();
-            parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO"));            
+            parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO"));
             byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, beanColDataSource);
             InputStream stream = new ByteArrayInputStream(bytes);
             stream.mark(0); //remember to this position!
-            streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");            
+            streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");
         } catch (JRException ex) {
             streamedContent2 = null;
             System.out.println("Error Stream: " + ex.toString() + ex.getMessage());

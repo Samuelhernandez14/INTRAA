@@ -155,6 +155,7 @@ public class AdjuntoServicio extends GenericoServicio implements AdjuntoRemoto {
         per.setNombreArchivo(obj.getNombreArchivo());
         per.setTipoArchivo(obj.getTipoArchivo());
         per.setRuta(obj.getRuta());
+        per.setArchivo(obj.getArchivo());
         per.setObservacion(obj.getObservacion());
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setFechaHoraCrea(obj.getFechaHoraCrea());

@@ -178,7 +178,7 @@ public class RolServicio extends GenericoServicio implements RolRemoto {
                 perfilEntity.setPerfilesId(new Perfiles(rolPerfil.getPerfiles().getId()));
                 roles.getRolesPerfilesList().add(perfilEntity);
             }
-            Query q = getEntityManager().createQuery("delete RolesPerfiles where rolesId =" + roles.getId());
+            Query q = getEntityManager().createQuery("DELETE RolesPerfiles WHERE rolesId = " + roles.getId());
             q.executeUpdate();
             getEntityManager().merge(roles);
         } catch (NoResultException e) {
@@ -255,9 +255,9 @@ public class RolServicio extends GenericoServicio implements RolRemoto {
     @Override
     public List<Rol> consultarTodos() throws Exception{
         List<Rol> listResult = new ArrayList();
-        String strQuery = "FROM Roles where activo = true";
+        String strQuery = "FROM Roles WHERE activo = true";
         try{
-            javax.persistence.Query query = getEntityManager().createQuery(strQuery);
+            Query query = getEntityManager().createQuery(strQuery);
             List<Roles> list = query.getResultList();
             for (Roles obj : list) {
                 listResult.add(castEntidadNegocioLista(obj));
@@ -278,7 +278,7 @@ public class RolServicio extends GenericoServicio implements RolRemoto {
         obj.setNombre(ent.getNombre());
         obj.setDescripcion(ent.getDescripcion());
         obj.setActivo(ent.getActivo());
-        obj.setFechaHoraCrea(ent.getFechaHoraCrea());
+        //Perfiles
         obj.setRolesPerfilesList(new ArrayList<>());
         for (RolesPerfiles rolPerfil : ent.getRolesPerfilesList()) {
             RolPerfil perfilEntity = new RolPerfil();

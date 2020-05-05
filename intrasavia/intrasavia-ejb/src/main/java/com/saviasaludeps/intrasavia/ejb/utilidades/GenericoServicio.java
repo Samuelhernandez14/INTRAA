@@ -41,7 +41,7 @@ public class GenericoServicio {
     public Connection getConnection() throws java.lang.Exception{
         Connection dbConnection = null;
         try {
-            DataSource data = (DataSource) getEntityManager().getEntityManagerFactory().getProperties().get( "javax.persistence.jtaDataSource" );
+            DataSource data = (DataSource) getEntityManager().getEntityManagerFactory().getProperties().get( "javax.persistence.jpaDataSource" );
             dbConnection = (Connection) data.getConnection();
         } catch (SQLException e) {
              Exception("Error obtener conexion sql de GenericoServicio : ", e);
