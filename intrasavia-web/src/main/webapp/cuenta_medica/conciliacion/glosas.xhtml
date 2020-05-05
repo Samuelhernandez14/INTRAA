@@ -732,6 +732,7 @@
                                         </f:facet>
                                         <f:facet name="input">
                                             <p:inputText  value="#{obj.valorAceptadoIPS}" style="width:100%" 
+                                                          onkeypress="if (event.keyCode === 13) { return false; }"
                                                           validatorMessage="Ingreso solo números positivos"
                                                           converterMessage="Ingrese números positivos y decimales separados por punto, hasta 4 decimales Ej:12.9876">
                                                     <f:validateLongRange minimum="0"  />   
@@ -748,7 +749,8 @@
                                             </h:outputText>
                                         </f:facet>
                                         <f:facet name="input">
-                                             <p:inputNumber minValue="0" decimalPlaces="2" value="#{obj.porcentajeAceptadoIPS}" maxValue="100" symbol="%" symbolPosition="s"  ></p:inputNumber>
+                                             <p:inputNumber minValue="0" decimalPlaces="2" value="#{obj.porcentajeAceptadoIPS}" maxValue="100" symbol="%" symbolPosition="s" onkeypress="if (event.keyCode === 13) { return false; }"  >
+                                             </p:inputNumber>
                                         </f:facet>
                                     </p:cellEditor>
                                  </p:column> 
@@ -773,13 +775,27 @@
                         </p:panel>
                          
                         <p:panel id="pDatosRespuesta" header="Aplicación Valor Masivo" style="margin-bottom:10px;">                          
-                            <p:panelGrid id="panelFormularioCalculoRespuestas" style="width:100%;margin:10px 0px;">
+                            <p:panelGrid id="panelFormularioCalculoRespuestas" style="width:100%;margin:10px 0px;">                            
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Sumatoria pagado EPS items seleccionados "  />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="$ "  />
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Sumatoria aceptado IPS items seleccionados"  />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="$"  />
+                                    </p:column>
+                                </p:row>  
                               <p:row>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Valor pagado EPS"  />
                                     </p:column>
                                     <p:column>
-                                        <p:inputNumber  id="valorPagadoEps" value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorPagadoEps}" decimalPlaces="4" >  
+                                        <p:inputNumber  id="valorPagadoEps" minValue="0"  value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorPagadoEps}" decimalPlaces="4" >  
                                             <p:ajax event="blur" update="porcentajeEps"  listener="#{cmFacturaGlosaBean.conversionPorcentaje( 1 )}" /> 
                                         </p:inputNumber>    
                                     </p:column>
@@ -787,7 +803,7 @@
                                         <p:outputLabel value="Porcentaje pagado EPS"  />
                                     </p:column>
                                     <p:column>
-                                        <p:inputNumber  id="porcentajeEps" value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.porcentajePagadoEps}" maxValue="100" symbol="%" symbolPosition="s" >  
+                                        <p:inputNumber  id="porcentajeEps" minValue="0" decimalPlaces="2" value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.porcentajePagadoEps}" maxValue="100" symbol="%" symbolPosition="s" >  
                                             <p:ajax event="blur" update="valorPagadoEps" listener="#{cmFacturaGlosaBean.conversionValor( 1 )}" /> 
                                         </p:inputNumber> 
                                     </p:column>
@@ -797,7 +813,7 @@
                                         <p:outputLabel value="Valor aceptado IPS"  />
                                     </p:column>
                                     <p:column>
-                                        <p:inputNumber id="valorAceptadoIps" value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorAceptadoIps}" decimalPlaces="4" emptyValue="empty">  
+                                        <p:inputNumber id="valorAceptadoIps" minValue="0"  value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorAceptadoIps}" decimalPlaces="4" emptyValue="empty" >  
                                             <p:ajax event="blur"  update="porcentajeIps" listener="#{cmFacturaGlosaBean.conversionPorcentaje( 2 )}" /> 
                                         </p:inputNumber> 
                                     </p:column>
@@ -805,7 +821,7 @@
                                         <p:outputLabel value="Porcentaje aceptado IPS"  />
                                     </p:column>
                                     <p:column>
-                                        <p:inputNumber id="porcentajeIps" value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.porcentajeAceptadoIps}" maxValue="100" symbol="%" symbolPosition="s" emptyValue="empty">  
+                                        <p:inputNumber id="porcentajeIps" minValue="0" decimalPlaces="2" value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.porcentajeAceptadoIps}" maxValue="100" symbol="%" symbolPosition="s" emptyValue="empty">  
                                             <p:ajax event="blur" update="valorAceptadoIps"  listener="#{cmFacturaGlosaBean.conversionValor( 2 )}" /> 
                                         </p:inputNumber> 
                                     </p:column>
