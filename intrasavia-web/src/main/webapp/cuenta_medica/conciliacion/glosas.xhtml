@@ -497,8 +497,7 @@
                                     </p:column>
                                     <p:column>
                                         <h:outputText value="#{cmFacturaGlosaBean.objeto.numeroFacturado}"/>
-                                    </p:column>
-                                         
+                                    </p:column>     
                                 </p:row>
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
@@ -702,7 +701,9 @@
                                               <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                           </h:outputText>
                                         </f:facet>
-                                        <f:facet name="input"><p:inputText  value="#{obj.valorPagadoEPS}" style="width:100%"/></f:facet>
+                                        <f:facet name="input">
+                                            <p:inputText  value="#{obj.valorPagadoEPS}" style="width:100%" onkeypress="if (event.keyCode === 13) { return false; }"/>
+                                        </f:facet>
                                     </p:cellEditor>
                                 </p:column>
                                  <p:column  headerText="Porcentaje pagado EPS" sortBy="#{obj.porcentajePagadoEPS}">
@@ -713,7 +714,7 @@
                                             </h:outputText>
                                         </f:facet>
                                         <f:facet name="input">
-                                            <p:inputNumber value="#{obj.porcentajePagadoEPS}" maxValue="100" symbol="%" symbolPosition="s" ></p:inputNumber>
+                                            <p:inputNumber value="#{obj.porcentajePagadoEPS}" maxValue="100" symbol="%" symbolPosition="s" onkeypress="if (event.keyCode === 13) { return false; }" ></p:inputNumber>
                                         </f:facet>
                                     </p:cellEditor>
                                 </p:column>
@@ -725,7 +726,9 @@
                                               <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                            </h:outputText>
                                         </f:facet>
-                                        <f:facet name="input"><p:inputText  value="#{obj.valorAceptadoIPS}" style="width:100%"/></f:facet>
+                                        <f:facet name="input">
+                                            <p:inputText  value="#{obj.valorAceptadoIPS}" style="width:100%" onkeypress="if (event.keyCode === 13) { return false; }"/>
+                                        </f:facet>
                                     </p:cellEditor>
                                 </p:column>
                 
@@ -737,7 +740,7 @@
                                             </h:outputText>
                                         </f:facet>
                                         <f:facet name="input">
-                                             <p:inputNumber value="#{obj.porcentajeAceptadoIPS}" maxValue="100" symbol="%" symbolPosition="s" ></p:inputNumber>
+                                             <p:inputNumber value="#{obj.porcentajeAceptadoIPS}" maxValue="100" symbol="%" symbolPosition="s" onkeypress="if (event.keyCode === 13) { return false; }"></p:inputNumber>
                                         </f:facet>
                                     </p:cellEditor>
                                  </p:column> 
