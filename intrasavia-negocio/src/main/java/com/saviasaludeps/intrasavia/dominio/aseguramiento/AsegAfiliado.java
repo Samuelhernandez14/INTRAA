@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.dominio.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import java.math.BigInteger;
 import java.util.Date;
 import java.util.List;
 
@@ -18,7 +19,7 @@ public class AsegAfiliado extends Auditoria {
 
     private Integer id;
     private String idAfiliado;
-    private Integer serialBdua;
+    private BigInteger serialBdua;
     private boolean registroBdua;
     private String primerNombre;
     private String segundoNombre;
@@ -160,11 +161,11 @@ public class AsegAfiliado extends Auditoria {
         this.idAfiliado = idAfiliado;
     }
 
-    public Integer getSerialBdua() {
+    public BigInteger getSerialBdua() {
         return serialBdua;
     }
 
-    public void setSerialBdua(Integer serialBdua) {
+    public void setSerialBdua(BigInteger serialBdua) {
         this.serialBdua = serialBdua;
     }
 
