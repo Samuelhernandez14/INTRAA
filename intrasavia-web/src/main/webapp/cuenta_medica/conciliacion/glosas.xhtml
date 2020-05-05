@@ -774,7 +774,7 @@
                                 </p:column>
                             </p:dataTable>
                             <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                <p:commandButton value="Responder Glosas" process="@form" action="#{cmFacturaGlosaBean.verResponderGlosa(obj.id)}" />
+                                <p:commandButton value="Responder Glosas" process="@form" action="#{cmFacturaGlosaBean.responderGlosa( )}" immediate="true"/>
                             </h:panelGroup>
                         </p:panel>
                          
@@ -800,6 +800,26 @@
                                         </h:outputText>
                                     </p:column>
                                 </p:row>  
+                                 <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Sumatoria valor pagado items seleccionados"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorPagadoItemsSeleccionados}" 
+                                                      title="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorPagadoItemsSeleccionados}">
+                                            <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
+                                        </h:outputText>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Sumatoria pendientes actuales items seleccionados"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorPendienteActualItemsSeleccionados}" 
+                                                      title="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorPendienteActualItemsSeleccionados}">
+                                            <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
+                                        </h:outputText>
+                                    </p:column>
+                                </p:row> 
                               <p:row>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Valor pagado EPS"  />
@@ -870,7 +890,7 @@
                                 <p:row>
                                     <p:column style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center;">
-                                            <p:commandButton value="Salir" type="button" onclick="PF('dialogoGestionarGlosas').hide()" immediate="true"/>
+                                            <p:commandButton value="Salir" type="button" onclick="PF('dialogoGestionarGlosas').hide()"  actionListener="#{cmFacturaGlosaBean.cerrarVentanaGestionarGlosas( )}" immediate="true"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
