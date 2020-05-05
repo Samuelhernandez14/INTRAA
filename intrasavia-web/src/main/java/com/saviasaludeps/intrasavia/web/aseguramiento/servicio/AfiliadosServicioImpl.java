@@ -298,6 +298,13 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         try {
             String mensaje = "";
             // sección validaciones
+            
+            mensaje = bean.validarCambioEstadoAfiliado();
+            mostrarMensajeErrorPantalla(bean, mensaje);
+            
+            mensaje = bean.validarDiscapacidadTemporal();
+            mostrarMensajeErrorPantalla(bean, mensaje);
+            
             mensaje = bean.validarDireccion();
             mostrarMensajeErrorPantalla(bean, mensaje);
 
@@ -473,7 +480,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                 afiliadoResultado = getAfiliadoRemoto().consultar(bean.getObjeto().getMaeTipoDocumento(), bean.getObjeto().getNumeroDocumento());
                 if (afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0) {
                     //se encontró un afiliado
-                    bean.addError("Existe un afiliado registrado con los datos ingresados");
+                    //bean.addError("Existe un afiliado registrado con los datos ingresados");
                     bean.setMensajeAfiliadoExistente("Existe un afiliado registrado con los datos ingresados");
                     bean.setAfiliadoExistente(true);
                 } else {
@@ -482,7 +489,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                 }
 
             } catch (Exception ex) {
-                bean.addError(ex.getMessage());
+                //bean.addError(ex.getMessage());
                 bean.setMensajeAfiliadoExistente("");
                 bean.setAfiliadoExistente(false);
             }
@@ -507,7 +514,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                 }
 
             } catch (Exception ex) {
-                bean.addError(ex.getMessage());
+                //bean.addError(ex.getMessage());
                 bean.setMensajeAfiliadoCFExistente("");
                 bean.setAfiliadoCFExistente(false);
             }

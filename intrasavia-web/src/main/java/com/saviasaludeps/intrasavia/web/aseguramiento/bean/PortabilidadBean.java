@@ -485,7 +485,6 @@ public class PortabilidadBean extends Url {
      */
     public void cargarSedes() {
         this.setListaCntPrestadorSedes(new ArrayList());
-        getObjeto().getUbicacion().getId();
         if (objeto.getUbicacion() != null) {
             for (Ubicacion ubi : listaUbicaciones) {
                 if (objeto.getUbicacion().getId().intValue() == ubi.getId().intValue()) {

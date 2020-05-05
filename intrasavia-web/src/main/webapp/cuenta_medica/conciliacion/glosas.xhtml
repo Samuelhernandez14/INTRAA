@@ -374,8 +374,8 @@
                                      <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                     </h:outputText>
                                 </p:column>
-                                <p:column  headerText="Valor aceptado Ips" sortBy="#{obj.valorAceptadoIps}">
-                                    <h:outputText value="#{obj.valorAceptadoIps}" title="#{obj.valorAceptadoIps}">
+                                <p:column  headerText="Valor aceptado Ips" sortBy="#{obj.valorAceptadoIPS}">
+                                    <h:outputText value="#{obj.valorAceptadoIPS}" title="#{obj.valorAceptadoIPS}">
                                          <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                     </h:outputText>
                                     </p:column>
@@ -474,7 +474,8 @@
             </p:dialog>
            
             <p:dialog header="Ver Gestionar Glosas" id="dialogoGestionarGlosas" widgetVar="dialogoGestionarGlosas" appendTo="@(body)" modal="true"  width="100%" dynamic="true">    
-                <p:ajax event="open" listener="#{cmFacturaGlosaBean.mostrarFaceMensajeGeneral()}"/>
+                <p:ajax event="open" listener="#{cmFacturaGlosaBean.mostrarFaceMensajeGeneral()}" oncomplete="PF('tablaWidgetDetalles').filter();"/>
+                <p:ajax event="close" listener="#{cmFacturaGlosaBean.cerrarVentanaGestionarGlosas}" />
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmGestionarGlosas">
                         <p:panel id="pGlosasFactura" header="Factura" style="margin-bottom:10px;">
@@ -497,8 +498,7 @@
                                     </p:column>
                                     <p:column>
                                         <h:outputText value="#{cmFacturaGlosaBean.objeto.numeroFacturado}"/>
-                                    </p:column>
-                                         
+                                    </p:column>     
                                 </p:row>
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
@@ -584,6 +584,7 @@
                             </p:row>
                         </p:panelGrid>
                         <p:panel id="pDetalles" header="Servicios" style="margin-bottom:10px;">   
+                            <p:remoteCommand id="rcom" name="loadFilterTablaDetalles" process="@this" update="frmGestionarGlosas:tablaDetalles"  actionListener="#{cmFacturaGlosaBean.actualizarSumaValorePorFiltro}"/>                                
                             <p:dataTable var="obj" value="#{cmFacturaGlosaBean.registrosDetalles}" 
                                              paginator="false"                
                                              emptyMessage="No se encontraron registros"
@@ -598,10 +599,13 @@
                                              reflow="true"
                                              id="tablaDetalles"
                                              editable="true"
+                                             filteredValue="#{cmFacturaGlosaBean.registrosDetallesFiltrados}"
                                              rowStyleClass="#{obj.valorPendienteActual le 0 ? 'red' : null}"
                                              rowKey="#{obj.id}" style="margin-top: 10px;">
-                                                              
+                              
                             
+                             
+                              <p:ajax event="filter" oncomplete="loadFilterTablaDetalles();"  />
                               <p:ajax event="rowEdit" listener="#{cmFacturaGlosaBean.onRowEdit}" />          
                                <p:column  headerText="Códigio servicio" sortBy="#{obj.codigoServicio}" filterBy="#{obj.codigoServicio}">
                                     <f:facet name="filter">
@@ -644,9 +648,9 @@
                                     <h:outputText value="#{obj.nombreCompletoAfiliado}" title="#{obj.nombreCompletoAfiliado}"/>
                                </p:column>
                                 
-                                <p:column  headerText="Radicado Glosa" sortBy="#{obj.radicadoGlosa}" filterBy="#{obj.radicadoGlosa}" >  
+                                <p:column  headerText="Radicado glosa" sortBy="#{obj.radicadoGlosa}" filterBy="#{obj.radicadoGlosa}" >  
                                     <f:facet name="filter">
-                                        <p:inputText label="Radicado Glosa" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        <p:inputText label="Radicado glosa" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
                                         return false;
                                         }"  onchange="PF('tablaWidgetDetalles').filter()" />
@@ -654,9 +658,9 @@
                                     <h:outputText value="#{obj.radicadoGlosa}" title="#{obj.radicadoGlosa}"/>
                                </p:column>
                                 
-                                <p:column  headerText="Motivos Glosa" sortBy="#{obj.motivoGlosa}" filterBy="#{obj.motivoGlosa}">
+                                <p:column  headerText="Motivos glosa" sortBy="#{obj.motivoGlosa}" filterBy="#{obj.motivoGlosa}">
                                      <f:facet name="filter">
-                                        <p:inputText label="Motivos Glosa" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        <p:inputText label="Motivos glosa" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
                                         return false;
                                         }"  onchange="PF('tablaWidgetDetalles').filter()" />
@@ -701,7 +705,13 @@
                                               <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                           </h:outputText>
                                         </f:facet>
-                                        <f:facet name="input"><p:inputText  value="#{obj.valorPagadoEPS}" style="width:100%"/></f:facet>
+                                        <f:facet name="input">
+                                            <p:inputText  value="#{obj.valorPagadoEPS}" style="width:100%" onkeypress="if (event.keyCode === 13) { return false; }"
+                                                          validatorMessage="Ingreso solo números positivos"
+                                                          converterMessage="Ingrese números positivos y decimales separados por punto, hasta 4 decimales Ej:12.9876">
+                                               <f:validateLongRange minimum="0"  />  
+                                            </p:inputText>
+                                        </f:facet>
                                     </p:cellEditor>
                                 </p:column>
                                  <p:column  headerText="Porcentaje pagado EPS" sortBy="#{obj.porcentajePagadoEPS}">
@@ -712,23 +722,30 @@
                                             </h:outputText>
                                         </f:facet>
                                         <f:facet name="input">
-                                            <p:inputNumber value="#{obj.porcentajePagadoEPS}" maxValue="100" symbol="%" symbolPosition="s" ></p:inputNumber>
+                                            <p:inputNumber minValue="0" decimalPlaces="2" value="#{obj.porcentajePagadoEPS}" maxValue="100" symbol="%" symbolPosition="s" onkeypress="if (event.keyCode === 13) { return false; }" ></p:inputNumber>
                                         </f:facet>
                                     </p:cellEditor>
                                 </p:column>
                                  
-                                 <p:column  headerText="Valor Aceptado IPS" sortBy="#{obj.valorAceptadoIPS}">
+                                 <p:column  headerText="Valor aceptado IPS" sortBy="#{obj.valorAceptadoIPS}">
                                     <p:cellEditor>       
                                         <f:facet name="output">
                                            <h:outputText value="#{obj.valorAceptadoIPS}" title="#{obj.valorAceptadoIPS}">
-                                              <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
+                                               <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                            </h:outputText>
                                         </f:facet>
-                                        <f:facet name="input"><p:inputText  value="#{obj.valorAceptadoIPS}" style="width:100%"/></f:facet>
+                                        <f:facet name="input">
+                                            <p:inputText  value="#{obj.valorAceptadoIPS}" style="width:100%" 
+                                                          onkeypress="if (event.keyCode === 13) { return false; }"
+                                                          validatorMessage="Ingreso solo números positivos"
+                                                          converterMessage="Ingrese números positivos y decimales separados por punto, hasta 4 decimales Ej:12.9876">
+                                                    <f:validateLongRange minimum="0"  />   
+                                            </p:inputText>
+                                        </f:facet>
                                     </p:cellEditor>
                                 </p:column>
                 
-                                 <p:column  headerText="Porcentaje Aceptado IPS" sortBy="#{obj.porcentajeAceptadoIPS}">
+                                 <p:column  headerText="Porcentaje aceptado IPS" sortBy="#{obj.porcentajeAceptadoIPS}">
                                     <p:cellEditor>       
                                         <f:facet name="output">
                                             <h:outputText value="#{obj.porcentajeAceptadoIPS}" title="#{obj.porcentajeAceptadoIPS}">
@@ -736,7 +753,8 @@
                                             </h:outputText>
                                         </f:facet>
                                         <f:facet name="input">
-                                             <p:inputNumber value="#{obj.porcentajeAceptadoIPS}" maxValue="100" symbol="%" symbolPosition="s" ></p:inputNumber>
+                                             <p:inputNumber minValue="0" decimalPlaces="2" value="#{obj.porcentajeAceptadoIPS}" maxValue="100" symbol="%" symbolPosition="s" onkeypress="if (event.keyCode === 13) { return false; }"  >
+                                             </p:inputNumber>
                                         </f:facet>
                                     </p:cellEditor>
                                  </p:column> 
@@ -756,226 +774,58 @@
                                 </p:column>
                             </p:dataTable>
                             <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                <p:commandButton value="Responder Glosas" process="@form" action="#{cmFacturaGlosaBean.verResponderGlosa(obj.id)}" />
+                                <p:commandButton value="Responder Glosas" process="@form" action="#{cmFacturaGlosaBean.responderGlosa( )}" immediate="true"/>
                             </h:panelGroup>
                         </p:panel>
-                                            
-                         <p:panelGrid  style="width:100%;margin:10px 0px">
-                            <f:facet name="footer">
-                                <p:row>
-                                    <p:column style="text-align: center">
-                                        <h:panelGroup style="display:block; text-align:center;">
-                                            <p:commandButton value="Salir" type="button" onclick="PF('dialogoGestionarGlosas').hide()" immediate="true"/>
-                                        </h:panelGroup>
-                                    </p:column>
-                                </p:row>
-                            </f:facet>
-                        </p:panelGrid>
-                    </h:form>
-                </p:scrollPanel>
-            </p:dialog>
-            
-             <p:dialog header="Ver Responder Glosas" id="dialogoRespuestaGlosas" widgetVar="dialogoRespuestaGlosas" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
-                 <p:ajax event="close" listener="#{cmFacturaGlosaBean.cerrarVentanaResponderGlosa}" />
-                 <p:scrollPanel mode="native" style="height:500px">
-                    <h:form id="frmRespuestaGlosas">
-                        <p:panel id="pRespuestaGlosas" header="Factura" style="margin-bottom:10px;">
-                            <p:panelGrid id="panelFacturaGlosa" style="width:100%;margin:10px 0px;">
-                              <p:row>   
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Estado factura"  />
-                                    </p:column>
-                                    <p:column>
-                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.estadoFactura}"/>
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Número radicado"  />
-                                    </p:column>
-                                    <p:column>
-                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.numeroRadicado}"/>
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Número factura"  />
-                                    </p:column>
-                                    <p:column>
-                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.numeroFacturado}"/>
-                                    </p:column>                               
-                              </p:row>
-                              <p:row>
-                                   <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha radicación"  />
-                                    </p:column>
-                                    <p:column>
-                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.fechaRadicacion}"/>
-                                    </p:column>
-                                  <p:column styleClass="ui-widget-header">
-                                      <p:outputLabel value="Valor inicial glosa"/>
-                                  </p:column>
-                                    <p:column>
-                                      <h:outputText value="#{cmFacturaGlosaBean.objeto.valorInicialGlosa}" title="#{cmFacturaGlosaBean.objeto.valorInicialGlosa}">
-                                          <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
-                                      </h:outputText>
-                                      </p:column>
-                                      <p:column styleClass="ui-widget-header">
-                                          <p:outputLabel value="Valor pendiente actual"/>
-                                      </p:column>
-                                      <p:column>
-                                          <h:outputText value="#{cmFacturaGlosaBean.objeto.valorPendienteActual}" title="#{cmFacturaGlosaBean.objeto.valorPendienteActual}">
-                                              <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
-                                          </h:outputText>
-                                      </p:column>
-                                     
-                              </p:row>
+                         
+                        <p:panel id="pDatosRespuesta" header="Aplicación Valor Masivo" style="margin-bottom:10px;">                          
+                            <p:panelGrid id="panelFormularioCalculoRespuestas" style="width:100%;margin:10px 0px;">                            
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Usuario que procesa actualmente la factura"  />
-                                    </p:column>
-                                    <p:column >
-                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.usuarioGestiona}"/>
-                                    </p:column>
-                                     <p:column styleClass="ui-widget-header">
-                                          <p:outputLabel value="Valor factura"  />
-                                      </p:column>
-                                      <p:column colspan="3">
-                                          <h:outputText value="#{cmFacturaGlosaBean.objeto.valorFactura}" title="#{cmFacturaGlosaBean.objeto.valorFactura}">
-                                              <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
-                                          </h:outputText>
-                                      </p:column>
-                                </p:row>
-                            </p:panelGrid> 
-                        </p:panel>
-                              
-                        <p:panel id="pDetalles" header="Servicios Seleccionados" style="margin-bottom:10px;">                               
-                            <p:dataTable var="obj" value="#{cmFacturaGlosaBean.registrosDetallesSelected}" 
-                                             paginator="true"
-                                             emptyMessage="No se encontraron registros"
-                                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
-                                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                                             rowsPerPageTemplate="30,50,100,200" id="tablaRegistros" lazy="false"
-                                             widgetVar="tablaWidgetDetallesResponder"
-                                             scrollable="true"
-                                             scrollWidth="99%"
-                                             rowStyleClass="#{obj.valorPendienteActual le 0 ? 'red' : null}"
-                                             scrollHeight="250"
-                                             rowKey="#{obj.id}">
-                                        
-                              <p:column  headerText="Id descripción"  sortBy="#{obj.id}">
-                                  <h:outputText value="#{obj.id}" title="#{obj.id}"/>
-                              </p:column>
-                               <p:column  headerText="Códigio servicio" sortBy="#{obj.codigoServicio}" filterBy="#{obj.codigoServicio}">
-                                        <h:outputText value="#{obj.codigoServicio}" title="#{obj.codigoServicio}"/>
-                                    </p:column>
-                               <p:column  headerText="Nombre servicio" sortBy="#{obj.nombreServicio}" filterBy="#{obj.nombreServicio}">
-                                        <h:outputText value="#{obj.nombreServicioCorto}" title="#{obj.nombreServicioCorto}"/>
-                                        <p:commandButton rendered="#{obj.nombreServicioCorto.length() > 1 }" onclick="abrirDescripcionLarga()" type="button" icon="ui-icon-comment" title="Ver completo"/>   
-                                        <p:remoteCommand immediate="true" name="abrirDescripcionLarga" action ="#{cmFacturaGlosaBean.mostrarMensaje(obj.nombreServicio)}" />  
-                               </p:column>
-                                
-                                <p:column  headerText="Radicado Glosa" sortBy="#{obj.radicadoGlosa}" filterBy="#{obj.radicadoGlosa}">
-                                       <h:outputText value="#{obj.radicadoGlosa}" title="#{obj.radicadoGlosa}"/>
-                               </p:column>
-                                
-                                <p:column  headerText="Motivos Glosa" sortBy="#{obj.motivoGlosa}" filterBy="#{obj.motivoGlosa}">
-                                       <h:outputText value="#{obj.motivoGlosa}" title="#{obj.motivoGlosa}" />
-                               </p:column>
-                                
-                                <p:column  headerText="Valor cobro detalle glosa" sortBy="#{obj.valorTotalDetalle}">
-                                    <h:outputText value="#{obj.valorTotalDetalle}" title="#{obj.valorTotalDetalle}">
-                                       <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
-                                    </h:outputText>
-                               </p:column>
-                               <p:column  headerText="Valor copago" sortBy="#{obj.valorCopago}">
-                                        <h:outputText value="#{obj.valorCopago}" title="#{obj.valorCopago}">
-                                             <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
-                                    </h:outputText>
-                                    </p:column>
-                               <p:column  headerText="Valor facturado" sortBy="#{obj.valorFacturado}">
-                                        <h:outputText value="#{obj.valorFacturado}" title="#{obj.valorFacturado}">
-                                             <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
-                                       </h:outputText>
-                                    </p:column>
-                               <p:column  headerText="Valor pagado" sortBy="#{obj.valorPagado}">
-                                        <h:outputText value="#{obj.valorPagado}" title="#{obj.valorPagado}">
-                                             <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
-                                       </h:outputText>
-                               </p:column>                          
-                                <p:column  headerText="Valor pendiente inicial" sortBy="#{obj.valorPendiente}">
-                                        <h:outputText value="#{obj.valorPendiente}" title="#{obj.valorPendiente}">
-                                             <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
-                                       </h:outputText>
-                                 </p:column>
-                                <p:column  headerText="Valor pendiente actual" sortBy="#{obj.valorPendienteActual}">
-                                        <h:outputText value="#{obj.valorPendienteActual}" title="#{obj.valorPendienteActual}">
-                                             <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
-                                       </h:outputText>
-                                </p:column>
-                                <p:column  headerText="Valor aceptado Ips" sortBy="#{obj.valorAceptadoIps}">
-                                        <h:outputText value="#{obj.valorAceptadoIps}" title="#{obj.valorAceptadoIps}">
-                                             <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
-                                    </h:outputText>
-                                    </p:column>
-                                <p:column  headerText="Observación">
-                                       <h:outputText value="#{obj.observacionCorto}" />
-                                       <p:commandButton  rendered="#{obj.observacionCorto.length() > 1 }" onclick="abrirDescripcionL()" type="button" icon="ui-icon-comment" title="Ver completo"/>   
-                                       <p:remoteCommand immediate="true" name="abrirDescripcionL" action ="#{cmFacturaGlosaBean.mostrarMensaje(obj.observacion)}" />                                    </p:column>
-                            </p:dataTable>
-                        </p:panel>
-                        <p:panelGrid id="panelgNota" style="width:100%;margin:10px">
-                            <p:row>
-                                <p:column>
-                                    Nota : Los servicios o detalles en rojo no serán tenidas en cuenta en la respuesta glosa por poseer valor pendiente actual en cero.
-                                </p:column>
-                            </p:row>
-                        </p:panelGrid>
-                        <p:panel id="pDetallesSumatoria" header="Sumatoria Valores Servicios" style="margin-bottom:10px;">                               
-                             <p:panelGrid id="panelDetallesSumatoria" style="width:100%;margin:10px 0px;">
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Valor suma facturado"  />
+                                        <p:outputLabel value="Sumatoria pagado EPS items seleccionados "  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorFacturadoPrecalculado}">
-                                            <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorPagadoEpsSeleccionados}" 
+                                                      title="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorPagadoEpsSeleccionados}">
+                                            <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                         </h:outputText>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Valor suma pendiente actual"  />
+                                        <p:outputLabel value="Sumatoria aceptado IPS items seleccionados"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorPendienteActualPrecalculado}">
-                                            <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorAceptadoIpsSeleccionados}" 
+                                                      title="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorAceptadoIpsSeleccionados}">
+                                            <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                         </h:outputText>
                                     </p:column>
                                 </p:row>  
                                  <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Valor suma pagado EPS"  />
+                                        <p:outputLabel value="Sumatoria valor pagado items seleccionados"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorPagadoEpsPrecalculado}">
-                                            <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorPagadoItemsSeleccionados}" 
+                                                      title="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorPagadoItemsSeleccionados}">
+                                            <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                         </h:outputText>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Valor suma aceptado IPS"  />
+                                        <p:outputLabel value="Sumatoria pendientes actuales items seleccionados"  />
                                     </p:column>
                                     <p:column>
-                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorAceptadoIpsPrecalculado}">
-                                            <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorPendienteActualItemsSeleccionados}" 
+                                                      title="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorPendienteActualItemsSeleccionados}">
+                                            <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                         </h:outputText>
                                     </p:column>
                                 </p:row> 
-                            </p:panelGrid>
-                        </p:panel>
-                        
-                        <p:panel id="pDatosRespuesta" header="Calculo De Respuesta" style="margin-bottom:10px;">    
-                            <p:panelGrid id="panelFormularioCalculoRespuestas" style="width:100%;margin:10px 0px;">
                               <p:row>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Valor pagado EPS"  />
                                     </p:column>
                                     <p:column>
-                                        <p:inputNumber  id="valorPagadoEps" value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorPagadoEps}" decimalPlaces="4" >  
+                                        <p:inputNumber  id="valorPagadoEps" minValue="0"  value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorPagadoEps}" decimalPlaces="4" >  
                                             <p:ajax event="blur" update="porcentajeEps"  listener="#{cmFacturaGlosaBean.conversionPorcentaje( 1 )}" /> 
                                         </p:inputNumber>    
                                     </p:column>
@@ -983,7 +833,7 @@
                                         <p:outputLabel value="Porcentaje pagado EPS"  />
                                     </p:column>
                                     <p:column>
-                                        <p:inputNumber  id="porcentajeEps" value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.porcentajePagadoEps}" maxValue="100" symbol="%" symbolPosition="s" >  
+                                        <p:inputNumber  id="porcentajeEps" minValue="0" decimalPlaces="2" value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.porcentajePagadoEps}" maxValue="100" symbol="%" symbolPosition="s" >  
                                             <p:ajax event="blur" update="valorPagadoEps" listener="#{cmFacturaGlosaBean.conversionValor( 1 )}" /> 
                                         </p:inputNumber> 
                                     </p:column>
@@ -993,7 +843,7 @@
                                         <p:outputLabel value="Valor aceptado IPS"  />
                                     </p:column>
                                     <p:column>
-                                        <p:inputNumber id="valorAceptadoIps" value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorAceptadoIps}" decimalPlaces="4" emptyValue="empty">  
+                                        <p:inputNumber id="valorAceptadoIps" minValue="0"  value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorAceptadoIps}" decimalPlaces="4" emptyValue="empty" >  
                                             <p:ajax event="blur"  update="porcentajeIps" listener="#{cmFacturaGlosaBean.conversionPorcentaje( 2 )}" /> 
                                         </p:inputNumber> 
                                     </p:column>
@@ -1001,7 +851,7 @@
                                         <p:outputLabel value="Porcentaje aceptado IPS"  />
                                     </p:column>
                                     <p:column>
-                                        <p:inputNumber id="porcentajeIps" value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.porcentajeAceptadoIps}" maxValue="100" symbol="%" symbolPosition="s" emptyValue="empty">  
+                                        <p:inputNumber id="porcentajeIps" minValue="0" decimalPlaces="2" value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.porcentajeAceptadoIps}" maxValue="100" symbol="%" symbolPosition="s" emptyValue="empty">  
                                             <p:ajax event="blur" update="valorAceptadoIps"  listener="#{cmFacturaGlosaBean.conversionValor( 2 )}" /> 
                                         </p:inputNumber> 
                                     </p:column>
@@ -1028,21 +878,19 @@
                                 <p:row>
                                     <p:column colspan="4">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                            <p:commandButton value="Limpiar Datos"  actionListener="#{cmFacturaGlosaBean.refrescarLimpiarFormulario( )}"  immediate="true"/>
-                                            <p:commandButton value="Responder"  actionListener="#{cmFacturaGlosaBean.responderGlosa( )}" process="@form" update="@form" resetValues="true"/>
+                                            <p:commandButton value="Limpiar Datos"  actionListener="#{cmFacturaGlosaBean.refrescarLimpiarFormularioCalculoMasivo( )}"  immediate="true"/>
+                                            <p:commandButton value="Aplicar Porcentajes"  actionListener="#{cmFacturaGlosaBean.aplicarCalculoMasivo( )}" process="@form" update="@form" resetValues="true"/>
                                         </h:panelGroup>
                                     </p:column>
-                                </p:row>
-                                
-                            </p:panelGrid> 
-                            
-                        </p:panel>
+                                </p:row> 
+                            </p:panelGrid>
+                        </p:panel> 
                          <p:panelGrid  style="width:100%;margin:10px 0px">
                             <f:facet name="footer">
                                 <p:row>
                                     <p:column style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center;">
-                                            <p:commandButton value="Salir" actionListener="#{cmFacturaGlosaBean.cerrarVentanaResponderGlosa( )}" onclick="PF('dialogoRespuestaGlosas').hide()"  immediate="true" />
+                                            <p:commandButton value="Salir" type="button" onclick="PF('dialogoGestionarGlosas').hide()"  actionListener="#{cmFacturaGlosaBean.cerrarVentanaResponderGlosa( )}" immediate="true"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -1051,6 +899,7 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
+          
             
             <p:dialog header="Ver Detalles Glosa" id="dialogoVerGlosaRespuestaDetalles" widgetVar="dialogoVerGlosaRespuestaDetalles" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">

@@ -32,6 +32,11 @@ public class CmGlosaRespuestaDetalle extends Auditoria {
     private BigDecimal valorPagadoEpsPrecalculado;
     private BigDecimal valorAceptadoIpsPrecalculado;
     private CmDetalle cmDetalle;
+    private BigDecimal valorAceptadoIpsSeleccionados;
+    private BigDecimal valorPagadoEpsSeleccionados;
+    private BigDecimal valorPagadoItemsSeleccionados;
+    private BigDecimal valorPendienteActualItemsSeleccionados;
+
     
     public static final int TAMANIO_OBSERVACION = 20;
    
@@ -222,8 +227,39 @@ public class CmGlosaRespuestaDetalle extends Auditoria {
     public void setCmDetalle(CmDetalle cmDetalle) {
         this.cmDetalle = cmDetalle;
     }
-   
-    
+
+    public BigDecimal getValorAceptadoIpsSeleccionados() {
+        return valorAceptadoIpsSeleccionados;
+    }
+
+    public void setValorAceptadoIpsSeleccionados(BigDecimal valorAceptadoIpsSeleccionados) {
+        this.valorAceptadoIpsSeleccionados = valorAceptadoIpsSeleccionados;
+    }
+
+    public BigDecimal getValorPagadoEpsSeleccionados() {
+        return valorPagadoEpsSeleccionados;
+    }
+
+    public void setValorPagadoEpsSeleccionados(BigDecimal valorPagadoEpsSeleccionados) {
+        this.valorPagadoEpsSeleccionados = valorPagadoEpsSeleccionados;
+    }
+
+    public BigDecimal getValorPagadoItemsSeleccionados() {
+        return valorPagadoItemsSeleccionados;
+    }
+
+    public void setValorPagadoItemsSeleccionados(BigDecimal valorPagadoItemsSeleccionados) {
+        this.valorPagadoItemsSeleccionados = valorPagadoItemsSeleccionados;
+    }
+
+    public BigDecimal getValorPendienteActualItemsSeleccionados() {
+        return valorPendienteActualItemsSeleccionados;
+    }
+
+    public void setValorPendienteActualItemsSeleccionados(BigDecimal valorPendienteActualItemsSeleccionados) {
+        this.valorPendienteActualItemsSeleccionados = valorPendienteActualItemsSeleccionados;
+    }
+     
     @Override
     public int hashCode() {
         int hash = 0;
