@@ -608,22 +608,22 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         } else {
             obj.setRol(new Rol(0));
         }
-        //ROLES
-        obj.setListaRoles(new ArrayList());
-        for (RolesUsuario rolUsuario : per.getRolesUsuarioList()) {
-            UsuarioRol rolObj = new UsuarioRol();
-            rolObj.setRol(new Rol(
-                    rolUsuario.getRolesId().getId(),
-                    rolUsuario.getRolesId().getNombre(),
-                    rolUsuario.getRolesId().getDescripcion(),
-                    rolUsuario.getRolesId().getActivo()
-            ));
-            rolObj.setUsuario(new Usuario(rolUsuario.getUsuariosId().getId()));
-            rolObj.setUsuarioCrea(rolUsuario.getUsuarioCrea());
-            rolObj.setTerminalCrea(rolUsuario.getTerminalCrea());
-            rolObj.setFechaHoraCrea(rolUsuario.getFechaHoraCrea());
-            obj.getListaRoles().add(rolObj);
-        }
+//        //ROLES
+//        obj.setListaRoles(new ArrayList());
+//        for (RolesUsuario rolUsuario : per.getRolesUsuarioList()) {
+//            UsuarioRol rolObj = new UsuarioRol();
+//            rolObj.setRol(new Rol(
+//                    rolUsuario.getRolesId().getId(),
+//                    rolUsuario.getRolesId().getNombre(),
+//                    rolUsuario.getRolesId().getDescripcion(),
+//                    rolUsuario.getRolesId().getActivo()
+//            ));
+//            rolObj.setUsuario(new Usuario(rolUsuario.getUsuariosId().getId()));
+//            rolObj.setUsuarioCrea(rolUsuario.getUsuarioCrea());
+//            rolObj.setTerminalCrea(rolUsuario.getTerminalCrea());
+//            rolObj.setFechaHoraCrea(rolUsuario.getFechaHoraCrea());
+//            obj.getListaRoles().add(rolObj);
+//        }
         //PERSONA
         if (!per.getPersonasList().isEmpty()) {
             Personas personas = per.getPersonasList().get(0);
