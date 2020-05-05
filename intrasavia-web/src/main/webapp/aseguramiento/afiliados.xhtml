@@ -650,18 +650,18 @@
                                     <p:outputLabel value="Primer Apellido" for="primerApellido"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:inputText id="primerApellido" label="Primer Apellido" value="#{afiliadosBean.objeto.primerApellido}" 
+                                    <p:inputText id="primerApellido" style="text-transform: uppercase;" label="Primer Apellido" value="#{afiliadosBean.objeto.primerApellido}" 
                                                  size="30" maxlength="64" required="true" requiredMessage="Primer Apellido: Este campo es obligatorio.">
-                                        <p:keyFilter regEx="/[A-Z0-9_]/i" />
+                                        <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
                                     </p:inputText>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Segundo Apellido" for="segundoApellido"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:inputText id="segundoApellido" label="Segundo Apellido*" value="#{afiliadosBean.objeto.segundoApellido}" 
+                                    <p:inputText id="segundoApellido"  style="text-transform: uppercase;" label="Segundo Apellido*" value="#{afiliadosBean.objeto.segundoApellido}" 
                                                  size="30" maxlength="64" >
-                                        <p:keyFilter regEx="/[A-Z0-9_]/i" />
+                                        <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
                                     </p:inputText>
                                 </p:column>
                             </p:row>
@@ -670,18 +670,18 @@
                                     <p:outputLabel value="Primer Nombre" for="primerNombre"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:inputText id="primerNombre" label="Primer Nombre" style="text-transform: uppercase;" value="#{afiliadosBean.objeto.primerNombre}" 
+                                    <p:inputText id="primerNombre"  style="text-transform: uppercase;" label="Primer Nombre" value="#{afiliadosBean.objeto.primerNombre}" 
                                                  size="30" maxlength="64" required="true" requiredMessage="Primer Nombre: Este campo es obligatorio.">
-                                        <p:keyFilter regEx="/[A-Z]/i" />
+                                        <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
                                     </p:inputText>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Segundo Nombre" for="segundoNombre"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:inputText id="segundoNombre" label="Segundo Nombre" value="#{afiliadosBean.objeto.segundoNombre}" 
+                                    <p:inputText id="segundoNombre"  style="text-transform: uppercase;" label="Segundo Nombre" value="#{afiliadosBean.objeto.segundoNombre}" 
                                                  size="30" maxlength="64" >
-                                        <p:keyFilter regEx="/[A-Z0-9_]/i" />
+                                        <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
                                     </p:inputText>
                                 </p:column>
                             </p:row>
@@ -829,18 +829,18 @@
                                     <p:outputLabel value="Primer Apellido BDUA*" for="primerApellidoBDUA"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:inputText id="primerApellidoBDUA" label="Primer Apellido BDUA*" value="#{afiliadosBean.objetoTraslado.primerApellidoBdua}" disabled="#{!afiliadosBean.objeto.registroBdua}"
+                                    <p:inputText id="primerApellidoBDUA"  style="text-transform: uppercase;" label="Primer Apellido BDUA*" value="#{afiliadosBean.objetoTraslado.primerApellidoBdua}" disabled="#{!afiliadosBean.objeto.registroBdua}"
                                                  size="30" maxlength="64" required="false" requiredMessage="Primer Apellido BDUA: Este campo es obligatorio.">
-                                        <p:keyFilter regEx="/[A-Z0-9_]/i" />
+                                        <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
                                     </p:inputText>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Segundo Apellido BDUA" for="segundoApellidoBDUA"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:inputText id="segundoApellidoBDUA" label="Segundo Apellido BDUA*" value="#{afiliadosBean.objetoTraslado.segundoApellidoBdua}" disabled="#{!afiliadosBean.objeto.registroBdua}"
+                                    <p:inputText id="segundoApellidoBDUA" style="text-transform: uppercase;" label="Segundo Apellido BDUA*" value="#{afiliadosBean.objetoTraslado.segundoApellidoBdua}" disabled="#{!afiliadosBean.objeto.registroBdua}"
                                                  size="30" maxlength="64" >
-                                        <p:keyFilter regEx="/[A-Z0-9_]/i" />
+                                        <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
                                     </p:inputText>
                                 </p:column>
                             </p:row>
@@ -849,18 +849,18 @@
                                     <p:outputLabel value="Primer Nombre BDUA*" for="primerNombreBDUA"/>
                                 </p:column>
                                 <p:column>
-                                    <p:inputText id="primerNombreBDUA" label="Primer Nombre BDUA" value="#{afiliadosBean.objetoTraslado.primerNombreBdua}" disabled="#{!afiliadosBean.objeto.registroBdua}"
+                                    <p:inputText id="primerNombreBDUA" style="text-transform: uppercase;" label="Primer Nombre BDUA" value="#{afiliadosBean.objetoTraslado.primerNombreBdua}" disabled="#{!afiliadosBean.objeto.registroBdua}"
                                                  size="30" maxlength="64" required="false" requiredMessage="Primer Nombre BDUA: Este campo es obligatorio.">
-                                        <p:keyFilter regEx="/[A-Z0-9_]/i" />
+                                        <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
                                     </p:inputText>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Segundo Nombre BDUA" for="segundoNombreBDUA"/>
                                 </p:column>
                                 <p:column>
-                                    <p:inputText id="segundoNombreBDUA" label="Segundo Nombre BDUA" value="#{afiliadosBean.objetoTraslado.segundoNombreBdua}" disabled="#{!afiliadosBean.objeto.registroBdua}"
+                                    <p:inputText id="segundoNombreBDUA" style="text-transform: uppercase;" label="Segundo Nombre BDUA" value="#{afiliadosBean.objetoTraslado.segundoNombreBdua}" disabled="#{!afiliadosBean.objeto.registroBdua}"
                                                  size="30" maxlength="64" >
-                                        <p:keyFilter regEx="/[A-Z0-9_]/i" />
+                                        <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
                                     </p:inputText>
                                 </p:column>
                             </p:row>
@@ -1112,7 +1112,7 @@
                             </p:row>
                         </p:panelGrid>
                         <!-- Encuesta nuevo afiliado -->
-                        <p:panelGrid id="panelCrear5" style="width:98%;height:auto; border:1px" columns="3">
+                        <p:panelGrid id="panelCrear5" style="width:98%;height:auto; border:1px">
                             <p:row>
                                 <p:column style="width:50%">
                                     <p:panel header="Encuesta Afiliado" toggleable="true" style="height:auto; position:upper;">
@@ -1218,18 +1218,18 @@
                                     <p:outputLabel value="Primer Apellido" for="primerApellido"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:inputText id="primerApellido" label="Primer Apellido" value="#{afiliadosBean.objeto.primerApellido}" 
+                                    <p:inputText id="primerApellido" style="text-transform: uppercase;" label="Primer Apellido" value="#{afiliadosBean.objeto.primerApellido}" 
                                                  size="30" maxlength="64" required="true" requiredMessage="Primer Apellido: Este campo es obligatorio.">
-                                        <p:keyFilter regEx="/[A-Z0-9_]/i" />
+                                        <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
                                     </p:inputText>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Segundo Apellido" for="segundoApellido"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:inputText id="segundoApellido" label="Segundo Apellido*" value="#{afiliadosBean.objeto.segundoApellido}" 
+                                    <p:inputText id="segundoApellido" style="text-transform: uppercase;" label="Segundo Apellido*" value="#{afiliadosBean.objeto.segundoApellido}" 
                                                  size="30" maxlength="64" >
-                                        <p:keyFilter regEx="/[A-Z0-9_]/i" />
+                                        <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
                                     </p:inputText>
                                 </p:column>
                             </p:row>
@@ -1238,18 +1238,18 @@
                                     <p:outputLabel value="Primer Nombre" for="primerNombre"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:inputText id="primerNombre" label="Primer Nombre" value="#{afiliadosBean.objeto.primerNombre}" 
+                                    <p:inputText id="primerNombre" style="text-transform: uppercase;" label="Primer Nombre" value="#{afiliadosBean.objeto.primerNombre}" 
                                                  size="30" maxlength="64" required="true" requiredMessage="Primer Nombre: Este campo es obligatorio.">
-                                        <p:keyFilter regEx="/[A-Z0-9_]/i" />
+                                        <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
                                     </p:inputText>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Segundo Nombre" for="segundoNombre"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:inputText id="segundoNombre" label="Segundo Nombre" value="#{afiliadosBean.objeto.segundoNombre}" 
+                                    <p:inputText id="segundoNombre" style="text-transform: uppercase;" label="Segundo Nombre" value="#{afiliadosBean.objeto.segundoNombre}" 
                                                  size="30" maxlength="64" >
-                                        <p:keyFilter regEx="/[A-Z0-9_]/i" />
+                                        <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
                                     </p:inputText>
                                 </p:column>
                             </p:row>
