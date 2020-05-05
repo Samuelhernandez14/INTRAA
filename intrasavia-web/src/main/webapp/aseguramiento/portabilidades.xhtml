@@ -401,7 +401,7 @@
 
             <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
                 <h:form id="frmAfiliado">
-                    <p:panelGrid id="panelAfiliado">
+                    <p:panelGrid id="panelAfiliado" style="width: 100%;">
                         <p:row>
                             <p:column colspan="6">
                                 <b>Datos afiliado</b>
@@ -536,8 +536,8 @@
                                                 itemValue="#{ubica}" 
                                                 converter="ubicacionConverterPortabilidad" 
                                                 forceSelection="true" size="30"
-                                                required="true">
-                                    <p:ajax event="blur" listener="#{portabilidadBean.cargarSedes()}" update="sedeIpsPrimaria"/>
+                                                required="true" >
+                                    <p:ajax event="itemSelect" listener="#{portabilidadBean.cargarSedes()}" update="sedeIpsPrimaria"/>
                                 </p:autoComplete>
                             </p:column>                            
                             <p:column styleClass="ui-widget-header">
@@ -607,7 +607,7 @@
                                 <p:outputLabel value="Sede IPS Asignada" for="sedeIpsPrimaria" />
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="sedeIpsPrimaria"
+                                <p:selectOneMenu id="sedeIpsPrimaria" 
                                                  value="#{portabilidadBean.objeto.cntPrestadorSede}"
                                                  style="width: 400px;"
                                                  converter="cntPrestadorSedesConverter"
