@@ -25,6 +25,11 @@ public class AsegPortabilidad extends Auditoria {
     public static final int ORIGEN_PAGINA_WEB = 3;
     public static final int ORIGEN_SOLICITUD_PERSONAL = 4;
 
+    public static final String ORIGEN_CORREO_ELECTRONICO_STRING = "CORREO ELECTRONICO";
+    public static final String ORIGEN_TELEFONO_STRING = "TELEFONO";
+    public static final String ORIGEN_PAGINA_WEB_STRING = "PAGINA WEB";
+    public static final String ORIGEN_SOLICITUD_PERSONAL_STRING = "SOLICITUD PERSONAL";
+
     private Integer id;
     private Date periodoInicial;
     private Date periodoFinal;
@@ -89,12 +94,42 @@ public class AsegPortabilidad extends Auditoria {
         return origenSolicitud;
     }
 
+    public String getOrigenSolicitudString() {
+        switch (origenSolicitud) {
+            case ORIGEN_CORREO_ELECTRONICO:
+                return ORIGEN_CORREO_ELECTRONICO_STRING;
+            case ORIGEN_PAGINA_WEB:
+                return ORIGEN_PAGINA_WEB_STRING;
+            case ORIGEN_SOLICITUD_PERSONAL:
+                return ORIGEN_SOLICITUD_PERSONAL_STRING;
+            case ORIGEN_TELEFOO:
+                return ORIGEN_TELEFONO_STRING;
+            default:
+                return "";
+        }
+    }
+
     public void setOrigenSolicitud(int origenSolicitud) {
         this.origenSolicitud = origenSolicitud;
     }
 
     public int getTipoPortabilidad() {
         return tipoPortabilidad;
+    }
+
+    public String getTipoPortabilidadString() {
+        switch (tipoPortabilidad) {
+            case TIPO_OCASIONAL:
+                return TIPO_OCASIONAL_STRING;
+
+            case TIPO_PERMANENTE:
+                return TIPO_PERMANENTE_STRING;
+            case TIPO_TEMPORTAL:
+                return TIPO_TEMPORAL_STRING;
+            default:
+                return "";
+
+        }
     }
 
     public void setTipoPortabilidad(int tipoPortabilidad) {
