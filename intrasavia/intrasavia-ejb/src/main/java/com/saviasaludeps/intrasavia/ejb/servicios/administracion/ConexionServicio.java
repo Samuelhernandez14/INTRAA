@@ -8,10 +8,12 @@ package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 import java.util.List;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.administracion.Login;
+import com.saviasaludeps.intrasavia.dominio.administracion.UsuarioRol;
 import com.saviasaludeps.intrasavia.negocio.administracion.ConexionRemoto;
 import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
 import com.saviasaludeps.intrasavia.ejb.entidades.Perfiles;
 import com.saviasaludeps.intrasavia.ejb.entidades.Roles;
+import com.saviasaludeps.intrasavia.ejb.entidades.RolesUsuario;
 import com.saviasaludeps.intrasavia.ejb.entidades.Usuarios;
 import com.saviasaludeps.intrasavia.ejb.utilidades.Encrypt;
 import javax.ejb.Remote;
@@ -19,6 +21,7 @@ import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
 import javax.persistence.Query;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
+import java.util.ArrayList;
 
 /**
  *
@@ -49,15 +52,15 @@ public class ConexionServicio extends GenericoServicio implements ConexionRemoto
                     + "WHERE us.usuario = :usuario "
                     + "AND us.contrasena = :contrasena "
                     + "AND us.activo = :usuario_activo "
-                    + "AND emp.activa = :empresa_activa "
-                    + "AND (perf.activo = :perfil_activo OR rol.activo= :rol_activo )";
+                    + "AND emp.activa = :empresa_activa ";
+//                    + "AND (perf.activo = :perfil_activo OR rol.activo= :rol_activo )";
             Query query = getEntityManager().createQuery(sql)
                     .setParameter("usuario", obj.getUsuario().getUsuario())
                     .setParameter("contrasena", Encrypt.sha512(obj.getUsuario().getContrasena()))
                     .setParameter("usuario_activo", true)
-                    .setParameter("empresa_activa", true)
-                    .setParameter("perfil_activo", true)
-                    .setParameter("rol_activo", true);
+                    .setParameter("empresa_activa", true);
+//                    .setParameter("perfil_activo", true)
+//                    .setParameter("rol_activo", true);
             List<Object> list = query.getResultList();
             if (list != null && list.size() > 0) {
                 usu = UsuarioServicio.castEntidadNegocio((Usuarios) ((Object[]) list.get(0))[0]);
@@ -67,6 +70,18 @@ public class ConexionServicio extends GenericoServicio implements ConexionRemoto
                 if (((Object[]) list.get(0))[2] != null) {
                     usu.setRol(RolServicio.castEntidadNegocio((Roles) ((Object[]) list.get(0))[2]));
                 }
+                String sqlRoles = "FROM RolesUsuario ru "
+                + "WHERE ru.usuariosId.id = " + usu.getId();
+                Query queryRoles = getEntityManager().createQuery(sqlRoles);
+                List<UsuarioRol> listaRoles = new ArrayList();
+                for(Object object : queryRoles.getResultList()){
+                    RolesUsuario rolPer = (RolesUsuario)object;
+                    UsuarioRol rolObj = new UsuarioRol();
+                    rolObj.setId(rolPer.getId());
+                    rolObj.setRol(RolServicio.castEntidadNegocio(rolPer.getRolesId()));
+                    listaRoles.add(rolObj);
+                }
+                usu.setListaRoles(listaRoles);
                 usu.setEmpresa(EmpresaServicio.castEntidadNegocio((Empresas) ((Object[]) list.get(0))[3]));
             } else {
                 usu = null;
@@ -78,7 +93,6 @@ public class ConexionServicio extends GenericoServicio implements ConexionRemoto
         } finally {
             cerrarEntityManager();
         }
-
         return usu;
     }
 

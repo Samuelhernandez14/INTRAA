@@ -9,6 +9,7 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
 import com.saviasaludeps.intrasavia.dominio.administracion.Rol;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
+import com.saviasaludeps.intrasavia.dominio.administracion.UsuarioRol;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.negocio.administracion.UsuarioRemoto;
@@ -16,6 +17,7 @@ import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
 import com.saviasaludeps.intrasavia.ejb.entidades.Perfiles;
 import com.saviasaludeps.intrasavia.ejb.entidades.Personas;
 import com.saviasaludeps.intrasavia.ejb.entidades.Roles;
+import com.saviasaludeps.intrasavia.ejb.entidades.RolesUsuario;
 import com.saviasaludeps.intrasavia.ejb.entidades.Usuarios;
 import com.saviasaludeps.intrasavia.ejb.mensajes.Correo;
 //import com.saviasaludeps.intrasavia.ejb.servicios.registro.PersonaServicio;
@@ -125,7 +127,7 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
                     .setParameter("empresa_id", paramConsulta.getEmpresaId())
                     .getResultList();
             for (Usuarios per : list) {
-                listResult.add(castEntidadNegocio(per));
+                listResult.add(castEntidadNegocioCorto(per));
             }
         } catch (NoResultException e) {
             listResult = new ArrayList();
@@ -156,8 +158,21 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
     public int insertar(Usuario obj) throws Exception {
         int id = 0;
         try {
-            id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
+            Usuarios per = castNegocioEntidad(obj);
+            id = (int) getEntityManager().merge(per).getId();
             obj.setId(id);
+            //Actualizar roles
+            List<RolesUsuario> listaIngreso = new ArrayList();
+            for (UsuarioRol rol : obj.getListaRoles()) {
+                RolesUsuario rolEntity = new RolesUsuario();
+                rolEntity.setUsuariosId(new Usuarios(per.getId()));
+                rolEntity.setRolesId(new Roles(rol.getRol().getId()));
+                rolEntity.setUsuarioCrea(per.getUsuarioCrea());
+                rolEntity.setTerminalCrea(per.getTerminalCrea());
+                rolEntity.setFechaHoraCrea(per.getFechaHoraCrea());
+                listaIngreso.add(rolEntity);
+            }
+            actualizarRoles(per, listaIngreso);
         } catch (NoResultException e) {
             id = 0;
         } catch (Exception e) {
@@ -169,7 +184,7 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
     }
 
     @Override
-    public void actualizar(Usuario per) throws Exception {
+    public void actualizar(Usuario obj) throws Exception {
         try {
             String hql = "UPDATE Usuarios SET"
                     + " perfilesId.id = :perfiles,"
@@ -182,22 +197,69 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
                     + " activo = :activo"
                     + " WHERE id = :id";
             Query query = getEntityManager().createQuery(hql);
-            query.setParameter("perfiles", per.getPerfil().getId());
-            query.setParameter("roles", per.getRol().getId());
-            query.setParameter("usuario", per.getUsuario());
-            query.setParameter("nombre", per.getNombre());
-            query.setParameter("correo_electronico", per.getCorreoElectronico());
-            query.setParameter("telefono", per.getTelefono());
-            query.setParameter("celular", per.getCelular());
-            query.setParameter("activo", per.isActivo());
-            query.setParameter("id", per.getId());
+            query.setParameter("perfiles", obj.getPerfil().getId());
+            query.setParameter("roles", obj.getRol().getId());
+            query.setParameter("usuario", obj.getUsuario());
+            query.setParameter("nombre", obj.getNombre());
+            query.setParameter("correo_electronico", obj.getCorreoElectronico());
+            query.setParameter("telefono", obj.getTelefono());
+            query.setParameter("celular", obj.getCelular());
+            query.setParameter("activo", obj.isActivo());
+            query.setParameter("id", obj.getId());
             query.executeUpdate();
+            //Actualizar roles
+            List<RolesUsuario> listaIngreso = new ArrayList();
+            for (UsuarioRol rol : obj.getListaRoles()) {
+                RolesUsuario rolEntity = new RolesUsuario();
+                rolEntity.setUsuariosId(new Usuarios(obj.getId()));
+                rolEntity.setRolesId(new Roles(rol.getRol().getId()));
+                rolEntity.setUsuarioCrea(obj.getUsuarioModifica());
+                rolEntity.setTerminalCrea(obj.getTerminalModifica());
+                rolEntity.setFechaHoraCrea(obj.getFechaHoraModifica());
+                listaIngreso.add(rolEntity);
+            }
+            actualizarRoles(new Usuarios(obj.getId()), listaIngreso);
         } catch (NoResultException e) {
 
         } catch (Exception e) {
             Exception(INSERTAR, e);
         } finally {
             cerrarEntityManager();
+        }
+    }
+
+    private void actualizarRoles(Usuarios usu, List<RolesUsuario> listaIngreso) {
+        String strQuery = "FROM RolesUsuario ru "
+                + "WHERE ru.usuariosId.id = " + usu.getId();
+        Query query = getEntityManager().createQuery(strQuery);
+        List<RolesUsuario> listaExiste = query.getResultList();
+        //BORRAR
+        for (RolesUsuario existe : listaExiste) {
+            boolean borrar = true;
+            for (RolesUsuario ingreso : listaIngreso) {
+                if (existe.getRolesId().getId().intValue() == ingreso.getRolesId().getId().intValue()) {
+                    borrar = false;
+                    break;
+                }
+            }
+            if (borrar) {
+                getEntityManager().remove(existe);
+            }
+        }
+        query = getEntityManager().createQuery(strQuery);
+        listaExiste = query.getResultList();
+        //INSERTAR
+        for (RolesUsuario ingreso : listaIngreso) {
+            boolean crear = true;
+            for (RolesUsuario existe : listaExiste) {
+                if (existe.getRolesId().getId().intValue() == ingreso.getRolesId().getId().intValue()) {
+                    crear = false;
+                    break;
+                }
+            }
+            if (crear) {
+                getEntityManager().merge(ingreso);
+            }
         }
     }
 
@@ -457,6 +519,55 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         }
         return listResult;
     }
+    
+    public static Usuario castEntidadNegocioCorto(Usuarios per) {
+        Usuario obj = new Usuario();
+        obj.setEmpresa(new Empresa(per.getEmpresasId().getId()));
+        obj.setId(per.getId());
+        obj.setUsuario(per.getUsuario());
+        obj.setNombre(per.getNombre());
+        obj.setCorreoElectronico(per.getCorreoElectronico());
+        obj.setTelefono(per.getTelefono());
+        obj.setCelular(per.getCelular());
+        obj.setActivo(per.getActivo());
+        obj.setFechaInicio(per.getFechaInicio());
+        obj.setFechaFin(per.getFechaFin());
+        obj.setFechaUltimoIngreso(per.getFechaUltimoIngreso());
+        //PERFIL
+        if (per.getPerfilesId() != null) {
+            obj.setPerfil(
+                    new Perfil(
+                            per.getPerfilesId().getId(),
+                            per.getPerfilesId().getNombre(),
+                            per.getPerfilesId().getDescripcion(),
+                            per.getPerfilesId().getActivo()
+                    )
+            );
+        } else {
+            obj.setPerfil(new Perfil(0));
+        }
+        //ROL
+        if (per.getRolesId() != null) {
+            obj.setRol(
+                    new Rol(
+                            per.getRolesId().getId(),
+                            per.getRolesId().getNombre(),
+                            per.getRolesId().getDescripcion(),
+                            per.getRolesId().getActivo()
+                    )
+            );
+        } else {
+            obj.setRol(new Rol(0));
+        }
+        //Auditoría
+        obj.setUsuarioCrea(per.getUsuarioCrea());
+        obj.setTerminalCrea(per.getTerminalCrea());
+        obj.setFechaHoraCrea(per.getFechaHoraCrea());
+        obj.setUsuarioModifica(per.getUsuarioModifica());
+        obj.setTerminalModifica(per.getTerminalModifica());
+        obj.setFechaHoraModifica(per.getFechaHoraModifica());
+        return obj;
+    }
 
     public static Usuario castEntidadNegocio(Usuarios per) {
         Usuario obj = new Usuario();
@@ -470,6 +581,8 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         obj.setActivo(per.getActivo());
         obj.setFechaInicio(per.getFechaInicio());
         obj.setFechaFin(per.getFechaFin());
+        obj.setFechaUltimoIngreso(per.getFechaUltimoIngreso());
+        //PERFIL
         if (per.getPerfilesId() != null) {
             obj.setPerfil(
                     new Perfil(
@@ -482,6 +595,7 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         } else {
             obj.setPerfil(new Perfil(0));
         }
+        //ROL
         if (per.getRolesId() != null) {
             obj.setRol(
                     new Rol(
@@ -494,7 +608,23 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         } else {
             obj.setRol(new Rol(0));
         }
-        obj.setFechaUltimoIngreso(per.getFechaUltimoIngreso());
+        //ROLES
+        obj.setListaRoles(new ArrayList());
+        for (RolesUsuario rolUsuario : per.getRolesUsuarioList()) {
+            UsuarioRol rolObj = new UsuarioRol();
+            rolObj.setRol(new Rol(
+                    rolUsuario.getRolesId().getId(),
+                    rolUsuario.getRolesId().getNombre(),
+                    rolUsuario.getRolesId().getDescripcion(),
+                    rolUsuario.getRolesId().getActivo()
+            ));
+            rolObj.setUsuario(new Usuario(rolUsuario.getUsuariosId().getId()));
+            rolObj.setUsuarioCrea(rolUsuario.getUsuarioCrea());
+            rolObj.setTerminalCrea(rolUsuario.getTerminalCrea());
+            rolObj.setFechaHoraCrea(rolUsuario.getFechaHoraCrea());
+            obj.getListaRoles().add(rolObj);
+        }
+        //PERSONA
         if (!per.getPersonasList().isEmpty()) {
             Personas personas = per.getPersonasList().get(0);
             obj.setPersona(
