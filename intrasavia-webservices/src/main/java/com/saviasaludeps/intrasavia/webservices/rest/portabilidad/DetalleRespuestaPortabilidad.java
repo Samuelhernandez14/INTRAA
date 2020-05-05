@@ -23,7 +23,7 @@ public class DetalleRespuestaPortabilidad {
     private String estadoSolicitud;
     private String codigoRespuesta;
     
-    public static final String ESTADO_SOLICITUD_TRAMITE = "PERMANENTE";
+    public static final String ESTADO_SOLICITUD_TRAMITE = "en tramite";
 
     public String getSolicitudPortabilidad() {
         return solicitudPortabilidad;
