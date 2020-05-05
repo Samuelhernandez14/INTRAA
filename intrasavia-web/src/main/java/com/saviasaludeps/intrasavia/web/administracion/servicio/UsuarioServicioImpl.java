@@ -5,8 +5,10 @@
  */
 package com.saviasaludeps.intrasavia.web.administracion.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.Rol;
 import com.saviasaludeps.intrasavia.web.administracion.bean.UsuarioBean;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
+import com.saviasaludeps.intrasavia.dominio.administracion.UsuarioRol;
 import com.saviasaludeps.intrasavia.negocio.administracion.PerfilRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.RolRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.UsuarioRemoto;
@@ -116,15 +118,19 @@ public class UsuarioServicioImpl extends AccionesBO implements UsuarioServicioIf
 
     private void guardar(UsuarioBean bean) {
         try {
-            /*if(!bean.getObjeto().getContrasenaNueva1().equals(bean.getObjeto().getContrasenaNueva2())){
-                throw new Exception("La contraseña y su verificación no coinciden");
-            }*/
             bean.getObjeto().setContrasena(GeneradorContrasena.getPassword());
-            //bean.getObjeto().setContrasena(bean.getObjeto().getContrasenaNueva1());
             bean.getObjeto().setFechaInicio(new Date());
             bean.auditoriaGuardar(bean.getObjeto());
+            //carga de lista de roles
+            List<UsuarioRol> usuarioRoles = new ArrayList<>();
+            for (Integer rolSel : bean.getSeleccionRoles()) {
+                UsuarioRol perfil = new UsuarioRol(new Rol(rolSel));
+                usuarioRoles.add(perfil);
+            }
+            bean.getObjeto().setListaRoles(usuarioRoles);
+            //Insertar dato
             bean.getObjeto().setId(getUsuarioRemoto().insertar(bean.getObjeto()));
-
+            
             bean.addMensaje("Se creo un registro de manera exitosa. "
                     + "En los póximos minutos el usuario recibirá un correo "
                     + "con los datos de acceso al sistema");
@@ -138,6 +144,14 @@ public class UsuarioServicioImpl extends AccionesBO implements UsuarioServicioIf
     private void modificar(UsuarioBean bean) {
         try {
             bean.auditoriaModificar(bean.getObjeto());
+            //carga de lista de roles
+            List<UsuarioRol> usuarioRoles = new ArrayList<>();
+            for (Integer rolSel : bean.getSeleccionRoles()) {
+                UsuarioRol perfil = new UsuarioRol(new Rol(rolSel));
+                usuarioRoles.add(perfil);
+            }
+            bean.getObjeto().setListaRoles(usuarioRoles);
+            //Actualizar dato
             getUsuarioRemoto().actualizar(bean.getObjeto());
             bean.addMensaje("Se actualizó un registro de manera exitosa");
         } catch (Exception e) {
@@ -173,11 +187,13 @@ public class UsuarioServicioImpl extends AccionesBO implements UsuarioServicioIf
         try {
             switch (bean.getAccion()) {
                 case Url.ACCION_LISTAR:
+                    bean.setListaRoles(getRolRemoto().consultarTodos());
                     break;
                 case Url.ACCION_VER:
                     break;
                 case Url.ACCION_CREAR:
                 case Url.ACCION_EDITAR:
+                    bean.setListaRoles(getRolRemoto().consultarTodos());
                     break;
                 default:
                     break;

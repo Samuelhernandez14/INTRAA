@@ -192,7 +192,17 @@
                             <p:column>
                                 <p:outputLabel value="#{usuarioBean.objeto.fechaFin}"/>
                             </p:column>
-                        </p:row>-->                        
+                        </p:row>-->
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Roles" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:dataList value="#{usuarioBean.objeto.listaRoles}" var="rol" type="ordered">
+                                    #{rol.rol.nombre}
+                                </p:dataList>
+                            </p:column>
+                        </p:row>
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
@@ -332,6 +342,17 @@
                                 </p:calendar>
                             </p:column>
                         </p:row>-->
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Roles" for="roles"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectCheckboxMenu id="roles" value="#{usuarioBean.seleccionRoles}" label="Roles" multiple="true"
+                                                      filter="true" filterMatchMode="startsWith" panelStyle="width:250px" converter="javax.faces.Integer">
+                                    <f:selectItems value="#{usuarioBean.listaRoles}" var="rol" itemValue="#{rol.id}"  itemLabel="#{rol.nombre}" itemDescription="#{rol.descripcion}"   />
+                                </p:selectCheckboxMenu>
+                            </p:column>
+                        </p:row>
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
@@ -455,7 +476,17 @@
                                 </p:calendar>
                             </p:column>
                         </p:row>-->
-
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Roles" for="roles"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectCheckboxMenu id="roles" value="#{usuarioBean.seleccionRoles}" label="Roles" multiple="true"
+                                                      filter="true" filterMatchMode="startsWith" panelStyle="width:250px" converter="javax.faces.Integer">
+                                    <f:selectItems value="#{usuarioBean.listaRoles}" var="rol" itemValue="#{rol.id}"  itemLabel="#{rol.nombre}" itemDescription="#{rol.descripcion}"   />
+                                </p:selectCheckboxMenu>
+                            </p:column>
+                        </p:row>
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">

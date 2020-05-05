@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.ejb.entidades;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.Basic;
@@ -121,7 +122,7 @@ public class AsegAfiliados implements Serializable {
     @Column(name = "id_afiliado")
     private String idAfiliado;
     @Column(name = "serial_bdua")
-    private Integer serialBdua;
+    private BigInteger serialBdua;
     @Basic(optional = false)
     @NotNull
     @Column(name = "registro_bdua")
@@ -432,11 +433,11 @@ public class AsegAfiliados implements Serializable {
         this.idAfiliado = idAfiliado;
     }
 
-    public Integer getSerialBdua() {
+    public BigInteger getSerialBdua() {
         return serialBdua;
     }
 
-    public void setSerialBdua(Integer serialBdua) {
+    public void setSerialBdua(BigInteger serialBdua) {
         this.serialBdua = serialBdua;
     }
 

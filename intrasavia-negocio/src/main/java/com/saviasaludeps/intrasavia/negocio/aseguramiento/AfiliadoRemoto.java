@@ -89,7 +89,8 @@ public interface AfiliadoRemoto {
      * Metodo que trae los datos para el reporte 016
      * @param id
      * @return 
+     * @throws java.lang.Exception 
      */
-    ReporteEncuesta016 reporte016(String id);
+    ReporteEncuesta016 reporte016(String id) throws Exception;
     
 }
