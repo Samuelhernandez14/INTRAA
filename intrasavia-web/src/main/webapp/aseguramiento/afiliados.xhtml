@@ -1998,7 +1998,7 @@
                                 <p:commandButton rendered="#{afiliadosBean.accionAdicional2}" title="Ver" actionListener="#{afiliadosBean.verAdjunto(adj.id)}" icon="ui-icon-search">
                                 </p:commandButton>
                                 <p:commandButton rendered="#{afiliadosBean.accionAdicional2}" title="Descargar" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
-                                    <p:fileDownload value="#{afiliadosBean.descargarAdjunto(adj.id)}" />
+                                    <p:fileDownload value="#{afiliadosBean.descargarAdjunto(adj)}" />
                                 </p:commandButton>
                                 <p:commandButton rendered="#{afiliadosBean.accionAdicional3}" title="Borrar" action="#{afiliadosBean.borrarAdjunto(adj.id)}" icon="ui-icon-trash">
                                     <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />

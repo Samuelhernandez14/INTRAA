@@ -23,9 +23,12 @@ import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicio
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_1;
 import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -43,6 +46,8 @@ import java.util.regex.Pattern;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import javax.faces.context.ExternalContext;
+import javax.faces.context.FacesContext;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JRParameter;
 import net.sf.jasperreports.engine.JasperRunManager;
@@ -1850,6 +1855,42 @@ public class AfiliadosBean extends Url {
         } catch (IOException ex) {
             Logger.getLogger(AfiliadosBean.class.getName()).log(Level.SEVERE, null, ex);
         }
+    }
+    
+    public void descargarAdjunto(AsegAdjunto adjunto) {
+        String rutaCompleta = adjunto.getRuta() + adjunto.getArchivo();
+        try {
+            File file = new File(rutaCompleta);
+            byte[] exportContent = new byte[(int) file.length()];
+            FileInputStream fis = new FileInputStream(file);
+            fis.read(exportContent);
+            int i = rutaCompleta.lastIndexOf(".");
+            String ext = rutaCompleta.substring(i, rutaCompleta.length());
+            FacesContext fc = FacesContext.getCurrentInstance();
+            ExternalContext ec = fc.getExternalContext();
+            ec.responseReset();
+            ec.setResponseContentLength(exportContent.length);
+            String attachmentName = "attachment; filename=\"" + adjunto.getNombreArchivo()+ "\"";
+            ec.setResponseHeader("Content-Disposition", attachmentName);
+            if (ext.equalsIgnoreCase(".pdf")) {
+                ec.setResponseContentType("application/pdf");
+            } else if (ext.equalsIgnoreCase(".jpg")) {
+                ec.setResponseContentType("image/jpg");
+            } else if (ext.equalsIgnoreCase(".jpeg")) {
+                ec.setResponseContentType("image/jpeg");
+            } else if (ext.equalsIgnoreCase(".png")) {
+                ec.setResponseContentType("image/png");
+            } else {
+                throw new Exception();
+            }
+            OutputStream output = ec.getResponseOutputStream();
+            output.write(exportContent);
+            output.close();
+            fc.responseComplete();
+        } catch (Exception e) {
+            this.addError("Ocurrio un error al intentar descargar el archivo");
+        }
+        procesoFinal();
     }
 
     public StreamedContent descargarAdjunto(int id) throws FileNotFoundException {

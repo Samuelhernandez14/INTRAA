@@ -573,7 +573,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                         +  "INNER JOIN intra_savia.aseg_afiliados af ON en.aseg_afiliados_id = af.id "
                         +  "INNER JOIN intra_savia.ubicaciones ub ON af.afiliacion_ubicaciones_id = ub.id "
                         +  "WHERE en.aseg_afiliados_id = "+id+" "
-                        +  "LIMIT 1; ";            
+                        +  "LIMIT 1; ";
             dbConnection = getConnection();
             PreparedStatement preparedStatement = dbConnection.prepareStatement(strQuery);
             ResultSet resultSet = preparedStatement.executeQuery();
