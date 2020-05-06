@@ -368,6 +368,9 @@ public final class CmFacturaGlosaBean extends Url {
     }
      
     public void verReponderGlosa( ) {
+        this.getObjeto().getCmGlosaRespuestaDetalle().setTipoEstadoRespuesta(0);
+        this.getObjeto().getCmGlosaRespuestaDetalle().setObservacion("");
+        RequestContext.getCurrentInstance().reset("frmReponderGlosa");
         RequestContext.getCurrentInstance().update("frmReponderGlosa");
         RequestContext.getCurrentInstance().execute("PF('dialogoRegistrarGlosa').show()");
     }
