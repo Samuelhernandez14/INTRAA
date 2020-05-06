@@ -190,7 +190,9 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                 CmGlosaRespuesta respuesta = new CmGlosaRespuesta();
                 respuesta.setCmFactura(new CmFactura(factura.getId()));
                 respuesta.setTipoRespuesta(respuestaDetalle.getTipoEstadoRespuesta());
-                respuesta.setObservacion(respuestaDetalle.getObservacion());
+                String observacionRespuesta = respuestaDetalle.getObservacion().equals("") ? " ":
+                                              respuestaDetalle.getObservacion();
+                respuesta.setObservacion(observacionRespuesta);
                 respuesta.setEstadoSincronizacion(CmGlosaRespuesta.ESTADO_SINCRONIZACION_CREADA);
                 respuesta.setValorPendiente(new BigDecimal("0"));
                 respuesta.setValorPagado(new BigDecimal("0"));
@@ -223,9 +225,8 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                                 ? new BigDecimal("0") : detalle.getValorPagadoEPS();
                         BigDecimal valorIPS = detalle.getValorAceptadoIPS() == null
                                 ? new BigDecimal("0") : detalle.getValorAceptadoIPS();
-                        String observacionDetalle = detalle.getObservacionGlosa() == null
-                                ? " " : detalle.getObservacionGlosa();
-
+                        String observacionGlosa = detalle.getObservacionGlosa().equals("") ? " " :
+                                                  detalle.getObservacionGlosa();
                         detalle.setValorAceptadoIPS(valorIPS);
                         detalle.setValorPagadoEPS(valorEPS);
 
@@ -238,7 +239,7 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                             // se cobro detalle y facturado se toman de facturado detalle
                             respuestaDetalle.setValorCobroDetalle(detalle.getValorFacturado());
                             respuestaDetalle.setValorFacturado(detalle.getValorFacturado());
-                            respuestaDetalle.setObservacion(observacionDetalle);
+                            respuestaDetalle.setObservacion(observacionGlosa);
                             //se calculan y asignan valores para CMGLOSA_RESPUESTA_DETALLE
                             //(valorPagado, valor pendiente)
                             calcularPorcentajesRespuestaDetalle(detalle, respuestaDetalle);
@@ -251,7 +252,7 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                                     add(respuestaDetalle.getValorPendiente()).
                                     setScale(4, RoundingMode.HALF_UP);
 
-                            valorFacturadoTotalRespuestaDetalle = valorPendienteTotalRespuestaDetalle.
+                            valorFacturadoTotalRespuestaDetalle = valorFacturadoTotalRespuestaDetalle.
                                     add(respuestaDetalle.getValorFacturado()).
                                     setScale(4, RoundingMode.HALF_UP);
 
