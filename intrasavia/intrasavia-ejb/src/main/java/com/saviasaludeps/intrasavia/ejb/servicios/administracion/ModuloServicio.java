@@ -142,24 +142,55 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
         List<Modulo> list = new ArrayList();
         Map<Integer, permisosMap> permisosMap = new LinkedHashMap();
         try {
+//            String perfiles = "";
+//            if (usuario.getListaRoles() != null && !usuario.getListaRoles().isEmpty()) {
+//                for (UsuarioRol usuRol : usuario.getListaRoles()) {
+//                    if (usuRol.getRol() != null && usuRol.getRol().getRolesPerfilesList() != null) {
+//                        for (RolPerfil rolPerfil : usuRol.getRol().getRolesPerfilesList()) {
+//                            perfiles += "," + rolPerfil.getPerfiles().getId();
+//                        }
+//                    }
+//                }
+//            }
+//            if (usuario.getRol() != null && usuario.getRol().getRolesPerfilesList() != null) {
+//                for (RolPerfil rolPerfil : usuario.getRol().getRolesPerfilesList()) {
+//                    perfiles += "," + rolPerfil.getPerfiles().getId();
+//                }
+//            }
+            LinkedHashMap<Integer, Integer> hashPerfiles = new LinkedHashMap();
             String perfiles = "";
+//            String perfilesAnt = "";
             if (usuario.getListaRoles() != null && !usuario.getListaRoles().isEmpty()) {
                 for (UsuarioRol usuRol : usuario.getListaRoles()) {
                     if (usuRol.getRol() != null && usuRol.getRol().getRolesPerfilesList() != null) {
                         for (RolPerfil rolPerfil : usuRol.getRol().getRolesPerfilesList()) {
-                            perfiles += "," + rolPerfil.getPerfiles().getId();
+                            hashPerfiles.put(rolPerfil.getPerfiles().getId(), rolPerfil.getPerfiles().getId());
+//                            perfilesAnt += "," + rolPerfil.getPerfiles().getId();
                         }
                     }
                 }
             }
             if (usuario.getRol() != null && usuario.getRol().getRolesPerfilesList() != null) {
                 for (RolPerfil rolPerfil : usuario.getRol().getRolesPerfilesList()) {
-                    perfiles += "," + rolPerfil.getPerfiles().getId();
+                    hashPerfiles.put(rolPerfil.getPerfiles().getId(), rolPerfil.getPerfiles().getId());
+//                    perfilesAnt += "," + rolPerfil.getPerfiles().getId();
                 }
             }
+            hashPerfiles.put(usuario.getPerfil().getId(), usuario.getPerfil().getId());
+            boolean esPrimero = true;
+            for (Map.Entry<Integer, Integer> entry : hashPerfiles.entrySet()) {
+                if (esPrimero) {
+                    perfiles = String.valueOf(entry.getKey());
+                    esPrimero = false;
+                } else {
+                    perfiles += "," + entry.getKey();
+                }
+            }
+//            perfilesAnt = usuario.getPerfil().getId() + perfilesAnt;
             String strQuery = "FROM Permisos AS p "
                     + "INNER JOIN p.modulos AS m "
-                    + "WHERE p.perfiles.id IN (" + usuario.getPerfil().getId() + perfiles + ") "
+                    + "WHERE p.perfiles.id IN (" + perfiles + ") "
+//                    + "WHERE p.perfiles.id IN (" + perfilesAnt + ") "
                     + "AND m.activo = :modulo_activo "
                     + "ORDER BY m.tipo, m.nombre, m.orden";
             Query query = getEntityManager().createQuery(strQuery)
@@ -229,24 +260,40 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
         List<Modulo> listaElement = new ArrayList<>();
         Map<Integer, permisosMap> permisosMap = new LinkedHashMap();
         try {
+            LinkedHashMap<Integer, Integer> hashPerfiles = new LinkedHashMap();
             String perfiles = "";
+//            String perfilesAnt = "";
             if (usuario.getListaRoles() != null && !usuario.getListaRoles().isEmpty()) {
                 for (UsuarioRol usuRol : usuario.getListaRoles()) {
                     if (usuRol.getRol() != null && usuRol.getRol().getRolesPerfilesList() != null) {
                         for (RolPerfil rolPerfil : usuRol.getRol().getRolesPerfilesList()) {
-                            perfiles += "," + rolPerfil.getPerfiles().getId();
+                            hashPerfiles.put(rolPerfil.getPerfiles().getId(), rolPerfil.getPerfiles().getId());
+//                            perfilesAnt += "," + rolPerfil.getPerfiles().getId();
                         }
                     }
                 }
             }
             if (usuario.getRol() != null && usuario.getRol().getRolesPerfilesList() != null) {
                 for (RolPerfil rolPerfil : usuario.getRol().getRolesPerfilesList()) {
-                    perfiles += "," + rolPerfil.getPerfiles().getId();
+                    hashPerfiles.put(rolPerfil.getPerfiles().getId(), rolPerfil.getPerfiles().getId());
+//                    perfilesAnt += "," + rolPerfil.getPerfiles().getId();
                 }
             }
+            hashPerfiles.put(usuario.getPerfil().getId(), usuario.getPerfil().getId());
+            boolean esPrimero = true;
+            for (Map.Entry<Integer, Integer> entry : hashPerfiles.entrySet()) {
+                if (esPrimero) {
+                    perfiles = String.valueOf(entry.getKey());
+                    esPrimero = false;
+                } else {
+                    perfiles += "," + entry.getKey();
+                }
+            }
+//            perfilesAnt = usuario.getPerfil().getId() + perfilesAnt;
             String strQuery = "FROM Permisos p "
                     + "INNER JOIN p.modulos m "
-                    + "WHERE p.perfiles.id IN (" + usuario.getPerfil().getId() + perfiles + ") "
+                    + "WHERE p.perfiles.id IN (" + perfiles + ") "
+//                    + "WHERE p.perfiles.id IN (" + perfilesAnt + ") "
                     + "AND m.modulosId.id = " + moduloPadre.getId() + " "
                     + "AND m.activo = 1 "
                     + "ORDER BY m.orden, m.nombre";
