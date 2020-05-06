@@ -410,6 +410,9 @@ public final class CmFacturaGlosaBean extends Url {
             //setMensajeFaceGeneral(this.getMensajes().toString());
             //this.getMensajes().clear();
             RequestContext.getCurrentInstance().execute("PF('dialogoGestionarGlosas').hide();");
+            this.getParamConsulta().setParametroConsulta1(null);
+            this.getParamConsulta().setParametroConsulta2(null);
+            procesoFinal();
         } else {
             RequestContext.getCurrentInstance().reset("frmGestionarGlosas");
             RequestContext.getCurrentInstance().update("frmGestionarGlosas");
@@ -534,6 +537,7 @@ public final class CmFacturaGlosaBean extends Url {
                             break;
                         case Url.ACCION_GUARDAR:
                             crearLog("Guardar Respuseta Glosa", "Guardar glosa");
+                             RequestContext.getCurrentInstance().update("frmGlosas");
                             break;
                     }
                     break;
@@ -681,6 +685,7 @@ public final class CmFacturaGlosaBean extends Url {
     public void cerrarVentanaGestionarGlosas(){
         getRegistrosDetalles().clear();
         getRegistrosDetallesFiltrados().clear();
+        actualizaBloqueoFactura( false );
         RequestContext.getCurrentInstance().reset("frmGestionarGlosas:tablaDetalles");
         RequestContext.getCurrentInstance().update("frmGestionarGlosas:tablaDetalles");
     }
