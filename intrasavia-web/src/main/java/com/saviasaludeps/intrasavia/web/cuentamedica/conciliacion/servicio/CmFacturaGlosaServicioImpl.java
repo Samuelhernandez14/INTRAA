@@ -147,8 +147,10 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
     
     private void listarGlosaRespuesta(CmFacturaGlosaBean bean) {
         try {
+            bean.getParamConsulta().setParametroConsulta3(bean.getObjeto().getId());
             bean.getParamConsulta().setCantidadRegistros(getCmGlosaRespuestaRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistrosGlosaRespuesta(getCmGlosaRespuestaRemoto().consultarLista(bean.getParamConsulta()));
+            bean.getParamConsulta().setParametroConsulta3(null);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -159,6 +161,7 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
             bean.setCmGlosaRespuesta(getCmGlosaRespuestaRemoto().consultar((int) bean.getParamConsulta().getParametroConsulta4()));
             bean.getParamConsulta().setCantidadRegistros(getCmGlosaRespuestaDetalleRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistrosGlosaRespuestaDetalle(getCmGlosaRespuestaDetalleRemoto().consultarLista(bean.getParamConsulta()));
+            bean.getParamConsulta().setParametroConsulta4(null);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
