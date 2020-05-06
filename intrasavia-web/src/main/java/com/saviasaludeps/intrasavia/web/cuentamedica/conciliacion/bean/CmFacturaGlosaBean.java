@@ -321,9 +321,8 @@ public final class CmFacturaGlosaBean extends Url {
         getObjeto().setId(_idFactura);
         super.setAccion(ACCION_VER);
         super.setDoAccion(ACCION_VER_FACTURA);
-        super.getParamConsulta().setParametroConsulta3(_idFactura);
         getCmFacturaGlosaServicio().Accion(this);
-        inicializarTableDetalles( ACCION_LISTAR_DETALLES );
+        inicializarTableDetalles( );
         inicializarTablaGlosaRespuesta( );
         RequestContext.getCurrentInstance().update("frmVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
@@ -332,11 +331,9 @@ public final class CmFacturaGlosaBean extends Url {
     
     public void verGestionarGlosas(int _idFactura) {
         getObjeto().setId(_idFactura); 
-        super.getParamConsulta().setParametroConsulta3(_idFactura);
         getRegistrosDetalles().clear();
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_VER);
-        setSeleccionarTodosDetalles(false);
         getCmFacturaGlosaServicio().Accion(this);
         inicializarTableDetallesSinPaginar();
         if(getRegistrosDetallesSelected() != null){
@@ -570,7 +567,7 @@ public final class CmFacturaGlosaBean extends Url {
         refrescarDetallesSinPaginar();
     }
     
-    public void inicializarTableDetalles( char tipoLista ){
+    public void inicializarTableDetalles(  ){
          lazyDetalles = new LazyDataModel<CmDetalle>() {
                 private List<CmDetalle> lista;
                 @Override
@@ -581,11 +578,7 @@ public final class CmFacturaGlosaBean extends Url {
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
                     getParamConsulta().setFiltros(filtros);
                    
-                    if ( ACCION_LISTAR_DETALLES_SIN_PAGINAR == tipoLista) {
-                        refrescarDetallesSinPaginar();
-                    } else {
-                        refrescarDetalles();
-                    }
+                    refrescarDetalles(); 
                     lista = getRegistrosDetalles();
                    
                     setRowCount(getParamConsulta().getCantidadRegistros());
