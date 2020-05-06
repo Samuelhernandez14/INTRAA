@@ -187,6 +187,8 @@ public class AfiliadosBean extends Url {
     
     //variables edición
     private int estadoAfiliado;
+    private String regimenAfiliado;
+    private boolean habilitarCategoriaIBC;
 
 //    private List<AsegRadicadoNovedad> listaRadicadoAfiliado;
     private AsegRadicadoNovedad objetoRadicado;
@@ -488,7 +490,10 @@ public class AfiliadosBean extends Url {
         this.prestadorSedeConsulta = objeto.getPrimariaPrestadorSede();
         this.setAfiliadoExistente(false);
         this.setAfiliadoCFExistente(false);
+        //this.setHabilitarCategoriaIBC(false);
+        activarCategoriaIBC();
         this.setEstadoAfiliado(objeto.getMaeEstadoAfiliacion());
+        this.setRegimenAfiliado(objeto.getRegimen());
         actualizarListaCausaNovedad();
         //RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
         resetearFormularioEditar();
@@ -1787,13 +1792,40 @@ public class AfiliadosBean extends Url {
                 ) {
             mensaje = "";
         } else if (this.objeto.getMaeEstadoAfiliacion() != this.getEstadoAfiliado()){
-            mensaje = "Cuando se modifica el estado del afiliado, debe seleccionarse una causa de novedad y una fecha de novedad obligatoria.";
+            mensaje = "Cuando se modifica el estado del afiliado, debe seleccionarse una causa de Novedad y una fecha de Novedad obligatoria.";
+        }else {
+            mensaje = "";
+        }
+        return mensaje;
+    }
+    
+    /**
+     * Función para validar en caso de que se modifique el estado de un afiliado, que se digiten valores
+     * de causa novedad y fecha novedad.
+     * @return 
+     */
+    public String validarCambioRegimenAfiliado() {
+        String mensaje = "";
+        if (this.objeto.getRegimen() != null &&
+                !this.objeto.getRegimen().trim().equals("") &&
+                !this.objeto.getRegimen().equals(this.getRegimenAfiliado()) &&
+                this.objeto.getFechaMovilidad() != null
+                ) {
+            mensaje = "";
+        } else if (this.objeto.getRegimen() != null &&
+                !this.objeto.getRegimen().trim().equals("") &&
+                !this.objeto.getRegimen().equals(this.getRegimenAfiliado()) ){
+            mensaje = "Cuando se modifica el régimen del afiliado, la fecha de Movilidad es obligatoria.";
         }else {
             mensaje = "";
         }
         return mensaje;
     }
 
+    /**
+     * Función para validar que la escritura de un email sea correcta.
+     * @return 
+     */
     public String validarEmailCorrecto() {
         String mensaje = "";
         Pattern pattern = Pattern
@@ -1811,6 +1843,32 @@ public class AfiliadosBean extends Url {
         }
 
         return mensaje;
+    }
+    
+    /**
+     * Función que valida cuando se selecciona el valor de régimen contributivo se digiten
+     * los valores de Categoría IBC y fecha de Movilidad
+     * @return 
+     */
+    public String validarCategoriaIBC() {
+        String mensaje = "";
+        if (this.objeto.getRegimen().equals(REGIMEN_CONTRIBUTIVO) &&
+                this.objeto.getCategoriaIbc() != null &&
+                !this.objeto.getCategoriaIbc().trim().equals("") &&
+                this.objeto.getFechaMovilidad() != null) {
+            mensaje = "";
+        }else if (this.objeto.getRegimen().equals(REGIMEN_CONTRIBUTIVO) ){
+            mensaje = "Si el régimen seleccionado es Contributivo, debe seleccionarse una categoría IBC y una fecha de Movilidad obligatoria";
+        }
+        return mensaje;
+    }
+    
+    public void activarCategoriaIBC() {
+        if (this.objeto.getRegimen().equals(REGIMEN_CONTRIBUTIVO)) {
+            this.setHabilitarCategoriaIBC(true);
+        }else {
+            this.setHabilitarCategoriaIBC(false);
+        }
     }
 
     /**
@@ -2124,6 +2182,34 @@ public class AfiliadosBean extends Url {
      */
     public void setEstadoAfiliado(int estadoAfiliado) {
         this.estadoAfiliado = estadoAfiliado;
+    }
+
+    /**
+     * @return the regimenAfiliado
+     */
+    public String getRegimenAfiliado() {
+        return regimenAfiliado;
+    }
+
+    /**
+     * @param regimenAfiliado the regimenAfiliado to set
+     */
+    public void setRegimenAfiliado(String regimenAfiliado) {
+        this.regimenAfiliado = regimenAfiliado;
+    }
+
+    /**
+     * @return the habilitarCategoriaIBC
+     */
+    public boolean isHabilitarCategoriaIBC() {
+        return habilitarCategoriaIBC;
+    }
+
+    /**
+     * @param habilitarCategoriaIBC the habilitarCategoriaIBC to set
+     */
+    public void setHabilitarCategoriaIBC(boolean habilitarCategoriaIBC) {
+        this.habilitarCategoriaIBC = habilitarCategoriaIBC;
     }
 
 }

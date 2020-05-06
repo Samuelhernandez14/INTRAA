@@ -298,6 +298,11 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         try {
             String mensaje = "";
             // sección validaciones
+            mensaje = bean.validarCategoriaIBC();
+            mostrarMensajeErrorPantalla(bean, mensaje);
+            
+            mensaje = bean.validarCambioRegimenAfiliado();
+            mostrarMensajeErrorPantalla(bean, mensaje);
             
             mensaje = bean.validarCambioEstadoAfiliado();
             mostrarMensajeErrorPantalla(bean, mensaje);
