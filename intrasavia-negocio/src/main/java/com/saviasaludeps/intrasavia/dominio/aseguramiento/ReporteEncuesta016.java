@@ -17,7 +17,7 @@ public class ReporteEncuesta016 implements Serializable {
     private String id;
     private String strMunicipio;
     private String strNombre;
-    private Date dtmFecha;
+    private String strFecha;
     private String strDocumento ;
     private String strObservaciones;
     private Boolean blnRespuesta1;
@@ -51,12 +51,12 @@ public class ReporteEncuesta016 implements Serializable {
         this.strNombre = strNombre;
     }
 
-    public Date getDtmFecha() {
-        return dtmFecha;
+    public String getStrFecha() {
+        return strFecha;
     }
 
-    public void setDtmFecha(Date dtmFecha) {
-        this.dtmFecha = dtmFecha;
+    public void setStrFecha(String strFecha) {
+        this.strFecha = strFecha;
     }
 
     public String getStrDocumento() {
@@ -117,7 +117,7 @@ public class ReporteEncuesta016 implements Serializable {
 
     @Override
     public String toString() {
-        return "ReporteEncuesta016{" + "id=" + id + ", strMunicipio=" + strMunicipio + ", strNombre=" + strNombre + ", dtmFecha=" + dtmFecha + ", strDocumento=" + strDocumento + ", strObservaciones=" + strObservaciones + ", blnRespuesta1=" + blnRespuesta1 + ", blnRespuesta2=" + blnRespuesta2 + ", blnRespuesta3=" + blnRespuesta3 + ", blnRespuesta4=" + blnRespuesta4 + ", blnRespuesta5=" + blnRespuesta5 + '}';
+        return "ReporteEncuesta016{" + "id=" + id + ", strMunicipio=" + strMunicipio + ", strNombre=" + strNombre + ", dtmFecha=" + strFecha + ", strDocumento=" + strDocumento + ", strObservaciones=" + strObservaciones + ", blnRespuesta1=" + blnRespuesta1 + ", blnRespuesta2=" + blnRespuesta2 + ", blnRespuesta3=" + blnRespuesta3 + ", blnRespuesta4=" + blnRespuesta4 + ", blnRespuesta5=" + blnRespuesta5 + '}';
     }
     
 }

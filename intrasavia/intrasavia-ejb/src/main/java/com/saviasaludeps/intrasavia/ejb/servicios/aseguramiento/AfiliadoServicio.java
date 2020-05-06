@@ -22,10 +22,9 @@ import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
 import java.math.BigDecimal;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import javax.persistence.Query;
 
 /**
  *
@@ -549,68 +548,64 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
     @Override
     public ReporteEncuesta016 reporte016(String id) throws Exception{
         ReporteEncuesta016 reporte = new ReporteEncuesta016();
-        Connection dbConnection = null;
+        
         try {            
             String strQuery = "SELECT "
-                        +  "en.primer_nombre AS nombre, "
-                        +  "en.primer_apellido AS primer_apellido, "
-                        +  "en.segundo_apellido AS segundo_apellido, "
-                        +  "af.numero_documento AS documento, "
-                        +  "en.fecha_hora_crea AS fecha, "
-                        +  "ub.nombre AS ubicacion, "
-                        +  "en.observacion AS observacion, "
-                        +  "(SELECT respuesta FROM aseg_tabulacion_encuestas p1 "
-                        +  "WHERE p1.aseg_encuesta_preguntas_id = 8 AND p1.aseg_afiliados_id = en.aseg_afiliados_id) p1, "
-                        +  "(SELECT respuesta FROM aseg_tabulacion_encuestas p2 "
-                        +  "WHERE p2.aseg_encuesta_preguntas_id = 9 AND p2.aseg_afiliados_id = en.aseg_afiliados_id) p2, "
-                        +  "(SELECT respuesta FROM aseg_tabulacion_encuestas p3 "
-                        +  "WHERE p3.aseg_encuesta_preguntas_id = 10 AND p3.aseg_afiliados_id = en.aseg_afiliados_id) p3, "
-                        +  "(SELECT respuesta FROM aseg_tabulacion_encuestas p4 "
-                        +  "WHERE p4.aseg_encuesta_preguntas_id = 11 AND p4.aseg_afiliados_id = en.aseg_afiliados_id) p4, "
-                        +  "(SELECT respuesta FROM aseg_tabulacion_encuestas p5 "
-                        +  "WHERE p5.aseg_encuesta_preguntas_id = 12 AND p5.aseg_afiliados_id = en.aseg_afiliados_id) p5 "
-                        +  "FROM intra_savia.aseg_tabulacion_encuestas en "
-                        +  "INNER JOIN intra_savia.aseg_afiliados af ON en.aseg_afiliados_id = af.id "
-                        +  "INNER JOIN intra_savia.ubicaciones ub ON af.afiliacion_ubicaciones_id = ub.id "
-                        +  "WHERE en.aseg_afiliados_id = "+id+" "
-                        +  "LIMIT 1; ";
-            dbConnection = getConnection();
-            PreparedStatement preparedStatement = dbConnection.prepareStatement(strQuery);
-            ResultSet resultSet = preparedStatement.executeQuery();
-            while(resultSet.next()){
+                        +  "en.primerNombre , "
+                        +  "en.segundoNombre , "
+                        +  "en.primerApellido , "
+                        +  "en.segundoApellido , "
+                        +  "af.numeroDocumento , "
+                        +  "DATE_FORMAT(en.fechaHoraCrea, '%d-%m-%Y') , "
+                        +  "ub.nombre , "
+                        +  "en.observacion , "
+                        +  "(SELECT respuesta FROM AsegTabulacionEncuestas p1 "
+                        +  "WHERE p1.asegEncuestaPreguntasId = 8 AND p1.asegAfiliadosId = en.asegAfiliadosId), "
+                        +  "(SELECT respuesta FROM AsegTabulacionEncuestas p2 "
+                        +  "WHERE p2.asegEncuestaPreguntasId = 9 AND p2.asegAfiliadosId = en.asegAfiliadosId), "
+                        +  "(SELECT respuesta FROM AsegTabulacionEncuestas p3 "
+                        +  "WHERE p3.asegEncuestaPreguntasId = 10 AND p3.asegAfiliadosId = en.asegAfiliadosId), "
+                        +  "(SELECT respuesta FROM AsegTabulacionEncuestas p4 "
+                        +  "WHERE p4.asegEncuestaPreguntasId = 11 AND p4.asegAfiliadosId = en.asegAfiliadosId), "
+                        +  "(SELECT respuesta FROM AsegTabulacionEncuestas p5 "
+                        +  "WHERE p5.asegEncuestaPreguntasId = 12 AND p5.asegAfiliadosId = en.asegAfiliadosId) "
+                        +  "FROM AsegTabulacionEncuestas en "
+                        +  "INNER JOIN en.asegAfiliadosId af "
+                        +  "INNER JOIN af.afiliacionUbicacionesId ub "
+                        +  "WHERE en.asegAfiliadosId = "+id+" ";
+            
+            Query q = getEntityManager().createQuery(strQuery);
+            List<Object[]> lista = q.getResultList();
+            if(lista.size()>0){
+                Object[] objeto = lista.get(0);
+                String nombreCompleto = objeto[0].toString()+" ";
+                if(objeto[1] != null){
+                    nombreCompleto = nombreCompleto+objeto[1].toString()+" ";
+                }
+                nombreCompleto = nombreCompleto+objeto[2].toString()+" "+objeto[3].toString();
+                reporte.setStrNombre(nombreCompleto.toUpperCase());
                 reporte.setId(id);
-                String nombreCompleto = resultSet.getString("nombre") + " "
-                                        + resultSet.getString("primer_apellido") + " "
-                                        + resultSet.getString("segundo_apellido") + " ";
-                reporte.setStrNombre(nombreCompleto);
-                reporte.setDtmFecha(resultSet.getDate("fecha"));
-                reporte.setStrDocumento(resultSet.getString("documento"));
-                reporte.setStrMunicipio(resultSet.getString("ubicacion"));
-                String observacion = resultSet.getString("observacion");
-                if(observacion == null || observacion.equals("null")){
-                    observacion = "";
+                reporte.setStrDocumento(objeto[4].toString());
+                reporte.setStrFecha(objeto[5].toString());
+                reporte.setStrMunicipio(objeto[6].toString());
+                String observacion = "";
+                if(objeto[7] != null){
+                    observacion = objeto[7].toString();
                 }
                 reporte.setStrObservaciones(observacion);
-                reporte.setBlnRespuesta1(resultSet.getBoolean("p1"));
-                reporte.setBlnRespuesta2(resultSet.getBoolean("p2"));
-                reporte.setBlnRespuesta3(resultSet.getBoolean("p3"));
-                reporte.setBlnRespuesta4(resultSet.getBoolean("p4"));
-                reporte.setBlnRespuesta5(resultSet.getBoolean("p5"));
+                reporte.setBlnRespuesta1((Boolean) objeto[8]);
+                reporte.setBlnRespuesta2((Boolean) objeto[9]);
+                reporte.setBlnRespuesta3((Boolean) objeto[10]);
+                reporte.setBlnRespuesta4((Boolean) objeto[11]);
+                reporte.setBlnRespuesta5((Boolean) objeto[12]);
             }
+
         } catch (NoResultException e) {
             reporte = new ReporteEncuesta016();
         } catch (Exception e) {
-            System.out.println(e);
+            reporte = new ReporteEncuesta016();
         }finally {
             cerrarEntityManager();
-            if(dbConnection != null){
-                try {
-                    dbConnection.close();
-                } catch (SQLException ex) {
-                    
-                }
-            }
-            
         }
         return reporte;
     }

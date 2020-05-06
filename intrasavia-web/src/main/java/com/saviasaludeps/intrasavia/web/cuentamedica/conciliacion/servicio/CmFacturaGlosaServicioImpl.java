@@ -114,6 +114,7 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
             bean.getParamConsulta().setParametroConsulta4(bean.isHabilitarBusquedaMuliUsuario());
             bean.getParamConsulta().setCantidadRegistros(getCmFacturaGlosaRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistros(getCmFacturaGlosaRemoto().consultarLista(bean.getParamConsulta()));
+            bean.getParamConsulta().setParametroConsulta4(null);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -121,10 +122,13 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
     
     private void listarDetallesSinPaginar(CmFacturaGlosaBean bean) {
         try {
+            int CONSULTAR_SIN_PAGINAR = 1;
             bean.getParamConsulta().setParametroConsulta1(bean.getObjeto().getId());
-            bean.getParamConsulta().setParametroConsulta2(1);
+            bean.getParamConsulta().setParametroConsulta2(CONSULTAR_SIN_PAGINAR);
             bean.getParamConsulta().setCantidadRegistros(getCmDetalleRemoto().consultarCantidadListaDetallesPorFactura(bean.getParamConsulta()));
             bean.setRegistrosDetalles(getCmDetalleRemoto().consultarListaDetallesPorFactura(bean.getParamConsulta()));
+            bean.getParamConsulta().setParametroConsulta1(null);
+            bean.getParamConsulta().setParametroConsulta2(null); 
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -135,6 +139,7 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
             bean.getParamConsulta().setParametroConsulta1(bean.getObjeto().getId());
             bean.getParamConsulta().setCantidadRegistros(getCmDetalleRemoto().consultarCantidadListaDetallesPorFactura(bean.getParamConsulta()));
             bean.setRegistrosDetalles(getCmDetalleRemoto().consultarListaDetallesPorFactura(bean.getParamConsulta()));
+            bean.getParamConsulta().setParametroConsulta1(null);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -179,74 +184,96 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
         try {
             
             if (verificarBloqueoFacturaPermitido(bean)) {
-                
+                int idRespuesta = 0;
                 CmFactura factura = bean.getObjeto();
                 CmGlosaRespuestaDetalle respuestaDetalle = factura.getCmGlosaRespuestaDetalle();
-                  
-                BigDecimal valorPendienteTotalRespuestaDetalle =  new BigDecimal("0");
-                BigDecimal valorPagadoTotalRespuestaDetalle    =  new BigDecimal("0");
-                BigDecimal valorFacturadoTotalRespuestaDetalle =  new BigDecimal("0");
-
                 CmGlosaRespuesta respuesta = new CmGlosaRespuesta();
                 respuesta.setCmFactura(new CmFactura(factura.getId()));
                 respuesta.setTipoRespuesta(respuestaDetalle.getTipoEstadoRespuesta());
-                respuesta.setValorCobroDetalle(new BigDecimal("0"));
+                String observacionRespuesta = respuestaDetalle.getObservacion().equals("") ? " ":
+                                              respuestaDetalle.getObservacion();
+                respuesta.setObservacion(observacionRespuesta);
+                respuesta.setEstadoSincronizacion(CmGlosaRespuesta.ESTADO_SINCRONIZACION_CREADA);
                 respuesta.setValorPendiente(new BigDecimal("0"));
                 respuesta.setValorPagado(new BigDecimal("0"));
+                respuesta.setValorCobroDetalle(new BigDecimal("0"));
                 respuesta.setValorFacturado(new BigDecimal("0"));
-                respuesta.setValorPagadoEps(respuestaDetalle.getValorPagadoEps());
-                respuesta.setValorAceptadoIps(respuestaDetalle.getValorAceptadoIps());
-                respuesta.setObservacion(respuestaDetalle.getObservacion());
-                respuesta.setEstadoSincronizacion(CmGlosaRespuesta.ESTADO_SINCRONIZACION_ACEPTADA);
+                respuesta.setValorPagadoEps(new BigDecimal("0"));
+                respuesta.setValorAceptadoIps(new BigDecimal("0"));
                 bean.auditoriaGuardar(respuesta);
-
-                int idRespuesta = getCmGlosaRespuestaRemoto().insertar(respuesta);
-                respuesta.setId(idRespuesta);
-
-                for (CmDetalle detalle : bean.getRegistrosDetallesSelected()) {
-
-                    if (detalle.getValorPendienteActual().compareTo(new BigDecimal(BigInteger.ZERO)) > 0) {
-                        respuestaDetalle.setDocumento(detalle.getDocumento());
-                        respuestaDetalle.setCmGlosaRespuesta(new CmGlosaRespuesta(idRespuesta));
-                        respuestaDetalle.setCmDetalle(new CmDetalle(detalle.getId()));
-                        // se cobro detalle y facturado se toman de facturado detalle
-                        respuestaDetalle.setValorCobroDetalle(detalle.getValorFacturado());
-                        respuestaDetalle.setValorFacturado(detalle.getValorFacturado());
-
-                        //se calculan y asignan valores para CMGLOSA_RESPUESTA_DETALLE
-                        //(valor pagadoEps, valoraceptadoIps, valorPagado, valor pendiente)
-                        calcularPorcentajesRespuestaDetalle(detalle, respuestaDetalle);
-                                     
-                        valorPagadoTotalRespuestaDetalle =  valorPagadoTotalRespuestaDetalle.
-                                                add(respuestaDetalle.getValorPagado()).
-                                                setScale(4, RoundingMode.HALF_UP);
-                        
-                        valorPendienteTotalRespuestaDetalle = valorPendienteTotalRespuestaDetalle.
-                                add(respuestaDetalle.getValorPendiente()).
-                                setScale(4, RoundingMode.HALF_UP);
-
-                        valorFacturadoTotalRespuestaDetalle = valorPendienteTotalRespuestaDetalle.
-                                add(respuestaDetalle.getValorFacturado()).
-                                setScale(4, RoundingMode.HALF_UP);
-                        
-                        bean.auditoriaGuardar(respuestaDetalle);
-                        getCmGlosaRespuestaDetalleRemoto().insertar(respuestaDetalle);
-                      
-                        //actualiza: valor pendiente actual detalle - valor pagado respuesta detalle
-                        actualizarValorPendienteActualDetalles(detalle, respuestaDetalle, bean);      
-                    }
+                     
+                if (CmGlosaRespuesta.TIPO_RESPUESTA_RATIFICACION == respuestaDetalle.getTipoEstadoRespuesta()) {
+                    respuesta.setValorPendiente(factura.getValorPendienteActual());
+                    respuesta.setValorFacturado(factura.getValorFactura());
+                    idRespuesta = getCmGlosaRespuestaRemoto().insertar(respuesta);
+                    respuesta.setId(idRespuesta);
                 }
                 
-                //actualiza : respuesta con acumulados de sumas de detalles
-                respuesta.setValorCobroDetalle(valorFacturadoTotalRespuestaDetalle);
-                respuesta.setValorFacturado(valorFacturadoTotalRespuestaDetalle);
-                respuesta.setValorPagado(valorPagadoTotalRespuestaDetalle);
-                respuesta.setValorPendiente(valorPendienteTotalRespuestaDetalle);
-                getCmGlosaRespuestaRemoto().actualizar(respuesta);
+                if (CmGlosaRespuesta.TIPO_RESPUESTA_RESPUESTA == respuestaDetalle.getTipoEstadoRespuesta()) {
+                    
+                    BigDecimal valorPendienteTotalRespuestaDetalle = new BigDecimal("0");
+                    BigDecimal valorPagadoTotalRespuestaDetalle = new BigDecimal("0");
+                    BigDecimal valorFacturadoTotalRespuestaDetalle = new BigDecimal("0");  
+                    respuesta.setValorPagadoEps(respuestaDetalle.getValorPagadoEpsPrecalculado());
+                    respuesta.setValorAceptadoIps(respuestaDetalle.getValorAceptadoIpsPrecalculado());
+                    idRespuesta = getCmGlosaRespuestaRemoto().insertar(respuesta);
+                    respuesta.setId(idRespuesta);
+
+                    for (CmDetalle detalle : bean.getRegistrosDetalles()) {
+
+                        BigDecimal valorEPS = detalle.getValorPagadoEPS() == null
+                                ? new BigDecimal("0") : detalle.getValorPagadoEPS();
+                        BigDecimal valorIPS = detalle.getValorAceptadoIPS() == null
+                                ? new BigDecimal("0") : detalle.getValorAceptadoIPS();
+                        String observacionGlosa = detalle.getObservacionGlosa().equals("") ? " " :
+                                                  detalle.getObservacionGlosa();
+                        detalle.setValorAceptadoIPS(valorIPS);
+                        detalle.setValorPagadoEPS(valorEPS);
+
+                        if (detalle.getValorPendienteActual().compareTo(new BigDecimal(BigInteger.ZERO)) > 0
+                                && (detalle.getValorPagadoEPS().compareTo(new BigDecimal(BigInteger.ZERO)) > 0
+                                || detalle.getValorAceptadoIPS().compareTo(new BigDecimal(BigInteger.ZERO)) > 0)) {
+                            respuestaDetalle.setDocumento(detalle.getDocumento());
+                            respuestaDetalle.setCmGlosaRespuesta(new CmGlosaRespuesta(idRespuesta));
+                            respuestaDetalle.setCmDetalle(new CmDetalle(detalle.getId()));
+                            // se cobro detalle y facturado se toman de facturado detalle
+                            respuestaDetalle.setValorCobroDetalle(detalle.getValorFacturado());
+                            respuestaDetalle.setValorFacturado(detalle.getValorFacturado());
+                            respuestaDetalle.setObservacion(observacionGlosa);
+                            //se calculan y asignan valores para CMGLOSA_RESPUESTA_DETALLE
+                            //(valorPagado, valor pendiente)
+                            calcularPorcentajesRespuestaDetalle(detalle, respuestaDetalle);
+
+                            valorPagadoTotalRespuestaDetalle = valorPagadoTotalRespuestaDetalle.
+                                    add(respuestaDetalle.getValorPagado()).
+                                    setScale(4, RoundingMode.HALF_UP);
+
+                            valorPendienteTotalRespuestaDetalle = valorPendienteTotalRespuestaDetalle.
+                                    add(respuestaDetalle.getValorPendiente()).
+                                    setScale(4, RoundingMode.HALF_UP);
+
+                            valorFacturadoTotalRespuestaDetalle = valorFacturadoTotalRespuestaDetalle.
+                                    add(respuestaDetalle.getValorFacturado()).
+                                    setScale(4, RoundingMode.HALF_UP);
+
+                            bean.auditoriaGuardar(respuestaDetalle);
+                            getCmGlosaRespuestaDetalleRemoto().insertar(respuestaDetalle);
+
+                            //actualiza: valor pendiente actual detalle - valor pagado respuesta detalle
+                            actualizarValorPendienteActualDetalles(detalle, respuestaDetalle, bean);
+                        }
+                    }
+                    //actualiza : respuesta con acumulados de sumas de detalles
+                    respuesta.setValorCobroDetalle(valorFacturadoTotalRespuestaDetalle);
+                    respuesta.setValorFacturado(valorFacturadoTotalRespuestaDetalle);
+                    respuesta.setValorPagado(valorPagadoTotalRespuestaDetalle);
+                    respuesta.setValorPendiente(valorPendienteTotalRespuestaDetalle);
+                    getCmGlosaRespuestaRemoto().actualizar(respuesta);
+
+                    //actualiza: valor pendente actual factura - valor pagado respuesta
+                    actualizarValorPendienteActualFactura(factura, respuesta, bean);          
+                }
                 
-                //actualiza: valor pendente actual factura - valor pagado respuesta
-                actualizarValorPendienteActualFactura(factura, respuesta ,bean);
-    
                 bean.addMensaje(" Se creo la respuesta glosa de manera exitosa con id " + idRespuesta);
             }
         } catch (Exception e) {
@@ -284,24 +311,14 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
 
     private void calcularPorcentajesRespuestaDetalle(CmDetalle detalle, CmGlosaRespuestaDetalle respuestaDetalle){
 
-        BigDecimal porcentajePagadoEPS =  respuestaDetalle.getPorcentajePagadoEps();
-        BigDecimal porcentajeAceptadoIPS =  respuestaDetalle.getPorcentajeAceptadoIps();
-        //MathContext mc  = new MathContext(4);
+      
         BigDecimal valorPendientePagoDetalle = detalle.getValorPendienteActual() == null ? 
                                          new BigDecimal("0") : detalle.getValorPendienteActual() ;
         
-        respuestaDetalle.setValorPagadoEps  ( new BigDecimal(BigInteger.ZERO));
-        respuestaDetalle.setValorAceptadoIps( new BigDecimal(BigInteger.ZERO));
-
-        //se calcula porcentaje(ips,eps)  con base al valor pendiente de cada detalle
-        if( porcentajePagadoEPS != null ){
-            BigDecimal promedio = porcentajePagadoEPS.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
-            respuestaDetalle.setValorPagadoEps(promedio.multiply(valorPendientePagoDetalle).setScale(4, RoundingMode.HALF_UP));
-        }
-        if( porcentajeAceptadoIPS != null ){
-            BigDecimal promedio = porcentajeAceptadoIPS.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
-            respuestaDetalle.setValorAceptadoIps( promedio.multiply(valorPendientePagoDetalle).setScale(4, RoundingMode.HALF_UP));
-        }
+        respuestaDetalle.setValorPagadoEps  ( detalle.getValorPagadoEPS() );
+        respuestaDetalle.setValorAceptadoIps( detalle.getValorAceptadoIPS() );
+        respuestaDetalle.setPorcentajeAceptadoIps(detalle.getPorcentajeAceptadoIPS());
+        respuestaDetalle.setPorcentajePagadoEps(detalle.getPorcentajePagadoEPS());
         
         // Valor pagado = valor aceptado ips + valor pagado eps
          BigDecimal valorPagado = respuestaDetalle.getValorAceptadoIps().
@@ -311,8 +328,7 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
          //Valor pendiente = valor pendiente en detalle -  valor pagado(eps+ips)
          BigDecimal valorPendiente = valorPendientePagoDetalle.subtract(respuestaDetalle.getValorPagado())
                                      .setScale(4, RoundingMode.HALF_UP);
-         respuestaDetalle.setValorPendiente(valorPendiente);
-              
+         respuestaDetalle.setValorPendiente(valorPendiente);   
      }
 
     @Override
@@ -327,8 +343,10 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
         boolean facturaPermitida = false;
         try {
             CmFactura facturaActual = getCmFacturaGlosaRemoto().consultar(bean.getObjeto().getId());
+             String usuarioActual =  bean.getConexion().getUsuario().getUsuario() +
+                                           " (" +  bean.getConexion().getUsuario().getNombre() + ")" ;
             if ( facturaActual.getUsuarioGestiona()== null || (
-                   facturaActual.getUsuarioGestiona().equals(bean.getParamConsulta().getParametroConsulta6()) || 
+                   facturaActual.getUsuarioGestiona().equals(usuarioActual) || 
                   (facturaActual.getUsuarioGestiona().equals("") || facturaActual.getUsuarioGestiona().equals("NULL"))
                  )
                ) {

@@ -23,6 +23,7 @@ public class CmGlosaRespuestaDetalle extends Auditoria {
     private BigDecimal valorAceptadoIps;
     private BigDecimal porcentajeAceptadoIps;
     private String observacion;
+    private String observacionMasiva;
     private CmGlosa cmGlosa;
     private List<CmSeguimientoTransaccion> listaCmSeguimientoTransaccion;
     private CmGlosaRespuesta cmGlosaRespuesta;
@@ -259,6 +260,16 @@ public class CmGlosaRespuestaDetalle extends Auditoria {
     public void setValorPendienteActualItemsSeleccionados(BigDecimal valorPendienteActualItemsSeleccionados) {
         this.valorPendienteActualItemsSeleccionados = valorPendienteActualItemsSeleccionados;
     }
+
+    public String getObservacionMasiva() {
+        return observacionMasiva;
+    }
+
+    public void setObservacionMasiva(String observacionMasiva) {
+        this.observacionMasiva = observacionMasiva;
+    }
+    
+    
      
     @Override
     public int hashCode() {
