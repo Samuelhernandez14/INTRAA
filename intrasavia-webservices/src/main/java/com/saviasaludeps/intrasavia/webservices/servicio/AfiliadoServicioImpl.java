@@ -130,14 +130,14 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
                         }
                     } else {
                         RespuestaPortabilidad respuesta = new RespuestaPortabilidad();
-                        respuesta.setRc("2");
+                        respuesta.setRc("-1000");
                         respuesta.setMsg("AFILIADO NO ENCONTRADO");
                         respuesta.setFechaTransaccion(dateFormat.format(new Date()));
                         response = Response.status(400).entity(gson.toJson(respuesta)).build();
                     }
                 } else {
                     RespuestaPortabilidad respuesta = new RespuestaPortabilidad();
-                    respuesta.setRc("2");
+                    respuesta.setRc("-1000");
                     respuesta.setMsg("DATOS INVALIDOS.");
                     respuesta.setFechaTransaccion(dateFormat.format(new Date()));
                     response = Response.status(400).entity(gson.toJson(respuesta)).build();
