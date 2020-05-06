@@ -833,7 +833,8 @@ public final class CmFacturaGlosaBean extends Url {
         respuestaDetalle.setValorFacturadoPrecalculado(BigDecimal.ZERO);
         respuestaDetalle.setValorPendienteActualPrecalculado(BigDecimal.ZERO);
 
-        List<CmDetalle> registrosDetallesProcesar = getRegistrosDetallesFiltrados() != null
+        List<CmDetalle> registrosDetallesProcesar = getRegistrosDetallesFiltrados() != null &&
+                                                    !getRegistrosDetallesFiltrados().isEmpty()
                 ? getRegistrosDetallesFiltrados() : getRegistrosDetalles();
         
         if (registrosDetallesProcesar == null || registrosDetallesProcesar.isEmpty()) {
