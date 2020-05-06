@@ -76,7 +76,7 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
                     if (mae != null) {
 
                         AsegAfiliado afiliado = getAfiliadoRemoto().consultar(mae.getId(), solicitud.getDocumento());
-                        if (afiliado != null) {
+                        if (afiliado != null && afiliado.getMaeEstadoAfiliacion() == AsegAfiliado.MAE_ESTADO_AFILIACION__ID_ACTIVO) {
                             Date periodoInicial = new SimpleDateFormat("yyyy-MM-dd").parse(solicitud.getPeriodoInicial());
                             Date periodoFinal = new SimpleDateFormat("yyyy-MM-dd").parse(solicitud.getPeriodoFinal());
                             //construccion e insercion de objeto aseg portabilidad
