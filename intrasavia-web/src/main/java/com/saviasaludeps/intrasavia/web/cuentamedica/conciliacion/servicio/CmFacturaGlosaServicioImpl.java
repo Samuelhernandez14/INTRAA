@@ -189,32 +189,47 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
 
                 CmGlosaRespuesta respuesta = new CmGlosaRespuesta();
                 respuesta.setCmFactura(new CmFactura(factura.getId()));
-                respuesta.setTipoRespuesta(respuestaDetalle.getTipoEstadoRespuesta());
+                //TODO : cambiar para items individuales.
+                respuesta.setTipoRespuesta(CmGlosaRespuesta.TIPO_RESPUESTA_RESPUESTA);
                 respuesta.setValorCobroDetalle(new BigDecimal("0"));
                 respuesta.setValorPendiente(new BigDecimal("0"));
                 respuesta.setValorPagado(new BigDecimal("0"));
                 respuesta.setValorFacturado(new BigDecimal("0"));
-                respuesta.setValorPagadoEps(respuestaDetalle.getValorPagadoEps());
-                respuesta.setValorAceptadoIps(respuestaDetalle.getValorAceptadoIps());
-                respuesta.setObservacion(respuestaDetalle.getObservacion());
+                respuesta.setValorPagadoEps(respuestaDetalle.getValorPagadoEpsPrecalculado());
+                respuesta.setValorAceptadoIps(respuestaDetalle.getValorAceptadoIpsPrecalculado());
+                 //TODO : cambiar para items individuales.
+                respuesta.setObservacion(" ");
                 respuesta.setEstadoSincronizacion(CmGlosaRespuesta.ESTADO_SINCRONIZACION_ACEPTADA);
                 bean.auditoriaGuardar(respuesta);
 
                 int idRespuesta = getCmGlosaRespuestaRemoto().insertar(respuesta);
                 respuesta.setId(idRespuesta);
 
-                for (CmDetalle detalle : bean.getRegistrosDetallesSelected()) {
+                for (CmDetalle detalle : bean.getRegistrosDetalles()) {
+                    
+                     BigDecimal valorEPS =  detalle.getValorPagadoEPS() == null ?  
+                                            new BigDecimal("0"): detalle.getValorPagadoEPS() ;
+                     BigDecimal valorIPS =  detalle.getValorAceptadoIPS() == null ?    
+                                            new BigDecimal("0") : detalle.getValorAceptadoIPS();
+                     String observacionDetalle  =  detalle.getObservacion() == null ?    
+                                                    " ":detalle.getObservacion();
 
-                    if (detalle.getValorPendienteActual().compareTo(new BigDecimal(BigInteger.ZERO)) > 0) {
+                     detalle.setValorAceptadoIPS(valorIPS);
+                     detalle.setValorPagadoEPS(valorEPS);
+                     
+                    if (detalle.getValorPendienteActual().compareTo(new BigDecimal(BigInteger.ZERO)) > 0 && 
+                        ( detalle.getValorPagadoEPS().compareTo(new BigDecimal(BigInteger.ZERO)) > 0 ||  
+                          detalle.getValorAceptadoIPS() .compareTo(new BigDecimal(BigInteger.ZERO)) > 0)
+                      ) {
                         respuestaDetalle.setDocumento(detalle.getDocumento());
                         respuestaDetalle.setCmGlosaRespuesta(new CmGlosaRespuesta(idRespuesta));
                         respuestaDetalle.setCmDetalle(new CmDetalle(detalle.getId()));
                         // se cobro detalle y facturado se toman de facturado detalle
                         respuestaDetalle.setValorCobroDetalle(detalle.getValorFacturado());
                         respuestaDetalle.setValorFacturado(detalle.getValorFacturado());
-
+                        respuestaDetalle.setObservacion(observacionDetalle);
                         //se calculan y asignan valores para CMGLOSA_RESPUESTA_DETALLE
-                        //(valor pagadoEps, valoraceptadoIps, valorPagado, valor pendiente)
+                        //(valorPagado, valor pendiente)
                         calcularPorcentajesRespuestaDetalle(detalle, respuestaDetalle);
                                      
                         valorPagadoTotalRespuestaDetalle =  valorPagadoTotalRespuestaDetalle.
@@ -284,24 +299,14 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
 
     private void calcularPorcentajesRespuestaDetalle(CmDetalle detalle, CmGlosaRespuestaDetalle respuestaDetalle){
 
-        BigDecimal porcentajePagadoEPS =  respuestaDetalle.getPorcentajePagadoEps();
-        BigDecimal porcentajeAceptadoIPS =  respuestaDetalle.getPorcentajeAceptadoIps();
-        //MathContext mc  = new MathContext(4);
+      
         BigDecimal valorPendientePagoDetalle = detalle.getValorPendienteActual() == null ? 
                                          new BigDecimal("0") : detalle.getValorPendienteActual() ;
         
-        respuestaDetalle.setValorPagadoEps  ( new BigDecimal(BigInteger.ZERO));
-        respuestaDetalle.setValorAceptadoIps( new BigDecimal(BigInteger.ZERO));
-
-        //se calcula porcentaje(ips,eps)  con base al valor pendiente de cada detalle
-        if( porcentajePagadoEPS != null ){
-            BigDecimal promedio = porcentajePagadoEPS.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
-            respuestaDetalle.setValorPagadoEps(promedio.multiply(valorPendientePagoDetalle).setScale(4, RoundingMode.HALF_UP));
-        }
-        if( porcentajeAceptadoIPS != null ){
-            BigDecimal promedio = porcentajeAceptadoIPS.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
-            respuestaDetalle.setValorAceptadoIps( promedio.multiply(valorPendientePagoDetalle).setScale(4, RoundingMode.HALF_UP));
-        }
+        respuestaDetalle.setValorPagadoEps  ( detalle.getValorPagadoEPS() );
+        respuestaDetalle.setValorAceptadoIps( detalle.getValorAceptadoIPS() );
+        respuestaDetalle.setPorcentajeAceptadoIps(detalle.getPorcentajeAceptadoIPS());
+        respuestaDetalle.setPorcentajePagadoEps(detalle.getPorcentajePagadoEPS());
         
         // Valor pagado = valor aceptado ips + valor pagado eps
          BigDecimal valorPagado = respuestaDetalle.getValorAceptadoIps().
@@ -311,8 +316,7 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
          //Valor pendiente = valor pendiente en detalle -  valor pagado(eps+ips)
          BigDecimal valorPendiente = valorPendientePagoDetalle.subtract(respuestaDetalle.getValorPagado())
                                      .setScale(4, RoundingMode.HALF_UP);
-         respuestaDetalle.setValorPendiente(valorPendiente);
-              
+         respuestaDetalle.setValorPendiente(valorPendiente);   
      }
 
     @Override
