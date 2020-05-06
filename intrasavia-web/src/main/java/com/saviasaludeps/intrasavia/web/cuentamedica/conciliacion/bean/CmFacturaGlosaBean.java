@@ -367,6 +367,11 @@ public final class CmFacturaGlosaBean extends Url {
         procesoFinal();
     }
      
+    public void verReponderGlosa( ) {
+        RequestContext.getCurrentInstance().update("frmReponderGlosa");
+        RequestContext.getCurrentInstance().execute("PF('dialogoRegistrarGlosa').show()");
+    }
+    
     private void actualizaBloqueoFactura( boolean bloquear) {
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_MODIFICAR);
@@ -378,6 +383,9 @@ public final class CmFacturaGlosaBean extends Url {
         super.getParamConsulta().setParametroConsulta7(this.getObjeto().getId());
         this.getObjeto().setUsuarioGestiona(usuarioGestiona);
         getCmFacturaGlosaServicio().Accion(this);
+        super.getParamConsulta().setParametroConsulta5(null);
+        super.getParamConsulta().setParametroConsulta6(null);
+        super.getParamConsulta().setParametroConsulta7(null);
     }
     
     public void responderGlosa() {
@@ -388,18 +396,27 @@ public final class CmFacturaGlosaBean extends Url {
                                new BigDecimal("0") : respuestaGlosa.getValorAceptadoIpsPrecalculado(); 
         BigDecimal valorEPS =  respuestaGlosa.getValorPagadoEpsPrecalculado() == null ?
                               new BigDecimal("0") : respuestaGlosa.getValorPagadoEpsPrecalculado(); 
-                
-        if(valorIPS.compareTo(new BigDecimal("0")) == 0 && valorEPS.compareTo(new BigDecimal("0"))== 0){
-             this.addError("Para realizar el proceso los detalles o servicios deseados deben tener valor EPS o Valor aceptado IPS ");
-             validacionProceso = false;
+           
+        if (CmGlosaRespuesta.TIPO_RESPUESTA_RATIFICACION == respuestaGlosa.getTipoEstadoRespuesta()) {
+            if (valorIPS.compareTo(new BigDecimal("0")) > 0 && valorEPS.compareTo(new BigDecimal("0")) > 0) {
+                this.addError("Para la ratificar la glosa los servicios o detalles no deben tener valores EPS ni valores aceptados IPS ");
+                validacionProceso = false;
+            }
         }
-         
-          if( respuestaGlosa.getValorPendienteActualPrecalculado().compareTo( new BigDecimal("0")) == 0 ){
-             this.addError("El valor suma pendiente actual debe ser mayor a cero.");
-             validacionProceso = false;
-          }
-         
-         
+        
+        if (CmGlosaRespuesta.TIPO_RESPUESTA_RESPUESTA == respuestaGlosa.getTipoEstadoRespuesta()) {
+            if (valorIPS.compareTo(new BigDecimal("0")) == 0 && valorEPS.compareTo(new BigDecimal("0")) == 0) {
+                this.addError("Para realizar el proceso los detalles o servicios deseados deben tener valor EPS o Valor aceptado IPS ");
+                validacionProceso = false;
+            }
+
+            if (respuestaGlosa.getValorPendienteActualPrecalculado().compareTo(new BigDecimal("0")) == 0) {
+                this.addError("El valor suma pendiente actual debe ser mayor a cero.");
+                validacionProceso = false;
+            }
+        }
+        
+            
          if (validacionProceso) {
              super.setAccion(ACCION_ADICIONAL_1);
              super.setDoAccion(ACCION_GUARDAR);
@@ -409,13 +426,14 @@ public final class CmFacturaGlosaBean extends Url {
         if (!super.isError()) {
             //setMensajeFaceGeneral(this.getMensajes().toString());
             //this.getMensajes().clear();
+            RequestContext.getCurrentInstance().execute("PF('dialogoRegistrarGlosa').hide();");
             RequestContext.getCurrentInstance().execute("PF('dialogoGestionarGlosas').hide();");
-            this.getParamConsulta().setParametroConsulta1(null);
-            this.getParamConsulta().setParametroConsulta2(null);
             procesoFinal();
         } else {
             RequestContext.getCurrentInstance().reset("frmGestionarGlosas");
             RequestContext.getCurrentInstance().update("frmGestionarGlosas");
+            RequestContext.getCurrentInstance().reset("frmReponderGlosa");
+            RequestContext.getCurrentInstance().update("frmReponderGlosa");
             procesoFinal();
         }
 
@@ -428,6 +446,7 @@ public final class CmFacturaGlosaBean extends Url {
         this.getObjeto().getCmGlosaRespuestaDetalle().setPorcentajeAceptadoIps(null);
         this.getObjeto().getCmGlosaRespuestaDetalle().setTipoEstadoRespuesta(0);
         this.getObjeto().getCmGlosaRespuestaDetalle().setObservacion("");
+        this.getObjeto().getCmGlosaRespuestaDetalle().setObservacionMasiva("");
     }
     
     public void refrescarLimpiarFormulario(){
@@ -888,7 +907,7 @@ public final class CmFacturaGlosaBean extends Url {
                 for ( CmDetalle detalle : registrosDetallesProcesar ) {
                     if(detalle.getValorPendienteActual() != null && 
                        detalle.getValorPendienteActual().compareTo(BigDecimal.ZERO) > 0  ){
-                       detalle.setObservacion(respuestGlosa.getObservacion());
+                       detalle.setObservacionGlosa(respuestGlosa.getObservacionMasiva());
                        if( respuestGlosa.getPorcentajePagadoEps() != null && 
                            respuestGlosa.getPorcentajePagadoEps().compareTo(BigDecimal.ZERO)> 0 ){
                            detalle.setPorcentajePagadoEPS(respuestGlosa.getPorcentajePagadoEps());
