@@ -12,6 +12,12 @@ public class AsegPortabilidad extends Auditoria {
     public static final int ESTADO_CANCELADA_USUARIO = 4;
     public static final int ESTADO_FINALIZADA = 5;
 
+    public static final String ESTADO_EN_TRAMITE_STRING = "En Trámite";
+    public static final String ESTADO_APROBADA_STRING = "Aprobada";
+    public static final String ESTADO_RECHAZADA_STRING = "Rechazada";
+    public static final String ESTADO_CANCELADA_USUARIO_STRING = "Cancelada por Usuario";
+    public static final String ESTADO_FINALIZADA_STRING = "Finalizada";
+
     public static final int TIPO_OCASIONAL = 1;
     public static final int TIPO_TEMPORTAL = 2;
     public static final int TIPO_PERMANENTE = 3;
@@ -29,6 +35,8 @@ public class AsegPortabilidad extends Auditoria {
     public static final String ORIGEN_TELEFONO_STRING = "TELEFONO";
     public static final String ORIGEN_PAGINA_WEB_STRING = "PAGINA WEB";
     public static final String ORIGEN_SOLICITUD_PERSONAL_STRING = "SOLICITUD PERSONAL";
+    
+    public static final String TIPO_SOLICITUD_PRORROGA = "Prórroga";
 
     private Integer id;
     private Date periodoInicial;
@@ -138,6 +146,23 @@ public class AsegPortabilidad extends Auditoria {
 
     public int getEstadoPortabilidad() {
         return estadoPortabilidad;
+    }
+
+    public String getEstadoPortabilidadString() {
+        switch (estadoPortabilidad) {
+            case ESTADO_EN_TRAMITE:
+                return ESTADO_EN_TRAMITE_STRING;
+            case ESTADO_APROBADA:
+                return ESTADO_APROBADA_STRING;
+            case ESTADO_CANCELADA_USUARIO:
+                return ESTADO_CANCELADA_USUARIO_STRING;
+            case ESTADO_FINALIZADA:
+                return ESTADO_APROBADA_STRING;
+            case ESTADO_RECHAZADA:
+                return ESTADO_RECHAZADA_STRING;
+            default:
+                return "";
+        }
     }
 
     public void setEstadoPortabilidad(int estadoPortabilidad) {

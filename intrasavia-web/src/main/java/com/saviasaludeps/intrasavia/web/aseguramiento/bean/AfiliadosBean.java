@@ -113,6 +113,8 @@ public class AfiliadosBean extends Url {
     public final static String TIPO_DOCUMENTO_SALVOCONDUCTO = "SC";
     public final static String TIPO_DOCUMENTO_TARJETA_IDENTIDAD = "TI";
     public final static String GRUPO_POBLACIONAL_POBLACION_SISBENIZADA = "5";
+    
+    public final static String CONDICION_DISCAPACIDAD_TEMPORAL = "2";
 
     private AfiliadosServicioIface afiliadoServicio;
     private AsegAfiliado objeto;
@@ -182,6 +184,9 @@ public class AfiliadosBean extends Url {
     private List<AsegAdjunto> listaArchivos;
     private int tipoArchivo;
     private Date fechaNovedad;
+    
+    //variables edición
+    private int estadoAfiliado;
 
 //    private List<AsegRadicadoNovedad> listaRadicadoAfiliado;
     private AsegRadicadoNovedad objetoRadicado;
@@ -483,6 +488,7 @@ public class AfiliadosBean extends Url {
         this.prestadorSedeConsulta = objeto.getPrimariaPrestadorSede();
         this.setAfiliadoExistente(false);
         this.setAfiliadoCFExistente(false);
+        this.setEstadoAfiliado(objeto.getMaeEstadoAfiliacion());
         actualizarListaCausaNovedad();
         //RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
         resetearFormularioEditar();
@@ -652,7 +658,7 @@ public class AfiliadosBean extends Url {
                 + retornarCadena(this.objeto.getDireccionDescripcion());
         this.objeto.setDireccionResidencia(direccionCompleta);
         // Se refresca unicamente el panel donde se encuentra el componente de la dirección
-        RequestContext.getCurrentInstance().update("frmCrear:panelCrear3");
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrear10");
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar5");
         RequestContext.getCurrentInstance().execute("PF('dialogoDireccion').hide()");
         //procesoFinal();
@@ -1118,14 +1124,76 @@ public class AfiliadosBean extends Url {
     public String getParentescoCotizante(String valor) {
         String equivalente;
         switch (valor) {
-            case "0":
-                equivalente = "CAPITA";
-                break;
             case "1":
-                equivalente = "EVENTO";
+                equivalente = "Cónyuge o compañero(a) permanente";
+                break;
+            case "2":
+                equivalente = "Hijos del cotizante o del compañero(a) permanente, menores de veinticinco años que dependen económicamente del cotizante";
+                break;
+            case "3":
+                equivalente = "Padre o madre del cotizante, cabeza de familia";
+                break;
+            case "4":
+                equivalente = "Hijos de beneficiarios menores de 25 años o con incapacidad permanente";
+                break;
+            case "5":
+                equivalente = "Hasta tercer grado de consanguinidad - Hijos de menores de 25 años o cualquier edad con incapacidad permanente";
+                break;
+            case "7":
+                equivalente = "Padres que dependan económicamente de alguno de los cónyuges o compañero(a) permanente del cotizante, cuando ambos cotizan, cabeza de familia";
+                break;
+            case "8":
+                equivalente = "Afiliado adicional";
+                break;
+            case "9":
+                equivalente = "Hijos del cotizante o del compañero(a) permanente, de cualquier edad si tienen incapacidad permanente y depende económicamente del cotizante, cabeza de familia";
                 break;
             default:
-                equivalente = "VALOR DE PRUEBA";
+                equivalente = "";
+                break;
+        }
+        return equivalente;
+    }
+    
+    public String getEstadoPortabilidad(int valor) {
+        String equivalente;
+        switch (valor) {
+            case 1:
+                equivalente = "En Trámite";
+                break;
+            case 2:
+                equivalente = "Aprobada";
+                break;
+            case 3:
+                equivalente = "Rechazada";
+                break;
+            case 4:
+                equivalente = "Cancelada x Usuario";
+                break;
+            case 5:
+                equivalente = "Finalizada";
+                break;
+            default:
+                equivalente = "";
+                break;
+        }
+        return equivalente;
+    }
+    
+    public String getTipoPortabilidad(int valor) {
+        String equivalente;
+        switch (valor) {
+            case 1:
+                equivalente = "Ocasional";
+                break;
+            case 2:
+                equivalente = "Temporal";
+                break;
+            case 3:
+                equivalente = "Permanente";
+                break;
+            default:
+                equivalente = "";
                 break;
         }
         return equivalente;
@@ -1679,6 +1747,52 @@ public class AfiliadosBean extends Url {
 
         return mensaje;
     }
+    
+    /**
+     * Función que permite validar si la discapacidad de un afiliado es temporal, para 
+     * solicitar que se digiten los campos fecha de Inicio y Fecha Fin de dicha discapacidad
+     * @return 
+     */
+    public String validarDiscapacidadTemporal() {
+        String mensaje;
+        if (this.objeto.getCondicionDiscapacidad() != null &&
+                !this.objeto.getCondicionDiscapacidad().trim().equals("") &&
+                this.objeto.getCondicionDiscapacidad().equals(CONDICION_DISCAPACIDAD_TEMPORAL) &&
+                this.objeto.getFechaIniciodiscapacidad() != null &&
+                this.objeto.getFechaFinDiscapacidad() != null
+                ) {
+            mensaje = "";
+        } else if (this.objeto.getCondicionDiscapacidad() != null &&
+                !this.objeto.getCondicionDiscapacidad().trim().equals("") &&
+                this.objeto.getCondicionDiscapacidad().equals(CONDICION_DISCAPACIDAD_TEMPORAL)){
+            
+            mensaje = "Si la condición de discapacidad es Temporal, debe digitarse una fecha de inicio y una fecha fin obligatoria. ";
+        }else {
+            mensaje = "";
+        }
+
+        return mensaje;
+    }
+    
+    /**
+     * Función para validar en caso de que se modifique el estado de un afiliado, que se digiten valores
+     * de causa novedad y fecha novedad.
+     * @return 
+     */
+    public String validarCambioEstadoAfiliado() {
+        String mensaje = "";
+        if (this.objeto.getMaeEstadoAfiliacion() != this.getEstadoAfiliado() &&
+                this.objeto.getFechaNovedad() != null &&
+                this.objeto.getMaeCausaNovedad() != 0
+                ) {
+            mensaje = "";
+        } else if (this.objeto.getMaeEstadoAfiliacion() != this.getEstadoAfiliado()){
+            mensaje = "Cuando se modifica el estado del afiliado, debe seleccionarse una causa de novedad y una fecha de novedad obligatoria.";
+        }else {
+            mensaje = "";
+        }
+        return mensaje;
+    }
 
     public String validarEmailCorrecto() {
         String mensaje = "";
@@ -1996,6 +2110,20 @@ public class AfiliadosBean extends Url {
             System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
         }
         return streamedContent2;
+    }
+
+    /**
+     * @return the estadoAfiliado
+     */
+    public int getEstadoAfiliado() {
+        return estadoAfiliado;
+    }
+
+    /**
+     * @param estadoAfiliado the estadoAfiliado to set
+     */
+    public void setEstadoAfiliado(int estadoAfiliado) {
+        this.estadoAfiliado = estadoAfiliado;
     }
 
 }
