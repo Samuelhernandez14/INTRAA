@@ -323,6 +323,53 @@
                                     <p:outputLabel value="#{afiliadosBean.objeto.numeroDocumentoCf}" />
                                 </p:column>
                             </p:row>
+                            <!--  Campos adicionales -->
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Régimen"  />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{afiliadosBean.getRegimen(afiliadosBean.objeto.regimen)}" />
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Estado Afiliación" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{afiliadosBean.getEstadoAfiliacion(afiliadosBean.objeto.maeEstadoAfiliacion)}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Categoría IBC"  />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{afiliadosBean.getCategoriaIbc(afiliadosBean.objeto.categoriaIbc)}" />
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Modelo Liquidación" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{afiliadosBean.getModeloLiquidacion(afiliadosBean.objeto.modeloLiquidacion)}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Fecha Movilidad"  />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{afiliadosBean.objeto.fechaMovilidad}" >
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                    </p:outputLabel>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Fecha Reactivación" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{afiliadosBean.objeto.fechaReactivacion}" >
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                    </p:outputLabel>
+                                </p:column>
+                            </p:row>
                             <p:row>
                                 <p:column colspan="4">
                                     <b>Datos Afiliación</b>
@@ -731,6 +778,18 @@
                                         <f:selectItem itemLabel="Otro" itemValue="8" />
                                     </p:selectOneMenu>
                                 </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Categoria IBC" for="categoriaIbc"/>
+                                </p:column>
+                                <p:column>
+                                    <p:selectOneMenu id="categoriaIbc" label="Categoria IBC" required="false" value="#{afiliadosBean.objeto.categoriaIbc}"
+                                                     effect="fold" editable="fase" style="width: 170px;" requiredMessage="Categoría IBC : Este campo es obligatorio.">
+                                        <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true"/>
+                                        <f:selectItem itemLabel="Categoría A" itemValue="101" />
+                                        <f:selectItem itemLabel="Categoría B" itemValue="102" />
+                                        <f:selectItem itemLabel="Categoría C" itemValue="103" />
+                                    </p:selectOneMenu>
+                                </p:column>
                             </p:row>
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
@@ -1061,7 +1120,7 @@
                             </p:row>
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Nivel SISBEN*" for="nivelSisben" />
+                                    <p:outputLabel value="Nivel SISBEN" for="nivelSisben" />
                                 </p:column>
                                 <p:column>
                                     <p:selectOneMenu id="nivelSisben" label="Nivel SISBEN" required="true" value="#{afiliadosBean.objeto.nivelSisben}" 
@@ -1394,7 +1453,7 @@
                                     <p:outputLabel value="Fecha Movilidad" for="fechaMovilidad"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaMovilidad" label="Fecha Movilidad" navigator="true" pattern="yyyy-MM-dd"  
+                                    <p:calendar id="fechaMovilidad" label="Fecha Movilidad" navigator="true" pattern="yyyy-MM-dd"  maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaMovilidad}" 
                                                 yearRange="c-100:c" size="30" maxlength="10" >
                                     </p:calendar>
