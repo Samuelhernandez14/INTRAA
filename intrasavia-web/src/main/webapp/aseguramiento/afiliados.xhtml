@@ -640,7 +640,7 @@
                                 <p:column>   
                                     <p:calendar id="fechaExpDoc" label="Fecha exp Documento" navigator="true" pattern="yyyy-MM-dd" maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaExpedicionCedula}" 
-                                                size="30" maxlength="10" required="false" >
+                                                yearRange="c-100:c" size="30" maxlength="10" required="false" >
                                     </p:calendar>
                                 </p:column>
                                 <p:column colspan="2" >
@@ -699,7 +699,7 @@
                                 <p:column>   
                                     <p:calendar id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="yyyy-MM-dd"  maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaNacimiento}" 
-                                                size="30" maxlength="10" required="true" requiredMessage="Fecha Nacimiento: Este campo es obligatorio." >
+                                                yearRange="c-100:c" size="30" maxlength="10" required="true" requiredMessage="Fecha Nacimiento: Este campo es obligatorio." >
                                     </p:calendar>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -878,7 +878,7 @@
                                 <p:column>   
                                     <p:calendar id="fechaNacimientoBDUA" label="Fecha Nacimiento BDUA" navigator="true" pattern="yyyy-MM-dd"  maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objetoTraslado.fechaNacimientoBdua}" 
-                                                size="30" maxlength="10" required="false" disabled="#{!afiliadosBean.objeto.registroBdua}" >
+                                                yearRange="c-100:c" size="30" maxlength="10" required="false" disabled="#{!afiliadosBean.objeto.registroBdua}" >
                                     </p:calendar>
                                 </p:column>
                             </p:row>
@@ -897,7 +897,7 @@
                                 <p:column>   
                                     <p:calendar id="fechaAfilSGSSS" label="Fecha Afiliación SGSSS" navigator="true" pattern="yyyy-MM-dd"  maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaAfiliacionSgsss}" 
-                                                size="30" maxlength="10" required="true" requiredMessage="Fecha Afiliacion SGSSS: Este campo es obligatorio." >
+                                                yearRange="c-100:c" size="30" maxlength="10" required="true" requiredMessage="Fecha Afiliacion SGSSS: Este campo es obligatorio." >
                                     </p:calendar>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -906,7 +906,7 @@
                                 <p:column>   
                                     <p:calendar id="fechaAfilEPS" label="Fecha Afiliación EPS" navigator="true" pattern="yyyy-MM-dd"  maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaAfiliacionEps}" 
-                                                size="30" maxlength="10" required="true" requiredMessage="Fecha Afiliación EPS: Este campo es obligatorio." >
+                                                yearRange="c-100:c" size="30" maxlength="10" required="true" requiredMessage="Fecha Afiliación EPS: Este campo es obligatorio." >
                                     </p:calendar>
                                 </p:column>
                             </p:row>
@@ -1099,7 +1099,7 @@
                                 <p:column>   
                                     <p:calendar id="fechaFicha" label="Fecha Ficha" navigator="true" pattern="yyyy-MM-dd"  
                                                 value="#{afiliadosBean.objeto.fechaSisben}" 
-                                                size="30" maxlength="10" required="false" >
+                                                yearRange="c-100:c" size="30" maxlength="10" required="false" >
                                     </p:calendar>
                                 </p:column>
                             </p:row>
@@ -1220,7 +1220,7 @@
                                 <p:column>   
                                     <p:calendar id="fechaExpDoc" label="Fecha exp Documento" navigator="true" pattern="yyyy-MM-dd"  maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaExpedicionCedula}" 
-                                                size="30" maxlength="10" required="false" >
+                                                yearRange="c-100:c" size="30" maxlength="10" required="false" >
                                     </p:calendar>
                                 </p:column>
                                 <p:column colspan="2" >
@@ -1279,7 +1279,7 @@
                                 <p:column>   
                                     <p:calendar id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="yyyy-MM-dd" maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaNacimiento}" 
-                                                size="30" maxlength="10" required="true" requiredMessage="Fecha Nacimiento: Este campo es obligatorio." >
+                                                yearRange="c-100:c" size="30" maxlength="10" required="true" requiredMessage="Fecha Nacimiento: Este campo es obligatorio." >
                                     </p:calendar>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -1395,7 +1395,7 @@
                                 <p:column>   
                                     <p:calendar id="fechaMovilidad" label="Fecha Movilidad" navigator="true" pattern="yyyy-MM-dd"  
                                                 value="#{afiliadosBean.objeto.fechaMovilidad}" 
-                                                size="30" maxlength="10" >
+                                                yearRange="c-100:c" size="30" maxlength="10" >
                                     </p:calendar>
                                 </p:column>
                             </p:row>
@@ -1406,7 +1406,7 @@
                                 <p:column>   
                                     <p:calendar id="fechaAfilSGSSS" label="Fecha Afiliación SGSSS" navigator="true" pattern="yyyy-MM-dd" maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaAfiliacionSgsss}" 
-                                                size="30" maxlength="10" required="true" requiredMessage="Fecha Afiliacion SGSSS: Este campo es obligatorio." >
+                                                yearRange="c-100:c" size="30" maxlength="10" required="true" requiredMessage="Fecha Afiliacion SGSSS: Este campo es obligatorio." >
                                     </p:calendar>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -1415,7 +1415,7 @@
                                 <p:column>   
                                     <p:calendar id="fechaAfilEPS" label="Fecha Afiliación EPS" navigator="true" pattern="yyyy-MM-dd" maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaAfiliacionEps}" 
-                                                size="30" maxlength="10" required="true" requiredMessage="Fecha Afiliación EPS: Este campo es obligatorio." >
+                                                yearRange="c-100:c" size="30" maxlength="10" required="true" requiredMessage="Fecha Afiliación EPS: Este campo es obligatorio." >
                                     </p:calendar>
                                 </p:column>
                             </p:row>
@@ -1609,7 +1609,7 @@
                                 <p:column>   
                                     <p:calendar id="fechaFicha" label="Fecha Ficha" navigator="true" pattern="yyyy-MM-dd" maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaSisben}" 
-                                                size="30" maxlength="10" required="false" >
+                                                yearRange="c-100:c" size="30" maxlength="10" required="false" >
                                     </p:calendar>
                                 </p:column>
                             </p:row>
@@ -1651,7 +1651,7 @@
                                 <p:column>   
                                     <p:calendar id="fechaInicioDiscapacidad" label="Fecha Inicio Discapacidad" navigator="true" pattern="yyyy-MM-dd" maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaIniciodiscapacidad}" 
-                                                size="30" maxlength="10" required="false" >
+                                                yearRange="c-100:c" size="30" maxlength="10" required="false" >
                                     </p:calendar>
                                 </p:column>
                             </p:row>
@@ -1662,7 +1662,7 @@
                                 <p:column>   
                                     <p:calendar id="fechaFinDiscapacidad" label="Fecha Fin Discapacidad" navigator="true" pattern="yyyy-MM-dd" maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaFinDiscapacidad}" 
-                                                size="30" maxlength="10" required="false" >
+                                                yearRange="c-100:c" size="30" maxlength="10" required="false" >
                                     </p:calendar>
                                 </p:column>
                             </p:row>
@@ -1686,7 +1686,7 @@
                                 <p:column>   
                                     <p:calendar id="fechaNovedad" label="Fecha Novedad" navigator="true" pattern="yyyy-MM-dd" maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaNovedad}" 
-                                                size="30" maxlength="10" required="false" >
+                                                yearRange="c-100:c" size="30" maxlength="10" required="false" >
                                     </p:calendar>
                                 </p:column>
                             </p:row>
@@ -2015,13 +2015,8 @@
                                 <f:facet name="header">
                                     <h:outputText value="Acciones"/>
                                 </f:facet>
-                                <p:commandButton rendered="#{afiliadosBean.accionAdicional2}" title="Ver" actionListener="#{afiliadosBean.verAdjunto(adj.id)}" icon="ui-icon-search">
-                                </p:commandButton>
                                 <p:commandButton rendered="#{afiliadosBean.accionAdicional2}" title="Descargar" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
                                     <p:fileDownload value="#{afiliadosBean.descargarAdjunto(adj)}" />
-                                </p:commandButton>
-                                <p:commandButton rendered="#{afiliadosBean.accionAdicional3}" title="Borrar" action="#{afiliadosBean.borrarAdjunto(adj.id)}" icon="ui-icon-trash">
-                                    <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                                 </p:commandButton>
                             </p:column>
                         </p:dataTable>
