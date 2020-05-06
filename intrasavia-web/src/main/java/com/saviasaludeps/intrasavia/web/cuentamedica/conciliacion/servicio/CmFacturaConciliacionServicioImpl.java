@@ -371,8 +371,10 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
         try {
             for (CmFactura cmFactura : bean.getRegistrosFacturaSelected()) {
                 CmFactura facturaActual = getCmFacturaConciliacionRemoto().consultar(cmFactura.getId());
+                  String usuarioActual =  bean.getConexion().getUsuario().getUsuario() +
+                                           " (" +  bean.getConexion().getUsuario().getNombre() + ")" ;
                 if (     facturaActual.getUsuarioGestiona() != null && (
-                         !facturaActual.getUsuarioGestiona().equals(bean.getParamConsulta().getParametroConsulta6()) &&
+                         !facturaActual.getUsuarioGestiona().equals(usuarioActual) &&
                          !facturaActual.getUsuarioGestiona().equals("") &&  
                          !facturaActual.getUsuarioGestiona().equals("NULL")
                         )
