@@ -17,6 +17,7 @@ import java.util.List;
  */
 public class AsegAfiliado extends Auditoria {
 
+    public static final int MAE_ESTADO_AFILIACION__ID_ACTIVO = 134;
     private Integer id;
     private String idAfiliado;
     private BigInteger serialBdua;
