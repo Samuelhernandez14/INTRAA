@@ -18,14 +18,14 @@ public class ReportePortabilidad implements Serializable{
     private String strAfiliado;
     private String strIdentificacion;
     private String strGenero;
-    private Date dtmFechaNacimiento;
-    private Date dtmFechaSisben;
+    private String strFechaNacimiento;
+    private String strFechaSisben;
     private String strMunicipioAfiliacion;
     private String strEstadoAfiliacion;
     private String strIpsPortabilidad;
     private String strSedeIpsPortabilidad;
-    private Date dtmFechaInicial;
-    private Date dtmFechaFinal;
+    private String strFechaInicial;
+    private String strFechaFinal;
     private String strUsuarioImprime;
 
     public String getId() {
@@ -57,23 +57,32 @@ public class ReportePortabilidad implements Serializable{
     }
 
     public void setStrGenero(String strGenero) {
+        if(strGenero.equals("1")){
+            strGenero = "Femenino";
+        }else{
+            if(strGenero.equals("2")){
+                strGenero = "Masculino";
+            }else{
+                strGenero = "Sin identificar";
+            }
+        }
         this.strGenero = strGenero;
     }
 
-    public Date getDtmFechaNacimiento() {
-        return dtmFechaNacimiento;
+    public String getStrFechaNacimiento() {
+        return strFechaNacimiento;
     }
 
-    public void setDtmFechaNacimiento(Date dtmFechaNacimiento) {
-        this.dtmFechaNacimiento = dtmFechaNacimiento;
+    public void setStrFechaNacimiento(String strFechaNacimiento) {
+        this.strFechaNacimiento = strFechaNacimiento;
     }
 
-    public Date getDtmFechaSisben() {
-        return dtmFechaSisben;
+    public String getStrFechaSisben() {
+        return strFechaSisben;
     }
 
-    public void setDtmFechaSisben(Date dtmFechaSisben) {
-        this.dtmFechaSisben = dtmFechaSisben;
+    public void setStrFechaSisben(String strFechaSisben) {
+        this.strFechaSisben = strFechaSisben;
     }
 
     public String getStrMunicipioAfiliacion() {
@@ -123,20 +132,20 @@ public class ReportePortabilidad implements Serializable{
         this.strSedeIpsPortabilidad = strSedeIpsPortabilidad;
     }
 
-    public Date getDtmFechaInicial() {
-        return dtmFechaInicial;
+    public String getStrFechaInicial() {
+        return strFechaInicial;
     }
 
-    public void setDtmFechaInicial(Date dtmFechaInicial) {
-        this.dtmFechaInicial = dtmFechaInicial;
+    public void setStrFechaInicial(String strFechaInicial) {
+        this.strFechaInicial = strFechaInicial;
     }
 
-    public Date getDtmFechaFinal() {
-        return dtmFechaFinal;
+    public String getStrFechaFinal() {
+        return strFechaFinal;
     }
 
-    public void setDtmFechaFinal(Date dtmFechaFinal) {
-        this.dtmFechaFinal = dtmFechaFinal;
+    public void setStrFechaFinal(String strFechaFinal) {
+        this.strFechaFinal = strFechaFinal;
     }
 
     public String getStrUsuarioImprime() {
@@ -149,7 +158,7 @@ public class ReportePortabilidad implements Serializable{
 
     @Override
     public String toString() {
-        return "ReportePortabilidad{" + "id=" + id + ", strAfiliado=" + strAfiliado + ", strIdentificacion=" + strIdentificacion + ", strGenero=" + strGenero + ", dtmFechaNacimiento=" + dtmFechaNacimiento + ", dtmFechaSisben=" + dtmFechaSisben + ", strMunicipioAfiliacion=" + strMunicipioAfiliacion + ", strEstadoAfiliacion=" + strEstadoAfiliacion + ", strIpsPortabilidad=" + strIpsPortabilidad + ", strSedeIpsPortabilidad=" + strSedeIpsPortabilidad + ", dtmFechaInicial=" + dtmFechaInicial + ", dtmFechaFinal=" + dtmFechaFinal + ", UsuarioImprime=" + strUsuarioImprime + '}';
+        return "ReportePortabilidad{" + "id=" + id + ", strAfiliado=" + strAfiliado + ", strIdentificacion=" + strIdentificacion + ", strGenero=" + strGenero + ", dtmFechaNacimiento=" + strFechaNacimiento + ", dtmFechaSisben=" + strFechaSisben + ", strMunicipioAfiliacion=" + strMunicipioAfiliacion + ", strEstadoAfiliacion=" + strEstadoAfiliacion + ", strIpsPortabilidad=" + strIpsPortabilidad + ", strSedeIpsPortabilidad=" + strSedeIpsPortabilidad + ", dtmFechaInicial=" + strFechaInicial + ", dtmFechaFinal=" + strFechaFinal + ", UsuarioImprime=" + strUsuarioImprime + '}';
     }
     
     
