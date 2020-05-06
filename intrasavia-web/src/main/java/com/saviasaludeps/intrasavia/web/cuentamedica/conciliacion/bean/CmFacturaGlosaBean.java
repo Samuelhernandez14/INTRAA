@@ -343,8 +343,7 @@ public final class CmFacturaGlosaBean extends Url {
               getRegistrosDetallesSelected().clear();
         }
         
-        actualizarSumatoriaValores();
-        
+        actualizarSumatoriaValores();    
         actualizaBloqueoFactura( true );
         if (!this.isError()) {
             RequestContext.getCurrentInstance().update("frmGestionarGlosas");
@@ -427,11 +426,8 @@ public final class CmFacturaGlosaBean extends Url {
          }
 
         if (!super.isError()) {
-            //setMensajeFaceGeneral(this.getMensajes().toString());
-            //this.getMensajes().clear();
             RequestContext.getCurrentInstance().execute("PF('dialogoRegistrarGlosa').hide();");
             RequestContext.getCurrentInstance().execute("PF('dialogoGestionarGlosas').hide();");
-            procesoFinal();
         } else {
             RequestContext.getCurrentInstance().reset("frmGestionarGlosas");
             RequestContext.getCurrentInstance().update("frmGestionarGlosas");
@@ -710,6 +706,10 @@ public final class CmFacturaGlosaBean extends Url {
         actualizaBloqueoFactura( false );
         RequestContext.getCurrentInstance().reset("frmGestionarGlosas:tablaDetalles");
         RequestContext.getCurrentInstance().update("frmGestionarGlosas:tablaDetalles");
+        if (super.getMensajes() != null && (super.getMensajes().size() > 0 || super.isError())) {
+              super.setDoAccion(ACCION_GUARDAR);
+              procesoFinal();
+        }
     }
     
     public void onRowEdit(RowEditEvent event ){
