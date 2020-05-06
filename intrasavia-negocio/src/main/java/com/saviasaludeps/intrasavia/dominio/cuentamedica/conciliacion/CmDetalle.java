@@ -32,11 +32,13 @@ public class CmDetalle extends Auditoria {
     private CmGlosa cmGlosas;
     private Integer radicadoGlosa;
     private String motivoGlosa;
+    private BigDecimal valorAceptadoIps;
     private BigDecimal valorPendienteActual;
     private BigDecimal valorPagadoEPS;
     private BigDecimal porcentajePagadoEPS;
     private BigDecimal valorAceptadoIPS;
     private BigDecimal porcentajeAceptadoIPS;
+    private String observacionGlosa;
     
     public static final int TAMANIO_OBSERVACION = 20;
     public static final int TAMANIO_NOMBRE_SERVICIO= 20;
@@ -66,7 +68,7 @@ public class CmDetalle extends Auditoria {
         this.valorFacturado = valorFacturado;
         this.valorPagado = valorPagado;
         this.valorPendiente = valorPendiente;
-        this.valorAceptadoIPS = valorAceptadoIps;
+        this.valorAceptadoIps = valorAceptadoIps;
         this.observacion = observacion;
     }
 
@@ -173,8 +175,25 @@ public class CmDetalle extends Auditoria {
     public void setValorPendienteActual(BigDecimal valorPendienteActual) {
         this.valorPendienteActual = valorPendienteActual;
     }
+
+    public BigDecimal getValorAceptadoIps() {
+        return valorAceptadoIps;
+    }
+
+    public void setValorAceptadoIps(BigDecimal valorAceptadoIps) {
+        this.valorAceptadoIps = valorAceptadoIps;
+    }
+
+    public String getObservacionGlosa() {
+        return observacionGlosa;
+    }
+
+    public void setObservacionGlosa(String observacionGlosa) {
+        this.observacionGlosa = observacionGlosa;
+    }
     
     
+
      public String getNombreServicioCorto() {
         if (nombreServicio != null && nombreServicio.length() >= TAMANIO_NOMBRE_SERVICIO) {
             return nombreServicio.substring(0, TAMANIO_NOMBRE_SERVICIO) + "...   ";
@@ -189,6 +208,15 @@ public class CmDetalle extends Auditoria {
             return observacion.substring(0, TAMANIO_OBSERVACION) + "...   ";
         } else {
             return observacion;
+        }
+        
+    }
+    
+    public String getObservacionGlosaCorto() {
+        if (observacionGlosa != null && observacionGlosa.length() >= TAMANIO_OBSERVACION) {
+            return observacionGlosa.substring(0, TAMANIO_OBSERVACION) + "...   ";
+        } else {
+            return observacionGlosa;
         }
         
     }
