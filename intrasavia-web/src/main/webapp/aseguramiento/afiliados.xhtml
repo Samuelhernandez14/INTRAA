@@ -33,7 +33,7 @@
                             <h:outputText value="Acciones"/>
                         </f:facet>    
                         <p:commandButton rendered="#{afiliadosBean.accionVer}" title="Detalle Afiliado" actionListener="#{afiliadosBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{afiliadosBean.accionEditar}" title="Realizar Novedad" actionListener="#{afiliadosBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{afiliadosBean.accionEditar}" title="Realizar Novedad" disabled="#{afiliadosBean.validarEstadoFallecido(obj.maeEstadoAfiliacion)}" actionListener="#{afiliadosBean.editar(obj.id)}" icon="ui-icon-pencil"/>
                         <p:commandButton rendered="#{afiliadosBean.accionAdicional1}" title="Histórico Registro Novedades" actionListener="#{afiliadosBean.verHistorialNovedades(obj.id)}" icon="ui-icon-comment"/>
                         <p:commandButton rendered="#{afiliadosBean.accionAdicional2}" title="Adjuntos" actionListener="#{afiliadosBean.listarAdjuntos(obj.id)}" icon="ui-icon-folder-open"/>
                         <p:commandButton rendered="#{afiliadosBean.accionBorrar}" title="Borrar" action="#{afiliadosBean.borrar(obj.id)}" icon="ui-icon-trash">
@@ -47,7 +47,7 @@
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{afiliadosBean.listaEstadosAfiliacion}" var="tipo" itemValue="#{tipo.id}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
+                                <f:selectItems value="#{afiliadosBean.listaEstadosAfiliacionListar}" var="tipo" itemValue="#{tipo.id}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{afiliadosBean.getEstadoAfiliacion(obj.maeEstadoAfiliacion)}" title="#{afiliadosBean.getEstadoAfiliacion(obj.maeEstadoAfiliacion)}"/>
@@ -1645,7 +1645,7 @@
                             </p:row>
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Nivel SISBEN*" for="nivelSisben" />
+                                    <p:outputLabel value="Nivel SISBEN" for="nivelSisben" />
                                 </p:column>
                                 <p:column>
                                     <p:selectOneMenu id="nivelSisben" label="Nivel SISBEN" required="true" value="#{afiliadosBean.objeto.nivelSisben}" 
@@ -1747,7 +1747,7 @@
                                     <p:outputLabel value="Estado Afiliado" for="estadoAfiliado" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="estadoAfiliado" label="Estado Afiliado" required="false" value="#{afiliadosBean.objeto.maeEstadoAfiliacion}" 
+                                    <p:selectOneMenu id="estadoAfiliado" label="Estado Afiliado" required="true" value="#{afiliadosBean.objeto.maeEstadoAfiliacion}" requiredMessage="Estado Afiliado: Este campo es obligatorio."
                                                      effect="fold" editable="fase" style="width: 170px;" >
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaEstadosAfiliacion}" var="ESTADO_AFILIADO" itemValue="#{ESTADO_AFILIADO.id}" itemLabel="#{ESTADO_AFILIADO.nombre}" itemDescription="#{ESTADO_AFILIADO.descripcion}" />

@@ -133,6 +133,7 @@ public class AfiliadosBean extends Url {
     private List<Maestro> listaTiposGenero;
     private HashMap<Integer, Maestro> hashTiposGenero;
     private List<Maestro> listaEstadosAfiliacion;
+    private List<Maestro> listaEstadosAfiliacionListar;
     private HashMap<String, Maestro> hashValorEstadosAfiliacion;
     private HashMap<Integer, Maestro> hashEstadosAfiliacion;
     private List<Maestro> listaOrigenAfiliado;
@@ -256,7 +257,7 @@ public class AfiliadosBean extends Url {
     @PostConstruct
     public void postConstruct() {
         //jyperez aca se llama la carga inicial
-        getAfiliadosServicio().cargaInial(this);
+        getAfiliadosServicio().cargaInicial(this);
         super.setAccion(Url.ACCION_LISTAR);
         procesoFinal();
     }
@@ -1870,6 +1871,18 @@ public class AfiliadosBean extends Url {
             this.setHabilitarCategoriaIBC(false);
         }
     }
+    
+    public boolean validarEstadoFallecido(int estado) {
+        boolean habilitar = false;
+        try{
+            if (hashEstadosAfiliacion.get(estado).getValor().equals(ESTADO_AFILIACION_FALLECIDO)) {
+                habilitar = true;
+            }
+        }catch (Exception ex) {
+            habilitar = false;
+        }
+        return habilitar;
+    }
 
     /**
      * Calcular fecha en la que se cumplio el cumpleaños 18
@@ -2210,6 +2223,20 @@ public class AfiliadosBean extends Url {
      */
     public void setHabilitarCategoriaIBC(boolean habilitarCategoriaIBC) {
         this.habilitarCategoriaIBC = habilitarCategoriaIBC;
+    }
+
+    /**
+     * @return the listaEstadosAfiliacionListar
+     */
+    public List<Maestro> getListaEstadosAfiliacionListar() {
+        return listaEstadosAfiliacionListar;
+    }
+
+    /**
+     * @param listaEstadosAfiliacionListar the listaEstadosAfiliacionListar to set
+     */
+    public void setListaEstadosAfiliacionListar(List<Maestro> listaEstadosAfiliacionListar) {
+        this.listaEstadosAfiliacionListar = listaEstadosAfiliacionListar;
     }
 
 }
