@@ -57,19 +57,19 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                             strQuery += "AND p.maeTipoDocumentoId = " + (String) e.getValue() + " ";
                             break;
                         case "numeroDocumento":
-                            strQuery += "AND p.numeroDocumento LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.numeroDocumento = '" + (String) e.getValue() + "' ";
                             break;
                         case "primerNombre":
-                            strQuery += "AND p.primerNombre LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.primerNombre = '" + (String) e.getValue() + "' ";
                             break;
                         case "segundoNombre":
-                            strQuery += "AND p.segundoNombre LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.segundoNombre = '" + (String) e.getValue() + "' ";
                             break;
                         case "primerApellido":
-                            strQuery += "AND p.primerApellido LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.primerApellido = '" + (String) e.getValue() + "' ";
                             break;
                         case "segundoApellido":
-                            strQuery += "AND p.segundoApellido LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.segundoApellido = '" + (String) e.getValue() + "' ";
                             break;
                         case "genero":
                             strQuery += "AND p.genero LIKE '%" + (String) e.getValue() + "%' ";
@@ -137,19 +137,19 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                             strQuery += "AND p.maeTipoDocumentoId = " + (String) e.getValue() + " ";
                             break;
                         case "numeroDocumento":
-                            strQuery += "AND p.numeroDocumento LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.numeroDocumento = '" + (String) e.getValue() + "' ";
                             break;
                         case "primerNombre":
-                            strQuery += "AND p.primerNombre LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.primerNombre = '" + (String) e.getValue() + "' ";
                             break;
                         case "segundoNombre":
-                            strQuery += "AND p.segundoNombre LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.segundoNombre = '" + (String) e.getValue() + "' ";
                             break;
                         case "primerApellido":
-                            strQuery += "AND p.primerApellido LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.primerApellido = '" + (String) e.getValue() + "' ";
                             break;
                         case "segundoApellido":
-                            strQuery += "AND p.segundoApellido LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.segundoApellido = '" + (String) e.getValue() + "' ";
                             break;
                         case "genero":
                             strQuery += "AND p.genero LIKE '%" + (String) e.getValue() + "%' ";
