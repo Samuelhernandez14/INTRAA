@@ -889,6 +889,9 @@ public final class CmFacturaConciliacionBean extends Url {
         super.getParamConsulta().setParametroConsulta5(estadoGestion);
         super.getParamConsulta().setParametroConsulta6(usuarioGestiona);
         getCmFacturaConciliacionServicio().Accion(this);
+        super.getParamConsulta().setParametroConsulta5(null);
+        super.getParamConsulta().setParametroConsulta6(null);
+        super.getParamConsulta().setParametroConsulta7(null);
     }
     
     public void limpiarFormularioRepuestaIndividual(){
@@ -1068,8 +1071,7 @@ public final class CmFacturaConciliacionBean extends Url {
             setSeleccionTodasFacturas(false);
         }
     }
-    
-    
+       
     public void onRowSelect(SelectEvent event) {
         CmFactura facturaIn = (CmFactura) event.getObject();
         
@@ -1092,8 +1094,7 @@ public final class CmFacturaConciliacionBean extends Url {
             getHashFacturasSelecionadas().remove(factura.getId());
         }
     }
-    
-    
+     
     public void selectCheckbox(SelectEvent event) {
         CmFactura factura = (CmFactura) event.getObject();
         if (getHashFacturasSelecionadas().get(factura.getId()) == null) {
@@ -1101,14 +1102,13 @@ public final class CmFacturaConciliacionBean extends Url {
         }
     }
      
-     public void unSelectCheckbox(UnselectEvent event) {
+    public void unSelectCheckbox(UnselectEvent event) {
         CmFactura factura = (CmFactura) event.getObject();
         if (getHashFacturasSelecionadas().get(factura.getId()) != null) {
             getHashFacturasSelecionadas().remove(factura.getId());
         }
     }
      
- 
     public void onRowEdit(RowEditEvent event ){
         CmFactura factura = (CmFactura) event.getObject();
         if( factura.getValorPagadoEPS() != null && 

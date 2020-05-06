@@ -46,7 +46,7 @@ public class GenericoServicio {
         } catch (SQLException e) {
              Exception("Error obtener conexion sql de GenericoServicio : ", e);
         }
-          
+    
       return dbConnection;
    }
     

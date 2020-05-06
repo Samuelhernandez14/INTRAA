@@ -87,20 +87,25 @@ public class LoginBean extends Url {
                 if (obj.isConectado()) {
                     Map<String, Object> sessionMap = externalContext.getSessionMap();
                     Conexion conexion = new Conexion();
-                    conexion.setUsuario(obj.getUsuario());
-                    conexion.setEmpresa(obj.getEmpresa());
                     //Carga de Menu Modelo
                     conexion.setMenuModel(construirArbol(getConexionServicio().consultarArbolModuloPorUsuario(obj.getUsuario())));
                     //Carga de lista de modulos
                     conexion.setModulos(getConexionServicio().consultarModulosPermiso(obj.getUsuario()));
                     //Carga de lista de empresass
-                    if (conexion.getUsuario().getEmpresa().isAdministradora()) {
+                    if (obj.getUsuario().getEmpresa().isAdministradora()) {
                         conexion.setEmpresas(getConexionServicio().consultarEmpresasActivas());
                     } else {
                         List<Empresa> list = new ArrayList();
-                        list.add(conexion.getUsuario().getEmpresa());
+                        list.add(obj.getUsuario().getEmpresa());
                         conexion.setEmpresas(list);
                     }
+                    //Limpiar usuario y cargar
+                    obj.getUsuario().setPerfil(null);
+                    obj.getUsuario().setRol(null);
+                    obj.getUsuario().setListaRoles(null);
+                    conexion.setUsuario(obj.getUsuario());
+                    obj.getEmpresa().setCiudad(null);
+                    conexion.setEmpresa(obj.getEmpresa());
                     crearLogInicioSesion(conexion, "Inicio de Sesion");
                     sessionMap.put("conexion", conexion);
                     return "/home?faces-redirect=true";

@@ -19,20 +19,18 @@ import com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.PortabilidadRemoto;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
+import javax.persistence.EntityManager;
 import javax.persistence.NoResultException;
+import javax.persistence.Query;
 
 @Stateless
 @Remote(PortabilidadRemoto.class)
@@ -388,56 +386,52 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
     @Override
     public ReportePortabilidad reportePortabilidad(String id) {
         ReportePortabilidad reporte = new ReportePortabilidad();
-        Connection dbConnection = null;
         try {
             
             String strQuery = "SELECT "
-                            +  "af.primer_nombre AS primer_nombre, "
-                            +  "af.segundo_nombre AS segundo_nombre, "
-                            +  "af.primer_apellido AS primer_apellido, "
-                            +  "af.segundo_apellido AS segundo_apellido, "
-                            +  "af.id_afiliado AS identificacion, "
-                            +  "ge.nombre AS genero, "
-                            +  "af.numero_documento AS documento, "
-                            +  "af.fecha_nacimiento AS fecha_nacimiento, "
-                            +  "af.fecha_sisben AS fecha_sisben, "
-                            +  "ua.nombre AS ubicacion, "
-                            +  "po.estado_portabilidad AS estado, "
-                            +  "ips.nombre_razon_social AS ips_nombre, "
-                            +  "sdpr.nombre_sede AS ips_sede, "
-                            +  "po.periodo_inicial AS fecha_inicial, "
-                            +  "po.periodo_final AS fecha_final "
-                            +  "FROM intra_savia.aseg_portabilidades po " 
-                            +  "INNER JOIN intra_savia.aseg_afiliados af ON po.aseg_afiliados_id = af.id "
-                            +  "INNER JOIN intra_savia.ubicaciones ua ON po.ubicaciones_id = ua.id "
-                            +  "INNER JOIN intra_savia.maestros ge ON af.genero = ge.id "
-                            +  "INNER JOIN intra_savia.cnt_prestador_sedes sdpr ON po.cnt_prestador_sedes_id = sdpr.id "
-                            +  "INNER JOIN intra_savia.cnt_prestadores ips ON sdpr.cnt_prestadores_id = ips.id "
-                            +  "WHERE po.id = "+id+" "
-                            +  "LIMIT 1; ";
-            
-            dbConnection = getConnection();
-            PreparedStatement preparedStatement = dbConnection.prepareStatement(strQuery);
-            ResultSet resultSet = preparedStatement.executeQuery();
-            
-            while(resultSet.next()){
+                            +  "af.primerNombre, "
+                            +  "af.segundoNombre, "
+                            +  "af.primerApellido, "
+                            +  "af.segundoApellido, "
+                            +  "af.idAfiliado, "
+                            +  "af.genero, "
+                            +  "af.numeroDocumento, "
+                            +  "DATE_FORMAT(af.fechaNacimiento, '%d-%m-%Y'), "
+                            +  "DATE_FORMAT(af.fechaSisben, '%d-%m-%Y'), "
+                            +  "ub.nombre, "
+                            +  "po.estadoPortabilidad, "
+                            +  "ips.nombreRazonSocial, "
+                            +  "sdr.nombreSede, "
+                            +  "DATE_FORMAT(po.periodoInicial, '%d-%m-%Y'), "
+                            +  "DATE_FORMAT(po.periodoFinal, '%d-%m-%Y') "
+                            +  "FROM AsegPortabilidades po " 
+                            +  "INNER JOIN po.asegAfiliadosId af "
+                            +  "INNER JOIN po.ubicacionesId ub "
+                            +  "INNER JOIN po.cntPrestadorSedesId sdr "
+                            +  "INNER JOIN sdr.cntPrestadoresId ips "
+                            +  "WHERE po.id = "+id+" ";
+
+            Query query = getEntityManager().createQuery(strQuery);
+            List<Object[]> lista = query.getResultList();
+            if(lista.size()>0){
+                Object[] objeto = lista.get(0);
                 reporte.setId(id);
-                String nombreCompleto = resultSet.getString("primer_nombre") + " "
-                                        + resultSet.getString("segundo_nombre") + " "
-                                        + resultSet.getString("primer_apellido") + " "
-                                        + resultSet.getString("segundo_apellido") + " ";
+                String nombreCompleto = objeto[0].toString()+" ";
+                if(objeto[1] != null){
+                    nombreCompleto = nombreCompleto+objeto[1].toString()+" ";
+                }
+                nombreCompleto = nombreCompleto+objeto[2].toString()+" "+objeto[3].toString();
                 reporte.setStrAfiliado(nombreCompleto);
-                reporte.setStrIdentificacion(resultSet.getString("documento"));
-                reporte.setStrGenero(resultSet.getString("genero"));
-                reporte.setDtmFechaNacimiento(resultSet.getDate("fecha_nacimiento"));
-                reporte.setDtmFechaSisben(resultSet.getDate("fecha_sisben"));
-                reporte.setStrMunicipioAfiliacion(resultSet.getString("ubicacion"));
-                reporte.setStrEstadoAfiliacion(resultSet.getString("estado"));
-                reporte.setStrIpsPortabilidad(resultSet.getString("ips_nombre"));
-                reporte.setStrSedeIpsPortabilidad(resultSet.getString("ips_sede"));
-                reporte.setDtmFechaInicial(resultSet.getDate("fecha_inicial"));
-                reporte.setDtmFechaFinal(resultSet.getDate("fecha_final"));
-                
+                reporte.setStrIdentificacion(objeto[6].toString());
+                reporte.setStrGenero(objeto[5].toString());
+                reporte.setStrFechaNacimiento(objeto[7].toString());
+                reporte.setStrFechaSisben(objeto[8].toString());
+                reporte.setStrMunicipioAfiliacion(objeto[9].toString());
+                reporte.setStrEstadoAfiliacion(objeto[10].toString());
+                reporte.setStrIpsPortabilidad(objeto[11].toString());
+                reporte.setStrSedeIpsPortabilidad(objeto[12].toString());
+                reporte.setStrFechaInicial(objeto[13].toString());
+                reporte.setStrFechaFinal(objeto[14].toString());
             }
             
             
@@ -447,14 +441,6 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
             System.out.println(e);
         }finally {
             cerrarEntityManager();
-            if(dbConnection != null){
-                try {
-                    dbConnection.close();
-                } catch (SQLException ex) {
-                    Logger.getLogger(AfiliadoServicio.class.getName()).log(Level.SEVERE, null, ex);
-                }
-            }
-            
         }
         return reporte;
     }
