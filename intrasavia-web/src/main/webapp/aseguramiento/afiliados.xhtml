@@ -33,7 +33,7 @@
                             <h:outputText value="Acciones"/>
                         </f:facet>    
                         <p:commandButton rendered="#{afiliadosBean.accionVer}" title="Detalle Afiliado" actionListener="#{afiliadosBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{afiliadosBean.accionEditar}" title="Realizar Novedad" actionListener="#{afiliadosBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{afiliadosBean.accionEditar}" title="Realizar Novedad" disabled="#{afiliadosBean.validarEstadoFallecido(obj.maeEstadoAfiliacion)}" actionListener="#{afiliadosBean.editar(obj.id)}" icon="ui-icon-pencil"/>
                         <p:commandButton rendered="#{afiliadosBean.accionAdicional1}" title="Histórico Registro Novedades" actionListener="#{afiliadosBean.verHistorialNovedades(obj.id)}" icon="ui-icon-comment"/>
                         <p:commandButton rendered="#{afiliadosBean.accionAdicional2}" title="Adjuntos" actionListener="#{afiliadosBean.listarAdjuntos(obj.id)}" icon="ui-icon-folder-open"/>
                         <p:commandButton rendered="#{afiliadosBean.accionBorrar}" title="Borrar" action="#{afiliadosBean.borrar(obj.id)}" icon="ui-icon-trash">
@@ -47,7 +47,7 @@
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{afiliadosBean.listaEstadosAfiliacion}" var="tipo" itemValue="#{tipo.id}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
+                                <f:selectItems value="#{afiliadosBean.listaEstadosAfiliacionListar}" var="tipo" itemValue="#{tipo.id}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{afiliadosBean.getEstadoAfiliacion(obj.maeEstadoAfiliacion)}" title="#{afiliadosBean.getEstadoAfiliacion(obj.maeEstadoAfiliacion)}"/>
@@ -321,6 +321,53 @@
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{afiliadosBean.objeto.numeroDocumentoCf}" />
+                                </p:column>
+                            </p:row>
+                            <!--  Campos adicionales -->
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Régimen"  />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{afiliadosBean.getRegimen(afiliadosBean.objeto.regimen)}" />
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Estado Afiliación" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{afiliadosBean.getEstadoAfiliacion(afiliadosBean.objeto.maeEstadoAfiliacion)}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Categoría IBC"  />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{afiliadosBean.getCategoriaIbc(afiliadosBean.objeto.categoriaIbc)}" />
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Modelo Liquidación" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{afiliadosBean.getModeloLiquidacion(afiliadosBean.objeto.modeloLiquidacion)}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Fecha Movilidad"  />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{afiliadosBean.objeto.fechaMovilidad}" >
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                    </p:outputLabel>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Fecha Reactivación" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{afiliadosBean.objeto.fechaReactivacion}" >
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                    </p:outputLabel>
                                 </p:column>
                             </p:row>
                             <p:row>
@@ -731,6 +778,18 @@
                                         <f:selectItem itemLabel="Otro" itemValue="8" />
                                     </p:selectOneMenu>
                                 </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Categoria IBC" for="categoriaIbc"/>
+                                </p:column>
+                                <p:column>
+                                    <p:selectOneMenu id="categoriaIbc" label="Categoria IBC" required="false" value="#{afiliadosBean.objeto.categoriaIbc}"
+                                                     effect="fold" editable="fase" style="width: 170px;" requiredMessage="Categoría IBC : Este campo es obligatorio.">
+                                        <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true"/>
+                                        <f:selectItem itemLabel="Categoría A" itemValue="101" />
+                                        <f:selectItem itemLabel="Categoría B" itemValue="102" />
+                                        <f:selectItem itemLabel="Categoría C" itemValue="103" />
+                                    </p:selectOneMenu>
+                                </p:column>
                             </p:row>
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
@@ -1061,7 +1120,7 @@
                             </p:row>
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Nivel SISBEN*" for="nivelSisben" />
+                                    <p:outputLabel value="Nivel SISBEN" for="nivelSisben" />
                                 </p:column>
                                 <p:column>
                                     <p:selectOneMenu id="nivelSisben" label="Nivel SISBEN" required="true" value="#{afiliadosBean.objeto.nivelSisben}" 
@@ -1387,16 +1446,31 @@
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItem itemLabel="Subsidiado" itemValue="1" />
                                         <f:selectItem itemLabel="Contributivo" itemValue="2" />
+                                        <p:ajax event="change" listener="#{afiliadosBean.activarCategoriaIBC()}" update="categoriaIbc"/>
                                     </p:selectOneMenu>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Fecha Movilidad" for="fechaMovilidad"/>
                                 </p:column>
                                 <p:column>   
-                                    <p:calendar id="fechaMovilidad" label="Fecha Movilidad" navigator="true" pattern="yyyy-MM-dd"  
+                                    <p:calendar id="fechaMovilidad" label="Fecha Movilidad" navigator="true" pattern="yyyy-MM-dd"  maxdate="#{afiliadosBean.fechaActual}"
                                                 value="#{afiliadosBean.objeto.fechaMovilidad}" 
                                                 yearRange="c-100:c" size="30" maxlength="10" >
                                     </p:calendar>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Categoria IBC" for="categoriaIbc"/>
+                                </p:column>
+                                <p:column>
+                                    <p:selectOneMenu id="categoriaIbc" label="Categoria IBC" required="false" value="#{afiliadosBean.objeto.categoriaIbc}" disabled="#{!afiliadosBean.habilitarCategoriaIBC}"
+                                                     effect="fold" editable="fase" style="width: 170px;" requiredMessage="Categoría IBC : Este campo es obligatorio.">
+                                        <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true"/>
+                                        <f:selectItem itemLabel="Categoría A" itemValue="101" />
+                                        <f:selectItem itemLabel="Categoría B" itemValue="102" />
+                                        <f:selectItem itemLabel="Categoría C" itemValue="103" />
+                                    </p:selectOneMenu>
                                 </p:column>
                             </p:row>
                             <p:row>
@@ -1571,7 +1645,7 @@
                             </p:row>
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Nivel SISBEN*" for="nivelSisben" />
+                                    <p:outputLabel value="Nivel SISBEN" for="nivelSisben" />
                                 </p:column>
                                 <p:column>
                                     <p:selectOneMenu id="nivelSisben" label="Nivel SISBEN" required="true" value="#{afiliadosBean.objeto.nivelSisben}" 
@@ -1673,7 +1747,7 @@
                                     <p:outputLabel value="Estado Afiliado" for="estadoAfiliado" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="estadoAfiliado" label="Estado Afiliado" required="false" value="#{afiliadosBean.objeto.maeEstadoAfiliacion}" 
+                                    <p:selectOneMenu id="estadoAfiliado" label="Estado Afiliado" required="true" value="#{afiliadosBean.objeto.maeEstadoAfiliacion}" requiredMessage="Estado Afiliado: Este campo es obligatorio."
                                                      effect="fold" editable="fase" style="width: 170px;" >
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaEstadosAfiliacion}" var="ESTADO_AFILIADO" itemValue="#{ESTADO_AFILIADO.id}" itemLabel="#{ESTADO_AFILIADO.nombre}" itemDescription="#{ESTADO_AFILIADO.descripcion}" />
@@ -1707,7 +1781,7 @@
                                     <p:outputLabel value="Observación" for="observacion"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:inputTextarea id="observacion" value="#{afiliadosBean.objeto.observacionNovedad}"  required="false" rows="5" maxlength="2000" style="width: 400px;">
+                                    <p:inputTextarea id="observacion" value="#{afiliadosBean.objeto.observacionNovedad}"  required="false" rows="5" maxlength="1024" style="width: 400px;">
                                     </p:inputTextarea>
                                 </p:column>
                             </p:row>
