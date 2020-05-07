@@ -62,6 +62,9 @@ public final class CmFacturaConciliacionBean extends Url {
     public static int TIPO_CAMPO_VALOR_PAGADO_EPS = 1;
     public static int TIPO_CAMPO_VALOR_ACEPTADO_IPS = 2;
     
+    public static int TIPO_CONCILIACION_MASIVA = 1;
+    public static int TIPO_CONCILIACION_INDIVIDUAL = 2;
+    
     public static final char ACCION_LISTAR_DETALLES_SIN_PAGINAR = 'R';
     public static final char ACCION_BUSCAR_TODAS_FACTURAS = 'S';
     public static final char ACCION_VER_FACTURA = 'T';
@@ -408,7 +411,7 @@ public final class CmFacturaConciliacionBean extends Url {
         procesoFinal();
     }
     
-    public void verGestionarConciliaciones(  ) {
+    public void verConciliarMasivo(  ) {
 
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_LISTAR);
@@ -511,67 +514,7 @@ public final class CmFacturaConciliacionBean extends Url {
         RequestContext.getCurrentInstance().execute("PF('dialogoVerConciliacionIndividual').show()");
         procesoFinal();
     }
-       
-    public void verConciliarRespuesta(int _id) {
-        
-        List<CmDetalle> detallesSeleccionados = this.getRegistrosDetallesSelected();
-        
-        if( isSeleccionarTodosDetalles() ){
-          detallesSeleccionados = this.getObjeto().getListaCmDetalles();
-          this.setRegistrosDetallesSelected(detallesSeleccionados);
-        }
-        
-        limpiarFormularioRepuestaIndividual();
-        
-        if( detallesSeleccionados.isEmpty() ){
-            this.addError("Para realizar la operación debe seleccionar servicios");
-        } else {
-            
-             CmGlosaRespuestaDetalle respuestaDetalle =   this.getObjeto().getCmGlosaRespuestaDetalle();
-  
-             respuestaDetalle.setValorAceptadoIpsPrecalculado(BigDecimal.ZERO);
-             respuestaDetalle.setValorPagadoEpsPrecalculado(BigDecimal.ZERO);
-             respuestaDetalle.setValorFacturadoPrecalculado(BigDecimal.ZERO);
-             respuestaDetalle.setValorPendienteActualPrecalculado(BigDecimal.ZERO);
-                      
-            for (CmDetalle detallesSeleccionado : detallesSeleccionados) {
-                respuestaDetalle.setValorAceptadoIpsPrecalculado( 
-                                 respuestaDetalle.getValorAceptadoIpsPrecalculado().
-                                 add(detallesSeleccionado.getValorAceptadoIPS() ).
-                                         setScale(4, RoundingMode.HALF_UP)
-                               );
-                 respuestaDetalle.setValorPagadoEpsPrecalculado(
-                                 respuestaDetalle.getValorPagadoEpsPrecalculado().
-                                 add( detallesSeleccionado.getValorPagado()).
-                                         setScale(4, RoundingMode.HALF_UP)
-                                );
-                respuestaDetalle.setValorFacturadoPrecalculado(
-                                  respuestaDetalle.getValorFacturadoPrecalculado().
-                                  add(detallesSeleccionado.getValorFacturado()).
-                                          setScale(4, RoundingMode.HALF_UP)
-                                );
-                respuestaDetalle.setValorPendienteActualPrecalculado(
-                                 respuestaDetalle.getValorPendienteActualPrecalculado().
-                                 add(detallesSeleccionado.getValorPendienteActual()).
-                                         setScale(4, RoundingMode.HALF_UP)
-                               );
-                
-            } 
-            
-            actualizaBloqueoFactura( true );
-            
-            if ( !this.isError() ) {
-                RequestContext.getCurrentInstance().reset("frmConciliacionIndividualResponder");
-                RequestContext.getCurrentInstance().update("frmConciliacionIndividualResponder");
-                RequestContext.getCurrentInstance().execute("PF('dialogoConciliacionIndividualResponder').show()");
-            }else{
-                RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual");
-            }         
-        } 
-        procesoFinal();
-        
-    }
-
+      
     public void verReponderGlosa( ) {
         this.getObjeto().getCmGlosaRespuestaDetalle().setTipoEstadoRespuesta(0);
         this.getObjeto().getCmGlosaRespuestaDetalle().setObservacion("");
@@ -725,79 +668,8 @@ public final class CmFacturaConciliacionBean extends Url {
                 }
             };
     }
-    
-    public void conversionPorcentaje(int tipoCampo ){
-        //MathContext mc  = new MathContext(4);
-       CmGlosaRespuestaDetalle respuesta  =  this.getObjeto().getCmGlosaRespuestaDetalle();   
-
-        BigDecimal valorLimite =  respuesta.getValorPendienteActualItemsSeleccionados();
-        BigDecimal valorPropuesto  = ( TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo ) ? 
-                                       respuesta.getValorPagadoEps() : 
-                                       respuesta.getValorAceptadoIps();
-
-        BigDecimal promedio;
-        BigDecimal procentajeCalculado = new BigDecimal("0");
-       
-        if (valorPropuesto != null && valorLimite != null) {
-            if (valorPropuesto.compareTo(valorLimite) > 0) {
-                String msgError = ( TIPO_CAMPO_VALOR_PAGADO_EPS ==  tipoCampo) ? 
-                          "El valor pagado EPS no puede ser mayor que valor suma pendiente actual" :
-                          "El valor aceptado IPS no puede ser mayor que valor suma pendiente actual";
-                this.addError(msgError);
-                
-                if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
-                    respuesta.setValorPagadoEps(null);
-                } else {
-                    respuesta.setValorAceptadoIps(null);
-                }
-            } else {
-                promedio = valorPropuesto.divide(valorLimite, 4, RoundingMode.CEILING);
-                procentajeCalculado = promedio.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
-            }
-        }
-        
-        if (procentajeCalculado.equals(new BigDecimal(BigInteger.ZERO))) {
-            procentajeCalculado = null;
-            generarMensajes();
-        }
-        
-        if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
-             respuesta.setPorcentajePagadoEps(procentajeCalculado);
-         } else {
-             respuesta.setPorcentajeAceptadoIps(procentajeCalculado);
-         }
-    }
-    
-    public void conversionValor(int tipoCampo ){
-        //MathContext mc  = new MathContext(4);
-        CmGlosaRespuestaDetalle respuesta  =  this.getObjeto().getCmGlosaRespuestaDetalle();   
-        
-        BigDecimal valorFinal = new BigDecimal("0");
- 
-        BigDecimal porcentaje = (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) ? 
-                                 respuesta.getPorcentajePagadoEps() :
-                                 respuesta.getPorcentajeAceptadoIps();
-        
-        BigDecimal valorLimite = respuesta.getValorPendienteActualItemsSeleccionados();;
-        
-        if( porcentaje != null && valorLimite != null && !porcentaje.equals(new BigDecimal(BigInteger.ZERO)) ){
-            BigDecimal promedio = porcentaje.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
-            valorFinal = promedio.multiply(valorLimite).setScale(4, RoundingMode.HALF_UP);
-        }
-        
-        if (valorFinal.equals(new BigDecimal(BigInteger.ZERO))) {
-            valorFinal = null;
-        }
-        
-        if(TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo){
-            respuesta.setValorPagadoEps(valorFinal);
-        }else{
-            respuesta.setValorAceptadoIps(valorFinal);
-        }
-       
-    }
-    
-    public void responderConciliacion() {
+      
+    public void responderConciliacionMasiva() {
          
         boolean validacionProceso = true ;
         CmConciliacion conciliacion  =  this.getCmConciliacion();  
@@ -866,10 +738,10 @@ public final class CmFacturaConciliacionBean extends Url {
     }
     
     public void cerrarVentanaConciliacionMasiva(){
+        actualizaBloqueoFacturas( false );
         RequestContext.getCurrentInstance().execute("PF('tablaWidgetFacturas').unselectAllRows();");
         getHashFacturasSelecionadas().clear();
         getRegistrosFacturaSelected().clear();
-        actualizaBloqueoFacturas( false );
         super.setDoAccion(ACCION_GUARDAR);
         if (super.getMensajes() != null && (super.getMensajes().size() > 0 || super.isError())) {
               procesoFinal();
@@ -970,12 +842,12 @@ public final class CmFacturaConciliacionBean extends Url {
         }
 
     }
-     
+    
     public void conversionPorcentajeConciliacionIndividual(int tipoCampo ){
-        //MathContext mc  = new MathContext(4);
-        CmGlosaRespuestaDetalle respuesta  =  this.getObjeto().getCmGlosaRespuestaDetalle();  
-
-        BigDecimal valorLimite =  respuesta.getValorPendienteActualPrecalculado();
+        //MathContext mc  = new MathContext(4);      
+        CmGlosaRespuestaDetalle respuesta  =  this.getObjeto().getCmGlosaRespuestaDetalle();   
+       
+        BigDecimal valorLimite =  respuesta.getValorPendienteActualItemsSeleccionados();
         BigDecimal valorPropuesto  = ( TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo ) ? 
                                        respuesta.getValorPagadoEps() : 
                                        respuesta.getValorAceptadoIps();
@@ -991,11 +863,10 @@ public final class CmFacturaConciliacionBean extends Url {
                 this.addError(msgError);
                 
                 if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
-                     respuesta.setValorPagadoEps(null);
+                    respuesta.setValorPagadoEps(null);
                 } else {
                     respuesta.setValorAceptadoIps(null);
                 }
-                RequestContext.getCurrentInstance().update("dialogoConciliacionIndividualResponder");
             } else {
                 promedio = valorPropuesto.divide(valorLimite, 4, RoundingMode.CEILING);
                 procentajeCalculado = promedio.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
@@ -1008,7 +879,7 @@ public final class CmFacturaConciliacionBean extends Url {
         }
         
         if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
-            respuesta.setPorcentajePagadoEps(procentajeCalculado);
+             respuesta.setPorcentajePagadoEps(procentajeCalculado);
          } else {
              respuesta.setPorcentajeAceptadoIps(procentajeCalculado);
          }
@@ -1016,15 +887,15 @@ public final class CmFacturaConciliacionBean extends Url {
     
     public void conversionValorConciliacionIndividual(int tipoCampo ){
         //MathContext mc  = new MathContext(4);
-        CmGlosaRespuestaDetalle respuesta  =  this.getObjeto().getCmGlosaRespuestaDetalle(); 
+        CmGlosaRespuestaDetalle respuesta  =  this.getObjeto().getCmGlosaRespuestaDetalle();   
         
         BigDecimal valorFinal = new BigDecimal("0");
  
         BigDecimal porcentaje = (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) ? 
-                                respuesta.getPorcentajePagadoEps() :
-                                respuesta.getPorcentajeAceptadoIps();
+                                 respuesta.getPorcentajePagadoEps() :
+                                 respuesta.getPorcentajeAceptadoIps();
         
-        BigDecimal valorLimite = respuesta.getValorPendienteActualPrecalculado();
+        BigDecimal valorLimite = respuesta.getValorPendienteActualItemsSeleccionados();;
         
         if( porcentaje != null && valorLimite != null && !porcentaje.equals(new BigDecimal(BigInteger.ZERO)) ){
             BigDecimal promedio = porcentaje.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
@@ -1039,6 +910,141 @@ public final class CmFacturaConciliacionBean extends Url {
             respuesta.setValorPagadoEps(valorFinal);
         }else{
             respuesta.setValorAceptadoIps(valorFinal);
+        }
+       
+    }
+     
+    public void conversionPorcentajeConciliacionMasiva(int tipoCampo ){
+         CmConciliacion cmConciliacion =  this.getCmConciliacion();  
+
+        BigDecimal valorLimite =  cmConciliacion.getValorFacturasPendienteActualPrecalculado();
+        BigDecimal valorPropuesto  = ( TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo ) ? 
+                                       cmConciliacion.getValorPagadoEps() : 
+                                       cmConciliacion.getValorAceptadoIps();
+
+        BigDecimal promedio;
+        BigDecimal procentajeCalculado = new BigDecimal("0");
+       
+        if (valorPropuesto != null && valorLimite != null) {
+            if (valorPropuesto.compareTo(valorLimite) > 0) {
+                String msgError = ( TIPO_CAMPO_VALOR_PAGADO_EPS ==  tipoCampo) ? 
+                          "El valor pagado EPS no puede ser mayor que valor suma pendiente actual" :
+                          "El valor aceptado IPS no puede ser mayor que valor suma pendiente actual";
+                this.addError(msgError);
+                
+                if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
+                    cmConciliacion.setValorPagadoEps(null);
+                } else {
+                    cmConciliacion.setValorAceptadoIps(null);
+                }
+            } else {
+                promedio = valorPropuesto.divide(valorLimite, 4, RoundingMode.CEILING);
+                procentajeCalculado = promedio.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
+            }
+        }
+        
+        if (procentajeCalculado.equals(new BigDecimal(BigInteger.ZERO))) {
+            procentajeCalculado = null;
+            generarMensajes();
+        }
+        
+        if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
+             cmConciliacion.setPorcentajePagadoEps(procentajeCalculado);
+         } else {
+             cmConciliacion.setPorcentajeAceptadoIps(procentajeCalculado);
+         }
+    }
+    
+    public void conversionValorConciliacionMasiva(int tipoCampo ){
+       //MathContext mc  = new MathContext(4);
+        CmConciliacion cmConciliacion =  this.getCmConciliacion();  
+        
+        BigDecimal valorFinal = new BigDecimal("0");
+ 
+        BigDecimal porcentaje = (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) ? 
+                                cmConciliacion.getPorcentajePagadoEps() :
+                                cmConciliacion.getPorcentajeAceptadoIps();
+        
+        BigDecimal valorLimite = cmConciliacion.getValorFacturasPendienteActualPrecalculado();
+        
+        if( porcentaje != null && valorLimite != null && !porcentaje.equals(new BigDecimal(BigInteger.ZERO)) ){
+            BigDecimal promedio = porcentaje.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
+            valorFinal = promedio.multiply(valorLimite).setScale(4, RoundingMode.HALF_UP);
+        }
+        
+        if (valorFinal.equals(new BigDecimal(BigInteger.ZERO))) {
+            valorFinal = null;
+        }
+        
+        if(TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo){
+            cmConciliacion.setValorPagadoEps(valorFinal);
+        }else{
+            cmConciliacion.setValorAceptadoIps(valorFinal);
+        }
+    }
+    
+    public void conversionPorcentajeRow(CmDetalle detalle, int tipoCampo){
+
+        BigDecimal valorLimite =  detalle.getValorPendienteActual();
+        BigDecimal valorPropuesto  = ( TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo ) ? 
+                                       detalle.getValorPagadoEPS() : 
+                                       detalle.getValorAceptadoIPS();
+        BigDecimal promedio;
+        BigDecimal procentajeCalculado = new BigDecimal("0");
+       
+        if (valorPropuesto != null && valorLimite != null) {
+            if (valorPropuesto.compareTo(valorLimite) > 0) {
+                String msgError = ( TIPO_CAMPO_VALOR_PAGADO_EPS ==  tipoCampo) ? 
+                          "El valor pagado EPS no puede ser mayor que valor pendiente actual" :
+                          "El valor aceptado IPS no puede ser mayor que valor pendiente actual";
+                this.addError(msgError);
+                
+                if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
+                     detalle.setValorPagadoEPS(null);
+                } else {
+                    detalle.setValorAceptadoIPS(null);
+                }
+            } else {
+                promedio = valorPropuesto.divide(valorLimite, 4, RoundingMode.CEILING);
+                procentajeCalculado = promedio.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
+            }
+        }
+        
+        if (procentajeCalculado.equals(new BigDecimal(BigInteger.ZERO))) {
+            procentajeCalculado = null;
+            generarMensajes();
+        }
+        
+        if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
+            detalle.setPorcentajePagadoEPS(procentajeCalculado);
+         } else {
+             detalle.setPorcentajeAceptadoIPS(procentajeCalculado);
+         }
+    }
+    
+    public void conversionValorRow(CmDetalle detalle, int tipoCampo){
+        
+        BigDecimal valorFinal = new BigDecimal("0");
+ 
+        BigDecimal porcentaje = (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) ? 
+                                detalle.getPorcentajePagadoEPS() :
+                                detalle.getPorcentajeAceptadoIPS();
+        
+        BigDecimal valorLimite = detalle.getValorPendienteActual();
+        
+        if( porcentaje != null && valorLimite != null && !porcentaje.equals(new BigDecimal(BigInteger.ZERO)) ){
+            BigDecimal promedio = porcentaje.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
+            valorFinal = promedio.multiply(valorLimite).setScale(4, RoundingMode.HALF_UP);
+        }
+        
+        if (valorFinal.equals(new BigDecimal(BigInteger.ZERO))) {
+            valorFinal = null;
+        }
+        
+        if(TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo){
+            detalle.setValorPagadoEPS(valorFinal);
+        }else{
+            detalle.setValorAceptadoIPS(valorFinal);
         }
     }
     
@@ -1129,7 +1135,7 @@ public final class CmFacturaConciliacionBean extends Url {
         this.getObjeto().getCmGlosaRespuestaDetalle().setObservacionMasiva("");
     }
     
-     public void inicializarTableDetallesSinPaginar() {
+    public void inicializarTableDetallesSinPaginar() {
         refrescarDetallesSinPaginar();
     }
      
@@ -1245,33 +1251,7 @@ public final class CmFacturaConciliacionBean extends Url {
             generarMensajes();
         }  
     }
-     
-    public void conversionValorRow(CmDetalle detalle, int tipoCampo){
-        
-        BigDecimal valorFinal = new BigDecimal("0");
- 
-        BigDecimal porcentaje = (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) ? 
-                                detalle.getPorcentajePagadoEPS() :
-                                detalle.getPorcentajeAceptadoIPS();
-        
-        BigDecimal valorLimite = detalle.getValorPendienteActual();
-        
-        if( porcentaje != null && valorLimite != null && !porcentaje.equals(new BigDecimal(BigInteger.ZERO)) ){
-            BigDecimal promedio = porcentaje.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
-            valorFinal = promedio.multiply(valorLimite).setScale(4, RoundingMode.HALF_UP);
-        }
-        
-        if (valorFinal.equals(new BigDecimal(BigInteger.ZERO))) {
-            valorFinal = null;
-        }
-        
-        if(TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo){
-            detalle.setValorPagadoEPS(valorFinal);
-        }else{
-            detalle.setValorAceptadoIPS(valorFinal);
-        }
-    }
-    
+       
     public void actualizarSumaValorePorFiltro(){
         
         CmGlosaRespuestaDetalle respuestaDetalle = this.getObjeto().getCmGlosaRespuestaDetalle();
@@ -1374,46 +1354,7 @@ public final class CmFacturaConciliacionBean extends Url {
        actualizarSumatoriaValores();
      }
     
-    public void conversionPorcentajeRow(CmDetalle detalle, int tipoCampo){
-
-        BigDecimal valorLimite =  detalle.getValorPendienteActual();
-        BigDecimal valorPropuesto  = ( TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo ) ? 
-                                       detalle.getValorPagadoEPS() : 
-                                       detalle.getValorAceptadoIPS();
-        BigDecimal promedio;
-        BigDecimal procentajeCalculado = new BigDecimal("0");
-       
-        if (valorPropuesto != null && valorLimite != null) {
-            if (valorPropuesto.compareTo(valorLimite) > 0) {
-                String msgError = ( TIPO_CAMPO_VALOR_PAGADO_EPS ==  tipoCampo) ? 
-                          "El valor pagado EPS no puede ser mayor que valor pendiente actual" :
-                          "El valor aceptado IPS no puede ser mayor que valor pendiente actual";
-                this.addError(msgError);
-                
-                if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
-                     detalle.setValorPagadoEPS(null);
-                } else {
-                    detalle.setValorAceptadoIPS(null);
-                }
-            } else {
-                promedio = valorPropuesto.divide(valorLimite, 4, RoundingMode.CEILING);
-                procentajeCalculado = promedio.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
-            }
-        }
-        
-        if (procentajeCalculado.equals(new BigDecimal(BigInteger.ZERO))) {
-            procentajeCalculado = null;
-            generarMensajes();
-        }
-        
-        if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
-            detalle.setPorcentajePagadoEPS(procentajeCalculado);
-         } else {
-             detalle.setPorcentajeAceptadoIPS(procentajeCalculado);
-         }
-    }
-    
-     public void cerrarVentanaConciliacionIndividual(){
+    public void cerrarVentanaConciliacionIndividual(){
         getRegistrosDetalles().clear();
         getRegistrosDetallesFiltrados().clear();
         actualizaBloqueoFactura( false );
