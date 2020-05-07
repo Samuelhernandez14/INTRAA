@@ -682,15 +682,17 @@ public final class CmFacturaConciliacionBean extends Url {
                                     new BigDecimal("0") :conciliacion.getPorcentajePagadoEps();
         BigDecimal valorSumaReponder  =  new BigDecimal("0");
       
-         if( valorIPS == null && valorEPS == null){
+        
+         
+        if( conciliacion.getValorFacturasPendienteActualPrecalculado().compareTo( new BigDecimal("0")) == 0 ){
+             this.addError("El valor suma pendiente actual debe ser mayor a cero.");
+             validacionProceso = false;
+         }
+          
+         if( validacionProceso && valorIPS == null && valorEPS == null){
              this.addError("Debe ingresar ( Valor pagado EPS o Valor aceptado IPS válidos) para continuar el proceso.");
              validacionProceso = false;
          }
-         
-          if( conciliacion.getValorFacturasPendienteActualPrecalculado().compareTo( new BigDecimal("0")) == 0 ){
-             this.addError("El valor suma pendiente actual debe ser mayor a cero.");
-             validacionProceso = false;
-          }
          
          if( validacionProceso ){
              valorIPS = valorIPS == null ? new BigDecimal("0") : valorIPS;
@@ -802,8 +804,8 @@ public final class CmFacturaConciliacionBean extends Url {
     
     public void refrescarPantallaResponpuestaConcilicionIndividual() {
         limpiarFormularioRepuestaIndividual();
-        RequestContext.getCurrentInstance().reset("frmConciliacionIndividualResponder");
-        RequestContext.getCurrentInstance().update("frmConciliacionIndividualResponder");
+        RequestContext.getCurrentInstance().reset("frmVerConciliacionIndividual");
+        RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual");
     }
      
     public void responderConciliacionIndividual() {
@@ -816,13 +818,15 @@ public final class CmFacturaConciliacionBean extends Url {
         BigDecimal valorEPS = respuestaGlosa.getValorPagadoEpsPrecalculado() == null
                 ? new BigDecimal("0") : respuestaGlosa.getValorPagadoEpsPrecalculado();
 
-        if (valorIPS.compareTo(new BigDecimal("0")) == 0 && valorEPS.compareTo(new BigDecimal("0")) == 0) {
-            this.addError("Para realizar el proceso los detalles o servicios deseados deben tener valor EPS o Valor aceptado IPS ");
-            validacionProceso = false;
-        }
+       
 
         if (respuestaGlosa.getValorPendienteActualPrecalculado().compareTo(new BigDecimal("0")) == 0) {
             this.addError("El valor suma pendiente actual debe ser mayor a cero.");
+            validacionProceso = false;
+        }
+        
+        if (validacionProceso && valorIPS.compareTo(new BigDecimal("0")) == 0 && valorEPS.compareTo(new BigDecimal("0")) == 0) {
+            this.addError("Para realizar el proceso los detalles o servicios deseados deben tener valor EPS o Valor aceptado IPS ");
             validacionProceso = false;
         }
          
@@ -836,8 +840,10 @@ public final class CmFacturaConciliacionBean extends Url {
             RequestContext.getCurrentInstance().execute("PF('dialogoRegistrarConciliacion').hide();");
             RequestContext.getCurrentInstance().execute("PF('dialogoVerConciliacionIndividual').hide();");
         } else {
-            RequestContext.getCurrentInstance().reset("frmConciliacionIndividualResponder");
-            RequestContext.getCurrentInstance().update("frmConciliacionIndividualResponder");
+            RequestContext.getCurrentInstance().reset("frmVerConciliacionIndividual");
+            RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual");
+            RequestContext.getCurrentInstance().update("frmReponderConciliacion");
+            RequestContext.getCurrentInstance().update("frmReponderConciliacion");
             procesoFinal();
         }
 
