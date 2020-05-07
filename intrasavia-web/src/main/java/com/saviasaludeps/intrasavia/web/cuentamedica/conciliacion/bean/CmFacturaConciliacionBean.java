@@ -65,6 +65,7 @@ public final class CmFacturaConciliacionBean extends Url {
     public static int TIPO_CONCILIACION_MASIVA = 1;
     public static int TIPO_CONCILIACION_INDIVIDUAL = 2;
     
+    public static final char ACCION_BUSCAR_FACTURAS_BLOQUEDAS= 'Q';
     public static final char ACCION_LISTAR_DETALLES_SIN_PAGINAR = 'R';
     public static final char ACCION_BUSCAR_TODAS_FACTURAS = 'S';
     public static final char ACCION_VER_FACTURA = 'T';
@@ -74,20 +75,16 @@ public final class CmFacturaConciliacionBean extends Url {
     public static final char ACCION_GUARDAR_CONCILIACION_IN= 'Z';
     
     private String mensajeGeneral;
-    
-    private String mensajeFaceGeneral;
-    
+    private String mensajeFaceGeneral; 
     CmConciliacion cmConciliacion;
-    
     private boolean seleccionarTodosDetalles;
-    
-    
     public boolean seleccionTodasFacturas = false;
-    
     private List<CmFactura> registrosConsultaTodasFacturas;
     
     private HashMap<Integer, CmFactura> hashFacturasSelecionadas;
     private HashMap<Integer, CmDetalle> hashDetallesSelecionados;
+    
+    private String facturasBloquedas;
     
     public CmFacturaConciliacionBean() {
         this.objeto = new CmFactura();
@@ -348,6 +345,15 @@ public final class CmFacturaConciliacionBean extends Url {
     public void setRegistrosDetallesFiltrados(List<CmDetalle> registrosDetallesFiltrados) {
         this.registrosDetallesFiltrados = registrosDetallesFiltrados;
     }
+
+    public String getFacturasBloquedas() {
+        return facturasBloquedas;
+    }
+
+    public void setFacturasBloquedas(String facturasBloquedas) {
+        this.facturasBloquedas = facturasBloquedas;
+    }
+    
     
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
@@ -412,7 +418,7 @@ public final class CmFacturaConciliacionBean extends Url {
     }
     
     public void verConciliarMasivo(  ) {
-
+               
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_LISTAR);
         
@@ -437,7 +443,8 @@ public final class CmFacturaConciliacionBean extends Url {
             factuasSeleccionadas.add(factura);
             this.getRegistrosFacturaSelected().add(factura);
         }
-        
+       
+        esValidoProceso =  verificarFacturasBloquedas(  getRegistrosFacturaSelected() );
         
         if( esValidoProceso && this.getParamConsulta().getFiltros() != null &&
             this.getParamConsulta().getFiltros().size() > 2){
@@ -486,9 +493,9 @@ public final class CmFacturaConciliacionBean extends Url {
                 );
 
             } 
-              
+                           
             actualizaBloqueoFacturas(true);
-            if (!this.isError()) {
+            if (!this.isError()) {              
                 getHashFacturasSelecionadas().clear();
                 RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
                 RequestContext.getCurrentInstance().execute("PF('dialogoGestionarConciliaciones').show()");
@@ -497,7 +504,7 @@ public final class CmFacturaConciliacionBean extends Url {
         }
         procesoFinal();
     }
-    
+     
     public void verConciliarIndividual(int _idFactura) {
         getObjeto().setId(_idFactura); 
         super.getParamConsulta().setParametroConsulta3(_idFactura);
@@ -760,12 +767,7 @@ public final class CmFacturaConciliacionBean extends Url {
         this.getCmConciliacion().setTipoEstadoRespuesta(0);
     }
      
-    public void refrescarPantallaResponderConciliacion() {
-        limpiarFormularioResponderConciliacion();
-        RequestContext.getCurrentInstance().reset("frmResponderConciliaciones");
-        RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
-    }
-    
+     
     private void actualizaBloqueoFactura( boolean bloquear) {
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_MODIFICAR);
@@ -782,15 +784,22 @@ public final class CmFacturaConciliacionBean extends Url {
     private void actualizaBloqueoFacturas(boolean bloquear) {
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_MODIFICAR);
-        String usuarioGestiona =  this.getConexion().getUsuario().getUsuario() +
-                                           " (" + getConexion().getUsuario().getNombre() + ")" ;
-        String estadoGestion = bloquear ? usuarioGestiona : "" ;
-        super.getParamConsulta().setParametroConsulta5(estadoGestion);
-        super.getParamConsulta().setParametroConsulta6(usuarioGestiona);
-        getCmFacturaConciliacionServicio().Accion(this);
-        super.getParamConsulta().setParametroConsulta5(null);
-        super.getParamConsulta().setParametroConsulta6(null);
-        super.getParamConsulta().setParametroConsulta7(null);
+
+        String result = "";
+        StringBuilder sb = new StringBuilder();
+        for (CmFactura cmFactura : getRegistrosFacturaSelected()) {
+            sb.append(cmFactura.getId()).append(",");
+        }
+        if ( sb.length() > 0 ) {
+            result = sb.deleteCharAt(sb.length() - 1).toString();
+            String usuarioGestiona = this.getConexion().getUsuario().getUsuario()
+                    + " (" + getConexion().getUsuario().getNombre() + ")";
+            String estadoGestion = bloquear ? usuarioGestiona : "";
+            super.getParamConsulta().setParametroConsulta5(estadoGestion);
+            super.getParamConsulta().setParametroConsulta6(usuarioGestiona);
+            super.getParamConsulta().setParametroConsulta7(result);
+            getCmFacturaConciliacionServicio().Accion(this);
+        }
     }
     
     public void limpiarFormularioRepuestaIndividual(){
@@ -1067,6 +1076,18 @@ public final class CmFacturaConciliacionBean extends Url {
              RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual");
         }
     }
+     
+    public void cerrarVentanaConciliacionIndividual(){
+        getRegistrosDetalles().clear();
+        getRegistrosDetallesFiltrados().clear();
+        actualizaBloqueoFactura( false );
+        RequestContext.getCurrentInstance().reset("frmVerConciliacionIndividual:tablaDetalles");
+        RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual:tablaDetalles");
+        if (super.getMensajes() != null && (super.getMensajes().size() > 0 || super.isError())) {
+              super.setDoAccion(ACCION_GUARDAR);
+              procesoFinal();
+        }
+    }
     
     public void procesarFacturasSeleccionadas(ToggleSelectEvent event) {
         if (event.isSelected()) {
@@ -1123,6 +1144,12 @@ public final class CmFacturaConciliacionBean extends Url {
         if (getHashFacturasSelecionadas().get(factura.getId()) != null) {
             getHashFacturasSelecionadas().remove(factura.getId());
         }
+    }
+    
+    public void refrescarPantallaResponderConciliacion() {
+        limpiarFormularioResponderConciliacion();
+        RequestContext.getCurrentInstance().reset("frmResponderConciliaciones");
+        RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
     }
     
     public void refrescarLimpiarFormularioCalculoMasivo(){
@@ -1367,17 +1394,33 @@ public final class CmFacturaConciliacionBean extends Url {
         
        actualizarSumatoriaValores();
      }
-    
-    public void cerrarVentanaConciliacionIndividual(){
-        getRegistrosDetalles().clear();
-        getRegistrosDetallesFiltrados().clear();
-        actualizaBloqueoFactura( false );
-        RequestContext.getCurrentInstance().reset("frmVerConciliacionIndividual:tablaDetalles");
-        RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual:tablaDetalles");
-        if (super.getMensajes() != null && (super.getMensajes().size() > 0 || super.isError())) {
-              super.setDoAccion(ACCION_GUARDAR);
-              procesoFinal();
+   
+    private boolean verificarFacturasBloquedas (List<CmFactura> facturas ){
+        boolean esValidoProceso = true;
+        if (facturas != null && facturas.size() > 0) {
+            String result = "";
+            StringBuilder sb = new StringBuilder();
+            for (CmFactura cmFactura : facturas) {
+                sb.append(cmFactura.getId()).append(",");
+            }
+            if (sb.length() > 0) {
+                result = sb.deleteCharAt(sb.length() - 1).toString();
+                String usuarioGestiona = this.getConexion().getUsuario().getUsuario()
+                        + " (" + getConexion().getUsuario().getNombre() + ")";
+                super.setAccion(ACCION_ADICIONAL_1);
+                super.setDoAccion(ACCION_BUSCAR_FACTURAS_BLOQUEDAS);
+                super.getParamConsulta().setParametroConsulta1(result);
+                super.getParamConsulta().setParametroConsulta2(usuarioGestiona);
+                getCmFacturaConciliacionServicio().Accion(this);
+
+                if (getFacturasBloquedas() != null && getFacturasBloquedas().length() > 0) {
+                    this.addError("Las siguentes facturas estan bloquedas por favor contacte administrador "
+                            + getFacturasBloquedas());
+                    esValidoProceso = false;
+                }
+            }   
         }
+        return esValidoProceso;
     }
          
 }
