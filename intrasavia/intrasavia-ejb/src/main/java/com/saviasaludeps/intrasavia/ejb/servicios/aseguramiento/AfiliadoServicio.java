@@ -22,8 +22,6 @@ import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
 import java.math.BigDecimal;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import javax.persistence.Query;
 
 /**
@@ -388,7 +386,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
     public static CntPrestadorSede castPrestadorSedesEntidadNegocio(CntPrestadorSedes per) {
         CntPrestadorSede obj = new CntPrestadorSede();
         if (per != null) {
-            obj.setId(Integer.SIZE);
+            obj.setId(per.getId());
             obj.setCodigoPrestador(per.getCodigoPrestador());
             obj.setNombreSede(per.getNombreSede());
             obj.setCodigoSede(per.getCodigoSede());
@@ -405,7 +403,6 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
 
     public static AsegAfiliados castNegocioEntidad(AsegAfiliado obj) {
         AsegAfiliados per = new AsegAfiliados();
-        per.setId(obj.getId());
         per.setId(obj.getId());
         per.setIdAfiliado(obj.getIdAfiliado());
         per.setSerialBdua(obj.getSerialBdua());
@@ -487,19 +484,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         per.setUsuarioModifica(obj.getUsuarioModifica());
         per.setFechaHoraModifica(obj.getFechaHoraModifica());
         per.setTerminalModifica(obj.getTerminalModifica());
-        per.setObservacion(obj.getObservacionNovedad());
-        if(obj.getPrimariaPrestadorSede() != null) {
-            per.setPrimariaCntPrestadorSedesId(new CntPrestadorSedes(obj.getPrimariaPrestadorSede().getId()));
-        }
-        if (obj.getPortabilidadPrestadorSede() != null) {
-            per.setPortabilidadCntPrestadorSedesId(new CntPrestadorSedes(obj.getPortabilidadPrestadorSede().getId()));
-        }
-        if (obj.getNacimientoUbicacion()!= null) {
-            per.setNacimientoUbicacionesId(new Ubicaciones(obj.getNacimientoUbicacion().getId()));
-        }
-        if (obj.getAfiliacionUbicacion()!= null) {
-            per.setAfiliacionUbicacionesId(new Ubicaciones(obj.getAfiliacionUbicacion().getId()));
-        }        
+        per.setObservacion(obj.getObservacionNovedad());    
         return per;
     }
 
