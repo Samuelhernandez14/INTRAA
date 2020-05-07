@@ -5,7 +5,6 @@
  */
 package com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion;
 
-import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import java.util.List;
@@ -69,5 +68,13 @@ public interface CmFacturaRemoto {
      * @throws Exception 
      */
     public void actualizarEstadoGestion(ParamConsulta paramConsulta) throws Exception ;
+
+    /**
+     * Metodo que trae las facturas que estan bloquedas , de un grupo dado.
+     * @param paramConsulta param 1 id de facturas, param 2 usuario actual
+     * @return
+     * @throws Exception 
+     */
+    public String consultarFacturasBloquedas(ParamConsulta paramConsulta) throws Exception;
     
 }
