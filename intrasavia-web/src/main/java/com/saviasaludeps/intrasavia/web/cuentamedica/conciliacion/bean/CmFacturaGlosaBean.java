@@ -882,8 +882,9 @@ public final class CmFacturaGlosaBean extends Url {
         }  
     }
     
-    public void aplicarCalculoMasivo(){   
+    public void aplicarCalculoGrupoDetalles(){   
         
+        BigDecimal valorSumaReponder  =  new BigDecimal("0");
         CmGlosaRespuestaDetalle respuestGlosa  = this.getObjeto().getCmGlosaRespuestaDetalle() ;
         
         if (( respuestGlosa.getValorPagadoEps() == null
@@ -899,6 +900,14 @@ public final class CmFacturaGlosaBean extends Url {
           this.addError("Debe existir una lista de servicios o detalles para hacer calculos masivos."); 
        }
        
+        BigDecimal valorIPS =  respuestGlosa.getValorAceptadoIps() == null ? new BigDecimal("0") : respuestGlosa.getValorAceptadoIps();
+        BigDecimal valorEPS =  respuestGlosa.getValorPagadoEps() == null ? new BigDecimal("0")   : respuestGlosa.getValorPagadoEps();
+        
+        valorSumaReponder = valorSumaReponder.add(valorIPS).
+                add(valorEPS).setScale(4, RoundingMode.HALF_UP);
+        if (valorSumaReponder.compareTo( respuestGlosa.getValorPendienteActualItemsSeleccionados()) > 0 ) {
+            this.addError("La sumatoria de los valores ingresados no debe superar el valor suma pendiente actual.");
+        }
         
         if (!this.isError()) {
                 for ( CmDetalle detalle : registrosDetallesProcesar ) {
