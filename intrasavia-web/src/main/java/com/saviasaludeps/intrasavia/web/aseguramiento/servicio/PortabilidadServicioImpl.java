@@ -103,7 +103,7 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
 
     @Override
     public AsegAfiliado consultarAfiliado(int tipoDocumento, String numeroDocumento) throws Exception{
-        AsegAfiliado asegAfiliados = getAfiliadoRemoto().consultar(tipoDocumento, numeroDocumento);
+        AsegAfiliado asegAfiliados = getPortabilidadRemoto().consultarAfiliado(tipoDocumento, numeroDocumento);
             if (asegAfiliados == null) {
                 throw new Exception("No se encontro ningún afiliado");
             } else {

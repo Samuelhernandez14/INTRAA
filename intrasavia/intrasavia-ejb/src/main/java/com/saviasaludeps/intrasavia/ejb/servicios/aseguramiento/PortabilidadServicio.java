@@ -16,6 +16,8 @@ import com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidades;
 import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes;
 import com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones;
+import static com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento.AfiliadoServicio.castPrestadorSedesEntidadNegocio;
+import static com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento.AfiliadoServicio.castUbicacionEntidadNegocio;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.PortabilidadRemoto;
 
@@ -256,6 +258,25 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         }
         return listResult;
     }
+    
+    @Override
+    public AsegAfiliado consultarAfiliado(Integer tipodocumento, String numeroDocumento) throws Exception {
+        AsegAfiliado afiliadoResult = null;
+        try {
+            String strQuery = "FROM AsegAfiliados p "
+                    + " WHERE p.maeTipoDocumentoId = " + tipodocumento
+                    + " AND p.numeroDocumento = '" + numeroDocumento + "' ";
+            AsegAfiliados obj = (AsegAfiliados) getEntityManager().createQuery(strQuery).getSingleResult();
+            afiliadoResult = castEntidadNegocioLargo(obj);
+        } catch (NoResultException e) {
+            afiliadoResult = null;
+        } catch (Exception e) {
+            afiliadoResult = null;
+        } finally {
+            cerrarEntityManager();
+        }
+        return afiliadoResult;
+    }
 
     
     public static AsegPortabilidad castEntidadNegocioLista(AsegPortabilidades per) {
@@ -443,6 +464,91 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
             cerrarEntityManager();
         }
         return reporte;
+    }
+    
+    public static AsegAfiliado castEntidadNegocioLargo(AsegAfiliados per) {
+        AsegAfiliado obj = new AsegAfiliado();
+        obj.setId(per.getId());
+        obj.setIdAfiliado(per.getIdAfiliado());
+        obj.setSerialBdua(per.getSerialBdua());
+        obj.setRegistroBdua(per.getRegistroBdua());
+        obj.setPrimerNombre(per.getPrimerNombre());
+        obj.setSegundoNombre(per.getSegundoNombre());
+        obj.setPrimerApellido(per.getPrimerApellido());
+        obj.setSegundoApellido(per.getSegundoApellido());
+        obj.setFechaNacimiento(per.getFechaNacimiento());
+        obj.setGenero(per.getGenero());
+        obj.setFechaExpedicionCedula(per.getFechaExpedicionCedula());
+        obj.setMaeTipoDocumento(per.getMaeTipoDocumentoId());
+        obj.setNumeroDocumento(per.getNumeroDocumento());
+        obj.setMaeTipoDocumentoCf(per.getMaeTipoDocumentoCfId());
+        obj.setNumeroDocumentoCf(per.getNumeroDocumentoCf());
+        obj.setFechaAfiliacionSgsss(per.getFechaAfiliacionSgsss());
+        obj.setFechaAfiliacionEps(per.getFechaAfiliacionEps());
+        obj.setFechaEgresoEps(per.getFechaEgresoEps());
+        obj.setFechaCambioEstadoEps(per.getFechaCambioEstadoEps());
+        obj.setTipoBeneficiario(per.getTipoBeneficiario());
+        obj.setMaeEstadoAfiliacion(per.getMaeEstadoAfiliacionId());
+        obj.setMaeOrigenAfiliado(per.getMaeOrigenAfiliadoId());
+        obj.setParentescoCotizante(per.getParentescoCotizante());
+        obj.setAutorizaEnvioSms(per.getAutorizaEnvioSms());
+        obj.setAutorizaEnvioEmail(per.getAutorizaEnvioEmail());
+        obj.setTelefonoFijo(per.getTelefonoFijo());
+        obj.setTelefonoMovil(per.getTelefonoMovil());
+        obj.setEmail(per.getEmail());
+        obj.setZona(per.getZona());
+        obj.setDireccionResidencia(per.getDireccionResidencia());
+        obj.setBarrio(per.getBarrio());
+        obj.setRegimen(per.getRegimen());
+        obj.setNivelSisben(per.getNivelSisben());
+        if (per.getPuntajeSisben() != null) {
+            obj.setPuntajeSisben(per.getPuntajeSisben().doubleValue());
+        }
+        obj.setFichaSisben(per.getFichaSisben());
+        obj.setFechaSisben(per.getFechaSisben());
+        obj.setCategoriaIbc(per.getCategoriaIbc());
+        obj.setTienePortabilidad(per.getTienePortabilidad());
+        obj.setFechaPortabilidad(per.getFechaPortabilidad());
+        obj.setTipoCotizante(per.getTipoCotizante());
+        obj.setDiscapacidad(per.getDiscapacidad());
+        obj.setTipoDiscapacidad(per.getTipoDiscapacidad());
+        obj.setCondicionDiscapacidad(per.getCondicionDiscapacidad());
+        obj.setFechaIniciodiscapacidad(per.getFechaIniciodiscapacidad());
+        obj.setFechaFinDiscapacidad(per.getFechaFinDiscapacidad());
+        obj.setMaeGrupoPoblacional(per.getMaeGrupoPoblacionalId());
+        obj.setVictima(per.getVictima());
+        obj.setEtnia(per.getEtnia());
+        obj.setMaeCausaNovedad(per.getMaeCausaNovedadId());
+        obj.setFechaReactivacion(per.getFechaReactivacion());
+        obj.setEstadoCivil(per.getEstadoCivil());
+        obj.setFechaMovilidad(per.getFechaMovilidad());
+        obj.setModeloLiquidacion(per.getModeloLiquidacion());
+        obj.setMaeTipoDocumentoAportante(per.getMaeTipoDocumentoAportanteId());
+        obj.setNumeroDocumentoAportante(per.getNumeroDocumentoAportante());
+        obj.setMaeActividadEconomica(per.getMaeActividadEconomicaId());
+        obj.setMaeArl(per.getMaeArlId());
+        obj.setMaeAfp(per.getMaeAfpId());
+        obj.setMaeCajaCompensacion(per.getMaeCajaCompensacionId());
+        obj.setUsuarioCrea(per.getUsuarioCrea());
+        obj.setFechaHoraCrea(per.getFechaHoraCrea());
+        obj.setTerminalCrea(per.getTerminalCrea());
+        obj.setUsuarioModifica(per.getUsuarioModifica());
+        obj.setFechaHoraModifica(per.getFechaHoraModifica());
+        obj.setTerminalModifica(per.getTerminalModifica());
+        obj.setObservacionNovedad(per.getObservacion());
+        if(per.getPrimariaCntPrestadorSedesId() != null) {
+            obj.setPrimariaPrestadorSede(castPrestadorSedesEntidadNegocio(per.getPrimariaCntPrestadorSedesId()));
+        }
+        if (per.getPortabilidadCntPrestadorSedesId()!= null) {
+            obj.setPortabilidadPrestadorSede(castPrestadorSedesEntidadNegocio(per.getPortabilidadCntPrestadorSedesId()));
+        }
+        if (per.getNacimientoUbicacionesId()!= null) {
+            obj.setNacimientoUbicacion(castUbicacionEntidadNegocio(per.getNacimientoUbicacionesId()));
+        }
+        if (per.getAfiliacionUbicacionesId()!= null) {
+            obj.setAfiliacionUbicacion(castUbicacionEntidadNegocio(per.getAfiliacionUbicacionesId()));
+        }
+        return obj;
     }
 
 }

@@ -72,7 +72,7 @@ public class PortabilidadBean extends Url {
     public final static String IDENTIFICADOR_DIVIPOLA_POR_DEFECTO = "05001";
     public final static int IDENTIFICADOR_ESTADO_ACTIVO_AFILIACION = 134;
     public final static String IDENTIFICADOR_REGIMEN_SUBSIDIADO = "1";
-    
+
     //Objetos para reporte portabilidad
     private ReportePortabilidad reporte;
     private List<ReportePortabilidad> listaReportesPortabilidad;
@@ -378,23 +378,23 @@ public class PortabilidadBean extends Url {
     }
 
     public void modificar() {
+//        if (getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_CANCELADA_USUARIO
+//                || getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_FINALIZADA
+//                || getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_RECHAZADA) {
+//            addError("Esta solicitud ya fue gestionada y se encuentra en estada");
+//        } else {
         if (getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_CANCELADA_USUARIO
-                || getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_FINALIZADA
-                || getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_RECHAZADA) {
-            addError("Esta solicitud ya fue gestionada y se encuentra en estada");
-        } else {
-            if (getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_CANCELADA_USUARIO
-                    && objeto.getFechaSolicitudCancelacion().after(new Date())) {
-                addError("La Fecha de Solicitud de Cancelación no puede ser superior a la fecha actual");
-            }
+                && objeto.getFechaSolicitudCancelacion().after(new Date())) {
+            addError("La Fecha de Solicitud de Cancelación no puede ser superior a la fecha actual");
+        }
+        if (!super.isError()) {
+            super.setAccion(ACCION_MODIFICAR);
+            getPortabilidadServicio().Accion(this);
             if (!super.isError()) {
-                super.setAccion(ACCION_MODIFICAR);
-                getPortabilidadServicio().Accion(this);
-                if (!super.isError()) {
-                    RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
-                }
+                RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
             }
         }
+//        }
         procesoFinal();
     }
 
@@ -553,7 +553,7 @@ public class PortabilidadBean extends Url {
     public void setListaReportesPortabilidad(List<ReportePortabilidad> listaReportesPortabilidad) {
         this.listaReportesPortabilidad = listaReportesPortabilidad;
     }
-    
+
     public StreamedContent generarReporte(String id) {
         StreamedContent streamedContent2;
         try {
@@ -563,26 +563,26 @@ public class PortabilidadBean extends Url {
             getReporte().setStrUsuarioImprime(getConexion().getUsuario().getNombre());
             listaReportesPortabilidad = new ArrayList();
             listaReportesPortabilidad.add(getReporte());
-            
+
             //Estrucutra de JasperReport
             InputStream is = getClass().getResourceAsStream("/reportes/certificado_portabilidad.jasper");
             JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReportesPortabilidad);
-            
+
             Map parameters = new HashMap();
-            parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO")); 
-            
+            parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO"));
+
             byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, beanColDataSource);
             InputStream stream = new ByteArrayInputStream(bytes);
             stream.mark(0); //remember to this position!
             streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");
-            
+
         } catch (JRException ex) {
             streamedContent2 = null;
             System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
         }
         return streamedContent2;
     }
-    
+
     /**
      * Método para la auto-completación de la ubicación a partir de un texto
      * ingresado
