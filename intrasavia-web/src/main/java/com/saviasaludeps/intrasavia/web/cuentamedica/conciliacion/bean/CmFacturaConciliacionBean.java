@@ -491,19 +491,30 @@ public final class CmFacturaConciliacionBean extends Url {
     }
      
     public void verConciliarIndividual(int _idFactura) {
+        
         getObjeto().setId(_idFactura); 
-        super.getParamConsulta().setParametroConsulta3(_idFactura);
-        super.setAccion(ACCION_ADICIONAL_2);
-        super.setDoAccion(ACCION_VER_FACTURA);
-        getCmFacturaConciliacionServicio().Accion(this);
-        if(getRegistrosDetallesSelected() != null){
-              getRegistrosDetallesSelected().clear();
+   
+        List<CmFactura> list = new ArrayList<>();
+        list.add(getObjeto());
+
+        verificarFacturasBloquedas(list);
+
+        if (!this.isError()) {
+
+            super.getParamConsulta().setParametroConsulta3(_idFactura);
+            super.setAccion(ACCION_ADICIONAL_2);
+            super.setDoAccion(ACCION_VER_FACTURA);
+            getCmFacturaConciliacionServicio().Accion(this);
+            if (getRegistrosDetallesSelected() != null) {
+                getRegistrosDetallesSelected().clear();
+            }
+            inicializarTableDetallesSinPaginar();
+            actualizarSumatoriaValores();
+            actualizaBloqueoFactura(true);
+            RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual");
+            RequestContext.getCurrentInstance().execute("PF('dialogoVerConciliacionIndividual').show()");
         }
-        inicializarTableDetallesSinPaginar();
-        actualizarSumatoriaValores();    
-        actualizaBloqueoFactura( true );
-        RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVerConciliacionIndividual').show()");
+        
         procesoFinal();
     }
       
@@ -1399,7 +1410,7 @@ public final class CmFacturaConciliacionBean extends Url {
                 getCmFacturaConciliacionServicio().Accion(this);
 
                 if (getFacturasBloquedas() != null && getFacturasBloquedas().length() > 0) {
-                    this.addError("Las siguentes facturas estan bloquedas por favor contacte administrador "
+                    this.addError("Las siguentes facturas estan bloquedas por favor contacte administrador, "
                             + getFacturasBloquedas());
                     esValidoProceso = false;
                 }
