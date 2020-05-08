@@ -191,7 +191,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                     //.setParameter("empresa_id", paramConsulta.getEmpresaId())
                     .getResultList();
             for (AsegAfiliados per : list) {
-                listResult.add(castEntidadNegocio(per));
+                listResult.add(castEntidadNegocioListar(per));
             }
         } catch (NoResultException e) {
             listResult = new ArrayList();
@@ -368,7 +368,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         }
         if (per.getAfiliacionUbicacionesId()!= null) {
             obj.setAfiliacionUbicacion(castUbicacionEntidadNegocio(per.getAfiliacionUbicacionesId()));
-        }        
+        }
         return obj;
     }
     
@@ -593,6 +593,36 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
             cerrarEntityManager();
         }
         return reporte;
+    }
+    
+    public static AsegAfiliado castEntidadNegocioListar(AsegAfiliados per) {
+        AsegAfiliado obj = new AsegAfiliado();
+        obj.setId(per.getId());
+        obj.setIdAfiliado(per.getIdAfiliado());//Contrato
+        obj.setPrimerNombre(per.getPrimerNombre());
+        obj.setSegundoNombre(per.getSegundoNombre());
+        obj.setPrimerApellido(per.getPrimerApellido());
+        obj.setSegundoApellido(per.getSegundoApellido());
+        obj.setFechaNacimiento(per.getFechaNacimiento());
+        obj.setGenero(per.getGenero());
+        obj.setMaeTipoDocumento(per.getMaeTipoDocumentoId());
+        obj.setNumeroDocumento(per.getNumeroDocumento());
+        obj.setFechaAfiliacionEps(per.getFechaAfiliacionEps());
+        obj.setFechaEgresoEps(per.getFechaEgresoEps());
+        obj.setTipoBeneficiario(per.getTipoBeneficiario());
+        obj.setMaeEstadoAfiliacion(per.getMaeEstadoAfiliacionId());
+        obj.setRegimen(per.getRegimen());
+        obj.setNivelSisben(per.getNivelSisben());
+        obj.setCategoriaIbc(per.getCategoriaIbc());
+        obj.setModeloLiquidacion(per.getModeloLiquidacion());
+        if(per.getPrimariaCntPrestadorSedesId() != null) {
+            obj.setPrimariaPrestadorSede( new CntPrestadorSede(per.getPrimariaCntPrestadorSedesId().getId(),per.getPrimariaCntPrestadorSedesId().getNombreSede(), null) );
+            //obj.setPrimariaPrestadorSede(castPrestadorSedesEntidadNegocio(per.getPrimariaCntPrestadorSedesId()));
+        }
+        if (per.getAfiliacionUbicacionesId()!= null) {
+            obj.setAfiliacionUbicacion(castUbicacionEntidadNegocio(per.getAfiliacionUbicacionesId()));
+        }        
+        return obj;
     }
 
 }
