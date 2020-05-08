@@ -22,8 +22,6 @@ import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
 import java.math.BigDecimal;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import javax.persistence.Query;
 
 /**
@@ -370,7 +368,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         }
         if (per.getAfiliacionUbicacionesId()!= null) {
             obj.setAfiliacionUbicacion(castUbicacionEntidadNegocio(per.getAfiliacionUbicacionesId()));
-        }        
+        }
         return obj;
     }
     
