@@ -304,7 +304,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         AsegPortabilidad obj = new AsegPortabilidad();
         obj.setId(per.getId());
         if (per.getAsegAfiliadosId() != null) {
-            obj.setAsegAfiliado(AfiliadoServicio.castEntidadNegocio(per.getAsegAfiliadosId()));
+            obj.setAsegAfiliado(AfiliadoServicio.castEntidadNegocioLargo(per.getAsegAfiliadosId()));
         }
         obj.setTipoPortabilidad(per.getTipoPortabilidad());
         obj.setOrigenSolicitud(per.getOrigenSolicitud());

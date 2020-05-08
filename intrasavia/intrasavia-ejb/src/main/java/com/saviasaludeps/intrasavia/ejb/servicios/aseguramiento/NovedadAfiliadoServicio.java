@@ -355,7 +355,7 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
         obj.setTerminalModifica(per.getTerminalModifica());
         if (per.getAsegAfiliadosId() != null) {
-            obj.setAsegAfiliado(AfiliadoServicio.castEntidadNegocio(per.getAsegAfiliadosId()));
+            obj.setAsegAfiliado(AfiliadoServicio.castEntidadNegocioLargo(per.getAsegAfiliadosId()));
         }
         return obj;
     }

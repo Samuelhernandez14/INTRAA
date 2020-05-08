@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.negocio.aseguramiento;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteEncuesta016;
+import java.util.Date;
 import java.util.List;
 
 public interface AfiliadoRemoto {
@@ -84,6 +85,17 @@ public interface AfiliadoRemoto {
      * @throws Exception 
      */
     AsegAfiliado consultar(Integer tipodocumento,String numeroDocumento) throws Exception;
+    
+    /**
+     * Método que permite consultar un afiliado por su primer apellido, primer nombre y fecha de nacimiento
+     * 
+     * @param primerApellido
+     * @param primerNombre
+     * @param fechaNacimiento
+     * @return
+     * @throws Exception 
+     */
+    AsegAfiliado consultar(String primerApellido,String primerNombre, Date fechaNacimiento) throws Exception;
     
     /**
      * Metodo que trae los datos para el reporte 016

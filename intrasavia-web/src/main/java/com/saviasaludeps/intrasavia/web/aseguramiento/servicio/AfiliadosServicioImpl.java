@@ -203,6 +203,10 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             String mensaje = "";
             // sección validaciones
             if (!bean.isAfiliadoExistente()) {
+                
+                
+                mensaje = validarAfiliadoExistenteDatosBasicos(bean);
+                mostrarMensajeErrorPantalla(bean, mensaje);
 
                 mensaje = bean.validarDireccion();
                 mostrarMensajeErrorPantalla(bean, mensaje);
@@ -708,6 +712,33 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     @Override
     public void guardarAnexosNovedades(AfiliadosBean bean) {
         throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+    
+    
+    /**
+     * Función que valida un afiliado existente en función de
+     * Primer Nombre
+     * Primer Apellido
+     * Fecha de Nacimiento
+     * @return 
+     */
+    public String validarAfiliadoExistenteDatosBasicos(AfiliadosBean bean) {
+        String mensaje;
+        AsegAfiliado afiliadoConsulta;
+        try {
+            
+            afiliadoConsulta = getAfiliadoRemoto().consultar(bean.getObjeto().getPrimerApellido(),bean.getObjeto().getPrimerNombre(), bean.getObjeto().getFechaNacimiento());
+            if (afiliadoConsulta != null &&
+                    afiliadoConsulta.getId() != null
+                    ) {
+                mensaje = "Existe un afiliado registrado con los datos ingresados: Primer Apellido, Primer Nombre, Fecha de Nacimiento";
+            }else {
+                mensaje = "";
+            }
+        }catch(Exception ex) {
+            mensaje = "Ocurrió un error consultando afliado Existente. Mensaje: " + ex.getMessage();
+        }
+        return mensaje;
     }
 
 }
