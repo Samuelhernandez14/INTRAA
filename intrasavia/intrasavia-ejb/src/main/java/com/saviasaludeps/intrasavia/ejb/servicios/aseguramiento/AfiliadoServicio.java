@@ -22,6 +22,9 @@ import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
 import java.math.BigDecimal;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import javax.persistence.Query;
 
 /**
@@ -191,7 +194,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                     //.setParameter("empresa_id", paramConsulta.getEmpresaId())
                     .getResultList();
             for (AsegAfiliados per : list) {
-                listResult.add(castEntidadNegocioListar(per));
+                listResult.add(castEntidadNegocioCorto(per));
             }
         } catch (NoResultException e) {
             listResult = new ArrayList();
@@ -207,7 +210,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
     public AsegAfiliado consultar(int id) throws Exception {
         AsegAfiliado objRes = null;
         try {
-            objRes = castEntidadNegocio((AsegAfiliados) getEntityManager().find(AsegAfiliados.class, id));
+            objRes = castEntidadNegocioLargo((AsegAfiliados) getEntityManager().find(AsegAfiliados.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -222,7 +225,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
     public int insertar(AsegAfiliado obj) throws Exception {
         int _id = 0;
         try {
-            _id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
+            _id = (int) getEntityManager().merge(castNegocioEntidadLargo(obj)).getId();
             obj.setId(_id);
         } catch (NoResultException e) {
             _id = 0;
@@ -237,7 +240,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
     @Override
     public void actualizar(AsegAfiliado obj) throws Exception {
         try {
-            getEntityManager().merge(castNegocioEntidad(obj));
+            getEntityManager().merge(castNegocioEntidadLargo(obj));
         } catch (NoResultException e) {
 
         } catch (Exception e) {
@@ -253,7 +256,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         try {
             AsegAfiliados ent = getEntityManager().find(AsegAfiliados.class, id);
             if (ent != null) {
-                obj = castEntidadNegocio(ent);
+                obj = castEntidadNegocioLargo(ent);
                 getEntityManager().remove(ent);
             }
         } catch (NoResultException e) {
@@ -275,7 +278,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
             List<AsegAfiliados> list = getEntityManager().createQuery(strQuery)
                     .getResultList();
             for (AsegAfiliados per : list) {
-                listResult.add(castEntidadNegocio(per));
+                listResult.add(castEntidadNegocioLargo(per));
             }
         } catch (NoResultException e) {
             listResult = new ArrayList();
@@ -287,7 +290,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         return listResult;
     }
 
-    public static AsegAfiliado castEntidadNegocio(AsegAfiliados per) {
+    public static AsegAfiliado castEntidadNegocioLargo(AsegAfiliados per) {
         AsegAfiliado obj = new AsegAfiliado();
         obj.setId(per.getId());
         obj.setIdAfiliado(per.getIdAfiliado());
@@ -401,7 +404,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         return obj;
     }
 
-    public static AsegAfiliados castNegocioEntidad(AsegAfiliado obj) {
+    public static AsegAfiliados castNegocioEntidadLargo(AsegAfiliado obj) {
         AsegAfiliados per = new AsegAfiliados();
         per.setId(obj.getId());
         per.setIdAfiliado(obj.getIdAfiliado());
@@ -499,7 +502,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
             List<AsegAfiliados> list = getEntityManager().createQuery(strQuery)
                     .getResultList();
             for (AsegAfiliados per : list) {
-                listResult.add(castEntidadNegocio(per));
+                listResult.add(castEntidadNegocioLargo(per));
             }
         } catch (NoResultException e) {
             listResult = new ArrayList();
@@ -519,7 +522,28 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                     + " WHERE p.maeTipoDocumentoId = " + tipodocumento
                     + " AND p.numeroDocumento = '" + numeroDocumento + "' ";
             AsegAfiliados obj = (AsegAfiliados) getEntityManager().createQuery(strQuery).getSingleResult();
-            afiliadoResult = castEntidadNegocio(obj);
+            afiliadoResult = castEntidadNegocioCorto(obj);
+        } catch (NoResultException e) {
+            afiliadoResult = null;
+        } catch (Exception e) {
+            afiliadoResult = null;
+        } finally {
+            cerrarEntityManager();
+        }
+        return afiliadoResult;
+    }
+    
+    @Override
+    public AsegAfiliado consultar(String primerApellido,String primerNombre, Date fechaNacimiento) throws Exception {
+        AsegAfiliado afiliadoResult = null;
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        try {
+            String strQuery = "FROM AsegAfiliados p "
+                    + " WHERE p.fechaNacimiento = '" + sdf.format(fechaNacimiento) + "' "
+                    + " AND UPPER(p.primerApellido) = UPPER('" + primerApellido + "') "
+                    + " AND UPPER(p.primerNombre) = UPPER('" + primerNombre + "') ";
+            AsegAfiliados obj = (AsegAfiliados) getEntityManager().createQuery(strQuery).getSingleResult();
+            afiliadoResult = castEntidadNegocioCorto(obj);
         } catch (NoResultException e) {
             afiliadoResult = null;
         } catch (Exception e) {
@@ -595,7 +619,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         return reporte;
     }
     
-    public static AsegAfiliado castEntidadNegocioListar(AsegAfiliados per) {
+    public static AsegAfiliado castEntidadNegocioCorto(AsegAfiliados per) {
         AsegAfiliado obj = new AsegAfiliado();
         obj.setId(per.getId());
         obj.setIdAfiliado(per.getIdAfiliado());//Contrato

@@ -1692,7 +1692,9 @@
                                     <p:outputLabel value="Discapacidad" for="discapacidad" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectBooleanCheckbox id="discapacidad" value="#{afiliadosBean.objeto.discapacidad}" itemLabel="Si"/>
+                                    <p:selectBooleanCheckbox id="discapacidad" value="#{afiliadosBean.objeto.discapacidad}" itemLabel="Si">
+                                        <p:ajax event="change" update="condicionDiscapacidad"/>
+                                    </p:selectBooleanCheckbox>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Tipo Discapacidad" for="tipoDiscapacidad" />

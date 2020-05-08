@@ -471,11 +471,6 @@ public class AfiliadosBean extends Url {
         this.objeto.setModeloLiquidacion(AfiliadosBean.MODELO_LIQUIDACION_EVENTO);
         this.objeto.setIdAfiliado("0");
         this.objeto.setMaeEstadoAfiliacion(getIdEstadoAfiliacion(AfiliadosBean.ESTADO_AFILIACION_PENDIENTE_SOPORTE));
-        //borrar porque son datos de prueba, para evitar que de errores por obligatoriedad ( se deben quitar porque no estan en la pantalla o se debe definir un dato por defecto
-        //this.objeto.setNacimientoUbicacionesId(new Ubicacion(IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO));
-        //this.objeto.setPortabilidadPrestadorSedesId(new CntPrestadorSedes(13));
-        //this.objeto.setPrimariaPrestadorSedesId(new CntPrestadorSedes(13));
-
         getAfiliadosServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
@@ -507,6 +502,17 @@ public class AfiliadosBean extends Url {
 
     public void modificar() {
         super.setAccion(ACCION_MODIFICAR);
+        this.objeto.setFechaCambioEstadoEps(this.objeto.getFechaNovedad());
+        //si el cambio es una reactivacion ( osea a estado Activo)
+        if (this.getEstadoAfiliado() != this.objeto.getMaeEstadoAfiliacion() &&
+                this.hashEstadosAfiliacion.get(this.objeto.getMaeEstadoAfiliacion()).getValor().equals(ESTADO_AFILIACION_ACTIVO) ) {
+            this.objeto.setFechaReactivacion(this.objeto.getFechaNovedad());
+            
+        } else if (this.getEstadoAfiliado() != this.objeto.getMaeEstadoAfiliacion() &&
+                this.hashEstadosAfiliacion.get(this.objeto.getMaeEstadoAfiliacion()).getValor().equals(ESTADO_AFILIACION_RETIRADO) ) {
+            this.objeto.setFechaEgresoEps(this.objeto.getFechaNovedad());
+        }
+        
         getAfiliadosServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
