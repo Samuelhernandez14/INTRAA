@@ -236,7 +236,6 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
     private void guardarConciliacionIndividual(CmFacturaConciliacionBean bean) {
 
         try {
-            if (verificarBloqueoFacturaIndividual(bean)) {
                 int idRespuesta = 0;
                 CmFactura factura = bean.getObjeto();
                 CmGlosaRespuestaDetalle respuestaDetalle = factura.getCmGlosaRespuestaDetalle();
@@ -318,7 +317,7 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                 actualizarValorPendienteActualFactura(factura, respuesta, bean);
 
                 bean.addMensaje(" Se creo la respuesta conciliación de manera exitosa con id " + idRespuesta);
-            }
+            
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -480,26 +479,6 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
         }
     }
             
-    private boolean verificarBloqueoFacturaIndividual(CmFacturaConciliacionBean bean) {
-        boolean facturaPermitida = false;
-        try {
-            CmFactura facturaActual = getCmFacturaConciliacionRemoto().consultar(bean.getObjeto().getId());
-            if ( facturaActual.getUsuarioGestiona()== null || (
-                   facturaActual.getUsuarioGestiona().equals(bean.getParamConsulta().getParametroConsulta6()) || 
-                  (facturaActual.getUsuarioGestiona().equals("") || facturaActual.getUsuarioGestiona().equals("NULL"))
-                 )
-               ) {
-                facturaPermitida = true;
-            }else{
-               bean.addError("Factura bloqueda por el usuario : " + facturaActual.getUsuarioGestiona());
-            }
-        } catch (Exception ex) {
-            bean.addError(ex.getMessage());
-        }
-
-        return facturaPermitida;
-    }
-    
     private void consultarFacturasBloquedas(CmFacturaConciliacionBean bean) {
         try {
             bean.setFacturasBloquedas(getCmFacturaRemoto().consultarFacturasBloquedas(bean.getParamConsulta()));

@@ -97,6 +97,9 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                          case Url.ACCION_MODIFICAR:    
                               actualizarBloqueoFactura(bean);
                             break;    
+                        case CmFacturaGlosaBean.ACCION_BUSCAR_FACTURAS_BLOQUEDAS:
+                            consultarFacturasBloquedas(bean);
+                            break;
                     }
                     break;
                 case Url.ACCION_ADICIONAL_3:
@@ -185,8 +188,6 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
     
     private void guardarRespuesta(CmFacturaGlosaBean bean) {
         try {
-            
-            if (verificarBloqueoFacturaPermitido(bean)) {
                 int idRespuesta = 0;
                 CmFactura factura = bean.getObjeto();
                 CmGlosaRespuestaDetalle respuestaDetalle = factura.getCmGlosaRespuestaDetalle();
@@ -280,7 +281,6 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                 }
                 
                 bean.addMensaje(" Se creo la respuesta glosa de manera exitosa con id " + idRespuesta);
-            }
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -343,27 +343,15 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
             bean.addError(ex.getMessage());
         }
     }
-    
-    private boolean verificarBloqueoFacturaPermitido(CmFacturaGlosaBean bean) {
-        boolean facturaPermitida = false;
+     
+    private void consultarFacturasBloquedas(CmFacturaGlosaBean bean) {
         try {
-            CmFactura facturaActual = getCmFacturaGlosaRemoto().consultar(bean.getObjeto().getId());
-             String usuarioActual =  bean.getConexion().getUsuario().getUsuario() +
-                                           " (" +  bean.getConexion().getUsuario().getNombre() + ")" ;
-            if ( facturaActual.getUsuarioGestiona()== null || (
-                   facturaActual.getUsuarioGestiona().equals(usuarioActual) || 
-                  (facturaActual.getUsuarioGestiona().equals("") || facturaActual.getUsuarioGestiona().equals("NULL"))
-                 )
-               ) {
-                facturaPermitida = true;
-            }else{
-               bean.addError("Factura bloqueda por el usuario : " + facturaActual.getUsuarioGestiona());
-            }
-        } catch (Exception ex) {
-            bean.addError(ex.getMessage());
+            bean.setFacturasBloquedas(getCmFacturaRemoto().consultarFacturasBloquedas(bean.getParamConsulta()));
+            bean.getParamConsulta().setParametroConsulta1(null);
+            bean.getParamConsulta().setParametroConsulta2(null);
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
         }
-
-        return facturaPermitida;
     }
 
 }
