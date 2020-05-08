@@ -110,12 +110,13 @@ public final class CmFacturaConciliacionBean extends Url {
                     lista = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
                     //agrega registros hash datos
-                    for (CmFactura factura : lista) {
-                        if (getHashFacturasSelecionadas().get(factura.getId()) != null) {
-                            getRegistrosFacturaSelected().add(factura);
+                    if (getRegistros() != null) {
+                        for (CmFactura factura : getRegistros()) {
+                            if (getHashFacturasSelecionadas().get(factura.getId()) != null) {
+                                getRegistrosFacturaSelected().add(factura);
+                            }
                         }
                     }
-                    
                     return lista;
                 }
 
@@ -418,43 +419,35 @@ public final class CmFacturaConciliacionBean extends Url {
     }
     
     public void verConciliarMasivo(  ) {
-               
-        super.setAccion(ACCION_ADICIONAL_1);
-        super.setDoAccion(ACCION_LISTAR);
-        
+           
         limpiarFormularioResponderConciliacion();
         
         this.getRegistrosFacturaSelected().clear();
-        List<CmFactura> factuasSeleccionadas = new ArrayList<>();
         boolean esValidoProceso = true;
    
-        if (getHashFacturasSelecionadas() == null || getHashFacturasSelecionadas().isEmpty()) {
+        if (esValidoProceso && getHashFacturasSelecionadas() == null || getHashFacturasSelecionadas().isEmpty()) {
             this.addError("Para realizar la operación debe seleccionar facturas");
             esValidoProceso = false;
         }
-        
-        for (Map.Entry<Integer, CmFactura> entry : getHashFacturasSelecionadas().entrySet()) {
-            Integer key = entry.getKey();
-            CmFactura factura = entry.getValue();
-            factura.setValorAceptadoIPS(null);
-            factura.setValorPagadoEPS(null);
-            factura.setPorcentajePagadoEPS(null);
-            factura.setPorcentajeAceptadoIPS(null);
-            factuasSeleccionadas.add(factura);
-            this.getRegistrosFacturaSelected().add(factura);
-        }
-       
-        esValidoProceso =  verificarFacturasBloquedas(  getRegistrosFacturaSelected() );
         
         if( esValidoProceso && this.getParamConsulta().getFiltros() != null &&
             this.getParamConsulta().getFiltros().size() > 2){
             this.addError("Para realizar la operación no debe existir mas de 1 filtro aplicado a la lista");
             esValidoProceso = false;
         }
+       
+        setRegistrosFacturaSelected(new ArrayList<> (getHashFacturasSelecionadas().values()));
         
+        esValidoProceso =  verificarFacturasBloquedas(  getRegistrosFacturaSelected() );
+        
+      
         if (esValidoProceso) {
+            CmConciliacion conciliacion =   this.getCmConciliacion(); 
+            conciliacion.setValorFacturasGlosaInicialPrecalculado(BigDecimal.ZERO);
+            conciliacion.setValorFacturasPendienteActualPrecalculado(BigDecimal.ZERO);
+            conciliacion.setValorFacturasPrecalculado(BigDecimal.ZERO);
             String nitUnificado = "";
-            for (CmFactura factura : factuasSeleccionadas) {
+            for (CmFactura factura : getRegistrosFacturaSelected()) {
                 if (nitUnificado.equals("")) {
                     nitUnificado = factura.getNit();
                 }
@@ -463,19 +456,7 @@ public final class CmFacturaConciliacionBean extends Url {
                     esValidoProceso = false;
                     break;
                 }
-            }
-        }
-        
-        
-        if(esValidoProceso){
-            
-            CmConciliacion conciliacion =   this.getCmConciliacion();
-            
-             conciliacion.setValorFacturasGlosaInicialPrecalculado(BigDecimal.ZERO);
-             conciliacion.setValorFacturasPendienteActualPrecalculado(BigDecimal.ZERO);
-             conciliacion.setValorFacturasPrecalculado(BigDecimal.ZERO);
-                    
-              for (CmFactura factura : factuasSeleccionadas) {
+                
                 conciliacion.setValorFacturasGlosaInicialPrecalculado(
                         conciliacion.getValorFacturasGlosaInicialPrecalculado().
                                 add(factura.getValorInicialGlosa()).
@@ -491,10 +472,14 @@ public final class CmFacturaConciliacionBean extends Url {
                                 add(factura.getValorFactura()).
                                 setScale(4, RoundingMode.HALF_UP)
                 );
-
-            } 
-                           
+                
+            }
+        }
+        
+        if(esValidoProceso){
+                                
             actualizaBloqueoFacturas(true);
+                        
             if (!this.isError()) {              
                 getHashFacturasSelecionadas().clear();
                 RequestContext.getCurrentInstance().update("frmResponderConciliaciones");

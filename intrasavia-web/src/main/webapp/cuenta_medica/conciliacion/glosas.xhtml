@@ -64,6 +64,7 @@
                              widgetVar="tablaWidget"
                              scrollable="true"
                              scrollWidth="100%"
+                             rowStyleClass="#{obj.estadoRespuestaConciliada ? 'yellow' : null}"
                              rowKey="#{obj.id}">
 
                      <p:column width="120" style="text-align: center;">
@@ -71,7 +72,7 @@
                             <h:outputText value="Acciones"/>
                         </f:facet>
                          <p:commandButton rendered="#{cmFacturaGlosaBean.accionVer}" title="Ver Factura" actionListener="#{cmFacturaGlosaBean.verFactura(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional1}" title="Gestionar Glosas" actionListener="#{cmFacturaGlosaBean.verGestionarGlosas(obj.id)}" icon="ui-icon-script"/>
+                        <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional1 and !obj.estadoRespuestaConciliada }" title="Gestionar Glosas" actionListener="#{cmFacturaGlosaBean.verGestionarGlosas(obj.id)}" icon="ui-icon-script"/>
                     </p:column>
    
                     <p:column width="120" headerText="Estado de factura" sortBy="#{obj.estadoFactura}" filterBy="#{obj.estadoFactura}">
@@ -114,9 +115,9 @@
                         <h:outputText value="#{obj.ips}" title="#{obj.ips}"/>
                     </p:column>
                     
-                    <p:column width="120" headerText="Número Factura" sortBy="#{obj.numeroFacturado}" filterBy="#{obj.numeroFacturado}">
+                    <p:column width="120" headerText="Número Facturado" sortBy="#{obj.numeroFacturado}" filterBy="#{obj.numeroFacturado}">
                         <f:facet name="filter">
-                            <p:inputText label="Número Factura" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                            <p:inputText label="Número Facturado" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
                                         return false;
                                     }"  onchange="PF('tablaWidget').filter()" />

@@ -66,6 +66,8 @@
                              selection="#{cmFacturaConciliacionBean.registrosFacturaSelected}"
                              scrollable="true"
                              scrollWidth="100%"
+                             disabledSelection="#{obj.estadoRespuestaConciliada}"
+                             rowStyleClass="#{obj.estadoRespuestaConciliada ? 'yellow' : null}"
                              scrollHeight="250"
                              rowIndexVar="rowIndex"
                              rowKey="#{obj.id}" reflow="true">
@@ -83,7 +85,7 @@
                             <h:outputText value="Acciones"/>
                         </f:facet>
                         <p:commandButton rendered="#{cmFacturaConciliacionBean.accionVer}" title="Ver Factura" actionListener="#{cmFacturaConciliacionBean.verFactura(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{cmFacturaConciliacionBean.accionAdicional2}" title="Conciliar Individual" actionListener="#{cmFacturaConciliacionBean.verConciliarIndividual(obj.id)}" icon="ui-icon-disk"/>
+                        <p:commandButton rendered="#{cmFacturaConciliacionBean.accionAdicional2 and !obj.estadoRespuestaConciliada }" title="Conciliar Individual" actionListener="#{cmFacturaConciliacionBean.verConciliarIndividual(obj.id)}" icon="ui-icon-disk"/>
                     </p:column>
                     
                     <p:column width="120" headerText="Estado de factura" sortBy="#{obj.estadoFactura}" filterBy="#{obj.estadoFactura}">
@@ -126,9 +128,9 @@
                         <h:outputText value="#{obj.ips}" title="#{obj.ips}"/>
                     </p:column>
                     
-                    <p:column width="120" headerText="Número Factura" sortBy="#{obj.numeroFacturado}" filterBy="#{obj.numeroFacturado}">
+                    <p:column width="120" headerText="Número Facturado" sortBy="#{obj.numeroFacturado}" filterBy="#{obj.numeroFacturado}">
                         <f:facet name="filter">
-                            <p:inputText label="Número Factura" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                            <p:inputText label="Número Facturado" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
                                         return false;
                                     }"  onchange="PF('tablaWidgetFacturas').filter()" />
