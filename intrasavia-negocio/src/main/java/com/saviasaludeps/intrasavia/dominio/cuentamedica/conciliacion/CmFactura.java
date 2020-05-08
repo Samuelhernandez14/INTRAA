@@ -44,6 +44,7 @@ public class CmFactura extends Auditoria {
     private BigDecimal porcentajePagadoEPS;
     private BigDecimal valorAceptadoIPS;
     private BigDecimal porcentajeAceptadoIPS;
+    private boolean estadoRespuestaConciliada;
     
     public static final int ID_PRESTADOR_DEFECTO = 1;
     
@@ -226,6 +227,15 @@ public class CmFactura extends Auditoria {
         return nombreMonoUsuario;
     }
 
+    public boolean isEstadoRespuestaConciliada() {
+        return estadoRespuestaConciliada;
+    }
+
+    public void setEstadoRespuestaConciliada(boolean estadoRespuestaConciliada) {
+        this.estadoRespuestaConciliada = estadoRespuestaConciliada;
+    }
+    
+
     public void setNombreMonoUsuario(String nombreMonoUsuario) {
         this.nombreMonoUsuario = nombreMonoUsuario;
     }
@@ -288,9 +298,8 @@ public class CmFactura extends Auditoria {
     public void setPorcentajeAceptadoIPS(BigDecimal porcentajeAceptadoIPS) {
         this.porcentajeAceptadoIPS = porcentajeAceptadoIPS;
     }
-    
-    
-    
+
+
     @Override
     public int hashCode() {
         int hash = 0;
