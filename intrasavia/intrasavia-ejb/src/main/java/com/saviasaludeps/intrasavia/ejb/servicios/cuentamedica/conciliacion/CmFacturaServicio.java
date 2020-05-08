@@ -429,9 +429,9 @@ public class CmFacturaServicio extends GenericoServicio implements CmFacturaLoca
                List<CmFacturas> list = query.getResultList();
                StringBuilder sb = new StringBuilder();
                for (CmFacturas neg : list) {
-                   sb.append(" Numero Radicado : ");
+                   sb.append(" Número Radicado : ");
                    sb.append(neg.getNumeroRadicado());
-                   sb.append(" Usuario Bloquea: ");
+                   sb.append(" Usuario Bloquea : ");
                    sb.append(neg.getUsuarioGestiona());
                    sb.append("-");
                }

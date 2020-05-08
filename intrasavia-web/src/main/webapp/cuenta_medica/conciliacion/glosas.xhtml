@@ -411,7 +411,7 @@
                                      <h:outputText value="#{obj.cmFactura.id}" title="#{obj.cmFactura.id}"/>
                                  </p:column>
                                  <p:column  headerText="Tipo respuesta" sortBy="#{obj.tipoRespuesta}">
-                                     <h:outputText value="#{obj.tipoRespuesta}" title="#{obj.tipoRespuesta}"/>
+                                     <h:outputText value="#{obj.tipoRespuestaStr}" title="#{obj.tipoRespuestaStr}"/>
                                  </p:column>
                                  <p:column  headerText="Id conciliación" sortBy="#{obj.cmConciliacion.id}">
                                      <h:outputText value="#{obj.cmConciliacion.id}" title="#{obj.cmConciliacion.id}"/>
@@ -447,7 +447,7 @@
                                      </h:outputText>
                                  </p:column>
                                  <p:column  headerText="Estado sincronización" sortBy="#{obj.estadoSincronizacion}">
-                                     <h:outputText value="#{obj.estadoSincronizacion}" title="#{obj.estadoSincronizacion}"/>
+                                     <h:outputText value="#{obj.estadoSincronizacionStr}" title="#{obj.estadoSincronizacionStr}"/>
                                  </p:column>
                                  <p:column  headerText="Observación" sortBy="#{obj.observacion}">
                                      <h:outputText value="#{obj.observacionCorto}" />
@@ -951,7 +951,7 @@
                                 <p:column  headerText="Id detalle servicio" sortBy="#{obj.cmDetalle.id}">
                                         <h:outputText value="#{obj.cmDetalle.id}" title="#{obj.cmDetalle.id}"/>
                                </p:column>
-                                <p:column  headerText="Estado Respuesta" sortBy="#{obj.cmGlosaRespuesta.tipoRespuestaStr}">
+                                <p:column  headerText="Tipo Respuesta" sortBy="#{obj.cmGlosaRespuesta.tipoRespuestaStr}">
                                         <h:outputText value="#{obj.cmGlosaRespuesta.tipoRespuestaStr}" title="#{obj.cmGlosaRespuesta.tipoRespuestaStr}"/>
                                </p:column>
                                 <p:column  headerText="Documento" sortBy="#{obj.documento}">

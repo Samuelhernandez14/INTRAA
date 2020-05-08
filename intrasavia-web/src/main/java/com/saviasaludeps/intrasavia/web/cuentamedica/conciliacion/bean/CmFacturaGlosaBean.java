@@ -57,10 +57,12 @@ public final class CmFacturaGlosaBean extends Url {
     
     private Date fechaMaximaCalendario;
     
-
+    private String facturasBloquedas;
+    
     public static int TIPO_CAMPO_VALOR_PAGADO_EPS = 1;
     public static int TIPO_CAMPO_VALOR_ACEPTADO_IPS = 2;
     
+    public static final char ACCION_BUSCAR_FACTURAS_BLOQUEDAS= 'T';
     public static final char ACCION_VER_FACTURA = 'U';
     public static final char ACCION_LISTAR_GLOSA_RESPUESTA = 'W';
     public static final char ACCION_LISTAR_RESPUESTA_DETALLES = 'X';
@@ -277,6 +279,14 @@ public final class CmFacturaGlosaBean extends Url {
     public void setRegistrosDetallesFiltrados(List<CmDetalle> registrosDetallesFiltrados) {
         this.registrosDetallesFiltrados = registrosDetallesFiltrados;
     }
+
+    public String getFacturasBloquedas() {
+        return facturasBloquedas;
+    }
+
+    public void setFacturasBloquedas(String facturasBloquedas) {
+        this.facturasBloquedas = facturasBloquedas;
+    }  
     
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
@@ -332,22 +342,30 @@ public final class CmFacturaGlosaBean extends Url {
     public void verGestionarGlosas(int _idFactura) {
         getObjeto().setId(_idFactura); 
         getRegistrosDetalles().clear();
-        super.setAccion(ACCION_ADICIONAL_1);
-        super.setDoAccion(ACCION_VER);
-        getCmFacturaGlosaServicio().Accion(this);
-        inicializarTableDetallesSinPaginar();
-        if(getRegistrosDetallesSelected() != null){
-              getRegistrosDetallesSelected().clear();
-        }
+        boolean  validarOperacion ;
+        List<CmFactura> list = new ArrayList<>();
+        list.add(getObjeto());
+        validarOperacion  =  verificarFacturasBloquedas(list);
         
-        actualizarSumatoriaValores();    
-        actualizaBloqueoFactura( true );
+        if (validarOperacion) {
+            super.setAccion(ACCION_ADICIONAL_1);
+            super.setDoAccion(ACCION_VER);
+            getCmFacturaGlosaServicio().Accion(this);
+            inicializarTableDetallesSinPaginar();
+            if (getRegistrosDetallesSelected() != null) {
+                getRegistrosDetallesSelected().clear();
+            }
+            actualizarSumatoriaValores();
+            actualizaBloqueoFactura(true);
+        }
+       
         if (!this.isError()) {
             RequestContext.getCurrentInstance().update("frmGestionarGlosas");
             RequestContext.getCurrentInstance().execute("PF('dialogoGestionarGlosas').show()");
             procesoFinal();
         } else {
            RequestContext.getCurrentInstance().update("frmGestionarGlosas");
+           procesoFinal();
         }
     }
     
@@ -992,4 +1010,32 @@ public final class CmFacturaGlosaBean extends Url {
         RequestContext.getCurrentInstance().update("frmGestionarGlosas:panelFormularioCalculoRespuestas");         
  
    }
+    
+    private boolean verificarFacturasBloquedas (List<CmFactura> facturas ){
+        boolean esValidoProceso = true;
+        if (facturas != null && facturas.size() > 0) {
+            String result = "";
+            StringBuilder sb = new StringBuilder();
+            for (CmFactura cmFactura : facturas) {
+                sb.append(cmFactura.getId()).append(",");
+            }
+            if (sb.length() > 0) {
+                result = sb.deleteCharAt(sb.length() - 1).toString();
+                String usuarioGestiona = this.getConexion().getUsuario().getUsuario()
+                        + " (" + getConexion().getUsuario().getNombre() + ")";
+                super.setAccion(ACCION_ADICIONAL_1);
+                super.setDoAccion(ACCION_BUSCAR_FACTURAS_BLOQUEDAS);
+                super.getParamConsulta().setParametroConsulta1(result);
+                super.getParamConsulta().setParametroConsulta2(usuarioGestiona);
+                 getCmFacturaGlosaServicio().Accion(this);
+
+                if (getFacturasBloquedas() != null && getFacturasBloquedas().length() > 0) {
+                    this.addError("Las siguentes facturas estan bloquedas por favor contacte administrador, "
+                            + getFacturasBloquedas());
+                    esValidoProceso = false;
+                }
+            }   
+        }
+        return esValidoProceso;
+    }
 }
