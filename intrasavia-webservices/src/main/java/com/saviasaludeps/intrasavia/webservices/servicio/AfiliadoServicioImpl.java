@@ -336,7 +336,7 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
             detalle.setTipoPortabilidad(asegPortabilidad.getTipoPortabilidadString());
             detalle.setPeriodoInicial(dateFormat.format(asegPortabilidad.getPeriodoInicial()));
             detalle.setDuracion(calcularDuracionDias(periodoInicio, periodoFin));
-            detalle.setTipoSolcitud(AsegPortabilidad.TIPO_SOLICITUD_PRORROGA);
+            detalle.setTipoSolcitud(AsegPortabilidad.TIPO_SOLICITUD_NUEVA);
             detalle.setOrigenSolicitud(asegPortabilidad.getOrigenSolicitudString());
             detalle.setMunicipioPortabilidad(municipio);
             detalle.setNombreDepartamento(ubicacion.getUbicacionPadre().getNombre());

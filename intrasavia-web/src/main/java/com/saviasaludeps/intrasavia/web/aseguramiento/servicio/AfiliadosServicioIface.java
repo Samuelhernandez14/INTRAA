@@ -17,7 +17,7 @@ public interface AfiliadosServicioIface {
      * Cargar lista 
      * @param bean 
      */
-    void cargaInial(AfiliadosBean bean);
+    void cargaInicial(AfiliadosBean bean);
     
     /**
      * 

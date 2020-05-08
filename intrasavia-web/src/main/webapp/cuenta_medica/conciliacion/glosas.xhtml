@@ -773,8 +773,9 @@
                                     <p:rowEditor />
                                 </p:column>
                             </p:dataTable>
-                            <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                <p:commandButton value="Responder Glosas" process="@form" action="#{cmFacturaGlosaBean.verReponderGlosa( )}" immediate="true"/>
+                            <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">  
+                                 <p:remoteCommand immediate="true" name="abrirVentanaResponder" action="#{cmFacturaGlosaBean.verReponderGlosa( )}" />
+                                 <p:commandButton type="button" value="Responder Glosas" onclick="abrirVentanaResponder()" process="@form"  immediate="true"/>
                             </h:panelGroup>
                         </p:panel>
                          
@@ -869,7 +870,7 @@
                                     <p:column colspan="4">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
                                             <p:commandButton value="Limpiar Datos"  actionListener="#{cmFacturaGlosaBean.refrescarLimpiarFormularioCalculoMasivo( )}"  immediate="true"/>
-                                            <p:commandButton value="Aplicar Porcentajes"  actionListener="#{cmFacturaGlosaBean.aplicarCalculoMasivo( )}" process="@form" update="@form" resetValues="true"/>
+                                            <p:commandButton value="Aplicar Porcentajes"  actionListener="#{cmFacturaGlosaBean.aplicarCalculoGrupoDetalles( )}" process="@form" update="@form" resetValues="true"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row> 
@@ -1070,7 +1071,7 @@
                                     <p:column style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center;">   
                                             <p:commandButton value="Registrar Respuesta"  actionListener="#{cmFacturaGlosaBean.responderGlosa( )}" />
-                                            <p:commandButton value="Salir" type="button" onclick="PF('dialogoRegistrarGlosa').hide()" immediate="true"/>
+                                            <p:commandButton value="Salir" type="button" onclick="PF('dialogoRegistrarGlosa').hide()" immediate="true" onkeypress="if (event.keyCode === 13) { return false; }"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>

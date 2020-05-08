@@ -147,8 +147,10 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
     
     private void listarGlosaRespuesta(CmFacturaGlosaBean bean) {
         try {
+            bean.getParamConsulta().setParametroConsulta3(bean.getObjeto().getId());
             bean.getParamConsulta().setCantidadRegistros(getCmGlosaRespuestaRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistrosGlosaRespuesta(getCmGlosaRespuestaRemoto().consultarLista(bean.getParamConsulta()));
+            bean.getParamConsulta().setParametroConsulta3(null);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -159,6 +161,7 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
             bean.setCmGlosaRespuesta(getCmGlosaRespuestaRemoto().consultar((int) bean.getParamConsulta().getParametroConsulta4()));
             bean.getParamConsulta().setCantidadRegistros(getCmGlosaRespuestaDetalleRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistrosGlosaRespuestaDetalle(getCmGlosaRespuestaDetalleRemoto().consultarLista(bean.getParamConsulta()));
+            bean.getParamConsulta().setParametroConsulta4(null);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -190,7 +193,8 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                 CmGlosaRespuesta respuesta = new CmGlosaRespuesta();
                 respuesta.setCmFactura(new CmFactura(factura.getId()));
                 respuesta.setTipoRespuesta(respuestaDetalle.getTipoEstadoRespuesta());
-                String observacionRespuesta = respuestaDetalle.getObservacion().equals("") ? " ":
+                String observacionRespuesta = respuestaDetalle.getObservacion()== null ||
+                                              respuestaDetalle.getObservacion().equals("") ? " ":
                                               respuestaDetalle.getObservacion();
                 respuesta.setObservacion(observacionRespuesta);
                 respuesta.setEstadoSincronizacion(CmGlosaRespuesta.ESTADO_SINCRONIZACION_CREADA);
@@ -225,7 +229,8 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                                 ? new BigDecimal("0") : detalle.getValorPagadoEPS();
                         BigDecimal valorIPS = detalle.getValorAceptadoIPS() == null
                                 ? new BigDecimal("0") : detalle.getValorAceptadoIPS();
-                        String observacionGlosa = detalle.getObservacionGlosa().equals("") ? " " :
+                        String observacionGlosa = detalle.getObservacionGlosa() == null ||
+                                                  detalle.getObservacionGlosa().equals("") ? " " :
                                                   detalle.getObservacionGlosa();
                         detalle.setValorAceptadoIPS(valorIPS);
                         detalle.setValorPagadoEPS(valorEPS);

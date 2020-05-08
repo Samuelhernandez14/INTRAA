@@ -37,6 +37,7 @@ import java.util.HashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.Date;
+import java.util.List;
 import org.apache.commons.io.IOUtils;
 
 /**
@@ -187,6 +188,8 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             bean.setObjeto(getAfiliadoRemoto().consultar(bean.getObjeto().getId()));
             // consultal la ips primaria y cargarla. Asi con todos los objetos que necesite editar
             consultarSedesMunicipio(bean);
+            actualizarListaEstadosAfiliado(bean);
+
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -298,6 +301,11 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         try {
             String mensaje = "";
             // sección validaciones
+            mensaje = bean.validarCategoriaIBC();
+            mostrarMensajeErrorPantalla(bean, mensaje);
+            
+            mensaje = bean.validarCambioRegimenAfiliado();
+            mostrarMensajeErrorPantalla(bean, mensaje);
             
             mensaje = bean.validarCambioEstadoAfiliado();
             mostrarMensajeErrorPantalla(bean, mensaje);
@@ -403,7 +411,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     }
 
     @Override
-    public void cargaInial(AfiliadosBean bean) {
+    public void cargaInicial(AfiliadosBean bean) {
         try {
             // carga de listas maestras
             bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO));
@@ -411,6 +419,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             bean.setListaTiposGenero(getMaestroRemoto().consultarPorTipo(Maestro.SEXO));
             bean.setHashTiposGenero(getMaestroRemoto().consultarHashPorTipo(Maestro.SEXO));
             bean.setListaEstadosAfiliacion(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_ESTADO_AFILIACION));
+            bean.setListaEstadosAfiliacionListar(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_ESTADO_AFILIACION));
             bean.setHashEstadosAfiliacion(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ESTADO_AFILIACION));
             bean.setHashValorEstadosAfiliacion(getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_ESTADO_AFILIACION));
             bean.setListaOrigenAfiliado(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_ORIGEN_AFILIADO));
@@ -552,6 +561,52 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             bean.addError(e.getMessage());
         }
 
+    }
+    
+    /**
+     * Función que actualiza la lista de estados de Afiliación dependiendo del estado de afiliado
+     * Esto para la opción de Editar Afiliado
+     * 
+     * @param bean 
+     */
+    private void actualizarListaEstadosAfiliado(AfiliadosBean bean) {
+        // dependiendo del estado del usuario, se deberá 
+        List<Maestro> listaEstadosActualizados = new ArrayList<>();
+        try {
+            // dependiendo del estado del usuario, se deberá
+            switch(bean.getHashEstadosAfiliacion().get(bean.getObjeto().getMaeEstadoAfiliacion()).getValor() ) {
+                case AfiliadosBean.ESTADO_AFILIACION_ACTIVO:
+                    listaEstadosActualizados.add(bean.getHashValorEstadosAfiliacion().get(AfiliadosBean.ESTADO_AFILIACION_ACTIVO));
+                    listaEstadosActualizados.add(bean.getHashValorEstadosAfiliacion().get(AfiliadosBean.ESTADO_AFILIACION_SUSPENDIDO));
+                    listaEstadosActualizados.add(bean.getHashValorEstadosAfiliacion().get(AfiliadosBean.ESTADO_AFILIACION_RETIRADO));
+                    listaEstadosActualizados.add(bean.getHashValorEstadosAfiliacion().get(AfiliadosBean.ESTADO_AFILIACION_FALLECIDO));
+                    // se adiciona la lista a la nueva lista de maestros
+                    bean.setListaEstadosAfiliacion(listaEstadosActualizados);
+                break;
+                case AfiliadosBean.ESTADO_AFILIACION_INACTIVO:
+                    listaEstadosActualizados.add(bean.getHashValorEstadosAfiliacion().get(AfiliadosBean.ESTADO_AFILIACION_INACTIVO));
+                    listaEstadosActualizados.add(bean.getHashValorEstadosAfiliacion().get(AfiliadosBean.ESTADO_AFILIACION_ACTIVO));
+                    listaEstadosActualizados.add(bean.getHashValorEstadosAfiliacion().get(AfiliadosBean.ESTADO_AFILIACION_RETIRADO));
+                    // se adiciona la lista a la nueva lista de maestros
+                    bean.setListaEstadosAfiliacion(listaEstadosActualizados);
+                break;
+                case AfiliadosBean.ESTADO_AFILIACION_SUSPENDIDO:
+                    listaEstadosActualizados.add(bean.getHashValorEstadosAfiliacion().get(AfiliadosBean.ESTADO_AFILIACION_SUSPENDIDO));
+                    listaEstadosActualizados.add(bean.getHashValorEstadosAfiliacion().get(AfiliadosBean.ESTADO_AFILIACION_ACTIVO));
+                    listaEstadosActualizados.add(bean.getHashValorEstadosAfiliacion().get(AfiliadosBean.ESTADO_AFILIACION_RETIRADO));
+                    // se adiciona la lista a la nueva lista de maestros
+                    bean.setListaEstadosAfiliacion(listaEstadosActualizados);
+                break;
+                default:
+                    // Se contemplan los estados Retirado, Fallecido y Pendiente de Soporte los cuales cargarán solo su propia opción
+                    listaEstadosActualizados.add(bean.getHashEstadosAfiliacion().get(bean.getObjeto().getMaeEstadoAfiliacion()));
+                    // se adiciona la lista a la nueva lista de maestros
+                    bean.setListaEstadosAfiliacion(listaEstadosActualizados);
+                break;
+            }
+        } catch (Exception ex) {
+            
+        }
     }
 
     private void listarAdjuntos(AfiliadosBean bean) {

@@ -321,9 +321,8 @@ public final class CmFacturaGlosaBean extends Url {
         getObjeto().setId(_idFactura);
         super.setAccion(ACCION_VER);
         super.setDoAccion(ACCION_VER_FACTURA);
-        super.getParamConsulta().setParametroConsulta3(_idFactura);
         getCmFacturaGlosaServicio().Accion(this);
-        inicializarTableDetalles( ACCION_LISTAR_DETALLES );
+        inicializarTableDetalles( );
         inicializarTablaGlosaRespuesta( );
         RequestContext.getCurrentInstance().update("frmVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
@@ -332,11 +331,9 @@ public final class CmFacturaGlosaBean extends Url {
     
     public void verGestionarGlosas(int _idFactura) {
         getObjeto().setId(_idFactura); 
-        super.getParamConsulta().setParametroConsulta3(_idFactura);
         getRegistrosDetalles().clear();
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_VER);
-        setSeleccionarTodosDetalles(false);
         getCmFacturaGlosaServicio().Accion(this);
         inicializarTableDetallesSinPaginar();
         if(getRegistrosDetallesSelected() != null){
@@ -570,7 +567,7 @@ public final class CmFacturaGlosaBean extends Url {
         refrescarDetallesSinPaginar();
     }
     
-    public void inicializarTableDetalles( char tipoLista ){
+    public void inicializarTableDetalles(  ){
          lazyDetalles = new LazyDataModel<CmDetalle>() {
                 private List<CmDetalle> lista;
                 @Override
@@ -581,11 +578,7 @@ public final class CmFacturaGlosaBean extends Url {
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
                     getParamConsulta().setFiltros(filtros);
                    
-                    if ( ACCION_LISTAR_DETALLES_SIN_PAGINAR == tipoLista) {
-                        refrescarDetallesSinPaginar();
-                    } else {
-                        refrescarDetalles();
-                    }
+                    refrescarDetalles(); 
                     lista = getRegistrosDetalles();
                    
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -833,7 +826,8 @@ public final class CmFacturaGlosaBean extends Url {
         respuestaDetalle.setValorFacturadoPrecalculado(BigDecimal.ZERO);
         respuestaDetalle.setValorPendienteActualPrecalculado(BigDecimal.ZERO);
 
-        List<CmDetalle> registrosDetallesProcesar = getRegistrosDetallesFiltrados() != null
+        List<CmDetalle> registrosDetallesProcesar = getRegistrosDetallesFiltrados() != null &&
+                                                    !getRegistrosDetallesFiltrados().isEmpty()
                 ? getRegistrosDetallesFiltrados() : getRegistrosDetalles();
         
         if (registrosDetallesProcesar == null || registrosDetallesProcesar.isEmpty()) {
@@ -888,8 +882,9 @@ public final class CmFacturaGlosaBean extends Url {
         }  
     }
     
-    public void aplicarCalculoMasivo(){   
+    public void aplicarCalculoGrupoDetalles(){   
         
+        BigDecimal valorSumaReponder  =  new BigDecimal("0");
         CmGlosaRespuestaDetalle respuestGlosa  = this.getObjeto().getCmGlosaRespuestaDetalle() ;
         
         if (( respuestGlosa.getValorPagadoEps() == null
@@ -905,6 +900,14 @@ public final class CmFacturaGlosaBean extends Url {
           this.addError("Debe existir una lista de servicios o detalles para hacer calculos masivos."); 
        }
        
+        BigDecimal valorIPS =  respuestGlosa.getValorAceptadoIps() == null ? new BigDecimal("0") : respuestGlosa.getValorAceptadoIps();
+        BigDecimal valorEPS =  respuestGlosa.getValorPagadoEps() == null ? new BigDecimal("0")   : respuestGlosa.getValorPagadoEps();
+        
+        valorSumaReponder = valorSumaReponder.add(valorIPS).
+                add(valorEPS).setScale(4, RoundingMode.HALF_UP);
+        if (valorSumaReponder.compareTo( respuestGlosa.getValorPendienteActualItemsSeleccionados()) > 0 ) {
+            this.addError("La sumatoria de los valores ingresados no debe superar el valor suma pendiente actual.");
+        }
         
         if (!this.isError()) {
                 for ( CmDetalle detalle : registrosDetallesProcesar ) {

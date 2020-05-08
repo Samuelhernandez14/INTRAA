@@ -396,12 +396,11 @@ public class CmFacturaServicio extends GenericoServicio implements CmFacturaLoca
 
                String hql = "UPDATE CmFacturas f SET"
                        + " f.usuarioGestiona =:valor"
-                       + " WHERE f.id =:idFactura and (f.usuarioGestiona = :usuarioGestionaIn or "+
+                       + " WHERE f.id IN (" + paramConsulta.getParametroConsulta7() + ") and (f.usuarioGestiona = :usuarioGestionaIn or "+
                          " f.usuarioGestiona = '' or  f.usuarioGestiona = 'NULL'  or f.usuarioGestiona IS NULL ) ";
                Query query = getEntityManager().createQuery(hql);
                query.setParameter("valor", paramConsulta.getParametroConsulta5());
                query.setParameter("usuarioGestionaIn", paramConsulta.getParametroConsulta6());
-               query.setParameter("idFactura", paramConsulta.getParametroConsulta7());
                query.executeUpdate();
            }
         } catch (Exception e) {
@@ -409,6 +408,43 @@ public class CmFacturaServicio extends GenericoServicio implements CmFacturaLoca
         } finally {
             cerrarEntityManager();
         }
+    }
+    
+     @Override
+    public String consultarFacturasBloquedas(ParamConsulta paramConsulta) throws java.lang.Exception {
+        String facturasBloquedas = "";
+       try {    
+           
+           if (paramConsulta.getParametroConsulta1() != null
+                   && paramConsulta.getParametroConsulta2() != null) {
+               String Idfacturas = (String) paramConsulta.getParametroConsulta1();
+               String strQuery = "FROM CmFacturas cmf ";
+               strQuery += " WHERE cmf.id IN (" + Idfacturas + ") AND "+
+                          "( cmf.usuarioGestiona != :usuarioGestionaIn  AND "+
+                           " cmf.usuarioGestiona != '' AND cmf.usuarioGestiona != 'NULL'  "+
+                           " AND cmf.usuarioGestiona IS NOT NULL )";
+               Query query = getEntityManager().createQuery(strQuery);
+               query.setParameter("usuarioGestionaIn", paramConsulta.getParametroConsulta2());
+                
+               List<CmFacturas> list = query.getResultList();
+               StringBuilder sb = new StringBuilder();
+               for (CmFacturas neg : list) {
+                   sb.append(" Numero Radicado : ");
+                   sb.append(neg.getNumeroRadicado());
+                   sb.append(" Usuario Bloquea: ");
+                   sb.append(neg.getUsuarioGestiona());
+                   sb.append("-");
+               }
+               if (sb.length() > 0) {
+                   facturasBloquedas = sb.deleteCharAt(sb.length() - 1).toString();
+               }
+           } 
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+       return facturasBloquedas;
     }
      
 

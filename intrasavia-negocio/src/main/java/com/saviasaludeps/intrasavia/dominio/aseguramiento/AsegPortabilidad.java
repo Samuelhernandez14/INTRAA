@@ -37,6 +37,7 @@ public class AsegPortabilidad extends Auditoria {
     public static final String ORIGEN_SOLICITUD_PERSONAL_STRING = "SOLICITUD PERSONAL";
     
     public static final String TIPO_SOLICITUD_PRORROGA = "Prórroga";
+    public static final String TIPO_SOLICITUD_NUEVA = "Nueva";
 
     private Integer id;
     private Date periodoInicial;
