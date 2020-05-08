@@ -236,7 +236,6 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
     private void guardarConciliacionIndividual(CmFacturaConciliacionBean bean) {
 
         try {
-            if (verificarBloqueoFacturaIndividual(bean)) {
                 int idRespuesta = 0;
                 CmFactura factura = bean.getObjeto();
                 CmGlosaRespuestaDetalle respuestaDetalle = factura.getCmGlosaRespuestaDetalle();
@@ -318,7 +317,7 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                 actualizarValorPendienteActualFactura(factura, respuesta, bean);
 
                 bean.addMensaje(" Se creo la respuesta conciliación de manera exitosa con id " + idRespuesta);
-            }
+            
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
