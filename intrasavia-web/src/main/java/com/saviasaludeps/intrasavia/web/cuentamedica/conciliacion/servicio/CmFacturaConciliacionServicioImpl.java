@@ -94,7 +94,10 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                 case Url.ACCION_BORRAR:
                     break;
                  case Url.ACCION_ADICIONAL_1:   
-                     switch (bean.getDoAccion()) {
+                     switch (bean.getDoAccion()) {    
+                           case CmFacturaConciliacionBean.ACCION_BUSCAR_FACTURAS_BLOQUEDAS:
+                             consultarFacturasBloquedas(bean);
+                             break;
                          case Url.ACCION_GUARDAR:
                              guardarConciliacionMasiva(bean);
                              break;
@@ -135,8 +138,6 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
     private void guardarConciliacionMasiva(CmFacturaConciliacionBean bean) {
         try {
            
-            if (verificarBloqueoFacturaPermitido(bean)) {
-
                 CmConciliacion cmConciliacion = new CmConciliacion();
                 cmConciliacion.setValorPagadoEps(bean.getCmConciliacion().getValorPagadoEps());
                 cmConciliacion.setPorcentajePagadoEps(bean.getCmConciliacion().getPorcentajePagadoEps());
@@ -226,7 +227,7 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                     }
                 }
                 bean.addMensaje(" Se ha creado la respusta conciliación de id " + idConciliacion);
-            }
+            
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -451,10 +452,10 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
 
     private void actualizarBloqueoFacturas(CmFacturaConciliacionBean bean) {
         try {
-            for (CmFactura cmFactura : bean.getRegistrosFacturaSelected()) {
-                 bean.getParamConsulta().setParametroConsulta7(cmFactura.getId());
-                 getCmFacturaRemoto().actualizarEstadoGestion(bean.getParamConsulta()); 
-            }
+            getCmFacturaRemoto().actualizarEstadoGestion(bean.getParamConsulta());
+            bean.getParamConsulta().setParametroConsulta5(null);
+            bean.getParamConsulta().setParametroConsulta6(null);
+            bean.getParamConsulta().setParametroConsulta7(null);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -478,31 +479,6 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
             bean.addError(e.getMessage());
         }
     }
-    
-    private boolean verificarBloqueoFacturaPermitido(CmFacturaConciliacionBean bean) {
-        boolean facturaPermitida = true;
-        try {
-            for (CmFactura cmFactura : bean.getRegistrosFacturaSelected()) {
-                CmFactura facturaActual = getCmFacturaConciliacionRemoto().consultar(cmFactura.getId());
-                  String usuarioActual =  bean.getConexion().getUsuario().getUsuario() +
-                                           " (" +  bean.getConexion().getUsuario().getNombre() + ")" ;
-                if (     facturaActual.getUsuarioGestiona() != null && (
-                         !facturaActual.getUsuarioGestiona().equals(usuarioActual) &&
-                         !facturaActual.getUsuarioGestiona().equals("") &&  
-                         !facturaActual.getUsuarioGestiona().equals("NULL")
-                        )
-                    ) {
-                    facturaPermitida = false;
-                    bean.addError("La Factura de id " + facturaActual.getId() + " y número de radicado " + facturaActual.getNumeroRadicado() + ", esta bloqueda por el usuario : " + facturaActual.getUsuarioGestiona());
-                    break;
-                }
-            }
-        } catch (Exception ex) {
-            bean.addError(ex.getMessage());
-        }
-
-        return facturaPermitida;
-    }
             
     private boolean verificarBloqueoFacturaIndividual(CmFacturaConciliacionBean bean) {
         boolean facturaPermitida = false;
@@ -522,6 +498,16 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
         }
 
         return facturaPermitida;
+    }
+    
+    private void consultarFacturasBloquedas(CmFacturaConciliacionBean bean) {
+        try {
+            bean.setFacturasBloquedas(getCmFacturaRemoto().consultarFacturasBloquedas(bean.getParamConsulta()));
+            bean.getParamConsulta().setParametroConsulta1(null);
+            bean.getParamConsulta().setParametroConsulta2(null);
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
     }
 
 }
