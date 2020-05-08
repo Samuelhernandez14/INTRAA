@@ -8,11 +8,13 @@ package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CntPrestador;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmDetalles;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmFacturas;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosaRespuestas;
 import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores;
 import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaConciliacionRemoto;
@@ -55,13 +57,7 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
         int cant = 0;
         try {
             String strQuery = "SELECT  COUNT(cmf)  FROM CmFacturas cmf  ";         
-            // strQuery += " WHERE cmf.empresasId.id = :empresaid ";
-            //tipo respusta 3 : conciliada       
-            strQuery += " WHERE cmf.empresasId.id = :empresaid and 0 = "+ 
-                        "( SELECT COUNT(cmg) FROM CmGlosaRespuestas cmg WHERE cmg.cmFacturasId.id = cmf.id "+
-                            " AND cmg.tipoRespuesta = 3 "+
-                        "  ) ";
-                    
+            strQuery += " WHERE cmf.empresasId.id = :empresaid ";      
                
             if (paramConsulta.getParametroConsulta1() != null && 
                 paramConsulta.getParametroConsulta2() != null) {
@@ -143,13 +139,8 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
          List<CmFactura> listResult = new ArrayList();
         try {
             String strQuery = "SELECT cmf FROM CmFacturas cmf ";  
-            //strQuery += " WHERE cmf.empresasId.id = :empresaid  ";
-            //tipo respusta 3 : conciliada
-            strQuery += " WHERE cmf.empresasId.id = :empresaid and 0 = "+ 
-                                "( SELECT COUNT(cmg) FROM CmGlosaRespuestas cmg WHERE cmg.cmFacturasId.id = cmf.id "+
-                                    " AND cmg.tipoRespuesta = 3 "+
-                                "  ) ";
-            
+            strQuery += " WHERE cmf.empresasId.id = :empresaid  ";
+          
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
                 strQuery += " AND cmf.fechaRadicacion BETWEEN :fhInicio AND :fhFin ";
@@ -235,6 +226,16 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
            
             for (CmFacturas neg : list) {
                 CmFactura ent = castEntidadNegocio(neg);
+                if ( neg.getCmGlosaRespuestasList() != null && 
+                    !neg.getCmGlosaRespuestasList().isEmpty() ) {
+                    for ( CmGlosaRespuestas glosaRespuesta : neg.getCmGlosaRespuestasList() ) {
+                        if (CmGlosaRespuesta.TIPO_RESPUESTA_CONCILIACION ==
+                                glosaRespuesta.getTipoRespuesta()) {
+                            ent.setEstadoRespuestaConciliada(true);
+                            break;
+                        }
+                    }
+                }
                 asignarMonoUsuario( neg, ent );
                 listResult.add(ent);
             }
