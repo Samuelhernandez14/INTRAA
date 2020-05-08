@@ -54,6 +54,14 @@ public class CmFactura extends Auditoria {
     public CmFactura(Integer id) {
         this.id = id;
     }
+    
+    public CmFactura(Integer id, String estadoFactura, int numeroRadicado, String nit, String ips) {
+        this.id = id;
+        this.estadoFactura = estadoFactura;
+        this.numeroRadicado = numeroRadicado;
+        this.nit = nit;
+        this.ips = ips;
+    } 
 
     public CmFactura(Integer id, int numeroRadicado, String nit, String ips, String numeroFacturado, Date fechaRadicacion, Date fechaPrestacion, String tipoContrato, String regimen, BigDecimal valorFactura, String estadoFactura, boolean multiUsuario, BigDecimal valorInicialGlosa) {
         this.id = id;

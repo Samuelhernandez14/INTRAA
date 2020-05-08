@@ -171,6 +171,9 @@
     <bean id="cmFacturaGlosaServicio" class="com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFacturaGlosaServicioImpl">
     </bean>
     
+    <bean id="cmReintentosGlosasServicio" class="com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmReintentosGlosasServicioImpl">
+    </bean>
+    
     <!--bean id="propertyConfigurer"
           class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"
           p:location="/WEB-INF/jdbc.properties" />

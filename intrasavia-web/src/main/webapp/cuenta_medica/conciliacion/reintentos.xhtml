@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <ui:define name="bodyJR">
+        <center>
+            <h:form id="frmReintentos">
+                <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="#{cmReintentosGlosaBean.modulo.descripcion}">#{cmReintentosGlosaBean.modulo.nombre}</span>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{cmReintentosGlosaBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{cmReintentosGlosaBean.refrescar}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{cmReintentosGlosaBean.accionCrear}" title="Crear" ajax="false" actionListener="#{cmReintentosGlosaBean.crear}" icon="ui-icon-document"/>
+                    </f:facet>
+                </p:toolbar>
+                <p:dataTable var="obj" value="#{cmReintentosGlosaBean.lazyReintentos}" paginator="true" rows="#{cmReintentosGlosaBean.tamanoPagina}" 
+                             emptyMessage="No se encontraron registros"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                             widgetVar="tablaWidget"
+                             style="font-size:11px;"
+                             scrollable="true"
+                             scrollWidth="100%"
+                             rowKey="#{obj.id}" reflow="true">
+
+                    <p:column style="text-align: center;">
+                        <f:facet name="header">
+                            <h:outputText value="Acciones"/>
+                        </f:facet>    
+                        <p:commandButton rendered="#{cmReintentosGlosaBean.accionGuardar}" title="Reintento" actionListener="#{cmReintentosGlosaBean.ver(obj.id)}" icon="ui-icon-script"/>
+                    </p:column>
+
+                    <p:column headerText="Número Factura" sortBy="#{obj.cmFactura.id}" filterBy="#{obj.cmFactura.id}">
+                        <f:facet name="filter">
+                            <p:inputText maxlength="64" style="width: 95%;" onkeypress="
+                                    if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }" onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.cmFactura.id}" title="#{obj.cmFactura.id}"/>
+                    </p:column>
+
+                    <p:column headerText="Estado Sincronización" sortBy="#{obj.estadoSincronizacion}">                        
+                        <h:outputText value="#{cmReintentosGlosaBean.getEstadoSincronizacion(obj.estadoSincronizacion)}" title="#{cmReintentosGlosaBean.getEstadoSincronizacion(obj.estadoSincronizacion)}"/>
+                    </p:column>
+                    
+                    <p:column headerText="Número Radicado" sortBy="#{obj.cmFactura.numeroRadicado}" filterBy="#{obj.cmFactura.numeroRadicado}">
+                        <f:facet name="filter">
+                            <p:inputText maxlength="64" style="width: 95%;" onkeypress="
+                                    if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }" onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.cmFactura.numeroRadicado}" title="#{obj.cmFactura.numeroRadicado}"/>
+                    </p:column>
+                    
+                    <p:column headerText="Nit" sortBy="#{obj.cmFactura.nit}" filterBy="#{obj.cmFactura.nit}">
+                        <f:facet name="filter">
+                            <p:inputText maxlength="64" style="width: 95%;" onkeypress="
+                                    if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }" onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.cmFactura.nit}" title="#{obj.cmFactura.nit}"/>
+                    </p:column>
+                    
+                    <p:column headerText="Ips" sortBy="#{obj.cmFactura.ips}" filterBy="#{obj.cmFactura.ips}">
+                        <f:facet name="filter">
+                            <p:inputText maxlength="64" style="width: 95%;" onkeypress="
+                                    if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }" onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.cmFactura.ips}" title="#{obj.cmFactura.ips}"/>
+                    </p:column>
+                    
+                    <p:column headerText="Valor Pagado Eps" sortBy="#{obj.valorPagadoEps}">
+                        <h:outputText value="#{obj.valorPagadoEps}" title="#{obj.valorPagadoEps}"/>
+                    </p:column>
+                    
+                    <p:column headerText="Valor Aceptado Ips" sortBy="#{obj.valorAceptadoIps}">
+                        <h:outputText value="#{obj.valorAceptadoIps}" title="#{obj.valorAceptadoIps}"/>
+                    </p:column>
+                </p:dataTable>
+            </h:form>
+
+        </center>
+    </ui:define>
+</ui:composition>
