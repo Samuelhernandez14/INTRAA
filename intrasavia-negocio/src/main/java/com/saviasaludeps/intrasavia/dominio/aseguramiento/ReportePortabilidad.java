@@ -27,6 +27,7 @@ public class ReportePortabilidad implements Serializable{
     private String strFechaInicial;
     private String strFechaFinal;
     private String strUsuarioImprime;
+    private Date dtmFechaHoy;
 
     public String getId() {
         return id;
@@ -156,10 +157,21 @@ public class ReportePortabilidad implements Serializable{
         this.strUsuarioImprime = strUsuarioImprime;
     }
 
+    public Date getDtmFechaHoy() {
+        dtmFechaHoy = new Date();
+        return dtmFechaHoy;
+    }
+
+    public void setDtmFechaHoy(Date dtmFechaHoy) {
+        this.dtmFechaHoy = dtmFechaHoy;
+    }
+
     @Override
     public String toString() {
-        return "ReportePortabilidad{" + "id=" + id + ", strAfiliado=" + strAfiliado + ", strIdentificacion=" + strIdentificacion + ", strGenero=" + strGenero + ", dtmFechaNacimiento=" + strFechaNacimiento + ", dtmFechaSisben=" + strFechaSisben + ", strMunicipioAfiliacion=" + strMunicipioAfiliacion + ", strEstadoAfiliacion=" + strEstadoAfiliacion + ", strIpsPortabilidad=" + strIpsPortabilidad + ", strSedeIpsPortabilidad=" + strSedeIpsPortabilidad + ", dtmFechaInicial=" + strFechaInicial + ", dtmFechaFinal=" + strFechaFinal + ", UsuarioImprime=" + strUsuarioImprime + '}';
+        return "ReportePortabilidad{" + "id=" + id + ", strAfiliado=" + strAfiliado + ", strIdentificacion=" + strIdentificacion + ", strGenero=" + strGenero + ", strFechaNacimiento=" + strFechaNacimiento + ", strFechaSisben=" + strFechaSisben + ", strMunicipioAfiliacion=" + strMunicipioAfiliacion + ", strEstadoAfiliacion=" + strEstadoAfiliacion + ", strIpsPortabilidad=" + strIpsPortabilidad + ", strSedeIpsPortabilidad=" + strSedeIpsPortabilidad + ", strFechaInicial=" + strFechaInicial + ", strFechaFinal=" + strFechaFinal + ", strUsuarioImprime=" + strUsuarioImprime + ", dtmFechaHoy=" + dtmFechaHoy + '}';
     }
+    
+  
     
     
     
