@@ -11,6 +11,7 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAdjunto;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTabulacionEncuesta;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteAfiliacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteEncuesta016;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AdjuntoRemoto;
@@ -698,9 +699,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
     @Override
     public void reporte016(AfiliadosBean bean) {
-
         ReporteEncuesta016 reporte = new ReporteEncuesta016();
-
         try {
             reporte = getAfiliadoRemoto().reporte016(bean.getReporte().getId());
             bean.setReporte(reporte);
@@ -739,6 +738,17 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             mensaje = "Ocurrió un error consultando afliado Existente. Mensaje: " + ex.getMessage();
         }
         return mensaje;
+    }
+
+    @Override
+    public void reporteAfiliacion(AfiliadosBean bean) {
+        ReporteAfiliacion reporte = new ReporteAfiliacion();
+        try {
+            reporte = getAfiliadoRemoto().reporteAfiliacion(bean.getReporteAfiliacion().getId());
+            bean.setReporteAfiliacion(reporte);
+        } catch (Exception ex) {
+            Logger.getLogger(AfiliadosServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+        }
     }
 
 }

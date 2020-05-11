@@ -555,30 +555,38 @@ public class PortabilidadBean extends Url {
     }
 
     public StreamedContent generarReporte(String id) {
-        StreamedContent streamedContent2;
+        StreamedContent streamedContent2 = null;
         try {
             getReporte().setId(id);
             super.setAccion(ACCION_ADICIONAL_3);
             getPortabilidadServicio().Accion(this);
             getReporte().setStrUsuarioImprime(getConexion().getUsuario().getNombre());
-            listaReportesPortabilidad = new ArrayList();
-            listaReportesPortabilidad.add(getReporte());
+            if(getReporte().getId() != null){
+                listaReportesPortabilidad = new ArrayList();
+                listaReportesPortabilidad.add(getReporte());
 
-            //Estrucutra de JasperReport
-            InputStream is = getClass().getResourceAsStream("/reportes/certificado_portabilidad.jasper");
-            JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReportesPortabilidad);
+                //Estrucutra de JasperReport
+                InputStream is = getClass().getResourceAsStream("/reportes/certificado_portabilidad.jasper");
+                JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReportesPortabilidad);
 
-            Map parameters = new HashMap();
-            parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO"));
+                Map parameters = new HashMap();
+                parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO"));
 
-            byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, beanColDataSource);
-            InputStream stream = new ByteArrayInputStream(bytes);
-            stream.mark(0); //remember to this position!
-            streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");
+                byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, beanColDataSource);
+                InputStream stream = new ByteArrayInputStream(bytes);
+                stream.mark(0); //remember to this position!
+                streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");
+            }else{
+                this.addError("Error no hay datos para generar el formulario");
+                generarMensajes();
+            }
+            
 
         } catch (JRException ex) {
             streamedContent2 = null;
+            this.addError("Error Reporte: "+ ex.toString() + ex.getMessage());
             System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
+            generarMensajes();
         }
         return streamedContent2;
     }
