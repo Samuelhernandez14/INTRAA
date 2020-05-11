@@ -568,6 +568,7 @@ public final class CmFacturaConciliacionBean extends Url {
                             descLog = this.getCmConciliacion().toString() + " facturas procesadas : " + getFacturasAfectadasLog();
                             descLog = descLog.length() > 2045 ? descLog.substring(0, 2040) : descLog;
                             crearLog("Crear Conciliación Masiva", descLog);
+                            setFacturasAfectadasLog("");
                             RequestContext.getCurrentInstance().update("frmConciliaciones");
                             break;
                     }
