@@ -499,7 +499,6 @@ public final class CmFacturaGlosaBean extends Url {
                 } else {
                     respuesta.setValorAceptadoIps(null);
                 }
-                RequestContext.getCurrentInstance().update("frmRespuestaGlosas");
             } else {
                 promedio = valorPropuesto.divide(valorLimite, 4, RoundingMode.CEILING);
                 procentajeCalculado = promedio.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
