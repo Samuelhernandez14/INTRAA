@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.saviasaludeps.intrasavia.web.administracion.converter;
+package com.saviasaludeps.intrasavia.web.aseguramiento.converter;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion;
 import com.saviasaludeps.intrasavia.web.aseguramiento.bean.AfiliadosBean;
 import java.util.Map;

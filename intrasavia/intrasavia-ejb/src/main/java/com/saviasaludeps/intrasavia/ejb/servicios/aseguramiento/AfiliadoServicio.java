@@ -25,7 +25,6 @@ import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import javax.persistence.EntityManager;
 import javax.persistence.Query;
 import org.hibernate.Session;
 
@@ -242,9 +241,99 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
     @Override
     public void actualizar(AsegAfiliado obj) throws Exception {
         try {
+            AsegAfiliados per = castNegocioEntidadLargo(obj);
             //getEntityManager().merge(castNegocioEntidadLargo(obj));
             Session session = getEntityManager().unwrap(Session.class);
-            session.update(castNegocioEntidadLargo(obj));
+            //session.update(per);
+            String strQuery = "UPDATE AsegAfiliados a SET ";
+            //strQuery += " a.id = :id";
+            strQuery += " a.idAfiliado = :idAfiliado ,";
+            strQuery += " a.serialBdua = :serialBdua ,";
+            strQuery += " a.registroBdua = :registroBdua ,";
+            strQuery += " a.primerNombre = :primerNombre ,";
+            strQuery += " a.segundoNombre = :segundoNombre ,";
+            strQuery += " a.primerApellido = :primerApellido ,";
+            strQuery += " a.segundoApellido = :segundoApellido ,";
+            strQuery += " a.fechaNacimiento = :fechaNacimiento ,";
+            strQuery += " a.genero = :genero ,";
+            strQuery += " a.fechaExpedicionCedula = :fechaExpedicionCedula ,";
+            strQuery += " a.maeTipoDocumentoId = :maeTipoDocumentoId ,";
+            strQuery += " a.numeroDocumento = :numeroDocumento ,";
+            strQuery += " a.maeTipoDocumentoCfId = :maeTipoDocumentoCfId ,";
+            strQuery += " a.numeroDocumentoCf = :numeroDocumentoCf ,";
+            strQuery += " a.fechaAfiliacionSgsss = :fechaAfiliacionSgsss ,";
+            strQuery += " a.fechaAfiliacionEps = :fechaAfiliacionEps ,";
+            strQuery += " a.afiliacionLegalizada = :afiliacionLegalizada ,";
+            strQuery += " a.fechaEgresoEps = :fechaEgresoEps ,";
+            strQuery += " a.fechaCambioEstadoEps = :fechaCambioEstadoEps ,";
+            strQuery += " a.tipoBeneficiario = :tipoBeneficiario ,";
+            strQuery += " a.maeEstadoAfiliacionId = :maeEstadoAfiliacionId ,";
+            strQuery += " a.maeOrigenAfiliadoId = :maeOrigenAfiliadoId ,";
+            strQuery += " a.parentescoCotizante = :parentescoCotizante ,";
+            strQuery += " a.autorizaEnvioSms = :autorizaEnvioSms ,";
+            strQuery += " a.autorizaEnvioEmail = :autorizaEnvioEmail ,";
+            strQuery += " a.telefonoFijo = :telefonoFijo ,";
+            strQuery += " a.telefonoMovil = :telefonoMovil ,";
+            strQuery += " a.email = :email ,";
+            strQuery += " a.zona = :zona ,";
+            strQuery += " a.direccionResidencia = :direccionResidencia ,";
+            strQuery += " a.barrio = :barrio ,";
+            strQuery += " a.regimen = :regimen ,";
+            strQuery += " a.nivelSisben = :nivelSisben ,";
+            strQuery += " a.puntajeSisben = :puntajeSisben ,";
+            strQuery += " a.fichaSisben = :fichaSisben ,";
+            strQuery += " a.fechaSisben = :fechaSisben ,";
+            strQuery += " a.categoriaIbc = :categoriaIbc ,";
+            strQuery += " a.tienePortabilidad = :tienePortabilidad ,";
+            strQuery += " a.fechaPortabilidad = :fechaPortabilidad ,";
+            strQuery += " a.tipoCotizante = :tipoCotizante ,";
+            strQuery += " a.discapacidad = :discapacidad ,";
+            strQuery += " a.tipoDiscapacidad = :tipoDiscapacidad ,";
+            strQuery += " a.condicionDiscapacidad = :condicionDiscapacidad ,";
+            strQuery += " a.fechaIniciodiscapacidad = :fechaIniciodiscapacidad ,";
+            strQuery += " a.fechaFinDiscapacidad = :fechaFinDiscapacidad ,";
+            strQuery += " a.maeGrupoPoblacionalId = :maeGrupoPoblacionalId ,";
+            strQuery += " a.victima = :victima ,";
+            strQuery += " a.etnia = :etnia ,";
+            strQuery += " a.maeCausaNovedadId = :maeCausaNovedadId ,";
+            strQuery += " a.fechaReactivacion = :fechaReactivacion ,";
+            strQuery += " a.estadoCivil = :estadoCivil ,";
+            strQuery += " a.fechaMovilidad = :fechaMovilidad ,";
+            strQuery += " a.modeloLiquidacion = :modeloLiquidacion ,";
+            strQuery += " a.maeTipoDocumentoAportanteId = :maeTipoDocumentoAportanteId ,";
+            strQuery += " a.numeroDocumentoAportante = :numeroDocumentoAportante ,";
+            strQuery += " a.maeActividadEconomicaId = :maeActividadEconomicaId ,";
+            strQuery += " a.maeArlId = :maeArlId ,";
+            strQuery += " a.maeAfpId = :maeAfpId ,";
+            strQuery += " a.maeCajaCompensacionId = :maeCajaCompensacionId ,";
+            strQuery += " a.sincronizado = :sincronizado ,";
+            strQuery += " a.observacion = :observacion ,";
+            strQuery += " a.historicoAfiliado = :historicoAfiliado ,";
+            strQuery += " a.usuarioModifica = :usuarioModifica ,";
+            strQuery += " a.fechaHoraModifica = :fechaHoraModifica ,";
+            strQuery += " a.terminalModifica = :terminalModifica ";
+            // campos objetos 
+            if(per.getPrimariaCntPrestadorSedesId() != null) {
+                strQuery += ", a.primariaCntPrestadorSedesId.id = " + per.getPrimariaCntPrestadorSedesId().getId() +" ";
+            }
+            if(per.getPortabilidadCntPrestadorSedesId()!= null) {
+                strQuery += ", a.portabilidadCntPrestadorSedesId.id = " + per.getPortabilidadCntPrestadorSedesId().getId() +" ";
+            }
+            if(per.getNacimientoUbicacionesId()!= null) {
+                strQuery += ", a.nacimientoUbicacionesId.id = " + per.getNacimientoUbicacionesId().getId() +" ";
+            }
+            if(per.getAfiliacionUbicacionesId()!= null) {
+                strQuery += ", a.afiliacionUbicacionesId.id = " + per.getAfiliacionUbicacionesId().getId() +" ";
+            }
+            if(per.getResidenciaUbicacionId()!= null) {
+                strQuery += ", a.residenciaUbicacionId.id = " + per.getResidenciaUbicacionId().getId() +" ";
+            }
+            strQuery += " WHERE a.id = :id ";
+            org.hibernate.Query query = session.createQuery(strQuery) ;
+            query.setProperties(per);
+            query.executeUpdate();
+            //session.beginTransaction().commit();
+            
         } catch (NoResultException e) {
 
         } catch (Exception e) {

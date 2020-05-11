@@ -30,7 +30,6 @@ import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlTransient;
-import org.hibernate.annotations.SelectBeforeUpdate;
 
 /**
  *
@@ -38,7 +37,6 @@ import org.hibernate.annotations.SelectBeforeUpdate;
  */
 @Entity
 @Table(name = "aseg_afiliados")
-@SelectBeforeUpdate
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "AsegAfiliados.findAll", query = "SELECT a FROM AsegAfiliados a")
