@@ -24,7 +24,9 @@ import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import javax.persistence.EntityManager;
 import javax.persistence.Query;
+import org.hibernate.Session;
 
 /**
  *
@@ -239,7 +241,9 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
     @Override
     public void actualizar(AsegAfiliado obj) throws Exception {
         try {
-            getEntityManager().merge(castNegocioEntidadLargo(obj));
+            //getEntityManager().merge(castNegocioEntidadLargo(obj));
+            Session session = getEntityManager().unwrap(Session.class);
+            session.update(castNegocioEntidadLargo(obj));
         } catch (NoResultException e) {
 
         } catch (Exception e) {
