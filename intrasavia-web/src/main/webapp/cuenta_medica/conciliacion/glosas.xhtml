@@ -827,7 +827,7 @@
                                         <p:outputLabel value="Valor pagado EPS"  />
                                     </p:column>
                                     <p:column>
-                                        <p:inputNumber  id="valorPagadoEps" minValue="0"  value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorPagadoEps}" decimalPlaces="4" >  
+                                        <p:inputNumber tabindex="1"  id="valorPagadoEps" minValue="0"  value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorPagadoEps}" decimalPlaces="4" >  
                                             <p:ajax event="blur" update="porcentajeEps"  listener="#{cmFacturaGlosaBean.conversionPorcentaje( 1 )}" /> 
                                         </p:inputNumber>    
                                     </p:column>
@@ -845,7 +845,7 @@
                                         <p:outputLabel value="Valor aceptado IPS"  />
                                     </p:column>
                                     <p:column>
-                                        <p:inputNumber id="valorAceptadoIps" minValue="0"  value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorAceptadoIps}" decimalPlaces="4" emptyValue="empty" >  
+                                        <p:inputNumber tabindex="2" id="valorAceptadoIps" minValue="0"  value="#{cmFacturaGlosaBean.objeto.cmGlosaRespuestaDetalle.valorAceptadoIps}" decimalPlaces="4" emptyValue="empty" >  
                                             <p:ajax event="blur"  update="porcentajeIps" listener="#{cmFacturaGlosaBean.conversionPorcentaje( 2 )}" /> 
                                         </p:inputNumber> 
                                     </p:column>

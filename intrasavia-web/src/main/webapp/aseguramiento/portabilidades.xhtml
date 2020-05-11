@@ -310,7 +310,7 @@
                                 <p:outputLabel value="Correo Electrónico" />
                             </p:column>
                             <p:column colspan="2">
-                                <p:outputLabel value="#{portabilidadBean.objeto.asegAfiliado.email}" />
+                                <p:outputLabel value="#{portabilidadBean.objeto.correoElectronico}" />
                             </p:column>
                         </p:row>
                         <p:row>                                
@@ -504,7 +504,6 @@
                                 <p:calendar id="calPeriodoFinal" autocomplete="off"
                                             navigator="true"
                                             pattern="yyyy-MM-dd"
-                                            yearRange="c-100:c" 
                                             size="30"
                                             maxlength="10"
                                             style="width: 181px;"
@@ -576,7 +575,7 @@
                                 <p:outputLabel value="Correo Electrónico" for="correoElectronico" />
                             </p:column>
                             <p:column colspan="2">
-                                <p:inputText id="correoElectronico" value="#{portabilidadBean.objeto.asegAfiliado.email}"
+                                <p:inputText id="correoElectronico" value="#{portabilidadBean.objeto.correoElectronico}"
                                              label="Correo electrónico"
                                              style="width: 300px;"
                                              maxlength="256" required="true">
@@ -790,7 +789,7 @@
                                 <p:outputLabel value="Correo Electrónico" />
                             </p:column>
                             <p:column colspan="2">
-                                <p:outputLabel value="#{portabilidadBean.objeto.asegAfiliado.email}" />
+                                <p:outputLabel value="#{portabilidadBean.objeto.correoElectronico}" />
                             </p:column>
                         </p:row>
                         <p:row>                                

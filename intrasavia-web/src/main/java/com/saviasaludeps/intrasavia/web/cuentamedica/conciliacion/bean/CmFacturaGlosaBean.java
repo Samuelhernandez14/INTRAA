@@ -499,7 +499,6 @@ public final class CmFacturaGlosaBean extends Url {
                 } else {
                     respuesta.setValorAceptadoIps(null);
                 }
-                RequestContext.getCurrentInstance().update("frmRespuestaGlosas");
             } else {
                 promedio = valorPropuesto.divide(valorLimite, 4, RoundingMode.CEILING);
                 procentajeCalculado = promedio.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
@@ -547,6 +546,14 @@ public final class CmFacturaGlosaBean extends Url {
     }
 
     private void procesoFinal() {
+        
+        String descLog= "{respuesta glosas}";
+        try {
+            descLog = getObjeto().toString();
+        } catch (Exception e) {
+        }
+        descLog = descLog.length() > 2045 ? descLog.substring(0, 2040) : descLog; 
+        
         if (!super.isError()) {
             switch (getAccion()) {
                 case Url.ACCION_VER:
@@ -557,7 +564,7 @@ public final class CmFacturaGlosaBean extends Url {
                 case Url.ACCION_GUARDAR:
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
-                    crearLog(getObjeto().toString());
+                    crearLog(descLog);
                     RequestContext.getCurrentInstance().update("frmGlosas");
                     break;
                 case Url.ACCION_LISTAR:
@@ -569,7 +576,7 @@ public final class CmFacturaGlosaBean extends Url {
                             crearLog("Ver facturas", "Ver factura");
                             break;
                         case Url.ACCION_GUARDAR:
-                            crearLog("Guardar Respuseta Glosa", "Guardar glosa");
+                            crearLog("Guardar Respuesta Glosa", descLog);
                              RequestContext.getCurrentInstance().update("frmGlosas");
                             break;
                     }
