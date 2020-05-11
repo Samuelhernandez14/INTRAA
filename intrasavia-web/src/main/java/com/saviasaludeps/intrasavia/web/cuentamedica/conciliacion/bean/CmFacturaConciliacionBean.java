@@ -85,6 +85,7 @@ public final class CmFacturaConciliacionBean extends Url {
     private HashMap<Integer, CmDetalle> hashDetallesSelecionados;
     
     private String facturasBloquedas;
+    private String facturasAfectadasLog;
     
     public CmFacturaConciliacionBean() {
         this.objeto = new CmFactura();
@@ -354,7 +355,14 @@ public final class CmFacturaConciliacionBean extends Url {
     public void setFacturasBloquedas(String facturasBloquedas) {
         this.facturasBloquedas = facturasBloquedas;
     }
-    
+
+    public String getFacturasAfectadasLog() {
+        return facturasAfectadasLog;
+    }
+
+    public void setFacturasAfectadasLog(String facturasAfectadasLog) {
+        this.facturasAfectadasLog = facturasAfectadasLog;
+    } 
     
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
@@ -527,17 +535,25 @@ public final class CmFacturaConciliacionBean extends Url {
     }
     
     private void procesoFinal() {
+        
+        String descLog= "{Conciliaciones}";
+        try {
+            descLog = getObjeto().toString();
+        } catch (Exception e) {
+        }
+        descLog = descLog.length() > 2045 ? descLog.substring(0, 2040) : descLog; 
+        
         if (!super.isError()) {
             switch (getAccion()) {
                 case Url.ACCION_VER:
                 case Url.ACCION_CREAR:
                 case Url.ACCION_EDITAR:
-                    crearLog(getObjeto().toString());
+                    crearLog(descLog);
                     break;
                 case Url.ACCION_GUARDAR:
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
-                    crearLog(getObjeto().toString());
+                    crearLog(descLog);
                     RequestContext.getCurrentInstance().update("frmConciliaciones");
                     break;
                 case Url.ACCION_LISTAR:
@@ -549,8 +565,11 @@ public final class CmFacturaConciliacionBean extends Url {
                             crearLog("Gestionar", "Lista de Registros a conciliar");
                             break;
                         case Url.ACCION_GUARDAR:
-                              crearLog("Crear conciliacion", "Creación de Conciliacion");
-                              RequestContext.getCurrentInstance().update("frmConciliaciones");
+                            descLog = this.getCmConciliacion().toString() + " facturas procesadas : " + getFacturasAfectadasLog();
+                            descLog = descLog.length() > 2045 ? descLog.substring(0, 2040) : descLog;
+                            crearLog("Crear Conciliación Masiva", descLog);
+                            setFacturasAfectadasLog("");
+                            RequestContext.getCurrentInstance().update("frmConciliaciones");
                             break;
                     }
                     break;
@@ -558,7 +577,7 @@ public final class CmFacturaConciliacionBean extends Url {
                 case Url.ACCION_ADICIONAL_2:
                     switch (getDoAccion()) {
                         case ACCION_GUARDAR_CONCILIACION_IN:
-                              crearLog("Crear conciliacion individual", "Creación de Conciliacion");
+                              crearLog("Crear Conciliación Individual", descLog);
                               RequestContext.getCurrentInstance().update("frmConciliaciones");
                             break;
                     }
@@ -1401,6 +1420,7 @@ public final class CmFacturaConciliacionBean extends Url {
             }
             if (sb.length() > 0) {
                 result = sb.deleteCharAt(sb.length() - 1).toString();
+                setFacturasAfectadasLog(result);
                 String usuarioGestiona = this.getConexion().getUsuario().getUsuario()
                         + " (" + getConexion().getUsuario().getNombre() + ")";
                 super.setAccion(ACCION_ADICIONAL_1);

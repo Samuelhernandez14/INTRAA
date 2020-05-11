@@ -443,7 +443,11 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
                 reporte.setStrIdentificacion(objeto[6].toString());
                 reporte.setStrGenero(objeto[5].toString());
                 reporte.setStrFechaNacimiento(objeto[7].toString());
-                reporte.setStrFechaSisben(objeto[8].toString());
+                String fechaSisben = " ";
+                if(objeto[8] != null){
+                    fechaSisben = objeto[8].toString();
+                }
+                reporte.setStrFechaSisben(fechaSisben);
                 reporte.setStrMunicipioAfiliacion(objeto[9].toString());
                 reporte.setStrEstadoAfiliacion(objeto[10].toString());
                 reporte.setStrIpsPortabilidad(objeto[11].toString());

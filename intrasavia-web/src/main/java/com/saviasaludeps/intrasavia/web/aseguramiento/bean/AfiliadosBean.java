@@ -2189,13 +2189,15 @@ public class AfiliadosBean extends Url {
                 stream.mark(0); //remember to this position!
                 streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");
             }else{
-                this.addMensaje("El usuario no cuenta con  Registro de Entrega de Carta de Deberes y Derechos");
+                this.addError("El usuario no cuenta con  Registro de Entrega de Carta de Deberes y Derechos");
                 generarMensajes();
             }
             
         } catch (JRException ex) {
             streamedContent2 = null;
+            this.addError("Error Reporte: "+ ex.toString() + ex.getMessage());
             System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
+            generarMensajes();
         }
         return streamedContent2;
     }
