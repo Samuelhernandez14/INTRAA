@@ -110,9 +110,6 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
                 if (asegAfiliados.getId() != null && asegAfiliados.getMaeEstadoAfiliacion() != PortabilidadBean.IDENTIFICADOR_ESTADO_ACTIVO_AFILIACION) {
                     throw new Exception("El afiliado con número de documento " + asegAfiliados.getNumeroDocumento() + ", no se encuentra en estado activo");
                 }
-                if (!asegAfiliados.getRegimen().equals(PortabilidadBean.IDENTIFICADOR_REGIMEN_SUBSIDIADO)) {
-                    throw new Exception("El afiliado con número de documento " + asegAfiliados.getNumeroDocumento() + ", no es regimen Subsidiado");
-                }
                 List<AsegPortabilidad> listPortabilidad = getPortabilidadRemoto().consultarPorAfiliado(asegAfiliados.getId());
                 if (!listPortabilidad.isEmpty()) {
                     for (AsegPortabilidad asegPortabilidad : listPortabilidad) {
@@ -147,14 +144,14 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
         try {
             bean.auditoriaGuardar(bean.getObjeto());
             bean.getObjeto().setId(getPortabilidadRemoto().insertar(bean.getObjeto()));
-            //Actualizar afiliado
-            bean.auditoriaModificar(bean.getObjeto().getAsegAfiliado());
+            //Actualizar afiliado            
             if (bean.getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_APROBADA) {
+                bean.auditoriaModificar(bean.getObjeto().getAsegAfiliado());
                 bean.getObjeto().getAsegAfiliado().setTienePortabilidad(true);
                 bean.getObjeto().getAsegAfiliado().setFechaPortabilidad(bean.getObjeto().getPeriodoFinal());
                 bean.getObjeto().getAsegAfiliado().setPortabilidadPrestadorSede(new CntPrestadorSede(bean.getObjeto().getCntPrestadorSede().getId()));
-            }
-            getAfiliadoRemoto().actualizar(bean.getObjeto().getAsegAfiliado());
+                getAfiliadoRemoto().actualizar(bean.getObjeto().getAsegAfiliado());
+            }            
             bean.addMensaje("Portabilidad con radicado #" + bean.getObjeto().getId() + " fue guardada de manera exitosa con estado " + bean.getEstadoPortabilidad(bean.getObjeto().getEstadoPortabilidad()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
