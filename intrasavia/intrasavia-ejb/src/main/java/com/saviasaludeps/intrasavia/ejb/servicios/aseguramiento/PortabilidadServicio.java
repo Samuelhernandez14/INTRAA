@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
@@ -15,22 +15,19 @@ import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidades;
 import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes;
-import com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones;
+import com.saviasaludeps.intrasavia.ejb.entidades.AsegUbicaciones;
 import static com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento.AfiliadoServicio.castPrestadorSedesEntidadNegocio;
 import static com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento.AfiliadoServicio.castUbicacionEntidadNegocio;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.PortabilidadRemoto;
 
 
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
-import javax.persistence.EntityManager;
 import javax.persistence.NoResultException;
 import javax.persistence.Query;
 
@@ -379,7 +376,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         per.setPeriodoInicial(obj.getPeriodoInicial());
         per.setPeriodoFinal(obj.getPeriodoFinal());
         if (obj.getUbicacion() != null) {
-            per.setUbicacionesId(new Ubicaciones(obj.getUbicacion().getId()));        }
+            per.setUbicacionesId(new AsegUbicaciones(obj.getUbicacion().getId()));        }
         per.setDireccion(obj.getDireccion());
         per.setTelefonoContacto(obj.getTelefonoContacto());
         per.setTelefonoContacto2(obj.getTelefonoContacto2());

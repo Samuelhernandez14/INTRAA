@@ -4,7 +4,7 @@
  * and open the template in the editor.
  */
 package com.saviasaludeps.intrasavia.web.administracion.converter;
-import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion;
 import com.saviasaludeps.intrasavia.web.aseguramiento.bean.PortabilidadBean;
 import java.util.Map;
 import javax.faces.component.UIComponent;

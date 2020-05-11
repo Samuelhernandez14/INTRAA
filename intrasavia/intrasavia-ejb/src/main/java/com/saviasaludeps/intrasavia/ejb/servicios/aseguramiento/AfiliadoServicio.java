@@ -5,14 +5,14 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteEncuesta016;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados;
 import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes;
-import com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones;
+import com.saviasaludeps.intrasavia.ejb.entidades.AsegUbicaciones;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,7 +22,6 @@ import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
 import java.math.BigDecimal;
-import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import javax.persistence.Query;
@@ -375,7 +374,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         return obj;
     }
     
-    public static Ubicacion castUbicacionEntidadNegocio(Ubicaciones per) {
+    public static Ubicacion castUbicacionEntidadNegocio(AsegUbicaciones per) {
         Ubicacion obj = new Ubicacion();
         if (per != null) {
             obj.setId(per.getId());
@@ -476,10 +475,10 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
             per.setPortabilidadCntPrestadorSedesId(new CntPrestadorSedes(obj.getPortabilidadPrestadorSede().getId()));
         }
         if (obj.getNacimientoUbicacion()!= null) {
-            per.setNacimientoUbicacionesId(new Ubicaciones(obj.getNacimientoUbicacion().getId()));
+            per.setNacimientoUbicacionesId(new AsegUbicaciones(obj.getNacimientoUbicacion().getId()));
         }
         if (obj.getAfiliacionUbicacion()!= null) {
-            per.setAfiliacionUbicacionesId(new Ubicaciones(obj.getAfiliacionUbicacion().getId()));
+            per.setAfiliacionUbicacionesId(new AsegUbicaciones(obj.getAfiliacionUbicacion().getId()));
         }
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setFechaHoraCrea(obj.getFechaHoraCrea());

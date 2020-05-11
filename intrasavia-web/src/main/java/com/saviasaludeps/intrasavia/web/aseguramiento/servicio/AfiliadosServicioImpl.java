@@ -6,14 +6,13 @@
 package com.saviasaludeps.intrasavia.web.aseguramiento.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
-import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAdjunto;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTabulacionEncuesta;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteEncuesta016;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
-import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AdjuntoRemoto;
 import com.saviasaludeps.intrasavia.web.aseguramiento.bean.AfiliadosBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
@@ -39,6 +38,7 @@ import java.util.logging.Logger;
 import java.util.Date;
 import java.util.List;
 import org.apache.commons.io.IOUtils;
+import com.saviasaludeps.intrasavia.negocio.aseguramiento.AsegUbicacionRemoto;
 
 /**
  *
@@ -56,8 +56,8 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         return (MaestroRemoto) object;
     }
 
-    private UbicacionRemoto getUbicacionRemoto() throws Exception {
-        return (UbicacionRemoto) RemotoEJB.getEJBRemoto("UbicacionServicio", UbicacionRemoto.class.getName());
+    private AsegUbicacionRemoto getUbicacionRemoto() throws Exception {
+        return (AsegUbicacionRemoto) RemotoEJB.getEJBRemoto("AsegUbicacionServicio", AsegUbicacionRemoto.class.getName());
     }
 
     private PrestadoresRemoto getPrestadoresRemoto() throws Exception {

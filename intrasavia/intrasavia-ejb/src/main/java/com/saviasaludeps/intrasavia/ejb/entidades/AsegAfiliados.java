@@ -364,13 +364,13 @@ public class AsegAfiliados implements Serializable {
     private CntPrestadorSedes portabilidadCntPrestadorSedesId;
     @JoinColumn(name = "nacimiento_ubicaciones_id", referencedColumnName = "id")
     @ManyToOne
-    private Ubicaciones nacimientoUbicacionesId;
+    private AsegUbicaciones nacimientoUbicacionesId;
     @JoinColumn(name = "afiliacion_ubicaciones_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private Ubicaciones afiliacionUbicacionesId;
+    private AsegUbicaciones afiliacionUbicacionesId;
     @JoinColumn(name = "residencia_ubicacion_id", referencedColumnName = "id")
     @ManyToOne
-    private Ubicaciones residenciaUbicacionId;
+    private AsegUbicaciones residenciaUbicacionId;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
     private List<AsegTraslados> asegTrasladosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
@@ -994,27 +994,27 @@ public class AsegAfiliados implements Serializable {
         this.portabilidadCntPrestadorSedesId = portabilidadCntPrestadorSedesId;
     }
 
-    public Ubicaciones getNacimientoUbicacionesId() {
+    public AsegUbicaciones getNacimientoUbicacionesId() {
         return nacimientoUbicacionesId;
     }
 
-    public void setNacimientoUbicacionesId(Ubicaciones nacimientoUbicacionesId) {
+    public void setNacimientoUbicacionesId(AsegUbicaciones nacimientoUbicacionesId) {
         this.nacimientoUbicacionesId = nacimientoUbicacionesId;
     }
 
-    public Ubicaciones getAfiliacionUbicacionesId() {
+    public AsegUbicaciones getAfiliacionUbicacionesId() {
         return afiliacionUbicacionesId;
     }
 
-    public void setAfiliacionUbicacionesId(Ubicaciones afiliacionUbicacionesId) {
+    public void setAfiliacionUbicacionesId(AsegUbicaciones afiliacionUbicacionesId) {
         this.afiliacionUbicacionesId = afiliacionUbicacionesId;
     }
 
-    public Ubicaciones getResidenciaUbicacionId() {
+    public AsegUbicaciones getResidenciaUbicacionId() {
         return residenciaUbicacionId;
     }
 
-    public void setResidenciaUbicacionId(Ubicaciones residenciaUbicacionId) {
+    public void setResidenciaUbicacionId(AsegUbicaciones residenciaUbicacionId) {
         this.residenciaUbicacionId = residenciaUbicacionId;
     }
 

@@ -150,7 +150,7 @@ public class AsegPortabilidades implements Serializable {
     private CntPrestadorSedes cntPrestadorSedesId;
     @JoinColumn(name = "ubicaciones_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private Ubicaciones ubicacionesId;
+    private AsegUbicaciones ubicacionesId;
 
     public AsegPortabilidades() {
     }
@@ -364,11 +364,11 @@ public class AsegPortabilidades implements Serializable {
         this.cntPrestadorSedesId = cntPrestadorSedesId;
     }
 
-    public Ubicaciones getUbicacionesId() {
+    public AsegUbicaciones getUbicacionesId() {
         return ubicacionesId;
     }
 
-    public void setUbicacionesId(Ubicaciones ubicacionesId) {
+    public void setUbicacionesId(AsegUbicaciones ubicacionesId) {
         this.ubicacionesId = ubicacionesId;
     }
 

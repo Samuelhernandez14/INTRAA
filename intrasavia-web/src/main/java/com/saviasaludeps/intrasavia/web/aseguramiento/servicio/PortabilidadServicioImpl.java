@@ -11,7 +11,6 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReportePortabilidad;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
-import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.PortabilidadRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.PrestadoresRemoto;
@@ -23,6 +22,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
+import com.saviasaludeps.intrasavia.negocio.aseguramiento.AsegUbicacionRemoto;
 
 /**
  *
@@ -38,8 +38,8 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
         return (PortabilidadRemoto) RemotoEJB.getEJBRemoto(("PortabilidadServicio"), PortabilidadRemoto.class.getName());
     }
 
-    private UbicacionRemoto getUbicacionRemoto() throws Exception {
-        return (UbicacionRemoto) RemotoEJB.getEJBRemoto(("UbicacionServicio"), UbicacionRemoto.class.getName());
+    private AsegUbicacionRemoto getUbicacionRemoto() throws Exception {
+        return (AsegUbicacionRemoto) RemotoEJB.getEJBRemoto(("AsegUbicacionServicio"), AsegUbicacionRemoto.class.getName());
     }
 
     private PrestadoresRemoto getPrestadoresRemoto() throws Exception {

@@ -5,7 +5,6 @@
  */
 package com.saviasaludeps.intrasavia.dominio.aseguramiento;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.math.BigInteger;
 import java.util.Date;
