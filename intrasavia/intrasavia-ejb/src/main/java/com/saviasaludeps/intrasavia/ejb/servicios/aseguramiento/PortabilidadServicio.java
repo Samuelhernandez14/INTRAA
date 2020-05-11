@@ -161,7 +161,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             }
         } else {
-            strQuery += "a.fechaHoraCrea DESC";
+            strQuery += "a.id DESC";
         }
         List<AsegPortabilidades> list = getEntityManager().createQuery(strQuery)
                 .setFirstResult(paramConsulta.getPrimerRegistro())
