@@ -1421,8 +1421,9 @@ public class AfiliadosBean extends Url {
     public String validarOrigenAfiliadoFechaNacimiento() {
         String mensaje;
         if (hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliado()).getValor().equals(ORIGEN_AFILIADO_NACIMIENTO)
-                && this.objeto.getFechaNacimiento() == this.objeto.getFechaAfiliacionSgsss()
-                && this.objeto.getFechaNacimiento() == this.objeto.getFechaAfiliacionEps()) {
+                && (this.objeto.getFechaNacimiento().compareTo(this.objeto.getFechaAfiliacionSgsss()) == 0)
+                && (this.objeto.getFechaNacimiento().compareTo(this.objeto.getFechaAfiliacionEps()) == 0) 
+           ) {
             mensaje = "";
         } else if (!hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliado()).getValor().equals(ORIGEN_AFILIADO_NACIMIENTO)) {
             mensaje = "";
