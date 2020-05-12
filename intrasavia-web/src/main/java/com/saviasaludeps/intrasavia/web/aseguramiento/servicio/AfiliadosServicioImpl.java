@@ -605,6 +605,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                 case AfiliadosBean.ESTADO_AFILIACION_RETIRADO:
                     listaEstadosActualizados.add(bean.getHashValorEstadosAfiliacion().get(AfiliadosBean.ESTADO_AFILIACION_RETIRADO));
                     listaEstadosActualizados.add(bean.getHashValorEstadosAfiliacion().get(AfiliadosBean.ESTADO_AFILIACION_ACTIVO));
+                    listaEstadosActualizados.add(bean.getHashValorEstadosAfiliacion().get(AfiliadosBean.ESTADO_AFILIACION_INACTIVO));
                     listaEstadosActualizados.add(bean.getHashValorEstadosAfiliacion().get(AfiliadosBean.ESTADO_AFILIACION_FALLECIDO));
                     // se adiciona la lista a la nueva lista de maestros
                     bean.setListaEstadosAfiliacion(listaEstadosActualizados);
