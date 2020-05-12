@@ -147,6 +147,12 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                         ? bean.getRegistrosFacturaSelected().get(0).getCntPrestador().getId() : 0;
                 cmConciliacion.setCntPrestadores(new CntPrestador(idPrestador));         
                 bean.auditoriaGuardar(cmConciliacion);
+                
+                String observacionConciliacion = bean.getCmConciliacion().getObservacion() == null ||
+                          bean.getCmConciliacion().getObservacion().equals("") ? " "
+                        : bean.getCmConciliacion().getObservacion();
+                cmConciliacion.setObservacion(observacionConciliacion);
+                
                 int idConciliacion = getCmConciliacionRemoto().insertar(cmConciliacion);
 
                 for (CmFactura cmFactura : bean.getRegistrosFacturaSelected()) {
@@ -172,7 +178,7 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                             respuesta.setValorFacturado(cmFactura.getValorFactura());
                             respuesta.setValorPagadoEps(new BigDecimal("0"));
                             respuesta.setValorAceptadoIps(new BigDecimal("0"));
-                            respuesta.setObservacion(bean.getCmConciliacion().getObservacion());
+                            respuesta.setObservacion(observacionConciliacion);
                             respuesta.setEstadoSincronizacion(CmGlosaRespuesta.ESTADO_SINCRONIZACION_CREADA);
                             bean.auditoriaGuardar(respuesta);
                             int idRespuestaGlosa = getCmGlosaRespuestaRemoto().insertar(respuesta);
@@ -180,7 +186,7 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                             CmGlosaRespuestaDetalle respuestaDetalle = new CmGlosaRespuestaDetalle();
                             respuestaDetalle.setPorcentajePagadoEps(bean.getCmConciliacion().getPorcentajePagadoEps());
                             respuestaDetalle.setPorcentajeAceptadoIps(bean.getCmConciliacion().getPorcentajeAceptadoIps());
-                            respuestaDetalle.setObservacion(bean.getCmConciliacion().getObservacion());
+                            respuestaDetalle.setObservacion(observacionConciliacion);
 
                             for (CmDetalle detalle : detallesPorFactura) {
 
@@ -191,7 +197,7 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                                     // se toman estos valores de detalle
                                     respuestaDetalle.setValorCobroDetalle(detalle.getValorTotalDetalle());
                                     respuestaDetalle.setValorFacturado(detalle.getValorFacturado());
-
+                                    
                                     //se calculan y asignan valores para CMGLOSA_RESPUESTA_DETALLE
                                     //(valor pagadoEps, valor aceptado Ips, valorPagado, valor pendiente)
                                     calcularPorcentajesRespuestaDetalle(detalle, respuestaDetalle);
@@ -242,7 +248,8 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                 CmGlosaRespuesta respuesta = new CmGlosaRespuesta();
                 respuesta.setCmFactura(new CmFactura(factura.getId()));
                 respuesta.setTipoRespuesta(respuestaDetalle.getTipoEstadoRespuesta());
-                String observacionRespuesta = respuestaDetalle.getObservacion().equals("") ? " "
+                String observacionRespuesta = respuestaDetalle.getObservacion()== null ||
+                          respuestaDetalle.getObservacion().equals("") ? " "
                         : respuestaDetalle.getObservacion();
                 respuesta.setObservacion(observacionRespuesta);
                 respuesta.setEstadoSincronizacion(CmGlosaRespuesta.ESTADO_SINCRONIZACION_CREADA);
@@ -268,8 +275,12 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                             ? new BigDecimal("0") : detalle.getValorPagadoEPS();
                     BigDecimal valorIPS = detalle.getValorAceptadoIPS() == null
                             ? new BigDecimal("0") : detalle.getValorAceptadoIPS();
-                    String observacionGlosa = detalle.getObservacionGlosa().equals("") ? " "
-                            : detalle.getObservacionGlosa();
+                    
+                    String observacionGlosa = detalle.getObservacionGlosa()== null ||
+                                              detalle.getObservacionGlosa().equals("") ? " ":
+                                              detalle.getObservacionGlosa();
+                    
+                    
                     detalle.setValorAceptadoIPS(valorIPS);
                     detalle.setValorPagadoEPS(valorEPS);
 

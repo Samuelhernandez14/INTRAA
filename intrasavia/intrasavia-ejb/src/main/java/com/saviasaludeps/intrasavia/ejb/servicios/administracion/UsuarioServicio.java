@@ -160,6 +160,7 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         try {
             Usuarios per = castNegocioEntidad(obj);
             id = (int) getEntityManager().merge(per).getId();
+            per.setId(id);
             obj.setId(id);
             //Actualizar roles
             List<RolesUsuario> listaIngreso = new ArrayList();
