@@ -994,7 +994,7 @@
                                 <p:column>
                                     <p:autoComplete id="municipioAfiliacion" dropdown="false" value="#{afiliadosBean.objeto.afiliacionUbicacion}" completeMethod="#{afiliadosBean.completarUbicacion}"
                                                     var="ubica" itemLabel="#{afiliadosBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterAfiliado" forceSelection="true" size="30" required="false" > 
-                                        <p:ajax event="change" update="sedeIpsPrimaria"/>
+                                        <p:ajax event="itemSelect" listener="#{afiliadosBean.actualizarSedes()}" update="sedeIpsPrimaria"/>
                                     </p:autoComplete>
                                 </p:column>
 
@@ -1518,7 +1518,7 @@
                                 <p:column>
                                     <p:autoComplete id="municipioAfiliacion" dropdown="false" value="#{afiliadosBean.objeto.afiliacionUbicacion}" completeMethod="#{afiliadosBean.completarUbicacion}"
                                                     var="ubica" itemLabel="#{afiliadosBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterAfiliado" forceSelection="true" size="30" required="false" > 
-                                        <p:ajax event="change" update="sedeIpsPrimaria"/>
+                                        <p:ajax event="itemSelect" listener="#{afiliadosBean.actualizarSedes()}" update="sedeIpsPrimaria"/>
                                     </p:autoComplete>
                                 </p:column>
 

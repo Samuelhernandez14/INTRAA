@@ -732,7 +732,7 @@ public class AfiliadosBean extends Url {
         }
         if (ubicacionesFiltradas.size() == 1) {
             getObjeto().setAfiliacionUbicacion(ubicacionesFiltradas.get(0));
-            actualizarSedes();
+            //actualizarSedes();
         }
         return ubicacionesFiltradas;
     }
