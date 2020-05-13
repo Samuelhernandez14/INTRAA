@@ -516,6 +516,9 @@ public class AfiliadosBean extends Url {
         } else if (this.getEstadoAfiliado() != this.objeto.getMaeEstadoAfiliacion() &&
                 this.hashEstadosAfiliacion.get(this.objeto.getMaeEstadoAfiliacion()).getValor().equals(ESTADO_AFILIACION_RETIRADO) ) {
             this.objeto.setFechaEgresoEps(this.objeto.getFechaNovedad());
+        } else if (this.getEstadoAfiliado() != this.objeto.getMaeEstadoAfiliacion() &&
+                this.hashEstadosAfiliacion.get(this.objeto.getMaeEstadoAfiliacion()).getValor().equals(ESTADO_AFILIACION_FALLECIDO) ) {
+            this.objeto.setFechaEgresoEps(this.objeto.getFechaNovedad());
         }
         
         getAfiliadosServicio().Accion(this);
