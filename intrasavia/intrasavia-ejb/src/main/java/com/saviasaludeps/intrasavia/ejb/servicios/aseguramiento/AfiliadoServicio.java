@@ -719,7 +719,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
             Session session = getEntityManager().unwrap(Session.class);
             String strQuery = "UPDATE AsegAfiliados a SET ";
             strQuery += " a.tienePortabilidad = " + (obj.getTienePortabilidad() ? "1" : "0") + ",";
-            strQuery += " a.fechaPortabilidad = " + (obj.getFechaPortabilidad() != null ? Util.fechaDateAString(obj.getFechaPortabilidad()) : "NULL") + " ";
+            strQuery += " a.fechaPortabilidad = " + (obj.getFechaPortabilidad() != null ? "'" + Util.fechaDateAString(obj.getFechaPortabilidad()) + "'" : "NULL") + " ";
             // campos objetos 
             if (obj.getPortabilidadPrestadorSede() != null) {
                 strQuery += ", a.portabilidadCntPrestadorSedesId.id = " + obj.getPortabilidadPrestadorSede().getId() + " ";
