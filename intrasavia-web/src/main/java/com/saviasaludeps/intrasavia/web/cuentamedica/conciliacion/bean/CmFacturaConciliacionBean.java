@@ -460,7 +460,7 @@ public final class CmFacturaConciliacionBean extends Url {
                     nitUnificado = factura.getNit();
                 }
                 if (!factura.getNit().equals(nitUnificado)) {
-                    addError("Las facturas deben tener el mismo Nit para ser procesadas");
+                    addError("Las facturas deben tener el mismo Nit para ser procesadas, Nit diferente: "+factura.getNit() );
                     esValidoProceso = false;
                     break;
                 }
