@@ -15,6 +15,7 @@ import com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados;
 import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegUbicaciones;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
+import com.saviasaludeps.intrasavia.ejb.utilidades.Util;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -710,6 +711,33 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
             cerrarEntityManager();
         }
         return reporte;
+    }
+    
+    @Override
+    public void actualizarAfiliadoPortabilidad(AsegAfiliado obj) throws Exception {
+        try {
+            Session session = getEntityManager().unwrap(Session.class);
+            String strQuery = "UPDATE AsegAfiliados a SET ";
+            strQuery += " a.tienePortabilidad = " + (obj.getTienePortabilidad() ? "1" : "0") + ",";
+            strQuery += " a.fechaPortabilidad = " + (obj.getFechaPortabilidad() != null ? Util.fechaDateAString(obj.getFechaPortabilidad()) : "NULL") + " ";
+            // campos objetos 
+            if (obj.getPortabilidadPrestadorSede() != null) {
+                strQuery += ", a.portabilidadCntPrestadorSedesId.id = " + obj.getPortabilidadPrestadorSede().getId() + " ";
+            } else {
+                strQuery += ", a.portabilidadCntPrestadorSedesId.id = NULL ";
+            }
+            strQuery += " WHERE a.id = " + obj.getId();
+            org.hibernate.Query query = session.createQuery(strQuery);
+            query.executeUpdate();
+            //session.beginTransaction().commit();
+
+        } catch (NoResultException e) {
+
+        } catch (Exception e) {
+            Exception(ACTUALIZAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
     }
     
     public static AsegAfiliado castEntidadNegocioCorto(AsegAfiliados per) {

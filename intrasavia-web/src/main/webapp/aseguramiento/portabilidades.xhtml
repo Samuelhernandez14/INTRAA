@@ -652,7 +652,7 @@
                 </h:form>
             </p:dialog>
 
-            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" height="90%">
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" width="1150" height="488" style="overflow: auto;" resizable="false">
                 <h:form id="frmEditar">
                     <p:scrollPanel mode="native">
                         <p:panelGrid id="panelEditar">
@@ -861,7 +861,6 @@
                                                 yearRange="c-100:c" 
                                                 size="30"
                                                 maxlength="10"
-                                                style="width: 181px;"
                                                 value="#{portabilidadBean.objeto.fechaSolicitudCancelacion}">
                                     </p:calendar>
                                 </p:column>                                
