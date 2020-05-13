@@ -36,4 +36,6 @@ public interface PortabilidadRemoto {
     AsegAfiliado consultarAfiliado(Integer tipodocumento, String numeroDocumento) throws Exception;
     
     ReportePortabilidad reportePortabilidad(String id);
+    
+    void actualizarAfiliado(AsegAfiliado obj) throws Exception;
 }

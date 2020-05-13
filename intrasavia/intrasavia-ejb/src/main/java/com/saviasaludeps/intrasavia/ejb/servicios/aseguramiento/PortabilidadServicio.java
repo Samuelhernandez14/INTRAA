@@ -16,11 +16,12 @@ import com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidades;
 import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegUbicaciones;
+import static com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento.AfiliadoServicio.castNegocioEntidadLargo;
 import static com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento.AfiliadoServicio.castPrestadorSedesEntidadNegocio;
 import static com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento.AfiliadoServicio.castUbicacionEntidadNegocio;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
+import com.saviasaludeps.intrasavia.ejb.utilidades.Util;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.PortabilidadRemoto;
-
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,6 +31,7 @@ import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
 import javax.persistence.Query;
+import org.hibernate.Session;
 
 @Stateless
 @Remote(PortabilidadRemoto.class)
@@ -255,7 +257,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         }
         return listResult;
     }
-    
+
     @Override
     public AsegAfiliado consultarAfiliado(Integer tipodocumento, String numeroDocumento) throws Exception {
         AsegAfiliado afiliadoResult = null;
@@ -275,7 +277,6 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         return afiliadoResult;
     }
 
-    
     public static AsegPortabilidad castEntidadNegocioLista(AsegPortabilidades per) {
         AsegPortabilidad obj = new AsegPortabilidad();
         obj.setId(per.getId());
@@ -327,7 +328,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         obj.setTipoPortabilidad(per.getTipoPortabilidad());
         obj.setOrigenSolicitud(per.getOrigenSolicitud());
         obj.setPeriodoInicial(per.getPeriodoInicial());
-        obj.setPeriodoFinal(per.getPeriodoFinal());        
+        obj.setPeriodoFinal(per.getPeriodoFinal());
         if (per.getUbicacionesId() != null) {
             obj.setUbicacion(new Ubicacion(per.getUbicacionesId().getId()));
         }
@@ -335,7 +336,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         obj.setTelefonoContacto(per.getTelefonoContacto());
         obj.setTelefonoContacto2(per.getTelefonoContacto2());
         obj.setCorreoElectronico(per.getCorreoElectronico());
-        obj.setObservacionUsuario(per.getObservacionUsuario());        
+        obj.setObservacionUsuario(per.getObservacionUsuario());
         if (per.getCntPrestadorSedesId() != null) {
             CntPrestador prestador = new CntPrestador(
                     per.getCntPrestadorSedesId().getCntPrestadoresId().getId(),
@@ -376,12 +377,13 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         per.setPeriodoInicial(obj.getPeriodoInicial());
         per.setPeriodoFinal(obj.getPeriodoFinal());
         if (obj.getUbicacion() != null) {
-            per.setUbicacionesId(new AsegUbicaciones(obj.getUbicacion().getId()));        }
+            per.setUbicacionesId(new AsegUbicaciones(obj.getUbicacion().getId()));
+        }
         per.setDireccion(obj.getDireccion());
         per.setTelefonoContacto(obj.getTelefonoContacto());
         per.setTelefonoContacto2(obj.getTelefonoContacto2());
         per.setCorreoElectronico(obj.getCorreoElectronico());
-        per.setObservacionUsuario(obj.getObservacionUsuario());        
+        per.setObservacionUsuario(obj.getObservacionUsuario());
         if (obj.getCntPrestadorSede() != null) {
             per.setCntPrestadorSedesId(new CntPrestadorSedes(obj.getCntPrestadorSede().getId()));
         }
@@ -405,46 +407,46 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
     public ReportePortabilidad reportePortabilidad(String id) {
         ReportePortabilidad reporte = new ReportePortabilidad();
         try {
-            
+
             String strQuery = "SELECT "
-                            +  "af.primerNombre, "
-                            +  "af.segundoNombre, "
-                            +  "af.primerApellido, "
-                            +  "af.segundoApellido, "
-                            +  "af.idAfiliado, "
-                            +  "af.genero, "
-                            +  "af.numeroDocumento, "
-                            +  "DATE_FORMAT(af.fechaNacimiento, '%d-%m-%Y'), "
-                            +  "DATE_FORMAT(af.fechaSisben, '%d-%m-%Y'), "
-                            +  "ub.nombre, "
-                            +  "po.estadoPortabilidad, "
-                            +  "ips.nombreRazonSocial, "
-                            +  "sdr.nombreSede, "
-                            +  "DATE_FORMAT(po.periodoInicial, '%d-%m-%Y'), "
-                            +  "DATE_FORMAT(po.periodoFinal, '%d-%m-%Y') "
-                            +  "FROM AsegPortabilidades po " 
-                            +  "INNER JOIN po.asegAfiliadosId af "
-                            +  "INNER JOIN po.ubicacionesId ub "
-                            +  "INNER JOIN po.cntPrestadorSedesId sdr "
-                            +  "INNER JOIN sdr.cntPrestadoresId ips "
-                            +  "WHERE po.id = "+id+" ";
+                    + "af.primerNombre, "
+                    + "af.segundoNombre, "
+                    + "af.primerApellido, "
+                    + "af.segundoApellido, "
+                    + "af.idAfiliado, "
+                    + "af.genero, "
+                    + "af.numeroDocumento, "
+                    + "DATE_FORMAT(af.fechaNacimiento, '%d-%m-%Y'), "
+                    + "DATE_FORMAT(af.fechaSisben, '%d-%m-%Y'), "
+                    + "ub.nombre, "
+                    + "po.estadoPortabilidad, "
+                    + "ips.nombreRazonSocial, "
+                    + "sdr.nombreSede, "
+                    + "DATE_FORMAT(po.periodoInicial, '%d-%m-%Y'), "
+                    + "DATE_FORMAT(po.periodoFinal, '%d-%m-%Y') "
+                    + "FROM AsegPortabilidades po "
+                    + "INNER JOIN po.asegAfiliadosId af "
+                    + "INNER JOIN po.ubicacionesId ub "
+                    + "INNER JOIN po.cntPrestadorSedesId sdr "
+                    + "INNER JOIN sdr.cntPrestadoresId ips "
+                    + "WHERE po.id = " + id + " ";
 
             Query query = getEntityManager().createQuery(strQuery);
             List<Object[]> lista = query.getResultList();
-            if(lista.size()>0){
+            if (lista.size() > 0) {
                 Object[] objeto = lista.get(0);
                 reporte.setId(id);
-                String nombreCompleto = objeto[0].toString()+" ";
-                if(objeto[1] != null){
-                    nombreCompleto = nombreCompleto+objeto[1].toString()+" ";
+                String nombreCompleto = objeto[0].toString() + " ";
+                if (objeto[1] != null) {
+                    nombreCompleto = nombreCompleto + objeto[1].toString() + " ";
                 }
-                nombreCompleto = nombreCompleto+objeto[2].toString()+" "+objeto[3].toString();
+                nombreCompleto = nombreCompleto + objeto[2].toString() + " " + objeto[3].toString();
                 reporte.setStrAfiliado(nombreCompleto);
                 reporte.setStrIdentificacion(objeto[6].toString());
                 reporte.setStrGenero(objeto[5].toString());
                 reporte.setStrFechaNacimiento(objeto[7].toString());
                 String fechaSisben = " ";
-                if(objeto[8] != null){
+                if (objeto[8] != null) {
                     fechaSisben = objeto[8].toString();
                 }
                 reporte.setStrFechaSisben(fechaSisben);
@@ -455,18 +457,17 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
                 reporte.setStrFechaInicial(objeto[13].toString());
                 reporte.setStrFechaFinal(objeto[14].toString());
             }
-            
-            
+
         } catch (NoResultException e) {
             reporte = new ReportePortabilidad();
         } catch (Exception e) {
             System.out.println(e);
-        }finally {
+        } finally {
             cerrarEntityManager();
         }
         return reporte;
     }
-    
+
     public static AsegAfiliado castEntidadNegocioLargo(AsegAfiliados per) {
         AsegAfiliado obj = new AsegAfiliado();
         obj.setId(per.getId());
@@ -537,19 +538,46 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
         obj.setTerminalModifica(per.getTerminalModifica());
         obj.setObservacionNovedad(per.getObservacion());
-        if(per.getPrimariaCntPrestadorSedesId() != null) {
+        if (per.getPrimariaCntPrestadorSedesId() != null) {
             obj.setPrimariaPrestadorSede(castPrestadorSedesEntidadNegocio(per.getPrimariaCntPrestadorSedesId()));
         }
-        if (per.getPortabilidadCntPrestadorSedesId()!= null) {
+        if (per.getPortabilidadCntPrestadorSedesId() != null) {
             obj.setPortabilidadPrestadorSede(castPrestadorSedesEntidadNegocio(per.getPortabilidadCntPrestadorSedesId()));
         }
-        if (per.getNacimientoUbicacionesId()!= null) {
+        if (per.getNacimientoUbicacionesId() != null) {
             obj.setNacimientoUbicacion(castUbicacionEntidadNegocio(per.getNacimientoUbicacionesId()));
         }
-        if (per.getAfiliacionUbicacionesId()!= null) {
+        if (per.getAfiliacionUbicacionesId() != null) {
             obj.setAfiliacionUbicacion(castUbicacionEntidadNegocio(per.getAfiliacionUbicacionesId()));
         }
         return obj;
+    }
+
+    @Override
+    public void actualizarAfiliado(AsegAfiliado obj) throws Exception {
+        try {
+            Session session = getEntityManager().unwrap(Session.class);
+            String strQuery = "UPDATE AsegAfiliados a SET ";
+            strQuery += " a.tienePortabilidad = " + (obj.getTienePortabilidad() ? "1" : "0") + ",";
+            strQuery += " a.fechaPortabilidad = " + (obj.getFechaPortabilidad() != null ? Util.fechaDateAString(obj.getFechaPortabilidad()) : "NULL") + " ";
+            // campos objetos 
+            if (obj.getPortabilidadPrestadorSede() != null) {
+                strQuery += ", a.portabilidadCntPrestadorSedesId.id = " + obj.getPortabilidadPrestadorSede().getId() + " ";
+            } else {
+                strQuery += ", a.portabilidadCntPrestadorSedesId.id = NULL ";
+            }
+            strQuery += " WHERE a.id = " + obj.getId();
+            org.hibernate.Query query = session.createQuery(strQuery);
+            query.executeUpdate();
+            //session.beginTransaction().commit();
+
+        } catch (NoResultException e) {
+
+        } catch (Exception e) {
+            Exception(ACTUALIZAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
     }
 
 }

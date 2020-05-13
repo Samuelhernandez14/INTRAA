@@ -183,14 +183,14 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
                     bean.getObjeto().getAsegAfiliado().setTienePortabilidad(false);
                     bean.getObjeto().getAsegAfiliado().setFechaPortabilidad(null);
                     bean.getObjeto().getAsegAfiliado().setPortabilidadPrestadorSede(null);
-                    getAfiliadoRemoto().actualizar(bean.getObjeto().getAsegAfiliado());
+                    getPortabilidadRemoto().actualizarAfiliado(bean.getObjeto().getAsegAfiliado());
                     break;
                 case AsegPortabilidad.ESTADO_APROBADA:
                     bean.auditoriaModificar(bean.getObjeto().getAsegAfiliado());
                     bean.getObjeto().getAsegAfiliado().setTienePortabilidad(true);
                     bean.getObjeto().getAsegAfiliado().setFechaPortabilidad(bean.getObjeto().getPeriodoFinal());
                     bean.getObjeto().getAsegAfiliado().setPortabilidadPrestadorSede(new CntPrestadorSede(bean.getObjeto().getCntPrestadorSede().getId()));
-                    getAfiliadoRemoto().actualizar(bean.getObjeto().getAsegAfiliado());
+                    getPortabilidadRemoto().actualizarAfiliado(bean.getObjeto().getAsegAfiliado());
                     break;
             }
             bean.addMensaje("Se actualizó un registro de manera exitosa");

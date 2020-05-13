@@ -71,4 +71,10 @@ public class Util {
         }
         return date;
     }
+    
+    public static String fechaDateAString(Date fecha) {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        String fechaComoCadena = sdf.format(fecha);
+        return fechaComoCadena;
+    }
 }
