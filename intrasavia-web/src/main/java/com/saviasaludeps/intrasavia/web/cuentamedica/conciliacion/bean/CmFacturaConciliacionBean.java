@@ -506,6 +506,10 @@ public final class CmFacturaConciliacionBean extends Url {
         list.add(getObjeto());
 
         verificarFacturasBloquedas(list);
+        
+        if (this.getParamConsulta().getOrden() != null) {
+            this.getParamConsulta().setOrden(null);
+        }
 
         if (!this.isError()) {
 
