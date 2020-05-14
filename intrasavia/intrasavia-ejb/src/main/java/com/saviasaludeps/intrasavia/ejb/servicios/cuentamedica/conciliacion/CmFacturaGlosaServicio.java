@@ -12,6 +12,7 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CntPrestador;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.historico.CmRespuestaGlosa;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmDetalles;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmFacturas;
@@ -20,6 +21,8 @@ import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores;
 import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaGlosaRemoto;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -102,8 +105,15 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
                         case "valorPendienteGlosa":
                             strQuery += " AND cmf.cmGlosasList.valorPendiente LIKE '%" + e.getValue() + "%' ";
                             break;
-                        case "estadoFactura":
-                            strQuery += " AND cmf.estadoFactura = '" + e.getValue() + "' ";
+                        case "tipoRespuesta":
+                            if (e.getValue().equals("0")) {
+                                strQuery += " AND cmf.cmGlosaRespuestasList  IS EMPTY ";
+                            } else {
+                                strQuery += " AND 1 <=  "
+                                        + "( SELECT cmg.id  FROM CmGlosaRespuestas cmg WHERE cmg.id = (SELECT MAX( cmg2.id ) FROM CmGlosaRespuestas cmg2 WHERE cmg2.cmFacturasId.id = cmf.id) "
+                                        + " AND cmg.tipoRespuesta = '" + e.getValue() + "'"
+                                        + "  ) ";
+                            }
                             break;
                         case "cmDetalleFactura.nombreCompletoAfiliado":
                             strQuery += "";
@@ -114,7 +124,7 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
                     }
                 }
             }
-      
+            
             //validar al menos una glosa en la consulta 
             strQuery += " AND cmf.cmDetallesList IS NOT EMPTY ";
       
@@ -141,7 +151,7 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
     public List<CmFactura> consultarLista(ParamConsulta paramConsulta) throws Exception {
         List<CmFactura> listResult = new ArrayList();
         try {
-            String strQuery = "FROM CmFacturas cmf ";        
+            String strQuery = "SELECT cmf  FROM CmFacturas cmf ";        
             strQuery += " WHERE cmf.empresasId.id = :empresaid  ";
             
             if (paramConsulta.getParametroConsulta1() != null
@@ -185,9 +195,16 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
                          case "valorPendienteActual":
                              strQuery += " AND cmf.valorPendienteActual LIKE '%" + e.getValue() + "%' ";
                              break;
-                        case "estadoFactura":
-                            strQuery += " AND cmf.estadoFactura = '" + e.getValue() + "' ";
-                            break;
+                         case "tipoRespuesta":
+                             if (e.getValue().equals("0")) {
+                                 strQuery += " AND cmf.cmGlosaRespuestasList  IS EMPTY ";
+                             } else {
+                                 strQuery += " AND 1 <=  "
+                                         + "( SELECT cmg.id  FROM CmGlosaRespuestas cmg WHERE cmg.id = (SELECT MAX( cmg2.id ) FROM CmGlosaRespuestas cmg2 WHERE cmg2.cmFacturasId.id = cmf.id) "
+                                         + " AND cmg.tipoRespuesta = '" + e.getValue() + "'"
+                                         + "  ) ";
+                             }
+                             break;
                         case "cmDetalleFactura.nombreCompletoAfiliado":
                             strQuery += "";
                             break;
@@ -213,7 +230,7 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             } else {
                 strQuery += " cmf.fechaHoraCrea DESC , cmf.id  DESC";
-            }
+            }            
             Query query = getEntityManager().createQuery(strQuery).setParameter("empresaid", paramConsulta.getEmpresaId());          
            
             if (paramConsulta.getParametroConsulta1() != null
@@ -226,17 +243,14 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .getResultList();
+            
             for (CmFacturas neg : list) {
                 CmFactura ent = castEntidadNegocio(neg);
                  if ( neg.getCmGlosaRespuestasList() != null && 
-                    !neg.getCmGlosaRespuestasList().isEmpty() ) {
-                    for ( CmGlosaRespuestas glosaRespuesta : neg.getCmGlosaRespuestasList() ) {
-                        if (CmGlosaRespuesta.TIPO_RESPUESTA_CONCILIACION ==
-                                glosaRespuesta.getTipoRespuesta()) {
-                            ent.setEstadoRespuestaConciliada(true);
-                            break;
-                        }
-                    }
+                    !neg.getCmGlosaRespuestasList().isEmpty() ) {     
+                     CmGlosaRespuestas ultimaRespuesta = neg.getCmGlosaRespuestasList().
+                                     get(neg.getCmGlosaRespuestasList().size() - 1); 
+                     ent.setTipoRespuesta(ultimaRespuesta.getTipoRespuesta());
                 }
                 asignarMonoUsuario( neg, ent );
                 listResult.add(ent);

@@ -103,6 +103,16 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
                         case "estadoFactura":
                             strQuery += " AND cmf.estadoFactura = '" + e.getValue() + "' ";
                             break;
+                       case "tipoRespuesta":
+                             if (e.getValue().equals("0")) {
+                                 strQuery += " AND cmf.cmGlosaRespuestasList  IS EMPTY ";
+                             } else {
+                                 strQuery += " AND 1 <=  "
+                                         + "( SELECT cmg.id  FROM CmGlosaRespuestas cmg WHERE cmg.id = (SELECT MAX( cmg2.id ) FROM CmGlosaRespuestas cmg2 WHERE cmg2.cmFacturasId.id = cmf.id) "
+                                         + " AND cmg.tipoRespuesta = '" + e.getValue() + "'"
+                                         + "  ) ";
+                             }
+                             break;   
                         case "cmDetalleFactura.nombreCompletoAfiliado":
                             strQuery += "";
                             break;
@@ -182,10 +192,20 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
                          case "valorPendienteActual":
                              strQuery += " AND cmf.valorPendienteActual LIKE '%" + e.getValue() + "%' ";
                              break;
-                        case "estadoFactura":
-                            strQuery += " AND cmf.estadoFactura = '" + e.getValue() + "' ";
-                            break;
-                        case "cmDetalleFactura.nombreCompletoAfiliado":
+                         case "estadoFactura":
+                             strQuery += " AND cmf.estadoFactura = '" + e.getValue() + "' ";
+                             break;
+                         case "tipoRespuesta":
+                             if (e.getValue().equals("0")) {
+                                 strQuery += " AND cmf.cmGlosaRespuestasList  IS EMPTY ";
+                             } else {
+                                 strQuery += " AND 1 <=  "
+                                         + "( SELECT cmg.id  FROM CmGlosaRespuestas cmg WHERE cmg.id = (SELECT MAX( cmg2.id ) FROM CmGlosaRespuestas cmg2 WHERE cmg2.cmFacturasId.id = cmf.id) "
+                                         + " AND cmg.tipoRespuesta = '" + e.getValue() + "'"
+                                         + "  ) ";
+                             }
+                             break;
+                         case "cmDetalleFactura.nombreCompletoAfiliado":
                             strQuery += "";
                             break;
                         case "cmDetalleFactura.documento":
@@ -228,13 +248,9 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
                 CmFactura ent = castEntidadNegocio(neg);
                 if ( neg.getCmGlosaRespuestasList() != null && 
                     !neg.getCmGlosaRespuestasList().isEmpty() ) {
-                    for ( CmGlosaRespuestas glosaRespuesta : neg.getCmGlosaRespuestasList() ) {
-                        if (CmGlosaRespuesta.TIPO_RESPUESTA_CONCILIACION ==
-                                glosaRespuesta.getTipoRespuesta()) {
-                            ent.setEstadoRespuestaConciliada(true);
-                            break;
-                        }
-                    }
+                     CmGlosaRespuestas ultimaRespuesta = neg.getCmGlosaRespuestasList().
+                                     get(neg.getCmGlosaRespuestasList().size() - 1); 
+                     ent.setTipoRespuesta(ultimaRespuesta.getTipoRespuesta());
                 }
                 asignarMonoUsuario( neg, ent );
                 listResult.add(ent);
