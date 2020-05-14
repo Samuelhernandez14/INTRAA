@@ -64,7 +64,7 @@
                              widgetVar="tablaWidget"
                              scrollable="true"
                              scrollWidth="100%"
-                             rowStyleClass="#{obj.estadoRespuestaConciliada ? 'yellow' : null}"
+                             rowStyleClass="#{cmFacturaGlosaBean.asignarColorFila(obj.tipoRespuesta)}"
                              rowKey="#{obj.id}">
 
                      <p:column width="120" style="text-align: center;">
@@ -75,14 +75,17 @@
                         <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional1 and !obj.estadoRespuestaConciliada }" title="Gestionar Glosas" actionListener="#{cmFacturaGlosaBean.verGestionarGlosas(obj.id)}" icon="ui-icon-script"/>
                     </p:column>
    
-                    <p:column width="120" headerText="Estado de factura" sortBy="#{obj.estadoFactura}" filterBy="#{obj.estadoFactura}">
+                    <p:column width="130" headerText="Tipo Respuesta" filterBy="#{obj.tipoRespuesta}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItem itemLabel="INTERFAZ" itemValue="INTERFAZ" />
+                                <f:selectItem itemLabel="Sin Responder" itemValue="0" />
+                                <f:selectItem itemLabel="Respondida" itemValue="1" />
+                                <f:selectItem itemLabel="Ratificada" itemValue="2" />
+                                <f:selectItem itemLabel="Conciliada" itemValue="3" />
                             </p:selectOneMenu>
                         </f:facet>
-                        <h:outputText value="#{obj.estadoFactura}"/>
+                        <h:outputText value="#{obj.tipoRespuestaStr}"/>
                     </p:column>
 
                     <p:column width="120" headerText="Número Radicado" sortBy="#{obj.numeroRadicado}" filterBy="#{obj.numeroRadicado}">
@@ -474,7 +477,7 @@
                 </p:scrollPanel> 
             </p:dialog>
            
-            <p:dialog header="Ver Gestionar Glosas" id="dialogoGestionarGlosas" widgetVar="dialogoGestionarGlosas" appendTo="@(body)" modal="true"  width="100%" dynamic="true">    
+            <p:dialog header="Gestionar Glosas" id="dialogoGestionarGlosas" widgetVar="dialogoGestionarGlosas" appendTo="@(body)" modal="true"  width="100%" dynamic="true">    
                 <p:ajax event="open" listener="#{cmFacturaGlosaBean.mostrarFaceMensajeGeneral()}" oncomplete="PF('tablaWidgetDetalles').filter();"/>
                 <p:ajax event="close" listener="#{cmFacturaGlosaBean.cerrarVentanaGestionarGlosas}" />
                 <p:scrollPanel mode="native" style="height:500px">
