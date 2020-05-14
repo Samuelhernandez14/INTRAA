@@ -12,7 +12,7 @@
                 //<![CDATA[ 
                 function noPuntuacion(e) {
                     var key = window.Event ? e.which : e.keyCode
-                    return (key != 44 && key != 46)
+                    return (key != 44 && key != 46 && key != 59)
                 }
                 ;
                 function soloNumeros(e) {
@@ -824,13 +824,14 @@
                                     <p:outputLabel value="Estado Portabilidad" for="somEstadoPortabilidad" />
                                 </p:column>
                                 <p:column colspan="1">
+                                    <p:remoteCommand name="cargarCancelar" action ="#{portabilidadBean.cargarEstadoCancelar()}"/>
                                     <p:selectOneMenu id="somEstadoPortabilidad"
                                                      value="#{portabilidadBean.objeto.estadoPortabilidad}" 
                                                      style="width: 181px;" 
                                                      effect="fold" editable="false" required="true">
                                         <f:selectItem itemLabel='--' itemValue='#{null}'/>
                                         <f:selectItems value="#{portabilidadBean.hashEstadoPortabilidadInterno.entrySet()}" var="entry" itemValue="#{entry.key}" itemLabel="#{entry.value}" />
-                                        <p:ajax event="change" listener="#{portabilidadBean.cargarEstadoCancelar()}" />
+                                        <p:ajax event="itemSelect" oncomplete="cargarCancelar()" />
                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>
@@ -972,7 +973,7 @@
                                     <p:outputLabel value="Descripción"/>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:inputText value="#{portabilidadBean.direccion.descripcion}" label="Descripcion" maxlength="35" onkeypress="return noPuntuacion(event)"/>
+                                    <p:inputText value="#{portabilidadBean.direccion.descripcion}" style="width: 90%;" label="Descripcion" maxlength="35" onkeypress="return noPuntuacion(event)"/>
                                 </p:column>
                             </p:row>
 

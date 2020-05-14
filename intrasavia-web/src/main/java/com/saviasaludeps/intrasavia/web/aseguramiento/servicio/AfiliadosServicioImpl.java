@@ -205,6 +205,8 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             // sección validaciones
             if (!bean.isAfiliadoExistente()) {
                 
+                mensaje = bean.validarFechaAfiliacionEPS();
+                mostrarMensajeErrorPantalla(bean, mensaje);
                 
                 mensaje = validarAfiliadoExistenteDatosBasicos(bean);
                 mostrarMensajeErrorPantalla(bean, mensaje);
@@ -326,6 +328,9 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
             mensaje = bean.validarMunicipioAfiliacion();
             mostrarMensajeErrorPantalla(bean, mensaje);
+            
+            mensaje = bean.validarCambioMunicipioAfiliado();
+            mostrarMensajeErrorPantalla(bean, mensaje);
 
             mensaje = bean.validarTipoAfiliadoBeneficiario();
             mostrarMensajeErrorPantalla(bean, mensaje);
@@ -351,8 +356,8 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             mensaje = bean.validarFechaExpedicionCedulaCiudadFechaNac();
             mostrarMensajeErrorPantalla(bean, mensaje);
 
-            mensaje = bean.validarFechaNacimientoNoMayorAnio();
-            mostrarMensajeErrorPantalla(bean, mensaje);
+            /*mensaje = bean.validarFechaNacimientoNoMayorAnio();
+            mostrarMensajeErrorPantalla(bean, mensaje);*/
 
             mensaje = bean.validarPuntajeSisben();
             mostrarMensajeErrorPantalla(bean, mensaje);
