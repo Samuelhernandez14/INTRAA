@@ -824,13 +824,14 @@
                                     <p:outputLabel value="Estado Portabilidad" for="somEstadoPortabilidad" />
                                 </p:column>
                                 <p:column colspan="1">
+                                    <p:remoteCommand name="cargarCancelar" action ="#{portabilidadBean.cargarEstadoCancelar()}"/>
                                     <p:selectOneMenu id="somEstadoPortabilidad"
                                                      value="#{portabilidadBean.objeto.estadoPortabilidad}" 
                                                      style="width: 181px;" 
                                                      effect="fold" editable="false" required="true">
                                         <f:selectItem itemLabel='--' itemValue='#{null}'/>
                                         <f:selectItems value="#{portabilidadBean.hashEstadoPortabilidadInterno.entrySet()}" var="entry" itemValue="#{entry.key}" itemLabel="#{entry.value}" />
-                                        <p:ajax event="change" listener="#{portabilidadBean.cargarEstadoCancelar()}" />
+                                        <p:ajax event="itemSelect" oncomplete="cargarCancelar()" />
                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>

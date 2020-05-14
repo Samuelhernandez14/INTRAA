@@ -219,7 +219,10 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
             String strQuery = "UPDATE AsegPortabilidades a SET ";
             strQuery += " a.cntPrestadorSedesId.id = '" + obj.getCntPrestadorSede().getId() + "',";
             strQuery += " a.estadoPortabilidad = " + obj.getEstadoPortabilidad() + ", ";
-            strQuery += " a.observacionAseguramiento = '" + obj.getObservacionAseguramiento() + "' ";
+            strQuery += " a.observacionAseguramiento = '" + obj.getObservacionAseguramiento() + "', ";
+            strQuery += " a.fechaHoraModifica = '" + Util.fechaDateAString(obj.getFechaHoraModifica()) + "', ";
+            strQuery += " a.usuarioModifica = '" + obj.getUsuarioModifica() + "', ";
+            strQuery += " a.terminalModifica = '" + obj.getTerminalModifica() + "' ";
             // campos objetos 
             if (obj.getEstadoPortabilidad() == AsegPortabilidad.ESTADO_CANCELADA_USUARIO) {
                 strQuery += ", a.fechaSolicitudCancelacion = '" + Util.fechaDateAString(obj.getFechaSolicitudCancelacion()) + "'";
