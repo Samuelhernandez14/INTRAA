@@ -129,7 +129,8 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
             strQuery += " ORDER BY ";
             if (paramConsulta.getOrden() != null) {
                 String order = paramConsulta.getOrden().replace("cmConciliacion", "cmConciliacionesId").
-                                                        replace("cmFactura", "cmFacturasId");
+                                                        replace("cmFactura", "cmFacturasId").
+                                                        replace("valorPagadoEps", "vaorPagadoEps");
                 strQuery += " cms." + order + " "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             } else {

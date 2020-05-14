@@ -347,6 +347,10 @@ public final class CmFacturaGlosaBean extends Url {
         list.add(getObjeto());
         validarOperacion  =  verificarFacturasBloquedas(list);
         
+        if (this.getParamConsulta().getOrden() != null) {
+            this.getParamConsulta().setOrden(null);
+        }
+        
         if (validarOperacion) {
             super.setAccion(ACCION_ADICIONAL_1);
             super.setDoAccion(ACCION_VER);

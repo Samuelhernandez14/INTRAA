@@ -196,7 +196,7 @@
                             <p:inputText label="Valor pendiente actual" maxlength="24" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
                                         return false;
-                                    }"  onchange="PF('tablaWidget').filter()" />
+                                    }"  onchange="PF('tablaWidgetFacturas').filter()" />
                         </f:facet>
                         <h:outputText value="#{obj.valorPendienteActual}" title="#{obj.valorPendienteActual}">
                          <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>

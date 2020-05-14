@@ -107,6 +107,13 @@ public interface AfiliadoRemoto {
     ReporteEncuesta016 reporte016(String id) throws Exception;
     
     /**
+     * Actualiza el afiliado cuando se cancela una portabilidad.
+     * @param obj
+     * @throws Exception 
+     */
+    void actualizarAfiliadoPortabilidad(AsegAfiliado obj) throws Exception;
+    
+    /**
      * Metodo que trae los datos para el reporte afiliacion
      * @param id
      * @return

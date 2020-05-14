@@ -29,6 +29,8 @@ import java.util.Map;
 import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
+import javax.ejb.TransactionAttribute;
+import javax.ejb.TransactionAttributeType;
 import javax.persistence.NoResultException;
 import javax.persistence.Query;
 import org.hibernate.Session;
@@ -39,6 +41,7 @@ import org.hibernate.Session;
 public class PortabilidadServicio extends GenericoServicio implements PortabilidadRemoto, PortabilidadLocal {
 
     @Override
+    @TransactionAttribute(TransactionAttributeType.NOT_SUPPORTED)
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
@@ -98,6 +101,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
     }
 
     @Override
+    @TransactionAttribute(TransactionAttributeType.NOT_SUPPORTED)
     public List<AsegPortabilidad> consultarLista(ParamConsulta paramConsulta) throws java.lang.Exception {
         List<AsegPortabilidad> listResult = new ArrayList();
         String strQuery = "FROM AsegPortabilidades a "
@@ -209,7 +213,23 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
     @Override
     public void actualizar(AsegPortabilidad obj) throws Exception {
         try {
-            getEntityManager().merge(castNegocioEntidad(obj)).getId();
+//            getEntityManager().merge(castNegocioEntidad(obj)).getId();            
+            
+            Session session = getEntityManager().unwrap(Session.class);
+            String strQuery = "UPDATE AsegPortabilidades a SET ";
+            strQuery += " a.cntPrestadorSedesId.id = '" + obj.getCntPrestadorSede().getId() + "',";
+            strQuery += " a.estadoPortabilidad = " + obj.getEstadoPortabilidad() + ", ";
+            strQuery += " a.observacionAseguramiento = '" + obj.getObservacionAseguramiento() + "' ";
+            // campos objetos 
+            if (obj.getEstadoPortabilidad() == AsegPortabilidad.ESTADO_CANCELADA_USUARIO) {
+                strQuery += ", a.fechaSolicitudCancelacion = '" + Util.fechaDateAString(obj.getFechaSolicitudCancelacion()) + "'";
+                strQuery += ", a.fechaCancelacion = '" + Util.fechaDateAString(obj.getFechaCancelacion()) + "'";
+                strQuery += ", a.usuarioCancela = '" + obj.getUsuarioCancela() + "'";
+                strQuery += ", a.observacionCancelacion = '" + obj.getObservacionCancelacion() + "'";
+            }
+            strQuery += " WHERE a.id = " + obj.getId();
+            org.hibernate.Query query = session.createQuery(strQuery);
+            query.executeUpdate();
         } catch (Exception e) {
             Exception(ACTUALIZAR, e);
         } finally {
@@ -237,6 +257,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
     }
 
     @Override
+    @TransactionAttribute(TransactionAttributeType.NOT_SUPPORTED)
     public List<AsegPortabilidad> consultarPorAfiliado(int id) throws Exception {
         List<AsegPortabilidad> listResult = new ArrayList();
         try {
@@ -551,33 +572,6 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
             obj.setAfiliacionUbicacion(castUbicacionEntidadNegocio(per.getAfiliacionUbicacionesId()));
         }
         return obj;
-    }
-
-    @Override
-    public void actualizarAfiliado(AsegAfiliado obj) throws Exception {
-        try {
-            Session session = getEntityManager().unwrap(Session.class);
-            String strQuery = "UPDATE AsegAfiliados a SET ";
-            strQuery += " a.tienePortabilidad = " + (obj.getTienePortabilidad() ? "1" : "0") + ",";
-            strQuery += " a.fechaPortabilidad = " + (obj.getFechaPortabilidad() != null ? Util.fechaDateAString(obj.getFechaPortabilidad()) : "NULL") + " ";
-            // campos objetos 
-            if (obj.getPortabilidadPrestadorSede() != null) {
-                strQuery += ", a.portabilidadCntPrestadorSedesId.id = " + obj.getPortabilidadPrestadorSede().getId() + " ";
-            } else {
-                strQuery += ", a.portabilidadCntPrestadorSedesId.id = NULL ";
-            }
-            strQuery += " WHERE a.id = " + obj.getId();
-            org.hibernate.Query query = session.createQuery(strQuery);
-            query.executeUpdate();
-            //session.beginTransaction().commit();
-
-        } catch (NoResultException e) {
-
-        } catch (Exception e) {
-            Exception(ACTUALIZAR, e);
-        } finally {
-            cerrarEntityManager();
-        }
     }
 
 }
