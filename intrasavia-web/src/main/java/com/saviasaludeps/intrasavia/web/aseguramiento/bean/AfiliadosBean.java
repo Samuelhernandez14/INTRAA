@@ -1454,7 +1454,7 @@ public class AfiliadosBean extends Url {
         double puntajeNivel2MedellinMin = 48;
         double puntajeNivel2MedellinMax = 54.86;
         double puntajeNivel1Urbano = 44.79;
-        double puntajeNivel2UrbanoMin = 48.80;
+        double puntajeNivel2UrbanoMin = 44.80;
         double puntajeNivel2UrbanoMax = 51.57;
         double puntajeNivel1Rural = 32.98;
         double puntajeNivel2RuralMin = 32.99;

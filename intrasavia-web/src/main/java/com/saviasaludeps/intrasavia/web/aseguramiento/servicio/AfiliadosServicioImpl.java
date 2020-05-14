@@ -356,8 +356,8 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             mensaje = bean.validarFechaExpedicionCedulaCiudadFechaNac();
             mostrarMensajeErrorPantalla(bean, mensaje);
 
-            mensaje = bean.validarFechaNacimientoNoMayorAnio();
-            mostrarMensajeErrorPantalla(bean, mensaje);
+            /*mensaje = bean.validarFechaNacimientoNoMayorAnio();
+            mostrarMensajeErrorPantalla(bean, mensaje);*/
 
             mensaje = bean.validarPuntajeSisben();
             mostrarMensajeErrorPantalla(bean, mensaje);

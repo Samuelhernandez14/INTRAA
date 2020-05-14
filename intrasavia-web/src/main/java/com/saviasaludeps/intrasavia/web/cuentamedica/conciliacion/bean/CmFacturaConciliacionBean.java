@@ -1195,10 +1195,10 @@ public final class CmFacturaConciliacionBean extends Url {
         BigDecimal valorSumaReponder  =  new BigDecimal("0");
         CmGlosaRespuestaDetalle respuestGlosa  = this.getObjeto().getCmGlosaRespuestaDetalle() ;
         
-        if (( respuestGlosa.getValorPagadoEps() == null
-                && respuestGlosa.getValorAceptadoIps() == null)
-                || (respuestGlosa.getValorPagadoEps().compareTo(BigDecimal.ZERO) == 0
-                &&  respuestGlosa.getValorAceptadoIps().compareTo(BigDecimal.ZERO) == 0)) {
+        BigDecimal valorIPS =  respuestGlosa.getValorAceptadoIps() == null ? new BigDecimal("0") : respuestGlosa.getValorAceptadoIps();
+        BigDecimal valorEPS =  respuestGlosa.getValorPagadoEps() == null ? new BigDecimal("0")   : respuestGlosa.getValorPagadoEps();
+        
+        if ( valorEPS.compareTo(BigDecimal.ZERO) == 0 && valorIPS.compareTo(BigDecimal.ZERO) == 0) {
             this.addError("Debe ingregar uno de los valores masivos para poder realizar el cálculo"); 
         }
         
@@ -1208,9 +1208,6 @@ public final class CmFacturaConciliacionBean extends Url {
           this.addError("Debe existir una lista de servicios o detalles para hacer calculos masivos."); 
        }
        
-        BigDecimal valorIPS =  respuestGlosa.getValorAceptadoIps() == null ? new BigDecimal("0") : respuestGlosa.getValorAceptadoIps();
-        BigDecimal valorEPS =  respuestGlosa.getValorPagadoEps() == null ? new BigDecimal("0")   : respuestGlosa.getValorPagadoEps();
-        
         valorSumaReponder = valorSumaReponder.add(valorIPS).
                 add(valorEPS).setScale(4, RoundingMode.HALF_UP);
         if (valorSumaReponder.compareTo( respuestGlosa.getValorPendienteActualItemsSeleccionados()) > 0 ) {
@@ -1442,5 +1439,13 @@ public final class CmFacturaConciliacionBean extends Url {
         }
         return esValidoProceso;
     }
-         
+    
+    public String asignarColorFila(int tipoRespuesta) {
+        String color = "";
+        if (CmGlosaRespuesta.TIPO_RESPUESTA_CONCILIACION == tipoRespuesta) {
+            color = "yellow";
+        }
+        return color;
+    }
+ 
 }
