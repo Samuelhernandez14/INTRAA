@@ -205,6 +205,8 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             // sección validaciones
             if (!bean.isAfiliadoExistente()) {
                 
+                mensaje = bean.validarFechaAfiliacionEPS();
+                mostrarMensajeErrorPantalla(bean, mensaje);
                 
                 mensaje = validarAfiliadoExistenteDatosBasicos(bean);
                 mostrarMensajeErrorPantalla(bean, mensaje);
@@ -325,6 +327,9 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             mostrarMensajeErrorPantalla(bean, mensaje);
 
             mensaje = bean.validarMunicipioAfiliacion();
+            mostrarMensajeErrorPantalla(bean, mensaje);
+            
+            mensaje = bean.validarCambioMunicipioAfiliado();
             mostrarMensajeErrorPantalla(bean, mensaje);
 
             mensaje = bean.validarTipoAfiliadoBeneficiario();
