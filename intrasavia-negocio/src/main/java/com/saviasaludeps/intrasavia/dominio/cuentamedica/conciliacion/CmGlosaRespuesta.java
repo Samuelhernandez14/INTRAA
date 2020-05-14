@@ -205,9 +205,9 @@ public class CmGlosaRespuesta extends Auditoria {
             case TIPO_RESPUESTA_RESPUESTA:
                 return "Respuesta";
             case TIPO_RESPUESTA_CONCILIACION:
-                return "Conciliacion";
+                return "Conciliación";
             case TIPO_RESPUESTA_RATIFICACION:
-                return "Ratificacion";
+                return "Ratificación";
             default:
                 return "";
         }

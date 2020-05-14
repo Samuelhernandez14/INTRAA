@@ -45,6 +45,8 @@ public class CmFactura extends Auditoria {
     private BigDecimal valorAceptadoIPS;
     private BigDecimal porcentajeAceptadoIPS;
     private boolean estadoRespuestaConciliada;
+    private int  tipoRespuesta;
+    private String tipoRespuestaStr;
     
     public static final int ID_PRESTADOR_DEFECTO = 1;
     
@@ -236,6 +238,10 @@ public class CmFactura extends Auditoria {
     }
 
     public boolean isEstadoRespuestaConciliada() {
+        if( getTipoRespuesta() > 0 &&
+            CmGlosaRespuesta.TIPO_RESPUESTA_CONCILIACION == getTipoRespuesta()){
+            estadoRespuestaConciliada = true;
+        }
         return estadoRespuestaConciliada;
     }
 
@@ -307,6 +313,28 @@ public class CmFactura extends Auditoria {
         this.porcentajeAceptadoIPS = porcentajeAceptadoIPS;
     }
 
+    public int getTipoRespuesta() {
+        return tipoRespuesta;
+    }
+
+    public void setTipoRespuesta(int tipoRespuesta) {
+        this.tipoRespuesta = tipoRespuesta;
+    }
+
+    public String getTipoRespuestaStr() {
+        if (getTipoRespuesta() > 0) {
+            CmGlosaRespuesta respuesta = new CmGlosaRespuesta();
+            respuesta.setTipoRespuesta(getTipoRespuesta());
+            tipoRespuestaStr = respuesta.getTipoRespuestaStr();
+        }
+        return tipoRespuestaStr;
+    }
+
+    public void setTipoRespuestaStr(String tipoRespuestaStr) {
+        this.tipoRespuestaStr = tipoRespuestaStr;
+    }
+    
+    
 
     @Override
     public int hashCode() {
