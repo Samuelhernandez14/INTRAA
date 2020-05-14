@@ -205,6 +205,8 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             // sección validaciones
             if (!bean.isAfiliadoExistente()) {
                 
+                mensaje = bean.validarFechaAfiliacionEPS();
+                mostrarMensajeErrorPantalla(bean, mensaje);
                 
                 mensaje = validarAfiliadoExistenteDatosBasicos(bean);
                 mostrarMensajeErrorPantalla(bean, mensaje);

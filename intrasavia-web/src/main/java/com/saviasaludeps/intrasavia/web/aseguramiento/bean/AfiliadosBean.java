@@ -1899,6 +1899,23 @@ public class AfiliadosBean extends Url {
         return mensaje;
     }
     
+    /**
+     * Función que valida en la creación de afiliado, que no se permita el registro de fechas de afiliacion EPS
+     * diferentes a las del mes actual exceptuando si el afiliado es registrado con origen Nacimiento de Padres Afiliados.
+     * @return 
+     */
+    public String validarFechaAfiliacionEPS(){
+        String mensaje = "";
+        if (!this.hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliado()).getValor().equals(ORIGEN_AFILIADO_NACIMIENTO) &&
+               validarMesFecha(this.objeto.getFechaAfiliacionEps(),this.fechaActual) == 0 ) {
+            mensaje = "";
+        
+        }else if (!this.hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliado()).getValor().equals(ORIGEN_AFILIADO_NACIMIENTO)) {
+            mensaje = "Se debe ingresar una fecha de Afiliacion EPS correspondiente al mes actual";
+        }
+        return mensaje;
+    }
+    
     public void activarCategoriaIBC() {
         if (this.objeto.getRegimen().equals(REGIMEN_CONTRIBUTIVO)) {
             this.setHabilitarCategoriaIBC(true);
@@ -1961,6 +1978,30 @@ public class AfiliadosBean extends Url {
             years--;
         }
         return years;
+    }
+    
+    /**
+     * Función para validar si dos fechas se encuentran en el mismo mes y el mismo año
+     * @param fecha1
+     * @param fecha2
+     * @return si el valor es 0, las fechas son iguales. Si es 1 las fechas no cumplen
+     */
+    public static int validarMesFecha(Date fecha1, Date fecha2) {
+        int resultado = 0;
+        Calendar fechaA = Calendar.getInstance();
+        Calendar fechaB = Calendar.getInstance();
+
+        // cargamos las fechas a evaluar
+        fechaA.setTime(fecha1);
+        fechaB.setTime(fecha2);
+
+        if (fechaA.get(Calendar.YEAR) == fechaB.get(Calendar.YEAR) &&
+                fechaA.get(Calendar.MONTH) == fechaB.get(Calendar.MONTH)) {
+            resultado = 0;
+        }else{
+            resultado = 1;
+        }
+        return resultado;
     }
 
     public boolean isAfiliadoCFExistente() {
