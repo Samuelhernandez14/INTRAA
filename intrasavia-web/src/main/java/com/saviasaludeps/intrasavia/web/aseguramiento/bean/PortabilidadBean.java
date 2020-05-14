@@ -371,6 +371,11 @@ public class PortabilidadBean extends Url {
         super.setAccion(ACCION_EDITAR);
         getPortabilidadServicio().Accion(this);
         cargarSedes();
+        for (CntPrestadorSede sedeIps : listaCntPrestadorSedes) {
+            if (getObjeto().getCntPrestadorSede().getId().intValue() == sedeIps.getId().intValue()) {
+                getObjeto().setCntPrestadorSede(sedeIps);
+            }
+        }
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
