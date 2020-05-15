@@ -378,11 +378,6 @@
                                      <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                     </h:outputText>
                                 </p:column>
-                                <p:column  headerText="Valor aceptado Ips" sortBy="#{obj.valorAceptadoIPS}">
-                                    <h:outputText value="#{obj.valorAceptadoIPS}" title="#{obj.valorAceptadoIPS}">
-                                         <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
-                                    </h:outputText>
-                                    </p:column>
                                 <p:column  headerText="Observación" sortBy="#{obj.observacion}">
                                         <h:outputText value="#{obj.observacionCorto}" />
                                         <p:commandButton  rendered="#{obj.observacionCorto.length() > 1 }" actionListener="#{cmFacturaGlosaBean.mostrarMensaje(obj.observacion)}" icon="ui-icon-comment" title="Ver completo"/>
@@ -416,7 +411,7 @@
                                  <p:column  headerText="Tipo respuesta" sortBy="#{obj.tipoRespuesta}">
                                      <h:outputText value="#{obj.tipoRespuestaStr}" title="#{obj.tipoRespuestaStr}"/>
                                  </p:column>
-                                 <p:column  headerText="Id conciliación" sortBy="#{obj.cmConciliacion.id}">
+                                 <p:column  headerText="Id conciliación masiva" sortBy="#{obj.cmConciliacion.id}">
                                      <h:outputText value="#{obj.cmConciliacion.id}" title="#{obj.cmConciliacion.id}"/>
                                  </p:column>
                                  <p:column  headerText="Valor cobro detalle" sortBy="#{obj.valorCobroDetalle}">
