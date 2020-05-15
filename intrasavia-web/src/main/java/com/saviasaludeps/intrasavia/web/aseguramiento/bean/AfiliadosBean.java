@@ -192,6 +192,11 @@ public class AfiliadosBean extends Url {
     private String regimenAfiliado;
     private boolean habilitarCategoriaIBC;
     private int municipioAfiliado;
+    private String primerNombre;
+    private String primerApellido;
+    private Date fechaNacimiento;
+    private int maeTipoDocumento;
+    private String numeroDocumento;
 
 //    private List<AsegRadicadoNovedad> listaRadicadoAfiliado;
     private AsegRadicadoNovedad objetoRadicado;
@@ -497,6 +502,11 @@ public class AfiliadosBean extends Url {
         this.setEstadoAfiliado(objeto.getMaeEstadoAfiliacion());
         this.setRegimenAfiliado(objeto.getRegimen());
         this.setMunicipioAfiliado(objeto.getAfiliacionUbicacion().getId());
+        this.setPrimerNombre(objeto.getPrimerNombre());
+        this.setPrimerApellido(objeto.getPrimerApellido());
+        this.setFechaNacimiento(objeto.getFechaNacimiento());
+        this.setMaeTipoDocumento(objeto.getMaeTipoDocumento());
+        this.setNumeroDocumento(objeto.getNumeroDocumento());
         actualizarListaCausaNovedad();
         //RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
         resetearFormularioEditar();
@@ -2379,6 +2389,76 @@ public class AfiliadosBean extends Url {
      */
     public void setMunicipioAfiliado(int municipioAfiliado) {
         this.municipioAfiliado = municipioAfiliado;
+    }
+
+    /**
+     * @return the primerNombre
+     */
+    public String getPrimerNombre() {
+        return primerNombre;
+    }
+
+    /**
+     * @param primerNombre the primerNombre to set
+     */
+    public void setPrimerNombre(String primerNombre) {
+        this.primerNombre = primerNombre;
+    }
+
+    /**
+     * @return the primerApellido
+     */
+    public String getPrimerApellido() {
+        return primerApellido;
+    }
+
+    /**
+     * @param primerApellido the primerApellido to set
+     */
+    public void setPrimerApellido(String primerApellido) {
+        this.primerApellido = primerApellido;
+    }
+
+    /**
+     * @return the fechaNacimiento
+     */
+    public Date getFechaNacimiento() {
+        return fechaNacimiento;
+    }
+
+    /**
+     * @param fechaNacimiento the fechaNacimiento to set
+     */
+    public void setFechaNacimiento(Date fechaNacimiento) {
+        this.fechaNacimiento = fechaNacimiento;
+    }
+
+    /**
+     * @return the maeTipoDocumento
+     */
+    public int getMaeTipoDocumento() {
+        return maeTipoDocumento;
+    }
+
+    /**
+     * @param maeTipoDocumento the maeTipoDocumento to set
+     */
+    public void setMaeTipoDocumento(int maeTipoDocumento) {
+        this.maeTipoDocumento = maeTipoDocumento;
+    }
+
+    /**
+     * @return the numeroDocumento
+     */
+    public String getNumeroDocumento() {
+        return numeroDocumento;
+    }
+
+    /**
+     * @param numeroDocumento the numeroDocumento to set
+     */
+    public void setNumeroDocumento(String numeroDocumento) {
+        this.numeroDocumento = numeroDocumento;
     }
 
 }

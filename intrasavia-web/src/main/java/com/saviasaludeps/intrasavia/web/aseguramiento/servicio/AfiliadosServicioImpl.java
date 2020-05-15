@@ -308,6 +308,14 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         try {
             String mensaje = "";
             // sección validaciones
+            
+            
+            mensaje = consultarAfiliadoExistenteEditar(bean);
+            mostrarMensajeErrorPantalla(bean, mensaje);
+            
+            mensaje = validarAfiliadoExistenteDatosBasicosEditar(bean);
+            mostrarMensajeErrorPantalla(bean, mensaje);
+            
             mensaje = bean.validarCategoriaIBC();
             mostrarMensajeErrorPantalla(bean, mensaje);
             
@@ -748,6 +756,69 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             }
         }catch(Exception ex) {
             mensaje = "Ocurrió un error consultando afliado Existente. Mensaje: " + ex.getMessage();
+        }
+        return mensaje;
+    }
+    
+    /**
+     * Función que valida un afiliado existente en función de
+     * Primer Nombre
+     * Primer Apellido
+     * Fecha de Nacimiento
+     * Esta funcionalidad aplica para un usuario que se está editando, al cual se le está cambiando sus datos basicos
+     * @return 
+     */
+    public String validarAfiliadoExistenteDatosBasicosEditar(AfiliadosBean bean) {
+        String mensaje = "";
+        AsegAfiliado afiliadoConsulta;
+        try {
+            //validamos que sus datos básicos hayan cambiado para ejecutar la consulta
+            if (!bean.getObjeto().getPrimerApellido().equals(bean.getPrimerApellido()) ||
+                    !bean.getObjeto().getPrimerNombre().equals(bean.getPrimerNombre()) ||
+                    !(bean.getObjeto().getFechaNacimiento().compareTo(bean.getFechaNacimiento()) == 0 ) ) {
+                afiliadoConsulta = getAfiliadoRemoto().consultar(bean.getObjeto().getPrimerApellido(),bean.getObjeto().getPrimerNombre(), bean.getObjeto().getFechaNacimiento());
+                if (afiliadoConsulta != null &&
+                        afiliadoConsulta.getId() != null
+                        ) {
+                    mensaje = "Existe un afiliado registrado con los datos ingresados: Primer Apellido, Primer Nombre, Fecha de Nacimiento";
+                }else {
+                    mensaje = "";
+                }
+            }
+        }catch(Exception ex) {
+            mensaje = "Ocurrió un error consultando afliado Existente. Mensaje: " + ex.getMessage();
+        }
+        return mensaje;
+    }
+    
+    /**
+     * Función para validar que cuando se editan los valores tipo documento y número documento
+     * de un afiliado existente, que no exista un afliado registrado con los valores a editar.
+     * @param bean
+     * @return 
+     */
+    public String consultarAfiliadoExistenteEditar(AfiliadosBean bean) {
+        String mensaje = "";
+        AsegAfiliado afiliadoResultado = null;
+        try {
+            if (bean.getObjeto().getMaeTipoDocumento()!= bean.getMaeTipoDocumento() ||
+                    !bean.getObjeto().getNumeroDocumento().equals(bean.getNumeroDocumento())
+                    ) {
+                afiliadoResultado = getAfiliadoRemoto().consultar(bean.getObjeto().getMaeTipoDocumento(), bean.getObjeto().getNumeroDocumento());
+                if (afiliadoResultado != null &&
+                        afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0) {
+                    //se encontró un afiliado
+                    //bean.addError("Existe un afiliado registrado con los datos ingresados");
+                    mensaje = "Existe un afiliado registrado con los datos Tipo Documento y Número Documento ingresados";
+
+                } else {
+                    mensaje = "";
+                }
+            }
+
+        } catch (Exception ex) {
+            //bean.addError(ex.getMessage());
+            mensaje = "Ocurrió un error consultando afliado Existente. Mensaje: "+ ex.getMessage();
         }
         return mensaje;
     }
