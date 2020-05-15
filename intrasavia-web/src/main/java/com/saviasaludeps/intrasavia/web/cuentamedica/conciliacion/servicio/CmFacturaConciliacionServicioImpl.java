@@ -171,6 +171,8 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                             BigDecimal valorPendienteTotalRespuestaDetalle = new BigDecimal("0");
                             BigDecimal valorPagadoTotalRespuestaDetalle = new BigDecimal("0");
                             BigDecimal valorFacturadoTotalRespuestaDetalle = new BigDecimal("0");
+                            BigDecimal valorTotalPagadoEPS   = new BigDecimal("0");
+                            BigDecimal valorTotalAceptadoIPS = new BigDecimal("0");
 
                             CmGlosaRespuesta respuesta = new CmGlosaRespuesta();
                             respuesta.setCmFactura(new CmFactura(cmFactura.getId()));
@@ -218,6 +220,14 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                                     valorFacturadoTotalRespuestaDetalle = valorFacturadoTotalRespuestaDetalle.
                                             add(respuestaDetalle.getValorFacturado()).
                                             setScale(4, RoundingMode.HALF_UP);
+                                    
+                                    valorTotalPagadoEPS = valorTotalPagadoEPS.
+                                            add(respuestaDetalle.getValorPagadoEps()).
+                                            setScale(4, RoundingMode.HALF_UP);
+                                            
+                                    valorTotalAceptadoIPS = valorTotalAceptadoIPS.
+                                            add(respuestaDetalle.getValorAceptadoIps()).
+                                            setScale(4, RoundingMode.HALF_UP);
 
                                     bean.auditoriaGuardar(respuestaDetalle);
                                     getCmGlosaRespuestaDetalleRemoto().insertar(respuestaDetalle);
@@ -231,6 +241,8 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                             respuesta.setValorFacturado(valorFacturadoTotalRespuestaDetalle);
                             respuesta.setValorPagado(valorPagadoTotalRespuestaDetalle);
                             respuesta.setValorPendiente(valorPendienteTotalRespuestaDetalle);
+                            respuesta.setValorPagadoEps(valorTotalPagadoEPS);
+                            respuesta.setValorAceptadoIps(valorTotalAceptadoIPS);
                             getCmGlosaRespuestaRemoto().actualizar(respuesta);
                             //actualizo pendiente actual CMFACTURAS
                             actualizarValorPendienteActualFactura(cmFactura, respuesta, bean);
