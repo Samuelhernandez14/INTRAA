@@ -186,6 +186,7 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                             respuesta.setEstadoSincronizacion(CmGlosaRespuesta.ESTADO_SINCRONIZACION_CREADA);
                             bean.auditoriaGuardar(respuesta);
                             int idRespuestaGlosa = getCmGlosaRespuestaRemoto().insertar(respuesta);
+                            respuesta.setId(idRespuestaGlosa);
 
                             CmGlosaRespuestaDetalle respuestaDetalle = new CmGlosaRespuestaDetalle();
                             respuestaDetalle.setPorcentajePagadoEps(bean.getCmConciliacion().getPorcentajePagadoEps());
