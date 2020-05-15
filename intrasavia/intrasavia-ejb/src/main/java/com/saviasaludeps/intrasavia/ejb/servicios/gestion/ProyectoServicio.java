@@ -259,16 +259,6 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
     public List<Proyecto> consultarTodos(int empresaId, Integer usuarioId) throws Exception {
         List<Proyecto> listResult = new ArrayList();
         try {
-            /*
-            String strQuery = "SELECT distinct p FROM GpTareas t "
-                    + "RIGHT JOIN t.proyectosId p "
-                    + "WHERE p.empresasId.id = :empresa_id ";
-            if (usuarioId != null) {
-                strQuery += "AND (p.personasId.usuariosId.id = :usuario_id "
-                        + "AND t IS NULL) ";
-            }
-            */
-            
             String strQuery = "FROM GpProyectos p "
                     + "WHERE p.empresasId.id = :empresa_id ";
             if (usuarioId != null) {
@@ -293,30 +283,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                 }
                 listResult.add(obj);
             }
-            /*
-            if (usuarioId != null) {
-                strQuery = "SELECT distinct p FROM GpTareas t "
-                        + "RIGHT JOIN t.proyectosId p "
-                        + "WHERE p.empresasId.id = :empresa_id ";
-                strQuery += "AND (p.personasId.usuariosId.id = :usuario_id "
-                        + "OR t.personasId.usuariosId.id = :usuario_id) ";
-                strQuery += "ORDER BY p.nombre ASC";
-                query = getEntityManager().createQuery(strQuery);
-                query.setParameter("empresa_id", empresaId);
-                query.setParameter("usuario_id", usuarioId);
-                list = query.getResultList();
-                for (Proyectos per : list) {
-                    Proyecto obj = castEntidadNegocio(per);
-                    try {
-                        if (!Objects.equals(per.getPersonasId().getUsuariosId().getId(), usuarioId)) {
-                            obj.setNombre(per.getNombre());
-                        }
-                    } catch (Exception e) {
-                        obj.setNombre("- " + per.getNombre());
-                    }
-                    listResult.add(obj);
-                }
-            }*/
+            
         } catch (NoResultException e) {
             listResult = new ArrayList();
         } catch (Exception e) {

@@ -54,7 +54,7 @@
                         <h:outputText value="#{obj.agrupadorPadre.nombre}"/>
                     </p:column>
                     
-                    <p:column headerText="F.H. Crea" sortBy="#{obj.fechaHoraCrea}">                        
+                    <p:column headerText="F.H. Crea" sortBy="#{obj.fechaHoraCrea}" style="width: 125px;text-align: center;">                        
                         <h:outputText value="#{obj.fechaHoraCrea}">
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
                         </h:outputText>
@@ -111,7 +111,7 @@
                                 <p:outputLabel value="Descripción"/>
                             </p:column>
                             <p:column colspan="3">
-                                  <p:inputTextarea disabled="true" label="Observaciones" value="#{agrupadorBean.objeto.descripcion}"  rows="6"  style="width: 100%"/>
+                                  <p:outputLabel value="#{agrupadorBean.objeto.descripcion}"  style="width: 100%"/>
                             </p:column>                            
                         </p:row>
 
