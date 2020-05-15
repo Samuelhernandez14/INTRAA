@@ -2096,6 +2096,8 @@ public class AfiliadosBean extends Url {
 //        }
         getAfiliadosServicio().Accion(this);
         if (!super.isError()) {
+            // se adiciona esta opción para validar que actualice la lista de afiliados.
+            RequestContext.getCurrentInstance().update("frmAfiliados");
             RequestContext.getCurrentInstance().execute("PF('dialogoCrearAdjunto').hide();");
         }
         procesoFinal();
