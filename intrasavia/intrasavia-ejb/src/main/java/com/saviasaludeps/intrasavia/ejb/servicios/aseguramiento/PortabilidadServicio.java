@@ -355,6 +355,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         obj.setPeriodoFinal(per.getPeriodoFinal());
         if (per.getUbicacionesId() != null) {
             obj.setUbicacion(new Ubicacion(per.getUbicacionesId().getId()));
+            obj.getUbicacion().setNombre(per.getUbicacionesId().getNombre());
         }
         obj.setDireccion(per.getDireccion());
         obj.setTelefonoContacto(per.getTelefonoContacto());
