@@ -57,6 +57,10 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
         return (CmConciliacionRemoto) RemotoEJB.getEJBRemoto("CmConciliacionServicio", CmConciliacionRemoto.class.getName());
     }
     
+    public static final int TIPO_CONCILIACION_INDIVIDUAL = 1;
+    
+    public static final int TIPO_CONCILIACION_MASIVA = 2;
+    
     @Override
     public void Accion(CmFacturaConciliacionBean bean) {
         if (super.ValidarSesion(bean)) {
@@ -200,7 +204,7 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                                     
                                     //se calculan y asignan valores para CMGLOSA_RESPUESTA_DETALLE
                                     //(valor pagadoEps, valor aceptado Ips, valorPagado, valor pendiente)
-                                    calcularPorcentajesRespuestaDetalle(detalle, respuestaDetalle);
+                                    calcularPorcentajesRespuestaDetalle(detalle, respuestaDetalle, TIPO_CONCILIACION_MASIVA);
 
                                     valorPagadoTotalRespuestaDetalle = valorPagadoTotalRespuestaDetalle.
                                             add(respuestaDetalle.getValorPagado()).
@@ -296,7 +300,7 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                         respuestaDetalle.setObservacion(observacionGlosa);
                         //se calculan y asignan valores para CMGLOSA_RESPUESTA_DETALLE
                         //(valorPagado, valor pendiente)
-                        calcularPorcentajesRespuestaDetalle(detalle, respuestaDetalle);
+                        calcularPorcentajesRespuestaDetalle(detalle, respuestaDetalle, TIPO_CONCILIACION_INDIVIDUAL);
 
                         valorPagadoTotalRespuestaDetalle = valorPagadoTotalRespuestaDetalle.
                                 add(respuestaDetalle.getValorPagado()).
@@ -427,17 +431,30 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
             getCmDetalleRemoto().actualizar(detalle);
      }
 
-    private void calcularPorcentajesRespuestaDetalle(CmDetalle detalle, CmGlosaRespuestaDetalle respuestaDetalle){
+    private void calcularPorcentajesRespuestaDetalle(CmDetalle detalle, CmGlosaRespuestaDetalle respuestaDetalle, int tipoConciliacion){
 
-        BigDecimal porcentajePagadoEPS =  respuestaDetalle.getPorcentajePagadoEps();
-        BigDecimal porcentajeAceptadoIPS =  respuestaDetalle.getPorcentajeAceptadoIps();
         //MathContext mc  = new MathContext(4);
         BigDecimal valorPendientePagoDetalle = detalle.getValorPendienteActual() == null ? 
                                          new BigDecimal("0") : detalle.getValorPendienteActual() ;
         
-        respuestaDetalle.setValorPagadoEps  ( new BigDecimal(BigInteger.ZERO));
-        respuestaDetalle.setValorAceptadoIps( new BigDecimal(BigInteger.ZERO));
+        BigDecimal porcentajePagadoEPS = new BigDecimal(BigInteger.ZERO);
+        BigDecimal porcentajeAceptadoIPS = new BigDecimal(BigInteger.ZERO);
+        respuestaDetalle.setValorPagadoEps(new BigDecimal(BigInteger.ZERO));
+        respuestaDetalle.setValorAceptadoIps(new BigDecimal(BigInteger.ZERO));
 
+        if (TIPO_CONCILIACION_INDIVIDUAL == tipoConciliacion) {
+            porcentajeAceptadoIPS = detalle.getPorcentajeAceptadoIPS();
+            porcentajePagadoEPS  = detalle.getPorcentajePagadoEPS();
+        }
+
+        if (TIPO_CONCILIACION_MASIVA == tipoConciliacion) {
+            porcentajePagadoEPS = respuestaDetalle.getPorcentajePagadoEps();
+            porcentajeAceptadoIPS = respuestaDetalle.getPorcentajeAceptadoIps();
+        }
+        
+        respuestaDetalle.setPorcentajeAceptadoIps(porcentajeAceptadoIPS);
+        respuestaDetalle.setPorcentajePagadoEps(porcentajePagadoEPS);
+        
         //se calcula porcentaje(ips,eps)  con base al valor pendiente de cada detalle
         if( porcentajePagadoEPS != null ){
             BigDecimal promedio = porcentajePagadoEPS.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
