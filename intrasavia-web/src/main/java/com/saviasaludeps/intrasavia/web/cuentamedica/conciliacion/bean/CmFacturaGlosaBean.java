@@ -1089,12 +1089,12 @@ public final class CmFacturaGlosaBean extends Url {
     
     
     
-    public StreamedContent generarReporte(Integer id) {
+    public StreamedContent generarReporteRespuestaGlosa(Integer id) {
         StreamedContent streamedContent2 = null;
-        /*
+        
         try {
             getReporteRespuestaGlosa().setId(id);
-            super.setAccion(ACCION_ADICIONAL_1);
+            super.setAccion(ACCION_ADICIONAL_3);
             getCmFacturaGlosaServicio().Accion(this);
             if(getReporteRespuestaGlosa().getId() != null){
                 listaReporteRespuestaGlosa = new ArrayList();
@@ -1122,9 +1122,7 @@ public final class CmFacturaGlosaBean extends Url {
             this.addError("Error Reporte: "+ ex.toString() + ex.getMessage());
             System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
             generarMensajes();
-        }*/
-        addMensaje("El reporte no se pudo generar");
-        generarMensajes();
+        }
         return streamedContent2;
     }
     

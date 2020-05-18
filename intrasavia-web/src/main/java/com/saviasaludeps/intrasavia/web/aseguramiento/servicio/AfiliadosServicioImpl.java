@@ -830,7 +830,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             reporte = getAfiliadoRemoto().reporteAfiliacion(bean.getReporteAfiliacion().getId());
             bean.setReporteAfiliacion(reporte);
         } catch (Exception ex) {
-            Logger.getLogger(AfiliadosServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+            bean.addError(ex.getMessage());
         }
     }
 
