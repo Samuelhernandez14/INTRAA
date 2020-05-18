@@ -401,6 +401,9 @@
                                          <h:outputText value="Acciones"/>
                                      </f:facet>
                                      <p:commandButton title="Ver servicios glosados" actionListener="#{cmFacturaGlosaBean.verRespuestaDestallesGlosa(obj.id)}" icon="ui-icon-search"/>
+                                     <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional3}" title="Generar Reporte respuesta glosas" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-document">
+                                        <p:fileDownload value="#{cmFacturaGlosaBean.generarReporteRespuestaGlosa(obj.id)}" />
+                                    </p:commandButton>
                                  </p:column>
                                  <p:column  headerText="Id respuesta" sortBy="#{obj.id}">
                                      <h:outputText value="#{obj.id}" title="#{obj.id}"/>

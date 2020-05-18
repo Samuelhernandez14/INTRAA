@@ -11,9 +11,13 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteRespuestaGlosa;
 
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFacturaGlosaServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_3;
+import java.io.ByteArrayInputStream;
+import java.io.InputStream;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.math.RoundingMode;
@@ -21,14 +25,21 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JRParameter;
+import net.sf.jasperreports.engine.JasperRunManager;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.primefaces.context.RequestContext;
 import org.primefaces.event.RowEditEvent;
+import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
+import org.primefaces.model.StreamedContent;
 
 /**
  *
@@ -73,6 +84,10 @@ public final class CmFacturaGlosaBean extends Url {
   
     private String mensaje;
     private String mensajeFaceGeneral;
+    
+    //Variables para el reporte glosas
+    private ReporteRespuestaGlosa reporteRespuestaGlosa;
+    private List<ReporteRespuestaGlosa> listaReporteRespuestaGlosa;
 
     public CmFacturaGlosaBean() {
         this.objeto = new CmFactura();
@@ -1055,4 +1070,60 @@ public final class CmFacturaGlosaBean extends Url {
         }
         return color;
     }
+
+    public ReporteRespuestaGlosa getReporteRespuestaGlosa() {
+        return reporteRespuestaGlosa;
+    }
+
+    public void setReporteRespuestaGlosa(ReporteRespuestaGlosa reporteRespuestaGlosa) {
+        this.reporteRespuestaGlosa = reporteRespuestaGlosa;
+    }
+
+    public List<ReporteRespuestaGlosa> getListaReporteRespuestaGlosa() {
+        return listaReporteRespuestaGlosa;
+    }
+
+    public void setListaReporteRespuestaGlosa(List<ReporteRespuestaGlosa> listaReporteRespuestaGlosa) {
+        this.listaReporteRespuestaGlosa = listaReporteRespuestaGlosa;
+    }
+    
+    
+    
+    public StreamedContent generarReporteRespuestaGlosa(Integer id) {
+        StreamedContent streamedContent2 = null;
+        
+        try {
+            getReporteRespuestaGlosa().setId(id);
+            super.setAccion(ACCION_ADICIONAL_3);
+            getCmFacturaGlosaServicio().Accion(this);
+            if(getReporteRespuestaGlosa().getId() != null){
+                listaReporteRespuestaGlosa = new ArrayList();
+                listaReporteRespuestaGlosa.add(getReporteRespuestaGlosa());
+
+                //Estrucutra de JasperReport
+                InputStream is = getClass().getResourceAsStream("/reportes/certificado_portabilidad.jasper");
+                JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReporteRespuestaGlosa);
+
+                Map parameters = new HashMap();
+                parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO"));
+
+                byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, beanColDataSource);
+                InputStream stream = new ByteArrayInputStream(bytes);
+                stream.mark(0); //remember to this position!
+                streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");
+            }else{
+                this.addError("Error no hay datos para generar el formulario");
+                generarMensajes();
+            }
+            
+
+        } catch (JRException ex) {
+            streamedContent2 = null;
+            this.addError("Error Reporte: "+ ex.toString() + ex.getMessage());
+            System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
+            generarMensajes();
+        }
+        return streamedContent2;
+    }
+    
 }

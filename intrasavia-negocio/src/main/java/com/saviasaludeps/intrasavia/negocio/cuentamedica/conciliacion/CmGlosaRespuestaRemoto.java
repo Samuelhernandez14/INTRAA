@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion;
 
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteRespuestaGlosa;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import java.util.List;
 
@@ -62,5 +63,5 @@ public interface CmGlosaRespuestaRemoto {
      */
     CmGlosaRespuesta eliminar(int id) throws Exception;
 
-      
+   ReporteRespuestaGlosa reporteRespuestaGlosa(int id);
 }
