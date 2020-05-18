@@ -315,7 +315,14 @@
                                     <p:outputLabel value="#{afiliadosBean.getTipoAfiliado(afiliadosBean.objeto.tipoBeneficiario)}" />
                                 </p:column>
                             </p:row>
-
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Parentesco"  />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{afiliadosBean.getParentescoCotizante(afiliadosBean.objeto.parentescoCotizante)}" />
+                                </p:column>
+                            </p:row>
                             <!--  validar que este se indica que se debe mostrar si el tipo afiliado es Beneficiario -->
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
@@ -819,7 +826,7 @@
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItem itemLabel="Beneficiario" itemValue="102" />
                                         <f:selectItem itemLabel="Cabeza de Hogar" itemValue="103" />
-                                        <p:ajax event="itemSelect" listener="#{afiliadosBean.marcarBeneficiario()}" update="panelCrear7"/>
+                                        <p:ajax event="itemSelect" listener="#{afiliadosBean.marcarBeneficiario()}" update="panelCrear7,parentezco"/>
                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>
@@ -828,7 +835,7 @@
                                     <p:outputLabel value="Parentezco" for="parentezco" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="parentezco" label="Parentezco" required="false" value="#{afiliadosBean.objeto.parentescoCotizante}" 
+                                    <p:selectOneMenu id="parentezco" label="Parentezco" required="false" value="#{afiliadosBean.objeto.parentescoCotizante}" disabled="#{afiliadosBean.beneficiario}"
                                                      effect="fold" editable="fase" style="width: 170px;" >
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItem itemLabel="Cónyuge o compañero(a) permanente" itemValue="1" />
@@ -1403,12 +1410,11 @@
                                     <p:outputLabel value="Origen Afiliado" for="origenAfiliado" />
                                 </p:column>
                                 <p:column>
-                                    <!-- <p:selectOneMenu id="origenAfiliado" label="Origen Afiliado" required="true" value="# {afiliadosBean.objeto.maeOrigenAfiliado}" 
+                                    <p:selectOneMenu id="origenAfiliado" label="Origen Afiliado" required="true" value="#{afiliadosBean.objeto.maeOrigenAfiliado}" 
                                                      effect="fold" editable="fase" style="width: 170px;" requiredMessage="Origen Afiliado : Este campo es obligatorio.">
-                                        <f:selectItem itemLabel=" -  -  " itemValue="# {null}" noSelectionOption="true" />
-                                        <f:selectItems value="# {afiliadosBean.listaOrigenAfiliado}" var="TIPO_ORIGENAF" itemValue="# {TIPO_ORIGENAF.id}" itemLabel="# {TIPO_ORIGENAF.nombre}" itemDescription="# {TIPO_ORIGENAF.descripcion}" />
-                                    </p:selectOneMenu> -->
-                                    <p:outputLabel id="origenAfiliado" value="#{afiliadosBean.getOrigenAfiliado(afiliadosBean.objeto.maeOrigenAfiliado)}" style="width: 170px;" />
+                                        <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{afiliadosBean.listaOrigenAfiliado}" var="TIPO_ORIGENAF" itemValue="#{TIPO_ORIGENAF.id}" itemLabel="#{TIPO_ORIGENAF.nombre}" itemDescription="#{TIPO_ORIGENAF.descripcion}" />
+                                    </p:selectOneMenu>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Tipo Afiliado" for="tipoAfiliado" />
@@ -1419,7 +1425,7 @@
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItem itemLabel="Beneficiario" itemValue="102" />
                                         <f:selectItem itemLabel="Cabeza de Hogar" itemValue="103" />
-                                        <p:ajax event="itemSelect" listener="#{afiliadosBean.marcarBeneficiario()}" update="panelEditar3"/>
+                                        <p:ajax event="itemSelect" listener="#{afiliadosBean.marcarBeneficiario()}" update="panelEditar3,parentezco"/>
                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>
@@ -1428,7 +1434,7 @@
                                     <p:outputLabel value="Parentezco" for="parentezco" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="parentezco" label="Parentezco" required="false" value="#{afiliadosBean.objeto.parentescoCotizante}" 
+                                    <p:selectOneMenu id="parentezco" label="Parentezco" required="false" value="#{afiliadosBean.objeto.parentescoCotizante}" disabled="#{afiliadosBean.beneficiario}"
                                                      effect="fold" editable="fase" style="width: 170px;" >
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItem itemLabel="Cónyuge o compañero(a) permanente" itemValue="1" />

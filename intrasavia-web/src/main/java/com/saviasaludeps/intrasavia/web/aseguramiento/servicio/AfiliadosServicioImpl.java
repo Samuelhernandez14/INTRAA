@@ -205,6 +205,12 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             // sección validaciones
             if (!bean.isAfiliadoExistente()) {
                 
+                mensaje = bean.validarEnvioSMS();
+                mostrarMensajeErrorPantalla(bean, mensaje);
+
+                mensaje = bean.validarEnvioEmail();
+                mostrarMensajeErrorPantalla(bean, mensaje);
+                
                 mensaje = bean.validarFechaAfiliacionEPS();
                 mostrarMensajeErrorPantalla(bean, mensaje);
                 
@@ -314,6 +320,15 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             mostrarMensajeErrorPantalla(bean, mensaje);
             
             mensaje = validarAfiliadoExistenteDatosBasicosEditar(bean);
+            mostrarMensajeErrorPantalla(bean, mensaje);
+            
+            mensaje = bean.validarEnvioSMS();
+            mostrarMensajeErrorPantalla(bean, mensaje);
+                
+            mensaje = bean.validarEnvioEmail();
+            mostrarMensajeErrorPantalla(bean, mensaje);
+            
+            mensaje = bean.validarOrigenAfiliadoCausaNovedad();
             mostrarMensajeErrorPantalla(bean, mensaje);
             
             mensaje = bean.validarCategoriaIBC();
@@ -529,7 +544,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         if (bean.getObjeto() != null) {
             try {
                 afiliadoResultado = getAfiliadoRemoto().consultar(bean.getObjeto().getMaeTipoDocumentoCf(), bean.getObjeto().getNumeroDocumentoCf());
-                if (afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0
+                if (  afiliadoResultado != null && afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0
                         && bean.getValorEstadoAfiliacion(afiliadoResultado.getMaeEstadoAfiliacion()).equals(AfiliadosBean.ESTADO_AFILIACION_ACTIVO)) {
                     //se encontró un afiliado
                     bean.setMensajeAfiliadoCFExistente("");
@@ -569,6 +584,10 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                 case AfiliadosBean.ESTADO_AFILIACION_SUSPENDIDO:
                     bean.setListaCausaNovedad(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_SUSPENSION));
                     bean.setHashCausaNovedad(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_SUSPENSION));
+                    break;
+                case AfiliadosBean.ESTADO_AFILIACION_PENDIENTE_SOPORTE:
+                    bean.setListaCausaNovedad(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_PENDIENTE_SOPORTE));
+                    bean.setHashCausaNovedad(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_PENDIENTE_SOPORTE));
                     break;
                 default:
                     bean.setListaCausaNovedad(new ArrayList<>());
@@ -617,7 +636,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                 break;
                 case AfiliadosBean.ESTADO_AFILIACION_RETIRADO:
                     listaEstadosActualizados.add(bean.getHashValorEstadosAfiliacion().get(AfiliadosBean.ESTADO_AFILIACION_RETIRADO));
-                    listaEstadosActualizados.add(bean.getHashValorEstadosAfiliacion().get(AfiliadosBean.ESTADO_AFILIACION_ACTIVO));
+                    listaEstadosActualizados.add(bean.getHashValorEstadosAfiliacion().get(AfiliadosBean.ESTADO_AFILIACION_PENDIENTE_SOPORTE));
                     listaEstadosActualizados.add(bean.getHashValorEstadosAfiliacion().get(AfiliadosBean.ESTADO_AFILIACION_FALLECIDO));
                     // se adiciona la lista a la nueva lista de maestros
                     bean.setListaEstadosAfiliacion(listaEstadosActualizados);
