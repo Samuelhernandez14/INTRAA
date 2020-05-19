@@ -355,6 +355,13 @@ public class ContratoBean extends Url {
     }
     
     public void guardarAdjunto() {
+        
+        if (getArchivoOrigen() == null) {
+            addError("Debe seleccionar el archivo y subirlo antes de guardar");
+            generarMensajes();
+            return;
+        }
+        
         super.setAccion(Url.ACCION_ADICIONAL_1);
         super.setDoAccion(Url.ACCION_GUARDAR);
         getContratoServicio().Accion(this);
