@@ -688,8 +688,11 @@ public class AfiliadosBean extends Url {
                 + retornarCadena(this.objeto.getDireccionNro())
                 + retornarCadena(this.objeto.getDireccionOrd1())
                 + retornarCadena(this.objeto.getDireccionOrientacion())
+                + "# "
                 + retornarCadena(this.objeto.getDireccionPlaca1())
                 + retornarCadena(this.objeto.getDireccionOrd2())
+                + retornarCadena(this.objeto.getDireccionOrientacion2())
+                + "- "
                 + retornarCadena(this.objeto.getDireccionPlaca2())
                 + retornarCadena(this.objeto.getDireccionDescripcion());
         this.objeto.setDireccionResidencia(direccionCompleta);
@@ -1945,7 +1948,7 @@ public class AfiliadosBean extends Url {
             mensaje = "";
         }else if (this.objeto.getMaeCausaNovedad() != 0 &&
                 hashCausaNovedad.get(this.objeto.getMaeCausaNovedad()).getNombre().equals("INGRESO CAMBIO MPIO VIENE DE OTRA EPSS")) {
-            mensaje = "Se debe seleccionar el origen "+ hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliado()).getNombre() +" para la Causa Novedad seleccionada";
+            mensaje = "Se debe seleccionar el origen Traslado de otra EPS para la Causa Novedad seleccionada";
         }
         return mensaje;
     }
@@ -1980,6 +1983,26 @@ public class AfiliadosBean extends Url {
             mensaje = "";
         }else if (this.objeto.getAutorizaEnvioSms()) {
             mensaje = "Si se selecciona Autorizo Envio Email, debe ingresarse un Email";
+        }
+        return mensaje;
+    }
+    
+    /**
+     * Función para validar que cuando se edita un registro en estado ‘Suspendido (Contributivo)’ solo 
+     * debe registrar cuando el usuario se encuentra en régimen contributivo.
+     * @return 
+     */
+    public String validarRegimenEstadoAfiliacion() {
+        String mensaje = "";
+        if( this.objeto.getRegimen().equals(REGIMEN_CONTRIBUTIVO) &&
+                this.objeto.getMaeEstadoAfiliacion() != 0 &&
+                hashEstadosAfiliacion.get(this.objeto.getMaeEstadoAfiliacion()).getValor().equals(ESTADO_AFILIACION_SUSPENDIDO)
+                ) {
+            mensaje = "";
+        }else if (this.objeto.getMaeEstadoAfiliacion() != 0 &&
+                hashEstadosAfiliacion.get(this.objeto.getMaeEstadoAfiliacion()).getValor().equals(ESTADO_AFILIACION_SUSPENDIDO)) {
+            mensaje = "Para el estado de afiliación "+ hashEstadosAfiliacion.get(this.objeto.getMaeEstadoAfiliacion()).getNombre()
+                    +" el Regimen del afiliado debe ser Contributivo";
         }
         return mensaje;
     }
