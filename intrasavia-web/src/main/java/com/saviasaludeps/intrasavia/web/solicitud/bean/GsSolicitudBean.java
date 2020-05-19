@@ -240,23 +240,24 @@ public final class GsSolicitudBean extends Url {
     }
 
     public void crearGestion() {
-        int activarGestion = 0;
-        if (objeto.getListaGsGestiones() != null) {
-            for (GsGestion gs : objeto.getListaGsGestiones()) {
-                if (gs.getEstado() == GsGestion.ESTADO_EN_TRAMITE
-                        || gs.getEstado() == GsGestion.ESTADO_NO_TRAMITADO) {
-                    activarGestion = 1;
-                }
-            }
-        }
-        if (activarGestion != 0) {
-            this.addError("La solicitud ya finalizo su gestión");
-        } else {
-            gsGestion = new GsGestion();
-            listaMensajes = new ArrayList();
-            super.setAccion(ACCION_ADICIONAL_2);
-            super.setDoAccion(ACCION_CREAR);
-            getGsSolicitudServicio().Accion(this);
+//        int activarGestion = 0;
+//        if (objeto.getListaGsGestiones() != null) {
+//            for (GsGestion gs : objeto.getListaGsGestiones()) {
+//                if (gs.getEstado() == GsGestion.ESTADO_RESUELTO
+//                        || gs.getEstado() == GsGestion.ESTADO_NO_TRAMITADO) {
+//                    activarGestion = 1;
+//                }
+//            }
+//        }
+//        if (activarGestion != 0) {
+//            this.addError("La solicitud ya finalizo su gestión");
+//        } else {
+        gsGestion = new GsGestion();
+        listaMensajes = new ArrayList();
+        super.setAccion(ACCION_ADICIONAL_2);
+        super.setDoAccion(ACCION_CREAR);
+        getGsSolicitudServicio().Accion(this);
+        if (!isError()) {
             RequestContext.getCurrentInstance().reset("frmCrearGestion");
             RequestContext.getCurrentInstance().update("frmCrearGestion");
             RequestContext.getCurrentInstance().execute("PF('dialogoCrearGestion').show()");
@@ -428,14 +429,14 @@ public final class GsSolicitudBean extends Url {
 
     public void cargarMensajes() {
         listaMensajes = new ArrayList();
-        if (getGsGestion().getEstado() == GsGestion.ESTADO_EN_TRAMITE
+        if (getGsGestion().getEstado() == GsGestion.ESTADO_RESUELTO
                 || getGsGestion().getEstado() == GsGestion.ESTADO_NO_TRAMITADO) {
             listaMensajes = getGsSolicitudServicio().consultarMenajesPorTipoEstado(getObjeto().getTipo(), getGsGestion().getEstado());
         }
     }
 
     public boolean isObligatorioPorCierre() {
-        return getGsGestion().getEstado() == GsGestion.ESTADO_EN_TRAMITE
+        return getGsGestion().getEstado() == GsGestion.ESTADO_RESUELTO
                 || getGsGestion().getEstado() == GsGestion.ESTADO_NO_TRAMITADO;
     }
 

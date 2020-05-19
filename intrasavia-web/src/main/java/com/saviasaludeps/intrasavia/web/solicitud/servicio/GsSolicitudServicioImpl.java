@@ -58,7 +58,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
     private UbicacionRemoto getUbicacionRemoto() throws Exception {
         return (UbicacionRemoto) RemotoEJB.getEJBRemoto("UbicacionServicio", UbicacionRemoto.class.getName());
     }
-    
+
     private UsuarioRemoto getUsuarioRemoto() throws Exception {
         return (UsuarioRemoto) RemotoEJB.getEJBRemoto("UsuarioServicio", UsuarioRemoto.class.getName());
     }
@@ -219,6 +219,11 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
 
     private void gestionCrear(GsSolicitudBean bean) {
         try {
+//            bean.setObjeto(getGsSolicitudRemoto().consultar(bean.getObjeto().getId()));
+            if (bean.getObjeto().getEstado() == GsSolicitud.ESTADO_RESUELTO
+                    || bean.getObjeto().getEstado() == GsSolicitud.ESTADO_NO_TRAMITADO) {
+                bean.addError("La solicitud ya finalizo su gestión");
+            }
             bean.setGsGestion(new GsGestion());
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -231,7 +236,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
             bean.getGsGestion().setUsuario(bean.getConexion().getUsuario());
             bean.getGsGestion().setGsSolicitud(new GsSolicitud(bean.getObjeto().getId()));
             bean.getGsGestion().setId(getGsGestionRemoto().insertar(bean.getGsGestion()));
-            if (bean.getGsGestion().getEstado() == GsGestion.ESTADO_EN_TRAMITE
+            if (bean.getGsGestion().getEstado() == GsGestion.ESTADO_RESUELTO
                     || bean.getGsGestion().getEstado() == GsGestion.ESTADO_NO_TRAMITADO) {
                 GsSolicitud solicitud = bean.getObjeto();
                 solicitud.setFechaHoraFinaliza(new Date());
