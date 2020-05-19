@@ -48,7 +48,7 @@ public class GsGestion extends Auditoria{
             case ESTADO_GESTION:
                 return "En Gestión";
             case ESTADO_EN_TRAMITE:
-                return "En Trámite";
+                return "Resuelto";
             case ESTADO_NO_TRAMITADO:
                 return "No Tramitado";
             case ESTADO_REASIGNADO:
