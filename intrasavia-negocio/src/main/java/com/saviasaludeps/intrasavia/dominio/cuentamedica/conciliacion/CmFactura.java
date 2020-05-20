@@ -47,8 +47,16 @@ public class CmFactura extends Auditoria {
     private boolean estadoRespuestaConciliada;
     private int  tipoRespuesta;
     private String tipoRespuestaStr;
+    private String observacion;
     
     public static final int ID_PRESTADOR_DEFECTO = 1;
+    public static final int TAMANIO_OBSERVACION = 20;
+    
+    public static final int TIPO_CALCULO_CONCILIACION_IND = 1;
+    public static final int TIPO_CALCULO_CONCILIACION_MAS = 2;
+    public static final int TIPO_CALCULO_CONCILIACION_CON = 3;
+     
+    private int tipoCalculoConciliacion;
     
     public CmFactura() {
     }
@@ -333,9 +341,31 @@ public class CmFactura extends Auditoria {
     public void setTipoRespuestaStr(String tipoRespuestaStr) {
         this.tipoRespuestaStr = tipoRespuestaStr;
     }
-    
-    
 
+    public String getObservacion() {
+        return observacion;
+    }
+
+    public void setObservacion(String observacion) {
+        this.observacion = observacion;
+    }
+    
+    public String getObservacionCorto() {
+        if (observacion != null && observacion.length() >= TAMANIO_OBSERVACION) {
+            return observacion.substring(0, TAMANIO_OBSERVACION) + "...   ";
+        } else {
+            return observacion;
+        } 
+    }
+
+    public int getTipoCalculoConciliacion() {
+        return tipoCalculoConciliacion;
+    }
+
+    public void setTipoCalculoConciliacion(int tipoCalculoConciliacion) {
+        this.tipoCalculoConciliacion = tipoCalculoConciliacion;
+    }
+    
     @Override
     public int hashCode() {
         int hash = 0;

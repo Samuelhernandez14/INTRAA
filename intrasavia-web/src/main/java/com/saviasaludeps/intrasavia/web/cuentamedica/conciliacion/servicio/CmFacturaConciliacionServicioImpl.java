@@ -141,10 +141,11 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
     
     private void guardarConciliacionMasiva(CmFacturaConciliacionBean bean) {
         try {
-           
                 CmConciliacion cmConciliacion = new CmConciliacion();
+                //calculo valor ips y eps para tabla conciliacion
+                calcularValoresConciliacion( bean.getCmConciliacion(), cmConciliacion );
                 cmConciliacion.setValorPagadoEps(bean.getCmConciliacion().getValorPagadoEps());
-                cmConciliacion.setPorcentajePagadoEps(bean.getCmConciliacion().getPorcentajePagadoEps());
+                cmConciliacion.setValorAceptadoIps(bean.getCmConciliacion().getValorAceptadoIps());
                 //Tomamos el primer prestador y asignamos a conciliacion
                 int idPrestador = (bean.getRegistrosFacturaSelected() != null
                         && !bean.getRegistrosFacturaSelected().isEmpty())
@@ -156,7 +157,7 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                           bean.getCmConciliacion().getObservacion().equals("") ? " "
                         : bean.getCmConciliacion().getObservacion();
                 cmConciliacion.setObservacion(observacionConciliacion);
-                
+             
                 int idConciliacion = getCmConciliacionRemoto().insertar(cmConciliacion);
 
                 for (CmFactura cmFactura : bean.getRegistrosFacturaSelected()) {
@@ -166,13 +167,15 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
 
                         List<CmDetalle> detallesPorFactura = listarDetallesSinPaginar(bean, cmFactura.getId());
 
-                        if (cmFactura.getValorPendienteActual().compareTo(new BigDecimal(BigInteger.ZERO)) > 0
-                                && !detallesPorFactura.isEmpty()) {
+                        if ( !detallesPorFactura.isEmpty() ) {
                             BigDecimal valorPendienteTotalRespuestaDetalle = new BigDecimal("0");
                             BigDecimal valorPagadoTotalRespuestaDetalle = new BigDecimal("0");
                             BigDecimal valorFacturadoTotalRespuestaDetalle = new BigDecimal("0");
                             BigDecimal valorTotalPagadoEPS   = new BigDecimal("0");
                             BigDecimal valorTotalAceptadoIPS = new BigDecimal("0");
+                            String observacionFactura = cmFactura.getObservacion() == null ||
+                                                  cmFactura.getObservacion().equals("") ? " " :
+                                                  cmFactura.getObservacion();
 
                             CmGlosaRespuesta respuesta = new CmGlosaRespuesta();
                             respuesta.setCmFactura(new CmFactura(cmFactura.getId()));
@@ -191,9 +194,9 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                             respuesta.setId(idRespuestaGlosa);
 
                             CmGlosaRespuestaDetalle respuestaDetalle = new CmGlosaRespuestaDetalle();
-                            respuestaDetalle.setPorcentajePagadoEps(bean.getCmConciliacion().getPorcentajePagadoEps());
-                            respuestaDetalle.setPorcentajeAceptadoIps(bean.getCmConciliacion().getPorcentajeAceptadoIps());
-                            respuestaDetalle.setObservacion(observacionConciliacion);
+                            respuestaDetalle.setPorcentajePagadoEps(cmFactura.getPorcentajePagadoEPS());
+                            respuestaDetalle.setPorcentajeAceptadoIps(cmFactura.getPorcentajeAceptadoIPS());
+                            respuestaDetalle.setObservacion(observacionFactura);
 
                             for (CmDetalle detalle : detallesPorFactura) {
 
@@ -528,6 +531,30 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
+    }
+    
+    private void calcularValoresConciliacion(CmConciliacion conciliacionIn, CmConciliacion conciliacionOut ){
+    
+        BigDecimal procentajeCalculadoIPS = new BigDecimal("0");
+        BigDecimal procentajeCalculadoEPS = new BigDecimal("0");
+        BigDecimal promedioIPS;
+        BigDecimal promedioEPS;
+        BigDecimal valorLimite = conciliacionIn.getValorFacturasPendienteActualPrecalculado();
+        BigDecimal valorPropuestoIPS = conciliacionIn.getValorAceptadoIps();
+        BigDecimal valorPropuestoEPS = conciliacionIn.getValorPagadoEps();
+        
+        if (valorPropuestoIPS.compareTo(new BigDecimal("0")) > 0) {
+            promedioIPS = valorPropuestoIPS.divide(valorLimite, 4, RoundingMode.CEILING);
+            procentajeCalculadoIPS = promedioIPS.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
+        }
+        
+        if (valorPropuestoEPS.compareTo(new BigDecimal("0")) > 0) {
+            promedioEPS = valorPropuestoEPS.divide(valorLimite, 4, RoundingMode.CEILING);
+            procentajeCalculadoEPS = promedioEPS.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
+        }
+         
+        conciliacionOut.setPorcentajeAceptadoIps(procentajeCalculadoIPS);
+        conciliacionOut.setPorcentajePagadoEps(procentajeCalculadoEPS);
     }
 
 }

@@ -778,11 +778,17 @@ public final class CmFacturaGlosaBean extends Url {
         BigDecimal valorIPS = detalle.getValorAceptadoIPS() == null ? new BigDecimal("0") : detalle.getValorAceptadoIPS();
         BigDecimal valorEPS = detalle.getValorPagadoEPS() == null ? new BigDecimal("0") : detalle.getValorPagadoEPS();
         
+        
+        BigDecimal valorBaseComparacion = detalle.getValorPendienteActual();
+        valorBaseComparacion  = valorBaseComparacion == null ? new BigDecimal("0") :
+                                valorBaseComparacion.setScale(2, RoundingMode.HALF_UP);  
+
         BigDecimal valorSumaReponder  =  new BigDecimal("0");
         valorSumaReponder =  valorSumaReponder.add(valorIPS).
-                               add(valorEPS).setScale(4, RoundingMode.HALF_UP);     
-         if( valorSumaReponder.compareTo(detalle.getValorPendienteActual()) > 0 ){
-            this.addError("La sumatora de valor EPS e IPS no debe superar el valor pendiente actual.");
+                               add(valorEPS).setScale(2, RoundingMode.HALF_UP);  
+        
+         if( valorSumaReponder.compareTo(valorBaseComparacion) > 0 ){
+            this.addError("La sumatoria de valor EPS e IPS no debe superar el valor pendiente actual.");
             generarMensajes();
             detalle.setValorAceptadoIPS(null);
             detalle.setValorPagadoEPS(null);
@@ -945,9 +951,15 @@ public final class CmFacturaGlosaBean extends Url {
        }
        
     
+        BigDecimal valorBaseComparacion = respuestGlosa.getValorPendienteActualItemsSeleccionados();
+        valorBaseComparacion = valorBaseComparacion == null ? new BigDecimal("0") :
+                               valorBaseComparacion.setScale(2, RoundingMode.HALF_UP);  
+
         valorSumaReponder = valorSumaReponder.add(valorIPS).
-                add(valorEPS).setScale(4, RoundingMode.HALF_UP);
-        if (valorSumaReponder.compareTo( respuestGlosa.getValorPendienteActualItemsSeleccionados()) > 0 ) {
+                add(valorEPS).setScale(2, RoundingMode.HALF_UP);
+        
+        
+        if (valorSumaReponder.compareTo( valorBaseComparacion ) > 0 ) {
             this.addError("La sumatoria de los valores ingresados no debe superar el valor suma pendiente actual.");
         }
         

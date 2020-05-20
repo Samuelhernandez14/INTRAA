@@ -23,6 +23,9 @@ public class CmConciliacion extends Auditoria {
     private BigDecimal valorFacturasPrecalculado;
     private BigDecimal valorFacturasGlosaInicialPrecalculado;
     private BigDecimal valorFacturasPendienteActualPrecalculado;
+    private BigDecimal valorFacturasPendienteActualMasivo;
+    private BigDecimal valorFacturasPagadoEpsPrecalculado;
+    private BigDecimal valorFacturasAceptadoIpsPrecalculado;
     private int tipoEstadoRespuesta;
     private BigDecimal porcentajeAceptadoIps;
     private BigDecimal valorAceptadoIps;
@@ -133,6 +136,31 @@ public class CmConciliacion extends Auditoria {
         this.observacion = observacion;
     }
 
+    public BigDecimal getValorFacturasPagadoEpsPrecalculado() {
+        return valorFacturasPagadoEpsPrecalculado;
+    }
+
+    public void setValorFacturasPagadoEpsPrecalculado(BigDecimal valorFacturasPagadoEpsPrecalculado) {
+        this.valorFacturasPagadoEpsPrecalculado = valorFacturasPagadoEpsPrecalculado;
+    }
+
+    public BigDecimal getValorFacturasAceptadoIpsPrecalculado() {
+        return valorFacturasAceptadoIpsPrecalculado;
+    }
+
+    public void setValorFacturasAceptadoIpsPrecalculado(BigDecimal valorFacturasAceptadoIpsPrecalculado) {
+        this.valorFacturasAceptadoIpsPrecalculado = valorFacturasAceptadoIpsPrecalculado;
+    }
+
+    public BigDecimal getValorFacturasPendienteActualMasivo() {
+        return valorFacturasPendienteActualMasivo;
+    }
+
+    public void setValorFacturasPendienteActualMasivo(BigDecimal valorFacturasPendienteActualMasivo) {
+        this.valorFacturasPendienteActualMasivo = valorFacturasPendienteActualMasivo;
+    }
+    
+    
     @Override
     public String toString() {
         return "CmConciliacion{" + "id=" + id + ", cntPrestadores=" + cntPrestadores + ", cmGlosaRespuestas=" + cmGlosaRespuestas + ", valorFacturasPrecalculado=" + valorFacturasPrecalculado + ", valorFacturasGlosaInicialPrecalculado=" + valorFacturasGlosaInicialPrecalculado + ", valorFacturasPendienteActualPrecalculado=" + valorFacturasPendienteActualPrecalculado + ", tipoEstadoRespuesta=" + tipoEstadoRespuesta + ", porcentajeAceptadoIps=" + porcentajeAceptadoIps + ", valorAceptadoIps=" + valorAceptadoIps + ", porcentajePagadoEps=" + porcentajePagadoEps + ", valorPagadoEps=" + valorPagadoEps + ", observacion=" + observacion + '}';
