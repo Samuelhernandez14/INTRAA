@@ -528,11 +528,13 @@
                                              scrollable="true"
                                              scrollWidth="99%"
                                              scrollHeight="250"
+                                             editable="true"
                                              rowKey="#{obj.id}">
+                                <p:ajax event="rowEdit" listener="#{cmFacturaConciliacionBean.onRowEditFactura}" />
                                 <p:column  headerText="Id facura"  sortBy="#{obj.id}" filterBy="#{obj.id}">
                                   <h:outputText value="#{obj.id}" title="#{obj.id}"/>
-                              </p:column>
-                                <p:column  headerText="Prestador" sortBy="#{obj.cntPrestador.nombreRazonSocial}" filterBy="#{obj.ips}">
+                                </p:column>
+                                <p:column  headerText="Prestador" sortBy="#{obj.cntPrestador.nombreRazonSocial}" filterBy="#{obj.cntPrestador.nombreRazonSocial}">
                                         <h:outputText value="#{obj.cntPrestador.nombreRazonSocial}" title="#{obj.cntPrestador.nombreRazonSocial}"/>
                                     </p:column>
                                 <p:column  headerText="Nit" sortBy="#{obj.nit}" filterBy="#{obj.nit}">
@@ -559,7 +561,85 @@
                                         <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                     </h:outputText>
                                 </p:column>
+                                <p:column  headerText="Valor pagado EPS" sortBy="#{obj.valorPagadoEPS}">
+                                    <p:cellEditor>       
+                                        <f:facet name="output">
+                                           <h:outputText value="#{obj.valorPagadoEPS}" title="#{obj.valorPagadoEPS}">
+                                              <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
+                                          </h:outputText>
+                                        </f:facet>
+                                        <f:facet name="input">
+                                            <p:inputText  value="#{obj.valorPagadoEPS}" style="width:100%" onkeypress="if (event.keyCode === 13) { return false; }"
+                                                          validatorMessage="Ingreso solo números positivos"
+                                                          converterMessage="Ingrese números positivos y decimales separados por punto, hasta 4 decimales Ej:12.9876">
+                                               <f:validateLongRange minimum="0"  />  
+                                            </p:inputText>
+                                        </f:facet>
+                                    </p:cellEditor>
+                                </p:column>
+                                 <p:column  headerText="Porcentaje pagado EPS" sortBy="#{obj.porcentajePagadoEPS}">
+                                  <p:cellEditor id="nombreCell">       
+                                        <f:facet name="output">
+                                          <h:outputText value="#{obj.porcentajePagadoEPS}" title="#{obj.porcentajePagadoEPS}">
+                                                <f:convertNumber locale="es_CO" currencySymbol="%" type="currency" maxFractionDigits="2"/>
+                                            </h:outputText>
+                                        </f:facet>
+                                        <f:facet name="input">
+                                            <p:inputNumber minValue="0" decimalPlaces="2" value="#{obj.porcentajePagadoEPS}" maxValue="100" symbol="%" symbolPosition="s" onkeypress="if (event.keyCode === 13) { return false; }" ></p:inputNumber>
+                                        </f:facet>
+                                    </p:cellEditor>
+                                </p:column>
+                                 
+                                 <p:column  headerText="Valor aceptado IPS" sortBy="#{obj.valorAceptadoIPS}">
+                                    <p:cellEditor>       
+                                        <f:facet name="output">
+                                           <h:outputText value="#{obj.valorAceptadoIPS}" title="#{obj.valorAceptadoIPS}">
+                                               <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
+                                           </h:outputText>
+                                        </f:facet>
+                                        <f:facet name="input">
+                                            <p:inputText  value="#{obj.valorAceptadoIPS}" style="width:100%" 
+                                                          onkeypress="if (event.keyCode === 13) { return false; }"
+                                                          validatorMessage="Ingreso solo números positivos"
+                                                          converterMessage="Ingrese números positivos y decimales separados por punto, hasta 4 decimales Ej:12.9876">
+                                                    <f:validateLongRange minimum="0"  />   
+                                            </p:inputText>
+                                        </f:facet>
+                                    </p:cellEditor>
+                                </p:column>
+                
+                                 <p:column  headerText="Porcentaje aceptado IPS" sortBy="#{obj.porcentajeAceptadoIPS}">
+                                    <p:cellEditor>       
+                                        <f:facet name="output">
+                                            <h:outputText value="#{obj.porcentajeAceptadoIPS}" title="#{obj.porcentajeAceptadoIPS}">
+                                                <f:convertNumber locale="es_CO" currencySymbol="%" type="currency" maxFractionDigits="2"/>
+                                            </h:outputText>
+                                        </f:facet>
+                                        <f:facet name="input">
+                                             <p:inputNumber minValue="0" decimalPlaces="2" value="#{obj.porcentajeAceptadoIPS}" maxValue="100" symbol="%" symbolPosition="s" onkeypress="if (event.keyCode === 13) { return false; }"  >
+                                             </p:inputNumber>
+                                        </f:facet>
+                                    </p:cellEditor>
+                                 </p:column> 
+
+                                <p:column  headerText="Observación" sortBy="#{obj.observacion}">
+                                     <p:cellEditor>       
+                                        <f:facet name="output">
+                                            <h:outputText value="#{obj.observacionCorto}" title="#{obj.observacionCorto}"/> 
+                                        </f:facet>
+                                        <f:facet name="input">
+                                              <h:inputTextarea value="#{obj.observacion}"/>
+                                        </f:facet>
+                                    </p:cellEditor>
+                                </p:column>
+                               <p:column style="width:35px">
+                                    <p:rowEditor />
+                                </p:column>
                             </p:dataTable> 
+                            <h:panelGroup id="pBotonConciliarMasivo" style="display:block; text-align:center; margin-top: 10px;">
+                                <p:remoteCommand immediate="true" name="abrirVentanaResponderMasiva" action="#{cmFacturaConciliacionBean.verReponderConciliacionMasiva( )}" />
+                                <p:commandButton value="Conciliar Facturas" type="button" immediate="true" process="@form" onclick="abrirVentanaResponderMasiva()"  rendered="#{cmFacturaConciliacionBean.registrosFacturaSelected.size() > 0}"/>
+                            </h:panelGroup>
                         </p:panel>
                         
                         <p:panelGrid id="panelgNota" style="width:100%;margin:10px">
@@ -590,10 +670,36 @@
                                         </h:outputText>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Valor suma pendiente actual"  />
+                                        <p:outputLabel value="Valor suma pendiente actual total"  />
                                     </p:column>
                                     <p:column>
                                         <h:outputText value="#{cmFacturaConciliacionBean.cmConciliacion.valorFacturasPendienteActualPrecalculado}">
+                                            <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                        </h:outputText>
+                                    </p:column>
+                                </p:row>
+                                  <p:row>
+                                  <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Valor suma pagado EPS"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.cmConciliacion.valorFacturasPagadoEpsPrecalculado}">
+                                            <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                        </h:outputText>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Valor suma aceptado IPS"  />
+                                    </p:column>
+                                      <p:column>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.cmConciliacion.valorFacturasAceptadoIpsPrecalculado}">
+                                            <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
+                                        </h:outputText>
+                                    </p:column>
+                                        <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Valor suma pendiente actual masivo"  />
+                                    </p:column>
+                                      <p:column>
+                                          <h:outputText value="#{cmFacturaConciliacionBean.cmConciliacion.valorFacturasPendienteActualMasivo}">
                                             <f:convertNumber locale="es_CO" currencySymbol="$ " type="currency" maxFractionDigits="4"/>
                                         </h:outputText>
                                     </p:column>
@@ -640,20 +746,11 @@
                                     </p:column>
                                 </p:row>
                                 
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Estado" for="estadoRespuesta"  />
-                                    </p:column>
-                                    <p:column>
-                                        <p:selectOneMenu id="estadoRespuesta" value="#{cmFacturaConciliacionBean.cmConciliacion.tipoEstadoRespuesta}"  effect="fold" editable="false" style="width: 64px;" required="true" requiredMessage="Estado : Este campo es obligatorio." >
-                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                            <f:selectItem itemLabel="Conciliación" itemValue="3" />
-                                        </p:selectOneMenu>
-                                    </p:column>
+                                <p:row>                                 
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Observación" for="observacionRespuesta"  />
                                     </p:column>
-                                    <p:column>
+                                    <p:column colspan="3">
                                         <h:inputTextarea id="observacionRespuesta" value="#{cmFacturaConciliacionBean.cmConciliacion.observacion}" required="true" requiredMessage="Observación : Este campo es obligatorio." style="width: 100%;"/>
                                     </p:column>
                                 </p:row>
@@ -661,7 +758,7 @@
                                     <p:column colspan="4">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
                                             <p:commandButton value="Limpiar Datos"  actionListener="#{cmFacturaConciliacionBean.refrescarPantallaResponderConciliacion( )}"  immediate="true"/>
-                                            <p:commandButton value="Responder" process="@form" actionListener="#{cmFacturaConciliacionBean.responderConciliacionMasiva( )}" />
+                                            <p:commandButton value="Aplicar Porcentajes" process="@form" actionListener="#{cmFacturaConciliacionBean.aplicarCalculoGrupoFacturas( )}" />
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -983,7 +1080,7 @@
                                 </p:column>
                             </p:dataTable>
                             <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                <p:remoteCommand immediate="true" name="abrirVentanaResponder" action="#{cmFacturaConciliacionBean.verReponderGlosa( )}" />
+                                <p:remoteCommand immediate="true" name="abrirVentanaResponder" action="#{cmFacturaConciliacionBean.verReponderConciliacionIndividual( )}" />
                                 <p:commandButton type="button" value="Conciliar" process="@form" onclick="abrirVentanaResponder()" immediate="true"/>
                             </h:panelGroup>
                         </p:panel>
@@ -1231,7 +1328,7 @@
                 </p:scrollPanel> 
             </p:dialog>
             
-            <p:dialog header="Registrar Respuesta" widgetVar="dialogoRegistrarConciliacion" appendTo="@(body)" modal="true"  width="50%" dynamic="true">           
+            <p:dialog header="Registrar Conciliación Individual" widgetVar="dialogoRegistrarConciliacion" appendTo="@(body)" modal="true"  width="50%" dynamic="true">           
                 <p:scrollPanel mode="native" style="height:250px">
                     <h:form id="frmReponderConciliacion" style="padding: 10px;">   
                         <p:panelGrid id="panelRegistrar" style="width:100%;margin:10px 0px;">
@@ -1262,6 +1359,46 @@
                                         <h:panelGroup style="display:block; text-align:center;">   
                                             <p:commandButton value="Registrar Respuesta"  actionListener="#{cmFacturaConciliacionBean.responderConciliacionIndividual( )}" />
                                             <p:commandButton value="Salir" type="button" onclick="PF('dialogoRegistrarConciliacion').hide()" immediate="true"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+            
+            <p:dialog header="Registrar Conciliación Masiva" widgetVar="dialogoRegistrarConciliacionMasiva" appendTo="@(body)" modal="true"  width="50%" dynamic="true">           
+                <p:scrollPanel mode="native" style="height:250px">
+                    <h:form id="frmReponderConciliacionMasiva" style="padding: 10px;">   
+                        <p:panelGrid id="panelRegistrar" style="width:100%;margin:10px 0px;">
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Estado" for="estadoRespuesta"  />
+                                </p:column>
+                                <p:column>
+                                    <p:selectOneMenu id="estadoRespuesta" value="#{cmFacturaConciliacionBean.cmConciliacion.tipoEstadoRespuesta}"  effect="fold" editable="false" style="width: 64px;" required="true" requiredMessage="Estado : Este campo es obligatorio." >
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItem itemLabel="Conciliación" itemValue="3" />
+                                    </p:selectOneMenu>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Observación" for="observacionRespuesta"  />
+                                </p:column>
+                                <p:column>
+                                    <h:inputTextarea id="observacionRespuesta" value="#{cmFacturaConciliacionBean.cmConciliacion.observacion}" required="true" requiredMessage="Observación : Este campo es obligatorio." style="width: 100%;"/>
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                        <p:panelGrid  style="width:100%;margin:10px 0px">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center;">   
+                                            <p:commandButton value="Registrar Respuesta"  actionListener="#{cmFacturaConciliacionBean.responderConciliacionMasiva()}" />
+                                            <p:commandButton value="Salir" type="button" onclick="PF('dialogoRegistrarConciliacionMasiva').hide()" immediate="true"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
