@@ -10,6 +10,7 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteRespuestaGlosa;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmDetalleRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaGlosaRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaRemoto;
@@ -353,5 +354,18 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
             bean.addError(e.getMessage());
         }
     }
+
+    @Override
+    public void reporteRespuestaGlosa(CmFacturaGlosaBean bean) {
+        ReporteRespuestaGlosa reporte = new ReporteRespuestaGlosa();
+        try {
+            reporte = getCmGlosaRespuestaRemoto().reporteRespuestaGlosa(bean.getReporteRespuestaGlosa().getId());
+            bean.setReporteRespuestaGlosa(reporte);
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    
 
 }

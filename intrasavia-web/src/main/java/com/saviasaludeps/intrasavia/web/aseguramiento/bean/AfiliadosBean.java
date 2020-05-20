@@ -671,7 +671,11 @@ public class AfiliadosBean extends Url {
     }
 
     public void verDireccion() {
-        this.estaHabilitadoCampo = true;
+        if (objeto.getDireccionVia() == null || this.objeto.getDireccionVia().equals("SD") ) {
+            this.estaHabilitadoCampo = true;
+        }else {
+            this.estaHabilitadoCampo = false;
+        }
         RequestContext.getCurrentInstance().update("frmDireccion");
         RequestContext.getCurrentInstance().execute("PF('dialogoDireccion').show()");
         //procesoFinal();
@@ -684,8 +688,11 @@ public class AfiliadosBean extends Url {
                 + retornarCadena(this.objeto.getDireccionNro())
                 + retornarCadena(this.objeto.getDireccionOrd1())
                 + retornarCadena(this.objeto.getDireccionOrientacion())
+                + "# "
                 + retornarCadena(this.objeto.getDireccionPlaca1())
                 + retornarCadena(this.objeto.getDireccionOrd2())
+                + retornarCadena(this.objeto.getDireccionOrientacion2())
+                + "- "
                 + retornarCadena(this.objeto.getDireccionPlaca2())
                 + retornarCadena(this.objeto.getDireccionDescripcion());
         this.objeto.setDireccionResidencia(direccionCompleta);
@@ -1591,7 +1598,10 @@ public class AfiliadosBean extends Url {
      */
     public String validarIngresoCelularTelefono() {
         String mensaje = "";
-        if (this.objeto.getTelefonoFijo() == null && this.objeto.getTelefonoMovil() == null) {
+        if ( (this.objeto.getTelefonoFijo() == null ||
+                this.objeto.getTelefonoFijo().trim().equals(""))&& 
+                (this.objeto.getTelefonoMovil() == null ||
+                this.objeto.getTelefonoMovil().trim().equals("")) ) {
             mensaje = "Se debe ingresar al menos uno de los dos campos: Teléfono Fijo o Teléfono Móvil";
         }
 
@@ -1922,6 +1932,77 @@ public class AfiliadosBean extends Url {
         
         }else if (!this.hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliado()).getValor().equals(ORIGEN_AFILIADO_NACIMIENTO)) {
             mensaje = "Se debe ingresar una fecha de Afiliacion EPS correspondiente al mes actual";
+        }
+        return mensaje;
+    }
+    /**
+     * función que valida que cuando la causa sea 'INGRESO CAMBIO MPIO VIENE DE OTRA EPSS' el origen debe ser 'Traslado de otra EPS'
+     * @return 
+     */
+    public String validarOrigenAfiliadoCausaNovedad() {
+        String mensaje = "";
+        if(hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliado()).getValor().equals(ORIGEN_AFILIADO_TRASLADO_OTRA_EPS) &&
+                this.objeto.getMaeCausaNovedad() != 0 &&
+                hashCausaNovedad.get(this.objeto.getMaeCausaNovedad()).getNombre().equals("INGRESO CAMBIO MPIO VIENE DE OTRA EPSS")
+                ) {
+            mensaje = "";
+        }else if (this.objeto.getMaeCausaNovedad() != 0 &&
+                hashCausaNovedad.get(this.objeto.getMaeCausaNovedad()).getNombre().equals("INGRESO CAMBIO MPIO VIENE DE OTRA EPSS")) {
+            mensaje = "Se debe seleccionar el origen Traslado de otra EPS para la Causa Novedad seleccionada";
+        }
+        return mensaje;
+    }
+    
+    /**
+     * Función para validar que si se seleccionó Autoriza Envio SMS, se haya ingresado un celular
+     * @return 
+     */
+    public String validarEnvioSMS() {
+        String mensaje = "";
+        if( this.objeto.getAutorizaEnvioSms() &&
+                this.objeto.getTelefonoMovil() != null &&
+                !this.objeto.getTelefonoMovil().trim().equals("")
+                ) {
+            mensaje = "";
+        }else if (this.objeto.getAutorizaEnvioSms()) {
+            mensaje = "Si se selecciona Autorizo Envio SMS, debe ingresarse un Celular";
+        }
+        return mensaje;
+    }
+    
+    /**
+     * Función para validar que si se seleccionó Autoriza Envio Email, se haya ingresado un email
+     * @return 
+     */
+    public String validarEnvioEmail() {
+        String mensaje = "";
+        if( this.objeto.getAutorizaEnvioEmail()&&
+                this.objeto.getEmail()!= null &&
+                !this.objeto.getEmail().trim().equals("")
+                ) {
+            mensaje = "";
+        }else if (this.objeto.getAutorizaEnvioSms()) {
+            mensaje = "Si se selecciona Autorizo Envio Email, debe ingresarse un Email";
+        }
+        return mensaje;
+    }
+    
+    /**
+     * Función para validar que cuando se edita un registro en estado ‘Suspendido (Contributivo)’ solo 
+     * debe registrar cuando el usuario se encuentra en régimen contributivo.
+     * @return 
+     */
+    public String validarRegimenEstadoAfiliacion() {
+        String mensaje = "";
+        if( this.objeto.getRegimen().equals(REGIMEN_CONTRIBUTIVO) &&
+                this.objeto.getMaeEstadoAfiliacion() != 0 &&
+                hashEstadosAfiliacion.get(this.objeto.getMaeEstadoAfiliacion()).getValor().equals(ESTADO_AFILIACION_SUSPENDIDO)
+                ) {
+            mensaje = "";
+        }else if (this.objeto.getMaeEstadoAfiliacion() != 0 &&
+                hashEstadosAfiliacion.get(this.objeto.getMaeEstadoAfiliacion()).getValor().equals(ESTADO_AFILIACION_SUSPENDIDO)) {
+            mensaje = "Para el estado de afiliación "+ hashEstadosAfiliacion.get(this.objeto.getMaeEstadoAfiliacion()).getNombre()
+                    +" el Regimen del afiliado debe ser Contributivo";
         }
         return mensaje;
     }

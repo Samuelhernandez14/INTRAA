@@ -9,6 +9,7 @@ package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConciliacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteRespuestaGlosa;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmConciliaciones;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmFacturas;
@@ -307,6 +308,52 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
         neg.setTerminalCrea(ent.getTerminalCrea());
         neg.setFechaHoraCrea(ent.getFechaHoraCrea());
         return neg;
+    }
+
+    @Override
+    public ReporteRespuestaGlosa reporteRespuestaGlosa(int id) {
+        ReporteRespuestaGlosa reporte = new ReporteRespuestaGlosa();
+        try {
+            String strQuery = "SELECT "
+                        +  "en.primerNombre , "
+                        +  "en.segundoNombre , "
+                        +  "en.primerApellido , "
+                        +  "en.segundoApellido , "
+                        +  "af.numeroDocumento , "
+                        +  "DATE_FORMAT(en.fechaHoraCrea, '%d-%m-%Y') , "
+                        +  "ub.nombre , "
+                        +  "en.observacion , "
+                        +  "(SELECT respuesta FROM AsegTabulacionEncuestas p1 "
+                        +  "WHERE p1.asegEncuestaPreguntasId = 8 AND p1.asegAfiliadosId = en.asegAfiliadosId), "
+                        +  "(SELECT respuesta FROM AsegTabulacionEncuestas p2 "
+                        +  "WHERE p2.asegEncuestaPreguntasId = 9 AND p2.asegAfiliadosId = en.asegAfiliadosId), "
+                        +  "(SELECT respuesta FROM AsegTabulacionEncuestas p3 "
+                        +  "WHERE p3.asegEncuestaPreguntasId = 10 AND p3.asegAfiliadosId = en.asegAfiliadosId), "
+                        +  "(SELECT respuesta FROM AsegTabulacionEncuestas p4 "
+                        +  "WHERE p4.asegEncuestaPreguntasId = 11 AND p4.asegAfiliadosId = en.asegAfiliadosId), "
+                        +  "(SELECT respuesta FROM AsegTabulacionEncuestas p5 "
+                        +  "WHERE p5.asegEncuestaPreguntasId = 12 AND p5.asegAfiliadosId = en.asegAfiliadosId) "
+                        +  "FROM AsegTabulacionEncuestas en "
+                        +  "INNER JOIN en.asegAfiliadosId af "
+                        +  "INNER JOIN af.afiliacionUbicacionesId ub "
+                        +  "WHERE en.asegAfiliadosId = "+id+" ";
+            
+            Query q = getEntityManager().createQuery(strQuery);
+            List<Object[]> lista = q.getResultList();
+            if(lista.size()>0){
+                Object[] objeto = lista.get(0);
+                
+            }
+            
+        }catch (NoResultException e) {
+            reporte = new ReporteRespuestaGlosa();
+        } catch (Exception e) {
+            reporte = new ReporteRespuestaGlosa();
+        }finally {
+            cerrarEntityManager();
+        }
+        
+        return reporte;
     }
     
 

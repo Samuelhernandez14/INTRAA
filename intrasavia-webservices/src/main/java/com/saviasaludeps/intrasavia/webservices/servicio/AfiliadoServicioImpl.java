@@ -339,9 +339,10 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
             detalle.setTipoSolcitud(AsegPortabilidad.TIPO_SOLICITUD_NUEVA);
             detalle.setOrigenSolicitud(asegPortabilidad.getOrigenSolicitudString());
             detalle.setMunicipioPortabilidad(municipio);
+            detalle.setIPSPortabilidad(asegPortabilidad.getCntPrestadorSede().getNombreSede());
             detalle.setNombreDepartamento(ubicacion.getUbicacionPadre().getNombre());
             detalle.setNombreMunicipio(ubicacion.getNombre());
-            detalle.setEstadoSolicitud(String.valueOf(asegPortabilidad.getEstadoPortabilidad()));
+            detalle.setEstadoSolicitud(asegPortabilidad.getEstadoPortabilidadString());
             detalle.setCodigoRespuesta("0");
 
         } catch (Exception ex) {

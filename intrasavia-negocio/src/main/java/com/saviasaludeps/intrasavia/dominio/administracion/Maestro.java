@@ -52,6 +52,7 @@ public class Maestro extends Auditoria {
     public static final String ASEG_CAUSA_NOVEDAD_RETIRO = "29";//29
     public static final String ASEG_CAUSA_NOVEDAD_SUSPENSION = "30";//30
     public static final String ASEG_CAUSA_NOVEDAD_FALLECIDO = "31";//31
+    public static final String ASEG_CAUSA_NOVEDAD_PENDIENTE_SOPORTE = "32";//31
 
 private Integer id;
     private String tipo = "";
@@ -180,6 +181,9 @@ private Integer id;
             case ASEG_ACTIVIDAD_ECONOMICA:
                 _str = "Actividad Económica";
                 break;
+            case ASEG_CAUSA_NOVEDAD_PENDIENTE_SOPORTE:
+                _str = "Causa Novedad";
+                break;    
             default:
                 _str = "Ninguno";
                 break;
@@ -224,6 +228,7 @@ private Integer id;
         tipos.put(Maestro.getTipoStr(Maestro.ASEG_ARL), Maestro.ASEG_ARL);
         tipos.put(Maestro.getTipoStr(Maestro.ASEG_AFP), Maestro.ASEG_AFP);
         tipos.put(Maestro.getTipoStr(Maestro.ASEG_ACTIVIDAD_ECONOMICA), Maestro.ASEG_ACTIVIDAD_ECONOMICA);
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_CAUSA_NOVEDAD_PENDIENTE_SOPORTE), Maestro.ASEG_CAUSA_NOVEDAD_PENDIENTE_SOPORTE);
         
         return tipos;
     }

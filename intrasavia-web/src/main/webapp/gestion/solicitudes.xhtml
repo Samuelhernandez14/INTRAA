@@ -94,11 +94,11 @@
                         <h:outputText value="#{solicitudBean.getTipoEstadoSolicitud(obj.maeEstado)}" title="#{solicitudBean.getTipoEstadoSolicitud(obj.maeEstado)}"/>
                     </p:column>
                     
-                    <p:column headerText="Orden" sortBy="#{obj.orden}">                        
+                    <p:column headerText="Orden" sortBy="#{obj.orden}" style="width:40px;text-align: center;">                        
                         <h:outputText value="#{obj.orden}" title="Orden: #{obj.fechaHoraCrea}"/>
                     </p:column>
                     
-                    <p:column headerText="Fecha Creación" sortBy="#{obj.fechaHoraCrea}">                        
+                    <p:column headerText="Fecha Creación" sortBy="#{obj.fechaHoraCrea}" style="width:70px;text-align: center;">                        
                         <h:outputText value="#{obj.fechaHoraCrea}" title="Registro: #{obj.fechaHoraCrea}">
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                         </h:outputText>
@@ -131,25 +131,19 @@
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Solicitante"/>
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column>
                                     <p:outputLabel value="#{solicitudBean.objeto.personaSolicitante.nombreCompleto}" title="#{solicitudBean.objeto.personaSolicitante.nombreCompleto}" />
-                                </p:column>                            
-                            </p:row>
-
-                            <p:row>
+                                </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Jefe Solicitante"/>
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column>
                                     <p:outputLabel value="#{solicitudBean.objeto.personaDirectivo.nombreCompleto}" title="#{solicitudBean.objeto.personaDirectivo.nombreCompleto}" />
-                                </p:column>                            
-                            </p:row>
-
-                            <p:row>
+                                </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Sistema"/>
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column>
                                     <p:outputLabel value="#{solicitudBean.objeto.sistemas.nombre}" title="#{solicitudBean.objeto.sistemas.nombre}" />
                                 </p:column>                            
                             </p:row>
@@ -158,16 +152,13 @@
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Responsable del Sistema"/>
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column colspan="2">
                                     <p:outputLabel value="#{solicitudBean.objeto.personaSistema.nombreCompleto}" title="#{solicitudBean.objeto.personaSistema.nombreCompleto}" />
-                                </p:column>                            
-                            </p:row>
-                            
-                            <p:row>
+                                </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Persona Asignada"/>
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column colspan="2">
                                     <p:outputLabel value="#{solicitudBean.objeto.personaAsignada.nombreCompleto}" title="#{solicitudBean.objeto.personaAsignada.nombreCompleto}" />
                                 </p:column>                            
                             </p:row>
@@ -176,25 +167,19 @@
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Prioridad"/>
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column>
                                     <p:outputLabel value="#{solicitudBean.objeto.getPrioridadStr()}" title="#{solicitudBean.objeto.getPrioridadStr()}" />
-                                </p:column>                            
-                            </p:row>
-
-                            <p:row>
+                                </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Estado"/>
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column>
                                     <p:outputLabel value="#{solicitudBean.getTipoEstadoSolicitud(solicitudBean.objeto.maeEstado)}" title="#{solicitudBean.getTipoEstadoSolicitud(solicitudBean.objeto.maeEstado)}" />
-                                </p:column>                            
-                            </p:row>
-                            
-                            <p:row>
+                                </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Orden"/>
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column>
                                     <p:outputLabel value="#{solicitudBean.objeto.orden}" title="#{solicitudBean.objeto.orden}" />
                                 </p:column>                            
                             </p:row>
@@ -203,16 +188,13 @@
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Tipo Solicitud"/>
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column colspan="2">
                                     <p:outputLabel value="#{solicitudBean.objeto.tipoStr}" title="#{solicitudBean.objeto.tipoStr}" />
-                                </p:column>                            
-                            </p:row>
-
-                            <p:row>
+                                </p:column>
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Nombre Solicitud"/>
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column colspan="2">
                                     <p:outputLabel value="#{solicitudBean.objeto.nombre}" title="#{solicitudBean.objeto.nombre}" />
                                 </p:column>                            
                             </p:row>
@@ -221,8 +203,8 @@
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Que" />
                                 </p:column>
-                                <p:column colspan="3">
-                                    <p:inputTextarea disabled="true" label="Que" value="#{solicitudBean.objeto.que}"  rows="6" style="width: 100%"/>
+                                <p:column colspan="5">
+                                    <p:outputLabel value="#{solicitudBean.objeto.que}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -230,8 +212,8 @@
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Para" />
                                 </p:column>
-                                <p:column colspan="3">
-                                    <p:inputTextarea disabled="true" label="Para" value="#{solicitudBean.objeto.para}"  rows="6" style="width: 100%"/>
+                                <p:column colspan="5">
+                                    <p:outputLabel value="#{solicitudBean.objeto.para}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -239,8 +221,8 @@
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Como" />
                                 </p:column>
-                                <p:column colspan="3">
-                                    <p:inputTextarea disabled="true" label="Como" value="#{solicitudBean.objeto.como}"  rows="6" style="width: 100%"/>
+                                <p:column colspan="5">
+                                    <p:outputLabel value="#{solicitudBean.objeto.como}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -248,8 +230,8 @@
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Criterios de aceptación" />
                                 </p:column>
-                                <p:column colspan="3">
-                                    <p:inputTextarea disabled="true" label="Criterios de aceptación" value="#{solicitudBean.objeto.criteriosAceptacion}"  rows="6" style="width: 100%"/>
+                                <p:column colspan="5">
+                                    <p:outputLabel value="#{solicitudBean.objeto.criteriosAceptacion}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -257,26 +239,26 @@
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Procesos Afectados" />
                                 </p:column>
-                                <p:column colspan="3">
-                                     <p:inputTextarea disabled="true" label="Procesos Afectados" value="#{solicitudBean.objeto.procesosAfectados}"  rows="6" style="width: 100%"/>
+                                <p:column colspan="5">
+                                     <p:outputLabel value="#{solicitudBean.objeto.procesosAfectados}" style="width: 100%" />
                                 </p:column>
                             </p:row>
 
                             <p:row>
-                                <p:column  colspan="4">
-                                    <h:outputText value="#{solicitudBean.objeto.datosCreacion}" />
+                                <p:column  colspan="6">
+                                    <p:outputLabel value="#{solicitudBean.objeto.datosCreacion}" />
                                 </p:column>
                             </p:row>
 
                             <p:row rendered="#{solicitudBean.objeto.datosModificacion != ''}">
                                 <p:column colspan="6">
-                                    <h:outputText value="#{solicitudBean.objeto.datosModificacion}" />
+                                    <p:outputLabel value="#{solicitudBean.objeto.datosModificacion}" />
                                 </p:column>
                             </p:row>
 
                             <f:facet name="footer">
                                 <p:row>
-                                    <p:column colspan="4" style="text-align: center">
+                                    <p:column colspan="6" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
                                             <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
                                         </h:panelGroup>
