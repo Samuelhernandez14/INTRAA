@@ -511,6 +511,7 @@
             </p:dialog>
             
             <p:dialog header="Conciliaciones Masivas" id="dialogoResponderConciliaciones" widgetVar="dialogoGestionarConciliaciones" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
+                <p:ajax event="open" oncomplete="PF('tablaWidgetDetallesResponder').filter();"/>
                 <p:ajax event="close" oncomplete="" listener="#{cmFacturaConciliacionBean.cerrarVentanaConciliacionMasiva}" />
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmResponderConciliaciones">
