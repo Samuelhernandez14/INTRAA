@@ -252,7 +252,7 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                         }
                     }
                 }
-                bean.addMensaje(" Se ha creado la respusta conciliación de id " + idConciliacion);
+                bean.addMensaje(" Se ha creado la respuesta conciliación de manera exitosa de id " + idConciliacion);
             
         } catch (Exception e) {
             bean.addError(e.getMessage());
