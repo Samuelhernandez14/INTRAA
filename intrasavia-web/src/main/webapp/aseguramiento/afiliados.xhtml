@@ -431,6 +431,14 @@
                             </p:row>
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Municipio Residencia" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{afiliadosBean.objeto.residenciaUbicacion.nombre}"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Zona" />
                                 </p:column>
                                 <p:column>
@@ -1020,11 +1028,9 @@
                                 <p:column>
                                     <p:autoComplete id="municipioAfiliacion" dropdown="false" value="#{afiliadosBean.objeto.afiliacionUbicacion}" completeMethod="#{afiliadosBean.completarUbicacion}"
                                                     var="ubica" itemLabel="#{afiliadosBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterAfiliado" forceSelection="true" size="30" required="false" > 
-                                        <p:ajax event="itemSelect" listener="#{afiliadosBean.actualizarSedes()}" update="sedeIpsPrimaria"/>
+                                        <p:ajax event="itemSelect" listener="#{afiliadosBean.actualizarSedes(false)}" update="sedeIpsPrimaria"/>
                                     </p:autoComplete>
                                 </p:column>
-
-                                
                             </p:row>
                         </p:panelGrid>
                         <p:panelGrid id="panelCrear10" style="width:98%;margin:5px 5px">
@@ -1554,7 +1560,6 @@
                                 </p:column>
                             </p:row>
                             <p:row>
-
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Municipio Afiliación" for="municipioAfiliacion" />
                                 </p:column>
@@ -1562,7 +1567,7 @@
                                 <p:column>
                                     <p:autoComplete id="municipioAfiliacion" dropdown="false" value="#{afiliadosBean.objeto.afiliacionUbicacion}" completeMethod="#{afiliadosBean.completarUbicacion}"
                                                     var="ubica" itemLabel="#{afiliadosBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterAfiliado" forceSelection="true" size="30" required="false" > 
-                                        <p:ajax event="itemSelect" listener="#{afiliadosBean.actualizarSedes()}" update="sedeIpsPrimaria"/>
+                                        
                                     </p:autoComplete>
                                 </p:column>
 
@@ -1578,6 +1583,19 @@
                                 </p:column>
                             </p:row>
                         </p:panelGrid>
+                        <p:panelGrid id="panelEditar9" style="width:98%;margin:5px 5px">
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Municipio Residencia" for="municipioResidencia" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:autoComplete id="municipioResidencia" dropdown="false" value="#{afiliadosBean.objeto.residenciaUbicacion}" completeMethod="#{afiliadosBean.completarUbicacion}"
+                                                        var="ubica" itemLabel="#{afiliadosBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterAfiliado" forceSelection="true" size="30" required="false" > 
+                                            <p:ajax event="itemSelect" listener="#{afiliadosBean.actualizarSedes(true)}" update="sedeIpsPrimaria"/>
+                                        </p:autoComplete>
+                                    </p:column>
+                                </p:row>
+                        </p:panelGrid>    
                         <p:panelGrid id="panelEditar6" style="width:98%;margin:5px 5px">
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
@@ -1846,7 +1864,7 @@
                                     <p:column colspan="4" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
                                             <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
-                                            <p:remoteCommand name="modificarRemote" action ="#{afiliadosBean.modificar}" update="panelEditar1,panelEditar2,panelEditar3,panelEditar4,panelEditar5,panelEditar6,panelEditar7,panelEditar8"/>
+                                            <p:remoteCommand name="modificarRemote" action ="#{afiliadosBean.modificar}" update="panelEditar1,panelEditar2,panelEditar3,panelEditar4,panelEditar5,panelEditar6,panelEditar7,panelEditar8,panelEditar9"/>
                                             <p:commandButton value="Cerrar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true"/>
                                         </h:panelGroup>
                                     </p:column>

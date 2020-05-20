@@ -31,7 +31,7 @@ import org.hibernate.Session;
 
 /**
  *
- * @author raul-palacios
+ * @author jose perez hernandez
  */
 @Stateless
 @Remote(AfiliadoRemoto.class)
@@ -466,6 +466,9 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         if (per.getAfiliacionUbicacionesId()!= null) {
             obj.setAfiliacionUbicacion(castUbicacionEntidadNegocio(per.getAfiliacionUbicacionesId()));
         }
+        if (per.getResidenciaUbicacionId()!= null) {
+            obj.setResidenciaUbicacion(castUbicacionEntidadNegocio(per.getResidenciaUbicacionId()));
+        }
         return obj;
     }
     
@@ -574,6 +577,9 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         }
         if (obj.getAfiliacionUbicacion()!= null) {
             per.setAfiliacionUbicacionesId(new AsegUbicaciones(obj.getAfiliacionUbicacion().getId()));
+        }
+        if (obj.getResidenciaUbicacion()!= null) {
+            per.setResidenciaUbicacionId(new AsegUbicaciones(obj.getResidenciaUbicacion().getId()));
         }
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setFechaHoraCrea(obj.getFechaHoraCrea());

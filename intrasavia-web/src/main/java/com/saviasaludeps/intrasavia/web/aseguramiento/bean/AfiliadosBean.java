@@ -197,6 +197,7 @@ public class AfiliadosBean extends Url {
     private Date fechaNacimiento;
     private int maeTipoDocumento;
     private String numeroDocumento;
+    private boolean consultarResidencia;
 
 //    private List<AsegRadicadoNovedad> listaRadicadoAfiliado;
     private AsegRadicadoNovedad objetoRadicado;
@@ -467,6 +468,7 @@ public class AfiliadosBean extends Url {
         cargarPreguntasEncuesta();
         this.setAfiliadoExistente(false);
         this.setAfiliadoCFExistente(false);
+        this.setConsultarResidencia(false);
         //RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
         resetearFormularioCrear();
         //RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
@@ -482,6 +484,7 @@ public class AfiliadosBean extends Url {
         this.objeto.setModeloLiquidacion(AfiliadosBean.MODELO_LIQUIDACION_EVENTO);
         this.objeto.setIdAfiliado("0");
         this.objeto.setMaeEstadoAfiliacion(getIdEstadoAfiliacion(AfiliadosBean.ESTADO_AFILIACION_PENDIENTE_SOPORTE));
+        this.objeto.setResidenciaUbicacion(this.objeto.getAfiliacionUbicacion());
         getAfiliadosServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
@@ -492,6 +495,8 @@ public class AfiliadosBean extends Url {
     public void editar(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
+        // adicionamos acá la condición de que consulte por residencia
+        this.setConsultarResidencia(true);
         getAfiliadosServicio().Accion(this);
         marcarBeneficiario();
         this.prestadorSedeConsulta = objeto.getPrimariaPrestadorSede();
@@ -501,7 +506,12 @@ public class AfiliadosBean extends Url {
         activarCategoriaIBC();
         this.setEstadoAfiliado(objeto.getMaeEstadoAfiliacion());
         this.setRegimenAfiliado(objeto.getRegimen());
-        this.setMunicipioAfiliado(objeto.getAfiliacionUbicacion().getId());
+        //2020-05-20 se cambia al municipio de residencia
+        if (objeto.getResidenciaUbicacion() != null) {
+            this.setMunicipioAfiliado(objeto.getResidenciaUbicacion().getId());
+        } else {
+            this.setMunicipioAfiliado(0);
+        }
         this.setPrimerNombre(objeto.getPrimerNombre());
         this.setPrimerApellido(objeto.getPrimerApellido());
         this.setFechaNacimiento(objeto.getFechaNacimiento());
@@ -532,7 +542,6 @@ public class AfiliadosBean extends Url {
                 this.hashEstadosAfiliacion.get(this.objeto.getMaeEstadoAfiliacion()).getValor().equals(ESTADO_AFILIACION_FALLECIDO) ) {
             this.objeto.setFechaEgresoEps(this.objeto.getFechaNovedad());
         }
-        
         getAfiliadosServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
@@ -764,7 +773,8 @@ public class AfiliadosBean extends Url {
      * teniendo en cuenta el municipio seleccionado Para usarse en la
      * funcionalidad de Crear y Editar
      */
-    public void actualizarSedes() {
+    public void actualizarSedes(boolean estado) {
+        this.consultarResidencia = estado;
         getAfiliadosServicio().consultarSedesMunicipio(this);
         //RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
     }
@@ -845,6 +855,7 @@ public class AfiliadosBean extends Url {
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar6");
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar7");
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar8");
+        RequestContext.getCurrentInstance().update("frmEditar:panelEditar9");
     }
 
     /**
@@ -860,6 +871,7 @@ public class AfiliadosBean extends Url {
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar6");
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar7");
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar8");
+        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar9");
     }
 
     public List<Ubicacion> getUbicaciones() {
@@ -1778,6 +1790,15 @@ public class AfiliadosBean extends Url {
 
         return mensaje;
     }
+    
+    public String validarMunicipioResidencia() {
+        String mensaje = "";
+        if (this.objeto.getResidenciaUbicacion()== null) {
+            mensaje = "Municipio Residencia: Este campo es obligatorio";
+        }
+
+        return mensaje;
+    }
 
     public String validarDireccion() {
         String mensaje;
@@ -1902,19 +1923,19 @@ public class AfiliadosBean extends Url {
     }
     
     /**
-     * Función que valida cuando se cambie el municipio del afiliado, se realice tambien
+     * Función que valida cuando se cambie el municipio de residencia del afiliado, se realice tambien
      * cambio en la ips a seleccionar.
      * @return 
      */
     public String validarCambioMunicipioAfiliado() {
         String mensaje = "";
-        if (this.objeto.getAfiliacionUbicacion() != null &&
+        if (this.objeto.getResidenciaUbicacion() != null &&
                 this.prestadorSedeConsulta != null &&
-                this.municipioAfiliado != this.objeto.getAfiliacionUbicacion().getId()){
+                this.municipioAfiliado != this.objeto.getResidenciaUbicacion().getId()){
             mensaje = "";
-        } else if (this.objeto.getAfiliacionUbicacion() != null &&
-                this.municipioAfiliado != this.objeto.getAfiliacionUbicacion().getId()) {
-            mensaje = "Si se realiza cambio de Municipio de afiliación, debe seleccionarse una nueva IPS Primaria";
+        } else if (this.objeto.getResidenciaUbicacion() != null &&
+                this.municipioAfiliado != this.objeto.getResidenciaUbicacion().getId()) {
+            mensaje = "Si se realiza cambio de Municipio de Residencia, debe seleccionarse una nueva IPS Primaria";
         }
         return mensaje;
     }
@@ -1981,7 +2002,7 @@ public class AfiliadosBean extends Url {
                 !this.objeto.getEmail().trim().equals("")
                 ) {
             mensaje = "";
-        }else if (this.objeto.getAutorizaEnvioSms()) {
+        }else if (this.objeto.getAutorizaEnvioEmail()) {
             mensaje = "Si se selecciona Autorizo Envio Email, debe ingresarse un Email";
         }
         return mensaje;
@@ -2540,6 +2561,20 @@ public class AfiliadosBean extends Url {
      */
     public void setNumeroDocumento(String numeroDocumento) {
         this.numeroDocumento = numeroDocumento;
+    }
+
+    /**
+     * @return the consultarResidencia
+     */
+    public boolean isConsultarResidencia() {
+        return consultarResidencia;
+    }
+
+    /**
+     * @param consultarResidencia the consultarResidencia to set
+     */
+    public void setConsultarResidencia(boolean consultarResidencia) {
+        this.consultarResidencia = consultarResidencia;
     }
 
 }

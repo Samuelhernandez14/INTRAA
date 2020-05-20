@@ -80,6 +80,7 @@ public class AsegAfiliado extends Auditoria {
     private CntPrestadorSede portabilidadPrestadorSede;
     private Ubicacion nacimientoUbicacion;
     private Ubicacion afiliacionUbicacion;
+    private Ubicacion residenciaUbicacion;
     private List<AsegPortabilidad> listaAsegPortabilidades;
     private List<AsegReporteNovedad> listaAsegReporteNovedades;
     private List<AsegRadicadoNovedad> listaAsegRadicadoNovedades;
@@ -804,6 +805,20 @@ public class AsegAfiliado extends Auditoria {
      */
     public void setDireccionOrientacion2(String direccionOrientacion2) {
         this.direccionOrientacion2 = direccionOrientacion2;
+    }
+
+    /**
+     * @return the residenciaUbicacion
+     */
+    public Ubicacion getResidenciaUbicacion() {
+        return residenciaUbicacion;
+    }
+
+    /**
+     * @param residenciaUbicacion the residenciaUbicacion to set
+     */
+    public void setResidenciaUbicacion(Ubicacion residenciaUbicacion) {
+        this.residenciaUbicacion = residenciaUbicacion;
     }
 
 }

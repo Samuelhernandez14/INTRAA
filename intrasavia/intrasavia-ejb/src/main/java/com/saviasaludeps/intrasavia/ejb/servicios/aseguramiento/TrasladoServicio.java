@@ -375,7 +375,7 @@ public class TrasladoServicio extends GenericoServicio implements TrasladoRemoto
         obj.setCodigoEps(per.getCodigoEps());
         obj.setTipoDocumentoBdua(per.getTipoDocumentoBdua());
         obj.setNumeroDocumentoBdua(per.getNumeroDocumentoBdua());
-        obj.setPrimerApellidoBdua(per.getPrimerNombreBdua());
+        obj.setPrimerApellidoBdua(per.getPrimerApellidoBdua());
         obj.setSegundoApellidoBdua(per.getSegundoApellidoBdua());
         obj.setPrimerNombreBdua(per.getPrimerNombreBdua());
         obj.setSegundoNombreBdua(per.getSegundoNombreBdua());
@@ -430,7 +430,7 @@ public class TrasladoServicio extends GenericoServicio implements TrasladoRemoto
         per.setCodigoEps(obj.getCodigoEps());
         per.setTipoDocumentoBdua(obj.getTipoDocumentoBdua());
         per.setNumeroDocumentoBdua(obj.getNumeroDocumentoBdua());
-        per.setPrimerApellidoBdua(obj.getPrimerNombreBdua());
+        per.setPrimerApellidoBdua(obj.getPrimerApellidoBdua());
         per.setSegundoApellidoBdua(obj.getSegundoApellidoBdua());
         per.setPrimerNombreBdua(obj.getPrimerNombreBdua());
         per.setSegundoNombreBdua(obj.getSegundoNombreBdua());

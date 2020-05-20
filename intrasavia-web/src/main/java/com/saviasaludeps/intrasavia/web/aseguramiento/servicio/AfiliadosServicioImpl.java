@@ -355,6 +355,9 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             mensaje = bean.validarMunicipioAfiliacion();
             mostrarMensajeErrorPantalla(bean, mensaje);
             
+            mensaje = bean.validarMunicipioResidencia();
+            mostrarMensajeErrorPantalla(bean, mensaje);
+            
             mensaje = bean.validarCambioMunicipioAfiliado();
             mostrarMensajeErrorPantalla(bean, mensaje);
 
@@ -496,19 +499,33 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
      */
     @Override
     public void consultarSedesMunicipio(AfiliadosBean bean) {
-        String divipola = "";
-        Ubicacion padre = new Ubicacion();
+        String divipola;
+        Ubicacion padre;
 
         try {
-
-            if (bean.getObjeto().getAfiliacionUbicacion() != null) {
-                // obtenemos valor del padre
-                padre = getUbicacionRemoto().consultar(AfiliadosBean.IDENTIFICADOR_DEPARTAMENTO_POR_DEFECTO);
-                //obtenemos el valor de divipola sumando padre.prefijo + hijo.prefijo, en este caso el hijo es el municipio de afiliación seleccionado
-                divipola = padre.getPrefijo() + bean.getObjeto().getAfiliacionUbicacion().getPrefijo();
-                // una vez obtenido el valor, recargamos nuevamente las listas
-                bean.setListaPrestadoresSedes(getPrestadoresRemoto().consultarListaSedes(divipola));
-                bean.setHashPrestadoresSedes(getPrestadoresRemoto().consultarHashSedesPorId(divipola));
+            // 2020-05-20 adicionamos validación del campo consultarResidencia, para poder realizar el cambio en edición. Siempre consultará por residencia como se indica.
+            if (bean.isConsultarResidencia()) {
+                // validamos la existencia del objeto de ubicación. Esto porque el campo no es obligatorio y algunos datos puede no tenerlo
+                // si es así, entonces cargará por afiliado inicialmente. En la edición si se modifica, este valor cargará con la ubicación de residencia
+                if (bean.getObjeto().getResidenciaUbicacion() != null) {
+                    // obtenemos valor del padre
+                    padre = getUbicacionRemoto().consultar(AfiliadosBean.IDENTIFICADOR_DEPARTAMENTO_POR_DEFECTO);
+                    //obtenemos el valor de divipola sumando padre.prefijo + hijo.prefijo, en este caso el hijo es el municipio de residencia seleccionado
+                    divipola = padre.getPrefijo() + bean.getObjeto().getResidenciaUbicacion().getPrefijo();
+                    // una vez obtenido el valor, recargamos nuevamente las listas
+                    bean.setListaPrestadoresSedes(getPrestadoresRemoto().consultarListaSedes(divipola));
+                    bean.setHashPrestadoresSedes(getPrestadoresRemoto().consultarHashSedesPorId(divipola));
+                }
+            } else {
+                if (bean.getObjeto().getAfiliacionUbicacion() != null) {
+                    // obtenemos valor del padre
+                    padre = getUbicacionRemoto().consultar(AfiliadosBean.IDENTIFICADOR_DEPARTAMENTO_POR_DEFECTO);
+                    //obtenemos el valor de divipola sumando padre.prefijo + hijo.prefijo, en este caso el hijo es el municipio de afiliación seleccionado
+                    divipola = padre.getPrefijo() + bean.getObjeto().getAfiliacionUbicacion().getPrefijo();
+                    // una vez obtenido el valor, recargamos nuevamente las listas
+                    bean.setListaPrestadoresSedes(getPrestadoresRemoto().consultarListaSedes(divipola));
+                    bean.setHashPrestadoresSedes(getPrestadoresRemoto().consultarHashSedesPorId(divipola));
+                }
             }
 
         } catch (Exception ex) {
