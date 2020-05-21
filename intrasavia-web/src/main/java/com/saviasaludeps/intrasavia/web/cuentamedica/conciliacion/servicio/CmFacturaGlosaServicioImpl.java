@@ -107,6 +107,8 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                     bloquearFacturas(bean);
                     break;
                 case Url.ACCION_ADICIONAL_3:
+                    break;
+                case Url.ACCION_ADICIONAL_4:
                     desBloquearFacturas(bean);
                     break;
                 default:
@@ -372,7 +374,7 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
     
     private void bloquearFacturas(CmFacturaGlosaBean bean){
         try {
-            //getCmFacturaGlosaRemoto().actualizarBloqueoFactura(bean.getParamConsulta());
+            getCmFacturaGlosaRemoto().actualizarBloqueoFactura(bean.getParamConsulta());
             bean.getParamConsulta().setParametroConsulta1(null);
             bean.getParamConsulta().setParametroConsulta2(null);
             bean.getParamConsulta().setParametroConsulta3(null);
@@ -384,7 +386,7 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
     
      private void desBloquearFacturas(CmFacturaGlosaBean bean){
          try {
-            //getCmFacturaGlosaRemoto().actualizarBloqueoFactura(bean.getParamConsulta());
+            getCmFacturaGlosaRemoto().actualizarBloqueoFactura(bean.getParamConsulta());
             bean.getParamConsulta().setParametroConsulta1(null);
             bean.getParamConsulta().setParametroConsulta2(null);
             bean.getParamConsulta().setParametroConsulta3(null);
