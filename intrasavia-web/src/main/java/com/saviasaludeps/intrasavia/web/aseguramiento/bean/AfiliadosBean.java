@@ -37,6 +37,7 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -198,6 +199,9 @@ public class AfiliadosBean extends Url {
     private int maeTipoDocumento;
     private String numeroDocumento;
     private boolean consultarResidencia;
+    
+    // variables hash
+    private LinkedHashMap<String, String> hashTipoAfiliado;
 
 //    private List<AsegRadicadoNovedad> listaRadicadoAfiliado;
     private AsegRadicadoNovedad objetoRadicado;
@@ -517,6 +521,7 @@ public class AfiliadosBean extends Url {
         this.setFechaNacimiento(objeto.getFechaNacimiento());
         this.setMaeTipoDocumento(objeto.getMaeTipoDocumento());
         this.setNumeroDocumento(objeto.getNumeroDocumento());
+        cargarListaTipoAfiliado();
         actualizarListaCausaNovedad();
         //RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
         resetearFormularioEditar();
@@ -1039,12 +1044,18 @@ public class AfiliadosBean extends Url {
     public String getTipoAfiliado(String valor) {
         String equivalente;
         switch (valor) {
+            case "101":
+                equivalente = "Cotizante";
+                break;
             case "102":
                 equivalente = "Beneficiario";
                 break;
             case "103":
                 equivalente = "Cabeza de Hogar";
                 break;
+            case "104":
+            equivalente = "Adicional";
+            break;
             default:
                 equivalente = "";
                 break;
@@ -2034,6 +2045,7 @@ public class AfiliadosBean extends Url {
         }else {
             this.setHabilitarCategoriaIBC(false);
         }
+        cargarListaTipoAfiliado();
     }
     
     public boolean validarEstadoFallecido(int estado) {
@@ -2114,6 +2126,24 @@ public class AfiliadosBean extends Url {
             resultado = 1;
         }
         return resultado;
+    }
+    
+    /**
+     * Función para cargar dinámicamente la lista de TipoAfiliado en Editar
+     */
+    public void cargarListaTipoAfiliado() {
+        if (this.objeto.getRegimen() != null &&
+                this.objeto.getRegimen().equals(REGIMEN_CONTRIBUTIVO)) {
+            this.hashTipoAfiliado = new LinkedHashMap();
+            this.hashTipoAfiliado.put("101", "Cotizante");
+            this.hashTipoAfiliado.put("102","Beneficiario");
+            this.hashTipoAfiliado.put("103","Cabeza de Hogar");
+            this.hashTipoAfiliado.put( "104","Adicional");
+        } else {
+            this.hashTipoAfiliado = new LinkedHashMap();
+            this.hashTipoAfiliado.put("102","Beneficiario");
+            this.hashTipoAfiliado.put("103","Cabeza de Hogar");
+        }
     }
 
     public boolean isAfiliadoCFExistente() {
@@ -2575,6 +2605,20 @@ public class AfiliadosBean extends Url {
      */
     public void setConsultarResidencia(boolean consultarResidencia) {
         this.consultarResidencia = consultarResidencia;
+    }
+
+    /**
+     * @return the hashTipoAfiliado
+     */
+    public LinkedHashMap<String, String> getHashTipoAfiliado() {
+        return hashTipoAfiliado;
+    }
+
+    /**
+     * @param hashTipoAfiliado the hashTipoAfiliado to set
+     */
+    public void setHashTipoAfiliado(LinkedHashMap<String, String> hashTipoAfiliado) {
+        this.hashTipoAfiliado = hashTipoAfiliado;
     }
 
 }
