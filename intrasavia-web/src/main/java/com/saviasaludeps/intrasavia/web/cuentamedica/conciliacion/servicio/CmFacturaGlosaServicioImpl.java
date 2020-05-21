@@ -103,7 +103,11 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                             break;
                     }
                     break;
+                case Url.ACCION_ADICIONAL_2:
+                    bloquearFacturas(bean);
+                    break;
                 case Url.ACCION_ADICIONAL_3:
+                    desBloquearFacturas(bean);
                     break;
                 default:
                     break;
@@ -361,6 +365,30 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
         try {
             reporte = getCmGlosaRespuestaRemoto().reporteRespuestaGlosa(bean.getReporteRespuestaGlosa().getId());
             bean.setReporteRespuestaGlosa(reporte);
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void bloquearFacturas(CmFacturaGlosaBean bean){
+        try {
+            //getCmFacturaGlosaRemoto().actualizarBloqueoFactura(bean.getParamConsulta());
+            bean.getParamConsulta().setParametroConsulta1(null);
+            bean.getParamConsulta().setParametroConsulta2(null);
+            bean.getParamConsulta().setParametroConsulta3(null);
+            bean.getParamConsulta().setParametroConsulta4(null);
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+     private void desBloquearFacturas(CmFacturaGlosaBean bean){
+         try {
+            //getCmFacturaGlosaRemoto().actualizarBloqueoFactura(bean.getParamConsulta());
+            bean.getParamConsulta().setParametroConsulta1(null);
+            bean.getParamConsulta().setParametroConsulta2(null);
+            bean.getParamConsulta().setParametroConsulta3(null);
+            bean.getParamConsulta().setParametroConsulta4(null);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
