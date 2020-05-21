@@ -697,8 +697,11 @@ public class AfiliadosBean extends Url {
 
     public void actualizarDireccion() {
         // concatenamos los campos en la dirección del objeto afiliado
-        String direccionCompleta
-                = retornarCadena(this.objeto.getDireccionVia())
+        String direccionCompleta;
+        if (this.objeto.getDireccionVia() != null &&
+                !this.objeto.getDireccionVia().equals("") &&
+                !this.objeto.getDireccionVia().equals("SD") ) {
+        direccionCompleta = retornarCadena(this.objeto.getDireccionVia())
                 + retornarCadena(this.objeto.getDireccionNro())
                 + retornarCadena(this.objeto.getDireccionOrd1())
                 + retornarCadena(this.objeto.getDireccionOrientacion())
@@ -709,10 +712,14 @@ public class AfiliadosBean extends Url {
                 + "- "
                 + retornarCadena(this.objeto.getDireccionPlaca2())
                 + retornarCadena(this.objeto.getDireccionDescripcion());
+        } else {
+            direccionCompleta = retornarCadena(this.objeto.getDireccionVia())
+                    + retornarCadena(this.objeto.getDireccionDescripcion());
+        }
         this.objeto.setDireccionResidencia(direccionCompleta);
         // Se refresca unicamente el panel donde se encuentra el componente de la dirección
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear10");
-        RequestContext.getCurrentInstance().update("frmEditar:panelEditar5");
+        RequestContext.getCurrentInstance().update("frmEditar:panelEditar9");
         RequestContext.getCurrentInstance().execute("PF('dialogoDireccion').hide()");
         //procesoFinal();
     }
@@ -758,8 +765,40 @@ public class AfiliadosBean extends Url {
         }
         return ubicacionStr;
     }
+    
+    public String getUbicacionResidenciaRecursiva(int id) {
+        String ubicacionStr = "";
+        Ubicacion _municipio = null;
+        if (getUbicacionesRecursiva() != null) {
+            _municipio = getUbicacionesRecursiva().get(id);
+        }
+        if (_municipio != null && _municipio.getUbicacionPadre() != null) {
+            Ubicacion _departamento = _municipio.getUbicacionPadre();
+            if (_departamento.getUbicacionPadre() != null) {
+                Ubicacion _pais = _departamento.getUbicacionPadre();
+                // ubicacionStr = _pais.getNombre();
+            }
+            ubicacionStr = _departamento.getNombre();
+            ubicacionStr = _municipio.getNombre() + " - " + ubicacionStr;
+        }
+        return ubicacionStr;
+    }
 
     public List<Ubicacion> completarUbicacion(String query) {
+        List<Ubicacion> ubicacionesFiltradas = new ArrayList<>();
+        for (Ubicacion ubicacion : getUbicaciones()) {
+            if (ubicacion.getNombre().toLowerCase().contains(query.toLowerCase())) {
+                ubicacionesFiltradas.add(ubicacion);
+            }
+        }
+        if (ubicacionesFiltradas.size() == 1) {
+            getObjeto().setAfiliacionUbicacion(ubicacionesFiltradas.get(0));
+            //actualizarSedes();
+        }
+        return ubicacionesFiltradas;
+    }
+    
+    public List<Ubicacion> completarUbicacionResidencia(String query) {
         List<Ubicacion> ubicacionesFiltradas = new ArrayList<>();
         for (Ubicacion ubicacion : getUbicaciones()) {
             if (ubicacion.getNombre().toLowerCase().contains(query.toLowerCase())) {

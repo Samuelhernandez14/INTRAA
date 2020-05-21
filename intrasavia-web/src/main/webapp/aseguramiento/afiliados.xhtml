@@ -423,18 +423,18 @@
                                     <p:outputLabel value="#{afiliadosBean.objeto.afiliacionUbicacion.nombre}"/>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Dirección"/>
-                                </p:column>
-                                <p:column>
-                                    <p:outputLabel value="#{afiliadosBean.objeto.direccionResidencia}"/>
-                                </p:column>
-                            </p:row>
-                            <p:row>
-                                <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Municipio Residencia" />
                                 </p:column>
                                 <p:column>
                                     <p:outputLabel value="#{afiliadosBean.objeto.residenciaUbicacion.nombre}"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Dirección"/>
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{afiliadosBean.objeto.direccionResidencia}"/>
                                 </p:column>
                             </p:row>
                             <p:row>
@@ -1021,7 +1021,7 @@
                             </p:row>
                             <p:row>
 
-                                <p:column styleClass="ui-widget-header">
+                                <p:column styleClass="ui-widget-header" style="width:200px;">
                                     <p:outputLabel value="Municipio Afiliación" for="municipioAfiliacion" />
                                 </p:column>
 
@@ -1035,7 +1035,7 @@
                         </p:panelGrid>
                         <p:panelGrid id="panelCrear10" style="width:98%;margin:5px 5px">
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column styleClass="ui-widget-header" style="width:200px;">
                                     <!-- <p:outputLabel value="Dirección" for="direccion" /> -->
                                     <!-- <p:remoteCommand name="rc" update="direccion" action="# {afiliadosBean.verDireccion()}" /> -->
                                     <p:commandButton process="@this,direccion" title="Dirección*" action="#{afiliadosBean.verDireccion()}" value="Dirección"/>
@@ -1559,18 +1559,28 @@
                                 </p:column>
                             </p:row>
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column styleClass="ui-widget-header" style="width:200px;">
                                     <p:outputLabel value="Municipio Afiliación" for="municipioAfiliacion" />
                                 </p:column>
-
                                 <p:column>
                                     <p:autoComplete id="municipioAfiliacion" dropdown="false" value="#{afiliadosBean.objeto.afiliacionUbicacion}" completeMethod="#{afiliadosBean.completarUbicacion}"
                                                     var="ubica" itemLabel="#{afiliadosBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterAfiliado" forceSelection="true" size="30" required="false" > 
-                                        
                                     </p:autoComplete>
                                 </p:column>
-
                                 <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Municipio Residencia" for="municipioResidencia" />
+                                </p:column>
+                                <p:column>
+                                    <p:autoComplete id="municipioResidencia" dropdown="false" value="#{afiliadosBean.objeto.residenciaUbicacion}" completeMethod="#{afiliadosBean.completarUbicacionResidencia}"
+                                                    var="ubica" itemLabel="#{afiliadosBean.getUbicacionResidenciaRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterResidenciaAfiliado" forceSelection="true" size="30" required="false" > 
+                                        <p:ajax event="itemSelect" listener="#{afiliadosBean.actualizarSedes(true)}" update="sedeIpsPrimaria"/>
+                                    </p:autoComplete>
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                        <p:panelGrid id="panelEditar9" style="width:98%;margin:5px 5px">
+                            <p:row>
+                                <p:column styleClass="ui-widget-header" style="width:200px;">
                                     <!-- <p:outputLabel value="Dirección" for="direccion" /> -->
                                     <!-- <p:remoteCommand name="rc" update="direccion" action="# {afiliadosBean.verDireccion()}" /> -->
                                     <p:commandButton process="@this,direccion" title="Dirección" action="#{afiliadosBean.verDireccion()}" value="Dirección"/>
@@ -1582,19 +1592,6 @@
                                 </p:column>
                             </p:row>
                         </p:panelGrid>
-                        <p:panelGrid id="panelEditar9" style="width:98%;margin:5px 5px">
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Municipio Residencia" for="municipioResidencia" />
-                                    </p:column>
-                                    <p:column>
-                                        <p:autoComplete id="municipioResidencia" dropdown="false" value="#{afiliadosBean.objeto.residenciaUbicacion}" completeMethod="#{afiliadosBean.completarUbicacion}"
-                                                        var="ubica" itemLabel="#{afiliadosBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterAfiliado" forceSelection="true" size="30" required="false" > 
-                                            <p:ajax event="itemSelect" listener="#{afiliadosBean.actualizarSedes(true)}" update="sedeIpsPrimaria"/>
-                                        </p:autoComplete>
-                                    </p:column>
-                                </p:row>
-                        </p:panelGrid>    
                         <p:panelGrid id="panelEditar6" style="width:98%;margin:5px 5px">
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
