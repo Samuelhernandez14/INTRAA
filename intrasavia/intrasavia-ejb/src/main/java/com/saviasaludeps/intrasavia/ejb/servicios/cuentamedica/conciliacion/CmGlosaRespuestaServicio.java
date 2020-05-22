@@ -16,6 +16,8 @@ import com.saviasaludeps.intrasavia.ejb.entidades.CmFacturas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosaRespuestas;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRespuestaRemoto;
+import java.math.BigDecimal;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -311,49 +313,90 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
     }
 
     @Override
-    public ReporteRespuestaGlosa reporteRespuestaGlosa(int id) {
+    public List<ReporteRespuestaGlosa> reporteRespuestaGlosa(int id) {
         ReporteRespuestaGlosa reporte = new ReporteRespuestaGlosa();
+        List<ReporteRespuestaGlosa> listaReportes = new ArrayList();
         try {
             String strQuery = "SELECT "
-                        +  "en.primerNombre , "
-                        +  "en.segundoNombre , "
-                        +  "en.primerApellido , "
-                        +  "en.segundoApellido , "
-                        +  "af.numeroDocumento , "
-                        +  "DATE_FORMAT(en.fechaHoraCrea, '%d-%m-%Y') , "
-                        +  "ub.nombre , "
-                        +  "en.observacion , "
-                        +  "(SELECT respuesta FROM AsegTabulacionEncuestas p1 "
-                        +  "WHERE p1.asegEncuestaPreguntasId = 8 AND p1.asegAfiliadosId = en.asegAfiliadosId), "
-                        +  "(SELECT respuesta FROM AsegTabulacionEncuestas p2 "
-                        +  "WHERE p2.asegEncuestaPreguntasId = 9 AND p2.asegAfiliadosId = en.asegAfiliadosId), "
-                        +  "(SELECT respuesta FROM AsegTabulacionEncuestas p3 "
-                        +  "WHERE p3.asegEncuestaPreguntasId = 10 AND p3.asegAfiliadosId = en.asegAfiliadosId), "
-                        +  "(SELECT respuesta FROM AsegTabulacionEncuestas p4 "
-                        +  "WHERE p4.asegEncuestaPreguntasId = 11 AND p4.asegAfiliadosId = en.asegAfiliadosId), "
-                        +  "(SELECT respuesta FROM AsegTabulacionEncuestas p5 "
-                        +  "WHERE p5.asegEncuestaPreguntasId = 12 AND p5.asegAfiliadosId = en.asegAfiliadosId) "
-                        +  "FROM AsegTabulacionEncuestas en "
-                        +  "INNER JOIN en.asegAfiliadosId af "
-                        +  "INNER JOIN af.afiliacionUbicacionesId ub "
-                        +  "WHERE en.asegAfiliadosId = "+id+" ";
+                            + "cf.numeroFacturado, "
+                            + "cf.numeroFacturado, "
+                            + "DATE_FORMAT(cf.fechaPrestacion, '%d-%m-%Y'), "
+                            + "cf.ips, "
+                            + "cf.numeroRadicado, "
+                            + "DATE_FORMAT(cf.fechaRadicacion, '%d-%m-%Y'), "
+                            + "cf.nit, "
+                            //+ " "
+                            + "cd.documento, "
+                            + "cd.codigoServicio, "
+                            + "cd.nombreServicio, "
+                            + "cd.valorFacturado, "
+                            + "cd.valorPagado, "
+                            + "cd.valorAceptadoIps, "
+                            + "cd.valorPendiente, "
+                            + "cd.observacion, "
+                            + "cd.radicadoGlosa, "
+                            + "cd.motivoGlosa, "
+                            + "cd.id "
+                            //+ "cgrd.valorPagadoEps, "
+                            //+ "cgrd.valorAceptadoIps, "
+                            //+ "cgrd.valorPendiente, "
+                            //+ "cgrd.observacion "
+                            //+ "FROM CmGlosaRespuestas cgr, CmFacturas cf, CmDetalles cd, CmGlosaRespuestaDetalles cgrd "
+                            + "FROM CmGlosaRespuestas cgr, CmFacturas cf, CmDetalles cd "
+                            //+ "WHERE cgr.id = "+ id +" AND cgr.cmFacturasId = cf.id AND cf.id = cd.cmFacturasId AND cgr.id = cgrd.cmGlosaRespuestasId ";
+                            + "WHERE cgr.id = "+ id +" AND cgr.cmFacturasId = cf.id AND cf.id = cd.cmFacturasId ";
             
             Query q = getEntityManager().createQuery(strQuery);
             List<Object[]> lista = q.getResultList();
-            if(lista.size()>0){
-                Object[] objeto = lista.get(0);
+            SimpleDateFormat formato = new SimpleDateFormat("dd-MM-yyyy");
+            for(Object[] row : lista){
+                reporte.setId(id);
+                reporte.setStrNumeroDocumento(row[0].toString());
+                reporte.setStrFactura(row[1].toString());
+                //reporte.setStrRadicacionRG(row[]);
+                reporte.setDtmFechaFactura(formato.parse(row[2].toString()));
+                reporte.setStrProveedor(row[3].toString());
+                reporte.setStrRadicacion(row[4].toString());
+                reporte.setDtmFechaRadicacion(formato.parse(row[5].toString()));
+                reporte.setStrNit(row[6].toString());
+                //reporte.setStrItem(row[]);
+                reporte.setStrDocumento(row[7].toString());
                 
+                reporte.setStrServicio(row[9].toString());
+                reporte.setDblValorFacturado(new BigDecimal(row[10].toString()));
+                reporte.setDblValorPagado(new BigDecimal(row[11].toString()));
+                reporte.setDblValorAceptado(new BigDecimal(row[12].toString()));
+                reporte.setDblValorPendiente(new BigDecimal(row[13].toString()));
+                reporte.setStrObservacion(row[14].toString());
+                
+                //DATOS TEMPORALES
+                if(row[15] != null){
+                    reporte.setStrRadicacionRG(row[15].toString());
+                }else{
+                    reporte.setStrRadicacionRG(" ");
+                }
+                
+                if(row[16] != null){
+                    reporte.setStrDetalleGlosa(row[16].toString());
+                }else{
+                    reporte.setStrDetalleGlosa(" ");
+                }
+                
+                reporte.setStrGlosa(row[16].toString());
+                listaReportes.add(reporte);
             }
             
         }catch (NoResultException e) {
             reporte = new ReporteRespuestaGlosa();
+            listaReportes = new ArrayList();
         } catch (Exception e) {
             reporte = new ReporteRespuestaGlosa();
+            listaReportes = new ArrayList();
         }finally {
             cerrarEntityManager();
         }
         
-        return reporte;
+        return listaReportes;
     }
     
 

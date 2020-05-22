@@ -23,6 +23,8 @@ import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CmFactura
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -107,6 +109,7 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                     //bloquearFacturas(bean);
                     break;
                 case Url.ACCION_ADICIONAL_3:
+                    reporteRespuestaGlosa(bean);
                     break;
                 case Url.ACCION_ADICIONAL_4:
                     //desBloquearFacturas(bean);
@@ -363,10 +366,10 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
 
     @Override
     public void reporteRespuestaGlosa(CmFacturaGlosaBean bean) {
-        ReporteRespuestaGlosa reporte = new ReporteRespuestaGlosa();
+        List<ReporteRespuestaGlosa> listaReportes = new ArrayList();
         try {
-            reporte = getCmGlosaRespuestaRemoto().reporteRespuestaGlosa(bean.getReporteRespuestaGlosa().getId());
-            bean.setReporteRespuestaGlosa(reporte);
+            listaReportes = getCmGlosaRespuestaRemoto().reporteRespuestaGlosa(bean.getReporteRespuestaGlosa().getId());
+            bean.setListaReporteRespuestaGlosa(listaReportes);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

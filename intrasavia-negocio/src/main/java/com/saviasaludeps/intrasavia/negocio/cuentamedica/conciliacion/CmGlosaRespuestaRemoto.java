@@ -62,6 +62,11 @@ public interface CmGlosaRespuestaRemoto {
      * @throws java.lang.Exception
      */
     CmGlosaRespuesta eliminar(int id) throws Exception;
-
-   ReporteRespuestaGlosa reporteRespuestaGlosa(int id);
+    
+    /**
+     * Saca el reporte de respuesta glosa
+     * @param id
+     * @return 
+     */
+    List<ReporteRespuestaGlosa> reporteRespuestaGlosa(int id);
 }

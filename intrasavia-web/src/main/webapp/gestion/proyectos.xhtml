@@ -271,7 +271,7 @@
                                 <p:outputLabel value="Contrato" for="contrato"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="contrato" label="Contrato" value="#{proyectoBean.objeto.contrato}" converter="contratoConverterProyecto" effect="fold" editable="fase" style="width:400px;">  
+                                <p:selectOneMenu id="contrato" label="Contrato" value="#{proyectoBean.objeto.contrato}" converter="contratoConverterProyecto" effect="fold" editable="true" style="width:400px;">  
                                     <f:selectItem itemLabel=" -- NINGUNO -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{proyectoBean.listaContratos}" var="contrato" itemValue="#{contrato}" itemLabel="#{contrato.numero} - #{contrato.tipoContrato}" itemDescription="#{contrato.objeto}"/>
                                 </p:selectOneMenu>

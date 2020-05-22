@@ -1105,17 +1105,17 @@ public final class CmFacturaGlosaBean extends Url {
         StreamedContent streamedContent2 = null;
         
         try {
+            listaReporteRespuestaGlosa = new ArrayList();
+            reporteRespuestaGlosa = new ReporteRespuestaGlosa();
             getReporteRespuestaGlosa().setId(id);
             super.setAccion(ACCION_ADICIONAL_3);
             getCmFacturaGlosaServicio().Accion(this);
-            if(getReporteRespuestaGlosa().getId() != null){
-                listaReporteRespuestaGlosa = new ArrayList();
-                listaReporteRespuestaGlosa.add(getReporteRespuestaGlosa());
-
+            if(listaReporteRespuestaGlosa.size() > 0){
+                
                 //Estrucutra de JasperReport
-                InputStream is = getClass().getResourceAsStream("/reportes/certificado_portabilidad.jasper");
+                InputStream is = getClass().getResourceAsStream("/reportes/respuesta_glosa.jasper");
                 JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReporteRespuestaGlosa);
-
+                
                 Map parameters = new HashMap();
                 parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO"));
 
@@ -1123,6 +1123,7 @@ public final class CmFacturaGlosaBean extends Url {
                 InputStream stream = new ByteArrayInputStream(bytes);
                 stream.mark(0); //remember to this position!
                 streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");
+                
             }else{
                 this.addError("Error no hay datos para generar el formulario");
                 generarMensajes();

@@ -246,6 +246,9 @@ public class AgrupadorServicioImpl extends AccionesBO implements AgrupadorServic
             }
             bean.setListaProyectos(listaProyectos);
             bean.setHashProyectos(hashProyectos);
+            List<Agrupador> listaAgrupadores = getAgrupadorRemoto().consultarTodos(null, null);
+            bean.setListaAgrupadoresPadreFiltro(listaAgrupadores);
+            
         } catch (Exception ex) {
             bean.addError(ex.getMessage());
         }
