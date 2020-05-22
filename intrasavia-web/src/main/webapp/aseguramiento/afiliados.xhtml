@@ -801,18 +801,19 @@
                                         <f:selectItem itemLabel="Otro" itemValue="8" />
                                     </p:selectOneMenu>
                                 </p:column>
+                                <!-- 2020-05-20 Se solicita comentar este campo en Crear (mantis 205)
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Categoria IBC" for="categoriaIbc"/>
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="categoriaIbc" label="Categoria IBC" required="false" value="#{afiliadosBean.objeto.categoriaIbc}"
+                                    <p:selectOneMenu id="categoriaIbc" label="Categoria IBC" required="false" value="# {afiliadosBean.objeto.categoriaIbc}"
                                                      effect="fold" editable="fase" style="width: 170px;" requiredMessage="Categoría IBC : Este campo es obligatorio.">
-                                        <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true"/>
+                                        <f:selectItem itemLabel=" - -  " itemValue="# {null}" noSelectionOption="true"/>
                                         <f:selectItem itemLabel="Categoría A" itemValue="101" />
                                         <f:selectItem itemLabel="Categoría B" itemValue="102" />
                                         <f:selectItem itemLabel="Categoría C" itemValue="103" />
                                     </p:selectOneMenu>
-                                </p:column>
+                                </p:column> -->
                             </p:row>
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
