@@ -420,6 +420,7 @@ public class AfiliadosBean extends Url {
         inicializarTablaHistorialAfiliados(_id);
         getAfiliadosServicio().Accion(this);
         if (!super.isError()) {
+            //RequestContext.getCurrentInstance().reset("frmHistorial");
             RequestContext.getCurrentInstance().update("frmHistorial");
             RequestContext.getCurrentInstance().execute("PF('dialogoHistorial').show()");
         }
@@ -427,6 +428,7 @@ public class AfiliadosBean extends Url {
     }
 
     public void inicializarTablaHistorialAfiliados(int id) {
+        this.setParamConsultaHistorial(new ParamConsulta());
         this.getParamConsultaHistorial().setEmpresaId(id);// este valor será nuestro diferenciador a nivel de afiliado
         lazyHistorial = new LazyDataModel<AsegRegistroNovedad>() {
 
