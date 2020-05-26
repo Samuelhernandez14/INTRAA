@@ -259,7 +259,11 @@ public class CmFacturaServicio extends GenericoServicio implements CmFacturaLoca
                     + " multiusuario = :multiusuario,"
                     + " valorInicialGlosa = :valorInicialGlosa,"
                     + " valorPendienteActual = :valorPendienteActual,"
-                    + " usuarioGestiona = :usuarioGestiona,"  
+                    + " usuarioGestiona = :usuarioGestiona,"   
+                    + " marcacion = :marcacion,"  
+                    + " fechaMarcacion = :fechaMarcacion,"  
+                    + " fechaVencimiento = :fechaVencimiento,"  
+                    + " tipoAuditoria = :tipoAuditoria,"      
                     + " usuarioModifica = :usuarioModifica,"
                     + " terminalModifica = :terminalModifica,"
                     + " fechaHoraModifica = :fechaHoraModifica"
@@ -281,7 +285,11 @@ public class CmFacturaServicio extends GenericoServicio implements CmFacturaLoca
             query.setParameter("multiusuario", facturas.getMultiusuario());
             query.setParameter("valorInicialGlosa", facturas.getValorInicialGlosa());
             query.setParameter("valorPendienteActual", facturas.getValorPendienteActual());
-            query.setParameter("usuarioGestiona", facturas.getUsuarioGestiona()); 
+            query.setParameter("usuarioGestiona", facturas.getUsuarioGestiona());
+            query.setParameter("marcacion", facturas.getMarcacion()); 
+            query.setParameter("fechaMarcacion", facturas.getFechaMarcacion()); 
+            query.setParameter("fechaVencimiento", facturas.getFechaVencimiento()); 
+            query.setParameter("tipoAuditoria", facturas.getTipoAuditoria());    
             query.setParameter("usuarioModifica", facturas.getUsuarioModifica());
             query.setParameter("terminalModifica", facturas.getTerminalModifica());
             query.setParameter("fechaHoraModifica", facturas.getFechaHoraModifica());
@@ -339,6 +347,10 @@ public class CmFacturaServicio extends GenericoServicio implements CmFacturaLoca
          ent.setValorInicialGlosa(neg.getValorInicialGlosa());
          ent.setValorPendienteActual(neg.getValorPendienteActual());
          ent.setUsuarioGestiona(neg.getUsuarioGestiona());
+         ent.setMarcacion(neg.getMarcacion());
+         ent.setFechaMarcacion(neg.getFechaMarcacion());
+         ent.setFechaVencimiento(neg.getFechaVencimiento());
+         ent.setTipoAuditoria(neg.getTipoAuditoria());
          ent.setUsuarioCrea(neg.getUsuarioCrea());
          ent.setTerminalCrea(neg.getTerminalCrea());
          ent.setFechaHoraCrea(neg.getFechaHoraCrea());
@@ -378,6 +390,10 @@ public class CmFacturaServicio extends GenericoServicio implements CmFacturaLoca
          neg.setValorInicialGlosa(ent.getValorInicialGlosa());
          neg.setValorPendienteActual(ent.getValorPendienteActual());
          neg.setUsuarioGestiona(ent.getUsuarioGestiona());
+         neg.setMarcacion(ent.getMarcacion());
+         neg.setFechaMarcacion(ent.getFechaMarcacion());
+         neg.setFechaVencimiento(ent.getFechaVencimiento());
+         neg.setTipoAuditoria(ent.getTipoAuditoria());
          neg.setUsuarioCrea(ent.getUsuarioCrea());
          neg.setTerminalCrea(ent.getTerminalCrea());
          neg.setFechaHoraCrea(ent.getFechaHoraCrea());
