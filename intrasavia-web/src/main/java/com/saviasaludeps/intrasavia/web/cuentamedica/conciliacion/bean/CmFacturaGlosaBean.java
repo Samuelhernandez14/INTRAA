@@ -15,6 +15,7 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteRes
 
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFacturaGlosaServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_2;
 import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_3;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
@@ -22,6 +23,7 @@ import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.math.RoundingMode;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -79,7 +81,7 @@ public final class CmFacturaGlosaBean extends Url {
     public static final char ACCION_LISTAR_RESPUESTA_DETALLES = 'X';
     public static final char ACCION_LISTAR_DETALLES = 'Y';
     public static final char ACCION_LISTAR_DETALLES_SIN_PAGINAR = 'Z';
-    
+    public static final int  DIAS_ADICIONALES_BLOQUEO = 15;
     private boolean seleccionarTodosDetalles;
   
     private String mensaje;
@@ -601,6 +603,8 @@ public final class CmFacturaGlosaBean extends Url {
                     }
                     break;
                  case Url.ACCION_ADICIONAL_2:
+                      crearLog("Bloqueo-Desbloqueo Factura",descLog);
+                      RequestContext.getCurrentInstance().update("frmGlosas");
                     break;
             }
         }
@@ -1075,11 +1079,19 @@ public final class CmFacturaGlosaBean extends Url {
         return esValidoProceso;
     }
     
-    public String asignarColorFila(int tipoRespuesta) {
+    public String asignarColorFila(CmFactura factura) {
         String color = "";
-        if (CmGlosaRespuesta.TIPO_RESPUESTA_CONCILIACION == tipoRespuesta) {
+        boolean asignacionLibre = true;
+        if ( asignacionLibre && 
+             CmGlosaRespuesta.TIPO_RESPUESTA_CONCILIACION == factura.getTipoRespuesta()) {
             color = "yellow";
+            asignacionLibre = false;
         }
+        
+        if( asignacionLibre && factura.isBloqueda() ) {
+            color = "green";
+        }
+                
         return color;
     }
 
@@ -1098,9 +1110,7 @@ public final class CmFacturaGlosaBean extends Url {
     public void setListaReporteRespuestaGlosa(List<ReporteRespuestaGlosa> listaReporteRespuestaGlosa) {
         this.listaReporteRespuestaGlosa = listaReporteRespuestaGlosa;
     }
-    
-    
-    
+     
     public StreamedContent generarReporteRespuestaGlosa(Integer id) {
         StreamedContent streamedContent2 = null;
         
@@ -1137,6 +1147,30 @@ public final class CmFacturaGlosaBean extends Url {
             generarMensajes();
         }
         return streamedContent2;
+    }
+    
+    public void bloquearFacturas(int idFactura) {
+            this.getObjeto().setId(idFactura);
+            super.setAccion(ACCION_ADICIONAL_2);
+            super.getParamConsulta().setParametroConsulta1(idFactura);
+            super.getParamConsulta().setParametroConsulta2(new Date());
+            Calendar calendario = Calendar.getInstance();
+            calendario.add(Calendar.DAY_OF_MONTH, DIAS_ADICIONALES_BLOQUEO); 
+            super.getParamConsulta().setParametroConsulta3(calendario.getTime());
+            super.getParamConsulta().setParametroConsulta4(CmFactura.TIPO_BLOQUEO_GLOSA);
+            getCmFacturaGlosaServicio().Accion(this);
+            procesoFinal(); 
+    }
+    
+    public void desBloquearFactura(int idFactura) {
+            this.getObjeto().setId(idFactura);
+            super.setAccion(ACCION_ADICIONAL_2);
+            super.getParamConsulta().setParametroConsulta1(idFactura);
+            super.getParamConsulta().setParametroConsulta2(null);
+            super.getParamConsulta().setParametroConsulta3(null);
+            super.getParamConsulta().setParametroConsulta4(0);
+            getCmFacturaGlosaServicio().Accion(this);
+            procesoFinal();  
     }
     
 }
