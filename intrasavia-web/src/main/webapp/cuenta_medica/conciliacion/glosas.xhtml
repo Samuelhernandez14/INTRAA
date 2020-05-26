@@ -64,7 +64,7 @@
                              widgetVar="tablaWidget"
                              scrollable="true"
                              scrollWidth="100%"
-                             rowStyleClass="#{cmFacturaGlosaBean.asignarColorFila(obj.tipoRespuesta)}"
+                             rowStyleClass="#{cmFacturaGlosaBean.asignarColorFila(obj)}"
                              rowKey="#{obj.id}">
 
                      <p:column width="120" style="text-align: center;">
@@ -72,7 +72,11 @@
                             <h:outputText value="Acciones"/>
                         </f:facet>
                          <p:commandButton rendered="#{cmFacturaGlosaBean.accionVer}" title="Ver Factura" actionListener="#{cmFacturaGlosaBean.verFactura(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional1 and !obj.estadoRespuestaConciliada }" title="Gestionar Glosas" actionListener="#{cmFacturaGlosaBean.verGestionarGlosas(obj.id)}" icon="ui-icon-script"/>
+                         <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional1 and !obj.estadoRespuestaConciliada and !obj.bloqueda }" title="Gestionar Glosas" actionListener="#{cmFacturaGlosaBean.verGestionarGlosas(obj.id)}" icon="ui-icon-script"/>
+                         <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional2 and !obj.estadoRespuestaConciliada and !obj.bloqueda }" title="Bloquear Factura" actionListener="#{cmFacturaGlosaBean.bloquearFacturas(obj.id)}" icon=" ui-icon-locked"/>
+                         <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional2 and !obj.estadoRespuestaConciliada and obj.bloqueda }" title="Desbloquear Factura" actionListener="#{cmFacturaGlosaBean.desBloquearFactura(obj.id)}" icon="ui-icon-key">
+                            <p:confirm header="Confirmación" message="Está seguro que desea desbloquear la factura?" icon="ui-icon-alert" />
+                         </p:commandButton>
                     </p:column>
    
                     <p:column width="130" headerText="Tipo Respuesta" filterBy="#{obj.tipoRespuesta}">
