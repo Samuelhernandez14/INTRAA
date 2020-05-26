@@ -61,6 +61,13 @@ public interface CmFacturaGlosaRemoto {
      * @throws java.lang.Exception
      */
     CmFactura eliminar(int id) throws Exception;
+
+    /**
+     * Metodo que permite colocar una factura como bloqueda o no
+     * @param paramConsulta
+     * @throws Exception 
+     */
+    void actualizarBloqueoFactura(ParamConsulta paramConsulta) throws Exception;
     
     
 }
