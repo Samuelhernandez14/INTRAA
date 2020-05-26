@@ -29,71 +29,41 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
     @Override
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
-        int i = 0;
         try {
-            String strQuery = "SELECT COUNT(p) FROM AsegRegistroNovedades p ";
+            String strQuery = "SELECT COUNT(p) FROM AsegRegistroNovedades p "
+                    + "WHERE 1 = 1 ";
             if (paramConsulta.getEmpresaId() != null && paramConsulta.getEmpresaId() != 0) {
-                strQuery += retornarConector(i);
-                i++;
-                strQuery += "p.radicadoNovedadesId.asegAfiliadosId.id =  " + paramConsulta.getEmpresaId() + " ";
+                strQuery += "AND p.radicadoNovedadesId.asegAfiliadosId.id =  " + paramConsulta.getEmpresaId() + " ";
             }
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
-                        case "radicadoNovedadesId.asegAfiliadosId.id":// siempre se enviará en la pantalla de historial
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.radicadoNovedadesId.asegAfiliadosId.id = " + e.getValue() + " ";
+                        case "asegMaNovedad.descripcionNovedad":
+                            strQuery += "AND p.asegMaNovedadesId.descripcionNovedad LIKE '%" + e.getValue() + "%' ";
                             break;
-                        case "asegMaNovedadesId.descripcionNovedad":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.asegMaNovedadesId.descripcionNovedad LIKE '%" + e.getValue() + "%' ";
+                        case "asegMaNovedad.codigoNovedad":
+                            strQuery += "AND p.asegMaNovedadesId.codigoNovedad LIKE '%" + e.getValue() + "%' ";
                             break;
-                        case "asegMaNovedadesId.codigoNovedad":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.asegMaNovedadesId.codigoNovedad LIKE '%" + e.getValue() + "%' ";
-                            break;
-                        case "radicadoNovedadesId.id":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.radicadoNovedadesId.id = " + e.getValue() + " ";
-                            break;
-                        case "maeEstadoNovedad":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.maeEstadoNovedad LIKE '%" + (String) e.getValue() + "%' ";
+                        case "radicadoNovedad.id":
+                            strQuery += "AND p.radicadoNovedadesId.id = " + e.getValue() + " ";
                             break;
                         case "fechaNovedad":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.fechaNovedad = '" + (String) e.getValue() + "' ";
+                            strQuery += "AND p.fechaNovedad = '" + (String) e.getValue() + "' ";
                             break;
                         case "fechaHoraCrea":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.fechaHoraCrea = '" + (String) e.getValue() + "' ";
+                            strQuery += "AND p.fechaHoraCrea = '" + (String) e.getValue() + "' ";
                             break;
                         case "fechaMarcacion":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.fechaMarcacion = '" + (String) e.getValue() + "' ";
+                            strQuery += "AND p.fechaMarcacion = '" + (String) e.getValue() + "' ";
                             break;
                         case "valorAnterior":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.valorAnterior LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.valorAnterior LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "valorNuevo":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.valorNuevo LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.valorNuevo LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "usuarioCrea":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.usuarioCrea LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.usuarioCrea LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                     }
                 }
@@ -114,79 +84,65 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
     @Override
     public List<AsegRegistroNovedad> consultarLista(ParamConsulta paramConsulta) throws java.lang.Exception {
         List<AsegRegistroNovedad> listResult = new ArrayList();
-        int i = 0;
         try {
-            String strQuery = "FROM AsegRegistroNovedades p ";
+            String strQuery = "FROM AsegRegistroNovedades p "
+                    + "WHERE 1 = 1 ";
             if (paramConsulta.getEmpresaId() != null && paramConsulta.getEmpresaId() != 0) {
-                strQuery += retornarConector(i);
-                i++;
-                strQuery += "p.radicadoNovedadesId.asegAfiliadosId.id =  " + paramConsulta.getEmpresaId() + " ";
+                strQuery += "AND p.radicadoNovedadesId.asegAfiliadosId.id =  " + paramConsulta.getEmpresaId() + " ";
             }
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
-                        case "radicadoNovedadesId.asegAfiliadosId.id":// siempre se enviará en la pantalla de historial
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.radicadoNovedadesId.asegAfiliadosId.id = " + e.getValue() + " ";
+                        case "asegMaNovedad.descripcionNovedad":
+                            strQuery += "AND p.asegMaNovedadesId.descripcionNovedad LIKE '%" + e.getValue() + "%' ";
                             break;
-                        case "asegMaNovedadesId.descripcionNovedad":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.asegMaNovedadesId.descripcionNovedad LIKE '%" + e.getValue() + "%' ";
+                        case "asegMaNovedad.codigoNovedad":
+                            strQuery += "AND p.asegMaNovedadesId.codigoNovedad LIKE '%" + e.getValue() + "%' ";
                             break;
-                        case "asegMaNovedadesId.codigoNovedad":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.asegMaNovedadesId.codigoNovedad LIKE '%" + e.getValue() + "%' ";
-                            break;
-                        case "radicadoNovedadesId.id":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.radicadoNovedadesId.id = " + e.getValue() + " ";
-                            break;
-                        case "maeEstadoNovedad":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.maeEstadoNovedad LIKE '%" + (String) e.getValue() + "%' ";
+                        case "radicadoNovedad.id":
+                            strQuery += "AND p.radicadoNovedadesId.id = " + e.getValue() + " ";
                             break;
                         case "fechaNovedad":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.fechaNovedad = '" + (String) e.getValue() + "' ";
+                            strQuery += "AND p.fechaNovedad = '" + (String) e.getValue() + "' ";
                             break;
                         case "fechaHoraCrea":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.fechaHoraCrea = '" + (String) e.getValue() + "' ";
+                            strQuery += "AND p.fechaHoraCrea = '" + (String) e.getValue() + "' ";
                             break;
                         case "fechaMarcacion":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.fechaMarcacion = '" + (String) e.getValue() + "' ";
+                            strQuery += "AND p.fechaMarcacion = '" + (String) e.getValue() + "' ";
                             break;
                         case "valorAnterior":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.valorAnterior LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.valorAnterior LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "valorNuevo":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.valorNuevo LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.valorNuevo LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "usuarioCrea":
-                            strQuery += retornarConector(i);
-                            i++;
-                            strQuery += "p.usuarioCrea LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += "AND p.usuarioCrea LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                     }
                 }
             }
             strQuery += "ORDER BY ";
             if (paramConsulta.getOrden() != null) {
-                strQuery += "p." + paramConsulta.getOrden() + " "
+                switch (paramConsulta.getOrden()) {
+                    case "asegMaNovedad.descripcionNovedad":
+                            strQuery += "p.asegMaNovedadesId.descripcionNovedad "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+                            break;
+                    case "asegMaNovedad.codigoNovedad":
+                        strQuery += "p.asegMaNovedadesId.codigoNovedad "
+                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+                        break;
+                    case "radicadoNovedad.id":
+                        strQuery += "p.radicadoNovedadesId.id "
+                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+                        break;
+                    default:
+                        strQuery += "p." + paramConsulta.getOrden() + " "
+                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+                        break;
+                }
             } else {
                 strQuery += "p.fechaHoraCrea DESC";
             }
@@ -333,14 +289,6 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
         per.setId(obj.getId());
         //COMPLETAR
         return per;
-    }
-
-    public String retornarConector(int i) {
-        if (i == 0) {
-            return "WHERE ";
-        } else {
-            return "AND ";
-        }
     }
 
     public static AsegRadicadoNovedad castRadicadoNovedadesEntidadNegocio(AsegRadicadoNovedades per) {

@@ -19,6 +19,7 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteAfiliacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteEncuesta016;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicioIface;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicioImpl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -180,6 +181,7 @@ public class AfiliadosBean extends Url {
 
     private List<AsegRegistroNovedad> listaHistorialNovedad;
     private LazyDataModel<AsegRegistroNovedad> lazyHistorial;
+    private ParamConsulta paramConsultaHistorial;
 
     // Objetos carga de archivos
     //private List<UploadedFile> listArchivo;
@@ -425,7 +427,7 @@ public class AfiliadosBean extends Url {
     }
 
     public void inicializarTablaHistorialAfiliados(int id) {
-        super.getParamConsulta().setEmpresaId(id);// este valor será nuestro diferenciador a nivel de afiliado
+        this.getParamConsultaHistorial().setEmpresaId(id);// este valor será nuestro diferenciador a nivel de afiliado
         lazyHistorial = new LazyDataModel<AsegRegistroNovedad>() {
 
             private List<AsegRegistroNovedad> novedades;
@@ -433,14 +435,14 @@ public class AfiliadosBean extends Url {
             @Override
             public List<AsegRegistroNovedad> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
                 //usamos el mismo getParamConsulta pero validamos si debemos cambiarlo
-                getParamConsulta().setPrimerRegistro(primerRegistro);
-                getParamConsulta().setRegistrosPagina(registrosPagina);
-                getParamConsulta().setOrden(orden);
-                getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                getParamConsulta().setFiltros(filtros);
+                getParamConsultaHistorial().setPrimerRegistro(primerRegistro);
+                getParamConsultaHistorial().setRegistrosPagina(registrosPagina);
+                getParamConsultaHistorial().setOrden(orden);
+                getParamConsultaHistorial().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                getParamConsultaHistorial().setFiltros(filtros);
                 refrescarHistorial();
                 novedades = getListaHistorialNovedad();
-                setRowCount(getParamConsulta().getCantidadRegistros());
+                setRowCount(getParamConsultaHistorial().getCantidadRegistros());
                 return novedades;
             }
 
@@ -2659,6 +2661,23 @@ public class AfiliadosBean extends Url {
      */
     public void setHashTipoAfiliado(LinkedHashMap<String, String> hashTipoAfiliado) {
         this.hashTipoAfiliado = hashTipoAfiliado;
+    }
+
+    /**
+     * @return the paramConsultaHistorial
+     */
+    public ParamConsulta getParamConsultaHistorial() {
+        if (paramConsultaHistorial == null) {
+            paramConsultaHistorial = new ParamConsulta();
+        }
+        return paramConsultaHistorial;
+    }
+
+    /**
+     * @param paramConsultaHistorial the paramConsultaHistorial to set
+     */
+    public void setParamConsultaHistorial(ParamConsulta paramConsultaHistorial) {
+        this.paramConsultaHistorial = paramConsultaHistorial;
     }
 
 }
