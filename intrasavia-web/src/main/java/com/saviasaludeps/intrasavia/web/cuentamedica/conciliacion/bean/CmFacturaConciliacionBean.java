@@ -1517,11 +1517,19 @@ public final class CmFacturaConciliacionBean extends Url {
         return esValidoProceso;
     }
     
-    public String asignarColorFila(int tipoRespuesta) {
+    public String asignarColorFila( CmFactura factura ) {
         String color = "";
-        if (CmGlosaRespuesta.TIPO_RESPUESTA_CONCILIACION == tipoRespuesta) {
+        boolean asignacionLibre = true;
+        if ( asignacionLibre && 
+             CmGlosaRespuesta.TIPO_RESPUESTA_CONCILIACION == factura.getTipoRespuesta()) {
             color = "yellow";
+            asignacionLibre = false;
         }
+        
+        if( asignacionLibre && factura.isBloqueda() ) {
+            color = "green";
+        }
+                
         return color;
     }
     
