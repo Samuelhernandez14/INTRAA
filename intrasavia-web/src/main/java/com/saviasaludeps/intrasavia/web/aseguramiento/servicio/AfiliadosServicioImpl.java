@@ -169,8 +169,9 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
     private void verHistorialNovedades(AfiliadosBean bean) {
         try {
-            bean.getParamConsulta().setCantidadRegistros(getNovedadAfiliadoRemoto().consultarCantidadLista(bean.getParamConsulta()));
-            bean.setListaHistorialNovedad(getNovedadAfiliadoRemoto().consultarLista(bean.getParamConsulta()));
+            
+            bean.getParamConsultaHistorial().setCantidadRegistros(getNovedadAfiliadoRemoto().consultarCantidadLista(bean.getParamConsultaHistorial()));
+            bean.setListaHistorialNovedad(getNovedadAfiliadoRemoto().consultarLista(bean.getParamConsultaHistorial()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

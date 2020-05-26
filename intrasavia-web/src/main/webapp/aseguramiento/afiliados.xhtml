@@ -319,7 +319,7 @@
                                 <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Parentesco"  />
                                 </p:column>
-                                <p:column>
+                                <p:column colspan="3">
                                     <p:outputLabel value="#{afiliadosBean.getParentescoCotizante(afiliadosBean.objeto.parentescoCotizante)}" />
                                 </p:column>
                             </p:row>
@@ -843,7 +843,7 @@
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Parentesco" for="parentesco" />
                                 </p:column>
-                                <p:column>
+                                <p:column colspan="3">
                                     <p:selectOneMenu id="parentesco" label="Parentesco" required="#{!afiliadosBean.beneficiario}" value="#{afiliadosBean.objeto.parentescoCotizante}" disabled="#{afiliadosBean.beneficiario}"
                                                      effect="fold" editable="fase" style="width: 170px;" >
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
@@ -1439,7 +1439,7 @@
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Parentesco" for="parentesco" />
                                 </p:column>
-                                <p:column>
+                                <p:column colspan="3">
                                     <p:selectOneMenu id="parentesco" label="Parentesco" required="#{!afiliadosBean.beneficiario}" value="#{afiliadosBean.objeto.parentescoCotizante}" disabled="#{afiliadosBean.beneficiario}"
                                                      effect="fold" editable="fase" style="width: 170px;" >
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
@@ -1940,7 +1940,7 @@
                             <p:column headerText="Observación" >
                                 <h:outputText value="#{objHistorial.observacion}" title="#{objHistorial.observacion}"/>
                             </p:column>
-                            <p:column headerText="Fecha Regisro" sortBy="#{objHistorial.fechaHoraCrea}">
+                            <p:column headerText="Fecha Registro" sortBy="#{objHistorial.fechaHoraCrea}">
                                 <h:outputText value="#{objHistorial.fechaHoraCrea}" title="#{objHistorial.fechaHoraCrea}">
                                     <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                 </h:outputText>
