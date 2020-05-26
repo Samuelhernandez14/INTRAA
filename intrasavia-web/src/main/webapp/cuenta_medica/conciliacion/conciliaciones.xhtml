@@ -28,7 +28,7 @@
                 background-image: none !important;
                 color: #ffffff !important;
             }
-            .red  .ui-row-editor{
+            .red  .ui-row-editor, .green .ui-row-editor{
                 display: none;
             }
         </style>
@@ -66,8 +66,8 @@
                              selection="#{cmFacturaConciliacionBean.registrosFacturaSelected}"
                              scrollable="true"
                              scrollWidth="100%"
-                             disabledSelection="#{obj.estadoRespuestaConciliada}"
-                             rowStyleClass="#{cmFacturaConciliacionBean.asignarColorFila(obj.tipoRespuesta)}"
+                             disabledSelection="#{obj.estadoRespuestaConciliada or obj.bloqueda}"
+                             rowStyleClass="#{cmFacturaConciliacionBean.asignarColorFila(obj)}"
                              scrollHeight="250"
                              rowIndexVar="rowIndex"
                              rowKey="#{obj.id}" reflow="true">
@@ -85,7 +85,7 @@
                             <h:outputText value="Acciones"/>
                         </f:facet>
                         <p:commandButton rendered="#{cmFacturaConciliacionBean.accionVer}" title="Ver Factura" actionListener="#{cmFacturaConciliacionBean.verFactura(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{cmFacturaConciliacionBean.accionAdicional2 and !obj.estadoRespuestaConciliada }" title="Conciliar Individual" actionListener="#{cmFacturaConciliacionBean.verConciliarIndividual(obj.id)}" icon="ui-icon-disk"/>
+                        <p:commandButton rendered="#{cmFacturaConciliacionBean.accionAdicional2 and !obj.estadoRespuestaConciliada and !obj.bloqueda }" title="Conciliar Individual" actionListener="#{cmFacturaConciliacionBean.verConciliarIndividual(obj.id)}" icon="ui-icon-disk"/>
                     </p:column>
                     
                     <p:column width="130" headerText="Tipo Respuesta" filterBy="#{obj.tipoRespuesta}">
