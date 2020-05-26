@@ -13,7 +13,7 @@ import javax.validation.constraints.NotNull;
 
 /**
  *
- * @author rpalacios
+ * @author drgiraldo
  */
 @Embeddable
 public class PermisosPK implements Serializable {

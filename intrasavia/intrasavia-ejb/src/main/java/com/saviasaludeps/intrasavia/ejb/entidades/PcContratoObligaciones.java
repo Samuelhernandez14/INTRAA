@@ -30,10 +30,10 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author drgiraldo
  */
 @Entity
-@Table(name = "pc_contrato_obligaciones")
+@Table(name = "pc_contrato_obligaciones", catalog = "intra_savia", schema = "")
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "PcContratoObligaciones.findAll", query = "SELECT p FROM PcContratoObligaciones p")

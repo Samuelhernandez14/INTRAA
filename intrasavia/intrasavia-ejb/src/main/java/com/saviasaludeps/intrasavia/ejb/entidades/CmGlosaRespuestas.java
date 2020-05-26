@@ -32,10 +32,10 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author drgiraldo
  */
 @Entity
-@Table(name = "cm_glosa_respuestas")
+@Table(name = "cm_glosa_respuestas", catalog = "intra_savia", schema = "")
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "CmGlosaRespuestas.findAll", query = "SELECT c FROM CmGlosaRespuestas c")
@@ -48,6 +48,8 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "CmGlosaRespuestas.findByValorPendiente", query = "SELECT c FROM CmGlosaRespuestas c WHERE c.valorPendiente = :valorPendiente")
     , @NamedQuery(name = "CmGlosaRespuestas.findByValorAceptadoIps", query = "SELECT c FROM CmGlosaRespuestas c WHERE c.valorAceptadoIps = :valorAceptadoIps")
     , @NamedQuery(name = "CmGlosaRespuestas.findByEstadoSincronizacion", query = "SELECT c FROM CmGlosaRespuestas c WHERE c.estadoSincronizacion = :estadoSincronizacion")
+    , @NamedQuery(name = "CmGlosaRespuestas.findByRepresentanteEps", query = "SELECT c FROM CmGlosaRespuestas c WHERE c.representanteEps = :representanteEps")
+    , @NamedQuery(name = "CmGlosaRespuestas.findByRepresentanteIps", query = "SELECT c FROM CmGlosaRespuestas c WHERE c.representanteIps = :representanteIps")
     , @NamedQuery(name = "CmGlosaRespuestas.findByUsuarioCrea", query = "SELECT c FROM CmGlosaRespuestas c WHERE c.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "CmGlosaRespuestas.findByTerminalCrea", query = "SELECT c FROM CmGlosaRespuestas c WHERE c.terminalCrea = :terminalCrea")
     , @NamedQuery(name = "CmGlosaRespuestas.findByFechaHoraCrea", query = "SELECT c FROM CmGlosaRespuestas c WHERE c.fechaHoraCrea = :fechaHoraCrea")})
@@ -96,6 +98,12 @@ public class CmGlosaRespuestas implements Serializable {
     @NotNull
     @Column(name = "estado_sincronizacion")
     private int estadoSincronizacion;
+    @Size(max = 128)
+    @Column(name = "representante_eps")
+    private String representanteEps;
+    @Size(max = 128)
+    @Column(name = "representante_ips")
+    private String representanteIps;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 45)
@@ -222,6 +230,22 @@ public class CmGlosaRespuestas implements Serializable {
 
     public void setEstadoSincronizacion(int estadoSincronizacion) {
         this.estadoSincronizacion = estadoSincronizacion;
+    }
+
+    public String getRepresentanteEps() {
+        return representanteEps;
+    }
+
+    public void setRepresentanteEps(String representanteEps) {
+        this.representanteEps = representanteEps;
+    }
+
+    public String getRepresentanteIps() {
+        return representanteIps;
+    }
+
+    public void setRepresentanteIps(String representanteIps) {
+        this.representanteIps = representanteIps;
     }
 
     public String getUsuarioCrea() {

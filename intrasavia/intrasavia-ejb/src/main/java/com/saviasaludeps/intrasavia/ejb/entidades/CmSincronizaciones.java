@@ -14,6 +14,7 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.Lob;
 import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
@@ -26,17 +27,15 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rpalacios
+ * @author drgiraldo
  */
 @Entity
-@Table(name = "cm_sincronizaciones")
+@Table(name = "cm_sincronizaciones", catalog = "intra_savia", schema = "")
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "CmSincronizaciones.findAll", query = "SELECT c FROM CmSincronizaciones c")
     , @NamedQuery(name = "CmSincronizaciones.findById", query = "SELECT c FROM CmSincronizaciones c WHERE c.id = :id")
-    , @NamedQuery(name = "CmSincronizaciones.findByJsonEnvio", query = "SELECT c FROM CmSincronizaciones c WHERE c.jsonEnvio = :jsonEnvio")
     , @NamedQuery(name = "CmSincronizaciones.findByFechaHoraEnvio", query = "SELECT c FROM CmSincronizaciones c WHERE c.fechaHoraEnvio = :fechaHoraEnvio")
-    , @NamedQuery(name = "CmSincronizaciones.findByJsonRespuesta", query = "SELECT c FROM CmSincronizaciones c WHERE c.jsonRespuesta = :jsonRespuesta")
     , @NamedQuery(name = "CmSincronizaciones.findByCodigoRetorno", query = "SELECT c FROM CmSincronizaciones c WHERE c.codigoRetorno = :codigoRetorno")
     , @NamedQuery(name = "CmSincronizaciones.findByCodigoRespuesta", query = "SELECT c FROM CmSincronizaciones c WHERE c.codigoRespuesta = :codigoRespuesta")
     , @NamedQuery(name = "CmSincronizaciones.findByMensajeRespuesta", query = "SELECT c FROM CmSincronizaciones c WHERE c.mensajeRespuesta = :mensajeRespuesta")
@@ -51,17 +50,17 @@ public class CmSincronizaciones implements Serializable {
     private Integer id;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 45)
+    @Lob
     @Column(name = "json_envio")
-    private String jsonEnvio;
+    private byte[] jsonEnvio;
     @Basic(optional = false)
     @NotNull
     @Column(name = "fecha_hora_envio")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraEnvio;
-    @Size(max = 45)
+    @Lob
     @Column(name = "json_respuesta")
-    private String jsonRespuesta;
+    private byte[] jsonRespuesta;
     @Basic(optional = false)
     @NotNull
     @Column(name = "codigo_retorno")
@@ -81,6 +80,9 @@ public class CmSincronizaciones implements Serializable {
     @JoinColumn(name = "cm_glosa_respuestas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private CmGlosaRespuestas cmGlosaRespuestasId;
+    @JoinColumn(name = "cm_radicados_id", referencedColumnName = "id")
+    @ManyToOne(optional = false)
+    private CmRadicados cmRadicadosId;
 
     public CmSincronizaciones() {
     }
@@ -89,7 +91,7 @@ public class CmSincronizaciones implements Serializable {
         this.id = id;
     }
 
-    public CmSincronizaciones(Integer id, String jsonEnvio, Date fechaHoraEnvio, int codigoRetorno, int codigoRespuesta, String mensajeRespuesta) {
+    public CmSincronizaciones(Integer id, byte[] jsonEnvio, Date fechaHoraEnvio, int codigoRetorno, int codigoRespuesta, String mensajeRespuesta) {
         this.id = id;
         this.jsonEnvio = jsonEnvio;
         this.fechaHoraEnvio = fechaHoraEnvio;
@@ -106,11 +108,11 @@ public class CmSincronizaciones implements Serializable {
         this.id = id;
     }
 
-    public String getJsonEnvio() {
+    public byte[] getJsonEnvio() {
         return jsonEnvio;
     }
 
-    public void setJsonEnvio(String jsonEnvio) {
+    public void setJsonEnvio(byte[] jsonEnvio) {
         this.jsonEnvio = jsonEnvio;
     }
 
@@ -122,11 +124,11 @@ public class CmSincronizaciones implements Serializable {
         this.fechaHoraEnvio = fechaHoraEnvio;
     }
 
-    public String getJsonRespuesta() {
+    public byte[] getJsonRespuesta() {
         return jsonRespuesta;
     }
 
-    public void setJsonRespuesta(String jsonRespuesta) {
+    public void setJsonRespuesta(byte[] jsonRespuesta) {
         this.jsonRespuesta = jsonRespuesta;
     }
 
@@ -168,6 +170,14 @@ public class CmSincronizaciones implements Serializable {
 
     public void setCmGlosaRespuestasId(CmGlosaRespuestas cmGlosaRespuestasId) {
         this.cmGlosaRespuestasId = cmGlosaRespuestasId;
+    }
+
+    public CmRadicados getCmRadicadosId() {
+        return cmRadicadosId;
+    }
+
+    public void setCmRadicadosId(CmRadicados cmRadicadosId) {
+        this.cmRadicadosId = cmRadicadosId;
     }
 
     @Override
