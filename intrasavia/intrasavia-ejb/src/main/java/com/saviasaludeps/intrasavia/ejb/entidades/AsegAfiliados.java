@@ -33,10 +33,10 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author drgiraldo
  */
 @Entity
-@Table(name = "aseg_afiliados")
+@Table(name = "aseg_afiliados", catalog = "intra_savia", schema = "")
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "AsegAfiliados.findAll", query = "SELECT a FROM AsegAfiliados a")
@@ -364,13 +364,13 @@ public class AsegAfiliados implements Serializable {
     private CntPrestadorSedes portabilidadCntPrestadorSedesId;
     @JoinColumn(name = "nacimiento_ubicaciones_id", referencedColumnName = "id")
     @ManyToOne
-    private AsegUbicaciones nacimientoUbicacionesId;
+    private Ubicaciones nacimientoUbicacionesId;
     @JoinColumn(name = "afiliacion_ubicaciones_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private AsegUbicaciones afiliacionUbicacionesId;
+    private Ubicaciones afiliacionUbicacionesId;
     @JoinColumn(name = "residencia_ubicacion_id", referencedColumnName = "id")
     @ManyToOne
-    private AsegUbicaciones residenciaUbicacionId;
+    private Ubicaciones residenciaUbicacionId;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
     private List<AsegTraslados> asegTrasladosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId")
@@ -994,27 +994,27 @@ public class AsegAfiliados implements Serializable {
         this.portabilidadCntPrestadorSedesId = portabilidadCntPrestadorSedesId;
     }
 
-    public AsegUbicaciones getNacimientoUbicacionesId() {
+    public Ubicaciones getNacimientoUbicacionesId() {
         return nacimientoUbicacionesId;
     }
 
-    public void setNacimientoUbicacionesId(AsegUbicaciones nacimientoUbicacionesId) {
+    public void setNacimientoUbicacionesId(Ubicaciones nacimientoUbicacionesId) {
         this.nacimientoUbicacionesId = nacimientoUbicacionesId;
     }
 
-    public AsegUbicaciones getAfiliacionUbicacionesId() {
+    public Ubicaciones getAfiliacionUbicacionesId() {
         return afiliacionUbicacionesId;
     }
 
-    public void setAfiliacionUbicacionesId(AsegUbicaciones afiliacionUbicacionesId) {
+    public void setAfiliacionUbicacionesId(Ubicaciones afiliacionUbicacionesId) {
         this.afiliacionUbicacionesId = afiliacionUbicacionesId;
     }
 
-    public AsegUbicaciones getResidenciaUbicacionId() {
+    public Ubicaciones getResidenciaUbicacionId() {
         return residenciaUbicacionId;
     }
 
-    public void setResidenciaUbicacionId(AsegUbicaciones residenciaUbicacionId) {
+    public void setResidenciaUbicacionId(Ubicaciones residenciaUbicacionId) {
         this.residenciaUbicacionId = residenciaUbicacionId;
     }
 

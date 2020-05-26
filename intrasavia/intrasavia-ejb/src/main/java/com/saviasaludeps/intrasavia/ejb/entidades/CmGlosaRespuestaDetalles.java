@@ -28,10 +28,10 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rpalacios
+ * @author drgiraldo
  */
 @Entity
-@Table(name = "cm_glosa_respuesta_detalles")
+@Table(name = "cm_glosa_respuesta_detalles", catalog = "intra_savia", schema = "")
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "CmGlosaRespuestaDetalles.findAll", query = "SELECT c FROM CmGlosaRespuestaDetalles c")
@@ -98,7 +98,7 @@ public class CmGlosaRespuestaDetalles implements Serializable {
     private String observacion;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 45)
+    @Size(min = 1, max = 128)
     @Column(name = "usuario_crea")
     private String usuarioCrea;
     @Basic(optional = false)

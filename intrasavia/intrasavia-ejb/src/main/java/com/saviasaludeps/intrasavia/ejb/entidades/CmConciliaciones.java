@@ -30,16 +30,20 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author drgiraldo
  */
 @Entity
-@Table(name = "cm_conciliaciones")
+@Table(name = "cm_conciliaciones", catalog = "intra_savia", schema = "")
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "CmConciliaciones.findAll", query = "SELECT c FROM CmConciliaciones c")
     , @NamedQuery(name = "CmConciliaciones.findById", query = "SELECT c FROM CmConciliaciones c WHERE c.id = :id")
     , @NamedQuery(name = "CmConciliaciones.findByValor", query = "SELECT c FROM CmConciliaciones c WHERE c.valor = :valor")
     , @NamedQuery(name = "CmConciliaciones.findByPorcentaje", query = "SELECT c FROM CmConciliaciones c WHERE c.porcentaje = :porcentaje")
+    , @NamedQuery(name = "CmConciliaciones.findByValorPagadoEps", query = "SELECT c FROM CmConciliaciones c WHERE c.valorPagadoEps = :valorPagadoEps")
+    , @NamedQuery(name = "CmConciliaciones.findByPorcentajePagadoEps", query = "SELECT c FROM CmConciliaciones c WHERE c.porcentajePagadoEps = :porcentajePagadoEps")
+    , @NamedQuery(name = "CmConciliaciones.findByValorAceptadoIps", query = "SELECT c FROM CmConciliaciones c WHERE c.valorAceptadoIps = :valorAceptadoIps")
+    , @NamedQuery(name = "CmConciliaciones.findByPorcentajeAceptadoIps", query = "SELECT c FROM CmConciliaciones c WHERE c.porcentajeAceptadoIps = :porcentajeAceptadoIps")
     , @NamedQuery(name = "CmConciliaciones.findByUsuarioCrea", query = "SELECT c FROM CmConciliaciones c WHERE c.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "CmConciliaciones.findByTerminalCrea", query = "SELECT c FROM CmConciliaciones c WHERE c.terminalCrea = :terminalCrea")
     , @NamedQuery(name = "CmConciliaciones.findByFechaHoraCrea", query = "SELECT c FROM CmConciliaciones c WHERE c.fechaHoraCrea = :fechaHoraCrea")})
@@ -60,6 +64,22 @@ public class CmConciliaciones implements Serializable {
     @NotNull
     @Column(name = "porcentaje")
     private BigDecimal porcentaje;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "valor_pagado_eps")
+    private BigDecimal valorPagadoEps;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "porcentaje_pagado_eps")
+    private BigDecimal porcentajePagadoEps;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "valor_aceptado_ips")
+    private BigDecimal valorAceptadoIps;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "porcentaje_aceptado_ips")
+    private BigDecimal porcentajeAceptadoIps;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -88,10 +108,14 @@ public class CmConciliaciones implements Serializable {
         this.id = id;
     }
 
-    public CmConciliaciones(Integer id, BigDecimal valor, BigDecimal porcentaje, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public CmConciliaciones(Integer id, BigDecimal valor, BigDecimal porcentaje, BigDecimal valorPagadoEps, BigDecimal porcentajePagadoEps, BigDecimal valorAceptadoIps, BigDecimal porcentajeAceptadoIps, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.valor = valor;
         this.porcentaje = porcentaje;
+        this.valorPagadoEps = valorPagadoEps;
+        this.porcentajePagadoEps = porcentajePagadoEps;
+        this.valorAceptadoIps = valorAceptadoIps;
+        this.porcentajeAceptadoIps = porcentajeAceptadoIps;
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
         this.fechaHoraCrea = fechaHoraCrea;
@@ -119,6 +143,38 @@ public class CmConciliaciones implements Serializable {
 
     public void setPorcentaje(BigDecimal porcentaje) {
         this.porcentaje = porcentaje;
+    }
+
+    public BigDecimal getValorPagadoEps() {
+        return valorPagadoEps;
+    }
+
+    public void setValorPagadoEps(BigDecimal valorPagadoEps) {
+        this.valorPagadoEps = valorPagadoEps;
+    }
+
+    public BigDecimal getPorcentajePagadoEps() {
+        return porcentajePagadoEps;
+    }
+
+    public void setPorcentajePagadoEps(BigDecimal porcentajePagadoEps) {
+        this.porcentajePagadoEps = porcentajePagadoEps;
+    }
+
+    public BigDecimal getValorAceptadoIps() {
+        return valorAceptadoIps;
+    }
+
+    public void setValorAceptadoIps(BigDecimal valorAceptadoIps) {
+        this.valorAceptadoIps = valorAceptadoIps;
+    }
+
+    public BigDecimal getPorcentajeAceptadoIps() {
+        return porcentajeAceptadoIps;
+    }
+
+    public void setPorcentajeAceptadoIps(BigDecimal porcentajeAceptadoIps) {
+        this.porcentajeAceptadoIps = porcentajeAceptadoIps;
     }
 
     public String getUsuarioCrea() {

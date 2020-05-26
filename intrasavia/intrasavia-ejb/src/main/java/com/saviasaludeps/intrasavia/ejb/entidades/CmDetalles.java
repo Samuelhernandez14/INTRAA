@@ -32,10 +32,10 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author drgiraldo
  */
 @Entity
-@Table(name = "cm_detalles")
+@Table(name = "cm_detalles", catalog = "intra_savia", schema = "")
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "CmDetalles.findAll", query = "SELECT c FROM CmDetalles c")
@@ -43,6 +43,7 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "CmDetalles.findByTipoDocumento", query = "SELECT c FROM CmDetalles c WHERE c.tipoDocumento = :tipoDocumento")
     , @NamedQuery(name = "CmDetalles.findByDocumento", query = "SELECT c FROM CmDetalles c WHERE c.documento = :documento")
     , @NamedQuery(name = "CmDetalles.findByNombreCompletoAfiliado", query = "SELECT c FROM CmDetalles c WHERE c.nombreCompletoAfiliado = :nombreCompletoAfiliado")
+    , @NamedQuery(name = "CmDetalles.findByConsecutivoItem", query = "SELECT c FROM CmDetalles c WHERE c.consecutivoItem = :consecutivoItem")
     , @NamedQuery(name = "CmDetalles.findByCodigoServicio", query = "SELECT c FROM CmDetalles c WHERE c.codigoServicio = :codigoServicio")
     , @NamedQuery(name = "CmDetalles.findByNombreServicio", query = "SELECT c FROM CmDetalles c WHERE c.nombreServicio = :nombreServicio")
     , @NamedQuery(name = "CmDetalles.findByRadicadoGlosa", query = "SELECT c FROM CmDetalles c WHERE c.radicadoGlosa = :radicadoGlosa")
@@ -83,6 +84,10 @@ public class CmDetalles implements Serializable {
     @Size(min = 1, max = 100)
     @Column(name = "nombre_completo_afiliado")
     private String nombreCompletoAfiliado;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "consecutivo_item")
+    private int consecutivoItem;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 50)
@@ -157,6 +162,9 @@ public class CmDetalles implements Serializable {
     private Date fechaHoraModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmDetallesId")
     private List<CmGlosaRespuestaDetalles> cmGlosaRespuestaDetallesList;
+    @JoinColumn(name = "cm_conceptos_contables_id", referencedColumnName = "id")
+    @ManyToOne(optional = false)
+    private CmConceptosContables cmConceptosContablesId;
     @JoinColumn(name = "cm_facturas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private CmFacturas cmFacturasId;
@@ -168,11 +176,12 @@ public class CmDetalles implements Serializable {
         this.id = id;
     }
 
-    public CmDetalles(Integer id, String tipoDocumento, String documento, String nombreCompletoAfiliado, String codigoServicio, String nombreServicio, BigDecimal valorTotalDetalle, BigDecimal valorCopago, BigDecimal valorFacturado, BigDecimal valorPagado, BigDecimal valorPendiente, BigDecimal valorAceptadoIps, String observacion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public CmDetalles(Integer id, String tipoDocumento, String documento, String nombreCompletoAfiliado, int consecutivoItem, String codigoServicio, String nombreServicio, BigDecimal valorTotalDetalle, BigDecimal valorCopago, BigDecimal valorFacturado, BigDecimal valorPagado, BigDecimal valorPendiente, BigDecimal valorAceptadoIps, String observacion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.tipoDocumento = tipoDocumento;
         this.documento = documento;
         this.nombreCompletoAfiliado = nombreCompletoAfiliado;
+        this.consecutivoItem = consecutivoItem;
         this.codigoServicio = codigoServicio;
         this.nombreServicio = nombreServicio;
         this.valorTotalDetalle = valorTotalDetalle;
@@ -217,6 +226,14 @@ public class CmDetalles implements Serializable {
 
     public void setNombreCompletoAfiliado(String nombreCompletoAfiliado) {
         this.nombreCompletoAfiliado = nombreCompletoAfiliado;
+    }
+
+    public int getConsecutivoItem() {
+        return consecutivoItem;
+    }
+
+    public void setConsecutivoItem(int consecutivoItem) {
+        this.consecutivoItem = consecutivoItem;
     }
 
     public String getCodigoServicio() {
@@ -370,6 +387,14 @@ public class CmDetalles implements Serializable {
 
     public void setCmGlosaRespuestaDetallesList(List<CmGlosaRespuestaDetalles> cmGlosaRespuestaDetallesList) {
         this.cmGlosaRespuestaDetallesList = cmGlosaRespuestaDetallesList;
+    }
+
+    public CmConceptosContables getCmConceptosContablesId() {
+        return cmConceptosContablesId;
+    }
+
+    public void setCmConceptosContablesId(CmConceptosContables cmConceptosContablesId) {
+        this.cmConceptosContablesId = cmConceptosContablesId;
     }
 
     public CmFacturas getCmFacturasId() {

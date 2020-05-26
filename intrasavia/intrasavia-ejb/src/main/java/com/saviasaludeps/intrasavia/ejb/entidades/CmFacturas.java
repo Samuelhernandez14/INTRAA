@@ -31,10 +31,10 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author drgiraldo
  */
 @Entity
-@Table(name = "cm_facturas")
+@Table(name = "cm_facturas", catalog = "intra_savia", schema = "")
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "CmFacturas.findAll", query = "SELECT c FROM CmFacturas c")
@@ -53,6 +53,10 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "CmFacturas.findByValorInicialGlosa", query = "SELECT c FROM CmFacturas c WHERE c.valorInicialGlosa = :valorInicialGlosa")
     , @NamedQuery(name = "CmFacturas.findByValorPendienteActual", query = "SELECT c FROM CmFacturas c WHERE c.valorPendienteActual = :valorPendienteActual")
     , @NamedQuery(name = "CmFacturas.findByUsuarioGestiona", query = "SELECT c FROM CmFacturas c WHERE c.usuarioGestiona = :usuarioGestiona")
+    , @NamedQuery(name = "CmFacturas.findByMarcacion", query = "SELECT c FROM CmFacturas c WHERE c.marcacion = :marcacion")
+    , @NamedQuery(name = "CmFacturas.findByFechaMarcacion", query = "SELECT c FROM CmFacturas c WHERE c.fechaMarcacion = :fechaMarcacion")
+    , @NamedQuery(name = "CmFacturas.findByFechaVencimiento", query = "SELECT c FROM CmFacturas c WHERE c.fechaVencimiento = :fechaVencimiento")
+    , @NamedQuery(name = "CmFacturas.findByTipoAuditoria", query = "SELECT c FROM CmFacturas c WHERE c.tipoAuditoria = :tipoAuditoria")
     , @NamedQuery(name = "CmFacturas.findByUsuarioCrea", query = "SELECT c FROM CmFacturas c WHERE c.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "CmFacturas.findByTerminalCrea", query = "SELECT c FROM CmFacturas c WHERE c.terminalCrea = :terminalCrea")
     , @NamedQuery(name = "CmFacturas.findByFechaHoraCrea", query = "SELECT c FROM CmFacturas c WHERE c.fechaHoraCrea = :fechaHoraCrea")
@@ -131,7 +135,21 @@ public class CmFacturas implements Serializable {
     private String usuarioGestiona;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 45)
+    @Column(name = "marcacion")
+    private int marcacion;
+    @Column(name = "fecha_marcacion")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaMarcacion;
+    @Column(name = "fecha_vencimiento")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaVencimiento;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "tipo_auditoria")
+    private int tipoAuditoria;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 128)
     @Column(name = "usuario_crea")
     private String usuarioCrea;
     @Basic(optional = false)
@@ -171,7 +189,7 @@ public class CmFacturas implements Serializable {
         this.id = id;
     }
 
-    public CmFacturas(Integer id, String nit, String ips, int numeroRadicado, Date fechaRadicacion, String numeroFacturado, Date fechaPrestacion, String tipoContrato, String regimen, BigDecimal valorFactura, String estadoFactura, boolean multiusuario, BigDecimal valorInicialGlosa, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public CmFacturas(Integer id, String nit, String ips, int numeroRadicado, Date fechaRadicacion, String numeroFacturado, Date fechaPrestacion, String tipoContrato, String regimen, BigDecimal valorFactura, String estadoFactura, boolean multiusuario, BigDecimal valorInicialGlosa, int marcacion, int tipoAuditoria, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.nit = nit;
         this.ips = ips;
@@ -185,6 +203,8 @@ public class CmFacturas implements Serializable {
         this.estadoFactura = estadoFactura;
         this.multiusuario = multiusuario;
         this.valorInicialGlosa = valorInicialGlosa;
+        this.marcacion = marcacion;
+        this.tipoAuditoria = tipoAuditoria;
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
         this.fechaHoraCrea = fechaHoraCrea;
@@ -308,6 +328,38 @@ public class CmFacturas implements Serializable {
 
     public void setUsuarioGestiona(String usuarioGestiona) {
         this.usuarioGestiona = usuarioGestiona;
+    }
+
+    public int getMarcacion() {
+        return marcacion;
+    }
+
+    public void setMarcacion(int marcacion) {
+        this.marcacion = marcacion;
+    }
+
+    public Date getFechaMarcacion() {
+        return fechaMarcacion;
+    }
+
+    public void setFechaMarcacion(Date fechaMarcacion) {
+        this.fechaMarcacion = fechaMarcacion;
+    }
+
+    public Date getFechaVencimiento() {
+        return fechaVencimiento;
+    }
+
+    public void setFechaVencimiento(Date fechaVencimiento) {
+        this.fechaVencimiento = fechaVencimiento;
+    }
+
+    public int getTipoAuditoria() {
+        return tipoAuditoria;
+    }
+
+    public void setTipoAuditoria(int tipoAuditoria) {
+        this.tipoAuditoria = tipoAuditoria;
     }
 
     public String getUsuarioCrea() {

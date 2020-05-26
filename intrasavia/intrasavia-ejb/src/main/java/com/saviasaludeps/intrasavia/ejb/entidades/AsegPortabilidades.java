@@ -27,10 +27,10 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rpalacios
+ * @author drgiraldo
  */
 @Entity
-@Table(name = "aseg_portabilidades")
+@Table(name = "aseg_portabilidades", catalog = "intra_savia", schema = "")
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "AsegPortabilidades.findAll", query = "SELECT a FROM AsegPortabilidades a")
@@ -150,7 +150,7 @@ public class AsegPortabilidades implements Serializable {
     private CntPrestadorSedes cntPrestadorSedesId;
     @JoinColumn(name = "ubicaciones_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private AsegUbicaciones ubicacionesId;
+    private Ubicaciones ubicacionesId;
 
     public AsegPortabilidades() {
     }
@@ -364,11 +364,11 @@ public class AsegPortabilidades implements Serializable {
         this.cntPrestadorSedesId = cntPrestadorSedesId;
     }
 
-    public AsegUbicaciones getUbicacionesId() {
+    public Ubicaciones getUbicacionesId() {
         return ubicacionesId;
     }
 
-    public void setUbicacionesId(AsegUbicaciones ubicacionesId) {
+    public void setUbicacionesId(Ubicaciones ubicacionesId) {
         this.ubicacionesId = ubicacionesId;
     }
 

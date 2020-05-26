@@ -27,10 +27,10 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rpalacios
+ * @author drgiraldo
  */
 @Entity
-@Table(name = "fi_orden_detalles")
+@Table(name = "fi_orden_detalles", catalog = "intra_savia", schema = "")
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "FiOrdenDetalles.findAll", query = "SELECT f FROM FiOrdenDetalles f")
