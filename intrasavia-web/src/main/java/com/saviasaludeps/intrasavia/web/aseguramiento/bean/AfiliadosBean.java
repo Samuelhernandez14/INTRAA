@@ -2083,6 +2083,7 @@ public class AfiliadosBean extends Url {
             this.setHabilitarCategoriaIBC(true);
         }else {
             this.setHabilitarCategoriaIBC(false);
+            this.objeto.setCategoriaIbc(null);
         }
         cargarListaTipoAfiliado();
     }
