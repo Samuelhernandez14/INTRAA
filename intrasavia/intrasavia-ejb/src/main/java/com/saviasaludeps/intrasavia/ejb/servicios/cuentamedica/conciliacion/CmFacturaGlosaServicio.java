@@ -460,5 +460,25 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
             cerrarEntityManager();
         }
     }
+    
+    @Override
+    public void actualizarTipoAuditoria(ParamConsulta paramConsulta) throws java.lang.Exception {
+       try {         
+           if ( paramConsulta.getParametroConsulta1() != null && 
+                paramConsulta.getParametroConsulta2() != null) {
+
+               String hql = "UPDATE CmFacturas f SET "
+                       + " f.tipoAuditoria =:tipoAuditoria "
+                       + " WHERE f.id IN (" + paramConsulta.getParametroConsulta1() + ") ";
+               Query query = getEntityManager().createQuery(hql);
+               query.setParameter("tipoAuditoria", paramConsulta.getParametroConsulta2());
+               query.executeUpdate();
+           }
+        } catch (Exception e) {
+            Exception(ACTUALIZAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+    }
 
 }
