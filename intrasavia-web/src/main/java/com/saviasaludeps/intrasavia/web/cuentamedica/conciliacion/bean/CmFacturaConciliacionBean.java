@@ -460,19 +460,14 @@ public final class CmFacturaConciliacionBean extends Url {
         super.setDoAccion(ACCION_VER_FACTURA);
         getCmFacturaConciliacionServicio().Accion(this);
         inicializarTableDetalles(_id);
-        inicializarTablaGlosaRespuesta( );
+        inicializarTablaGlosaRespuesta( _id );
         RequestContext.getCurrentInstance().update("frmVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
         procesoFinal();
     }
     
     public void verRespuestaDestallesGlosa(int _idGlosaRespuesta) {
-        this.setParamConsultaDestallesGlosa(new ParamConsulta());
-        this.getParamConsultaDestallesGlosa().setParametroConsulta1(_idGlosaRespuesta);
-        super.setAccion(ACCION_VER);
-        super.setDoAccion(ACCION_LISTAR_RESPUESTA_DETALLES);
-        getCmFacturaConciliacionServicio().Accion(this);
-        inicializarTablaGlosaRespuestaDetalles( );
+        inicializarTablaGlosaRespuestaDetalles( _idGlosaRespuesta);
         RequestContext.getCurrentInstance().reset("frmVerGlosaRespuesas");
         RequestContext.getCurrentInstance().update("frmVerGlosaRespuesas");
         RequestContext.getCurrentInstance().execute("PF('dialogoVerGlosaRespuestaDetalles').show()");
@@ -697,8 +692,9 @@ public final class CmFacturaConciliacionBean extends Url {
             };
     }
     
-    public void inicializarTablaGlosaRespuesta( ){ 
+    public void inicializarTablaGlosaRespuesta( int idGlosa){ 
          this.setParamConsultaRespuestaGlosa(new ParamConsulta());
+         this.getParamConsultaRespuestaGlosa().setParametroConsulta1(idGlosa);
          lazyGlosaRespuesta = new LazyDataModel<CmGlosaRespuesta>() {
              private List<CmGlosaRespuesta> lista;
 
@@ -733,8 +729,9 @@ public final class CmFacturaConciliacionBean extends Url {
          };
     }
     
-    public void inicializarTablaGlosaRespuestaDetalles( ){   
+    public void inicializarTablaGlosaRespuestaDetalles( int _idGlosaRespuesta ){   
          this.setParamConsultaDestallesGlosa(new ParamConsulta());
+         getParamConsultaDestallesGlosa().setParametroConsulta1(_idGlosaRespuesta);
          lazyGlosaRespuestaDetalle = new LazyDataModel<CmGlosaRespuestaDetalle>() {
                 private List<CmGlosaRespuestaDetalle> lista;
                 @Override

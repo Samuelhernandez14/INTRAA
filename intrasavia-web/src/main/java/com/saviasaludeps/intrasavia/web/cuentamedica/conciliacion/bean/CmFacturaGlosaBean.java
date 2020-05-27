@@ -434,12 +434,7 @@ public final class CmFacturaGlosaBean extends Url {
     }
     
     public void verRespuestaDestallesGlosa(int _idGlosaRespuesta) {
-        this.setParamConsultaDestallesGlosa(new ParamConsulta());
-        this.getParamConsultaDestallesGlosa().setParametroConsulta1(_idGlosaRespuesta);
-        super.setAccion(ACCION_VER);
-        super.setDoAccion(ACCION_LISTAR_RESPUESTA_DETALLES);
-        getCmFacturaGlosaServicio().Accion(this);
-        inicializarTablaGlosaRespuestaDetalles( );
+        inicializarTablaGlosaRespuestaDetalles( _idGlosaRespuesta );
         RequestContext.getCurrentInstance().reset("frmVerGlosaRespuesas");
         RequestContext.getCurrentInstance().update("frmVerGlosaRespuesas");
         RequestContext.getCurrentInstance().execute("PF('dialogoVerGlosaRespuestaDetalles').show()");
@@ -732,8 +727,9 @@ public final class CmFacturaGlosaBean extends Url {
          };
      }
     
-    public void inicializarTablaGlosaRespuestaDetalles( ){
+    public void inicializarTablaGlosaRespuestaDetalles( int _idGlosaRespuesta){
          this.setParamConsultaDestallesGlosa(new ParamConsulta());
+         this.getParamConsultaDestallesGlosa().setParametroConsulta1(_idGlosaRespuesta);
          this.getParamConsultaDestallesGlosa().setEmpresaId(super.getConexion().getEmpresa().getId());
          lazyGlosaRespuestaDetalle = new LazyDataModel<CmGlosaRespuestaDetalle>() {
                 private List<CmGlosaRespuestaDetalle> lista;
