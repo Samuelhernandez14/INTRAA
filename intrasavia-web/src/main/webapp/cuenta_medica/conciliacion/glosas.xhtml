@@ -73,7 +73,7 @@
                             <h:outputText value="Acciones"/>
                         </f:facet>
                          <p:commandButton rendered="#{cmFacturaGlosaBean.accionVer}" title="Ver Factura" actionListener="#{cmFacturaGlosaBean.verFactura(obj.id)}" icon="ui-icon-search"/>
-                         <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional1 and !obj.estadoRespuestaConciliada and !obj.bloqueda }" title="Gestionar Glosas" actionListener="#{cmFacturaGlosaBean.verGestionarGlosas(obj.id)}" icon="ui-icon-script"/>
+                         <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional1 and !obj.estadoRespuestaConciliada}" title="Gestionar Glosas" actionListener="#{cmFacturaGlosaBean.verGestionarGlosas(obj.id)}" icon="ui-icon-script"/>
                          <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional2 and !obj.estadoRespuestaConciliada and !obj.bloqueda }" title="Bloquear Factura" actionListener="#{cmFacturaGlosaBean.bloquearFacturas(obj.id)}" icon=" ui-icon-locked"/>
                          <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional2 and !obj.estadoRespuestaConciliada and obj.bloqueda }" title="Desbloquear Factura" actionListener="#{cmFacturaGlosaBean.desBloquearFactura(obj.id)}" icon="ui-icon-key">
                             <p:confirm header="Confirmación" message="Está seguro que desea desbloquear la factura?" icon="ui-icon-alert" />
