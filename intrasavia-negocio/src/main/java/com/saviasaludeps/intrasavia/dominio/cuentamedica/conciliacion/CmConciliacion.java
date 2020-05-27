@@ -7,7 +7,6 @@ package com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.math.BigDecimal;
-import java.util.Date;
 import java.util.List;
 
 /**
@@ -32,6 +31,8 @@ public class CmConciliacion extends Auditoria {
     private BigDecimal porcentajePagadoEps;
     private BigDecimal valorPagadoEps;
     private String observacion;
+    private BigDecimal valor;
+    private BigDecimal porcentaje;
       
     public CmConciliacion() {
     }
@@ -159,7 +160,22 @@ public class CmConciliacion extends Auditoria {
     public void setValorFacturasPendienteActualMasivo(BigDecimal valorFacturasPendienteActualMasivo) {
         this.valorFacturasPendienteActualMasivo = valorFacturasPendienteActualMasivo;
     }
-    
+
+    public BigDecimal getValor() {
+        return valor;
+    }
+
+    public void setValor(BigDecimal valor) {
+        this.valor = valor;
+    }
+
+    public BigDecimal getPorcentaje() {
+        return porcentaje;
+    }
+
+    public void setPorcentaje(BigDecimal porcentaje) {
+        this.porcentaje = porcentaje;
+    } 
     
     @Override
     public String toString() {
