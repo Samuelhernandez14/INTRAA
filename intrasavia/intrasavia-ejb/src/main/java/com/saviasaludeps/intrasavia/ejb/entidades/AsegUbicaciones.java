@@ -9,6 +9,7 @@ import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.Basic;
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -32,7 +33,7 @@ import javax.xml.bind.annotation.XmlTransient;
  * @author drgiraldo
  */
 @Entity
-@Table(name = "aseg_ubicaciones", catalog = "intra_savia", schema = "")
+@Table(name = "aseg_ubicaciones")
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "AsegUbicaciones.findAll", query = "SELECT a FROM AsegUbicaciones a")
@@ -115,6 +116,14 @@ public class AsegUbicaciones implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId")
+    private List<AsegPortabilidades> asegPortabilidadesList;
+    @OneToMany(mappedBy = "nacimientoUbicacionesId")
+    private List<AsegAfiliados> asegAfiliadosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "afiliacionUbicacionesId")
+    private List<AsegAfiliados> asegAfiliadosList1;
+    @OneToMany(mappedBy = "residenciaUbicacionId")
+    private List<AsegAfiliados> asegAfiliadosList2;
     @OneToMany(mappedBy = "ubicacionesId")
     private List<AsegUbicaciones> asegUbicacionesList;
     @JoinColumn(name = "ubicaciones_id", referencedColumnName = "id")
@@ -271,6 +280,42 @@ public class AsegUbicaciones implements Serializable {
 
     public void setFechaHoraModifica(Date fechaHoraModifica) {
         this.fechaHoraModifica = fechaHoraModifica;
+    }
+
+    @XmlTransient
+    public List<AsegPortabilidades> getAsegPortabilidadesList() {
+        return asegPortabilidadesList;
+    }
+
+    public void setAsegPortabilidadesList(List<AsegPortabilidades> asegPortabilidadesList) {
+        this.asegPortabilidadesList = asegPortabilidadesList;
+    }
+
+    @XmlTransient
+    public List<AsegAfiliados> getAsegAfiliadosList() {
+        return asegAfiliadosList;
+    }
+
+    public void setAsegAfiliadosList(List<AsegAfiliados> asegAfiliadosList) {
+        this.asegAfiliadosList = asegAfiliadosList;
+    }
+
+    @XmlTransient
+    public List<AsegAfiliados> getAsegAfiliadosList1() {
+        return asegAfiliadosList1;
+    }
+
+    public void setAsegAfiliadosList1(List<AsegAfiliados> asegAfiliadosList1) {
+        this.asegAfiliadosList1 = asegAfiliadosList1;
+    }
+
+    @XmlTransient
+    public List<AsegAfiliados> getAsegAfiliadosList2() {
+        return asegAfiliadosList2;
+    }
+
+    public void setAsegAfiliadosList2(List<AsegAfiliados> asegAfiliadosList2) {
+        this.asegAfiliadosList2 = asegAfiliadosList2;
     }
 
     @XmlTransient

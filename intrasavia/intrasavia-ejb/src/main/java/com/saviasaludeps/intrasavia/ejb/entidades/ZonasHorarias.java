@@ -28,7 +28,7 @@ import javax.xml.bind.annotation.XmlTransient;
  * @author drgiraldo
  */
 @Entity
-@Table(name = "zonas_horarias", catalog = "intra_savia", schema = "")
+@Table(name = "zonas_horarias")
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "ZonasHorarias.findAll", query = "SELECT z FROM ZonasHorarias z")

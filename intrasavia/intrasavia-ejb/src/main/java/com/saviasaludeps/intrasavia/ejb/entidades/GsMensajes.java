@@ -27,7 +27,7 @@ import javax.xml.bind.annotation.XmlTransient;
  * @author drgiraldo
  */
 @Entity
-@Table(name = "gs_mensajes", catalog = "intra_savia", schema = "")
+@Table(name = "gs_mensajes")
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "GsMensajes.findAll", query = "SELECT g FROM GsMensajes g")

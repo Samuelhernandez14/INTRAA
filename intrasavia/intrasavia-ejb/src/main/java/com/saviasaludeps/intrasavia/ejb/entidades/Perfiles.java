@@ -31,7 +31,7 @@ import javax.xml.bind.annotation.XmlTransient;
  * @author drgiraldo
  */
 @Entity
-@Table(name = "perfiles", catalog = "intra_savia", schema = "")
+@Table(name = "perfiles")
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "Perfiles.findAll", query = "SELECT p FROM Perfiles p")
