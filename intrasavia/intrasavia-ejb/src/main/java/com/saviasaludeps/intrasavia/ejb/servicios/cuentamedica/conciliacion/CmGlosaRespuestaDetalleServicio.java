@@ -56,7 +56,7 @@ public class CmGlosaRespuestaDetalleServicio extends GenericoServicio implements
             }
             
            Query query = getEntityManager().createQuery(strQuery).
-                         setParameter("glosaRespuestaId", paramConsulta.getParametroConsulta4());   
+                         setParameter("glosaRespuestaId", paramConsulta.getParametroConsulta1());   
                     
            cant = (int) (long) query.getSingleResult();
         } catch (NoResultException e) {
@@ -121,7 +121,7 @@ public class CmGlosaRespuestaDetalleServicio extends GenericoServicio implements
                 strQuery += " cmgr.fechaHoraCrea DESC";
             }
             Query query = getEntityManager().createQuery(strQuery). 
-                    setParameter("glosaRespuestaId", paramConsulta.getParametroConsulta4());          
+                    setParameter("glosaRespuestaId", paramConsulta.getParametroConsulta1());          
             
             List<CmGlosaRespuestaDetalles> list = query
                     .setFirstResult(paramConsulta.getPrimerRegistro())

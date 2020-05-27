@@ -56,7 +56,7 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
                 }
             }
        
-            Query query = getEntityManager().createQuery(strQuery).setParameter("facuturaId", paramConsulta.getParametroConsulta3());   
+            Query query = getEntityManager().createQuery(strQuery).setParameter("facuturaId", paramConsulta.getParametroConsulta1());   
             cant = (int) (long) query.getSingleResult();
         } catch (NoResultException e) {
             cant = 0;
@@ -140,7 +140,7 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
                 strQuery += " cms.fechaHoraCrea DESC";
             }
             Query query = getEntityManager().createQuery(strQuery).
-                          setParameter("facuturaId", paramConsulta.getParametroConsulta3());          
+                          setParameter("facuturaId", paramConsulta.getParametroConsulta1());          
            
             List<CmGlosaRespuestas> list = query
                     .setFirstResult(paramConsulta.getPrimerRegistro())
