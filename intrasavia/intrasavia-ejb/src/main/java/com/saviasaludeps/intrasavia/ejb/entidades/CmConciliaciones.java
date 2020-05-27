@@ -33,7 +33,7 @@ import javax.xml.bind.annotation.XmlTransient;
  * @author drgiraldo
  */
 @Entity
-@Table(name = "cm_conciliaciones", catalog = "intra_savia", schema = "")
+@Table(name = "cm_conciliaciones")
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "CmConciliaciones.findAll", query = "SELECT c FROM CmConciliaciones c")

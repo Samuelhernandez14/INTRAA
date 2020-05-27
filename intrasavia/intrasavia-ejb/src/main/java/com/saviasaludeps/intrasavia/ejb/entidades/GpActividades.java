@@ -29,7 +29,7 @@ import javax.xml.bind.annotation.XmlRootElement;
  * @author drgiraldo
  */
 @Entity
-@Table(name = "gp_actividades", catalog = "intra_savia", schema = "")
+@Table(name = "gp_actividades")
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "GpActividades.findAll", query = "SELECT g FROM GpActividades g")
