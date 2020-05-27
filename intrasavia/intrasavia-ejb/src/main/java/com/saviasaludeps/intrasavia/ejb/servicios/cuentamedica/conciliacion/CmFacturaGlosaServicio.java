@@ -9,10 +9,8 @@ package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
-import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CntPrestador;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.dominio.historico.CmRespuestaGlosa;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmDetalles;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmFacturas;
@@ -21,8 +19,6 @@ import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores;
 import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaGlosaRemoto;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -356,7 +352,11 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
         ent.setMultiUsuario(neg.getMultiusuario());
         ent.setValorInicialGlosa(neg.getValorInicialGlosa());   
         ent.setValorPendienteActual(neg.getValorPendienteActual());
-        ent.setUsuarioGestiona(neg.getUsuarioGestiona());      
+        ent.setUsuarioGestiona(neg.getUsuarioGestiona()); 
+        ent.setMarcacion(neg.getMarcacion());
+        ent.setFechaMarcacion(neg.getFechaMarcacion());
+        ent.setFechaVencimiento(neg.getFechaVencimiento());
+        ent.setTipoAuditoria(neg.getTipoAuditoria());
         ent.setUsuarioCrea(neg.getUsuarioCrea());
         ent.setTerminalCrea(neg.getTerminalCrea());
         ent.setFechaHoraCrea(neg.getFechaHoraCrea());
@@ -389,6 +389,10 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
         neg.setValorInicialGlosa(ent.getValorInicialGlosa());
         neg.setValorPendienteActual(ent.getValorPendienteActual());
         neg.setUsuarioGestiona(ent.getUsuarioGestiona());
+        neg.setMarcacion(ent.getMarcacion());
+        neg.setFechaMarcacion(ent.getFechaMarcacion());
+        neg.setFechaVencimiento(ent.getFechaVencimiento());
+        neg.setTipoAuditoria(ent.getTipoAuditoria());
         neg.setUsuarioCrea(ent.getUsuarioCrea());
         neg.setTerminalCrea(ent.getTerminalCrea());
         neg.setFechaHoraCrea(ent.getFechaHoraCrea());
@@ -432,5 +436,29 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
            ent.setNombreMonoUsuario(nombre);
        }  
    }
+    
+    @Override
+    public void actualizarBloqueoFactura(ParamConsulta paramConsulta) throws java.lang.Exception {
+       try {         
+           if ( paramConsulta.getParametroConsulta1() != null && 
+                paramConsulta.getParametroConsulta4() != null) {
+
+               String hql = "UPDATE CmFacturas f SET"
+                       + " f.fechaMarcacion =:fechaMarcacion , "
+                       + " f.fechaVencimiento =:fechaVencimiento , "
+                       + " f.marcacion =:marcacion"
+                       + " WHERE f.id IN (" + paramConsulta.getParametroConsulta1() + ") ";
+               Query query = getEntityManager().createQuery(hql);
+               query.setParameter("fechaMarcacion", paramConsulta.getParametroConsulta2());
+               query.setParameter("fechaVencimiento", paramConsulta.getParametroConsulta3());
+               query.setParameter("marcacion", paramConsulta.getParametroConsulta4());
+               query.executeUpdate();
+           }
+        } catch (Exception e) {
+            Exception(ACTUALIZAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+    }
 
 }

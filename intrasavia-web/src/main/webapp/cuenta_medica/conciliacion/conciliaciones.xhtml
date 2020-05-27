@@ -28,7 +28,7 @@
                 background-image: none !important;
                 color: #ffffff !important;
             }
-            .red  .ui-row-editor{
+            .red  .ui-row-editor, .green .ui-row-editor{
                 display: none;
             }
         </style>
@@ -66,8 +66,8 @@
                              selection="#{cmFacturaConciliacionBean.registrosFacturaSelected}"
                              scrollable="true"
                              scrollWidth="100%"
-                             disabledSelection="#{obj.estadoRespuestaConciliada}"
-                             rowStyleClass="#{cmFacturaConciliacionBean.asignarColorFila(obj.tipoRespuesta)}"
+                             disabledSelection="#{obj.estadoRespuestaConciliada or obj.bloqueda}"
+                             rowStyleClass="#{cmFacturaConciliacionBean.asignarColorFila(obj)}"
                              scrollHeight="250"
                              rowIndexVar="rowIndex"
                              rowKey="#{obj.id}" reflow="true">
@@ -85,7 +85,7 @@
                             <h:outputText value="Acciones"/>
                         </f:facet>
                         <p:commandButton rendered="#{cmFacturaConciliacionBean.accionVer}" title="Ver Factura" actionListener="#{cmFacturaConciliacionBean.verFactura(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{cmFacturaConciliacionBean.accionAdicional2 and !obj.estadoRespuestaConciliada }" title="Conciliar Individual" actionListener="#{cmFacturaConciliacionBean.verConciliarIndividual(obj.id)}" icon="ui-icon-disk"/>
+                        <p:commandButton rendered="#{cmFacturaConciliacionBean.accionAdicional2 and !obj.estadoRespuestaConciliada and !obj.bloqueda }" title="Conciliar Individual" actionListener="#{cmFacturaConciliacionBean.verConciliarIndividual(obj.id)}" icon="ui-icon-disk"/>
                     </p:column>
                     
                     <p:column width="130" headerText="Tipo Respuesta" filterBy="#{obj.tipoRespuesta}">
@@ -144,32 +144,7 @@
                     <p:column width="120"  headerText="Fecha Radicación" sortBy="#{obj.fechaRadicacion}">
                         <h:outputText value="#{obj.fechaRadicacion}"/>
                     </p:column>
-                    
-                    <p:column width="120"  headerText="Fecha Prestación" sortBy="#{obj.fechaPrestacion}">
-                        <h:outputText value="#{obj.fechaPrestacion}"/>
-                    </p:column>
-
-                    <p:column width="120" headerText="Tipo Contrato" sortBy="#{obj.tipoContrato}" filterBy="#{obj.tipoContrato}">
-                        <f:facet name="filter">
-                            <p:selectOneMenu onchange="PF('tablaWidgetFacturas').filter()">
-                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItem itemLabel="EVENTO" itemValue="EVENTO" />
-                            </p:selectOneMenu>
-                        </f:facet>
-                        <h:outputText value="#{obj.tipoContrato}"/>
-                    </p:column>
-
-                    <p:column width="120" headerText="Régimen" sortBy="#{obj.regimen}" filterBy="#{obj.regimen}">
-                        <f:facet name="filter">
-                            <p:selectOneMenu onchange="PF('tablaWidgetFacturas').filter()">
-                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItem itemLabel="CONTRIBUTIVO" itemValue="CONTRIBUTIVO" />
-                                <f:selectItem itemLabel="SUBSIDIADO" itemValue="SUBSIDIADO" />
-                            </p:selectOneMenu>
-                        </f:facet>
-                        <h:outputText value="#{obj.regimen}"/>
-                    </p:column>
-                    
+                                      
                     <p:column width="120" headerText="Valor Factura" sortBy="#{obj.valorFactura}" filterBy="#{obj.valorFactura}">
                         <f:facet name="filter">
                             <p:inputText label="Valor Factura" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
@@ -238,12 +213,12 @@
                 </h:panelGroup>
             </h:form>
 
-            <p:dialog header="Ver Factura" id="dialogoVer" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
+            <p:dialog header="Ver Factura" id="dialogoVer" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  width="95%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVer">
                         <p:panel id="pFactura" header="Factura" style="margin-bottom:10px;">
-                            <p:panelGrid id="panelFactura" style="width:100%;margin:10px 0px;">
-                               <p:row>
+                            <p:panelGrid id="panelFactura" style="width:100%;margin:10px 0px;">                                
+                                <p:row>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Estado factura"  />
                                     </p:column>
@@ -269,7 +244,21 @@
                                     </p:column>
                                     <p:column>
                                         <h:outputText value="#{cmFacturaConciliacionBean.objeto.fechaRadicacion}"/>
+                                    </p:column>                
+                                     <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha prestación"  />
                                     </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.fechaPrestacion}"/>
+                                    </p:column>
+                                  <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Tipo contrato"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.tipoContrato}"/>
+                                    </p:column>
+                                </p:row>    
+                                <p:row>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Valor inicial glosa"  />
                                     </p:column>
@@ -286,18 +275,35 @@
                                           <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                         </h:outputText>
                                     </p:column>
-                                </p:row> 
-                               <p:row>
                                      <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Valor factura" ></p:outputLabel>
                                     </p:column>
-                                    <p:column colspan="5">
+                                    <p:column>
                                         <h:outputText value="#{cmFacturaConciliacionBean.objeto.valorFactura}">
                                             <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                         </h:outputText>
                                     </p:column>
                                 </p:row>
-                                 
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Régimen" ></p:outputLabel>
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.regimen}"/>
+                                    </p:column>
+                                     <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha inicial bloqueo" ></p:outputLabel>
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.fechaMarcacion}"/>
+                                    </p:column>
+                                     <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha final bloqueo" ></p:outputLabel>
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.fechaVencimiento}"/>
+                                    </p:column>
+                                </p:row>                                
                             </p:panelGrid>
                         </p:panel>
 
@@ -510,7 +516,7 @@
                 </p:scrollPanel>
             </p:dialog>
             
-            <p:dialog header="Conciliaciones Masivas" id="dialogoResponderConciliaciones" widgetVar="dialogoGestionarConciliaciones" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
+            <p:dialog header="Conciliaciones Masivas" id="dialogoResponderConciliaciones" widgetVar="dialogoGestionarConciliaciones" appendTo="@(body)" modal="true"  width="95%" dynamic="true">
                 <p:ajax event="open" oncomplete="PF('tablaWidgetDetallesResponder').filter();"/>
                 <p:ajax event="close" oncomplete="" listener="#{cmFacturaConciliacionBean.cerrarVentanaConciliacionMasiva}" />
                 <p:scrollPanel mode="native" style="height:500px">
@@ -780,15 +786,15 @@
                 </p:scrollPanel>
             </p:dialog>
             
-            <p:dialog header="Conciliación Individual" id="dialogoVerConciliacionIndividual" widgetVar="dialogoVerConciliacionIndividual" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
+            <p:dialog header="Conciliación Individual" id="dialogoVerConciliacionIndividual" widgetVar="dialogoVerConciliacionIndividual" appendTo="@(body)" modal="true"  width="95%" dynamic="true">
                 <p:ajax event="open" oncomplete="PF('tablaWidgetDetalles').filter();"/>
                 <p:ajax event="close" listener="#{cmFacturaConciliacionBean.cerrarVentanaConciliacionIndividual}" />
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVerConciliacionIndividual">
                         <p:panel id="pGlosasFactura" header="Factura" style="margin-bottom:10px;">
                             <p:panelGrid id="panelFacturaGlosa" style="width:100%;margin:10px 0px;">
-                              <p:row>
-                                   <p:column styleClass="ui-widget-header">
+                             <p:row>
+                                    <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Estado factura"  />
                                     </p:column>
                                     <p:column>
@@ -806,7 +812,6 @@
                                     <p:column>
                                         <h:outputText value="#{cmFacturaConciliacionBean.objeto.numeroFacturado}"/>
                                     </p:column>
-                                         
                                 </p:row>
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
@@ -814,13 +819,27 @@
                                     </p:column>
                                     <p:column>
                                         <h:outputText value="#{cmFacturaConciliacionBean.objeto.fechaRadicacion}"/>
-                                    </p:column>  
+                                    </p:column>                
+                                     <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha prestación"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.fechaPrestacion}"/>
+                                    </p:column>
+                                  <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Tipo contrato"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.tipoContrato}"/>
+                                    </p:column>
+                                </p:row>    
+                                <p:row>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Valor inicial glosa"  />
                                     </p:column>
                                     <p:column>
                                         <h:outputText value="#{cmFacturaConciliacionBean.objeto.valorInicialGlosa}">
-                                            <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
+                                          <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                         </h:outputText>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
@@ -828,20 +847,38 @@
                                     </p:column>
                                     <p:column>
                                         <h:outputText value="#{cmFacturaConciliacionBean.objeto.valorPendienteActual}">
+                                          <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
+                                        </h:outputText>
+                                    </p:column>
+                                     <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Valor factura" ></p:outputLabel>
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.valorFactura}">
                                             <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                         </h:outputText>
                                     </p:column>
                                 </p:row>
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Valor factura"  />
+                                        <p:outputLabel value="Régimen" ></p:outputLabel>
                                     </p:column>
-                                    <p:column colspan="5">
-                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.valorFactura}">
-                                            <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
-                                        </h:outputText>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.regimen}"/>
                                     </p:column>
-                                </p:row>
+                                     <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha inicial bloqueo" ></p:outputLabel>
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.fechaMarcacion}"/>
+                                    </p:column>
+                                     <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha final bloqueo" ></p:outputLabel>
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaConciliacionBean.objeto.fechaVencimiento}"/>
+                                    </p:column>
+                                </p:row>  
                             </p:panelGrid> 
                         </p:panel>
                         

@@ -64,7 +64,7 @@
                              widgetVar="tablaWidget"
                              scrollable="true"
                              scrollWidth="100%"
-                             rowStyleClass="#{cmFacturaGlosaBean.asignarColorFila(obj.tipoRespuesta)}"
+                             rowStyleClass="#{cmFacturaGlosaBean.asignarColorFila(obj)}"
                              rowKey="#{obj.id}">
 
                      <p:column width="120" style="text-align: center;">
@@ -72,7 +72,11 @@
                             <h:outputText value="Acciones"/>
                         </f:facet>
                          <p:commandButton rendered="#{cmFacturaGlosaBean.accionVer}" title="Ver Factura" actionListener="#{cmFacturaGlosaBean.verFactura(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional1 and !obj.estadoRespuestaConciliada }" title="Gestionar Glosas" actionListener="#{cmFacturaGlosaBean.verGestionarGlosas(obj.id)}" icon="ui-icon-script"/>
+                         <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional1 and !obj.estadoRespuestaConciliada and !obj.bloqueda }" title="Gestionar Glosas" actionListener="#{cmFacturaGlosaBean.verGestionarGlosas(obj.id)}" icon="ui-icon-script"/>
+                         <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional2 and !obj.estadoRespuestaConciliada and !obj.bloqueda }" title="Bloquear Factura" actionListener="#{cmFacturaGlosaBean.bloquearFacturas(obj.id)}" icon=" ui-icon-locked"/>
+                         <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional2 and !obj.estadoRespuestaConciliada and obj.bloqueda }" title="Desbloquear Factura" actionListener="#{cmFacturaGlosaBean.desBloquearFactura(obj.id)}" icon="ui-icon-key">
+                            <p:confirm header="Confirmación" message="Está seguro que desea desbloquear la factura?" icon="ui-icon-alert" />
+                         </p:commandButton>
                     </p:column>
    
                     <p:column width="130" headerText="Tipo Respuesta" filterBy="#{obj.tipoRespuesta}">
@@ -130,31 +134,6 @@
 
                     <p:column width="120"  headerText="Fecha Radicación" sortBy="#{obj.fechaRadicacion}">
                         <h:outputText value="#{obj.fechaRadicacion}"/>
-                    </p:column>
-                    
-                    <p:column width="120"  headerText="Fecha Prestación" sortBy="#{obj.fechaPrestacion}">
-                        <h:outputText value="#{obj.fechaPrestacion}"/>
-                    </p:column>
-
-                    <p:column width="120" headerText="Tipo Contrato" sortBy="#{obj.tipoContrato}" filterBy="#{obj.tipoContrato}">
-                        <f:facet name="filter">
-                            <p:selectOneMenu onchange="PF('tablaWidget').filter()">
-                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItem itemLabel="EVENTO" itemValue="EVENTO" />
-                            </p:selectOneMenu>
-                        </f:facet>
-                        <h:outputText value="#{obj.tipoContrato}"/>
-                    </p:column>
-
-                    <p:column width="120" headerText="Régimen" sortBy="#{obj.regimen}" filterBy="#{obj.regimen}">
-                        <f:facet name="filter">
-                            <p:selectOneMenu onchange="PF('tablaWidget').filter()">
-                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItem itemLabel="CONTRIBUTIVO" itemValue="CONTRIBUTIVO" />
-                                <f:selectItem itemLabel="SUBSIDIADO" itemValue="SUBSIDIADO" />
-                            </p:selectOneMenu>
-                        </f:facet>
-                        <h:outputText value="#{obj.regimen}"/>
                     </p:column>
                     
                     <p:column width="120" headerText="Valor Factura" sortBy="#{obj.valorFactura}" filterBy="#{obj.valorFactura}">
@@ -252,7 +231,22 @@
                                     </p:column>
                                     <p:column>
                                         <h:outputText value="#{cmFacturaGlosaBean.objeto.fechaRadicacion}"/>
+                                    </p:column>                
+                                     <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha prestación"  />
                                     </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.fechaPrestacion}"/>
+                                    </p:column>
+                                  <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Tipo contrato"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.tipoContrato}"/>
+                                    </p:column>
+                                    
+                                </p:row>    
+                                <p:row>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Valor inicial glosa"  />
                                     </p:column>
@@ -269,16 +263,33 @@
                                           <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                         </h:outputText>
                                     </p:column>
-                                    
-                                </p:row>    
-                                <p:row>
                                      <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Valor factura" ></p:outputLabel>
                                     </p:column>
-                                    <p:column colspan="5">
+                                    <p:column>
                                         <h:outputText value="#{cmFacturaGlosaBean.objeto.valorFactura}">
                                             <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                         </h:outputText>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Régimen" ></p:outputLabel>
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.regimen}"/>
+                                    </p:column>
+                                     <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha inicial bloqueo" ></p:outputLabel>
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.fechaMarcacion}"/>
+                                    </p:column>
+                                     <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha final bloqueo" ></p:outputLabel>
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.fechaVencimiento}"/>
                                     </p:column>
                                 </p:row>
                             </p:panelGrid>
@@ -508,13 +519,28 @@
                                     </p:column>
                                     <p:column>
                                         <h:outputText value="#{cmFacturaGlosaBean.objeto.fechaRadicacion}"/>
-                                    </p:column>  
+                                    </p:column>                
+                                     <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha prestación"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.fechaPrestacion}"/>
+                                    </p:column>
+                                  <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Tipo contrato"  />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.tipoContrato}"/>
+                                    </p:column>
+                                    
+                                </p:row>    
+                                <p:row>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Valor inicial glosa"  />
                                     </p:column>
                                     <p:column>
                                         <h:outputText value="#{cmFacturaGlosaBean.objeto.valorInicialGlosa}">
-                                            <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
+                                          <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                         </h:outputText>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
@@ -522,18 +548,36 @@
                                     </p:column>
                                     <p:column>
                                         <h:outputText value="#{cmFacturaGlosaBean.objeto.valorPendienteActual}">
+                                          <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
+                                        </h:outputText>
+                                    </p:column>
+                                     <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Valor factura" ></p:outputLabel>
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.valorFactura}">
                                             <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                                         </h:outputText>
                                     </p:column>
                                 </p:row>
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Valor factura"  />
+                                        <p:outputLabel value="Régimen" ></p:outputLabel>
                                     </p:column>
-                                    <p:column colspan="5">
-                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.valorFactura}">
-                                            <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
-                                        </h:outputText>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.regimen}"/>
+                                    </p:column>
+                                     <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha inicial bloqueo" ></p:outputLabel>
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.fechaMarcacion}"/>
+                                    </p:column>
+                                     <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha final bloqueo" ></p:outputLabel>
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{cmFacturaGlosaBean.objeto.fechaVencimiento}"/>
                                     </p:column>
                                 </p:row>
                             </p:panelGrid> 

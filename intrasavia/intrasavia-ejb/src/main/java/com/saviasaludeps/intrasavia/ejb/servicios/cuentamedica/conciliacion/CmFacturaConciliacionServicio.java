@@ -8,7 +8,6 @@ package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
-import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CntPrestador;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmDetalles;
@@ -355,7 +354,11 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
         ent.setMultiUsuario(neg.getMultiusuario());
         ent.setValorInicialGlosa(neg.getValorInicialGlosa());   
         ent.setValorPendienteActual(neg.getValorPendienteActual());
-        ent.setUsuarioGestiona(neg.getUsuarioGestiona());           
+        ent.setUsuarioGestiona(neg.getUsuarioGestiona());  
+        ent.setMarcacion(neg.getMarcacion());
+        ent.setFechaMarcacion(neg.getFechaMarcacion());
+        ent.setFechaVencimiento(neg.getFechaVencimiento());
+        ent.setTipoAuditoria(neg.getTipoAuditoria());
         ent.setUsuarioCrea(neg.getUsuarioCrea());
         ent.setTerminalCrea(neg.getTerminalCrea());
         ent.setFechaHoraCrea(neg.getFechaHoraCrea());
@@ -388,6 +391,10 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
         neg.setValorInicialGlosa(ent.getValorInicialGlosa());
         neg.setValorPendienteActual(ent.getValorPendienteActual());
         neg.setUsuarioGestiona(ent.getUsuarioGestiona());
+        neg.setMarcacion(ent.getMarcacion());
+        neg.setFechaMarcacion(ent.getFechaMarcacion());
+        neg.setFechaVencimiento(ent.getFechaVencimiento());
+        neg.setTipoAuditoria(ent.getTipoAuditoria());
         neg.setUsuarioCrea(ent.getUsuarioCrea());
         neg.setTerminalCrea(ent.getTerminalCrea());
         neg.setFechaHoraCrea(ent.getFechaHoraCrea());

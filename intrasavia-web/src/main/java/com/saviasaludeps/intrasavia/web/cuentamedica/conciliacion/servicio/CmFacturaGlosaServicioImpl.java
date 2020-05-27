@@ -106,13 +106,12 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                     }
                     break;
                 case Url.ACCION_ADICIONAL_2:
-                    //bloquearFacturas(bean);
+                    bloquearFacturas(bean);
                     break;
                 case Url.ACCION_ADICIONAL_3:
                     reporteRespuestaGlosa(bean);
                     break;
                 case Url.ACCION_ADICIONAL_4:
-                    //desBloquearFacturas(bean);
                     break;
                 default:
                     break;
@@ -374,31 +373,21 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
             bean.addError(e.getMessage());
         }
     }
-    /*
+
     private void bloquearFacturas(CmFacturaGlosaBean bean){
         try {
+            String mensaje =    bean.getParamConsulta().getParametroConsulta2() != null && 
+                                bean.getParamConsulta().getParametroConsulta3() != null ? "Se ha realizado bloqueo " : "Se ha realizado desbloqueo "  ;  
+            mensaje +=  "de la factura " +bean.getParamConsulta().getParametroConsulta1();
             getCmFacturaGlosaRemoto().actualizarBloqueoFactura(bean.getParamConsulta());
             bean.getParamConsulta().setParametroConsulta1(null);
             bean.getParamConsulta().setParametroConsulta2(null);
             bean.getParamConsulta().setParametroConsulta3(null);
             bean.getParamConsulta().setParametroConsulta4(null);
+            bean.addMensaje(mensaje);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
-    
-     private void desBloquearFacturas(CmFacturaGlosaBean bean){
-         try {
-            getCmFacturaGlosaRemoto().actualizarBloqueoFactura(bean.getParamConsulta());
-            bean.getParamConsulta().setParametroConsulta1(null);
-            bean.getParamConsulta().setParametroConsulta2(null);
-            bean.getParamConsulta().setParametroConsulta3(null);
-            bean.getParamConsulta().setParametroConsulta4(null);
-        } catch (Exception e) {
-            bean.addError(e.getMessage());
-        }
-    }
-*/
-    
 
 }

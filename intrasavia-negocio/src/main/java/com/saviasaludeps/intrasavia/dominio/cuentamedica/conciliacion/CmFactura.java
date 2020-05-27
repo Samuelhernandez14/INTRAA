@@ -48,15 +48,24 @@ public class CmFactura extends Auditoria {
     private int  tipoRespuesta;
     private String tipoRespuestaStr;
     private String observacion;
+    private int tipoAuditoria;
+    private Date fechaVencimiento;
+    private Date fechaMarcacion;
+    private int marcacion;
     
     public static final int ID_PRESTADOR_DEFECTO = 1;
-    public static final int TAMANIO_OBSERVACION = 20;
-    
+    public static final int TAMANIO_OBSERVACION = 20;  
     public static final int TIPO_CALCULO_CONCILIACION_IND = 1;
     public static final int TIPO_CALCULO_CONCILIACION_MAS = 2;
     public static final int TIPO_CALCULO_CONCILIACION_CON = 3;
+    public static final int TIPO_AUDITORIA_SIN_AUDITORIA = 0;
+    public static final int TIPO_AUDITORIA_TECNICA    = 1;
+    public static final int TIPO_AUDITORIA_MEDICA     = 3;
+    public static final int TIPO_AUDITORIA_PARA_PAGO  = 4;
+    public static final int TIPO_BLOQUEO_GLOSA  = 1;
      
     private int tipoCalculoConciliacion;
+    private boolean bloqueda;
     
     public CmFactura() {
     }
@@ -364,6 +373,65 @@ public class CmFactura extends Auditoria {
 
     public void setTipoCalculoConciliacion(int tipoCalculoConciliacion) {
         this.tipoCalculoConciliacion = tipoCalculoConciliacion;
+    }
+    
+    
+    public String getTipoAuditoriaStr() {
+        switch (tipoAuditoria) {
+            case TIPO_AUDITORIA_SIN_AUDITORIA:
+                return "Sin auditoría";
+            case TIPO_AUDITORIA_TECNICA:
+                return "Técnica";
+            case TIPO_AUDITORIA_MEDICA:
+                return "Médica";
+            case TIPO_AUDITORIA_PARA_PAGO:
+                return "Para pago";
+            default:
+                return "";
+        }
+    }
+
+    public int getTipoAuditoria() {
+        return tipoAuditoria;
+    }
+
+    public void setTipoAuditoria(int tipoAuditoria) {
+        this.tipoAuditoria = tipoAuditoria;
+    }
+
+    public boolean isBloqueda() {
+        if(CmFactura.TIPO_BLOQUEO_GLOSA == getMarcacion()){
+            bloqueda = true;
+        }
+        return bloqueda;
+    }
+
+    public void setBloqueda(boolean bloqueda) {
+        this.bloqueda = bloqueda;
+    }    
+
+    public Date getFechaVencimiento() {
+        return fechaVencimiento;
+    }
+
+    public void setFechaVencimiento(Date fechaVencimiento) {
+        this.fechaVencimiento = fechaVencimiento;
+    }
+
+    public Date getFechaMarcacion() {
+        return fechaMarcacion;
+    }
+
+    public void setFechaMarcacion(Date fechaMarcacion) {
+        this.fechaMarcacion = fechaMarcacion;
+    }
+
+    public int getMarcacion() {
+        return marcacion;
+    }
+
+    public void setMarcacion(int marcacion) {
+        this.marcacion = marcacion;
     }
     
     @Override
