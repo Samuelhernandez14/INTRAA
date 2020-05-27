@@ -135,12 +135,10 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
     private void listarDetallesSinPaginar(CmFacturaGlosaBean bean) {
         try {
             int CONSULTAR_SIN_PAGINAR = 1;
-            bean.getParamConsulta().setParametroConsulta1(bean.getObjeto().getId());
-            bean.getParamConsulta().setParametroConsulta2(CONSULTAR_SIN_PAGINAR);
-            bean.getParamConsulta().setCantidadRegistros(getCmDetalleRemoto().consultarCantidadListaDetallesPorFactura(bean.getParamConsulta()));
-            bean.setRegistrosDetalles(getCmDetalleRemoto().consultarListaDetallesPorFactura(bean.getParamConsulta()));
-            bean.getParamConsulta().setParametroConsulta1(null);
-            bean.getParamConsulta().setParametroConsulta2(null); 
+            bean.getParamConsultaServicios().setParametroConsulta1(bean.getObjeto().getId());
+            bean.getParamConsultaServicios().setParametroConsulta2(CONSULTAR_SIN_PAGINAR);
+            bean.getParamConsultaServicios().setCantidadRegistros(getCmDetalleRemoto().consultarCantidadListaDetallesPorFactura(bean.getParamConsultaServicios()));
+            bean.setRegistrosDetalles(getCmDetalleRemoto().consultarListaDetallesPorFactura(bean.getParamConsultaServicios()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -148,10 +146,9 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
     
     private void listarDetalles(CmFacturaGlosaBean bean) {
         try {
-            bean.getParamConsulta().setParametroConsulta1(bean.getObjeto().getId());
-            bean.getParamConsulta().setCantidadRegistros(getCmDetalleRemoto().consultarCantidadListaDetallesPorFactura(bean.getParamConsulta()));
-            bean.setRegistrosDetalles(getCmDetalleRemoto().consultarListaDetallesPorFactura(bean.getParamConsulta()));
-            bean.getParamConsulta().setParametroConsulta1(null);
+            bean.getParamConsultaServicios().setParametroConsulta1(bean.getObjeto().getId());
+            bean.getParamConsultaServicios().setCantidadRegistros(getCmDetalleRemoto().consultarCantidadListaDetallesPorFactura(bean.getParamConsultaServicios()));
+            bean.setRegistrosDetalles(getCmDetalleRemoto().consultarListaDetallesPorFactura(bean.getParamConsultaServicios()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -159,10 +156,9 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
     
     private void listarGlosaRespuesta(CmFacturaGlosaBean bean) {
         try {
-            bean.getParamConsulta().setParametroConsulta3(bean.getObjeto().getId());
-            bean.getParamConsulta().setCantidadRegistros(getCmGlosaRespuestaRemoto().consultarCantidadLista(bean.getParamConsulta()));
-            bean.setRegistrosGlosaRespuesta(getCmGlosaRespuestaRemoto().consultarLista(bean.getParamConsulta()));
-            bean.getParamConsulta().setParametroConsulta3(null);
+            bean.getParamConsultaRespuestaGlosa().setParametroConsulta1(bean.getObjeto().getId());
+            bean.getParamConsultaRespuestaGlosa().setCantidadRegistros(getCmGlosaRespuestaRemoto().consultarCantidadLista(bean.getParamConsultaRespuestaGlosa()));
+            bean.setRegistrosGlosaRespuesta(getCmGlosaRespuestaRemoto().consultarLista(bean.getParamConsultaRespuestaGlosa()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -170,10 +166,9 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
     
     private void listarGlosaRespuestaDetalles(CmFacturaGlosaBean bean) {
         try {
-            bean.setCmGlosaRespuesta(getCmGlosaRespuestaRemoto().consultar((int) bean.getParamConsulta().getParametroConsulta4()));
-            bean.getParamConsulta().setCantidadRegistros(getCmGlosaRespuestaDetalleRemoto().consultarCantidadLista(bean.getParamConsulta()));
-            bean.setRegistrosGlosaRespuestaDetalle(getCmGlosaRespuestaDetalleRemoto().consultarLista(bean.getParamConsulta()));
-            bean.getParamConsulta().setParametroConsulta4(null);
+            bean.setCmGlosaRespuesta(getCmGlosaRespuestaRemoto().consultar((int) bean.getParamConsultaDestallesGlosa().getParametroConsulta1()));
+            bean.getParamConsultaDestallesGlosa().setCantidadRegistros(getCmGlosaRespuestaDetalleRemoto().consultarCantidadLista(bean.getParamConsultaDestallesGlosa()));
+            bean.setRegistrosGlosaRespuestaDetalle(getCmGlosaRespuestaDetalleRemoto().consultarLista(bean.getParamConsultaDestallesGlosa()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -189,7 +184,7 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
     
     private void actualizarBloqueoFactura(CmFacturaGlosaBean bean){
         try {
-            getCmFacturaRemoto().actualizarEstadoGestion(bean.getParamConsulta());
+            getCmFacturaRemoto().actualizarEstadoGestion(bean.getParamConsultaUtilitario());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -355,9 +350,7 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
      
     private void consultarFacturasBloquedas(CmFacturaGlosaBean bean) {
         try {
-            bean.setFacturasBloquedas(getCmFacturaRemoto().consultarFacturasBloquedas(bean.getParamConsulta()));
-            bean.getParamConsulta().setParametroConsulta1(null);
-            bean.getParamConsulta().setParametroConsulta2(null);
+            bean.setFacturasBloquedas(getCmFacturaRemoto().consultarFacturasBloquedas(bean.getParamConsultaUtilitario()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -376,14 +369,10 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
 
     private void bloquearFacturas(CmFacturaGlosaBean bean){
         try {
-            String mensaje =    bean.getParamConsulta().getParametroConsulta2() != null && 
-                                bean.getParamConsulta().getParametroConsulta3() != null ? "Se ha realizado bloqueo " : "Se ha realizado desbloqueo "  ;  
-            mensaje +=  "de la factura " +bean.getParamConsulta().getParametroConsulta1();
-            getCmFacturaGlosaRemoto().actualizarBloqueoFactura(bean.getParamConsulta());
-            bean.getParamConsulta().setParametroConsulta1(null);
-            bean.getParamConsulta().setParametroConsulta2(null);
-            bean.getParamConsulta().setParametroConsulta3(null);
-            bean.getParamConsulta().setParametroConsulta4(null);
+            String mensaje =    bean.getParamConsultaUtilitario().getParametroConsulta2() != null && 
+                                bean.getParamConsultaUtilitario().getParametroConsulta3() != null ? "Se ha realizado bloqueo " : "Se ha realizado desbloqueo "  ;  
+            mensaje +=  "de la factura " +bean.getParamConsultaUtilitario().getParametroConsulta1();
+            getCmFacturaGlosaRemoto().actualizarBloqueoFactura(bean.getParamConsultaUtilitario());
             bean.addMensaje(mensaje);
         } catch (Exception e) {
             bean.addError(e.getMessage());
