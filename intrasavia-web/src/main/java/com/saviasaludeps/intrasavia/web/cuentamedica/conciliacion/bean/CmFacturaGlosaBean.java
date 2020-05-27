@@ -12,11 +12,9 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteRespuestaGlosa;
-
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFacturaGlosaServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_2;
-import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_3;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.math.BigDecimal;
@@ -90,7 +88,12 @@ public final class CmFacturaGlosaBean extends Url {
     //Variables para el reporte glosas
     private ReporteRespuestaGlosa reporteRespuestaGlosa;
     private List<ReporteRespuestaGlosa> listaReporteRespuestaGlosa;
-
+    
+    private ParamConsulta paramConsultaServicios;
+    private ParamConsulta paramConsultaRespuestaGlosa;
+    private ParamConsulta paramConsultaDestallesGlosa;
+    private ParamConsulta paramConsultaUtilitario;
+    
     public CmFacturaGlosaBean() {
         this.objeto = new CmFactura();
         Modulo mod = super.validarModulo(Modulo.ID_FACTURA_GLOSAS);
@@ -303,14 +306,57 @@ public final class CmFacturaGlosaBean extends Url {
 
     public void setFacturasBloquedas(String facturasBloquedas) {
         this.facturasBloquedas = facturasBloquedas;
-    }  
+    }
     
+    public ParamConsulta getParamConsultaServicios() {
+        if (paramConsultaServicios == null) {
+            paramConsultaServicios = new ParamConsulta();
+        }
+        return paramConsultaServicios;
+    }
+
+    public void setParamConsultaServicios(ParamConsulta paramConsultaServicios) {
+        this.paramConsultaServicios = paramConsultaServicios;
+    }
+
+    public ParamConsulta getParamConsultaRespuestaGlosa() {
+        if (paramConsultaRespuestaGlosa == null) {
+            paramConsultaRespuestaGlosa = new ParamConsulta();
+        }
+        return paramConsultaRespuestaGlosa;
+    }
+
+    public void setParamConsultaRespuestaGlosa(ParamConsulta paramConsultaRespuestaGlosa) {
+        this.paramConsultaRespuestaGlosa = paramConsultaRespuestaGlosa;
+    }
+
+    public ParamConsulta getParamConsultaDestallesGlosa() {
+        if (paramConsultaRespuestaGlosa == null) {
+            paramConsultaRespuestaGlosa = new ParamConsulta();
+        }
+        return paramConsultaDestallesGlosa;
+    }
+
+    public void setParamConsultaDestallesGlosa(ParamConsulta paramConsultaDestallesGlosa) {
+        this.paramConsultaDestallesGlosa = paramConsultaDestallesGlosa;
+    }
+
+    public ParamConsulta getParamConsultaUtilitario() {
+        if (paramConsultaUtilitario == null) {
+            paramConsultaUtilitario = new ParamConsulta();
+        }
+        return paramConsultaUtilitario;
+    }
+
+    public void setParamConsultaUtilitario(ParamConsulta paramConsultaUtilitario) {
+        this.paramConsultaUtilitario = paramConsultaUtilitario;
+    }
+     
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
         procesoFinal();
     }
     
-
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getCmFacturaGlosaServicio().Accion(this);
@@ -364,10 +410,6 @@ public final class CmFacturaGlosaBean extends Url {
         list.add(getObjeto());
         validarOperacion  =  verificarFacturasBloquedas(list);
         
-        if (this.getParamConsulta().getOrden() != null) {
-            this.getParamConsulta().setOrden(null);
-        }
-        
         if (validarOperacion) {
             super.setAccion(ACCION_ADICIONAL_1);
             super.setDoAccion(ACCION_VER);
@@ -391,7 +433,8 @@ public final class CmFacturaGlosaBean extends Url {
     }
     
     public void verRespuestaDestallesGlosa(int _idGlosaRespuesta) {
-        super.getParamConsulta().setParametroConsulta4(_idGlosaRespuesta);
+        this.setParamConsultaDestallesGlosa(new ParamConsulta());
+        this.getParamConsultaDestallesGlosa().setParametroConsulta1(_idGlosaRespuesta);
         super.setAccion(ACCION_VER);
         super.setDoAccion(ACCION_LISTAR_RESPUESTA_DETALLES);
         getCmFacturaGlosaServicio().Accion(this);
@@ -411,19 +454,17 @@ public final class CmFacturaGlosaBean extends Url {
     }
     
     private void actualizaBloqueoFactura( boolean bloquear) {
+        this.setParamConsultaUtilitario(new ParamConsulta());
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_MODIFICAR);
         String usuarioGestiona =  this.getConexion().getUsuario().getUsuario() +
                                            " (" + getConexion().getUsuario().getNombre() + ")" ;
         String estadoGestion = bloquear ? usuarioGestiona : "" ;
-        super.getParamConsulta().setParametroConsulta5(estadoGestion);
-        super.getParamConsulta().setParametroConsulta6(usuarioGestiona);
-        super.getParamConsulta().setParametroConsulta7(this.getObjeto().getId());
+        this.getParamConsultaUtilitario().setParametroConsulta1(estadoGestion);
+        this.getParamConsultaUtilitario().setParametroConsulta2(usuarioGestiona);
+        this.getParamConsultaUtilitario().setParametroConsulta3(this.getObjeto().getId());
         this.getObjeto().setUsuarioGestiona(usuarioGestiona);
         getCmFacturaGlosaServicio().Accion(this);
-        super.getParamConsulta().setParametroConsulta5(null);
-        super.getParamConsulta().setParametroConsulta6(null);
-        super.getParamConsulta().setParametroConsulta7(null);
     }
     
     public void responderGlosa() {
@@ -616,20 +657,22 @@ public final class CmFacturaGlosaBean extends Url {
     }
     
     public void inicializarTableDetalles(  ){
+         this.setParamConsultaServicios(new ParamConsulta());
+         this.getParamConsultaServicios().setEmpresaId(super.getConexion().getEmpresa().getId());
          lazyDetalles = new LazyDataModel<CmDetalle>() {
                 private List<CmDetalle> lista;
                 @Override
                 public List<CmDetalle> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
-                    getParamConsulta().setPrimerRegistro(primerRegistro);
-                    getParamConsulta().setRegistrosPagina(registrosPagina);
-                    getParamConsulta().setOrden(orden);
-                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsultaServicios().setPrimerRegistro(primerRegistro);
+                    getParamConsultaServicios().setRegistrosPagina(registrosPagina);
+                    getParamConsultaServicios().setOrden(orden);
+                    getParamConsultaServicios().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsultaServicios().setFiltros(filtros);
                    
                     refrescarDetalles(); 
                     lista = getRegistrosDetalles();
                    
-                    setRowCount(getParamConsulta().getCantidadRegistros());
+                    setRowCount(getParamConsultaServicios().getCantidadRegistros());
                     return lista;
                 }
 
@@ -652,19 +695,21 @@ public final class CmFacturaGlosaBean extends Url {
     }
     
     public void inicializarTablaGlosaRespuesta( ){ 
+         this.setParamConsultaRespuestaGlosa(new ParamConsulta());
+         this.getParamConsultaRespuestaGlosa().setEmpresaId(super.getConexion().getEmpresa().getId());
          lazyGlosaRespuesta = new LazyDataModel<CmGlosaRespuesta>() {
              private List<CmGlosaRespuesta> lista;
 
              @Override
              public List<CmGlosaRespuesta> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
-                 getParamConsulta().setPrimerRegistro(primerRegistro);
-                 getParamConsulta().setRegistrosPagina(registrosPagina);
-                 getParamConsulta().setOrden(orden);
-                 getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                 getParamConsulta().setFiltros(filtros);
+                 getParamConsultaRespuestaGlosa().setPrimerRegistro(primerRegistro);
+                 getParamConsultaRespuestaGlosa().setRegistrosPagina(registrosPagina);
+                 getParamConsultaRespuestaGlosa().setOrden(orden);
+                 getParamConsultaRespuestaGlosa().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                 getParamConsultaRespuestaGlosa().setFiltros(filtros);
                  refrescarGlosaRespuesta();
                  lista = getRegistrosGlosaRespuesta();
-                 setRowCount(getParamConsulta().getCantidadRegistros());
+                 setRowCount(getParamConsultaRespuestaGlosa().getCantidadRegistros());
                  return lista;
              }
 
@@ -686,19 +731,21 @@ public final class CmFacturaGlosaBean extends Url {
          };
      }
     
-    public void inicializarTablaGlosaRespuestaDetalles( ){   
+    public void inicializarTablaGlosaRespuestaDetalles( ){
+         this.setParamConsultaDestallesGlosa(new ParamConsulta());
+         this.getParamConsultaDestallesGlosa().setEmpresaId(super.getConexion().getEmpresa().getId());
          lazyGlosaRespuestaDetalle = new LazyDataModel<CmGlosaRespuestaDetalle>() {
                 private List<CmGlosaRespuestaDetalle> lista;
                 @Override
                 public List<CmGlosaRespuestaDetalle> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
-                    getParamConsulta().setPrimerRegistro(primerRegistro);
-                    getParamConsulta().setRegistrosPagina(registrosPagina);
-                    getParamConsulta().setOrden(orden);
-                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsultaDestallesGlosa().setPrimerRegistro(primerRegistro);
+                    getParamConsultaDestallesGlosa().setRegistrosPagina(registrosPagina);
+                    getParamConsultaDestallesGlosa().setOrden(orden);
+                    getParamConsultaDestallesGlosa().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsultaDestallesGlosa().setFiltros(filtros);
                     refrescarGlosaRespuestaDetalle();
                     lista = getRegistrosGlosaRespuestaDetalle();
-                    setRowCount(getParamConsulta().getCantidadRegistros());
+                    setRowCount(getParamConsultaDestallesGlosa().getCantidadRegistros());
                     return lista;
                 }
 
@@ -1053,6 +1100,7 @@ public final class CmFacturaGlosaBean extends Url {
     
     private boolean verificarFacturasBloquedas (List<CmFactura> facturas ){
         boolean esValidoProceso = true;
+        this.setParamConsultaUtilitario(new ParamConsulta());
         if (facturas != null && facturas.size() > 0) {
             String result = "";
             StringBuilder sb = new StringBuilder();
@@ -1065,8 +1113,8 @@ public final class CmFacturaGlosaBean extends Url {
                         + " (" + getConexion().getUsuario().getNombre() + ")";
                 super.setAccion(ACCION_ADICIONAL_1);
                 super.setDoAccion(ACCION_BUSCAR_FACTURAS_BLOQUEDAS);
-                super.getParamConsulta().setParametroConsulta1(result);
-                super.getParamConsulta().setParametroConsulta2(usuarioGestiona);
+                this.getParamConsultaUtilitario().setParametroConsulta1(result);
+                this.getParamConsultaUtilitario().setParametroConsulta2(usuarioGestiona);
                  getCmFacturaGlosaServicio().Accion(this);
 
                 if (getFacturasBloquedas() != null && getFacturasBloquedas().length() > 0) {
@@ -1150,25 +1198,27 @@ public final class CmFacturaGlosaBean extends Url {
     }
     
     public void bloquearFacturas(int idFactura) {
+            this.setParamConsultaUtilitario(new ParamConsulta());
             this.getObjeto().setId(idFactura);
             super.setAccion(ACCION_ADICIONAL_2);
-            super.getParamConsulta().setParametroConsulta1(idFactura);
-            super.getParamConsulta().setParametroConsulta2(new Date());
+            this.getParamConsultaUtilitario().setParametroConsulta1(idFactura);
+            this.getParamConsultaUtilitario().setParametroConsulta2(new Date());
             Calendar calendario = Calendar.getInstance();
             calendario.add(Calendar.DAY_OF_MONTH, DIAS_ADICIONALES_BLOQUEO); 
-            super.getParamConsulta().setParametroConsulta3(calendario.getTime());
-            super.getParamConsulta().setParametroConsulta4(CmFactura.TIPO_BLOQUEO_GLOSA);
+            this.getParamConsultaUtilitario().setParametroConsulta3(calendario.getTime());
+            this.getParamConsultaUtilitario().setParametroConsulta4(CmFactura.TIPO_BLOQUEO_GLOSA);
             getCmFacturaGlosaServicio().Accion(this);
             procesoFinal(); 
     }
     
     public void desBloquearFactura(int idFactura) {
+            this.setParamConsultaUtilitario(new ParamConsulta());
             this.getObjeto().setId(idFactura);
             super.setAccion(ACCION_ADICIONAL_2);
-            super.getParamConsulta().setParametroConsulta1(idFactura);
-            super.getParamConsulta().setParametroConsulta2(null);
-            super.getParamConsulta().setParametroConsulta3(null);
-            super.getParamConsulta().setParametroConsulta4(0);
+            this.getParamConsultaUtilitario().setParametroConsulta1(idFactura);
+            this.getParamConsultaUtilitario().setParametroConsulta2(null);
+            this.getParamConsultaUtilitario().setParametroConsulta3(null);
+            this.getParamConsultaUtilitario().setParametroConsulta4(0);
             getCmFacturaGlosaServicio().Accion(this);
             procesoFinal();  
     }
