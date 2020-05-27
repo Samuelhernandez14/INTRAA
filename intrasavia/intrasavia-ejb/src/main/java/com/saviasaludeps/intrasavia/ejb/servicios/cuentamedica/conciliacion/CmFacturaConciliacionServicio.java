@@ -118,6 +118,9 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
                         case "cmDetalleFactura.documento":
                             strQuery += "";
                             break;
+                        case "tipoAuditoria":
+                            strQuery += " AND cmf.tipoAuditoria = '" + e.getValue() + "' ";
+                            break;
                     }
                 }
             }
@@ -207,9 +210,12 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
                          case "cmDetalleFactura.nombreCompletoAfiliado":
                             strQuery += "";
                             break;
-                        case "cmDetalleFactura.documento":
-                            strQuery += "";
-                            break;
+                         case "cmDetalleFactura.documento":
+                             strQuery += "";
+                             break;
+                         case "tipoAuditoria":
+                             strQuery += " AND cmf.tipoAuditoria = '" + e.getValue() + "' ";
+                             break;
                     }
                 }
             }

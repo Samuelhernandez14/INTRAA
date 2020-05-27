@@ -117,6 +117,9 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
                         case "cmDetalleFactura.documento":
                             strQuery += "";
                             break;
+                        case "tipoAuditoria":
+                            strQuery += " AND cmf.tipoAuditoria = '" + e.getValue() + "' ";
+                            break;
                     }
                 }
             }
@@ -204,9 +207,12 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
                         case "cmDetalleFactura.nombreCompletoAfiliado":
                             strQuery += "";
                             break;
-                        case "cmDetalleFactura.documento":
-                            strQuery += "";
-                            break;
+                         case "cmDetalleFactura.documento":
+                             strQuery += "";
+                             break;
+                         case "tipoAuditoria":
+                             strQuery += " AND cmf.tipoAuditoria = '" + e.getValue() + "' ";
+                             break;
                     }
                 }
             }
