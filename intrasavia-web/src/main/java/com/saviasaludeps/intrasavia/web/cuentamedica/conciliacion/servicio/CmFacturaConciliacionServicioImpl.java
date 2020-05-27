@@ -526,6 +526,7 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
     
     private void calcularValoresConciliacion(CmConciliacion conciliacionIn, CmConciliacion conciliacionOut ){
     
+        BigDecimal procentajeTotal = new BigDecimal("0");
         BigDecimal procentajeCalculadoIPS = new BigDecimal("0");
         BigDecimal procentajeCalculadoEPS = new BigDecimal("0");
         BigDecimal promedioIPS;
@@ -533,19 +534,30 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
         BigDecimal valorLimite = conciliacionIn.getValorFacturasPendienteActualPrecalculado();
         BigDecimal valorPropuestoIPS = conciliacionIn.getValorAceptadoIps();
         BigDecimal valorPropuestoEPS = conciliacionIn.getValorPagadoEps();
+        BigDecimal valorTotal ;
         
         if (valorPropuestoIPS.compareTo(new BigDecimal("0")) > 0) {
             promedioIPS = valorPropuestoIPS.divide(valorLimite, 4, RoundingMode.CEILING);
             procentajeCalculadoIPS = promedioIPS.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
         }
-        
+        conciliacionOut.setPorcentajeAceptadoIps(procentajeCalculadoIPS);
+         
         if (valorPropuestoEPS.compareTo(new BigDecimal("0")) > 0) {
             promedioEPS = valorPropuestoEPS.divide(valorLimite, 4, RoundingMode.CEILING);
             procentajeCalculadoEPS = promedioEPS.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
-        }
-         
-        conciliacionOut.setPorcentajeAceptadoIps(procentajeCalculadoIPS);
+        }  
         conciliacionOut.setPorcentajePagadoEps(procentajeCalculadoEPS);
+        
+        valorTotal = valorPropuestoIPS.
+                add(valorPropuestoEPS).setScale(4, RoundingMode.HALF_UP);
+        conciliacionOut.setValor(valorTotal);
+
+        if (valorTotal.compareTo(new BigDecimal("0")) > 0) {
+            promedioEPS = valorTotal.divide(valorLimite, 4, RoundingMode.CEILING);
+            procentajeTotal = promedioEPS.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
+        }
+        conciliacionOut.setPorcentaje(procentajeTotal);
+
     }
 
 }
