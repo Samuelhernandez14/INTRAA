@@ -73,7 +73,8 @@ public final class CmFacturaGlosaBean extends Url {
     public static int TIPO_CAMPO_VALOR_PAGADO_EPS = 1;
     public static int TIPO_CAMPO_VALOR_ACEPTADO_IPS = 2;
     
-    public static final char ACCION_BUSCAR_FACTURAS_BLOQUEDAS= 'T';
+    public static final char ACCION_MODIFICAR_ESTADO_AUDITORIA = 'S';
+    public static final char ACCION_BUSCAR_FACTURAS_BLOQUEDAS = 'T';
     public static final char ACCION_VER_FACTURA = 'U';
     public static final char ACCION_LISTAR_GLOSA_RESPUESTA = 'W';
     public static final char ACCION_LISTAR_RESPUESTA_DETALLES = 'X';
@@ -1221,6 +1222,19 @@ public final class CmFacturaGlosaBean extends Url {
             this.getParamConsultaUtilitario().setParametroConsulta4(0);
             getCmFacturaGlosaServicio().Accion(this);
             procesoFinal();  
+    }
+    
+    public void modificarAuditoria(CmFactura factura){
+        this.setParamConsultaUtilitario(new ParamConsulta());
+        this.getParamConsultaUtilitario().setParametroConsulta1(factura.getId());
+        this.getParamConsultaUtilitario().setParametroConsulta2(factura.getTipoAuditoria());
+        super.setAccion(ACCION_ADICIONAL_1);
+        super.setDoAccion(ACCION_MODIFICAR_ESTADO_AUDITORIA);
+        getCmFacturaGlosaServicio().Accion(this);
+        if (!this.isError()) {
+            //RequestContext.getCurrentInstance().update("frmGestionarGlosas:pEdicionAuditoria");
+            generarMensajes();
+        }
     }
     
 }
