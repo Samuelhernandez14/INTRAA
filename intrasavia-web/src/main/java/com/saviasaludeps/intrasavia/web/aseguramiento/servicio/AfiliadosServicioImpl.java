@@ -819,7 +819,8 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                     !(bean.getObjeto().getFechaNacimiento().compareTo(bean.getFechaNacimiento()) == 0 ) ) {
                 afiliadoConsulta = getAfiliadoRemoto().consultar(bean.getObjeto().getPrimerApellido(),bean.getObjeto().getPrimerNombre(), bean.getObjeto().getFechaNacimiento());
                 if (afiliadoConsulta != null &&
-                        afiliadoConsulta.getId() != null
+                        afiliadoConsulta.getId() != null && 
+                        afiliadoConsulta.getId().compareTo(bean.getObjeto().getId()) != 0
                         ) {
                     mensaje = "Existe un afiliado registrado con los datos ingresados: Primer Apellido, Primer Nombre, Fecha de Nacimiento";
                 }else {
