@@ -406,17 +406,17 @@ public class CmFacturaServicio extends GenericoServicio implements CmFacturaLoca
     @Override
     public void actualizarEstadoGestion(ParamConsulta paramConsulta) throws java.lang.Exception {
        try {         
-           if (paramConsulta.getParametroConsulta5() != null
-                   && paramConsulta.getParametroConsulta6() != null
-                    && paramConsulta.getParametroConsulta7() != null) {
+           if (paramConsulta.getParametroConsulta1() != null
+                   && paramConsulta.getParametroConsulta2() != null
+                    && paramConsulta.getParametroConsulta3() != null) {
 
                String hql = "UPDATE CmFacturas f SET"
                        + " f.usuarioGestiona =:valor"
-                       + " WHERE f.id IN (" + paramConsulta.getParametroConsulta7() + ") and (f.usuarioGestiona = :usuarioGestionaIn or "+
+                       + " WHERE f.id IN (" + paramConsulta.getParametroConsulta3() + ") and (f.usuarioGestiona = :usuarioGestionaIn or "+
                          " f.usuarioGestiona = '' or  f.usuarioGestiona = 'NULL'  or f.usuarioGestiona IS NULL ) ";
                Query query = getEntityManager().createQuery(hql);
-               query.setParameter("valor", paramConsulta.getParametroConsulta5());
-               query.setParameter("usuarioGestionaIn", paramConsulta.getParametroConsulta6());
+               query.setParameter("valor", paramConsulta.getParametroConsulta1());
+               query.setParameter("usuarioGestionaIn", paramConsulta.getParametroConsulta2());
                query.executeUpdate();
            }
         } catch (Exception e) {

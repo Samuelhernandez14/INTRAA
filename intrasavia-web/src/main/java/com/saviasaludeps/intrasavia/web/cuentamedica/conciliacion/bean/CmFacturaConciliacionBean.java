@@ -12,6 +12,7 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFacturaConciliacionServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.math.BigDecimal;
@@ -86,6 +87,11 @@ public final class CmFacturaConciliacionBean extends Url {
     
     private String facturasBloquedas;
     private String facturasAfectadasLog;
+    
+    private ParamConsulta paramConsultaServicios;
+    private ParamConsulta paramConsultaRespuestaGlosa;
+    private ParamConsulta paramConsultaDestallesGlosa;
+    private ParamConsulta paramConsultaUtilitario;
     
     public CmFacturaConciliacionBean() {
         this.objeto = new CmFactura();
@@ -369,6 +375,52 @@ public final class CmFacturaConciliacionBean extends Url {
         procesoFinal();
     }
 
+    public ParamConsulta getParamConsultaServicios() {
+        if (paramConsultaServicios == null) {
+            paramConsultaServicios = new ParamConsulta();
+        }
+        return paramConsultaServicios;
+    }
+
+    public void setParamConsultaServicios(ParamConsulta paramConsultaServicios) {
+        this.paramConsultaServicios = paramConsultaServicios;
+    }
+
+    public ParamConsulta getParamConsultaRespuestaGlosa() {
+        if (paramConsultaRespuestaGlosa == null) {
+            paramConsultaRespuestaGlosa = new ParamConsulta();
+        }
+        return paramConsultaRespuestaGlosa;
+    }
+
+    public void setParamConsultaRespuestaGlosa(ParamConsulta paramConsultaRespuestaGlosa) {
+        this.paramConsultaRespuestaGlosa = paramConsultaRespuestaGlosa;
+    }
+
+    public ParamConsulta getParamConsultaDestallesGlosa() {
+        if (paramConsultaDestallesGlosa == null) {
+            paramConsultaDestallesGlosa = new ParamConsulta();
+        }
+        return paramConsultaDestallesGlosa;
+    }
+
+    public void setParamConsultaDestallesGlosa(ParamConsulta paramConsultaDestallesGlosa) {
+        this.paramConsultaDestallesGlosa = paramConsultaDestallesGlosa;
+    }
+
+    public ParamConsulta getParamConsultaUtilitario() {
+        if (paramConsultaUtilitario == null) {
+            paramConsultaUtilitario = new ParamConsulta();
+        }
+        return paramConsultaUtilitario;
+    }
+
+    public void setParamConsultaUtilitario(ParamConsulta paramConsultaUtilitario) {
+        this.paramConsultaUtilitario = paramConsultaUtilitario;
+    }
+    
+    
+
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getCmFacturaConciliacionServicio().Accion(this);
@@ -415,7 +467,8 @@ public final class CmFacturaConciliacionBean extends Url {
     }
     
     public void verRespuestaDestallesGlosa(int _idGlosaRespuesta) {
-        super.getParamConsulta().setParametroConsulta4(_idGlosaRespuesta);
+        this.setParamConsultaDestallesGlosa(new ParamConsulta());
+        this.getParamConsultaDestallesGlosa().setParametroConsulta1(_idGlosaRespuesta);
         super.setAccion(ACCION_VER);
         super.setDoAccion(ACCION_LISTAR_RESPUESTA_DETALLES);
         getCmFacturaConciliacionServicio().Accion(this);
@@ -432,10 +485,7 @@ public final class CmFacturaConciliacionBean extends Url {
         
         this.getRegistrosFacturaSelected().clear();
         boolean esValidoProceso = true;
-        
-        if (this.getParamConsulta().getOrden() != null) {
-            this.getParamConsulta().setOrden(null);
-        }
+
    
         if (esValidoProceso && getHashFacturasSelecionadas() == null || getHashFacturasSelecionadas().isEmpty()) {
             this.addError("Para realizar la operación debe seleccionar facturas");
@@ -519,26 +569,19 @@ public final class CmFacturaConciliacionBean extends Url {
      
     public void verConciliarIndividual(int _idFactura) {
         
-        getObjeto().setId(_idFactura); 
-   
+        getObjeto().setId(_idFactura);
         List<CmFactura> list = new ArrayList<>();
         list.add(getObjeto());
-
         verificarFacturasBloquedas(list);
-        
-        if (this.getParamConsulta().getOrden() != null) {
-            this.getParamConsulta().setOrden(null);
+        if (getRegistrosDetallesSelected() != null) {
+            getRegistrosDetallesSelected().clear();
         }
-
+        
         if (!this.isError()) {
-
-            super.getParamConsulta().setParametroConsulta3(_idFactura);
+            //super.getParamConsulta().setParametroConsulta3(_idFactura);
             super.setAccion(ACCION_ADICIONAL_2);
             super.setDoAccion(ACCION_VER_FACTURA);
             getCmFacturaConciliacionServicio().Accion(this);
-            if (getRegistrosDetallesSelected() != null) {
-                getRegistrosDetallesSelected().clear();
-            }
             inicializarTableDetallesSinPaginar();
             actualizarSumatoriaValores();
             actualizaBloqueoFactura(true);
@@ -618,20 +661,21 @@ public final class CmFacturaConciliacionBean extends Url {
         generarMensajes();
     }
     
-    public void inicializarTableDetalles(Integer idFactura){    
-        super.getParamConsulta().setParametroConsulta3(idFactura);
+    public void inicializarTableDetalles(Integer idFactura){   
+        this.setParamConsultaServicios(new ParamConsulta());
+        this.getParamConsultaServicios().setParametroConsulta3(idFactura);
          lazyDetalles = new LazyDataModel<CmDetalle>() {
                 private List<CmDetalle> lista;
                 @Override
                 public List<CmDetalle> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
-                    getParamConsulta().setPrimerRegistro(primerRegistro);
-                    getParamConsulta().setRegistrosPagina(registrosPagina);
-                    getParamConsulta().setOrden(orden);
-                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsultaServicios().setPrimerRegistro(primerRegistro);
+                    getParamConsultaServicios().setRegistrosPagina(registrosPagina);
+                    getParamConsultaServicios().setOrden(orden);
+                    getParamConsultaServicios().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsultaServicios().setFiltros(filtros);
                     refrescarDetalles();
                     lista = getRegistrosDetalles();
-                    setRowCount(getParamConsulta().getCantidadRegistros());
+                    setRowCount(getParamConsultaServicios().getCantidadRegistros());
                     return lista;
                 }
 
@@ -654,19 +698,20 @@ public final class CmFacturaConciliacionBean extends Url {
     }
     
     public void inicializarTablaGlosaRespuesta( ){ 
+         this.setParamConsultaRespuestaGlosa(new ParamConsulta());
          lazyGlosaRespuesta = new LazyDataModel<CmGlosaRespuesta>() {
              private List<CmGlosaRespuesta> lista;
 
              @Override
              public List<CmGlosaRespuesta> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
-                 getParamConsulta().setPrimerRegistro(primerRegistro);
-                 getParamConsulta().setRegistrosPagina(registrosPagina);
-                 getParamConsulta().setOrden(orden);
-                 getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                 getParamConsulta().setFiltros(filtros);
+                 getParamConsultaRespuestaGlosa().setPrimerRegistro(primerRegistro);
+                 getParamConsultaRespuestaGlosa().setRegistrosPagina(registrosPagina);
+                 getParamConsultaRespuestaGlosa().setOrden(orden);
+                 getParamConsultaRespuestaGlosa().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                 getParamConsultaRespuestaGlosa().setFiltros(filtros);
                  refrescarGlosaRespuesta();
                  lista = getRegistrosGlosaRespuesta();
-                 setRowCount(getParamConsulta().getCantidadRegistros());
+                 setRowCount(getParamConsultaRespuestaGlosa().getCantidadRegistros());
                  return lista;
              }
 
@@ -689,18 +734,19 @@ public final class CmFacturaConciliacionBean extends Url {
     }
     
     public void inicializarTablaGlosaRespuestaDetalles( ){   
+         this.setParamConsultaDestallesGlosa(new ParamConsulta());
          lazyGlosaRespuestaDetalle = new LazyDataModel<CmGlosaRespuestaDetalle>() {
                 private List<CmGlosaRespuestaDetalle> lista;
                 @Override
                 public List<CmGlosaRespuestaDetalle> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
-                    getParamConsulta().setPrimerRegistro(primerRegistro);
-                    getParamConsulta().setRegistrosPagina(registrosPagina);
-                    getParamConsulta().setOrden(orden);
-                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsultaDestallesGlosa().setPrimerRegistro(primerRegistro);
+                    getParamConsultaDestallesGlosa().setRegistrosPagina(registrosPagina);
+                    getParamConsultaDestallesGlosa().setOrden(orden);
+                    getParamConsultaDestallesGlosa().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsultaDestallesGlosa().setFiltros(filtros);
                     refrescarGlosaRespuestaDetalle();
                     lista = getRegistrosGlosaRespuestaDetalle();
-                    setRowCount(getParamConsulta().getCantidadRegistros());
+                    setRowCount(getParamConsultaDestallesGlosa().getCantidadRegistros());
                     return lista;
                 }
 
@@ -779,10 +825,6 @@ public final class CmFacturaConciliacionBean extends Url {
          }
          
          if (validacionProceso) {
-             if (this.getParamConsulta().getOrden() != null) {
-                 this.getParamConsulta().setOrden(null);
-             }
-             
              super.setAccion(ACCION_ADICIONAL_1);
              super.setDoAccion(ACCION_GUARDAR);
              getCmFacturaConciliacionServicio().Accion(this);
@@ -848,22 +890,23 @@ public final class CmFacturaConciliacionBean extends Url {
      
      
     private void actualizaBloqueoFactura( boolean bloquear) {
+        this.setParamConsultaUtilitario(new ParamConsulta());
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_MODIFICAR);
         String usuarioGestiona =  this.getConexion().getUsuario().getUsuario() +
                                            " (" + getConexion().getUsuario().getNombre() + ")" ;
         String estadoGestion = bloquear ? usuarioGestiona : "" ;
-        super.getParamConsulta().setParametroConsulta5(estadoGestion);
-        super.getParamConsulta().setParametroConsulta6(usuarioGestiona);
-        super.getParamConsulta().setParametroConsulta7(this.getObjeto().getId());
+        this.getParamConsultaUtilitario().setParametroConsulta1(estadoGestion);
+        this.getParamConsultaUtilitario().setParametroConsulta2(usuarioGestiona);
+        this.getParamConsultaUtilitario().setParametroConsulta3(this.getObjeto().getId());
         this.getObjeto().setUsuarioGestiona(usuarioGestiona);
         getCmFacturaConciliacionServicio().Accion(this);
     }
 
     private void actualizaBloqueoFacturas(boolean bloquear) {
+        this.setParamConsultaUtilitario(new ParamConsulta());
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_MODIFICAR);
-
         String result = "";
         StringBuilder sb = new StringBuilder();
         for (CmFactura cmFactura : getRegistrosFacturaSelected()) {
@@ -874,9 +917,9 @@ public final class CmFacturaConciliacionBean extends Url {
             String usuarioGestiona = this.getConexion().getUsuario().getUsuario()
                     + " (" + getConexion().getUsuario().getNombre() + ")";
             String estadoGestion = bloquear ? usuarioGestiona : "";
-            super.getParamConsulta().setParametroConsulta5(estadoGestion);
-            super.getParamConsulta().setParametroConsulta6(usuarioGestiona);
-            super.getParamConsulta().setParametroConsulta7(result);
+            this.getParamConsultaUtilitario().setParametroConsulta1(estadoGestion);
+            this.getParamConsultaUtilitario().setParametroConsulta2(usuarioGestiona);
+            this.getParamConsultaUtilitario().setParametroConsulta3(result);
             getCmFacturaConciliacionServicio().Accion(this);
         }
     }
@@ -1490,6 +1533,7 @@ public final class CmFacturaConciliacionBean extends Url {
    
     private boolean verificarFacturasBloquedas (List<CmFactura> facturas ){
         boolean esValidoProceso = true;
+        this.setParamConsultaUtilitario(new ParamConsulta());
         if (facturas != null && facturas.size() > 0) {
             String result = "";
             StringBuilder sb = new StringBuilder();
@@ -1503,8 +1547,8 @@ public final class CmFacturaConciliacionBean extends Url {
                         + " (" + getConexion().getUsuario().getNombre() + ")";
                 super.setAccion(ACCION_ADICIONAL_1);
                 super.setDoAccion(ACCION_BUSCAR_FACTURAS_BLOQUEDAS);
-                super.getParamConsulta().setParametroConsulta1(result);
-                super.getParamConsulta().setParametroConsulta2(usuarioGestiona);
+                this.getParamConsultaUtilitario().setParametroConsulta1(result);
+                this.getParamConsultaUtilitario().setParametroConsulta2(usuarioGestiona);
                 getCmFacturaConciliacionServicio().Accion(this);
 
                 if (getFacturasBloquedas() != null && getFacturasBloquedas().length() > 0) {
@@ -1520,16 +1564,16 @@ public final class CmFacturaConciliacionBean extends Url {
     public String asignarColorFila( CmFactura factura ) {
         String color = "";
         boolean asignacionLibre = true;
-        if ( asignacionLibre && 
-             CmGlosaRespuesta.TIPO_RESPUESTA_CONCILIACION == factura.getTipoRespuesta()) {
+        if (asignacionLibre && 
+            CmGlosaRespuesta.TIPO_RESPUESTA_CONCILIACION == factura.getTipoRespuesta()) {
             color = "yellow";
             asignacionLibre = false;
         }
-        
-        if( asignacionLibre && factura.isBloqueda() ) {
+
+        if (asignacionLibre && factura.isBloqueda()) {
             color = "green";
         }
-                
+
         return color;
     }
     
