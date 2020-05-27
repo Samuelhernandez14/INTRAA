@@ -103,6 +103,9 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                         case CmFacturaGlosaBean.ACCION_BUSCAR_FACTURAS_BLOQUEDAS:
                             consultarFacturasBloquedas(bean);
                             break;
+                        case CmFacturaGlosaBean.ACCION_MODIFICAR_ESTADO_AUDITORIA:
+                            modificarEstadoAuditoria(bean);
+                            break;
                     }
                     break;
                 case Url.ACCION_ADICIONAL_2:
@@ -351,6 +354,15 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
     private void consultarFacturasBloquedas(CmFacturaGlosaBean bean) {
         try {
             bean.setFacturasBloquedas(getCmFacturaRemoto().consultarFacturasBloquedas(bean.getParamConsultaUtilitario()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void modificarEstadoAuditoria(CmFacturaGlosaBean bean) {
+        try {
+            getCmFacturaGlosaRemoto().actualizarTipoAuditoria(bean.getParamConsultaUtilitario());
+            bean.addMensaje("Se ha realizado el cambio de estado auditoría");
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
