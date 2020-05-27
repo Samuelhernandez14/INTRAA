@@ -11,6 +11,7 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteRespuestaGlosa;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmDetalleRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaGlosaRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaRemoto;
@@ -287,7 +288,13 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                     actualizarValorPendienteActualFactura(factura, respuesta, bean);          
                 }
                 
-                bean.addMensaje(" Se creo la respuesta glosa de manera exitosa con id " + idRespuesta);
+              bean.setParamConsultaUtilitario(new ParamConsulta());
+              bean.getParamConsultaUtilitario().setParametroConsulta1(factura.getId());
+              bean.getParamConsultaUtilitario().setParametroConsulta2(null);
+              bean.getParamConsultaUtilitario().setParametroConsulta3(null);
+              bean.getParamConsultaUtilitario().setParametroConsulta4(0);
+              getCmFacturaGlosaRemoto().actualizarBloqueoFactura(bean.getParamConsultaUtilitario());  
+              bean.addMensaje(" Se creo la respuesta glosa de manera exitosa con id " + idRespuesta);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
