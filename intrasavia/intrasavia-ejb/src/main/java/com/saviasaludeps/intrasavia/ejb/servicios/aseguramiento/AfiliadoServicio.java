@@ -309,6 +309,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
             strQuery += " a.maeCajaCompensacionId = :maeCajaCompensacionId ,";
             strQuery += " a.sincronizado = :sincronizado ,";
             strQuery += " a.observacion = :observacion ,";
+            strQuery += " a.sincronizado = :sincronizado,";
             strQuery += " a.historicoAfiliado = :historicoAfiliado ,";
             strQuery += " a.usuarioModifica = :usuarioModifica ,";
             strQuery += " a.fechaHoraModifica = :fechaHoraModifica ,";
@@ -454,6 +455,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
         obj.setTerminalModifica(per.getTerminalModifica());
         obj.setObservacionNovedad(per.getObservacion());
+        obj.setSincronizado(per.getSincronizado());
         if(per.getPrimariaCntPrestadorSedesId() != null) {
             obj.setPrimariaPrestadorSede(castPrestadorSedesEntidadNegocio(per.getPrimariaCntPrestadorSedesId()));
         }
@@ -566,6 +568,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         per.setMaeAfpId(obj.getMaeAfp());
         per.setMaeCajaCompensacionId(obj.getMaeCajaCompensacion());
         per.setObservacion(obj.getObservacionNovedad());
+        per.setSincronizado(obj.getSincronizado());
         if(obj.getPrimariaPrestadorSede() != null) {
             per.setPrimariaCntPrestadorSedesId(new CntPrestadorSedes(obj.getPrimariaPrestadorSede().getId()));
         }

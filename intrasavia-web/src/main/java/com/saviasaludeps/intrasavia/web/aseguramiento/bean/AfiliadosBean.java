@@ -551,6 +551,8 @@ public class AfiliadosBean extends Url {
                 this.hashEstadosAfiliacion.get(this.objeto.getMaeEstadoAfiliacion()).getValor().equals(ESTADO_AFILIACION_FALLECIDO) ) {
             this.objeto.setFechaEgresoEps(this.objeto.getFechaNovedad());
         }
+        // 2020-05-27 jyperez ajuste 211: actualizar valor sincronizado a 0
+        this.objeto.setSincronizado(0);
         getAfiliadosServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");

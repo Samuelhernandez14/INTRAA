@@ -76,6 +76,7 @@ public class AsegAfiliado extends Auditoria {
     private Integer maeArl;
     private Integer maeAfp;
     private Integer maeCajaCompensacion;
+    private Integer sincronizado;
     private CntPrestadorSede primariaPrestadorSede;
     private CntPrestadorSede portabilidadPrestadorSede;
     private Ubicacion nacimientoUbicacion;
@@ -819,6 +820,20 @@ public class AsegAfiliado extends Auditoria {
      */
     public void setResidenciaUbicacion(Ubicacion residenciaUbicacion) {
         this.residenciaUbicacion = residenciaUbicacion;
+    }
+
+    /**
+     * @return the sincronizado
+     */
+    public Integer getSincronizado() {
+        return sincronizado;
+    }
+
+    /**
+     * @param sincronizado the sincronizado to set
+     */
+    public void setSincronizado(Integer sincronizado) {
+        this.sincronizado = sincronizado;
     }
 
 }
