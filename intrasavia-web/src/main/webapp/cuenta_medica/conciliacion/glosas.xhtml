@@ -927,6 +927,30 @@
                                 </p:row> 
                             </p:panelGrid>
                         </p:panel> 
+                                            
+                        <p:panel id="pEdicionAuditoria" header="Edición Auditoría" style="margin-bottom:10px;">
+                                <p:panelGrid id="panelEdicionAuditoria" style="width:100%;margin:10px 0px;">
+                                    <p:row>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Tipo Autidoría" for="tipoAuditoria"  />
+                                        </p:column>
+                                        <p:column>
+                                            <p:selectOneMenu  effect="fold" editable="fase" id="tipoAuditoria" value="#{cmFacturaGlosaBean.objeto.tipoAuditoria}" >
+                                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                <f:selectItem itemLabel="Sin Auditoría" itemValue="0" />
+                                                <f:selectItem itemLabel="Técnica" itemValue="1" />
+                                                <f:selectItem itemLabel="Médica" itemValue="2" />
+                                                <f:selectItem itemLabel="Para Pago" itemValue="3" />
+                                                <p:ajax update="pEdicionAuditoria" />
+                                            </p:selectOneMenu>
+                                        </p:column>
+                                        <p:column>
+                                            <p:commandButton process="@this" update="panelEdicionAuditoria" value="Cambiar Auditoría" actionListener="#{cmFacturaGlosaBean.modificarAuditoria( cmFacturaGlosaBean.objeto )}" immediate="true" />
+                                        </p:column>
+                                    </p:row>
+                                </p:panelGrid>
+                        </p:panel>
+                        
                          <p:panelGrid  style="width:100%;margin:10px 0px">
                             <f:facet name="footer">
                                 <p:row>
