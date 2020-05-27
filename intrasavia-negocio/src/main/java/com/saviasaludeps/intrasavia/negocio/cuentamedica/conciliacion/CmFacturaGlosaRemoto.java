@@ -68,6 +68,13 @@ public interface CmFacturaGlosaRemoto {
      * @throws Exception 
      */
     void actualizarBloqueoFactura(ParamConsulta paramConsulta) throws Exception;
+
+    /**
+     * Metodo que permite actualizar es estado de tipo de auditoria
+     * @param paramConsulta
+     * @throws Exception 
+     */
+    void actualizarTipoAuditoria(ParamConsulta paramConsulta) throws Exception;
     
     
 }
