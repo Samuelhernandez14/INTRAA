@@ -191,6 +191,7 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
                     bean.getObjeto().getAsegAfiliado().setTienePortabilidad(true);
                     bean.getObjeto().getAsegAfiliado().setFechaPortabilidad(bean.getObjeto().getPeriodoFinal());
                     bean.getObjeto().getAsegAfiliado().setPortabilidadPrestadorSede(new CntPrestadorSede(bean.getObjeto().getCntPrestadorSede().getId()));
+                    bean.getObjeto().getAsegAfiliado().setModeloLiquidacion("1");
                     getAfiliadoRemoto().actualizarAfiliadoPortabilidad(bean.getObjeto().getAsegAfiliado());
                     break;
             }
