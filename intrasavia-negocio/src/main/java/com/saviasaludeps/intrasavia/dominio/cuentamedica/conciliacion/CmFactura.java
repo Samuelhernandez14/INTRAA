@@ -60,8 +60,8 @@ public class CmFactura extends Auditoria {
     public static final int TIPO_CALCULO_CONCILIACION_CON = 3;
     public static final int TIPO_AUDITORIA_SIN_AUDITORIA = 0;
     public static final int TIPO_AUDITORIA_TECNICA    = 1;
-    public static final int TIPO_AUDITORIA_MEDICA     = 3;
-    public static final int TIPO_AUDITORIA_PARA_PAGO  = 4;
+    public static final int TIPO_AUDITORIA_MEDICA     = 2;
+    public static final int TIPO_AUDITORIA_PARA_PAGO  = 3;
     public static final int TIPO_BLOQUEO_GLOSA  = 1;
      
     private int tipoCalculoConciliacion;
