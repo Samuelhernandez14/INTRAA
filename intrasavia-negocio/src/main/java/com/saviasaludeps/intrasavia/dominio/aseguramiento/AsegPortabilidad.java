@@ -157,7 +157,7 @@ public class AsegPortabilidad extends Auditoria {
             case ESTADO_CANCELADA_USUARIO:
                 return ESTADO_CANCELADA_USUARIO_STRING;
             case ESTADO_FINALIZADA:
-                return ESTADO_APROBADA_STRING;
+                return ESTADO_FINALIZADA_STRING;
             case ESTADO_RECHAZADA:
                 return ESTADO_RECHAZADA_STRING;
             default:
