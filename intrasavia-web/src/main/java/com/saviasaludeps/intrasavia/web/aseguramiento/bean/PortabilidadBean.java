@@ -569,14 +569,11 @@ public class PortabilidadBean extends Url {
             if(getReporte().getId() != null){
                 listaReportesPortabilidad = new ArrayList();
                 listaReportesPortabilidad.add(getReporte());
-
                 //Estrucutra de JasperReport
                 InputStream is = getClass().getResourceAsStream("/reportes/certificado_portabilidad.jasper");
                 JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReportesPortabilidad);
-
                 Map parameters = new HashMap();
                 parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO"));
-
                 byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, beanColDataSource);
                 InputStream stream = new ByteArrayInputStream(bytes);
                 stream.mark(0); //remember to this position!
@@ -585,8 +582,6 @@ public class PortabilidadBean extends Url {
                 this.addError("Error no hay datos para generar el formulario");
                 generarMensajes();
             }
-            
-
         } catch (JRException ex) {
             streamedContent2 = null;
             this.addError("Error Reporte: "+ ex.toString() + ex.getMessage());
@@ -611,7 +606,7 @@ public class PortabilidadBean extends Url {
             }
         }
         if (ubicacionesFiltradas.size() == 1) {
-            getObjeto().getAsegAfiliado().setAfiliacionUbicacion(ubicacionesFiltradas.get(0));
+            getObjeto().setUbicacion(ubicacionesFiltradas.get(0));
         }
         return ubicacionesFiltradas;
     }
