@@ -2473,31 +2473,38 @@ public class AfiliadosBean extends Url {
         this.listaReporteAfiliacion = listaReporteAfiliacion;
     }
     
-    /**
+    
     public StreamedContent generarReporteFormularioAfiliciacion(String id) {
         StreamedContent streamedContent2 = null;
         try {
+            reporteAfiliacion = new ReporteAfiliacion();
             getReporteAfiliacion().setId(id);
+            listaReporteAfiliacion = new ArrayList();
             super.setAccion(ACCION_ADICIONAL_4);
             getAfiliadosServicio().Accion(this);
-            listaReporteAfiliacion = new ArrayList();
-            listaReporteAfiliacion.add(getReporteAfiliacion());
-            //Estructura de JasperReport
-            InputStream is = getClass().getResourceAsStream("/reportes/encuesta_derechos_deberes.jasper");
-            JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReporteAfiliacion);
-            Map parameters = new HashMap();
-            parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO"));
-            byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, beanColDataSource);
-            InputStream stream = new ByteArrayInputStream(bytes);
-            stream.mark(0); //remember to this position!
-            streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");
+            
+            if(listaReporteAfiliacion.size() > 0){
+                //Estructura de JasperReport
+                InputStream is = getClass().getResourceAsStream("/reportes/formulario_afiliacion.jasper");
+                JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReporteAfiliacion);
+                Map parameters = new HashMap();
+                parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO"));
+                byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, beanColDataSource);
+                InputStream stream = new ByteArrayInputStream(bytes);
+                stream.mark(0); //remember to this position!
+                streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");
+            }else{
+                addError("No se encontraron datos para generer el reporte");
+                generarMensajes();
+            }
+            
             
         } catch (JRException ex) {
             streamedContent2 = null;
             System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
         }
         return streamedContent2;
-    }**/
+    }
 
     /**
      * @return the estadoAfiliado

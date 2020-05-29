@@ -137,6 +137,9 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                 case Url.ACCION_ADICIONAL_3:
                     reporte016(bean);
                     break;
+                case Url.ACCION_ADICIONAL_4:
+                    reporteAfiliacion(bean);
+                    break;
                 default:
                     break;
             }
@@ -867,10 +870,10 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
     @Override
     public void reporteAfiliacion(AfiliadosBean bean) {
-        ReporteAfiliacion reporte = new ReporteAfiliacion();
+        List<ReporteAfiliacion> listaReportes = new ArrayList();
         try {
-            reporte = getAfiliadoRemoto().reporteAfiliacion(bean.getReporteAfiliacion().getId());
-            bean.setReporteAfiliacion(reporte);
+            listaReportes = getAfiliadoRemoto().reporteAfiliacion(bean.getReporteAfiliacion().getId());
+            bean.setListaReporteAfiliacion(listaReportes);
         } catch (Exception ex) {
             bean.addError(ex.getMessage());
         }
