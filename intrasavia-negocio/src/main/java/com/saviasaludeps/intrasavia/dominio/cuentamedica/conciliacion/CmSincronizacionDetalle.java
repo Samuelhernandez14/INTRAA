@@ -23,6 +23,7 @@ public class CmSincronizacionDetalle extends Auditoria {
     private String usuarioCrea;
     private String terminalCrea;
     private Date fechaHoraCrea;
+    private CmSincronizacionEncabezado cmSincronizacionEncabezadosId;
 
     public Integer getId() {
         return id;
@@ -86,6 +87,14 @@ public class CmSincronizacionDetalle extends Auditoria {
 
     public void setFechaHoraCrea(Date fechaHoraCrea) {
         this.fechaHoraCrea = fechaHoraCrea;
+    }
+
+    public CmSincronizacionEncabezado getCmSincronizacionEncabezadosId() {
+        return cmSincronizacionEncabezadosId;
+    }
+
+    public void setCmSincronizacionEncabezadosId(CmSincronizacionEncabezado cmSincronizacionEncabezadosId) {
+        this.cmSincronizacionEncabezadosId = cmSincronizacionEncabezadosId;
     }
     
 }

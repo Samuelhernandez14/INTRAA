@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmRadicado;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionEncabezado;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosaRespuestas;
@@ -170,11 +171,26 @@ public class CmEnviosGlosasServicio extends GenericoServicio implements CmEnvios
         return _id;
     }
     
-    
-    public int insertarEncabezado(CmRadicado obj) throws Exception {
+    @Override
+    public int insertarEncabezado(CmSincronizacionEncabezado obj) throws Exception {
         int _id = 0;
         try {
-            _id = (int) getEntityManager().merge(castRadicadosNegocioEntidad(obj)).getId();
+            _id = (int) getEntityManager().merge(castEncabezadosNegocioEntidad(obj)).getId();
+            obj.setId(_id);
+        } catch (NoResultException e) {
+            _id = 0;
+        } catch (Exception e) {
+            Exception(INSERTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return _id;
+    }
+    
+    public int insertDetalle(CmSincronizacionDetalle obj) throws Exception {
+        int _id = 0;
+        try {
+            _id = (int) getEntityManager().merge(castDetallesNegocioEntidad(obj)).getId();
             obj.setId(_id);
         } catch (NoResultException e) {
             _id = 0;
@@ -256,7 +272,8 @@ public class CmEnviosGlosasServicio extends GenericoServicio implements CmEnvios
         return per;
     }
     
-    public static CmSincronizacionDetalles castDetallesNegocioEntidad(CmSincronizacionDetalles obj) {
+    public static CmSincronizacionDetalles castDetallesNegocioEntidad(CmSincronizacionDetalle
+            obj) {
         CmSincronizacionDetalles per = new CmSincronizacionDetalles();
         per.setId(obj.getId());
         per.setCmSincronizacionEncabezadosId(new CmSincronizacionEncabezados(obj.getCmSincronizacionEncabezadosId().getId()));

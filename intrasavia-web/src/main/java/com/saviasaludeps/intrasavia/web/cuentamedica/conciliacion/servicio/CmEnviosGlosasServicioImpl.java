@@ -8,7 +8,7 @@ package com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmRadicado;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacion;
-import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionDetalles;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionEncabezado;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CmEnviosGlosaBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
@@ -92,13 +92,13 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
     public static void crearRadicado(int cm_conciliaciones_id) {
         CmRadicado cmRadicado = new CmRadicado();
         CmSincronizacionEncabezado cmSincronizacionEncabezado = new CmSincronizacionEncabezado();
-        CmSincronizacionDetalles cmSincronizacionDetalles = new CmSincronizacionDetalles();
+        CmSincronizacionDetalle cmSincronizacionDetalles = new CmSincronizacionDetalle();
     }
     
     public static void crearRadicado(int cm_facturas_id, String tipoProceso) {
         CmRadicado cmRadicado = new CmRadicado();
         CmSincronizacionEncabezado cmSincronizacionEncabezado = new CmSincronizacionEncabezado();
-        CmSincronizacionDetalles cmSincronizacionDetalles = new CmSincronizacionDetalles();
+        CmSincronizacionDetalle cmSincronizacionDetalles = new CmSincronizacionDetalle();
     }
 
 }
