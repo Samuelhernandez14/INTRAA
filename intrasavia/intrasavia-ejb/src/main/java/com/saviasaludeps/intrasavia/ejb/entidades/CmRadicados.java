@@ -37,6 +37,7 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CmRadicados.findAll", query = "SELECT c FROM CmRadicados c")
     , @NamedQuery(name = "CmRadicados.findById", query = "SELECT c FROM CmRadicados c WHERE c.id = :id")
     , @NamedQuery(name = "CmRadicados.findByRadicado", query = "SELECT c FROM CmRadicados c WHERE c.radicado = :radicado")
+    , @NamedQuery(name = "CmRadicados.findByEstadoRadicado", query = "SELECT c FROM CmRadicados c WHERE c.estadoRadicado = :estadoRadicado")
     , @NamedQuery(name = "CmRadicados.findByUsuarioCrea", query = "SELECT c FROM CmRadicados c WHERE c.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "CmRadicados.findByTerminalCrea", query = "SELECT c FROM CmRadicados c WHERE c.terminalCrea = :terminalCrea")
     , @NamedQuery(name = "CmRadicados.findByFechaHoraCrea", query = "SELECT c FROM CmRadicados c WHERE c.fechaHoraCrea = :fechaHoraCrea")})
@@ -52,9 +53,8 @@ public class CmRadicados implements Serializable {
     @NotNull
     @Column(name = "radicado")
     private int radicado;
-    @Size(max = 1) 
     @Column(name = "estado_radicado")
-    private int estadoRadicado;
+    private Boolean estadoRadicado;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -106,11 +106,11 @@ public class CmRadicados implements Serializable {
         this.radicado = radicado;
     }
 
-    public int getEstadoRadicado() {
+    public Boolean getEstadoRadicado() {
         return estadoRadicado;
     }
 
-    public void setEstadoRadicado(int estadoRadicado) {
+    public void setEstadoRadicado(Boolean estadoRadicado) {
         this.estadoRadicado = estadoRadicado;
     }
 
