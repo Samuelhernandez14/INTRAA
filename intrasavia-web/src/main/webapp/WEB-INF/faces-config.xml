@@ -654,13 +654,12 @@
     </managed-bean>
     
     <managed-bean>
-        <managed-bean-name>cmReintentosGlosaBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CmReintentosGlosaBean</managed-bean-class>
+        <managed-bean-name>cmEnviosGlosaBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CmEnviosGlosaBean</managed-bean-class>    
         <managed-bean-scope>view</managed-bean-scope>
         <managed-property>
             <property-name>cmReintentosGlosasServicio</property-name>
             <value>#{cmReintentosGlosasServicio}</value>
-        </managed-property>
-    </managed-bean>
+        </managed-property></managed-bean>
 
 </faces-config>

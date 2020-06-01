@@ -171,7 +171,7 @@
     <bean id="cmFacturaGlosaServicio" class="com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFacturaGlosaServicioImpl">
     </bean>
     
-    <bean id="cmReintentosGlosasServicio" class="com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmReintentosGlosasServicioImpl">
+    <bean id="cmReintentosGlosasServicio" class="com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmEnviosGlosasServicioImpl">
     </bean>
     
     <!--bean id="propertyConfigurer"
