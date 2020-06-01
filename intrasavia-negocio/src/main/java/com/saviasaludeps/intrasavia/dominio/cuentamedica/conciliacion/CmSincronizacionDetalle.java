@@ -13,7 +13,7 @@ import java.util.Date;
  *
  * @author Jaime Andres Olarte
  */
-public class CmSincronizacionDetalles extends Auditoria {
+public class CmSincronizacionDetalle extends Auditoria {
     
     private Integer id;
     private String consecutivo;
