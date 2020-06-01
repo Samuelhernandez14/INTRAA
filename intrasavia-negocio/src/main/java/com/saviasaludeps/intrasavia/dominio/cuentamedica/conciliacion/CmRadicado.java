@@ -16,7 +16,7 @@ public class CmRadicado extends Auditoria {
     
     private Integer id;
     private int radicado;
-    private int estado_radicado;
+    private Boolean estado_radicado;
     private String usuarioCrea;
     private String terminalCrea;
     private Date fechaHoraCrea;
@@ -29,11 +29,11 @@ public class CmRadicado extends Auditoria {
         this.id = id;
     }
 
-    public int getEstado_radicado() {
+    public Boolean getEstado_radicado() {
         return estado_radicado;
     }
 
-    public void setEstado_radicado(int estado_radicado) {
+    public void setEstado_radicado(Boolean estado_radicado) {
         this.estado_radicado = estado_radicado;
     }
 
