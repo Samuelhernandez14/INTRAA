@@ -230,6 +230,7 @@ public class CmEnviosGlosasServicio extends GenericoServicio implements CmEnvios
     public static CmRadicados castRadicadosNegocioEntidad(CmRadicado obj) {
         CmRadicados per = new CmRadicados();
         per.setId(obj.getId());
+        per.setEstadoRadicado(obj.getEstado_radicado());
         per.setRadicado(obj.getRadicado());
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setTerminalCrea(obj.getTerminalCrea());
