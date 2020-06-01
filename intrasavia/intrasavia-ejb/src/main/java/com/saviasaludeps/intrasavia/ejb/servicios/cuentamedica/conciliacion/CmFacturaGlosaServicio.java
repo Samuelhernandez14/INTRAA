@@ -125,7 +125,7 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
             }
             
             //validar al menos una glosa en la consulta 
-            strQuery += " AND cmf.cmDetallesList IS NOT EMPTY ";
+            //strQuery += " AND cmf.cmDetallesList IS NOT EMPTY ";
       
             Query query = getEntityManager().createQuery(strQuery).setParameter("empresaid", paramConsulta.getEmpresaId());   
             
@@ -218,7 +218,7 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
             }
             
             //validar al menos una glosa en la consulta 
-            strQuery += " AND cmf.cmDetallesList IS NOT EMPTY ";
+            //strQuery += " AND cmf.cmDetallesList IS NOT EMPTY ";
           
             obtenerIdFacturasMonoUsuario(paramConsulta);
                            

@@ -214,7 +214,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
     public void actualizar(AsegPortabilidad obj) throws Exception {
         try {
 //            getEntityManager().merge(castNegocioEntidad(obj)).getId();            
-            
+
             Session session = getEntityManager().unwrap(Session.class);
             String strQuery = "UPDATE AsegPortabilidades a SET ";
             strQuery += " a.cntPrestadorSedesId.id = '" + obj.getCntPrestadorSede().getId() + "',";
@@ -288,9 +288,16 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         try {
             String strQuery = "FROM AsegAfiliados p "
                     + " WHERE p.maeTipoDocumentoId = " + tipodocumento
-                    + " AND p.numeroDocumento = '" + numeroDocumento + "' ";
-            AsegAfiliados obj = (AsegAfiliados) getEntityManager().createQuery(strQuery).getSingleResult();
-            afiliadoResult = castEntidadNegocioLargo(obj);
+                    + " AND p.numeroDocumento = '" + numeroDocumento + "' "
+                    + " ORDER BY p.maeEstadoAfiliacionId ASC";
+            List<AsegAfiliados> list = getEntityManager().createQuery(strQuery).getResultList();
+            if (!list.isEmpty()) {
+                afiliadoResult = castEntidadNegocioLargo(list.get(0));
+            }else{
+                afiliadoResult = null;
+            }
+//            AsegAfiliados obj = (AsegAfiliados) getEntityManager().createQuery(strQuery).getSingleResult();
+//            afiliadoResult = castEntidadNegocioLargo(obj);
         } catch (NoResultException e) {
             afiliadoResult = null;
         } catch (Exception e) {

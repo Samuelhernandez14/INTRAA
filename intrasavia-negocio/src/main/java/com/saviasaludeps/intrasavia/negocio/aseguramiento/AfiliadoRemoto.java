@@ -119,6 +119,6 @@ public interface AfiliadoRemoto {
      * @return
      * @throws Exception 
      */
-    ReporteAfiliacion reporteAfiliacion(String id) throws Exception;
+    List<ReporteAfiliacion> reporteAfiliacion(String id) throws Exception;
     
 }

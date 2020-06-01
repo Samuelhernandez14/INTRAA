@@ -315,27 +315,27 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
             strQuery += " a.fechaHoraModifica = :fechaHoraModifica ,";
             strQuery += " a.terminalModifica = :terminalModifica ";
             // campos objetos 
-            if(per.getPrimariaCntPrestadorSedesId() != null) {
-                strQuery += ", a.primariaCntPrestadorSedesId.id = " + per.getPrimariaCntPrestadorSedesId().getId() +" ";
+            if (per.getPrimariaCntPrestadorSedesId() != null) {
+                strQuery += ", a.primariaCntPrestadorSedesId.id = " + per.getPrimariaCntPrestadorSedesId().getId() + " ";
             }
-            if(per.getPortabilidadCntPrestadorSedesId()!= null) {
-                strQuery += ", a.portabilidadCntPrestadorSedesId.id = " + per.getPortabilidadCntPrestadorSedesId().getId() +" ";
+            if (per.getPortabilidadCntPrestadorSedesId() != null) {
+                strQuery += ", a.portabilidadCntPrestadorSedesId.id = " + per.getPortabilidadCntPrestadorSedesId().getId() + " ";
             }
-            if(per.getNacimientoUbicacionesId()!= null) {
-                strQuery += ", a.nacimientoUbicacionesId.id = " + per.getNacimientoUbicacionesId().getId() +" ";
+            if (per.getNacimientoUbicacionesId() != null) {
+                strQuery += ", a.nacimientoUbicacionesId.id = " + per.getNacimientoUbicacionesId().getId() + " ";
             }
-            if(per.getAfiliacionUbicacionesId()!= null) {
-                strQuery += ", a.afiliacionUbicacionesId.id = " + per.getAfiliacionUbicacionesId().getId() +" ";
+            if (per.getAfiliacionUbicacionesId() != null) {
+                strQuery += ", a.afiliacionUbicacionesId.id = " + per.getAfiliacionUbicacionesId().getId() + " ";
             }
-            if(per.getResidenciaUbicacionId()!= null) {
-                strQuery += ", a.residenciaUbicacionId.id = " + per.getResidenciaUbicacionId().getId() +" ";
+            if (per.getResidenciaUbicacionId() != null) {
+                strQuery += ", a.residenciaUbicacionId.id = " + per.getResidenciaUbicacionId().getId() + " ";
             }
             strQuery += " WHERE a.id = :id ";
-            org.hibernate.Query query = session.createQuery(strQuery) ;
+            org.hibernate.Query query = session.createQuery(strQuery);
             query.setProperties(per);
             query.executeUpdate();
             //session.beginTransaction().commit();
-            
+
         } catch (NoResultException e) {
 
         } catch (Exception e) {
@@ -456,24 +456,24 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         obj.setTerminalModifica(per.getTerminalModifica());
         obj.setObservacionNovedad(per.getObservacion());
         obj.setSincronizado(per.getSincronizado());
-        if(per.getPrimariaCntPrestadorSedesId() != null) {
+        if (per.getPrimariaCntPrestadorSedesId() != null) {
             obj.setPrimariaPrestadorSede(castPrestadorSedesEntidadNegocio(per.getPrimariaCntPrestadorSedesId()));
         }
-        if (per.getPortabilidadCntPrestadorSedesId()!= null) {
+        if (per.getPortabilidadCntPrestadorSedesId() != null) {
             obj.setPortabilidadPrestadorSede(castPrestadorSedesEntidadNegocio(per.getPortabilidadCntPrestadorSedesId()));
         }
-        if (per.getNacimientoUbicacionesId()!= null) {
+        if (per.getNacimientoUbicacionesId() != null) {
             obj.setNacimientoUbicacion(castUbicacionEntidadNegocio(per.getNacimientoUbicacionesId()));
         }
-        if (per.getAfiliacionUbicacionesId()!= null) {
+        if (per.getAfiliacionUbicacionesId() != null) {
             obj.setAfiliacionUbicacion(castUbicacionEntidadNegocio(per.getAfiliacionUbicacionesId()));
         }
-        if (per.getResidenciaUbicacionId()!= null) {
+        if (per.getResidenciaUbicacionId() != null) {
             obj.setResidenciaUbicacion(castUbicacionEntidadNegocio(per.getResidenciaUbicacionId()));
         }
         return obj;
     }
-    
+
     public static Ubicacion castUbicacionEntidadNegocio(AsegUbicaciones per) {
         Ubicacion obj = new Ubicacion();
         if (per != null) {
@@ -484,7 +484,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         }
         return obj;
     }
-    
+
     public static CntPrestadorSede castPrestadorSedesEntidadNegocio(CntPrestadorSedes per) {
         CntPrestadorSede obj = new CntPrestadorSede();
         if (per != null) {
@@ -569,19 +569,19 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         per.setMaeCajaCompensacionId(obj.getMaeCajaCompensacion());
         per.setObservacion(obj.getObservacionNovedad());
         per.setSincronizado(obj.getSincronizado());
-        if(obj.getPrimariaPrestadorSede() != null) {
+        if (obj.getPrimariaPrestadorSede() != null) {
             per.setPrimariaCntPrestadorSedesId(new CntPrestadorSedes(obj.getPrimariaPrestadorSede().getId()));
         }
         if (obj.getPortabilidadPrestadorSede() != null) {
             per.setPortabilidadCntPrestadorSedesId(new CntPrestadorSedes(obj.getPortabilidadPrestadorSede().getId()));
         }
-        if (obj.getNacimientoUbicacion()!= null) {
+        if (obj.getNacimientoUbicacion() != null) {
             per.setNacimientoUbicacionesId(new AsegUbicaciones(obj.getNacimientoUbicacion().getId()));
         }
-        if (obj.getAfiliacionUbicacion()!= null) {
+        if (obj.getAfiliacionUbicacion() != null) {
             per.setAfiliacionUbicacionesId(new AsegUbicaciones(obj.getAfiliacionUbicacion().getId()));
         }
-        if (obj.getResidenciaUbicacion()!= null) {
+        if (obj.getResidenciaUbicacion() != null) {
             per.setResidenciaUbicacionId(new AsegUbicaciones(obj.getResidenciaUbicacion().getId()));
         }
         per.setUsuarioCrea(obj.getUsuarioCrea());
@@ -590,12 +590,12 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         per.setUsuarioModifica(obj.getUsuarioModifica());
         per.setFechaHoraModifica(obj.getFechaHoraModifica());
         per.setTerminalModifica(obj.getTerminalModifica());
-        per.setObservacion(obj.getObservacionNovedad());    
+        per.setObservacion(obj.getObservacionNovedad());
         return per;
     }
 
     @Override
-    public List<AsegAfiliado> consultarGrupoFamiliar(Integer tipoDocumentoCF,String numeroDocumentoCF ) throws Exception {
+    public List<AsegAfiliado> consultarGrupoFamiliar(Integer tipoDocumentoCF, String numeroDocumentoCF) throws Exception {
         List<AsegAfiliado> listResult = new ArrayList();
         try {
             String strQuery = "FROM AsegAfiliados p "
@@ -635,9 +635,9 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         }
         return afiliadoResult;
     }
-    
+
     @Override
-    public AsegAfiliado consultar(String primerApellido,String primerNombre, Date fechaNacimiento) throws Exception {
+    public AsegAfiliado consultar(String primerApellido, String primerNombre, Date fechaNacimiento) throws Exception {
         AsegAfiliado afiliadoResult = null;
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         try {
@@ -658,50 +658,48 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
     }
 
     @Override
-    public ReporteEncuesta016 reporte016(String id) throws Exception{
+    public ReporteEncuesta016 reporte016(String id) throws Exception {
         ReporteEncuesta016 reporte = new ReporteEncuesta016();
-        
-        try {            
+        try {
             String strQuery = "SELECT "
-                        +  "en.primerNombre , "
-                        +  "en.segundoNombre , "
-                        +  "en.primerApellido , "
-                        +  "en.segundoApellido , "
-                        +  "af.numeroDocumento , "
-                        +  "DATE_FORMAT(en.fechaHoraCrea, '%d-%m-%Y') , "
-                        +  "ub.nombre , "
-                        +  "en.observacion , "
-                        +  "(SELECT respuesta FROM AsegTabulacionEncuestas p1 "
-                        +  "WHERE p1.asegEncuestaPreguntasId = 8 AND p1.asegAfiliadosId = en.asegAfiliadosId), "
-                        +  "(SELECT respuesta FROM AsegTabulacionEncuestas p2 "
-                        +  "WHERE p2.asegEncuestaPreguntasId = 9 AND p2.asegAfiliadosId = en.asegAfiliadosId), "
-                        +  "(SELECT respuesta FROM AsegTabulacionEncuestas p3 "
-                        +  "WHERE p3.asegEncuestaPreguntasId = 10 AND p3.asegAfiliadosId = en.asegAfiliadosId), "
-                        +  "(SELECT respuesta FROM AsegTabulacionEncuestas p4 "
-                        +  "WHERE p4.asegEncuestaPreguntasId = 11 AND p4.asegAfiliadosId = en.asegAfiliadosId), "
-                        +  "(SELECT respuesta FROM AsegTabulacionEncuestas p5 "
-                        +  "WHERE p5.asegEncuestaPreguntasId = 12 AND p5.asegAfiliadosId = en.asegAfiliadosId) "
-                        +  "FROM AsegTabulacionEncuestas en "
-                        +  "INNER JOIN en.asegAfiliadosId af "
-                        +  "INNER JOIN af.afiliacionUbicacionesId ub "
-                        +  "WHERE en.asegAfiliadosId = "+id+" ";
-            
+                    + "en.primerNombre , "
+                    + "en.segundoNombre , "
+                    + "en.primerApellido , "
+                    + "en.segundoApellido , "
+                    + "af.numeroDocumento , "
+                    + "DATE_FORMAT(en.fechaHoraCrea, '%d-%m-%Y') , "
+                    + "ub.nombre , "
+                    + "en.observacion , "
+                    + "(SELECT respuesta FROM AsegTabulacionEncuestas p1 "
+                    + "WHERE p1.asegEncuestaPreguntasId = 8 AND p1.asegAfiliadosId = en.asegAfiliadosId), "
+                    + "(SELECT respuesta FROM AsegTabulacionEncuestas p2 "
+                    + "WHERE p2.asegEncuestaPreguntasId = 9 AND p2.asegAfiliadosId = en.asegAfiliadosId), "
+                    + "(SELECT respuesta FROM AsegTabulacionEncuestas p3 "
+                    + "WHERE p3.asegEncuestaPreguntasId = 10 AND p3.asegAfiliadosId = en.asegAfiliadosId), "
+                    + "(SELECT respuesta FROM AsegTabulacionEncuestas p4 "
+                    + "WHERE p4.asegEncuestaPreguntasId = 11 AND p4.asegAfiliadosId = en.asegAfiliadosId), "
+                    + "(SELECT respuesta FROM AsegTabulacionEncuestas p5 "
+                    + "WHERE p5.asegEncuestaPreguntasId = 12 AND p5.asegAfiliadosId = en.asegAfiliadosId) "
+                    + "FROM AsegTabulacionEncuestas en "
+                    + "INNER JOIN en.asegAfiliadosId af "
+                    + "INNER JOIN af.afiliacionUbicacionesId ub "
+                    + "WHERE en.asegAfiliadosId = " + id + " ";
             Query q = getEntityManager().createQuery(strQuery);
             List<Object[]> lista = q.getResultList();
-            if(lista.size()>0){
+            if (lista.size() > 0) {
                 Object[] objeto = lista.get(0);
-                String nombreCompleto = objeto[0].toString()+" ";
-                if(objeto[1] != null){
-                    nombreCompleto = nombreCompleto+objeto[1].toString()+" ";
+                String nombreCompleto = objeto[0].toString() + " ";
+                if (objeto[1] != null) {
+                    nombreCompleto = nombreCompleto + objeto[1].toString() + " ";
                 }
-                nombreCompleto = nombreCompleto+objeto[2].toString()+" "+objeto[3].toString();
+                nombreCompleto = nombreCompleto + objeto[2].toString() + " " + objeto[3].toString();
                 reporte.setStrNombre(nombreCompleto.toUpperCase());
                 reporte.setId(id);
                 reporte.setStrDocumento(objeto[4].toString());
                 reporte.setStrFecha(objeto[5].toString());
                 reporte.setStrMunicipio(objeto[6].toString());
                 String observacion = "";
-                if(objeto[7] != null){
+                if (objeto[7] != null) {
                     observacion = objeto[7].toString();
                 }
                 reporte.setStrObservaciones(observacion);
@@ -711,17 +709,16 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                 reporte.setBlnRespuesta4((Boolean) objeto[11]);
                 reporte.setBlnRespuesta5((Boolean) objeto[12]);
             }
-
         } catch (NoResultException e) {
             reporte = new ReporteEncuesta016();
         } catch (Exception e) {
             reporte = new ReporteEncuesta016();
-        }finally {
+        } finally {
             cerrarEntityManager();
         }
         return reporte;
     }
-    
+
     @Override
     public void actualizarAfiliadoPortabilidad(AsegAfiliado obj) throws Exception {
         try {
@@ -729,18 +726,20 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
             String strQuery = "UPDATE AsegAfiliados a SET ";
             strQuery += " a.tienePortabilidad = " + (obj.getTienePortabilidad() ? "1" : "0") + ",";
             strQuery += " a.fechaPortabilidad = " + (obj.getFechaPortabilidad() != null ? "'" + Util.fechaDateAString(obj.getFechaPortabilidad()) + "'" : "NULL") + ", ";
-            strQuery += " a.modeloLiquidacion = " + (obj.getModeloLiquidacion()) + " "; 
+            strQuery += " a.modeloLiquidacion = " + (obj.getModeloLiquidacion()) + ", ";
             // campos objetos 
             if (obj.getPortabilidadPrestadorSede() != null) {
-                strQuery += ", a.portabilidadCntPrestadorSedesId.id = " + obj.getPortabilidadPrestadorSede().getId() + " ";
+                strQuery += " a.portabilidadCntPrestadorSedesId.id = " + obj.getPortabilidadPrestadorSede().getId() + ", ";
             } else {
-                strQuery += ", a.portabilidadCntPrestadorSedesId.id = NULL ";
+                strQuery += " a.portabilidadCntPrestadorSedesId.id = NULL, ";
             }
+            strQuery += " a.usuarioModifica = '" + obj.getUsuarioModifica() + "' ,";
+            strQuery += " a.fechaHoraModifica = '" + Util.fechaDateAString(obj.getFechaHoraModifica()) + "' ,";
+            strQuery += " a.terminalModifica = '" + obj.getTerminalModifica() + "' ";
             strQuery += " WHERE a.id = " + obj.getId();
             org.hibernate.Query query = session.createQuery(strQuery);
             query.executeUpdate();
             //session.beginTransaction().commit();
-
         } catch (NoResultException e) {
 
         } catch (Exception e) {
@@ -749,7 +748,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
             cerrarEntityManager();
         }
     }
-    
+
     public static AsegAfiliado castEntidadNegocioCorto(AsegAfiliados per) {
         AsegAfiliado obj = new AsegAfiliado();
         obj.setId(per.getId());
@@ -770,59 +769,133 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         obj.setNivelSisben(per.getNivelSisben());
         obj.setCategoriaIbc(per.getCategoriaIbc());
         obj.setModeloLiquidacion(per.getModeloLiquidacion());
-        if(per.getPrimariaCntPrestadorSedesId() != null) {
-            obj.setPrimariaPrestadorSede( new CntPrestadorSede(per.getPrimariaCntPrestadorSedesId().getId(),per.getPrimariaCntPrestadorSedesId().getNombreSede(), null) );
+        if (per.getPrimariaCntPrestadorSedesId() != null) {
+            obj.setPrimariaPrestadorSede(new CntPrestadorSede(per.getPrimariaCntPrestadorSedesId().getId(), per.getPrimariaCntPrestadorSedesId().getNombreSede(), null));
             //obj.setPrimariaPrestadorSede(castPrestadorSedesEntidadNegocio(per.getPrimariaCntPrestadorSedesId()));
         }
-        if (per.getAfiliacionUbicacionesId()!= null) {
+        if (per.getAfiliacionUbicacionesId() != null) {
             obj.setAfiliacionUbicacion(castUbicacionEntidadNegocio(per.getAfiliacionUbicacionesId()));
-        }        
+        }
         return obj;
     }
 
     @Override
-    public ReporteAfiliacion reporteAfiliacion(String id) throws Exception {
+    public List<ReporteAfiliacion> reporteAfiliacion(String id) throws Exception {
         ReporteAfiliacion reporte =  new ReporteAfiliacion();
+        List<ReporteAfiliacion> listaReportes = new ArrayList();
         try {            
             String strQuery = "SELECT "
-                        +  "en.primerNombre , "
-                        +  "en.segundoNombre , "
-                        +  "en.primerApellido , "
-                        +  "en.segundoApellido , "
-                        +  "af.numeroDocumento , "
-                        +  "DATE_FORMAT(en.fechaHoraCrea, '%d-%m-%Y') , "
-                        +  "ub.nombre , "
-                        +  "en.observacion , "
-                        +  "(SELECT respuesta FROM AsegTabulacionEncuestas p1 "
-                        +  "WHERE p1.asegEncuestaPreguntasId = 8 AND p1.asegAfiliadosId = en.asegAfiliadosId), "
-                        +  "(SELECT respuesta FROM AsegTabulacionEncuestas p2 "
-                        +  "WHERE p2.asegEncuestaPreguntasId = 9 AND p2.asegAfiliadosId = en.asegAfiliadosId), "
-                        +  "(SELECT respuesta FROM AsegTabulacionEncuestas p3 "
-                        +  "WHERE p3.asegEncuestaPreguntasId = 10 AND p3.asegAfiliadosId = en.asegAfiliadosId), "
-                        +  "(SELECT respuesta FROM AsegTabulacionEncuestas p4 "
-                        +  "WHERE p4.asegEncuestaPreguntasId = 11 AND p4.asegAfiliadosId = en.asegAfiliadosId), "
-                        +  "(SELECT respuesta FROM AsegTabulacionEncuestas p5 "
-                        +  "WHERE p5.asegEncuestaPreguntasId = 12 AND p5.asegAfiliadosId = en.asegAfiliadosId) "
-                        +  "FROM AsegTabulacionEncuestas en "
-                        +  "INNER JOIN en.asegAfiliadosId af "
-                        +  "INNER JOIN af.afiliacionUbicacionesId ub "
-                        +  "WHERE en.asegAfiliadosId = "+id+" ";
+                            + "rad.id, "
+                            + "DATE_FORMAT(rad.fechaHoraCrea, '%d-%m-%Y'), "
+                            + "af.regimen, "
+                            + "af.primerApellido, "
+                            + "af.segundoApellido, "
+                            + "af.primerNombre, "
+                            + "af.segundoNombre, "
+                            + "(SELECT ma.nombre FROM Maestros ma WHERE ma.id = af.maeTipoDocumentoId), "
+                            + "af.numeroDocumento, "
+                            + "(SELECT ma.nombre FROM Maestros ma WHERE ma.id = af.genero), "
+                            + "DATE_FORMAT(af.fechaNacimiento, '%d-%m-%Y'), "
+                            + "(SELECT ma.nombre FROM Maestros ma WHERE ma.id = af.etnia), "
+                            + "af.tipoDiscapacidad, "
+                            + "af.condicionDiscapacidad, "
+                            + "af.puntajeSisben, "
+                            + "(SELECT ma.nombre FROM Maestros ma WHERE ma.id = af.maeGrupoPoblacionalId), "
+                            + "(SELECT ma.nombre FROM Maestros ma WHERE ma.id = af.maeArlId), "
+                            + "af.direccionResidencia, "
+                            + "af.telefonoFijo, "
+                            + "af.telefonoMovil, "
+                            + "af.email, "
+                            + "(SELECT au.nombre FROM AsegUbicaciones au WHERE au.id = af.afiliacionUbicacionesId), "
+                            + "af.zona,  "
+                            + "(SELECT ub.nombre FROM AsegUbicaciones au, Ubicaciones ub  WHERE au.id = af.afiliacionUbicacionesId AND ub.id = au.ubicacionesId), "
+                            + "(SELECT cp.nombreRazonSocial FROM CntPrestadorSedes cps, CntPrestadores cp WHERE cps.id = af.primariaCntPrestadorSedesId AND cp.id = cps.cntPrestadoresId), "
+                            + "(SELECT cps.codigoPrestador FROM CntPrestadorSedes cps WHERE cps.id = af.primariaCntPrestadorSedesId) "
+                            + "FROM AsegAfiliados af, AsegRadicadoNovedades rad  "
+                            + "WHERE af.id = "+id+" AND af.id = rad.asegAfiliadosId";
             
             Query q = getEntityManager().createQuery(strQuery);
             List<Object[]> lista = q.getResultList();
+            SimpleDateFormat formato = new SimpleDateFormat("dd-MM-yyyy");
             if(lista.size()>0){
-                Object[] objeto = lista.get(0);
+                for(Object[] row : lista){
+                    reporte.setId(id);
+                    reporte.setStrNumeroRadicacion(row[0].toString());
+                    reporte.setDtmFechaRadicacion(formato.parse(row[1].toString()));
+                    //reporte.setStrTipoTramite(row[2].toString());
+                    //reporte.setStrTipoAfiliacion(row[3].toString());
+                    reporte.setStrRegimen(row[2].toString());
+                    //reporte.setStrTipoAfiliado(row[5].toString());
+                    //reporte.setStrCodigo(row[6].toString());
+                    reporte.setStrPrimerApellido(row[3].toString());
+                    reporte.setStrSegundoApellido(row[4].toString());
+                    reporte.setStrPrimerNombre(row[5].toString());
+                    reporte.setStrSegundoNombre(row[6].toString());
+                    reporte.setStrTipoDocumento(row[7].toString());
+                    reporte.setStrNumeroDocumento(row[8].toString());
+                    reporte.setStrSexo(row[9].toString());
+                    reporte.setDtmFechaNacimiento(formato.parse(row[10].toString()));
+                    reporte.setStrEtnia(row[11].toString());
+                    reporte.setStrTipoDiscapacidad(row[12].toString());
+                    reporte.setStrCondicionDiscapacidad(row[13].toString());
+                    if(row[14] != null){
+                        reporte.setStrPuntajeSisben(row[14].toString());
+                    }
+                    
+                    reporte.setStrGrupoPoblacionEspecial(row[15].toString());
+                    
+                    if(row[16] != null){
+                        reporte.setStrNombreARL(row[16].toString());
+                    }
+                    
+                    //reporte.setStrNombrePensiones(row[21].toString());
+                    reporte.setStrDireccionResidencia(row[17].toString());
+                    reporte.setStrTelefono(row[18].toString());
+                    reporte.setStrCelular(row[19].toString());
+                    reporte.setStrCorreoElectronico(row[20].toString());
+                    reporte.setStrMunicipio(row[21].toString());
+                    reporte.setStrTipoZona(row[22].toString());
+                    reporte.setStrDepartamento(row[23].toString());
+                    //reporte.setStrPrimerApellidoCompanero(row[29].toString());
+                    //reporte.setStrSegundoApellidoCompanero(row[30].toString());
+                    //reporte.setStrPrimerNombreCompanero(row[31].toString());
+                    //reporte.setStrSegundoNombreCompanero(row[32].toString());
+                    //reporte.setStrTipoDocumentoCompanero(row[33].toString());
+                    //reporte.setStrNumeroDocumentoCompanero(row[34].toString());
+                    //reporte.setStrSexoCompanero(row[35].toString());
+                    //reporte.setDtmFechaNacimientoCompanero(formato.parse(row[36].toString()));
+                    //reporte.setStrPrimerApellidoBeneficiario(row[37].toString());
+                    //reporte.setStrSegundoApellidoBeneficiario(row[38].toString());
+                    //reporte.setStrPrimerNombreBeneficiario(row[39].toString());
+                    //reporte.setStrSegundoNombreBeneficiario(row[40].toString());
+                    //reporte.setStrTipoDocumentoBeneficiario(row[41].toString());
+                    //reporte.setStrNumeroDocumentoBeneficiario(row[42].toString());
+                    //reporte.setStrSexoBeneficiario(row[43].toString());
+                    //reporte.setDtmFechaNacimientoBeneficiario(formato.parse(row[44].toString()));
+                    //reporte.setStrParentescoBeneficiario(row[45].toString());
+                    //reporte.setStrEtniaBeneficiario(row[46].toString());
+                    //reporte.setStrTipoDiscapacidadBeneficiario(row[47].toString());
+                    //reporte.setStrCondicionDiscapacidadBeneficiario(row[48].toString());
+                    //reporte.setStrMunicipioBeneficiario(row[49].toString());
+                    //reporte.setStrZonaBeneficiario(row[50].toString());
+                    //reporte.setStrDepartamentoBeneficiario(row[51].toString());
+                    //reporte.setStrTelefonoBeneficiario(row[52].toString());
+                    reporte.setStrIpsPrimaria(row[24].toString());
+                    reporte.setStrCodigoIpsPrimaria(row[25].toString());
+                    
+                    listaReportes.add(reporte);
+                }
                 
             }
 
         } catch (NoResultException e) {
-            reporte = new ReporteAfiliacion();
+            listaReportes = new ArrayList();
         } catch (Exception e) {
-            reporte = new ReporteAfiliacion();
+            listaReportes = new ArrayList();
         }finally {
             cerrarEntityManager();
         }
-        return reporte;
+        return listaReportes;
     }
 
 }
