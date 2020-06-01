@@ -52,6 +52,9 @@ public class CmRadicados implements Serializable {
     @NotNull
     @Column(name = "radicado")
     private int radicado;
+    @Size(max = 1) 
+    @Column(name = "estado_radicado")
+    private int estadoRadicado;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -101,6 +104,14 @@ public class CmRadicados implements Serializable {
 
     public void setRadicado(int radicado) {
         this.radicado = radicado;
+    }
+
+    public int getEstadoRadicado() {
+        return estadoRadicado;
+    }
+
+    public void setEstadoRadicado(int estadoRadicado) {
+        this.estadoRadicado = estadoRadicado;
     }
 
     public String getUsuarioCrea() {

@@ -5,24 +5,24 @@
  */
 package com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio;
 
-import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CmReintentosGlosaBean;
+import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CmEnviosGlosaBean;
 
 /**
  *
  * @author Jaime Andres Olarte
  */
-public interface CmReintentosGlosasServicioIface {
+public interface CmEnviosGlosasServicioIface {
     
     /**
      * Método de acciones central
      * @param bean 
      */
-    void Accion(CmReintentosGlosaBean bean);
+    void Accion(CmEnviosGlosaBean bean);
     
     /**
      * Métodopara carhas inicial de variables
      * @param bean 
      */
-    void cargaInial(CmReintentosGlosaBean bean);    
+    void cargaInial(CmEnviosGlosaBean bean);    
     
 }

@@ -12,6 +12,6 @@ import javax.ejb.Local;
  * @author Jaime Andres Olarte
  */
 @Local
-public interface CmReintentosGlosasLocal {
+public interface CmEnviosGlosasLocal {
     
 }

@@ -7,10 +7,14 @@ package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmRadicado;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionEncabezado;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosaRespuestas;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmRadicados;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmSincronizacionDetalles;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmSincronizacionEncabezados;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
-import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmReintentoGlosaRemoto;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,11 +23,12 @@ import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmEnviosGlosaRemoto;
 
 @Stateless
-@Remote(CmReintentoGlosaRemoto.class)
-@Local(CmReintentosGlosasLocal.class)
-public class CmReintentosGlosasServicio extends GenericoServicio implements CmReintentosGlosasLocal, CmReintentoGlosaRemoto {
+@Remote(CmEnviosGlosaRemoto.class)
+@Local(CmEnviosGlosasLocal.class)
+public class CmEnviosGlosasServicio extends GenericoServicio implements CmEnviosGlosasLocal, CmEnviosGlosaRemoto {
 
     @Override
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
@@ -148,6 +153,39 @@ public class CmReintentosGlosasServicio extends GenericoServicio implements CmRe
         }
         return objRes;
     }
+    
+    @Override
+    public int insertarRadicado(CmRadicado obj) throws Exception {
+        int _id = 0;
+        try {
+            _id = (int) getEntityManager().merge(castRadicadosNegocioEntidad(obj)).getId();
+            obj.setId(_id);
+        } catch (NoResultException e) {
+            _id = 0;
+        } catch (Exception e) {
+            Exception(INSERTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return _id;
+    }
+    
+    
+    public int insertarEncabezado(CmRadicado obj) throws Exception {
+        int _id = 0;
+        try {
+            _id = (int) getEntityManager().merge(castRadicadosNegocioEntidad(obj)).getId();
+            obj.setId(_id);
+        } catch (NoResultException e) {
+            _id = 0;
+        } catch (Exception e) {
+            Exception(INSERTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return _id;
+    }
+    
 
     public static CmGlosaRespuesta castEntidadNegocioLista(CmGlosaRespuestas per) {
         CmGlosaRespuesta obj = new CmGlosaRespuesta();
@@ -189,10 +227,47 @@ public class CmReintentosGlosasServicio extends GenericoServicio implements CmRe
         return obj;
     }
 
-    public static CmGlosaRespuestas castNegocioEntidad(CmGlosaRespuesta obj) {
-        CmGlosaRespuestas per = new CmGlosaRespuestas();
-
+    public static CmRadicados castRadicadosNegocioEntidad(CmRadicado obj) {
+        CmRadicados per = new CmRadicados();
+        per.setId(obj.getId());
+        per.setRadicado(obj.getRadicado());
+        per.setUsuarioCrea(obj.getUsuarioCrea());
+        per.setTerminalCrea(obj.getTerminalCrea());
+        per.setFechaHoraCrea(obj.getFechaHoraCrea());
         return per;
     }
+    
+    public static CmSincronizacionEncabezados castEncabezadosNegocioEntidad(CmSincronizacionEncabezado obj) {
+        CmSincronizacionEncabezados per = new CmSincronizacionEncabezados();
+        per.setId(obj.getId());
+        per.setCmRadicadosId(new CmRadicados(obj.getCmRadicadosId().getId()));        
+        per.setEstado(obj.getEstado());
+        per.setProveedorNit(obj.getProveedorNit());
+        per.setNumeroDocumento(obj.getNumeroDocumento());
+        per.setNumeroRadicado(obj.getNumeroRadicado());
+        per.setRegimen(obj.getRegimen());
+        per.setValorDocumento(obj.getValorDocumento());
+        per.setFechaHoraDocumento(obj.getFechaHoraDocumento());
+        per.setFechaHoraProceso(obj.getFechaHoraProceso());
+        per.setUsuarioCrea(obj.getUsuarioCrea());
+        per.setTerminalCrea(obj.getTerminalCrea());        
+        per.setFechaHoraCrea(obj.getFechaHoraCrea());
+        return per;
+    }
+    
+    public static CmSincronizacionDetalles castDetallesNegocioEntidad(CmSincronizacionDetalles obj) {
+        CmSincronizacionDetalles per = new CmSincronizacionDetalles();
+        per.setId(obj.getId());
+        per.setCmSincronizacionEncabezadosId(new CmSincronizacionEncabezados(obj.getCmSincronizacionEncabezadosId().getId()));
+        per.setConsecutivo(obj.getConsecutivo());
+        per.setCodigoMunicipio(obj.getCodigoMunicipio());
+        per.setConceptoContable(obj.getConceptoContable());
+        per.setValorOperacion(obj.getValorOperacion());
+        per.setUsuarioCrea(obj.getUsuarioCrea());
+        per.setTerminalCrea(obj.getTerminalCrea());
+        per.setFechaHoraCrea(obj.getFechaHoraCrea());
+        return per;
+    }
+    
 
 }
