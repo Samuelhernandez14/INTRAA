@@ -37,7 +37,8 @@ public class CmGlosaRespuestaDetalle extends Auditoria {
     private BigDecimal valorPagadoEpsSeleccionados;
     private BigDecimal valorPagadoItemsSeleccionados;
     private BigDecimal valorPendienteActualItemsSeleccionados;
-
+    private String representanteEps;
+    private String representanteIps;
     
     public static final int TAMANIO_OBSERVACION = 20;
    
@@ -268,8 +269,22 @@ public class CmGlosaRespuestaDetalle extends Auditoria {
     public void setObservacionMasiva(String observacionMasiva) {
         this.observacionMasiva = observacionMasiva;
     }
-    
-    
+
+    public String getRepresentanteEps() {
+        return representanteEps;
+    }
+
+    public void setRepresentanteEps(String representanteEps) {
+        this.representanteEps = representanteEps;
+    }
+
+    public String getRepresentanteIps() {
+        return representanteIps;
+    }
+
+    public void setRepresentanteIps(String representanteIps) {
+        this.representanteIps = representanteIps;
+    }
      
     @Override
     public int hashCode() {
