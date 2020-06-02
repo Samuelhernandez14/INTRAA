@@ -282,6 +282,8 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
         ent.setValorAceptadoIps(neg.getValorAceptadoIps());
         ent.setObservacion(neg.getObservacion());
         ent.setEstadoSincronizacion(neg.getEstadoSincronizacion());
+        ent.setRepresentanteEps(neg.getRepresentanteEps());
+        ent.setRepresentanteIps(neg.getRepresentanteIps());
         ent.setUsuarioCrea(neg.getUsuarioCrea());
         ent.setTerminalCrea(neg.getTerminalCrea());
         ent.setFechaHoraCrea(neg.getFechaHoraCrea());
@@ -306,6 +308,8 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
         neg.setValorAceptadoIps(ent.getValorAceptadoIps());
         neg.setObservacion(ent.getObservacion());
         neg.setEstadoSincronizacion(ent.getEstadoSincronizacion());
+        neg.setRepresentanteEps(ent.getRepresentanteEps());
+        neg.setRepresentanteIps(ent.getRepresentanteIps());
         neg.setUsuarioCrea(ent.getUsuarioCrea());
         neg.setTerminalCrea(ent.getTerminalCrea());
         neg.setFechaHoraCrea(ent.getFechaHoraCrea());
