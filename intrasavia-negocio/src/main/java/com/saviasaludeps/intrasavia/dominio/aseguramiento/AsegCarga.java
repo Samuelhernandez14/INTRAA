@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.dominio.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import java.io.InputStream;
 import java.util.Date;
 import java.util.List;
 
@@ -28,6 +29,8 @@ public class AsegCarga extends Auditoria {
     private Date fechaHoraInicio;
     private Date fechaHoraFin;
     private List<AsegDetalleCarga> listaAsegDetalleCargas;
+    // variables para carga de adjunto
+    private transient InputStream adjuntoStream;
 
     public AsegCarga() {
     }
@@ -149,6 +152,20 @@ public class AsegCarga extends Auditoria {
      */
     public void setListaAsegDetalleCargas(List<AsegDetalleCarga> listaAsegDetalleCargas) {
         this.listaAsegDetalleCargas = listaAsegDetalleCargas;
+    }
+
+    /**
+     * @return the adjuntoStream
+     */
+    public InputStream getAdjuntoStream() {
+        return adjuntoStream;
+    }
+
+    /**
+     * @param adjuntoStream the adjuntoStream to set
+     */
+    public void setAdjuntoStream(InputStream adjuntoStream) {
+        this.adjuntoStream = adjuntoStream;
     }
     
 }

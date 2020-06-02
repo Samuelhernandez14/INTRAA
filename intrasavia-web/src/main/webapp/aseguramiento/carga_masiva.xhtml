@@ -29,7 +29,7 @@
                     </f:facet>
                     <f:facet name="right">
                         <p:commandButton rendered="#{cargaMasivaBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{cargaMasivaBean.refrescar}" icon="ui-icon-refresh"/>
-                        <p:commandButton rendered="#{cargaMasivaBean.accionCrear}" title="Crear" ajax="false" actionListener="#{cargaMasivaBean.crear}" icon="ui-icon-document"/>
+                        <p:commandButton rendered="#{cargaMasivaBean.accionCrear}" title="Crear Adjunto" ajax="false" actionListener="#{cargaMasivaBean.crear}" icon="ui-icon-document"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{cargaMasivaBean.lazyCargaMasiva}" paginator="true" rows="#{cargaMasivaBean.tamanoPagina}" 
@@ -118,6 +118,51 @@
                 </p:confirmDialog>
             </h:form>
 
+            <!-- Pantalla Crear Adjunto -->
+            
+            <p:dialog header="Crear Adjunto" widgetVar="dialogoCrearAdjunto" appendTo="@(body)" modal="true" >
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmCrearAdjunto" >
+                        <p:panelGrid id="panelCrearAdjunto" style="width:98%;margin:5px 5px">
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Tipo Archivo" for="tipoArchivo"/>
+                                </p:column>
+                                <p:column>
+                                    <p:selectOneMenu id="tipoArchivo" label="Tipo Archivo" required="true" value="#{cargaMasivaBean.objeto.tipo}" 
+                                                     effect="fold" editable="fase" style="width: 170px;" requiredMessage="Tipo Archivo: Este campo es obligatorio.">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItem itemLabel="Afiliados" itemValue="1"  />
+                                        <f:selectItem itemLabel="Novedades de afiliados" itemValue="2" />
+                                    </p:selectOneMenu>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column colspan="4">
+                                    <p:fileUpload id="cargarDocumento" label="Agregar Documento" 
+                                                  fileLimitMessage="Máximo número de archivos excedido, los permitidos son: 1" 
+                                                  invalidFileMessage="Tipo inválido de archivo"   
+                                                  fileUploadListener="#{cargaMasivaBean.cargarAdjunto}" mode="advanced" dragDropSupport="true" auto="true"
+                                                  required="true" requiredMessage="Se debe agregar un Documento."
+                                                  sizeLimit="10000000" fileLimit="1" allowTypes="/(\.|\/)(txt)$/" />
+                                </p:column>
+                            </p:row>
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column colspan="4" style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                            <p:commandButton value="Guardar" type="button" onclick="guardarAdjuntoRemote()" validateClient="true"/>
+                                            <p:remoteCommand name="guardarAdjuntoRemote" action ="#{cargaMasivaBean.guardar}" update="panelCrearAdjunto"/>
+                                            <p:commandButton value="Cerrar" type="button" onclick="PF('dialogoCrearAdjunto').hide()" immediate="true"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+            
         </center>
     </ui:define>
 </ui:composition>
