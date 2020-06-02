@@ -157,6 +157,9 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                           bean.getCmConciliacion().getObservacion().equals("") ? " "
                         : bean.getCmConciliacion().getObservacion();
                 cmConciliacion.setObservacion(observacionConciliacion);
+                
+                String representanteEPS = bean.getCmConciliacion().getRepresentanteEps() ;
+                String representanteIPS = bean.getCmConciliacion().getRepresentanteIps();
              
                 int idConciliacion = getCmConciliacionRemoto().insertar(cmConciliacion);
 
@@ -188,6 +191,8 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                             respuesta.setValorPagadoEps(new BigDecimal("0"));
                             respuesta.setValorAceptadoIps(new BigDecimal("0"));
                             respuesta.setObservacion(observacionConciliacion);
+                            respuesta.setRepresentanteEps(representanteEPS);
+                            respuesta.setRepresentanteIps(representanteIPS);
                             respuesta.setEstadoSincronizacion(CmGlosaRespuesta.ESTADO_SINCRONIZACION_CREADA);
                             bean.auditoriaGuardar(respuesta);
                             int idRespuestaGlosa = getCmGlosaRespuestaRemoto().insertar(respuesta);
@@ -279,6 +284,8 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                 respuesta.setValorFacturado(new BigDecimal("0"));
                 respuesta.setValorPagadoEps(new BigDecimal("0"));
                 respuesta.setValorAceptadoIps(new BigDecimal("0"));
+                respuesta.setRepresentanteEps(respuestaDetalle.getRepresentanteEps());
+                respuesta.setRepresentanteIps(respuestaDetalle.getRepresentanteIps());
                 bean.auditoriaGuardar(respuesta);
 
                 BigDecimal valorPendienteTotalRespuestaDetalle = new BigDecimal("0");
