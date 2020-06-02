@@ -1,0 +1,136 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion;
+
+import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import java.math.BigDecimal;
+import java.util.Date;
+
+/**
+ *
+ * @author Jaime Andres Olarte
+ */
+public class CmSincronizacionEncabezado extends Auditoria {
+
+    private Integer id;
+    private int estado;
+    private String proveedorNit;
+    private String numeroDocumento;
+    private String numeroRadicado;
+    private String regimen;
+    private BigDecimal valorDocumento;
+    private Date fechaHoraDocumento;
+    private Date fechaHoraProceso;
+    private String usuarioCrea;
+    private String terminalCrea;
+    private Date fechaHoraCrea;
+    private CmRadicado cmRadicadosId;
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public int getEstado() {
+        return estado;
+    }
+
+    public void setEstado(int estado) {
+        this.estado = estado;
+    }
+
+    public String getProveedorNit() {
+        return proveedorNit;
+    }
+
+    public void setProveedorNit(String proveedorNit) {
+        this.proveedorNit = proveedorNit;
+    }
+
+    public String getNumeroDocumento() {
+        return numeroDocumento;
+    }
+
+    public void setNumeroDocumento(String numeroDocumento) {
+        this.numeroDocumento = numeroDocumento;
+    }
+
+    public String getNumeroRadicado() {
+        return numeroRadicado;
+    }
+
+    public void setNumeroRadicado(String numeroRadicado) {
+        this.numeroRadicado = numeroRadicado;
+    }
+
+    public String getRegimen() {
+        return regimen;
+    }
+
+    public void setRegimen(String regimen) {
+        this.regimen = regimen;
+    }
+
+    public BigDecimal getValorDocumento() {
+        return valorDocumento;
+    }
+
+    public void setValorDocumento(BigDecimal valorDocumento) {
+        this.valorDocumento = valorDocumento;
+    }
+
+    public Date getFechaHoraDocumento() {
+        return fechaHoraDocumento;
+    }
+
+    public void setFechaHoraDocumento(Date fechaHoraDocumento) {
+        this.fechaHoraDocumento = fechaHoraDocumento;
+    }
+
+    public Date getFechaHoraProceso() {
+        return fechaHoraProceso;
+    }
+
+    public void setFechaHoraProceso(Date fechaHoraProceso) {
+        this.fechaHoraProceso = fechaHoraProceso;
+    }
+
+    public String getUsuarioCrea() {
+        return usuarioCrea;
+    }
+
+    public void setUsuarioCrea(String usuarioCrea) {
+        this.usuarioCrea = usuarioCrea;
+    }
+
+    public String getTerminalCrea() {
+        return terminalCrea;
+    }
+
+    public void setTerminalCrea(String terminalCrea) {
+        this.terminalCrea = terminalCrea;
+    }
+
+    public Date getFechaHoraCrea() {
+        return fechaHoraCrea;
+    }
+
+    public void setFechaHoraCrea(Date fechaHoraCrea) {
+        this.fechaHoraCrea = fechaHoraCrea;
+    }
+
+    public CmRadicado getCmRadicadosId() {
+        return cmRadicadosId;
+    }
+
+    public void setCmRadicadosId(CmRadicado cmRadicadosId) {
+        this.cmRadicadosId = cmRadicadosId;
+    }
+    
+}

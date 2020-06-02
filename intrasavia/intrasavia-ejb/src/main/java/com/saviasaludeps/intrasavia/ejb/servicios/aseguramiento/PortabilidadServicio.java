@@ -16,7 +16,6 @@ import com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidades;
 import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegUbicaciones;
-import static com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento.AfiliadoServicio.castNegocioEntidadLargo;
 import static com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento.AfiliadoServicio.castPrestadorSedesEntidadNegocio;
 import static com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento.AfiliadoServicio.castUbicacionEntidadNegocio;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;

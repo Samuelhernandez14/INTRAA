@@ -11,14 +11,13 @@
             <h:form id="frmReintentos">
                 <p:toolbar>
                     <f:facet name="left" >
-                        <span title="#{cmReintentosGlosaBean.modulo.descripcion}">#{cmReintentosGlosaBean.modulo.nombre}</span>
+                        <span title="#{cmEnviosGlosaBean.modulo.descripcion}">#{cmEnviosGlosaBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{cmReintentosGlosaBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{cmReintentosGlosaBean.refrescar}" icon="ui-icon-refresh"/>
-                        <p:commandButton rendered="#{cmReintentosGlosaBean.accionCrear}" title="Crear" ajax="false" actionListener="#{cmReintentosGlosaBean.crear}" icon="ui-icon-document"/>
+                        <p:commandButton rendered="#{cmEnviosGlosaBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{cmEnviosGlosaBean.refrescar}" icon="ui-icon-refresh"/>
                     </f:facet>
                 </p:toolbar>
-                <p:dataTable var="obj" value="#{cmReintentosGlosaBean.lazyReintentos}" paginator="true" rows="#{cmReintentosGlosaBean.tamanoPagina}" 
+                <p:dataTable var="obj" value="#{cmEnviosGlosaBean.lazyReintentos}" paginator="true" rows="#{cmEnviosGlosaBean.tamanoPagina}" 
                              emptyMessage="No se encontraron registros"
                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
@@ -33,7 +32,7 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{cmReintentosGlosaBean.accionGuardar}" title="Reintento" actionListener="#{cmReintentosGlosaBean.ver(obj.id)}" icon="ui-icon-script"/>
+                        <p:commandButton rendered="#{cmEnviosGlosaBean.accionGuardar}" title="Reintento" actionListener="#{cmEnviosGlosaBean.ver(obj.id)}" icon="ui-icon-script"/>
                     </p:column>
 
                     <p:column headerText="Número Factura" sortBy="#{obj.cmFactura.id}" filterBy="#{obj.cmFactura.id}">
@@ -48,7 +47,7 @@
                     </p:column>
 
                     <p:column headerText="Estado Sincronización" sortBy="#{obj.estadoSincronizacion}">                        
-                        <h:outputText value="#{cmReintentosGlosaBean.getEstadoSincronizacion(obj.estadoSincronizacion)}" title="#{cmReintentosGlosaBean.getEstadoSincronizacion(obj.estadoSincronizacion)}"/>
+                        <h:outputText value="#{cmEnviosGlosaBean.getEstadoSincronizacion(obj.estadoSincronizacion)}" title="#{cmEnviosGlosaBean.getEstadoSincronizacion(obj.estadoSincronizacion)}"/>
                     </p:column>
                     
                     <p:column headerText="Número Radicado" sortBy="#{obj.cmFactura.numeroRadicado}" filterBy="#{obj.cmFactura.numeroRadicado}">

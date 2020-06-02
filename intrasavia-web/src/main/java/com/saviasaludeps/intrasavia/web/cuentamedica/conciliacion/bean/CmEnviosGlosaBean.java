@@ -7,7 +7,6 @@ package com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
-import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmReintentosGlosasServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -18,19 +17,20 @@ import javax.faces.bean.ViewScoped;
 import org.primefaces.context.RequestContext;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
+import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmEnviosGlosasServicioIface;
 
 @ManagedBean
 @ViewScoped
-public class CmReintentosGlosaBean extends Url {
+public class CmEnviosGlosaBean extends Url {
 
-    private CmReintentosGlosasServicioIface cmReintentosGlosasServicio;
+    private CmEnviosGlosasServicioIface cmReintentosGlosasServicio;
     private CmGlosaRespuesta objeto;
     private List<CmGlosaRespuesta> registros;
     private LazyDataModel<CmGlosaRespuesta> lazyReintentos;
     
     private LinkedHashMap<Integer, String> hashEstadoSincronizacion;
 
-    public CmReintentosGlosaBean() {
+    public CmEnviosGlosaBean() {
         this.objeto = new CmGlosaRespuesta();
         Modulo mod = super.validarModulo(Modulo.ID_REINTENTOS_RESPUESTAS_GLOSAS);
         if (mod == null) {
@@ -73,18 +73,18 @@ public class CmReintentosGlosaBean extends Url {
             };
         }
     }
-
+    
     @PostConstruct
     public void postConstruct() {
         getCmReintentosGlosasServicio().cargaInial(this);
         listar();
     }
 
-    public CmReintentosGlosasServicioIface getCmReintentosGlosasServicio() {
+    public CmEnviosGlosasServicioIface getCmReintentosGlosasServicio() {
         return cmReintentosGlosasServicio;
     }
 
-    public void setCmReintentosGlosasServicio(CmReintentosGlosasServicioIface cmReintentosGlosasServicio) {
+    public void setCmReintentosGlosasServicio(CmEnviosGlosasServicioIface cmReintentosGlosasServicio) {
         this.cmReintentosGlosasServicio = cmReintentosGlosasServicio;
     }
 
@@ -146,6 +146,11 @@ public class CmReintentosGlosaBean extends Url {
         
     }
     
+    public void reintentoGlosaServicio() {
+        super.setAccion(ACCION_GUARDAR);
+        getCmReintentosGlosasServicio().Accion(this);
+        procesoFinal();
+    }    
 
     private void procesoFinal() {
         switch (getAccion()) {

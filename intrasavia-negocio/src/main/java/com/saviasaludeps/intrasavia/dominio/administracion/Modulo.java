@@ -78,6 +78,7 @@ public class Modulo extends Auditoria {
     
     public static final int ID_ASEGURAMIENTO = 73;
     public static final int ID_ASEGURAMIENTO_GESTION_AFILIADOS = 74;
+    public static final int ID_ASEGURAMIENTO_CARGA_MASIVA = 75;
     public static final int ID_ASEGURAMIENTO_GESTION_PORTABILIDAD = 87;
     
     public static final int ID_RELACION_CONTRATOS  = 77;
