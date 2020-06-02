@@ -47,7 +47,7 @@ public class CargaServicio extends GenericoServicio implements CargaRemoto {
                             strQuery += "AND p.estado = " +  e.getValue() + " ";
                             break;
                         case "fechaHoraInicio":
-                            strQuery += "AND p.fechaHoraInicio = '" + (String) e.getValue() + "' ";
+                            strQuery += "AND p.fechaHoraInicio = '" + e.getValue().toString() + "' ";
                             break;
                         case "usuarioCrea":
                             strQuery += "AND p.usuarioCrea LIKE '%" + (String) e.getValue() + "%' ";
@@ -91,7 +91,7 @@ public class CargaServicio extends GenericoServicio implements CargaRemoto {
                             strQuery += "AND p.estado = " +  e.getValue() + " ";
                             break;
                         case "fechaHoraInicio":
-                            strQuery += "AND p.fechaHoraInicio = '" + (String) e.getValue() + "' ";
+                            strQuery += "AND p.fechaHoraInicio = '" + e.getValue().toString() + "' ";
                             break;
                         case "usuarioCrea":
                             strQuery += "AND p.usuarioCrea LIKE '%" + (String) e.getValue() + "%' ";
