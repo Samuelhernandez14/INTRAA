@@ -33,7 +33,9 @@ public class CmConciliacion extends Auditoria {
     private String observacion;
     private BigDecimal valor;
     private BigDecimal porcentaje;
-      
+    private String representanteEps;
+    private String representanteIps;
+    
     public CmConciliacion() {
     }
 
@@ -176,7 +178,23 @@ public class CmConciliacion extends Auditoria {
     public void setPorcentaje(BigDecimal porcentaje) {
         this.porcentaje = porcentaje;
     } 
-    
+
+    public String getRepresentanteEps() {
+        return representanteEps;
+    }
+
+    public void setRepresentanteEps(String representanteEps) {
+        this.representanteEps = representanteEps;
+    }
+
+    public String getRepresentanteIps() {
+        return representanteIps;
+    }
+
+    public void setRepresentanteIps(String representanteIps) {
+        this.representanteIps = representanteIps;
+    }
+     
     @Override
     public String toString() {
         return "CmConciliacion{" + "id=" + id + ", cntPrestadores=" + cntPrestadores + ", cmGlosaRespuestas=" + cmGlosaRespuestas + ", valorFacturasPrecalculado=" + valorFacturasPrecalculado + ", valorFacturasGlosaInicialPrecalculado=" + valorFacturasGlosaInicialPrecalculado + ", valorFacturasPendienteActualPrecalculado=" + valorFacturasPendienteActualPrecalculado + ", tipoEstadoRespuesta=" + tipoEstadoRespuesta + ", porcentajeAceptadoIps=" + porcentajeAceptadoIps + ", valorAceptadoIps=" + valorAceptadoIps + ", porcentajePagadoEps=" + porcentajePagadoEps + ", valorPagadoEps=" + valorPagadoEps + ", observacion=" + observacion + '}';

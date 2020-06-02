@@ -785,35 +785,28 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         List<ReporteAfiliacion> listaReportes = new ArrayList();
         try {            
             String strQuery = "SELECT "
-                            + "rad.id, "
-                            + "DATE_FORMAT(rad.fechaHoraCrea, '%d-%m-%Y'), "
-                            + "af.regimen, "
-                            + "af.primerApellido, "
-                            + "af.segundoApellido, "
-                            + "af.primerNombre, "
-                            + "af.segundoNombre, "
-                            + "(SELECT ma.nombre FROM Maestros ma WHERE ma.id = af.maeTipoDocumentoId), "
-                            + "af.numeroDocumento, "
-                            + "(SELECT ma.nombre FROM Maestros ma WHERE ma.id = af.genero), "
-                            + "DATE_FORMAT(af.fechaNacimiento, '%d-%m-%Y'), "
-                            + "(SELECT ma.nombre FROM Maestros ma WHERE ma.id = af.etnia), "
-                            + "af.tipoDiscapacidad, "
-                            + "af.condicionDiscapacidad, "
-                            + "af.puntajeSisben, "
-                            + "(SELECT ma.nombre FROM Maestros ma WHERE ma.id = af.maeGrupoPoblacionalId), "
-                            + "(SELECT ma.nombre FROM Maestros ma WHERE ma.id = af.maeArlId), "
-                            + "af.direccionResidencia, "
-                            + "af.telefonoFijo, "
-                            + "af.telefonoMovil, "
-                            + "af.email, "
-                            + "(SELECT au.nombre FROM AsegUbicaciones au WHERE au.id = af.afiliacionUbicacionesId), "
-                            + "af.zona,  "
-                            + "(SELECT ub.nombre FROM AsegUbicaciones au, Ubicaciones ub  WHERE au.id = af.afiliacionUbicacionesId AND ub.id = au.ubicacionesId), "
-                            + "(SELECT cp.nombreRazonSocial FROM CntPrestadorSedes cps, CntPrestadores cp WHERE cps.id = af.primariaCntPrestadorSedesId AND cp.id = cps.cntPrestadoresId), "
-                            + "(SELECT cps.codigoPrestador FROM CntPrestadorSedes cps WHERE cps.id = af.primariaCntPrestadorSedesId) "
-                            + "FROM AsegAfiliados af, AsegRadicadoNovedades rad  "
-                            + "WHERE af.id = "+id+" AND af.id = rad.asegAfiliadosId";
-            
+                    + "en.primerNombre , "
+                    + "en.segundoNombre , "
+                    + "en.primerApellido , "
+                    + "en.segundoApellido , "
+                    + "af.numeroDocumento , "
+                    + "DATE_FORMAT(en.fechaHoraCrea, '%d-%m-%Y') , "
+                    + "ub.nombre , "
+                    + "en.observacion , "
+                    + "(SELECT respuesta FROM AsegTabulacionEncuestas p1 "
+                    + "WHERE p1.asegEncuestaPreguntasId = 8 AND p1.asegAfiliadosId = en.asegAfiliadosId), "
+                    + "(SELECT respuesta FROM AsegTabulacionEncuestas p2 "
+                    + "WHERE p2.asegEncuestaPreguntasId = 9 AND p2.asegAfiliadosId = en.asegAfiliadosId), "
+                    + "(SELECT respuesta FROM AsegTabulacionEncuestas p3 "
+                    + "WHERE p3.asegEncuestaPreguntasId = 10 AND p3.asegAfiliadosId = en.asegAfiliadosId), "
+                    + "(SELECT respuesta FROM AsegTabulacionEncuestas p4 "
+                    + "WHERE p4.asegEncuestaPreguntasId = 11 AND p4.asegAfiliadosId = en.asegAfiliadosId), "
+                    + "(SELECT respuesta FROM AsegTabulacionEncuestas p5 "
+                    + "WHERE p5.asegEncuestaPreguntasId = 12 AND p5.asegAfiliadosId = en.asegAfiliadosId) "
+                    + "FROM AsegTabulacionEncuestas en "
+                    + "INNER JOIN en.asegAfiliadosId af "
+                    + "INNER JOIN af.afiliacionUbicacionesId ub "
+                    + "WHERE en.asegAfiliadosId = " + id + " ";
             Query q = getEntityManager().createQuery(strQuery);
             List<Object[]> lista = q.getResultList();
             SimpleDateFormat formato = new SimpleDateFormat("dd-MM-yyyy");
@@ -887,7 +880,6 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                 }
                 
             }
-
         } catch (NoResultException e) {
             listaReportes = new ArrayList();
         } catch (Exception e) {

@@ -29,6 +29,8 @@ public class CmGlosaRespuesta extends Auditoria {
     private CmFactura cmFactura;
     CmConciliacion cmConciliacion;
     private int estadoSincronizacion;
+    private String representanteEps;
+    private String representanteIps;
     
     public static final int ESTADO_SINCRONIZACION_CREADA   = 0;
     public static final int ESTADO_SINCRONIZACION_ENVIADA  = 1;
@@ -182,6 +184,24 @@ public class CmGlosaRespuesta extends Auditoria {
     public void setEstadoSincronizacion(int estadoSincronizacion) {
         this.estadoSincronizacion = estadoSincronizacion;
     }
+
+    public String getRepresentanteEps() {
+        return representanteEps;
+    }
+
+    public void setRepresentanteEps(String representanteEps) {
+        this.representanteEps = representanteEps;
+    }
+
+    public String getRepresentanteIps() {
+        return representanteIps;
+    }
+
+    public void setRepresentanteIps(String representanteIps) {
+        this.representanteIps = representanteIps;
+    }
+    
+    
     
     public String getEstadoSincronizacionStr() {
         switch (estadoSincronizacion) {

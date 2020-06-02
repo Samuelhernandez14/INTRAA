@@ -779,10 +779,24 @@ public final class CmFacturaConciliacionBean extends Url {
         BigDecimal porcentajeEPS =  conciliacion.getPorcentajePagadoEps() == null ? 
                                     new BigDecimal("0") :conciliacion.getPorcentajePagadoEps();
         BigDecimal valorSumaReponder  =  new BigDecimal("0");
+        
+        String responsableEPS = conciliacion.getRepresentanteEps() == null ? "" : conciliacion.getRepresentanteEps();
+        String responsableIPS = conciliacion.getRepresentanteIps() == null ? "" : conciliacion.getRepresentanteIps();
            
         if( conciliacion.getValorFacturasPendienteActualPrecalculado().compareTo( new BigDecimal("0")) == 0 ){
              this.addError("El valor suma pendiente actual debe ser mayor a cero.");
              validacionProceso = false;
+        }
+        
+        if (validacionProceso && ( responsableEPS.equals("") || 
+                                   responsableIPS.equals("") ) ) {
+            this.addError("Para realizar el proceso se debe ingresar el representante EPS y representante IPS ");
+            validacionProceso = false;
+        }
+         
+        if ( validacionProceso && !validarLongitudRepresentantes(responsableEPS, responsableIPS)) {
+            this.addError("La longitud del campo representante EPS y representante IPS deben ser mayor a 7 dígitos.");
+            validacionProceso = false;
         }
     
         if (validacionProceso) {
@@ -946,7 +960,8 @@ public final class CmFacturaConciliacionBean extends Url {
         BigDecimal valorEPS = respuestaGlosa.getValorPagadoEpsPrecalculado() == null
                 ? new BigDecimal("0") : respuestaGlosa.getValorPagadoEpsPrecalculado();
 
-       
+        String responsableEPS = respuestaGlosa.getRepresentanteEps() == null ? "" : respuestaGlosa.getRepresentanteEps();
+        String responsableIPS = respuestaGlosa.getRepresentanteIps() == null ? "" : respuestaGlosa.getRepresentanteIps();
 
         if (respuestaGlosa.getValorPendienteActualPrecalculado().compareTo(new BigDecimal("0")) == 0) {
             this.addError("El valor suma pendiente actual debe ser mayor a cero.");
@@ -957,7 +972,18 @@ public final class CmFacturaConciliacionBean extends Url {
             this.addError("Para realizar el proceso los detalles o servicios deseados deben tener valor EPS o Valor aceptado IPS ");
             validacionProceso = false;
         }
-         
+        
+        if ( validacionProceso && ( responsableEPS.equals("")|| 
+                                    responsableIPS.equals("") ) ) {
+            this.addError("Para realizar el proceso se debe ingresar el representante EPS y representante IPS ");
+            validacionProceso = false;
+        }
+        
+        if ( validacionProceso && !validarLongitudRepresentantes(responsableEPS, responsableIPS)) {
+            this.addError("La longitud del campo representante EPS y representante IPS deben ser mayor a 7 dígitos .");
+            validacionProceso = false;
+        }
+
          if (validacionProceso) {
              super.setAccion(ACCION_ADICIONAL_2);
              super.setDoAccion(ACCION_GUARDAR_CONCILIACION_IN);
@@ -1797,6 +1823,16 @@ public final class CmFacturaConciliacionBean extends Url {
              RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
         }
 
+    }
+    
+    public boolean validarLongitudRepresentantes(String representanteEPS, String representanteIPS) {
+        boolean esValidaLongitud = true;
+        if ((representanteEPS != null && representanteIPS != null)) {
+            if ((representanteEPS.length() <= 7) || (representanteIPS.length() <= 7)) {
+                esValidaLongitud = false;
+            }
+        }
+        return esValidaLongitud;
     }
 
 }
