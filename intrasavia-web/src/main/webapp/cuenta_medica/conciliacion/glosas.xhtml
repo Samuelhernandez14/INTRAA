@@ -218,7 +218,7 @@
                 </p:confirmDialog>
             </h:form>
             
-            <p:dialog header="Ver Factura" id="dialogoVer" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
+            <p:dialog header="Ver Factura" id="dialogoVer" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  width="99%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVer">
                         <p:panel id="pVerFactura" header="Factura" style="margin-bottom:10px;">
@@ -424,8 +424,9 @@
                                              scrollable="true"
                                              scrollWidth="100%"
                                              scrollHeight="250"
+                                             style="font-size:12px;"
                                              rowKey="#{obj.id}">
-                                 <p:column width="120" style="text-align: center;">
+                                 <p:column width="80" style="text-align: center;">
                                      <f:facet name="header">
                                          <h:outputText value="Acciones"/>
                                      </f:facet>
@@ -442,6 +443,12 @@
                                  </p:column>
                                  <p:column  headerText="Tipo respuesta" sortBy="#{obj.tipoRespuesta}">
                                      <h:outputText value="#{obj.tipoRespuestaStr}" title="#{obj.tipoRespuestaStr}"/>
+                                 </p:column>
+                                 <p:column  headerText="Representante Saviasalud Eps" sortBy="#{obj.representanteEps}">
+                                     <h:outputText value="#{obj.representanteEps}" title="#{obj.representanteEps}"/>
+                                 </p:column>
+                                 <p:column  headerText="Representante IPS" sortBy="#{obj.representanteIps}">
+                                     <h:outputText value="#{obj.representanteIps}" title="#{obj.representanteIps}"/>
                                  </p:column>
                                  <p:column  headerText="Id conciliación masiva" sortBy="#{obj.cmConciliacion.id}">
                                      <h:outputText value="#{obj.cmConciliacion.id}" title="#{obj.cmConciliacion.id}"/>

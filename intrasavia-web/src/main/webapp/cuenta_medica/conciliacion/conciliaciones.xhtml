@@ -229,7 +229,7 @@
                 </h:panelGroup>
             </h:form>
 
-            <p:dialog header="Ver Factura" id="dialogoVer" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  width="95%" dynamic="true">
+            <p:dialog header="Ver Factura" id="dialogoVer" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  width="99%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVer">
                         <p:panel id="pFactura" header="Factura" style="margin-bottom:10px;">
@@ -436,8 +436,9 @@
                                              scrollable="true"
                                              scrollWidth="100%"
                                              scrollHeight="250"
+                                             style="font-size:12px;"
                                              rowKey="#{obj.id}">
-                                 <p:column width="120" style="text-align: center;">
+                                 <p:column width="50" style="text-align: center;">
                                      <f:facet name="header">
                                          <h:outputText value="Acciones"/>
                                      </f:facet>
@@ -451,6 +452,12 @@
                                  </p:column>
                                  <p:column  headerText="Tipo respuesta" sortBy="#{obj.tipoRespuesta}">
                                      <h:outputText value="#{obj.tipoRespuestaStr}" title="#{obj.tipoRespuestaStr}"/>
+                                 </p:column>  
+                                 <p:column  headerText="Representante Saviasalud Eps" sortBy="#{obj.representanteEps}">
+                                     <h:outputText value="#{obj.representanteEps}" title="#{obj.representanteEps}"/>
+                                 </p:column>
+                                 <p:column  headerText="Representante IPS" sortBy="#{obj.representanteIps}">
+                                     <h:outputText value="#{obj.representanteIps}" title="#{obj.representanteIps}"/>
                                  </p:column>
                                  <p:column  headerText="Id conciliación masiva" sortBy="#{obj.cmConciliacion.id}">
                                      <h:outputText value="#{obj.cmConciliacion.id}" title="#{obj.cmConciliacion.id}"/>
@@ -730,9 +737,34 @@
                             </p:panelGrid>
                         </p:panel>
                         
+                        <p:panel id="pDatosRepresentates" header="Representantes" style="margin-bottom:10px;">
+                            <p:panelGrid id="panelRepresentantes" style="width:100%;margin:10px 0px;">
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Representante Savisalud EPS " for="representanteEPS" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:inputText id="representanteEPS" label="Representante Savisalud EPS" value="#{cmFacturaConciliacionBean.cmConciliacion.representanteEps}" maxlength="128" >
+                                            <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
+                                            <p:ajax update="pDatosRepresentates" />
+                                        </p:inputText>
+                                    </p:column>                                                       
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Representante IPS " for="representanteIPS"  />
+                                    </p:column>                                  
+                                    <p:column>
+                                        <p:inputText id="representanteIPS" label="Representante IPS" value="#{cmFacturaConciliacionBean.cmConciliacion.representanteIps}" maxlength="128" >
+                                            <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
+                                            <p:ajax update="pDatosRepresentates" />
+                                        </p:inputText>
+                                    </p:column>                                           
+                                </p:row>
+                            </p:panelGrid>                          
+                        </p:panel>
+                        
                         <p:panel id="pDatosRespuesta" header="Calculo De Respuesta" style="margin-bottom:10px;">    
-                            <p:panelGrid id="panelFormularioCalculoRespuestas" style="width:100%;margin:10px 0px;">
-                              <p:row>
+                            <p:panelGrid id="panelFormularioCalculoRespuestas" style="width:100%;margin:10px 0px;">                            
+                                <p:row>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Valor pagado EPS"  />
                                     </p:column>
@@ -1138,6 +1170,31 @@
                                 <p:commandButton type="button" value="Conciliar" process="@form" onclick="abrirVentanaResponder()" immediate="true"/>
                             </h:panelGroup>
                         </p:panel>
+                        
+                          <p:panel id="pDatosRepresentates" header="Representantes" style="margin-bottom:10px;">
+                            <p:panelGrid id="panelRepresentantes" style="width:100%;margin:10px 0px;">
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Representante Savisalud EPS " for="representanteEPS" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:inputText id="representanteEPS" label="Representante Savisalud EPS" value="#{cmFacturaConciliacionBean.objeto.cmGlosaRespuestaDetalle.representanteEps}" maxlength="128" >
+                                            <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
+                                             <p:ajax update="pDatosRepresentates" />
+                                        </p:inputText>
+                                    </p:column>                                                       
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Representante IPS " for="representanteIPS"  />
+                                    </p:column>                                  
+                                    <p:column>
+                                        <p:inputText id="representanteIPS" label="Representante IPS" maxlength="128" value="#{cmFacturaConciliacionBean.objeto.cmGlosaRespuestaDetalle.representanteIps}">
+                                            <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
+                                            <p:ajax update="pDatosRepresentates" />
+                                        </p:inputText>
+                                    </p:column>                                           
+                                </p:row>
+                            </p:panelGrid>                          
+                         </p:panel> 
                         
                           <p:panel id="pDatosRespuesta" header="Aplicación Valor Masivo" style="margin-bottom:10px;">                          
                             <p:panelGrid id="panelFormularioCalculoRespuestas" style="width:100%;margin:10px 0px;">                            
