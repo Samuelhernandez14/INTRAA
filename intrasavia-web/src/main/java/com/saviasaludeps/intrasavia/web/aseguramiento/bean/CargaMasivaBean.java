@@ -14,6 +14,8 @@ import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.CargaMasivaServic
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.CargaMasivaServicioImpl;
 import com.saviasaludeps.intrasavia.web.utilidades.Direccion;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.io.File;
+import java.io.FileReader;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -167,9 +169,7 @@ public class CargaMasivaBean extends Url {
     public void guardar() {
         super.setAccion(ACCION_GUARDAR);
         getCargaMasivaServicio().Accion(this);
-        if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrearAdjunto').hide()");
-        }
+        RequestContext.getCurrentInstance().execute("PF('dialogoCrearAdjunto').hide()");
         procesoFinal();
     }
 
