@@ -22,10 +22,14 @@ import java.util.List;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AsegUbicacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.CargaRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
+import java.io.*;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
+import java.io.FileReader;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -163,7 +167,7 @@ public class CargaMasivaServicioImpl extends AccionesBO implements CargaMasivaSe
                 bean.addMensaje("El archivo " + bean.getObjeto().getNombre() + " se cargó con exito, con número de radicado " + bean.getObjeto().getId());
                 // aca se llama al proceso que ejecutará el hilo
             } else {
-                bean.addError(mensaje);
+                bean.addError("Error en formato del archivo: " + mensaje);
             }
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -259,7 +263,55 @@ public class CargaMasivaServicioImpl extends AccionesBO implements CargaMasivaSe
      * indicando el problema.
      */
     private String validarArchivo(CargaMasivaBean bean) {
+        int i = 0;
         String mensaje = "";
+        String encabezado = "consecutivo,existe_bdua,serial_bdua,tipo_documento_bdua,numero_documento_bdua,primer_apellido_bdua,segundo_apellido_bdua,primer_nombre_bdua,segundo_nombre_bdua,fecha_nacimiento_bdua,genero_bdua,tipo_documento,numero_documento,primer_apellido,segundo_apellido,primer_nombre,segundo_nombre,fecha_nacimiento,genero,fecha_expedicion_cedula,tipo_documento_cf,numero_documento_cf,fecha_afiliacion_sgsss,fecha_afiliacion_eps,tipo_beneficiario,estado_afiliacion,origen_afiliado,parentesco_cotizante,autoriza_envio_sms,autoriza_envio_email,telefono_fijo,telefono_movil,email,afiliacion_ubicaciones,zona,direccion_residencia,nivel_sisben,puntaje_sisben,ficha_sisben,fecha_sisben,primaria_prestador_sedes_id,discapacidad,tipo_discapacidad,condicion_discapacidad,fecha_Inicio_discapacidad,fecha_fin_discapacidad,grupo_poblacional,victima,etnia,estado_civil";
+        int cantidadCampos = 50;
+        InputStream aux;
+        BufferedReader br;
+        String [] campos;
+        InputStream copia;
+        // variables para clonar el inputStream
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        byte[] buffer = new byte[1024];
+        int len;
+        String line;
+        try {
+            aux = bean.getObjeto().getAdjuntoStream();
+            while ((len = aux.read(buffer)) > -1 ) {
+                baos.write(buffer, 0, len);
+            }
+            baos.flush();
+            copia = new ByteArrayInputStream(baos.toByteArray());
+            //hacemos copia nuevamente en el inputStream que clonamos
+            bean.getObjeto().setAdjuntoStream(new ByteArrayInputStream(baos.toByteArray()));
+            // validamos los valores de cantidad maxima y encabezado según el tipo de archivo. Inicialmente se cargan para tipo Afiliado
+            if(bean.getObjeto().getTipo() == CargaMasivaBean.TIPO_ARCHIVO_NOVEDADES){
+                encabezado = "consecutivo,existe_bdua,serial_bdua,tipo_documento_bdua,numero_documento_bdua,primer_apellido_bdua,segundo_apellido_bdua,primer_nombre_bdua,segundo_nombre_bdua,fecha_nacimiento_bdua,genero_bdua,tipo_documento,numero_documento,primer_apellido,segundo_apellido,primer_nombre,segundo_nombre,fecha_nacimiento,genero,fecha_expedicion_cedula,tipo_documento_cf,numero_documento_cf,fecha_afiliacion_sgsss,fecha_afiliacion_eps,tipo_beneficiario,estado_afiliacion,origen_afiliado,parentesco_cotizante,autoriza_envio_sms,autoriza_envio_email,telefono_fijo,telefono_movil,email,afiliacion_ubicaciones,zona,direccion_residencia,nivel_sisben,puntaje_sisben,ficha_sisben,fecha_sisben,primaria_prestador_sedes_id,discapacidad,tipo_discapacidad,condicion_discapacidad,fecha_Inicio_discapacidad,fecha_fin_discapacidad,grupo_poblacional,victima,etnia,estado_civil";
+                cantidadCampos = 50;
+            }
+            
+            br = new BufferedReader(new InputStreamReader(copia));
+
+            while ((line = br.readLine()) != null) {
+                // validamos el encabezado
+                if( i == 0) {
+                    if (!encabezado.equals(line)) {
+                        mensaje = "*El encabezado del archivo no se encontró o es erróneo";
+                        //break;
+                    }
+                }
+                // contar los campos dividos por coma
+                 campos = line.split(",");
+                if (campos.length != cantidadCampos) {
+                    mensaje = mensaje + "*linea " + (i+1) +  ": la cantidad de campos no corresponde a 50";
+                    //break;
+                }
+                i++;
+            }
+        } catch (IOException  ex) {
+            Logger.getLogger(CargaMasivaServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+        }
         return mensaje;
     }
 }
