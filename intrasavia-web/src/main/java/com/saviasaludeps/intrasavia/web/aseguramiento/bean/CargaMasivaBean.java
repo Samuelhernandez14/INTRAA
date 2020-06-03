@@ -47,6 +47,9 @@ public class CargaMasivaBean extends Url {
     public final static int ESTADO_PROCESADO = 1;
     public final static int ESTADO_RECHAZADO = 1;
     
+    public final static int TIPO_ARCHIVO_AFILIADOS = 1;
+    public final static int TIPO_ARCHIVO_NOVEDADES = 2;
+    
     public final static int IDENTIFICADOR_DEPARTAMENTO_POR_DEFECTO = 2;
     public final static String IDENTIFICADOR_DIVIPOLA_POR_DEFECTO = "05001";
     public final static int IDENTIFICADOR_ESTADO_ACTIVO_AFILIACION = 134;
