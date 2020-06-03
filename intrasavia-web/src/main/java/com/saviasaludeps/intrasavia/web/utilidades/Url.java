@@ -172,7 +172,9 @@ public class Url {
      * @param mensaje (String) Texto a adicionar
      */
     public void addMensaje(String mensaje) {
-        this.mensajes.add(mensaje);
+        if (mensaje != null && !mensaje.trim().equals("")) {
+            this.mensajes.add(mensaje);
+        }
     }
 
     public List<String> getErrores() {
@@ -185,7 +187,15 @@ public class Url {
      * @param error (String) Texto a adicionar
      */
     public void addError(String error) {
-        this.errores.add(error);
+        if (error != null && !error.trim().equals("")) {
+            this.errores.add(error);
+        }
+    }
+    
+    public void addErrores(List<String> lista) {
+        for(String msg : lista){
+            addError(msg);
+        }
     }
 
     /**
