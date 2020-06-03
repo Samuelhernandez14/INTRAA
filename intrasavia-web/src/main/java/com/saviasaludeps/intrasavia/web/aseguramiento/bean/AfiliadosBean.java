@@ -2691,4 +2691,8 @@ public class AfiliadosBean extends Url {
         this.paramConsultaHistorial = paramConsultaHistorial;
     }
 
+    public HashMap<Integer, Maestro> getHashTipoDocumento() {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
 }
