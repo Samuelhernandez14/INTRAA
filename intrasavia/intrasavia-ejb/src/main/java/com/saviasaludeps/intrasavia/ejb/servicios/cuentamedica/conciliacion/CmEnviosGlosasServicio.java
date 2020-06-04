@@ -11,6 +11,7 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmRadicado;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmReintento;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionEncabezado;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
@@ -31,6 +32,7 @@ import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmEnviosGlosaRemoto;
+import java.text.SimpleDateFormat;
 
 @Stateless
 @Remote(CmEnviosGlosaRemoto.class)
@@ -375,5 +377,152 @@ public class CmEnviosGlosasServicio extends GenericoServicio implements CmEnvios
         per.setFechaHoraCrea(obj.getFechaHoraCrea());
         return per;
     }
+
+    @Override
+    public List<CmReintento> consultarListaReintentos(ParamConsulta paramConsulta) throws Exception {
+        List<CmReintento> listResult = new ArrayList();
+        CmReintento resultado = new CmReintento();
+
+        StringBuilder strQuery = new StringBuilder();
+        strQuery.append("SELECT cr FROM CmRadicados cr WHERE cr.estadoRadicado = 0 ");
+
+        if (paramConsulta.getFiltros() != null && !paramConsulta.getFiltros().isEmpty()) {
+            for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                switch ((String) e.getKey()) {
+                    case "id":
+                        strQuery.append("AND cr.id = ");
+                        strQuery.append(e.getValue());
+                        strQuery.append(" ");
+                        break;
+                    case "radicado":
+                        strQuery.append("AND cr.radicado = ");
+                        strQuery.append(e.getValue());
+                        strQuery.append(" ");
+                        break;
+                    case "usuarioCrea":
+                        strQuery.append("AND cr.usuarioCrea LIKE '%");
+                        strQuery.append(e.getValue());
+                        strQuery.append("%' ");
+                        break;
+                }
+            }
+        }
+        strQuery.append(" ORDER BY ");
+        if (paramConsulta.getOrden() != null) {
+            if (paramConsulta.getOrden().contains("id")) {
+                strQuery.append(" cr.id ");                
+            } else if (paramConsulta.getOrden().contains("radicado")) {
+                strQuery.append(" cr.radicado ");
+            } else if (paramConsulta.getOrden().contains("estado")) {
+                strQuery.append(" cr.estadoRadicado ");
+            } else if (paramConsulta.getOrden().contains("usuarioCrea")) {
+                strQuery.append(" cr.usuarioCrea ");
+            } else if (paramConsulta.getOrden().contains("fechaCreacion")) {
+                strQuery.append(" cr.fechaHoraCrea ");
+            } 
+            strQuery.append((paramConsulta.isAscendente() ? "ASC" : "DESC"));
+        } else {
+            strQuery.append(" cr.fechaHoraCrea DESC ");
+        }
+        
+        List<CmRadicados> list = getEntityManager().createQuery(strQuery.toString())
+                .setFirstResult(paramConsulta.getPrimerRegistro())
+                .setMaxResults(paramConsulta.getRegistrosPagina())
+                .getResultList();
+        for (CmRadicados per : list) {
+            resultado.setId(per.getId());
+            resultado.setRadicado(per.getRadicado());
+            resultado.setEstado(per.getEstadoRadicado().toString());
+            resultado.setUsuario(per.getUsuarioCrea());
+            resultado.setFechaCreacion(per.getFechaHoraCrea());
+            resultado.setProveedor(per.getCmSincronizacionEncabezadosList().get(0).getProveedorNit());
+            
+            listResult.add(resultado);
+            resultado = new CmReintento();
+
+        }
+
+        return listResult;
+    }
+
+    @Override
+    public List<CmSincronizacionEncabezado> consultarDetalles(int id) throws Exception {
+        List<CmSincronizacionEncabezado> lista = new ArrayList();
+        
+        try {
+            String query = "SELECT csr FROM CmSincronizacionEncabezados csr WHERE csr.cmRadicadosId='"+id+"' AND csr.estado='0'";
+            
+            List<CmSincronizacionEncabezados> resultado = getEntityManager().createQuery(query.toString()).getResultList();
+            
+            for(CmSincronizacionEncabezados enca : resultado){
+                lista.add(castEncabezadoEntidadNegocio(enca));
+            }
+            
+        } catch (NoResultException e) {
+            lista = new ArrayList();
+        } catch (Exception e) {
+            lista = new ArrayList();
+        }finally {
+            cerrarEntityManager();
+        }
+        
+        return lista;
+    }
+
+    private CmSincronizacionEncabezado castEncabezadoEntidadNegocio(CmSincronizacionEncabezados enca) {
+        CmSincronizacionEncabezado encabezado = new CmSincronizacionEncabezado();
+        encabezado.setId(enca.getId());
+        encabezado.setEstado(enca.getEstado());
+        encabezado.setProveedorNit(enca.getProveedorNit());
+        encabezado.setNumeroDocumento(enca.getNumeroDocumento());
+        encabezado.setNumeroRadicado(enca.getNumeroRadicado());
+        encabezado.setRegimen(enca.getRegimen());
+        encabezado.setValorDocumento(enca.getValorDocumento());
+        encabezado.setFechaHoraDocumento(enca.getFechaHoraDocumento());
+        encabezado.setFechaHoraProceso(enca.getFechaHoraProceso());
+        encabezado.setUsuarioCrea(enca.getUsuarioCrea());
+        encabezado.setFechaHoraCrea(enca.getFechaHoraCrea());
+        encabezado.setTerminalCrea(enca.getTerminalCrea());
+        return encabezado;
+    }
+
+    @Override
+    public int consultarCantidadRadicado(ParamConsulta paramConsulta) throws Exception {
+        int cant = 0;
+        try {
+            StringBuilder strQuery = new StringBuilder();
+            strQuery.append("SELECT COUNT(cr) FROM CmRadicados cr WHERE 1 = 1 AND cr.estadoRadicado = '0'");
+            if (paramConsulta.getFiltros() != null && !paramConsulta.getFiltros().isEmpty()) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "id":
+                            strQuery.append("AND cr.id = ");
+                            strQuery.append(e.getValue());
+                            strQuery.append(" ");
+                            break;
+                        case "radicado":
+                            strQuery.append("AND cr.radicado = ");
+                            strQuery.append(e.getValue());
+                            strQuery.append(" ");
+                            break;
+                        case "usuarioCrea":
+                            strQuery.append("AND cr.usuarioCrea LIKE '%");
+                            strQuery.append(e.getValue());
+                            strQuery.append("%' ");
+                            break;
+                    }
+                }
+            }
+            cant = (int) (long) getEntityManager().createQuery(strQuery.toString()).getSingleResult();
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (NumberFormatException e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cant;
+    }
+    
 
 }

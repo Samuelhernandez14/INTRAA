@@ -51,7 +51,7 @@ public class ReporteAfiliacion implements Serializable {
     private String strTipoDocumentoCompanero;
     private String strNumeroDocumentoCompanero;
     private String strSexoCompanero;
-    private String strFechaNacimientoCompanero;
+    private Date dtmFechaNacimientoCompanero;
     private String strPrimerApellidoBeneficiario;
     private String strSegundoApellidoBeneficiario;
     private String strPrimerNombreBeneficiario;
@@ -59,7 +59,7 @@ public class ReporteAfiliacion implements Serializable {
     private String strTipoDocumentoBeneficiario;
     private String strNumeroDocumentoBeneficiario;
     private String strSexoBeneficiario;
-    private String strFechaNacimientoBeneficiario;
+    private Date dtmFechaNacimientoBeneficiario;
     private String strParentescoBeneficiario;
     private String strEtniaBeneficiario;
     private String strTipoDiscapacidadBeneficiario;
@@ -116,6 +116,20 @@ public class ReporteAfiliacion implements Serializable {
     }
 
     public void setStrRegimen(String strRegimen) {
+        switch (strRegimen) {
+            case "1":
+                strRegimen = "Subsidiado";
+                setStrCodigo("EPSS40");
+                break;
+            case "2":
+                strRegimen = "Contributivo";
+                setStrCodigo("EPS040");
+                break;
+            default:
+                strRegimen = "";
+                break;
+        }
+        
         this.strRegimen = strRegimen;
     }
 
@@ -172,7 +186,6 @@ public class ReporteAfiliacion implements Serializable {
     }
 
     public void setStrTipoDocumento(String strTipoDocumento) {
-        if(strTipoDocumento.equals("4")) strTipoDocumento = "Cedula Ciudadania";
         this.strTipoDocumento = strTipoDocumento;
     }
 
@@ -196,8 +209,8 @@ public class ReporteAfiliacion implements Serializable {
         return dtmFechaNacimiento;
     }
 
-    public void setDtmFechaNacimiento(Date dtmFechaRadicacion) {
-        this.dtmFechaNacimiento = dtmFechaRadicacion;
+    public void setDtmFechaNacimiento(Date dtmFechaNacimiento) {
+        this.dtmFechaNacimiento = dtmFechaNacimiento;
     }
 
     public String getStrEtnia() {
@@ -368,12 +381,12 @@ public class ReporteAfiliacion implements Serializable {
         this.strSexoCompanero = strSexoCompanero;
     }
 
-    public String getStrFechaNacimientoCompanero() {
-        return strFechaNacimientoCompanero;
+    public Date getDtmFechaNacimientoCompanero() {
+        return dtmFechaNacimientoCompanero;
     }
 
-    public void setStrFechaNacimientoCompanero(String strFechaNacimientoCompanero) {
-        this.strFechaNacimientoCompanero = strFechaNacimientoCompanero;
+    public void setDtmFechaNacimientoCompanero(Date dtmFechaNacimientoCompanero) {
+        this.dtmFechaNacimientoCompanero = dtmFechaNacimientoCompanero;
     }
 
     public String getStrPrimerApellidoBeneficiario() {
@@ -432,12 +445,12 @@ public class ReporteAfiliacion implements Serializable {
         this.strSexoBeneficiario = strSexoBeneficiario;
     }
 
-    public String getStrFechaNacimientoBeneficiario() {
-        return strFechaNacimientoBeneficiario;
+    public Date getDtmFechaNacimientoBeneficiario() {
+        return dtmFechaNacimientoBeneficiario;
     }
 
-    public void setStrFechaNacimientoBeneficiario(String strFechaNacimientoBeneficiario) {
-        this.strFechaNacimientoBeneficiario = strFechaNacimientoBeneficiario;
+    public void setDtmFechaNacimientoBeneficiario(Date dtmFechaNacimientoBeneficiario) {
+        this.dtmFechaNacimientoBeneficiario = dtmFechaNacimientoBeneficiario;
     }
 
     public String getStrParentescoBeneficiario() {
@@ -522,8 +535,7 @@ public class ReporteAfiliacion implements Serializable {
 
     @Override
     public String toString() {
-        return "ReporteAfiliacion{" + "id=" + id + ", strNumeroRadicacion=" + strNumeroRadicacion + ", strFechaRadicacion=" + dtmFechaRadicacion + ", strTipoTramite=" + strTipoTramite + ", strTipoAfiliacion=" + strTipoAfiliacion + ", strRegimen=" + strRegimen + ", strTipoAfiliado=" + strTipoAfiliado + ", strCodigo=" + strCodigo + ", strPrimerApellido=" + strPrimerApellido + ", strSegundoApellido=" + strSegundoApellido + ", strPrimerNombre=" + strPrimerNombre + ", strSegundoNombre=" + strSegundoNombre + ", strTipoDocumento=" + strTipoDocumento + ", strNumeroDocumento=" + strNumeroDocumento + ", strSexo=" + strSexo + ", strFechaNacimiento=" + dtmFechaNacimiento + ", strEtnia=" + strEtnia + ", strTipoDiscapacidad=" + strTipoDiscapacidad + ", strCondicionDiscapacidad=" + strCondicionDiscapacidad + ", strPuntajeSisben=" + strPuntajeSisben + ", strGrupoPoblacionEspecial=" + strGrupoPoblacionEspecial + ", strNombreARL=" + strNombreARL + ", strNombrePensiones=" + strNombrePensiones + ", strDireccionResidencia=" + strDireccionResidencia + ", strTelefono=" + strTelefono + ", strCelular=" + strCelular + ", strCorreoElectronico=" + strCorreoElectronico + ", strMunicipio=" + strMunicipio + ", strTipoZona=" + strTipoZona + ", strDepartamento=" + strDepartamento + ", strPrimerApellidoCompanero=" + strPrimerApellidoCompanero + ", strSegundoApellidoCompanero=" + strSegundoApellidoCompanero + ", strPrimerNombreCompanero=" + strPrimerNombreCompanero + ", strSegundoNombreCompanero=" + strSegundoNombreCompanero + ", strTipoDocumentoCompanero=" + strTipoDocumentoCompanero + ", strNumeroDocumentoCompanero=" + strNumeroDocumentoCompanero + ", strSexoCompanero=" + strSexoCompanero + ", strFechaNacimientoCompanero=" + strFechaNacimientoCompanero + ", strPrimerApellidoBeneficiario=" + strPrimerApellidoBeneficiario + ", strSegundoApellidoBeneficiario=" + strSegundoApellidoBeneficiario + ", strPrimerNombreBeneficiario=" + strPrimerNombreBeneficiario + ", strSegundoNombreBeneficiario=" + strSegundoNombreBeneficiario + ", strTipoDocumentoBeneficiario=" + strTipoDocumentoBeneficiario + ", strNumeroDocumentoBeneficiario=" + strNumeroDocumentoBeneficiario + ", strSexoBeneficiario=" + strSexoBeneficiario + ", strFechaNacimientoBeneficiario=" + strFechaNacimientoBeneficiario + ", strParentescoBeneficiario=" + strParentescoBeneficiario + ", strEtniaBeneficiario=" + strEtniaBeneficiario + ", strTipoDiscapacidadBeneficiario=" + strTipoDiscapacidadBeneficiario + ", strCondicionDiscapacidadBeneficiario=" + strCondicionDiscapacidadBeneficiario + ", strMunicipioBeneficiario=" + strMunicipioBeneficiario + ", strZonaBeneficiario=" + strZonaBeneficiario + ", strDepartamentoBeneficiario=" + strDepartamentoBeneficiario + ", strTelefonoBeneficiario=" + strTelefonoBeneficiario + ", strIpsPrimaria=" + strIpsPrimaria + ", strCodigoIpsPrimaria=" + strCodigoIpsPrimaria + '}';
+        return "ReporteAfiliacion{" + "id=" + id + ", strNumeroRadicacion=" + strNumeroRadicacion + ", dtmFechaRadicacion=" + dtmFechaRadicacion + ", strTipoTramite=" + strTipoTramite + ", strTipoAfiliacion=" + strTipoAfiliacion + ", strRegimen=" + strRegimen + ", strTipoAfiliado=" + strTipoAfiliado + ", strCodigo=" + strCodigo + ", strPrimerApellido=" + strPrimerApellido + ", strSegundoApellido=" + strSegundoApellido + ", strPrimerNombre=" + strPrimerNombre + ", strSegundoNombre=" + strSegundoNombre + ", strTipoDocumento=" + strTipoDocumento + ", strNumeroDocumento=" + strNumeroDocumento + ", strSexo=" + strSexo + ", dtmFechaNacimiento=" + dtmFechaNacimiento + ", strEtnia=" + strEtnia + ", strTipoDiscapacidad=" + strTipoDiscapacidad + ", strCondicionDiscapacidad=" + strCondicionDiscapacidad + ", strPuntajeSisben=" + strPuntajeSisben + ", strGrupoPoblacionEspecial=" + strGrupoPoblacionEspecial + ", strNombreARL=" + strNombreARL + ", strNombrePensiones=" + strNombrePensiones + ", strDireccionResidencia=" + strDireccionResidencia + ", strTelefono=" + strTelefono + ", strCelular=" + strCelular + ", strCorreoElectronico=" + strCorreoElectronico + ", strMunicipio=" + strMunicipio + ", strTipoZona=" + strTipoZona + ", strDepartamento=" + strDepartamento + ", strPrimerApellidoCompanero=" + strPrimerApellidoCompanero + ", strSegundoApellidoCompanero=" + strSegundoApellidoCompanero + ", strPrimerNombreCompanero=" + strPrimerNombreCompanero + ", strSegundoNombreCompanero=" + strSegundoNombreCompanero + ", strTipoDocumentoCompanero=" + strTipoDocumentoCompanero + ", strNumeroDocumentoCompanero=" + strNumeroDocumentoCompanero + ", strSexoCompanero=" + strSexoCompanero + ", dtmFechaNacimientoCompanero=" + dtmFechaNacimientoCompanero + ", strPrimerApellidoBeneficiario=" + strPrimerApellidoBeneficiario + ", strSegundoApellidoBeneficiario=" + strSegundoApellidoBeneficiario + ", strPrimerNombreBeneficiario=" + strPrimerNombreBeneficiario + ", strSegundoNombreBeneficiario=" + strSegundoNombreBeneficiario + ", strTipoDocumentoBeneficiario=" + strTipoDocumentoBeneficiario + ", strNumeroDocumentoBeneficiario=" + strNumeroDocumentoBeneficiario + ", strSexoBeneficiario=" + strSexoBeneficiario + ", dtmFechaNacimientoBeneficiario=" + dtmFechaNacimientoBeneficiario + ", strParentescoBeneficiario=" + strParentescoBeneficiario + ", strEtniaBeneficiario=" + strEtniaBeneficiario + ", strTipoDiscapacidadBeneficiario=" + strTipoDiscapacidadBeneficiario + ", strCondicionDiscapacidadBeneficiario=" + strCondicionDiscapacidadBeneficiario + ", strMunicipioBeneficiario=" + strMunicipioBeneficiario + ", strZonaBeneficiario=" + strZonaBeneficiario + ", strDepartamentoBeneficiario=" + strDepartamentoBeneficiario + ", strTelefonoBeneficiario=" + strTelefonoBeneficiario + ", strIpsPrimaria=" + strIpsPrimaria + ", strCodigoIpsPrimaria=" + strCodigoIpsPrimaria + '}';
     }
-    
-    
+
 }

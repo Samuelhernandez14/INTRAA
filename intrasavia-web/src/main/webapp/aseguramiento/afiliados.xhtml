@@ -44,12 +44,7 @@
                         <p:commandButton rendered="#{afiliadosBean.accionBorrar}" title="Borrar" action="#{afiliadosBean.borrar(obj.id)}" icon="ui-icon-trash">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
-                        <p:commandButton rendered="#{afiliadosBean.accionAdicional3}" title="Formato Entrega de Carta de Deberes y Derechos" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-document">
-                            <p:fileDownload value="#{afiliadosBean.generarReporte016(obj.id)}" />
-                        </p:commandButton>
-                        <p:commandButton rendered="#{afiliadosBean.accionAdicional4}" title="Formulario Afiliacion" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-document">
-                            <p:fileDownload value="#{afiliadosBean.generarReporteFormularioAfiliciacion(obj.id)}" />
-                        </p:commandButton>
+                        <p:commandButton rendered="#{afiliadosBean.accionAdicional3}" title="Reportes" actionListener="#{afiliadosBean.verReportes(obj.id)}" icon="ui-icon-print"/>
                     </p:column>
                     <p:column headerText="Estado Afiliación" filterBy="#{obj.maeEstadoAfiliacion}">
                         <f:facet name="filter">
@@ -2246,7 +2241,44 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-
+            
+            <p:dialog header="Reportes" widgetVar="dialogoCrearReporte" appendTo="@(body)" modal="true" >
+                <p:scrollPanel mode="native" style="height:98%">
+                    <h:form id="frmCrearReporte" >
+                        <p:panelGrid id="panelCrearReporte" style="width:98%;margin:5px 5px">
+                            <p:row>
+                                <p:column>
+                                    <p:commandButton title="Entrega de Carta de deberes y derechos" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-document">
+                                        <p:fileDownload value="#{afiliadosBean.generarReporte016()}" />
+                                    </p:commandButton>
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="Entrega de Carta de deberes y derechos" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:commandButton title="Formulario Único de Afiliación" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-document">
+                                        <p:fileDownload value="#{afiliadosBean.generarReporteFormularioAfiliciacion()}" />
+                                    </p:commandButton>
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="Formulario Único de Afiliación" />
+                                </p:column>
+                            </p:row>
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column colspan="4" style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                            <p:commandButton value="Cerrar" type="button" onclick="PF('dialogoCrearReporte').hide()" immediate="true"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
         </center>
     </ui:define>
 </ui:composition>

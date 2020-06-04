@@ -56,8 +56,8 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
 
     private void listar(CmEnviosGlosaBean bean) {
         try {
-            bean.getParamConsulta().setCantidadRegistros(getCmReintentoGlosaRemoto().consultarCantidadLista(bean.getParamConsulta()));
-            bean.setRegistros(getCmReintentoGlosaRemoto().consultarLista(bean.getParamConsulta()));
+            bean.getParamConsulta().setCantidadRegistros(getCmReintentoGlosaRemoto().consultarCantidadRadicado(bean.getParamConsulta()));
+            bean.setRegistros(getCmReintentoGlosaRemoto().consultarListaReintentos(bean.getParamConsulta()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -65,6 +65,7 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
 
     private void ver(CmEnviosGlosaBean bean) {
         try {
+            bean.setListaDetalles(getCmReintentoGlosaRemoto().consultarDetalles(bean.getObjeto().getId()));
 
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -83,14 +84,7 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
     @Override
     public void cargaInial(CmEnviosGlosaBean bean) {
         try {
-
-            //Estado Sincronización
-            bean.setHashEstadoSincronizacion(new LinkedHashMap());
-            bean.getHashEstadoSincronizacion().put(0, "Creada");
-            bean.getHashEstadoSincronizacion().put(1, "Enviada");
-            bean.getHashEstadoSincronizacion().put(2, "Aceptada");
-            bean.getHashEstadoSincronizacion().put(3, "Rechazada");
-            bean.getHashEstadoSincronizacion().put(4, "Manual");
+            listar(bean);
 
         } catch (Exception e) {
             bean.addError(e.getMessage());

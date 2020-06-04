@@ -12,8 +12,10 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteAfiliacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteEncuesta016;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados;
+import com.saviasaludeps.intrasavia.ejb.entidades.AsegRadicadoNovedades;
 import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegUbicaciones;
+import com.saviasaludeps.intrasavia.ejb.entidades.Maestros;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.ejb.utilidades.Util;
 import java.util.ArrayList;
@@ -26,6 +28,9 @@ import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
 import javax.persistence.Query;
 import org.hibernate.Session;
 
@@ -783,102 +788,90 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
     public List<ReporteAfiliacion> reporteAfiliacion(String id) throws Exception {
         ReporteAfiliacion reporte =  new ReporteAfiliacion();
         List<ReporteAfiliacion> listaReportes = new ArrayList();
+        AsegAfiliados afiliado =  new AsegAfiliados();
+        Set<String> listaMae = new HashSet<String>();
         try {            
-            String strQuery = "SELECT "
-                    + "en.primerNombre , "
-                    + "en.segundoNombre , "
-                    + "en.primerApellido , "
-                    + "en.segundoApellido , "
-                    + "af.numeroDocumento , "
-                    + "DATE_FORMAT(en.fechaHoraCrea, '%d-%m-%Y') , "
-                    + "ub.nombre , "
-                    + "en.observacion , "
-                    + "(SELECT respuesta FROM AsegTabulacionEncuestas p1 "
-                    + "WHERE p1.asegEncuestaPreguntasId = 8 AND p1.asegAfiliadosId = en.asegAfiliadosId), "
-                    + "(SELECT respuesta FROM AsegTabulacionEncuestas p2 "
-                    + "WHERE p2.asegEncuestaPreguntasId = 9 AND p2.asegAfiliadosId = en.asegAfiliadosId), "
-                    + "(SELECT respuesta FROM AsegTabulacionEncuestas p3 "
-                    + "WHERE p3.asegEncuestaPreguntasId = 10 AND p3.asegAfiliadosId = en.asegAfiliadosId), "
-                    + "(SELECT respuesta FROM AsegTabulacionEncuestas p4 "
-                    + "WHERE p4.asegEncuestaPreguntasId = 11 AND p4.asegAfiliadosId = en.asegAfiliadosId), "
-                    + "(SELECT respuesta FROM AsegTabulacionEncuestas p5 "
-                    + "WHERE p5.asegEncuestaPreguntasId = 12 AND p5.asegAfiliadosId = en.asegAfiliadosId) "
-                    + "FROM AsegTabulacionEncuestas en "
-                    + "INNER JOIN en.asegAfiliadosId af "
-                    + "INNER JOIN af.afiliacionUbicacionesId ub "
-                    + "WHERE en.asegAfiliadosId = " + id + " ";
-            Query q = getEntityManager().createQuery(strQuery);
-            List<Object[]> lista = q.getResultList();
-            SimpleDateFormat formato = new SimpleDateFormat("dd-MM-yyyy");
+            String strQuery = "SELECT rad FROM AsegRadicadoNovedades rad WHERE rad.asegAfiliadosId = "+id;
+
+            List<AsegRadicadoNovedades> lista = getEntityManager().createQuery(strQuery).getResultList();
             if(lista.size()>0){
-                for(Object[] row : lista){
-                    reporte.setId(id);
-                    reporte.setStrNumeroRadicacion(row[0].toString());
-                    reporte.setDtmFechaRadicacion(formato.parse(row[1].toString()));
-                    //reporte.setStrTipoTramite(row[2].toString());
-                    //reporte.setStrTipoAfiliacion(row[3].toString());
-                    reporte.setStrRegimen(row[2].toString());
-                    //reporte.setStrTipoAfiliado(row[5].toString());
-                    //reporte.setStrCodigo(row[6].toString());
-                    reporte.setStrPrimerApellido(row[3].toString());
-                    reporte.setStrSegundoApellido(row[4].toString());
-                    reporte.setStrPrimerNombre(row[5].toString());
-                    reporte.setStrSegundoNombre(row[6].toString());
-                    reporte.setStrTipoDocumento(row[7].toString());
-                    reporte.setStrNumeroDocumento(row[8].toString());
-                    reporte.setStrSexo(row[9].toString());
-                    reporte.setDtmFechaNacimiento(formato.parse(row[10].toString()));
-                    reporte.setStrEtnia(row[11].toString());
-                    reporte.setStrTipoDiscapacidad(row[12].toString());
-                    reporte.setStrCondicionDiscapacidad(row[13].toString());
-                    if(row[14] != null){
-                        reporte.setStrPuntajeSisben(row[14].toString());
+                afiliado = lista.get(0).getAsegAfiliadosId();
+                
+                listaMae.add(""+afiliado.getMaeTipoDocumentoId());
+                listaMae.add(afiliado.getGenero());
+                listaMae.add(""+afiliado.getMaeGrupoPoblacionalId());
+                
+                strQuery = "SELECT rad FROM AsegAfiliados rad WHERE rad.numeroDocumentoCf = "+afiliado.getNumeroDocumento();
+                List<AsegAfiliados> listaGrupoFamiliar = getEntityManager().createQuery(strQuery).getResultList();
+                
+                if(listaGrupoFamiliar.size()>0){
+                    for(AsegAfiliados familiar : listaGrupoFamiliar){
+                        listaMae.add(""+familiar.getMaeTipoDocumentoId());
+                        listaMae.add(familiar.getGenero());
                     }
-                    
-                    reporte.setStrGrupoPoblacionEspecial(row[15].toString());
-                    
-                    if(row[16] != null){
-                        reporte.setStrNombreARL(row[16].toString());
+                }
+                
+                strQuery = "SELECT m FROM Maestros m WHERE m.id IN ("+listaMae.toString().replace("[","").replace("]","")+")";;
+                
+                List<Maestros> listaMaestros = getEntityManager().createQuery(strQuery).getResultList();
+                HashMap<String, String> listadoMaestros = new HashMap<String, String>();
+                for(Maestros maestro : listaMaestros){
+                    listadoMaestros.put(maestro.getId().toString(), maestro.getValor());
+                }
+                
+                reporte.setStrRegimen(afiliado.getRegimen());
+                //reporte.setStrTipoAfiliado();
+                //reporte.setStrCodigo();
+                reporte.setStrPrimerApellido(afiliado.getPrimerApellido());
+                reporte.setStrSegundoApellido(afiliado.getSegundoApellido());
+                reporte.setStrPrimerNombre(afiliado.getPrimerNombre());
+                reporte.setStrSegundoNombre(afiliado.getSegundoNombre());
+                reporte.setStrTipoDocumento(listadoMaestros.get(""+afiliado.getMaeTipoDocumentoId()));
+                reporte.setStrNumeroDocumento(afiliado.getNumeroDocumento());
+                reporte.setStrSexo(listadoMaestros.get(afiliado.getGenero()));
+                reporte.setDtmFechaNacimiento(afiliado.getFechaNacimiento());
+                reporte.setStrEtnia(afiliado.getEtnia());
+                reporte.setStrTipoDiscapacidad(afiliado.getTipoDiscapacidad());
+                reporte.setStrCondicionDiscapacidad(afiliado.getCondicionDiscapacidad());
+                if(afiliado.getPuntajeSisben() != null){
+                    reporte.setStrPuntajeSisben(afiliado.getPuntajeSisben().toString());
+                }else{
+                    reporte.setStrPuntajeSisben("0");
+                }
+                reporte.setStrGrupoPoblacionEspecial(listadoMaestros.get(""+afiliado.getMaeGrupoPoblacionalId()));
+                if(afiliado.getMaeArlId() != null){
+                    reporte.setStrNombreARL(listadoMaestros.get(afiliado.getMaeArlId().toString()));
+                }
+                //reporte.setStrNombrePensiones(afiliado);
+                reporte.setStrDireccionResidencia(afiliado.getDireccionResidencia());
+                reporte.setStrTelefono(afiliado.getTelefonoFijo());
+                reporte.setStrCelular(afiliado.getTelefonoMovil());
+                reporte.setStrCorreoElectronico(afiliado.getEmail());
+                reporte.setStrMunicipio(afiliado.getAfiliacionUbicacionesId().getNombre());
+                reporte.setStrTipoZona(afiliado.getZona());
+                reporte.setStrDepartamento(afiliado.getAfiliacionUbicacionesId().getUbicacionesId().getNombre());
+                
+                if(listaGrupoFamiliar.size()>0){
+                    for(AsegAfiliados familiar : listaGrupoFamiliar){
+                        if(familiar.getParentescoCotizante() != null && familiar.getParentescoCotizante().equals("1")){
+                            reporte.setStrPrimerApellidoCompanero(familiar.getPrimerApellido());
+                            reporte.setStrSegundoApellidoCompanero(familiar.getSegundoApellido());
+                            reporte.setStrPrimerNombreCompanero(familiar.getPrimerNombre());
+                            reporte.setStrSegundoNombreCompanero(familiar.getSegundoNombre());
+                            reporte.setStrTipoDocumentoCompanero(listadoMaestros.get(""+familiar.getMaeTipoDocumentoId()));
+                            reporte.setStrNumeroDocumentoCompanero(familiar.getNumeroDocumento());
+                            reporte.setStrSexoCompanero(listadoMaestros.get(familiar.getGenero()));
+                            reporte.setDtmFechaNacimientoCompanero(familiar.getFechaNacimiento());
+                        }
                     }
-                    
-                    //reporte.setStrNombrePensiones(row[21].toString());
-                    reporte.setStrDireccionResidencia(row[17].toString());
-                    reporte.setStrTelefono(row[18].toString());
-                    reporte.setStrCelular(row[19].toString());
-                    reporte.setStrCorreoElectronico(row[20].toString());
-                    reporte.setStrMunicipio(row[21].toString());
-                    reporte.setStrTipoZona(row[22].toString());
-                    reporte.setStrDepartamento(row[23].toString());
-                    //reporte.setStrPrimerApellidoCompanero(row[29].toString());
-                    //reporte.setStrSegundoApellidoCompanero(row[30].toString());
-                    //reporte.setStrPrimerNombreCompanero(row[31].toString());
-                    //reporte.setStrSegundoNombreCompanero(row[32].toString());
-                    //reporte.setStrTipoDocumentoCompanero(row[33].toString());
-                    //reporte.setStrNumeroDocumentoCompanero(row[34].toString());
-                    //reporte.setStrSexoCompanero(row[35].toString());
-                    //reporte.setDtmFechaNacimientoCompanero(formato.parse(row[36].toString()));
-                    //reporte.setStrPrimerApellidoBeneficiario(row[37].toString());
-                    //reporte.setStrSegundoApellidoBeneficiario(row[38].toString());
-                    //reporte.setStrPrimerNombreBeneficiario(row[39].toString());
-                    //reporte.setStrSegundoNombreBeneficiario(row[40].toString());
-                    //reporte.setStrTipoDocumentoBeneficiario(row[41].toString());
-                    //reporte.setStrNumeroDocumentoBeneficiario(row[42].toString());
-                    //reporte.setStrSexoBeneficiario(row[43].toString());
-                    //reporte.setDtmFechaNacimientoBeneficiario(formato.parse(row[44].toString()));
-                    //reporte.setStrParentescoBeneficiario(row[45].toString());
-                    //reporte.setStrEtniaBeneficiario(row[46].toString());
-                    //reporte.setStrTipoDiscapacidadBeneficiario(row[47].toString());
-                    //reporte.setStrCondicionDiscapacidadBeneficiario(row[48].toString());
-                    //reporte.setStrMunicipioBeneficiario(row[49].toString());
-                    //reporte.setStrZonaBeneficiario(row[50].toString());
-                    //reporte.setStrDepartamentoBeneficiario(row[51].toString());
-                    //reporte.setStrTelefonoBeneficiario(row[52].toString());
-                    reporte.setStrIpsPrimaria(row[24].toString());
-                    reporte.setStrCodigoIpsPrimaria(row[25].toString());
+                }
+                
+                for(AsegRadicadoNovedades row : lista){
+                    reporte.setStrNumeroRadicacion(row.getId().toString());
+                    reporte.setDtmFechaRadicacion(row.getFechaHoraCrea());
                     
                     listaReportes.add(reporte);
                 }
-                
             }
         } catch (NoResultException e) {
             listaReportes = new ArrayList();

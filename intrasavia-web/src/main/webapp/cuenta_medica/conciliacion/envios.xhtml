@@ -31,11 +31,12 @@
                     <p:column style="text-align: center;">
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
-                        </f:facet>    
-                        <p:commandButton rendered="#{cmEnviosGlosaBean.accionGuardar}" title="Reintento" actionListener="#{cmEnviosGlosaBean.ver(obj.id)}" icon="ui-icon-script"/>
+                        </f:facet>
+                        <p:commandButton rendered="#{cmEnviosGlosaBean.accionVer}" title="Ver" actionListener="#{cmEnviosGlosaBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{cmEnviosGlosaBean.accionGuardar}" title="Reintento" actionListener="#{cmEnviosGlosaBean.reintentar(obj.id)}" icon="ui-icon-script"/>
                     </p:column>
 
-                    <p:column headerText="Número Factura" sortBy="#{obj.cmFactura.id}" filterBy="#{obj.cmFactura.id}">
+                    <p:column headerText="Número Radicado" sortBy="#{obj.radicado}" filterBy="#{obj.radicado}">
                         <f:facet name="filter">
                             <p:inputText maxlength="64" style="width: 95%;" onkeypress="
                                     if (event.keyCode === 13) {
@@ -43,14 +44,14 @@
                                         return false;
                                     }" onchange="PF('tablaWidget').filter()" />
                         </f:facet>
-                        <h:outputText value="#{obj.cmFactura.id}" title="#{obj.cmFactura.id}"/>
+                        <h:outputText value="#{obj.radicado}" title="#{obj.radicado}"/>
                     </p:column>
 
-                    <p:column headerText="Estado Sincronización" sortBy="#{obj.estadoSincronizacion}">                        
-                        <h:outputText value="#{cmEnviosGlosaBean.getEstadoSincronizacion(obj.estadoSincronizacion)}" title="#{cmEnviosGlosaBean.getEstadoSincronizacion(obj.estadoSincronizacion)}"/>
+                    <p:column headerText="Estado Sincronización" sortBy="#{obj.estado}">                        
+                        <h:outputText value="#{cmEnviosGlosaBean.getEstado(obj.estado)}" title="#{cmEnviosGlosaBean.getEstado(obj.estado)}"/>
                     </p:column>
-                    
-                    <p:column headerText="Número Radicado" sortBy="#{obj.cmFactura.numeroRadicado}" filterBy="#{obj.cmFactura.numeroRadicado}">
+
+                    <p:column headerText="Usuario Crea" sortBy="#{obj.usuario}" filterBy="#{obj.usuario}">
                         <f:facet name="filter">
                             <p:inputText maxlength="64" style="width: 95%;" onkeypress="
                                     if (event.keyCode === 13) {
@@ -58,41 +59,57 @@
                                         return false;
                                     }" onchange="PF('tablaWidget').filter()" />
                         </f:facet>
-                        <h:outputText value="#{obj.cmFactura.numeroRadicado}" title="#{obj.cmFactura.numeroRadicado}"/>
+                        <h:outputText value="#{obj.usuario}" title="#{obj.usuario}"/>
                     </p:column>
                     
-                    <p:column headerText="Nit" sortBy="#{obj.cmFactura.nit}" filterBy="#{obj.cmFactura.nit}">
-                        <f:facet name="filter">
-                            <p:inputText maxlength="64" style="width: 95%;" onkeypress="
-                                    if (event.keyCode === 13) {
-                                        onchange();
-                                        return false;
-                                    }" onchange="PF('tablaWidget').filter()" />
-                        </f:facet>
-                        <h:outputText value="#{obj.cmFactura.nit}" title="#{obj.cmFactura.nit}"/>
+                    <p:column  headerText="Fecha creacion" sortBy="#{obj.fechaCreacion}">
+                        <h:outputText value="#{obj.fechaCreacion}"/>
                     </p:column>
                     
-                    <p:column headerText="Ips" sortBy="#{obj.cmFactura.ips}" filterBy="#{obj.cmFactura.ips}">
-                        <f:facet name="filter">
-                            <p:inputText maxlength="64" style="width: 95%;" onkeypress="
-                                    if (event.keyCode === 13) {
-                                        onchange();
-                                        return false;
-                                    }" onchange="PF('tablaWidget').filter()" />
-                        </f:facet>
-                        <h:outputText value="#{obj.cmFactura.ips}" title="#{obj.cmFactura.ips}"/>
+                    <p:column headerText="Proveedor">
+                        <h:outputText value="#{obj.proveedor}" title="#{obj.proveedor}"/>
                     </p:column>
                     
-                    <p:column headerText="Valor Pagado Eps" sortBy="#{obj.valorPagadoEps}">
-                        <h:outputText value="#{obj.valorPagadoEps}" title="#{obj.valorPagadoEps}"/>
-                    </p:column>
                     
-                    <p:column headerText="Valor Aceptado Ips" sortBy="#{obj.valorAceptadoIps}">
-                        <h:outputText value="#{obj.valorAceptadoIps}" title="#{obj.valorAceptadoIps}"/>
-                    </p:column>
                 </p:dataTable>
             </h:form>
-
+            
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
+                <p:scrollPanel mode="native" style="height:600px">
+                    <h:form id="frmVer">
+                        <p:dataTable id="detalles" widgetVar="detalles" var="detalles" value="#{cmEnviosGlosaBean.listaDetalles}" scrollable="true"  style="margin-bottom:20px">
+                            <f:facet name="header">
+                                DETALLES
+                            </f:facet>
+                            <p:column headerText="Nit proveedor">
+                                <h:outputText value="#{detalles.proveedorNit}" />
+                            </p:column>
+                            <p:column headerText="Número Documento">
+                                <h:outputText value="#{detalles.numeroDocumento}" />
+                            </p:column>
+                            <p:column headerText="Número Radicado">
+                                <h:outputText value="#{detalles.numeroRadicado}" />
+                            </p:column>
+                            <p:column headerText="Regimen">
+                                <h:outputText value="#{detalles.regimen}" />
+                            </p:column>
+                            <p:column headerText="Valor">
+                                <h:outputText value="#{detalles.valorDocumento}" />
+                            </p:column>
+                        </p:dataTable>
+                        <p:panelGrid style="width:100%;margin:10px 0px">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column colspan="4" style="text-align: center">
+                                        <p:commandButton rendered="#{cmEnviosGlosaBean.accionGuardar}" title="Reintento" actionListener="#{cmEnviosGlosaBean.reintentar(obj.id)}" icon="ui-icon-script"/>
+                                        <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
         </center>
     </ui:define>
 </ui:composition>

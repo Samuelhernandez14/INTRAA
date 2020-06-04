@@ -6,7 +6,8 @@
 package com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
-import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmReintento;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionEncabezado;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -24,45 +25,46 @@ import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmEnv
 public class CmEnviosGlosaBean extends Url {
 
     private CmEnviosGlosasServicioIface cmReintentosGlosasServicio;
-    private CmGlosaRespuesta objeto;
-    private List<CmGlosaRespuesta> registros;
-    private LazyDataModel<CmGlosaRespuesta> lazyReintentos;
+    private CmReintento objeto;
+    private List<CmReintento> registros;
+    private LazyDataModel<CmReintento> lazyReintentos;
+    private List<CmSincronizacionEncabezado> listaDetalles;
     
     private LinkedHashMap<Integer, String> hashEstadoSincronizacion;
 
     public CmEnviosGlosaBean() {
-        this.objeto = new CmGlosaRespuesta();
+        this.objeto = new CmReintento();
         Modulo mod = super.validarModulo(Modulo.ID_REINTENTOS_RESPUESTAS_GLOSAS);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(mod);
             super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
-            lazyReintentos = new LazyDataModel<CmGlosaRespuesta>() {
-                private List<CmGlosaRespuesta> respuestaGlosas;
+            lazyReintentos = new LazyDataModel<CmReintento>() {
+                private List<CmReintento> respuestaReintentos;
 
                 @Override
-                public List<CmGlosaRespuesta> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<CmReintento> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
                     getParamConsulta().setFiltros(filtros);
                     refrescar();
-                    respuestaGlosas = getRegistros();
+                    respuestaReintentos = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
-                    return respuestaGlosas;
+                    return respuestaReintentos;
                 }
 
                 @Override
-                public Object getRowKey(CmGlosaRespuesta respuestaGlosa) {
-                    return respuestaGlosa.getId();
+                public Object getRowKey(CmReintento respuestaReintento) {
+                    return respuestaReintento.getId();
                 }
 
                 @Override
-                public CmGlosaRespuesta getRowData(String respuestaGlosaId) {
-                    Integer id = Integer.valueOf(respuestaGlosaId);
-                    for (CmGlosaRespuesta glosa : respuestaGlosas) {
+                public CmReintento getRowData(String respuestaReintentoId) {
+                    Integer id = Integer.valueOf(respuestaReintentoId);
+                    for (CmReintento glosa : respuestaReintentos) {
                         if (id.equals(glosa.getId())) {
                             return glosa;
                         }
@@ -78,6 +80,7 @@ public class CmEnviosGlosaBean extends Url {
     public void postConstruct() {
         getCmReintentosGlosasServicio().cargaInial(this);
         listar();
+        
     }
 
     public CmEnviosGlosasServicioIface getCmReintentosGlosasServicio() {
@@ -88,27 +91,27 @@ public class CmEnviosGlosaBean extends Url {
         this.cmReintentosGlosasServicio = cmReintentosGlosasServicio;
     }
 
-    public CmGlosaRespuesta getObjeto() {
+    public CmReintento getObjeto() {
         return objeto;
     }
 
-    public void setObjeto(CmGlosaRespuesta objeto) {
+    public void setObjeto(CmReintento objeto) {
         this.objeto = objeto;
     }
 
-    public List<CmGlosaRespuesta> getRegistros() {
+    public List<CmReintento> getRegistros() {
         return registros;
     }
 
-    public void setRegistros(List<CmGlosaRespuesta> registros) {
+    public void setRegistros(List<CmReintento> registros) {
         this.registros = registros;
     }
 
-    public LazyDataModel<CmGlosaRespuesta> getLazyReintentos() {
+    public LazyDataModel<CmReintento> getLazyReintentos() {
         return lazyReintentos;
     }
 
-    public void setLazyReintentos(LazyDataModel<CmGlosaRespuesta> lazyReintentos) {
+    public void setLazyReintentos(LazyDataModel<CmReintento> lazyReintentos) {
         this.lazyReintentos = lazyReintentos;
     }
 
@@ -128,8 +131,17 @@ public class CmEnviosGlosaBean extends Url {
         }
     }
 
+    public List<CmSincronizacionEncabezado> getListaDetalles() {
+        return listaDetalles;
+    }
+
+    public void setListaDetalles(List<CmSincronizacionEncabezado> listaDetalles) {
+        this.listaDetalles = listaDetalles;
+    }
+
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
+        getCmReintentosGlosasServicio().Accion(this);
         procesoFinal();
     }
 
@@ -155,16 +167,15 @@ public class CmEnviosGlosaBean extends Url {
     private void procesoFinal() {
         switch (getAccion()) {
             case Url.ACCION_VER:
+                crearLog(getObjeto().toString());
+                break;
             case Url.ACCION_CREAR:
             case Url.ACCION_EDITAR:
+            case Url.ACCION_GUARDAR:
                 crearLog(getObjeto().toString());
                 break;
-            case Url.ACCION_GUARDAR:
             case Url.ACCION_MODIFICAR:
             case Url.ACCION_BORRAR:
-                crearLog(getObjeto().toString());
-                RequestContext.getCurrentInstance().update("frmReintentos");
-                break;
             case Url.ACCION_LISTAR:
                 crearLog(getObjeto().toString());
                 break;
@@ -172,4 +183,19 @@ public class CmEnviosGlosaBean extends Url {
         generarMensajes();
     }
 
+    public void ver(int id) {
+        getObjeto().setId(id);
+        super.setAccion(ACCION_VER);
+        getCmReintentosGlosasServicio().Accion(this);
+        RequestContext.getCurrentInstance().update("frmVer");
+        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        procesoFinal();
+    }
+    
+    public String getEstado(String estado){
+        if(estado.equals("false")){
+            estado = "Pendiente";
+        }
+        return estado;
+    }
 }
