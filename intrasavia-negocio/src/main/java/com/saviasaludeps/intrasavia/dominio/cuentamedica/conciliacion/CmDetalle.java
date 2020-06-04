@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 
 /**
@@ -39,6 +40,7 @@ public class CmDetalle extends Auditoria {
     private BigDecimal valorAceptadoIPS;
     private BigDecimal porcentajeAceptadoIPS;
     private String observacionGlosa;
+    private List<CmConceptoContable> cmConceptoContableList;
     
     public static final int TAMANIO_OBSERVACION = 20;
     public static final int TAMANIO_NOMBRE_SERVICIO= 20;
@@ -50,10 +52,11 @@ public class CmDetalle extends Auditoria {
         this.id = id;
     }
     
-    public CmDetalle(Integer id,String documento, String nombreCompletoAfiliado ) {
+    public CmDetalle(Integer id,String documento, String nombreCompletoAfiliado, List<CmConceptoContable> cmConceptoContableList) {
         this.id = id;
         this.documento = documento;
         this.nombreCompletoAfiliado = nombreCompletoAfiliado;
+        this.cmConceptoContableList = cmConceptoContableList;
     }
 
     public CmDetalle(Integer id, String tipoDocumento, String documento, String nombreCompletoAfiliado, String codigoServicio, String nombreServicio, BigDecimal valorTotalDetalle, BigDecimal valorCopago, BigDecimal valorFacturado, BigDecimal valorPagado, BigDecimal valorPendiente, BigDecimal valorAceptadoIps, String observacion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea, String usuarioModifica, String terminalModifica, Date fechaHoraModifica) {
@@ -283,6 +286,14 @@ public class CmDetalle extends Auditoria {
 
     public void setPorcentajeAceptadoIPS(BigDecimal porcentajeAceptadoIPS) {
         this.porcentajeAceptadoIPS = porcentajeAceptadoIPS;
+    }
+
+    public List<CmConceptoContable> getCmConceptoContableList() {
+        return cmConceptoContableList;
+    }
+
+    public void setCmConceptoContableList(List<CmConceptoContable> cmConceptoContableList) {
+        this.cmConceptoContableList = cmConceptoContableList;
     }
    
     @Override

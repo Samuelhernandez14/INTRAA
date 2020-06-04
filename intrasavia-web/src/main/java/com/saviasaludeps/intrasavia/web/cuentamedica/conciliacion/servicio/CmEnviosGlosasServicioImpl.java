@@ -5,7 +5,10 @@
  */
 package com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConceptoContable;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmRadicado;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionDetalle;
@@ -16,6 +19,12 @@ import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.LinkedHashMap;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmEnviosGlosaRemoto;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  *
@@ -24,7 +33,7 @@ import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmEnviosGl
 public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGlosasServicioIface {
 
     private CmEnviosGlosaRemoto getCmReintentoGlosaRemoto() throws Exception {
-        return (CmEnviosGlosaRemoto) RemotoEJB.getEJBRemoto(("CmReintentosGlosasServicio"), CmEnviosGlosaRemoto.class.getName());
+        return (CmEnviosGlosaRemoto) RemotoEJB.getEJBRemoto(("CmEnviosGlosasServicio"), CmEnviosGlosaRemoto.class.getName());
     }
 
     @Override
@@ -87,18 +96,82 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
             bean.addError(e.getMessage());
         }
     }
-    
-    
-    public static void crearRadicado(int cm_conciliaciones_id) {
-        CmRadicado cmRadicado = new CmRadicado();
-        CmSincronizacionEncabezado cmSincronizacionEncabezado = new CmSincronizacionEncabezado();
-        CmSincronizacionDetalle cmSincronizacionDetalles = new CmSincronizacionDetalle();
+
+    @Override
+    public void crearRadicadoXConciliaciones(int cm_conciliaciones_id) {
+        try {
+            List<CmGlosaRespuesta> listaGlosaRespuesta = getCmReintentoGlosaRemoto().consultarGlosaRespuestasConciliaciones(cm_conciliaciones_id);
+            procesoRadicado(listaGlosaRespuesta);
+
+        } catch (Exception ex) {
+            Logger.getLogger(CmEnviosGlosasServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+        }
     }
-    
-    public static void crearRadicado(int cm_facturas_id, String tipoProceso) {
-        CmRadicado cmRadicado = new CmRadicado();
-        CmSincronizacionEncabezado cmSincronizacionEncabezado = new CmSincronizacionEncabezado();
-        CmSincronizacionDetalle cmSincronizacionDetalles = new CmSincronizacionDetalle();
+
+    @Override
+    public void crearRadicadoXFactura(int cm_facturas_id) {
+        try {
+            List<CmGlosaRespuesta> listaGlosaRespuesta = getCmReintentoGlosaRemoto().consultarGlosaRespuestasFacturas(cm_facturas_id);
+            procesoRadicado(listaGlosaRespuesta);
+        } catch (Exception ex) {
+            Logger.getLogger(CmEnviosGlosasServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+
+    private void procesoRadicado(List<CmGlosaRespuesta> listaGlosaRespuesta) throws Exception {
+        if (!listaGlosaRespuesta.isEmpty()) {
+            CmRadicado cmRadicado = new CmRadicado();
+            CmSincronizacionEncabezado cmSincronizacionEncabezado = null;
+            CmSincronizacionDetalle cmSincronizacionDetalle = null;
+            List<CmSincronizacionDetalle> listSincronizacionDetalle = new ArrayList<>();
+            Url url = new Url();
+
+            cmRadicado.setEstado_radicado(false);
+            cmRadicado.setRadicado(0); //@Alert Verificar como generar el consecutivo que se guarda.
+            url.auditoriaGuardar(cmRadicado);
+            int idCmRadicado = getCmReintentoGlosaRemoto().insertarRadicado(cmRadicado);
+            BigDecimal valor_documento = BigDecimal.ZERO;
+            BigDecimal valor_operacion = BigDecimal.ZERO;
+
+            if (idCmRadicado != 0) {
+                for (CmGlosaRespuesta cmGlosaRespuesta : listaGlosaRespuesta) {
+                    cmSincronizacionEncabezado = new CmSincronizacionEncabezado();
+                    cmSincronizacionEncabezado.setCmRadicadosId(new CmRadicado(idCmRadicado));
+                    cmSincronizacionEncabezado.setEstado(0);
+                    cmSincronizacionEncabezado.setProveedorNit(cmGlosaRespuesta.getCmFactura().getNit());
+                    cmSincronizacionEncabezado.setNumeroDocumento("" + cmGlosaRespuesta.getCmFactura().getId());
+                    cmSincronizacionEncabezado.setNumeroRadicado("" + cmGlosaRespuesta.getCmFactura().getNumeroRadicado());
+                    cmSincronizacionEncabezado.setRegimen(cmGlosaRespuesta.getCmFactura().getRegimen());
+                    cmSincronizacionEncabezado.setFechaHoraDocumento(cmGlosaRespuesta.getCmFactura().getFechaRadicacion());
+                    cmSincronizacionEncabezado.setFechaHoraProceso(cmGlosaRespuesta.getCmFactura().getFechaPrestacion());
+                    url.auditoriaGuardar(cmSincronizacionEncabezado);
+                    valor_documento = BigDecimal.ZERO;
+
+                    for (CmGlosaRespuestaDetalle cmGlosaRespuestaDetalle : cmGlosaRespuesta.getListaGlosaRespuestaDetalle()) {
+                        for (CmConceptoContable cmConceptoContable : cmGlosaRespuestaDetalle.getCmDetalle().getCmConceptoContableList()) {
+                            cmSincronizacionDetalle = new CmSincronizacionDetalle();
+                            valor_operacion = BigDecimal.ZERO;
+                            cmSincronizacionDetalle.setConsecutivo("0");
+                            cmSincronizacionDetalle.setCodigoMunicipio(cmConceptoContable.getCodigoMunicipio());
+                            cmSincronizacionDetalle.setConceptoContable("" + cmConceptoContable.getIdConcepto());
+                            valor_operacion = cmGlosaRespuestaDetalle.getValorPagadoEps().multiply(cmConceptoContable.getPorcentaje()).divide(BigDecimal.valueOf(100D));
+                            valor_documento = valor_documento.add(valor_operacion);
+                            cmSincronizacionDetalle.setValorOperacion(valor_operacion);
+                            url.auditoriaGuardar(cmSincronizacionDetalle);
+                            listSincronizacionDetalle.add(cmSincronizacionDetalle);
+                        }
+                    }
+
+                    cmSincronizacionEncabezado.setValorDocumento(valor_documento);
+                    int idSincronizacionEncabezado = getCmReintentoGlosaRemoto().insertarEncabezado(cmSincronizacionEncabezado);
+
+                    for (CmSincronizacionDetalle cmSincronizacionDetalle1 : listSincronizacionDetalle) {
+                        cmSincronizacionDetalle1.setCmSincronizacionEncabezadosId(new CmSincronizacionEncabezado(idSincronizacionEncabezado));
+                        getCmReintentoGlosaRemoto().insertDetalle(cmSincronizacionDetalle1);
+                    }
+                }
+            }
+        }
     }
 
 }

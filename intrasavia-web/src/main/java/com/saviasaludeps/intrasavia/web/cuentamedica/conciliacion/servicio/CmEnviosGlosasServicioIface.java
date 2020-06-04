@@ -23,6 +23,18 @@ public interface CmEnviosGlosasServicioIface {
      * Métodopara carhas inicial de variables
      * @param bean 
      */
-    void cargaInial(CmEnviosGlosaBean bean);    
+    void cargaInial(CmEnviosGlosaBean bean);
+    
+    /**
+     * Crea el radicado a partir de una conciliacion
+     * @param cm_conciliaciones_id 
+     */
+    void crearRadicadoXConciliaciones(int cm_conciliaciones_id);
+    
+    /**
+     * Crea el radicado a partir de la factura
+     * @param cm_facturas_id 
+     */
+    void crearRadicadoXFactura(int cm_facturas_id);
     
 }

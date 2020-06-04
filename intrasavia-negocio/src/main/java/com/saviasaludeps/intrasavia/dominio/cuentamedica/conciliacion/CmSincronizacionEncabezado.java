@@ -29,6 +29,13 @@ public class CmSincronizacionEncabezado extends Auditoria {
     private Date fechaHoraCrea;
     private CmRadicado cmRadicadosId;
 
+    public CmSincronizacionEncabezado() {
+    }
+
+    public CmSincronizacionEncabezado(Integer id) {
+        this.id = id;
+    }
+
     public Integer getId() {
         return id;
     }

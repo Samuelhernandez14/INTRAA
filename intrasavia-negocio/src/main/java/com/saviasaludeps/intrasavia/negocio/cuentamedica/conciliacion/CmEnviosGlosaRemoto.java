@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion;
 
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmRadicado;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionEncabezado;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import java.util.List;
@@ -22,5 +23,11 @@ public interface CmEnviosGlosaRemoto {
     int insertarRadicado(CmRadicado obj) throws Exception;
     
     int insertarEncabezado(CmSincronizacionEncabezado obj) throws Exception;
+    
+    int insertDetalle(CmSincronizacionDetalle obj) throws Exception;
+    
+    List<CmGlosaRespuesta> consultarGlosaRespuestasConciliaciones(int cm_conciliaciones_id) throws Exception;
+    
+    List<CmGlosaRespuesta> consultarGlosaRespuestasFacturas(int cm_facturas_id) throws Exception;
     
 }
