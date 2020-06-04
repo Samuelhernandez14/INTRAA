@@ -121,6 +121,7 @@ public class AfiliadosBean extends Url {
 
     private AfiliadosServicioIface afiliadoServicio;
     private AsegAfiliado objeto;
+    private AsegAfiliado objetoAnterior;
     private AsegTraslado objetoTraslado;
 
     private List<AsegRadicadoNovedad> listaRadicados = new ArrayList();
@@ -169,7 +170,7 @@ public class AfiliadosBean extends Url {
     private List<AsegPortabilidad> listaPortabilidadAfiliado;
 
     private Ubicacion ubicacionConsulta;
-    private CntPrestadorSede prestadorSedeConsulta;
+    //private CntPrestadorSede prestadorSedeConsulta; OK
 
     private boolean afiliadoExistente;
     private String mensajeAfiliadoExistente;
@@ -191,15 +192,15 @@ public class AfiliadosBean extends Url {
     private Date fechaNovedad;
     
     //variables edición
-    private int estadoAfiliado;
-    private String regimenAfiliado;
+    //private int estadoAfiliado; ok
+    //private String regimenAfiliado; ok
     private boolean habilitarCategoriaIBC;
-    private int municipioAfiliado;
-    private String primerNombre;
-    private String primerApellido;
-    private Date fechaNacimiento;
-    private int maeTipoDocumento;
-    private String numeroDocumento;
+    //private int municipioAfiliado; ok
+    //private String primerNombre; ok
+    //private String primerApellido; ok
+    //private Date fechaNacimiento; ok
+    //private int maeTipoDocumento; ok
+    //private String numeroDocumento; ok
     private boolean consultarResidencia;
     
     // variables hash
@@ -219,9 +220,10 @@ public class AfiliadosBean extends Url {
     public AfiliadosBean() {
         fechaActual = new Date();
         this.objeto = new AsegAfiliado();
+        this.objetoAnterior = new AsegAfiliado();
         this.objeto.setPrimariaPrestadorSede(new CntPrestadorSede());
         this.objetoTraslado = new AsegTraslado();
-        this.prestadorSedeConsulta = new CntPrestadorSede();
+        //this.prestadorSedeConsulta = new CntPrestadorSede(); OK
         ListaEncuestaAfiliado = new ArrayList<>();
         listaGrupoFamiliarAfiliado = new ArrayList<AsegAfiliado>();
         listaPortabilidadAfiliado = new ArrayList<AsegPortabilidad>();
@@ -507,24 +509,26 @@ public class AfiliadosBean extends Url {
         this.setConsultarResidencia(true);
         getAfiliadosServicio().Accion(this);
         marcarBeneficiario();
-        this.prestadorSedeConsulta = objeto.getPrimariaPrestadorSede();
+        //20202-06-04 copiamos el objeto de edición en un objeto anterior
+        this.objetoAnterior = this.objeto;
+        //this.prestadorSedeConsulta = objeto.getPrimariaPrestadorSede(); OK
         this.setAfiliadoExistente(false);
         this.setAfiliadoCFExistente(false);
         //this.setHabilitarCategoriaIBC(false);
         activarCategoriaIBC();
-        this.setEstadoAfiliado(objeto.getMaeEstadoAfiliacion());
-        this.setRegimenAfiliado(objeto.getRegimen());
+        //this.setEstadoAfiliado(objeto.getMaeEstadoAfiliacion()); OK
+        //this.setRegimenAfiliado(objeto.getRegimen()); OK
         //2020-05-20 se cambia al municipio de residencia
-        if (objeto.getResidenciaUbicacion() != null) {
+        /*if (objeto.getResidenciaUbicacion() != null) {
             this.setMunicipioAfiliado(objeto.getResidenciaUbicacion().getId());
         } else {
             this.setMunicipioAfiliado(0);
-        }
-        this.setPrimerNombre(objeto.getPrimerNombre());
-        this.setPrimerApellido(objeto.getPrimerApellido());
-        this.setFechaNacimiento(objeto.getFechaNacimiento());
-        this.setMaeTipoDocumento(objeto.getMaeTipoDocumento());
-        this.setNumeroDocumento(objeto.getNumeroDocumento());
+        } OK */
+        //this.setPrimerNombre(objeto.getPrimerNombre()); OK
+        //this.setPrimerApellido(objeto.getPrimerApellido()); Ok
+        //this.setFechaNacimiento(objeto.getFechaNacimiento()); OK
+        //this.setMaeTipoDocumento(objeto.getMaeTipoDocumento()); OK
+        //this.setNumeroDocumento(objeto.getNumeroDocumento()); Ok
         cargarListaTipoAfiliado();
         actualizarListaCausaNovedad();
         //RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
@@ -540,14 +544,14 @@ public class AfiliadosBean extends Url {
         super.setAccion(ACCION_MODIFICAR);
         this.objeto.setFechaCambioEstadoEps(this.objeto.getFechaNovedad());
         //si el cambio es una reactivacion ( osea a estado Activo)
-        if (this.getEstadoAfiliado() != this.objeto.getMaeEstadoAfiliacion() &&
+        if (this.objetoAnterior.getMaeEstadoAfiliacion() != this.objeto.getMaeEstadoAfiliacion() &&
                 this.hashEstadosAfiliacion.get(this.objeto.getMaeEstadoAfiliacion()).getValor().equals(ESTADO_AFILIACION_ACTIVO) ) {
             this.objeto.setFechaReactivacion(this.objeto.getFechaNovedad());
             
-        } else if (this.getEstadoAfiliado() != this.objeto.getMaeEstadoAfiliacion() &&
+        } else if (this.objetoAnterior.getMaeEstadoAfiliacion() != this.objeto.getMaeEstadoAfiliacion() &&
                 this.hashEstadosAfiliacion.get(this.objeto.getMaeEstadoAfiliacion()).getValor().equals(ESTADO_AFILIACION_RETIRADO) ) {
             this.objeto.setFechaEgresoEps(this.objeto.getFechaNovedad());
-        } else if (this.getEstadoAfiliado() != this.objeto.getMaeEstadoAfiliacion() &&
+        } else if (this.objetoAnterior.getMaeEstadoAfiliacion() != this.objeto.getMaeEstadoAfiliacion() &&
                 this.hashEstadosAfiliacion.get(this.objeto.getMaeEstadoAfiliacion()).getValor().equals(ESTADO_AFILIACION_FALLECIDO) ) {
             this.objeto.setFechaEgresoEps(this.objeto.getFechaNovedad());
         }
@@ -1390,14 +1394,6 @@ public class AfiliadosBean extends Url {
         this.ubicacionConsulta = ubicacionConsulta;
     }
 
-    public CntPrestadorSede getPrestadorSedeConsulta() {
-        return prestadorSedeConsulta;
-    }
-
-    public void setPrestadorSedeConsulta(CntPrestadorSede prestadorSedeConsulta) {
-        this.prestadorSedeConsulta = prestadorSedeConsulta;
-    }
-
     public List<AsegPortabilidad> getListaPortabilidadAfiliado() {
         return listaPortabilidadAfiliado;
     }
@@ -1901,12 +1897,12 @@ public class AfiliadosBean extends Url {
      */
     public String validarCambioEstadoAfiliado() {
         String mensaje = "";
-        if (this.objeto.getMaeEstadoAfiliacion() != this.getEstadoAfiliado() &&
+        if (this.objeto.getMaeEstadoAfiliacion() != this.objetoAnterior.getMaeEstadoAfiliacion() &&
                 this.objeto.getFechaNovedad() != null &&
                 this.objeto.getMaeCausaNovedad() != 0
                 ) {
             mensaje = "";
-        } else if (this.objeto.getMaeEstadoAfiliacion() != this.getEstadoAfiliado()){
+        } else if (this.objeto.getMaeEstadoAfiliacion() != this.objetoAnterior.getMaeEstadoAfiliacion()){
             mensaje = "Cuando se modifica el estado del afiliado, debe seleccionarse una causa de Novedad y una fecha de Novedad obligatoria.";
         }else {
             mensaje = "";
@@ -1923,13 +1919,13 @@ public class AfiliadosBean extends Url {
         String mensaje = "";
         if (this.objeto.getRegimen() != null &&
                 !this.objeto.getRegimen().trim().equals("") &&
-                !this.objeto.getRegimen().equals(this.getRegimenAfiliado()) &&
+                !this.objeto.getRegimen().equals(this.objetoAnterior.getRegimen()) &&
                 this.objeto.getFechaMovilidad() != null
                 ) {
             mensaje = "";
         } else if (this.objeto.getRegimen() != null &&
                 !this.objeto.getRegimen().trim().equals("") &&
-                !this.objeto.getRegimen().equals(this.getRegimenAfiliado()) ){
+                !this.objeto.getRegimen().equals(this.objetoAnterior.getRegimen()) ){
             mensaje = "Cuando se modifica el régimen del afiliado, la fecha de Movilidad es obligatoria.";
         }else {
             mensaje = "";
@@ -1986,11 +1982,11 @@ public class AfiliadosBean extends Url {
     public String validarCambioMunicipioAfiliado() {
         String mensaje = "";
         if (this.objeto.getResidenciaUbicacion() != null &&
-                this.prestadorSedeConsulta != null &&
-                this.municipioAfiliado != this.objeto.getResidenciaUbicacion().getId()){
+                this.objetoAnterior.getPrimariaPrestadorSede() != null &&
+                this.objetoAnterior.getResidenciaUbicacion().getId() != this.objeto.getResidenciaUbicacion().getId()){
             mensaje = "";
         } else if (this.objeto.getResidenciaUbicacion() != null &&
-                this.municipioAfiliado != this.objeto.getResidenciaUbicacion().getId()) {
+                this.objetoAnterior.getResidenciaUbicacion().getId() != this.objeto.getResidenciaUbicacion().getId()) {
             mensaje = "Si se realiza cambio de Municipio de Residencia, debe seleccionarse una nueva IPS Primaria";
         }
         return mensaje;
@@ -2507,34 +2503,6 @@ public class AfiliadosBean extends Url {
     }
 
     /**
-     * @return the estadoAfiliado
-     */
-    public int getEstadoAfiliado() {
-        return estadoAfiliado;
-    }
-
-    /**
-     * @param estadoAfiliado the estadoAfiliado to set
-     */
-    public void setEstadoAfiliado(int estadoAfiliado) {
-        this.estadoAfiliado = estadoAfiliado;
-    }
-
-    /**
-     * @return the regimenAfiliado
-     */
-    public String getRegimenAfiliado() {
-        return regimenAfiliado;
-    }
-
-    /**
-     * @param regimenAfiliado the regimenAfiliado to set
-     */
-    public void setRegimenAfiliado(String regimenAfiliado) {
-        this.regimenAfiliado = regimenAfiliado;
-    }
-
-    /**
      * @return the habilitarCategoriaIBC
      */
     public boolean isHabilitarCategoriaIBC() {
@@ -2560,90 +2528,6 @@ public class AfiliadosBean extends Url {
      */
     public void setListaEstadosAfiliacionListar(List<Maestro> listaEstadosAfiliacionListar) {
         this.listaEstadosAfiliacionListar = listaEstadosAfiliacionListar;
-    }
-
-    /**
-     * @return the municipioAfiliado
-     */
-    public int getMunicipioAfiliado() {
-        return municipioAfiliado;
-    }
-
-    /**
-     * @param municipioAfiliado the municipioAfiliado to set
-     */
-    public void setMunicipioAfiliado(int municipioAfiliado) {
-        this.municipioAfiliado = municipioAfiliado;
-    }
-
-    /**
-     * @return the primerNombre
-     */
-    public String getPrimerNombre() {
-        return primerNombre;
-    }
-
-    /**
-     * @param primerNombre the primerNombre to set
-     */
-    public void setPrimerNombre(String primerNombre) {
-        this.primerNombre = primerNombre;
-    }
-
-    /**
-     * @return the primerApellido
-     */
-    public String getPrimerApellido() {
-        return primerApellido;
-    }
-
-    /**
-     * @param primerApellido the primerApellido to set
-     */
-    public void setPrimerApellido(String primerApellido) {
-        this.primerApellido = primerApellido;
-    }
-
-    /**
-     * @return the fechaNacimiento
-     */
-    public Date getFechaNacimiento() {
-        return fechaNacimiento;
-    }
-
-    /**
-     * @param fechaNacimiento the fechaNacimiento to set
-     */
-    public void setFechaNacimiento(Date fechaNacimiento) {
-        this.fechaNacimiento = fechaNacimiento;
-    }
-
-    /**
-     * @return the maeTipoDocumento
-     */
-    public int getMaeTipoDocumento() {
-        return maeTipoDocumento;
-    }
-
-    /**
-     * @param maeTipoDocumento the maeTipoDocumento to set
-     */
-    public void setMaeTipoDocumento(int maeTipoDocumento) {
-        this.maeTipoDocumento = maeTipoDocumento;
-    }
-
-    /**
-     * @return the numeroDocumento
-     */
-    public String getNumeroDocumento() {
-        return numeroDocumento;
-    }
-
-    /**
-     * @param numeroDocumento the numeroDocumento to set
-     */
-    public void setNumeroDocumento(String numeroDocumento) {
-        this.numeroDocumento = numeroDocumento;
     }
 
     /**
@@ -2691,8 +2575,18 @@ public class AfiliadosBean extends Url {
         this.paramConsultaHistorial = paramConsultaHistorial;
     }
 
-    public HashMap<Integer, Maestro> getHashTipoDocumento() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    /**
+     * @return the objetoAnterior
+     */
+    public AsegAfiliado getObjetoAnterior() {
+        return objetoAnterior;
+    }
+
+    /**
+     * @param objetoAnterior the objetoAnterior to set
+     */
+    public void setObjetoAnterior(AsegAfiliado objetoAnterior) {
+        this.objetoAnterior = objetoAnterior;
     }
 
 }

@@ -125,7 +125,7 @@ public class AfiliadoValidacion {
 
     public void validarEdicion(AsegAfiliado objeto, AsegAfiliado objetoAnterior) {
         errores = new ArrayList();
-        addError(consultarAfiliadoExistenteEditar(objeto));
+        addError(consultarAfiliadoExistenteEditar(objeto,objetoAnterior));
         addError(validarAfiliadoExistenteDatosBasicosEditar(objeto, objetoAnterior));
         addError(validarEnvioSMS(objeto));
         addError(validarEnvioEmail(objeto));
@@ -703,7 +703,7 @@ public class AfiliadoValidacion {
     private String validarCambioMunicipioAfiliado(AsegAfiliado objeto, AsegAfiliado objetoAnterior) {
         String mensaje = "";
         if (objeto.getResidenciaUbicacion() != null
-                && objetoAnterior.getResidenciaUbicacion().getId() != null
+                && objetoAnterior.getPrimariaPrestadorSede() != null
                 && objetoAnterior.getResidenciaUbicacion().getId() != objeto.getResidenciaUbicacion().getId()) {
             mensaje = "";
         } else if (objeto.getResidenciaUbicacion() != null
@@ -843,23 +843,23 @@ public class AfiliadoValidacion {
         return mensaje;
     }
     
-    public String consultarAfiliadoExistenteEditar(AsegAfiliado objeto) {
+    public String consultarAfiliadoExistenteEditar(AsegAfiliado objeto, AsegAfiliado objetoAnterior) {
         String mensaje = "";
         AsegAfiliado afiliadoResultado = null;
-//        try {
-//            if (objeto.getMaeTipoDocumento() != bean.getMaeTipoDocumento()
-//                    || !objeto.getNumeroDocumento().equals(bean.getNumeroDocumento())) {
-//                afiliadoResultado = getAfiliadoRemoto().consultar(objeto.getMaeTipoDocumento(), objeto.getNumeroDocumento());
-//                if (afiliadoResultado != null
-//                        && afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0) {
-//                    mensaje = "Existe un afiliado registrado con los datos Tipo Documento y Número Documento ingresados";
-//                } else {
-//                    mensaje = "";
-//                }
-//            }
-//        } catch (Exception ex) {
-//            mensaje = "Ocurrió un error consultando afliado Existente. Mensaje: " + ex.getMessage();
-//        }
+        try {
+            if (objeto.getMaeTipoDocumento() != objetoAnterior.getMaeTipoDocumento()
+                    || !objeto.getNumeroDocumento().equals(objetoAnterior.getNumeroDocumento())) {
+                afiliadoResultado = getAfiliadoRemoto().consultar(objeto.getMaeTipoDocumento(), objeto.getNumeroDocumento());
+                if (afiliadoResultado != null
+                        && afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0) {
+                    mensaje = "Existe un afiliado registrado con los datos Tipo Documento y Número Documento ingresados";
+                } else {
+                    mensaje = "";
+                }
+            }
+        } catch (Exception ex) {
+            mensaje = "Ocurrió un error consultando afliado Existente. Mensaje: " + ex.getMessage();
+        }
         return mensaje;
     }
 

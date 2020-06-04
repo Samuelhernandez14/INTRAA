@@ -1669,7 +1669,7 @@
                                     <p:outputLabel value="Sede IPS Primaria a cambiar" for="sedeIpsPrimaria" />
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="sedeIpsPrimaria" label="Sede IPS Primaria" required="false" value="#{afiliadosBean.prestadorSedeConsulta}" converter="cntPrestadorSedesAfiliadoConverter"
+                                    <p:selectOneMenu id="sedeIpsPrimaria" label="Sede IPS Primaria" required="false" value="#{afiliadosBean.objetoAnterior.primariaPrestadorSede}" converter="cntPrestadorSedesAfiliadoConverter"
                                                      effect="fold" editable="fase" style="width: 170px;" >
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaPrestadoresSedes}" var="PRESTADOR_SEDE" itemValue="#{PRESTADOR_SEDE}" itemLabel="#{PRESTADOR_SEDE.nombreSede}" itemDescription="#{PRESTADOR_SEDE.nombreSede}" />

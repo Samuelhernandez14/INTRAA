@@ -273,7 +273,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                 validacion.setHashEstadosAfiliacion(bean.getHashEstadosAfiliacion());
                 validacion.setHashGrupoPoblacional(bean.getHashGrupoPoblacional());
                 validacion.setHashOrigenAfiliado(bean.getHashOrigenAfiliado());
-                validacion.setHashTiposDocumento(bean.getHashTipoDocumento());
+                validacion.setHashTiposDocumento(bean.getHashTiposDocumento());
                 validacion.validarCreacion(bean.getObjeto());
                 bean.addErrores(validacion.getErrores());
 
@@ -414,18 +414,18 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             validacion.setHashEstadosAfiliacion(bean.getHashEstadosAfiliacion());
             validacion.setHashGrupoPoblacional(bean.getHashGrupoPoblacional());
             validacion.setHashOrigenAfiliado(bean.getHashOrigenAfiliado());
-            validacion.setHashTiposDocumento(bean.getHashTipoDocumento());
-            validacion.validarEdicion(bean.getObjeto(), null);
+            validacion.setHashTiposDocumento(bean.getHashTiposDocumento());
+            validacion.validarEdicion(bean.getObjeto(), bean.getObjetoAnterior());
             bean.addErrores(validacion.getErrores());
 
             // validamos el vector de errores asi como lo preguntamos al inicio
             if (!bean.isError()) {
                 //actualizamos el prestadorSede si el objeto de consulta se modificó
-                if (bean.getPrestadorSedeConsulta() != null
-                        && bean.getPrestadorSedeConsulta().getId() != null
-                        && bean.getPrestadorSedeConsulta().getId() != 0
-                        && bean.getPrestadorSedeConsulta().getId() != bean.getObjeto().getPrimariaPrestadorSede().getId()) {
-                    bean.getObjeto().setPrimariaPrestadorSede(bean.getPrestadorSedeConsulta());
+                if (bean.getObjetoAnterior().getPrimariaPrestadorSede() != null
+                        && bean.getObjetoAnterior().getPrimariaPrestadorSede().getId() != null
+                        && bean.getObjetoAnterior().getPrimariaPrestadorSede().getId() != 0
+                        && bean.getObjetoAnterior().getPrimariaPrestadorSede().getId() != bean.getObjeto().getPrimariaPrestadorSede().getId()) {
+                    bean.getObjeto().setPrimariaPrestadorSede(bean.getObjetoAnterior().getPrimariaPrestadorSede());
                 }
 
                 bean.auditoriaModificar(bean.getObjeto());
@@ -833,9 +833,9 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         AsegAfiliado afiliadoConsulta;
         try {
             //validamos que sus datos básicos hayan cambiado para ejecutar la consulta
-            if (!bean.getObjeto().getPrimerApellido().equals(bean.getPrimerApellido())
-                    || !bean.getObjeto().getPrimerNombre().equals(bean.getPrimerNombre())
-                    || !(bean.getObjeto().getFechaNacimiento().compareTo(bean.getFechaNacimiento()) == 0)) {
+            if (!bean.getObjeto().getPrimerApellido().equals(bean.getObjetoAnterior().getPrimerApellido())
+                    || !bean.getObjeto().getPrimerNombre().equals(bean.getObjetoAnterior().getPrimerNombre())
+                    || !(bean.getObjeto().getFechaNacimiento().compareTo(bean.getObjetoAnterior().getFechaNacimiento()) == 0)) {
                 afiliadoConsulta = getAfiliadoRemoto().consultar(bean.getObjeto().getPrimerApellido(), bean.getObjeto().getPrimerNombre(), bean.getObjeto().getFechaNacimiento());
                 if (afiliadoConsulta != null
                         && afiliadoConsulta.getId() != null
@@ -863,8 +863,8 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         String mensaje = "";
         AsegAfiliado afiliadoResultado = null;
         try {
-            if (bean.getObjeto().getMaeTipoDocumento() != bean.getMaeTipoDocumento()
-                    || !bean.getObjeto().getNumeroDocumento().equals(bean.getNumeroDocumento())) {
+            if (bean.getObjeto().getMaeTipoDocumento() != bean.getObjetoAnterior().getMaeTipoDocumento()
+                    || !bean.getObjeto().getNumeroDocumento().equals(bean.getObjetoAnterior().getNumeroDocumento())) {
                 afiliadoResultado = getAfiliadoRemoto().consultar(bean.getObjeto().getMaeTipoDocumento(), bean.getObjeto().getNumeroDocumento());
                 if (afiliadoResultado != null
                         && afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0) {
