@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmRadicado;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmReintento;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionEncabezado;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import java.util.List;
