@@ -60,6 +60,14 @@ public class CmGlosaRespuestaDetalle extends Auditoria {
         this.valorAceptadoIps = valorAceptadoIps;
         this.observacion = observacion;
     }
+    
+    public CmGlosaRespuestaDetalle(Integer id, String documento, CmGlosaRespuesta cmGlosaRespuesta, CmDetalle cmDetalle, BigDecimal valorPagadoEps) {
+        this.id = id;
+        this.documento = documento;
+        this.cmGlosaRespuesta = cmGlosaRespuesta;
+        this.cmDetalle = cmDetalle;
+        this.valorPagadoEps = valorPagadoEps;
+    } 
 
     public Integer getId() {
         return id;

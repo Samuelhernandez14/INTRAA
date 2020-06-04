@@ -21,6 +21,13 @@ public class CmRadicado extends Auditoria {
     private String terminalCrea;
     private Date fechaHoraCrea;
 
+    public CmRadicado() {
+    }
+    
+    public CmRadicado(Integer id) {
+        this.id = id;
+    }
+
     public Integer getId() {
         return id;
     }
