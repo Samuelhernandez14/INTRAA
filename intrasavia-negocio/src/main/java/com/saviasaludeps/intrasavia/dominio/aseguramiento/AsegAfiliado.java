@@ -101,6 +101,9 @@ public class AsegAfiliado extends Auditoria {
     private String direccionDescripcion;
     private String observacionNovedad;
     private Date fechaNovedad;
+    //campos para carga masiva
+    private AsegTraslado asegTraslado;
+    private String errorCarga;
 
     public AsegAfiliado() {
     }
@@ -834,6 +837,34 @@ public class AsegAfiliado extends Auditoria {
      */
     public void setSincronizado(Integer sincronizado) {
         this.sincronizado = sincronizado;
+    }
+
+    /**
+     * @return the asegTraslado
+     */
+    public AsegTraslado getAsegTraslado() {
+        return asegTraslado;
+    }
+
+    /**
+     * @param asegTraslado the asegTraslado to set
+     */
+    public void setAsegTraslado(AsegTraslado asegTraslado) {
+        this.asegTraslado = asegTraslado;
+    }
+
+    /**
+     * @return the errorCarga
+     */
+    public String getErrorCarga() {
+        return errorCarga;
+    }
+
+    /**
+     * @param errorCarga the errorCarga to set
+     */
+    public void setErrorCarga(String errorCarga) {
+        this.errorCarga = errorCarga;
     }
 
 }

@@ -82,4 +82,12 @@ public interface PrestadoresRemoto {
      */
     public HashMap<String, CntPrestadorSede> consultarHashSedesPorId(String divipola) throws Exception;
     
+    
+    /**
+     * Método para consultar un registro de CntPrestadorSede por codigo habilitacion Sede
+     * @param id
+     * @return (ReConciliacionRecobros) cargado
+     * @throws java.lang.Exception
+     */
+    CntPrestadorSede consultarSedePorCodigoHabilitacion(String codigo) throws Exception;
 }
