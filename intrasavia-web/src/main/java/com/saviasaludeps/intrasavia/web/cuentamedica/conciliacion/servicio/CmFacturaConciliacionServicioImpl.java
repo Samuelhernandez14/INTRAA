@@ -13,6 +13,7 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRes
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CntPrestador;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmConciliacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmDetalleRemoto;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmEnviosGlosaRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaConciliacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRespuestaDetalleRemoto;
@@ -257,6 +258,8 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                         }
                     }
                 }
+                CmEnviosGlosasServicioImpl enviosGlosasServicioImpl = new CmEnviosGlosasServicioImpl();
+                enviosGlosasServicioImpl.crearRadicadoXConciliaciones(idConciliacion);
                 bean.addMensaje(" Se ha creado la respuesta conciliación de manera exitosa de id " + idConciliacion);
             
         } catch (Exception e) {
@@ -353,7 +356,8 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
 
                 //actualiza: valor pendente actual factura - valor pagado respuesta
                 actualizarValorPendienteActualFactura(factura, respuesta, bean);
-
+                CmEnviosGlosasServicioImpl enviosGlosasServicioImpl = new CmEnviosGlosasServicioImpl();
+                enviosGlosasServicioImpl.crearRadicadoXFactura(factura.getId());
                 bean.addMensaje(" Se creo la respuesta conciliación de manera exitosa con id " + idRespuesta);
             
         } catch (Exception e) {
