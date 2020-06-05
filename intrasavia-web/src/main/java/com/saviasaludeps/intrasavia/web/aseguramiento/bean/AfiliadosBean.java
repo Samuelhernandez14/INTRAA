@@ -2421,10 +2421,10 @@ public class AfiliadosBean extends Url {
         this.listaReporte016 = listaReporte016;
     }
 
-    public StreamedContent generarReporte016(String id) {
+    public StreamedContent generarReporte016() {
         StreamedContent streamedContent2 = null;
         try {
-            getReporte().setId(id);
+            getReporte().setId(""+this.getObjeto().getId());
             super.setAccion(ACCION_ADICIONAL_3);
             getAfiliadosServicio().Accion(this);
             if(getReporte().getId() != null && getReporte().getStrDocumento() != null){
@@ -2470,11 +2470,11 @@ public class AfiliadosBean extends Url {
     }
     
     
-    public StreamedContent generarReporteFormularioAfiliciacion(String id) {
+    public StreamedContent generarReporteFormularioAfiliciacion() {
         StreamedContent streamedContent2 = null;
         try {
             reporteAfiliacion = new ReporteAfiliacion();
-            getReporteAfiliacion().setId(id);
+            getReporteAfiliacion().setId(""+this.getObjeto().getId());
             listaReporteAfiliacion = new ArrayList();
             super.setAccion(ACCION_ADICIONAL_4);
             getAfiliadosServicio().Accion(this);
@@ -2573,6 +2573,13 @@ public class AfiliadosBean extends Url {
      */
     public void setParamConsultaHistorial(ParamConsulta paramConsultaHistorial) {
         this.paramConsultaHistorial = paramConsultaHistorial;
+    }
+    
+    public void verReportes(int _id) {
+        getObjeto().setId(_id);
+        RequestContext.getCurrentInstance().update("frmCrearReporte");
+        RequestContext.getCurrentInstance().execute("PF('dialogoCrearReporte').show()");
+        procesoFinal();
     }
 
     /**
