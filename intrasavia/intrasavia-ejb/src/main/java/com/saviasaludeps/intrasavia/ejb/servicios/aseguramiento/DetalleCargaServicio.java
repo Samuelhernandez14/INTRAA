@@ -137,6 +137,28 @@ public class DetalleCargaServicio extends GenericoServicio implements DetalleCar
         }
         return per;
     }
+    
+    @Override
+    public List<AsegDetalleCarga> consultarPorRadicado(int radicado) throws java.lang.Exception {
+        List<AsegDetalleCarga> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM AsegDetalleCargas p"
+                    + " WHERE p.asegCargasId.id = " + radicado
+                    + " ORDER BY p.id ASC";
+            List<AsegDetalleCargas> list = getEntityManager().createQuery(strQuery)
+                    .getResultList();
+            for (AsegDetalleCargas per : list) {
+                listResult.add(castEntidadNegocioLargo(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
 
     @Override
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws java.lang.Exception {
@@ -147,5 +169,7 @@ public class DetalleCargaServicio extends GenericoServicio implements DetalleCar
     public List<AsegDetalleCarga> consultarLista(ParamConsulta paramConsulta) throws java.lang.Exception {
         throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
+
+
    
 }

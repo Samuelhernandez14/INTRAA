@@ -65,4 +65,11 @@ public interface DetalleCargaRemoto {
      */
     List<AsegDetalleCarga> consultarTodos() throws Exception;
     
+    /**
+     * Consultar todas las AsegDetalleCarga
+     * @return
+     * @throws Exception 
+     */
+    List<AsegDetalleCarga> consultarPorRadicado(int radicado) throws Exception;
+    
 }

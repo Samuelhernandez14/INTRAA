@@ -5,32 +5,37 @@
  */
 package com.saviasaludeps.intrasavia.web.aseguramiento.bean;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegCarga;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegDetalleCarga;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.CargaMasivaServicioIface;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.CargaMasivaServicioImpl;
-import com.saviasaludeps.intrasavia.web.utilidades.Direccion;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import java.io.File;
-import java.io.FileReader;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.stream.Stream;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JRParameter;
+import net.sf.jasperreports.engine.JasperRunManager;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.io.FilenameUtils;
 import org.primefaces.context.RequestContext;
 import org.primefaces.event.FileUploadEvent;
+import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
+import org.primefaces.model.StreamedContent;
 import org.primefaces.model.UploadedFile;
 
 @ManagedBean
@@ -41,11 +46,13 @@ public class CargaMasivaBean extends Url {
     private AsegCarga objeto;
     private List<AsegCarga> registros;
     private LazyDataModel<AsegCarga> lazyCargaMasiva;
+    
+    private List<AsegDetalleCarga> listaDetalleCarga;
 
     public final static int ESTADO_PENDIENTE = 1;
-    public final static int ESTADO_EN_PROCESO = 1;
-    public final static int ESTADO_PROCESADO = 1;
-    public final static int ESTADO_RECHAZADO = 1;
+    public final static int ESTADO_EN_PROCESO = 2;
+    public final static int ESTADO_PROCESADO = 3;
+    public final static int ESTADO_RECHAZADO = 4;
     
     public final static int TIPO_ARCHIVO_AFILIADOS = 1;
     public final static int TIPO_ARCHIVO_NOVEDADES = 2;
@@ -264,6 +271,65 @@ public class CargaMasivaBean extends Url {
         } catch (IOException ex) {
             Logger.getLogger(CargaMasivaBean.class.getName()).log(Level.SEVERE, null, ex);
         }
+    }
+    
+    public boolean validarEstadoCarga(int estado) {
+        boolean deshabilitar = true;
+        if (estado == ESTADO_PROCESADO || estado == ESTADO_RECHAZADO) {
+            deshabilitar = false;
+        }
+        return deshabilitar;
+    }
+    
+    public StreamedContent generarArchivoResultados(int id) {
+        StreamedContent streamedContent2 = null;
+        int indiceExtension;
+        String extension;
+        String nombre;
+        String texto = "" ;
+        try {
+            listaDetalleCarga = new ArrayList<>();
+            getObjeto().setId(id);
+            super.setAccion(ACCION_ADICIONAL_1);
+            getCargaMasivaServicio().Accion(this);
+            if(getListaDetalleCarga().size() > 0){
+                //Stream streamDetalle = this.listaDetalleCarga.stream();
+                for (AsegDetalleCarga dc: this.listaDetalleCarga) {
+                    texto = texto + dc.toString();
+                }
+                // construimos el nombre del archivo
+                indiceExtension = this.objeto.getArchivo().lastIndexOf(".");
+                extension = this.objeto.getArchivo().substring(indiceExtension, this.objeto.getArchivo().length());
+                nombre = this.objeto.getArchivo().substring(0, indiceExtension) + "_" + this.objeto.getId() + extension;
+                //debemos generar la cadena de bytes a partir de los registros en la lista
+                byte[] bytes = texto.getBytes();
+                //byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, beanColDataSource);
+                InputStream stream = new ByteArrayInputStream(bytes);
+                stream.mark(0); //remember to this position!
+                streamedContent2 = new DefaultStreamedContent(stream, "application/txt", nombre );
+            }else{
+                addError("No se encontraron datos para generar el archivo");
+                generarMensajes();
+            }
+        } catch (Exception ex) {
+            streamedContent2 = null;
+            System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
+        }
+        return streamedContent2;
+    }
+
+    /**
+     * @return the listaDetalleCarga
+     */
+    public List<AsegDetalleCarga> getListaDetalleCarga() {
+        return listaDetalleCarga;
+    }
+
+    /**
+     * @param listaDetalleCarga the listaDetalleCarga to set
+     */
+    public void setListaDetalleCarga(List<AsegDetalleCarga> listaDetalleCarga) {
+        this.listaDetalleCarga = listaDetalleCarga;
     }
 
 }

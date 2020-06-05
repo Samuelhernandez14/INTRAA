@@ -29,7 +29,7 @@
                     </f:facet>
                     <f:facet name="right">
                         <p:commandButton rendered="#{cargaMasivaBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{cargaMasivaBean.refrescar}" icon="ui-icon-refresh"/>
-                        <p:commandButton rendered="#{cargaMasivaBean.accionCrear}" title="Crear Adjunto" ajax="false" actionListener="#{cargaMasivaBean.crear}" icon="ui-icon-document"/>
+                        <p:commandButton rendered="#{cargaMasivaBean.accionCrear}" title="Crear Adjunto" ajax="false" actionListener="#{cargaMasivaBean.crear}" icon="ui-icon-circle-arrow-n"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{cargaMasivaBean.lazyCargaMasiva}" paginator="true" rows="#{cargaMasivaBean.tamanoPagina}" 
@@ -47,7 +47,9 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{cargaMasivaBean.accionVer}" title="Descargar" actionListener="#{cargaMasivaBean.ver(obj.id)}" icon="ui-icon-circle-arrow-s"/>
+                        <p:commandButton rendered="#{cargaMasivaBean.accionAdicional1}" title="Descargar" disabled="#{cargaMasivaBean.validarEstadoCarga(obj.estado)}" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-circle-arrow-s">
+                            <p:fileDownload value="#{cargaMasivaBean.generarArchivoResultados(obj.id)}" />
+                        </p:commandButton>
                     </p:column>
 
                     <p:column headerText="Id Carga" sortBy="#{obj.id}" filterBy="#{obj.id}">

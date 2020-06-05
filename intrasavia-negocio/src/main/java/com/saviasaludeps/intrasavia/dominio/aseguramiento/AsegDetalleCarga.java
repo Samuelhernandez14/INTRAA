@@ -77,7 +77,7 @@ public class AsegDetalleCarga extends Auditoria {
 
     @Override
     public String toString() {
-        return "com.saviasaludeps.intrasavia.ejb.entidades.AsegDetalleCargas[ id=" + id + " ]";
+        return id + "," + data.toString() + "," + estado + "," + detalleFallo + "," + fechaHoraProceso.toString() + "\n";
     }
 
     /**

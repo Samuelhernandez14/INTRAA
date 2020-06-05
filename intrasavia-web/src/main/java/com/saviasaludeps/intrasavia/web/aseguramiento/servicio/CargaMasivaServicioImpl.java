@@ -5,9 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.aseguramiento.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegCarga;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
@@ -16,18 +14,15 @@ import com.saviasaludeps.intrasavia.web.aseguramiento.bean.CargaMasivaBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AsegUbicacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.CargaRemoto;
+import com.saviasaludeps.intrasavia.negocio.aseguramiento.DetalleCargaRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
 import java.io.*;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
-import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -49,6 +44,10 @@ public class CargaMasivaServicioImpl extends AccionesBO implements CargaMasivaSe
     
     private CargaRemoto getCargaRemoto() throws Exception {
         return (CargaRemoto) RemotoEJB.getEJBRemoto(("CargaServicio"), CargaRemoto.class.getName());
+    }
+    
+    private DetalleCargaRemoto getDetalleCargaRemoto() throws Exception {
+        return (DetalleCargaRemoto) RemotoEJB.getEJBRemoto(("DetalleCargaServicio"), DetalleCargaRemoto.class.getName());
     }
 
     private AsegUbicacionRemoto getUbicacionRemoto() throws Exception {
@@ -89,6 +88,7 @@ public class CargaMasivaServicioImpl extends AccionesBO implements CargaMasivaSe
                     borrar(bean);
                     break;
                 case Url.ACCION_ADICIONAL_1:
+                    cargarListaDetalleCarga(bean);
                     break;
                 case Url.ACCION_ADICIONAL_3:
                     break;
@@ -313,5 +313,14 @@ public class CargaMasivaServicioImpl extends AccionesBO implements CargaMasivaSe
             Logger.getLogger(CargaMasivaServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
         }
         return mensaje;
+    }
+
+    private void cargarListaDetalleCarga(CargaMasivaBean bean) {
+        try {
+            bean.setObjeto(getCargaRemoto().consultar(bean.getObjeto().getId()));
+            bean.setListaDetalleCarga(getDetalleCargaRemoto().consultarPorRadicado(bean.getObjeto().getId()));
+        } catch (Exception ex) {
+            Logger.getLogger(CargaMasivaServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+        }
     }
 }
