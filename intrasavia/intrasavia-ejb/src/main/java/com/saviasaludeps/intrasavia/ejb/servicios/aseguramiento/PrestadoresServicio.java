@@ -362,4 +362,28 @@ public class PrestadoresServicio extends GenericoServicio implements Prestadores
         return per;
     }
 
+    @Override
+    public CntPrestadorSede consultarSedePorCodigoHabilitacion(String codigo) throws java.lang.Exception {
+        CntPrestadorSede result = null;
+        int i = 0;
+        try {
+            String strQuery = "FROM CntPrestadorSedes p "
+                 + "WHERE p.codigoHabilitacionSede = '" + codigo + "' "
+                 + "AND p.estadoSede = '1' "
+                 + "AND p.nivelAtencion = 1"
+                 + "ORDER BY p.id ";
+            List<CntPrestadorSedes> list = getEntityManager().createQuery(strQuery).getResultList();
+            for (CntPrestadorSedes per : list) {
+                result =castPrestadorSedesEntidadNegocio(per);
+            }
+        } catch (NoResultException e) {
+            result = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return result;
+    }
+
 }

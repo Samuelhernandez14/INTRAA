@@ -309,6 +309,8 @@ public class CargaMasivaServicioImpl extends AccionesBO implements CargaMasivaSe
                 }
                 i++;
             }
+            // copiamos la cantidad de registros en el objeto de carga
+            bean.getObjeto().setRegistros(i++);
         } catch (IOException  ex) {
             Logger.getLogger(CargaMasivaServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
         }
