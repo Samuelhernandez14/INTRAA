@@ -77,7 +77,7 @@ public class AsegDetalleCarga extends Auditoria {
 
     @Override
     public String toString() {
-        return id + "," + data.toString() + "," + estado + "," + detalleFallo + "," + fechaHoraProceso.toString() + "\n";
+        return id + "," + (new String(data)) + "," + estado + "," + detalleFallo + "," + fechaHoraProceso.toString() + "\n";
     }
 
     /**

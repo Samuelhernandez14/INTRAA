@@ -102,6 +102,8 @@ public class AfiliadoValidacion {
 
     public void validarCreacion(AsegAfiliado objeto) {
         errores = new ArrayList();
+        // SE INCLUYE VALIDACION AFILIADO EXISTENTE - CARGA MASIVA
+        consultarAfiliadoExistenteCrear(objeto);
         addError(validarEnvioSMS(objeto));
         addError(validarEnvioEmail(objeto));
         addError(validarFechaAfiliacionEPS(objeto));
@@ -857,6 +859,23 @@ public class AfiliadoValidacion {
                     mensaje = "";
                 }
             }
+        } catch (Exception ex) {
+            mensaje = "Ocurrió un error consultando afliado Existente. Mensaje: " + ex.getMessage();
+        }
+        return mensaje;
+    }
+    
+    public String consultarAfiliadoExistenteCrear(AsegAfiliado objeto) {
+        String mensaje;
+        AsegAfiliado afiliadoResultado;
+        try {
+                afiliadoResultado = getAfiliadoRemoto().consultar(objeto.getMaeTipoDocumento(), objeto.getNumeroDocumento());
+                if (afiliadoResultado != null
+                        && afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0) {
+                    mensaje = "Existe un afiliado registrado con los datos Tipo Documento y Número Documento ingresados";
+                } else {
+                    mensaje = "";
+                }
         } catch (Exception ex) {
             mensaje = "Ocurrió un error consultando afliado Existente. Mensaje: " + ex.getMessage();
         }

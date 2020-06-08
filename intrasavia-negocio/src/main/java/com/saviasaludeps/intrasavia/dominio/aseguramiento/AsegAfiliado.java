@@ -104,6 +104,7 @@ public class AsegAfiliado extends Auditoria {
     //campos para carga masiva
     private AsegTraslado asegTraslado;
     private String errorCarga;
+    private String registroArchivo;
 
     public AsegAfiliado() {
     }
@@ -865,6 +866,20 @@ public class AsegAfiliado extends Auditoria {
      */
     public void setErrorCarga(String errorCarga) {
         this.errorCarga = errorCarga;
+    }
+
+    /**
+     * @return the registroArchivo
+     */
+    public String getRegistroArchivo() {
+        return registroArchivo;
+    }
+
+    /**
+     * @param registroArchivo the registroArchivo to set
+     */
+    public void setRegistroArchivo(String registroArchivo) {
+        this.registroArchivo = registroArchivo;
     }
 
 }

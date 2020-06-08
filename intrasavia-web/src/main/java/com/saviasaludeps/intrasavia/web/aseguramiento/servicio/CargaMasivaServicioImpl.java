@@ -18,6 +18,7 @@ import java.util.List;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AsegUbicacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.CargaRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.DetalleCargaRemoto;
+import com.saviasaludeps.intrasavia.web.aseguramiento.utilidades.CargaMasivaHilo;
 import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
 import java.io.*;
 import java.io.File;
@@ -139,6 +140,7 @@ public class CargaMasivaServicioImpl extends AccionesBO implements CargaMasivaSe
             SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
             Date fecha = new Date();
             PropApl propiedades = new PropApl();
+            CargaMasivaHilo cargaMasivaHilo;
             // reemplazar la ruta de aseguramiento por la ruta del archivo de carga masiva
             String ruta = propiedades.get(PropApl.RUTA_ASEGURAMIENTO);
             // validamos si el archivo cargado es correcto
@@ -154,7 +156,7 @@ public class CargaMasivaServicioImpl extends AccionesBO implements CargaMasivaSe
                 // generamos el nombre de archivo
                 bean.getObjeto().setArchivo(nombre + "_" + sdf.format(fecha) + extension);
                 // guardamos el estado
-                bean.getObjeto().setEstado(CargaMasivaBean.ESTADO_EN_PROCESO);
+                bean.getObjeto().setEstado(CargaMasivaBean.ESTADO_EN_COLA);
                 // guardamos la fecha
                 bean.getObjeto().setFechaHoraInicio(fecha);
                 //guardamos el archivo en la ruta
@@ -166,6 +168,11 @@ public class CargaMasivaServicioImpl extends AccionesBO implements CargaMasivaSe
                 bean.getObjeto().setId(id);
                 bean.addMensaje("El archivo " + bean.getObjeto().getNombre() + " se cargó con exito, con número de radicado " + bean.getObjeto().getId());
                 // aca se llama al proceso que ejecutará el hilo
+                if (id != 0) {
+                    cargaMasivaHilo = new CargaMasivaHilo(bean.getObjeto().getTipo(), bean.getObjeto());
+                    cargaMasivaHilo.start();
+                    //el procesamiento del archivo se realiza en el hilo, y se actualiza solo.
+                }
             } else {
                 bean.addError("Error en formato del archivo: " + mensaje);
             }

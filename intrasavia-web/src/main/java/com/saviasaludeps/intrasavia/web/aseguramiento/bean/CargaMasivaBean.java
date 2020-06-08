@@ -15,20 +15,13 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import java.util.stream.Stream;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import net.sf.jasperreports.engine.JRException;
-import net.sf.jasperreports.engine.JRParameter;
-import net.sf.jasperreports.engine.JasperRunManager;
-import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.io.FilenameUtils;
 import org.primefaces.context.RequestContext;
 import org.primefaces.event.FileUploadEvent;
@@ -49,10 +42,9 @@ public class CargaMasivaBean extends Url {
     
     private List<AsegDetalleCarga> listaDetalleCarga;
 
-    public final static int ESTADO_PENDIENTE = 1;
-    public final static int ESTADO_EN_PROCESO = 2;
-    public final static int ESTADO_PROCESADO = 3;
-    public final static int ESTADO_RECHAZADO = 4;
+    public final static int ESTADO_EN_COLA = 0;
+    public final static int ESTADO_PROCESANDO = 1;
+    public final static int ESTADO_PROCESADO = 2;
     
     public final static int TIPO_ARCHIVO_AFILIADOS = 1;
     public final static int TIPO_ARCHIVO_NOVEDADES = 2;
@@ -241,17 +233,14 @@ public class CargaMasivaBean extends Url {
     public String getEstado(int tipo) {
         String descripcion;
         switch(tipo) {
-            case 1:
+            case ESTADO_EN_COLA:
                 descripcion = "Pendiente";
             break;
-            case 2:
+            case ESTADO_PROCESANDO:
                 descripcion = "En proceso";
             break;
-            case 3:
+            case ESTADO_PROCESADO:
                 descripcion = "Procesado";
-            break;
-            case 4:
-                descripcion = "Rechazado";
             break;
             default:
                 descripcion = "";
@@ -275,7 +264,7 @@ public class CargaMasivaBean extends Url {
     
     public boolean validarEstadoCarga(int estado) {
         boolean deshabilitar = true;
-        if (estado == ESTADO_PROCESADO || estado == ESTADO_RECHAZADO) {
+        if (estado == ESTADO_PROCESADO) {
             deshabilitar = false;
         }
         return deshabilitar;
