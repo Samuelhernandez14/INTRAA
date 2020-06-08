@@ -12,7 +12,8 @@ import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
  * @author Jaime Andres Olarte
  */
 public class HabilitarContrato extends Auditoria {
-    private String numeroContrato; 
+
+    private String numeroContrato;
 
     public String getNumeroContrato() {
         return numeroContrato;
@@ -20,6 +21,10 @@ public class HabilitarContrato extends Auditoria {
 
     public void setNumeroContrato(String numeroContrato) {
         this.numeroContrato = numeroContrato;
-    }    
-    
+    }
+
+    @Override
+    public String toString() {
+        return "db_savia.intercambio.fn_habilitar_contrato{" + "numeroContrato=" + numeroContrato + '}';
+    }
 }

@@ -34,7 +34,7 @@ public class Diagnostico extends Auditoria {
     public void setId(Integer id) {
         this.id = id;
     }
-    
+
     public Integer getCapitulo() {
         return capitulo;
     }
@@ -138,7 +138,11 @@ public class Diagnostico extends Auditoria {
     public void setOncologico(boolean oncologico) {
         this.oncologico = oncologico;
     }
-    
-    
+
+    @Override
+    public String toString() {
+        return "db_savia.intercambio.fn_actualizacion_diagnosticos{" + "capitulo=" + capitulo + ", nombreCapitulo=" + nombreCapitulo + ", codigoCIE3=" + codigoCIE3 + ", descripcionCIE3=" + descripcionCIE3 + ", codigoCIE4=" + codigoCIE4 + ", descripcionCIE4=" + descripcionCIE4 + ", sexo=" + sexo + ", edadInferior=" + edadInferior + ", edadSuperior=" + edadSuperior + ", altoCosto=" + altoCosto + ", altoCostoString=" + altoCostoString + ", saludOral=" + saludOral + ", oncologico=" + oncologico + '}';
+
+    }
     
 }

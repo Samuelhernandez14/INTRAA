@@ -155,8 +155,8 @@
 
                     <p:selectOneMenu id="somTopGen" widgetVar="somTopGen" 
                                      value="#{tecnologiaBean.objeto.topePeriodo}" >
-                        <p:ajax event="change" oncomplete="cambiarObligatorio('somTopGen','lblMaxTope,lblEdadInf,lblEdadSup,lblGenero');
-                                quitarEstilos('lblMaxTope,ipnMaxTope,lblEdadInf,txtEdadInf,lblEdadSup,txtEdadSup,lblGenero,somGenero');"/>
+                        <p:ajax event="change" oncomplete="cambiarObligatorio('somTopGen','lblMaxTope');
+                                quitarEstilos('lblMaxTope,ipnMaxTope');"/>
                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                         <f:selectItem itemLabel="Día" itemValue="D"/>
                         <f:selectItem itemLabel="Mes" itemValue="M"/>
@@ -235,7 +235,7 @@
                 <div align="center">
                     <p:commandButton value="Guardar" action="#{tecnologiaBean.editar()}" update=":frmTecnologias"
                                      oncomplete="cambiarObligatorio('somComplejidad,somAmbito','lblCodSer');
-                                     cambiarObligatorio('somTopGen','lblEdadInf,lblEdadSup,lblGenero,lblMaxTope');"/>
+                                     cambiarObligatorio('somTopGen','lblMaxTope');"/>
                     <p:spacer width="10" height="0"/>
                     <p:commandButton value="Cancelar"
                                      immediate="true">

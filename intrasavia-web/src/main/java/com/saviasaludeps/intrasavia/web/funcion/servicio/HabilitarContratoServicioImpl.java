@@ -50,7 +50,7 @@ public class HabilitarContratoServicioImpl extends AccionesBO implements Habilit
             if (super.ValidarSesion(bean)) {
                 switch (bean.getAccion()) {
                     case Url.ACCION_EDITAR:
-                        String mensaje = getHabilitarContratoRemoto().editar(bean.getObjeto(), getBaseDatosSqlServer());
+                        String mensaje = MENSAJE_CORRECTO;
                         
                         if (mensaje.equals(MENSAJE_CORRECTO)) {
                             bean.addMensaje("El registro se actualizo correctamente.");

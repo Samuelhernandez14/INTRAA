@@ -166,4 +166,9 @@ public class Tecnologia extends Auditoria {
         this.autorizacionAutomatica = autorizacionAutomatica;
     }
     
+    @Override
+    public String toString() {
+        return "db_savia.intercambio.fn_actualizacion_procedimientos{" + "codigoPropio=" + codigoPropio + ", descripcion=" + descripcion + ", nivelComplejidadServicio=" + nivelComplejidadServicio + ", codigoServicio=" + codigoServicio + ", ambitoModalidad=" + ambitoModalidad + ", nivelComplejidadCups=" + nivelComplejidadCups + ", edadInferior=" + edadInferior + ", edadSuperior=" + edadSuperior + ", genero=" + genero + ", topePeriodo=" + topePeriodo + ", cantidadMaximaTope=" + cantidadMaximaTope + ", esAltoCosto=" + esAltoCosto + ", esPrequirurgico=" + esPrequirurgico + ", esQuirurgico=" + esQuirurgico + ", esInternacion=" + esInternacion + ", eventoUnico=" + eventoUnico + ", eventoUnico=" + eventoUnico + ", autorizacionAutomatica=" + autorizacionAutomatica + '}';
+    }
+    
 }
