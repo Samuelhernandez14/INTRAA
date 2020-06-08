@@ -93,6 +93,7 @@ public class TecnologiaServicio extends GenericoServicio implements TecnologiaLo
             } else {
                 sql.append("''");
                 sql.append(tecnologia.getEdadInferior());
+                sql.append(tecnologia.getEdadDadaInf());
                 sql.append("''");
             }
             sql.append(",");
@@ -101,6 +102,7 @@ public class TecnologiaServicio extends GenericoServicio implements TecnologiaLo
             } else {
                 sql.append("''");
                 sql.append(tecnologia.getEdadSuperior());
+                sql.append(tecnologia.getEdadDadaSup());
                 sql.append("''");
             }
             sql.append(",");

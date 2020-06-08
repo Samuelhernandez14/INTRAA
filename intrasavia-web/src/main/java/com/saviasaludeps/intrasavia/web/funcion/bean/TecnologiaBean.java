@@ -81,6 +81,22 @@ public class TecnologiaBean extends Url implements Serializable {
                 RequestContext.getCurrentInstance().execute("cambiarEstilo('lblMaxTope','ipnMaxTope',true);");
             }
         }
+        
+        if(this.objeto.getEdadInferior() != null && this.objeto.getEdadInferior() != 0) {
+            if (this.objeto.getEdadDadaInf() == null || this.objeto.getEdadDadaInf().trim().isEmpty()) {
+                addError("El campo 'edad dada en' es obligatorio");
+                validado = false;
+                RequestContext.getCurrentInstance().execute("cambiarEstilo('lblEdadDadaInf','somEdadDadaInf',true);");
+            }
+        }
+        
+        if(this.objeto.getEdadSuperior()!= null && this.objeto.getEdadSuperior() != 0) {
+            if (this.objeto.getEdadDadaSup()== null || this.objeto.getEdadDadaSup().trim().isEmpty()) {
+                addError("El campo 'edad dada en' es obligatorio");
+                validado = false;
+                RequestContext.getCurrentInstance().execute("cambiarEstilo('lblEdadDadaSup','somEdadDadaSup',true);");
+            }
+        }
 
         if (!validado) {
             generarMensajes();

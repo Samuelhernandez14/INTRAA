@@ -19,7 +19,9 @@ public class Tecnologia extends Auditoria {
     private String ambitoModalidad;
     private Integer nivelComplejidadCups;
     private Integer edadInferior;
+    private String edadDadaInf;
     private Integer edadSuperior;
+    private String edadDadaSup;
     private String genero;
     private String topePeriodo;
     private Integer cantidadMaximaTope;
@@ -165,10 +167,26 @@ public class Tecnologia extends Auditoria {
     public void setAutorizacionAutomatica(String autorizacionAutomatica) {
         this.autorizacionAutomatica = autorizacionAutomatica;
     }
+
+    public String getEdadDadaInf() {
+        return edadDadaInf;
+    }
+
+    public void setEdadDadaInf(String edadDadaInf) {
+        this.edadDadaInf = edadDadaInf;
+    }
+
+    public String getEdadDadaSup() {
+        return edadDadaSup;
+    }
+
+    public void setEdadDadaSup(String edadDadaSup) {
+        this.edadDadaSup = edadDadaSup;
+    }    
     
     @Override
     public String toString() {
-        return "db_savia.intercambio.fn_actualizacion_procedimientos{" + "codigoPropio=" + codigoPropio + ", descripcion=" + descripcion + ", nivelComplejidadServicio=" + nivelComplejidadServicio + ", codigoServicio=" + codigoServicio + ", ambitoModalidad=" + ambitoModalidad + ", nivelComplejidadCups=" + nivelComplejidadCups + ", edadInferior=" + edadInferior + ", edadSuperior=" + edadSuperior + ", genero=" + genero + ", topePeriodo=" + topePeriodo + ", cantidadMaximaTope=" + cantidadMaximaTope + ", esAltoCosto=" + esAltoCosto + ", esPrequirurgico=" + esPrequirurgico + ", esQuirurgico=" + esQuirurgico + ", esInternacion=" + esInternacion + ", eventoUnico=" + eventoUnico + ", eventoUnico=" + eventoUnico + ", autorizacionAutomatica=" + autorizacionAutomatica + '}';
+        return "db_savia.intercambio.fn_actualizacion_procedimientos{" + "codigoPropio=" + codigoPropio + ", descripcion=" + descripcion + ", nivelComplejidadServicio=" + nivelComplejidadServicio + ", codigoServicio=" + codigoServicio + ", ambitoModalidad=" + ambitoModalidad + ", nivelComplejidadCups=" + nivelComplejidadCups + ", edadInferior=" + edadInferior + ", edadDadaInf=" + edadDadaInf + ", edadSuperior=" + edadSuperior + ", edadDadaSup=" + edadDadaSup + ", genero=" + genero + ", topePeriodo=" + topePeriodo + ", cantidadMaximaTope=" + cantidadMaximaTope + ", esAltoCosto=" + esAltoCosto + ", esPrequirurgico=" + esPrequirurgico + ", esQuirurgico=" + esQuirurgico + ", esInternacion=" + esInternacion + ", eventoUnico=" + eventoUnico + ", eventoUnico=" + eventoUnico + ", autorizacionAutomatica=" + autorizacionAutomatica + '}';
     }
     
 }
