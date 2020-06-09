@@ -274,6 +274,8 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                 validacion.setHashGrupoPoblacional(bean.getHashGrupoPoblacional());
                 validacion.setHashOrigenAfiliado(bean.getHashOrigenAfiliado());
                 validacion.setHashTiposDocumento(bean.getHashTiposDocumento());
+                //2020-06-08 Se adiciona almacenamiento de objeto de traslado al objeto de afiliado.
+                bean.getObjeto().setAsegTraslado(bean.getObjetoTraslado());
                 validacion.validarCreacion(bean.getObjeto());
                 bean.addErrores(validacion.getErrores());
 

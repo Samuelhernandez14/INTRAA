@@ -129,7 +129,12 @@ public class DetalleCargaServicio extends GenericoServicio implements DetalleCar
         per.setId(obj.getId());
         per.setData(obj.getData());
         per.setEstado(obj.getEstado());
-        per.setDetalleFallo(obj.getDetalleFallo());
+        //cambiar cuando aumenten el tamaño del campo
+        if (obj.getDetalleFallo().length() >= 128) {
+            per.setDetalleFallo(obj.getDetalleFallo().substring(0, 128));
+        } else {
+            per.setDetalleFallo(obj.getDetalleFallo());
+        }
         per.setFechaHoraProceso(obj.getFechaHoraProceso());
         //objetos
         if(obj.getAsegCarga()!= null) {

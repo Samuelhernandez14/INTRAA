@@ -88,10 +88,9 @@
                         <f:facet name="filter">
                             <p:selectOneMenu effect="fold" editable="false" style="margin-right: 10px; width: 90%;" onchange="PF('tablaWidget').filter()">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItem itemLabel="Pendiente " itemValue="1"  />
-                                <f:selectItem itemLabel="En Proceso " itemValue="2" />
-                                <f:selectItem itemLabel="Procesado " itemValue="3" />
-                                <f:selectItem itemLabel="Rechazado " itemValue="4" />
+                                <f:selectItem itemLabel="Pendiente " itemValue="0"  />
+                                <f:selectItem itemLabel="En Proceso " itemValue="1" />
+                                <f:selectItem itemLabel="Procesado " itemValue="2" />
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{cargaMasivaBean.getEstado(obj.estado)}" title="#{cargaMasivaBean.getEstado(obj.estado)}"/>

@@ -115,7 +115,7 @@ public class AfiliadoValidacion {
         addError(validarOrigenAfiliadoNacimiento(objeto));
         addError(validarOrigenAfiliadoFechaNacimiento(objeto));
         addError(validarFechaExpedicionCedulaCiudadania(objeto));
-        addError(validarRegistroBDUA(objeto, null));
+        addError(validarRegistroBDUA(objeto, objeto.getAsegTraslado()));
         addError(validarIngresoCelularTelefono(objeto));
         addError(validarFechaAfiliacionFechaIngreso(objeto));
         addError(validarTipoDocumentoEdad(objeto));

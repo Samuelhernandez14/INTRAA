@@ -41,8 +41,8 @@ import java.util.logging.Logger;
  */
 public class CargaMasivaHilo extends Thread {
 
-    public static final int CARGA_AFILIADOS = 0;
-    public static final int CARGA_NOVEDADES = 1;
+    public static final int CARGA_AFILIADOS = 1;
+    public static final int CARGA_NOVEDADES = 2;
     public static final String GENERO_MASCULINO = "M";
     public static final String GENERO_FEMENINO = "F";
     public static final String ETNIA_INDIGENA = "1";
@@ -56,7 +56,11 @@ public class CargaMasivaHilo extends Thread {
     public static final int ESTADO_CARGA_PROCESADO = 2;
     public static final int ESTADO_DETALLE_CARGA_INGRESADO = 3;
     public static final int ESTADO_DETALLE_CARGA_FALLIDO = 4;
-
+    public static final String REGIMEN_SUBSIDIADO = "1";
+    public static final String REGIMEN_CONTRIBUTIVO = "2";
+    public static final String MODELO_LIQUIDACION_CAPITA = "0";
+    public static final String MODELO_LIQUIDACION_EVENTO = "1";
+    
     private final int tipoCarga;
     private List<AsegAfiliado> listaCarga;
     private AsegCarga carga;
@@ -141,22 +145,25 @@ public class CargaMasivaHilo extends Thread {
         for (AsegAfiliado objeto : listaCarga) {
             try {
                 detalleCarga = new AsegDetalleCarga();
-                validacion.validarCreacion(objeto);
-                if (validacion.isError()) {
-                    throw new Exception(validacion.getErroresStr());
-                }
                 // validamos si el registro en la lista, no contiene errores
                 if (objeto.getErrorCarga().equals("")) {
+                    //ejecutamos validaciones de negocio
+                    validacion.validarCreacion(objeto);
+                    if (validacion.isError()) {
+                        throw new Exception(validacion.getErroresStr());
+                    }
                     // se almacena el registro en AsegAfiliados
                     objeto.setId(getAfiliadoRemoto().insertar(objeto));
                     // dependiendo si se registro datos de BDUA, insertamos en asegTraslados
                     if (objeto.isRegistroBdua()) {
+                        objeto.getAsegTraslado().setAsegAfiliado(new AsegAfiliado(objeto.getId()));
                         objeto.getAsegTraslado().setId(getTrasladoRemoto().insertar(objeto.getAsegTraslado()));
                     }
                     //Aqui se controla el exitoso
                     // se guarda el registro de asegDetalleCarga
                     detalleCarga.setAsegCarga(carga);
                     detalleCarga.setEstado(ESTADO_DETALLE_CARGA_INGRESADO);// Ingresado
+                    detalleCarga.setDetalleFallo("");
                     detalleCarga.setData(objeto.getRegistroArchivo().getBytes());// validar que si se guarde como es
                     detalleCarga.setFechaHoraProceso(new Date());
                     getDetalleCargaRemoto().insertar(detalleCarga);
@@ -185,6 +192,7 @@ public class CargaMasivaHilo extends Thread {
                     fallidos++;
                 } catch (Exception e) {
                     // no deberia fallar al insertar el detalleCarga
+                    Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, e);
                 }
             }
             if (pos++ == 100) {
@@ -204,6 +212,7 @@ public class CargaMasivaHilo extends Thread {
             //Actualizar estado de carga
                 carga.setExitosos(exitosos);
                 carga.setFallidos(fallidos);
+                carga.setFechaHoraFin(new Date());
                 carga.setEstado(ESTADO_CARGA_PROCESADO);
                 try {
                     getCargaRemoto().actualizar(carga);
@@ -290,10 +299,17 @@ public class CargaMasivaHilo extends Thread {
         int i=0;
         String [] campos;
         String aux;
+        obj.setErrorCarga("");
+        // valores por defecto de los campos obligatorios
+        obj.setRegimen(REGIMEN_SUBSIDIADO);
+        obj.setModeloLiquidacion(MODELO_LIQUIDACION_EVENTO);
+        obj.setIdAfiliado("0");
+        
         //guardamos el registro completo en el objeto
         obj.setRegistroArchivo(texto);
         campos = texto.split(",");
         //consecutivo
+        i++;
         //existe_bdua
         if (campos[i].equals("1")) {
             obj.setRegistroBdua(true);
@@ -324,7 +340,7 @@ public class CargaMasivaHilo extends Thread {
             try {
                 obj.getAsegTraslado().setFechaNacimientoBdua(sdf.parse(campos[i]));
             } catch (ParseException ex) {
-                Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
+                //Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
                 obj.getAsegTraslado().setFechaNacimientoBdua(null);
             }
             i++;
@@ -372,7 +388,7 @@ public class CargaMasivaHilo extends Thread {
         try {
             obj.setFechaNacimiento(sdf.parse(campos[i]));
         } catch (ParseException ex) {
-            Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
+            //Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
             obj.setFechaNacimiento(null);
             aux = obj.getErrorCarga() + "[fecha_nacimiento]: valor obligatorio.";
             obj.setErrorCarga(aux);
@@ -390,7 +406,7 @@ public class CargaMasivaHilo extends Thread {
         try {
             obj.setFechaExpedicionCedula(sdf.parse(campos[i]));
         } catch (ParseException ex) {
-            Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
+            //Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
             obj.setFechaExpedicionCedula(null);
         }
         i++;
@@ -404,7 +420,7 @@ public class CargaMasivaHilo extends Thread {
         try {
             obj.setFechaAfiliacionSgsss(sdf.parse(campos[i]));
         } catch (ParseException ex) {
-            Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
+            //Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
             obj.setFechaAfiliacionSgsss(null);
         }
         i++;
@@ -412,7 +428,7 @@ public class CargaMasivaHilo extends Thread {
         try {
             obj.setFechaAfiliacionEps(sdf.parse(campos[i]));
         } catch (ParseException ex) {
-            Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
+            //Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
             obj.setFechaAfiliacionEps(null);
         }
         i++;
@@ -425,13 +441,15 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //estado_afiliacion
-        // VALIDAR QUE ME VA A LLEGAR
         obj.setMaeEstadoAfiliacion(getEstadoAfiliacion(campos[i]));
+        if (obj.getMaeEstadoAfiliacion() == 0) {
+            aux = obj.getErrorCarga() + "[estado_afiliacion]: valor erróneo.";
+            obj.setErrorCarga(aux);
+        }
         i++;
         //origen_afiliado
-        if (getOrigenAfiliado(campos[i]) != 0) {
-            obj.setMaeOrigenAfiliado(getOrigenAfiliado(campos[i]));
-        } else {
+        obj.setMaeOrigenAfiliado(getOrigenAfiliado(campos[i]));
+        if (obj.getMaeOrigenAfiliado() == 0) {
             aux = obj.getErrorCarga() + "[origen_afiliado]: valor erróneo.";
             obj.setErrorCarga(aux);
         }
@@ -525,7 +543,7 @@ public class CargaMasivaHilo extends Thread {
         try {
             obj.setFechaSisben(sdf.parse(campos[i]));
         } catch (ParseException ex) {
-            Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
+            //Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
             obj.setFechaSisben(null);
         }
         i++;
@@ -562,7 +580,7 @@ public class CargaMasivaHilo extends Thread {
         try {
             obj.setFechaIniciodiscapacidad(sdf.parse(campos[i]));
         } catch (ParseException ex) {
-            Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
+            //Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
             obj.setFechaIniciodiscapacidad(null);
         }
         i++;
@@ -570,7 +588,7 @@ public class CargaMasivaHilo extends Thread {
         try {
             obj.setFechaFinDiscapacidad(sdf.parse(campos[i]));
         } catch (ParseException ex) {
-            Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
+            //Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
             obj.setFechaFinDiscapacidad(null);
         }
         i++;
