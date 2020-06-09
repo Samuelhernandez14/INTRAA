@@ -36,7 +36,6 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "AsegDetalleCargas.findAll", query = "SELECT a FROM AsegDetalleCargas a")
     , @NamedQuery(name = "AsegDetalleCargas.findById", query = "SELECT a FROM AsegDetalleCargas a WHERE a.id = :id")
     , @NamedQuery(name = "AsegDetalleCargas.findByEstado", query = "SELECT a FROM AsegDetalleCargas a WHERE a.estado = :estado")
-    , @NamedQuery(name = "AsegDetalleCargas.findByDetalleFallo", query = "SELECT a FROM AsegDetalleCargas a WHERE a.detalleFallo = :detalleFallo")
     , @NamedQuery(name = "AsegDetalleCargas.findByFechaHoraProceso", query = "SELECT a FROM AsegDetalleCargas a WHERE a.fechaHoraProceso = :fechaHoraProceso")})
 public class AsegDetalleCargas implements Serializable {
 
@@ -55,7 +54,8 @@ public class AsegDetalleCargas implements Serializable {
     @NotNull
     @Column(name = "estado")
     private int estado;
-    @Size(max = 128)
+    @Lob
+    @Size(max = 2147483647)
     @Column(name = "detalle_fallo")
     private String detalleFallo;
     @Basic(optional = false)
