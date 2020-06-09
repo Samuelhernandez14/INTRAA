@@ -141,8 +141,12 @@ public class CargaMasivaServicioImpl extends AccionesBO implements CargaMasivaSe
             Date fecha = new Date();
             PropApl propiedades = new PropApl();
             CargaMasivaHilo cargaMasivaHilo;
-            // reemplazar la ruta de aseguramiento por la ruta del archivo de carga masiva
-            String ruta = propiedades.get(PropApl.RUTA_ASEGURAMIENTO);
+            String ruta;
+            if (bean.getObjeto().getTipo() == CargaMasivaBean.TIPO_ARCHIVO_AFILIADOS) {
+                ruta = propiedades.get(PropApl.RUTA_ASEGURAMIENTO_CARGA_MASIVA_AFILIADOS);
+            } else {
+                ruta = propiedades.get(PropApl.RUTA_ASEGURAMIENTO_CARGA_MASIVA_NOVEDADES);
+            }
             // validamos si el archivo cargado es correcto
             String mensaje = validarArchivo(bean);
             if (mensaje.trim().equals("")) {
