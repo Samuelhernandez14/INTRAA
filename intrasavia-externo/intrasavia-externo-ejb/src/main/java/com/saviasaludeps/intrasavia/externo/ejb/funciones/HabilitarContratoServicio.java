@@ -14,6 +14,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.text.SimpleDateFormat;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
@@ -54,8 +56,8 @@ public class HabilitarContratoServicio extends GenericoServicio implements Habil
             }
 
         } catch (Exception ex) {
-            System.out.println(ex.getMessage());
-            return ex.getMessage();
+            Logger.getLogger(HabilitarContratoServicio.class.getName()).log(Level.SEVERE, null, ex);
+            return "";
         }
         
         return mensaje;

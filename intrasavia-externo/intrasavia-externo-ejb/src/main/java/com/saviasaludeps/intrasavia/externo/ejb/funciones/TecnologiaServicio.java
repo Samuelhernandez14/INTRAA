@@ -13,6 +13,8 @@ import com.saviasaludeps.intrasavia.integra.funcion.TecnologiaRemoto;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
@@ -159,8 +161,8 @@ public class TecnologiaServicio extends GenericoServicio implements TecnologiaLo
                 mensaje = MENSAJE_CORRECTO;
             }
         } catch (Exception ex) {
-            System.out.println(ex.getMessage());
-            return ex.getMessage();
+            Logger.getLogger(TecnologiaServicio.class.getName()).log(Level.SEVERE, null, ex);
+            return "";
         }
 
         return mensaje;

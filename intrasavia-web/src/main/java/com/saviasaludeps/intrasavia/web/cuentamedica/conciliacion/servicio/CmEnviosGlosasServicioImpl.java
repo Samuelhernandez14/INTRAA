@@ -6,7 +6,6 @@
 package com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConceptoContable;
-import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmRadicado;
@@ -17,11 +16,9 @@ import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CmEnviosG
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import java.util.LinkedHashMap;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmEnviosGlosaRemoto;
 import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
