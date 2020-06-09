@@ -49,7 +49,7 @@ public class AfiliadoValidacion {
     }
     
     public String getErroresStr() {
-        String strError = null;
+        String strError = "";
         for(String str : errores){
             strError += str + "\n";
         }
@@ -103,7 +103,7 @@ public class AfiliadoValidacion {
     public void validarCreacion(AsegAfiliado objeto) {
         errores = new ArrayList();
         // SE INCLUYE VALIDACION AFILIADO EXISTENTE - CARGA MASIVA
-        consultarAfiliadoExistenteCrear(objeto);
+        addError(consultarAfiliadoExistenteCrear(objeto));
         addError(validarEnvioSMS(objeto));
         addError(validarEnvioEmail(objeto));
         addError(validarFechaAfiliacionEPS(objeto));

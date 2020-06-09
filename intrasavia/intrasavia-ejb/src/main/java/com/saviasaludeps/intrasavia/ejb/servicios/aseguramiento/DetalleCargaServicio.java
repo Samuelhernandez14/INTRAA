@@ -130,8 +130,8 @@ public class DetalleCargaServicio extends GenericoServicio implements DetalleCar
         per.setData(obj.getData());
         per.setEstado(obj.getEstado());
         //cambiar cuando aumenten el tamaño del campo
-        if (obj.getDetalleFallo().length() >= 128) {
-            per.setDetalleFallo(obj.getDetalleFallo().substring(0, 128));
+        if (obj.getDetalleFallo().length() >= 2147483647) {
+            per.setDetalleFallo(obj.getDetalleFallo().substring(0, 2147483647));
         } else {
             per.setDetalleFallo(obj.getDetalleFallo());
         }
