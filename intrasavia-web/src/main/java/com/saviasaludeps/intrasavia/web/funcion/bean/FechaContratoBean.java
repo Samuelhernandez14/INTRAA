@@ -12,6 +12,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import org.primefaces.context.RequestContext;
 
 /**
  *
@@ -57,10 +58,25 @@ public class FechaContratoBean extends Url{
     public void editar() {
         super.setAccion(Url.ACCION_EDITAR);
         getFechaContratoServicio().Accion(this);
+        procesoFinal();
     }
     
     public void limpiarFormulario() {
         setObjeto(new FechaContrato());
+    }
+    
+    
+    private void procesoFinal() {
+        if (!super.isError()) {
+            crearLog(getObjeto().toString());
+            switch (getAccion()) {
+                case Url.ACCION_EDITAR:
+                    RequestContext.getCurrentInstance().update("frmTecnologias");
+                    break;
+            }
+
+        }
+        generarMensajes();
     }
     
 }

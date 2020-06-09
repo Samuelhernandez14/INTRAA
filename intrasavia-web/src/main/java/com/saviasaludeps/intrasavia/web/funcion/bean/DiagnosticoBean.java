@@ -85,6 +85,7 @@ public class DiagnosticoBean extends Url {
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
         getDiagnosticoServicio().Accion(this);
+        procesoFinal();
     }
     
     public void editar(Diagnostico diagnostico) {

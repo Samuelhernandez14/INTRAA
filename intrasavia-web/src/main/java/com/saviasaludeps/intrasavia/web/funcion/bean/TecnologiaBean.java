@@ -80,23 +80,21 @@ public class TecnologiaBean extends Url implements Serializable {
                 validado = false;
                 RequestContext.getCurrentInstance().execute("cambiarEstilo('lblMaxTope','ipnMaxTope',true);");
             }
-
-            if (this.objeto.getEdadInferior() == null) {
-                addError("El campo edad inferior es obligatorio");
+        }
+        
+        if(this.objeto.getEdadInferior() != null && this.objeto.getEdadInferior() != 0) {
+            if (this.objeto.getEdadDadaInf() == null || this.objeto.getEdadDadaInf().trim().isEmpty()) {
+                addError("El campo 'edad dada en' es obligatorio");
                 validado = false;
-                RequestContext.getCurrentInstance().execute("cambiarEstilo('lblEdadInf','txtEdadInf',true);");
+                RequestContext.getCurrentInstance().execute("cambiarEstilo('lblEdadDadaInf','somEdadDadaInf',true);");
             }
-
-            if (this.objeto.getEdadSuperior() == null) {
-                addError("El campo edad superior es obligatorio");
+        }
+        
+        if(this.objeto.getEdadSuperior()!= null && this.objeto.getEdadSuperior() != 0) {
+            if (this.objeto.getEdadDadaSup()== null || this.objeto.getEdadDadaSup().trim().isEmpty()) {
+                addError("El campo 'edad dada en' es obligatorio");
                 validado = false;
-                RequestContext.getCurrentInstance().execute("cambiarEstilo('lblEdadSup','txtEdadSup',true);");
-            }
-
-            if (this.objeto.getGenero() == null || this.objeto.getGenero().trim().isEmpty()) {
-                addError("El campo genero es obligatorio");
-                validado = false;
-                RequestContext.getCurrentInstance().execute("cambiarEstilo('lblGenero','somGenero',true);");
+                RequestContext.getCurrentInstance().execute("cambiarEstilo('lblEdadDadaSup','somEdadDadaSup',true);");
             }
         }
 
@@ -107,8 +105,8 @@ public class TecnologiaBean extends Url implements Serializable {
 
         super.setAccion(Url.ACCION_EDITAR);
         getTecnologiaServicio().Accion(this);
-        limpiarFormulario();
         procesoFinal();
+        limpiarFormulario();        
     }
 
     public void limpiarFormulario() {
@@ -119,13 +117,6 @@ public class TecnologiaBean extends Url implements Serializable {
         RequestContext.getCurrentInstance().execute("cambiarEstilo('lblEdadInf','txtEdadInf',false);");
         RequestContext.getCurrentInstance().execute("cambiarEstilo('lblEdadSup','txtEdadSup',false);");
         RequestContext.getCurrentInstance().execute("cambiarEstilo('lblGenero','somGenero',false);");
-    }
-
-    public void actualizarFormulario() {
-        Tecnologia tecnologia = this.objeto;
-        super.setAccion(Url.ACCION_ADICIONAL_1);
-        procesoFinal();
-        setObjeto(tecnologia);
     }
 
     private void procesoFinal() {
@@ -142,8 +133,6 @@ public class TecnologiaBean extends Url implements Serializable {
                 case Url.ACCION_LISTAR:
                     break;
                 case Url.ACCION_ADICIONAL_1:
-                    RequestContext.getCurrentInstance().reset("lblMaxTope");
-                    RequestContext.getCurrentInstance().reset("ipnMaxTope");
                     break;
             }
 

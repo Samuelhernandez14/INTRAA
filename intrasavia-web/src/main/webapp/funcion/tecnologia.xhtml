@@ -18,6 +18,10 @@
                         var obligatorio = false;
                         arrayCampos.forEach(function (campo) {
                             var texto = PF(campo).value;
+                            if (texto == undefined) {
+                                texto = document.getElementById(campo).value;
+                            }
+                            
                             if (texto != undefined) {
                                 if (texto != '') {
                                     obligatorio = true;
@@ -155,15 +159,15 @@
 
                     <p:selectOneMenu id="somTopGen" widgetVar="somTopGen" 
                                      value="#{tecnologiaBean.objeto.topePeriodo}" >
-                        <p:ajax event="change" oncomplete="cambiarObligatorio('somTopGen','lblMaxTope,lblEdadInf,lblEdadSup,lblGenero');
-                                quitarEstilos('lblMaxTope,ipnMaxTope,lblEdadInf,txtEdadInf,lblEdadSup,txtEdadSup,lblGenero,somGenero');"/>
+                        <p:ajax event="change" oncomplete="cambiarObligatorio('somTopGen','lblMaxTope');
+                                quitarEstilos('lblMaxTope,ipnMaxTope');"/>
                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                         <f:selectItem itemLabel="Día" itemValue="D"/>
                         <f:selectItem itemLabel="Mes" itemValue="M"/>
                         <f:selectItem itemLabel="Año" itemValue="A"/>
                     </p:selectOneMenu>
 
-                    <p:outputLabel id="lblMaxTope" class="obMaxTop" value="Cant. máxima tope" for="ipnMaxTope"/>
+                    <p:outputLabel id="lblMaxTope" value="Cant. máxima tope" for="ipnMaxTope"/>
 
                     <p:inputNumber id="ipnMaxTope"
                                    thousandSeparator=""
@@ -171,15 +175,39 @@
                                    decimalPlaces="0"
                                    value="#{tecnologiaBean.objeto.cantidadMaximaTope}"/>
 
-                    <p:outputLabel id="lblEdadInf" value="Edad inferior (días)" for="txtEdadInf"/>
+                    <p:outputLabel id="lblEdadInf" value="Edad inferior" for="txtEdadInf"/>
 
-                    <p:inputText id="txtEdadInf" 
-                                 value="#{tecnologiaBean.objeto.edadInferior}"/>
+                    <p:inputText id="txtEdadInf" widgetVar="txtEdadInf"
+                                 value="#{tecnologiaBean.objeto.edadInferior}" onchange="cambiarObligatorio('txtEdadInf','lblEdadDadaInf');
+                                     quitarEstilos('lblEdadDadaInf,somEdadDadaInf');">
+                    </p:inputText>
+                    
+                    <p:outputLabel id="lblEdadDadaInf" value="Edad dada en" for="somEdadDadaInf"/>
 
-                    <p:outputLabel id="lblEdadSup" value="Edad superior (días)" for="txtEdadSup"/>
+                    <p:selectOneMenu id="somEdadDadaInf" widgetVar="somEdadDadaInf" 
+                                     value="#{tecnologiaBean.objeto.edadDadaInf}" >
+                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                        <f:selectItem itemLabel="Día" itemValue="D"/>
+                        <f:selectItem itemLabel="Mes" itemValue="M"/>
+                        <f:selectItem itemLabel="Año" itemValue="A"/>
+                    </p:selectOneMenu>
 
-                    <p:inputText id="txtEdadSup" 
-                                 value="#{tecnologiaBean.objeto.edadSuperior}"/>
+                    <p:outputLabel id="lblEdadSup" value="Edad superior" for="txtEdadSup"/>
+
+                    <p:inputText id="txtEdadSup" widgetVar="txtEdadSup" 
+                                 value="#{tecnologiaBean.objeto.edadSuperior}"
+                                 onchange="cambiarObligatorio('txtEdadSup','lblEdadDadaSup');
+                                     quitarEstilos('lblEdadDadaSup,somEdadDadaSup');"/>
+                    
+                    <p:outputLabel id="lblEdadDadaSup" value="Edad dada en" for="somEdadDadaSup"/>
+
+                    <p:selectOneMenu id="somEdadDadaSup" widgetVar="somEdadDadaSup" 
+                                     value="#{tecnologiaBean.objeto.edadDadaSup}" >
+                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                        <f:selectItem itemLabel="Día" itemValue="D"/>
+                        <f:selectItem itemLabel="Mes" itemValue="M"/>
+                        <f:selectItem itemLabel="Año" itemValue="A"/>
+                    </p:selectOneMenu>
 
                     <p:outputLabel id="lblGenero" value="Género" for="somGenero"/>
 
@@ -235,7 +263,9 @@
                 <div align="center">
                     <p:commandButton value="Guardar" action="#{tecnologiaBean.editar()}" update=":frmTecnologias"
                                      oncomplete="cambiarObligatorio('somComplejidad,somAmbito','lblCodSer');
-                                     cambiarObligatorio('somTopGen','lblEdadInf,lblEdadSup,lblGenero,lblMaxTope');"/>
+                                     cambiarObligatorio('somTopGen','lblMaxTope');
+                                     cambiarObligatorio('txtEdadInf','lblEdadDadaInf');
+                                     cambiarObligatorio('txtEdadSup','lblEdadDadaSup');"/>
                     <p:spacer width="10" height="0"/>
                     <p:commandButton value="Cancelar"
                                      immediate="true">

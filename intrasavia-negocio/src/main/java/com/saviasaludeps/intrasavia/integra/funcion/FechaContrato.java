@@ -32,5 +32,8 @@ public class FechaContrato extends Auditoria {
         this.fechaContrato = fechaContrato;
     }
     
-    
+    @Override
+    public String toString() {
+        return "db_savia.intercambio.fn_actualizar_fecha_fin_contrato{" + "numeroContrato=" + numeroContrato + ", fechaContrato=" + fechaContrato + '}';
+    }
 }
