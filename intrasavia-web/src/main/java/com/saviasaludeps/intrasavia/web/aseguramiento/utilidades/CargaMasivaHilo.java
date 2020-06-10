@@ -356,7 +356,7 @@ public class CargaMasivaHilo extends Thread {
         if (getTipoDocumento(campos[i]) != 0) {
             obj.setMaeTipoDocumento(getTipoDocumento(campos[i]));
         } else {
-            aux = obj.getErrorCarga() + "[tipo_documento_bdua]: valor nulo.";
+            aux = obj.getErrorCarga() + "[tipo_documento]: valor nulo.";
             obj.setErrorCarga(aux);
         }
         i++;
