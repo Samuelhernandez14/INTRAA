@@ -43,7 +43,7 @@ public class PrescripcionBean extends Url implements Serializable {
     }
     
     public PrescripcionBean() {
-        Modulo mod = super.validarModulo(Modulo.ID_MODULOS);
+        Modulo mod = super.validarModulo(Modulo.ID_RESTAURAR_PRESCRIPCION);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
@@ -57,7 +57,7 @@ public class PrescripcionBean extends Url implements Serializable {
     }
     
     public void crear() {
-        super.setAccion(Url.ACCION_CREAR);
+        super.setAccion(Url.ACCION_EDITAR);
         getRestaurarPrescripcionServicio().Accion(this);
         procesoFinal();
     }
@@ -70,7 +70,7 @@ public class PrescripcionBean extends Url implements Serializable {
         if (!super.isError()) {
             crearLog(getObjeto().toString());
             switch (getAccion()) {
-                case Url.ACCION_CREAR:
+                case Url.ACCION_EDITAR:
                     RequestContext.getCurrentInstance().update("frmPrescripcion");
                     break;
             }

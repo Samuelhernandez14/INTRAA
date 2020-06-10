@@ -31,7 +31,8 @@
                                  requiredMessage="El campo número de contrato es obligatorio"/>
 
                     <p:commandButton value="Habilitar" 
-                                     action="#{habilitarContratoBean.editar()}" 
+                                     action="#{habilitarContratoBean.editar()}"
+                                     disabled="#{!habilitarContratoBean.accionEditar}"
                                      update=":frmHabilitar"/>
 
                     <p:commandButton value="Cancelar"
