@@ -431,7 +431,7 @@
                                          <h:outputText value="Acciones"/>
                                      </f:facet>
                                      <p:commandButton title="Ver servicios glosados" actionListener="#{cmFacturaGlosaBean.verRespuestaDestallesGlosa(obj.id)}" icon="ui-icon-search"/>
-                                     <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional3 and obj.tipoRespuesta == 1}" title="Generar Reporte respuesta glosas" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-document">
+                                     <p:commandButton rendered="#{cmFacturaGlosaBean.accionAdicional3 and obj.tipoRespuesta == 3}" title="Generar Reporte respuesta glosas" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-document">
                                          <p:fileDownload value="#{cmFacturaGlosaBean.generarReporteRespuestaGlosa(obj.id)}" />
                                     </p:commandButton>
                                  </p:column>

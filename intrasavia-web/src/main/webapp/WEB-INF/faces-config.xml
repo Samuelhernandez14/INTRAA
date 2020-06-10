@@ -660,6 +660,17 @@
         <managed-property>
             <property-name>cmReintentosGlosasServicio</property-name>
             <value>#{cmReintentosGlosasServicio}</value>
-        </managed-property></managed-bean>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>prescripcionBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.funcion.bean.PrescripcionBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>restaurarPrescripcionServicio</property-name>
+            <value>#{restaurarPrescripcionServicio}</value>
+        </managed-property>
+    </managed-bean>
 
 </faces-config>
