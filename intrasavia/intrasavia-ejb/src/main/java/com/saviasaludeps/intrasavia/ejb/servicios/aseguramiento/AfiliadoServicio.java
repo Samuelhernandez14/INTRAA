@@ -800,7 +800,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                 listaMae.add(afiliado.getGenero());
                 listaMae.add(""+afiliado.getMaeGrupoPoblacionalId());
                 
-                strQuery = "SELECT rad FROM AsegAfiliados rad WHERE rad.numeroDocumentoCf = "+afiliado.getNumeroDocumento();
+                strQuery = "SELECT rad FROM AsegAfiliados rad WHERE rad.numeroDocumentoCf = '"+afiliado.getNumeroDocumento()+"'";
                 List<AsegAfiliados> listaGrupoFamiliar = getEntityManager().createQuery(strQuery).getResultList();
                 
                 if(listaGrupoFamiliar.size()>0){
