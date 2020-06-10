@@ -224,6 +224,7 @@ public class CargaMasivaHilo extends Thread {
 
     private void cargaNovedades() {
         int pos = 0;
+        listaCarga = new ArrayList<>();
         for (AsegAfiliado objeto : listaCarga) {
             try {
                 validacion.validarEdicion(objeto, objetoAnterior);
@@ -699,9 +700,9 @@ public class CargaMasivaHilo extends Thread {
         Ubicacion obj;
         String prefDepartamento;
         String prefMunicipio;
-        prefDepartamento = campo.substring(0, 2);
-        prefMunicipio = campo.substring(2, 5);
         try {
+            prefDepartamento = campo.substring(0, 2);
+        prefMunicipio = campo.substring(2, 5);
             obj = getUbicacionRemoto().consultarMunicipiosPorPrefijo(prefDepartamento, prefMunicipio);
         } catch (Exception ex) {
             obj = null;

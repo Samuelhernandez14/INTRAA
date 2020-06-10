@@ -234,10 +234,10 @@ public class CargaMasivaBean extends Url {
         String descripcion;
         switch(tipo) {
             case ESTADO_EN_COLA:
-                descripcion = "Pendiente";
+                descripcion = "En Cola";
             break;
             case ESTADO_PROCESANDO:
-                descripcion = "En proceso";
+                descripcion = "Procesando";
             break;
             case ESTADO_PROCESADO:
                 descripcion = "Procesado";

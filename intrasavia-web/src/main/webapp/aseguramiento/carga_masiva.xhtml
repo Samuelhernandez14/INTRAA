@@ -88,12 +88,22 @@
                         <f:facet name="filter">
                             <p:selectOneMenu effect="fold" editable="false" style="margin-right: 10px; width: 90%;" onchange="PF('tablaWidget').filter()">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItem itemLabel="Pendiente " itemValue="0"  />
-                                <f:selectItem itemLabel="En Proceso " itemValue="1" />
+                                <f:selectItem itemLabel="En Cola " itemValue="0"  />
+                                <f:selectItem itemLabel="Procesando " itemValue="1" />
                                 <f:selectItem itemLabel="Procesado " itemValue="2" />
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{cargaMasivaBean.getEstado(obj.estado)}" title="#{cargaMasivaBean.getEstado(obj.estado)}"/>
+                    </p:column> 
+                    <!-- nuevos campos -->
+                    <p:column headerText="Registros" sortBy="#{obj.registros}">
+                        <h:outputText value="#{obj.registros}" title="#{obj.registros}"/>
+                    </p:column>
+                    <p:column headerText="Exitosos" sortBy="#{obj.exitosos}">
+                        <h:outputText value="#{obj.exitosos}" title="#{obj.exitosos}"/>
+                    </p:column>
+                    <p:column headerText="Fallidos" sortBy="#{obj.fallidos}">
+                        <h:outputText value="#{obj.fallidos}" title="#{obj.fallidos}"/>
                     </p:column>
 
                     <p:column headerText="Fecha Carga" sortBy="#{obj.fechaHoraInicio}">
