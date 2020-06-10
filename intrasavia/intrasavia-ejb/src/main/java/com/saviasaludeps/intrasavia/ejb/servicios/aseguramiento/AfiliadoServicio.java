@@ -800,7 +800,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                 listaMae.add(afiliado.getGenero());
                 listaMae.add(""+afiliado.getMaeGrupoPoblacionalId());
                 
-                strQuery = "SELECT rad FROM AsegAfiliados rad WHERE rad.numeroDocumentoCf = "+afiliado.getNumeroDocumento();
+                strQuery = "SELECT rad FROM AsegAfiliados rad WHERE rad.numeroDocumentoCf = '"+afiliado.getNumeroDocumento()+"'";
                 List<AsegAfiliados> listaGrupoFamiliar = getEntityManager().createQuery(strQuery).getResultList();
                 
                 if(listaGrupoFamiliar.size()>0){
@@ -822,7 +822,18 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                 String strNumeroRadicacion= lista.get(lista.size()-1).getId().toString();
                 Date dtmFechaRadicacion= lista.get(lista.size()-1).getFechaHoraCrea();
                 String strTipoTramite= "";
-                String strTipoAfiliacion= "";
+                if(afiliado.getFechaAfiliacionEps() != null){
+                    Date fechaInicial = afiliado.getFechaAfiliacionEps();
+                    Date fechaFinal = new Date();
+                    int dias=(int) ((fechaFinal.getTime()-fechaInicial.getTime())/86400000);
+                    if(dias <= 15){
+                        strTipoTramite = "A";
+                    }else{
+                        strTipoTramite = "N";
+                    }
+                }
+                String strTipoAfiliacion= afiliado.getTipoBeneficiario() == null ? "" : afiliado.getTipoBeneficiario();
+                String strTipoAfiliado = afiliado.getTipoBeneficiario() == null ? "" : afiliado.getTipoBeneficiario();
                 
                 //Afiliado
                 String strRegimen = afiliado.getRegimen() == null ? "" : afiliado.getRegimen();
@@ -875,7 +886,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                     }
                 }
                 
-            
+            int contador = 0;
             if(listaGrupoFamiliar.size()>1){
                     for(AsegAfiliados familiar : listaGrupoFamiliar){
                         ReporteAfiliacion reporte =  new ReporteAfiliacion();
@@ -885,6 +896,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                         reporte.setDtmFechaRadicacion(dtmFechaRadicacion);
                         reporte.setStrTipoTramite(strTipoTramite);
                         reporte.setStrTipoAfiliacion(strTipoAfiliacion);
+                        reporte.setStrTipoAfiliado(strTipoAfiliado);
 
                         //Afiliado
                         reporte.setStrRegimen(strRegimen);
@@ -958,7 +970,11 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                             reporte.setStrZonaBeneficiario(zona);
                             reporte.setStrDepartamentoBeneficiario(departamento);
                             reporte.setStrTelefonoBeneficiario(telefono);
-                            listaReportes.add(reporte);
+                            if(contador < 1){
+                                listaReportes.add(reporte);
+                                contador++;
+                            }
+                            
                         }
                         
                         
@@ -996,6 +1012,8 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                     reporte.setStrMunicipio(strMunicipio);
                     reporte.setStrTipoZona(strTipoZona);
                     reporte.setStrDepartamento(strDepartamento);
+                    reporte.setStrIpsPrimaria(strIpsPrimaria);
+                    reporte.setStrCodigoIpsPrimaria(strCodigoIpsPrimaria);
 
                     //Compañero
                     reporte.setStrPrimerApellidoCompanero(strPrimerApellidoCompanero);
@@ -1024,8 +1042,9 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                     reporte.setStrZonaBeneficiario("");
                     reporte.setStrDepartamentoBeneficiario("");
                     reporte.setStrTelefonoBeneficiario("");
-                    listaReportes.add(reporte);
-                    if(listaGrupoFamiliar.get(0).getParentescoCotizante() != null && !listaGrupoFamiliar.get(0).getParentescoCotizante().equals("1")){
+                    
+                    if(listaGrupoFamiliar.size() > 0){
+                        if(listaGrupoFamiliar.get(0).getParentescoCotizante() != null && !listaGrupoFamiliar.get(0).getParentescoCotizante().equals("1")){
                             String primerApellido = listaGrupoFamiliar.get(0).getPrimerApellido() == null ? "" : listaGrupoFamiliar.get(0).getPrimerApellido();
                             String segundoApellido = listaGrupoFamiliar.get(0).getSegundoApellido() == null ? "" : listaGrupoFamiliar.get(0).getSegundoApellido();
                             String primerNombre = listaGrupoFamiliar.get(0).getPrimerNombre() == null ? "" : listaGrupoFamiliar.get(0).getPrimerNombre();
@@ -1061,6 +1080,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                             reporte.setStrDepartamentoBeneficiario(departamento);
                             reporte.setStrTelefonoBeneficiario(telefono);
                         }
+                    }
                     listaReportes.add(reporte);
                 }
             }

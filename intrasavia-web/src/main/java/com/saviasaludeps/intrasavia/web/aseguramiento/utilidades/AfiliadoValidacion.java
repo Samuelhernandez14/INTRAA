@@ -51,7 +51,7 @@ public class AfiliadoValidacion {
     public String getErroresStr() {
         String strError = "";
         for(String str : errores){
-            strError += str + "\n";
+            strError += str + ". ";
         }
         return strError;
     }
@@ -308,7 +308,7 @@ public class AfiliadoValidacion {
         } else {
             mensaje = "Si Origen Afiliado es "
                     + hashOrigenAfiliado.get(objeto.getMaeOrigenAfiliado()).getNombre()
-                    + ", la fecha de nacimiento no debe superar en 1 año a la fecha actual.";
+                    + ", la fecha de nacimiento no debe superar en 1 año a la fecha actual";
         }
         return mensaje;
     }
@@ -571,7 +571,7 @@ public class AfiliadoValidacion {
                 && !objeto.getDireccionResidencia().trim().equals("")) {
             mensaje = "";
         } else {
-            mensaje = "Dirección: Este campo es obligatorio.";
+            mensaje = "Dirección: Este campo es obligatorio";
         }
 
         return mensaje;
@@ -597,7 +597,7 @@ public class AfiliadoValidacion {
                 && !objeto.getCondicionDiscapacidad().trim().equals("")
                 && objeto.getCondicionDiscapacidad().equals(AfiliadosBean.CONDICION_DISCAPACIDAD_TEMPORAL)) {
 
-            mensaje = "Si la condición de discapacidad es Temporal, debe digitarse una fecha de inicio y una fecha fin obligatoria. ";
+            mensaje = "Si la condición de discapacidad es Temporal, debe digitarse una fecha de inicio y una fecha fin obligatoria";
         } else {
             mensaje = "";
         }
@@ -619,7 +619,7 @@ public class AfiliadoValidacion {
                 && objeto.getMaeCausaNovedad() != 0) {
             mensaje = "";
         } else if (objeto.getMaeEstadoAfiliacion() != objetoAnterior.getMaeEstadoAfiliacion()) {
-            mensaje = "Cuando se modifica el estado del afiliado, debe seleccionarse una causa de Novedad y una fecha de Novedad obligatoria.";
+            mensaje = "Cuando se modifica el estado del afiliado, debe seleccionarse una causa de Novedad y una fecha de Novedad obligatoria";
         } else {
             mensaje = "";
         }
@@ -643,7 +643,7 @@ public class AfiliadoValidacion {
         } else if (objeto.getRegimen() != null
                 && !objeto.getRegimen().trim().equals("")
                 && !objeto.getRegimen().equals(objetoAnterior.getRegimen())) {
-            mensaje = "Cuando se modifica el régimen del afiliado, la fecha de Movilidad es obligatoria.";
+            mensaje = "Cuando se modifica el régimen del afiliado, la fecha de Movilidad es obligatoria";
         } else {
             mensaje = "";
         }
@@ -669,7 +669,7 @@ public class AfiliadoValidacion {
 
         } else if (objeto.getEmail() != null
                 && !objeto.getEmail().trim().equals("")) {
-            mensaje = "Email: Debe ingresarse un email válido.";
+            mensaje = "Email: Debe ingresarse un email válido";
         }
 
         return mensaje;

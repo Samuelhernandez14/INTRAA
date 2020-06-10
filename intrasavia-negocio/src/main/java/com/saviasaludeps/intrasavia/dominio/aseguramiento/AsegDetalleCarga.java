@@ -14,6 +14,12 @@ import java.util.Date;
  */
 public class AsegDetalleCarga extends Auditoria {
 
+    public final static int ESTADO_EN_COLA = 1;
+    public final static int ESTADO_PROCESANDO = 2;
+    public final static int ESTADO_INGRESADO = 3;
+    public final static int ESTADO_FALLIDO = 4;
+    
+    
     private Integer id;
     private byte[] data;
     private int estado;
@@ -77,7 +83,7 @@ public class AsegDetalleCarga extends Auditoria {
 
     @Override
     public String toString() {
-        return id + "," + (new String(data)) + "," + estado + "," + detalleFallo + "," + fechaHoraProceso.toString() + "\n";
+        return id + "," + (new String(data)) + "," + getEstadoCarga() + "," + detalleFallo + "," + fechaHoraProceso.toString() + "\n";
     }
 
     /**
@@ -94,4 +100,22 @@ public class AsegDetalleCarga extends Auditoria {
         this.asegCarga = asegCarga;
     }
     
+    private String getEstadoCarga() {
+        String mensaje = "";
+        switch (this.estado) {
+            case ESTADO_EN_COLA:
+                mensaje = "En Cola";
+            break;
+            case ESTADO_PROCESANDO:
+                mensaje = "En Proceso";
+            break;
+            case ESTADO_INGRESADO:
+                mensaje = "Ingresado";
+            break;
+            case ESTADO_FALLIDO:
+                mensaje = "Fallido";
+            break;
+        }
+        return mensaje;
+    }
 }
