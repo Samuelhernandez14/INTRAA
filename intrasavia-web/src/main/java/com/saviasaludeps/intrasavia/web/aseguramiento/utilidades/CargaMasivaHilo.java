@@ -60,6 +60,14 @@ public class CargaMasivaHilo extends Thread {
     public static final String REGIMEN_CONTRIBUTIVO = "2";
     public static final String MODELO_LIQUIDACION_CAPITA = "0";
     public static final String MODELO_LIQUIDACION_EVENTO = "1";
+    public static final String ESTADO_CIVIL_SOLTERO = "1";
+    public static final String ESTADO_CIVIL_CASADO = "2";
+    public static final String ESTADO_CIVIL_VIUDO = "3";
+    public static final String ESTADO_CIVIL_DIVORCIADO = "4";
+    public static final String ESTADO_CIVIL_UNION_LIBRE = "5";
+    public static final String ESTADO_CIVIL_DIVORCIADO_SEPARADO = "6";
+    public static final String ESTADO_CIVIL_NO_REPORTADO = "7";
+    public static final String ESTADO_CIVIL_OTRO = "8";
     
     private final int tipoCarga;
     private List<AsegAfiliado> listaCarga;
@@ -622,10 +630,9 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //estado_civil
-        if (campos[i] != null && !campos[i].equals("")) {
-            obj.setEstadoCivil(campos[i]);
-        } else {
-            aux = obj.getErrorCarga() + "[estado_civil]: valor obligatorio.";
+        obj.setEstadoCivil(getEstadoCivil(campos[i]));
+        if (obj.getEstadoCivil().equals("")) {
+            aux = obj.getErrorCarga() + "[estado_civil]: valor no válido.";
             obj.setErrorCarga(aux);
         }
         i++;
@@ -754,6 +761,40 @@ public class CargaMasivaHilo extends Thread {
                 mensaje = campo;
                 break;
             case ETNIA_OTRAS:
+                mensaje = campo;
+                break;
+            default:
+                mensaje = "";
+                break;
+        }
+        return mensaje;
+    }
+
+    private String getEstadoCivil(String campo) {
+        String mensaje;
+        switch (campo) {
+            case ESTADO_CIVIL_SOLTERO:
+                mensaje = campo;
+                break;
+            case ESTADO_CIVIL_CASADO:
+                mensaje = campo;
+                break;
+            case ESTADO_CIVIL_VIUDO:
+                mensaje = campo;
+                break;
+            case ESTADO_CIVIL_DIVORCIADO:
+                mensaje = campo;
+                break;
+            case ESTADO_CIVIL_UNION_LIBRE:
+                mensaje = campo;
+                break;
+            case ESTADO_CIVIL_DIVORCIADO_SEPARADO:
+                mensaje = campo;
+                break;
+            case ESTADO_CIVIL_NO_REPORTADO:
+                mensaje = campo;
+                break;
+            case ESTADO_CIVIL_OTRO:
                 mensaje = campo;
                 break;
             default:
