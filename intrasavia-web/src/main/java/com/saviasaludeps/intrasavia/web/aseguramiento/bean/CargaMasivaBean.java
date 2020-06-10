@@ -281,6 +281,13 @@ public class CargaMasivaBean extends Url {
             getObjeto().setId(id);
             super.setAccion(ACCION_ADICIONAL_1);
             getCargaMasivaServicio().Accion(this);
+            // adicionamos encabezado en la primera línea
+            if (getObjeto().getTipo() == TIPO_ARCHIVO_AFILIADOS) {
+                texto = "id,consecutivo,existe_bdua,serial_bdua,tipo_documento_bdua,numero_documento_bdua,primer_apellido_bdua,segundo_apellido_bdua,primer_nombre_bdua,segundo_nombre_bdua,fecha_nacimiento_bdua,genero_bdua,tipo_documento,numero_documento,primer_apellido,segundo_apellido,primer_nombre,segundo_nombre,fecha_nacimiento,genero,fecha_expedicion_cedula,tipo_documento_cf,numero_documento_cf,fecha_afiliacion_sgsss,fecha_afiliacion_eps,tipo_beneficiario,estado_afiliacion,origen_afiliado,parentesco_cotizante,autoriza_envio_sms,autoriza_envio_email,telefono_fijo,telefono_movil,email,afiliacion_ubicaciones,zona,direccion_residencia,nivel_sisben,puntaje_sisben,ficha_sisben,fecha_sisben,primaria_prestador_sedes_id,discapacidad,tipo_discapacidad,condicion_discapacidad,fecha_Inicio_discapacidad,fecha_fin_discapacidad,grupo_poblacional,victima,etnia,estado_civil,estado,detalle_fallo,fecha_hora_proceso\n";
+            } else {
+                texto = "id,data,estado,detalle_fallo,fecha_hora_proceso\n";
+            }
+            
             if(getListaDetalleCarga().size() > 0){
                 //Stream streamDetalle = this.listaDetalleCarga.stream();
                 for (AsegDetalleCarga dc: this.listaDetalleCarga) {
