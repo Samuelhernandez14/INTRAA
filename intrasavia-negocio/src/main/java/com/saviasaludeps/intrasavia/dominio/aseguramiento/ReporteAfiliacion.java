@@ -108,6 +108,23 @@ public class ReporteAfiliacion implements Serializable {
     }
 
     public void setStrTipoAfiliacion(String strTipoAfiliacion) {
+        switch (strTipoAfiliacion) {
+            case "101":
+                strTipoAfiliacion = "A1";
+                break;
+            case "102":
+                strTipoAfiliacion = "A2";
+                break;
+            case "103":
+                strTipoAfiliacion = "A1";
+                break;
+            case "104":
+                strTipoAfiliacion = "A2";
+                break;
+            default:
+                strTipoAfiliacion = "";
+                break;
+        }
         this.strTipoAfiliacion = strTipoAfiliacion;
     }
 
@@ -118,11 +135,11 @@ public class ReporteAfiliacion implements Serializable {
     public void setStrRegimen(String strRegimen) {
         switch (strRegimen) {
             case "1":
-                strRegimen = "Subsidiado";
+                strRegimen = "S";
                 setStrCodigo("EPSS40");
                 break;
             case "2":
-                strRegimen = "Contributivo";
+                strRegimen = "C";
                 setStrCodigo("EPS040");
                 break;
             default:
@@ -138,6 +155,23 @@ public class ReporteAfiliacion implements Serializable {
     }
 
     public void setStrTipoAfiliado(String strTipoAfiliado) {
+        switch (strTipoAfiliado) {
+            case "101":
+                strTipoAfiliado = "A";
+                break;
+            case "102":
+                strTipoAfiliado = "C";
+                break;
+            case "103":
+                strTipoAfiliado = "B";
+                break;
+            case "104":
+                strTipoAfiliado = "D";
+                break;
+            default:
+                strTipoAfiliado = "";
+                break;
+        }
         this.strTipoAfiliado = strTipoAfiliado;
     }
 
@@ -226,6 +260,20 @@ public class ReporteAfiliacion implements Serializable {
     }
 
     public void setStrTipoDiscapacidad(String strTipoDiscapacidad) {
+        switch (strTipoDiscapacidad) {
+            case "1":
+                strTipoDiscapacidad = "F";
+                break;
+            case "2":
+                strTipoDiscapacidad = "N";
+                break;
+            case "3":
+                strTipoDiscapacidad = "M";
+                break;
+            default:
+                strTipoDiscapacidad = "";
+                break;
+        }
         this.strTipoDiscapacidad = strTipoDiscapacidad;
     }
 
@@ -234,6 +282,17 @@ public class ReporteAfiliacion implements Serializable {
     }
 
     public void setStrCondicionDiscapacidad(String strCondicionDiscapacidad) {
+        switch (strCondicionDiscapacidad) {
+            case "1":
+                strCondicionDiscapacidad = "P";
+                break;
+            case "2":
+                strCondicionDiscapacidad = "T";
+                break;
+            default:
+                strCondicionDiscapacidad = "";
+                break;
+        }
         this.strCondicionDiscapacidad = strCondicionDiscapacidad;
     }
 
@@ -474,6 +533,20 @@ public class ReporteAfiliacion implements Serializable {
     }
 
     public void setStrTipoDiscapacidadBeneficiario(String strTipoDiscapacidadBeneficiario) {
+        switch (strTipoDiscapacidadBeneficiario) {
+            case "1":
+                strTipoDiscapacidadBeneficiario = "F";
+                break;
+            case "2":
+                strTipoDiscapacidadBeneficiario = "N";
+                break;
+            case "3":
+                strTipoDiscapacidadBeneficiario = "M";
+                break;
+            default:
+                strTipoDiscapacidadBeneficiario = "";
+                break;
+        }
         this.strTipoDiscapacidadBeneficiario = strTipoDiscapacidadBeneficiario;
     }
 
@@ -482,6 +555,17 @@ public class ReporteAfiliacion implements Serializable {
     }
 
     public void setStrCondicionDiscapacidadBeneficiario(String strCondicionDiscapacidadBeneficiario) {
+        switch (strCondicionDiscapacidadBeneficiario) {
+            case "1":
+                strCondicionDiscapacidadBeneficiario = "P";
+                break;
+            case "2":
+                strCondicionDiscapacidadBeneficiario = "T";
+                break;
+            default:
+                strCondicionDiscapacidadBeneficiario = "";
+                break;
+        }
         this.strCondicionDiscapacidadBeneficiario = strCondicionDiscapacidadBeneficiario;
     }
 
