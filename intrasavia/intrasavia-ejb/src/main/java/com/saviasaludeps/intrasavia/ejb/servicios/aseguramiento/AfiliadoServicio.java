@@ -829,7 +829,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                     if(dias <= 15){
                         strTipoTramite = "A";
                     }else{
-                        strTipoTramite = "N";
+                        strTipoTramite = "R";
                     }
                 }
                 String strTipoAfiliacion= afiliado.getTipoBeneficiario() == null ? "" : afiliado.getTipoBeneficiario();
@@ -863,23 +863,23 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                 String strCodigoIpsPrimaria = afiliado.getPrimariaCntPrestadorSedesId() == null ? "" : afiliado.getPrimariaCntPrestadorSedesId().getCodigoSede();
 
                 //Compañero
-                String strPrimerApellidoCompanero  = "";
-                String strSegundoApellidoCompanero  = "";
-                String strPrimerNombreCompanero  = "";
-                String strSegundoNombreCompanero  = "";
-                String strTipoDocumentoCompanero  = "";
-                String strNumeroDocumentoCompanero  = "";
-                String strSexoCompanero  = "";
+                String strPrimerApellidoCompanero  = null;
+                String strSegundoApellidoCompanero  = null;
+                String strPrimerNombreCompanero  = null;
+                String strSegundoNombreCompanero  = null;
+                String strTipoDocumentoCompanero  = null;
+                String strNumeroDocumentoCompanero  = null;
+                String strSexoCompanero  = null;
                 Date dtmFechaNacimientoCompanero  =  null;
                 if(listaGrupoFamiliar.size()>0){
                     for(AsegAfiliados familiar : listaGrupoFamiliar){
                         if(familiar.getParentescoCotizante() != null && familiar.getParentescoCotizante().equals("1")){
-                            strPrimerApellidoCompanero  = familiar.getPrimerApellido() == null ? "" : familiar.getPrimerApellido();
-                            strSegundoApellidoCompanero  = familiar.getSegundoApellido() == null ? "" : familiar.getSegundoApellido();
-                            strPrimerNombreCompanero  = familiar.getPrimerNombre() == null ? "" : familiar.getPrimerNombre();
-                            strSegundoNombreCompanero  = familiar.getSegundoNombre() == null ? "" : familiar.getSegundoNombre();
+                            strPrimerApellidoCompanero  = familiar.getPrimerApellido();
+                            strSegundoApellidoCompanero  = familiar.getSegundoApellido();
+                            strPrimerNombreCompanero  = familiar.getPrimerNombre();
+                            strSegundoNombreCompanero  = familiar.getSegundoNombre();
                             strTipoDocumentoCompanero  = listadoMaestros.get(""+familiar.getMaeTipoDocumentoId());
-                            strNumeroDocumentoCompanero  = familiar.getNumeroDocumento() == null ? "" : familiar.getNumeroDocumento();
+                            strNumeroDocumentoCompanero  = familiar.getNumeroDocumento();
                             strSexoCompanero  = listadoMaestros.get(familiar.getGenero());
                             dtmFechaNacimientoCompanero  = familiar.getFechaNacimiento();
                         }
@@ -936,22 +936,22 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                         reporte.setDtmFechaNacimientoCompanero(dtmFechaNacimientoCompanero);
                         
                         if(familiar.getParentescoCotizante() != null && !familiar.getParentescoCotizante().equals("1")){
-                            String primerApellido = familiar.getPrimerApellido() == null ? "" : familiar.getPrimerApellido();
-                            String segundoApellido = familiar.getSegundoApellido() == null ? "" : familiar.getSegundoApellido();
-                            String primerNombre = familiar.getPrimerNombre() == null ? "" : familiar.getPrimerNombre();
-                            String segundoNombre = familiar.getSegundoNombre() ==  null ? "" : familiar.getSegundoNombre();
+                            String primerApellido = familiar.getPrimerApellido();
+                            String segundoApellido = familiar.getSegundoApellido();
+                            String primerNombre = familiar.getPrimerNombre();
+                            String segundoNombre = familiar.getSegundoNombre();
                             String tipoDocumento = listadoMaestros.get(""+familiar.getMaeTipoDocumentoId());
-                            String numeroDocumento = familiar.getNumeroDocumento() == null ? "" : familiar.getNumeroDocumento();
+                            String numeroDocumento = familiar.getNumeroDocumento();
                             String genero = listadoMaestros.get(familiar.getGenero());
                             Date fechaNacimiento = familiar.getFechaNacimiento();
-                            String parentezco = familiar.getParentescoCotizante() == null ? "" : familiar.getParentescoCotizante();
-                            String etnia = familiar.getEtnia() == null ? "" : familiar.getEtnia();
-                            String discapacidad = familiar.getTipoDiscapacidad() == null ? "" : familiar.getTipoDiscapacidad();
-                            String condicion = familiar.getCondicionDiscapacidad() == null ? "" : familiar.getCondicionDiscapacidad();
-                            String municipio = familiar.getAfiliacionUbicacionesId() == null ? "" : familiar.getAfiliacionUbicacionesId().getNombre();
-                            String zona = familiar.getZona() == null ? "" : familiar.getZona();
-                            String departamento = familiar.getAfiliacionUbicacionesId() == null ? "" : familiar.getAfiliacionUbicacionesId().getUbicacionesId().getNombre();
-                            String telefono = familiar.getTelefonoMovil() == null ? "" : familiar.getTelefonoMovil();
+                            String parentezco = familiar.getParentescoCotizante();
+                            String etnia = familiar.getEtnia();
+                            String discapacidad = familiar.getTipoDiscapacidad();
+                            String condicion = familiar.getCondicionDiscapacidad();
+                            String municipio = familiar.getAfiliacionUbicacionesId() == null ? null : familiar.getAfiliacionUbicacionesId().getNombre();
+                            String zona = familiar.getZona();
+                            String departamento = familiar.getAfiliacionUbicacionesId() == null ? null : familiar.getAfiliacionUbicacionesId().getUbicacionesId().getNombre();
+                            String telefono = familiar.getTelefonoMovil();
                             
                             //Beneficiario
                             reporte.setStrPrimerApellidoBeneficiario(primerApellido);
@@ -987,6 +987,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                     reporte.setDtmFechaRadicacion(dtmFechaRadicacion);
                     reporte.setStrTipoTramite(strTipoTramite);
                     reporte.setStrTipoAfiliacion(strTipoAfiliacion);
+                    reporte.setStrTipoAfiliado(strTipoAfiliado);
 
                     //Afiliado
                     reporte.setStrRegimen(strRegimen);
@@ -1045,22 +1046,22 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                     
                     if(listaGrupoFamiliar.size() > 0){
                         if(listaGrupoFamiliar.get(0).getParentescoCotizante() != null && !listaGrupoFamiliar.get(0).getParentescoCotizante().equals("1")){
-                            String primerApellido = listaGrupoFamiliar.get(0).getPrimerApellido() == null ? "" : listaGrupoFamiliar.get(0).getPrimerApellido();
-                            String segundoApellido = listaGrupoFamiliar.get(0).getSegundoApellido() == null ? "" : listaGrupoFamiliar.get(0).getSegundoApellido();
-                            String primerNombre = listaGrupoFamiliar.get(0).getPrimerNombre() == null ? "" : listaGrupoFamiliar.get(0).getPrimerNombre();
-                            String segundoNombre = listaGrupoFamiliar.get(0).getSegundoNombre() ==  null ? "" : listaGrupoFamiliar.get(0).getSegundoNombre();
+                            String primerApellido = listaGrupoFamiliar.get(0).getPrimerApellido();
+                            String segundoApellido = listaGrupoFamiliar.get(0).getSegundoApellido();
+                            String primerNombre = listaGrupoFamiliar.get(0).getPrimerNombre();
+                            String segundoNombre = listaGrupoFamiliar.get(0).getSegundoNombre();
                             String tipoDocumento = listadoMaestros.get(""+listaGrupoFamiliar.get(0).getMaeTipoDocumentoId());
-                            String numeroDocumento = listaGrupoFamiliar.get(0).getNumeroDocumento() == null ? "" : listaGrupoFamiliar.get(0).getNumeroDocumento();
+                            String numeroDocumento = listaGrupoFamiliar.get(0).getNumeroDocumento();
                             String genero = listadoMaestros.get(listaGrupoFamiliar.get(0).getGenero());
                             Date fechaNacimiento = listaGrupoFamiliar.get(0).getFechaNacimiento();
-                            String parentezco = listaGrupoFamiliar.get(0).getParentescoCotizante() == null ? "" : listaGrupoFamiliar.get(0).getParentescoCotizante();
-                            String etnia = listaGrupoFamiliar.get(0).getEtnia() == null ? "" : listaGrupoFamiliar.get(0).getEtnia();
-                            String discapacidad = listaGrupoFamiliar.get(0).getTipoDiscapacidad() == null ? "" : listaGrupoFamiliar.get(0).getTipoDiscapacidad();
-                            String condicion = listaGrupoFamiliar.get(0).getCondicionDiscapacidad() == null ? "" : listaGrupoFamiliar.get(0).getCondicionDiscapacidad();
-                            String municipio = listaGrupoFamiliar.get(0).getAfiliacionUbicacionesId() == null ? "" : listaGrupoFamiliar.get(0).getAfiliacionUbicacionesId().getNombre();
-                            String zona = listaGrupoFamiliar.get(0).getZona() == null ? "" : listaGrupoFamiliar.get(0).getZona();
-                            String departamento = listaGrupoFamiliar.get(0).getAfiliacionUbicacionesId() == null ? "" : listaGrupoFamiliar.get(0).getAfiliacionUbicacionesId().getUbicacionesId().getNombre();
-                            String telefono = listaGrupoFamiliar.get(0).getTelefonoMovil() == null ? "" : listaGrupoFamiliar.get(0).getTelefonoMovil();
+                            String parentezco = listaGrupoFamiliar.get(0).getParentescoCotizante();
+                            String etnia = listaGrupoFamiliar.get(0).getEtnia();
+                            String discapacidad = listaGrupoFamiliar.get(0).getTipoDiscapacidad();
+                            String condicion = listaGrupoFamiliar.get(0).getCondicionDiscapacidad();
+                            String municipio = listaGrupoFamiliar.get(0).getAfiliacionUbicacionesId() == null ? null : listaGrupoFamiliar.get(0).getAfiliacionUbicacionesId().getNombre();
+                            String zona = listaGrupoFamiliar.get(0).getZona();
+                            String departamento = listaGrupoFamiliar.get(0).getAfiliacionUbicacionesId() == null ? null : listaGrupoFamiliar.get(0).getAfiliacionUbicacionesId().getUbicacionesId().getNombre();
+                            String telefono = listaGrupoFamiliar.get(0).getTelefonoMovil();
                             
                             //Beneficiario
                             reporte.setStrPrimerApellidoBeneficiario(primerApellido);

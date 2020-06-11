@@ -166,7 +166,7 @@ public class ReporteAfiliacion implements Serializable {
                 strTipoAfiliado = "B";
                 break;
             case "104":
-                strTipoAfiliado = "D";
+                strTipoAfiliado = "C";
                 break;
             default:
                 strTipoAfiliado = "";
