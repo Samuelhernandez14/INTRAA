@@ -104,6 +104,8 @@ public class AfiliadoValidacion {
         errores = new ArrayList();
         // SE INCLUYE VALIDACION AFILIADO EXISTENTE - CARGA MASIVA
         addError(consultarAfiliadoExistenteCrear(objeto));
+        // SE INCLUYE VALIDACIÓN AFILIADO CABEZA FAMILIA EXISTENTE
+        addError(consultarAfiliadoCabezaFamilia(objeto));
         addError(validarEnvioSMS(objeto));
         addError(validarEnvioEmail(objeto));
         addError(validarFechaAfiliacionEPS(objeto));
@@ -128,6 +130,8 @@ public class AfiliadoValidacion {
     public void validarEdicion(AsegAfiliado objeto, AsegAfiliado objetoAnterior) {
         errores = new ArrayList();
         addError(consultarAfiliadoExistenteEditar(objeto,objetoAnterior));
+        // SE INCLUYE VALIDACIÓN AFILIADO CABEZA FAMILIA EXISTENTE
+        addError(consultarAfiliadoCabezaFamilia(objeto));
         addError(validarAfiliadoExistenteDatosBasicosEditar(objeto, objetoAnterior));
         addError(validarEnvioSMS(objeto));
         addError(validarEnvioEmail(objeto));
@@ -901,6 +905,25 @@ public class AfiliadoValidacion {
             }
         } catch (Exception ex) {
             mensaje = "Ocurrió un error consultando afliado Existente. Mensaje: " + ex.getMessage();
+        }
+        return mensaje;
+    }
+    
+    public String consultarAfiliadoCabezaFamilia(AsegAfiliado objeto) {
+        AsegAfiliado afiliadoResultado;
+        String mensaje;
+        try {
+            afiliadoResultado = getAfiliadoRemoto().consultar(objeto.getMaeTipoDocumentoCf(), objeto.getNumeroDocumentoCf());
+            if (afiliadoResultado != null && afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0
+                    && hashEstadosAfiliacion.get(objeto.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_ACTIVO)) {
+                //se encontró un afiliado
+                mensaje = "";
+            } else {
+                mensaje = "El afiliado registrado como Cabeza de Familia no se encuentra activo o registrado en el sistema";
+            }
+
+        } catch (Exception ex) {
+            mensaje = "Ocurrio un error consultando los datos del Afiliado Cabeza de Familia: " + ex.getMessage();
         }
         return mensaje;
     }

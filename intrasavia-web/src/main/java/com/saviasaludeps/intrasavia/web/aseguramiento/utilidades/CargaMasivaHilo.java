@@ -72,6 +72,14 @@ public class CargaMasivaHilo extends Thread {
     public final static String TIPO_AFILIADO_BENEFICIARIO = "102";
     public final static String TIPO_AFILIADO_CABEZA_DE_HOGAR = "103";
     public final static String TIPO_AFILIADO_ADICIONAL = "104";
+    public final static String PARENTESCO_CONYUGE = "1";
+    public final static String PARENTESCO_HIJOS_DEL_COTIZANTE = "2";
+    public final static String PARENTESCO_PADRE_O_MADRE = "3";
+    public final static String PARENTESCO_HIJOS_BENEFICIARIO = "4";
+    public final static String PARENTESCO_TERCER_GRADO_CONSANGUINIDAD = "5";
+    public final static String PARENTESCO_PADRES_DEPENDIENTES = "7";
+    public final static String PARENTESCO_AFILIADO_ADICIONAL = "8";
+    public final static String PARENTESCO_HIJOS_COTIZANTE_CON_DISCAPACIDAD = "9";
     
     private final int tipoCarga;
     private List<AsegAfiliado> listaCarga;
@@ -329,7 +337,15 @@ public class CargaMasivaHilo extends Thread {
             obj.setAsegTraslado(new AsegTraslado());
             i++;
             //serial_bdua
-            obj.setSerialBdua(BigInteger.valueOf(Long.valueOf(campos[i])));
+            if (campos[i] != null && !campos[i].equals("")) {
+                try {
+                    obj.setSerialBdua(BigInteger.valueOf(Long.valueOf(campos[i])));
+                }catch (Exception e) {
+                    //obj.setSerialBdua(new BigInteger("0"));
+                    aux = obj.getErrorCarga() + "[serial_bdua]: valor no válido.";
+                    obj.setErrorCarga(aux);
+                }
+            }
             i++;
             //tipo_documento_bdua
             obj.getAsegTraslado().setTipoDocumentoBdua( String.valueOf(getTipoDocumento(campos[i])));
@@ -467,10 +483,9 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //parentesco_cotizante
-        if (campos[i] != null && !campos[i].equals("")) {
-            obj.setParentescoCotizante(campos[i]);
-        } else {
-            aux = obj.getErrorCarga() + "[parentesco_cotizante]: valor erróneo.";
+        obj.setParentescoCotizante(getParentesco(campos[i]));
+        if (obj.getParentescoCotizante().equals("")) {
+            aux = obj.getErrorCarga() + "[parentesco_cotizante]: valor no válido.";
             obj.setErrorCarga(aux);
         }
         i++;
@@ -816,6 +831,40 @@ public class CargaMasivaHilo extends Thread {
             case TIPO_AFILIADO_CABEZA_DE_HOGAR:
                 equivalente = valor;
                 break;
+            default:
+                equivalente = "";
+            break;
+        }
+        return equivalente;
+    }
+
+    private String getParentesco(String campo) {
+        String equivalente;
+        switch (campo) {
+            case PARENTESCO_CONYUGE:
+                equivalente = campo;
+            break;
+            case PARENTESCO_HIJOS_DEL_COTIZANTE:
+                equivalente = campo;
+            break;
+            case PARENTESCO_PADRE_O_MADRE:
+                equivalente = campo;
+            break;
+            case PARENTESCO_HIJOS_BENEFICIARIO:
+                equivalente = campo;
+            break;
+            case PARENTESCO_TERCER_GRADO_CONSANGUINIDAD:
+                equivalente = campo;
+            break;
+            case PARENTESCO_PADRES_DEPENDIENTES:
+                equivalente = campo;
+            break;
+            case PARENTESCO_AFILIADO_ADICIONAL:
+                equivalente = campo;
+            break;
+            case PARENTESCO_HIJOS_COTIZANTE_CON_DISCAPACIDAD:
+                equivalente = campo;
+            break;
             default:
                 equivalente = "";
             break;
