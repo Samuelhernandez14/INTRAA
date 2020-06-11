@@ -244,29 +244,90 @@ public class CargaMasivaHilo extends Thread {
 
     private void cargaNovedades() {
         int pos = 0;
-        listaCarga = new ArrayList<>();
+        int exitosos = 0;
+        int fallidos = 0;
+        AsegDetalleCarga detalleCarga = null;
+        // Obtener registros de afiliado del archivo de AsegCarga
+        obtenerListaCargaNovedades();
+        
         for (AsegAfiliado objeto : listaCarga) {
             try {
-                validacion.validarEdicion(objeto, objetoAnterior);
-                if (validacion.isError()) {
-                    throw new Exception(validacion.getErroresStr());
+                detalleCarga = new AsegDetalleCarga();
+                // validamos si el registro en la lista, no contiene errores
+                if (objeto.getErrorCarga().equals("")) {
+                    // obtenemos los datos del afiliado anterior
+                    try{
+                        objetoAnterior = getAfiliadoRemoto().consultar(objeto.getId());
+                    } catch (Exception e) {
+                        throw new Exception("Error consultando el afiliado a editar.");
+                    }
+                    //ejecutamos validaciones de negocio
+                    validacion.validarEdicion(objeto,objetoAnterior);
+                    if (validacion.isError()) {
+                        throw new Exception(validacion.getErroresStr());
+                    }
+                    // se actualiza el registro en AsegAfiliados
+                    getAfiliadoRemoto().actualizar(objeto);
+                    //Aqui se controla el exitoso
+                    // se guarda el registro de asegDetalleCarga
+                    detalleCarga.setAsegCarga(carga);
+                    detalleCarga.setEstado(ESTADO_DETALLE_CARGA_INGRESADO);// Ingresado
+                    detalleCarga.setDetalleFallo("");
+                    detalleCarga.setData(objeto.getRegistroArchivo().getBytes());// validar que si se guarde como es
+                    detalleCarga.setFechaHoraProceso(new Date());
+                    getDetalleCargaRemoto().insertar(detalleCarga);
+                    exitosos++;
+                }else {
+                    // el registro contiene errores de transformación de datos, guardamos el detalle carga como error
+                    detalleCarga.setAsegCarga(carga);
+                    detalleCarga.setEstado(ESTADO_DETALLE_CARGA_FALLIDO);// Fallido
+                    detalleCarga.setDetalleFallo("Error: " + objeto.getErrorCarga());
+                    detalleCarga.setData(objeto.getRegistroArchivo().getBytes());// validar que si se guarde como es
+                    detalleCarga.setFechaHoraProceso(new Date());
+                    getDetalleCargaRemoto().insertar(detalleCarga);
+                    fallidos++;
                 }
-                getAfiliadoRemoto().actualizar(objeto);
-                //Aqui se controla el exitoso
-
             } catch (Exception ex) {
                 //Aqui se controla el error
-
+                if (detalleCarga == null) {detalleCarga = new AsegDetalleCarga();}
+                detalleCarga.setId(null);
+                detalleCarga.setAsegCarga(carga);
+                detalleCarga.setEstado(ESTADO_DETALLE_CARGA_FALLIDO);// Fallido
+                detalleCarga.setDetalleFallo("Error: " + ex.getMessage());
+                detalleCarga.setData(objeto.getRegistroArchivo().getBytes());// validar que si se guarde como es
+                detalleCarga.setFechaHoraProceso(new Date());
+                try{
+                    getDetalleCargaRemoto().insertar(detalleCarga);
+                    fallidos++;
+                } catch (Exception e) {
+                    // no deberia fallar al insertar el detalleCarga
+                    Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, e);
+                }
             }
             if (pos++ == 100) {
                 //Actualizar estado de carga
-                
+                carga.setExitosos(exitosos);
+                carga.setFallidos(fallidos);
+                carga.setEstado(ESTADO_CARGA_PROCESANDO);
+                try {
+                    getCargaRemoto().actualizar(carga);
+                } catch (Exception ex) {
+                    Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
+                }
                 pos = 0;
             }
         }
         if (pos > 0) {
             //Actualizar estado de carga
-            
+                carga.setExitosos(exitosos);
+                carga.setFallidos(fallidos);
+                carga.setFechaHoraFin(new Date());
+                carga.setEstado(ESTADO_CARGA_PROCESADO);
+                try {
+                    getCargaRemoto().actualizar(carga);
+                } catch (Exception ex) {
+                    Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
+                }
         }
     }
 
@@ -662,13 +723,52 @@ public class CargaMasivaHilo extends Thread {
      * 
      */
     private void obtenerListaCargaNovedades() {
-        // lectura del archivo en ruta
+        try {
+            listaCarga = new ArrayList<>();
+            FileReader archivo;
+            BufferedReader buffer;
+            AsegAfiliado objeto;
+            // lectura del archivo en ruta
+            String texto;
+            archivo = new FileReader(this.carga.getRuta()+this.carga.getArchivo());
+            buffer = new BufferedReader(archivo);
+            // leemos la primera linea pero no se usará. esto debido a que es el encabezado.
+            buffer.readLine();
+            while((texto = buffer.readLine())!=null) {
+                // obtención de campo a campo del valor y transformación
+                objeto = obtenerNovedadesAfiliado(texto);
+                // copiamos en el objeto los datos de auditoria cargados en carga
+                objeto.setUsuarioModifica(this.carga.getUsuarioModifica());
+                objeto.setTerminalModifica(this.carga.getTerminalModifica());
+                objeto.setFechaHoraModifica(this.carga.getFechaHoraModifica());
+                // se guarda el objeto afiliado creado a partir de la lista en listaCarga.
+                listaCarga.add(objeto);
+            }
+            // termina el proceso.
+            buffer.close();
+        } catch (FileNotFoundException ex) {
+            Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
+        } catch (IOException ex) {
+            Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+    
+    private AsegAfiliado obtenerNovedadesAfiliado(String texto) {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        Date fecha = new Date();
+        Calendar cal;
+        AsegAfiliado obj = new AsegAfiliado();
+        int i=0;
+        String [] campos;
+        String aux;
+        obj.setErrorCarga("");
+        //guardamos el registro completo en el objeto
+        obj.setRegistroArchivo(texto);
+        campos = texto.split(",");
         
-        // obtención de campo a campo del valor y transformación
+        // PENDIENTE PROCESAMIENTO CAMPOS DEL REGISTRO
         
-        // se guarda el objeto afiliado creado a partir de la lista en listaCarga.
-        
-        // termina el proceso.
+        return obj;
     }
 
     private String getGenero(String campo) {
@@ -871,5 +971,7 @@ public class CargaMasivaHilo extends Thread {
         }
         return equivalente;
     }
+
+    
 
 }
