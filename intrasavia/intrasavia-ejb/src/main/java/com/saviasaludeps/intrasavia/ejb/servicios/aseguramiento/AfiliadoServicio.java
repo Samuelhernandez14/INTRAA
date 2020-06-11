@@ -935,7 +935,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                         reporte.setStrSexoCompanero(strSexoCompanero);
                         reporte.setDtmFechaNacimientoCompanero(dtmFechaNacimientoCompanero);
                         
-                        if(familiar.getParentescoCotizante() != null && !familiar.getParentescoCotizante().equals("1")){
+                        if(familiar.getParentescoCotizante() != null && !familiar.getParentescoCotizante().equals("1") && contador<1){
                             String primerApellido = familiar.getPrimerApellido();
                             String segundoApellido = familiar.getSegundoApellido();
                             String primerNombre = familiar.getPrimerNombre();
@@ -946,8 +946,8 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                             Date fechaNacimiento = familiar.getFechaNacimiento();
                             String parentezco = familiar.getParentescoCotizante();
                             String etnia = familiar.getEtnia();
-                            String discapacidad = familiar.getTipoDiscapacidad();
-                            String condicion = familiar.getCondicionDiscapacidad();
+                            String discapacidad = familiar.getTipoDiscapacidad() == null ? "" : familiar.getTipoDiscapacidad();
+                            String condicion = familiar.getCondicionDiscapacidad() == null ? "" : familiar.getCondicionDiscapacidad();
                             String municipio = familiar.getAfiliacionUbicacionesId() == null ? null : familiar.getAfiliacionUbicacionesId().getNombre();
                             String zona = familiar.getZona();
                             String departamento = familiar.getAfiliacionUbicacionesId() == null ? null : familiar.getAfiliacionUbicacionesId().getUbicacionesId().getNombre();
@@ -1056,8 +1056,8 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                             Date fechaNacimiento = listaGrupoFamiliar.get(0).getFechaNacimiento();
                             String parentezco = listaGrupoFamiliar.get(0).getParentescoCotizante();
                             String etnia = listaGrupoFamiliar.get(0).getEtnia();
-                            String discapacidad = listaGrupoFamiliar.get(0).getTipoDiscapacidad();
-                            String condicion = listaGrupoFamiliar.get(0).getCondicionDiscapacidad();
+                            String discapacidad = listaGrupoFamiliar.get(0).getTipoDiscapacidad() == null ? "" : listaGrupoFamiliar.get(0).getTipoDiscapacidad();
+                            String condicion = listaGrupoFamiliar.get(0).getCondicionDiscapacidad() == null ? "" : listaGrupoFamiliar.get(0).getCondicionDiscapacidad();
                             String municipio = listaGrupoFamiliar.get(0).getAfiliacionUbicacionesId() == null ? null : listaGrupoFamiliar.get(0).getAfiliacionUbicacionesId().getNombre();
                             String zona = listaGrupoFamiliar.get(0).getZona();
                             String departamento = listaGrupoFamiliar.get(0).getAfiliacionUbicacionesId() == null ? null : listaGrupoFamiliar.get(0).getAfiliacionUbicacionesId().getUbicacionesId().getNombre();
