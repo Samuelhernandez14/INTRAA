@@ -26,7 +26,7 @@ public class FechaContratoBean extends Url{
     private FechaContrato objeto;
 
     public FechaContratoBean() {
-        Modulo mod = super.validarModulo(Modulo.ID_MODULOS);
+        Modulo mod = super.validarModulo(Modulo.ID_FECHA_CONTRATO);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
         } else {

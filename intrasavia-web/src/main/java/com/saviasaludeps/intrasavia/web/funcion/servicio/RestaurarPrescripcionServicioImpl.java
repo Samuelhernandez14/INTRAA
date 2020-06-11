@@ -48,7 +48,7 @@ public class RestaurarPrescripcionServicioImpl extends AccionesBO implements Res
     public void Accion(PrescripcionBean bean) {
         if (super.ValidarSesion(bean)) {
             switch (bean.getAccion()) {
-                case Url.ACCION_CREAR: {
+                case Url.ACCION_EDITAR: {
                     try {
                         String mensaje = getRestaurarPrescripcionRemoto().crear(bean.getObjeto(), getBaseDatosSqlServer());
 

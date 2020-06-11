@@ -107,7 +107,8 @@
                     <p:column width="70" headerText="Acciones">                        
                         <p:commandButton title="Editar" 
                                          actionListener="#{diagnosticoBean.editar(obj)}" 
-                                         icon="ui-icon-pencil"/>
+                                         icon="ui-icon-pencil"
+                                         disabled="#{!diagnosticoBean.accionEditar}"/>
                     </p:column>
 
                 </p:dataTable>
