@@ -68,6 +68,10 @@ public class CargaMasivaHilo extends Thread {
     public static final String ESTADO_CIVIL_DIVORCIADO_SEPARADO = "6";
     public static final String ESTADO_CIVIL_NO_REPORTADO = "7";
     public static final String ESTADO_CIVIL_OTRO = "8";
+    public final static String TIPO_AFILIADO_COTIZANTE = "101";
+    public final static String TIPO_AFILIADO_BENEFICIARIO = "102";
+    public final static String TIPO_AFILIADO_CABEZA_DE_HOGAR = "103";
+    public final static String TIPO_AFILIADO_ADICIONAL = "104";
     
     private final int tipoCarga;
     private List<AsegAfiliado> listaCarga;
@@ -442,10 +446,9 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //tipo_beneficiario (tipo Afiliado)
-        if (campos[i] != null && !campos[i].equals("")) {
-            obj.setTipoBeneficiario(campos[i]);
-        } else {
-            aux = obj.getErrorCarga() + "[tipo_beneficiario]: valor erróneo.";
+        obj.setTipoBeneficiario(getTipoAfiliado(campos[i]));
+        if (obj.getTipoBeneficiario().equals("")) {
+            aux = obj.getErrorCarga() + "[tipo_beneficiario]: valor no válido.";
             obj.setErrorCarga(aux);
         }
         i++;
@@ -804,6 +807,20 @@ public class CargaMasivaHilo extends Thread {
         return mensaje;
     }
 
-
+    public String getTipoAfiliado(String valor) {
+        String equivalente;
+        switch (valor) {
+            case TIPO_AFILIADO_BENEFICIARIO:
+                equivalente = valor;
+                break;
+            case TIPO_AFILIADO_CABEZA_DE_HOGAR:
+                equivalente = valor;
+                break;
+            default:
+                equivalente = "";
+            break;
+        }
+        return equivalente;
+    }
 
 }

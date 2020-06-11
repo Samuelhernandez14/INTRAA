@@ -1103,11 +1103,11 @@ public class AfiliadosBean extends Url {
                 equivalente = "Cabeza de Hogar";
                 break;
             case "104":
-            equivalente = "Adicional";
+                equivalente = "Adicional";
             break;
             default:
                 equivalente = "";
-                break;
+            break;
         }
         return equivalente;
     }
