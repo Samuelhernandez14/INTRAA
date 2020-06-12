@@ -1,0 +1,51 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion;
+
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionDetalle;
+
+/**
+ *
+ * @author yjimenez
+ */
+public interface CmSincronizacionDetalleRemoto {
+
+    /**
+     * Método para consultar un registro por ID
+     *
+     * @param id
+     * @return (CmSincronizacionDetalle) cargado
+     * @throws java.lang.Exception
+     */
+    CmSincronizacionDetalle consultar(int id) throws Exception;
+
+    /**
+     * Método para crear una nuevo registro
+     *
+     * @param obj (CmSincronizacionDetalle)
+     * @return (int) id del registro generado
+     * @throws java.lang.Exception
+     */
+    int insertar(CmSincronizacionDetalle obj) throws Exception;
+
+    /**
+     * Método para actualizar la información de un registro
+     *
+     * @param obj (CmSincronizacionDetalle)
+     * @throws java.lang.Exception
+     */
+    void actualizar(CmSincronizacionDetalle obj) throws Exception;
+
+    /**
+     * Método para eliminar un registro
+     *
+     * @param id
+     * @return (CmSincronizacionDetalle) La persistencia del objeto eliminado
+     * @throws java.lang.Exception
+     */
+    CmSincronizacionDetalle eliminar(int id) throws Exception;
+
+}
