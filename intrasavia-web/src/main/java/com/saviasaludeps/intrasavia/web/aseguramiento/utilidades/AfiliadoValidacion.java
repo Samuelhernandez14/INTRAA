@@ -913,13 +913,17 @@ public class AfiliadoValidacion {
         AsegAfiliado afiliadoResultado;
         String mensaje;
         try {
-            afiliadoResultado = getAfiliadoRemoto().consultar(objeto.getMaeTipoDocumentoCf(), objeto.getNumeroDocumentoCf());
-            if (afiliadoResultado != null && afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0
-                    && hashEstadosAfiliacion.get(objeto.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_ACTIVO)) {
-                //se encontró un afiliado
-                mensaje = "";
+            if (objeto.getTipoBeneficiario().equals(AfiliadosBean.TIPO_AFILIADO_BENEFICIARIO)) {
+                afiliadoResultado = getAfiliadoRemoto().consultar(objeto.getMaeTipoDocumentoCf(), objeto.getNumeroDocumentoCf());
+                if (afiliadoResultado != null && afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0
+                        && hashEstadosAfiliacion.get(objeto.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_ACTIVO)) {
+                    //se encontró un afiliado
+                    mensaje = "";
+                } else {
+                    mensaje = "El afiliado registrado como Cabeza de Familia no se encuentra activo o registrado en el sistema";
+                }
             } else {
-                mensaje = "El afiliado registrado como Cabeza de Familia no se encuentra activo o registrado en el sistema";
+                mensaje = "";
             }
 
         } catch (Exception ex) {
