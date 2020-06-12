@@ -485,4 +485,30 @@ public class AsegUbicacionServicio extends GenericoServicio implements AsegUbica
         return listResult;
     }
 
+    @Override
+    public Ubicacion consultarMunicipiosPorPrefijoCobertura(String departamentoPrefijo, String municipioPrefijo) throws java.lang.Exception {
+        Ubicacion municipio = null;
+        String strQuery = "FROM AsegUbicaciones u"
+                + " WHERE u.tipo = "+Ubicacion.TIPO_MUNICIPIO
+                + " AND u.prefijo = '" + municipioPrefijo + "'"
+                + " AND u.ubicacionesId.prefijo = '" + departamentoPrefijo + "'"
+                + " AND u.cobertura = 1 "
+                + " ORDER BY u.nombre ";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            List<AsegUbicaciones> list = query.getResultList();
+            for (AsegUbicaciones obj : list) {
+                municipio = castEntidadNegocio(obj);
+                break;
+            }
+        } catch (NoResultException e) {
+            municipio = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return municipio;
+    }
+
 }

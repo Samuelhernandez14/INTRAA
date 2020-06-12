@@ -1096,4 +1096,22 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         return listaReportes;
     }
 
+    @Override
+    public AsegAfiliado consultar(String idAfiliado) throws java.lang.Exception {
+        AsegAfiliado afiliadoResult = null;
+        try {
+            String strQuery = "FROM AsegAfiliados p "
+                    + " WHERE p.idAfiliado = '" + idAfiliado + "' ";
+            AsegAfiliados obj = (AsegAfiliados) getEntityManager().createQuery(strQuery).getSingleResult();
+            afiliadoResult = castEntidadNegocioLargo(obj);
+        } catch (NoResultException e) {
+            afiliadoResult = null;
+        } catch (Exception e) {
+            afiliadoResult = null;
+        } finally {
+            cerrarEntityManager();
+        }
+        return afiliadoResult;
+    }
+
 }

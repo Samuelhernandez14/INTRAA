@@ -121,4 +121,12 @@ public interface AfiliadoRemoto {
      */
     List<ReporteAfiliacion> reporteAfiliacion(String id) throws Exception;
     
+    /**
+     * Método que permite consultar un afiliado por su numero de contrato ( idAfiliado)
+     * @param idAfiliado
+     * @return El registro del afiliado. Si no lo encuentra retorna null
+     * @throws Exception 
+     */
+    AsegAfiliado consultar(String idAfiliado) throws Exception;
+    
 }
