@@ -860,7 +860,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                 String strTipoZona = afiliado.getZona() == null ? "" : afiliado.getZona(); 
                 String strDepartamento = afiliado.getAfiliacionUbicacionesId() == null ? "" : afiliado.getAfiliacionUbicacionesId().getUbicacionesId().getNombre(); 
                 String strIpsPrimaria = afiliado.getPrimariaCntPrestadorSedesId() == null ? "" : afiliado.getPrimariaCntPrestadorSedesId().getNombreSede();
-                String strCodigoIpsPrimaria = afiliado.getPrimariaCntPrestadorSedesId() == null ? "" : afiliado.getPrimariaCntPrestadorSedesId().getCodigoSede();
+                String strCodigoIpsPrimaria = afiliado.getPrimariaCntPrestadorSedesId() == null ? "" : afiliado.getPrimariaCntPrestadorSedesId().getCodigoHabilitacionSede();
 
                 //Compañero
                 String strPrimerApellidoCompanero  = null;
