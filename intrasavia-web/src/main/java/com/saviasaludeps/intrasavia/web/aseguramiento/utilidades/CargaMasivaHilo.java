@@ -1085,7 +1085,7 @@ public class CargaMasivaHilo extends Thread {
         try {
             prefDepartamento = campo.substring(0, 2);
         prefMunicipio = campo.substring(2, 5);
-            obj = getUbicacionRemoto().consultarMunicipiosPorPrefijo(prefDepartamento, prefMunicipio);
+            obj = getUbicacionRemoto().consultarMunicipiosPorPrefijoCobertura(prefDepartamento, prefMunicipio);
         } catch (Exception ex) {
             obj = null;
         }
