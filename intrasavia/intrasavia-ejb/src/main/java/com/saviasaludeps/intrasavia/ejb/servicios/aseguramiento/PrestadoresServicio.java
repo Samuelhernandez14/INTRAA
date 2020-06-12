@@ -371,6 +371,7 @@ public class PrestadoresServicio extends GenericoServicio implements Prestadores
                  + "WHERE p.codigoHabilitacionSede = '" + codigo + "' "
                  + "AND p.estadoSede = '1' "
                  + "AND p.nivelAtencion = 1"
+                 + "AND p.estadoSede = 1"// cambiar por el campo que corresponda a cobertura
                  + "ORDER BY p.id ";
             List<CntPrestadorSedes> list = getEntityManager().createQuery(strQuery).getResultList();
             for (CntPrestadorSedes per : list) {
