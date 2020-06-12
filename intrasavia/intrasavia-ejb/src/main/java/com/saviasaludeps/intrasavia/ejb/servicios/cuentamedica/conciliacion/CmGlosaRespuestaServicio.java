@@ -6,13 +6,18 @@
 package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 
 
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConceptoContable;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConciliacion;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteRespuestaGlosa;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmConceptosContables;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmConciliaciones;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmFacturas;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosaRespuestaDetalles;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosaRespuestas;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRespuestaRemoto;
@@ -262,7 +267,47 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
         return obj;
     }
 
-  
+    @Override
+    public List<CmGlosaRespuesta> consultarXCmConciliacionesId(int cm_conciliaciones_id) throws Exception {
+        List<CmGlosaRespuesta> listaResultado = new ArrayList<>();
+
+        try {
+            String strQuery = " FROM CmGlosaRespuestas cg WHERE cg.cmConciliacionesId.id = :id ";
+            List<CmGlosaRespuestas> lista = getEntityManager().createQuery(strQuery).setParameter("id", cm_conciliaciones_id).getResultList();
+
+            for (CmGlosaRespuestas cmGlosaRespuestas : lista) {
+                listaResultado.add(castEntidadNegocioLargo(cmGlosaRespuestas));
+            }
+
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+
+        return listaResultado;
+    }
+    
+    @Override
+    public List<CmGlosaRespuesta> consultarXCmFacturasId(int cm_facturas_id) throws Exception {
+        List<CmGlosaRespuesta> listaResultado = new ArrayList<>();
+
+        try {
+            String strQuery = " FROM CmGlosaRespuestas cg WHERE cg.cmFacturasId.id = :id ";
+            List<CmGlosaRespuestas> lista = getEntityManager().createQuery(strQuery).setParameter("id", cm_facturas_id).getResultList();
+
+            for (CmGlosaRespuestas cmGlosaRespuestas : lista) {
+                listaResultado.add(castEntidadNegocioLargo(cmGlosaRespuestas));
+            }
+
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+
+        return listaResultado;
+    }
 
     public static CmGlosaRespuesta castEntidadNegocio(CmGlosaRespuestas neg) {
         CmGlosaRespuesta ent = new CmGlosaRespuesta();
@@ -314,6 +359,48 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
         neg.setTerminalCrea(ent.getTerminalCrea());
         neg.setFechaHoraCrea(ent.getFechaHoraCrea());
         return neg;
+    }
+    
+    public static CmGlosaRespuesta castEntidadNegocioLargo(CmGlosaRespuestas per) {
+        CmGlosaRespuesta obj = new CmGlosaRespuesta();
+        obj.setListaGlosaRespuestaDetalle(new ArrayList<>());
+        obj.setId(per.getId());
+        obj.setEstadoSincronizacion(per.getEstadoSincronizacion());
+        if (per.getCmFacturasId() != null) {
+            obj.setCmFactura(new CmFactura(per.getCmFacturasId().getId(),
+                    per.getCmFacturasId().getEstadoFactura(),
+                    per.getCmFacturasId().getNumeroRadicado(),
+                    per.getCmFacturasId().getNit(),
+                    per.getCmFacturasId().getIps(),
+                    per.getCmFacturasId().getRegimen(),
+                    per.getCmFacturasId().getFechaRadicacion(),
+                    per.getCmFacturasId().getFechaPrestacion()));
+
+            for (CmGlosaRespuestaDetalles glosaDetalles : per.getCmGlosaRespuestaDetallesList()) {
+
+                List<CmConceptoContable> cmConceptoContables = new ArrayList<>();
+                for (CmConceptosContables contable : glosaDetalles.getCmDetallesId().getCmConceptosContablesList()) {
+                    cmConceptoContables.add(new CmConceptoContable(contable.getId(), contable.getIdConcepto(),
+                            contable.getNombreConcepto(), contable.getPorcentaje(), contable.getCodigoMunicipio(),
+                            contable.getMunicipioAfiliado(), contable.getUsuarioCrea(), contable.getTerminalCrea(),
+                            contable.getFechaHoraCrea(), new CmDetalle(contable.getCmDetallesId().getId())));
+                }
+
+                obj.getListaGlosaRespuestaDetalle().add(new CmGlosaRespuestaDetalle(glosaDetalles.getId(), glosaDetalles.getDocumento(),
+                        new CmGlosaRespuesta(glosaDetalles.getCmGlosaRespuestasId().getId()),
+                        new CmDetalle(glosaDetalles.getCmDetallesId().getId(),
+                                glosaDetalles.getCmDetallesId().getDocumento(),
+                                glosaDetalles.getCmDetallesId().getNombreCompletoAfiliado(),
+                                cmConceptoContables),
+                         glosaDetalles.getValorPagadoEps()
+                ));
+            }
+
+        }
+        obj.setValorPagadoEps(per.getVaorPagadoEps());
+        obj.setValorAceptadoIps(per.getValorAceptadoIps());
+
+        return obj;
     }
 
     @Override
@@ -403,5 +490,5 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
         return listaReportes;
     }
     
-
+    
 }

@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion;
 
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionEncabezado;
+import java.util.List;
 
 /**
  *
@@ -47,5 +48,13 @@ public interface CmSincronizacionEncabezadoRemoto {
      * @throws java.lang.Exception
      */
     CmSincronizacionEncabezado eliminar(int id) throws Exception;
+    
+    /**
+     * Método para consultar CmSincronizacionEncabezado por id
+     * @param id
+     * @return
+     * @throws Exception 
+     */
+    List<CmSincronizacionEncabezado> consultarDetalles(int id) throws Exception;
 
 }

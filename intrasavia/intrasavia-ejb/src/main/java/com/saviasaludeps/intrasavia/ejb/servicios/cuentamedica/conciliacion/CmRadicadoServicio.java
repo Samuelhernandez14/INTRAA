@@ -6,10 +6,11 @@
 package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmRadicado;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmRadicados;
-import static com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion.CmEnviosGlosasServicio.castRadicadosNegocioEntidad;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmRadicadoRemoto;
+import java.util.Map;
 import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
@@ -44,7 +45,7 @@ public class CmRadicadoServicio extends GenericoServicio implements CmRadicadoLo
     public int insertar(CmRadicado obj) throws Exception {
         int _id = 0;
         try {
-            _id = (int) getEntityManager().merge(castRadicadosNegocioEntidad(obj)).getId();
+            _id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
             obj.setId(_id);
         } catch (NoResultException e) {
             _id = 0;
@@ -87,6 +88,45 @@ public class CmRadicadoServicio extends GenericoServicio implements CmRadicadoLo
         }
         return obj;
     }
+    
+    @Override
+    public int consultarCantidadRadicado(ParamConsulta paramConsulta) throws Exception {
+        int cant = 0;
+        try {
+            StringBuilder strQuery = new StringBuilder();
+            strQuery.append("SELECT COUNT(cr) FROM CmRadicados cr WHERE 1 = 1 AND cr.estadoRadicado = '0'");
+            if (paramConsulta.getFiltros() != null && !paramConsulta.getFiltros().isEmpty()) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "id":
+                            strQuery.append("AND cr.id = ");
+                            strQuery.append(e.getValue());
+                            strQuery.append(" ");
+                            break;
+                        case "radicado":
+                            strQuery.append("AND cr.radicado = ");
+                            strQuery.append(e.getValue());
+                            strQuery.append(" ");
+                            break;
+                        case "usuarioCrea":
+                            strQuery.append("AND cr.usuarioCrea LIKE '%");
+                            strQuery.append(e.getValue());
+                            strQuery.append("%' ");
+                            break;
+                    }
+                }
+            }
+            cant = (int) (long) getEntityManager().createQuery(strQuery.toString()).getSingleResult();
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (NumberFormatException e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cant;
+    }
+    
 
     public static CmRadicados castNegocioEntidad(CmRadicado obj) {
         CmRadicados per = new CmRadicados();
@@ -109,5 +149,5 @@ public class CmRadicadoServicio extends GenericoServicio implements CmRadicadoLo
         per.setFechaHoraCrea(obj.getFechaHoraCrea());
         return per;
     }
-
-}
+    
+    }
