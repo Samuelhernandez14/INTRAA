@@ -80,6 +80,8 @@ public class CargaMasivaHilo extends Thread {
     public final static String PARENTESCO_PADRES_DEPENDIENTES = "7";
     public final static String PARENTESCO_AFILIADO_ADICIONAL = "8";
     public final static String PARENTESCO_HIJOS_COTIZANTE_CON_DISCAPACIDAD = "9";
+    public final static String ZONA_RURAL = "R";
+    public final static String ZONA_URBANA = "U";
     
     private final int tipoCarga;
     private List<AsegAfiliado> listaCarga;
@@ -595,7 +597,11 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //zona
-        obj.setZona(campos[i]);
+        obj.setZona(getZona(campos[i]));
+        if(obj.getZona() == null) {
+            aux = obj.getErrorCarga() + "[zona]: valor no válido.";
+            obj.setErrorCarga(aux);
+        }
         i++;
         //direccion_residencia
         if (campos[i] != null && !campos[i].equals("")) {
@@ -972,6 +978,20 @@ public class CargaMasivaHilo extends Thread {
         return equivalente;
     }
 
+    private String getZona(String campo) {
+        String equivalente;
+        switch (campo) {
+            case ZONA_RURAL:
+                equivalente = campo;
+            break;
+            case ZONA_URBANA:
+                equivalente = campo;
+            break;
+            default:
+                equivalente = "";
+            break;
+        }
+        return equivalente;
+    }
     
-
 }
