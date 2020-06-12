@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion;
 
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmRadicado;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 
 /**
  *
@@ -47,5 +48,13 @@ public interface CmRadicadoRemoto {
      * @throws java.lang.Exception
      */
     CmRadicado eliminar(int id) throws Exception;
+    
+    /**
+     * Consulta la cantidad de CmRadicados 
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    int consultarCantidadRadicado(ParamConsulta paramConsulta) throws Exception;
 
 }
