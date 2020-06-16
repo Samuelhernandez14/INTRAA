@@ -120,9 +120,19 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
     }
 
     @Override
-    public void crearRadicadoXFactura(int cm_facturas_id) {
+    public void crearRadicadoXFactura(int cm_facturas_id, int tipoRespuesta) {
         try {
-            List<CmGlosaRespuesta> listaGlosaRespuesta = getCmGlosaRespuestaRemoto().consultarXCmFacturasId(cm_facturas_id);
+            List<CmGlosaRespuesta> listaGlosaRespuesta = getCmGlosaRespuestaRemoto().consultarXCmFacturasId(cm_facturas_id, tipoRespuesta);
+            procesoRadicado(listaGlosaRespuesta);
+        } catch (Exception ex) {
+            Logger.getLogger(CmEnviosGlosasServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+    
+    @Override
+    public void crearRadicadoXCmGlosaRta(int cm_glosa_respuestas_id) {
+        try {
+            List<CmGlosaRespuesta> listaGlosaRespuesta = getCmGlosaRespuestaRemoto().consultarXCmGlosaRta(cm_glosa_respuestas_id);
             procesoRadicado(listaGlosaRespuesta);
         } catch (Exception ex) {
             Logger.getLogger(CmEnviosGlosasServicioImpl.class.getName()).log(Level.SEVERE, null, ex);

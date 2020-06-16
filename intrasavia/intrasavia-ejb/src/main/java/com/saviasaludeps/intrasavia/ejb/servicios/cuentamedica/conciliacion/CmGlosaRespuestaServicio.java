@@ -289,12 +289,38 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
     }
     
     @Override
-    public List<CmGlosaRespuesta> consultarXCmFacturasId(int cm_facturas_id) throws Exception {
+    public List<CmGlosaRespuesta> consultarXCmFacturasId(int cm_facturas_id, int tipoRespuesta) throws Exception {
         List<CmGlosaRespuesta> listaResultado = new ArrayList<>();
 
         try {
-            String strQuery = " FROM CmGlosaRespuestas cg WHERE cg.cmFacturasId.id = :id ";
-            List<CmGlosaRespuestas> lista = getEntityManager().createQuery(strQuery).setParameter("id", cm_facturas_id).getResultList();
+            String strQuery = " FROM CmGlosaRespuestas cg WHERE cg.cmFacturasId.id = :id AND cg.tipoRespuesta = :tipoRespuesta ";
+            List<CmGlosaRespuestas> lista = getEntityManager().createQuery(strQuery)
+                    .setParameter("id", cm_facturas_id)
+                    .setParameter("tipoRespuesta", tipoRespuesta)
+                    .getResultList();
+
+            for (CmGlosaRespuestas cmGlosaRespuestas : lista) {
+                listaResultado.add(castEntidadNegocioLargo(cmGlosaRespuestas));
+            }
+
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+
+        return listaResultado;
+    }
+    
+    @Override
+    public List<CmGlosaRespuesta> consultarXCmGlosaRta(int cm_glosa_respuestas_id) throws Exception {
+        List<CmGlosaRespuesta> listaResultado = new ArrayList<>();
+
+        try {
+            String strQuery = " FROM CmGlosaRespuestas cg WHERE cg.id = :id ";
+            List<CmGlosaRespuestas> lista = getEntityManager().createQuery(strQuery)
+                    .setParameter("id", cm_glosa_respuestas_id)
+                    .getResultList();
 
             for (CmGlosaRespuestas cmGlosaRespuestas : lista) {
                 listaResultado.add(castEntidadNegocioLargo(cmGlosaRespuestas));

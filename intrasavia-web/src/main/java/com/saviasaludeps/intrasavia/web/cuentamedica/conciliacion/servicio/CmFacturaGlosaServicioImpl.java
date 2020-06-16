@@ -293,7 +293,11 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
               bean.getParamConsultaUtilitario().setParametroConsulta2(null);
               bean.getParamConsultaUtilitario().setParametroConsulta3(null);
               bean.getParamConsultaUtilitario().setParametroConsulta4(0);
-              getCmFacturaGlosaRemoto().actualizarBloqueoFactura(bean.getParamConsultaUtilitario());  
+              getCmFacturaGlosaRemoto().actualizarBloqueoFactura(bean.getParamConsultaUtilitario());              
+              if (respuesta.getId() != null && respuesta.getId() > 0) {
+                CmEnviosGlosasServicioImpl enviosGlosasServicioImpl = new CmEnviosGlosasServicioImpl();
+                enviosGlosasServicioImpl.crearRadicadoXCmGlosaRta(respuesta.getId());
+              }
               bean.addMensaje(" Se creo la respuesta glosa de manera exitosa con id " + idRespuesta);
         } catch (Exception e) {
             bean.addError(e.getMessage());
