@@ -121,7 +121,7 @@ public class CargaMasivaHilo extends Thread {
         validacion = new AfiliadoValidacion();
         try {
             //Cargar
-            validacion.setHashCausaNovedad(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_DOCUMENTO));
+            validacion.setHashCausaNovedad(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_ACTIVACION));
             validacion.setHashEstadosAfiliacion(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ESTADO_AFILIACION));
             validacion.setHashGrupoPoblacional(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_GRUPO_POBLACIONAL));
             validacion.setHashOrigenAfiliado(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ORIGEN_AFILIADO));
@@ -952,8 +952,9 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //tipo_cotizante (tipo_beneficiario)
         //PENDIENTE
-        obj.setTipoBeneficiario(getTipoAfiliado(campos[i]));
-        if (obj.getTipoBeneficiario().equals("")) {
+        //obj.setTipoCotizante(campos[i]);
+        obj.setTipoCotizante(getTipoAfiliadoCotizante(campos[i]));
+        if (obj.getTipoCotizante().equals("")) {
             aux = obj.getErrorCarga() + "[tipo_cotizante]: valor no válido.";
             obj.setErrorCarga(aux);
         }
@@ -1189,9 +1190,9 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //tipo_discapacidad
-        // VALIDAR..  no está puesta en CREAR
+        // VALIDAR..  no está puesta en CREAR - tipo discapacidad no es obligatorio
         obj.setTipoDiscapacidad(getTipoDiscapacidad(campos[i]));
-        if (obj.getTipoDiscapacidad().equals("")) {
+        if (obj.getTipoDiscapacidad().equals("ERROR")) {
             aux = obj.getErrorCarga() + "[tipo_discapacidad]: valor no válido.";
             obj.setErrorCarga(aux);
         }
@@ -1203,17 +1204,33 @@ public class CargaMasivaHilo extends Thread {
             obj.setErrorCarga(aux);
         }
         i++;
-        //fecha_Inicio_discapacidad
+        //fecha_Inicio_discapacidad -- ESTE VALOR PUEDE SER NULO
         try {
-            obj.setFechaIniciodiscapacidad(sdf.parse(campos[i]));
+            if (obj.isDiscapacidad() && !campos[i].equals("")) {
+                obj.setFechaIniciodiscapacidad(sdf.parse(campos[i]));
+            } else if (obj.isDiscapacidad()) {
+                aux = obj.getErrorCarga() + "[fecha_Inicio_discapacidad]: el valor no debe ser vacio si tiene discapacidad.";
+                obj.setErrorCarga(aux);
+            } else {
+                // es vacia entonces se actualiza a vacio
+                obj.setFechaIniciodiscapacidad(null);
+            }
         } catch (ParseException ex) {
             aux = obj.getErrorCarga() + "[fecha_Inicio_discapacidad]: valor no válido.";
             obj.setErrorCarga(aux);
         }
         i++;
-        //fecha_fin_discapacidad
+        //fecha_fin_discapacidad -- ESTE VALOR PUEDE SER NULO
         try {
-            obj.setFechaFinDiscapacidad(sdf.parse(campos[i]));
+            if (obj.isDiscapacidad() && !campos[i].equals("")) {
+                obj.setFechaFinDiscapacidad(sdf.parse(campos[i]));
+            } else if (obj.isDiscapacidad()) {
+                aux = obj.getErrorCarga() + "[fecha_fin_discapacidad]: el valor no debe ser vacio si tiene discapacidad.";
+                obj.setErrorCarga(aux);
+            } else {
+                // es vacia entonces se actualiza a vacio
+                obj.setFechaFinDiscapacidad(null);
+            }
         } catch (ParseException ex) {
             aux = obj.getErrorCarga() + "[fecha_fin_discapacidad]: valor no válido.";
             obj.setErrorCarga(aux);
@@ -1424,6 +1441,22 @@ public class CargaMasivaHilo extends Thread {
         }
         return equivalente;
     }
+    
+    public String getTipoAfiliadoCotizante(String valor) {
+        String equivalente;
+        switch (valor) {
+            case TIPO_AFILIADO_COTIZANTE:
+                equivalente = valor;
+                break;
+            case TIPO_AFILIADO_ADICIONAL:
+                equivalente = valor;
+                break;
+            default:
+                equivalente = "";
+            break;
+        }
+        return equivalente;
+    }
 
     private String getParentesco(String campo) {
         String equivalente;
@@ -1554,8 +1587,11 @@ public class CargaMasivaHilo extends Thread {
             case TIPO_DISCAPACIDAD_NEURO_SENSORIAL:
                 equivalente = campo;
             break;
+            case "":
+                equivalente = campo;
+            break;
             default:
-                equivalente = "";
+                equivalente = "ERROR";
             break;
         }
         return equivalente;

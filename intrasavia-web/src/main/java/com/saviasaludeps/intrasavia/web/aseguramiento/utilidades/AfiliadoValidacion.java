@@ -751,9 +751,11 @@ public class AfiliadoValidacion {
         String mensaje = "";
         if (hashOrigenAfiliado.get(objeto.getMaeOrigenAfiliado()).getValor().equals(AfiliadosBean.ORIGEN_AFILIADO_TRASLADO_OTRA_EPS)
                 && objeto.getMaeCausaNovedad() != 0
+                && hashCausaNovedad.get(objeto.getMaeCausaNovedad()) != null
                 && hashCausaNovedad.get(objeto.getMaeCausaNovedad()).getNombre().equals("INGRESO CAMBIO MPIO VIENE DE OTRA EPSS")) {
             mensaje = "";
         } else if (objeto.getMaeCausaNovedad() != 0
+                && hashCausaNovedad.get(objeto.getMaeCausaNovedad()) != null
                 && hashCausaNovedad.get(objeto.getMaeCausaNovedad()).getNombre().equals("INGRESO CAMBIO MPIO VIENE DE OTRA EPSS")) {
             mensaje = "Se debe seleccionar el origen Traslado de otra EPS para la Causa Novedad seleccionada";
         }
