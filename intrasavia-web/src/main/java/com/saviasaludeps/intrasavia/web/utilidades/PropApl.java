@@ -49,6 +49,8 @@ public class PropApl {
     public static final int SMS_WS_TIGO_CONSUMO = 23;
     
     public static final int RUTA_ASEGURAMIENTO = 25;
+    public static final int RUTA_ASEGURAMIENTO_CARGA_MASIVA_AFILIADOS = 28;
+    public static final int RUTA_ASEGURAMIENTO_CARGA_MASIVA_NOVEDADES = 29;
 
     public PropApl() {
         try {

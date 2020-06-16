@@ -17,6 +17,8 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
@@ -300,8 +302,9 @@ public class DiagnosticoServicio extends GenericoServicio implements Diagnostico
             }
 
         } catch (Exception ex) {
-            System.out.println(ex.getMessage());
-            return ex.getMessage();
+            Logger.getLogger(DiagnosticoServicio.class.getName()).log(Level.SEVERE, null, ex);
+            return ""
+                    + "";
         }
 
         return mensaje;

@@ -27,7 +27,7 @@ public class TecnologiaBean extends Url implements Serializable {
     private Tecnologia objeto;
 
     public TecnologiaBean() {
-        Modulo mod = super.validarModulo(Modulo.ID_MODULOS);
+        Modulo mod = super.validarModulo(Modulo.ID_TECNOLOGIAS);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
@@ -123,16 +123,8 @@ public class TecnologiaBean extends Url implements Serializable {
         if (!super.isError()) {
             crearLog(getObjeto().toString());
             switch (getAccion()) {
-                case Url.ACCION_GUARDAR:
-                    break;
                 case Url.ACCION_EDITAR:
                     RequestContext.getCurrentInstance().update("frmTecnologias");
-                    break;
-                case Url.ACCION_BORRAR:
-                    break;
-                case Url.ACCION_LISTAR:
-                    break;
-                case Url.ACCION_ADICIONAL_1:
                     break;
             }
 

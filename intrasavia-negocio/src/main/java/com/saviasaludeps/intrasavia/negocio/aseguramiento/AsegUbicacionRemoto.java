@@ -144,5 +144,14 @@ public interface AsegUbicacionRemoto {
      * @throws Exception 
      */
     List<Ubicacion> consultarHijosSegunIdPadreCobertura(int idPadre) throws Exception;
+    
+    /**
+     * Metodo que permite actualizar Municipo por prefijo y que apliquen cobertura
+     * @param departamentoPrefijo
+     * @param municipioPrefijo
+     * @return
+     * @throws Exception 
+     */
+    Ubicacion consultarMunicipiosPorPrefijoCobertura(String departamentoPrefijo, String municipioPrefijo) throws Exception;
 
 }

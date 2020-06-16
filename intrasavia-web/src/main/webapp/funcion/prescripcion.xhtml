@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:b="http://bootsfaces.net/ui"
+                xmlns:pe="http://primefaces.org/ui/extensions" >
+    <ui:define name="bodyJR">
+        <center>
+            <h:form id="frmPrescripcion" prependId="false">
+                <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="Restaurar Prescripción">Restaurar Prescripción</span>
+                    </f:facet>
+                </p:toolbar>
+                <p:spacer height="30"/>
+                <p:panelGrid id="panelTecnologias" 
+                             columns="6" 
+                             layout="grid"
+                             style="text-align: initial;"
+                             columnClasses="ui-g-2,ui-g-3,ui-g-2,ui-g-3,ui-g-2,ui-g-3"
+                             styleClass="ui-panelgrid-blank ui-fluid">
+                    <p:outputLabel id="lblNumPres" value="Número de prescripción" for="txtNumPres"/>
+
+                    <p:inputText id="txtNumPres"
+                                   value="#{prescripcionBean.objeto.numeroPrescripcion}"
+                                   required="true"
+                                   requiredMessage="El campo número de prescripción es obligatorio"/>
+                    
+                    <p:outputLabel id="lblConsecutivo" value="Consecutivo" for="ipnConsecutivo"/>
+
+                    <p:inputNumber id="ipnConsecutivo"
+                                   thousandSeparator=""
+                                   decimalSeparator=""
+                                   decimalPlaces="0"
+                                   value="#{prescripcionBean.objeto.consecutivo}"
+                                   required="true"
+                                   requiredMessage="El campo consecutivo es obligatorio"/>
+                    
+                    <p:outputLabel id="lblTipoTecno" value="Tipo Tecnología" for="somTipoTecno"/>
+
+                    <p:selectOneMenu id="somTipoTecno" widgetVar="somTipoTecno" 
+                                     value="#{prescripcionBean.objeto.tipoTecnologia}" 
+                                     required="true"
+                                     requiredMessage="El campo tipo tecnología es obligatorio">
+                        <f:selectItem itemLabel="--" itemValue="#{null}"/>
+                        <f:selectItem itemLabel="Medicamento" itemValue="1"/>
+                        <f:selectItem itemLabel="Procedimiento" itemValue="2"/>
+                        <f:selectItem itemLabel="Dispositivo médico" itemValue="3"/>
+                        <f:selectItem itemLabel="Producto nutricional" itemValue="4"/>
+                        <f:selectItem itemLabel="Servicio complementario" itemValue="5"/>
+                    </p:selectOneMenu>
+                </p:panelGrid>
+                <p:spacer height="10"/>
+                <div align="center">
+                    <p:commandButton value="Guardar" action="#{prescripcionBean.crear()}" update=":frmPrescripcion" disabled="#{!prescripcionBean.accionEditar}"/>
+                    <p:spacer width="10" height="0"/>
+                    <p:commandButton value="Cancelar"
+                                     immediate="true">
+                        <p:ajax listener="#{prescripcionBean.limpiarFormulario()}" update=":frmPrescripcion"/>
+                    </p:commandButton>
+                </div>
+            </h:form>
+        </center>
+    </ui:define>
+</ui:composition>
+

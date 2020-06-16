@@ -6,7 +6,6 @@
 package com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConceptoContable;
-import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmRadicado;
@@ -17,11 +16,13 @@ import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CmEnviosG
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import java.util.LinkedHashMap;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmEnviosGlosaRemoto;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRespuestaRemoto;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmRadicadoRemoto;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionDetalleRemoto;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionEncabezadoRemoto;
 import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -34,6 +35,22 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
 
     private CmEnviosGlosaRemoto getCmReintentoGlosaRemoto() throws Exception {
         return (CmEnviosGlosaRemoto) RemotoEJB.getEJBRemoto(("CmEnviosGlosasServicio"), CmEnviosGlosaRemoto.class.getName());
+    }
+    
+    private CmRadicadoRemoto getCmRadicadoServicioRemoto() throws Exception {
+        return (CmRadicadoRemoto) RemotoEJB.getEJBRemoto(("CmRadicadoServicio"), CmRadicadoRemoto.class.getName());
+    }
+    
+    private CmSincronizacionEncabezadoRemoto getCmSincronizacionEncabezadoRemoto() throws Exception {
+        return (CmSincronizacionEncabezadoRemoto) RemotoEJB.getEJBRemoto("CmSincronizacionEncabezadoServicio", CmSincronizacionEncabezadoRemoto.class.getName());
+    }
+    
+    private CmSincronizacionDetalleRemoto getCmSincronizacionDetalleRemoto() throws Exception {
+        return (CmSincronizacionDetalleRemoto) RemotoEJB.getEJBRemoto("CmSincronizacionDetalleServicio", CmSincronizacionDetalleRemoto.class.getName());
+    }
+    
+    private CmGlosaRespuestaRemoto getCmGlosaRespuestaRemoto() throws Exception {
+        return (CmGlosaRespuestaRemoto) RemotoEJB.getEJBRemoto("CmGlosaRespuestaServicio", CmGlosaRespuestaRemoto.class.getName());
     }
 
     @Override
@@ -56,7 +73,7 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
 
     private void listar(CmEnviosGlosaBean bean) {
         try {
-            bean.getParamConsulta().setCantidadRegistros(getCmReintentoGlosaRemoto().consultarCantidadRadicado(bean.getParamConsulta()));
+            bean.getParamConsulta().setCantidadRegistros(getCmRadicadoServicioRemoto().consultarCantidadRadicado(bean.getParamConsulta()));
             bean.setRegistros(getCmReintentoGlosaRemoto().consultarListaReintentos(bean.getParamConsulta()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -65,7 +82,7 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
 
     private void ver(CmEnviosGlosaBean bean) {
         try {
-            bean.setListaDetalles(getCmReintentoGlosaRemoto().consultarDetalles(bean.getObjeto().getId()));
+            bean.setListaDetalles(getCmSincronizacionEncabezadoRemoto().consultarDetalles(bean.getObjeto().getId()));
 
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -94,7 +111,7 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
     @Override
     public void crearRadicadoXConciliaciones(int cm_conciliaciones_id) {
         try {
-            List<CmGlosaRespuesta> listaGlosaRespuesta = getCmReintentoGlosaRemoto().consultarGlosaRespuestasConciliaciones(cm_conciliaciones_id);
+            List<CmGlosaRespuesta> listaGlosaRespuesta = getCmGlosaRespuestaRemoto().consultarXCmConciliacionesId(cm_conciliaciones_id);
             procesoRadicado(listaGlosaRespuesta);
 
         } catch (Exception ex) {
@@ -105,7 +122,7 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
     @Override
     public void crearRadicadoXFactura(int cm_facturas_id) {
         try {
-            List<CmGlosaRespuesta> listaGlosaRespuesta = getCmReintentoGlosaRemoto().consultarGlosaRespuestasFacturas(cm_facturas_id);
+            List<CmGlosaRespuesta> listaGlosaRespuesta = getCmGlosaRespuestaRemoto().consultarXCmFacturasId(cm_facturas_id);
             procesoRadicado(listaGlosaRespuesta);
         } catch (Exception ex) {
             Logger.getLogger(CmEnviosGlosasServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
@@ -123,7 +140,7 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
             cmRadicado.setEstado_radicado(false);
             cmRadicado.setRadicado(0); //@Alert Verificar como generar el consecutivo que se guarda.
             url.auditoriaGuardar(cmRadicado);
-            int idCmRadicado = getCmReintentoGlosaRemoto().insertarRadicado(cmRadicado);
+            int idCmRadicado = getCmRadicadoServicioRemoto().insertar(cmRadicado);
             BigDecimal valor_documento = BigDecimal.ZERO;
             BigDecimal valor_operacion = BigDecimal.ZERO;
 
@@ -157,11 +174,11 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
                     }
 
                     cmSincronizacionEncabezado.setValorDocumento(valor_documento);
-                    int idSincronizacionEncabezado = getCmReintentoGlosaRemoto().insertarEncabezado(cmSincronizacionEncabezado);
+                    int idSincronizacionEncabezado = getCmSincronizacionEncabezadoRemoto().insertar(cmSincronizacionEncabezado);
 
                     for (CmSincronizacionDetalle cmSincronizacionDetalle1 : listSincronizacionDetalle) {
                         cmSincronizacionDetalle1.setCmSincronizacionEncabezadosId(new CmSincronizacionEncabezado(idSincronizacionEncabezado));
-                        getCmReintentoGlosaRemoto().insertDetalle(cmSincronizacionDetalle1);
+                        getCmSincronizacionDetalleRemoto().insertar(cmSincronizacionDetalle1);
                     }
                 }
             }

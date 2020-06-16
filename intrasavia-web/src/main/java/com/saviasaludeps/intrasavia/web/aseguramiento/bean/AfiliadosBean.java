@@ -1103,11 +1103,11 @@ public class AfiliadosBean extends Url {
                 equivalente = "Cabeza de Hogar";
                 break;
             case "104":
-            equivalente = "Adicional";
+                equivalente = "Adicional";
             break;
             default:
                 equivalente = "";
-                break;
+            break;
         }
         return equivalente;
     }
@@ -2490,7 +2490,7 @@ public class AfiliadosBean extends Url {
                 stream.mark(0); //remember to this position!
                 streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");
             }else{
-                addError("No se encontraron datos para generer el reporte");
+                addError("No se encontraron datos para generer el reporte para afiliado");
                 generarMensajes();
             }
             

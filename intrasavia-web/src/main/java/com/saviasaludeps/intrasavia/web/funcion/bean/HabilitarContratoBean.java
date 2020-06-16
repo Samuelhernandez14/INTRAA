@@ -30,7 +30,7 @@ public class HabilitarContratoBean extends Url {
     public void cargarInicial() {
         objeto = new HabilitarContrato();
         
-        Modulo mod = super.validarModulo(Modulo.ID_MODULOS);
+        Modulo mod = super.validarModulo(Modulo.ID_HABILITAR_CONTRATO);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
@@ -68,14 +68,8 @@ public class HabilitarContratoBean extends Url {
         if (!super.isError()) {
             crearLog(getObjeto().toString());
             switch (getAccion()) {
-                case Url.ACCION_GUARDAR:
-                    break;
                 case Url.ACCION_EDITAR:
                     RequestContext.getCurrentInstance().update("frmTecnologias");
-                    break;
-                case Url.ACCION_BORRAR:
-                    break;
-                case Url.ACCION_LISTAR:
                     break;
             }
 

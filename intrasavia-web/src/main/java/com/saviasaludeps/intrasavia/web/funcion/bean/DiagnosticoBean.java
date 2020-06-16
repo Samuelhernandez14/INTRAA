@@ -34,7 +34,7 @@ public class DiagnosticoBean extends Url {
 
     public DiagnosticoBean() {
         this.objeto = new Diagnostico();
-        Modulo mod = super.validarModulo(Modulo.ID_MODULOS);
+        Modulo mod = super.validarModulo(Modulo.ID_DIAGNOSTICOS);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
@@ -144,28 +144,10 @@ public class DiagnosticoBean extends Url {
         if (!super.isError()) {
             crearLog(getObjeto().toString());
             switch (getAccion()) {
-                case Url.ACCION_GUARDAR:
-                    break;
                 case Url.ACCION_EDITAR:
                     RequestContext.getCurrentInstance().update("frmDiagnostico");
                     RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
-                    break;
-                case Url.ACCION_BORRAR:
-                    break;
-                case Url.ACCION_LISTAR:                    
-                    break;
-                case Url.ACCION_ADICIONAL_1:
-                    switch (getDoAccion()) {
-                        case Url.ACCION_LISTAR:
-                            break;
-                        case Url.ACCION_BORRAR:
-                            break;
-                        case Url.ACCION_GUARDAR:
-                            break;
-                        case Url.ACCION_VER:                           
-                            break;
-                    }
-                    break;
+                    break;                
             }
 
         }

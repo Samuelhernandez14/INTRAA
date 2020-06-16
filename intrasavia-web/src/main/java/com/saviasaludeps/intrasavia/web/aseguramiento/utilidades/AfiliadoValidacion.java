@@ -49,9 +49,9 @@ public class AfiliadoValidacion {
     }
     
     public String getErroresStr() {
-        String strError = null;
+        String strError = "";
         for(String str : errores){
-            strError += str + "\n";
+            strError += str + ". ";
         }
         return strError;
     }
@@ -103,7 +103,9 @@ public class AfiliadoValidacion {
     public void validarCreacion(AsegAfiliado objeto) {
         errores = new ArrayList();
         // SE INCLUYE VALIDACION AFILIADO EXISTENTE - CARGA MASIVA
-        consultarAfiliadoExistenteCrear(objeto);
+        addError(consultarAfiliadoExistenteCrear(objeto));
+        // SE INCLUYE VALIDACIÓN AFILIADO CABEZA FAMILIA EXISTENTE
+        addError(consultarAfiliadoCabezaFamilia(objeto));
         addError(validarEnvioSMS(objeto));
         addError(validarEnvioEmail(objeto));
         addError(validarFechaAfiliacionEPS(objeto));
@@ -128,6 +130,8 @@ public class AfiliadoValidacion {
     public void validarEdicion(AsegAfiliado objeto, AsegAfiliado objetoAnterior) {
         errores = new ArrayList();
         addError(consultarAfiliadoExistenteEditar(objeto,objetoAnterior));
+        // SE INCLUYE VALIDACIÓN AFILIADO CABEZA FAMILIA EXISTENTE
+        addError(consultarAfiliadoCabezaFamilia(objeto));
         addError(validarAfiliadoExistenteDatosBasicosEditar(objeto, objetoAnterior));
         addError(validarEnvioSMS(objeto));
         addError(validarEnvioEmail(objeto));
@@ -308,7 +312,7 @@ public class AfiliadoValidacion {
         } else {
             mensaje = "Si Origen Afiliado es "
                     + hashOrigenAfiliado.get(objeto.getMaeOrigenAfiliado()).getNombre()
-                    + ", la fecha de nacimiento no debe superar en 1 año a la fecha actual.";
+                    + ", la fecha de nacimiento no debe superar en 1 año a la fecha actual";
         }
         return mensaje;
     }
@@ -571,7 +575,7 @@ public class AfiliadoValidacion {
                 && !objeto.getDireccionResidencia().trim().equals("")) {
             mensaje = "";
         } else {
-            mensaje = "Dirección: Este campo es obligatorio.";
+            mensaje = "Dirección: Este campo es obligatorio";
         }
 
         return mensaje;
@@ -597,7 +601,7 @@ public class AfiliadoValidacion {
                 && !objeto.getCondicionDiscapacidad().trim().equals("")
                 && objeto.getCondicionDiscapacidad().equals(AfiliadosBean.CONDICION_DISCAPACIDAD_TEMPORAL)) {
 
-            mensaje = "Si la condición de discapacidad es Temporal, debe digitarse una fecha de inicio y una fecha fin obligatoria. ";
+            mensaje = "Si la condición de discapacidad es Temporal, debe digitarse una fecha de inicio y una fecha fin obligatoria";
         } else {
             mensaje = "";
         }
@@ -619,7 +623,7 @@ public class AfiliadoValidacion {
                 && objeto.getMaeCausaNovedad() != 0) {
             mensaje = "";
         } else if (objeto.getMaeEstadoAfiliacion() != objetoAnterior.getMaeEstadoAfiliacion()) {
-            mensaje = "Cuando se modifica el estado del afiliado, debe seleccionarse una causa de Novedad y una fecha de Novedad obligatoria.";
+            mensaje = "Cuando se modifica el estado del afiliado, debe seleccionarse una causa de Novedad y una fecha de Novedad obligatoria";
         } else {
             mensaje = "";
         }
@@ -643,7 +647,7 @@ public class AfiliadoValidacion {
         } else if (objeto.getRegimen() != null
                 && !objeto.getRegimen().trim().equals("")
                 && !objeto.getRegimen().equals(objetoAnterior.getRegimen())) {
-            mensaje = "Cuando se modifica el régimen del afiliado, la fecha de Movilidad es obligatoria.";
+            mensaje = "Cuando se modifica el régimen del afiliado, la fecha de Movilidad es obligatoria";
         } else {
             mensaje = "";
         }
@@ -669,7 +673,7 @@ public class AfiliadoValidacion {
 
         } else if (objeto.getEmail() != null
                 && !objeto.getEmail().trim().equals("")) {
-            mensaje = "Email: Debe ingresarse un email válido.";
+            mensaje = "Email: Debe ingresarse un email válido";
         }
 
         return mensaje;
@@ -901,6 +905,29 @@ public class AfiliadoValidacion {
             }
         } catch (Exception ex) {
             mensaje = "Ocurrió un error consultando afliado Existente. Mensaje: " + ex.getMessage();
+        }
+        return mensaje;
+    }
+    
+    public String consultarAfiliadoCabezaFamilia(AsegAfiliado objeto) {
+        AsegAfiliado afiliadoResultado;
+        String mensaje;
+        try {
+            if (objeto.getTipoBeneficiario().equals(AfiliadosBean.TIPO_AFILIADO_BENEFICIARIO)) {
+                afiliadoResultado = getAfiliadoRemoto().consultar(objeto.getMaeTipoDocumentoCf(), objeto.getNumeroDocumentoCf());
+                if (afiliadoResultado != null && afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0
+                        && hashEstadosAfiliacion.get(objeto.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_ACTIVO)) {
+                    //se encontró un afiliado
+                    mensaje = "";
+                } else {
+                    mensaje = "El afiliado registrado como Cabeza de Familia no se encuentra activo o registrado en el sistema";
+                }
+            } else {
+                mensaje = "";
+            }
+
+        } catch (Exception ex) {
+            mensaje = "Ocurrio un error consultando los datos del Afiliado Cabeza de Familia: " + ex.getMessage();
         }
         return mensaje;
     }

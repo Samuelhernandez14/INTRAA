@@ -69,4 +69,8 @@ public interface CmGlosaRespuestaRemoto {
      * @return 
      */
     List<ReporteRespuestaGlosa> reporteRespuestaGlosa(int id);
+    
+    List<CmGlosaRespuesta> consultarXCmConciliacionesId(int cm_conciliaciones_id) throws Exception;
+    
+    List<CmGlosaRespuesta> consultarXCmFacturasId(int cm_facturas_id) throws Exception;
 }

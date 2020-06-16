@@ -2246,7 +2246,7 @@
                 <p:scrollPanel mode="native" style="height:98%">
                     <h:form id="frmCrearReporte" >
                         <p:panelGrid id="panelCrearReporte" style="width:98%;margin:5px 5px">
-                            <p:row>
+                            <p:row rendered="#{afiliadosBean.accionAdicional3}">
                                 <p:column>
                                     <p:commandButton title="Entrega de Carta de deberes y derechos" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-document">
                                         <p:fileDownload value="#{afiliadosBean.generarReporte016()}" />
@@ -2256,7 +2256,7 @@
                                     <p:outputLabel value="Entrega de Carta de deberes y derechos" />
                                 </p:column>
                             </p:row>
-                            <p:row>
+                            <p:row rendered="#{afiliadosBean.accionAdicional4}">
                                 <p:column>
                                     <p:commandButton title="Formulario Único de Afiliación" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-document">
                                         <p:fileDownload value="#{afiliadosBean.generarReporteFormularioAfiliciacion()}" />

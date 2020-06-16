@@ -265,7 +265,8 @@
                                      oncomplete="cambiarObligatorio('somComplejidad,somAmbito','lblCodSer');
                                      cambiarObligatorio('somTopGen','lblMaxTope');
                                      cambiarObligatorio('txtEdadInf','lblEdadDadaInf');
-                                     cambiarObligatorio('txtEdadSup','lblEdadDadaSup');"/>
+                                     cambiarObligatorio('txtEdadSup','lblEdadDadaSup');"
+                                     disabled="#{!tecnologiaBean.accionEditar}"/>
                     <p:spacer width="10" height="0"/>
                     <p:commandButton value="Cancelar"
                                      immediate="true">
