@@ -72,7 +72,7 @@ public class CmSincronizacionDetalles implements Serializable {
     private BigDecimal valorOperacion;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 16)
+    @Size(min = 1, max = 128)
     @Column(name = "usuario_crea")
     private String usuarioCrea;
     @Basic(optional = false)
