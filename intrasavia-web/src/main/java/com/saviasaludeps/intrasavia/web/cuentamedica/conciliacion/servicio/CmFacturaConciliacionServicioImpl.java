@@ -357,7 +357,7 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                 //actualiza: valor pendente actual factura - valor pagado respuesta
                 actualizarValorPendienteActualFactura(factura, respuesta, bean);
                 CmEnviosGlosasServicioImpl enviosGlosasServicioImpl = new CmEnviosGlosasServicioImpl();
-                enviosGlosasServicioImpl.crearRadicadoXFactura(factura.getId());
+                enviosGlosasServicioImpl.crearRadicadoXFactura(factura.getId(), CmGlosaRespuesta.TIPO_RESPUESTA_CONCILIACION);
                 bean.addMensaje(" Se creo la respuesta conciliación de manera exitosa con id " + idRespuesta);
             
         } catch (Exception e) {

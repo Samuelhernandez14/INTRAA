@@ -277,7 +277,7 @@ public class CargaMasivaServicioImpl extends AccionesBO implements CargaMasivaSe
         int i = 0;
         String mensaje = "";
         String encabezado = "consecutivo,existe_bdua,serial_bdua,tipo_documento_bdua,numero_documento_bdua,primer_apellido_bdua,segundo_apellido_bdua,primer_nombre_bdua,segundo_nombre_bdua,fecha_nacimiento_bdua,genero_bdua,tipo_documento,numero_documento,primer_apellido,segundo_apellido,primer_nombre,segundo_nombre,fecha_nacimiento,genero,fecha_expedicion_cedula,tipo_documento_cf,numero_documento_cf,fecha_afiliacion_sgsss,fecha_afiliacion_eps,tipo_beneficiario,estado_afiliacion,origen_afiliado,parentesco_cotizante,autoriza_envio_sms,autoriza_envio_email,telefono_fijo,telefono_movil,email,afiliacion_ubicaciones,zona,direccion_residencia,nivel_sisben,puntaje_sisben,ficha_sisben,fecha_sisben,primaria_prestador_sedes_id,discapacidad,tipo_discapacidad,condicion_discapacidad,fecha_Inicio_discapacidad,fecha_fin_discapacidad,grupo_poblacional,victima,etnia,estado_civil";
-        int cantidadCampos = 50;
+        int cantidadCampos = 49;
         InputStream aux;
         BufferedReader br;
         String [] campos;
@@ -298,8 +298,8 @@ public class CargaMasivaServicioImpl extends AccionesBO implements CargaMasivaSe
             bean.getObjeto().setAdjuntoStream(new ByteArrayInputStream(baos.toByteArray()));
             // validamos los valores de cantidad maxima y encabezado según el tipo de archivo. Inicialmente se cargan para tipo Afiliado
             if(bean.getObjeto().getTipo() == CargaMasivaBean.TIPO_ARCHIVO_NOVEDADES){
-                encabezado = "consecutivo,existe_bdua,serial_bdua,tipo_documento_bdua,numero_documento_bdua,primer_apellido_bdua,segundo_apellido_bdua,primer_nombre_bdua,segundo_nombre_bdua,fecha_nacimiento_bdua,genero_bdua,tipo_documento,numero_documento,primer_apellido,segundo_apellido,primer_nombre,segundo_nombre,fecha_nacimiento,genero,fecha_expedicion_cedula,tipo_documento_cf,numero_documento_cf,fecha_afiliacion_sgsss,fecha_afiliacion_eps,tipo_beneficiario,estado_afiliacion,origen_afiliado,parentesco_cotizante,autoriza_envio_sms,autoriza_envio_email,telefono_fijo,telefono_movil,email,afiliacion_ubicaciones,zona,direccion_residencia,nivel_sisben,puntaje_sisben,ficha_sisben,fecha_sisben,primaria_prestador_sedes_id,discapacidad,tipo_discapacidad,condicion_discapacidad,fecha_Inicio_discapacidad,fecha_fin_discapacidad,grupo_poblacional,victima,etnia,estado_civil";
-                cantidadCampos = 50;
+                encabezado = "Consecutivo,contrato_afiliado,registro_bdua,serial_bdua,tipo_documento,numero_documento,fecha_expedicion_cedula,primer_apellido,segundo_apellido,primer_nombre,segundo_nombre,fecha_nacimiento,genero,estado_civil,origen_afiliado,tipo_beneficiario,parentesco_cotizante,tipo_documento_cf,numero_documento_cf,regimen,fecha_movilidad,categoria_ibc,tipo_cotizante,tipo_documento_aportante,numero_documento_aportante,actividad_economica,arl,afp,ccf,fecha_afiliacion_sgsss,fecha_afiliacion_eps,municipio_afiliacion,municipio_residencia,direccion_residencia,barrio,zona,telefono_fijo,telefono_movil,email,autoriza_envio_sms,autoriza_envio_email,codigo_habilitacion_ips_primaria,grupo_poblacional,victima,etnia,nivel_sisben,puntaje_sisben,ficha_sisben,fecha_sisben,discapacidad,tipo_discapacidad,condicion_discapacidad,fecha_Inicio_discapacidad,fecha_fin_discapacidad,modelo_liquidacion,estado_afiliacion,fecha_novedad,causa_novedad,observacion";
+                cantidadCampos = 58;
             }
             
             br = new BufferedReader(new InputStreamReader(copia));
@@ -313,9 +313,11 @@ public class CargaMasivaServicioImpl extends AccionesBO implements CargaMasivaSe
                     }
                 }
                 // contar los campos dividos por coma
-                 campos = line.split(",");
-                if (campos.length != cantidadCampos) {
-                    mensaje = mensaje + "*linea " + (i+1) +  ": la cantidad de campos no corresponde a 50";
+                 //campos = line.split(",");
+                // contarCaracteres 
+                //if (campos.length != cantidadCampos) {
+                if (contarCaracteres(line, ',') != cantidadCampos) {
+                    mensaje = mensaje + "*linea " + (i+1) +  ": la cantidad de campos no corresponde a " + (cantidadCampos+1);
                     //break;
                 }
                 i++;
@@ -337,5 +339,17 @@ public class CargaMasivaServicioImpl extends AccionesBO implements CargaMasivaSe
         } catch (Exception ex) {
             Logger.getLogger(CargaMasivaServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
         }
+    }
+    
+    private int contarCaracteres(String cadena, char caracter) {
+        int posicion, contador = 0;
+        //se busca la primera vez que aparece
+        posicion = cadena.indexOf(caracter);
+        while (posicion != -1) { //mientras se encuentre el caracter
+            contador++;           //se cuenta
+            //se sigue buscando a partir de la posición siguiente a la encontrada                                 
+            posicion = cadena.indexOf(caracter, posicion + 1);
+        }
+        return contador;
     }
 }
