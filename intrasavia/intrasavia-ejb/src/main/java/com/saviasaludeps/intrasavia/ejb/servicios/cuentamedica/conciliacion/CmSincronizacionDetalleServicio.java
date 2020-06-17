@@ -11,6 +11,8 @@ import com.saviasaludeps.intrasavia.ejb.entidades.CmSincronizacionDetalles;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmSincronizacionEncabezados;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionDetalleRemoto;
+import java.util.ArrayList;
+import java.util.List;
 import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
@@ -39,6 +41,30 @@ public class CmSincronizacionDetalleServicio extends GenericoServicio implements
             cerrarEntityManager();
         }
         return obj;
+    }
+
+    @Override
+    public List<CmSincronizacionDetalle> consultarDetallesEncabezado(int idEncabezado) throws Exception {
+        List<CmSincronizacionDetalle> lista = new ArrayList();
+
+        try {
+            String query = "SELECT csd FROM CmSincronizacionDetalles csd WHERE csd.cmSincronizacionEncabezadosId='" + idEncabezado;
+
+            List<CmSincronizacionDetalles> resultado = getEntityManager().createQuery(query.toString()).getResultList();
+
+            for (CmSincronizacionDetalles detalle : resultado) {
+                lista.add(castEntidadNegocio(detalle));
+            }
+
+        } catch (NoResultException e) {
+            lista = new ArrayList();
+        } catch (Exception e) {
+            lista = new ArrayList();
+        } finally {
+            cerrarEntityManager();
+        }
+
+        return lista;
     }
 
     @Override
