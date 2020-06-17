@@ -71,6 +71,9 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
                 case Url.ACCION_GUARDAR:
                     guardar(bean);
                     break;
+                case Url.ACCION_ADICIONAL_1:
+                    reintentar(bean);
+                    break;
 
             }
         }
@@ -202,5 +205,21 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
             }
         }
     }
+    
+    private NotificacionFacturaServicio servicioReintento;
 
+    public NotificacionFacturaServicio getServicioReintento() {
+        servicioReintento = new NotificacionFacturaServicio();
+        return servicioReintento;
+    }
+
+    public void setServicioReintento(NotificacionFacturaServicio servicioReintento) {
+        this.servicioReintento = servicioReintento;
+    }
+
+    public void reintentar(CmEnviosGlosaBean bean){
+        List<Integer> listaReintentos = new ArrayList();
+        listaReintentos.add(bean.getObjeto().getId());
+        getServicioReintento().consumoServicioNotificacionFactura(listaReintentos);
+    }
 }

@@ -80,9 +80,10 @@ public class CmEnviosGlosasServicio extends GenericoServicio implements CmEnvios
             resultado.setEstado(per.getEstadoRadicado().toString());
             resultado.setUsuario(per.getUsuarioCrea());
             resultado.setFechaCreacion(per.getFechaHoraCrea());
-            resultado.setProveedor(per.getCmSincronizacionEncabezadosList().get(0).getProveedorNit());
-            
-            listResult.add(resultado);
+            if(per.getCmSincronizacionEncabezadosList().size() > 0){
+                resultado.setProveedor(per.getCmSincronizacionEncabezadosList().get(0).getProveedorNit());
+                listResult.add(resultado);
+            }
             resultado = new CmReintento();
 
         }

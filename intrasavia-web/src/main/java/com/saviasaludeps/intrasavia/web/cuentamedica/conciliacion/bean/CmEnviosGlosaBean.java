@@ -19,6 +19,8 @@ import org.primefaces.context.RequestContext;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmEnviosGlosasServicioIface;
+import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.servicio.NotificacionFacturaServicio;
+import java.util.ArrayList;
 
 @ManagedBean
 @ViewScoped
@@ -197,5 +199,13 @@ public class CmEnviosGlosaBean extends Url {
             estado = "Pendiente";
         }
         return estado;
+    }
+    
+    public void reintentar(Integer id){
+        getObjeto().setId(id);
+        super.setAccion(ACCION_ADICIONAL_1);
+        getCmReintentosGlosasServicio().Accion(this);
+        RequestContext.getCurrentInstance().update("frmReintentos");
+        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
     }
 }
