@@ -177,6 +177,9 @@
     <bean id="restaurarPrescripcionServicio" class="com.saviasaludeps.intrasavia.web.funcion.servicio.RestaurarPrescripcionServicioImpl">
     </bean>
     
+     <bean id="CmSincronizacionEncabezadoServicio" class="com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.servicio.NotificacionFacturaServicio">
+    </bean>
+    
     <!--bean id="propertyConfigurer"
           class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"
           p:location="/WEB-INF/jdbc.properties" />
