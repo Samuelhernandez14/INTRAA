@@ -167,6 +167,8 @@ public class CargaMasivaServicioImpl extends AccionesBO implements CargaMasivaSe
                 generarArchivo(bean);
                 //generamos la auditoria para el objeto nuevo
                 bean.auditoriaGuardar(bean.getObjeto());
+                //generamos la auditoria para el objeto modificado
+                bean.auditoriaModificar(bean.getObjeto());
                 //guardamos el registro en asegCarga
                 id = getCargaRemoto().insertar(bean.getObjeto());
                 bean.getObjeto().setId(id);

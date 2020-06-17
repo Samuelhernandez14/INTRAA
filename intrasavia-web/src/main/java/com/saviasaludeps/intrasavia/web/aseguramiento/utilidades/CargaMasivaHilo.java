@@ -943,15 +943,13 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //categoria_ibc
-        //PENDIENTE
         obj.setCategoriaIbc(getCategoriaIbc(campos[i]));
         if(obj.getCategoriaIbc().equals("")) {
             aux = obj.getErrorCarga() + "[categoria_ibc]: valor no válido.";
             obj.setErrorCarga(aux);
         }
         i++;
-        //tipo_cotizante (tipo_beneficiario)
-        //PENDIENTE
+        //tipo_cotizante
         //obj.setTipoCotizante(campos[i]);
         obj.setTipoCotizante(getTipoAfiliadoCotizante(campos[i]));
         if (obj.getTipoCotizante().equals("")) {
@@ -1445,10 +1443,64 @@ public class CargaMasivaHilo extends Thread {
     public String getTipoAfiliadoCotizante(String valor) {
         String equivalente;
         switch (valor) {
-            case TIPO_AFILIADO_COTIZANTE:
+            case "1":
                 equivalente = valor;
                 break;
-            case TIPO_AFILIADO_ADICIONAL:
+            case "2":
+                equivalente = valor;
+                break;
+            case "3":
+                equivalente = valor;
+                break;
+            case "4":
+                equivalente = valor;
+                break;
+            case "5":
+                equivalente = valor;
+                break;
+            case "6":
+                equivalente = valor;
+                break;
+            case "7":
+                equivalente = valor;
+                break;
+            case "8":
+                equivalente = valor;
+                break;
+            case "9":
+                equivalente = valor;
+                break;
+            case "10":
+                equivalente = valor;
+                break;
+            case "11":
+                equivalente = valor;
+                break;
+            case "12":
+                equivalente = valor;
+                break;
+            case "13":
+                equivalente = valor;
+                break;
+            case "14":
+                equivalente = valor;
+                break;
+            case "15":
+                equivalente = valor;
+                break;
+            case "16":
+                equivalente = valor;
+                break;
+            case "17":
+                equivalente = valor;
+                break;
+            case "18":
+                equivalente = valor;
+                break;
+            case "19":
+                equivalente = valor;
+                break;
+            case "20":
                 equivalente = valor;
                 break;
             default:
