@@ -21,6 +21,7 @@ import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRes
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmRadicadoRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionDetalleRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionEncabezadoRemoto;
+import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.servicio.NotificacionFacturaServicio;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -51,6 +52,10 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
     
     private CmGlosaRespuestaRemoto getCmGlosaRespuestaRemoto() throws Exception {
         return (CmGlosaRespuestaRemoto) RemotoEJB.getEJBRemoto("CmGlosaRespuestaServicio", CmGlosaRespuestaRemoto.class.getName());
+    }
+    
+    private NotificacionFacturaServicio getNotificacionFacturaServicio() {
+        return new NotificacionFacturaServicio();
     }
 
     @Override
@@ -191,6 +196,9 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
                         getCmSincronizacionDetalleRemoto().insertar(cmSincronizacionDetalle1);
                     }
                 }
+                List<Integer> listIdCmRadicadicados = new ArrayList<>();
+                listIdCmRadicadicados.add(idCmRadicado);
+                getNotificacionFacturaServicio().consumoServicioNotificacionFactura(listIdCmRadicadicados);                
             }
         }
     }
