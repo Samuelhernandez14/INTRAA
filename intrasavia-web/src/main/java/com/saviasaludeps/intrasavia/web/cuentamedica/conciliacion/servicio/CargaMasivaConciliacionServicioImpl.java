@@ -536,6 +536,9 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                         }
                     }
                 }
+                CmEnviosGlosasServicioImpl cmEnviosGlosasServicioImpl = new CmEnviosGlosasServicioImpl();
+                cmEnviosGlosasServicioImpl.crearRadicadoXConciliaciones(idConciliacion);
+                
                 bean.addMensaje(" Se ha creado la respuesta conciliación de manera exitosa de id " + idConciliacion);
             
         } catch (Exception e) {
