@@ -222,8 +222,8 @@
                                 </p:column>
                             </p:dataTable> 
                             <h:panelGroup id="pBotonConciliarMasivo" style="display:block; text-align:center; margin-top: 10px;">
-                                <p:remoteCommand immediate="true" name="abrirVentanaResponderMasiva" action="#{cargaMasivaConciliacionBean.verReponderConciliacionMasiva( )}" />
-                                <p:commandButton value="Conciliar Facturas" type="button" immediate="true" process="@form" onclick="abrirVentanaResponderMasiva()"  rendered="#{cargaMasivaConciliacionBean.facturasEncontradas.size() > 0}"/>
+                                <p:remoteCommand name="abrirVentanaResponderMasiva" action="#{cargaMasivaConciliacionBean.verReponderConciliacionMasiva( )}" />
+                                <p:commandButton value="Conciliar Facturas" type="button" process="@form" onclick="abrirVentanaResponderMasiva()"  rendered="#{cargaMasivaConciliacionBean.facturasEncontradas.size() > 0}"/>
                             </h:panelGroup>
                         </p:panel>
                         
@@ -271,21 +271,19 @@
                             <p:panelGrid id="panelRepresentantes" style="width:100%;margin:10px 0px;">
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Representante Savisalud EPS *" for="representanteEPS" />
+                                        <p:outputLabel value="Representante Savia Salud EPS" for="representanteEPS" />
                                     </p:column>
                                     <p:column>
-                                        <p:inputText id="representanteEPS" label="Representante Savisalud EPS" value="#{cargaMasivaConciliacionBean.cmConciliacion.representanteEps}" maxlength="128" >
+                                        <p:inputText id="representanteEPS" label="Representante Savia Salud EPS" value="#{cargaMasivaConciliacionBean.cmConciliacion.representanteEps}" maxlength="128" required="true" requiredMessage="Representante Savia Salud EPS: Este campo es obligatorio.">
                                             <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
-                                            <p:ajax update="pDatosRepresentates" />
                                         </p:inputText>
                                     </p:column>                                                       
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Representante IPS *" for="representanteIPS"  />
+                                        <p:outputLabel value="Representante IPS" for="representanteIPS"  />
                                     </p:column>                                  
                                     <p:column>
-                                        <p:inputText id="representanteIPS" label="Representante IPS" value="#{cargaMasivaConciliacionBean.cmConciliacion.representanteIps}" maxlength="128" >
+                                        <p:inputText id="representanteIPS" label="Representante IPS" value="#{cargaMasivaConciliacionBean.cmConciliacion.representanteIps}" maxlength="128" required="true" requiredMessage="Representante IPS: Este campo es obligatorio.">
                                             <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
-                                            <p:ajax update="pDatosRepresentates" />
                                         </p:inputText>
                                     </p:column>                                           
                                 </p:row>
@@ -348,7 +346,7 @@
             </p:dialog>
             
             <p:dialog header="Final Proceso Conciliación" widgetVar="dialogoFinProcesoConciliacionMasiva" appendTo="@(body)" modal="true"  width="50%" dynamic="true">           
-                <p:scrollPanel mode="native" style="height:250px">
+                <p:scrollPanel mode="native" style="height:200px">
                     <h:form id="frmFinProcesoConciliacionMasiva" style="padding: 10px;">   
                         <p:panelGrid id="panelFinProcesoConciliacionMasiva" style="width:100%;margin:10px 0px;">
                             <p:row>
@@ -364,7 +362,7 @@
                                    <p:outputLabel value="Descargar" />
                                 </p:column>
                                 <p:column>
-                                   <p:commandButton  title="Generar Reporte" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-document">
+                                   <p:commandButton  title="Generar Reporte" icon="ui-icon-document">
                                    </p:commandButton>                                
                                 </p:column>
                             </p:row>

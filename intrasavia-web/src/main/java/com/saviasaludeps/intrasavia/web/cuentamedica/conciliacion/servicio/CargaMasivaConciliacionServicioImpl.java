@@ -322,7 +322,7 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                     } catch (NumberFormatException e) {
                         builderErrorPorFactura.append(" - Se presenta un error de datos, el valor pendiente ");
                         builderErrorPorFactura.append(camposArchivo[INDICE_COLUMNA_PENDIENTE_ACTUAL]);
-                        builderErrorPorFactura.append(" debe ser un número mayor o igual a cero.");
+                        builderErrorPorFactura.append(" debe ser un número mayor o igual a cero, los decimales deben separarse con punto(.)");
                         esVerificableSuma = false;
                     }
 
@@ -333,7 +333,7 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                     } catch (NumberFormatException e) {
                         builderErrorPorFactura.append(" - Se presenta un error de datos, el valor EPS ");
                         builderErrorPorFactura.append(camposArchivo[INDICE_COLUMNA_VALOR_EPS]);
-                        builderErrorPorFactura.append(" debe ser un número mayor o igual a cero.");
+                        builderErrorPorFactura.append(" debe ser un número mayor o igual a cero, los decimales deben separarse con punto(.)");
                         esVerificableSuma = false;
                     }
 
@@ -344,7 +344,7 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                     } catch (NumberFormatException e) {
                         builderErrorPorFactura.append(" - Se presenta un error de datos, el valor IPS ");
                         builderErrorPorFactura.append(camposArchivo[INDICE_COLUMNA_VALOR_IPS]);
-                        builderErrorPorFactura.append(" debe ser un número mayor o igual a cero.");
+                        builderErrorPorFactura.append(" debe ser un número mayor o igual a cero, los decimales deben separarse con punto(.)");
                         esVerificableSuma = false;
                     }
                     

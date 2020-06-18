@@ -313,11 +313,12 @@ public class CargaMasivaConciliacionBean extends Url {
 
         getFacturasEncontradas().clear();
         if (super.getMensajes() != null && (super.getMensajes().size() > 0 || super.isError())) {
+            String mensajeExito = super.getMensajes().toString();
             super.setAccion(ACCION_GUARDAR);
             this.getListaIps().clear();
-            this.getObjeto().setMensajeExitoConcilicion(super.getMensajes().toString());
+            this.getObjeto().setMensajeExitoConcilicion(mensajeExito);
             procesoFinal();
-            this.setMensajeGeneral(super.getMensajes().toString());
+            this.setMensajeGeneral(mensajeExito);
             RequestContext.getCurrentInstance().execute("PF('dialogoFinProcesoConciliacionMasiva').show()");
         }
         RequestContext.getCurrentInstance().update("frmCargaMasiva");
