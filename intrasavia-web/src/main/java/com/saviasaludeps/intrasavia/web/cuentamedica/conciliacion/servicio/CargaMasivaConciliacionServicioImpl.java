@@ -1,0 +1,717 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio;
+
+
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConciliacion;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CntPrestador;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmConciliacionRemoto;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmDetalleRemoto;
+import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
+import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
+import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaRemoto;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRespuestaDetalleRemoto;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRespuestaRemoto;
+import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CargaMasivaConciliacionBean;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ *
+ * @author Admin
+ */
+public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements CargaMasivaConciliacionServicioIface {
+
+    public static final int TIPO_CONCILIACION_MASIVA = 2;
+    
+    private Map<Integer, CmFactura> hashFactura;
+    private List<String> listaRadicadosAcargar;
+
+    public List<String> getListaRadicadosAcargar() {
+        if (listaRadicadosAcargar == null) {
+            listaRadicadosAcargar = new ArrayList<>();
+        }
+        return listaRadicadosAcargar;
+    }
+
+    public void setListaRadicadosAcargar(List<String> listaRadicadosAcargar) {
+        this.listaRadicadosAcargar = listaRadicadosAcargar;
+    }
+    
+    public Map<Integer, CmFactura> getHashFactura() {
+        if( hashFactura == null ){
+            hashFactura = new HashMap<>();
+        }
+        return hashFactura;
+    }
+
+    public void setHashFactura(Map<Integer, CmFactura> hashFactura) {
+        this.hashFactura = hashFactura;
+    }
+    
+    private CmFacturaRemoto getCmFacturaRemoto() throws Exception {
+        return (CmFacturaRemoto) RemotoEJB.getEJBRemoto("CmFacturaServicio", CmFacturaRemoto.class.getName());
+    }   
+    
+    private CmConciliacionRemoto getCmConciliacionRemoto() throws Exception {
+        return (CmConciliacionRemoto) RemotoEJB.getEJBRemoto("CmConciliacionServicio", CmConciliacionRemoto.class.getName());
+    }
+    
+    private CmDetalleRemoto getCmDetalleRemoto() throws Exception {
+        return (CmDetalleRemoto) RemotoEJB.getEJBRemoto("CmDetalleServicio", CmDetalleRemoto.class.getName());
+    }
+    
+    private CmGlosaRespuestaRemoto getCmGlosaRespuestaRemoto() throws Exception {
+        return (CmGlosaRespuestaRemoto) RemotoEJB.getEJBRemoto("CmGlosaRespuestaServicio", CmGlosaRespuestaRemoto.class.getName());
+    }
+    
+    private CmGlosaRespuestaDetalleRemoto getCmGlosaRespuestaDetalleRemoto() throws Exception {
+        return (CmGlosaRespuestaDetalleRemoto) RemotoEJB.getEJBRemoto("CmGlosaRespuestaDetalleServicio", CmGlosaRespuestaDetalleRemoto.class.getName());
+    }
+
+    @Override
+    public void Accion(CargaMasivaConciliacionBean bean) {
+        if (super.ValidarSesion(bean)) {
+            switch (bean.getAccion()) {
+                case Url.ACCION_LISTAR:
+                    break;
+                case Url.ACCION_VER:
+                    switch (bean.getDoAccion()) {
+                        case CargaMasivaConciliacionBean.ACCION_BUSCAR_IPS:
+                            buscarIps(bean);
+                            break;
+                         case CargaMasivaConciliacionBean.ACCION_CARGAR_CONCILIACIONES:
+                            cargarConciliaciones(bean);
+                            break;
+                          case CargaMasivaConciliacionBean.ACCION_BLOQUEAR_FACTURA:
+                            actualizarBloqueoFacturas(bean);
+                            break;
+                    }
+                    break;
+                case Url.ACCION_CREAR:
+                    crear(bean);
+                    break;
+                case Url.ACCION_GUARDAR:
+                    guardarConciliacionMasiva(bean);
+                    break;
+                case Url.ACCION_EDITAR:
+                    editar(bean);
+                    break;
+                case Url.ACCION_MODIFICAR:
+                    modificar(bean);
+                    break;
+                case Url.ACCION_BORRAR:
+                    borrar(bean);
+                    break;
+                case Url.ACCION_ADICIONAL_1:
+                    break;
+                case Url.ACCION_ADICIONAL_3:
+                    break;
+                
+            }
+            cargas(bean);
+        }
+    }
+ 
+    private void buscarIps(CargaMasivaConciliacionBean bean){
+      try {
+            bean.getParamConsulta().setParametroConsulta1(bean.getObjeto().getNit());
+            bean.getParamConsulta().setParametroConsulta2(bean.getObjeto().getRazonSocial());
+            bean.setListaIps(getCmFacturaRemoto().consultarIps(bean.getParamConsulta()));
+            bean.getParamConsulta().setParametroConsulta1(null);
+            bean.getParamConsulta().setParametroConsulta2(null);
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void actualizarBloqueoFacturas(CargaMasivaConciliacionBean bean) {
+        try {
+            getCmFacturaRemoto().actualizarEstadoGestion(bean.getParamConsultaUtilitario());
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void crear(CargaMasivaConciliacionBean bean) {
+        try {
+            
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private boolean validarDatosArchivoConciliar(CargaMasivaConciliacionBean bean){
+    
+        boolean esArchivoValido = true;
+        try {
+            String idsRadicado = String.join(",",getListaRadicadosAcargar());
+            bean.getParamConsulta().setParametroConsulta1(idsRadicado);
+            Map<String, CmFactura> mapFacturasEnSistema =  getCmFacturaRemoto().hashCosultarPorRadicado(bean.getParamConsulta());
+            StringBuilder builderMensajeError = new StringBuilder();   
+            List<CmFactura> facturasAconciliar = bean.getFacturasEncontradas();
+             
+            for (String radicadoSugerido : getListaRadicadosAcargar()) {
+                int numeroLinea = 0;
+                StringBuilder builderErrorPorFactura = new StringBuilder();
+                boolean existeFactura = true;
+                boolean facturaConciliada = false;
+                CmFactura facturaEncontrada = mapFacturasEnSistema.get(radicadoSugerido);
+                if (facturaEncontrada == null) {
+                    existeFactura = false;
+                    builderErrorPorFactura.append(" - La factura no existen en el sistema ");
+                }
+                
+                if (existeFactura && CmGlosaRespuesta.TIPO_RESPUESTA_CONCILIACION == facturaEncontrada.getTipoRespuesta()) {
+                    builderErrorPorFactura.append(" - La factura ya fue conciliada ");
+                    facturaConciliada = true;
+                }
+                
+                if (existeFactura && !bean.getObjeto().getIps().equals(facturaEncontrada.getNit())) {
+                    builderErrorPorFactura.append(" - La factura esta asociada a un nit diferente al seleccionado inicialmente, ");
+                    builderErrorPorFactura.append("nit asociado : ");
+                    builderErrorPorFactura.append(bean.getObjeto().getIps());
+                    builderErrorPorFactura.append(" , nit encontrado en sistema para la factura : ");
+                    builderErrorPorFactura.append(facturaEncontrada.getNit());
+                }
+                
+                String usuarioGestiona = bean.getConexion().getUsuario().getUsuario()
+                        + " (" + bean.getConexion().getUsuario().getNombre() + ")";
+
+                String usuarioGestionaFactura = "";
+                if (facturaEncontrada != null && !facturaConciliada) {
+                    usuarioGestionaFactura = facturaEncontrada.getUsuarioGestiona() == null ? "" :
+                            facturaEncontrada.getUsuarioGestiona();
+                }
+
+                if (existeFactura &&  !facturaConciliada && !usuarioGestionaFactura.equals("")
+                        && !usuarioGestionaFactura.equals("NULL")
+                        && !usuarioGestionaFactura.equals(usuarioGestiona)) {
+                    builderErrorPorFactura.append(" - La factura esta bloqueada o siendo usada actualemente por el usuario : ");
+                    builderErrorPorFactura.append(usuarioGestionaFactura);
+                }
+                
+                int tipoMarcacion = facturaEncontrada != null ? facturaEncontrada.getMarcacion() : 0;
+                if (existeFactura && !facturaConciliada &&  CmFactura.TIPO_BLOQUEO_GLOSA == tipoMarcacion)  {
+                    builderErrorPorFactura.append(" - La Factura esta marcada en estos momentos ");
+                }
+
+                if (facturaEncontrada != null && !facturaConciliada) {
+                    BigDecimal valorPendienteActual = getHashFactura().get(facturaEncontrada.getNumeroRadicado()).getValorPendienteActual();
+                    if (valorPendienteActual.compareTo(facturaEncontrada.getValorPendienteActual()) != 0) {
+                        builderErrorPorFactura.append(" - El valor pendiente actual es diferente al encontrado en el sistema, ");
+                        builderErrorPorFactura.append(" valor encontrado en sistema :  ");
+                        builderErrorPorFactura.append(facturaEncontrada.getValorPendienteActual());
+                        builderErrorPorFactura.append(" ,valor a conciliar : ");
+                        builderErrorPorFactura.append(valorPendienteActual);
+                    }
+                }
+                
+                if(getHashFactura().get(Integer.valueOf(radicadoSugerido)) != null){
+                    numeroLinea = getHashFactura().get(Integer.valueOf(radicadoSugerido)).getNumeroLineaArchivo();         
+                }    
+                
+                if (builderErrorPorFactura.length() <= 0) {
+                    BigDecimal valorEPS = getHashFactura().get(facturaEncontrada.getNumeroRadicado()) != null ? 
+                            getHashFactura().get(facturaEncontrada.getNumeroRadicado()).getValorPagadoEPS() :
+                            new BigDecimal("0");
+                     BigDecimal valorIPS = getHashFactura().
+                            get(facturaEncontrada.getNumeroRadicado()) != null ? getHashFactura().
+                            get(facturaEncontrada.getNumeroRadicado()).getValorAceptadoIPS() :
+                            new BigDecimal("0");
+                    facturaEncontrada.setValorPagadoEPS(valorEPS);
+                    facturaEncontrada.setValorAceptadoIPS(valorIPS);
+                    facturasAconciliar.add(facturaEncontrada);
+                }else{
+                    esArchivoValido = false;
+                    StringBuilder builderMensajeErrorEncabezado = new StringBuilder(); 
+                    builderMensajeErrorEncabezado.append("Se presentan errores en la linea : ");
+                    builderMensajeErrorEncabezado.append(numeroLinea);
+                    builderMensajeErrorEncabezado.append(" en la factura de radicado : ");
+                    builderMensajeErrorEncabezado.append( radicadoSugerido );
+                    builderMensajeErrorEncabezado.append( " ( " );
+                    builderMensajeErrorEncabezado.append(builderErrorPorFactura);
+                    builderMensajeErrorEncabezado.append( " ) " );
+                    builderMensajeErrorEncabezado.append("\r\n");
+                    builderMensajeError.append(builderMensajeErrorEncabezado);
+                }   
+            }
+            
+            if (builderMensajeError.length() > 0) {
+                 bean.setMensajeErrorFormatoConciliacion(builderMensajeError);
+            }
+            bean.getParamConsulta().setParametroConsulta1(null);
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+
+        return esArchivoValido;
+    }
+    
+    private boolean validarEstructuraArchivoConciliar(CargaMasivaConciliacionBean bean) {
+        final int INDICE_COLUMNA_RADICADO = 0;
+        final int INDICE_COLUMNA_NIT = 2;
+        final int INDICE_COLUMNA_PENDIENTE_ACTUAL = 3;
+        final int INDICE_COLUMNA_VALOR_EPS = 4;
+        final int INDICE_COLUMNA_VALOR_IPS = 5;
+        boolean esArchivoValido = true;
+        BufferedReader br = null;
+        InputStream is;
+        int numeroLinea = 1;
+        String [] camposArchivo;
+        try {
+            is = bean.getObjeto().getAdjuntoStream();
+            br = new BufferedReader(new InputStreamReader(is));
+            String linea ; 
+            StringBuilder builderMensajeError = new StringBuilder();
+           
+            getHashFactura().clear();
+            getListaRadicadosAcargar().clear();
+            while ((linea = br.readLine()) != null) {
+                CmFactura factura = new CmFactura();
+                StringBuilder builderErrorPorFactura = new StringBuilder();
+                camposArchivo = linea.split(";");
+                if (CargaMasivaConciliacionBean.NUMERO_CAMPOS_POR_FILA_CONCILIACION != camposArchivo.length) {
+                    builderErrorPorFactura.append(" - La cantidad de columnas o datos no es igual a ");
+                    builderErrorPorFactura.append(CargaMasivaConciliacionBean.NUMERO_CAMPOS_POR_FILA_CONCILIACION);
+                    builderErrorPorFactura.append(" , además todos las columnas deben tener un valor.");
+                }else{
+                    int radicado;
+                    BigDecimal valorPagadoIPS;
+                    BigDecimal valorPagadoEPS;
+                    BigDecimal pendienteActual;
+                    BigDecimal valorEpsSumaIps  = new BigDecimal("0");
+                    BigDecimal valorPagadoIpsTemp = new BigDecimal("0");
+                    BigDecimal valorPagadoEpsTemp = new BigDecimal("0");
+                    BigDecimal pendienteActualTemp = new BigDecimal("0");
+                     
+                    try {
+                        radicado =  Integer.parseInt(camposArchivo[INDICE_COLUMNA_RADICADO]);
+                        factura.setNumeroRadicado(radicado);
+                    } catch (NumberFormatException e) {
+                        builderErrorPorFactura.append(" - Se presenta un error de datos, el valor radicado ");
+                        builderErrorPorFactura.append(camposArchivo[INDICE_COLUMNA_RADICADO]);
+                        builderErrorPorFactura.append(" debe ser un número mayor o igual a cero.");
+                    }
+                     
+                    String nit = camposArchivo[INDICE_COLUMNA_NIT];
+                    factura.setNit(nit);
+                    boolean esVerificableSuma = true;
+                    
+                    try {
+                        pendienteActual = new BigDecimal(camposArchivo[INDICE_COLUMNA_PENDIENTE_ACTUAL]);
+                        factura.setValorPendienteActual(pendienteActual);
+                        pendienteActualTemp = pendienteActualTemp.add(pendienteActual);
+                    } catch (NumberFormatException e) {
+                        builderErrorPorFactura.append(" - Se presenta un error de datos, el valor pendiente ");
+                        builderErrorPorFactura.append(camposArchivo[INDICE_COLUMNA_PENDIENTE_ACTUAL]);
+                        builderErrorPorFactura.append(" debe ser un número mayor o igual a cero.");
+                        esVerificableSuma = false;
+                    }
+
+                    try {
+                        valorPagadoEPS = new BigDecimal(camposArchivo[INDICE_COLUMNA_VALOR_EPS]);
+                        factura.setValorPagadoEPS(valorPagadoEPS);
+                        valorPagadoEpsTemp = valorPagadoEpsTemp.add(valorPagadoEPS);
+                    } catch (NumberFormatException e) {
+                        builderErrorPorFactura.append(" - Se presenta un error de datos, el valor EPS ");
+                        builderErrorPorFactura.append(camposArchivo[INDICE_COLUMNA_VALOR_EPS]);
+                        builderErrorPorFactura.append(" debe ser un número mayor o igual a cero.");
+                        esVerificableSuma = false;
+                    }
+
+                    try {
+                        valorPagadoIPS = new BigDecimal(camposArchivo[INDICE_COLUMNA_VALOR_IPS]);
+                        factura.setValorAceptadoIPS(valorPagadoIPS);
+                        valorPagadoIpsTemp = valorPagadoIpsTemp.add(valorPagadoIPS);
+                    } catch (NumberFormatException e) {
+                        builderErrorPorFactura.append(" - Se presenta un error de datos, el valor IPS ");
+                        builderErrorPorFactura.append(camposArchivo[INDICE_COLUMNA_VALOR_IPS]);
+                        builderErrorPorFactura.append(" debe ser un número mayor o igual a cero.");
+                        esVerificableSuma = false;
+                    }
+                    
+                    if (esVerificableSuma) {
+                        valorEpsSumaIps = valorEpsSumaIps.add(valorPagadoEpsTemp).
+                                add(valorPagadoIpsTemp).setScale(2, RoundingMode.HALF_UP);
+                        if (valorEpsSumaIps.compareTo(pendienteActualTemp) > 0) {
+                            builderErrorPorFactura.append(" - Se presenta un error de datos, la suma de EPS e IPS supera el valor pendiente ");
+                            builderErrorPorFactura.append(pendienteActualTemp);
+                            builderErrorPorFactura.append(" por favor verifique.");
+                        }
+                    }
+                    
+                }
+                
+                if (builderErrorPorFactura.length() > 0) {
+                    StringBuilder builderMensajeErrorEncabezado = new StringBuilder(); 
+                    builderMensajeErrorEncabezado.append("Se presentan errores en la línea : ");
+                    builderMensajeErrorEncabezado.append(numeroLinea);
+                    if (factura.getNumeroRadicado() > 0) {
+                        builderMensajeErrorEncabezado.append(" en la factura de radicado : ");
+                        builderMensajeErrorEncabezado.append(factura.getNumeroRadicado());
+                    }
+                    builderMensajeErrorEncabezado.append( " ( " );
+                    builderMensajeErrorEncabezado.append(builderErrorPorFactura);
+                    builderMensajeErrorEncabezado.append( " ) " );
+                    builderMensajeErrorEncabezado.append("\r\n");
+                    builderMensajeError.append(builderMensajeErrorEncabezado);
+                }
+                
+                factura.setNumeroLineaArchivo(numeroLinea);  
+                String radicado = String.valueOf(factura.getNumeroRadicado());
+                getListaRadicadosAcargar().add(radicado);
+                //getHashNumeroRadicado().put(radicado, radicado);
+                getHashFactura().put(factura.getNumeroRadicado(), factura);
+                numeroLinea++;
+            }
+            
+            if (builderMensajeError.length() > 0) {
+                esArchivoValido = false;
+                bean.setMensajeErrorFormatoConciliacion(builderMensajeError);
+            }
+
+        } catch (IOException ioe) {
+           bean.addError("Error en función validarArchivoConciliar "+ ioe.getMessage());
+        } finally {
+            try {
+                if (br != null) {
+                    br.close();
+                }
+            } catch (IOException ioe) {
+                bean.addError("Error en función validarArchivoConciliar "+ ioe.getMessage());
+            }
+        }
+        return esArchivoValido;
+    }
+
+    private void cargarConciliaciones(CargaMasivaConciliacionBean bean) {
+        try {
+            if (validarEstructuraArchivoConciliar(bean)) {
+                if (validarDatosArchivoConciliar(bean)) {
+                    bean.addMensaje("Se ha realizado el cargue de facturas conciliación de manera exitosa");
+                } else {
+                    bean.addError("Se han presentado errores en el archivo conciliación masiva.");
+                }
+            } else {
+                bean.addError("Se han presentado errores en el archivo conciliación masiva.");
+            }
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void guardarConciliacionMasiva(CargaMasivaConciliacionBean bean) {
+        try {
+                CmConciliacion cmConciliacion = new CmConciliacion();
+                //calculo valor ips y eps para tabla conciliacion
+                calcularValoresConciliacion( bean.getCmConciliacion(), cmConciliacion );
+                cmConciliacion.setValorPagadoEps(bean.getCmConciliacion().getValorPagadoEps());
+                cmConciliacion.setValorAceptadoIps(bean.getCmConciliacion().getValorAceptadoIps());
+                //Tomamos el primer prestador y asignamos a conciliacion
+                int idPrestador = (bean.getFacturasEncontradas() != null
+                        && !bean.getFacturasEncontradas().isEmpty())
+                        ? bean.getFacturasEncontradas().get(0).getCntPrestador().getId() : 0;
+                cmConciliacion.setCntPrestadores(new CntPrestador(idPrestador));         
+                bean.auditoriaGuardar(cmConciliacion);
+                
+                String observacionConciliacion = bean.getCmConciliacion().getObservacion() == null ||
+                          bean.getCmConciliacion().getObservacion().equals("") ? " "
+                        : bean.getCmConciliacion().getObservacion();
+                cmConciliacion.setObservacion(observacionConciliacion);
+                
+                String representanteEPS = bean.getCmConciliacion().getRepresentanteEps() ;
+                String representanteIPS = bean.getCmConciliacion().getRepresentanteIps();
+             
+                int idConciliacion = getCmConciliacionRemoto().insertar(cmConciliacion);
+
+                for (CmFactura cmFactura : bean.getFacturasEncontradas()) {
+        
+                    if (cmFactura.getValorPendienteActual() != null && 
+                            cmFactura.getValorPendienteActual().compareTo(BigDecimal.ZERO) > 0) {
+
+                        List<CmDetalle> detallesPorFactura = listarDetallesSinPaginar(bean, cmFactura.getId());
+
+                        if ( !detallesPorFactura.isEmpty() ) {
+                            BigDecimal valorPendienteTotalRespuestaDetalle = new BigDecimal("0");
+                            BigDecimal valorPagadoTotalRespuestaDetalle = new BigDecimal("0");
+                            BigDecimal valorFacturadoTotalRespuestaDetalle = new BigDecimal("0");
+                            BigDecimal valorTotalPagadoEPS   = new BigDecimal("0");
+                            BigDecimal valorTotalAceptadoIPS = new BigDecimal("0");
+                            String observacionFactura = cmFactura.getObservacion() == null ||
+                                                  cmFactura.getObservacion().equals("") ? " " :
+                                                  cmFactura.getObservacion();
+
+                            CmGlosaRespuesta respuesta = new CmGlosaRespuesta();
+                            respuesta.setCmFactura(new CmFactura(cmFactura.getId()));
+                            respuesta.setCmConciliacion(new CmConciliacion(idConciliacion));
+                            respuesta.setTipoRespuesta(bean.getCmConciliacion().getTipoEstadoRespuesta());
+                            respuesta.setValorCobroDetalle(new BigDecimal("0"));
+                            respuesta.setValorPagado(new BigDecimal("0"));
+                            respuesta.setValorPendiente(new BigDecimal("0"));
+                            respuesta.setValorFacturado(cmFactura.getValorFactura());
+                            respuesta.setValorPagadoEps(new BigDecimal("0"));
+                            respuesta.setValorAceptadoIps(new BigDecimal("0"));
+                            respuesta.setObservacion(observacionConciliacion);
+                            respuesta.setRepresentanteEps(representanteEPS);
+                            respuesta.setRepresentanteIps(representanteIPS);
+                            respuesta.setEstadoSincronizacion(CmGlosaRespuesta.ESTADO_SINCRONIZACION_CREADA);
+                            bean.auditoriaGuardar(respuesta);
+                            int idRespuestaGlosa = getCmGlosaRespuestaRemoto().insertar(respuesta);
+                            respuesta.setId(idRespuestaGlosa);
+
+                            CmGlosaRespuestaDetalle respuestaDetalle = new CmGlosaRespuestaDetalle();
+                            respuestaDetalle.setPorcentajePagadoEps(cmFactura.getPorcentajePagadoEPS());
+                            respuestaDetalle.setPorcentajeAceptadoIps(cmFactura.getPorcentajeAceptadoIPS());
+                            respuestaDetalle.setObservacion(observacionFactura);
+
+                            for (CmDetalle detalle : detallesPorFactura) {
+
+                                if (detalle.getValorPendienteActual().compareTo(new BigDecimal(BigInteger.ZERO)) > 0) {
+                                    respuestaDetalle.setDocumento(detalle.getDocumento());
+                                    respuestaDetalle.setCmGlosaRespuesta(new CmGlosaRespuesta(idRespuestaGlosa));
+                                    respuestaDetalle.setCmDetalle(new CmDetalle(detalle.getId()));
+                                    // se toman estos valores de detalle
+                                    respuestaDetalle.setValorCobroDetalle(detalle.getValorTotalDetalle());
+                                    respuestaDetalle.setValorFacturado(detalle.getValorFacturado());
+                                    
+                                    //se calculan y asignan valores para CMGLOSA_RESPUESTA_DETALLE
+                                    //(valor pagadoEps, valor aceptado Ips, valorPagado, valor pendiente)
+                                    calcularPorcentajesRespuestaDetalle(detalle, respuestaDetalle, TIPO_CONCILIACION_MASIVA);
+
+                                    valorPagadoTotalRespuestaDetalle = valorPagadoTotalRespuestaDetalle.
+                                            add(respuestaDetalle.getValorPagado()).
+                                            setScale(4, RoundingMode.HALF_UP);
+
+                                    valorPendienteTotalRespuestaDetalle = valorPendienteTotalRespuestaDetalle.
+                                            add(respuestaDetalle.getValorPendiente()).
+                                            setScale(4, RoundingMode.HALF_UP);
+
+                                    valorFacturadoTotalRespuestaDetalle = valorFacturadoTotalRespuestaDetalle.
+                                            add(respuestaDetalle.getValorFacturado()).
+                                            setScale(4, RoundingMode.HALF_UP);
+                                    
+                                    valorTotalPagadoEPS = valorTotalPagadoEPS.
+                                            add(respuestaDetalle.getValorPagadoEps()).
+                                            setScale(4, RoundingMode.HALF_UP);
+                                            
+                                    valorTotalAceptadoIPS = valorTotalAceptadoIPS.
+                                            add(respuestaDetalle.getValorAceptadoIps()).
+                                            setScale(4, RoundingMode.HALF_UP);
+
+                                    bean.auditoriaGuardar(respuestaDetalle);
+                                    getCmGlosaRespuestaDetalleRemoto().insertar(respuestaDetalle);
+
+                                    //actualiza: valor pendiente actual detalle - valor pagado respuesta detalle
+                                    actualizarValorPendienteActualDetalles(detalle, respuestaDetalle, bean);
+                                }
+                            }
+                            //actualiza : respuesta con acumulados de sumas de detalles
+                            respuesta.setValorCobroDetalle(valorFacturadoTotalRespuestaDetalle);
+                            respuesta.setValorFacturado(valorFacturadoTotalRespuestaDetalle);
+                            respuesta.setValorPagado(valorPagadoTotalRespuestaDetalle);
+                            respuesta.setValorPendiente(valorPendienteTotalRespuestaDetalle);
+                            respuesta.setValorPagadoEps(valorTotalPagadoEPS);
+                            respuesta.setValorAceptadoIps(valorTotalAceptadoIPS);
+                            getCmGlosaRespuestaRemoto().actualizar(respuesta);
+                            //actualizo pendiente actual CMFACTURAS
+                            actualizarValorPendienteActualFactura(cmFactura, respuesta, bean);
+                        }
+                    }
+                }
+                bean.addMensaje(" Se ha creado la respuesta conciliación de manera exitosa de id " + idConciliacion);
+            
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void calcularValoresConciliacion(CmConciliacion conciliacionIn, CmConciliacion conciliacionOut ){
+    
+        BigDecimal procentajeTotal = new BigDecimal("0");
+        BigDecimal procentajeCalculadoIPS = new BigDecimal("0");
+        BigDecimal procentajeCalculadoEPS = new BigDecimal("0");
+        BigDecimal promedioIPS;
+        BigDecimal promedioEPS;
+        BigDecimal valorLimite = conciliacionIn.getValorFacturasPendienteActualPrecalculado();
+        BigDecimal valorPropuestoIPS = conciliacionIn.getValorAceptadoIps();
+        BigDecimal valorPropuestoEPS = conciliacionIn.getValorPagadoEps();
+        BigDecimal valorTotal ;
+        
+        if (valorPropuestoIPS.compareTo(new BigDecimal("0")) > 0) {
+            promedioIPS = valorPropuestoIPS.divide(valorLimite, 4, RoundingMode.CEILING);
+            procentajeCalculadoIPS = promedioIPS.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
+        }
+        conciliacionOut.setPorcentajeAceptadoIps(procentajeCalculadoIPS);
+         
+        if (valorPropuestoEPS.compareTo(new BigDecimal("0")) > 0) {
+            promedioEPS = valorPropuestoEPS.divide(valorLimite, 4, RoundingMode.CEILING);
+            procentajeCalculadoEPS = promedioEPS.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
+        }  
+        conciliacionOut.setPorcentajePagadoEps(procentajeCalculadoEPS);
+        
+        valorTotal = valorPropuestoIPS.
+                add(valorPropuestoEPS).setScale(4, RoundingMode.HALF_UP);
+        conciliacionOut.setValor(valorTotal);
+
+        if (valorTotal.compareTo(new BigDecimal("0")) > 0) {
+            promedioEPS = valorTotal.divide(valorLimite, 4, RoundingMode.CEILING);
+            procentajeTotal = promedioEPS.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
+        }
+        conciliacionOut.setPorcentaje(procentajeTotal);
+
+    }
+    
+    private List<CmDetalle> listarDetallesSinPaginar(CargaMasivaConciliacionBean bean, int idFactura) {
+        List<CmDetalle> lista = new ArrayList<>();
+        try {
+            int CONSULTAR_SIN_PAGINAR = 1;
+            bean.getParamConsulta().setParametroConsulta1(idFactura);
+            bean.getParamConsulta().setParametroConsulta2(CONSULTAR_SIN_PAGINAR);
+            lista = getCmDetalleRemoto().consultarListaDetallesPorFactura(bean.getParamConsulta());
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+        return lista;
+    }
+    
+    private void calcularPorcentajesRespuestaDetalle(CmDetalle detalle, CmGlosaRespuestaDetalle respuestaDetalle, int tipoConciliacion){
+
+        BigDecimal valorPendientePagoDetalle = detalle.getValorPendienteActual() == null ? 
+                                         new BigDecimal("0") : detalle.getValorPendienteActual() ;
+        
+        BigDecimal porcentajePagadoEPS = new BigDecimal(BigInteger.ZERO);
+        BigDecimal porcentajeAceptadoIPS = new BigDecimal(BigInteger.ZERO);
+        respuestaDetalle.setValorPagadoEps(new BigDecimal(BigInteger.ZERO));
+        respuestaDetalle.setValorAceptadoIps(new BigDecimal(BigInteger.ZERO));
+
+        if (TIPO_CONCILIACION_MASIVA == tipoConciliacion) {
+            porcentajePagadoEPS = respuestaDetalle.getPorcentajePagadoEps();
+            porcentajeAceptadoIPS = respuestaDetalle.getPorcentajeAceptadoIps();
+        }
+        
+        respuestaDetalle.setPorcentajeAceptadoIps(porcentajeAceptadoIPS);
+        respuestaDetalle.setPorcentajePagadoEps(porcentajePagadoEPS);
+        
+        //se calcula porcentaje(ips,eps)  con base al valor pendiente de cada detalle
+        if( porcentajePagadoEPS != null ){
+            BigDecimal promedio = porcentajePagadoEPS.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
+            respuestaDetalle.setValorPagadoEps(promedio.multiply(valorPendientePagoDetalle).setScale(4, RoundingMode.HALF_UP));
+        }
+        if( porcentajeAceptadoIPS != null ){
+            BigDecimal promedio = porcentajeAceptadoIPS.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
+            respuestaDetalle.setValorAceptadoIps( promedio.multiply(valorPendientePagoDetalle).setScale(4, RoundingMode.HALF_UP));
+        }
+        
+        // Valor pagado = valor aceptado ips + valor pagado eps
+         BigDecimal valorPagado = respuestaDetalle.getValorAceptadoIps().
+                    add(respuestaDetalle.getValorPagadoEps()).setScale(4, RoundingMode.HALF_UP);
+         respuestaDetalle.setValorPagado(valorPagado);
+        
+         //Valor pendiente = valor pendiente en detalle -  valor pagado(eps+ips)
+         BigDecimal valorPendiente = valorPendientePagoDetalle.subtract(respuestaDetalle.getValorPagado())
+                                     .setScale(4, RoundingMode.HALF_UP);
+         respuestaDetalle.setValorPendiente(valorPendiente);
+              
+     }
+     
+    private void actualizarValorPendienteActualDetalles(CmDetalle detalle,
+               CmGlosaRespuestaDetalle respuestaDetalle, CargaMasivaConciliacionBean bean) throws Exception{ 
+            //MathContext mc  = new MathContext(4);
+            BigDecimal valorPendienteActual = detalle.getValorPendienteActual() == null ? 
+                                              new BigDecimal("0") : detalle.getValorPendienteActual();
+            BigDecimal nuevoPendientaActual = valorPendienteActual.subtract(respuestaDetalle.getValorPagado())
+                                             .setScale(4, RoundingMode.HALF_UP);
+            detalle.setValorPendienteActual(nuevoPendientaActual);
+            bean.auditoriaModificar(detalle);
+            getCmDetalleRemoto().actualizar(detalle);
+     }
+   
+    
+    private void actualizarValorPendienteActualFactura(CmFactura factura,
+                                                       CmGlosaRespuesta respuesta,
+            CargaMasivaConciliacionBean bean) throws Exception {
+        
+        BigDecimal valorPendienteActual = factura.getValorPendienteActual() == null
+                ? new BigDecimal("0") : factura.getValorPendienteActual();
+
+        BigDecimal nuevoPendientaActual = valorPendienteActual.subtract(respuesta.getValorPagado())
+                .setScale(4, RoundingMode.HALF_UP);
+        factura.setValorPendienteActual(nuevoPendientaActual);
+
+        bean.auditoriaModificar(factura);
+        getCmFacturaRemoto().actualizar(factura);
+     }
+        
+    private void editar(CargaMasivaConciliacionBean bean) {
+        try {
+            
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void modificar(CargaMasivaConciliacionBean bean) {
+        try {
+            
+            bean.addMensaje("Se actualizó un registro de manera exitosa");
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void borrar(CargaMasivaConciliacionBean bean) {
+        try {
+            
+            bean.addMensaje("Se eliminó un registro de manera exitosa");
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void cargas(CargaMasivaConciliacionBean bean) {
+        try {
+            switch (bean.getAccion()) {
+                case Url.ACCION_LISTAR:
+                    break;
+                case Url.ACCION_VER:
+                    break;
+                case Url.ACCION_CREAR:
+                    break;
+                case Url.ACCION_EDITAR:
+                    //Estado
+                    break;
+                default:
+                    break;
+            }
+        } catch (Exception e) {
+        }
+    }
+
+    @Override
+    public void cargaInicial(CargaMasivaConciliacionBean bean) {
+        try {
+
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+}

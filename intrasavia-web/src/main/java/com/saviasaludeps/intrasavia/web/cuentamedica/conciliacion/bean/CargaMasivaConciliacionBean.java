@@ -1,0 +1,673 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean;
+
+import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CargaMasivaConciliacion;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConciliacion;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CargaMasivaConciliacionServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.io.ByteArrayInputStream;
+import java.io.InputStream;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.math.RoundingMode;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.annotation.PostConstruct;
+import javax.faces.bean.ManagedBean;
+import javax.faces.bean.ViewScoped;
+import org.apache.commons.io.FilenameUtils;
+import org.primefaces.context.RequestContext;
+import org.primefaces.event.FileUploadEvent;
+import org.primefaces.event.RowEditEvent;
+import org.primefaces.model.DefaultStreamedContent;
+import org.primefaces.model.StreamedContent;
+import org.primefaces.model.UploadedFile;
+
+@ManagedBean
+@ViewScoped
+public class CargaMasivaConciliacionBean extends Url {
+
+    private CargaMasivaConciliacionServicioIface cargaMasivaConciliacionServicio;  
+    public static final char ACCION_CARGAR_CONCILIACIONES = 'S';
+    public static final char ACCION_BUSCAR_IPS = 'T';
+    public static final char ACCION_BLOQUEAR_FACTURA = 'U';
+    public static int NUMERO_CAMPOS_POR_FILA_CONCILIACION = 6;
+    public static int TIPO_CAMPO_VALOR_PAGADO_EPS = 1;
+    public static int TIPO_CAMPO_VALOR_ACEPTADO_IPS = 2;
+    
+    CargaMasivaConciliacion objeto;
+    private Map<String, String> listaIps;
+    private StringBuilder mensajeErrorFormatoConciliacion;
+    private boolean hayDescargaErrores = false;
+    
+    private List<CmFactura> facturasEncontradas;
+    private CmConciliacion cmConciliacion;
+    private ParamConsulta paramConsultaUtilitario;
+    private String mensajeGeneral;
+
+    public CargaMasivaConciliacionBean() {
+        this.objeto = new CargaMasivaConciliacion();
+        Modulo mod = super.validarModulo(Modulo.ID_FACTURA_CARGA_MASIVA_CONC);
+        if (mod == null) {
+            super.redireccionar("/intrasavia/home.faces");
+        }
+        super.setModulo(mod);
+    }
+
+    @PostConstruct
+    public void postConstruct() {
+        getCargaMasivaConciliacionServicio().cargaInicial(this);
+        listar();
+    }
+
+    public CargaMasivaConciliacionServicioIface getCargaMasivaConciliacionServicio() {
+        return cargaMasivaConciliacionServicio;
+    }
+
+    public void setCargaMasivaConciliacionServicio(CargaMasivaConciliacionServicioIface cargaMasivaConciliacionServicio) {
+        this.cargaMasivaConciliacionServicio = cargaMasivaConciliacionServicio;
+    }
+
+    public CargaMasivaConciliacion getObjeto() {
+        return objeto;
+    }
+
+    public void setObjeto(CargaMasivaConciliacion objeto) {
+        this.objeto = objeto;
+    }
+
+    public Map<String, String> getListaIps() {
+        return listaIps;
+    }
+
+    public void setListaIps(Map<String, String> listaIps) {
+        this.listaIps = listaIps;
+    }
+
+    public StringBuilder getMensajeErrorFormatoConciliacion() {
+        if (mensajeErrorFormatoConciliacion == null) {
+            mensajeErrorFormatoConciliacion = new StringBuilder();
+        }
+        return mensajeErrorFormatoConciliacion;
+    }
+
+    public void setMensajeErrorFormatoConciliacion(StringBuilder mensajeErrorFormatoConciliacion) {
+        this.mensajeErrorFormatoConciliacion = mensajeErrorFormatoConciliacion;
+    }
+    
+    public ParamConsulta getParamConsultaUtilitario() {
+        if (paramConsultaUtilitario == null) {
+            paramConsultaUtilitario = new ParamConsulta();
+        }
+        return paramConsultaUtilitario;
+    }
+
+    public void setParamConsultaUtilitario(ParamConsulta paramConsultaUtilitario) {
+        this.paramConsultaUtilitario = paramConsultaUtilitario;
+    }
+
+    public boolean isHayDescargaErrores() {
+        return hayDescargaErrores;
+    }
+
+    public void setHayDescargaErrores(boolean hayDescargaErrores) {
+        this.hayDescargaErrores = hayDescargaErrores;
+    }
+   
+    public void listar() {
+        super.setAccion(Url.ACCION_LISTAR);
+        procesoFinal();
+    }
+
+    public List<CmFactura> getFacturasEncontradas() {
+        if(facturasEncontradas == null){
+            facturasEncontradas = new ArrayList<>();
+        }
+        return facturasEncontradas;
+    }
+
+    public void setFacturasEncontradas(List<CmFactura> facturasEncontradas) {
+        this.facturasEncontradas = facturasEncontradas;
+    }
+
+
+    public CmConciliacion getCmConciliacion() {
+        if (cmConciliacion == null) {
+            cmConciliacion = new CmConciliacion();
+        }
+        return cmConciliacion;
+    }
+
+    public void setCmConciliacion(CmConciliacion cmConciliacion) {
+        this.cmConciliacion = cmConciliacion;
+    }
+
+    public String getMensajeGeneral() {
+        return mensajeGeneral;
+    }
+
+    public void setMensajeGeneral(String mensajeGeneral) {
+        this.mensajeGeneral = mensajeGeneral;
+    }
+
+    public void refrescar() {
+        super.setAccion(Url.ACCION_LISTAR);
+        getCargaMasivaConciliacionServicio().Accion(this);
+    }
+
+    public void ver(int id) {
+        super.setAccion(ACCION_VER);
+        getCargaMasivaConciliacionServicio().Accion(this);
+        procesoFinal();
+    }
+
+    public void crear() {
+        super.setAccion(ACCION_CREAR);
+        getCargaMasivaConciliacionServicio().Accion(this);
+        RequestContext.getCurrentInstance().reset("frmCrearAdjunto:panelCrearAdjunto");
+        RequestContext.getCurrentInstance().update("frmCrearAdjunto:panelCrearAdjunto");
+        RequestContext.getCurrentInstance().execute("PF('dialogoCrearAdjunto').show()");
+        procesoFinal();
+    }
+
+    public void guardar() {
+        super.setAccion(ACCION_GUARDAR);
+        getCargaMasivaConciliacionServicio().Accion(this);
+        RequestContext.getCurrentInstance().execute("PF('dialogoCrearAdjunto').hide()");
+        procesoFinal();
+    }
+
+    public StreamedContent generarArchivoErroresCargaArchivo( ) {
+        StreamedContent streamedContentError= null;
+        String nombre;
+        String texto;
+        try {
+            if( getMensajeErrorFormatoConciliacion().length() > 0 ){                
+                texto =  getMensajeErrorFormatoConciliacion().toString();
+                SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
+                nombre = this.getObjeto().getNombreArchivo() + "_error_"  +sdf.format(new Date())  + ".txt";
+                byte[] bytes = texto.getBytes();
+                InputStream stream = new ByteArrayInputStream(bytes);
+                stream.mark(0); 
+                streamedContentError = new DefaultStreamedContent(stream, "application/txt", nombre );
+            }else{
+                addError("No se encontraron datos para generar el archivo error conciliacion");
+                generarMensajes();
+            }
+        } catch (Exception ex) {
+            streamedContentError = null;
+            addError("Error al mostrar errores conciliacion : "+ ex.getMessage());
+            generarMensajes();
+        }
+        return streamedContentError;
+    }
+  
+    public void buscarIps() {
+        if ((this.getObjeto().getRazonSocial() == null
+                || this.getObjeto().getRazonSocial().equals(""))
+                && (this.getObjeto().getNit() == null
+                || this.getObjeto().getNit().equals(""))) {
+            this.addError("Para realizar la búsqueda debe ingresar Nit o Razón Social");
+        }
+
+        if (!this.isError()) {
+            super.setAccion(ACCION_VER);
+            super.setDoAccion(ACCION_BUSCAR_IPS);
+            getCargaMasivaConciliacionServicio().Accion(this);
+        } else {
+            RequestContext.getCurrentInstance().update("frmCargaMasiva");
+        }
+        procesoFinal();
+    }
+
+    private void procesoFinal() {
+        switch (getAccion()) {
+            case Url.ACCION_CREAR:
+            case Url.ACCION_EDITAR:
+                crearLog(getObjeto().toString());
+                break;
+            case Url.ACCION_GUARDAR:
+                crearLog("Conciliación Masiva", getObjeto().toString());
+                this.getObjeto().setIps("");
+                this.getObjeto().setNit("");
+                this.getObjeto().setRazonSocial("");
+                this.getObjeto().setMensajeExitoConcilicion("");
+                RequestContext.getCurrentInstance().update("frmCargaMasiva");
+                break;
+            case Url.ACCION_LISTAR:
+                crearLog("Ver Formulario Carga",getObjeto().toString());
+                break;
+            case CargaMasivaConciliacionBean.ACCION_BUSCAR_IPS:
+                 RequestContext.getCurrentInstance().update("frmCargaMasiva");
+                break;
+     
+            case Url.ACCION_VER:
+                switch (this.getDoAccion()) {
+                    case CargaMasivaConciliacionBean.ACCION_CARGAR_CONCILIACIONES:
+                        crearLog("Cargar Archivo Conciliación",getObjeto().toString());
+                        RequestContext.getCurrentInstance().update("frmCargaMasiva");
+                        break;
+                }
+                
+                break;
+        }
+        generarMensajes();
+    }
+    
+    public void cargarArchivoConciliar(FileUploadEvent event) throws Exception {
+        try {    
+            boolean validarCarga = true;           
+            if (this.getObjeto().getIps() == null) {
+                this.addError("Seleccione la Ips asociada");
+                validarCarga = false;
+            }               
+            if (!validarCarga) {
+                RequestContext.getCurrentInstance().update("frmCargaMasiva:fileUploadConciliacion");
+            } else {
+                UploadedFile archivo = event.getFile();
+                getObjeto().setAdjuntoStream(archivo.getInputstream());
+                getObjeto().setNombreArchivo(FilenameUtils.getName(event.getFile().getFileName()));
+                getFacturasEncontradas().clear();
+                setHayDescargaErrores(false);
+                setMensajeErrorFormatoConciliacion(new StringBuilder());
+                this.getObjeto().setMensajeExitoConcilicion("");
+                super.setAccion(ACCION_VER);
+                super.setDoAccion(ACCION_CARGAR_CONCILIACIONES);
+                getCargaMasivaConciliacionServicio().Accion(this);
+                if (!this.isError()) {
+                    verConciliacionMasiva();
+                } else {
+                    if (getMensajeErrorFormatoConciliacion().length() > 0) {
+                        setHayDescargaErrores(true);
+                    }
+                } 
+            }
+            procesoFinal();
+        } catch (Exception ex) {
+            this.addError("Error al cargar archivo a conciliar :" + ex.getMessage());
+            Logger.getLogger(CargaMasivaConciliacionBean.class.getName()).log(Level.SEVERE, null, ex);
+            procesoFinal();
+        }
+    }
+    
+    public void cerrarVentanaConciliacionMasiva() {
+        actualizaBloqueoFacturas( false );
+        RequestContext.getCurrentInstance().execute("PF('tablaWidgetDetallesResponder').unselectAllRows();");
+        getFacturasEncontradas().clear();
+        this.getCmConciliacion().setValorFacturasPagadoEpsPrecalculado(null);
+        this.getCmConciliacion().setValorFacturasAceptadoIpsPrecalculado(null);
+        this.getCmConciliacion().setRepresentanteEps("");
+        this.getCmConciliacion().setRepresentanteIps("");
+
+        getFacturasEncontradas().clear();
+        if (super.getMensajes() != null && (super.getMensajes().size() > 0 || super.isError())) {
+            super.setAccion(ACCION_GUARDAR);
+            this.getListaIps().clear();
+            this.getObjeto().setMensajeExitoConcilicion(super.getMensajes().toString());
+            procesoFinal();
+            this.setMensajeGeneral(super.getMensajes().toString());
+            RequestContext.getCurrentInstance().execute("PF('dialogoFinProcesoConciliacionMasiva').show()");
+        }
+        RequestContext.getCurrentInstance().update("frmCargaMasiva");
+    }
+    
+    public void asignacionValorPorcentaje(CmFactura factura) {
+        int tipoCalculoConciliacion = 0;
+        
+        BigDecimal valorPagadoEps = factura.getValorPagadoEPS() == null ? 
+                                    new BigDecimal("0") : factura.getValorPagadoEPS();
+        BigDecimal valorAceptadoIps = factura.getValorAceptadoIPS() == null ?  
+                                    new BigDecimal("0") : factura.getValorAceptadoIPS();   
+        BigDecimal porcentajeEps = factura.getPorcentajePagadoEPS() == null ? 
+                                    new BigDecimal("0") : factura.getPorcentajePagadoEPS();
+        BigDecimal porcentajeIps = factura.getPorcentajeAceptadoIPS() == null ? 
+                                    new BigDecimal("0") : factura.getPorcentajeAceptadoIPS();
+        
+        if (valorPagadoEps.compareTo(new BigDecimal("0")) > 0) {
+            conversionPorcentajeRowFactura(factura, 1);
+            tipoCalculoConciliacion = CmFactura.TIPO_CALCULO_CONCILIACION_IND;
+        }
+
+        if (valorAceptadoIps.compareTo(new BigDecimal("0")) > 0) {
+            conversionPorcentajeRowFactura(factura, 2);
+            tipoCalculoConciliacion = CmFactura.TIPO_CALCULO_CONCILIACION_IND;
+        }
+
+        if ((valorPagadoEps.compareTo(BigDecimal.ZERO) == 0)
+                && (porcentajeEps.compareTo(new BigDecimal("0")) > 0)) {
+            conversionValorRowFactura(factura, 1);
+            tipoCalculoConciliacion = CmFactura.TIPO_CALCULO_CONCILIACION_IND;
+        }
+
+        if ((valorAceptadoIps.compareTo(BigDecimal.ZERO) == 0)
+                && (porcentajeIps.compareTo(new BigDecimal("0")) > 0)) {
+            conversionValorRowFactura(factura, 2);
+            tipoCalculoConciliacion = CmFactura.TIPO_CALCULO_CONCILIACION_IND;
+        }
+        factura.setTipoCalculoConciliacion(tipoCalculoConciliacion);
+
+        BigDecimal valorIPS = factura.getValorAceptadoIPS() == null ? new BigDecimal("0") : factura.getValorAceptadoIPS();
+        BigDecimal valorEPS = factura.getValorPagadoEPS() == null ? new BigDecimal("0") : factura.getValorPagadoEPS();
+        BigDecimal valorBaseComparacion = factura.getValorPendienteActual() == null ?
+            new BigDecimal("0") : factura.getValorPendienteActual().setScale(2, RoundingMode.HALF_UP);
+
+        BigDecimal valorSumaReponder = new BigDecimal("0");
+        valorSumaReponder = valorSumaReponder.add(valorIPS).
+                add(valorEPS).setScale(2, RoundingMode.HALF_UP);
+        
+        if (valorSumaReponder.compareTo(valorBaseComparacion) > 0) {
+            this.addError("La sumatora de valor EPS e IPS no debe superar el valor pendiente actual.");
+            generarMensajes();
+            factura.setValorAceptadoIPS(null);
+            factura.setValorPagadoEPS(null);
+            factura.setPorcentajeAceptadoIPS(null);
+            factura.setPorcentajePagadoEPS(null);
+            factura.setTipoCalculoConciliacion(0);
+        }
+    }
+
+    public void onRowEditFactura(RowEditEvent event) {
+        CmFactura factura = (CmFactura) event.getObject();
+        asignacionValorPorcentaje(factura);
+        actualizarSumatoriaValoresConciliacionMasiva(); 
+    }
+    
+    public void conversionPorcentajeRowFactura(CmFactura factura, int tipoCampo){
+
+        BigDecimal valorLimite = factura.getValorPendienteActual();
+        BigDecimal valorPropuesto = (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo)
+                ? factura.getValorPagadoEPS()
+                : factura.getValorAceptadoIPS();
+        BigDecimal promedio;
+        BigDecimal procentajeCalculado = new BigDecimal("0");
+
+        if (valorPropuesto != null && valorLimite != null) {
+            if (valorPropuesto.compareTo(valorLimite) > 0) {
+                String msgError = (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo)
+                        ? "El valor pagado EPS no puede ser mayor que valor pendiente actual"
+                        : "El valor aceptado IPS no puede ser mayor que valor pendiente actual";
+                this.addError(msgError);
+
+                if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
+                    factura.setValorPagadoEPS(null);
+                } else {
+                    factura.setValorAceptadoIPS(null);
+                }
+            } else {
+                promedio = valorPropuesto.divide(valorLimite, 4, RoundingMode.CEILING);
+                procentajeCalculado = promedio.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
+            }
+        }
+
+        if (procentajeCalculado.equals(new BigDecimal(BigInteger.ZERO))) {
+            procentajeCalculado = null;
+            generarMensajes();
+        }
+
+        if (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) {
+            factura.setPorcentajePagadoEPS(procentajeCalculado);
+        } else {
+            factura.setPorcentajeAceptadoIPS(procentajeCalculado);
+        }
+    }
+    
+    public void conversionValorRowFactura(CmFactura factura, int tipoCampo){
+        
+        BigDecimal valorFinal = new BigDecimal("0");
+ 
+        BigDecimal porcentaje = (TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo) ? 
+                                factura.getPorcentajePagadoEPS() :
+                                factura.getPorcentajeAceptadoIPS();
+        
+        BigDecimal valorLimite = factura.getValorPendienteActual();
+        
+        if( porcentaje != null && valorLimite != null && !porcentaje.equals(new BigDecimal(BigInteger.ZERO)) ){
+            BigDecimal promedio = porcentaje.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
+            valorFinal = promedio.multiply(valorLimite).setScale(4, RoundingMode.HALF_UP);
+        }
+        
+        if (valorFinal.equals(new BigDecimal(BigInteger.ZERO))) {
+            valorFinal = null;
+        }
+        
+        if(TIPO_CAMPO_VALOR_PAGADO_EPS == tipoCampo){
+            factura.setValorPagadoEPS(valorFinal);
+        }else{
+            factura.setValorAceptadoIPS(valorFinal);
+        }
+    }
+    
+    public void limpiarFormularioResponderConciliacion(){
+        this.getCmConciliacion().setValorPagadoEps(null);
+        this.getCmConciliacion().setPorcentajePagadoEps(null);
+        this.getCmConciliacion().setValorAceptadoIps(null);
+        this.getCmConciliacion().setPorcentajeAceptadoIps(null);
+        this.getCmConciliacion().setObservacion(null);
+        this.getCmConciliacion().setTipoEstadoRespuesta(0);
+    }
+     
+    public void verConciliacionMasiva() {
+        CmConciliacion conciliacion = this.getCmConciliacion();
+        conciliacion.setValorFacturasGlosaInicialPrecalculado(BigDecimal.ZERO);
+        conciliacion.setValorFacturasPendienteActualPrecalculado(BigDecimal.ZERO);
+        conciliacion.setValorFacturasPrecalculado(BigDecimal.ZERO);
+        conciliacion.setValorFacturasPendienteActualMasivo(BigDecimal.ZERO);
+        conciliacion.setValorFacturasAceptadoIpsPrecalculado(BigDecimal.ZERO);
+        conciliacion.setValorFacturasPagadoEpsPrecalculado(BigDecimal.ZERO);
+        conciliacion.setRepresentanteEps("");
+        conciliacion.setRepresentanteIps("");
+        
+        for (CmFactura factura : getFacturasEncontradas()) {
+            if (factura.getValorPendienteActual() != null
+                    && factura.getValorPendienteActual().compareTo(BigDecimal.ZERO) > 0) {
+
+                conciliacion.setValorFacturasPendienteActualPrecalculado(
+                        conciliacion.getValorFacturasPendienteActualPrecalculado().
+                                add(factura.getValorPendienteActual()).
+                                setScale(4, RoundingMode.HALF_UP)
+                );
+
+                conciliacion.setValorFacturasPendienteActualMasivo(
+                        conciliacion.getValorFacturasPendienteActualMasivo().
+                                add(factura.getValorPendienteActual()).
+                                setScale(4, RoundingMode.HALF_UP)
+                );
+                
+                conciliacion.setValorFacturasAceptadoIpsPrecalculado(
+                        conciliacion.getValorFacturasAceptadoIpsPrecalculado().
+                                add(factura.getValorAceptadoIPS()).
+                                setScale(4, RoundingMode.HALF_UP)
+                );
+                 
+                conciliacion.setValorFacturasPagadoEpsPrecalculado(
+                        conciliacion.getValorFacturasPagadoEpsPrecalculado().
+                                add(factura.getValorPagadoEPS()).
+                                setScale(4, RoundingMode.HALF_UP)
+                );
+                asignacionValorPorcentaje(factura);  
+            }
+        } 
+       
+        actualizaBloqueoFacturas(true);
+        this.setDoAccion(ACCION_CARGAR_CONCILIACIONES);
+        if (!this.isError()) {
+            RequestContext.getCurrentInstance().reset("frmResponderConciliaciones");
+            RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
+            RequestContext.getCurrentInstance().execute("PF('dialogoGestionarConciliaciones').show()");
+        }
+        procesoFinal();
+    }
+    
+    public void verReponderConciliacionMasiva() {
+        this.getCmConciliacion().setTipoEstadoRespuesta(0);
+        this.getCmConciliacion().setObservacion("");
+        RequestContext.getCurrentInstance().reset("frmReponderConciliacionMasiva");
+        RequestContext.getCurrentInstance().update("frmReponderConciliacionMasiva");
+        RequestContext.getCurrentInstance().execute("PF('dialogoRegistrarConciliacionMasiva').show()");
+    }
+    
+    public void responderConciliacionMasiva() {    
+        boolean validacionProceso = true ;
+        CmConciliacion conciliacion  =  this.getCmConciliacion();  
+        
+        BigDecimal valorIPSTotal =  conciliacion.getValorFacturasAceptadoIpsPrecalculado() == null ? 
+                                    new BigDecimal("0") : conciliacion.getValorFacturasAceptadoIpsPrecalculado();
+        BigDecimal valorEPSTotal =  conciliacion.getValorFacturasPagadoEpsPrecalculado() == null ?
+                                    new BigDecimal("0") :  conciliacion.getValorFacturasPagadoEpsPrecalculado();
+        BigDecimal porcentajeIPS =  conciliacion.getPorcentajeAceptadoIps() == null ? 
+                                    new BigDecimal("0") :conciliacion.getPorcentajeAceptadoIps() ;
+        BigDecimal porcentajeEPS =  conciliacion.getPorcentajePagadoEps() == null ? 
+                                    new BigDecimal("0") :conciliacion.getPorcentajePagadoEps();
+        BigDecimal valorSumaReponder  =  new BigDecimal("0");
+        
+        String responsableEPS = conciliacion.getRepresentanteEps() == null ? "" : conciliacion.getRepresentanteEps();
+        String responsableIPS = conciliacion.getRepresentanteIps() == null ? "" : conciliacion.getRepresentanteIps();
+        this.getObjeto().setRepresentanteEps(responsableEPS);
+        this.getObjeto().setRepresentanteIps(responsableIPS);
+        
+        if( conciliacion.getValorFacturasPendienteActualPrecalculado().compareTo( new BigDecimal("0")) == 0 ){
+             this.addError("El valor suma pendiente actual debe ser mayor a cero.");
+             validacionProceso = false;
+        }
+        
+        if (validacionProceso && ( responsableEPS.equals("") || 
+                                   responsableIPS.equals("") ) ) {
+            this.addError("Para realizar el proceso se debe ingresar el representante EPS y representante IPS ");
+            validacionProceso = false;
+        }
+   
+        if ( validacionProceso && !validarLongitudRepresentantes(responsableEPS, responsableIPS)) {
+            this.addError("La longitud del campo representante EPS y representante IPS deben ser mayor a 7 dígitos.");
+            validacionProceso = false;
+        }
+        
+        if (validacionProceso) {
+            int facturasVerificadas = 0;
+            int cantidadFacturasVerificar = getFacturasEncontradas().size();
+            for (CmFactura factura : getFacturasEncontradas()) {
+                if (CmFactura.TIPO_CALCULO_CONCILIACION_IND == factura.getTipoCalculoConciliacion() || 
+                    CmFactura.TIPO_CALCULO_CONCILIACION_MAS == factura.getTipoCalculoConciliacion() || 
+                    CmFactura.TIPO_CALCULO_CONCILIACION_CON == factura.getTipoCalculoConciliacion() ) {
+                    facturasVerificadas+=1;
+                }
+            }
+            
+            if(facturasVerificadas != cantidadFacturasVerificar ){
+             this.addError("Todas las facturas deben tener el cálculo EPS o Aceptado IPS para poder continuar.");
+             validacionProceso = false;
+            }
+        }
+        
+        if( validacionProceso ){
+             conciliacion.setValorAceptadoIps(valorIPSTotal);
+             conciliacion.setValorPagadoEps(valorEPSTotal);
+             conciliacion.setPorcentajeAceptadoIps(porcentajeIPS);
+             conciliacion.setPorcentajePagadoEps(porcentajeEPS);
+             BigDecimal valorBaseComparacion = conciliacion.getValorFacturasPendienteActualPrecalculado();
+             valorBaseComparacion = valorBaseComparacion == null ? new BigDecimal("0") : valorBaseComparacion.setScale(2, RoundingMode.HALF_UP);  
+             valorSumaReponder =  valorSumaReponder.add(valorIPSTotal).
+                                  add(valorEPSTotal).setScale(2, RoundingMode.HALF_UP);   
+            if( valorSumaReponder.compareTo(valorBaseComparacion) > 0 ){
+               this.addError("La sumatoria de los valores ingresados no debe superar el valor suma pendiente actual.");
+               validacionProceso = false;
+            }    
+         }
+        
+         if (validacionProceso) {
+             super.setAccion(ACCION_GUARDAR);
+             getCargaMasivaConciliacionServicio().Accion(this);
+         }
+     
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().execute("PF('dialogoRegistrarConciliacionMasiva').hide();");
+            RequestContext.getCurrentInstance().execute("PF('dialogoGestionarConciliaciones').hide();");
+        } else {
+            RequestContext.getCurrentInstance().execute("PF('dialogoRegistrarConciliacionMasiva').hide();");
+            RequestContext.getCurrentInstance().reset("frmResponderConciliaciones");
+            RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
+            procesoFinal();
+        }   
+    }
+    
+    public void actualizarSumatoriaValoresConciliacionMasiva() {
+        CmConciliacion conciliacion = this.getCmConciliacion();
+        conciliacion.setValorFacturasAceptadoIpsPrecalculado(BigDecimal.ZERO);
+        conciliacion.setValorFacturasPagadoEpsPrecalculado(BigDecimal.ZERO);
+        conciliacion.setValorFacturasPendienteActualMasivo(BigDecimal.ZERO);
+        
+        for (CmFactura factura : getFacturasEncontradas()) {
+            BigDecimal valorAceptadoIps = factura.getValorAceptadoIPS() == null
+                    ? new BigDecimal(BigInteger.ZERO)
+                    : factura.getValorAceptadoIPS();
+            BigDecimal valorPagadoEps = factura.getValorPagadoEPS() == null
+                    ? new BigDecimal(BigInteger.ZERO)
+                    : factura.getValorPagadoEPS();
+
+            conciliacion.setValorFacturasAceptadoIpsPrecalculado(
+                    conciliacion.getValorFacturasAceptadoIpsPrecalculado().
+                            add(valorAceptadoIps).
+                            setScale(4, RoundingMode.HALF_UP)
+            );
+
+            conciliacion.setValorFacturasPagadoEpsPrecalculado(
+                    conciliacion.getValorFacturasPagadoEpsPrecalculado().
+                            add(valorPagadoEps).
+                            setScale(4, RoundingMode.HALF_UP)
+            );
+    
+            if (factura.getTipoCalculoConciliacion() != CmFactura.TIPO_CALCULO_CONCILIACION_IND) {
+                conciliacion.setValorFacturasPendienteActualMasivo(
+                        conciliacion.getValorFacturasPendienteActualMasivo().
+                                add(factura.getValorPendienteActual()).
+                                setScale(4, RoundingMode.HALF_UP)
+                );
+            }
+        }
+        RequestContext.getCurrentInstance().reset("frmResponderConciliaciones:panelgFacturaSumatoria");
+        RequestContext.getCurrentInstance().update("frmResponderConciliaciones:panelgFacturaSumatoria");
+    }
+    
+    private void actualizaBloqueoFacturas(boolean bloquear) {
+        this.setParamConsultaUtilitario(new ParamConsulta());
+        super.setAccion(ACCION_VER);
+        super.setDoAccion(ACCION_BLOQUEAR_FACTURA);
+        String result = "";
+        StringBuilder sb = new StringBuilder();
+        for (CmFactura cmFactura : getFacturasEncontradas()) {
+            sb.append(cmFactura.getId()).append(",");
+        }
+        if ( sb.length() > 0 ) {
+            result = sb.deleteCharAt(sb.length() - 1).toString();
+            String usuarioGestiona = this.getConexion().getUsuario().getUsuario()
+                    + " (" + getConexion().getUsuario().getNombre() + ")";
+            String estadoGestion = bloquear ? usuarioGestiona : "";
+            this.getParamConsultaUtilitario().setParametroConsulta1(estadoGestion);
+            this.getParamConsultaUtilitario().setParametroConsulta2(usuarioGestiona);
+            this.getParamConsultaUtilitario().setParametroConsulta3(result);
+            getCargaMasivaConciliacionServicio().Accion(this);
+        }
+    }
+    
+    public boolean validarLongitudRepresentantes(String representanteEPS, String representanteIPS) {
+        boolean esValidaLongitud = true;
+        if ((representanteEPS != null && representanteIPS != null)) {
+            if ((representanteEPS.length() <= 7) || (representanteIPS.length() <= 7)) {
+                esValidaLongitud = false;
+            }
+        }
+        return esValidaLongitud;
+    }
+        
+}
