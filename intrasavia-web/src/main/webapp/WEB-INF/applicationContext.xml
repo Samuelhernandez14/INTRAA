@@ -180,6 +180,9 @@
      <bean id="CmSincronizacionEncabezadoServicio" class="com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.servicio.NotificacionFacturaServicio">
     </bean>
     
+     <bean id="cargaMasivaConciliacionServicio" class="com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CargaMasivaConciliacionServicioImpl">
+    </bean>
+    
     <!--bean id="propertyConfigurer"
           class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"
           p:location="/WEB-INF/jdbc.properties" />
