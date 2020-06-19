@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import java.util.List;
+import java.util.Map;
 
 /**
  *
@@ -76,5 +77,28 @@ public interface CmFacturaRemoto {
      * @throws Exception 
      */
     public String consultarFacturasBloquedas(ParamConsulta paramConsulta) throws Exception;
+
+    /**
+     * Metodo que permite consultar las Ips de una factura dado un nit o descripcion 
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    public Map<String, String> consultarIps(ParamConsulta paramConsulta) throws Exception;
+    
+    /**
+     * Metodo que permite obtener facturas 
+     * @param paramConsulta por id radicado
+     * @return
+     * @throws Exception 
+     */
+    public List<CmFactura> consultarPorRadicado(ParamConsulta paramConsulta) throws Exception ;
+    /**
+     * Metodo que permite obtener las facturas en forma de mapa 
+     * @param paramConsulta por id radicado
+     * @return
+     * @throws java.lang.Exception 
+     */
+    public Map<String, CmFactura> hashCosultarPorRadicado(ParamConsulta paramConsulta) throws java.lang.Exception;
     
 }

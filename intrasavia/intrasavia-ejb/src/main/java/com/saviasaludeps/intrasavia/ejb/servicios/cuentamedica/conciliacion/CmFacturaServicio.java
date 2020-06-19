@@ -12,11 +12,13 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CntPrestad
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmFacturas;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosaRespuestas;
 import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores;
 import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaRemoto;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.ejb.Local;
@@ -194,7 +196,7 @@ public class CmFacturaServicio extends GenericoServicio implements CmFacturaLoca
                     .getResultList();
             for (CmFacturas neg : list) {
                 listResult.add(castEntidadNegocio(neg));
-            }
+                }
         } catch (NoResultException e) {
             listResult = new ArrayList();
         } catch (Exception e) {
@@ -461,6 +463,83 @@ public class CmFacturaServicio extends GenericoServicio implements CmFacturaLoca
             cerrarEntityManager();
         }
        return facturasBloquedas;
+    }
+    
+    @Override
+    public Map<String, String> consultarIps(ParamConsulta paramConsulta) throws java.lang.Exception {
+        Map<String, String> ips = new HashMap<>();
+         try {
+             if ( ( paramConsulta.getParametroConsulta1() != null && !paramConsulta.getParametroConsulta1().equals("") ) || 
+                  ( paramConsulta.getParametroConsulta2() != null && !paramConsulta.getParametroConsulta2().equals(""))) {
+                 String strQuery = "FROM CmFacturas cmf WHERE 1 = 1 ";
+
+                 if (paramConsulta.getParametroConsulta1() != null) {
+                     strQuery += " AND cmf.nit LIKE '%"+paramConsulta.getParametroConsulta1()+"%' ";
+                 }
+
+                 if (paramConsulta.getParametroConsulta2() != null) {
+                     strQuery += " AND cmf.ips LIKE '%"+paramConsulta.getParametroConsulta2()+"%' ";
+                 }
+                 
+                Query query = getEntityManager().createQuery(strQuery);
+                List<CmFacturas> list = query.getResultList();
+
+                 for (CmFacturas neg : list) {
+                     if( ips.get(neg.getNit()) == null ){
+                         ips.put(neg.getNit(), neg.getIps());
+                     }  
+                 }
+             }
+         } catch (Exception e) {
+             Exception(CONSULTAR, e);
+         } finally {
+             cerrarEntityManager();
+        }
+       return ips;
+    }
+    
+    @Override
+    public List<CmFactura> consultarPorRadicado(ParamConsulta paramConsulta) throws Exception {
+         List<CmFactura> listaFacturas = new ArrayList();
+        try {
+            if (paramConsulta.getParametroConsulta1() != null) {
+                String idRadicacion = (String) paramConsulta.getParametroConsulta1();
+                String strQuery = "FROM CmFacturas cmf WHERE 1 = 1 AND cmf.numeroRadicado IN (" + idRadicacion + ") ";
+                Query query = getEntityManager().createQuery(strQuery);
+                List<CmFacturas> list = query.getResultList();
+                for (CmFacturas neg : list) {
+                    CmFactura ent = castEntidadNegocio(neg);
+                    if (neg.getCmGlosaRespuestasList() != null
+                            && !neg.getCmGlosaRespuestasList().isEmpty()) {
+                        CmGlosaRespuestas ultimaRespuesta = neg.getCmGlosaRespuestasList().
+                                get(neg.getCmGlosaRespuestasList().size() - 1);
+                        ent.setTipoRespuesta(ultimaRespuesta.getTipoRespuesta());
+                    }
+                    listaFacturas.add(ent);
+                }
+            }
+         } catch (Exception e) {
+             Exception(CONSULTAR, e);
+         } finally {
+             cerrarEntityManager();
+         }
+         return listaFacturas;
+    }
+    
+    @Override
+    public Map<String, CmFactura> hashCosultarPorRadicado(ParamConsulta paramConsulta) throws java.lang.Exception {
+        Map<String, CmFactura> mapFacturasEncontradas = new HashMap<>();
+        try {
+             List<CmFactura> listaFacturas =  consultarPorRadicado(paramConsulta);
+             for (CmFactura factura : listaFacturas) {
+                mapFacturasEncontradas.put(String.valueOf(factura.getNumeroRadicado()), factura);
+            }
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return mapFacturasEncontradas;
     }
      
 

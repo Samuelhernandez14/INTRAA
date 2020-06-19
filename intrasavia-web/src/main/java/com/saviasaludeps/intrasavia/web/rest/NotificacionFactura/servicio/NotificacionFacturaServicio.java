@@ -5,6 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.servicio;
 
+import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.SolicitudNotificacionFactura;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonSyntaxException;
@@ -14,9 +15,8 @@ import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincroni
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionEncabezadoRemoto;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.RespuestaTokenIntersavia;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.SolicitudToken;
-import com.saviasaludeps.intrasavia.web.rest.notificacionFactura.DTO.DetalleServicio;
-import com.saviasaludeps.intrasavia.web.rest.notificacionFactura.DTO.NotificacionFactura;
-import com.saviasaludeps.intrasavia.web.rest.notificacionFactura.DTO.SolicitudNotificacionFactura;
+import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.DetalleServicio;
+import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.NotificacionFactura;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -47,11 +47,11 @@ public class NotificacionFacturaServicio {
     public static final String STRING_CERO = "0";
     
     private CmSincronizacionEncabezadoRemoto getCmSincronizacionEncabezadoRemoto() throws Exception {
-        return (CmSincronizacionEncabezadoRemoto) RemotoEJB.getEJBRemoto(("CmSincronizacionEncabezadoRemoto"), CmSincronizacionEncabezadoRemoto.class.getName());
+        return (CmSincronizacionEncabezadoRemoto) RemotoEJB.getEJBRemoto("CmSincronizacionEncabezadoServicio", CmSincronizacionEncabezadoRemoto.class.getName());
     }
     
     private CmSincronizacionDetalleRemoto getCmSincronizacionDetalleRemoto() throws Exception {
-        return (CmSincronizacionDetalleRemoto) RemotoEJB.getEJBRemoto(("CmSincronizacionDetalleRemoto"), CmSincronizacionDetalleRemoto.class.getName());
+        return (CmSincronizacionDetalleRemoto) RemotoEJB.getEJBRemoto("CmSincronizacionDetalleServicio", CmSincronizacionDetalleRemoto.class.getName());
     }
     
     public void consumoServicioNotificacionFactura(List<Integer> listIdCmRadicadicados) {

@@ -66,6 +66,7 @@ public class CmFactura extends Auditoria {
      
     private int tipoCalculoConciliacion;
     private boolean bloqueda;
+    private int numeroLineaArchivo;
     
     public CmFactura() {
     }
@@ -347,6 +348,14 @@ public class CmFactura extends Auditoria {
 
     public void setTipoRespuesta(int tipoRespuesta) {
         this.tipoRespuesta = tipoRespuesta;
+    }
+
+    public int getNumeroLineaArchivo() {
+        return numeroLineaArchivo;
+    }
+
+    public void setNumeroLineaArchivo(int numeroLineaArchivo) {
+        this.numeroLineaArchivo = numeroLineaArchivo;
     }
 
     public String getTipoRespuestaStr() {
