@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.saviasaludeps.intrasavia.web.rest.notificacionFactura.DTO;
+package com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO;
 
 import com.google.gson.annotations.SerializedName;
 import java.util.List;

@@ -48,7 +48,7 @@ public class CmSincronizacionDetalleServicio extends GenericoServicio implements
         List<CmSincronizacionDetalle> lista = new ArrayList();
 
         try {
-            String query = "SELECT csd FROM CmSincronizacionDetalles csd WHERE csd.cmSincronizacionEncabezadosId='" + idEncabezado;
+            String query = "SELECT csd FROM CmSincronizacionDetalles csd WHERE csd.cmSincronizacionEncabezadosId='" + idEncabezado + "'";
 
             List<CmSincronizacionDetalles> resultado = getEntityManager().createQuery(query.toString()).getResultList();
 
