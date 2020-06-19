@@ -11,6 +11,8 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CntPrestador;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteConciliacion;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteRespuestaGlosa;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmConciliacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmDetalleRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmEnviosGlosaRemoto;
@@ -18,6 +20,7 @@ import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaC
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRespuestaDetalleRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRespuestaRemoto;
+import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CargaMasivaConciliacionBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -112,25 +115,33 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                      }
                     break;
                 case Url.ACCION_ADICIONAL_2:
-                        switch (bean.getDoAccion()) {
-                          case CmFacturaConciliacionBean.ACCION_VER_FACTURA:
-                              verFactura(bean);
-                            break;
-                           case CmFacturaConciliacionBean.ACCION_LISTAR_DETALLES:
-                              listarDetalles(bean);
-                            break;
-                          case CmFacturaConciliacionBean.ACCION_LISTAR_GLOSA_RESPUESTA:
-                              listarGlosaRespuesta(bean);
-                              break;
-                          case CmFacturaConciliacionBean.ACCION_LISTAR_RESPUESTA_DETALLES:
-                              listarGlosaRespuestaDetalles(bean);
-                              break;
-                           case CmFacturaConciliacionBean.ACCION_GUARDAR_CONCILIACION_IN:
-                              guardarConciliacionIndividual(bean);
-                              break;
+                    switch (bean.getDoAccion()) {
+                      case CmFacturaConciliacionBean.ACCION_VER_FACTURA:
+                          verFactura(bean);
+                        break;
+                       case CmFacturaConciliacionBean.ACCION_LISTAR_DETALLES:
+                          listarDetalles(bean);
+                        break;
+                      case CmFacturaConciliacionBean.ACCION_LISTAR_GLOSA_RESPUESTA:
+                          listarGlosaRespuesta(bean);
+                          break;
+                      case CmFacturaConciliacionBean.ACCION_LISTAR_RESPUESTA_DETALLES:
+                          listarGlosaRespuestaDetalles(bean);
+                          break;
+                       case CmFacturaConciliacionBean.ACCION_GUARDAR_CONCILIACION_IN:
+                          guardarConciliacionIndividual(bean);
+                          break;
                     }
                     break;
                 case Url.ACCION_ADICIONAL_3:
+                    switch (bean.getDoAccion()) {
+                      case Url.ACCION_ADICIONAL_1:
+                          reporteRespuestaGlosa(bean);
+                        break;
+                       case Url.ACCION_ADICIONAL_2:
+                          reporteConciliacionMasiva(bean);
+                        break;
+                    }
                     break;
                 default:
                     break;
@@ -569,6 +580,24 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
         }
         conciliacionOut.setPorcentaje(procentajeTotal);
 
+    }
+    
+    private void reporteRespuestaGlosa(CmFacturaConciliacionBean bean){
+        try {
+            List<ReporteRespuestaGlosa> lista = getCmGlosaRespuestaRemoto().reporteRespuestaGlosa(bean.getReporteRespuestaGlosa().getId());
+            bean.setListaReporteRespuestaGlosa(lista);
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void reporteConciliacionMasiva(CmFacturaConciliacionBean bean){
+        try {
+            List<ReporteConciliacion> lista = getCmConciliacionRemoto().reporteConciliacion(bean.getReporteConciliacionMasiva().getId());
+            bean.setListaReporteConsiliacionMasiva(lista);
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
     }
 
 }
