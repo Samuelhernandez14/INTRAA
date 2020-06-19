@@ -9,9 +9,12 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CargaMasivaConciliacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConciliacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteConciliacion;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteRespuestaGlosa;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CargaMasivaConciliacionServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_3;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.math.BigDecimal;
@@ -20,13 +23,19 @@ import java.math.RoundingMode;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JRParameter;
+import net.sf.jasperreports.engine.JasperRunManager;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.io.FilenameUtils;
 import org.primefaces.context.RequestContext;
 import org.primefaces.event.FileUploadEvent;
@@ -56,6 +65,10 @@ public class CargaMasivaConciliacionBean extends Url {
     private CmConciliacion cmConciliacion;
     private ParamConsulta paramConsultaUtilitario;
     private String mensajeGeneral;
+    
+    //Datos para reporte conciliacion
+    private ReporteConciliacion reporteConciliacion;
+    private List<ReporteConciliacion> listaReporteConciliacion;
 
     public CargaMasivaConciliacionBean() {
         this.objeto = new CargaMasivaConciliacion();
@@ -669,6 +682,60 @@ public class CargaMasivaConciliacionBean extends Url {
             }
         }
         return esValidaLongitud;
+    }
+
+    public ReporteConciliacion getReporteConciliacion() {
+        return reporteConciliacion;
+    }
+
+    public void setReporteConciliacion(ReporteConciliacion reporteConciliacion) {
+        this.reporteConciliacion = reporteConciliacion;
+    }
+
+    public List<ReporteConciliacion> getListaReporteConciliacion() {
+        return listaReporteConciliacion;
+    }
+
+    public void setListaReporteConciliacion(List<ReporteConciliacion> listaReporteConciliacion) {
+        this.listaReporteConciliacion = listaReporteConciliacion;
+    }
+    
+    public StreamedContent generarReporteConciliacion(int id){
+        StreamedContent streamedContent2 = null;
+        
+        try {
+            listaReporteConciliacion = new ArrayList();
+            reporteConciliacion = new ReporteConciliacion();
+            this.reporteConciliacion.setId(id);
+            super.setAccion(ACCION_ADICIONAL_1);
+            getCargaMasivaConciliacionServicio().Accion(this);
+            if(listaReporteConciliacion.size() > 0){
+                
+                //Estrucutra de JasperReport
+                InputStream is = getClass().getResourceAsStream("/reportes/respuesta_glosa.jasper");
+                JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReporteConciliacion);
+                
+                Map parameters = new HashMap();
+                parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO"));
+
+                byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, beanColDataSource);
+                InputStream stream = new ByteArrayInputStream(bytes);
+                stream.mark(0); //remember to this position!
+                streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");
+                
+            }else{
+                this.addError("Error no hay datos para generar el formulario");
+                generarMensajes();
+            }
+            
+
+        } catch (JRException ex) {
+            streamedContent2 = null;
+            this.addError("Error Reporte: "+ ex.toString() + ex.getMessage());
+            System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
+            generarMensajes();
+        }
+        return streamedContent2;
     }
         
 }

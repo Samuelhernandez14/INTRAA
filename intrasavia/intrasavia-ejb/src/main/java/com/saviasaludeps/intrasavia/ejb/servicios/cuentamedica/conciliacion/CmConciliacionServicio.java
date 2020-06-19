@@ -8,8 +8,11 @@ package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConciliacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CntPrestador;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteConciliacion;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmConciliaciones;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmFacturas;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosaRespuestas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmConciliacionRemoto;
@@ -224,5 +227,57 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
          neg.setFechaHoraCrea(ent.getFechaHoraCrea());
         return neg;
      }
+
+    @Override
+    public List<ReporteConciliacion> reporteConciliacion(int id) throws java.lang.Exception {
+        List<ReporteConciliacion> listaReporteConciliacion = new ArrayList();
+        
+        try {
+            String strQuery = "SELEC * FROM CmConciliaciones cmd WHERE cmd.Id = "+id;        
+            
+            List<CmConciliaciones> listaResultado = getEntityManager().createQuery(strQuery).getResultList();
+            
+            if(listaResultado.size()>0){
+                for(CmConciliaciones conciliacion : listaResultado){
+                    if(conciliacion.getCmGlosaRespuestasList().size() > 0){
+                        List<CmGlosaRespuestas> listaRespuestaGlosa = conciliacion.getCmGlosaRespuestasList();
+                        for(CmGlosaRespuestas glosaRespuesta : listaRespuestaGlosa){
+                            CmFacturas factura = glosaRespuesta.getCmFacturasId();
+                            String institucion = factura.getIps() != null ? factura.getIps() : "";
+                            Date fecha = factura.getFechaHoraCrea();
+                            String representanteIps = glosaRespuesta.getRepresentanteIps();
+                            String representanteEps = glosaRespuesta.getRepresentanteEps();
+                            BigDecimal valorTotalGlosa = conciliacion.getValor();
+                            BigDecimal valorAceptadoEps = conciliacion.getValorPagadoEps();
+                            BigDecimal valorAceptadoIps = conciliacion.getValorAceptadoIps();
+                            String radicado = ""+factura.getNumeroRadicado();
+                            String numeroFactura = factura.getNumeroFacturado();
+                            String documento = factura.getCmDetallesList().size()>0 ? factura.getCmDetallesList().get(0).getDocumento() : "";
+                            BigDecimal valorFacturado = factura.getCmDetallesList().size()>0 ? factura.getCmDetallesList().get(0).getValorPagado() : new BigDecimal("0");
+                            BigDecimal valorGlosa = factura.getValorInicialGlosa();
+                            String observacion = glosaRespuesta.getCmGlosaRespuestaDetallesList().size()>0 ? glosaRespuesta.getCmGlosaRespuestaDetallesList().get(0).getObservacion() : "";
+                            BigDecimal valorConciliado = conciliacion.getValor();
+                            BigDecimal valorEps = glosaRespuesta.getVaorPagadoEps();
+                            BigDecimal valorIps = glosaRespuesta.getValorAceptadoIps();
+                            
+                            //Falta llenar los datos en el reporte y agregarlos a la lista de respuesta
+                            ReporteConciliacion reporte = new ReporteConciliacion();
+                        }
+                    }
+                }
+            }
+            
+            
+        } catch (NoResultException e) {
+            listaReporteConciliacion = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        
+        return listaReporteConciliacion;
+    }
+     
      
 }
