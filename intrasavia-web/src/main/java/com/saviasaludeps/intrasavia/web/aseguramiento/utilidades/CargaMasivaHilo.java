@@ -944,10 +944,6 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //categoria_ibc
         obj.setCategoriaIbc(getCategoriaIbc(campos[i]));
-        if(obj.getCategoriaIbc().equals("")) {
-            aux = obj.getErrorCarga() + "[categoria_ibc]: valor no válido.";
-            obj.setErrorCarga(aux);
-        }
         i++;
         //tipo_cotizante
         //obj.setTipoCotizante(campos[i]);
@@ -970,10 +966,6 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //actividad_economica
         obj.setMaeActividadEconomica(getActividadEconomica(campos[i]));
-        if (obj.getMaeTipoDocumentoAportante()== 0) {
-            aux = obj.getErrorCarga() + "[actividad_economica]: valor no válido.";
-            obj.setErrorCarga(aux);
-        }
         i++;
         //arl
         // VALIDAR -- se dicen enteros pero no sé que me llegará aqui
@@ -1187,53 +1179,57 @@ public class CargaMasivaHilo extends Thread {
                 break;
         }
         i++;
-        //tipo_discapacidad
-        // VALIDAR..  no está puesta en CREAR - tipo discapacidad no es obligatorio
-        obj.setTipoDiscapacidad(getTipoDiscapacidad(campos[i]));
-        if (obj.getTipoDiscapacidad().equals("ERROR")) {
-            aux = obj.getErrorCarga() + "[tipo_discapacidad]: valor no válido.";
-            obj.setErrorCarga(aux);
-        }
-        i++;
-        //condicion_discapacidad
-        obj.setCondicionDiscapacidad(getCondicionDiscapacidad(campos[i]));
-        if (obj.getCondicionDiscapacidad().equals("")) {
-            aux = obj.getErrorCarga() + "[condicion_discapacidad]: valor no válido.";
-            obj.setErrorCarga(aux);
-        }
-        i++;
-        //fecha_Inicio_discapacidad -- ESTE VALOR PUEDE SER NULO
-        try {
-            if (obj.isDiscapacidad() && !campos[i].equals("")) {
-                obj.setFechaIniciodiscapacidad(sdf.parse(campos[i]));
-            } else if (obj.isDiscapacidad()) {
-                aux = obj.getErrorCarga() + "[fecha_Inicio_discapacidad]: el valor no debe ser vacio si tiene discapacidad.";
+        if (obj.isDiscapacidad()) {
+            //tipo_discapacidad
+            obj.setTipoDiscapacidad(getTipoDiscapacidad(campos[i]));
+            if (obj.getTipoDiscapacidad().equals("ERROR")) {
+                aux = obj.getErrorCarga() + "[tipo_discapacidad]: valor no válido.";
                 obj.setErrorCarga(aux);
-            } else {
-                // es vacia entonces se actualiza a vacio
-                obj.setFechaIniciodiscapacidad(null);
             }
-        } catch (ParseException ex) {
-            aux = obj.getErrorCarga() + "[fecha_Inicio_discapacidad]: valor no válido.";
-            obj.setErrorCarga(aux);
-        }
-        i++;
-        //fecha_fin_discapacidad -- ESTE VALOR PUEDE SER NULO
-        try {
-            if (obj.isDiscapacidad() && !campos[i].equals("")) {
-                obj.setFechaFinDiscapacidad(sdf.parse(campos[i]));
-            } else if (obj.isDiscapacidad()) {
-                aux = obj.getErrorCarga() + "[fecha_fin_discapacidad]: el valor no debe ser vacio si tiene discapacidad.";
+            i++;
+            //condicion_discapacidad
+            obj.setCondicionDiscapacidad(getCondicionDiscapacidad(campos[i]));
+            if (obj.getCondicionDiscapacidad().equals("")) {
+                aux = obj.getErrorCarga() + "[condicion_discapacidad]: valor no válido.";
                 obj.setErrorCarga(aux);
-            } else {
-                // es vacia entonces se actualiza a vacio
-                obj.setFechaFinDiscapacidad(null);
             }
-        } catch (ParseException ex) {
-            aux = obj.getErrorCarga() + "[fecha_fin_discapacidad]: valor no válido.";
-            obj.setErrorCarga(aux);
+            i++;
+            //fecha_Inicio_discapacidad -- ESTE VALOR PUEDE SER NULO
+            try {
+                if (obj.isDiscapacidad() && !campos[i].equals("")) {
+                    obj.setFechaIniciodiscapacidad(sdf.parse(campos[i]));
+                } else if (obj.isDiscapacidad()) {
+                    aux = obj.getErrorCarga() + "[fecha_Inicio_discapacidad]: el valor no debe ser vacio si tiene discapacidad.";
+                    obj.setErrorCarga(aux);
+                } else {
+                    // es vacia entonces se actualiza a vacio
+                    obj.setFechaIniciodiscapacidad(null);
+                }
+            } catch (ParseException ex) {
+                aux = obj.getErrorCarga() + "[fecha_Inicio_discapacidad]: valor no válido.";
+                obj.setErrorCarga(aux);
+            }
+            i++;
+            //fecha_fin_discapacidad -- ESTE VALOR PUEDE SER NULO
+            try {
+                if (obj.isDiscapacidad() && !campos[i].equals("")) {
+                    obj.setFechaFinDiscapacidad(sdf.parse(campos[i]));
+                } else if (obj.isDiscapacidad()) {
+                    aux = obj.getErrorCarga() + "[fecha_fin_discapacidad]: el valor no debe ser vacio si tiene discapacidad.";
+                    obj.setErrorCarga(aux);
+                } else {
+                    // es vacia entonces se actualiza a vacio
+                    obj.setFechaFinDiscapacidad(null);
+                }
+            } catch (ParseException ex) {
+                aux = obj.getErrorCarga() + "[fecha_fin_discapacidad]: valor no válido.";
+                obj.setErrorCarga(aux);
+            }
+            i++;
+        } else {
+            // movemos la cantidad de campos que no se leeran (tipo_discapacidad,condicion_discapacidad,fecha_Inicio_discapacidad,fecha_fin_discapacidad)
+            i = i + 4;
         }
-        i++;
         //modelo_liquidacion
         obj.setModeloLiquidacion(getModeloLiquidacion(campos[i]));
         if (obj.getModeloLiquidacion().equals("")) {
@@ -1252,8 +1248,7 @@ public class CargaMasivaHilo extends Thread {
         try {
             obj.setFechaNovedad(sdf.parse(campos[i]));
         } catch (ParseException ex) {
-            aux = obj.getErrorCarga() + "[fecha_novedad]: valor no válido.";
-            obj.setErrorCarga(aux);
+            obj.setFechaNovedad(null);
         }
         i++;
         //causa_novedad
