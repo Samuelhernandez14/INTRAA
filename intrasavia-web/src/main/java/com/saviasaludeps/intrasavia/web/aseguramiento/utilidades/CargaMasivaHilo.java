@@ -1674,29 +1674,35 @@ public class CargaMasivaHilo extends Thread {
 
     private int getCausaNovedad(String campo) {
         int resultado = 0;
+        Integer valor;
+        try {
+            valor = Integer.valueOf(campo);
+        }catch (Exception e) {
+            return resultado;
+        }
         //validamos si es causa novedad de activación
         try{
-            resultado = this.hashCausaNovedadActivacion.get(campo).getId();
+            resultado = this.hashCausaNovedadActivacion.get(valor).getId();
         }catch (Exception e) {}
         if (resultado == 0) {
             //validamos si es causa novedad de fallecido
             try{
-                resultado = this.hashCausaNovedadFallecido.get(campo).getId();
+                resultado = this.hashCausaNovedadFallecido.get(valor).getId();
             }catch (Exception e) {}
             if (resultado == 0) {
                 //validamos si es causa novedad de retiro
                 try{
-                    resultado = this.hashCausaNovedadRetiro.get(campo).getId();
+                    resultado = this.hashCausaNovedadRetiro.get(valor).getId();
                 }catch (Exception e) {}
                 if (resultado == 0) {
                     //validamos si es causa novedad de suspension
                     try{
-                        resultado = this.hashCausaNovedadSuspension.get(campo).getId();
+                        resultado = this.hashCausaNovedadSuspension.get(valor).getId();
                     }catch (Exception e) {}
                     if (resultado == 0) {
                         //validamos si es causa novedad de Pendiente de Soporte
                         try{
-                            resultado = this.hashCausaNovedadPendienteSoporte.get(campo).getId();
+                            resultado = this.hashCausaNovedadPendienteSoporte.get(valor).getId();
                         }catch (Exception e) {}
                     }
                 }
