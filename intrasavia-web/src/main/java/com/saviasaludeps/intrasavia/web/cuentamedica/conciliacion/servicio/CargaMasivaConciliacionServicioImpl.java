@@ -184,10 +184,13 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                     facturaConciliada = true;
                 }
                 
-                if (existeFactura && !bean.getObjeto().getIps().equals(facturaEncontrada.getNit())) {
+                if (existeFactura && (!bean.getObjeto().getIps().equals(facturaEncontrada.getNit()) ||
+                        !getHashFactura().get(facturaEncontrada.getNumeroRadicado()).getNit().equals(facturaEncontrada.getNit()))  ) {
                     builderErrorPorFactura.append(" - La factura esta asociada a un nit diferente al seleccionado inicialmente, ");
-                    builderErrorPorFactura.append("nit asociado : ");
+                    builderErrorPorFactura.append("nit asociado a carga archivo : ");
                     builderErrorPorFactura.append(bean.getObjeto().getIps());
+                    builderErrorPorFactura.append(", nit asociado a factura : ");
+                    builderErrorPorFactura.append(getHashFactura().get(facturaEncontrada.getNumeroRadicado()).getNit());
                     builderErrorPorFactura.append(" , nit encontrado en sistema para la factura : ");
                     builderErrorPorFactura.append(facturaEncontrada.getNit());
                 }
@@ -259,7 +262,8 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
             }
             bean.getParamConsulta().setParametroConsulta1(null);
         } catch (Exception e) {
-            bean.addError(e.getMessage());
+            bean.addError("Error en función validarDatosArchivoConciliar "+e.toString());
+            esArchivoValido = false;
         }
 
         return esArchivoValido;
@@ -387,16 +391,26 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                 esArchivoValido = false;
                 bean.setMensajeErrorFormatoConciliacion(builderMensajeError);
             }
+            
+            if(getHashFactura().size() <= 0){
+                builderMensajeError.append("El archivo ");
+                builderMensajeError.append(bean.getObjeto().getNombreArchivo());
+                builderMensajeError.append(" no presenta datos o contenido que pueda ser conciliable.");
+                esArchivoValido = false;
+                bean.setMensajeErrorFormatoConciliacion(builderMensajeError);
+            }
 
         } catch (IOException ioe) {
-           bean.addError("Error en función validarArchivoConciliar "+ ioe.getMessage());
+           bean.addError("Error en función validarEstructuraArchivoConciliar "+ ioe.getMessage());
+           esArchivoValido = false;
         } finally {
             try {
                 if (br != null) {
                     br.close();
                 }
             } catch (IOException ioe) {
-                bean.addError("Error en función validarArchivoConciliar "+ ioe.getMessage());
+                bean.addError("Error en función validarEstructuraArchivoConciliar "+ ioe.getMessage());
+                esArchivoValido = false;
             }
         }
         return esArchivoValido;
@@ -406,12 +420,16 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
         try {
             if (validarEstructuraArchivoConciliar(bean)) {
                 if (validarDatosArchivoConciliar(bean)) {
-                    bean.addMensaje("Se ha realizado el cargue de facturas conciliación de manera exitosa");
+                       bean.addMensaje("Se ha realizado el cargue de facturas conciliación de manera exitosa, por favor espere un momento.");
                 } else {
-                    bean.addError("Se han presentado errores en el archivo conciliación masiva.");
+                    String error = bean.getErrores().size() > 0 ? bean.getErrores().get(0): "";
+                    bean.getErrores().clear();
+                    bean.addError("Se han presentado errores en el archivo conciliación masiva." + error);
                 }
             } else {
-                bean.addError("Se han presentado errores en el archivo conciliación masiva.");
+                String error = bean.getErrores().size() > 0 ? bean.getErrores().get(0): "";
+                bean.getErrores().clear();
+                bean.addError("Se han presentado errores en el archivo conciliación masiva." + error);
             }
         } catch (Exception e) {
             bean.addError(e.getMessage());
