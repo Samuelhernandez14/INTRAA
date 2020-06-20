@@ -12,9 +12,14 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteConciliacion;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteRespuestaGlosa;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFacturaConciliacionServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_3;
+import java.io.ByteArrayInputStream;
+import java.io.InputStream;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.math.RoundingMode;
@@ -22,17 +27,24 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JRParameter;
+import net.sf.jasperreports.engine.JasperRunManager;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.primefaces.context.RequestContext;
 import org.primefaces.event.RowEditEvent;
 import org.primefaces.event.SelectEvent;
 import org.primefaces.event.ToggleSelectEvent;
 import org.primefaces.event.UnselectEvent;
+import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
+import org.primefaces.model.StreamedContent;
 
 /**
  *
@@ -92,6 +104,14 @@ public final class CmFacturaConciliacionBean extends Url {
     private ParamConsulta paramConsultaRespuestaGlosa;
     private ParamConsulta paramConsultaDestallesGlosa;
     private ParamConsulta paramConsultaUtilitario;
+    
+    //Reporte Respuesta Glosa
+    private ReporteRespuestaGlosa reporteRespuestaGlosa;
+    private List<ReporteRespuestaGlosa> listaReporteRespuestaGlosa;
+    
+    //Reporte Consiliacion Masiva
+    private ReporteConciliacion reporteConciliacionMasiva;
+    private List<ReporteConciliacion> listaReporteConsiliacionMasiva;
     
     public CmFacturaConciliacionBean() {
         this.objeto = new CmFactura();
@@ -1833,6 +1853,117 @@ public final class CmFacturaConciliacionBean extends Url {
             }
         }
         return esValidaLongitud;
+    }
+
+    public ReporteRespuestaGlosa getReporteRespuestaGlosa() {
+        return reporteRespuestaGlosa;
+    }
+
+    public void setReporteRespuestaGlosa(ReporteRespuestaGlosa reporteRespuestaGlosa) {
+        this.reporteRespuestaGlosa = reporteRespuestaGlosa;
+    }
+
+    public List<ReporteRespuestaGlosa> getListaReporteRespuestaGlosa() {
+        return listaReporteRespuestaGlosa;
+    }
+
+    public void setListaReporteRespuestaGlosa(List<ReporteRespuestaGlosa> listaReporteRespuestaGlosa) {
+        this.listaReporteRespuestaGlosa = listaReporteRespuestaGlosa;
+    }
+
+    public ReporteConciliacion getReporteConciliacionMasiva() {
+        return reporteConciliacionMasiva;
+    }
+
+    public void setReporteConciliacionMasiva(ReporteConciliacion reporteConciliacionMasiva) {
+        this.reporteConciliacionMasiva = reporteConciliacionMasiva;
+    }
+
+    public List<ReporteConciliacion> getListaReporteConsiliacionMasiva() {
+        return listaReporteConsiliacionMasiva;
+    }
+
+    public void setListaReporteConsiliacionMasiva(List<ReporteConciliacion> listaReporteConsiliacionMasiva) {
+        this.listaReporteConsiliacionMasiva = listaReporteConsiliacionMasiva;
+    }
+    
+    
+    public StreamedContent generarReporteRespuestaGlosa(Integer id) {
+        StreamedContent streamedContent2 = null;
+        
+        try {
+            listaReporteRespuestaGlosa = new ArrayList();
+            reporteRespuestaGlosa = new ReporteRespuestaGlosa();
+            getReporteRespuestaGlosa().setId(id);
+            super.setAccion(ACCION_ADICIONAL_3);
+            super.setDoAccion(ACCION_ADICIONAL_1);
+            getCmFacturaConciliacionServicio().Accion(this);
+            if(listaReporteRespuestaGlosa.size() > 0){
+                
+                //Estrucutra de JasperReport
+                InputStream is = getClass().getResourceAsStream("/reportes/respuesta_glosa.jasper");
+                JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReporteRespuestaGlosa);
+                
+                Map parameters = new HashMap();
+                parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO"));
+
+                byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, beanColDataSource);
+                InputStream stream = new ByteArrayInputStream(bytes);
+                stream.mark(0); //remember to this position!
+                streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");
+                
+            }else{
+                this.addError("Error no hay datos para generar el formulario");
+                generarMensajes();
+            }
+            
+
+        } catch (JRException ex) {
+            streamedContent2 = null;
+            this.addError("Error Reporte: "+ ex.toString() + ex.getMessage());
+            System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
+            generarMensajes();
+        }
+        return streamedContent2;
+    }
+    
+    public StreamedContent generarReporteConciliacion(int id){
+        StreamedContent streamedContent2 = null;
+        
+        try {
+            listaReporteConsiliacionMasiva = new ArrayList();
+            reporteConciliacionMasiva = new ReporteConciliacion();
+            this.reporteConciliacionMasiva.setId(id);
+            super.setAccion(ACCION_ADICIONAL_3);
+            super.setDoAccion(ACCION_ADICIONAL_3);
+            getCmFacturaConciliacionServicio().Accion(this);
+            if(listaReporteConsiliacionMasiva.size() > 0){
+                
+                //Estrucutra de JasperReport
+                InputStream is = getClass().getResourceAsStream("/reportes/respuesta_glosa.jasper");
+                JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReporteConsiliacionMasiva);
+                
+                Map parameters = new HashMap();
+                parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO"));
+
+                byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, beanColDataSource);
+                InputStream stream = new ByteArrayInputStream(bytes);
+                stream.mark(0); //remember to this position!
+                streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");
+                
+            }else{
+                this.addError("Error no hay datos para generar el formulario");
+                generarMensajes();
+            }
+            
+
+        } catch (JRException ex) {
+            streamedContent2 = null;
+            this.addError("Error Reporte: "+ ex.toString() + ex.getMessage());
+            System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
+            generarMensajes();
+        }
+        return streamedContent2;
     }
 
 }

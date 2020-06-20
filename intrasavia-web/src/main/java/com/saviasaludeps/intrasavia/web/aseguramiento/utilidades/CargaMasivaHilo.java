@@ -108,11 +108,11 @@ public class CargaMasivaHilo extends Thread {
     private HashMap<String, Maestro> hashValorOrigenAfiliado;
     private HashMap<String, Maestro> hashValorGrupoPoblacional;
     private HashMap<String, Maestro> hashValorActividadEconomica;
-    private HashMap<String, Maestro> hashValorCausaNovedadActivacion;
-    private HashMap<String, Maestro> hashValorCausaNovedadFallecido;
-    private HashMap<String, Maestro> hashValorCausaNovedadRetiro;
-    private HashMap<String, Maestro> hashValorCausaNovedadSuspension;
-    private HashMap<String, Maestro> hashValorCausaNovedadPendienteSoporte;
+    private HashMap<Integer, Maestro> hashCausaNovedadActivacion;
+    private HashMap<Integer, Maestro> hashCausaNovedadFallecido;
+    private HashMap<Integer, Maestro> hashCausaNovedadRetiro;
+    private HashMap<Integer, Maestro> hashCausaNovedadSuspension;
+    private HashMap<Integer, Maestro> hashCausaNovedadPendienteSoporte;
     
 
     public CargaMasivaHilo(int tipoCarga,  AsegCarga carga) {
@@ -132,11 +132,11 @@ public class CargaMasivaHilo extends Thread {
             this.hashValorOrigenAfiliado = getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_ORIGEN_AFILIADO);
             this.hashValorGrupoPoblacional = getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_GRUPO_POBLACIONAL);
             this.hashValorActividadEconomica = getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_ACTIVIDAD_ECONOMICA);
-            this.hashValorCausaNovedadActivacion = getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_CAUSA_NOVEDAD_ACTIVACION);
-            this.hashValorCausaNovedadFallecido = getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_CAUSA_NOVEDAD_FALLECIDO);
-            this.hashValorCausaNovedadRetiro = getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_CAUSA_NOVEDAD_RETIRO);
-            this.hashValorCausaNovedadSuspension = getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_CAUSA_NOVEDAD_SUSPENSION);
-            this.hashValorCausaNovedadPendienteSoporte = getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_CAUSA_NOVEDAD_PENDIENTE_SOPORTE);
+            this.hashCausaNovedadActivacion = getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_ACTIVACION);
+            this.hashCausaNovedadFallecido = getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_FALLECIDO);
+            this.hashCausaNovedadRetiro = getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_RETIRO);
+            this.hashCausaNovedadSuspension = getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_SUSPENSION);
+            this.hashCausaNovedadPendienteSoporte = getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_PENDIENTE_SOPORTE);
             
             
         } catch (Exception ex) {
@@ -574,10 +574,6 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //parentesco_cotizante
         obj.setParentescoCotizante(getParentesco(campos[i]));
-        if (obj.getParentescoCotizante().equals("")) {
-            aux = obj.getErrorCarga() + "[parentesco_cotizante]: valor no válido.";
-            obj.setErrorCarga(aux);
-        }
         i++;
         //autoriza_envio_sms
         switch (campos[i]) {
@@ -1678,29 +1674,35 @@ public class CargaMasivaHilo extends Thread {
 
     private int getCausaNovedad(String campo) {
         int resultado = 0;
+        Integer valor;
+        try {
+            valor = Integer.valueOf(campo);
+        }catch (Exception e) {
+            return resultado;
+        }
         //validamos si es causa novedad de activación
         try{
-            resultado = this.hashValorCausaNovedadActivacion.get(campo).getId();
+            resultado = this.hashCausaNovedadActivacion.get(valor).getId();
         }catch (Exception e) {}
         if (resultado == 0) {
             //validamos si es causa novedad de fallecido
             try{
-                resultado = this.hashValorCausaNovedadFallecido.get(campo).getId();
+                resultado = this.hashCausaNovedadFallecido.get(valor).getId();
             }catch (Exception e) {}
             if (resultado == 0) {
                 //validamos si es causa novedad de retiro
                 try{
-                    resultado = this.hashValorCausaNovedadRetiro.get(campo).getId();
+                    resultado = this.hashCausaNovedadRetiro.get(valor).getId();
                 }catch (Exception e) {}
                 if (resultado == 0) {
                     //validamos si es causa novedad de suspension
                     try{
-                        resultado = this.hashValorCausaNovedadSuspension.get(campo).getId();
+                        resultado = this.hashCausaNovedadSuspension.get(valor).getId();
                     }catch (Exception e) {}
                     if (resultado == 0) {
                         //validamos si es causa novedad de Pendiente de Soporte
                         try{
-                            resultado = this.hashValorCausaNovedadPendienteSoporte.get(campo).getId();
+                            resultado = this.hashCausaNovedadPendienteSoporte.get(valor).getId();
                         }catch (Exception e) {}
                     }
                 }

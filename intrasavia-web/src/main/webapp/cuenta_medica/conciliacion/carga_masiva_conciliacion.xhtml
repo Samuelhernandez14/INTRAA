@@ -362,8 +362,9 @@
                                    <p:outputLabel value="Descargar" />
                                 </p:column>
                                 <p:column>
-                                   <p:commandButton  title="Generar Reporte" icon="ui-icon-document">
-                                   </p:commandButton>                                
+                                    <p:commandButton rendered="#{cargaMasivaConciliacionBean.accionAdicional1}"  title="Generar Reporte" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-document">
+                                       <p:fileDownload value="#{cargaMasivaConciliacionBean.generarReporteConciliacion(cargaMasivaConciliacionBean.cmConciliacion.id)}" />
+                                   </p:commandButton>
                                 </p:column>
                             </p:row>
                         </p:panelGrid>

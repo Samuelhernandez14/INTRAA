@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion;
 
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConciliacion;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteConciliacion;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import java.util.List;
 
@@ -61,5 +62,13 @@ public interface CmConciliacionRemoto {
      * @throws java.lang.Exception
      */
     CmConciliacion eliminar(int id) throws Exception;
+    
+    /**
+     * Metodo que busca los datos para el reporte de conciliacion
+     * @param id
+     * @return Lista de datos para generar el reporte
+     * @throws Exception 
+     */
+    List<ReporteConciliacion> reporteConciliacion(int id) throws Exception;
     
 }

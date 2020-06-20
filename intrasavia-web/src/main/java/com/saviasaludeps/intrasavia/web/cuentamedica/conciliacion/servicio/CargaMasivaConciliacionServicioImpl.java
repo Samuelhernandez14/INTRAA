@@ -12,6 +12,7 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CntPrestador;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteConciliacion;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmConciliacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmDetalleRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
@@ -121,6 +122,7 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                     borrar(bean);
                     break;
                 case Url.ACCION_ADICIONAL_1:
+                    ReporteConciliacion(bean);
                     break;
                 case Url.ACCION_ADICIONAL_3:
                     break;
@@ -730,6 +732,15 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
     public void cargaInicial(CargaMasivaConciliacionBean bean) {
         try {
 
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void ReporteConciliacion(CargaMasivaConciliacionBean bean){
+        try {
+            List<ReporteConciliacion> lista = getCmConciliacionRemoto().reporteConciliacion(bean.getReporteConciliacion().getId());
+            bean.setListaReporteConciliacion(lista);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

@@ -206,6 +206,6 @@ public class CmEnviosGlosaBean extends Url {
         super.setAccion(ACCION_ADICIONAL_1);
         getCmReintentosGlosasServicio().Accion(this);
         RequestContext.getCurrentInstance().update("frmReintentos");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        RequestContext.getCurrentInstance().execute("PF('dialogoVer').hide()");
     }
 }
