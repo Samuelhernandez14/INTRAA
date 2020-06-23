@@ -376,6 +376,7 @@ public class PortabilidadBean extends Url {
                 getObjeto().setCntPrestadorSede(sedeIps);
             }
         }
+        getObjeto().setEstadoInicialPortab(getObjeto().getEstadoPortabilidad());
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
