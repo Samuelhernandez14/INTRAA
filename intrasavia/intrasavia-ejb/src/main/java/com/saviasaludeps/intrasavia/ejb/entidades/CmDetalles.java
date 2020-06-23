@@ -32,7 +32,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author yjimenez
+ * @author drgiraldo
  */
 @Entity
 @Table(name = "cm_detalles")

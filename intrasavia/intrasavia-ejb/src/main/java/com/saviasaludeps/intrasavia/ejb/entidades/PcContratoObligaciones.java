@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author yjimenez
+ * @author drgiraldo
  */
 @Entity
 @Table(name = "pc_contrato_obligaciones")
