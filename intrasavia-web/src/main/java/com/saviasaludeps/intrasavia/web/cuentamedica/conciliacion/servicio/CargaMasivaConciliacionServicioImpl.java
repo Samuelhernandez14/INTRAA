@@ -217,6 +217,17 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                 if (existeFactura && !facturaConciliada &&  CmFactura.TIPO_BLOQUEO_GLOSA == tipoMarcacion)  {
                     builderErrorPorFactura.append(" - La Factura esta marcada en estos momentos ");
                 }
+                
+                if (facturaEncontrada != null && !facturaConciliada) {
+                    String numeroFacturado = getHashFactura().get(facturaEncontrada.getNumeroRadicado()).getNumeroFacturado();
+                    if (!numeroFacturado.equals(facturaEncontrada.getNumeroFacturado())) {
+                        builderErrorPorFactura.append(" - El número facturado enviado en el archivo es diferente al encontrado en el sistema, ");
+                        builderErrorPorFactura.append(" número facturado enviado en el archivo :  ");
+                        builderErrorPorFactura.append(numeroFacturado);
+                        builderErrorPorFactura.append(" , número facturado encontrado en sistema :  ");
+                        builderErrorPorFactura.append(facturaEncontrada.getNumeroFacturado());
+                    }
+                }
 
                 if (facturaEncontrada != null && !facturaConciliada) {
                     BigDecimal valorPendienteActual = getHashFactura().get(facturaEncontrada.getNumeroRadicado()).getValorPendienteActual();
@@ -273,6 +284,7 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
     
     private boolean validarEstructuraArchivoConciliar(CargaMasivaConciliacionBean bean) {
         final int INDICE_COLUMNA_RADICADO = 0;
+        final int INDICE_COLUMNA_NUMERO_FACTURADO = 1;
         final int INDICE_COLUMNA_NIT = 2;
         final int INDICE_COLUMNA_PENDIENTE_ACTUAL = 3;
         final int INDICE_COLUMNA_VALOR_EPS = 4;
@@ -316,7 +328,10 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                         builderErrorPorFactura.append(camposArchivo[INDICE_COLUMNA_RADICADO]);
                         builderErrorPorFactura.append(" debe ser un número mayor o igual a cero.");
                     }
-                     
+                    
+                    String numeroFacturado = camposArchivo[INDICE_COLUMNA_NUMERO_FACTURADO];
+                    factura.setNumeroFacturado(numeroFacturado);
+                                       
                     String nit = camposArchivo[INDICE_COLUMNA_NIT];
                     factura.setNit(nit);
                     boolean esVerificableSuma = true;
