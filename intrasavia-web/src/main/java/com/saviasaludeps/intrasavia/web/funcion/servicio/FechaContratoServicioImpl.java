@@ -7,7 +7,6 @@ package com.saviasaludeps.intrasavia.web.funcion.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.reporteador.BaseDatos;
 import com.saviasaludeps.intrasavia.integra.funcion.FechaContratoRemoto;
-import com.saviasaludeps.intrasavia.integra.funcion.TecnologiaRemoto;
 import com.saviasaludeps.intrasavia.negocio.reporteador.BaseDatosRemoto;
 import com.saviasaludeps.intrasavia.web.funcion.bean.FechaContratoBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
@@ -23,7 +22,7 @@ import java.util.logging.Logger;
 public class FechaContratoServicioImpl extends AccionesBO implements FechaContratoServicioIface {
 
     private static final int BASE_DATOS_SQL = 4;
-    private static final String MENSAJE_CORRECTO = "SUCCESS";
+    private static final String MENSAJE_ERROR = "error";
     private BaseDatos baseDatosSqlServer = null;
 
     private FechaContratoRemoto getFechaContratoRemoto() throws Exception {
@@ -53,10 +52,10 @@ public class FechaContratoServicioImpl extends AccionesBO implements FechaContra
                     try {
                         String mensaje = getFechaContratoRemoto().editar(bean.getObjeto(), getBaseDatosSqlServer());
 
-                        if (mensaje.equals(MENSAJE_CORRECTO)) {
-                            bean.addMensaje("El registro se actualizo correctamente.");
+                        if (mensaje.contains(MENSAJE_ERROR)) {                            
+                            bean.addError(mensaje);
                         } else {
-                            bean.addError("Error al intentar actualizar, por favor contacte con el administrador.");
+                            bean.addMensaje(mensaje);
                         }
                     } catch (Exception ex) {
                         Logger.getLogger(TecnologiaServicioImpl.class.getName()).log(Level.SEVERE, null, ex);

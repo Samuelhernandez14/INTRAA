@@ -28,7 +28,7 @@ import javax.ejb.Stateless;
 @Local(TecnologiaLocal.class)
 public class TecnologiaServicio extends GenericoServicio implements TecnologiaLocal, TecnologiaRemoto {
 
-    private static final String MENSAJE_CORRECTO = "SUCCESS";
+    private static final int COLUMNA_RESULTADO = 1;
 
     @Override
     public String editar(Tecnologia tecnologia, BaseDatos baseDatos) {
@@ -158,7 +158,7 @@ public class TecnologiaServicio extends GenericoServicio implements TecnologiaLo
             rs = pstmt.executeQuery();
 
             if (rs.next()) {
-                mensaje = MENSAJE_CORRECTO;
+                mensaje = rs.getString(COLUMNA_RESULTADO);
             }
         } catch (Exception ex) {
             Logger.getLogger(TecnologiaServicio.class.getName()).log(Level.SEVERE, null, ex);

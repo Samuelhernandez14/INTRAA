@@ -24,7 +24,7 @@ import java.util.regex.Pattern;
 public class DiagnosticoServicioImpl extends AccionesBO implements DiagnosticoServicioIface {
     
     private static final int BASE_DATOS_SQL = 4;
-    private static final String MENSAJE_CORRECTO = "SUCCESS";
+    private static final String MENSAJE_ERROR = "error";
     private BaseDatos baseDatosSqlServer = null;
     
     private DiagnosticoRemoto getDiagnosticoRemoto() throws Exception {
@@ -85,10 +85,10 @@ public class DiagnosticoServicioImpl extends AccionesBO implements DiagnosticoSe
                         
                         String mensaje = getDiagnosticoRemoto().editar(bean.getObjeto(), getBaseDatosSqlServer());
                         
-                        if (mensaje.equals(MENSAJE_CORRECTO)) {
-                            bean.addMensaje("El registro se actualizo correctamente.");
+                        if (mensaje.contains(MENSAJE_ERROR)) {                            
+                            bean.addError(mensaje);
                         } else {
-                            bean.addError("Error al intentar actualizar, por favor contacte con el administrador.");
+                            bean.addMensaje(mensaje);
                         }
                     } catch (Exception ex) {
                         Logger.getLogger(DiagnosticoServicioImpl.class.getName()).log(Level.SEVERE, null, ex);

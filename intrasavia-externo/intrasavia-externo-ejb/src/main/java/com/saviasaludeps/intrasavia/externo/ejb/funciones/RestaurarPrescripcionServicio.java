@@ -28,7 +28,7 @@ import javax.ejb.Stateless;
 @Local(RestaurarPrescripcionLocal.class)
 public class RestaurarPrescripcionServicio extends GenericoServicio implements RestaurarPrescripcionLocal, RestaurarPrescripcionRemoto {
 
-    private static final String MENSAJE_CORRECTO = "SUCCESS";
+    private static final int COLUMNA_RESULTADO = 1;
     
     @Override
     public String crear(RestaurarPrescripcion restaurarPrescripcion, BaseDatos baseDatos) {
@@ -55,7 +55,7 @@ public class RestaurarPrescripcionServicio extends GenericoServicio implements R
             rs = pstmt.executeQuery();
 
             if (rs.next()) {
-                mensaje = MENSAJE_CORRECTO;
+                mensaje = rs.getString(COLUMNA_RESULTADO);
             }
             
         } catch (Exception ex) {
