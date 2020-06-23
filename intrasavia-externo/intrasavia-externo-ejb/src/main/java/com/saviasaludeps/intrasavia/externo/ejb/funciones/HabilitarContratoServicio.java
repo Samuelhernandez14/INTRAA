@@ -29,7 +29,7 @@ import javax.ejb.Stateless;
 @Local(HabilitarContratoLocal.class)
 public class HabilitarContratoServicio extends GenericoServicio implements HabilitarContratoLocal, HabilitarContratoRemoto {
 
-    private static final String MENSAJE_CORRECTO = "SUCCESS";
+    private static final int COLUMNA_RESULTADO = 1;
 
     @Override
     public String editar(HabilitarContrato habilitarContrato, BaseDatos baseDatos) {
@@ -52,7 +52,7 @@ public class HabilitarContratoServicio extends GenericoServicio implements Habil
             rs = pstmt.executeQuery();
 
             if (rs.next()) {
-                mensaje = MENSAJE_CORRECTO;
+                mensaje = rs.getString(COLUMNA_RESULTADO);
             }
 
         } catch (Exception ex) {

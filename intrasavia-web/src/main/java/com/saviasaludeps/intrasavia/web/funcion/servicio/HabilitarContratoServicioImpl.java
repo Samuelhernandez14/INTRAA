@@ -22,7 +22,7 @@ import java.util.logging.Logger;
 public class HabilitarContratoServicioImpl extends AccionesBO implements HabilitarContratoServicioIface {
 
     private static final int BASE_DATOS_SQL = 4;
-    private static final String MENSAJE_CORRECTO = "SUCCESS";
+    private static final String MENSAJE_ERROR = "error";
     private BaseDatos baseDatosSqlServer = null;
 
     private HabilitarContratoRemoto getHabilitarContratoRemoto() throws Exception {
@@ -52,10 +52,10 @@ public class HabilitarContratoServicioImpl extends AccionesBO implements Habilit
                     case Url.ACCION_EDITAR:
                         String mensaje = getHabilitarContratoRemoto().editar(bean.getObjeto(), getBaseDatosSqlServer());
                         
-                        if (mensaje.equals(MENSAJE_CORRECTO)) {
-                            bean.addMensaje("El registro se actualizo correctamente.");
+                        if (mensaje.contains(MENSAJE_ERROR)) {                            
+                            bean.addError(mensaje);
                         } else {
-                            bean.addError("Error al intentar habilitar el contrato, por favor contacte con el administrador.");
+                            bean.addMensaje(mensaje);
                         }
                         
                         break;

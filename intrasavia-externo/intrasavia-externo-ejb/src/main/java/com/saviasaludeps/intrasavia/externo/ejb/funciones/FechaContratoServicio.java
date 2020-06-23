@@ -28,8 +28,9 @@ import javax.ejb.Stateless;
 @Remote(FechaContratoRemoto.class)
 @Local(FechaContratoLocal.class)
 public class FechaContratoServicio extends GenericoServicio implements FechaContratoLocal, FechaContratoRemoto {
+
+    private static final int COLUMNA_RESULTADO = 1;
     
-    private static final String MENSAJE_CORRECTO = "SUCCESS";
     @Override
     public String editar(FechaContrato fechaContrato, BaseDatos baseDatos) {
         String mensaje = "";
@@ -55,7 +56,7 @@ public class FechaContratoServicio extends GenericoServicio implements FechaCont
             rs = pstmt.executeQuery();
 
             if (rs.next()) {
-                mensaje = MENSAJE_CORRECTO;
+                mensaje = rs.getString(COLUMNA_RESULTADO);
             }
 
         } catch (Exception ex) {

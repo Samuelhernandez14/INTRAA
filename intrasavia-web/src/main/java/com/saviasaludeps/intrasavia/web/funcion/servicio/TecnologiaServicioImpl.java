@@ -22,7 +22,7 @@ import java.util.logging.Logger;
 public class TecnologiaServicioImpl extends AccionesBO implements TecnologiaServicioIface {
 
     private static final int BASE_DATOS_SQL = 4;
-    private static final String MENSAJE_CORRECTO = "SUCCESS";
+    private static final String MENSAJE_ERROR = "error";
     private BaseDatos baseDatosSqlServer = null;
 
     private TecnologiaRemoto getTecnologiaRemoto() throws Exception {
@@ -52,10 +52,10 @@ public class TecnologiaServicioImpl extends AccionesBO implements TecnologiaServ
                     try {
                         String mensaje = getTecnologiaRemoto().editar(bean.getObjeto(), getBaseDatosSqlServer());
                         
-                        if (mensaje.equals(MENSAJE_CORRECTO)) {
-                            bean.addMensaje("El registro se actualizo correctamente.");
+                        if (mensaje.contains(MENSAJE_ERROR)) {                            
+                            bean.addError(mensaje);
                         } else {
-                            bean.addError("Error al intentar actualizar, por favor contacte con el administrador.");
+                            bean.addMensaje(mensaje);
                         }
                     } catch (Exception ex) {
                         Logger.getLogger(TecnologiaServicioImpl.class.getName()).log(Level.SEVERE, null, ex);

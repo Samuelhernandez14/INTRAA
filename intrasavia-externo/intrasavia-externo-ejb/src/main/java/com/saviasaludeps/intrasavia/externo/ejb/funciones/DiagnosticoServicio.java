@@ -32,7 +32,7 @@ import javax.ejb.Stateless;
 @Local(DiagnosticoLocal.class)
 public class DiagnosticoServicio extends GenericoServicio implements DiagnosticoLocal, DiagnosticoRemoto {
 
-    private static final String MENSAJE_CORRECTO = "SUCCESS";
+    private static final int COLUMNA_RESULTADO = 1;
 
     @Override
     public List<Diagnostico> consultarDiagnosticos(ParamConsulta paramConsulta, BaseDatos baseDatos) throws Exception {
@@ -253,7 +253,7 @@ public class DiagnosticoServicio extends GenericoServicio implements Diagnostico
             rs = pstmt.executeQuery();
 
             if (rs.next()) {
-                mensaje = MENSAJE_CORRECTO;
+                mensaje = rs.getString(COLUMNA_RESULTADO);
             }
 
         } catch (Exception ex) {
@@ -298,7 +298,7 @@ public class DiagnosticoServicio extends GenericoServicio implements Diagnostico
             rs = pstmt.executeQuery();
 
             if (rs.next()) {
-                mensaje = MENSAJE_CORRECTO;
+                mensaje = rs.getString(COLUMNA_RESULTADO);
             }
 
         } catch (Exception ex) {
