@@ -28,7 +28,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author drgiraldo
+ * @author yjimenez
  */
 @Entity
 @Table(name = "aseg_ma_novedades")

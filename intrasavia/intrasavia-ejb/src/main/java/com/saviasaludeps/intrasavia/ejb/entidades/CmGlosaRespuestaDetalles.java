@@ -28,7 +28,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author drgiraldo
+ * @author yjimenez
  */
 @Entity
 @Table(name = "cm_glosa_respuesta_detalles")

@@ -31,7 +31,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author drgiraldo
+ * @author yjimenez
  */
 @Entity
 @Table(name = "cm_sincronizacion_encabezados")

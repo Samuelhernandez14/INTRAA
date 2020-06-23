@@ -24,7 +24,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author drgiraldo
+ * @author yjimenez
  */
 @Entity
 @Table(name = "logs")
