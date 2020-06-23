@@ -72,8 +72,11 @@ public class CmSincronizaciones implements Serializable {
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraRespuesta;
     @JoinColumn(name = "cm_glosa_respuestas_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne
     private CmGlosaRespuestas cmGlosaRespuestasId;
+    @JoinColumn(name = "cm_conciliaciones_id", referencedColumnName = "id")
+    @ManyToOne
+    private CmConciliaciones cmConciliacionesId;
     @JoinColumn(name = "cm_radicados_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private CmRadicados cmRadicadosId;
@@ -161,6 +164,14 @@ public class CmSincronizaciones implements Serializable {
 
     public void setCmGlosaRespuestasId(CmGlosaRespuestas cmGlosaRespuestasId) {
         this.cmGlosaRespuestasId = cmGlosaRespuestasId;
+    }
+
+    public CmConciliaciones getCmConciliacionesId() {
+        return cmConciliacionesId;
+    }
+
+    public void setCmConciliacionesId(CmConciliaciones cmConciliacionesId) {
+        this.cmConciliacionesId = cmConciliacionesId;
     }
 
     public CmRadicados getCmRadicadosId() {

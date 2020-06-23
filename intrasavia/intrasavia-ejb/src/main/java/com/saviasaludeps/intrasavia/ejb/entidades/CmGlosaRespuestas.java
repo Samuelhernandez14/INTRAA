@@ -127,7 +127,7 @@ public class CmGlosaRespuestas implements Serializable {
     private CmFacturas cmFacturasId;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmGlosaRespuestasId")
     private List<CmGlosaRespuestaDetalles> cmGlosaRespuestaDetallesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmGlosaRespuestasId")
+    @OneToMany(mappedBy = "cmGlosaRespuestasId")
     private List<CmSincronizaciones> cmSincronizacionesList;
 
     public CmGlosaRespuestas() {

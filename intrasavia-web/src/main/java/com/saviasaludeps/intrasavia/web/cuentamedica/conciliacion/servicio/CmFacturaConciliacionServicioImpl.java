@@ -153,6 +153,9 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
     
     private void guardarConciliacionMasiva(CmFacturaConciliacionBean bean) {
         try {
+            
+            if( verificarBloqueoFacturas(bean) ){
+     
                 CmConciliacion cmConciliacion = new CmConciliacion();
                 //calculo valor ips y eps para tabla conciliacion
                 calcularValoresConciliacion( bean.getCmConciliacion(), cmConciliacion );
@@ -271,8 +274,8 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                 }
                 CmEnviosGlosasServicioImpl enviosGlosasServicioImpl = new CmEnviosGlosasServicioImpl();
                 enviosGlosasServicioImpl.crearRadicadoXConciliaciones(idConciliacion);
-                bean.addMensaje(" Se ha creado la respuesta conciliación de manera exitosa de id " + idConciliacion);
-            
+                bean.addMensaje(" Se ha creado la respuesta conciliación de manera exitosa de id " + idConciliacion);      
+            } 
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -281,14 +284,22 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
     private void guardarConciliacionIndividual(CmFacturaConciliacionBean bean) {
 
         try {
+            
+            CmFactura factura = bean.getObjeto();
+            List<CmFactura> registroVerificar = new ArrayList<>();
+            registroVerificar.add(factura);
+            bean.setRegistrosFacturaSelected(registroVerificar);
+            
+            if ( verificarBloqueoFacturas(bean) ) {
+                
                 int idRespuesta = 0;
-                CmFactura factura = bean.getObjeto();
+                
                 CmGlosaRespuestaDetalle respuestaDetalle = factura.getCmGlosaRespuestaDetalle();
                 CmGlosaRespuesta respuesta = new CmGlosaRespuesta();
                 respuesta.setCmFactura(new CmFactura(factura.getId()));
                 respuesta.setTipoRespuesta(respuestaDetalle.getTipoEstadoRespuesta());
-                String observacionRespuesta = respuestaDetalle.getObservacion()== null ||
-                          respuestaDetalle.getObservacion().equals("") ? " "
+                String observacionRespuesta = respuestaDetalle.getObservacion() == null
+                        || respuestaDetalle.getObservacion().equals("") ? " "
                         : respuestaDetalle.getObservacion();
                 respuesta.setObservacion(observacionRespuesta);
                 respuesta.setEstadoSincronizacion(CmGlosaRespuesta.ESTADO_SINCRONIZACION_CREADA);
@@ -301,7 +312,7 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                 respuesta.setRepresentanteEps(respuestaDetalle.getRepresentanteEps());
                 respuesta.setRepresentanteIps(respuestaDetalle.getRepresentanteIps());
                 bean.auditoriaGuardar(respuesta);
-
+                
                 BigDecimal valorPendienteTotalRespuestaDetalle = new BigDecimal("0");
                 BigDecimal valorPagadoTotalRespuestaDetalle = new BigDecimal("0");
                 BigDecimal valorFacturadoTotalRespuestaDetalle = new BigDecimal("0");
@@ -309,22 +320,21 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                 respuesta.setValorAceptadoIps(respuestaDetalle.getValorAceptadoIpsPrecalculado());
                 idRespuesta = getCmGlosaRespuestaRemoto().insertar(respuesta);
                 respuesta.setId(idRespuesta);
-
+                
                 for (CmDetalle detalle : bean.getRegistrosDetalles()) {
-
+                    
                     BigDecimal valorEPS = detalle.getValorPagadoEPS() == null
                             ? new BigDecimal("0") : detalle.getValorPagadoEPS();
                     BigDecimal valorIPS = detalle.getValorAceptadoIPS() == null
                             ? new BigDecimal("0") : detalle.getValorAceptadoIPS();
                     
-                    String observacionGlosa = detalle.getObservacionGlosa()== null ||
-                                              detalle.getObservacionGlosa().equals("") ? " ":
-                                              detalle.getObservacionGlosa();
-                    
+                    String observacionGlosa = detalle.getObservacionGlosa() == null
+                            || detalle.getObservacionGlosa().equals("") ? " "
+                            : detalle.getObservacionGlosa();
                     
                     detalle.setValorAceptadoIPS(valorIPS);
                     detalle.setValorPagadoEPS(valorEPS);
-
+                    
                     if (detalle.getValorPendienteActual().compareTo(new BigDecimal(BigInteger.ZERO)) > 0
                             && (detalle.getValorPagadoEPS().compareTo(new BigDecimal(BigInteger.ZERO)) > 0
                             || detalle.getValorAceptadoIPS().compareTo(new BigDecimal(BigInteger.ZERO)) > 0)) {
@@ -338,19 +348,19 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                         //se calculan y asignan valores para CMGLOSA_RESPUESTA_DETALLE
                         //(valorPagado, valor pendiente)
                         calcularPorcentajesRespuestaDetalle(detalle, respuestaDetalle, TIPO_CONCILIACION_INDIVIDUAL);
-
+                        
                         valorPagadoTotalRespuestaDetalle = valorPagadoTotalRespuestaDetalle.
                                 add(respuestaDetalle.getValorPagado()).
                                 setScale(4, RoundingMode.HALF_UP);
-
+                        
                         valorPendienteTotalRespuestaDetalle = valorPendienteTotalRespuestaDetalle.
                                 add(respuestaDetalle.getValorPendiente()).
                                 setScale(4, RoundingMode.HALF_UP);
-
+                        
                         valorFacturadoTotalRespuestaDetalle = valorFacturadoTotalRespuestaDetalle.
                                 add(respuestaDetalle.getValorFacturado()).
                                 setScale(4, RoundingMode.HALF_UP);
-
+                        
                         bean.auditoriaGuardar(respuestaDetalle);
                         getCmGlosaRespuestaDetalleRemoto().insertar(respuestaDetalle);
 
@@ -370,6 +380,9 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                 CmEnviosGlosasServicioImpl enviosGlosasServicioImpl = new CmEnviosGlosasServicioImpl();
                 enviosGlosasServicioImpl.crearRadicadoXFactura(factura.getId(), CmGlosaRespuesta.TIPO_RESPUESTA_CONCILIACION);
                 bean.addMensaje(" Se creo la respuesta conciliación de manera exitosa con id " + idRespuesta);
+            }
+            
+            bean.setRegistrosFacturaSelected(new ArrayList<>());  
             
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -598,6 +611,33 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
+    }
+    
+      private boolean verificarBloqueoFacturas(CmFacturaConciliacionBean bean) {
+        boolean facturaPermitida = true;
+        try {
+            String usuarioGestiona = bean.getConexion().getUsuario().getUsuario() +
+                    " (" + bean.getConexion().getUsuario().getNombre() + ")";
+            List<String> listIdFacturasEncontradas = new ArrayList<>();
+            for (CmFactura cmFactura : bean.getRegistrosFacturaSelected()) {
+                listIdFacturasEncontradas.add(String.valueOf(cmFactura.getId()));
+            }
+            String idsFacturas = String.join(",", listIdFacturasEncontradas);
+            bean.getParamConsultaUtilitario().setParametroConsulta1(idsFacturas);
+            bean.getParamConsultaUtilitario().setParametroConsulta2(usuarioGestiona);
+            String facturasEncontradasBloqueadas = getCmFacturaRemoto().consultarFacturasBloquedas(bean.getParamConsultaUtilitario());
+            bean.getParamConsultaUtilitario().setParametroConsulta1(null);
+            bean.getParamConsultaUtilitario().setParametroConsulta2(null);
+            if (facturasEncontradasBloqueadas != null && facturasEncontradasBloqueadas.length() > 0) {
+                    bean.addError("Las siguentes facturas estan bloquedas por favor contacte administrador, "
+                            + facturasEncontradasBloqueadas);
+                    facturaPermitida = false;
+            }
+            
+        } catch (Exception ex) {
+            bean.addError(ex.getMessage());
+        }
+        return facturaPermitida;
     }
 
 }

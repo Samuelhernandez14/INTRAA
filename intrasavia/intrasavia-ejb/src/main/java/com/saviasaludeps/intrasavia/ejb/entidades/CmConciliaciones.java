@@ -100,6 +100,8 @@ public class CmConciliaciones implements Serializable {
     @JoinColumn(name = "cnt_prestadores_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private CntPrestadores cntPrestadoresId;
+    @OneToMany(mappedBy = "cmConciliacionesId")
+    private List<CmSincronizaciones> cmSincronizacionesList;
 
     public CmConciliaciones() {
     }
@@ -216,6 +218,15 @@ public class CmConciliaciones implements Serializable {
 
     public void setCntPrestadoresId(CntPrestadores cntPrestadoresId) {
         this.cntPrestadoresId = cntPrestadoresId;
+    }
+
+    @XmlTransient
+    public List<CmSincronizaciones> getCmSincronizacionesList() {
+        return cmSincronizacionesList;
+    }
+
+    public void setCmSincronizacionesList(List<CmSincronizaciones> cmSincronizacionesList) {
+        this.cmSincronizacionesList = cmSincronizacionesList;
     }
 
     @Override
