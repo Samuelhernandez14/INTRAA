@@ -42,6 +42,8 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "AsegMaNovedades.findByActivo", query = "SELECT a FROM AsegMaNovedades a WHERE a.activo = :activo")
     , @NamedQuery(name = "AsegMaNovedades.findByCodigoNovedadPadre", query = "SELECT a FROM AsegMaNovedades a WHERE a.codigoNovedadPadre = :codigoNovedadPadre")
     , @NamedQuery(name = "AsegMaNovedades.findByReporteNormativo", query = "SELECT a FROM AsegMaNovedades a WHERE a.reporteNormativo = :reporteNormativo")
+    , @NamedQuery(name = "AsegMaNovedades.findByCodigoCausaNovedad", query = "SELECT a FROM AsegMaNovedades a WHERE a.codigoCausaNovedad = :codigoCausaNovedad")
+    , @NamedQuery(name = "AsegMaNovedades.findBySincronizacionSomosMas", query = "SELECT a FROM AsegMaNovedades a WHERE a.sincronizacionSomosMas = :sincronizacionSomosMas")
     , @NamedQuery(name = "AsegMaNovedades.findByUsuarioCrea", query = "SELECT a FROM AsegMaNovedades a WHERE a.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "AsegMaNovedades.findByFechaHoraCrea", query = "SELECT a FROM AsegMaNovedades a WHERE a.fechaHoraCrea = :fechaHoraCrea")
     , @NamedQuery(name = "AsegMaNovedades.findByTerminalCrea", query = "SELECT a FROM AsegMaNovedades a WHERE a.terminalCrea = :terminalCrea")
@@ -79,6 +81,10 @@ public class AsegMaNovedades implements Serializable {
     private String codigoNovedadPadre;
     @Column(name = "reporte_normativo")
     private Boolean reporteNormativo;
+    @Column(name = "codigo_causa_novedad")
+    private Integer codigoCausaNovedad;
+    @Column(name = "sincronizacion_somos_mas")
+    private Boolean sincronizacionSomosMas;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 64)
@@ -178,6 +184,22 @@ public class AsegMaNovedades implements Serializable {
 
     public void setReporteNormativo(Boolean reporteNormativo) {
         this.reporteNormativo = reporteNormativo;
+    }
+
+    public Integer getCodigoCausaNovedad() {
+        return codigoCausaNovedad;
+    }
+
+    public void setCodigoCausaNovedad(Integer codigoCausaNovedad) {
+        this.codigoCausaNovedad = codigoCausaNovedad;
+    }
+
+    public Boolean getSincronizacionSomosMas() {
+        return sincronizacionSomosMas;
+    }
+
+    public void setSincronizacionSomosMas(Boolean sincronizacionSomosMas) {
+        this.sincronizacionSomosMas = sincronizacionSomosMas;
     }
 
     public String getUsuarioCrea() {

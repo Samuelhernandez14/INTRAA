@@ -61,17 +61,11 @@ public class CmSincronizaciones implements Serializable {
     @Lob
     @Column(name = "json_respuesta")
     private byte[] jsonRespuesta;
-    @Basic(optional = false)
-    @NotNull
     @Column(name = "codigo_retorno")
-    private int codigoRetorno;
-    @Basic(optional = false)
-    @NotNull
+    private Integer codigoRetorno;
     @Column(name = "codigo_respuesta")
-    private int codigoRespuesta;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 512)
+    private Integer codigoRespuesta;
+    @Size(max = 512)
     @Column(name = "mensaje_respuesta")
     private String mensajeRespuesta;
     @Column(name = "fecha_hora_respuesta")
@@ -91,13 +85,10 @@ public class CmSincronizaciones implements Serializable {
         this.id = id;
     }
 
-    public CmSincronizaciones(Integer id, byte[] jsonEnvio, Date fechaHoraEnvio, int codigoRetorno, int codigoRespuesta, String mensajeRespuesta) {
+    public CmSincronizaciones(Integer id, byte[] jsonEnvio, Date fechaHoraEnvio) {
         this.id = id;
         this.jsonEnvio = jsonEnvio;
         this.fechaHoraEnvio = fechaHoraEnvio;
-        this.codigoRetorno = codigoRetorno;
-        this.codigoRespuesta = codigoRespuesta;
-        this.mensajeRespuesta = mensajeRespuesta;
     }
 
     public Integer getId() {
@@ -132,19 +123,19 @@ public class CmSincronizaciones implements Serializable {
         this.jsonRespuesta = jsonRespuesta;
     }
 
-    public int getCodigoRetorno() {
+    public Integer getCodigoRetorno() {
         return codigoRetorno;
     }
 
-    public void setCodigoRetorno(int codigoRetorno) {
+    public void setCodigoRetorno(Integer codigoRetorno) {
         this.codigoRetorno = codigoRetorno;
     }
 
-    public int getCodigoRespuesta() {
+    public Integer getCodigoRespuesta() {
         return codigoRespuesta;
     }
 
-    public void setCodigoRespuesta(int codigoRespuesta) {
+    public void setCodigoRespuesta(Integer codigoRespuesta) {
         this.codigoRespuesta = codigoRespuesta;
     }
 
