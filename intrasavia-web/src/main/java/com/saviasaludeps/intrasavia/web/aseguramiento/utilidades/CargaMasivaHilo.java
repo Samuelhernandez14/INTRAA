@@ -106,6 +106,7 @@ public class CargaMasivaHilo extends Thread {
     private AsegCarga carga;
     private AsegAfiliado objetoAnterior;
     private AfiliadoValidacion validacion;
+    private Date fechaActual;
     //Maestros para obtención de datos
     private HashMap<String, Maestro> hashValorGenero;
     private HashMap<String, Maestro> hashValorTipoDocumento;
@@ -125,6 +126,7 @@ public class CargaMasivaHilo extends Thread {
         this.tipoCarga = tipoCarga;
         this.carga = carga;
         validacion = new AfiliadoValidacion();
+        fechaActual = new Date();
         try {
             //Cargar
             validacion.setHashCausaNovedad(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_ACTIVACION));
@@ -1264,6 +1266,10 @@ public class CargaMasivaHilo extends Thread {
         //fecha_novedad
         try {
             obj.setFechaNovedad(sdf.parse(campos[i]));
+            if (obj.getFechaNovedad().compareTo(fechaActual) > 0) {
+                aux = obj.getErrorCarga() + "[fecha_novedad]: el valor de fecha no puede ser mayor a la fecha de hoy: " + sdf.format(fechaActual) + ". " ;
+                obj.setErrorCarga(aux);
+            }
         } catch (ParseException ex) {
             obj.setFechaNovedad(null);
         }
