@@ -178,7 +178,13 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
             switch (bean.getObjeto().getEstadoPortabilidad()) {
                 case AsegPortabilidad.ESTADO_CANCELADA_USUARIO:
                     bean.getObjeto().setUsuarioCancela(bean.getObjeto().getUsuarioModifica());
-                case AsegPortabilidad.ESTADO_RECHAZADA:
+                    if (bean.getObjeto().getEstadoInicialPortab() == AsegPortabilidad.ESTADO_APROBADA) {
+                        bean.getObjeto().getAsegAfiliado().setTienePortabilidad(false);
+                        bean.getObjeto().getAsegAfiliado().setFechaPortabilidad(null);
+                        bean.getObjeto().getAsegAfiliado().setPortabilidadPrestadorSede(null);
+                        getAfiliadoRemoto().actualizarAfiliadoPortabilidad(bean.getObjeto().getAsegAfiliado());
+                    }
+                    break;
                 case AsegPortabilidad.ESTADO_FINALIZADA:
                     bean.auditoriaModificar(bean.getObjeto().getAsegAfiliado());
                     bean.getObjeto().getAsegAfiliado().setTienePortabilidad(false);

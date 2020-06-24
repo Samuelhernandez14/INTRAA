@@ -9,14 +9,21 @@ import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.SolicitudNo
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonSyntaxException;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConciliacion;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmRadicado;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionEncabezado;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmRadicadoRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionDetalleRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionEncabezadoRemoto;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionRemoto;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.RespuestaTokenIntersavia;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.SolicitudToken;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.DetalleServicio;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.NotificacionFactura;
+import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.SincronizacionNotificacionFactura;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -32,8 +39,6 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.ws.rs.core.Response;
 
 /**
@@ -41,21 +46,29 @@ import javax.ws.rs.core.Response;
  * @author yjimenez
  */
 public class NotificacionFacturaServicio {
-    
+
     public static final String CONTRATO = "000105";
     public static final String STRING_VACIO = "";
     public static final String STRING_CERO = "0";
-    
+
     private CmSincronizacionEncabezadoRemoto getCmSincronizacionEncabezadoRemoto() throws Exception {
         return (CmSincronizacionEncabezadoRemoto) RemotoEJB.getEJBRemoto("CmSincronizacionEncabezadoServicio", CmSincronizacionEncabezadoRemoto.class.getName());
     }
-    
+
     private CmSincronizacionDetalleRemoto getCmSincronizacionDetalleRemoto() throws Exception {
         return (CmSincronizacionDetalleRemoto) RemotoEJB.getEJBRemoto("CmSincronizacionDetalleServicio", CmSincronizacionDetalleRemoto.class.getName());
     }
-    
-    public void consumoServicioNotificacionFactura(List<Integer> listIdCmRadicadicados) {
-        
+
+    private CmSincronizacionRemoto getCmSincronizacionRemoto() throws Exception {
+        return (CmSincronizacionRemoto) RemotoEJB.getEJBRemoto("CmSincronizacionServicio", CmSincronizacionRemoto.class.getName());
+    }
+
+    private CmRadicadoRemoto getCmRadicadoRemoto() throws Exception {
+        return (CmRadicadoRemoto) RemotoEJB.getEJBRemoto("CmRadicadoServicio", CmRadicadoRemoto.class.getName());
+    }
+
+    public void consumoServicioNotificacionFactura(List<SincronizacionNotificacionFactura> listSincronizacionNotificacionFactura) {
+
         try {
             Response response = null;
             //Declaracion lectura JSON
@@ -63,21 +76,21 @@ public class NotificacionFacturaServicio {
             gsonBuilderRespuesta.setDateFormat("yyyy-MM-dd'T'HH:mm:ss"); //Formato fecha
             gsonBuilderRespuesta.serializeNulls();
             Gson gson = gsonBuilderRespuesta.create();
-            
+
             List<CmSincronizacionEncabezado> listaEncabezados = new ArrayList<>();
+            List<CmSincronizacion> listaSincronizacion = new ArrayList<>();
+            List<CmRadicado> listaRadicados = new ArrayList<>();
             SolicitudNotificacionFactura solicitud = null;
-            List<NotificacionFactura> listFacturas = new ArrayList<>();
             DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss");
-            
-            if (!listIdCmRadicadicados.isEmpty()) {
+
+            if (!listSincronizacionNotificacionFactura.isEmpty()) {
                 solicitud = new SolicitudNotificacionFactura();
                 solicitud.setNUT("1");
                 solicitud.setFechaTransaccion(dateFormat.format(new Date()));
-                
-                List<NotificacionFactura> facturas = new ArrayList<>();
-                for (Integer idCmRadicadicado : listIdCmRadicadicados) {
+
+                for (SincronizacionNotificacionFactura sincronizacionNotificacionFactura : listSincronizacionNotificacionFactura) {
                     try {
-                        List<CmSincronizacionEncabezado> encabezado = getCmSincronizacionEncabezadoRemoto().consultarDetalles(idCmRadicadicado);
+                        List<CmSincronizacionEncabezado> encabezado = getCmSincronizacionEncabezadoRemoto().consultarDetalles(sincronizacionNotificacionFactura.getRadicadoId());
                         if (!encabezado.isEmpty()) {
                             listaEncabezados.addAll(encabezado);
                             List<CmSincronizacionDetalle> detalles = new ArrayList<>();
@@ -90,32 +103,64 @@ public class NotificacionFacturaServicio {
                                         detalleServicio.add(castCmSincronizacionDetalleToDetalleServicio(detalle));
                                     }
                                     notificacion.setDetalleServicio(detalleServicio);
-                                    facturas.add(notificacion);
                                 }
                             }
-                            
+
                         }
                     } catch (Exception ex) {
-                        
+
                     }
                 }
                 String jsonEntrada = gson.toJson(solicitud);
+                for (SincronizacionNotificacionFactura sincronizacionNotificacionFactura : listSincronizacionNotificacionFactura) {
+                    CmSincronizacion sincronizacion = new CmSincronizacion();
+                    sincronizacion.setCmGlosaRespuesta(new CmGlosaRespuesta(sincronizacionNotificacionFactura.getGlosaRespuestaId()));
+                    sincronizacion.setCmConciliacion(new CmConciliacion(sincronizacionNotificacionFactura.getConciliacionId()));
+                    sincronizacion.setCmRadicado(new CmRadicado(sincronizacionNotificacionFactura.getRadicadoId()));
+                    sincronizacion.setJsonEnvio(jsonEntrada);
+                    sincronizacion.setFechaHoraEnvio(new Date());
+                    sincronizacion.setId(getCmSincronizacionRemoto().insertar(sincronizacion));
+                    listaSincronizacion.add(sincronizacion);
+
+                }
                 RespuestaTokenIntersavia token = generarTokenExterno();
                 response = consumoPostGenerico("http://10.250.0.12:8080/intersavia-webservices/rest/financiera/conciliacionFactura", token, jsonEntrada);
                 if (response != null && response.getStatus() == 200) {
                     for (CmSincronizacionEncabezado encabezado : listaEncabezados) {
                         encabezado.setEstado(1);
                         getCmSincronizacionEncabezadoRemoto().actualizar(encabezado);
+                        CmRadicado radicado = new CmRadicado();
+                        radicado = getCmRadicadoRemoto().consultar(encabezado.getCmRadicadosId().getId());
+                        listaRadicados.add(radicado);
+
+                    }
+
+                }
+                if (response != null) {
+                    for (CmSincronizacion cmSincronizacion : listaSincronizacion) {
+                        cmSincronizacion.setJsonRespuesta(response.getEntity().toString());
+                        cmSincronizacion.setCodigoRetorno(response.getStatus());
+                        cmSincronizacion.setFechaHoraRespuesta(new Date());
+
                     }
                 }
+                
+                for (CmRadicado radicado : listaRadicados) {
+                    List<CmSincronizacionEncabezado> encabezado = getCmSincronizacionEncabezadoRemoto().consultarDetalles(radicado.getId());
+                    if (encabezado.isEmpty()){
+                        radicado.setEstado_radicado(Boolean.TRUE);
+                        getCmRadicadoRemoto().actualizar(radicado);
+                    }
+                }
+
             }
-            
+
         } catch (Exception ex) {
-            
+
         }
-        
+
     }
-    
+
     public NotificacionFactura castCmSincronizacionEncabezadoToNotificacionFactura(CmSincronizacionEncabezado encabezado, CmSincronizacionDetalle detalle) {
         DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
         NotificacionFactura notificaccionFactura = new NotificacionFactura();
@@ -139,9 +184,9 @@ public class NotificacionFacturaServicio {
         notificaccionFactura.setFechaProceso(dateFormat.format(encabezado.getFechaHoraProceso()));
         notificaccionFactura.setDocumentoAnticipo(STRING_CERO);
         return notificaccionFactura;
-        
+
     }
-    
+
     public DetalleServicio castCmSincronizacionDetalleToDetalleServicio(CmSincronizacionDetalle detalle) {
         DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
         DetalleServicio detalleServicio = new DetalleServicio();
@@ -149,9 +194,9 @@ public class NotificacionFacturaServicio {
         detalleServicio.setConceptoContable(detalle.getConceptoContable());
         detalleServicio.setValorOperacion(detalle.getValorOperacion().toString());
         return detalleServicio;
-        
+
     }
-    
+
     private RespuestaTokenIntersavia generarTokenExterno() throws Exception {
         RespuestaTokenIntersavia token;
         SolicitudToken solicitudToken = new SolicitudToken();
@@ -163,10 +208,10 @@ public class NotificacionFacturaServicio {
         );
         return token;
     }
-    
+
     private static RespuestaTokenIntersavia consumoToken(String httpURL, SolicitudToken solicitud) throws Exception {
         RespuestaTokenIntersavia respuesta = null;
-        
+
         try {
             //Objeto GSON
             GsonBuilder gsonBuilderRespuesta = new GsonBuilder();
@@ -218,7 +263,7 @@ public class NotificacionFacturaServicio {
         }
         return respuesta;
     }
-    
+
     private static Response consumoPostGenerico(String httpUrl, RespuestaTokenIntersavia token, String jsonEntrada) {
         String result = "";
         Response response = null;
@@ -256,7 +301,7 @@ public class NotificacionFacturaServicio {
                     while ((inputLine = in.readLine()) != null) {
                         result += inputLine;
                     }
-                    
+
                     response = Response.status(conn.getResponseCode()).entity(result).build();
                 }
             } else {

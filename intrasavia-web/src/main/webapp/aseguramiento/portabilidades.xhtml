@@ -854,13 +854,15 @@
                             </p:row>
                             <p:row rendered="#{portabilidadBean.cancelacion}">
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Fecha Solicitud Cancelación" />
+                                    <p:outputLabel value="Fecha Solicitud Cancelación" for="cldFechaCancela"/>
                                 </p:column>
                                 <p:column>
                                     <p:calendar navigator="true"
+                                                id="cldFechaCancela"
                                                 pattern="yyyy-MM-dd"
                                                 yearRange="c-100:c" 
                                                 size="30"
+                                                required="#{portabilidadBean.cancelacion}"
                                                 maxlength="10"
                                                 value="#{portabilidadBean.objeto.fechaSolicitudCancelacion}">
                                     </p:calendar>

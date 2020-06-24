@@ -44,6 +44,7 @@ public class AsegPortabilidad extends Auditoria {
     private int origenSolicitud;
     private int tipoPortabilidad;
     private int estadoPortabilidad;
+    private int estadoInicialPortab;
     private String direccion;
     private String telefonoContacto;
     private String telefonoContacto2;
@@ -271,6 +272,14 @@ public class AsegPortabilidad extends Auditoria {
 
     public void setUbicacion(Ubicacion ubicacion) {
         this.ubicacion = ubicacion;
+    }
+
+    public int getEstadoInicialPortab() {
+        return estadoInicialPortab;
+    }
+
+    public void setEstadoInicialPortab(int estadoInicialPortab) {
+        this.estadoInicialPortab = estadoInicialPortab;
     }
 
     @Override
