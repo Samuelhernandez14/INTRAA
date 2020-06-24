@@ -243,6 +243,7 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
                         List<CmGlosaRespuestas> listaRespuestaGlosa = conciliacion.getCmGlosaRespuestasList();
                         for(CmGlosaRespuestas glosaRespuesta : listaRespuestaGlosa){
                             CmFacturas factura = glosaRespuesta.getCmFacturasId();
+                            int idFactura = factura.getId();
                             String institucion = factura.getIps() != null ? factura.getIps() : "";
                             Date fecha = factura.getFechaHoraCrea();
                             String representanteIps = glosaRespuesta.getRepresentanteIps();
@@ -250,7 +251,7 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
                             BigDecimal valorTotalGlosa = conciliacion.getValor();
                             BigDecimal valorAceptadoEps = conciliacion.getValorPagadoEps();
                             BigDecimal valorAceptadoIps = conciliacion.getValorAceptadoIps();
-                            String radicado = ""+factura.getNumeroRadicado();
+                            int radicado = factura.getNumeroRadicado();
                             String numeroFactura = factura.getNumeroFacturado();
                             String documento = factura.getCmDetallesList().size()>0 ? factura.getCmDetallesList().get(0).getDocumento() : "";
                             BigDecimal valorFacturado = factura.getCmDetallesList().size()>0 ? factura.getCmDetallesList().get(0).getValorPagado() : new BigDecimal("0");
@@ -262,6 +263,24 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
                             
                             //Falta llenar los datos en el reporte y agregarlos a la lista de respuesta
                             ReporteConciliacion reporte = new ReporteConciliacion();
+                            reporte.setId(idFactura);
+                            reporte.setIntIdFactura(idFactura);
+                            reporte.setStrInstitucion(institucion);
+                            reporte.setDtmFecha(fecha);
+                            reporte.setStrRepresentanteIPS(representanteIps);
+                            reporte.setStrRepresentanteSAVIA(representanteEps);
+                            reporte.setIntRadicacion(radicado);
+                            reporte.setStrFactura(numeroFactura);
+                            reporte.setStrDocumentoPaciente(documento);
+                            reporte.setDblValorFactura(valorFacturado);
+                            reporte.setDblValorGlosa(valorGlosa);
+                            reporte.setStrObservacion(observacion);
+                            reporte.setDblValorConsolidado(valorConciliado);
+                            reporte.setDblValorAceptadoEPS(valorEps);
+                            reporte.setDblValorAceptadoIPS(valorIps);
+                            //reporte.setStrRangoConciliacion();
+                            listaReporteConciliacion.add(reporte);
+                            
                         }
                     }
                 }
