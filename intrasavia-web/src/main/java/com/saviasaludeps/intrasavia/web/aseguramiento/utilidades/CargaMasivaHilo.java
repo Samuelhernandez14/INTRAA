@@ -304,6 +304,17 @@ public class CargaMasivaHilo extends Thread {
                     if (validacion.isError()) {
                         throw new Exception(validacion.getErroresStr());
                     }
+                    // actualizamos las fechas de reactivación o de egreso, según sea el caso del afiliado
+                    if (objetoAnterior.getMaeEstadoAfiliacion() != objeto.getMaeEstadoAfiliacion() &&
+                            hashEstadoAfiliacion.get(objeto.getMaeEstadoAfiliacion()).getValor().equals(ESTADO_AFILIACION_ACTIVO) ) {
+                        objeto.setFechaReactivacion(objeto.getFechaNovedad());
+                    } else if (objetoAnterior.getMaeEstadoAfiliacion() != objeto.getMaeEstadoAfiliacion() &&
+                            hashEstadoAfiliacion.get(objeto.getMaeEstadoAfiliacion()).getValor().equals(ESTADO_AFILIACION_RETIRADO) ) {
+                        objeto.setFechaEgresoEps(objeto.getFechaNovedad());
+                    } else if (objetoAnterior.getMaeEstadoAfiliacion() != objeto.getMaeEstadoAfiliacion() &&
+                            hashEstadoAfiliacion.get(objeto.getMaeEstadoAfiliacion()).getValor().equals(ESTADO_AFILIACION_FALLECIDO) ) {
+                        objeto.setFechaEgresoEps(objeto.getFechaNovedad());
+                    }
                     // se actualiza el registro en AsegAfiliados
                     getAfiliadoRemoto().actualizar(objeto);
                     //Aqui se controla el exitoso
