@@ -21,6 +21,7 @@ import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRes
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmRadicadoRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionDetalleRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionEncabezadoRemoto;
+import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.SincronizacionNotificacionFactura;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.servicio.NotificacionFacturaServicio;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -34,6 +35,10 @@ import java.util.logging.Logger;
  */
 public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGlosasServicioIface {
 
+    public static final int TIPO_CONCILIACION_INDIVIDUAL = 1;
+    public static final int TIPO_CONCILIACION_MASIVA = 2;
+    public static final int TIPO_RESPUESTA_GLOSA = 3;
+    
     private CmEnviosGlosaRemoto getCmReintentoGlosaRemoto() throws Exception {
         return (CmEnviosGlosaRemoto) RemotoEJB.getEJBRemoto(("CmEnviosGlosasServicio"), CmEnviosGlosaRemoto.class.getName());
     }
@@ -120,7 +125,7 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
     public void crearRadicadoXConciliaciones(int cm_conciliaciones_id) {
         try {
             List<CmGlosaRespuesta> listaGlosaRespuesta = getCmGlosaRespuestaRemoto().consultarXCmConciliacionesId(cm_conciliaciones_id);
-            procesoRadicado(listaGlosaRespuesta);
+            procesoRadicado(listaGlosaRespuesta, TIPO_CONCILIACION_MASIVA, cm_conciliaciones_id);
 
         } catch (Exception ex) {
             Logger.getLogger(CmEnviosGlosasServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
@@ -128,10 +133,10 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
     }
 
     @Override
-    public void crearRadicadoXFactura(int cm_facturas_id, int tipoRespuesta) {
+    public void crearRadicadoXFactura(int cm_facturas_id, int tipoRespuesta, int cm_glosa_respuestas_id) {
         try {
             List<CmGlosaRespuesta> listaGlosaRespuesta = getCmGlosaRespuestaRemoto().consultarXCmFacturasId(cm_facturas_id, tipoRespuesta);
-            procesoRadicado(listaGlosaRespuesta);
+            procesoRadicado(listaGlosaRespuesta, TIPO_CONCILIACION_INDIVIDUAL, cm_glosa_respuestas_id);
         } catch (Exception ex) {
             Logger.getLogger(CmEnviosGlosasServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
         }
@@ -141,13 +146,13 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
     public void crearRadicadoXCmGlosaRta(int cm_glosa_respuestas_id) {
         try {
             List<CmGlosaRespuesta> listaGlosaRespuesta = getCmGlosaRespuestaRemoto().consultarXCmGlosaRta(cm_glosa_respuestas_id);
-            procesoRadicado(listaGlosaRespuesta);
+            procesoRadicado(listaGlosaRespuesta, TIPO_RESPUESTA_GLOSA, cm_glosa_respuestas_id);
         } catch (Exception ex) {
             Logger.getLogger(CmEnviosGlosasServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
 
-    private void procesoRadicado(List<CmGlosaRespuesta> listaGlosaRespuesta) throws Exception {
+    private void procesoRadicado(List<CmGlosaRespuesta> listaGlosaRespuesta, int tipoOperacion, int valorOperacion) throws Exception {
         if (!listaGlosaRespuesta.isEmpty()) {
             CmRadicado cmRadicado = new CmRadicado();
             CmSincronizacionEncabezado cmSincronizacionEncabezado = null;
@@ -200,10 +205,22 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
                         getCmSincronizacionDetalleRemoto().insertar(cmSincronizacionDetalle1);
                     }
                 }
-                List<Integer> listIdCmRadicadicados = new ArrayList<>();
-                listIdCmRadicadicados.add(idCmRadicado);
-                //NOTA: CAMBIAR ENTRDA LLAMADO METODO CM
-                //getNotificacionFacturaServicio().consumoServicioNotificacionFactura(listIdCmRadicadicados);                
+                //List<Integer> listIdCmRadicadicados = new ArrayList<>();
+                //listIdCmRadicadicados.add(idCmRadicado);
+                //getNotificacionFacturaServicio().consumoServicioNotificacionFactura(listIdCmRadicadicados);
+                List<SincronizacionNotificacionFactura> listSincornizacionNotificacion = new ArrayList<>();
+                SincronizacionNotificacionFactura sincronizacionNotificacion = new SincronizacionNotificacionFactura();    
+                sincronizacionNotificacion.setRadicadoId(idCmRadicado);
+                
+                if( TIPO_CONCILIACION_INDIVIDUAL == tipoOperacion || TIPO_RESPUESTA_GLOSA == tipoOperacion ){
+                     sincronizacionNotificacion.setGlosaRespuestaId(valorOperacion);
+                }
+                if( TIPO_CONCILIACION_MASIVA == tipoOperacion ){
+                     sincronizacionNotificacion.setConciliacionId(valorOperacion);
+                }
+                
+                listSincornizacionNotificacion.add(sincronizacionNotificacion);
+                getNotificacionFacturaServicio().consumoServicioNotificacionFactura(listSincornizacionNotificacion);  
             }
         }
     }
