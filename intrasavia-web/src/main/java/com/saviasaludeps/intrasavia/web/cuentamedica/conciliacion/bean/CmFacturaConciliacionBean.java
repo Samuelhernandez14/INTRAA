@@ -1888,7 +1888,7 @@ public final class CmFacturaConciliacionBean extends Url {
     }
     
     
-    public StreamedContent generarReporteRespuestaGlosa(Integer id) {
+    public StreamedContent generarReporteConciliacionInvidual(Integer id) {
         StreamedContent streamedContent2 = null;
         
         try {
@@ -1935,12 +1935,12 @@ public final class CmFacturaConciliacionBean extends Url {
             reporteConciliacionMasiva = new ReporteConciliacion();
             this.reporteConciliacionMasiva.setId(id);
             super.setAccion(ACCION_ADICIONAL_3);
-            super.setDoAccion(ACCION_ADICIONAL_3);
+            super.setDoAccion(ACCION_ADICIONAL_2);
             getCmFacturaConciliacionServicio().Accion(this);
             if(listaReporteConsiliacionMasiva.size() > 0){
                 
                 //Estrucutra de JasperReport
-                InputStream is = getClass().getResourceAsStream("/reportes/respuesta_glosa.jasper");
+                InputStream is = getClass().getResourceAsStream("/reportes/conciliaciones.jasper");
                 JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReporteConsiliacionMasiva);
                 
                 Map parameters = new HashMap();

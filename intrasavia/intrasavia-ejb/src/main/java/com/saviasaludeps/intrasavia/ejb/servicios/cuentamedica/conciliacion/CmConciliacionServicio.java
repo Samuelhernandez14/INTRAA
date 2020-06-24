@@ -233,7 +233,7 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
         List<ReporteConciliacion> listaReporteConciliacion = new ArrayList();
         
         try {
-            String strQuery = "SELEC * FROM CmConciliaciones cmd WHERE cmd.Id = "+id;        
+            String strQuery = "FROM CmConciliaciones cmd WHERE cmd.id = "+id;        
             
             List<CmConciliaciones> listaResultado = getEntityManager().createQuery(strQuery).getResultList();
             
@@ -248,9 +248,9 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
                             Date fecha = factura.getFechaHoraCrea();
                             String representanteIps = glosaRespuesta.getRepresentanteIps();
                             String representanteEps = glosaRespuesta.getRepresentanteEps();
-                            BigDecimal valorTotalGlosa = conciliacion.getValor();
-                            BigDecimal valorAceptadoEps = conciliacion.getValorPagadoEps();
-                            BigDecimal valorAceptadoIps = conciliacion.getValorAceptadoIps();
+                            //BigDecimal valorTotalGlosa = conciliacion.getValor();
+                            //BigDecimal valorAceptadoEps = conciliacion.getValorPagadoEps();
+                            //BigDecimal valorAceptadoIps = conciliacion.getValorAceptadoIps();
                             int radicado = factura.getNumeroRadicado();
                             String numeroFactura = factura.getNumeroFacturado();
                             String documento = factura.getCmDetallesList().size()>0 ? factura.getCmDetallesList().get(0).getDocumento() : "";
@@ -279,6 +279,7 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
                             reporte.setDblValorAceptadoEPS(valorEps);
                             reporte.setDblValorAceptadoIPS(valorIps);
                             //reporte.setStrRangoConciliacion();
+                            reporte.setIntNumeroActa(id);
                             listaReporteConciliacion.add(reporte);
                             
                         }

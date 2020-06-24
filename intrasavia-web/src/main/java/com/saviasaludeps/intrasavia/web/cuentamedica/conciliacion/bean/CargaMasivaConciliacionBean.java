@@ -712,7 +712,7 @@ public class CargaMasivaConciliacionBean extends Url {
             if(listaReporteConciliacion.size() > 0){
                 
                 //Estrucutra de JasperReport
-                InputStream is = getClass().getResourceAsStream("/reportes/respuesta_glosa.jasper");
+                InputStream is = getClass().getResourceAsStream("/reportes/conciliaciones.jasper");
                 JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReporteConciliacion);
                 
                 Map parameters = new HashMap();

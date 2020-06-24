@@ -31,6 +31,7 @@ public class ReporteConciliacion implements Serializable{
     private BigDecimal dblValorAceptadoEPS;
     private BigDecimal dblValorAceptadoIPS;
     private String strRangoConciliacion;
+    private int intNumeroActa;
 
     public int getId() {
         return id;
@@ -160,9 +161,19 @@ public class ReporteConciliacion implements Serializable{
         this.strRangoConciliacion = strRangoConciliacion;
     }
 
+    public int getIntNumeroActa() {
+        return intNumeroActa;
+    }
+
+    public void setIntNumeroActa(int intNumeroActa) {
+        this.intNumeroActa = intNumeroActa;
+    }
+
     @Override
     public String toString() {
-        return "ReporteConciliacion{" + "id=" + id + ", strInstitucion=" + strInstitucion + ", dtmFecha=" + dtmFecha + ", strRepresentanteIPS=" + strRepresentanteIPS + ", strRepresentanteSAVIA=" + strRepresentanteSAVIA + ", intIdFactura=" + intIdFactura + ", intRadicacion=" + intRadicacion + ", strFactura=" + strFactura + ", strDocumentoPaciente=" + strDocumentoPaciente + ", dblValorFactura=" + dblValorFactura + ", dblValorGlosa=" + dblValorGlosa + ", strObservacion=" + strObservacion + ", dblValorConsolidado=" + dblValorConsolidado + ", dblValorAceptadoEPS=" + dblValorAceptadoEPS + ", dblValorAceptadoIPS=" + dblValorAceptadoIPS + ", strRangoConciliacion=" + strRangoConciliacion + '}';
+        return "ReporteConciliacion{" + "id=" + id + ", strInstitucion=" + strInstitucion + ", dtmFecha=" + dtmFecha + ", strRepresentanteIPS=" + strRepresentanteIPS + ", strRepresentanteSAVIA=" + strRepresentanteSAVIA + ", intIdFactura=" + intIdFactura + ", intRadicacion=" + intRadicacion + ", strFactura=" + strFactura + ", strDocumentoPaciente=" + strDocumentoPaciente + ", dblValorFactura=" + dblValorFactura + ", dblValorGlosa=" + dblValorGlosa + ", strObservacion=" + strObservacion + ", dblValorConsolidado=" + dblValorConsolidado + ", dblValorAceptadoEPS=" + dblValorAceptadoEPS + ", dblValorAceptadoIPS=" + dblValorAceptadoIPS + ", strRangoConciliacion=" + strRangoConciliacion + ", intNumeroActa=" + intNumeroActa + '}';
     }
+
+    
     
 }

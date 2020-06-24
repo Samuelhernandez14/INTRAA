@@ -443,11 +443,11 @@
                                          <h:outputText value="Acciones"/>
                                      </f:facet>
                                      <p:commandButton title="Ver servicios glosados" actionListener="#{cmFacturaConciliacionBean.verRespuestaDestallesGlosa(obj.id)}" icon="ui-icon-search"/>
-                                     <p:commandButton rendered="#{cmFacturaConciliacionBean.accionAdicional1 and obj.cmConciliacion != null}"  title="Generar Reporte" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-document">
-                                       <p:fileDownload value="#{cmFacturaConciliacionBean.generarReporteConciliacionMasiva(cargaMasivaConciliacionBean.cmConciliacion.id)}" />
+                                     <p:commandButton rendered="#{cmFacturaConciliacionBean.accionAdicional1 and obj.cmConciliacion != null}"  title="Generar Reporte masivo" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-document">
+                                       <p:fileDownload value="#{cmFacturaConciliacionBean.generarReporteConciliacion(obj.cmConciliacion.id)}" />
                                      </p:commandButton>
-                                     <p:commandButton rendered="#{cmFacturaConciliacionBean.accionAdicional1 and obj.tipoRespuesta == 2}"  title="Generar Reporte" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-document">
-                                       <p:fileDownload value="#{cmFacturaConciliacionBean.generarReporteConciliacionInvidual(cargaMasivaConciliacionBean.cmConciliacion.id)}" />
+                                     <p:commandButton rendered="#{cmFacturaConciliacionBean.accionAdicional1 and obj.tipoRespuesta == 2 }"  title="Generar Reporte indiviual" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-document">
+                                       <p:fileDownload value="#{cmFacturaConciliacionBean.generarReporteConciliacionInvidual(obj.id)}" />
                                      </p:commandButton>
                                  </p:column>
                                  <p:column  headerText="Id respuesta" sortBy="#{obj.id}">
