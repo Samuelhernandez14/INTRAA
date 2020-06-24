@@ -31,7 +31,6 @@ public class CmEnviosGlosaBean extends Url {
     private List<CmReintento> registros;
     private LazyDataModel<CmReintento> lazyReintentos;
     private List<CmSincronizacionEncabezado> listaDetalles;
-    
     private LinkedHashMap<Integer, String> hashEstadoSincronizacion;
 
     public CmEnviosGlosaBean() {
@@ -201,8 +200,9 @@ public class CmEnviosGlosaBean extends Url {
         return estado;
     }
     
-    public void reintentar(Integer id){
-        getObjeto().setId(id);
+    public void reintentar(Integer conciliacion, Integer radicado){
+        getObjeto().setId(conciliacion);
+        getObjeto().setRadicado(radicado);
         super.setAccion(ACCION_ADICIONAL_1);
         getCmReintentosGlosasServicio().Accion(this);
         RequestContext.getCurrentInstance().update("frmReintentos");
