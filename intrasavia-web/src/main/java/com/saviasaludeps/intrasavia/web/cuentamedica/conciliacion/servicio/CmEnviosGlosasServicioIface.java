@@ -35,8 +35,9 @@ public interface CmEnviosGlosasServicioIface {
      * Crea el radicado a partir de la factura y el tipo de respuesta
      * @param cm_facturas_id 
      * @param tipoRespuesta 
+     * @param cm_glosa_respuestas_id 
      */
-    void crearRadicadoXFactura(int cm_facturas_id, int tipoRespuesta);
+    void crearRadicadoXFactura(int cm_facturas_id, int tipoRespuesta, int cm_glosa_respuestas_id);
     
     /**
      * Crea el radicado a partir de la glosa respuesta
