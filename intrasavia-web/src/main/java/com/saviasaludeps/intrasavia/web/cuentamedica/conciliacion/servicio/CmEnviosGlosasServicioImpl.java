@@ -237,9 +237,10 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
     }
 
     public void reintentar(CmEnviosGlosaBean bean) {
-        List<Integer> listaReintentos = new ArrayList();
-        listaReintentos.add(bean.getObjeto().getId());
-        //NOTA: CAMBIAR ENTRDA LLAMADO METODO CM
-        //getServicioReintento().consumoServicioNotificacionFactura(listaReintentos);
+        List<SincronizacionNotificacionFactura> listaReintentos = new ArrayList();
+        SincronizacionNotificacionFactura reintento = new SincronizacionNotificacionFactura();
+        reintento.setConciliacionId(bean.getObjeto().getId());
+        listaReintentos.add(reintento);
+        getNotificacionFacturaServicio().consumoServicioNotificacionFactura(listaReintentos);
     }
 }
