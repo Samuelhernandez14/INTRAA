@@ -5,14 +5,19 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 
-
-
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConciliacion;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmRadicado;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacion;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmConciliaciones;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosaRespuestas;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmRadicados;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmSincronizaciones;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionRemoto;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -31,14 +36,14 @@ import javax.persistence.TemporalType;
 @Remote(CmSincronizacionRemoto.class)
 @Local(CmSincronizacionLocal.class)
 public class CmSincronizacionServicio extends GenericoServicio implements CmSincronizacionLocal, CmSincronizacionRemoto {
-    
+
     @Override
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(s) FROM CmSincronizaciones s ";         
+            String strQuery = "SELECT COUNT(s) FROM CmSincronizaciones s ";
             strQuery += " WHERE 1 = 1 ";
-                          
+
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -51,15 +56,15 @@ public class CmSincronizacionServicio extends GenericoServicio implements CmSinc
                     }
                 }
             }
-      
-            Query query = getEntityManager().createQuery(strQuery);   
-            
+
+            Query query = getEntityManager().createQuery(strQuery);
+
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
                 query.setParameter("fhInicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
                 query.setParameter("fhFin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
             }
-                       
+
             cant = (int) (long) query.getSingleResult();
         } catch (NoResultException e) {
             cant = 0;
@@ -75,12 +80,12 @@ public class CmSincronizacionServicio extends GenericoServicio implements CmSinc
     public List<CmSincronizacion> consultarLista(ParamConsulta paramConsulta) throws Exception {
         List<CmSincronizacion> listResult = new ArrayList();
         try {
-            String strQuery = "FROM CmSincronizaciones s ";        
+            String strQuery = "FROM CmSincronizaciones s ";
             strQuery += " WHERE 1= 1  ";
-            
+
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
-                     switch ((String) e.getKey()) {
+                    switch ((String) e.getKey()) {
                         case "numeroRadicado":
                             strQuery += " AND s.numeroRadicado LIKE '%" + e.getValue() + "%' ";
                             break;
@@ -90,26 +95,26 @@ public class CmSincronizacionServicio extends GenericoServicio implements CmSinc
                     }
                 }
             }
-                 
+
             strQuery += " ORDER BY ";
             if (paramConsulta.getOrden() != null) {
-                
+
                 String order = paramConsulta.getOrden().replace("gsAfiliado", "gsAfiliadosId").
-                                                        replace("gsZona", "gsZonasId");
+                        replace("gsZona", "gsZonasId");
 
                 strQuery += " s." + order + " "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             } else {
                 strQuery += " s.fechaHoraCrea DESC";
             }
-            Query query = getEntityManager().createQuery(strQuery);          
-           
+            Query query = getEntityManager().createQuery(strQuery);
+
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
                 query.setParameter("fhInicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
                 query.setParameter("fhFin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
             }
-            
+
             List<CmSincronizaciones> list = query
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
@@ -126,7 +131,7 @@ public class CmSincronizacionServicio extends GenericoServicio implements CmSinc
         }
         return listResult;
     }
-    
+
     @Override
     public CmSincronizacion consultar(int id) throws Exception {
         CmSincronizacion obj = null;
@@ -192,15 +197,48 @@ public class CmSincronizacionServicio extends GenericoServicio implements CmSinc
     }
 
     public static CmSincronizacion castEntidadNegocio(CmSincronizaciones neg) {
-         CmSincronizacion ent = new CmSincronizacion();
-         ent.setId(neg.getId());   
-         return ent;
-     }
-     
-     public static CmSincronizaciones castNegocioEntidad(CmSincronizacion ent) {
-         CmSincronizaciones neg = new CmSincronizaciones();
-         neg.setId(ent.getId());      
+        CmSincronizacion ent = new CmSincronizacion();
+        ent.setId(neg.getId());
+        if (neg.getCmGlosaRespuestasId() != null) {
+            ent.setCmGlosaRespuesta(new CmGlosaRespuesta(neg.getCmGlosaRespuestasId().getId()));
+        }
+        if (neg.getCmRadicadosId() != null) {
+            ent.setCmRadicado(new CmRadicado(neg.getCmRadicadosId().getId()));
+        }
+
+        if (neg.getCmConciliacionesId() != null) {
+            ent.setCmConciliacion(new CmConciliacion(neg.getCmConciliacionesId().getId()));
+        }
+        ent.setJsonEnvio(Arrays.toString(neg.getJsonEnvio()));
+        ent.setFechaHoraEnvio(neg.getFechaHoraEnvio());
+        ent.setJsonRespuesta(Arrays.toString(neg.getJsonRespuesta()));
+        ent.setCodigoRetorno(neg.getCodigoRetorno());
+        ent.setCodigoRespuesta(ent.getCodigoRespuesta());
+        ent.setMensajeRespuesta(neg.getMensajeRespuesta());
+        ent.setFechaHoraRespuesta(neg.getFechaHoraRespuesta());
+        return ent;
+    }
+
+    public static CmSincronizaciones castNegocioEntidad(CmSincronizacion ent) {
+        CmSincronizaciones neg = new CmSincronizaciones();
+        neg.setId(ent.getId());
+        if (ent.getCmGlosaRespuesta() != null) {
+            neg.setCmGlosaRespuestasId(new CmGlosaRespuestas(ent.getCmGlosaRespuesta().getId()));
+        }
+        if (ent.getCmRadicado() != null) {
+            neg.setCmRadicadosId(new CmRadicados(ent.getCmRadicado().getId()));
+        }
+        if (ent.getCmConciliacion() != null) {
+            neg.setCmConciliacionesId(new CmConciliaciones(ent.getCmConciliacion().getId()));
+        }
+        neg.setJsonEnvio(ent.getJsonEnvio().getBytes());
+        neg.setFechaHoraEnvio(ent.getFechaHoraEnvio());
+        neg.setJsonRespuesta(ent.getJsonRespuesta().getBytes());
+        neg.setCodigoRetorno(ent.getCodigoRetorno());
+        neg.setCodigoRespuesta(ent.getCodigoRespuesta());
+        neg.setMensajeRespuesta(ent.getMensajeRespuesta());
+        neg.setFechaHoraRespuesta(ent.getFechaHoraRespuesta());
         return neg;
-     }
-     
+    }
+
 }

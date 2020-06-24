@@ -37,23 +37,23 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
     private CmEnviosGlosaRemoto getCmReintentoGlosaRemoto() throws Exception {
         return (CmEnviosGlosaRemoto) RemotoEJB.getEJBRemoto(("CmEnviosGlosasServicio"), CmEnviosGlosaRemoto.class.getName());
     }
-    
+
     private CmRadicadoRemoto getCmRadicadoServicioRemoto() throws Exception {
         return (CmRadicadoRemoto) RemotoEJB.getEJBRemoto(("CmRadicadoServicio"), CmRadicadoRemoto.class.getName());
     }
-    
+
     private CmSincronizacionEncabezadoRemoto getCmSincronizacionEncabezadoRemoto() throws Exception {
         return (CmSincronizacionEncabezadoRemoto) RemotoEJB.getEJBRemoto("CmSincronizacionEncabezadoServicio", CmSincronizacionEncabezadoRemoto.class.getName());
     }
-    
+
     private CmSincronizacionDetalleRemoto getCmSincronizacionDetalleRemoto() throws Exception {
         return (CmSincronizacionDetalleRemoto) RemotoEJB.getEJBRemoto("CmSincronizacionDetalleServicio", CmSincronizacionDetalleRemoto.class.getName());
     }
-    
+
     private CmGlosaRespuestaRemoto getCmGlosaRespuestaRemoto() throws Exception {
         return (CmGlosaRespuestaRemoto) RemotoEJB.getEJBRemoto("CmGlosaRespuestaServicio", CmGlosaRespuestaRemoto.class.getName());
     }
-    
+
     private NotificacionFacturaServicio getNotificacionFacturaServicio() {
         return new NotificacionFacturaServicio();
     }
@@ -136,7 +136,7 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
             Logger.getLogger(CmEnviosGlosasServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
-    
+
     @Override
     public void crearRadicadoXCmGlosaRta(int cm_glosa_respuestas_id) {
         try {
@@ -202,11 +202,12 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
                 }
                 List<Integer> listIdCmRadicadicados = new ArrayList<>();
                 listIdCmRadicadicados.add(idCmRadicado);
-                getNotificacionFacturaServicio().consumoServicioNotificacionFactura(listIdCmRadicadicados);                
+                //NOTA: CAMBIAR ENTRDA LLAMADO METODO CM
+                //getNotificacionFacturaServicio().consumoServicioNotificacionFactura(listIdCmRadicadicados);                
             }
         }
     }
-    
+
     private NotificacionFacturaServicio servicioReintento;
 
     public NotificacionFacturaServicio getServicioReintento() {
@@ -218,9 +219,10 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
         this.servicioReintento = servicioReintento;
     }
 
-    public void reintentar(CmEnviosGlosaBean bean){
+    public void reintentar(CmEnviosGlosaBean bean) {
         List<Integer> listaReintentos = new ArrayList();
         listaReintentos.add(bean.getObjeto().getId());
-        getServicioReintento().consumoServicioNotificacionFactura(listaReintentos);
+        //NOTA: CAMBIAR ENTRDA LLAMADO METODO CM
+        //getServicioReintento().consumoServicioNotificacionFactura(listaReintentos);
     }
 }

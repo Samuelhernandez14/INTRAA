@@ -12,7 +12,6 @@ import java.util.Date;
  *
  * @author Admin}
  */
-
 public class CmSincronizacion extends Auditoria {
 
     private Integer id;
@@ -24,6 +23,8 @@ public class CmSincronizacion extends Auditoria {
     private String mensajeRespuesta;
     private Date fechaHoraRespuesta;
     private CmGlosaRespuesta cmGlosaRespuesta;
+    private CmRadicado cmRadicado;
+    private CmConciliacion cmConciliacion;
 
     public CmSincronizacion() {
     }
@@ -113,10 +114,25 @@ public class CmSincronizacion extends Auditoria {
         this.cmGlosaRespuesta = cmGlosaRespuesta;
     }
 
-    @Override
-    public String toString() {
-        return "CmSincronizacion{" + "id=" + id + ", jsonEnvio=" + jsonEnvio + ", fechaHoraEnvio=" + fechaHoraEnvio + ", jsonRespuesta=" + jsonRespuesta + ", codigoRetorno=" + codigoRetorno + ", codigoRespuesta=" + codigoRespuesta + ", mensajeRespuesta=" + mensajeRespuesta + ", fechaHoraRespuesta=" + fechaHoraRespuesta + ", cmGlosaRespuesta=" + cmGlosaRespuesta + '}';
+    public CmRadicado getCmRadicado() {
+        return cmRadicado;
     }
 
-    
+    public void setCmRadicado(CmRadicado cmRadicado) {
+        this.cmRadicado = cmRadicado;
+    }
+
+    public CmConciliacion getCmConciliacion() {
+        return cmConciliacion;
+    }
+
+    public void setCmConciliacion(CmConciliacion cmConciliacion) {
+        this.cmConciliacion = cmConciliacion;
+    }
+
+    @Override
+    public String toString() {
+        return "CmSincronizacion{" + "id=" + id + ", jsonEnvio=" + jsonEnvio + ", fechaHoraEnvio=" + fechaHoraEnvio + ", jsonRespuesta=" + jsonRespuesta + ", codigoRetorno=" + codigoRetorno + ", codigoRespuesta=" + codigoRespuesta + ", mensajeRespuesta=" + mensajeRespuesta + ", fechaHoraRespuesta=" + fechaHoraRespuesta + ", cmGlosaRespuesta=" + cmGlosaRespuesta + ", cmRadicado=" + cmRadicado + ", cmConciliacion=" + cmConciliacion + '}';
+    }
+
 }
