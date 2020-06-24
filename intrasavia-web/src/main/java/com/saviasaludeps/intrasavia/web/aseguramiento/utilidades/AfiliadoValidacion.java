@@ -501,12 +501,12 @@ public class AfiliadoValidacion {
                     + ": Numero Documento debe ser de 15 dígitos";
         }
         if (hashTiposDocumento.get(objeto.getMaeTipoDocumento()).getValor().equals(AfiliadosBean.TIPO_DOCUMENTO_CEDULA_EXTRANGERIA)
-                && (objeto.getNumeroDocumento().length() >= 3 && objeto.getNumeroDocumento().length() <= 6)) {
+                && (objeto.getNumeroDocumento().length() >= 3 && objeto.getNumeroDocumento().length() <= 7)) {
             mensaje = "";
         } else if (hashTiposDocumento.get(objeto.getMaeTipoDocumento()).getValor().equals(AfiliadosBean.TIPO_DOCUMENTO_CEDULA_EXTRANGERIA)) {
             mensaje = "No se cumplen las  condiciones para Tipo Documento "
                     + hashTiposDocumento.get(objeto.getMaeTipoDocumento()).getNombre()
-                    + ": Numero Documento debe estar entre 3 y 6 dígitos";
+                    + ": Numero Documento debe estar entre 3 y 7 dígitos";
         }
         if (hashTiposDocumento.get(objeto.getMaeTipoDocumento()).getValor().equals(AfiliadosBean.TIPO_DOCUMENTO_PASAPORTE)
                 && (objeto.getNumeroDocumento().length() >= 3 && objeto.getNumeroDocumento().length() <= 16)) {
