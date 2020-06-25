@@ -200,9 +200,8 @@ public class CmEnviosGlosaBean extends Url {
         return estado;
     }
     
-    public void reintentar(Integer conciliacion, Integer radicado){
-        getObjeto().setId(conciliacion);
-        getObjeto().setRadicado(radicado);
+    public void reintentar(Integer idCmRadicado){
+        getObjeto().setRadicado(idCmRadicado);
         super.setAccion(ACCION_ADICIONAL_1);
         getCmReintentosGlosasServicio().Accion(this);
         RequestContext.getCurrentInstance().update("frmReintentos");

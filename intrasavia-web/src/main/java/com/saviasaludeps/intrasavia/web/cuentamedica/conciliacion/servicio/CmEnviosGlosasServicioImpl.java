@@ -240,7 +240,6 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
         List<SincronizacionNotificacionFactura> listaReintentos = new ArrayList();
         SincronizacionNotificacionFactura reintento = new SincronizacionNotificacionFactura();
         reintento.setRadicadoId(bean.getObjeto().getRadicado());
-        reintento.setConciliacionId(bean.getObjeto().getId());
         listaReintentos.add(reintento);
         getNotificacionFacturaServicio().consumoServicioNotificacionFactura(listaReintentos);
     }
