@@ -118,6 +118,7 @@ public class NotificacionFacturaServicio {
                     sincronizacion.setCmConciliacion(new CmConciliacion(sincronizacionNotificacionFactura.getConciliacionId()));
                     sincronizacion.setCmRadicado(new CmRadicado(sincronizacionNotificacionFactura.getRadicadoId()));
                     sincronizacion.setJsonEnvio(jsonEntrada);
+                    sincronizacion.setJsonRespuesta("");
                     sincronizacion.setFechaHoraEnvio(new Date());
                     sincronizacion.setId(getCmSincronizacionRemoto().insertar(sincronizacion));
                     listaSincronizacion.add(sincronizacion);
