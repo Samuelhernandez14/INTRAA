@@ -120,6 +120,9 @@ public class CargaMasivaHilo extends Thread {
     private HashMap<Integer, Maestro> hashCausaNovedadRetiro;
     private HashMap<Integer, Maestro> hashCausaNovedadSuspension;
     private HashMap<Integer, Maestro> hashCausaNovedadPendienteSoporte;
+    private HashMap<String, Maestro> hashValorARL;
+    private HashMap<String, Maestro> hashValorAFP;
+    private HashMap<String, Maestro> hashValorCCF;
     
 
     public CargaMasivaHilo(int tipoCarga,  AsegCarga carga) {
@@ -146,6 +149,9 @@ public class CargaMasivaHilo extends Thread {
             this.hashCausaNovedadRetiro = getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_RETIRO);
             this.hashCausaNovedadSuspension = getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_SUSPENSION);
             this.hashCausaNovedadPendienteSoporte = getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_PENDIENTE_SOPORTE);
+            this.hashValorARL = getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_ARL);
+            this.hashValorAFP = getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_AFP);
+            this.hashValorCCF = getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_CAJA_COMPENSACION);
             
             
         } catch (Exception ex) {
@@ -641,7 +647,7 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //zona
         obj.setZona(getZona(campos[i]));
-        if(obj.getZona() == null) {
+        if(obj.getZona().equals("")) {
             aux = obj.getErrorCarga() + "[zona]: valor no válido.";
             obj.setErrorCarga(aux);
         }
@@ -1001,12 +1007,16 @@ public class CargaMasivaHilo extends Thread {
         // VALIDAR -- se dicen enteros pero no sé que me llegará aqui
         try{
             if (obj.getRegimen().equals(REGIMEN_CONTRIBUTIVO) && !campos[i].equals("")) {
-                obj.setMaeArl( Integer.valueOf(campos[i]));
+                obj.setMaeArl( getArl(campos[i]));
+                if(obj.getMaeArl() == 0) {
+                    aux = obj.getErrorCarga() + "[arl]: Se debe ingresar un valor válido cuando el regimen es Contributivo";
+                    obj.setErrorCarga(aux);
+                }
             }else if (obj.getRegimen().equals(REGIMEN_CONTRIBUTIVO)) {
                 aux = obj.getErrorCarga() + "[arl]: Se debe ingresar un valor cuando el regimen es Contributivo";
                 obj.setErrorCarga(aux);
             } else if (!campos[i].equals("")) {
-                obj.setMaeArl( Integer.valueOf(campos[i]));
+                obj.setMaeArl( getArl(campos[i]));
             }
         } catch (Exception e) {
             aux = obj.getErrorCarga() + "[arl]: valor no válido.";
@@ -1017,12 +1027,16 @@ public class CargaMasivaHilo extends Thread {
         // VALIDAR -- se dicen enteros pero no sé que me llegará aqui
         try{
             if (obj.getRegimen().equals(REGIMEN_CONTRIBUTIVO) && !campos[i].equals("")) {
-                obj.setMaeAfp( Integer.valueOf(campos[i]));
+                obj.setMaeAfp( getAfp(campos[i]));
+                if(obj.getMaeAfp()== 0) {
+                    aux = obj.getErrorCarga() + "[afp]: Se debe ingresar un valor válido cuando el regimen es Contributivo";
+                    obj.setErrorCarga(aux);
+                }
             }else if (obj.getRegimen().equals(REGIMEN_CONTRIBUTIVO)) {
                 aux = obj.getErrorCarga() + "[afp]: Se debe ingresar un valor cuando el regimen es Contributivo";
                 obj.setErrorCarga(aux);
             } else if (!campos[i].equals("")) {
-                obj.setMaeAfp( Integer.valueOf(campos[i]));
+                obj.setMaeAfp( getAfp(campos[i]));
             }
         } catch (Exception e) {
             aux = obj.getErrorCarga() + "[afp]: valor no válido.";
@@ -1034,12 +1048,16 @@ public class CargaMasivaHilo extends Thread {
         // es caja de compensación familiar??
         try{
             if (obj.getRegimen().equals(REGIMEN_CONTRIBUTIVO) && !campos[i].equals("")) {
-                obj.setMaeCajaCompensacion(Integer.valueOf(campos[i]));
+                obj.setMaeCajaCompensacion(getCcf(campos[i]));
+                if(obj.getMaeCajaCompensacion()== 0) {
+                    aux = obj.getErrorCarga() + "[ccf]: Se debe ingresar un valor válido cuando el regimen es Contributivo";
+                    obj.setErrorCarga(aux);
+                }
             }else if (obj.getRegimen().equals(REGIMEN_CONTRIBUTIVO)) {
                 aux = obj.getErrorCarga() + "[ccf]: Se debe ingresar un valor cuando el regimen es Contributivo";
                 obj.setErrorCarga(aux);
             } else if (!campos[i].equals("")) {
-                obj.setMaeCajaCompensacion( Integer.valueOf(campos[i]));
+                obj.setMaeCajaCompensacion( getCcf(campos[i]));
             }
         } catch (Exception e) {
             aux = obj.getErrorCarga() + "[ccf]: valor no válido.";
@@ -1090,7 +1108,7 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //zona
         obj.setZona(getZona(campos[i]));
-        if(obj.getZona() == null) {
+        if(obj.getZona().equals("")) {
             aux = obj.getErrorCarga() + "[zona]: valor no válido.";
             obj.setErrorCarga(aux);
         }
@@ -1737,6 +1755,36 @@ public class CargaMasivaHilo extends Thread {
             }
         }catch (Exception e) {
             return resultado;
+        }
+        return resultado;
+    }
+
+    private Integer getArl(String campo) {
+        int resultado = 0;
+        try{
+            resultado = this.hashValorARL.get(campo).getId();
+        }catch (Exception e) {
+            
+        }
+        return resultado;
+    }
+
+    private Integer getAfp(String campo) {
+        int resultado = 0;
+        try{
+            resultado = this.hashValorAFP.get(campo).getId();
+        }catch (Exception e) {
+            
+        }
+        return resultado;
+    }
+
+    private Integer getCcf(String campo) {
+        int resultado = 0;
+        try{
+            resultado = this.hashValorCCF.get(campo).getId();
+        }catch (Exception e) {
+            
         }
         return resultado;
     }
