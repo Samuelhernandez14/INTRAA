@@ -16,6 +16,7 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteRes
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmConceptosContables;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmConciliaciones;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmDetalles;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmFacturas;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosaRespuestaDetalles;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
@@ -24,6 +25,7 @@ import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRes
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import javax.ejb.Local;
@@ -430,84 +432,65 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
     }
 
     @Override
-    public List<ReporteRespuestaGlosa> reporteRespuestaGlosa(int id) {
-        ReporteRespuestaGlosa reporte = new ReporteRespuestaGlosa();
+    public List<ReporteRespuestaGlosa> reporteRespuestaGlosa(int idGlosa) {
         List<ReporteRespuestaGlosa> listaReportes = new ArrayList();
         try {
-            String strQuery = "SELECT "
-                            + "cf.numeroFacturado, "
-                            + "cf.numeroFacturado, "
-                            + "DATE_FORMAT(cf.fechaPrestacion, '%d-%m-%Y'), "
-                            + "cf.ips, "
-                            + "cf.numeroRadicado, "
-                            + "DATE_FORMAT(cf.fechaRadicacion, '%d-%m-%Y'), "
-                            + "cf.nit, "
-                            //+ " "
-                            + "cd.documento, "
-                            + "cd.codigoServicio, "
-                            + "cd.nombreServicio, "
-                            + "cd.valorFacturado, "
-                            + "cd.valorPagado, "
-                            + "cd.valorAceptadoIps, "
-                            + "cd.valorPendiente, "
-                            + "cd.observacion, "
-                            + "cd.radicadoGlosa, "
-                            + "cd.motivoGlosa, "
-                            + "cd.id "
-                            //+ "cgrd.valorPagadoEps, "
-                            //+ "cgrd.valorAceptadoIps, "
-                            //+ "cgrd.valorPendiente, "
-                            //+ "cgrd.observacion "
-                            //+ "FROM CmGlosaRespuestas cgr, CmFacturas cf, CmDetalles cd, CmGlosaRespuestaDetalles cgrd "
-                            + "FROM CmGlosaRespuestas cgr, CmFacturas cf, CmDetalles cd "
-                            //+ "WHERE cgr.id = "+ id +" AND cgr.cmFacturasId = cf.id AND cf.id = cd.cmFacturasId AND cgr.id = cgrd.cmGlosaRespuestasId ";
-                            + "WHERE cgr.id = "+ id +" AND cgr.cmFacturasId = cf.id AND cf.id = cd.cmFacturasId ";
-            
-            Query q = getEntityManager().createQuery(strQuery);
-            List<Object[]> lista = q.getResultList();
-            SimpleDateFormat formato = new SimpleDateFormat("dd-MM-yyyy");
-            for(Object[] row : lista){
-                reporte.setId(id);
-                reporte.setStrNumeroDocumento(row[0].toString());
-                reporte.setStrFactura(row[1].toString());
-                //reporte.setStrRadicacionRG(row[]);
-                reporte.setDtmFechaFactura(formato.parse(row[2].toString()));
-                reporte.setStrProveedor(row[3].toString());
-                reporte.setStrRadicacion(row[4].toString());
-                reporte.setDtmFechaRadicacion(formato.parse(row[5].toString()));
-                reporte.setStrNit(row[6].toString());
-                //reporte.setStrItem(row[]);
-                reporte.setStrDocumento(row[7].toString());
+            String strQuery = "FROM CmGlosaRespuestas cgr WHERE cgr.id = "+ idGlosa;
+            List<CmGlosaRespuestas> respuesta = getEntityManager().createQuery(strQuery).getResultList();
+            for(CmGlosaRespuestas glosa : respuesta){
+                CmFacturas factura = glosa.getCmFacturasId() != null ? glosa.getCmFacturasId() : null;
+                List<CmGlosaRespuestaDetalles> glosaDetalles = glosa.getCmGlosaRespuestaDetallesList() != null ?
+                                                               glosa.getCmGlosaRespuestaDetallesList() : new ArrayList();
                 
-                reporte.setStrServicio(row[9].toString());
-                reporte.setDblValorFacturado(new BigDecimal(row[10].toString()));
-                reporte.setDblValorPagado(new BigDecimal(row[11].toString()));
-                reporte.setDblValorAceptado(new BigDecimal(row[12].toString()));
-                reporte.setDblValorPendiente(new BigDecimal(row[13].toString()));
-                reporte.setStrObservacion(row[14].toString());
-                
-                //DATOS TEMPORALES
-                if(row[15] != null){
-                    reporte.setStrRadicacionRG(row[15].toString());
-                }else{
-                    reporte.setStrRadicacionRG(" ");
+                int id = idGlosa;
+                String strNumeroDocumento = factura != null ? factura.getNumeroFacturado() : "";
+                String strFactura = factura != null ? factura.getNumeroFacturado() : "";
+                String strRadicacionRG = ""+id;
+                Date dtmFechaFactura = factura != null ? factura.getFechaPrestacion() : null;
+                String strProveedor = factura != null ? factura.getIps() : "";
+                String strRadicacion = factura != null ? ""+factura.getNumeroRadicado() : "";
+                Date dtmFechaRadicacion = factura != null ? factura.getFechaRadicacion() : null;
+                String strNit = factura != null ? factura.getNit() : "";
+                String strItem = "";
+                for(CmGlosaRespuestaDetalles glosaDetalle : glosaDetalles){
+                    String strDocumento = glosaDetalle.getDocumento();
+                    String strServicio = glosaDetalle.getCmDetallesId() != null? glosaDetalle.getCmDetallesId().getCodigoServicio() : "";
+                    BigDecimal dblValorFacturado = glosaDetalle.getCmDetallesId() != null? glosaDetalle.getCmDetallesId().getValorPagado() : new BigDecimal("0");
+                    BigDecimal dblValorPagado = glosaDetalle.getValorPagadoEps();
+                    BigDecimal dblValorAceptado = glosaDetalle.getValorAceptadoIps();
+                    BigDecimal dblValorPendiente = glosaDetalle.getValorPendiente();
+                    String strObservacion = glosaDetalle.getObservacion();
+                    String strGlosa = glosaDetalle.getCmDetallesId().getMotivoGlosa();
+                    String strDetalleGlosa = glosaDetalle.getObservacion();
+                    
+                    //LLenado del reporte
+                    ReporteRespuestaGlosa reporte = new ReporteRespuestaGlosa();
+                    reporte.setId(id);
+                    reporte.setStrNumeroDocumento(strNumeroDocumento);
+                    reporte.setStrFactura(strFactura);
+                    reporte.setStrRadicacionRG(strRadicacionRG);
+                    reporte.setDtmFechaFactura(dtmFechaFactura);
+                    reporte.setStrProveedor(strProveedor);
+                    reporte.setStrRadicacion(strRadicacion);
+                    reporte.setDtmFechaRadicacion(dtmFechaRadicacion);
+                    reporte.setStrNit(strNit);
+                    reporte.setStrItem(strItem);
+                    reporte.setStrDocumento(strDocumento);
+                    reporte.setStrServicio(strServicio);
+                    reporte.setDblValorFacturado(dblValorFacturado);
+                    reporte.setDblValorPagado(dblValorPagado);
+                    reporte.setDblValorAceptado(dblValorAceptado);
+                    reporte.setDblValorPendiente(dblValorPendiente);
+                    reporte.setStrObservacion(strObservacion);
+                    reporte.setStrGlosa(strGlosa);
+                    reporte.setStrDetalleGlosa(strDetalleGlosa);
+                    
+                    listaReportes.add(reporte);
                 }
-                
-                if(row[16] != null){
-                    reporte.setStrDetalleGlosa(row[16].toString());
-                }else{
-                    reporte.setStrDetalleGlosa(" ");
-                }
-                
-                reporte.setStrGlosa(row[16].toString());
-                listaReportes.add(reporte);
             }
-            
         }catch (NoResultException e) {
-            reporte = new ReporteRespuestaGlosa();
             listaReportes = new ArrayList();
         } catch (Exception e) {
-            reporte = new ReporteRespuestaGlosa();
             listaReportes = new ArrayList();
         }finally {
             cerrarEntityManager();
