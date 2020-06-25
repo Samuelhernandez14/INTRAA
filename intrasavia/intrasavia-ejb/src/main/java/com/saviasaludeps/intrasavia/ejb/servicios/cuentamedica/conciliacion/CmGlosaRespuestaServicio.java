@@ -461,7 +461,7 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
                     BigDecimal dblValorPendiente = glosaDetalle.getValorPendiente();
                     String strObservacion = glosaDetalle.getObservacion();
                     String strGlosa = glosaDetalle.getCmDetallesId().getMotivoGlosa();
-                    String strDetalleGlosa = glosaDetalle.getObservacion();
+                    String strDetalleGlosa = glosaDetalle.getObservacion() != null ? glosaDetalle.getObservacion() : "";
                     
                     //LLenado del reporte
                     ReporteRespuestaGlosa reporte = new ReporteRespuestaGlosa();
