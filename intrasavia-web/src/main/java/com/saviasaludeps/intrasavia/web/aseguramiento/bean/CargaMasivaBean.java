@@ -169,10 +169,15 @@ public class CargaMasivaBean extends Url {
     }
 
     public void guardar() {
-        super.setAccion(ACCION_GUARDAR);
-        getCargaMasivaServicio().Accion(this);
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrearAdjunto').hide()");
-        procesoFinal();
+        if (this.objeto.getAdjuntoStream() != null) {
+            super.setAccion(ACCION_GUARDAR);
+            getCargaMasivaServicio().Accion(this);
+            RequestContext.getCurrentInstance().execute("PF('dialogoCrearAdjunto').hide()");
+            procesoFinal();
+        }else {
+            this.addError("No se ha cargado el archivo.");
+            procesoFinal();
+        }
     }
 
     public void editar(int id) {
