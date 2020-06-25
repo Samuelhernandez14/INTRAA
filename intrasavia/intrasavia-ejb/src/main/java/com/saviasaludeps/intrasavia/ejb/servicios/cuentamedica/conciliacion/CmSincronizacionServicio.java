@@ -167,7 +167,50 @@ public class CmSincronizacionServicio extends GenericoServicio implements CmSinc
     @Override
     public void actualizar(CmSincronizacion obj) throws Exception {
         try {
-            obj.setId((int) getEntityManager().merge(castNegocioEntidad(obj)).getId());
+            
+              CmSincronizaciones sincronizaciones =  castNegocioEntidad(obj);
+                    
+               String hql = "UPDATE CmSincronizaciones SET"
+                    + " jsonEnvio = :jsonEnvio,"
+                    + " fechaHoraEnvio = :fechaHoraEnvio,"
+                    + " jsonRespuesta = :jsonRespuesta,"
+                    + " codigoRetorno  = :codigoRetorno,"       
+                    + " codigoRespuesta = :codigoRespuesta,"
+                    + " mensajeRespuesta = :mensajeRespuesta,"
+                    + " fechaHoraRespuesta = :fechaHoraRespuesta,"
+                    + " cmGlosaRespuestasId.id = :cmGlosaRespuestasId,"   
+                    + " cmConciliacionesId.id = :cmConciliacionesId,"
+                    + " cmRadicadosId.id = :cmRadicadosId"
+                    + " WHERE id = :id";
+            
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("jsonEnvio", sincronizaciones.getJsonEnvio());
+            query.setParameter("fechaHoraEnvio",sincronizaciones.getFechaHoraEnvio());
+            query.setParameter("jsonRespuesta", sincronizaciones.getJsonRespuesta());
+            query.setParameter("codigoRetorno", sincronizaciones.getCodigoRetorno());
+            query.setParameter("codigoRespuesta", sincronizaciones.getCodigoRespuesta());
+            query.setParameter("mensajeRespuesta", sincronizaciones.getMensajeRespuesta());
+            query.setParameter("fechaHoraRespuesta", sincronizaciones.getFechaHoraRespuesta());
+            
+            Integer idGlosaRespuesta = sincronizaciones.getCmGlosaRespuestasId() != null && 
+                                     sincronizaciones.getCmGlosaRespuestasId().getId() != null ?  
+                                     sincronizaciones.getCmGlosaRespuestasId().getId() : null;
+               
+            Integer idConciliaciones = sincronizaciones.getCmConciliacionesId() != null && 
+                                     sincronizaciones.getCmConciliacionesId().getId() != null ?  
+                                     sincronizaciones.getCmConciliacionesId().getId() : null;
+            
+            Integer idRadicado = sincronizaciones.getCmRadicadosId() != null && 
+                                 sincronizaciones.getCmRadicadosId().getId() != null ?  
+                                 sincronizaciones.getCmRadicadosId().getId() : null;     
+            
+            query.setParameter("cmGlosaRespuestasId", idGlosaRespuesta);
+            query.setParameter("cmConciliacionesId", idConciliaciones );
+            query.setParameter("cmRadicadosId", idRadicado);
+            query.setParameter("id", sincronizaciones.getId());
+            query.executeUpdate(); 
+            
+            //obj.setId((int) getEntityManager().merge(castNegocioEntidad(obj)).getId());
         } catch (NoResultException e) {
 
         } catch (Exception e) {
