@@ -222,13 +222,13 @@ public class CmSincronizacionServicio extends GenericoServicio implements CmSinc
     public static CmSincronizaciones castNegocioEntidad(CmSincronizacion ent) {
         CmSincronizaciones neg = new CmSincronizaciones();
         neg.setId(ent.getId());
-        if (ent.getCmGlosaRespuesta() != null) {
+        if (ent.getCmGlosaRespuesta() != null && ent.getCmGlosaRespuesta().getId() != null) {
             neg.setCmGlosaRespuestasId(new CmGlosaRespuestas(ent.getCmGlosaRespuesta().getId()));
         }
-        if (ent.getCmRadicado() != null) {
+        if (ent.getCmRadicado() != null && ent.getCmRadicado().getId() != null) {
             neg.setCmRadicadosId(new CmRadicados(ent.getCmRadicado().getId()));
         }
-        if (ent.getCmConciliacion() != null) {
+        if (ent.getCmConciliacion() != null && ent.getCmConciliacion().getId() != null) {
             neg.setCmConciliacionesId(new CmConciliaciones(ent.getCmConciliacion().getId()));
         }
         neg.setJsonEnvio(ent.getJsonEnvio().getBytes());
