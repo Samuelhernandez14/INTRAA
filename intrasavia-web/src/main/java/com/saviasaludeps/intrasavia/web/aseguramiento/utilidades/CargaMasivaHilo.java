@@ -606,12 +606,8 @@ public class CargaMasivaHilo extends Thread {
             case "S":
                 obj.setAutorizaEnvioSms(true);
                 break;
-            case "N":
-                obj.setAutorizaEnvioSms(false);
-                break;
             default:
-                aux = obj.getErrorCarga() + "[autoriza_envio_sms]: valor no válido.";
-                obj.setErrorCarga(aux);
+                obj.setAutorizaEnvioSms(false);
                 break;
         }
         i++;
@@ -620,12 +616,8 @@ public class CargaMasivaHilo extends Thread {
             case "S":
                 obj.setAutorizaEnvioEmail(true);
                 break;
-            case "N":
-                obj.setAutorizaEnvioEmail(false);
-                break;
             default:
-                aux = obj.getErrorCarga() + "[autoriza_envio_email]: valor no válido.";
-                obj.setErrorCarga(aux);
+                obj.setAutorizaEnvioEmail(false);
                 break;
         }
         i++;
@@ -701,12 +693,8 @@ public class CargaMasivaHilo extends Thread {
             case "S":
                 obj.setDiscapacidad(true);
                 break;
-            case "N":
-                obj.setDiscapacidad(false);
-                break;
             default:
-                aux = obj.getErrorCarga() + "[discapacidad]: valor no válido.";
-                obj.setErrorCarga(aux);
+                obj.setDiscapacidad(false);
                 break;
         }
         i++;
@@ -839,12 +827,8 @@ public class CargaMasivaHilo extends Thread {
             case "1":
                 obj.setRegistroBdua(true);
             break;
-            case "0":
-                obj.setRegistroBdua(false);
-            break;
             default:
-                aux = obj.getErrorCarga() + "[registro_bdua]: valor no válido.";
-                obj.setErrorCarga(aux);
+                obj.setRegistroBdua(false);
             break;
         }
         i++;
@@ -1009,63 +993,33 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //arl
         // VALIDAR -- se dicen enteros pero no sé que me llegará aqui
-        try{
-            if (obj.getRegimen().equals(REGIMEN_CONTRIBUTIVO) && !campos[i].equals("")) {
-                obj.setMaeArl( getArl(campos[i]));
-                if(obj.getMaeArl() == 0) {
-                    aux = obj.getErrorCarga() + "[arl]: Se debe ingresar un valor válido cuando el regimen es Contributivo";
-                    obj.setErrorCarga(aux);
-                }
-            }else if (obj.getRegimen().equals(REGIMEN_CONTRIBUTIVO)) {
-                aux = obj.getErrorCarga() + "[arl]: Se debe ingresar un valor cuando el regimen es Contributivo";
+        if (!campos[i].equals("")) {
+            obj.setMaeArl( getArl(campos[i]));
+            if(obj.getMaeArl() == 0) {
+                aux = obj.getErrorCarga() + "[arl]: Se debe ingresar un valor válido.";
                 obj.setErrorCarga(aux);
-            } else if (!campos[i].equals("")) {
-                obj.setMaeArl( getArl(campos[i]));
             }
-        } catch (Exception e) {
-            aux = obj.getErrorCarga() + "[arl]: valor no válido.";
-            obj.setErrorCarga(aux);
         }
         i++;
         //afp
         // VALIDAR -- se dicen enteros pero no sé que me llegará aqui
-        try{
-            if (obj.getRegimen().equals(REGIMEN_CONTRIBUTIVO) && !campos[i].equals("")) {
-                obj.setMaeAfp( getAfp(campos[i]));
-                if(obj.getMaeAfp()== 0) {
-                    aux = obj.getErrorCarga() + "[afp]: Se debe ingresar un valor válido cuando el regimen es Contributivo";
-                    obj.setErrorCarga(aux);
-                }
-            }else if (obj.getRegimen().equals(REGIMEN_CONTRIBUTIVO)) {
-                aux = obj.getErrorCarga() + "[afp]: Se debe ingresar un valor cuando el regimen es Contributivo";
+        if (!campos[i].equals("")) {
+            obj.setMaeAfp( getAfp(campos[i]));
+            if(obj.getMaeAfp()== 0) {
+                aux = obj.getErrorCarga() + "[afp]: Se debe ingresar un valor válido.";
                 obj.setErrorCarga(aux);
-            } else if (!campos[i].equals("")) {
-                obj.setMaeAfp( getAfp(campos[i]));
             }
-        } catch (Exception e) {
-            aux = obj.getErrorCarga() + "[afp]: valor no válido.";
-            obj.setErrorCarga(aux);
         }
         i++;
         //ccf
         // VALIDAR -- se dicen enteros pero no sé que me llegará aqui
         // es caja de compensación familiar??
-        try{
-            if (obj.getRegimen().equals(REGIMEN_CONTRIBUTIVO) && !campos[i].equals("")) {
-                obj.setMaeCajaCompensacion(getCcf(campos[i]));
-                if(obj.getMaeCajaCompensacion()== 0) {
-                    aux = obj.getErrorCarga() + "[ccf]: Se debe ingresar un valor válido cuando el regimen es Contributivo";
-                    obj.setErrorCarga(aux);
-                }
-            }else if (obj.getRegimen().equals(REGIMEN_CONTRIBUTIVO)) {
-                aux = obj.getErrorCarga() + "[ccf]: Se debe ingresar un valor cuando el regimen es Contributivo";
+        if (!campos[i].equals("")) {
+            obj.setMaeCajaCompensacion(getCcf(campos[i]));
+            if(obj.getMaeCajaCompensacion()== 0) {
+                aux = obj.getErrorCarga() + "[ccf]: Se debe ingresar un valor válido.";
                 obj.setErrorCarga(aux);
-            } else if (!campos[i].equals("")) {
-                obj.setMaeCajaCompensacion( getCcf(campos[i]));
             }
-        } catch (Exception e) {
-            aux = obj.getErrorCarga() + "[ccf]: valor no válido.";
-            obj.setErrorCarga(aux);
         }
         i++;
         //fecha_afiliacion_sgsss
@@ -1131,12 +1085,8 @@ public class CargaMasivaHilo extends Thread {
             case "S":
                 obj.setAutorizaEnvioSms(true);
                 break;
-            case "N":
-                obj.setAutorizaEnvioSms(false);
-                break;
             default:
-                aux = obj.getErrorCarga() + "[autoriza_envio_sms]: valor no válido.";
-                obj.setErrorCarga(aux);
+                obj.setAutorizaEnvioSms(false);
                 break;
         }
         i++;
@@ -1145,12 +1095,8 @@ public class CargaMasivaHilo extends Thread {
             case "S":
                 obj.setAutorizaEnvioEmail(true);
                 break;
-            case "N":
-                obj.setAutorizaEnvioEmail(false);
-                break;
             default:
-                aux = obj.getErrorCarga() + "[autoriza_envio_email]: valor no válido.";
-                obj.setErrorCarga(aux);
+                obj.setAutorizaEnvioEmail(false);
                 break;
         }
         i++;
@@ -1222,12 +1168,8 @@ public class CargaMasivaHilo extends Thread {
             case "S":
                 obj.setDiscapacidad(true);
                 break;
-            case "N":
-                obj.setDiscapacidad(false);
-                break;
             default:
-                aux = obj.getErrorCarga() + "[discapacidad]: valor no válido.";
-                obj.setErrorCarga(aux);
+                obj.setDiscapacidad(false);
                 break;
         }
         i++;
