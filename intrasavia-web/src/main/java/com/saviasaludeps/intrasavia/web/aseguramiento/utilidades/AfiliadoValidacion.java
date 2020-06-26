@@ -131,7 +131,7 @@ public class AfiliadoValidacion {
         errores = new ArrayList();
         addError(consultarAfiliadoExistenteEditar(objeto,objetoAnterior));
         // SE INCLUYE VALIDACIÓN AFILIADO CABEZA FAMILIA EXISTENTE
-        addError(consultarAfiliadoCabezaFamilia(objeto));
+        //addError(consultarAfiliadoCabezaFamilia(objeto));
         addError(validarAfiliadoExistenteDatosBasicosEditar(objeto, objetoAnterior));
         addError(validarEnvioSMS(objeto));
         addError(validarEnvioEmail(objeto));
