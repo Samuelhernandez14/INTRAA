@@ -918,7 +918,7 @@ public class AfiliadoValidacion {
             if (objeto.getTipoBeneficiario().equals(AfiliadosBean.TIPO_AFILIADO_BENEFICIARIO)) {
                 afiliadoResultado = getAfiliadoRemoto().consultar(objeto.getMaeTipoDocumentoCf(), objeto.getNumeroDocumentoCf());
                 if (afiliadoResultado != null && afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0
-                        && hashEstadosAfiliacion.get(objeto.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_ACTIVO)) {
+                        && hashEstadosAfiliacion.get(afiliadoResultado.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_ACTIVO)) {
                     //se encontró un afiliado
                     mensaje = "";
                 } else {
