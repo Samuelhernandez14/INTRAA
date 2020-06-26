@@ -137,8 +137,7 @@ public class NotificacionFacturaServicio {
                     for (CmSincronizacionEncabezado encabezado : listaEncabezados) {
                         encabezado.setEstado(1);
                         getCmSincronizacionEncabezadoRemoto().actualizar(encabezado);
-                        CmRadicado radicado = new CmRadicado();
-                        radicado = getCmRadicadoRemoto().consultar(encabezado.getCmRadicadosId().getId());
+                        CmRadicado radicado = getCmRadicadoRemoto().consultar(encabezado.getCmRadicadosId().getId());
                         listaRadicados.add(radicado);
 
                     }

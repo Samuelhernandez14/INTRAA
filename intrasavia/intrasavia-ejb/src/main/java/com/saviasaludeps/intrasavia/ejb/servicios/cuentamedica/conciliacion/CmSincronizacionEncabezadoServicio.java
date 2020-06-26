@@ -5,6 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmRadicado;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionEncabezado;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmRadicados;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmSincronizacionEncabezados;
@@ -89,28 +90,28 @@ public class CmSincronizacionEncabezadoServicio extends GenericoServicio impleme
         }
         return obj;
     }
-    
+
     @Override
     public List<CmSincronizacionEncabezado> consultarDetalles(int id) throws Exception {
         List<CmSincronizacionEncabezado> lista = new ArrayList();
-        
+
         try {
-            String query = "SELECT csr FROM CmSincronizacionEncabezados csr WHERE csr.cmRadicadosId='"+id+"' AND csr.estado='0'";
-            
+            String query = "SELECT csr FROM CmSincronizacionEncabezados csr WHERE csr.cmRadicadosId='" + id + "' AND csr.estado='0'";
+
             List<CmSincronizacionEncabezados> resultado = getEntityManager().createQuery(query.toString()).getResultList();
-            
-            for(CmSincronizacionEncabezados enca : resultado){
+
+            for (CmSincronizacionEncabezados enca : resultado) {
                 lista.add(castEntidadNegocio(enca));
             }
-            
+
         } catch (NoResultException e) {
             lista = new ArrayList();
         } catch (Exception e) {
             lista = new ArrayList();
-        }finally {
+        } finally {
             cerrarEntityManager();
         }
-        
+
         return lista;
     }
 
@@ -146,6 +147,7 @@ public class CmSincronizacionEncabezadoServicio extends GenericoServicio impleme
         encabezado.setUsuarioCrea(enca.getUsuarioCrea());
         encabezado.setFechaHoraCrea(enca.getFechaHoraCrea());
         encabezado.setTerminalCrea(enca.getTerminalCrea());
+        encabezado.setCmRadicadosId(new CmRadicado(enca.getCmRadicadosId().getId()));
         return encabezado;
     }
 
