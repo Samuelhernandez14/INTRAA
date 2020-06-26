@@ -81,6 +81,7 @@ public class NotificacionFacturaServicio {
             List<CmSincronizacionEncabezado> listaEncabezados = new ArrayList<>();
             List<CmSincronizacion> listaSincronizacion = new ArrayList<>();
             List<CmRadicado> listaRadicados = new ArrayList<>();
+            List<NotificacionFactura> listaNotificacion= null;
             SolicitudNotificacionFactura solicitud = null;
             DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss");
 
@@ -104,8 +105,13 @@ public class NotificacionFacturaServicio {
                                         detalleServicio.add(castCmSincronizacionDetalleToDetalleServicio(detalle));
                                     }
                                     notificacion.setDetalleServicio(detalleServicio);
+                                    if (listaNotificacion == null){
+                                        listaNotificacion = new ArrayList<>();
+                                    }
+                                    listaNotificacion.add(notificacion);
                                 }
                             }
+                            solicitud.setFacturas(listaNotificacion);
 
                         }
                     } catch (Exception ex) {
