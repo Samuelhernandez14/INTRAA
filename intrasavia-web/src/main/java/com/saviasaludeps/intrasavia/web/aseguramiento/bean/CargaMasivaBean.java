@@ -162,6 +162,7 @@ public class CargaMasivaBean extends Url {
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getCargaMasivaServicio().Accion(this);
+        this.objeto.setTipo(TIPO_ARCHIVO_AFILIADOS);
         RequestContext.getCurrentInstance().reset("frmCrearAdjunto:panelCrearAdjunto");
         RequestContext.getCurrentInstance().update("frmCrearAdjunto:panelCrearAdjunto");
         RequestContext.getCurrentInstance().execute("PF('dialogoCrearAdjunto').show()");
@@ -256,12 +257,19 @@ public class CargaMasivaBean extends Url {
     
     public void cargarAdjunto(FileUploadEvent event) throws IOException {
         try {
-            UploadedFile archivo = event.getFile();
-            this.objeto.setAdjuntoStream(archivo.getInputstream());
-            String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
-            //int indiceExtension = nombreAdjunto.lastIndexOf(".");
-            //String extension = nombreAdjunto.substring(indiceExtension, nombreAdjunto.length());
-            this.objeto.setNombre(nombreAdjunto);
+            if (this.objeto.getTipo() != 0 ) {
+                UploadedFile archivo = event.getFile();
+                this.objeto.setAdjuntoStream(archivo.getInputstream());
+                String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
+                //int indiceExtension = nombreAdjunto.lastIndexOf(".");
+                //String extension = nombreAdjunto.substring(indiceExtension, nombreAdjunto.length());
+                this.objeto.setNombre(nombreAdjunto);
+                // llamamos al guardar
+                this.guardar();
+            } else {
+                this.addError("Tipo Archivo: Este campo es obligatorio.");
+                procesoFinal();
+            }
         } catch (IOException ex) {
             Logger.getLogger(CargaMasivaBean.class.getName()).log(Level.SEVERE, null, ex);
         }
@@ -311,6 +319,8 @@ public class CargaMasivaBean extends Url {
             }else{
                 addError("No se encontraron datos para generar el archivo");
                 generarMensajes();
+                RequestContext.getCurrentInstance().reset("frmCrearAdjunto:panelCrearAdjunto");
+                RequestContext.getCurrentInstance().update("frmCrearAdjunto:panelCrearAdjunto");
             }
         } catch (Exception ex) {
             streamedContent2 = null;
@@ -331,6 +341,10 @@ public class CargaMasivaBean extends Url {
      */
     public void setListaDetalleCarga(List<AsegDetalleCarga> listaDetalleCarga) {
         this.listaDetalleCarga = listaDetalleCarga;
+    }
+    
+    public void cargarDato() {
+        
     }
 
 }
