@@ -965,28 +965,10 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //tipo_documento_aportante
         //VALIDAR- solo si el regimen es contributivo
-        if (obj.getRegimen().equals(REGIMEN_CONTRIBUTIVO) && !campos[i].equals("")) {
-            obj.setMaeTipoDocumentoAportante(getTipoDocumento(campos[i]));
-            if (obj.getMaeTipoDocumentoAportante()== 0) {
-                aux = obj.getErrorCarga() + "[tipo_documento_aportante]: Se debe ingresar un valor válido cuando el regimen es Contributivo";
-                obj.setErrorCarga(aux);
-            }
-        }else if (obj.getRegimen().equals(REGIMEN_CONTRIBUTIVO)) {
-            aux = obj.getErrorCarga() + "[tipo_documento_aportante]: Se debe ingresar un valor cuando el regimen es Contributivo";
-            obj.setErrorCarga(aux);
-        } else if (!campos[i].equals("")) {
-            obj.setMaeTipoDocumentoAportante(getTipoDocumento(campos[i]));
-        }
+        obj.setMaeTipoDocumentoAportante(getTipoDocumento(campos[i]));
         i++;
         //numero_documento_aportante
-        if (obj.getRegimen().equals(REGIMEN_CONTRIBUTIVO) && !campos[i].equals("")) {
-            obj.setNumeroDocumentoAportante(campos[i]);
-        }else if (obj.getRegimen().equals(REGIMEN_CONTRIBUTIVO)) {
-            aux = obj.getErrorCarga() + "[numero_documento_aportante]: Se debe ingresar un valor cuando el regimen es Contributivo";
-            obj.setErrorCarga(aux);
-        } else if (!campos[i].equals("")) {
-            obj.setNumeroDocumentoAportante(campos[i]);
-        }
+        obj.setNumeroDocumentoAportante(campos[i]);
         i++;
         //actividad_economica
         obj.setMaeActividadEconomica(getActividadEconomica(campos[i]));
@@ -1226,10 +1208,6 @@ public class CargaMasivaHilo extends Thread {
         }
         //modelo_liquidacion
         obj.setModeloLiquidacion(getModeloLiquidacion(campos[i]));
-        if (obj.getModeloLiquidacion().equals("")) {
-            aux = obj.getErrorCarga() + "[modelo_liquidacion]: valor no válido.";
-            obj.setErrorCarga(aux);
-        }
         i++;
         //estado_afiliacion
         obj.setMaeEstadoAfiliacion(getEstadoAfiliacion(campos[i]));
@@ -1420,10 +1398,16 @@ public class CargaMasivaHilo extends Thread {
     public String getTipoAfiliado(String valor) {
         String equivalente;
         switch (valor) {
+            case TIPO_AFILIADO_COTIZANTE:
+                equivalente = valor;
+                break;
             case TIPO_AFILIADO_BENEFICIARIO:
                 equivalente = valor;
                 break;
             case TIPO_AFILIADO_CABEZA_DE_HOGAR:
+                equivalente = valor;
+                break;
+            case TIPO_AFILIADO_ADICIONAL:
                 equivalente = valor;
                 break;
             default:
