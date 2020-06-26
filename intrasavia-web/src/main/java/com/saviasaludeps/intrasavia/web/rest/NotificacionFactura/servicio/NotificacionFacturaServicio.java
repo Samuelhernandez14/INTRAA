@@ -39,6 +39,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
 
 /**
@@ -80,6 +81,7 @@ public class NotificacionFacturaServicio {
             List<CmSincronizacionEncabezado> listaEncabezados = new ArrayList<>();
             List<CmSincronizacion> listaSincronizacion = new ArrayList<>();
             List<CmRadicado> listaRadicados = new ArrayList<>();
+            List<NotificacionFactura> listaNotificacion= null;
             SolicitudNotificacionFactura solicitud = null;
             DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss");
 
@@ -103,8 +105,13 @@ public class NotificacionFacturaServicio {
                                         detalleServicio.add(castCmSincronizacionDetalleToDetalleServicio(detalle));
                                     }
                                     notificacion.setDetalleServicio(detalleServicio);
+                                    if (listaNotificacion == null){
+                                        listaNotificacion = new ArrayList<>();
+                                    }
+                                    listaNotificacion.add(notificacion);
                                 }
                             }
+                            solicitud.setFacturas(listaNotificacion);
 
                         }
                     } catch (Exception ex) {
@@ -122,7 +129,7 @@ public class NotificacionFacturaServicio {
                     sincronizacion.setFechaHoraEnvio(new Date());
                     sincronizacion.setId(getCmSincronizacionRemoto().insertar(sincronizacion));
                     listaSincronizacion.add(sincronizacion);
-
+                 
                 }
                 RespuestaTokenIntersavia token = generarTokenExterno();
                 response = consumoPostGenerico("http://10.250.0.12:8080/intersavia-webservices/rest/financiera/conciliacionFactura", token, jsonEntrada);
@@ -142,6 +149,7 @@ public class NotificacionFacturaServicio {
                         cmSincronizacion.setJsonRespuesta(response.getEntity().toString());
                         cmSincronizacion.setCodigoRetorno(response.getStatus());
                         cmSincronizacion.setFechaHoraRespuesta(new Date());
+                        getCmSincronizacionRemoto().actualizar(cmSincronizacion);
 
                     }
                 }
@@ -223,12 +231,15 @@ public class NotificacionFacturaServicio {
             URL url = new URL(httpURL);
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
             conn.setDoOutput(true);
-            conn.setRequestProperty("Content-Type", "application/json");
+            //conn.setRequestProperty("Content-Type", "application/json");
+            conn.setRequestProperty("Content-Type", MediaType.APPLICATION_FORM_URLENCODED);
             conn.setRequestProperty("Connection", "Keep-Alive");
             conn.setRequestMethod("POST");
-            String jsonEntrada = gson.toJson(solicitud);
+            //String jsonEntrada = gson.toJson(solicitud);
+            String jsonEntrada = "username=" + solicitud.getUsername() + "&password=" + solicitud.getPassword() + "&grant_type=";
             InputStreamReader read;
             int len = jsonEntrada.length();
+            conn.setRequestProperty("Content-Length", Integer.toString(len));
             conn.connect();
             OutputStreamWriter outStr = new OutputStreamWriter(conn.getOutputStream());
             outStr.write(jsonEntrada, 0, len);
@@ -253,6 +264,7 @@ public class NotificacionFacturaServicio {
                     System.err.println("ERROR: Sin respuesta");
                 } else {
                     respuesta = respuestasToken;
+                    respuesta.setToken(respuesta.getAccess_token());
                 }
             }
         } catch (MalformedURLException ex) {
