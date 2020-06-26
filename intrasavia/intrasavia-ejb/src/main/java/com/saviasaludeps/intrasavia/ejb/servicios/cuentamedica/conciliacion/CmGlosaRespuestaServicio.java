@@ -455,7 +455,7 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
                 for(CmGlosaRespuestaDetalles glosaDetalle : glosaDetalles){
                     String strDocumento = glosaDetalle.getDocumento();
                     String strServicio = glosaDetalle.getCmDetallesId() != null? glosaDetalle.getCmDetallesId().getCodigoServicio() : "";
-                    BigDecimal dblValorFacturado = glosaDetalle.getCmDetallesId() != null? glosaDetalle.getCmDetallesId().getValorPagado() : new BigDecimal("0");
+                    BigDecimal dblValorFacturado = glosaDetalle.getCmDetallesId() != null? glosaDetalle.getCmDetallesId().getValorPendiente() : new BigDecimal("0");
                     BigDecimal dblValorPagado = glosaDetalle.getValorPagadoEps();
                     BigDecimal dblValorAceptado = glosaDetalle.getValorAceptadoIps();
                     BigDecimal dblValorPendiente = glosaDetalle.getValorPendiente();
