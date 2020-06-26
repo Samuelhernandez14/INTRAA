@@ -243,7 +243,8 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
                     if(conciliacion.getCmGlosaRespuestasList().size() > 0){
                         List<CmGlosaRespuestas> listaRespuestaGlosa = conciliacion.getCmGlosaRespuestasList();
                         for(CmGlosaRespuestas glosaRespuesta : listaRespuestaGlosa){
-                            CmFacturas factura = glosaRespuesta.getCmFacturasId();
+                            CmFacturas factura = new CmFacturas();
+                            factura = glosaRespuesta.getCmFacturasId();
                             int idFactura = factura.getId();
                             String institucion = factura.getIps() != null ? factura.getIps() : "";
                             Date fecha = factura.getFechaHoraCrea();
