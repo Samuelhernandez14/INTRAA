@@ -975,7 +975,8 @@ public class CargaMasivaHilo extends Thread {
             aux = obj.getErrorCarga() + "[tipo_cotizante]: Se debe ingresar un valor cuando el regimen es Contributivo";
             obj.setErrorCarga(aux);
         } else if (!campos[i].equals("")) {
-            obj.setTipoCotizante(getTipoAfiliadoCotizante(campos[i]));
+            aux = obj.getErrorCarga() + "[tipo_cotizante]: No se debe ingresar un valor cuando el regimen es Subsidiado";
+            obj.setErrorCarga(aux);
         }
         i++;
         //tipo_documento_aportante
