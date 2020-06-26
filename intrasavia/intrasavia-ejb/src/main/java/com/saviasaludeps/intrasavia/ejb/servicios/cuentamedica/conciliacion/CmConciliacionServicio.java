@@ -12,6 +12,7 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteCon
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmConciliaciones;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmFacturas;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosaRespuestaDetalles;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosaRespuestas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores;
@@ -253,15 +254,15 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
                             //BigDecimal valorAceptadoIps = conciliacion.getValorAceptadoIps();
                             int radicado = factura.getNumeroRadicado();
                             String numeroFactura = factura.getNumeroFacturado();
-                            String documento = factura.getCmDetallesList().size()>0 ? factura.getCmDetallesList().get(0).getDocumento() : "";
-                            BigDecimal valorFacturado = factura.getCmDetallesList().size()>0 ? factura.getCmDetallesList().get(0).getValorPagado() : new BigDecimal("0");
-                            BigDecimal valorGlosa = factura.getValorInicialGlosa();
+                            String documento = glosaRespuesta.getCmGlosaRespuestaDetallesList().size()>0 ? glosaRespuesta.getCmGlosaRespuestaDetallesList().get(0).getCmDetallesId().getDocumento() : "";
+                            BigDecimal valorFacturado = glosaRespuesta.getValorFacturado();
+                            BigDecimal valorGlosa = glosaRespuesta.getCmGlosaRespuestaDetallesList().size()>0 ? glosaRespuesta.getCmGlosaRespuestaDetallesList().get(0).getCmDetallesId().getValorPendienteActual() : new BigDecimal("0");;
                             String observacion = glosaRespuesta.getCmGlosaRespuestaDetallesList().size()>0 ? glosaRespuesta.getCmGlosaRespuestaDetallesList().get(0).getObservacion() : "";
-                            BigDecimal valorConciliado = conciliacion.getValor();
+                            BigDecimal valorConciliado = glosaRespuesta.getCmGlosaRespuestaDetallesList().size()>0 ? glosaRespuesta.getCmGlosaRespuestaDetallesList().get(0).getValorPagado() : new BigDecimal("0");
                             BigDecimal valorEps = glosaRespuesta.getVaorPagadoEps();
                             BigDecimal valorIps = glosaRespuesta.getValorAceptadoIps();
+                            String rangoFechas = "";
                             
-                            //Falta llenar los datos en el reporte y agregarlos a la lista de respuesta
                             ReporteConciliacion reporte = new ReporteConciliacion();
                             reporte.setId(idFactura);
                             reporte.setIntIdFactura(idFactura);
@@ -278,7 +279,7 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
                             reporte.setDblValorConsolidado(valorConciliado);
                             reporte.setDblValorAceptadoEPS(valorEps);
                             reporte.setDblValorAceptadoIPS(valorIps);
-                            //reporte.setStrRangoConciliacion();
+                            reporte.setStrRangoConciliacion(rangoFechas);
                             reporte.setIntNumeroActa(id);
                             listaReporteConciliacion.add(reporte);
                             
