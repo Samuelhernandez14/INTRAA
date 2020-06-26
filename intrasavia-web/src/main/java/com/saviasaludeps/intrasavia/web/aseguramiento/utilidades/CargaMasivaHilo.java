@@ -939,10 +939,6 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //parentesco_cotizante
         obj.setParentescoCotizante(getParentesco(campos[i]));
-        if (obj.getParentescoCotizante().equals("")) {
-            aux = obj.getErrorCarga() + "[parentesco_cotizante]: valor no válido.";
-            obj.setErrorCarga(aux);
-        }
         i++;
         //tipo_documento_cf
         obj.setMaeTipoDocumentoCf(getTipoDocumento(campos[i]));
@@ -969,10 +965,17 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //tipo_cotizante
         //obj.setTipoCotizante(campos[i]);
-        obj.setTipoCotizante(getTipoAfiliadoCotizante(campos[i]));
-        if (obj.getTipoCotizante().equals("")) {
-            aux = obj.getErrorCarga() + "[tipo_cotizante]: valor no válido.";
+        if (obj.getRegimen().equals(REGIMEN_CONTRIBUTIVO) && !campos[i].equals("")) {
+            obj.setTipoCotizante(getTipoAfiliadoCotizante(campos[i]));
+            if (obj.getTipoCotizante().equals("")) {
+                aux = obj.getErrorCarga() + "[tipo_cotizante]: Se debe ingresar un valor válido cuando el regimen es Contributivo";
+                obj.setErrorCarga(aux);
+            }
+        }else if (obj.getRegimen().equals(REGIMEN_CONTRIBUTIVO)) {
+            aux = obj.getErrorCarga() + "[tipo_cotizante]: Se debe ingresar un valor cuando el regimen es Contributivo";
             obj.setErrorCarga(aux);
+        } else if (!campos[i].equals("")) {
+            obj.setTipoCotizante(getTipoAfiliadoCotizante(campos[i]));
         }
         i++;
         //tipo_documento_aportante
