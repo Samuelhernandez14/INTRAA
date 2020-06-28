@@ -100,7 +100,7 @@ public class CmDetalles implements Serializable {
     private String nombreServicio;
     @Column(name = "radicado_glosa")
     private Integer radicadoGlosa;
-    @Size(max = 20)
+    @Size(max = 512)
     @Column(name = "motivo_glosa")
     private String motivoGlosa;
     // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
