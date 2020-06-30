@@ -184,7 +184,7 @@ public class NotificacionFacturaServicio {
         notificaccionFactura.setContrato(CONTRATO + detalle.getCodigoMunicipio());
         notificaccionFactura.setPeriodoPago(STRING_VACIO);
         notificaccionFactura.setRegimenAfiliado(encabezado.getRegimenInicial());
-        notificaccionFactura.setValorDocumento(encabezado.getValorDocumento().toString());
+        notificaccionFactura.setValorDocumento(encabezado.getValorDocumento().toString().replace(".", ","));
         notificaccionFactura.setNumeroDocumentoOrigen(encabezado.getValorDocumento().toString());
         notificaccionFactura.setCopago(STRING_CERO);
         notificaccionFactura.setCuotaModeradora(STRING_CERO);
@@ -205,7 +205,7 @@ public class NotificacionFacturaServicio {
         DetalleServicio detalleServicio = new DetalleServicio();
         detalleServicio.setMunicipio(detalle.getCodigoMunicipio());
         detalleServicio.setConceptoContable(detalle.getConceptoContable());
-        detalleServicio.setValorOperacion(detalle.getValorOperacion().toString());
+        detalleServicio.setValorOperacion(detalle.getValorOperacion().toString().replace(".", ","));
         return detalleServicio;
 
     }
