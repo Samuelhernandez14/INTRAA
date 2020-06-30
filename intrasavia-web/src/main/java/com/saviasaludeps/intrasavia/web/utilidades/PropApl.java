@@ -51,6 +51,11 @@ public class PropApl {
     public static final int RUTA_ASEGURAMIENTO = 25;
     public static final int RUTA_ASEGURAMIENTO_CARGA_MASIVA_AFILIADOS = 28;
     public static final int RUTA_ASEGURAMIENTO_CARGA_MASIVA_NOVEDADES = 29;
+    
+    public static final int WS_USUARIO_TOKEN_CONCILIACION_FACTURA = 30;
+    public static final int WS_CONTRASENA_TOKEN_CONCILIACION_FACTURA = 31;
+    public static final int RUTA_SERVICIO_TOKEN_CONCILIACION_FACTURA = 32;
+    public static final int RUTA_SERVICIO_CONCILIACION_FACTURA = 33;
 
     public PropApl() {
         try {
