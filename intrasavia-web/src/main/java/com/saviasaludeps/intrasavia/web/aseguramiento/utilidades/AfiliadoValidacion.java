@@ -34,6 +34,9 @@ public class AfiliadoValidacion {
     private HashMap<Integer, Maestro> hashCausaNovedad;
 
     private final Date fechaActual;
+    
+    public final static int TIPO_VALIDACION_APLICACION_WEB = 0;
+    public final static int TIPO_VALIDACION_CARGA_MASIVA = 1;
 
     public AfiliadoValidacion() {
         fechaActual = new Date();
@@ -100,15 +103,17 @@ public class AfiliadoValidacion {
         this.hashCausaNovedad = hashCausaNovedad;
     }
 
-    public void validarCreacion(AsegAfiliado objeto) {
+    public void validarCreacion(AsegAfiliado objeto, int tipoValidacion) {
         errores = new ArrayList();
         // SE INCLUYE VALIDACION AFILIADO EXISTENTE - CARGA MASIVA
         addError(consultarAfiliadoExistenteCrear(objeto));
         // SE INCLUYE VALIDACIÓN AFILIADO CABEZA FAMILIA EXISTENTE
-        addError(consultarAfiliadoCabezaFamilia(objeto));
+        //addError(consultarAfiliadoCabezaFamilia(objeto));
         addError(validarEnvioSMS(objeto));
         addError(validarEnvioEmail(objeto));
-        addError(validarFechaAfiliacionEPS(objeto));
+        if (tipoValidacion == TIPO_VALIDACION_APLICACION_WEB) {
+            addError(validarFechaAfiliacionEPS(objeto));
+        }
         addError(validarAfiliadoExistenteDatosBasicos(objeto));
         addError(validarDireccion(objeto));
         addError(validarEmailCorrecto(objeto));
@@ -127,7 +132,7 @@ public class AfiliadoValidacion {
         addError(validarGrupoPoblacional(objeto));
     }
 
-    public void validarEdicion(AsegAfiliado objeto, AsegAfiliado objetoAnterior) {
+    public void validarEdicion(AsegAfiliado objeto, AsegAfiliado objetoAnterior, int tipoValidacion) {
         errores = new ArrayList();
         addError(consultarAfiliadoExistenteEditar(objeto,objetoAnterior));
         // SE INCLUYE VALIDACIÓN AFILIADO CABEZA FAMILIA EXISTENTE

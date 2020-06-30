@@ -276,7 +276,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                 validacion.setHashTiposDocumento(bean.getHashTiposDocumento());
                 //2020-06-08 Se adiciona almacenamiento de objeto de traslado al objeto de afiliado.
                 bean.getObjeto().setAsegTraslado(bean.getObjetoTraslado());
-                validacion.validarCreacion(bean.getObjeto());
+                validacion.validarCreacion(bean.getObjeto(),AfiliadoValidacion.TIPO_VALIDACION_APLICACION_WEB);
                 bean.addErrores(validacion.getErrores());
 
                 // validamos el vector de errores asi como lo preguntamos al inicio
@@ -417,7 +417,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             validacion.setHashGrupoPoblacional(bean.getHashGrupoPoblacional());
             validacion.setHashOrigenAfiliado(bean.getHashOrigenAfiliado());
             validacion.setHashTiposDocumento(bean.getHashTiposDocumento());
-            validacion.validarEdicion(bean.getObjeto(), bean.getObjetoAnterior());
+            validacion.validarEdicion(bean.getObjeto(), bean.getObjetoAnterior(),AfiliadoValidacion.TIPO_VALIDACION_APLICACION_WEB);
             bean.addErrores(validacion.getErrores());
 
             // validamos el vector de errores asi como lo preguntamos al inicio

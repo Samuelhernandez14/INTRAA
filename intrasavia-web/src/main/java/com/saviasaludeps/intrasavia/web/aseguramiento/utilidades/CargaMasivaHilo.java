@@ -212,7 +212,7 @@ public class CargaMasivaHilo extends Thread {
                 // validamos si el registro en la lista, no contiene errores
                 if (objeto.getErrorCarga().equals("")) {
                     //ejecutamos validaciones de negocio
-                    validacion.validarCreacion(objeto);
+                    validacion.validarCreacion(objeto,AfiliadoValidacion.TIPO_VALIDACION_CARGA_MASIVA);
                     if (validacion.isError()) {
                         throw new Exception(validacion.getErroresStr());
                     }
@@ -306,7 +306,7 @@ public class CargaMasivaHilo extends Thread {
                         throw new Exception("Error consultando el afiliado a editar.");
                     }
                     //ejecutamos validaciones de negocio
-                    validacion.validarEdicion(objeto,objetoAnterior);
+                    validacion.validarEdicion(objeto,objetoAnterior, AfiliadoValidacion.TIPO_VALIDACION_CARGA_MASIVA);
                     if (validacion.isError()) {
                         throw new Exception(validacion.getErroresStr());
                     }
