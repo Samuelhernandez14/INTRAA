@@ -24,6 +24,7 @@ import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.SolicitudTo
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.DetalleServicio;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.NotificacionFactura;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.SincronizacionNotificacionFactura;
+import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -51,6 +52,8 @@ public class NotificacionFacturaServicio {
     public static final String CONTRATO = "000105";
     public static final String STRING_VACIO = "";
     public static final String STRING_CERO = "0";
+    public static final String TIPO_TRANSACCION = "3";
+    PropApl propiedades = new PropApl();
 
     private CmSincronizacionEncabezadoRemoto getCmSincronizacionEncabezadoRemoto() throws Exception {
         return (CmSincronizacionEncabezadoRemoto) RemotoEJB.getEJBRemoto("CmSincronizacionEncabezadoServicio", CmSincronizacionEncabezadoRemoto.class.getName());
@@ -81,7 +84,7 @@ public class NotificacionFacturaServicio {
             List<CmSincronizacionEncabezado> listaEncabezados = new ArrayList<>();
             List<CmSincronizacion> listaSincronizacion = new ArrayList<>();
             List<CmRadicado> listaRadicados = new ArrayList<>();
-            List<NotificacionFactura> listaNotificacion= null;
+            List<NotificacionFactura> listaNotificacion = null;
             SolicitudNotificacionFactura solicitud = null;
             DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss");
 
@@ -105,7 +108,7 @@ public class NotificacionFacturaServicio {
                                         detalleServicio.add(castCmSincronizacionDetalleToDetalleServicio(detalle));
                                     }
                                     notificacion.setDetalleServicio(detalleServicio);
-                                    if (listaNotificacion == null){
+                                    if (listaNotificacion == null) {
                                         listaNotificacion = new ArrayList<>();
                                     }
                                     listaNotificacion.add(notificacion);
@@ -129,10 +132,11 @@ public class NotificacionFacturaServicio {
                     sincronizacion.setFechaHoraEnvio(new Date());
                     sincronizacion.setId(getCmSincronizacionRemoto().insertar(sincronizacion));
                     listaSincronizacion.add(sincronizacion);
-                 
+
                 }
                 RespuestaTokenIntersavia token = generarTokenExterno();
-                response = consumoPostGenerico("http://10.250.0.12:8080/intersavia-webservices/rest/financiera/conciliacionFactura", token, jsonEntrada);
+                String rutaServicio = propiedades.get(PropApl.RUTA_SERVICIO_CONCILIACION_FACTURA);
+                response = consumoPostGenerico(rutaServicio, token, jsonEntrada);
                 if (response != null && response.getStatus() == 200) {
                     for (CmSincronizacionEncabezado encabezado : listaEncabezados) {
                         encabezado.setEstado(1);
@@ -152,10 +156,10 @@ public class NotificacionFacturaServicio {
 
                     }
                 }
-                
+
                 for (CmRadicado radicado : listaRadicados) {
                     List<CmSincronizacionEncabezado> encabezado = getCmSincronizacionEncabezadoRemoto().consultarDetalles(radicado.getId());
-                    if (encabezado.isEmpty()){
+                    if (encabezado.isEmpty()) {
                         radicado.setEstado_radicado(Boolean.TRUE);
                         getCmRadicadoRemoto().actualizar(radicado);
                     }
@@ -179,8 +183,8 @@ public class NotificacionFacturaServicio {
         notificaccionFactura.setNumeroRadicado(encabezado.getNumeroRadicado());
         notificaccionFactura.setContrato(CONTRATO + detalle.getCodigoMunicipio());
         notificaccionFactura.setPeriodoPago(STRING_VACIO);
-        notificaccionFactura.setRegimenAfiliado(encabezado.getRegimen());
-        notificaccionFactura.setValorDocumento(encabezado.getValorDocumento().toString());
+        notificaccionFactura.setRegimenAfiliado(encabezado.getRegimenInicial());
+        notificaccionFactura.setValorDocumento(encabezado.getValorDocumento().toString().replace(".", ","));
         notificaccionFactura.setNumeroDocumentoOrigen(encabezado.getValorDocumento().toString());
         notificaccionFactura.setCopago(STRING_CERO);
         notificaccionFactura.setCuotaModeradora(STRING_CERO);
@@ -191,6 +195,7 @@ public class NotificacionFacturaServicio {
         notificaccionFactura.setFechaRadicacion(dateFormat.format(encabezado.getFechaHoraCrea()));
         notificaccionFactura.setFechaProceso(dateFormat.format(encabezado.getFechaHoraProceso()));
         notificaccionFactura.setDocumentoAnticipo(STRING_CERO);
+        notificaccionFactura.setTipoTransaccion(TIPO_TRANSACCION);
         return notificaccionFactura;
 
     }
@@ -200,7 +205,7 @@ public class NotificacionFacturaServicio {
         DetalleServicio detalleServicio = new DetalleServicio();
         detalleServicio.setMunicipio(detalle.getCodigoMunicipio());
         detalleServicio.setConceptoContable(detalle.getConceptoContable());
-        detalleServicio.setValorOperacion(detalle.getValorOperacion().toString());
+        detalleServicio.setValorOperacion(detalle.getValorOperacion().toString().replace(".", ","));
         return detalleServicio;
 
     }
@@ -208,10 +213,13 @@ public class NotificacionFacturaServicio {
     private RespuestaTokenIntersavia generarTokenExterno() throws Exception {
         RespuestaTokenIntersavia token;
         SolicitudToken solicitudToken = new SolicitudToken();
-        solicitudToken.setUsername("prueba");
-        solicitudToken.setPassword("prueba");
+        String usuario = propiedades.get(PropApl.WS_USUARIO_TOKEN_CONCILIACION_FACTURA);
+        String contrasena = propiedades.get(PropApl.WS_CONTRASENA_TOKEN_CONCILIACION_FACTURA);
+        String urlToken = propiedades.get(PropApl.RUTA_SERVICIO_TOKEN_CONCILIACION_FACTURA);
+        solicitudToken.setUsername(usuario);
+        solicitudToken.setPassword(contrasena);
         token = consumoToken(
-                "http://10.250.0.12:8080/intersavia-webservices/rest/token/generacion",
+                urlToken,
                 solicitudToken
         );
         return token;

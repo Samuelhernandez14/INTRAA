@@ -139,5 +139,16 @@ public class CmSincronizacionEncabezado extends Auditoria {
     public void setCmRadicadosId(CmRadicado cmRadicadosId) {
         this.cmRadicadosId = cmRadicadosId;
     }
-    
+
+    public String getRegimenInicial() {
+        switch (regimen) {
+            case "SUBSIDIADO":
+                return "S";
+            case "CONTRIBUTIVO":
+                return "C";
+            default:
+                return "";
+        }
+    }
+
 }
