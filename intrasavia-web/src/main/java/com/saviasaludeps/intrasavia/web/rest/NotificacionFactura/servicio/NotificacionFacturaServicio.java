@@ -52,6 +52,7 @@ public class NotificacionFacturaServicio {
     public static final String CONTRATO = "000105";
     public static final String STRING_VACIO = "";
     public static final String STRING_CERO = "0";
+    public static final String TIPO_TRANSACCION = "3";
     PropApl propiedades = new PropApl();
 
     private CmSincronizacionEncabezadoRemoto getCmSincronizacionEncabezadoRemoto() throws Exception {
@@ -182,7 +183,7 @@ public class NotificacionFacturaServicio {
         notificaccionFactura.setNumeroRadicado(encabezado.getNumeroRadicado());
         notificaccionFactura.setContrato(CONTRATO + detalle.getCodigoMunicipio());
         notificaccionFactura.setPeriodoPago(STRING_VACIO);
-        notificaccionFactura.setRegimenAfiliado(encabezado.getRegimen());
+        notificaccionFactura.setRegimenAfiliado(encabezado.getRegimenInicial());
         notificaccionFactura.setValorDocumento(encabezado.getValorDocumento().toString());
         notificaccionFactura.setNumeroDocumentoOrigen(encabezado.getValorDocumento().toString());
         notificaccionFactura.setCopago(STRING_CERO);
@@ -194,6 +195,7 @@ public class NotificacionFacturaServicio {
         notificaccionFactura.setFechaRadicacion(dateFormat.format(encabezado.getFechaHoraCrea()));
         notificaccionFactura.setFechaProceso(dateFormat.format(encabezado.getFechaHoraProceso()));
         notificaccionFactura.setDocumentoAnticipo(STRING_CERO);
+        notificaccionFactura.setTipoTransaccion(TIPO_TRANSACCION);
         return notificaccionFactura;
 
     }
