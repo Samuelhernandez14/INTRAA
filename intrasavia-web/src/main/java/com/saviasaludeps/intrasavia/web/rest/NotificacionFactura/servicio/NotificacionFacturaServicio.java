@@ -121,7 +121,7 @@ public class NotificacionFacturaServicio {
 
                     }
                 }
-                String jsonEntrada = gson.toJson(solicitud);
+                String jsonEntrada = gson.toJson(solicitud.getFacturas());
                 for (SincronizacionNotificacionFactura sincronizacionNotificacionFactura : listSincronizacionNotificacionFactura) {
                     CmSincronizacion sincronizacion = new CmSincronizacion();
                     sincronizacion.setCmGlosaRespuesta(new CmGlosaRespuesta(sincronizacionNotificacionFactura.getGlosaRespuestaId()));
