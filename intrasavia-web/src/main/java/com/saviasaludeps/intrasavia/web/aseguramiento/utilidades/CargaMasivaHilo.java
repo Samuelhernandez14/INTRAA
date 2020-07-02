@@ -1284,7 +1284,7 @@ public class CargaMasivaHilo extends Thread {
         Integer valor;
         try{
             valor = Integer.valueOf(campo);
-            resultado = this.hashOrigenAfiliado.get(campo).getId();
+            resultado = this.hashOrigenAfiliado.get(valor).getId();
         }catch (Exception e) {
             
         }
