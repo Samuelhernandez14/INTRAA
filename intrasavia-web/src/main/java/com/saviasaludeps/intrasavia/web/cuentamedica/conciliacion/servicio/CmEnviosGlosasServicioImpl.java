@@ -174,7 +174,7 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
                     listSincronizacionDetalle = new ArrayList<>();
                     cmSincronizacionEncabezado.setEstado(0);
                     cmSincronizacionEncabezado.setProveedorNit(cmGlosaRespuesta.getCmFactura().getNit());
-                    cmSincronizacionEncabezado.setNumeroDocumento("" + cmGlosaRespuesta.getCmFactura().getId());
+                    cmSincronizacionEncabezado.setNumeroDocumento("" + cmGlosaRespuesta.getCmFactura().getNumeroFacturado());
                     cmSincronizacionEncabezado.setNumeroRadicado("" + cmGlosaRespuesta.getCmFactura().getNumeroRadicado());
                     cmSincronizacionEncabezado.setRegimen(cmGlosaRespuesta.getCmFactura().getRegimen());
                     cmSincronizacionEncabezado.setFechaHoraDocumento(cmGlosaRespuesta.getCmFactura().getFechaRadicacion());
