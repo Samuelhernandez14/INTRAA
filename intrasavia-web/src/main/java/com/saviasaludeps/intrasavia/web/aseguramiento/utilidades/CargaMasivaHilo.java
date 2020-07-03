@@ -1038,10 +1038,10 @@ public class CargaMasivaHilo extends Thread {
         //direccion_residencia
         if (campos[i] != null && !campos[i].equals("")) {
             obj.setDireccionResidencia(campos[i]);
-        } else {
+        }/* else {
             aux = obj.getErrorCarga() + "[direccion_residencia]: valor obligatorio.";
             obj.setErrorCarga(aux);
-        }
+        }*/
         i++;
         //barrio
         obj.setBarrio(campos[i]);
@@ -1054,10 +1054,14 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //telefono_fijo
-        obj.setTelefonoFijo(campos[i]);
+        if (campos[i] != null && !campos[i].equals("")) {
+            obj.setTelefonoFijo(campos[i]);
+        }
         i++;
         //telefono_movil
-        obj.setTelefonoMovil(campos[i]);
+        if (campos[i] != null && !campos[i].equals("")) {
+            obj.setTelefonoMovil(campos[i]);
+        }
         i++;
         //email
         obj.setEmail(campos[i]);

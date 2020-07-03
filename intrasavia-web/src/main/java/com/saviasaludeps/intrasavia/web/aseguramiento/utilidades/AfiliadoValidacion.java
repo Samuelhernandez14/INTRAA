@@ -141,13 +141,15 @@ public class AfiliadoValidacion {
             addError(validarFechaExpedicionCedulaCiudadania(objeto));
             addError(validarFechaExpedicionCedulaCiudadFechaNac(objeto));
             addError(validarTipoDocumentoEdad(objeto));
+            addError(validarIngresoCelularTelefono(objeto));
+            addError(validarDireccion(objeto));
+            addError(validarEnvioSMS(objeto));
         }
         if (tipoValidacion == TIPO_VALIDACION_CARGA_MASIVA) {
             addError(consultarAfiliadoExistenteCargaMasiva(objeto,objetoAnterior));
             addError(validarAfiliadoExistenteDatosBasicosCargaMasiva(objeto, objetoAnterior));
         }
         //addError(consultarAfiliadoCabezaFamilia(objeto));
-        addError(validarEnvioSMS(objeto));
         addError(validarEnvioEmail(objeto));
         addError(validarOrigenAfiliadoCausaNovedad(objeto));
         addError(validarRegimenEstadoAfiliacion(objeto));
@@ -155,7 +157,6 @@ public class AfiliadoValidacion {
         addError(validarCambioRegimenAfiliado(objeto, objetoAnterior));
         addError(validarCambioEstadoAfiliado(objeto, objetoAnterior));
         addError(validarDiscapacidadTemporal(objeto));
-        addError(validarDireccion(objeto));
         addError(validarEmailCorrecto(objeto));
         addError(validarMunicipioAfiliacion(objeto));
         addError(validarMunicipioResidencia(objeto));
@@ -163,7 +164,6 @@ public class AfiliadoValidacion {
         addError(validarTipoAfiliadoBeneficiario(objeto));
         addError(validarOrigenAfiliadoNacimiento(objeto));
         addError(validarOrigenAfiliadoFechaNacimiento(objeto));
-        addError(validarIngresoCelularTelefono(objeto));
         addError(validarFechaAfiliacionFechaIngreso(objeto));
         /*addError(validarFechaNacimientoNoMayorAnio(objeto));*/
         addError(validarPuntajeSisben(objeto));
