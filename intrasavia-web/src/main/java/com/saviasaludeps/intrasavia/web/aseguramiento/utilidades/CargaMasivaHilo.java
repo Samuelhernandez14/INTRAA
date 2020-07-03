@@ -632,6 +632,7 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //afiliacion_ubicaciones
         obj.setAfiliacionUbicacion(obtenerUbicacion(campos[i]));
+        obj.setResidenciaUbicacion(obj.getAfiliacionUbicacion());
         if (obj.getAfiliacionUbicacion() == null) {
             aux = obj.getErrorCarga() + "[afiliacion_ubicaciones]: valor no válido.";
             obj.setErrorCarga(aux);
