@@ -185,7 +185,7 @@ public class NotificacionFacturaServicio {
         notificaccionFactura.setPeriodoPago(STRING_VACIO);
         notificaccionFactura.setRegimenAfiliado(encabezado.getRegimenInicial());
         notificaccionFactura.setValorDocumento(encabezado.getValorDocumento().toString().replace(".", ","));
-        notificaccionFactura.setNumeroDocumentoOrigen(encabezado.getValorDocumento().toString());
+        notificaccionFactura.setNumeroDocumentoOrigen(encabezado.getNumeroDocumento());
         notificaccionFactura.setCopago(STRING_CERO);
         notificaccionFactura.setCuotaModeradora(STRING_CERO);
         notificaccionFactura.setDescuento(STRING_CERO);
