@@ -71,7 +71,7 @@ public class FechaContratoBean extends Url{
             crearLog(getObjeto().toString());
             switch (getAccion()) {
                 case Url.ACCION_EDITAR:
-                    RequestContext.getCurrentInstance().update("frmTecnologias");
+                    RequestContext.getCurrentInstance().update("frmfecha");
                     break;
             }
 
