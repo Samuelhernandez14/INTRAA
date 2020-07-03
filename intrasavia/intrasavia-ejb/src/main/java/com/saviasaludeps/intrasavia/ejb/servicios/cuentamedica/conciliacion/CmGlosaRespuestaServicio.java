@@ -395,14 +395,16 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
         obj.setId(per.getId());
         obj.setEstadoSincronizacion(per.getEstadoSincronizacion());
         if (per.getCmFacturasId() != null) {
-            obj.setCmFactura(new CmFactura(per.getCmFacturasId().getId(),
+            CmFactura factura = new CmFactura(per.getCmFacturasId().getId(),
                     per.getCmFacturasId().getEstadoFactura(),
                     per.getCmFacturasId().getNumeroRadicado(),
                     per.getCmFacturasId().getNit(),
                     per.getCmFacturasId().getIps(),
                     per.getCmFacturasId().getRegimen(),
                     per.getCmFacturasId().getFechaRadicacion(),
-                    per.getCmFacturasId().getFechaPrestacion()));
+                    per.getCmFacturasId().getFechaPrestacion());
+            factura.setNumeroFacturado(per.getCmFacturasId().getNumeroFacturado());
+            obj.setCmFactura(factura);
 
             for (CmGlosaRespuestaDetalles glosaDetalles : per.getCmGlosaRespuestaDetallesList()) {
 
