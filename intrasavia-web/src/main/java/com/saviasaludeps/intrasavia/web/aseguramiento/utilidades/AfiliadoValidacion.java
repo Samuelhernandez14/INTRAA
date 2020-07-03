@@ -34,6 +34,9 @@ public class AfiliadoValidacion {
     private HashMap<Integer, Maestro> hashCausaNovedad;
 
     private final Date fechaActual;
+    
+    public final static int TIPO_VALIDACION_APLICACION_WEB = 0;
+    public final static int TIPO_VALIDACION_CARGA_MASIVA = 1;
 
     public AfiliadoValidacion() {
         fechaActual = new Date();
@@ -100,15 +103,20 @@ public class AfiliadoValidacion {
         this.hashCausaNovedad = hashCausaNovedad;
     }
 
-    public void validarCreacion(AsegAfiliado objeto) {
+    public void validarCreacion(AsegAfiliado objeto, int tipoValidacion) {
         errores = new ArrayList();
         // SE INCLUYE VALIDACION AFILIADO EXISTENTE - CARGA MASIVA
         addError(consultarAfiliadoExistenteCrear(objeto));
         // SE INCLUYE VALIDACIÓN AFILIADO CABEZA FAMILIA EXISTENTE
-        addError(consultarAfiliadoCabezaFamilia(objeto));
+        //addError(consultarAfiliadoCabezaFamilia(objeto));
         addError(validarEnvioSMS(objeto));
         addError(validarEnvioEmail(objeto));
-        addError(validarFechaAfiliacionEPS(objeto));
+        if (tipoValidacion == TIPO_VALIDACION_APLICACION_WEB) {
+            addError(validarFechaAfiliacionEPS(objeto));
+            addError(validarFechaExpedicionCedulaCiudadania(objeto));
+            addError(validarFechaExpedicionCedulaCiudadFechaNac(objeto));
+            addError(validarTipoDocumentoEdad(objeto));
+        }
         addError(validarAfiliadoExistenteDatosBasicos(objeto));
         addError(validarDireccion(objeto));
         addError(validarEmailCorrecto(objeto));
@@ -116,23 +124,29 @@ public class AfiliadoValidacion {
         addError(validarTipoAfiliadoBeneficiario(objeto));
         addError(validarOrigenAfiliadoNacimiento(objeto));
         addError(validarOrigenAfiliadoFechaNacimiento(objeto));
-        addError(validarFechaExpedicionCedulaCiudadania(objeto));
         addError(validarRegistroBDUA(objeto, objeto.getAsegTraslado()));
         addError(validarIngresoCelularTelefono(objeto));
         addError(validarFechaAfiliacionFechaIngreso(objeto));
-        addError(validarTipoDocumentoEdad(objeto));
-        addError(validarFechaExpedicionCedulaCiudadFechaNac(objeto));
         addError(validarFechaNacimientoNoMayorAnio(objeto));
         addError(validarPuntajeSisben(objeto));
         addError(validarGrupoPoblacional(objeto));
     }
 
-    public void validarEdicion(AsegAfiliado objeto, AsegAfiliado objetoAnterior) {
+    public void validarEdicion(AsegAfiliado objeto, AsegAfiliado objetoAnterior, int tipoValidacion) {
         errores = new ArrayList();
-        addError(consultarAfiliadoExistenteEditar(objeto,objetoAnterior));
-        // SE INCLUYE VALIDACIÓN AFILIADO CABEZA FAMILIA EXISTENTE
+        
+        if (tipoValidacion == TIPO_VALIDACION_APLICACION_WEB) {
+            addError(consultarAfiliadoExistenteEditar(objeto,objetoAnterior));
+            addError(validarAfiliadoExistenteDatosBasicosEditar(objeto, objetoAnterior));
+            addError(validarFechaExpedicionCedulaCiudadania(objeto));
+            addError(validarFechaExpedicionCedulaCiudadFechaNac(objeto));
+            addError(validarTipoDocumentoEdad(objeto));
+        }
+        if (tipoValidacion == TIPO_VALIDACION_CARGA_MASIVA) {
+            addError(consultarAfiliadoExistenteCargaMasiva(objeto,objetoAnterior));
+            addError(validarAfiliadoExistenteDatosBasicosCargaMasiva(objeto, objetoAnterior));
+        }
         //addError(consultarAfiliadoCabezaFamilia(objeto));
-        addError(validarAfiliadoExistenteDatosBasicosEditar(objeto, objetoAnterior));
         addError(validarEnvioSMS(objeto));
         addError(validarEnvioEmail(objeto));
         addError(validarOrigenAfiliadoCausaNovedad(objeto));
@@ -149,11 +163,8 @@ public class AfiliadoValidacion {
         addError(validarTipoAfiliadoBeneficiario(objeto));
         addError(validarOrigenAfiliadoNacimiento(objeto));
         addError(validarOrigenAfiliadoFechaNacimiento(objeto));
-        addError(validarFechaExpedicionCedulaCiudadania(objeto));
         addError(validarIngresoCelularTelefono(objeto));
         addError(validarFechaAfiliacionFechaIngreso(objeto));
-        addError(validarTipoDocumentoEdad(objeto));
-        addError(validarFechaExpedicionCedulaCiudadFechaNac(objeto));
         /*addError(validarFechaNacimientoNoMayorAnio(objeto));*/
         addError(validarPuntajeSisben(objeto));
         addError(validarGrupoPoblacional(objeto));
@@ -906,7 +917,7 @@ public class AfiliadoValidacion {
                 }
             }
         } catch (Exception ex) {
-            mensaje = "Ocurrió un error consultando afliado Existente. Mensaje: " + ex.getMessage();
+            mensaje = "Ocurrió un error consultando afliado Existente por Datos Básicos. Mensaje: " + ex.getMessage();
         }
         return mensaje;
     }
@@ -1009,6 +1020,57 @@ public class AfiliadoValidacion {
         if (msj != null && !msj.trim().equals("")) {
             errores.add(msj);
         }
+    }
+
+    private String consultarAfiliadoExistenteCargaMasiva(AsegAfiliado objeto, AsegAfiliado objetoAnterior) {
+        String mensaje = "";
+        AsegAfiliado afiliadoResultado = null;
+        try {
+            if (objeto.getMaeTipoDocumento() != objetoAnterior.getMaeTipoDocumento()
+                    || !objeto.getNumeroDocumento().equals(objetoAnterior.getNumeroDocumento())) {
+                afiliadoResultado = getAfiliadoRemoto().consultar(objeto.getMaeTipoDocumento(), objeto.getNumeroDocumento());
+                if (afiliadoResultado != null
+                        && afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0
+                        && ( hashEstadosAfiliacion.get(afiliadoResultado.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_ACTIVO) ||
+                             hashEstadosAfiliacion.get(afiliadoResultado.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_PENDIENTE_SOPORTE) ||
+                             hashEstadosAfiliacion.get(afiliadoResultado.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_INACTIVO))
+                    ) {
+                    mensaje = "Existe un afiliado registrado con los datos Tipo Documento y Número Documento ingresados";
+                } else {
+                    mensaje = "";
+                }
+            }
+        } catch (Exception ex) {
+            mensaje = "Ocurrió un error consultando afliado Existente. Mensaje: " + ex.getMessage();
+        }
+        return mensaje;
+    }
+
+    private String validarAfiliadoExistenteDatosBasicosCargaMasiva(AsegAfiliado objeto, AsegAfiliado objetoAnterior) {
+        String mensaje = "";
+        AsegAfiliado afiliadoConsulta;
+        try {
+            //validamos que sus datos básicos hayan cambiado para ejecutar la consulta
+            if (!objeto.getPrimerApellido().equals(objetoAnterior.getPrimerApellido())
+                    || !objeto.getPrimerNombre().equals(objetoAnterior.getPrimerNombre())
+                    || !(objeto.getFechaNacimiento().compareTo(objetoAnterior.getFechaNacimiento()) == 0)) {
+                afiliadoConsulta = getAfiliadoRemoto().consultar(objeto.getPrimerApellido(), objeto.getPrimerNombre(), objeto.getFechaNacimiento());
+                if (afiliadoConsulta != null
+                        && afiliadoConsulta.getId() != null
+                        && afiliadoConsulta.getId().compareTo(objeto.getId()) != 0
+                        && ( hashEstadosAfiliacion.get(afiliadoConsulta.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_ACTIVO) ||
+                             hashEstadosAfiliacion.get(afiliadoConsulta.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_PENDIENTE_SOPORTE) ||
+                             hashEstadosAfiliacion.get(afiliadoConsulta.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_INACTIVO))
+                        ) {
+                    mensaje = "Existe un afiliado registrado con los datos ingresados: Primer Apellido, Primer Nombre, Fecha de Nacimiento";
+                } else {
+                    mensaje = "";
+                }
+            }
+        } catch (Exception ex) {
+            mensaje = "Ocurrió un error consultando afliado Existente por Datos Básicos. Mensaje: " + ex.getMessage();
+        }
+        return mensaje;
     }
 
 }

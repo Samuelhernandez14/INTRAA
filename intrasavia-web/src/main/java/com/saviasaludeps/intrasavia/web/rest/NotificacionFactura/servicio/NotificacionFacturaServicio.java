@@ -121,7 +121,7 @@ public class NotificacionFacturaServicio {
 
                     }
                 }
-                String jsonEntrada = gson.toJson(solicitud);
+                String jsonEntrada = gson.toJson(solicitud.getFacturas());
                 for (SincronizacionNotificacionFactura sincronizacionNotificacionFactura : listSincronizacionNotificacionFactura) {
                     CmSincronizacion sincronizacion = new CmSincronizacion();
                     sincronizacion.setCmGlosaRespuesta(new CmGlosaRespuesta(sincronizacionNotificacionFactura.getGlosaRespuestaId()));
@@ -185,7 +185,7 @@ public class NotificacionFacturaServicio {
         notificaccionFactura.setPeriodoPago(STRING_VACIO);
         notificaccionFactura.setRegimenAfiliado(encabezado.getRegimenInicial());
         notificaccionFactura.setValorDocumento(encabezado.getValorDocumento().toString().replace(".", ","));
-        notificaccionFactura.setNumeroDocumentoOrigen(encabezado.getValorDocumento().toString());
+        notificaccionFactura.setNumeroDocumentoOrigen(encabezado.getNumeroDocumento());
         notificaccionFactura.setCopago(STRING_CERO);
         notificaccionFactura.setCuotaModeradora(STRING_CERO);
         notificaccionFactura.setDescuento(STRING_CERO);

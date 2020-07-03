@@ -14,7 +14,7 @@ import java.util.List;
  *
  * @author jyperez
  */
-public class AsegAfiliado extends Auditoria {
+public class AsegAfiliado extends Auditoria implements  Cloneable {
 
     public static final int MAE_ESTADO_AFILIACION__ID_ACTIVO = 134;
     private Integer id;
@@ -881,5 +881,10 @@ public class AsegAfiliado extends Auditoria {
     public void setRegistroArchivo(String registroArchivo) {
         this.registroArchivo = registroArchivo;
     }
+    
+    @Override
+    public Object clone()throws CloneNotSupportedException{  
+	return (AsegAfiliado)super.clone();  
+   }
 
 }

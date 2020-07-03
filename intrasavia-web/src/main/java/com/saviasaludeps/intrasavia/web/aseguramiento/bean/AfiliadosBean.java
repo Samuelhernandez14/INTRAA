@@ -509,8 +509,13 @@ public class AfiliadosBean extends Url {
         this.setConsultarResidencia(true);
         getAfiliadosServicio().Accion(this);
         marcarBeneficiario();
-        //20202-06-04 copiamos el objeto de edición en un objeto anterior
-        this.objetoAnterior = this.objeto;
+        try {
+            //20202-06-04 copiamos el objeto de edición en un objeto anterior
+            //this.objetoAnterior = this.objeto;
+            objetoAnterior = (AsegAfiliado) objeto.clone();
+        } catch (CloneNotSupportedException ex) {
+            this.objetoAnterior = this.objeto;
+        }
         //this.prestadorSedeConsulta = objeto.getPrimariaPrestadorSede(); OK
         this.setAfiliadoExistente(false);
         this.setAfiliadoCFExistente(false);

@@ -112,7 +112,7 @@ public class CargaMasivaHilo extends Thread {
     private HashMap<String, Maestro> hashValorTipoDocumento;
     private HashMap<String, Maestro> hashValorEstadoAfiliacion;
     private HashMap<Integer, Maestro> hashEstadoAfiliacion;
-    private HashMap<String, Maestro> hashValorOrigenAfiliado;
+    private HashMap<Integer, Maestro> hashOrigenAfiliado;
     private HashMap<String, Maestro> hashValorGrupoPoblacional;
     private HashMap<String, Maestro> hashValorActividadEconomica;
     private HashMap<Integer, Maestro> hashCausaNovedadActivacion;
@@ -141,7 +141,7 @@ public class CargaMasivaHilo extends Thread {
             this.hashValorTipoDocumento = getMaestroRemoto().consultarHashPorTipoValor(Maestro.TIPO_DOCUMENTO);
             this.hashValorEstadoAfiliacion = getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_ESTADO_AFILIACION);
             this.hashEstadoAfiliacion = getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ESTADO_AFILIACION);
-            this.hashValorOrigenAfiliado = getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_ORIGEN_AFILIADO);
+            this.hashOrigenAfiliado = getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ORIGEN_AFILIADO);
             this.hashValorGrupoPoblacional = getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_GRUPO_POBLACIONAL);
             this.hashValorActividadEconomica = getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_ACTIVIDAD_ECONOMICA);
             this.hashCausaNovedadActivacion = getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_CAUSA_NOVEDAD_ACTIVACION);
@@ -212,7 +212,7 @@ public class CargaMasivaHilo extends Thread {
                 // validamos si el registro en la lista, no contiene errores
                 if (objeto.getErrorCarga().equals("")) {
                     //ejecutamos validaciones de negocio
-                    validacion.validarCreacion(objeto);
+                    validacion.validarCreacion(objeto,AfiliadoValidacion.TIPO_VALIDACION_CARGA_MASIVA);
                     if (validacion.isError()) {
                         throw new Exception(validacion.getErroresStr());
                     }
@@ -306,7 +306,7 @@ public class CargaMasivaHilo extends Thread {
                         throw new Exception("Error consultando el afiliado a editar.");
                     }
                     //ejecutamos validaciones de negocio
-                    validacion.validarEdicion(objeto,objetoAnterior);
+                    validacion.validarEdicion(objeto,objetoAnterior, AfiliadoValidacion.TIPO_VALIDACION_CARGA_MASIVA);
                     if (validacion.isError()) {
                         throw new Exception(validacion.getErroresStr());
                     }
@@ -1281,8 +1281,10 @@ public class CargaMasivaHilo extends Thread {
 
     private int getOrigenAfiliado(String campo) {
         int resultado = 0;
+        Integer valor;
         try{
-            resultado = this.hashValorOrigenAfiliado.get(campo).getId();
+            valor = Integer.valueOf(campo);
+            resultado = this.hashOrigenAfiliado.get(valor).getId();
         }catch (Exception e) {
             
         }
