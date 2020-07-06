@@ -29,6 +29,7 @@ public class CmDetalle extends Auditoria {
     private BigDecimal valorPagado;
     private BigDecimal valorPendiente;
     private String observacion;
+    private String observacionDetalleCorto;
     private CmFactura cmFacturas;
     private CmGlosa cmGlosas;
     private Integer radicadoGlosa;
@@ -223,6 +224,20 @@ public class CmDetalle extends Auditoria {
         }
         
     }
+
+    public String getObservacionDetalleCorto() {
+         if (observacion != null && observacion.length() >= TAMANIO_OBSERVACION) {
+            return observacion.substring(0, TAMANIO_OBSERVACION) + "...   ";
+        } else {
+            return observacion;
+        }
+    }
+
+    public void setObservacionDetalleCorto(String observacionDetalleCorto) {
+        this.observacionDetalleCorto = observacionDetalleCorto;
+    }
+    
+    
 
     public CmFactura getCmFacturas() {
         return cmFacturas;
