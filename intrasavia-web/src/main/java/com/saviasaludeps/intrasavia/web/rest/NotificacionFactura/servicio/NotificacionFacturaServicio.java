@@ -23,6 +23,8 @@ import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.RespuestaTo
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.SolicitudToken;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.DetalleServicio;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.NotificacionFactura;
+import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.RespuestaNotificacionFactura;
+import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.RespuestaSolicitudNotificacionFactura;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.SincronizacionNotificacionFactura;
 import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
@@ -138,16 +140,25 @@ public class NotificacionFacturaServicio {
                 String rutaServicio = propiedades.get(PropApl.RUTA_SERVICIO_CONCILIACION_FACTURA);
                 response = consumoPostGenerico(rutaServicio, token, jsonEntrada);
                 if (response != null && response.getStatus() == 200) {
-                    for (CmSincronizacionEncabezado encabezado : listaEncabezados) {
-                        encabezado.setEstado(1);
-                        getCmSincronizacionEncabezadoRemoto().actualizar(encabezado);
-                        CmRadicado radicado = getCmRadicadoRemoto().consultar(encabezado.getCmRadicadosId().getId());
-                        listaRadicados.add(radicado);
-
+                    RespuestaSolicitudNotificacionFactura respuesta = gson.fromJson(response.getEntity().toString(), RespuestaSolicitudNotificacionFactura.class
+                    );
+                    if (respuesta != null && !respuesta.getFacturas().isEmpty()) {
+                        for (RespuestaNotificacionFactura factura : respuesta.getFacturas()) {
+                            if (factura.getCodigoResultado().equals("13")) {
+                                CmSincronizacionEncabezado enca = getCmSincronizacionEncabezadoRemoto().consultarEnacabezadoNitNumeroDocumento(factura.getNITProveedor(), factura.getNumeroDocumento());
+                                if (enca != null) {
+                                    enca.setEstado(1);
+                                    getCmSincronizacionEncabezadoRemoto().actualizar(enca);
+                                    CmRadicado radicado = getCmRadicadoRemoto().consultar(enca.getCmRadicadosId().getId());
+                                    listaRadicados.add(radicado);
+                                }
+                            }
+                        }
                     }
 
                 }
                 if (response != null) {
+
                     for (CmSincronizacion cmSincronizacion : listaSincronizacion) {
                         cmSincronizacion.setJsonRespuesta(response.getEntity().toString());
                         cmSincronizacion.setCodigoRetorno(response.getStatus());

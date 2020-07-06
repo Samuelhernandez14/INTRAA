@@ -115,6 +115,27 @@ public class CmSincronizacionEncabezadoServicio extends GenericoServicio impleme
         return lista;
     }
 
+    @Override
+    public CmSincronizacionEncabezado consultarEnacabezadoNitNumeroDocumento(String nitProveedor, String numeroDocumento) throws Exception {
+        CmSincronizacionEncabezado encabezado = null;
+
+        try {
+            String query = "SELECT csr FROM CmSincronizacionEncabezados csr WHERE csr.proveedorNit='" + nitProveedor + "' AND csr.numeroDocumento='" + numeroDocumento + "'";
+
+            CmSincronizacionEncabezados obj = (CmSincronizacionEncabezados) getEntityManager().createQuery(query).getSingleResult();
+            encabezado = castEntidadNegocio(obj);
+
+        } catch (NoResultException e) {
+            encabezado = null;
+        } catch (Exception e) {
+            encabezado = null;
+        } finally {
+            cerrarEntityManager();
+        }
+
+        return encabezado;
+    }
+
     public static CmSincronizacionEncabezados castNegocioEntidad(CmSincronizacionEncabezado obj) {
         CmSincronizacionEncabezados per = new CmSincronizacionEncabezados();
         per.setId(obj.getId());

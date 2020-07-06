@@ -48,13 +48,24 @@ public interface CmSincronizacionEncabezadoRemoto {
      * @throws java.lang.Exception
      */
     CmSincronizacionEncabezado eliminar(int id) throws Exception;
-    
+
     /**
      * Método para consultar CmSincronizacionEncabezado por id
+     *
      * @param id
      * @return
-     * @throws Exception 
+     * @throws Exception
      */
     List<CmSincronizacionEncabezado> consultarDetalles(int id) throws Exception;
+
+    /**
+     * Método para consultar CmSincronizacionEncabezado por id
+     *
+     * @param nitProveedor
+     * @param numeroDocumento
+     * @return
+     * @throws Exception
+     */
+    CmSincronizacionEncabezado consultarEnacabezadoNitNumeroDocumento(String nitProveedor, String numeroDocumento) throws Exception;
 
 }
