@@ -700,13 +700,11 @@ public class CargaMasivaConciliacionBean extends Url {
         this.listaReporteConciliacion = listaReporteConciliacion;
     }
     
-    public StreamedContent generarReporteConciliacion(int id){
+    public StreamedContent generarReporteConciliacion(){
         StreamedContent streamedContent2 = null;
         
         try {
             listaReporteConciliacion = new ArrayList();
-            reporteConciliacion = new ReporteConciliacion();
-            this.reporteConciliacion.setId(id);
             super.setAccion(ACCION_ADICIONAL_1);
             getCargaMasivaConciliacionServicio().Accion(this);
             if(listaReporteConciliacion.size() > 0){
