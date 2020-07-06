@@ -654,7 +654,7 @@
                                 </p:column>
                             </p:row>
                         </p:panelGrid>
-                        <p:panel id="pDetalles" header="Servicios" style="margin-bottom:10px;">   
+                        <p:panel id="pDetalles" header="Servicios" style="margin-bottom:10px; font-size:11px;">   
                             <p:remoteCommand id="rcom" name="loadFilterTablaDetalles" process="@this" update="frmGestionarGlosas:tablaDetalles"  actionListener="#{cmFacturaGlosaBean.actualizarSumaValorePorFiltro}"/>                                
                             <p:dataTable var="obj" value="#{cmFacturaGlosaBean.registrosDetalles}" 
                                              paginator="false"                
@@ -678,9 +678,9 @@
                              
                               <p:ajax event="filter" oncomplete="loadFilterTablaDetalles();"  />
                               <p:ajax event="rowEdit" listener="#{cmFacturaGlosaBean.onRowEdit}" />          
-                               <p:column  headerText="Códigio servicio" sortBy="#{obj.codigoServicio}" filterBy="#{obj.codigoServicio}">
+                               <p:column  headerText="Código servicio" sortBy="#{obj.codigoServicio}" filterBy="#{obj.codigoServicio}">
                                     <f:facet name="filter">
-                                        <p:inputText label="Códigio servicio" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        <p:inputText label="Código servicio" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                         onchange();
                                         return false;
                                         }"  onchange="PF('tablaWidgetDetalles').filter()" />
@@ -737,6 +737,20 @@
                                         }"  onchange="PF('tablaWidgetDetalles').filter()" />
                                     </f:facet>
                                     <h:outputText value="#{obj.motivoGlosa}" title="#{obj.motivoGlosa}"/>
+                               </p:column>
+                              
+                                 <p:column  headerText="Observación detalle">
+                                     <f:facet name="filter">
+                                        <p:inputText label="Observación detalle" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                        }"  onchange="PF('tablaWidgetDetalles').filter()" />
+                                    </f:facet>
+                                     
+                                    <h:outputText value="#{obj.observacionDetalleCorto}" title="#{obj.observacionDetalleCorto}"/>
+                                    <p:commandButton  rendered="#{obj.observacionDetalleCorto.length() > 1 }" onclick="abrirObservacionDescripcion()" type="button" icon="ui-icon-comment" title="Ver completo"/>   
+                                    <p:remoteCommand immediate="true" name="abrirObservacionDescripcion" action ="#{cmFacturaGlosaBean.mostrarMensaje(obj.observacion)}" />
+                                                        
                                </p:column>
                                 
                                 <p:column  headerText="Valor cobro detalle glosa" sortBy="#{obj.valorTotalDetalle}">
@@ -830,7 +844,7 @@
                                     </p:cellEditor>
                                  </p:column> 
 
-                              <p:column  headerText="Observación" sortBy="#{obj.observacionGlosa}">
+                              <p:column  headerText="Observación Respuesta" sortBy="#{obj.observacionGlosa}">
                                      <p:cellEditor>       
                                         <f:facet name="output">
                                             <h:outputText value="#{obj.observacionGlosaCorto}" title="#{obj.observacionGlosaCorto}"/> 
@@ -840,7 +854,7 @@
                                         </f:facet>
                                     </p:cellEditor>
                                 </p:column>
-                               <p:column style="width:35px">
+                               <p:column style="width:20px">
                                     <p:rowEditor />
                                 </p:column>
                             </p:dataTable>
