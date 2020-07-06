@@ -144,6 +144,7 @@ public class AfiliadoValidacion {
             addError(validarIngresoCelularTelefono(objeto));
             addError(validarDireccion(objeto));
             addError(validarEnvioSMS(objeto));
+            addError(validarPuntajeSisben(objeto));
         }
         if (tipoValidacion == TIPO_VALIDACION_CARGA_MASIVA) {
             addError(consultarAfiliadoExistenteCargaMasiva(objeto,objetoAnterior));
@@ -166,7 +167,6 @@ public class AfiliadoValidacion {
         addError(validarOrigenAfiliadoFechaNacimiento(objeto));
         addError(validarFechaAfiliacionFechaIngreso(objeto));
         /*addError(validarFechaNacimientoNoMayorAnio(objeto));*/
-        addError(validarPuntajeSisben(objeto));
         addError(validarGrupoPoblacional(objeto));
     }
 
