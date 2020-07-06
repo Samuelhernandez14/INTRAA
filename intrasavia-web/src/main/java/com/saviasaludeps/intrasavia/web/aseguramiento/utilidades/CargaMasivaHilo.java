@@ -1130,14 +1130,16 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //puntaje_sisben
-        try{
-            obj.setPuntajeSisben(Double.parseDouble(campos[i]));
-        }catch (Exception e) {
-            // si el valor llega malo o nulo, se ingresará el valor 0. Las validaciones de negocio se encargan de determinar 
-            //la obligatoriedad del campo y si el valor es correcto para el nivel
-            obj.setPuntajeSisben(new Double(0));
-            //aux = obj.getErrorCarga() + "[puntaje_sisben]: valor no válido.";
-            //obj.setErrorCarga(aux);
+        if (campos[i] != null && !campos[i].equals("")) {
+            try{
+                obj.setPuntajeSisben(Double.parseDouble(campos[i]));
+            }catch (Exception e) {
+                // si el valor llega malo o nulo, se ingresará el valor 0. Las validaciones de negocio se encargan de determinar 
+                //la obligatoriedad del campo y si el valor es correcto para el nivel
+                obj.setPuntajeSisben(new Double(0));
+                //aux = obj.getErrorCarga() + "[puntaje_sisben]: valor no válido.";
+                //obj.setErrorCarga(aux);
+            }
         }
         i++;
         //ficha_sisben
