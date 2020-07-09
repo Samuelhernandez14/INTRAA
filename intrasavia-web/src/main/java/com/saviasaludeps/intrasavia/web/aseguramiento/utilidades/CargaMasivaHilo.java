@@ -348,7 +348,11 @@ public class CargaMasivaHilo extends Thread {
                 detalleCarga.setId(null);
                 detalleCarga.setAsegCarga(carga);
                 detalleCarga.setEstado(ESTADO_DETALLE_CARGA_FALLIDO);// Fallido
-                detalleCarga.setDetalleFallo("Error: " + ex.getMessage());
+                if(ex.getMessage() == null) {
+                detalleCarga.setDetalleFallo("Error: Error no controlado en el Sistema. Puede ocurrir por inconsistencia de Datos. Descripción: " + ex.toString());
+                } else {
+                    detalleCarga.setDetalleFallo("Error: " + ex.getMessage());
+                }
                 detalleCarga.setData(objeto.getRegistroArchivo().getBytes());// validar que si se guarde como es
                 detalleCarga.setFechaHoraProceso(new Date());
                 try{
