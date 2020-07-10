@@ -247,7 +247,7 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
                             factura = glosaRespuesta.getCmFacturasId();
                             int idFactura = factura.getId();
                             String institucion = factura.getIps() != null ? factura.getIps() : "";
-                            Date fecha = factura.getFechaHoraCrea();
+                            Date fecha = conciliacion.getFechaHoraCrea();
                             String representanteIps = glosaRespuesta.getRepresentanteIps();
                             String representanteEps = glosaRespuesta.getRepresentanteEps();
                             int radicado = factura.getNumeroRadicado();
