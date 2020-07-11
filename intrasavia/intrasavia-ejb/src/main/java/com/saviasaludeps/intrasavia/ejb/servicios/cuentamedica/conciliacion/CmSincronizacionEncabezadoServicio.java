@@ -120,10 +120,14 @@ public class CmSincronizacionEncabezadoServicio extends GenericoServicio impleme
         CmSincronizacionEncabezado encabezado = null;
 
         try {
-            String query = "SELECT csr FROM CmSincronizacionEncabezados csr WHERE csr.proveedorNit='" + nitProveedor + "' AND csr.numeroDocumento='" + numeroDocumento + "'";
+            String query = "SELECT csr FROM CmSincronizacionEncabezados csr WHERE csr.proveedorNit='" + nitProveedor + "' AND csr.numeroDocumento='" + numeroDocumento + "' ORDER BY csr.id DESC";
 
-            CmSincronizacionEncabezados obj = (CmSincronizacionEncabezados) getEntityManager().createQuery(query).getSingleResult();
-            encabezado = castEntidadNegocio(obj);
+            List<CmSincronizacionEncabezados> resultado = getEntityManager().createQuery(query.toString()).getResultList();
+
+            if (resultado != null) {
+                encabezado = castEntidadNegocio(resultado.get(0));
+            }
+            
 
         } catch (NoResultException e) {
             encabezado = null;
