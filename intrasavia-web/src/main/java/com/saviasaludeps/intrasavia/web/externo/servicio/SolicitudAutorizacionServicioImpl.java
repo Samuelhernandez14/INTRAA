@@ -92,13 +92,13 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
                     bean.getAfiliado().getDocumentoNumero(),
                     sdf.format(bean.getAfiliado().getFechaNacimiento())
             );
-            if(afiliado == null){
-                throw new Exception("Afiliado no encontrado");
+            if (afiliado == null || afiliado.getDocumento() == null || afiliado.getTipoDocumento() == null) {
+                bean.addError("Error consultar afiliado : Afiliado no encontrado");
+            } else {
+                bean.setAfiliado(cargarAfiliado(afiliado));
+                bean.setHabilitarSeccionResultados(true);
             }
-            bean.setAfiliado(cargarAfiliado(afiliado));
-            bean.setHabilitarSeccionResultados(true);
         } catch (Exception e) {
-            bean.setAfiliado(null);
             bean.addError("Error consultar afiliado : " + e.getMessage());
         }
     }
