@@ -228,7 +228,79 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
     @Override
     public void actualizar(Tarea obj) throws Exception {
         try {
-            getEntityManager().merge(castNegocioEntidad(obj));
+            // getEntityManager().merge(castNegocioEntidad(obj));
+            String hql = "UPDATE GpTareas SET"
+                    + " tipoElemento = :tipoElemento,"
+                    + " estado  = :estado,"
+                    + " nombre = :nombre,"
+                    + " descripcion  = :descripcion,"
+                    + " recurrencia = :recurrencia,"
+                    
+                    + " fechaInicio = :fechaInicio,"
+                    + " fechaFin = :fechaFin,"
+                    + " fechaInicioReal = :fechaInicioReal,"
+                    + " fechaFinReal = :fechaFinReal,"
+                    + " maeEstado = :maeEstado,"
+                    
+                    + " priorizacion = :priorizacion,"
+                    + " avance = :avance,"
+                    + " usuarioCrea = :usuarioCrea,"
+                    + " terminalCrea = :terminalCrea,"
+                    + " fechaHoraCrea = :fechaHoraCrea,"
+                    
+                    + " usuarioModifica = :usuarioModifica,"
+                    + " terminalModifica = :terminalModifica,"
+                    + " fechaHoraModifica = :fechaHoraModifica ";
+
+            if (obj.getAgrupador() != null){
+                hql += ", gpAgrupadoresId.id = :gpAgrupadoresId ";
+            }
+             
+            if (obj.getPersona()!= null
+                    && obj.getPersona().getId() > 0) {
+                hql += ", personasId.id = :personasId";
+            }
+            
+            hql += " WHERE id = :id";
+             
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("tipoElemento", obj.getTipo());
+            query.setParameter("estado", obj.getEstado());
+            query.setParameter("nombre", obj.getNombre());
+            query.setParameter("descripcion", obj.getDescripcion());
+            query.setParameter("recurrencia", obj.getRecurrencia());
+            
+            query.setParameter("fechaInicio", obj.getFechaInicio());
+            query.setParameter("fechaFin", obj.getFechaFin());   
+            query.setParameter("fechaInicioReal", obj.getFechaInicioReal());
+            query.setParameter("fechaFinReal", obj.getFechaFinReal());
+            query.setParameter("maeEstado", obj.getMaeEstado());
+            
+            query.setParameter("priorizacion", obj.getPriorizacion());
+            query.setParameter("avance", obj.getAvance());
+            query.setParameter("usuarioCrea", obj.getUsuarioCrea());
+            query.setParameter("terminalCrea", obj.getTerminalCrea());
+            query.setParameter("fechaHoraCrea", obj.getFechaHoraCrea());
+            
+            query.setParameter("usuarioModifica", obj.getUsuarioModifica());
+            query.setParameter("terminalModifica", obj.getTerminalModifica());
+            query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());
+            
+            if (obj.getAgrupador() != null) {
+                Integer idAgrupador = (obj.getAgrupadorHijo() != null && obj.getAgrupadorHijo().getId() != null)
+                        ? obj.getAgrupadorHijo().getId() : obj.getAgrupador().getId();
+                query.setParameter("gpAgrupadoresId", idAgrupador);
+            }
+
+           if (obj.getPersona()!= null
+                    && obj.getPersona().getId() > 0) {
+                 query.setParameter("personasId", obj.getPersona().getId());
+            }  
+            
+            query.setParameter("id", obj.getId());
+                        
+            query.executeUpdate();
+            
         } catch (NoResultException e) {
 
         } catch (Exception e) {
