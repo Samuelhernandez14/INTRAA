@@ -171,7 +171,9 @@ public class PermisoServicio extends GenericoServicio implements PermisoRemoto{
         _perf.setId(_obj.getPerfil().getId());
         _per.setPerfiles(_perf);
         //Privilegios 
-        _per.setPrivilegios(privilegiosAString(_obj));
+        String privilegios = privilegiosAString(_obj);
+        privilegios = privilegios.length() <= 0 ?  " " : privilegios;
+        _per.setPrivilegios(privilegios);
         return _per;
     }    
     private static String privilegiosAString(Permiso _obj) {
