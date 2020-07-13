@@ -204,7 +204,7 @@ public class NotificacionFacturaServicio {
         notificaccionFactura.setValorNotaDebito(STRING_CERO);
         notificaccionFactura.setFechaDocumento(dateFormat.format(encabezado.getFechaHoraDocumento()));
         notificaccionFactura.setFechaRadicacion(dateFormat.format(encabezado.getFechaHoraCrea()));
-        notificaccionFactura.setFechaProceso(dateFormat.format(encabezado.getFechaHoraProceso()));
+        notificaccionFactura.setFechaProceso(dateFormat.format(new Date()));
         notificaccionFactura.setDocumentoAnticipo(STRING_CERO);
         notificaccionFactura.setTipoTransaccion(TIPO_TRANSACCION);
         return notificaccionFactura;
