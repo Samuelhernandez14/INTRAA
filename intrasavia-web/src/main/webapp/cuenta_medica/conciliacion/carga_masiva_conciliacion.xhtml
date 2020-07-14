@@ -275,7 +275,7 @@
                                     </p:column>
                                     <p:column>
                                         <p:inputText id="representanteEPS" label="Representante Savia Salud EPS" value="#{cargaMasivaConciliacionBean.cmConciliacion.representanteEps}" maxlength="128" required="true" requiredMessage="Representante Savia Salud EPS: Este campo es obligatorio.">
-                                            <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
+                                            <p:keyFilter regEx="/[A-ZÀ-ÿ\s\-\,]/i" />
                                         </p:inputText>
                                     </p:column>                                                       
                                     <p:column styleClass="ui-widget-header">
@@ -283,7 +283,7 @@
                                     </p:column>                                  
                                     <p:column>
                                         <p:inputText id="representanteIPS" label="Representante IPS" value="#{cargaMasivaConciliacionBean.cmConciliacion.representanteIps}" maxlength="128" required="true" requiredMessage="Representante IPS: Este campo es obligatorio.">
-                                            <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
+                                            <p:keyFilter regEx="/[A-ZÀ-ÿ\s\-\,]/i" />
                                         </p:inputText>
                                     </p:column>                                           
                                 </p:row>

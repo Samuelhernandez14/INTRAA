@@ -751,7 +751,7 @@
                                     </p:column>
                                     <p:column>
                                         <p:inputText id="representanteEPS" label="Representante Savia Salud EPS" value="#{cmFacturaConciliacionBean.cmConciliacion.representanteEps}" maxlength="128" >
-                                            <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
+                                            <p:keyFilter regEx="/[A-ZÀ-ÿ\s\-\,]/i" />
                                             <p:ajax update="pDatosRepresentates" />
                                         </p:inputText>
                                     </p:column>                                                       
@@ -760,7 +760,7 @@
                                     </p:column>                                  
                                     <p:column>
                                         <p:inputText id="representanteIPS" label="Representante IPS" value="#{cmFacturaConciliacionBean.cmConciliacion.representanteIps}" maxlength="128" >
-                                            <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
+                                            <p:keyFilter regEx="/[A-ZÀ-ÿ\s\-\,]/i" />
                                             <p:ajax update="pDatosRepresentates" />
                                         </p:inputText>
                                     </p:column>                                           
@@ -1185,7 +1185,7 @@
                                     </p:column>
                                     <p:column>
                                         <p:inputText id="representanteEPS" label="Representante Savia Salud EPS" value="#{cmFacturaConciliacionBean.objeto.cmGlosaRespuestaDetalle.representanteEps}" maxlength="128" >
-                                            <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
+                                            <p:keyFilter regEx="/[A-ZÀ-ÿ\s\-\,]/i" />
                                              <p:ajax update="pDatosRepresentates" />
                                         </p:inputText>
                                     </p:column>                                                       
@@ -1194,7 +1194,7 @@
                                     </p:column>                                  
                                     <p:column>
                                         <p:inputText id="representanteIPS" label="Representante IPS" maxlength="128" value="#{cmFacturaConciliacionBean.objeto.cmGlosaRespuestaDetalle.representanteIps}">
-                                            <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
+                                            <p:keyFilter regEx="/[A-ZÀ-ÿ\s\-\,]/i" />
                                             <p:ajax update="pDatosRepresentates" />
                                         </p:inputText>
                                     </p:column>                                           
