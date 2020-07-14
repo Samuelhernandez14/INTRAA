@@ -29,6 +29,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
+import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import org.apache.commons.io.IOUtils;
@@ -84,7 +85,7 @@ public class SolicitudAutorizacionServicioImpl extends AccionesBO implements Sol
             String contrasena = PropApl.getInstance().get(PropApl.PASSWORD_CONSUMO_SERVICIO_TOKEN);
             String httpURlAfiliado = PropApl.getInstance().get(PropApl.RUTA_SERVICIO_CONSUMO_AFILIADO);
             String token = UtilsRest.consumoTokenIntersavia(httpURL, usuario, contrasena);
-            SimpleDateFormat sdf = new SimpleDateFormat("YYYY-MM-dd");
+            DateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
             Afiliado afiliado = UtilsRest.consumeAfiliadoIntersavia(
                     httpURlAfiliado,
                     token,
