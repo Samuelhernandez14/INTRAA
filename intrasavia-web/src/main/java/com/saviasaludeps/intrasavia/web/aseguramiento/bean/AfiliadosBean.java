@@ -881,7 +881,7 @@ public class AfiliadosBean extends Url {
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear5");
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear6");
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear7");
-        RequestContext.getCurrentInstance().update("frmCrear:panelCrear8");
+        RequestContext.getCurrentInstance().update("frmCrear:accordionPanelCrear8:panelCrear8");
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear9");
     }
 
@@ -897,7 +897,7 @@ public class AfiliadosBean extends Url {
         RequestContext.getCurrentInstance().reset("frmCrear:panelCrear5");
         RequestContext.getCurrentInstance().reset("frmCrear:panelCrear6");
         RequestContext.getCurrentInstance().reset("frmCrear:panelCrear7");
-        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear8");
+        RequestContext.getCurrentInstance().reset("frmCrear:accordionPanelCrear8:panelCrear8");
         RequestContext.getCurrentInstance().reset("frmCrear:panelCrear9");
     }
 

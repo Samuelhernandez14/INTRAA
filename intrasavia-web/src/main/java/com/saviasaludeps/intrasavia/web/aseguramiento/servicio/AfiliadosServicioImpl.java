@@ -11,6 +11,7 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAdjunto;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTabulacionEncuesta;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteAfiliacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteEncuesta016;
@@ -184,6 +185,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         try {
             bean.setObjeto(new AsegAfiliado());
             bean.getObjeto().setPrimariaPrestadorSede(new CntPrestadorSede());
+            bean.setObjetoTraslado(new AsegTraslado());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
