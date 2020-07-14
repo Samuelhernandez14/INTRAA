@@ -1480,6 +1480,99 @@
                                 </p:column>                                
                             </p:row>
                         </p:panelGrid>
+                        <!-- 2020-07-14 adición sección Registrado en BDUA para creación/edición de registro -->
+                        <p:accordionPanel id="accordionPanelEditar1" style="width:98%;margin:5px 5px">
+                            <p:tab title="Registrado en BDUA" closable="true" titleStyleClass="ui-widget-header">
+                                <p:panelGrid id="panelEditar10" style="width:98%;margin:5px 5px">
+                                    <!-- Formulario en BDUA  -->
+                                    <p:row>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Registra en BDUA?" for="registraBDUA" />
+                                        </p:column>
+                                        <p:column>
+                                            <p:selectBooleanCheckbox id="registraBDUA" value="#{afiliadosBean.objeto.registroBdua}" itemLabel="Si" disabled="#{afiliadosBean.trasladoExistente}">
+                                                <p:ajax event="change" update="panelEditar10"/>
+                                            </p:selectBooleanCheckbox>
+
+                                        </p:column>
+                                    </p:row>
+                                    <!-- CAMPOS QUE DEBEN APARECER CUANDO SE SELECCIONE EL BOTÓN DE SI-->
+                                    <p:row>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Tipo Documento BDUA" for="tipoDocumentoBDUA" />
+                                        </p:column>
+                                        <p:column>
+                                            <p:selectOneMenu id="tipoDocumentoBDUA" label="Tipo Documento BDUA" required="false" value="#{afiliadosBean.objetoTraslado.tipoDocumentoBdua}" 
+                                                             effect="fold" editable="fase" style="width: 170px;" disabled="#{!afiliadosBean.objeto.registroBdua}" >
+                                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                <f:selectItems value="#{afiliadosBean.listaTiposDocumento}" var="TIPO_DOCUMENTOBDUA" itemValue="#{TIPO_DOCUMENTOBDUA.id}" itemLabel="#{TIPO_DOCUMENTOBDUA.nombre}" itemDescription="#{TIPO_DOCUMENTOBDUA.descripcion}" />
+                                            </p:selectOneMenu>
+                                        </p:column>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Número Documento BDUA" for="numeroDocumentoBDUA" />
+                                        </p:column>
+                                        <p:column>
+                                            <p:inputText id="numeroDocumentoBDUA" label="Número Documento BDUA" value="#{afiliadosBean.objetoTraslado.numeroDocumentoBdua}" 
+                                                         size="30" maxlength="45" disabled="#{!afiliadosBean.objeto.registroBdua}">
+                                                <p:keyFilter regEx="/[\d\.]/"/>
+                                            </p:inputText>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Primer Apellido BDUA*" for="primerApellidoBDUA"/>
+                                        </p:column>
+                                        <p:column>   
+                                            <p:inputText id="primerApellidoBDUA"  style="text-transform: uppercase;" label="Primer Apellido BDUA*" value="#{afiliadosBean.objetoTraslado.primerApellidoBdua}" disabled="#{!afiliadosBean.objeto.registroBdua}" onkeyup="return mayus(this)"
+                                                         size="30" maxlength="64" required="false" requiredMessage="Primer Apellido BDUA: Este campo es obligatorio.">
+                                                <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
+                                            </p:inputText>
+                                        </p:column>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Segundo Apellido BDUA" for="segundoApellidoBDUA"/>
+                                        </p:column>
+                                        <p:column>   
+                                            <p:inputText id="segundoApellidoBDUA" style="text-transform: uppercase;" label="Segundo Apellido BDUA*" value="#{afiliadosBean.objetoTraslado.segundoApellidoBdua}" disabled="#{!afiliadosBean.objeto.registroBdua}" onkeyup="return mayus(this)"
+                                                         size="30" maxlength="64" >
+                                                <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
+                                            </p:inputText>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Primer Nombre BDUA*" for="primerNombreBDUA"/>
+                                        </p:column>
+                                        <p:column>
+                                            <p:inputText id="primerNombreBDUA" style="text-transform: uppercase;" label="Primer Nombre BDUA" value="#{afiliadosBean.objetoTraslado.primerNombreBdua}" disabled="#{!afiliadosBean.objeto.registroBdua}" onkeyup="return mayus(this)"
+                                                         size="30" maxlength="64" required="false" requiredMessage="Primer Nombre BDUA: Este campo es obligatorio.">
+                                                <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
+                                            </p:inputText>
+                                        </p:column>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Segundo Nombre BDUA" for="segundoNombreBDUA"/>
+                                        </p:column>
+                                        <p:column>
+                                            <p:inputText id="segundoNombreBDUA" style="text-transform: uppercase;" label="Segundo Nombre BDUA" value="#{afiliadosBean.objetoTraslado.segundoNombreBdua}" disabled="#{!afiliadosBean.objeto.registroBdua}" onkeyup="return mayus(this)"
+                                                         size="30" maxlength="64" >
+                                                <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
+                                            </p:inputText>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="Fecha Nacimiento*" for="fechaNacimientoBDUA"/>
+                                        </p:column>
+                                        <p:column>   
+                                            <p:calendar id="fechaNacimientoBDUA" label="Fecha Nacimiento BDUA" navigator="true" pattern="yyyy-MM-dd"  maxdate="#{afiliadosBean.fechaActual}"
+                                                        value="#{afiliadosBean.objetoTraslado.fechaNacimientoBdua}" 
+                                                        yearRange="c-100:c" size="30" maxlength="10" required="false" disabled="#{!afiliadosBean.objeto.registroBdua}" >
+                                            </p:calendar>
+                                        </p:column>
+                                    </p:row>
+                                </p:panelGrid>
+                            </p:tab>
+                        </p:accordionPanel>
+                        
                         <p:panelGrid id="panelEditar4" style="width:98%;margin:5px 5px">
                             <p:row>
                                 <p:column colspan="4">

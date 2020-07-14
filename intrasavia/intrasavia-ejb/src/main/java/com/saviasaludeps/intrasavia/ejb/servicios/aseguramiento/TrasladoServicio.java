@@ -385,7 +385,7 @@ public class TrasladoServicio extends GenericoServicio implements TrasladoRemoto
         obj.setUsuarioCrea(per.getUsuarioCrea());
         obj.setFechaHoraCrea(per.getFechaHoraCrea());
         obj.setTerminalCrea(per.getTerminalCrea());
-        obj.setUsuarioModifica(per.getTerminalModifica());
+        obj.setUsuarioModifica(per.getUsuarioModifica());
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
         obj.setTerminalModifica(per.getTerminalModifica());
         obj.setUbicacion(per.getUbicacionesId());
@@ -440,7 +440,7 @@ public class TrasladoServicio extends GenericoServicio implements TrasladoRemoto
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setFechaHoraCrea(obj.getFechaHoraCrea());
         per.setTerminalCrea(obj.getTerminalCrea());
-        per.setUsuarioModifica(obj.getTerminalModifica());
+        per.setUsuarioModifica(obj.getUsuarioModifica());
         per.setFechaHoraModifica(obj.getFechaHoraModifica());
         per.setTerminalModifica(obj.getTerminalModifica());
         per.setUbicacionesId(obj.getUbicacion());
@@ -467,6 +467,25 @@ public class TrasladoServicio extends GenericoServicio implements TrasladoRemoto
             String strQuery = "FROM AsegTraslados p "
                     + " WHERE p.tipoDocumentoBdua = " + tipodocumento
                     + " AND p.numeroDocumentoBdua = '" + numeroDocumento + "' ";
+            AsegTraslados obj = (AsegTraslados) getEntityManager().createQuery(strQuery).getSingleResult();
+            afiliadoResult = castEntidadNegocio(obj);
+        } catch (NoResultException e) {
+            afiliadoResult = new AsegTraslado();
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return afiliadoResult;
+    }
+
+    @Override
+    public AsegTraslado consultarPorAfiliado(int idAfiliado) throws java.lang.Exception {
+        AsegTraslado afiliadoResult = new AsegTraslado();
+        afiliadoResult.setId(0);
+        try {
+            String strQuery = "FROM AsegTraslados p "
+                    + " WHERE p.asegAfiliadosId.id = " + idAfiliado + " ";
             AsegTraslados obj = (AsegTraslados) getEntityManager().createQuery(strQuery).getSingleResult();
             afiliadoResult = castEntidadNegocio(obj);
         } catch (NoResultException e) {

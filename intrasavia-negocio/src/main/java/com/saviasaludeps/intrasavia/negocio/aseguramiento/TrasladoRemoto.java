@@ -74,4 +74,12 @@ public interface TrasladoRemoto {
      */
     AsegTraslado consultar(Integer tipodocumento,String numeroDocumento) throws Exception;
     
+    /**
+     * Método para consultar un registro por el Id de Afiliado
+     * @param idAfiliado
+     * @return (AsegTraslados) cargado
+     * @throws java.lang.Exception
+     */
+    AsegTraslado consultarPorAfiliado(int idAfiliado) throws Exception;
+    
 }

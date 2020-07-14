@@ -145,6 +145,8 @@ public class AfiliadoValidacion {
             addError(validarDireccion(objeto));
             addError(validarEnvioSMS(objeto));
             addError(validarPuntajeSisben(objeto));
+            //2020-07-14 jyperez se adiciona validación relacionada a los campos BDUA
+            addError(validarRegistroBDUA(objeto, objeto.getAsegTraslado()));
         }
         if (tipoValidacion == TIPO_VALIDACION_CARGA_MASIVA) {
             addError(consultarAfiliadoExistenteCargaMasiva(objeto,objetoAnterior));
