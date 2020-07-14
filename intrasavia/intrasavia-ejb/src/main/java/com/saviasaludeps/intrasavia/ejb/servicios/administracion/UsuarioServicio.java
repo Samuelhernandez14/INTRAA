@@ -436,6 +436,29 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         }
         return listResult;
     }
+    
+    @Override
+    public List<Usuario> consultarPorEmpresaSimplificado(int empresaId) throws Exception{
+        List<Usuario> listResult = new ArrayList();
+        String strQuery = "FROM Usuarios"
+                + " WHERE empresasId.id = :empresa_id"
+                + " ORDER BY nombre, usuario";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            query.setParameter("empresa_id", empresaId);
+            List<Usuarios> list = query.getResultList();
+            for (Usuarios obj : list) {
+                listResult.add(CastEntidadNegocionSimple(obj));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception("Consulta de registros", e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
 
     @Override
     public Usuario consultarPorUsuario(String usuario) throws Exception {
@@ -561,6 +584,28 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
             obj.setRol(new Rol(0));
         }
         //Auditoría
+        obj.setUsuarioCrea(per.getUsuarioCrea());
+        obj.setTerminalCrea(per.getTerminalCrea());
+        obj.setFechaHoraCrea(per.getFechaHoraCrea());
+        obj.setUsuarioModifica(per.getUsuarioModifica());
+        obj.setTerminalModifica(per.getTerminalModifica());
+        obj.setFechaHoraModifica(per.getFechaHoraModifica());
+        return obj;
+    }
+    
+    public static Usuario CastEntidadNegocionSimple(Usuarios per){
+        Usuario obj = new Usuario();
+        obj.setEmpresa(new Empresa(per.getEmpresasId().getId()));
+        obj.setId(per.getId());
+        obj.setUsuario(per.getUsuario());
+        obj.setNombre(per.getNombre());
+        obj.setCorreoElectronico(per.getCorreoElectronico());
+        obj.setTelefono(per.getTelefono());
+        obj.setCelular(per.getCelular());
+        obj.setActivo(per.getActivo());
+        obj.setFechaInicio(per.getFechaInicio());
+        obj.setFechaFin(per.getFechaFin());
+        obj.setFechaUltimoIngreso(per.getFechaUltimoIngreso());
         obj.setUsuarioCrea(per.getUsuarioCrea());
         obj.setTerminalCrea(per.getTerminalCrea());
         obj.setFechaHoraCrea(per.getFechaHoraCrea());
