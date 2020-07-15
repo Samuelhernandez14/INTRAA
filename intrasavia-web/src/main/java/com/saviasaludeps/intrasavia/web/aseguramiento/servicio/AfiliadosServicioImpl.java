@@ -11,6 +11,7 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAdjunto;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTabulacionEncuesta;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteAfiliacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteEncuesta016;
@@ -184,6 +185,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         try {
             bean.setObjeto(new AsegAfiliado());
             bean.getObjeto().setPrimariaPrestadorSede(new CntPrestadorSede());
+            bean.setObjetoTraslado(new AsegTraslado());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -195,7 +197,13 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             // consultal la ips primaria y cargarla. Asi con todos los objetos que necesite editar
             consultarSedesMunicipio(bean);
             actualizarListaEstadosAfiliado(bean);
-
+            // 2020-07-14 jyperez se adiciona la inicialización del objeto traslado, en caso de que exista en la BD
+            bean.setObjetoTraslado(getTrasladoRemoto().consultarPorAfiliado(bean.getObjeto().getId()));
+            if (bean.getObjetoTraslado().getId() != null) {
+                bean.setTrasladoExistente(true);
+            } else {
+                bean.setTrasladoExistente(false);
+            }
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -417,6 +425,8 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             validacion.setHashGrupoPoblacional(bean.getHashGrupoPoblacional());
             validacion.setHashOrigenAfiliado(bean.getHashOrigenAfiliado());
             validacion.setHashTiposDocumento(bean.getHashTiposDocumento());
+            // 2020-07-14 jyperez se adiciona el objetoTraslado al objeto de Afiliado, para realizar su respectiva validación
+            bean.getObjeto().setAsegTraslado(bean.getObjetoTraslado());
             validacion.validarEdicion(bean.getObjeto(), bean.getObjetoAnterior(),AfiliadoValidacion.TIPO_VALIDACION_APLICACION_WEB);
             bean.addErrores(validacion.getErrores());
 
@@ -432,6 +442,20 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
                 bean.auditoriaModificar(bean.getObjeto());
                 getAfiliadoRemoto().actualizar(bean.getObjeto());
+                // 2020-07-14 jyperez se adiciona la actualización del objeto traslado
+                if (bean.getObjeto().isRegistroBdua()) {
+                    if (bean.getObjetoTraslado().getId() != null) {
+                        bean.auditoriaModificar(bean.getObjetoTraslado());
+                        getTrasladoRemoto().actualizar(bean.getObjetoTraslado());
+                        bean.addMensaje("Se actualizó el registro de BDUA de manera exitosa");
+                    } else {
+                        bean.getObjetoTraslado().setAsegAfiliado(bean.getObjeto());
+                        bean.auditoriaGuardar(bean.getObjetoTraslado());
+                        getTrasladoRemoto().insertar(bean.getObjetoTraslado());
+                        bean.addMensaje("Se creó el registro de BDUA de manera exitosa");
+                    }
+                }
+                
                 bean.addMensaje("Se actualizó un registro de manera exitosa");
             }
         } catch (Exception e) {

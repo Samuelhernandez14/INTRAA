@@ -202,6 +202,7 @@ public class AfiliadosBean extends Url {
     //private int maeTipoDocumento; ok
     //private String numeroDocumento; ok
     private boolean consultarResidencia;
+    private boolean trasladoExistente;
     
     // variables hash
     private LinkedHashMap<String, String> hashTipoAfiliado;
@@ -881,7 +882,8 @@ public class AfiliadosBean extends Url {
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear5");
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear6");
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear7");
-        RequestContext.getCurrentInstance().update("frmCrear:panelCrear8");
+        RequestContext.getCurrentInstance().update("frmCrear:accordionPanelCrear8");
+        //RequestContext.getCurrentInstance().update("frmCrear:accordionPanelCrear8:panelCrear8");
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear9");
     }
 
@@ -897,7 +899,8 @@ public class AfiliadosBean extends Url {
         RequestContext.getCurrentInstance().reset("frmCrear:panelCrear5");
         RequestContext.getCurrentInstance().reset("frmCrear:panelCrear6");
         RequestContext.getCurrentInstance().reset("frmCrear:panelCrear7");
-        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear8");
+        RequestContext.getCurrentInstance().reset("frmCrear:accordionPanelCrear8");
+        //RequestContext.getCurrentInstance().reset("frmCrear:accordionPanelCrear8:panelCrear8");
         RequestContext.getCurrentInstance().reset("frmCrear:panelCrear9");
     }
 
@@ -915,6 +918,8 @@ public class AfiliadosBean extends Url {
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar7");
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar8");
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar9");
+        RequestContext.getCurrentInstance().update("frmEditar:accordionPanelEditar1");
+        //RequestContext.getCurrentInstance().update("frmEditar:accordionPanelEditar1:panelEditar10");
     }
 
     /**
@@ -931,6 +936,8 @@ public class AfiliadosBean extends Url {
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar7");
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar8");
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar9");
+        RequestContext.getCurrentInstance().reset("frmEditar:accordionPanelEditar1");
+        //RequestContext.getCurrentInstance().reset("frmEditar:accordionPanelEditar1:panelEditar10");
     }
 
     public List<Ubicacion> getUbicaciones() {
@@ -2599,6 +2606,20 @@ public class AfiliadosBean extends Url {
      */
     public void setObjetoAnterior(AsegAfiliado objetoAnterior) {
         this.objetoAnterior = objetoAnterior;
+    }
+
+    /**
+     * @return the trasladoExistente
+     */
+    public boolean isTrasladoExistente() {
+        return trasladoExistente;
+    }
+
+    /**
+     * @param trasladoExistente the trasladoExistente to set
+     */
+    public void setTrasladoExistente(boolean trasladoExistente) {
+        this.trasladoExistente = trasladoExistente;
     }
 
 }
