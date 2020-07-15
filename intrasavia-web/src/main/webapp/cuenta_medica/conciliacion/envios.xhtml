@@ -84,17 +84,20 @@
                             <p:column headerText="Nit proveedor">
                                 <h:outputText value="#{detalles.proveedorNit}" />
                             </p:column>
-                            <p:column headerText="Número Documento">
+                            <p:column headerText="Número Facturado">
                                 <h:outputText value="#{detalles.numeroDocumento}" />
                             </p:column>
                             <p:column headerText="Número Radicado">
                                 <h:outputText value="#{detalles.numeroRadicado}" />
                             </p:column>
-                            <p:column headerText="Regimen">
+                            <p:column headerText="Régimen">
                                 <h:outputText value="#{detalles.regimen}" />
                             </p:column>
-                            <p:column headerText="Valor">
+                            <p:column headerText="Valor Transacción">
                                 <h:outputText value="#{detalles.valorDocumento}" />
+                            </p:column>
+                             <p:column headerText="Fecha de Creación">
+                                 <h:outputText value="#{detalles.fechaHoraCrea}" />
                             </p:column>
                         </p:dataTable>
                         <p:panelGrid style="width:100%;margin:10px 0px">
