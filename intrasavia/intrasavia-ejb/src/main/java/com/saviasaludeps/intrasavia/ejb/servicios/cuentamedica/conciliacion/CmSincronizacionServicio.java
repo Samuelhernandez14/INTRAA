@@ -219,6 +219,34 @@ public class CmSincronizacionServicio extends GenericoServicio implements CmSinc
             cerrarEntityManager();
         }
     }
+    
+    @Override
+    public List<CmSincronizacion> consultarPorRadicado(ParamConsulta paramConsulta) throws Exception {
+        List<CmSincronizacion> listResult = new ArrayList();
+        try {
+            if (paramConsulta.getParametroConsulta1() != null
+                    && !paramConsulta.getParametroConsulta1().equals("")) {
+                String strQuery = "FROM CmSincronizaciones s WHERE 1 = 1 AND"
+                        + " s.cmRadicadosId.id = :idRadicado ORDER BY s.fechaHoraEnvio DESC";
+                Query query = getEntityManager().createQuery(strQuery);
+                if (paramConsulta.getParametroConsulta1() != null) {
+                    query.setParameter("idRadicado", paramConsulta.getParametroConsulta1());
+                }
+                List<CmSincronizaciones> list = query
+                        .getResultList();
+                for (CmSincronizaciones neg : list) {
+                    listResult.add(castEntidadNegocio(neg));
+                }
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
 
     @Override
     public CmSincronizacion eliminar(int id) throws Exception {
@@ -253,8 +281,10 @@ public class CmSincronizacionServicio extends GenericoServicio implements CmSinc
             ent.setCmConciliacion(new CmConciliacion(neg.getCmConciliacionesId().getId()));
         }
         ent.setJsonEnvio(Arrays.toString(neg.getJsonEnvio()));
+        ent.setJsonEnvioByte(neg.getJsonEnvio());
         ent.setFechaHoraEnvio(neg.getFechaHoraEnvio());
         ent.setJsonRespuesta(Arrays.toString(neg.getJsonRespuesta()));
+        ent.setJsonRespuestaByte(neg.getJsonRespuesta());
         ent.setCodigoRetorno(neg.getCodigoRetorno());
         ent.setCodigoRespuesta(ent.getCodigoRespuesta());
         ent.setMensajeRespuesta(neg.getMensajeRespuesta());
