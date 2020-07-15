@@ -204,6 +204,8 @@ public class CmEnviosGlosaBean extends Url {
         getObjeto().setRadicado(idCmRadicado);
         super.setAccion(ACCION_ADICIONAL_1);
         getCmReintentosGlosasServicio().Accion(this);
+        this.addMensaje("La solicitud de reintento se ha realizado");
+        generarMensajes();
         RequestContext.getCurrentInstance().update("frmReintentos");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').hide()");
     }
