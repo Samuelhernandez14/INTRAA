@@ -231,7 +231,11 @@ public class CmDetalleServicio extends GenericoServicio implements CmDetalleLoca
                             break;
                     }
                 }
-            }        
+            } 
+            
+            if (paramConsulta.getParametroConsulta3() != null ) {
+                strQuery += " AND cmd.valorPendienteActual > 0 ";
+            }
             
             cant = (int) (long)  getEntityManager().createQuery(strQuery).
                           setParameter("facuturaId", paramConsulta.getParametroConsulta1()).getSingleResult();                
@@ -273,6 +277,10 @@ public class CmDetalleServicio extends GenericoServicio implements CmDetalleLoca
                             break;
                     }
                 }
+            }
+            
+            if (paramConsulta.getParametroConsulta3() != null ) {
+                strQuery += " AND cmd.valorPendienteActual > 0 ";
             }
             
             strQuery += " ORDER BY ";
