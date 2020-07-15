@@ -144,4 +144,12 @@ public interface UsuarioRemoto {
      * @throws Exception 
      */
     List<Usuario> consultarSegmentado(int empresaId, int tipo, int tamano, String cadena) throws Exception;
+    
+    /**
+     * Metodo para consultar lista de usuario de una empresa con datos basicos
+     * @param empresaId (int) ID de Empresa
+     * @return Lista de usuarios
+     * @throws Exception 
+     */
+    List<Usuario> consultarPorEmpresaSimplificado(int empresaId) throws Exception;
 }

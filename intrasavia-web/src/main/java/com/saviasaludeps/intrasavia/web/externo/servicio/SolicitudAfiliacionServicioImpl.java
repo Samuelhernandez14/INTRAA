@@ -32,6 +32,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.logging.Level;
@@ -96,7 +97,7 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
             String httpURlAfiliado = PropApl.getInstance().get(PropApl.RUTA_SERVICIO_CONSUMO_AFILIADO);
 
             String token = UtilsRest.consumoTokenIntersavia(httpURL, usuario, contrasena);
-            SimpleDateFormat sdf = new SimpleDateFormat("YYYY-MM-dd");
+            DateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
             Afiliado afiliado = UtilsRest.consumeAfiliadoIntersavia(
                     httpURlAfiliado,
                     token,

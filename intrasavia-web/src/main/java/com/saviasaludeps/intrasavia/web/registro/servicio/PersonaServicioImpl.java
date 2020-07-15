@@ -257,7 +257,7 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
 //            bean.setHashUsuarios(getUsuarioRemoto().consultarHashTodos(bean.getConexion().getEmpresa().getId()));
             //CARGAR USUARIOS
             HashMap<Integer, Usuario> hashUsuarios = new HashMap();
-            List<Usuario> listaUsuarios = getUsuarioRemoto().consultarPorEmpresa(bean.getConexion().getEmpresa().getId());
+            List<Usuario> listaUsuarios = getUsuarioRemoto().consultarPorEmpresaSimplificado(bean.getConexion().getEmpresa().getId());
             for (Usuario usuario : listaUsuarios) {
                 hashUsuarios.put(usuario.getId(), usuario);
             }

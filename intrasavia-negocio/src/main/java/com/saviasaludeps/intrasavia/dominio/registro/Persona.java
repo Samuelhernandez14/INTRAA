@@ -32,6 +32,10 @@ public class Persona extends Auditoria {
     private Zona zona;
     private int maeTipo;
     private int maeTipoDocumento;
+    private int maeEstado;
+    private boolean modProyectos;
+    private boolean modContratos;
+    private boolean modSistemas; 
     private String documento;
     private String nombres;
     private String apellidos;
@@ -231,9 +235,41 @@ public class Persona extends Auditoria {
         this.listaTareas = listaTareas;
     }
 
-    @Override
-    public String toString() {
-        return "Persona{" + "id=" + id + ", empresa=" + empresa + ", area=" + area + ", usuarioAsignado=" + usuarioAsignado + ", usuarioNombre=" + usuarioNombre + ", usuario=" + usuario + ", perfil=" + perfil + ", zona=" + zona + ", maeTipo=" + maeTipo + ", maeTipoDocumento=" + maeTipoDocumento + ", documento=" + documento + ", nombres=" + nombres + ", apellidos=" + apellidos + ", maeCargo=" + maeCargo + ", correoElectronico=" + correoElectronico + ", telefono=" + telefono + ", celular=" + celular + ", fechaNacimiento=" + fechaNacimiento + ", listaProyectos=" + listaProyectos + ", listaTareas=" + listaTareas + '}';
+    public int getMaeEstado() {
+        return maeEstado;
     }
 
+    public void setMaeEstado(int maeEstado) {
+        this.maeEstado = maeEstado;
+    }
+
+    public boolean getModProyectos() {
+        return modProyectos;
+    }
+
+    public void setModProyectos(boolean modProyectos) {
+        this.modProyectos = modProyectos;
+    }
+
+    public boolean getModContratos() {
+        return modContratos;
+    }
+
+    public void setModContratos(boolean modContratos) {
+        this.modContratos = modContratos;
+    }
+
+    public boolean getModSistemas() {
+        return modSistemas;
+    }
+
+    public void setModSistemas(boolean modSistemas) {
+        this.modSistemas = modSistemas;
+    }
+
+    @Override
+    public String toString() {
+        return "Persona{" + "id=" + id + ", empresa=" + empresa + ", area=" + area + ", usuarioAsignado=" + usuarioAsignado + ", usuarioNombre=" + usuarioNombre + ", usuario=" + usuario + ", perfil=" + perfil + ", zona=" + zona + ", maeTipo=" + maeTipo + ", maeTipoDocumento=" + maeTipoDocumento + ", maeEstado=" + maeEstado + ", modProyectos=" + modProyectos + ", modContratos=" + modContratos + ", modSistemas=" + modSistemas + ", documento=" + documento + ", nombres=" + nombres + ", apellidos=" + apellidos + ", nombreCompleto=" + nombreCompleto + ", maeCargo=" + maeCargo + ", correoElectronico=" + correoElectronico + ", telefono=" + telefono + ", celular=" + celular + ", fechaNacimiento=" + fechaNacimiento + ", listaProyectos=" + listaProyectos + ", listaTareas=" + listaTareas + '}';
+    }
+    
 }
