@@ -25,6 +25,8 @@ public class CmSincronizacion extends Auditoria {
     private CmGlosaRespuesta cmGlosaRespuesta;
     private CmRadicado cmRadicado;
     private CmConciliacion cmConciliacion;
+    private byte[] jsonEnvioByte;
+    private byte[] jsonRespuestaByte;
 
     public CmSincronizacion() {
     }
@@ -128,6 +130,38 @@ public class CmSincronizacion extends Auditoria {
 
     public void setCmConciliacion(CmConciliacion cmConciliacion) {
         this.cmConciliacion = cmConciliacion;
+    }
+
+    public byte[] getJsonEnvioByte() {
+        return jsonEnvioByte;
+    }
+
+    public void setJsonEnvioByte(byte[] jsonEnvioByte) {
+        this.jsonEnvioByte = jsonEnvioByte;
+    }
+
+    public byte[] getJsonRespuestaByte() {
+        return jsonRespuestaByte;
+    }
+
+    public void setJsonRespuestaByte(byte[] jsonRespuestaByte) {
+        this.jsonRespuestaByte = jsonRespuestaByte;
+    }
+    
+    public String getJsonEnvioStr() {
+        if (jsonEnvioByte != null) {
+            return new String(jsonEnvioByte);
+        } else {
+            return "";
+        }
+    }
+     
+    public String getJsonRespuestaStr() {
+        if (jsonRespuestaByte != null) {
+            return new String(jsonRespuestaByte);
+        } else {
+            return "";
+        }
     }
 
     @Override
