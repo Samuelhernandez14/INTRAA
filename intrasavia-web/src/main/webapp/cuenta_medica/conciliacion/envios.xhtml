@@ -34,6 +34,7 @@
                         </f:facet>
                         <p:commandButton rendered="#{cmEnviosGlosaBean.accionVer}" title="Ver" actionListener="#{cmEnviosGlosaBean.ver(obj.id)}" icon="ui-icon-search"/>
                         <p:commandButton rendered="#{cmEnviosGlosaBean.accionAdicional1}" title="Reintento" actionListener="#{cmEnviosGlosaBean.reintentar(obj.id)}" icon="ui-icon-script"/>
+                        <p:commandButton rendered="#{cmEnviosGlosaBean.accionAdicional2}" title="Ver Reintentos" actionListener="#{cmEnviosGlosaBean.verReintentos(obj.id)}" icon="ui-icon-calendar"/>
                     </p:column>
 
                     <p:column headerText="Número Radicado" sortBy="#{obj.radicado}" filterBy="#{obj.radicado}">
@@ -74,7 +75,7 @@
                 </p:dataTable>
             </h:form>
             
-            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" width="80%" height="90%">
                 <p:scrollPanel mode="native" style="height:600px">
                     <h:form id="frmVer">
                         <p:dataTable id="detalles" widgetVar="detalles" var="detalles" value="#{cmEnviosGlosaBean.listaDetalles}" scrollable="true"  style="margin-bottom:20px">
@@ -113,6 +114,91 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
+            
+            <p:dialog header="Ver Reintentos" widgetVar="dialogoVerReintento" appendTo="@(body)" modal="true" width="80%" height="90%">
+                <p:scrollPanel mode="native" style="height:600px">
+                    <h:form id="frmVerReintento">
+                        <p:dataTable id="sincronizaciones" rowsPerPageTemplate="10,30,50,100" paginator="true" rows="10"  var="sincronizacion"  widgetVar="detalles" value="#{cmEnviosGlosaBean.listaSincronizaciones}" scrollable="true"  style="margin-bottom:20px">
+                            <f:facet name="header">
+                                REINTENTOS
+                            </f:facet>
+                            <p:column headerText="Id Radicado">
+                                <h:outputText value="#{sincronizacion.cmRadicado.id}" />
+                            </p:column>
+                            <p:column headerText="Id Respuesta Glosa">
+                                <h:outputText value="#{sincronizacion.cmGlosaRespuesta.id}" />
+                            </p:column>
+                            <p:column headerText="Id Conciliación">
+                                   <h:outputText value="#{sincronizacion.cmConciliacion.id}" />
+                            </p:column>
+                            <p:column headerText="Código Retorno">
+                                <h:outputText value="#{sincronizacion.codigoRetorno}" />
+                            </p:column>
+                            <p:column headerText="Código Respuesta">
+                                <h:outputText value="#{sincronizacion.codigoRespuesta}" />
+                            </p:column>
+                            <p:column headerText="Json Enviado" style="text-align: center;">
+                                <p:commandButton  title="Ver Json Enviado"
+                                                  actionListener="#{cmEnviosGlosaBean.verJson( 'Json Enviado ' ,sincronizacion.jsonEnvioStr, sincronizacion.fechaHoraEnvio)}" 
+                                                  icon="ui-icon-search" />
+                            </p:column>
+                            <p:column headerText="Json Recibido" style="text-align: center;">
+                                <p:commandButton  title="Ver Json Recibido"
+                                                  actionListener="#{cmEnviosGlosaBean.verJson( 'Json Recibido' , sincronizacion.jsonRespuestaStr, sincronizacion.fechaHoraEnvio)}" 
+                                                  icon="ui-icon-search" />
+                            </p:column>
+                            <p:column headerText="Fecha Envío">
+                                <h:outputText value="#{sincronizacion.fechaHoraEnvio}" />
+                            </p:column>
+                        </p:dataTable>
+                        <p:panelGrid style="width:100%;margin:10px 0px">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column colspan="4" style="text-align: center">
+                                        <p:commandButton value="Salir" type="button" onclick="PF('dialogoVerReintento').hide()" immediate="true"/>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+            
+            <p:dialog header="Ver Json " id="dialogoVerJson" widgetVar="dialogoVerJson" appendTo="@(body)" modal="true">
+                <h:form id="frmVerJson" style="height: 500px;">
+                    <p:panelGrid id="panelVerJson" >
+                        <p:row>
+                            <p:column styleClass="ui-widget-header" style="text-align: left;">
+                               <h:outputText value="Tipo Json" />
+                            </p:column>
+                            <p:column style="text-align: left;">
+                               <h:outputText value="#{cmEnviosGlosaBean.tituloJsonMensaje}" />
+                            </p:column>
+                            <p:column styleClass="ui-widget-header" style="text-align: left;">
+                               <h:outputText value="Fecha Envío" />
+                            </p:column>
+                            <p:column style="text-align: left;">
+                                <h:outputText value="#{cmEnviosGlosaBean.fechaEnvio}" />
+                            </p:column>
+                        </p:row>
+                         <p:row>
+                            <p:column styleClass="ui-widget-header" style="text-align: center;" colspan="4">
+                                <p:inputTextarea cols="150" value="#{cmEnviosGlosaBean.jsonContenido}" readonly="true" />
+                            </p:column>
+                        </p:row>
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVerJson').hide()" immediate="true"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>  
+                    </p:panelGrid>
+                 </h:form>
+            </p:dialog>    
+
+            
+            
         </center>
     </ui:define>
 </ui:composition>
