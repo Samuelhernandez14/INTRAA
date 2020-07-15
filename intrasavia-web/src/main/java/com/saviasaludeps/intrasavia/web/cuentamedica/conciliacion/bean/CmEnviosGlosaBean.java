@@ -7,7 +7,9 @@ package com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmReintento;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionEncabezado;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -21,6 +23,7 @@ import org.primefaces.model.SortOrder;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmEnviosGlosasServicioIface;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.servicio.NotificacionFacturaServicio;
 import java.util.ArrayList;
+import java.util.Date;
 
 @ManagedBean
 @ViewScoped
@@ -32,7 +35,14 @@ public class CmEnviosGlosaBean extends Url {
     private LazyDataModel<CmReintento> lazyReintentos;
     private List<CmSincronizacionEncabezado> listaDetalles;
     private LinkedHashMap<Integer, String> hashEstadoSincronizacion;
+    private List<CmSincronizacion> listaSincronizaciones;
 
+    private ParamConsulta paramConsultaUtilitario;
+    
+    private String jsonContenido;
+    private String tituloJsonMensaje;
+    private Date fechaEnvio;
+     
     public CmEnviosGlosaBean() {
         this.objeto = new CmReintento();
         Modulo mod = super.validarModulo(Modulo.ID_REINTENTOS_RESPUESTAS_GLOSAS);
@@ -91,6 +101,53 @@ public class CmEnviosGlosaBean extends Url {
     public void setCmReintentosGlosasServicio(CmEnviosGlosasServicioIface cmReintentosGlosasServicio) {
         this.cmReintentosGlosasServicio = cmReintentosGlosasServicio;
     }
+
+    public List<CmSincronizacion> getListaSincronizaciones() {
+     if(listaSincronizaciones == null){
+            listaSincronizaciones = new ArrayList<>();
+        }
+        return listaSincronizaciones;
+    }
+
+    public void setListaSincronizaciones(List<CmSincronizacion> listaSincronizaciones) {
+        this.listaSincronizaciones = listaSincronizaciones;
+    }
+    
+    public ParamConsulta getParamConsultaUtilitario() {
+        if (paramConsultaUtilitario == null) {
+            paramConsultaUtilitario = new ParamConsulta();
+        }
+        return paramConsultaUtilitario;
+    }
+
+    public void setParamConsultaUtilitario(ParamConsulta paramConsultaUtilitario) {
+        this.paramConsultaUtilitario = paramConsultaUtilitario;
+    }
+
+    public String getJsonContenido() {
+        return jsonContenido;
+    }
+
+    public void setJsonContenido(String jsonContenido) {
+        this.jsonContenido = jsonContenido;
+    }
+
+    public String getTituloJsonMensaje() {
+        return tituloJsonMensaje;
+    }
+
+    public void setTituloJsonMensaje(String tituloJsonMensaje) {
+        this.tituloJsonMensaje = tituloJsonMensaje;
+    }
+
+    public Date getFechaEnvio() {
+        return fechaEnvio;
+    }
+
+    public void setFechaEnvio(Date fechaEnvio) {
+        this.fechaEnvio = fechaEnvio;
+    }
+     
 
     public CmReintento getObjeto() {
         return objeto;
@@ -208,5 +265,26 @@ public class CmEnviosGlosaBean extends Url {
         generarMensajes();
         RequestContext.getCurrentInstance().update("frmReintentos");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').hide()");
+    }
+    
+    public void verReintentos(Integer idCmRadicado){
+        getObjeto().setRadicado(idCmRadicado);
+        getParamConsultaUtilitario().setParametroConsulta1(idCmRadicado);
+        getParamConsultaUtilitario().setRegistrosPagina(30);
+        super.setAccion(ACCION_ADICIONAL_2);
+        getCmReintentosGlosasServicio().Accion(this);
+        if (!this.isError()) {
+            RequestContext.getCurrentInstance().update("frmVerReintento");
+            RequestContext.getCurrentInstance().execute("PF('dialogoVerReintento').show()");
+        }
+        procesoFinal();
+    }
+    
+    public void verJson(String tituloJsonMensaje, String mensajeJson, Date fechaEnvio){
+        this.setTituloJsonMensaje(tituloJsonMensaje);
+        this.setJsonContenido(mensajeJson);
+        this.setFechaEnvio(fechaEnvio);
+        RequestContext.getCurrentInstance().update("frmVerJson");
+        RequestContext.getCurrentInstance().execute("PF('dialogoVerJson').show()");
     }
 }

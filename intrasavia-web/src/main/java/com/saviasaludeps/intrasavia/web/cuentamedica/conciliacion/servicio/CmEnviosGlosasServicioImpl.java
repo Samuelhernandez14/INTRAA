@@ -21,6 +21,7 @@ import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRes
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmRadicadoRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionDetalleRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionEncabezadoRemoto;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionRemoto;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.SincronizacionNotificacionFactura;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.servicio.NotificacionFacturaServicio;
 import java.math.BigDecimal;
@@ -62,6 +63,10 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
     private NotificacionFacturaServicio getNotificacionFacturaServicio() {
         return new NotificacionFacturaServicio();
     }
+    
+    private CmSincronizacionRemoto getCmSincronizacionRemoto() throws Exception {
+        return (CmSincronizacionRemoto) RemotoEJB.getEJBRemoto("CmSincronizacionServicio", CmSincronizacionRemoto.class.getName());
+    }
 
     @Override
     public void Accion(CmEnviosGlosaBean bean) {
@@ -78,6 +83,9 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
                     break;
                 case Url.ACCION_ADICIONAL_1:
                     reintentar(bean);
+                    break;
+                case Url.ACCION_ADICIONAL_2:
+                    verReintentos(bean);
                     break;
 
             }
@@ -242,5 +250,14 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
         reintento.setRadicadoId(bean.getObjeto().getRadicado());
         listaReintentos.add(reintento);
         getNotificacionFacturaServicio().consumoServicioNotificacionFactura(listaReintentos);
+    }
+    
+     private void verReintentos(CmEnviosGlosaBean bean) {
+        try {
+            bean.setListaSincronizaciones(getCmSincronizacionRemoto().consultarPorRadicado(bean.getParamConsultaUtilitario()));
+            bean.getParamConsultaUtilitario().setParametroConsulta1(null);
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
     }
 }
