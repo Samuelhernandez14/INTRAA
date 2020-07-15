@@ -62,5 +62,13 @@ public interface CmSincronizacionRemoto {
      * @throws java.lang.Exception
      */
     CmSincronizacion eliminar(int id) throws Exception;
+
+    /**
+     * Metodo que permite encontrar las sincronozaciones dado un numero radicado 
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+   List<CmSincronizacion> consultarPorRadicado(ParamConsulta paramConsulta) throws Exception;
     
 }
