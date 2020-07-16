@@ -449,7 +449,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                         getTrasladoRemoto().actualizar(bean.getObjetoTraslado());
                         bean.addMensaje("Se actualizó el registro de BDUA de manera exitosa");
                     } else {
-                        bean.getObjetoTraslado().setAsegAfiliado(bean.getObjeto());
+                        bean.getObjetoTraslado().setAsegAfiliado(new AsegAfiliado(bean.getObjeto().getId()));
                         bean.auditoriaGuardar(bean.getObjetoTraslado());
                         getTrasladoRemoto().insertar(bean.getObjetoTraslado());
                         bean.addMensaje("Se creó el registro de BDUA de manera exitosa");

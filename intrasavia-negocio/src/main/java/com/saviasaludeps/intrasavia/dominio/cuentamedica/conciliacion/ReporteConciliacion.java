@@ -32,6 +32,8 @@ public class ReporteConciliacion implements Serializable{
     private BigDecimal dblValorAceptadoIPS;
     private String strRangoConciliacion;
     private int intNumeroActa;
+    private String strNit;
+    private String strObservacionGlosa;
 
     public int getId() {
         return id;
@@ -169,10 +171,28 @@ public class ReporteConciliacion implements Serializable{
         this.intNumeroActa = intNumeroActa;
     }
 
+    public String getStrNit() {
+        return strNit;
+    }
+
+    public void setStrNit(String strNit) {
+        this.strNit = strNit;
+    }
+
+    public String getStrObservacionGlosa() {
+        return strObservacionGlosa;
+    }
+
+    public void setStrObservacionGlosa(String strObservacionGlosa) {
+        this.strObservacionGlosa = strObservacionGlosa;
+    }
+
     @Override
     public String toString() {
-        return "ReporteConciliacion{" + "id=" + id + ", strInstitucion=" + strInstitucion + ", dtmFecha=" + dtmFecha + ", strRepresentanteIPS=" + strRepresentanteIPS + ", strRepresentanteSAVIA=" + strRepresentanteSAVIA + ", intIdFactura=" + intIdFactura + ", intRadicacion=" + intRadicacion + ", strFactura=" + strFactura + ", strDocumentoPaciente=" + strDocumentoPaciente + ", dblValorFactura=" + dblValorFactura + ", dblValorGlosa=" + dblValorGlosa + ", strObservacion=" + strObservacion + ", dblValorConsolidado=" + dblValorConsolidado + ", dblValorAceptadoEPS=" + dblValorAceptadoEPS + ", dblValorAceptadoIPS=" + dblValorAceptadoIPS + ", strRangoConciliacion=" + strRangoConciliacion + ", intNumeroActa=" + intNumeroActa + '}';
+        return "ReporteConciliacion{" + "id=" + id + ", strInstitucion=" + strInstitucion + ", dtmFecha=" + dtmFecha + ", strRepresentanteIPS=" + strRepresentanteIPS + ", strRepresentanteSAVIA=" + strRepresentanteSAVIA + ", intIdFactura=" + intIdFactura + ", intRadicacion=" + intRadicacion + ", strFactura=" + strFactura + ", strDocumentoPaciente=" + strDocumentoPaciente + ", dblValorFactura=" + dblValorFactura + ", dblValorGlosa=" + dblValorGlosa + ", strObservacion=" + strObservacion + ", dblValorConsolidado=" + dblValorConsolidado + ", dblValorAceptadoEPS=" + dblValorAceptadoEPS + ", dblValorAceptadoIPS=" + dblValorAceptadoIPS + ", strRangoConciliacion=" + strRangoConciliacion + ", intNumeroActa=" + intNumeroActa + ", strNit=" + strNit + ", strObservacionGlosa=" + strObservacionGlosa + '}';
     }
+
+    
 
     
     

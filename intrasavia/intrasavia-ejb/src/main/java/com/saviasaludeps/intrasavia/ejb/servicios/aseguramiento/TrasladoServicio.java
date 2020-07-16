@@ -22,6 +22,7 @@ import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.TrasladoRemoto;
+import org.hibernate.Session;
 
 /**
  *
@@ -319,7 +320,34 @@ public class TrasladoServicio extends GenericoServicio implements TrasladoRemoto
     @Override
     public void actualizar(AsegTraslado obj) throws Exception {
         try {
-            getEntityManager().merge(castNegocioEntidad(obj));
+            AsegTraslados per = castNegocioEntidad(obj);
+            Session session = getEntityManager().unwrap(Session.class);
+            String strQuery = "UPDATE AsegTraslados a SET ";
+            strQuery += " a.codigoEps = :codigoEps ,";
+            strQuery += " a.tipoDocumentoBdua = :tipoDocumentoBdua ,";
+            strQuery += " a.numeroDocumentoBdua = :numeroDocumentoBdua ,";
+            strQuery += " a.primerApellidoBdua = :primerApellidoBdua ,";
+            strQuery += " a.segundoApellidoBdua = :segundoApellidoBdua ,";
+            strQuery += " a.primerNombreBdua = :primerNombreBdua ,";
+            strQuery += " a.segundoNombreBdua = :segundoNombreBdua ,";
+            strQuery += " a.fechaNacimientoBdua = :fechaNacimientoBdua, ";
+            strQuery += " a.generoBdua = :generoBdua, ";
+            strQuery += " a.fechaReporte = :fechaReporte, ";
+            strQuery += " a.ubicacionesId = :ubicacionesId, ";
+            strQuery += " a.usuarioCrea = :usuarioCrea, ";
+            strQuery += " a.terminalCrea = :terminalCrea, ";
+            strQuery += " a.fechaHoraCrea = :fechaHoraCrea, ";
+            strQuery += " a.usuarioModifica = :usuarioModifica, ";
+            strQuery += " a.terminalModifica = :terminalModifica, ";
+            strQuery += " a.fechaHoraModifica = :fechaHoraModifica ";
+            if (per.getAsegAfiliadosId() != null) {
+                strQuery += ", a.asegAfiliadosId.id = " + per.getAsegAfiliadosId().getId() + " ";
+            }
+            strQuery += " WHERE a.id = :id ";
+            org.hibernate.Query query = session.createQuery(strQuery);
+            query.setProperties(per);
+            query.executeUpdate();
+            
         } catch (NoResultException e) {
 
         } catch (Exception e) {
