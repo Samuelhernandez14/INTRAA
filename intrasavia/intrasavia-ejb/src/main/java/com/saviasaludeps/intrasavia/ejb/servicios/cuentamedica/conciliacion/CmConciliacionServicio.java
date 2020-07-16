@@ -12,7 +12,6 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteCon
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmConciliaciones;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmFacturas;
-import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosaRespuestaDetalles;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosaRespuestas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores;
@@ -260,6 +259,7 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
                             BigDecimal valorEps = glosaRespuesta.getVaorPagadoEps();
                             BigDecimal valorIps = glosaRespuesta.getValorAceptadoIps();
                             String rangoFechas = "";
+                            String nit = factura.getNit();
                             
                             ReporteConciliacion reporte = new ReporteConciliacion();
                             reporte.setId(idFactura);
@@ -279,6 +279,8 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
                             reporte.setDblValorAceptadoIPS(valorIps);
                             reporte.setStrRangoConciliacion(rangoFechas);
                             reporte.setIntNumeroActa(id);
+                            reporte.setStrNit(nit);
+                            reporte.setStrObservacionGlosa(observacion);
                             listaReporteConciliacion.add(reporte);
                             
                         }
