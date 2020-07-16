@@ -10,11 +10,9 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CargaMasiv
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConciliacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteConciliacion;
-import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteRespuestaGlosa;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CargaMasivaConciliacionServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_3;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.math.BigDecimal;
