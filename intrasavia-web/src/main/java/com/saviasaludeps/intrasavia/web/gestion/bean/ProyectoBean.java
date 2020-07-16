@@ -283,6 +283,7 @@ public class ProyectoBean extends Url {
                 case Url.ACCION_GUARDAR:
                     break;
                 case Url.ACCION_MODIFICAR:
+                    RequestContext.getCurrentInstance().update("frmProyectos");
                     break;
                 case Url.ACCION_BORRAR:
                     RequestContext.getCurrentInstance().update("frmProyectos");
