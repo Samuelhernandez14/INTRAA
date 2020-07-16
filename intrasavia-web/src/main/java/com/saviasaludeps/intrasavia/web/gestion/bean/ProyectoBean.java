@@ -254,6 +254,11 @@ public class ProyectoBean extends Url {
         if (getObjeto().getPersona() != null) {
             getObjeto().setPersona(getHashPersonas().get(getObjeto().getPersona().getId()));
         }
+        
+        if (getObjeto().getContrato() != null) {
+            getObjeto().setContrato(getHashContratos().get(getObjeto().getContrato().getId()));
+        }
+        
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
