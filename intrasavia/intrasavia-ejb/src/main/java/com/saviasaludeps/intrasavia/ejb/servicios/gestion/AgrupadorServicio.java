@@ -146,7 +146,52 @@ public class AgrupadorServicio extends GenericoServicio implements AgrupadorLoca
     @Override
     public void actualizar(Agrupador obj) throws Exception {
         try {
-            getEntityManager().merge(castNegocioEntidad(obj));
+            //getEntityManager().merge(castNegocioEntidad(obj));
+            GpAgrupadores agrupador = castNegocioEntidad(obj);
+
+            String hql = "UPDATE GpAgrupadores SET "
+                    + " nombre = :nombre,"
+                    + " descripcion = :descripcion, ";
+
+                hql += "gpAgrupadoresId.id = :gpAgrupadoresId, ";
+
+            if (agrupador.getGpProyectosId() != null
+                    && agrupador.getGpProyectosId().getId() > 0) {
+                hql += "gpProyectosId.id = :gpProyectosId, ";
+            }
+
+            hql    += " usuarioCrea = :usuarioCrea,"
+                    + " terminalCrea = :terminalCrea,"
+                    + " fechaHoraCrea = :fechaHoraCrea,"
+                    + " usuarioModifica = :usuarioModifica,"
+                    + " terminalModifica = :terminalModifica,"
+                    + " fechaHoraModifica = :fechaHoraModifica "
+                    + " WHERE id = :id";
+
+            Query query = getEntityManager().createQuery(hql);
+
+            query.setParameter("nombre", agrupador.getNombre());
+            query.setParameter("descripcion", agrupador.getDescripcion());
+            
+            if (agrupador.getGpAgrupadoresId() != null && agrupador.getGpAgrupadoresId().getId() > 0) {
+                query.setParameter("gpAgrupadoresId", agrupador.getGpAgrupadoresId().getId());
+            }else{
+                query.setParameter("gpAgrupadoresId",null);
+            }
+
+            if (agrupador.getGpProyectosId() != null
+                    && agrupador.getGpProyectosId().getId() > 0) {
+                query.setParameter("gpProyectosId", agrupador.getGpProyectosId().getId());
+            }
+            query.setParameter("usuarioCrea", agrupador.getUsuarioCrea());
+            query.setParameter("terminalCrea", agrupador.getTerminalCrea());
+            query.setParameter("fechaHoraCrea", agrupador.getFechaHoraCrea());
+            query.setParameter("usuarioModifica", agrupador.getUsuarioModifica());
+            query.setParameter("terminalModifica", agrupador.getTerminalModifica());
+            query.setParameter("fechaHoraModifica", agrupador.getFechaHoraModifica());
+            query.setParameter("id", agrupador.getId());
+            query.executeUpdate();
+          
         } catch (NoResultException e) {
 
         } catch (Exception e) {
