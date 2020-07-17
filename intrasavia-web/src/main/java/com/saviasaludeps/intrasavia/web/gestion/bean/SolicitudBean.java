@@ -366,11 +366,11 @@ public class SolicitudBean extends Url {
     }
     
     public boolean habilitarEdicionPersona(){
-       return !this.isAccionAdicional2();
+       return !this.isAccionAdicional3();
     }
     
     public boolean habilitarEdicionEstado(){
-       return this.isAccionAdicional2();
+       return !this.isAccionAdicional2();
     }
     
     public void onRowReorder(ReorderEvent event) {

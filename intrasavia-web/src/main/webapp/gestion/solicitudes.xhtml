@@ -670,12 +670,12 @@
                                 </p:selectOneMenu>
                             </p:column>
                         </p:row>
-                        <p:row rendered="#{solicitudBean.habilitarEdicionEstado()}">                        
+                        <p:row>                        
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Estado Solicitud" for="estadoModificacion"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="estadoModificacion" label="Estado Solicitud" value="#{solicitudBean.objeto.maeEstado}"  effect="fold" editable="fase" style="width:400px;" required="true" requiredMessage="Estado Solicitud: Este campo es obligatorio.">  
+                                <p:selectOneMenu id="estadoModificacion" label="Estado Solicitud" value="#{solicitudBean.objeto.maeEstado}"  effect="fold" editable="fase" style="width:400px;" required="true" requiredMessage="Estado Solicitud: Este campo es obligatorio." disabled="#{solicitudBean.habilitarEdicionEstado()}">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{solicitudBean.listaTipoEstadoSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud.id}" itemLabel="#{tipoSolicitud.nombre}" itemDescription="#{tipoSolicitud.descripcion}"/>
                                 </p:selectOneMenu>
