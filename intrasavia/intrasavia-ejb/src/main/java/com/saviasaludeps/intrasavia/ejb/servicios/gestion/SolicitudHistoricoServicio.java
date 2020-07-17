@@ -150,7 +150,32 @@ public class SolicitudHistoricoServicio extends GenericoServicio implements Soli
     @Override
     public void actualizar(SolicitudHistorico obj) throws Exception {
         try {
-            getEntityManager().merge(castNegocioEntidad(obj));
+            //getEntityManager().merge(castNegocioEntidad(obj));
+            GpSolicitudHistoricos solicitudHistorico = castNegocioEntidad(obj);
+             String hql = "UPDATE GpSolicitudHistoricos SET"
+                    + " tipo = :tipo,"
+                    + " maeEstado  = :maeEstado,"
+                    + " descripcion = :descripcion,"
+                    + " gpSolicitudesId.id= :gpSolicitudesId,"
+                    + " personasId.id = :personasId,"
+                    + " usuarioCrea = :usuarioCrea,"
+                    + " terminalCrea = :terminalCrea,"
+                    + " fechaHoraCrea = :fechaHoraCrea"
+                    + " WHERE id = :id";
+            Query query = getEntityManager().createQuery(hql);
+            
+            query.setParameter("tipo", solicitudHistorico.getTipo());
+            query.setParameter("maeEstado", solicitudHistorico.getMaeEstado());
+            query.setParameter("descripcion", solicitudHistorico.getDescripcion());
+            query.setParameter("gpSolicitudesId", solicitudHistorico.getGpSolicitudesId().getId());
+            query.setParameter("personasId", solicitudHistorico.getPersonasId().getId());
+            query.setParameter("usuarioCrea", solicitudHistorico.getUsuarioCrea());
+            query.setParameter("terminalCrea", solicitudHistorico.getTerminalCrea());
+            query.setParameter("fechaHoraCrea", solicitudHistorico.getFechaHoraCrea());
+            query.setParameter("id", solicitudHistorico.getId());
+
+            query.executeUpdate();
+            
         } catch (NoResultException e) {
 
         } catch (Exception e) {
