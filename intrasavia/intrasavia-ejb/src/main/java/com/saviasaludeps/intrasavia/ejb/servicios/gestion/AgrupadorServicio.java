@@ -311,6 +311,9 @@ public class AgrupadorServicio extends GenericoServicio implements AgrupadorLoca
         entidad.setId(negocio.getId());
         if( negocio.getGpAgrupadoresId() != null ){
               Integer idProyecto =  negocio.getGpAgrupadoresId().getGpProyectosId() != null ?  negocio.getGpAgrupadoresId().getGpProyectosId().getId() : null;
+              String  nombreProyecto = negocio.getGpAgrupadoresId().getGpProyectosId() != null ? negocio.getGpAgrupadoresId().getGpProyectosId().getNombre():null;
+              String  descripcionProyecto = negocio.getGpAgrupadoresId().getGpProyectosId() != null ? negocio.getGpAgrupadoresId().getGpProyectosId().getDescripcion():null;
+              
               Agrupador agrupadorPadre = new Agrupador(
                                                      negocio.getGpAgrupadoresId().getId(), 
                                                      negocio.getGpAgrupadoresId().getNombre(),
@@ -320,6 +323,13 @@ public class AgrupadorServicio extends GenericoServicio implements AgrupadorLoca
                                                      negocio.getFechaHoraCrea()
                                                   );
               entidad.setAgrupadorPadre(agrupadorPadre);
+              //asignacion proyecto provisional
+              if( negocio.getGpAgrupadoresId().getGpProyectosId() != null ){
+                  entidad.setProyecto(new Proyecto( idProyecto,
+                                                    nombreProyecto,
+                                                    descripcionProyecto
+                               ));
+              }
         }   
         if (negocio.getGpProyectosId() != null) {
             entidad.setProyecto(new Proyecto( negocio.getGpProyectosId().getId(),
@@ -328,6 +338,8 @@ public class AgrupadorServicio extends GenericoServicio implements AgrupadorLoca
                                )
             );
         }
+       
+        
         entidad.setNombre(negocio.getNombre());
         entidad.setDescripcion(negocio.getDescripcion());
         entidad.setUsuarioCrea(negocio.getUsuarioCrea());
