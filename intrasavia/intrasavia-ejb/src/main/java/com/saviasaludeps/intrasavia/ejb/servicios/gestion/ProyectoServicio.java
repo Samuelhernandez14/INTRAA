@@ -226,7 +226,107 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
     @Override
     public void actualizar(Proyecto obj) throws Exception {
         try {
-            getEntityManager().merge(castNegocioEntidad(obj));
+            //getEntityManager().merge(castNegocioEntidad(obj));
+            GpProyectos proyecto = castNegocioEntidad(obj);
+
+            String hql = "UPDATE GpProyectos SET "
+                    + " nombre = :nombre,"
+                    + " descripcion = :descripcion,"
+                    + " fechaInicio = :fechaInicio, "
+                    + " fechaFin = :fechaFin, "
+                    + " fechaInicioReal =: fechaInicioReal, "
+                    + " fechaFinReal =:fechaFinReal,"
+                    + " avance = :avance, "
+                    + " costo = :costo,"
+                    + " estado = :estado, ";
+         
+            if (proyecto.getEmpresasId() != null
+                    && proyecto.getEmpresasId().getId() > 0) {
+                hql += " empresasId.id = :empresasId, ";
+            }
+            
+            if (proyecto.getAreasId() != null
+                    && proyecto.getAreasId().getId() > 0) {
+                hql += " areasId.id = :areasId, ";
+            }
+            
+         
+            hql += " pcContratosId.id = :pcContratosId, ";
+            
+             if (proyecto.getPersonasId() != null
+                    && proyecto.getPersonasId().getId() > 0) {
+                hql += " personasId.id = :personasId, ";
+            }
+             
+            
+            hql += " proveedoresId.id = :proveedoresId, ";
+
+            hql += " sistemasId.id = :sistemasId, ";
+
+            hql   += " usuarioCrea = :usuarioCrea,"
+                    + " terminalCrea = :terminalCrea,"
+                    + " fechaHoraCrea = :fechaHoraCrea,"
+                    + " usuarioModifica = :usuarioModifica,"
+                    + " terminalModifica = :terminalModifica,"
+                    + " fechaHoraModifica = :fechaHoraModifica "
+                    + " WHERE id = :id";
+            
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("nombre", proyecto.getNombre());
+            query.setParameter("descripcion", proyecto.getDescripcion());
+            query.setParameter("fechaInicio", proyecto.getFechaInicio());
+            query.setParameter("fechaFin", proyecto.getFechaFin());
+            query.setParameter("fechaInicioReal", proyecto.getFechaInicioReal());
+            query.setParameter("fechaFinReal", proyecto.getFechaFinReal());
+            query.setParameter("avance", proyecto.getAvance());
+            query.setParameter("costo", proyecto.getCosto());
+            query.setParameter("estado", proyecto.getEstado());
+
+            if (proyecto.getEmpresasId() != null
+                    && proyecto.getEmpresasId().getId() > 0) {
+                query.setParameter("empresasId", proyecto.getEmpresasId().getId());
+            }
+            
+            if (proyecto.getAreasId() != null
+                    && proyecto.getAreasId().getId() > 0) {
+                query.setParameter("areasId", proyecto.getAreasId().getId());
+            }
+             
+            if (proyecto.getPcContratosId() != null
+                    && proyecto.getPcContratosId().getId() > 0) {
+                query.setParameter("pcContratosId", proyecto.getPcContratosId().getId());
+            }else{
+                query.setParameter("pcContratosId", null);
+            }
+            
+            if (proyecto.getPersonasId() != null
+                    && proyecto.getPersonasId().getId() > 0) {
+                query.setParameter("personasId", proyecto.getPersonasId().getId());
+            }
+             
+            if (proyecto.getProveedoresId() != null
+                    && proyecto.getProveedoresId().getId() > 0) {
+                query.setParameter("proveedoresId", proyecto.getProveedoresId().getId());
+            }else{
+                query.setParameter("proveedoresId",null);
+            }
+              
+            if (proyecto.getSistemasId() != null
+                    && proyecto.getSistemasId().getId() > 0) {
+                query.setParameter("sistemasId", proyecto.getSistemasId().getId());
+            }else{
+                query.setParameter("sistemasId", null);
+            }
+     
+            query.setParameter("usuarioCrea", proyecto.getUsuarioCrea());
+            query.setParameter("terminalCrea", proyecto.getTerminalCrea());
+            query.setParameter("fechaHoraCrea", proyecto.getFechaHoraCrea());
+            query.setParameter("usuarioModifica", proyecto.getUsuarioModifica());
+            query.setParameter("terminalModifica", proyecto.getTerminalModifica());
+            query.setParameter("fechaHoraModifica", proyecto.getFechaHoraModifica());
+            query.setParameter("id", proyecto.getId());
+            query.executeUpdate();
+            
         } catch (NoResultException e) {
 
         } catch (Exception e) {

@@ -52,8 +52,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
             }*/
             
             if (paramConsulta.getUsuarioId() != null) {
-                strQuery += "AND (t.proyectosId.personasId.usuariosId.id = :usuario_id "
-                        + "OR t.personasId.usuariosId.id = :usuario_id) ";
+                strQuery += "AND ( t.personasId.usuariosId.id = :usuario_id ) ";
             }
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -125,8 +124,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                 strQuery += "AND t.proyectosId.id = :proyecto_id ";
             }*/
             if (paramConsulta.getUsuarioId() != null) {
-                strQuery += "AND (t.proyectosId.personasId.usuariosId.id = :usuario_id "
-                        + "OR t.personasId.usuariosId.id = :usuario_id) ";
+                strQuery += "AND (t.personasId.usuariosId.id = :usuario_id) ";
             }
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -340,8 +338,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                 strQuery += "AND t.proyectosId.id = :proyecto_id ";
             }*/
             if (usuarioId != null) {
-                strQuery += "AND (t.personasId.usuariosId.id = :usuario_id "
-                        + "OR t.proyectosId.personasId.usuariosId.id = :usuario_id) ";
+                strQuery += "AND (t.personasId.usuariosId.id = :usuario_id) ";
             }
             strQuery += "ORDER BY t.nombre ASC";
             Query query = getEntityManager().createQuery(strQuery);

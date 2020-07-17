@@ -169,7 +169,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
         try {
             //CARGAR PROVEEDORES
             HashMap<Integer, Proyecto> hashProyectos = new HashMap();
-            List<Proyecto> listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), (Integer) bean.getParamConsulta().getUsuarioId());
+            List<Proyecto> listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), null);
             for (Proyecto proveedor : listaProyectos) {
                 hashProyectos.put(proveedor.getId(), proveedor);
             }

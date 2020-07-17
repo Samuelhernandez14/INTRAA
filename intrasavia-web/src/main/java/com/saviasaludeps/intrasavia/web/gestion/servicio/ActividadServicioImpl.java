@@ -167,7 +167,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
         try {
             //CARGAR PROYECTOS
             HashMap<Integer, Proyecto> hashProyectos = new HashMap();
-            List<Proyecto> listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), bean.getParamConsulta().getUsuarioId());
+            List<Proyecto> listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), null);
             for (Proyecto proyecto : listaProyectos) {
                 hashProyectos.put(proyecto.getId(), proyecto);
             }
