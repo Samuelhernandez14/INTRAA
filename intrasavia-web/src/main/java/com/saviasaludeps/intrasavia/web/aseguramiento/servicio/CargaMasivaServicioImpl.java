@@ -91,7 +91,8 @@ public class CargaMasivaServicioImpl extends AccionesBO implements CargaMasivaSe
                 case Url.ACCION_ADICIONAL_1:
                     cargarListaDetalleCarga(bean);
                     break;
-                case Url.ACCION_ADICIONAL_3:
+                case Url.ACCION_ADICIONAL_2:
+                    abortar(bean);
                     break;
                 
             }
@@ -160,7 +161,9 @@ public class CargaMasivaServicioImpl extends AccionesBO implements CargaMasivaSe
                 // generamos el nombre de archivo
                 bean.getObjeto().setArchivo(nombre + "_" + sdf.format(fecha) + extension);
                 // guardamos el estado
-                bean.getObjeto().setEstado(CargaMasivaBean.ESTADO_EN_COLA);
+                //2020-07-17 jyperez los registros, iniciaran en el estado Procesando, debido a que automáticamente quedan
+                // trabajando sobre un hilo
+                bean.getObjeto().setEstado(CargaMasivaBean.ESTADO_PROCESANDO);
                 // guardamos la fecha
                 bean.getObjeto().setFechaHoraInicio(fecha);
                 //guardamos el archivo en la ruta
@@ -353,5 +356,19 @@ public class CargaMasivaServicioImpl extends AccionesBO implements CargaMasivaSe
             posicion = cadena.indexOf(caracter, posicion + 1);
         }
         return contador;
+    }
+
+    private void abortar(CargaMasivaBean bean) {
+        try {
+            bean.getObjeto().setEstado(CargaMasivaBean.ESTADO_ABORTADO);
+            //generamos la auditoria para el objeto modificado
+            bean.auditoriaModificar(bean.getObjeto());
+            bean.getObjeto().setFechaHoraFin(new Date());
+            getCargaRemoto().actualizar(bean.getObjeto());
+            bean.addMensaje("Actualizado con éxito");
+        } catch (Exception ex) {
+            Logger.getLogger(CargaMasivaServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+            bean.addError(ex.getMessage());
+        }
     }
 }

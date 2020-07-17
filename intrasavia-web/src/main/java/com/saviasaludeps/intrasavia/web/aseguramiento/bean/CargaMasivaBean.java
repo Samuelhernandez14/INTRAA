@@ -45,6 +45,7 @@ public class CargaMasivaBean extends Url {
     public final static int ESTADO_EN_COLA = 0;
     public final static int ESTADO_PROCESANDO = 1;
     public final static int ESTADO_PROCESADO = 2;
+    public final static int ESTADO_ABORTADO = 3;
     
     public final static int TIPO_ARCHIVO_AFILIADOS = 1;
     public final static int TIPO_ARCHIVO_NOVEDADES = 2;
@@ -192,6 +193,12 @@ public class CargaMasivaBean extends Url {
 
     public void borrar(int id) {
 
+        procesoFinal();
+    }
+    
+    public void abortar(int id) {
+        super.setAccion(ACCION_ADICIONAL_2);
+        getCargaMasivaServicio().Accion(this);
         procesoFinal();
     }
 
