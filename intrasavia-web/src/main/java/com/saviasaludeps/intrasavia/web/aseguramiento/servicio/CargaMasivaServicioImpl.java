@@ -360,6 +360,7 @@ public class CargaMasivaServicioImpl extends AccionesBO implements CargaMasivaSe
 
     private void abortar(CargaMasivaBean bean) {
         try {
+            bean.setObjeto(getCargaRemoto().consultar(bean.getObjeto().getId()));
             bean.getObjeto().setEstado(CargaMasivaBean.ESTADO_ABORTADO);
             //generamos la auditoria para el objeto modificado
             bean.auditoriaModificar(bean.getObjeto());

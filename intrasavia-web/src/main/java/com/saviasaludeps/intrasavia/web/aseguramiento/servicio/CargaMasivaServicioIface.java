@@ -5,7 +5,6 @@
  */
 package com.saviasaludeps.intrasavia.web.aseguramiento.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.web.aseguramiento.bean.CargaMasivaBean;
 import java.util.List;
