@@ -692,7 +692,7 @@
                                 <p:column>
                                     <p:inputText id="numeroDocumento" label="Número Documento" value="#{afiliadosBean.objeto.numeroDocumento}" 
                                                  size="30" maxlength="45" required="true" requiredMessage="Número Documento: Este campo es obligatorio.">
-                                        <p:keyFilter regEx="/[\d\.]/"/>  
+                                        <p:keyFilter regEx="/[a-z0-9_]/i"/>  
                                         <p:ajax event="blur" listener="#{afiliadosBean.validarAfiliadoExistente()}" update="panelCrear1"/>
                                     </p:inputText>
 
@@ -874,7 +874,7 @@
                                 <p:column>
                                     <p:inputText id="numeroDocumentoCF" label="Número Documento CF" value="#{afiliadosBean.objeto.numeroDocumentoCf}" 
                                                  size="30" maxlength="45" disabled="#{afiliadosBean.beneficiario}" >
-                                        <p:keyFilter regEx="/[\d\.]/"/>
+                                        <p:keyFilter regEx="/[a-z0-9_]/i"/>
                                         <p:ajax event="change" listener="#{afiliadosBean.validarAfiliadoCFExistente()}" update="panelCrear7"/>
                                     </p:inputText>
                                 </p:column>
@@ -919,7 +919,7 @@
                                         <p:column>
                                             <p:inputText id="numeroDocumentoBDUA" label="Número Documento BDUA" value="#{afiliadosBean.objetoTraslado.numeroDocumentoBdua}" 
                                                          size="30" maxlength="45" disabled="#{!afiliadosBean.objeto.registroBdua}">
-                                                <p:keyFilter regEx="/[\d\.]/"/>
+                                                <p:keyFilter regEx="/[a-z0-9_]/i"/>
                                             </p:inputText>
                                         </p:column>
                                     </p:row>
@@ -1298,7 +1298,7 @@
                                 <p:column>
                                     <p:inputText id="numeroDocumento" label="Número Documento" value="#{afiliadosBean.objeto.numeroDocumento}" 
                                                  size="30" maxlength="45" required="true" requiredMessage="Número Documento: Este campo es obligatorio.">
-                                        <p:keyFilter regEx="/[\d\.]/"/>  
+                                        <p:keyFilter regEx="/[a-z0-9_]/i"/>  
 
                                     </p:inputText>
 
@@ -1465,7 +1465,7 @@
                                 <p:column>
                                     <p:inputText id="numeroDocumentoCF" label="Número Documento CF" value="#{afiliadosBean.objeto.numeroDocumentoCf}" 
                                                  size="30" maxlength="45" disabled="#{afiliadosBean.beneficiario}">
-                                        <p:keyFilter regEx="/[\d\.]/"/>
+                                        <p:keyFilter regEx="/[a-z0-9_]/i"/>
                                         <p:ajax event="change" listener="#{afiliadosBean.validarAfiliadoCFExistente()}" update="panelEditar3"/>
                                     </p:inputText>
                                 </p:column>
@@ -1511,7 +1511,7 @@
                                         <p:column>
                                             <p:inputText id="numeroDocumentoBDUA" label="Número Documento BDUA" value="#{afiliadosBean.objetoTraslado.numeroDocumentoBdua}" 
                                                          size="30" maxlength="45" disabled="#{!afiliadosBean.objeto.registroBdua}">
-                                                <p:keyFilter regEx="/[\d\.]/"/>
+                                                <p:keyFilter regEx="/[a-z0-9_]/i"/>
                                             </p:inputText>
                                         </p:column>
                                     </p:row>

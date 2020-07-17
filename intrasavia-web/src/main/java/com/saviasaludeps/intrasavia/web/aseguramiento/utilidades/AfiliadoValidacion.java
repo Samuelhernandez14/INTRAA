@@ -117,6 +117,7 @@ public class AfiliadoValidacion {
             addError(validarFechaExpedicionCedulaCiudadFechaNac(objeto));
             addError(validarTipoDocumentoEdad(objeto));
         }
+        addError(validarNumeroDocumentoPermiteLetras(objeto));
         addError(validarAfiliadoExistenteDatosBasicos(objeto));
         addError(validarDireccion(objeto));
         addError(validarEmailCorrecto(objeto));
@@ -152,6 +153,7 @@ public class AfiliadoValidacion {
             addError(consultarAfiliadoExistenteCargaMasiva(objeto,objetoAnterior));
             addError(validarAfiliadoExistenteDatosBasicosCargaMasiva(objeto, objetoAnterior));
         }
+        addError(validarNumeroDocumentoPermiteLetras(objeto));
         //addError(consultarAfiliadoCabezaFamilia(objeto));
         addError(validarEnvioEmail(objeto));
         addError(validarOrigenAfiliadoCausaNovedad(objeto));
@@ -538,12 +540,12 @@ public class AfiliadoValidacion {
                     + ": Numero Documento debe ser de 10 o 12 dígitos";
         }
         if (hashTiposDocumento.get(objeto.getMaeTipoDocumento()).getValor().equals(AfiliadosBean.TIPO_DOCUMENTO_SALVOCONDUCTO)
-                && (objeto.getNumeroDocumento().length() == 9)) {
+                && (objeto.getNumeroDocumento().length() >= 3 && objeto.getNumeroDocumento().length() <= 9)) {
             mensaje = "";
         } else if (hashTiposDocumento.get(objeto.getMaeTipoDocumento()).getValor().equals(AfiliadosBean.TIPO_DOCUMENTO_SALVOCONDUCTO)) {
             mensaje = "No se cumplen las  condiciones para Tipo Documento "
                     + hashTiposDocumento.get(objeto.getMaeTipoDocumento()).getNombre()
-                    + ": Numero Documento debe ser de 9 dígitos";
+                    + ": Numero Documento debe estar entre 3 y 9 dígitos";
         }
         if (hashTiposDocumento.get(objeto.getMaeTipoDocumento()).getValor().equals(AfiliadosBean.TIPO_DOCUMENTO_ADULTO_SIN_IDENTIFICACION)
                 && (objeto.getNumeroDocumento().length() == 6 || objeto.getNumeroDocumento().length() == 10)) {
@@ -560,6 +562,28 @@ public class AfiliadoValidacion {
             mensaje = "No se cumplen las  condiciones para Tipo Documento "
                     + hashTiposDocumento.get(objeto.getMaeTipoDocumento()).getNombre()
                     + ": Numero Documento debe estar 3 y 11 dígitos";
+        }
+        return mensaje;
+    }
+    
+    /**
+     * Se debe validar que el numero de documento permite letras, en los casos de 
+     * los tipos de Documento Adulto sin Identificación (AS) y Menor Sin identificación (MS)
+     * @return 
+     */
+    private String validarNumeroDocumentoPermiteLetras(AsegAfiliado objeto) {
+        String mensaje = "";
+        
+        if ( !(hashTiposDocumento.get(objeto.getMaeTipoDocumento()).getValor().equals(AfiliadosBean.TIPO_DOCUMENTO_ADULTO_SIN_IDENTIFICACION) ||
+                hashTiposDocumento.get(objeto.getMaeTipoDocumento()).getValor().equals(AfiliadosBean.TIPO_DOCUMENTO_MENOR_SIN_IDENTIFICACION) )
+            && objeto.getNumeroDocumento().matches("\\d*")
+                ) {
+            mensaje = "";
+        } else if ( !(hashTiposDocumento.get(objeto.getMaeTipoDocumento()).getValor().equals(AfiliadosBean.TIPO_DOCUMENTO_ADULTO_SIN_IDENTIFICACION) ||
+                hashTiposDocumento.get(objeto.getMaeTipoDocumento()).getValor().equals(AfiliadosBean.TIPO_DOCUMENTO_MENOR_SIN_IDENTIFICACION)) ) {
+            mensaje = "El tipo de Documento " +
+                    hashTiposDocumento.get(objeto.getMaeTipoDocumento()).getNombre()
+                    + " no admite letras en el Número de Documento.";
         }
         return mensaje;
     }
