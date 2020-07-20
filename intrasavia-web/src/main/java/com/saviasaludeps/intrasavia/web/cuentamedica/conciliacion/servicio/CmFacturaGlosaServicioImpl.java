@@ -319,6 +319,9 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                 ? new BigDecimal("0") : factura.getValorPendienteActual();
         BigDecimal nuevoPendientaActual = valorPendienteActual.subtract(glosaRespuesta.getValorPagado())
                 .setScale(4, RoundingMode.HALF_UP);
+        if(nuevoPendientaActual.equals(new BigDecimal("-0.0001"))){
+            nuevoPendientaActual = new BigDecimal(BigInteger.ZERO);
+        }
         factura.setValorPendienteActual(nuevoPendientaActual);
         bean.auditoriaModificar(factura);
         getCmFacturaRemoto().actualizar(factura);
@@ -333,6 +336,10 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                                               new BigDecimal("0") : detalle.getValorPendienteActual();
             BigDecimal nuevoPendientaActual = valorPendienteActual.subtract(respuestaDetalle.getValorPagado())
                                              .setScale(4, RoundingMode.HALF_UP);
+            
+            if (nuevoPendientaActual.equals(new BigDecimal("-0.0001"))) {
+                nuevoPendientaActual = new BigDecimal(BigInteger.ZERO);
+            }
             detalle.setValorPendienteActual(nuevoPendientaActual);
             
             bean.auditoriaModificar(detalle);
@@ -358,6 +365,11 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
          //Valor pendiente = valor pendiente en detalle -  valor pagado(eps+ips)
          BigDecimal valorPendiente = valorPendientePagoDetalle.subtract(respuestaDetalle.getValorPagado())
                                      .setScale(4, RoundingMode.HALF_UP);
+        
+         if(valorPendiente.equals(new BigDecimal("-0.0001"))){
+            valorPendiente = new BigDecimal(BigInteger.ZERO);
+         }
+         
          respuestaDetalle.setValorPendiente(valorPendiente);   
      }
 
