@@ -1047,8 +1047,8 @@ public final class CmFacturaConciliacionBean extends Url {
                     respuesta.setValorAceptadoIps(null);
                 }
             } else {
-                promedio = valorPropuesto.divide(valorLimite, 4, RoundingMode.CEILING);
-                procentajeCalculado = promedio.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
+                promedio = valorPropuesto.divide(valorLimite, 5, RoundingMode.CEILING);
+                procentajeCalculado = promedio.multiply(new BigDecimal(100)).setScale(2, RoundingMode.HALF_DOWN);
             }
         }
         
@@ -1117,8 +1117,8 @@ public final class CmFacturaConciliacionBean extends Url {
                     cmConciliacion.setValorAceptadoIps(null);
                 }
             } else {
-                promedio = valorPropuesto.divide(valorLimite, 4, RoundingMode.CEILING);
-                procentajeCalculado = promedio.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
+                promedio = valorPropuesto.divide(valorLimite, 5, RoundingMode.CEILING);
+                procentajeCalculado = promedio.multiply(new BigDecimal(100)).setScale(2, RoundingMode.HALF_DOWN);
             }
         }
         
@@ -1184,8 +1184,8 @@ public final class CmFacturaConciliacionBean extends Url {
                     detalle.setValorAceptadoIPS(null);
                 }
             } else {
-                promedio = valorPropuesto.divide(valorLimite, 4, RoundingMode.CEILING);
-                procentajeCalculado = promedio.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
+                promedio = valorPropuesto.divide(valorLimite, 5, RoundingMode.CEILING);
+                procentajeCalculado = promedio.multiply(new BigDecimal(100)).setScale(2, RoundingMode.HALF_DOWN);
             }
         }
         
@@ -1696,8 +1696,8 @@ public final class CmFacturaConciliacionBean extends Url {
                     factura.setValorAceptadoIPS(null);
                 }
             } else {
-                promedio = valorPropuesto.divide(valorLimite, 4, RoundingMode.CEILING);
-                procentajeCalculado = promedio.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
+                promedio = valorPropuesto.divide(valorLimite, 5, RoundingMode.CEILING);
+                procentajeCalculado = promedio.multiply(new BigDecimal(100)).setScale(2, RoundingMode.HALF_DOWN);
             }
         }
 
