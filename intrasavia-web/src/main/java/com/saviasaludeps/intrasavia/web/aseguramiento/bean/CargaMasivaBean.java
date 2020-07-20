@@ -45,6 +45,7 @@ public class CargaMasivaBean extends Url {
     public final static int ESTADO_EN_COLA = 0;
     public final static int ESTADO_PROCESANDO = 1;
     public final static int ESTADO_PROCESADO = 2;
+    public final static int ESTADO_ABORTADO = 3;
     
     public final static int TIPO_ARCHIVO_AFILIADOS = 1;
     public final static int TIPO_ARCHIVO_NOVEDADES = 2;
@@ -194,6 +195,13 @@ public class CargaMasivaBean extends Url {
 
         procesoFinal();
     }
+    
+    public void abortar(int id) {
+        super.setAccion(ACCION_ADICIONAL_2);
+        this.objeto = new AsegCarga(id);
+        getCargaMasivaServicio().Accion(this);
+        procesoFinal();
+    }
 
     public void generarCertificado(int id) {
         procesoFinal();
@@ -214,6 +222,9 @@ public class CargaMasivaBean extends Url {
                 break;
             case Url.ACCION_LISTAR:
                 crearLog(getObjeto().toString());
+                break;
+            case Url.ACCION_ADICIONAL_2:
+                RequestContext.getCurrentInstance().update("frmCargaMasiva");
                 break;
         }
         generarMensajes();
@@ -248,6 +259,9 @@ public class CargaMasivaBean extends Url {
             case ESTADO_PROCESADO:
                 descripcion = "Procesado";
             break;
+            case ESTADO_ABORTADO:
+                descripcion = "Abortado";
+            break;
             default:
                 descripcion = "";
             break;
@@ -277,7 +291,15 @@ public class CargaMasivaBean extends Url {
     
     public boolean validarEstadoCarga(int estado) {
         boolean deshabilitar = true;
-        if (estado == ESTADO_PROCESADO) {
+        if (estado == ESTADO_PROCESADO || estado == ESTADO_ABORTADO) {
+            deshabilitar = false;
+        }
+        return deshabilitar;
+    }
+    
+    public boolean validarEstadoCargaProcesando(int estado) {
+        boolean deshabilitar = true;
+        if (estado == ESTADO_PROCESANDO || estado == ESTADO_EN_COLA) {
             deshabilitar = false;
         }
         return deshabilitar;

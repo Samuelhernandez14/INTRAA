@@ -54,6 +54,7 @@ public class CargaMasivaHilo extends Thread {
     public static final int ESTADO_CARGA_EN_COLA = 0;
     public static final int ESTADO_CARGA_PROCESANDO = 1;
     public static final int ESTADO_CARGA_PROCESADO = 2;
+    public static final int ESTADO_CARGA_ABORTADO = 3;
     public static final int ESTADO_DETALLE_CARGA_INGRESADO = 3;
     public static final int ESTADO_DETALLE_CARGA_FALLIDO = 4;
     public static final String REGIMEN_SUBSIDIADO = "1";
@@ -260,6 +261,21 @@ public class CargaMasivaHilo extends Thread {
                 }
             }
             if (pos++ == 100) {
+                try {
+                    //2020-07-17 jyperez Se valida el estado de carga. Si es Abortado, entonces se procede a finalizar la carga
+                    AsegCarga cargaAux = getCargaRemoto().consultar(carga.getId());
+                    if (cargaAux.getEstado() == ESTADO_CARGA_ABORTADO) {
+                        carga.setEstado(ESTADO_CARGA_ABORTADO);
+                        carga.setUsuarioModifica(cargaAux.getUsuarioModifica());
+                        carga.setExitosos(exitosos);
+                        carga.setFallidos(fallidos);
+                        carga.setFechaHoraFin(new Date());
+                        getCargaRemoto().actualizar(carga);
+                        return;
+                    }
+                } catch (Exception ex) {
+                    Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
+                }
                 //Actualizar estado de carga
                 carga.setExitosos(exitosos);
                 carga.setFallidos(fallidos);
@@ -364,6 +380,21 @@ public class CargaMasivaHilo extends Thread {
                 }
             }
             if (pos++ == 100) {
+                try {
+                    //2020-07-17 jyperez Se valida el estado de carga. Si es Abortado, entonces se procede a finalizar la carga
+                    AsegCarga cargaAux = getCargaRemoto().consultar(carga.getId());
+                    if (cargaAux.getEstado() == ESTADO_CARGA_ABORTADO) {
+                        carga.setEstado(ESTADO_CARGA_ABORTADO);
+                        carga.setUsuarioModifica(cargaAux.getUsuarioModifica());
+                        carga.setExitosos(exitosos);
+                        carga.setFallidos(fallidos);
+                        carga.setFechaHoraFin(new Date());
+                        getCargaRemoto().actualizar(carga);
+                        return;
+                    }
+                } catch (Exception ex) {
+                    Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
+                }
                 //Actualizar estado de carga
                 carga.setExitosos(exitosos);
                 carga.setFallidos(fallidos);
