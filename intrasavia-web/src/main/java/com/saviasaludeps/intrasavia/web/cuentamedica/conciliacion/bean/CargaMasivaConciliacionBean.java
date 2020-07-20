@@ -418,8 +418,8 @@ public class CargaMasivaConciliacionBean extends Url {
                     factura.setValorAceptadoIPS(null);
                 }
             } else {
-                promedio = valorPropuesto.divide(valorLimite, 4, RoundingMode.CEILING);
-                procentajeCalculado = promedio.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
+                promedio = valorPropuesto.divide(valorLimite, 5, RoundingMode.CEILING);
+                procentajeCalculado = promedio.multiply(new BigDecimal(100)).setScale(2, RoundingMode.HALF_DOWN);
             }
         }
 
@@ -446,7 +446,7 @@ public class CargaMasivaConciliacionBean extends Url {
         BigDecimal valorLimite = factura.getValorPendienteActual();
         
         if( porcentaje != null && valorLimite != null && !porcentaje.equals(new BigDecimal(BigInteger.ZERO)) ){
-            BigDecimal promedio = porcentaje.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
+            BigDecimal promedio = porcentaje.divide(new  BigDecimal(100), 5, RoundingMode.CEILING);
             valorFinal = promedio.multiply(valorLimite).setScale(4, RoundingMode.HALF_UP);
         }
         
