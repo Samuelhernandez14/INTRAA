@@ -461,6 +461,10 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
 
         BigDecimal nuevoPendientaActual = valorPendienteActual.subtract(respuesta.getValorPagado())
                 .setScale(4, RoundingMode.HALF_UP);
+        
+        if(nuevoPendientaActual.equals(new BigDecimal("-0.0001"))){
+            nuevoPendientaActual = new BigDecimal(BigInteger.ZERO);
+        }
         factura.setValorPendienteActual(nuevoPendientaActual);
 
         bean.auditoriaModificar(factura);
@@ -474,6 +478,9 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                                               new BigDecimal("0") : detalle.getValorPendienteActual();
             BigDecimal nuevoPendientaActual = valorPendienteActual.subtract(respuestaDetalle.getValorPagado())
                                              .setScale(4, RoundingMode.HALF_UP);
+            if(nuevoPendientaActual.equals(new BigDecimal("-0.0001"))){
+                nuevoPendientaActual = new BigDecimal(BigInteger.ZERO);
+            }
             detalle.setValorPendienteActual(nuevoPendientaActual);
             bean.auditoriaModificar(detalle);
             getCmDetalleRemoto().actualizar(detalle);
@@ -521,6 +528,9 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
          //Valor pendiente = valor pendiente en detalle -  valor pagado(eps+ips)
          BigDecimal valorPendiente = valorPendientePagoDetalle.subtract(respuestaDetalle.getValorPagado())
                                      .setScale(4, RoundingMode.HALF_UP);
+         if(valorPendiente.equals(new BigDecimal("-0.0001"))){
+            valorPendiente = new BigDecimal(BigInteger.ZERO);
+         }
          respuestaDetalle.setValorPendiente(valorPendiente);
               
      }
@@ -573,14 +583,14 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
         BigDecimal valorTotal ;
         
         if (valorPropuestoIPS.compareTo(new BigDecimal("0")) > 0) {
-            promedioIPS = valorPropuestoIPS.divide(valorLimite, 4, RoundingMode.CEILING);
-            procentajeCalculadoIPS = promedioIPS.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
+            promedioIPS = valorPropuestoIPS.divide(valorLimite, 5, RoundingMode.CEILING);
+            procentajeCalculadoIPS = promedioIPS.multiply(new BigDecimal(100)).setScale(2, RoundingMode.HALF_DOWN);
         }
         conciliacionOut.setPorcentajeAceptadoIps(procentajeCalculadoIPS);
          
         if (valorPropuestoEPS.compareTo(new BigDecimal("0")) > 0) {
-            promedioEPS = valorPropuestoEPS.divide(valorLimite, 4, RoundingMode.CEILING);
-            procentajeCalculadoEPS = promedioEPS.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
+            promedioEPS = valorPropuestoEPS.divide(valorLimite, 5, RoundingMode.CEILING);
+            procentajeCalculadoEPS = promedioEPS.multiply(new BigDecimal(100)).setScale(2, RoundingMode.HALF_DOWN);
         }  
         conciliacionOut.setPorcentajePagadoEps(procentajeCalculadoEPS);
         
@@ -589,8 +599,8 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
         conciliacionOut.setValor(valorTotal);
 
         if (valorTotal.compareTo(new BigDecimal("0")) > 0) {
-            promedioEPS = valorTotal.divide(valorLimite, 4, RoundingMode.CEILING);
-            procentajeTotal = promedioEPS.multiply(new BigDecimal(100)).setScale(4, RoundingMode.HALF_UP);
+            promedioEPS = valorTotal.divide(valorLimite, 5, RoundingMode.CEILING);
+            procentajeTotal = promedioEPS.multiply(new BigDecimal(100)).setScale(2, RoundingMode.HALF_DOWN);
         }
         conciliacionOut.setPorcentaje(procentajeTotal);
 
