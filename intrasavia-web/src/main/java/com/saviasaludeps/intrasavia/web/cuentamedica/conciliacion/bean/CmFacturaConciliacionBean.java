@@ -678,7 +678,6 @@ public final class CmFacturaConciliacionBean extends Url {
     
     public void inicializarTableDetalles(Integer idFactura){   
         this.setParamConsultaServicios(new ParamConsulta());
-        this.getParamConsultaServicios().setParametroConsulta3(idFactura);
          lazyDetalles = new LazyDataModel<CmDetalle>() {
                 private List<CmDetalle> lista;
                 @Override
