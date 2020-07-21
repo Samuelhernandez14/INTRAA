@@ -26,6 +26,7 @@ import java.util.regex.Pattern;
 public class AfiliadoValidacion {
 
     private List<String> errores = new ArrayList();
+    private List<String> valoresNoPermitidosTelefonoFijo = new ArrayList();
 
     private HashMap<Integer, Maestro> hashTiposDocumento;
     private HashMap<Integer, Maestro> hashEstadosAfiliacion;
@@ -39,6 +40,17 @@ public class AfiliadoValidacion {
     public final static int TIPO_VALIDACION_CARGA_MASIVA = 1;
 
     public AfiliadoValidacion() {
+        valoresNoPermitidosTelefonoFijo = new ArrayList<>();
+        valoresNoPermitidosTelefonoFijo.add("0000000");
+        valoresNoPermitidosTelefonoFijo.add("1111111");
+        valoresNoPermitidosTelefonoFijo.add("2222222");
+        valoresNoPermitidosTelefonoFijo.add("3333333");
+        valoresNoPermitidosTelefonoFijo.add("4444444");
+        valoresNoPermitidosTelefonoFijo.add("5555555");
+        valoresNoPermitidosTelefonoFijo.add("6666666");
+        valoresNoPermitidosTelefonoFijo.add("7777777");
+        valoresNoPermitidosTelefonoFijo.add("8888888");
+        valoresNoPermitidosTelefonoFijo.add("9999999");
         fechaActual = new Date();
     }
 
@@ -131,6 +143,9 @@ public class AfiliadoValidacion {
         addError(validarFechaNacimientoNoMayorAnio(objeto));
         addError(validarPuntajeSisben(objeto));
         addError(validarGrupoPoblacional(objeto));
+        //2020-07-21 jyperez adición nuevas validaciones solicitadas en el mantis 253
+        addError(validarTelefonosFijosNoPermitidos(objeto));
+        addError(validarRangoTelefonoMovil(objeto));
     }
 
     public void validarEdicion(AsegAfiliado objeto, AsegAfiliado objetoAnterior, int tipoValidacion) {
@@ -172,6 +187,9 @@ public class AfiliadoValidacion {
         addError(validarFechaAfiliacionFechaIngreso(objeto));
         /*addError(validarFechaNacimientoNoMayorAnio(objeto));*/
         addError(validarGrupoPoblacional(objeto));
+        //2020-07-21 jyperez adición nuevas validaciones solicitadas en el mantis 253
+        addError(validarTelefonosFijosNoPermitidos(objeto));
+        addError(validarRangoTelefonoMovil(objeto));
     }
 
     /**
@@ -1097,6 +1115,49 @@ public class AfiliadoValidacion {
             mensaje = "Ocurrió un error consultando afliado Existente por Datos Básicos. Mensaje: " + ex.getMessage();
         }
         return mensaje;
+    }
+    
+    /**
+     * Función para validar que el numero del telefono movil se encuentre entre un rango de 300 y 350 inicialmente.
+     * @param objeto
+     * @return 
+     */
+    private String validarRangoTelefonoMovil(AsegAfiliado objeto) {
+        String mensaje = "";
+        int prefijo = 0;
+        if(objeto.getTelefonoMovil() != null && !objeto.getTelefonoMovil().equals("")) {
+            if (objeto.getTelefonoMovil().length() >= 3) {
+                prefijo = Integer.valueOf(objeto.getTelefonoMovil().substring(0, 3));
+                if (prefijo >= 300 && prefijo <= 350) {
+                    mensaje = "";
+                } else {
+                    mensaje = "El teléfono móvil no inicia entre el rango permitido de valores (300 - 350) ";
+                }
+                
+            } else {
+                mensaje = "El teléfono móvil no inicia entre el rango permitido de valores (300 - 350) ";
+            }
+            
+        }
+        return mensaje;
+        
+    }
+    
+    /**
+     * Se valida que no se ingresen los valores no permitidos ( numeros repetitivos) para el campo
+     * teléfono fijo.
+     * @param objeto
+     * @return 
+     */
+    private String validarTelefonosFijosNoPermitidos(AsegAfiliado objeto) {
+        String mensaje = "";
+        if (objeto.getTelefonoFijo() != null && !objeto.getTelefonoFijo().equals("")) {
+            if (valoresNoPermitidosTelefonoFijo.contains(objeto.getTelefonoFijo())) {
+                mensaje = "el telefono fijo no puede contener una secuencia de números repetitivos, lo cual lo hace inválido.";
+            }
+        }
+        return mensaje;
+        
     }
 
 }

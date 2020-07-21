@@ -657,10 +657,30 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //telefono_fijo
-        obj.setTelefonoFijo(campos[i]);
+        if(!campos[i].equals("")) {
+            aux = validarCampoNumerico(campos[i],7);
+            if (aux.equals("")) {
+                obj.setTelefonoFijo(campos[i]);
+            } else {
+                aux = obj.getErrorCarga() + "[telefono_fijo]: " + aux;
+                obj.setErrorCarga(aux);
+            }
+        } else {
+            obj.setTelefonoFijo(campos[i]);
+        }
         i++;
         //telefono_movil
-        obj.setTelefonoMovil(campos[i]);
+        if(!campos[i].equals("")) {
+            aux = validarCampoNumerico(campos[i],10);
+            if (aux.equals("")) {
+                obj.setTelefonoMovil(campos[i]);
+            }else {
+                aux = obj.getErrorCarga() + "[telefono_movil]: " + aux;
+                obj.setErrorCarga(aux);
+            }
+        }else {
+            obj.setTelefonoMovil(campos[i]);
+        }
         i++;
         //email
         obj.setEmail(campos[i]);
@@ -1091,12 +1111,24 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //telefono_fijo
         if (campos[i] != null && !campos[i].equals("")) {
-            obj.setTelefonoFijo(campos[i]);
+            aux = validarCampoNumerico(campos[i],7);
+            if (aux.equals("")) {
+                obj.setTelefonoFijo(campos[i]);
+            } else {
+                aux = obj.getErrorCarga() + "[telefono_fijo]: " + aux;
+                obj.setErrorCarga(aux);
+            }
         }
         i++;
         //telefono_movil
         if (campos[i] != null && !campos[i].equals("")) {
-            obj.setTelefonoMovil(campos[i]);
+            aux = validarCampoNumerico(campos[i],10);
+            if (aux.equals("")) {
+                obj.setTelefonoMovil(campos[i]);
+            }else {
+                aux = obj.getErrorCarga() + "[telefono_movil]: " + aux;
+                obj.setErrorCarga(aux);
+            }
         }
         i++;
         //email
@@ -1761,6 +1793,20 @@ public class CargaMasivaHilo extends Thread {
             
         }
         return resultado;
+    }
+    
+
+    private String validarCampoNumerico( String numero,int tamanio) {
+        String mensaje = "";
+        if (numero.matches("\\d*") && numero.length() <= tamanio) {
+            mensaje = "";
+        } else if (!numero.matches("\\d*")) {
+            mensaje = "no cumple con el formato numérico." ;
+        } else {
+            mensaje = "no cumple con el formato numérico menor a " + tamanio + " dígitos." ;
+        }
+        
+        return mensaje;
     }
     
 }
