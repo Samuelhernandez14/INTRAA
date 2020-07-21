@@ -100,8 +100,9 @@ public class NotificacionFacturaServicio {
                         List<CmSincronizacionEncabezado> encabezado = getCmSincronizacionEncabezadoRemoto().consultarDetalles(sincronizacionNotificacionFactura.getRadicadoId());
                         if (!encabezado.isEmpty()) {
                             listaEncabezados.addAll(encabezado);
-                            List<CmSincronizacionDetalle> detalles = new ArrayList<>();
+                            List<CmSincronizacionDetalle> detalles = null;
                             for (CmSincronizacionEncabezado cmSincronizacionEncabezado : encabezado) {
+                                detalles = new ArrayList<>();
                                 detalles.addAll(getCmSincronizacionDetalleRemoto().consultarDetallesEncabezado(cmSincronizacionEncabezado.getId()));
                                 if (!detalles.isEmpty()) {
                                     NotificacionFactura notificacion = castCmSincronizacionEncabezadoToNotificacionFactura(cmSincronizacionEncabezado, detalles.get(0));
