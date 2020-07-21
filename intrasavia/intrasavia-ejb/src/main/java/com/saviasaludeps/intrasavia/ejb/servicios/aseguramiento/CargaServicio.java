@@ -253,5 +253,27 @@ public class CargaServicio extends GenericoServicio implements CargaRemoto {
         
         return per;
     }
+
+    @Override
+    public int consultarCantidadRegistrosProcesadosPorEstado(int id, int estado) throws java.lang.Exception {
+        int cant = 0;
+        try {
+            String strQuery = "SELECT COUNT(p) FROM AsegDetalleCargas p "
+                    + "WHERE 1 = 1 "
+                    + "AND p.estado = " + estado + " "
+                    + "AND p.asegCargasId.id = " + id + " ";
+            
+            cant = (int) (long) getEntityManager().createQuery(strQuery)
+                    //.setParameter("empresa_id", paramConsulta.getEmpresaId())
+                    .getSingleResult();
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cant;
+    }
    
 }

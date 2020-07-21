@@ -50,7 +50,7 @@
                         <p:commandButton rendered="#{cargaMasivaBean.accionAdicional1}" title="Descargar" disabled="#{cargaMasivaBean.validarEstadoCarga(obj.estado)}" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-circle-arrow-s">
                             <p:fileDownload value="#{cargaMasivaBean.generarArchivoResultados(obj.id)}" />
                         </p:commandButton>
-                        <p:commandButton rendered="#{cargaMasivaBean.accionAdicional2}" title="Abortar" disabled="#{cargaMasivaBean.validarEstadoCargaProcesando(obj.estado)}" action="#{cargaMasivaBean.abortar(obj.id)}" icon="ui-icon-trash">
+                        <p:commandButton rendered="#{cargaMasivaBean.accionAdicional2}" title="Abortar" disabled="#{cargaMasivaBean.validarEstadoCargaProcesando(obj.estado)}" action="#{cargaMasivaBean.abortar(obj.id)}" icon="ui-icon-circle-arrow-w">
                             <p:confirm header="Confirmación" message="Está seguro que desea abortar la carga masiva?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>

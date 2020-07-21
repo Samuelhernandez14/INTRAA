@@ -65,4 +65,13 @@ public interface CargaRemoto {
      */
     List<AsegCarga> consultarTodos() throws Exception;
     
+    /**
+     * Consulta de cantidad de registros en la tabla aseg_detalle_cargas asociados a un id de aseg_carga y el estado.
+     * 
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    int consultarCantidadRegistrosProcesadosPorEstado(int id,int estado) throws Exception;
+    
 }
