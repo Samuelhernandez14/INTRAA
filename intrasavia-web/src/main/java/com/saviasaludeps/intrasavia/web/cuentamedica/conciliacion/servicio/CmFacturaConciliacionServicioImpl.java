@@ -402,9 +402,10 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
     private void listarDetallesSinPaginar(CmFacturaConciliacionBean bean) {
         try {
             int CONSULTAR_SIN_PAGINAR = 1;
+            int CONSULTAR_DETALLES_MAYORES_CERO = 1;
             bean.getParamConsultaServicios().setParametroConsulta1(bean.getObjeto().getId());
             bean.getParamConsultaServicios().setParametroConsulta2(CONSULTAR_SIN_PAGINAR);
-            bean.getParamConsultaServicios().setParametroConsulta3(1);
+            bean.getParamConsultaServicios().setParametroConsulta3(CONSULTAR_DETALLES_MAYORES_CERO);
             bean.getParamConsultaServicios().setCantidadRegistros(getCmDetalleRemoto().consultarCantidadListaDetallesPorFactura(bean.getParamConsultaServicios()));
             bean.setRegistrosDetalles(getCmDetalleRemoto().consultarListaDetallesPorFactura(bean.getParamConsultaServicios()));
         } catch (Exception e) {
