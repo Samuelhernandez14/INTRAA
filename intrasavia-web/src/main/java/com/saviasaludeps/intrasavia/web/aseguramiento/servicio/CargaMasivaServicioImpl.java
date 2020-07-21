@@ -362,6 +362,9 @@ public class CargaMasivaServicioImpl extends AccionesBO implements CargaMasivaSe
         try {
             bean.setObjeto(getCargaRemoto().consultar(bean.getObjeto().getId()));
             bean.getObjeto().setEstado(CargaMasivaBean.ESTADO_ABORTADO);
+            //2020-07-21 jyperez adicionamos los valores de registros solicitados en el incidente mantis 256
+            bean.getObjeto().setExitosos(getCargaRemoto().consultarCantidadRegistrosProcesadosPorEstado(bean.getObjeto().getId(), CargaMasivaBean.ESTADO_DETALLE_CARGA_INGRESADO));
+            bean.getObjeto().setFallidos(getCargaRemoto().consultarCantidadRegistrosProcesadosPorEstado(bean.getObjeto().getId(), CargaMasivaBean.ESTADO_DETALLE_CARGA_FALLIDO));            
             //generamos la auditoria para el objeto modificado
             bean.auditoriaModificar(bean.getObjeto());
             bean.getObjeto().setFechaHoraFin(new Date());
