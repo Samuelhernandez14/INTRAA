@@ -319,7 +319,7 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                 ? new BigDecimal("0") : factura.getValorPendienteActual();
         BigDecimal nuevoPendientaActual = valorPendienteActual.subtract(glosaRespuesta.getValorPagado())
                 .setScale(4, RoundingMode.HALF_UP);
-        if(nuevoPendientaActual.equals(new BigDecimal("-0.0001"))){
+        if(nuevoPendientaActual.compareTo(new BigDecimal("0.1")) <= 0 ){
             nuevoPendientaActual = new BigDecimal(BigInteger.ZERO);
         }
         factura.setValorPendienteActual(nuevoPendientaActual);
