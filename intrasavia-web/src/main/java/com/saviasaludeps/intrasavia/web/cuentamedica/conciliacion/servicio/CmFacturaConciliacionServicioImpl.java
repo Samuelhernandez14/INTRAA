@@ -463,7 +463,7 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
         BigDecimal nuevoPendientaActual = valorPendienteActual.subtract(respuesta.getValorPagado())
                 .setScale(4, RoundingMode.HALF_UP);
         
-        if(nuevoPendientaActual.equals(new BigDecimal("-0.0001"))){
+        if(nuevoPendientaActual.compareTo(new BigDecimal("0.1")) <= 0 ){
             nuevoPendientaActual = new BigDecimal(BigInteger.ZERO);
         }
         factura.setValorPendienteActual(nuevoPendientaActual);
