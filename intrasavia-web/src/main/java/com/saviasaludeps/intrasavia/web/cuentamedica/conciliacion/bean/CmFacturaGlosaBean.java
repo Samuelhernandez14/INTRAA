@@ -471,6 +471,12 @@ public final class CmFacturaGlosaBean extends Url {
                                new BigDecimal("0") : respuestaGlosa.getValorAceptadoIpsPrecalculado(); 
         BigDecimal valorEPS =  respuestaGlosa.getValorPagadoEpsPrecalculado() == null ?
                               new BigDecimal("0") : respuestaGlosa.getValorPagadoEpsPrecalculado(); 
+        
+        BigDecimal valorPendienteActualFactura  =  this.getObjeto().getValorPendienteActual() == null ?
+                                                   new BigDecimal("0") : this.getObjeto().getValorPendienteActual();
+        BigDecimal sumaPendienteActualDetalles  =  respuestaGlosa.getValorPendienteActualItemsSeleccionados() == null ?
+                                                   new BigDecimal("0") : respuestaGlosa.getValorPendienteActualItemsSeleccionados();
+        
            
         if (CmGlosaRespuesta.TIPO_RESPUESTA_RATIFICACION == respuestaGlosa.getTipoEstadoRespuesta()) {
             if (valorIPS.compareTo(new BigDecimal("0")) > 0 && valorEPS.compareTo(new BigDecimal("0")) > 0) {
@@ -488,10 +494,14 @@ public final class CmFacturaGlosaBean extends Url {
             if (respuestaGlosa.getValorPendienteActualPrecalculado().compareTo(new BigDecimal("0")) == 0) {
                 this.addError("El valor suma pendiente actual debe ser mayor a cero.");
                 validacionProceso = false;
-            }
+            }      
         }
         
-            
+        if( validacionProceso && sumaPendienteActualDetalles.compareTo(valorPendienteActualFactura) > 0 ){
+               this.addError("La sumatoria de los valores pendientes actuales de detalles superan el pendiente actual de factura, por favor verifique los datos.");
+               validacionProceso = false;
+        }
+                  
          if (validacionProceso) {
              super.setAccion(ACCION_ADICIONAL_1);
              super.setDoAccion(ACCION_GUARDAR);
