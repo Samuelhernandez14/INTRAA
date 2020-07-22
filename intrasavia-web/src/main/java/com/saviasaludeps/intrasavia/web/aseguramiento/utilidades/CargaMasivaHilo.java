@@ -260,7 +260,7 @@ public class CargaMasivaHilo extends Thread {
                     Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, e);
                 }
             }
-            if (pos++ == 100) {
+            if (pos++ == 50) {
                 try {
                     //2020-07-17 jyperez Se valida el estado de carga. Si es Abortado, entonces se procede a finalizar la carga
                     AsegCarga cargaAux = getCargaRemoto().consultar(carga.getId());
@@ -285,7 +285,7 @@ public class CargaMasivaHilo extends Thread {
                 } catch (Exception ex) {
                     Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
                 }
-                pos = 0;
+                pos = 1;
             }
         }
         if (pos > 0) {
@@ -379,7 +379,7 @@ public class CargaMasivaHilo extends Thread {
                     Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, e);
                 }
             }
-            if (pos++ == 100) {
+            if (pos++ == 50) {
                 try {
                     //2020-07-17 jyperez Se valida el estado de carga. Si es Abortado, entonces se procede a finalizar la carga
                     AsegCarga cargaAux = getCargaRemoto().consultar(carga.getId());
@@ -404,7 +404,7 @@ public class CargaMasivaHilo extends Thread {
                 } catch (Exception ex) {
                     Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
                 }
-                pos = 0;
+                pos = 1;
             }
         }
         if (pos > 0) {
