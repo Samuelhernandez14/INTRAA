@@ -981,6 +981,12 @@ public final class CmFacturaConciliacionBean extends Url {
 
         String responsableEPS = respuestaGlosa.getRepresentanteEps() == null ? "" : respuestaGlosa.getRepresentanteEps();
         String responsableIPS = respuestaGlosa.getRepresentanteIps() == null ? "" : respuestaGlosa.getRepresentanteIps();
+        
+        BigDecimal valorPendienteActualFactura  =  this.getObjeto().getValorPendienteActual() == null ?
+                                                   new BigDecimal("0") : this.getObjeto().getValorPendienteActual();
+        BigDecimal sumaPendienteActualDetalles  =  respuestaGlosa.getValorPendienteActualItemsSeleccionados() == null ?
+                                                   new BigDecimal("0") : respuestaGlosa.getValorPendienteActualItemsSeleccionados();
+        
 
         if (respuestaGlosa.getValorPendienteActualPrecalculado().compareTo(new BigDecimal("0")) == 0) {
             this.addError("El valor suma pendiente actual debe ser mayor a cero.");
@@ -1002,7 +1008,12 @@ public final class CmFacturaConciliacionBean extends Url {
             this.addError("La longitud del campo representante EPS y representante IPS deben ser mayor a 7 dígitos .");
             validacionProceso = false;
         }
-
+        
+        if( validacionProceso && sumaPendienteActualDetalles.compareTo(valorPendienteActualFactura) > 0 ){
+            this.addError("La sumatoria de los valores pendientes actuales de detalles superan el pendiente actual de factura, por favor verifique los datos.");
+            validacionProceso = false;
+        }
+ 
          if (validacionProceso) {
              super.setAccion(ACCION_ADICIONAL_2);
              super.setDoAccion(ACCION_GUARDAR_CONCILIACION_IN);
