@@ -369,7 +369,7 @@ public class CargaMasivaServicioImpl extends AccionesBO implements CargaMasivaSe
             bean.auditoriaModificar(bean.getObjeto());
             bean.getObjeto().setFechaHoraFin(new Date());
             getCargaRemoto().actualizar(bean.getObjeto());
-            bean.addMensaje("Actualizado con éxito");
+            bean.addMensaje("Se abortó la carga masiva con éxito. Recuerde esperar unos minutos antes de descargar los resultados, debido a que hay procesos internos que estan finalizando.");
         } catch (Exception ex) {
             Logger.getLogger(CargaMasivaServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
             bean.addError(ex.getMessage());
