@@ -705,7 +705,8 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
         BigDecimal nuevoPendientaActual = valorPendienteActual.subtract(respuesta.getValorPagado())
                 .setScale(4, RoundingMode.HALF_UP);
         
-        if( nuevoPendientaActual.compareTo(new BigDecimal("0.1")) <= 0 ){
+        if( nuevoPendientaActual.compareTo(new BigDecimal("0.1")) <= 0 && 
+            nuevoPendientaActual.compareTo(new BigDecimal("0.0001")) >= 0){
             nuevoPendientaActual = new BigDecimal(BigInteger.ZERO);
         }
         
