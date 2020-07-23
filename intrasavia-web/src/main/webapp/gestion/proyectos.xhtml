@@ -418,7 +418,8 @@
                                 <p:outputLabel value="Avance"/>
                             </p:column>
                             <p:column>
-                                <p:outputLabel value="#{proyectoBean.objeto.avance}%" />
+                                <p:inputNumber id="avance" label="Avance" value="#{proyectoBean.objeto.avance}" minValue="0" maxValue="100" decimalPlaces="0" symbol="%" symbolPosition="s" emptyValue="sign" required="true">  
+                                </p:inputNumber>
                             </p:column>
                         </p:row>
 

@@ -236,7 +236,6 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
             String strQuery = "FROM CmConciliaciones cmd WHERE cmd.id = "+id;        
             
             List<CmConciliaciones> listaResultado = getEntityManager().createQuery(strQuery).getResultList();
-            
             if(listaResultado.size()>0){
                 for(CmConciliaciones conciliacion : listaResultado){
                     if(conciliacion.getCmGlosaRespuestasList().size() > 0){
