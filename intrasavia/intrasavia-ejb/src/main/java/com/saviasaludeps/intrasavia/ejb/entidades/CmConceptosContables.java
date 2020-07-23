@@ -85,7 +85,7 @@ public class CmConceptosContables implements Serializable {
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraCrea;
     @JoinColumn(name = "cm_detalles_id", referencedColumnName = "id")
-    @ManyToOne
+    @ManyToOne(optional = false)
     private CmDetalles cmDetallesId;
 
     public CmConceptosContables() {

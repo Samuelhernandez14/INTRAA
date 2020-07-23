@@ -160,7 +160,7 @@ public class CmDetalles implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(mappedBy = "cmDetallesId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmDetallesId")
     private List<CmConceptosContables> cmConceptosContablesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmDetallesId")
     private List<CmGlosaRespuestaDetalles> cmGlosaRespuestaDetallesList;
