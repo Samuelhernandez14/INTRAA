@@ -1,0 +1,68 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.negocio.aseguramiento;
+
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegInforme;
+import java.util.List;
+
+public interface ReporteRemoto {
+    
+    /**
+     * Consulta de cantidad de registros en una lista
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception;
+    
+    /**
+     * Consultar lista de registros
+     * @param paramConsulta Parametros de la consulta de registros
+     * @return Lista de registros consultados
+     * @throws Exception 
+     */
+    List<AsegInforme> consultarLista(ParamConsulta paramConsulta) throws Exception;
+    
+    /**
+     * Método para consultar un registro por ID
+     * @param id
+     * @return (AsegInforme) objeto consultadp
+     * @throws java.lang.Exception
+     */
+    AsegInforme consultar(int id) throws Exception;
+    
+    /**
+     * Método para crear una nuevo registro
+     * @param obj (AsegInforme) registro a crear
+     * @return (int) id del registro generado
+     * @throws java.lang.Exception
+     */
+    int insertar(AsegInforme obj) throws Exception;
+    
+    /**
+     * Método para actualizar la información de un registro
+     * @param obj (AsegInforme)
+     * @throws java.lang.Exception
+     */
+    void actualizar(AsegInforme obj) throws Exception;
+    
+    /**
+     * Método para eliminar un registro
+     * @param id
+     * @return (AsegInforme) La persistencia del objeto eliminado
+     * @throws java.lang.Exception
+     */
+    AsegInforme eliminar(int id) throws Exception;
+    
+    /**
+     * Consultar todas las AsegInforme
+     * @return
+     * @throws Exception 
+     */
+    List<AsegInforme> consultarTodos() throws Exception;
+    
+}

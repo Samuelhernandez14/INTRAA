@@ -440,6 +440,8 @@ public class CargaMasivaHilo extends Thread {
             while((texto = buffer.readLine())!=null) {
                 // obtención de campo a campo del valor y transformación
                 objeto = obtenerAfiliado(texto);
+                // 2020-07-23 jyperez incidente 259 se adiciona el valor de sincronizado en 0
+                objeto.setSincronizado(0);
                 // copiamos en el objeto los datos de auditoria cargados en carga
                 objeto.setUsuarioCrea(this.carga.getUsuarioCrea());
                 objeto.setTerminalCrea(this.carga.getTerminalCrea());
