@@ -893,10 +893,11 @@ public class AfiliadoValidacion {
         String mensaje;
         AsegAfiliado afiliadoConsulta;
         try {
-            afiliadoConsulta = getAfiliadoRemoto().consultar(objeto.getPrimerApellido(), objeto.getPrimerNombre(), objeto.getFechaNacimiento());
+            //2020-07-24 jyperez Se ajusta la consulta para adicionar los campos segundoApellido y SegundoNombre, solicitados en el inc 260
+            afiliadoConsulta = getAfiliadoRemoto().consultar(objeto.getPrimerApellido(),objeto.getSegundoApellido() , objeto.getPrimerNombre(), objeto.getSegundoNombre(), objeto.getFechaNacimiento());
             if (afiliadoConsulta != null
                     && afiliadoConsulta.getId() != null) {
-                mensaje = "Existe un afiliado registrado con los datos ingresados: Primer Apellido, Primer Nombre, Fecha de Nacimiento";
+                mensaje = "Existe un afiliado registrado con los datos ingresados: Primer Apellido, Segundo Apellido, Primer Nombre, Segundo Nombre, Fecha de Nacimiento";
             } else {
                 mensaje = "";
             }
@@ -948,14 +949,18 @@ public class AfiliadoValidacion {
         AsegAfiliado afiliadoConsulta;
         try {
             //validamos que sus datos básicos hayan cambiado para ejecutar la consulta
+            //2020-07-24 jyperez Se ajusta la consulta para adicionar los campos segundoApellido y SegundoNombre, solicitados en el inc 260
             if (!objeto.getPrimerApellido().equals(objetoAnterior.getPrimerApellido())
+                    || !objeto.getSegundoApellido().equals(objetoAnterior.getSegundoApellido())
                     || !objeto.getPrimerNombre().equals(objetoAnterior.getPrimerNombre())
+                    || !objeto.getSegundoNombre().equals(objetoAnterior.getSegundoNombre())
                     || !(objeto.getFechaNacimiento().compareTo(objetoAnterior.getFechaNacimiento()) == 0)) {
-                afiliadoConsulta = getAfiliadoRemoto().consultar(objeto.getPrimerApellido(), objeto.getPrimerNombre(), objeto.getFechaNacimiento());
+                    //2020-07-24 jyperez Se ajusta la consulta para adicionar los campos segundoApellido y SegundoNombre, solicitados en el inc 260
+                    afiliadoConsulta = getAfiliadoRemoto().consultar(objeto.getPrimerApellido(),objeto.getSegundoApellido() , objeto.getPrimerNombre(), objeto.getSegundoNombre(), objeto.getFechaNacimiento());
                 if (afiliadoConsulta != null
                         && afiliadoConsulta.getId() != null
                         && afiliadoConsulta.getId().compareTo(objeto.getId()) != 0) {
-                    mensaje = "Existe un afiliado registrado con los datos ingresados: Primer Apellido, Primer Nombre, Fecha de Nacimiento";
+                    mensaje = "Existe un afiliado registrado con los datos ingresados: Primer Apellido, Segundo Apellido, Primer Nombre, Segundo Nombre, Fecha de Nacimiento";
                 } else {
                     mensaje = "";
                 }
@@ -1095,10 +1100,14 @@ public class AfiliadoValidacion {
         AsegAfiliado afiliadoConsulta;
         try {
             //validamos que sus datos básicos hayan cambiado para ejecutar la consulta
+            //2020-07-24 jyperez Se ajusta la consulta para adicionar los campos segundoApellido y SegundoNombre, solicitados en el inc 260
             if (!objeto.getPrimerApellido().equals(objetoAnterior.getPrimerApellido())
+                    || !objeto.getSegundoApellido().equals(objetoAnterior.getSegundoApellido())
                     || !objeto.getPrimerNombre().equals(objetoAnterior.getPrimerNombre())
+                    || !objeto.getSegundoNombre().equals(objetoAnterior.getSegundoNombre())
                     || !(objeto.getFechaNacimiento().compareTo(objetoAnterior.getFechaNacimiento()) == 0)) {
-                afiliadoConsulta = getAfiliadoRemoto().consultar(objeto.getPrimerApellido(), objeto.getPrimerNombre(), objeto.getFechaNacimiento());
+                //2020-07-24 jyperez Se ajusta la consulta para adicionar los campos segundoApellido y SegundoNombre, solicitados en el inc 260
+                afiliadoConsulta = getAfiliadoRemoto().consultar(objeto.getPrimerApellido(),objeto.getSegundoApellido() , objeto.getPrimerNombre(), objeto.getSegundoNombre(), objeto.getFechaNacimiento());
                 if (afiliadoConsulta != null
                         && afiliadoConsulta.getId() != null
                         && afiliadoConsulta.getId().compareTo(objeto.getId()) != 0
@@ -1106,7 +1115,7 @@ public class AfiliadoValidacion {
                              hashEstadosAfiliacion.get(afiliadoConsulta.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_PENDIENTE_SOPORTE) ||
                              hashEstadosAfiliacion.get(afiliadoConsulta.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_INACTIVO))
                         ) {
-                    mensaje = "Existe un afiliado registrado con los datos ingresados: Primer Apellido, Primer Nombre, Fecha de Nacimiento";
+                    mensaje = "Existe un afiliado registrado con los datos ingresados: Primer Apellido, Segundo Apellido, Primer Nombre, Segundo Nombre, Fecha de Nacimiento";
                 } else {
                     mensaje = "";
                 }
