@@ -22,7 +22,7 @@
                 ;
                 //]]>
             </script>
-            <h:form id="frmCargaMasiva">
+            <h:form id="frmReportes">
                 <p:toolbar>
                     <f:facet name="left" >
                         <span title="#{reportesBean.modulo.descripcion}">#{reportesBean.modulo.nombre}</span>
@@ -32,7 +32,7 @@
                         <p:commandButton rendered="#{reportesBean.accionCrear}" title="Crear Adjunto" ajax="false" actionListener="#{reportesBean.crear}" icon="ui-icon-circle-arrow-n"/>
                     </f:facet>
                 </p:toolbar>
-                <p:dataTable var="obj" value="#{reportesBean.lazyCargaMasiva}" paginator="true" rows="#{reportesBean.tamanoPagina}" 
+                <p:dataTable var="obj" value="#{reportesBean.lazyReportes}" paginator="true" rows="#{reportesBean.tamanoPagina}" 
                              emptyMessage="No se encontraron registros"
                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
@@ -108,8 +108,8 @@
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                         </h:outputText>
                     </p:column>
-                    <p:column headerText="Fecha Generación" sortBy="#{obj.fechaHoraInicio}">
-                        <h:outputText value="#{obj.fechaHoraInicio}" title="#{obj.fechaHoraInicio}">
+                    <p:column headerText="Fecha Generación" sortBy="#{obj.fechaHoraFin}">
+                        <h:outputText value="#{obj.fechaHoraFin}" title="#{obj.fechaHoraFin}">
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                         </h:outputText>
                     </p:column>
@@ -134,7 +134,7 @@
             
             <p:dialog header="Generar Reporte" widgetVar="dialogoGenerarReporte" appendTo="@(body)" modal="true" >
                 <p:scrollPanel mode="native" style="height:200px">
-                    <h:form id="frmCrearAdjunto" >
+                    <h:form id="frmCrearReporte" >
                         <p:panelGrid id="panelCrearReporte" style="width:98%;margin:5px 5px">
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
@@ -153,7 +153,6 @@
                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>
-                            
                         </p:panelGrid>
                     </h:form>
                 </p:scrollPanel>

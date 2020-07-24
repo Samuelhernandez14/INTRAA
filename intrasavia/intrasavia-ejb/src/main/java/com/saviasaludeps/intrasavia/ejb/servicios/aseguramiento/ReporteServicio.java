@@ -49,6 +49,9 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
                         case "fechaHoraInicio":
                             strQuery += "AND p.fechaHoraInicio = '" + e.getValue().toString() + "' ";
                             break;
+                        case "fechaHoraFin":
+                            strQuery += "AND p.fechaHoraFin = '" + e.getValue().toString() + "' ";
+                            break;
                         case "usuarioCrea":
                             strQuery += "AND p.usuarioCrea LIKE '%" + (String) e.getValue() + "%' ";
                             break;

@@ -6,46 +6,37 @@
 package com.saviasaludeps.intrasavia.web.aseguramiento.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegCarga;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegInforme;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegDetalleCarga;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.ReportesServicioIface;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.ReportesServicioImpl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.ByteArrayInputStream;
-import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.apache.commons.io.FilenameUtils;
 import org.primefaces.context.RequestContext;
-import org.primefaces.event.FileUploadEvent;
 import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import org.primefaces.model.StreamedContent;
-import org.primefaces.model.UploadedFile;
 
 @ManagedBean
 @ViewScoped
 public class ReportesBean extends Url {
 
-    private ReportesServicioIface cargaMasivaServicio;
-    private AsegCarga objeto;
-    private List<AsegCarga> registros;
-    private LazyDataModel<AsegCarga> lazyCargaMasiva;
-    
-    private List<AsegDetalleCarga> listaDetalleCarga;
+    private ReportesServicioIface reporteServicio;
+    private AsegInforme objeto;
+    private List<AsegInforme> registros;
+    private LazyDataModel<AsegInforme> lazyReportes;
 
-    public final static int ESTADO_EN_COLA = 0;
-    public final static int ESTADO_PROCESANDO = 1;
+    public final static int ESTADO_EN_PROCESO = 1;
     public final static int ESTADO_PROCESADO = 2;
-    public final static int ESTADO_ABORTADO = 3;
+    public final static int ESTADO_RECHAZADO = 3;
     
     public final static int ESTADO_DETALLE_CARGA_INGRESADO = 3;
     public final static int ESTADO_DETALLE_CARGA_FALLIDO = 4;
@@ -59,40 +50,40 @@ public class ReportesBean extends Url {
     public final static String IDENTIFICADOR_REGIMEN_SUBSIDIADO = "1";
 
     public ReportesBean() {
-        this.objeto = new AsegCarga();
-        Modulo mod = super.validarModulo(Modulo.ID_ASEGURAMIENTO_CARGA_MASIVA);
+        this.objeto = new AsegInforme();
+        Modulo mod = super.validarModulo(Modulo.ID_ASEGURAMIENTO_REPORTES);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(mod);
             //super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
-            lazyCargaMasiva = new LazyDataModel<AsegCarga>() {
-                private List<AsegCarga> listaCargas;
+            lazyReportes = new LazyDataModel<AsegInforme>() {
+                private List<AsegInforme> listaReportes;
 
                 @Override
-                public List<AsegCarga> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<AsegInforme> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
                     getParamConsulta().setFiltros(filtros);
                     refrescar();
-                    listaCargas = getRegistros();
+                    listaReportes = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
-                    return listaCargas;
+                    return listaReportes;
                 }
 
                 @Override
-                public Object getRowKey(AsegCarga portabilidad) {
-                    return portabilidad.getId();
+                public Object getRowKey(AsegInforme reporte) {
+                    return reporte.getId();
                 }
 
                 @Override
-                public AsegCarga getRowData(String portabilidadId) {
-                    Integer id = Integer.valueOf(portabilidadId);
-                    for (AsegCarga portabilidad : listaCargas) {
-                        if (id.equals(portabilidad.getId())) {
-                            return portabilidad;
+                public AsegInforme getRowData(String reporteId) {
+                    Integer id = Integer.valueOf(reporteId);
+                    for (AsegInforme reporte : listaReportes) {
+                        if (id.equals(reporte.getId())) {
+                            return reporte;
                         }
                     }
                     return null;
@@ -109,38 +100,38 @@ public class ReportesBean extends Url {
     }
 
     public ReportesServicioIface getCargaMasivaServicio() {
-        if (cargaMasivaServicio == null) {
-            cargaMasivaServicio = new ReportesServicioImpl();
+        if (reporteServicio == null) {
+            reporteServicio = new ReportesServicioImpl();
         }
-        return cargaMasivaServicio;
+        return reporteServicio;
     }
 
-    public void setCargaMasivaServicio(ReportesServicioIface cargaMasivaServicio) {
-        this.cargaMasivaServicio = cargaMasivaServicio;
+    public void setCargaMasivaServicio(ReportesServicioIface reporteServicio) {
+        this.reporteServicio = reporteServicio;
     }
 
-    public AsegCarga getObjeto() {
+    public AsegInforme getObjeto() {
         return objeto;
     }
 
-    public void setObjeto(AsegCarga objeto) {
+    public void setObjeto(AsegInforme objeto) {
         this.objeto = objeto;
     }
 
-    public List<AsegCarga> getRegistros() {
+    public List<AsegInforme> getRegistros() {
         return registros;
     }
 
-    public void setRegistros(List<AsegCarga> registros) {
+    public void setRegistros(List<AsegInforme> registros) {
         this.registros = registros;
     }
 
-    public LazyDataModel<AsegCarga> getLazyCargaMasiva() {
-        return lazyCargaMasiva;
+    public LazyDataModel<AsegInforme> getLazyReportes() {
+        return lazyReportes;
     }
 
-    public void setLazyCargaMasiva(LazyDataModel<AsegCarga> lazyCargaMasiva) {
-        this.lazyCargaMasiva = lazyCargaMasiva;
+    public void setLazyReportes(LazyDataModel<AsegInforme> lazyReportes) {
+        this.lazyReportes = lazyReportes;
     }
 
     public void listar() {
@@ -167,22 +158,17 @@ public class ReportesBean extends Url {
         super.setAccion(ACCION_CREAR);
         getCargaMasivaServicio().Accion(this);
         this.objeto.setTipo(TIPO_ARCHIVO_AFILIADOS);
-        RequestContext.getCurrentInstance().reset("frmCrearAdjunto:panelCrearReporte");
-        RequestContext.getCurrentInstance().update("frmCrearAdjunto:panelCrearReporte");
+        RequestContext.getCurrentInstance().reset("frmCrearReporte:panelCrearReporte");
+        RequestContext.getCurrentInstance().update("frmCrearReporte:panelCrearReporte");
         RequestContext.getCurrentInstance().execute("PF('dialogoGenerarReporte').show()");
         procesoFinal();
     }
 
     public void guardar() {
-        if (this.objeto.getAdjuntoStream() != null) {
-            super.setAccion(ACCION_GUARDAR);
-            getCargaMasivaServicio().Accion(this);
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrearAdjunto').hide()");
-            procesoFinal();
-        }else {
-            this.addError("No se ha cargado el archivo.");
-            procesoFinal();
-        }
+        super.setAccion(ACCION_GUARDAR);
+        getCargaMasivaServicio().Accion(this);
+        RequestContext.getCurrentInstance().execute("PF('dialogoGenerarReporte').hide()");
+        procesoFinal();
     }
 
     public void editar(int id) {
@@ -201,7 +187,7 @@ public class ReportesBean extends Url {
     
     public void abortar(int id) {
         super.setAccion(ACCION_ADICIONAL_2);
-        this.objeto = new AsegCarga(id);
+        this.objeto = new AsegInforme(id);
         getCargaMasivaServicio().Accion(this);
         procesoFinal();
     }
@@ -221,13 +207,13 @@ public class ReportesBean extends Url {
             case Url.ACCION_MODIFICAR:
             case Url.ACCION_BORRAR:
                 crearLog(getObjeto().toString());
-                RequestContext.getCurrentInstance().update("frmCargaMasiva");
+                RequestContext.getCurrentInstance().update("frmReportes");
                 break;
             case Url.ACCION_LISTAR:
                 crearLog(getObjeto().toString());
                 break;
             case Url.ACCION_ADICIONAL_2:
-                RequestContext.getCurrentInstance().update("frmCargaMasiva");
+                RequestContext.getCurrentInstance().update("frmReportes");
                 break;
         }
         generarMensajes();
@@ -237,10 +223,22 @@ public class ReportesBean extends Url {
         String descripcion;
         switch(tipo) {
             case 1:
-                descripcion = "Afiliados";
+                descripcion = "Afiliados Nuevos (MS)";
             break;
             case 2:
-                descripcion = "Novedades de afiliados";
+                descripcion = "Novedades de Afiliado (NS)";
+            break;
+            case 3:
+                descripcion = "Solicitud Traslado de Afiliados (S1)";
+            break;
+            case 4:
+                descripcion = "Portabilidad";
+            break;
+            case 5:
+                descripcion = "Digitalización de Usuarios";
+            break;
+            case 6:
+                descripcion = "Encuestas Afiliados";
             break;
             default:
                 descripcion = "";
@@ -253,17 +251,14 @@ public class ReportesBean extends Url {
     public String getEstado(int tipo) {
         String descripcion;
         switch(tipo) {
-            case ESTADO_EN_COLA:
-                descripcion = "En Cola";
-            break;
-            case ESTADO_PROCESANDO:
-                descripcion = "Procesando";
+            case ESTADO_EN_PROCESO:
+                descripcion = "En Proceso";
             break;
             case ESTADO_PROCESADO:
                 descripcion = "Procesado";
             break;
-            case ESTADO_ABORTADO:
-                descripcion = "Abortado";
+            case ESTADO_RECHAZADO:
+                descripcion = "Rechazado";
             break;
             default:
                 descripcion = "";
@@ -274,7 +269,7 @@ public class ReportesBean extends Url {
     
     public boolean validarEstadoCarga(int estado) {
         boolean deshabilitar = true;
-        if (estado == ESTADO_PROCESADO || estado == ESTADO_ABORTADO) {
+        if (estado == ESTADO_PROCESADO) {
             deshabilitar = false;
         }
         return deshabilitar;
@@ -282,7 +277,7 @@ public class ReportesBean extends Url {
     
     public boolean validarEstadoCargaProcesando(int estado) {
         boolean deshabilitar = true;
-        if (estado == ESTADO_PROCESANDO || estado == ESTADO_EN_COLA) {
+        if (estado == ESTADO_EN_PROCESO) {
             deshabilitar = false;
         }
         return deshabilitar;
@@ -295,7 +290,7 @@ public class ReportesBean extends Url {
         String nombre;
         String texto = "" ;
         try {
-            listaDetalleCarga = new ArrayList<>();
+            //listaDetalleCarga = new ArrayList<>();
             getObjeto().setId(id);
             super.setAccion(ACCION_ADICIONAL_1);
             getCargaMasivaServicio().Accion(this);
@@ -306,7 +301,7 @@ public class ReportesBean extends Url {
                 texto = "id,Consecutivo,contrato_afiliado,registro_bdua,serial_bdua,tipo_documento,numero_documento,fecha_expedicion_cedula,primer_apellido,segundo_apellido,primer_nombre,segundo_nombre,fecha_nacimiento,genero,estado_civil,origen_afiliado,tipo_beneficiario,parentesco_cotizante,tipo_documento_cf,numero_documento_cf,regimen,fecha_movilidad,categoria_ibc,tipo_cotizante,tipo_documento_aportante,numero_documento_aportante,actividad_economica,arl,afp,ccf,fecha_afiliacion_sgsss,fecha_afiliacion_eps,municipio_afiliacion,municipio_residencia,direccion_residencia,barrio,zona,telefono_fijo,telefono_movil,email,autoriza_envio_sms,autoriza_envio_email,codigo_habilitacion_ips_primaria,grupo_poblacional,victima,etnia,nivel_sisben,puntaje_sisben,ficha_sisben,fecha_sisben,discapacidad,tipo_discapacidad,condicion_discapacidad,fecha_Inicio_discapacidad,fecha_fin_discapacidad,modelo_liquidacion,estado_afiliacion,fecha_novedad,causa_novedad,observacion,estado,detalle_fallo,fecha_hora_proceso\n";
             }
             
-            if(getListaDetalleCarga().size() > 0){
+            /*if(getListaDetalleCarga().size() > 0){
                 //Stream streamDetalle = this.listaDetalleCarga.stream();
                 for (AsegDetalleCarga dc: this.listaDetalleCarga) {
                     texto = texto + dc.toString();
@@ -324,32 +319,14 @@ public class ReportesBean extends Url {
             }else{
                 addError("No se encontraron datos para generar el archivo");
                 generarMensajes();
-                RequestContext.getCurrentInstance().reset("frmCrearAdjunto:panelCrearReporte");
-                RequestContext.getCurrentInstance().update("frmCrearAdjunto:panelCrearReporte");
-            }
+                RequestContext.getCurrentInstance().reset("frmCrearReporte:panelCrearReporte");
+                RequestContext.getCurrentInstance().update("frmCrearReporte:panelCrearReporte");
+            }*/
         } catch (Exception ex) {
             streamedContent2 = null;
             System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
         }
         return streamedContent2;
-    }
-
-    /**
-     * @return the listaDetalleCarga
-     */
-    public List<AsegDetalleCarga> getListaDetalleCarga() {
-        return listaDetalleCarga;
-    }
-
-    /**
-     * @param listaDetalleCarga the listaDetalleCarga to set
-     */
-    public void setListaDetalleCarga(List<AsegDetalleCarga> listaDetalleCarga) {
-        this.listaDetalleCarga = listaDetalleCarga;
-    }
-    
-    public void cargarDato() {
-        
     }
 
 }

@@ -24,9 +24,9 @@ public class AsegInforme extends Auditoria {
     private int registros;
     private String ruta;
     private String archivo;
-    private String usuarioCrea;
-    private String terminalCrea;
-    private Date fechaHoraCrea;
+    //private String usuarioCrea;
+    //private String terminalCrea;
+    //private Date fechaHoraCrea;
 
     public AsegInforme() {
     }
@@ -43,9 +43,9 @@ public class AsegInforme extends Auditoria {
         this.fechaHasta = fechaHasta;
         this.fechaHoraInicio = fechaHoraInicio;
         this.registros = registros;
-        this.usuarioCrea = usuarioCrea;
-        this.terminalCrea = terminalCrea;
-        this.fechaHoraCrea = fechaHoraCrea;
+        setUsuarioCrea(usuarioCrea);
+        setTerminalCrea(terminalCrea);
+        setFechaHoraCrea(fechaHoraCrea);
     }
 
     public Integer getId() {
@@ -126,30 +126,6 @@ public class AsegInforme extends Auditoria {
 
     public void setArchivo(String archivo) {
         this.archivo = archivo;
-    }
-
-    public String getUsuarioCrea() {
-        return usuarioCrea;
-    }
-
-    public void setUsuarioCrea(String usuarioCrea) {
-        this.usuarioCrea = usuarioCrea;
-    }
-
-    public String getTerminalCrea() {
-        return terminalCrea;
-    }
-
-    public void setTerminalCrea(String terminalCrea) {
-        this.terminalCrea = terminalCrea;
-    }
-
-    public Date getFechaHoraCrea() {
-        return fechaHoraCrea;
-    }
-
-    public void setFechaHoraCrea(Date fechaHoraCrea) {
-        this.fechaHoraCrea = fechaHoraCrea;
     }
 
     @Override
