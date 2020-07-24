@@ -127,17 +127,18 @@ public class ReportesServicioImpl extends AccionesBO implements ReportesServicio
             PropApl propiedades = new PropApl();
             CargaMasivaHilo cargaMasivaHilo;
             String ruta;
-            ruta = propiedades.get(PropApl.RUTA_ASEGURAMIENTO_CARGA_MASIVA_NOVEDADES);
+            ruta = propiedades.get(PropApl.RUTA_ASEGURAMIENTO_REPORTES);
             // validamos si el archivo cargado es correcto
             String mensaje = "";//validarArchivo(bean);
+            mensaje = validarFechasValidas(bean);
             if (mensaje.trim().equals("")) {
                 // actualizamos valores del objeto a guardar
                 // el id de radicado es autoincremental, por eso no se asigna valor. El tipo se seleccionó en la lista de la pantalla
                 bean.getObjeto().setRuta(ruta);
                 // obtenemos la extensión del archivo, y el nombre separado
                 indiceExtension = 0;
-                extension = "";
-                nombre = "";
+                extension = ".txt";
+                nombre = "ejemplo_"+sdf.toString();
                 // generamos el nombre de archivo
                 bean.getObjeto().setArchivo(nombre + "_" + sdf.format(fecha) + extension);
                 // guardamos el estado
@@ -147,15 +148,15 @@ public class ReportesServicioImpl extends AccionesBO implements ReportesServicio
                 // guardamos la fecha
                 bean.getObjeto().setFechaHoraInicio(fecha);
                 //guardamos el archivo en la ruta
-                generarArchivo(bean);
+                //generarArchivo(bean);  ESTA FUNCIONALIDAD PENDIENTE DE REVISAR. EL ARCHIVO SE GUARDA EN EL HILO
                 //generamos la auditoria para el objeto nuevo
                 bean.auditoriaGuardar(bean.getObjeto());
                 //generamos la auditoria para el objeto modificado
-                bean.auditoriaModificar(bean.getObjeto());
+                //bean.auditoriaModificar(bean.getObjeto());
                 //guardamos el registro en asegCarga
                 id = getReporteRemoto().insertar(bean.getObjeto());
                 bean.getObjeto().setId(id);
-                bean.addMensaje("El archivo " + bean.getObjeto().getArchivo() + " se cargó con exito, con número de radicado " + bean.getObjeto().getId());
+                bean.addMensaje("El reporte " + bean.getObjeto().getArchivo() + " se cargó con exito, con número de radicado " + bean.getObjeto().getId());
                 // aca se llama al proceso que ejecutará el hilo
                 if (id != 0) {
                     //cargaMasivaHilo = new CargaMasivaHilo(bean.getObjeto().getTipo(), bean.getObjeto());
@@ -163,7 +164,7 @@ public class ReportesServicioImpl extends AccionesBO implements ReportesServicio
                     //el procesamiento del archivo se realiza en el hilo, y se actualiza solo.
                 }
             } else {
-                bean.addError("Error en formato del archivo: " + mensaje);
+                bean.addError(mensaje);
             }
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -267,5 +268,26 @@ public class ReportesServicioImpl extends AccionesBO implements ReportesServicio
             posicion = cadena.indexOf(caracter, posicion + 1);
         }
         return contador;
+    }
+
+    /**
+     * Función para validar que la fecha Inicial y la Fecha final cumplan con 30 días calendario de diferencia y que,
+     * la fecha inicial no sea mayor que la fecha final
+     * @param bean
+     * @return 
+     */
+    private String validarFechasValidas(ReportesBean bean) {
+        String mensaje = "";
+        int dias = 0;
+        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+        if( bean.getObjeto().getFechaDesde().compareTo(bean.getObjeto().getFechaHasta()) > 0) {
+            mensaje = "La Fecha Inicial no debe ser mayor que la Fecha Final.";
+        } else  {
+		dias =(int) ((bean.getObjeto().getFechaHasta().getTime()- bean.getObjeto().getFechaDesde().getTime())/86400000);
+            if ( dias > 30) {
+                mensaje = "El rango entre la Fecha Inicial y la Fecha Final no debe ser mayor a 30 días.";
+            }
+        }
+        return mensaje;
     }
 }

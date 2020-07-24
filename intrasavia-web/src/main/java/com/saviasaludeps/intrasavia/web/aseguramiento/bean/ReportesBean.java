@@ -14,6 +14,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
@@ -41,16 +42,19 @@ public class ReportesBean extends Url {
     public final static int ESTADO_DETALLE_CARGA_INGRESADO = 3;
     public final static int ESTADO_DETALLE_CARGA_FALLIDO = 4;
     
-    public final static int TIPO_ARCHIVO_AFILIADOS = 1;
-    public final static int TIPO_ARCHIVO_NOVEDADES = 2;
+    public final static int TIPO_ARCHIVO_AFILIADOS_NUEVOS = 1;
+    //public final static int TIPO_ARCHIVO_NOVEDADES = 2;
     
     public final static int IDENTIFICADOR_DEPARTAMENTO_POR_DEFECTO = 2;
     public final static String IDENTIFICADOR_DIVIPOLA_POR_DEFECTO = "05001";
     public final static int IDENTIFICADOR_ESTADO_ACTIVO_AFILIACION = 134;
     public final static String IDENTIFICADOR_REGIMEN_SUBSIDIADO = "1";
+    
+    private Date fechaActual;
 
     public ReportesBean() {
         this.objeto = new AsegInforme();
+        fechaActual = new Date();
         Modulo mod = super.validarModulo(Modulo.ID_ASEGURAMIENTO_REPORTES);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
@@ -157,7 +161,6 @@ public class ReportesBean extends Url {
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getCargaMasivaServicio().Accion(this);
-        this.objeto.setTipo(TIPO_ARCHIVO_AFILIADOS);
         RequestContext.getCurrentInstance().reset("frmCrearReporte:panelCrearReporte");
         RequestContext.getCurrentInstance().update("frmCrearReporte:panelCrearReporte");
         RequestContext.getCurrentInstance().execute("PF('dialogoGenerarReporte').show()");
@@ -167,7 +170,9 @@ public class ReportesBean extends Url {
     public void guardar() {
         super.setAccion(ACCION_GUARDAR);
         getCargaMasivaServicio().Accion(this);
-        RequestContext.getCurrentInstance().execute("PF('dialogoGenerarReporte').hide()");
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().execute("PF('dialogoGenerarReporte').hide()");
+        }
         procesoFinal();
     }
 
@@ -182,13 +187,6 @@ public class ReportesBean extends Url {
 
     public void borrar(int id) {
 
-        procesoFinal();
-    }
-    
-    public void abortar(int id) {
-        super.setAccion(ACCION_ADICIONAL_2);
-        this.objeto = new AsegInforme(id);
-        getCargaMasivaServicio().Accion(this);
         procesoFinal();
     }
 
@@ -295,7 +293,7 @@ public class ReportesBean extends Url {
             super.setAccion(ACCION_ADICIONAL_1);
             getCargaMasivaServicio().Accion(this);
             // adicionamos encabezado en la primera línea
-            if (getObjeto().getTipo() == TIPO_ARCHIVO_AFILIADOS) {
+            if (getObjeto().getTipo() == TIPO_ARCHIVO_AFILIADOS_NUEVOS) {
                 texto = "id,consecutivo,existe_bdua,serial_bdua,tipo_documento_bdua,numero_documento_bdua,primer_apellido_bdua,segundo_apellido_bdua,primer_nombre_bdua,segundo_nombre_bdua,fecha_nacimiento_bdua,genero_bdua,tipo_documento,numero_documento,primer_apellido,segundo_apellido,primer_nombre,segundo_nombre,fecha_nacimiento,genero,fecha_expedicion_cedula,tipo_documento_cf,numero_documento_cf,fecha_afiliacion_sgsss,fecha_afiliacion_eps,tipo_beneficiario,estado_afiliacion,origen_afiliado,parentesco_cotizante,autoriza_envio_sms,autoriza_envio_email,telefono_fijo,telefono_movil,email,afiliacion_ubicaciones,zona,direccion_residencia,nivel_sisben,puntaje_sisben,ficha_sisben,fecha_sisben,primaria_prestador_sedes_id,discapacidad,tipo_discapacidad,condicion_discapacidad,fecha_Inicio_discapacidad,fecha_fin_discapacidad,grupo_poblacional,victima,etnia,estado_civil,estado,detalle_fallo,fecha_hora_proceso\n";
             } else {
                 texto = "id,Consecutivo,contrato_afiliado,registro_bdua,serial_bdua,tipo_documento,numero_documento,fecha_expedicion_cedula,primer_apellido,segundo_apellido,primer_nombre,segundo_nombre,fecha_nacimiento,genero,estado_civil,origen_afiliado,tipo_beneficiario,parentesco_cotizante,tipo_documento_cf,numero_documento_cf,regimen,fecha_movilidad,categoria_ibc,tipo_cotizante,tipo_documento_aportante,numero_documento_aportante,actividad_economica,arl,afp,ccf,fecha_afiliacion_sgsss,fecha_afiliacion_eps,municipio_afiliacion,municipio_residencia,direccion_residencia,barrio,zona,telefono_fijo,telefono_movil,email,autoriza_envio_sms,autoriza_envio_email,codigo_habilitacion_ips_primaria,grupo_poblacional,victima,etnia,nivel_sisben,puntaje_sisben,ficha_sisben,fecha_sisben,discapacidad,tipo_discapacidad,condicion_discapacidad,fecha_Inicio_discapacidad,fecha_fin_discapacidad,modelo_liquidacion,estado_afiliacion,fecha_novedad,causa_novedad,observacion,estado,detalle_fallo,fecha_hora_proceso\n";
@@ -327,6 +325,20 @@ public class ReportesBean extends Url {
             System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
         }
         return streamedContent2;
+    }
+
+    /**
+     * @return the fechaActual
+     */
+    public Date getFechaActual() {
+        return fechaActual;
+    }
+
+    /**
+     * @param fechaActual the fechaActual to set
+     */
+    public void setFechaActual(Date fechaActual) {
+        this.fechaActual = fechaActual;
     }
 
 }

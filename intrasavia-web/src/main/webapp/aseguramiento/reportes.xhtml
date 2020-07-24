@@ -143,16 +143,47 @@
                                 <p:column>
                                     <p:selectOneMenu id="tipoReporte" label="Tipo Reporte" required="true" value="#{reportesBean.objeto.tipo}" 
                                                      effect="fold" editable="fase" style="width: 170px;" requiredMessage="Tipo Reporte: Este campo es obligatorio.">
+                                        <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItem itemLabel="Afiliados Nuevos (MS)" itemValue="1"  />
                                         <f:selectItem itemLabel="Novedades de Afiliado (NS)" itemValue="2" />
                                         <f:selectItem itemLabel="Solicitud Traslado de Afiliados (S1)" itemValue="3" />
                                         <f:selectItem itemLabel="Portabilidad" itemValue="4"  />
                                         <f:selectItem itemLabel="Digitalización de Usuarios" itemValue="5" />
                                         <f:selectItem itemLabel="Encuestas Afiliados" itemValue="6" />
-                                        <p:ajax event="change" listener="#{reportesBean.cargarDato}" update="tipoReporte"/>
                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Fecha Inicial" for="fechaInicial"/>
+                                </p:column>
+                                <p:column>
+                                    <p:calendar id="fechaInicial" label="Fecha Inicial" navigator="true" pattern="yyyy-MM-dd" maxdate="#{reportesBean.fechaActual}"
+                                                value="#{reportesBean.objeto.fechaDesde}" 
+                                                yearRange="c-100:c" size="30" maxlength="10" required="true" requiredMessage="Fecha Inicial: Este campo es obligatorio.">
+                                    </p:calendar>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Fecha Final" for="fechaFinal"/>
+                                </p:column>
+                                <p:column>
+                                    <p:calendar id="fechaFinal" label="Fecha Final" navigator="true" pattern="yyyy-MM-dd" maxdate="#{reportesBean.fechaActual}"
+                                                value="#{reportesBean.objeto.fechaHasta}" 
+                                                yearRange="c-100:c" size="30" maxlength="10" required="true" requiredMessage="Fecha Final: Este campo es obligatorio.">
+                                    </p:calendar>
+                                </p:column>
+                            </p:row>
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column colspan="4" style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                            <p:commandButton value="Guardar" type="button" onclick="guardarReporteRemote()" validateClient="true"/>
+                                            <p:remoteCommand name="guardarReporteRemote" action ="#{reportesBean.guardar}" update="panelCrearReporte"/>
+                                            <p:commandButton value="Cerrar" type="button" onclick="PF('dialogoGenerarReporte').hide()" immediate="true"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
                         </p:panelGrid>
                     </h:form>
                 </p:scrollPanel>
