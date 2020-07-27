@@ -1134,19 +1134,24 @@ public class AfiliadoValidacion {
     private String validarRangoTelefonoMovil(AsegAfiliado objeto) {
         String mensaje = "";
         int prefijo = 0;
-        if(objeto.getTelefonoMovil() != null && !objeto.getTelefonoMovil().equals("")) {
-            if (objeto.getTelefonoMovil().length() >= 3) {
-                prefijo = Integer.valueOf(objeto.getTelefonoMovil().substring(0, 3));
-                if (prefijo >= 300 && prefijo <= 350) {
-                    mensaje = "";
+        //2020-07-27 jyperez se controla excepción debido a que hay datos erróneos ingresados por carga masiva - INC 261
+        try{
+            if(objeto.getTelefonoMovil() != null && !objeto.getTelefonoMovil().equals("")) {
+                if (objeto.getTelefonoMovil().length() >= 3) {
+                    prefijo = Integer.valueOf(objeto.getTelefonoMovil().substring(0, 3));
+                    if (prefijo >= 300 && prefijo <= 350) {
+                        mensaje = "";
+                    } else {
+                        mensaje = "El teléfono móvil no inicia entre el rango permitido de valores (300 - 350) ";
+                    }
+
                 } else {
                     mensaje = "El teléfono móvil no inicia entre el rango permitido de valores (300 - 350) ";
                 }
-                
-            } else {
-                mensaje = "El teléfono móvil no inicia entre el rango permitido de valores (300 - 350) ";
+
             }
-            
+        } catch (Exception e) {
+            mensaje = "El teléfono móvil no contiene un valor numérico.";
         }
         return mensaje;
         
