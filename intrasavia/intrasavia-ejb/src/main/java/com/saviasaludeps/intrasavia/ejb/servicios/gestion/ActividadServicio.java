@@ -18,6 +18,7 @@ import com.saviasaludeps.intrasavia.ejb.entidades.Personas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.gestion.ActividadRemoto;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import javax.ejb.Local;
@@ -25,6 +26,7 @@ import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
 import javax.persistence.Query;
+import javax.persistence.TemporalType;
 
 /**
  *
@@ -39,8 +41,14 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(a) FROM GpActividades a "
+            String strQuery;
+            if (paramConsulta.getParametroConsulta1()!="" && paramConsulta.getParametroConsulta2()!="") {
+                strQuery = "FROM GpActividades a "
+                    + "WHERE a.fechaHora BETWEEN :fh_inicio AND :fh_fin ";
+            } else {
+                strQuery = "FROM GpActividades a " 
                     + "WHERE 1 = 1 ";
+            }
             if (paramConsulta.getUsuarioId() != null) {
                 strQuery += "AND a.personasId.usuariosId.id = :usuario_id ";
             }
@@ -78,8 +86,15 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
     public List<Actividad> consultarLista(ParamConsulta paramConsulta) throws Exception {
         List<Actividad> listResult = new ArrayList();
         try {
-            String strQuery = "FROM GpActividades a "
+            String strQuery;
+            if (paramConsulta.getParametroConsulta1()!="" && paramConsulta.getParametroConsulta2()!="") {
+                strQuery = "FROM GpActividades a "
+                    + "WHERE a.fechaHora BETWEEN :fh_inicio AND :fh_fin ";
+            } else {
+                strQuery = "FROM GpActividades a " 
                     + "WHERE 1 = 1 ";
+            }
+
             if (paramConsulta.getUsuarioId() != null) {
                 strQuery += "AND a.personasId.usuariosId.id = :usuario_id ";
             }
@@ -109,6 +124,11 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
             if (paramConsulta.getUsuarioId() != null) {
                 query.setParameter("usuario_id", paramConsulta.getUsuarioId());
             }
+            if (paramConsulta.getParametroConsulta1()!="" && paramConsulta.getParametroConsulta2()!="") {
+                query.setParameter("fh_inicio", ((Date)paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
+                query.setParameter("fh_fin", ((Date)paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
+            }
+            
             List<GpActividades> list = query
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
