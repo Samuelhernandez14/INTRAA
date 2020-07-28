@@ -17,11 +17,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
+import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
+import javax.faces.bean.ManagedProperty;
 import javax.faces.bean.ViewScoped;
 import javax.faces.model.SelectItem;
 import javax.faces.model.SelectItemGroup;
 import org.primefaces.context.RequestContext;
+import org.primefaces.event.SelectEvent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 
@@ -33,6 +36,7 @@ import org.primefaces.model.SortOrder;
 @ViewScoped
 public class TareaBean extends Url {
 
+
     private TareaServicioIface vendedorServicio;
     private Tarea objeto;
     private List<Tarea> registros;
@@ -42,16 +46,16 @@ public class TareaBean extends Url {
     private HashMap<Integer, Proyecto> hashProyectos;
     private List<Persona> listaPersonas;
     private HashMap<Integer, Persona> hashPersonas;
-    
+
     private List<Agrupador> listaAgrupadores;
     private HashMap<Integer, Agrupador> hashAgrupadores;
     private List<Agrupador> listaAgrupadoresFiltro;
     private List<Agrupador> listaAgrupadoresHijo;
     private List<Agrupador> listaAgrupadoresFiltroHijo;
-    
-    private  List<SelectItem> categoriasAgrupadores;    
-    
-    private String seleccion ;
+
+    private List<SelectItem> categoriasAgrupadores;
+    private Persona persona;
+    private String seleccion;
 
     public String getSeleccion() {
         return seleccion;
@@ -60,14 +64,15 @@ public class TareaBean extends Url {
     public void setSeleccion(String seleccion) {
         this.seleccion = seleccion;
     }
-    
- 
+
     public static final int BUSQUEDA_AGRUPACION_FILTRO = 1;
     public static final int BUSQUEDA_AGRUPACION_MODIFICACION = 2;
-    
+
     private int tipoBusquedaAgrupacion;
-    private int tipoBusquedaAgrupacionHijo;
-  
+    private int tipoBusquedaAgrupacionHijo;    
+    private String tipoBusquedaPersona;
+
+
     public TareaBean() {
         this.objeto = new Tarea();
         Modulo mod = super.validarModulo(Modulo.ID_TAREAS);
@@ -83,6 +88,7 @@ public class TareaBean extends Url {
             }
             lazyTarea = new LazyDataModel<Tarea>() {
                 private List<Tarea> tareas;
+
                 @Override
                 public List<Tarea> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
@@ -193,9 +199,9 @@ public class TareaBean extends Url {
     public void setTareaServicio(TareaServicioIface vendedorServicio) {
         this.vendedorServicio = vendedorServicio;
     }
-    
+
     public List<Agrupador> getListaAgrupadoresHijo() {
-        if ( listaAgrupadoresHijo == null ) {
+        if (listaAgrupadoresHijo == null) {
             listaAgrupadoresHijo = new ArrayList<>();
         }
         return listaAgrupadoresHijo;
@@ -206,7 +212,7 @@ public class TareaBean extends Url {
     }
 
     public List<Agrupador> getListaAgrupadores() {
-        if ( listaAgrupadores == null ) {
+        if (listaAgrupadores == null) {
             listaAgrupadores = new ArrayList<>();
         }
         return listaAgrupadores;
@@ -217,7 +223,7 @@ public class TareaBean extends Url {
     }
 
     public List<Agrupador> getListaAgrupadoresFiltroHijo() {
-        if ( listaAgrupadoresFiltroHijo == null ) {
+        if (listaAgrupadoresFiltroHijo == null) {
             listaAgrupadoresFiltroHijo = new ArrayList<>();
         }
         return listaAgrupadoresFiltroHijo;
@@ -226,11 +232,9 @@ public class TareaBean extends Url {
     public void setListaAgrupadoresFiltroHijo(List<Agrupador> listaAgrupadoresFiltroHijo) {
         this.listaAgrupadoresFiltroHijo = listaAgrupadoresFiltroHijo;
     }
-    
-    
 
     public List<Agrupador> getListaAgrupadoresFiltro() {
-        if ( listaAgrupadoresFiltro == null ) {
+        if (listaAgrupadoresFiltro == null) {
             listaAgrupadoresFiltro = new ArrayList<>();
         }
         return listaAgrupadoresFiltro;
@@ -255,7 +259,7 @@ public class TareaBean extends Url {
     public void setTipoBusquedaAgrupacionHijo(int tipoBusquedaAgrupacionHijo) {
         this.tipoBusquedaAgrupacionHijo = tipoBusquedaAgrupacionHijo;
     }
-    
+
     public HashMap<Integer, Agrupador> getHashAgrupadores() {
 
         return hashAgrupadores;
@@ -265,11 +269,19 @@ public class TareaBean extends Url {
         this.hashAgrupadores = hashAgrupadores;
     }
     
+    public String getTipoBusquedaPersona() {
+        return tipoBusquedaPersona;
+    }
+
+    public void setTipoBusquedaPersona(String tipoBusquedaPersona) {
+        this.tipoBusquedaPersona = tipoBusquedaPersona;
+    }
+
     public List<SelectItem> getCategoriasAgrupadores() {
         if (categoriasAgrupadores == null) {
-             categoriasAgrupadores = new ArrayList<>();
+            categoriasAgrupadores = new ArrayList<>();
             SelectItemGroup group1 = new SelectItemGroup("Proyecto");
-            SelectItem item  = new SelectItem(1, "Simsa");
+            SelectItem item = new SelectItem(1, "Simsa");
             SelectItem item1 = new SelectItem(2, "Simsa1");
             SelectItem item2 = new SelectItem(3, "Simsa2");
             SelectItem item3 = new SelectItem(4, "Simsa3");
@@ -278,7 +290,7 @@ public class TareaBean extends Url {
             group2.setSelectItems(new SelectItem[]{item, item1, item2, item3});
             categoriasAgrupadores.add(group1);
             categoriasAgrupadores.add(group2);
-           
+
         }
         return categoriasAgrupadores;
     }
@@ -286,7 +298,7 @@ public class TareaBean extends Url {
     public void setCategoriasAgrupadores(List<SelectItem> categoriasAgrupadores) {
         this.categoriasAgrupadores = categoriasAgrupadores;
     }
-    
+
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getTareaServicio().Accion(this);
@@ -339,7 +351,7 @@ public class TareaBean extends Url {
             cargarAgrupaciones(TareaBean.BUSQUEDA_AGRUPACION_MODIFICACION);
         }
         if (getObjeto().getPersona() != null) {
-            getObjeto().setPersona(getHashPersonas().get(getObjeto().getPersona().getId()));
+            getObjeto().setPersona(getObjeto().getPersona());
         }
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
@@ -379,19 +391,24 @@ public class TareaBean extends Url {
         }
         generarMensajes();
     }
-    
-    public void cargarAgrupaciones(int tipoBusqueda) {        
+
+    public void cargarAgrupaciones(int tipoBusqueda) {
         this.setTipoBusquedaAgrupacion(tipoBusqueda);
-        super.setAccion(ACCION_ADICIONAL_2);
-        getTareaServicio().Accion(this);
+        getTareaServicio().consultarAgrupacionesPorProyecto(this);
         generarMensajes();
     }
-    
-    public void cargarAgrupacionesHijo( int tipoBusqueda ) {
-        this.setTipoBusquedaAgrupacionHijo(tipoBusqueda );
-        super.setAccion(ACCION_ADICIONAL_3);  
-        getTareaServicio().Accion(this);
+
+    public void cargarAgrupacionesHijo(int tipoBusqueda) {
+        this.setTipoBusquedaAgrupacionHijo(tipoBusqueda);
+        getTareaServicio().consultarAgrupacionesHijo(this);
         generarMensajes();
+    }
+
+    public List<Persona> autoCompletarPersona(String txtInput) {
+        this.setTipoBusquedaPersona(txtInput);
+        getTareaServicio().consultarPersonasPorNombre(this);
+        generarMensajes();
+        return this.listaPersonas;
     }
 
 }

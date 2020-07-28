@@ -370,6 +370,56 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
         }
         return listResult;
     }
+    
+    @Override
+    public List<Tarea> consultarTodasPorNombre(ParamConsulta paramConsulta) throws Exception {
+        List<Tarea> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM GpTareas t "
+                    + "WHERE 1 = 1 ";
+            /*
+            if (proyectoId != null) {
+                strQuery += "AND t.proyectosId.id = :proyecto_id ";
+            }*/
+            if (paramConsulta.getUsuarioId() != null) {
+                strQuery += "AND (t.personasId.usuariosId.id = :usuario_id) ";
+            }
+            if (paramConsulta.getParametroConsulta1()!=null){
+                strQuery += "AND (t.nombre LIKE :nombre) ";
+            }
+            strQuery += "ORDER BY t.nombre ASC";
+            Query query = getEntityManager().createQuery(strQuery);
+            /*if (proyectoId != null) {
+                query.setParameter("proyecto_id", proyectoId);
+            }*/
+            if (paramConsulta.getUsuarioId() != null) {
+                query.setParameter("usuario_id", paramConsulta.getUsuarioId());
+            }
+            if (paramConsulta.getParametroConsulta1() != null) {
+                query.setParameter("nombre", "%"+ paramConsulta.getParametroConsulta1()+"%");
+            }
+            List<GpTareas> list = query.getResultList();
+            for (GpTareas per : list) {
+                Tarea obj = castEntidadNegocio(per);
+                try {
+                    if (!Objects.equals(per.getPersonasId().getUsuariosId().getId(), paramConsulta.getUsuarioId())) {
+//                        obj.setNombre("* " + per.getNombre());
+                        obj.setNombre(per.getNombre());
+                    }
+                } catch (Exception e) {
+                    obj.setNombre("- " + per.getNombre());
+                }
+                listResult.add(obj);
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
 
     public static Tarea castEntidadNegocio(GpTareas per) {
         Tarea obj = new Tarea();
@@ -471,5 +521,6 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
        
         return per;
     }
-    
+
+ 
 }

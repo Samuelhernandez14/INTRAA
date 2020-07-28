@@ -354,8 +354,7 @@ public class AgrupadorBean extends Url {
     public void cargarAgrupacionesPadre() {
         this.setTipoBusquedaAgrupacion(BUSQUEDA_AGRUPACION_CREACION);
         if (getObjeto().getProyecto() != null) {    
-             super.setAccion(ACCION_ADICIONAL_1);
-             getAgrupadorServicio().Accion(this);
+             getAgrupadorServicio().consultarPorProyecto(this);
         }
     }
     
@@ -363,8 +362,7 @@ public class AgrupadorBean extends Url {
         this.setTipoBusquedaAgrupacion(BUSQUEDA_AGRUPACION_FILTRO);
          String proyectoId = (String) getParamConsulta().getFiltros().get("proyecto.id");
         if (proyectoId != null) {    
-             super.setAccion(ACCION_ADICIONAL_1);
-             getAgrupadorServicio().Accion(this);
+              getAgrupadorServicio().consultarPorProyecto(this);
         }
     }
     

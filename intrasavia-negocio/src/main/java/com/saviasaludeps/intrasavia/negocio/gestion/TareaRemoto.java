@@ -78,6 +78,8 @@ public interface TareaRemoto {
      * @return
      * @throws Exception 
      */
-    List<Tarea> consultarTodas(Integer proyectoId, Integer usuarioId) throws Exception ;
+    List<Tarea> consultarTodas(Integer proyectoId, Integer usuarioId) throws Exception ;    
+    List<Tarea> consultarTodasPorNombre(ParamConsulta paramConsulta) throws Exception ;
+
     
 }

@@ -12,12 +12,30 @@
                 <p:toolbar>
                     <f:facet name="left" >
                         <span title="#{actividadBean.modulo.descripcion}">#{actividadBean.modulo.nombre}</span>
+                        <p:spacer width="30"/>                        
+                        <p:outputLabel value="Desde"/>
+ 
+                        <p:calendar id="fInicial" value="#{actividadBean.paramConsulta.parametroConsulta1}" style="width: 115px;" pattern="yyyy-MM-dd HH:mm">
+                            <p:ajax event="dateSelect" update="tablaRegistros"/>
+                        </p:calendar>
+                        <p:spacer width="10"/>                        
+                        <p:outputLabel value="Hasta"/>
+                        <p:spacer width="5"/>
+                        <p:calendar id="fFinal" value="#{actividadBean.paramConsulta.parametroConsulta2}" style="width: 115px;" pattern="yyyy-MM-dd HH:mm">
+                            <p:ajax event="dateSelect" update="tablaRegistros"/>
+                        </p:calendar>
                     </f:facet>
                     <f:facet name="right">
                         <p:commandButton rendered="#{actividadBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{actividadBean.refrescar()}" icon="ui-icon-refresh"/>
                         <p:commandButton rendered="#{actividadBean.accionCrear}" title="Crear" actionListener="#{actividadBean.crear()}" icon="ui-icon-document"/>
+                        <h:commandLink class="ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only">
+                        <p:commandButton icon="ui-icon-excel"/>
+                            <p:dataExporter type="xls" postProcessor="#{actividadBean.postProcessXLS}"
+                                            target="tablaRegistros" fileName="intrasavia-actividades" />
+                        </h:commandLink>
                     </f:facet>
                 </p:toolbar>
+                    
                 <p:dataTable var="obj" value="#{actividadBean.lazyActividad}" paginator="true" rows="#{actividadBean.tamanoPagina}" 
                              emptyMessage="No se encontraron registros"
                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
@@ -29,10 +47,18 @@
 
                     <p:column headerText="Tarea" filterBy="#{obj.tarea.id}"  >
                         <f:facet name="filter">
-                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" id="tarea" style="width: 88%;" >
-                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{actividadBean.listaTareasFiltro}" var="tarea" itemValue="#{tarea.id}" itemLabel="#{tarea.nombre}" itemDescription="#{tarea.descripcion}"/>
-                            </p:selectOneMenu>
+                            <p:autoComplete onchange="PF('tablaWidget').filter()" 
+                                            id="ddFiltroTarea"
+                                            itemValue="#{tarea}" value="#{tarea}"
+                                            var="tarea" dropdown="true" 
+                                            itemLabel="#{tarea.nombre}" 
+                                            converter="tareaConverterActividadAutoComplete"
+                                            minQueryLength="3" class="w60" 
+                                            completeMethod="#{actividadBean.autoCompletarTarea}" queryDelay="1000" >
+                                <p:ajax event="itemSelect" oncomplete="PF('tablaWidget').filter()"  />
+
+                            </p:autoComplete>
+
                         </f:facet>
                         <h:outputText value="#{obj.tarea.nombre}" title="#{obj.tarea.descripcion}"/>
                     </p:column>
@@ -57,7 +83,7 @@
                         <h:outputText value="#{obj.tiempo}"/>
                     </p:column>
 
-                    <p:column style="text-align: center;">
+                    <p:column style="text-align: center;" exportable="false">
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
@@ -165,10 +191,22 @@
                                 <p:outputLabel value="Tarea" for="tarea"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="tarea" label="Tarea" value="#{actividadBean.objeto.tarea}" converter="tareaConverterActividad" effect="fold" editable="fase" required="true" requiredMessage="Tarea : Este campo es obligatorio." style="width:300px;">  
-                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                    <f:selectItems value="#{actividadBean.listaTareasCrear}" var="tarea" itemValue="#{tarea}" itemLabel="#{tarea.nombre}" itemDescription="#{tarea.descripcion}"/>
-                                </p:selectOneMenu>
+
+                                <p:autoComplete  
+                                            placeholder="--"
+                                            id="tarea"
+                                            itemValue="#{tarea}" value="#{actividadBean.objeto.tarea}"
+                                            var="tarea" dropdown="true" 
+                                            itemLabel="#{tarea.nombre}" 
+                                            effect="fold"
+                                            converter="tareaConverterActividad"
+                                            required="true"
+                                            style="width:300px;"
+                                            minQueryLength="3" class="w60" 
+                                            requiredMessage="Tarea : Este campo es obligatorio."
+                                            completeMethod="#{actividadBean.autoCompletarTarea}" queryDelay="1000" >
+
+                            </p:autoComplete>
                             </p:column>                            
                         </p:row>
 
@@ -285,7 +323,7 @@
                         </p:panelGrid>
                     </h:form>
                 </p:scrollPanel>
-                
+
             </p:dialog>
         </center>
     </ui:define>

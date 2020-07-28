@@ -85,7 +85,7 @@ public class AgrupadorServicioImpl extends AccionesBO implements AgrupadorServic
                     borrar(bean);
                     break;
                 case Url.ACCION_ADICIONAL_1:
-                    consultarPorProyecto(bean);
+
                     break;
                 case Url.ACCION_ADICIONAL_2:
                     break;
@@ -163,7 +163,8 @@ public class AgrupadorServicioImpl extends AccionesBO implements AgrupadorServic
         }
     }
     
-    private void consultarPorProyecto(AgrupadorBean bean){
+    @Override
+    public void consultarPorProyecto(AgrupadorBean bean){
      try {
          if ( bean.getTipoBusquedaAgrupacion() == AgrupadorBean.BUSQUEDA_AGRUPACION_CREACION ) {
              Integer agrupadorId = bean.getObjeto() != null  && 

@@ -19,6 +19,8 @@ import com.saviasaludeps.intrasavia.web.gestion.bean.TareaBean;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  *
@@ -37,7 +39,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
     private PersonaRemoto getPersonaRemoto() throws Exception {
         return (PersonaRemoto) RemotoEJB.getEJBRemoto("PersonaServicio", PersonaRemoto.class.getName());
     }
-    
+
     private AgrupadorRemoto getAgrupadorRemoto() throws Exception {
         return (AgrupadorRemoto) RemotoEJB.getEJBRemoto("AgrupadorServicio", AgrupadorRemoto.class.getName());
     }
@@ -67,13 +69,17 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 case Url.ACCION_BORRAR:
                     borrar(bean);
                     break;
-                case Url.ACCION_ADICIONAL_1:              
+                case Url.ACCION_ADICIONAL_1:
                     break;
                 case Url.ACCION_ADICIONAL_2:
                     consultarAgrupacionesPorProyecto(bean);
                     break;
                 case Url.ACCION_ADICIONAL_3:
                     consultarAgrupacionesHijo(bean);
+                    break;
+                case Url.ACCION_ADICIONAL_4:
+                    break;
+                case Url.ACCION_ADICIONAL_5:
                     break;
                 default:
                     break;
@@ -163,7 +169,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
 
         }
     }
-    
+
     @Override
     public void cargaInial(TareaBean bean) {
         try {
@@ -175,20 +181,14 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             }
             bean.setListaProyectos(listaProyectos);
             bean.setHashProyectos(hashProyectos);
-            //CARGAR PERSONAS
-            HashMap<Integer, Persona> hashPersonas = new HashMap();
-            List<Persona> listaPersonas = getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
-            for (Persona persona : listaPersonas) {
-                hashPersonas.put(persona.getId(), persona);
-            }
-            bean.setListaPersonas(listaPersonas);
-            bean.setHashPersonas(hashPersonas);
+
         } catch (Exception ex) {
             bean.addError(ex.getMessage());
         }
     }
-    
-    private void consultarAgrupacionesPorProyecto(TareaBean bean){
+
+    @Override
+    public void consultarAgrupacionesPorProyecto(TareaBean bean) {
         try {
             Integer idProyecto = 0;
             if (bean.getTipoBusquedaAgrupacion() == TareaBean.BUSQUEDA_AGRUPACION_FILTRO) {
@@ -207,10 +207,11 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
-    
+
     }
     
-    private void consultarAgrupacionesHijo(TareaBean bean){
+    @Override
+    public void consultarAgrupacionesHijo(TareaBean bean) {
         try {
             Integer idAgrupadorPadre = 0;
             if (bean.getTipoBusquedaAgrupacionHijo() == TareaBean.BUSQUEDA_AGRUPACION_FILTRO) {
@@ -224,9 +225,36 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 idAgrupadorPadre = bean.getObjeto().getAgrupador().getId();
                 bean.setListaAgrupadoresHijo(getAgrupadorRemoto().consultarHijos(idAgrupadorPadre));
             }
-           
+
         } catch (Exception e) {
             bean.addError(e.getMessage());
+        }
+    }
+    
+    @Override
+    public void consultarPersonasPorNombre(TareaBean bean) {
+        if (bean.getTipoBusquedaPersona().equals("")) {
+            bean.addMensaje("Debes escribir el nombre del asignado");
+            return;
+        }
+        List<Persona> listaPersonas;
+        HashMap<Integer, Persona> hashPersonas = new HashMap();
+        bean.getParamConsulta().setParametroConsulta4(bean.getTipoBusquedaPersona());
+        bean.getParamConsulta().setEmpresaId(bean.getConexion().getEmpresa().getId());
+          try {
+            
+            listaPersonas = getPersonaRemoto().consultarPorNombre(bean.getParamConsulta());
+            for (Persona persona : listaPersonas) {
+                hashPersonas.put(persona.getId(), persona);
+            }
+
+            bean.setListaPersonas(listaPersonas);
+            bean.setHashPersonas(hashPersonas);
+            if (bean.getListaPersonas().isEmpty()) {
+                bean.addMensaje("No se encontró ningun resultado");
+           }
+        } catch (Exception ex) {
+            //TODO: Handle and log exception
         }
     }
 
