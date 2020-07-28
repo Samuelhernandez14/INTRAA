@@ -16,9 +16,10 @@ public interface AgrupadorServicioIface {
     void Accion(AgrupadorBean bean);
     
     /**
-     * Cargar lista de Zonas
+     * Cargar lista de agrupadores y proyectos
      * @param bean 
      */
     void cargaInial(AgrupadorBean bean);
+    void consultarPorProyecto(AgrupadorBean bean);
     
 }

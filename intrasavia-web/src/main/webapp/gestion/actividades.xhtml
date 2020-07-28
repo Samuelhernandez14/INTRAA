@@ -29,10 +29,18 @@
 
                     <p:column headerText="Tarea" filterBy="#{obj.tarea.id}"  >
                         <f:facet name="filter">
-                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" id="tarea" style="width: 88%;" >
-                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{actividadBean.listaTareasFiltro}" var="tarea" itemValue="#{tarea.id}" itemLabel="#{tarea.nombre}" itemDescription="#{tarea.descripcion}"/>
-                            </p:selectOneMenu>
+                            <p:autoComplete onchange="PF('tablaWidget').filter()" 
+                                            id="ddFiltroTarea"
+                                            itemValue="#{tarea}" value="#{tarea}"
+                                            var="tarea" dropdown="true" 
+                                            itemLabel="#{tarea.nombre}" 
+                                            converter="tareaConverterActividadAutoComplete"
+                                            minQueryLength="3" class="w60" 
+                                            completeMethod="#{actividadBean.autoCompletarTarea}" queryDelay="1000" >
+                                <p:ajax event="itemSelect" oncomplete="PF('tablaWidget').filter()"  />
+
+                            </p:autoComplete>
+
                         </f:facet>
                         <h:outputText value="#{obj.tarea.nombre}" title="#{obj.tarea.descripcion}"/>
                     </p:column>

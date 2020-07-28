@@ -19,6 +19,8 @@ import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.gestion.bean.ActividadBean;
 import java.util.HashMap;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  *
@@ -173,19 +175,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             }
             bean.setListaProyectos(listaProyectos);
             bean.setHashProyectos(hashProyectos);
-            //CARGAR TAREAS
-            HashMap<Integer, Tarea> hashTareas = new HashMap();
-//            Integer usuarioId = null;
-//            if (!bean.isAccionAdicional1()) {
-//                usuarioId = bean.getConexion().getUsuario().getId();
-//            }
-            List<Tarea> listaTareas = getTareaRemoto().consultarTodas(null, bean.getParamConsulta().getUsuarioId());
-            for (Tarea tarea : listaTareas) {
-                hashTareas.put(tarea.getId(), tarea);
-            }
-            bean.setListaTareas(listaTareas);
-            bean.setHashTareas(hashTareas);
-            bean.setListaTareasFiltro(listaTareas);
+
             //CARGAR PERSONAS
             HashMap<Integer, Persona> hashPersonasUsuario = new HashMap();
             HashMap<Integer, Persona> hashPersonas = new HashMap();
@@ -202,5 +192,31 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
         } catch (Exception ex) {
         }
     }
+
+    @Override
+    public void consultarTodasPorNombre(ActividadBean bean) {
+        try {
+            if (bean.getParamConsulta().getParametroConsulta1().equals("")) {
+                bean.addMensaje("Debes escribir el nombre de la tarea");
+                return;
+            }
+            
+            //CARGAR TAREAS
+            HashMap<Integer, Tarea> hashTareas = new HashMap();
+            List<Tarea> listaTareas = getTareaRemoto().consultarTodasPorNombre(bean.getParamConsulta());
+            for (Tarea tarea : listaTareas) {
+                hashTareas.put(tarea.getId(), tarea);
+            }
+            bean.setListaTareas(listaTareas);
+            bean.setHashTareas(hashTareas);
+            bean.setListaTareasFiltro(listaTareas);
+            if (bean.getListaTareas().isEmpty()) {
+                bean.addMensaje("No se encontró ningún resultado");
+            }
+        } catch (Exception ex) {
+            //TODO: Catch exception
+        }
+    }
+
 
 }

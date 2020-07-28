@@ -72,13 +72,29 @@ public class AccionesBO {
                     }
                     break;
                 case Url.ACCION_ADICIONAL_1:
-                    
+                    if(!url.isAccionAdicional1()){
+                        validado = false;
+                    }
                     break;
                 case Url.ACCION_ADICIONAL_2:
-                    
+                    if(!url.isAccionAdicional2()){
+                        validado = false;
+                    } 
                     break;
                 case Url.ACCION_ADICIONAL_3:
-                    
+                    if(!url.isAccionAdicional3()){
+                        validado = false;
+                    } 
+                    break;
+                case Url.ACCION_ADICIONAL_4:
+                    if(!url.isAccionAdicional4()){
+                        validado = false;
+                    } 
+                    break;
+                case Url.ACCION_ADICIONAL_5:
+                    if(!url.isAccionAdicional5()){
+                        validado = false;
+                    } 
                     break;
                 default:
                     break;

@@ -354,5 +354,12 @@ public class ActividadBean extends Url {
         }
         generarMensajes();
     }
+    
+    public List<Tarea> autoCompletarTarea(String txtInput) {
+        this.getParamConsulta().setParametroConsulta1(txtInput);
+        getActividadServicio().consultarTodasPorNombre(this);
+        generarMensajes();
+        return this.listaTareas;
+    }
 
 }

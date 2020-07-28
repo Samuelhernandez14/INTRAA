@@ -15,9 +15,20 @@ public interface TareaServicioIface {
     void Accion(TareaBean bean);
     
     /**
-     * Cargar lista de Zonas
+     * Cargar lista de Tareas
      * @param bean 
      */
     void cargaInial(TareaBean bean);
+    
+    /**
+     * Cargar lista de Personas, agrupaciones por proyecto, hijos de agrupaciones
+     * @param bean 
+     */
+    void consultarPersonasPorNombre(TareaBean bean);
+    
+    void consultarAgrupacionesPorProyecto(TareaBean bean);  
+    
+    void consultarAgrupacionesHijo(TareaBean bean);
+
     
 }

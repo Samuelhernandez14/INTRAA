@@ -19,6 +19,8 @@ public interface ActividadServicioIface {
      * @param bean 
      */
     void cargaInial(ActividadBean bean);
+    void consultarTodasPorNombre(ActividadBean bean);
+    
     
 //    /**
 //     * Cargar tareas por proyecto seleccionado
