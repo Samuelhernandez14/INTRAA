@@ -841,6 +841,8 @@ public class CargaMasivaHilo extends Thread {
                 objeto.setUsuarioModifica(this.carga.getUsuarioModifica());
                 objeto.setTerminalModifica(this.carga.getTerminalModifica());
                 objeto.setFechaHoraModifica(this.carga.getFechaHoraModifica());
+                // 2020-07-28 jyperez incidente 26X se adiciona el valor de sincronizado en 0
+                objeto.setSincronizado(0);
                 // se guarda el objeto afiliado creado a partir de la lista en listaCarga.
                 listaCarga.add(objeto);
             }
