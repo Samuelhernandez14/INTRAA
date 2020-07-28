@@ -1114,4 +1114,27 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         return afiliadoResult;
     }
 
+    @Override
+    public AsegAfiliado consultar(String primerApellido, String segundoApellido, String primerNombre, String segundoNombre, Date fechaNacimiento) throws java.lang.Exception {
+        AsegAfiliado afiliadoResult = null;
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        try {
+            String strQuery = "FROM AsegAfiliados p "
+                    + " WHERE p.fechaNacimiento = '" + sdf.format(fechaNacimiento) + "' "
+                    + " AND UPPER(p.primerApellido) = UPPER('" + primerApellido + "') "
+                    + " AND UPPER(p.segundoApellido) = UPPER('" + segundoApellido + "') "
+                    + " AND UPPER(p.primerNombre) = UPPER('" + primerNombre + "') "
+                    + " AND UPPER(p.segundoNombre) = UPPER('" + segundoNombre + "') ";
+            AsegAfiliados obj = (AsegAfiliados) getEntityManager().createQuery(strQuery).getSingleResult();
+            afiliadoResult = castEntidadNegocioCorto(obj);
+        } catch (NoResultException e) {
+            afiliadoResult = null;
+        } catch (Exception e) {
+            afiliadoResult = null;
+        } finally {
+            cerrarEntityManager();
+        }
+        return afiliadoResult;
+    }
+
 }

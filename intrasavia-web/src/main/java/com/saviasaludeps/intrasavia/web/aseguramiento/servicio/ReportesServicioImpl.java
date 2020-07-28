@@ -1,0 +1,293 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.web.aseguramiento.servicio;
+
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegInforme;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
+import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
+import com.saviasaludeps.intrasavia.negocio.aseguramiento.PrestadoresRemoto;
+import com.saviasaludeps.intrasavia.web.aseguramiento.bean.ReportesBean;
+import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
+import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
+import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.util.List;
+import com.saviasaludeps.intrasavia.negocio.aseguramiento.ReporteRemoto;
+import com.saviasaludeps.intrasavia.web.aseguramiento.utilidades.CargaMasivaHilo;
+import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
+import java.io.*;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import org.apache.commons.io.IOUtils;
+
+/**
+ *
+ * @author Jaime Andres Olarte
+ */
+public class ReportesServicioImpl extends AccionesBO implements ReportesServicioIface {
+
+    private MaestroRemoto getMaestroRemoto() throws Exception {
+        return (MaestroRemoto) RemotoEJB.getEJBRemoto("MaestroServicio", MaestroRemoto.class.getName());
+    }
+    
+    private ReporteRemoto getReporteRemoto() throws Exception {
+        return (ReporteRemoto) RemotoEJB.getEJBRemoto(("ReporteServicio"), ReporteRemoto.class.getName());
+    }
+
+    private PrestadoresRemoto getPrestadoresRemoto() throws Exception {
+        return (PrestadoresRemoto) RemotoEJB.getEJBRemoto("PrestadoresServicio", PrestadoresRemoto.class.getName());
+    }
+
+    @Override
+    public void Accion(ReportesBean bean) {
+        if (super.ValidarSesion(bean)) {
+            switch (bean.getAccion()) {
+                case Url.ACCION_LISTAR:
+                    listar(bean);
+                    break;
+                case Url.ACCION_VER:
+                    ver(bean);
+                    break;
+                case Url.ACCION_CREAR:
+                    crear(bean);
+                    break;
+                case Url.ACCION_GUARDAR:
+                    guardar(bean);
+                    break;
+                case Url.ACCION_EDITAR:
+                    editar(bean);
+                    break;
+                case Url.ACCION_MODIFICAR:
+                    modificar(bean);
+                    break;
+                case Url.ACCION_BORRAR:
+                    borrar(bean);
+                    break;
+                case Url.ACCION_ADICIONAL_1:
+                    cargarListaDetalleCarga(bean);
+                    break;
+                case Url.ACCION_ADICIONAL_2:
+                    break;
+                
+            }
+            cargas(bean);
+        }
+    }
+
+    private void listar(ReportesBean bean) {
+        try {
+            bean.getParamConsulta().setCantidadRegistros(getReporteRemoto().consultarCantidadLista(bean.getParamConsulta()));
+            bean.setRegistros(getReporteRemoto().consultarLista(bean.getParamConsulta()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    @Override
+    public List<CntPrestadorSede> listarSedesPorMunicipio(String divipoliMunicipio) throws Exception{
+        return getPrestadoresRemoto().consultarListaSedes(divipoliMunicipio);
+    }
+
+
+    private void ver(ReportesBean bean) {
+        try {
+            
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void crear(ReportesBean bean) {
+        try {
+            bean.setObjeto(new AsegInforme());
+            
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void guardar(ReportesBean bean) {
+        try {
+            int id = 0;
+            int indiceExtension;
+            String extension;
+            String nombre;
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
+            Date fecha = new Date();
+            PropApl propiedades = new PropApl();
+            CargaMasivaHilo cargaMasivaHilo;
+            String ruta;
+            ruta = propiedades.get(PropApl.RUTA_ASEGURAMIENTO_REPORTES);
+            // validamos si el archivo cargado es correcto
+            String mensaje = "";//validarArchivo(bean);
+            mensaje = validarFechasValidas(bean);
+            if (mensaje.trim().equals("")) {
+                // actualizamos valores del objeto a guardar
+                // el id de radicado es autoincremental, por eso no se asigna valor. El tipo se seleccionó en la lista de la pantalla
+                bean.getObjeto().setRuta(ruta);
+                // obtenemos la extensión del archivo, y el nombre separado
+                indiceExtension = 0;
+                extension = ".txt";
+                nombre = "ejemplo_"+sdf.toString();
+                // generamos el nombre de archivo
+                bean.getObjeto().setArchivo(nombre + "_" + sdf.format(fecha) + extension);
+                // guardamos el estado
+                //2020-07-17 jyperez los registros, iniciaran en el estado Procesando, debido a que automáticamente quedan
+                // trabajando sobre un hilo
+                bean.getObjeto().setEstado(ReportesBean.ESTADO_EN_PROCESO);
+                // guardamos la fecha
+                bean.getObjeto().setFechaHoraInicio(fecha);
+                //guardamos el archivo en la ruta
+                //generarArchivo(bean);  ESTA FUNCIONALIDAD PENDIENTE DE REVISAR. EL ARCHIVO SE GUARDA EN EL HILO
+                //generamos la auditoria para el objeto nuevo
+                bean.auditoriaGuardar(bean.getObjeto());
+                //generamos la auditoria para el objeto modificado
+                //bean.auditoriaModificar(bean.getObjeto());
+                //guardamos el registro en asegCarga
+                id = getReporteRemoto().insertar(bean.getObjeto());
+                bean.getObjeto().setId(id);
+                bean.addMensaje("El reporte " + bean.getObjeto().getArchivo() + " se cargó con exito, con número de radicado " + bean.getObjeto().getId());
+                // aca se llama al proceso que ejecutará el hilo
+                if (id != 0) {
+                    //cargaMasivaHilo = new CargaMasivaHilo(bean.getObjeto().getTipo(), bean.getObjeto());
+                    //cargaMasivaHilo.start();
+                    //el procesamiento del archivo se realiza en el hilo, y se actualiza solo.
+                }
+            } else {
+                bean.addError(mensaje);
+            }
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void editar(ReportesBean bean) {
+        try {
+            
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void modificar(ReportesBean bean) {
+        try {
+            
+            bean.addMensaje("Se actualizó un registro de manera exitosa");
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void borrar(ReportesBean bean) {
+        try {
+            
+            bean.addMensaje("Se eliminó un registro de manera exitosa");
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void cargas(ReportesBean bean) {
+        try {
+            switch (bean.getAccion()) {
+                case Url.ACCION_LISTAR:
+                    break;
+                case Url.ACCION_VER:
+                    break;
+                case Url.ACCION_CREAR:
+                    break;
+                case Url.ACCION_EDITAR:
+                    //Estado
+                    break;
+                default:
+                    break;
+            }
+        } catch (Exception e) {
+        }
+    }
+
+    @Override
+    public void cargaInicial(ReportesBean bean) {
+        try {
+
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private boolean generarArchivo(ReportesBean bean) throws Exception {
+        boolean esArchivoGuardado = false;
+        OutputStream destino = null;
+        try {
+            File archivo = new File(bean.getObjeto().getRuta(), bean.getObjeto().getArchivo());
+            destino = new FileOutputStream(archivo);
+            //IOUtils.copy(bean.getObjeto().getAdjuntoStream(), destino);
+            //IOUtils.closeQuietly(bean.getObjeto().getAdjuntoStream());
+            IOUtils.closeQuietly(destino);
+            esArchivoGuardado = true;
+        } catch (FileNotFoundException ex) {
+            throw new Exception("Error al subir un adjunto " + ex.getMessage());
+        } catch (IOException ex) {
+            throw new Exception("Error al subir un adjunto " + ex.getMessage());
+        } finally {
+            try {
+                destino.close();
+            } catch (IOException ex) {
+                Logger.getLogger(ReportesServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+
+        return esArchivoGuardado;
+    }
+
+    private void cargarListaDetalleCarga(ReportesBean bean) {
+        try {
+            bean.setObjeto(getReporteRemoto().consultar(bean.getObjeto().getId()));
+        } catch (Exception ex) {
+            Logger.getLogger(ReportesServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+    
+    private int contarCaracteres(String cadena, char caracter) {
+        int posicion, contador = 0;
+        //se busca la primera vez que aparece
+        posicion = cadena.indexOf(caracter);
+        while (posicion != -1) { //mientras se encuentre el caracter
+            contador++;           //se cuenta
+            //se sigue buscando a partir de la posición siguiente a la encontrada                                 
+            posicion = cadena.indexOf(caracter, posicion + 1);
+        }
+        return contador;
+    }
+
+    /**
+     * Función para validar que la fecha Inicial y la Fecha final cumplan con 30 días calendario de diferencia y que,
+     * la fecha inicial no sea mayor que la fecha final
+     * @param bean
+     * @return 
+     */
+    private String validarFechasValidas(ReportesBean bean) {
+        String mensaje = "";
+        int dias = 0;
+        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+        if( bean.getObjeto().getFechaDesde().compareTo(bean.getObjeto().getFechaHasta()) > 0) {
+            mensaje = "La Fecha Inicial no debe ser mayor que la Fecha Final.";
+        } else  {
+		dias =(int) ((bean.getObjeto().getFechaHasta().getTime()- bean.getObjeto().getFechaDesde().getTime())/86400000);
+            if ( dias > 30) {
+                mensaje = "El rango entre la Fecha Inicial y la Fecha Final no debe ser mayor a 30 días.";
+            }
+        }
+        return mensaje;
+    }
+}

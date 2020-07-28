@@ -129,4 +129,15 @@ public interface AfiliadoRemoto {
      */
     AsegAfiliado consultar(String idAfiliado) throws Exception;
     
+    /**
+     * Método que permite consultar un afiliado por su primer apellido, primer nombre y fecha de nacimiento
+     * 
+     * @param primerApellido
+     * @param primerNombre
+     * @param fechaNacimiento
+     * @return
+     * @throws Exception 
+     */
+    AsegAfiliado consultar(String primerApellido,String segundoApellido,String primerNombre,String segundoNombre, Date fechaNacimiento) throws Exception;
+    
 }

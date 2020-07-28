@@ -251,7 +251,7 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
                             int radicado = factura.getNumeroRadicado();
                             String numeroFactura = factura.getNumeroFacturado();
                             String documento = glosaRespuesta.getCmGlosaRespuestaDetallesList().size()>0 ? glosaRespuesta.getCmGlosaRespuestaDetallesList().get(0).getCmDetallesId().getDocumento() : "";
-                            BigDecimal valorFacturado = factura.getValorFactura();
+                            BigDecimal valorFactura = factura.getValorFactura();
                             BigDecimal valorGlosa = factura.getValorInicialGlosa();
                             String observacion = glosaRespuesta.getObservacion();
                             BigDecimal valorConciliado = glosaRespuesta.getValorPagado();
@@ -270,7 +270,7 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
                             reporte.setIntRadicacion(radicado);
                             reporte.setStrFactura(numeroFactura);
                             reporte.setStrDocumentoPaciente(documento);
-                            reporte.setDblValorFactura(valorFacturado);
+                            reporte.setDblValorFactura(valorFactura);
                             reporte.setDblValorGlosa(valorGlosa);
                             reporte.setStrObservacion(observacion);
                             reporte.setDblValorConsolidado(valorConciliado);
