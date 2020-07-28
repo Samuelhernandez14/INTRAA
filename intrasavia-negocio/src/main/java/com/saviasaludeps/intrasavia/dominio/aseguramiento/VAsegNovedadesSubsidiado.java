@@ -1,0 +1,246 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.dominio.aseguramiento;
+
+import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import java.util.Date;
+
+/**
+ *
+ * @author jyperez
+ */
+public class VAsegNovedadesSubsidiado extends Auditoria {
+
+    private String codigoEps;
+    private String tipoDocumento;
+    private String numeroDocumento;
+    private String primerApellido;
+    private String segundoApellido;
+    private String primerNombre;
+    private String segundoNombre;
+    private Date fechaNacimiento;
+    private String codigoDepartamento;
+    private String codigoMunicipio;
+    private String codigoNovedad;
+    private Date fechaNovedad;
+    private String valor1;
+    private String valor2;
+    private String valor3;
+    private String valor4;
+    private String valor5;
+    private String valor6;
+    private String valor7;
+    private String contratoAfiliado;
+    private String estadoAfiliacion;
+    private String causaNovedad;
+    private int ad;
+    private Date fechaHoraCrea;
+    private String usuarioCrea;
+
+    public VAsegNovedadesSubsidiado() {
+    }
+
+    public String getCodigoEps() {
+        return codigoEps;
+    }
+
+    public void setCodigoEps(String codigoEps) {
+        this.codigoEps = codigoEps;
+    }
+
+    public String getTipoDocumento() {
+        return tipoDocumento;
+    }
+
+    public void setTipoDocumento(String tipoDocumento) {
+        this.tipoDocumento = tipoDocumento;
+    }
+
+    public String getNumeroDocumento() {
+        return numeroDocumento;
+    }
+
+    public void setNumeroDocumento(String numeroDocumento) {
+        this.numeroDocumento = numeroDocumento;
+    }
+
+    public String getPrimerApellido() {
+        return primerApellido;
+    }
+
+    public void setPrimerApellido(String primerApellido) {
+        this.primerApellido = primerApellido;
+    }
+
+    public String getSegundoApellido() {
+        return segundoApellido;
+    }
+
+    public void setSegundoApellido(String segundoApellido) {
+        this.segundoApellido = segundoApellido;
+    }
+
+    public String getPrimerNombre() {
+        return primerNombre;
+    }
+
+    public void setPrimerNombre(String primerNombre) {
+        this.primerNombre = primerNombre;
+    }
+
+    public String getSegundoNombre() {
+        return segundoNombre;
+    }
+
+    public void setSegundoNombre(String segundoNombre) {
+        this.segundoNombre = segundoNombre;
+    }
+
+    public Date getFechaNacimiento() {
+        return fechaNacimiento;
+    }
+
+    public void setFechaNacimiento(Date fechaNacimiento) {
+        this.fechaNacimiento = fechaNacimiento;
+    }
+
+    public String getCodigoDepartamento() {
+        return codigoDepartamento;
+    }
+
+    public void setCodigoDepartamento(String codigoDepartamento) {
+        this.codigoDepartamento = codigoDepartamento;
+    }
+
+    public String getCodigoMunicipio() {
+        return codigoMunicipio;
+    }
+
+    public void setCodigoMunicipio(String codigoMunicipio) {
+        this.codigoMunicipio = codigoMunicipio;
+    }
+
+    public String getCodigoNovedad() {
+        return codigoNovedad;
+    }
+
+    public void setCodigoNovedad(String codigoNovedad) {
+        this.codigoNovedad = codigoNovedad;
+    }
+
+    public Date getFechaNovedad() {
+        return fechaNovedad;
+    }
+
+    public void setFechaNovedad(Date fechaNovedad) {
+        this.fechaNovedad = fechaNovedad;
+    }
+
+    public String getValor1() {
+        return valor1;
+    }
+
+    public void setValor1(String valor1) {
+        this.valor1 = valor1;
+    }
+
+    public String getValor2() {
+        return valor2;
+    }
+
+    public void setValor2(String valor2) {
+        this.valor2 = valor2;
+    }
+
+    public String getValor3() {
+        return valor3;
+    }
+
+    public void setValor3(String valor3) {
+        this.valor3 = valor3;
+    }
+
+    public String getValor4() {
+        return valor4;
+    }
+
+    public void setValor4(String valor4) {
+        this.valor4 = valor4;
+    }
+
+    public String getValor5() {
+        return valor5;
+    }
+
+    public void setValor5(String valor5) {
+        this.valor5 = valor5;
+    }
+
+    public String getValor6() {
+        return valor6;
+    }
+
+    public void setValor6(String valor6) {
+        this.valor6 = valor6;
+    }
+
+    public String getValor7() {
+        return valor7;
+    }
+
+    public void setValor7(String valor7) {
+        this.valor7 = valor7;
+    }
+
+    public String getContratoAfiliado() {
+        return contratoAfiliado;
+    }
+
+    public void setContratoAfiliado(String contratoAfiliado) {
+        this.contratoAfiliado = contratoAfiliado;
+    }
+
+    public String getEstadoAfiliacion() {
+        return estadoAfiliacion;
+    }
+
+    public void setEstadoAfiliacion(String estadoAfiliacion) {
+        this.estadoAfiliacion = estadoAfiliacion;
+    }
+
+    public String getCausaNovedad() {
+        return causaNovedad;
+    }
+
+    public void setCausaNovedad(String causaNovedad) {
+        this.causaNovedad = causaNovedad;
+    }
+
+    public int getAd() {
+        return ad;
+    }
+
+    public void setAd(int ad) {
+        this.ad = ad;
+    }
+
+    public Date getFechaHoraCrea() {
+        return fechaHoraCrea;
+    }
+
+    public void setFechaHoraCrea(Date fechaHoraCrea) {
+        this.fechaHoraCrea = fechaHoraCrea;
+    }
+
+    public String getUsuarioCrea() {
+        return usuarioCrea;
+    }
+
+    public void setUsuarioCrea(String usuarioCrea) {
+        this.usuarioCrea = usuarioCrea;
+    }
+    
+}
