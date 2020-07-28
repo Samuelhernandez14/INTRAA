@@ -41,13 +41,16 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery;
-            if (paramConsulta.getParametroConsulta1()!="" && paramConsulta.getParametroConsulta2()!="") {
-                strQuery = "FROM GpActividades a "
-                    + "WHERE a.fechaHora BETWEEN :fh_inicio AND :fh_fin ";
-            } else {
-                strQuery = "FROM GpActividades a " 
+            String strQuery = "SELECT COUNT(a) "
+                    + "FROM GpActividades a "
                     + "WHERE 1 = 1 ";
+            if (paramConsulta.getParametroConsulta1() != null
+                    && paramConsulta.getParametroConsulta2() != null) {
+                strQuery += "AND a.fechaHora BETWEEN :fh_inicio AND :fh_fin ";
+            } else if (paramConsulta.getParametroConsulta1() != null) {
+                strQuery += "AND a.fechaHora >= :fh_inicio ";
+            } else if (paramConsulta.getParametroConsulta2() != null) {
+                strQuery += "AND a.fechaHora <= :fh_fin ";
             }
             if (paramConsulta.getUsuarioId() != null) {
                 strQuery += "AND a.personasId.usuariosId.id = :usuario_id ";
@@ -71,6 +74,16 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
             if (paramConsulta.getUsuarioId() != null) {
                 query.setParameter("usuario_id", paramConsulta.getUsuarioId());
             }
+            if (paramConsulta.getParametroConsulta1() != null
+                    && paramConsulta.getParametroConsulta2() != null) {
+                query.setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
+                query.setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
+            } else if (paramConsulta.getParametroConsulta1() != null) {
+                query.setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
+            } else if (paramConsulta.getParametroConsulta2() != null) {
+                query.setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
+            }
+            
             cant = (int) (long) query.getSingleResult();
         } catch (NoResultException e) {
             cant = 0;
@@ -86,15 +99,17 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
     public List<Actividad> consultarLista(ParamConsulta paramConsulta) throws Exception {
         List<Actividad> listResult = new ArrayList();
         try {
-            String strQuery;
-            if (paramConsulta.getParametroConsulta1()!="" && paramConsulta.getParametroConsulta2()!="") {
-                strQuery = "FROM GpActividades a "
-                    + "WHERE a.fechaHora BETWEEN :fh_inicio AND :fh_fin ";
-            } else {
-                strQuery = "FROM GpActividades a " 
+       
+            String strQuery = "FROM GpActividades a "
                     + "WHERE 1 = 1 ";
+            if (paramConsulta.getParametroConsulta1() != null
+                    && paramConsulta.getParametroConsulta2() != null) {
+                strQuery += "AND a.fechaHora BETWEEN :fh_inicio AND :fh_fin ";
+            } else if (paramConsulta.getParametroConsulta1() != null) {
+                strQuery += "AND a.fechaHora >= :fh_inicio ";
+            } else if (paramConsulta.getParametroConsulta2() != null) {
+                strQuery += "AND a.fechaHora <= :fh_fin ";
             }
-
             if (paramConsulta.getUsuarioId() != null) {
                 strQuery += "AND a.personasId.usuariosId.id = :usuario_id ";
             }
@@ -124,9 +139,14 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
             if (paramConsulta.getUsuarioId() != null) {
                 query.setParameter("usuario_id", paramConsulta.getUsuarioId());
             }
-            if (paramConsulta.getParametroConsulta1()!="" && paramConsulta.getParametroConsulta2()!="") {
-                query.setParameter("fh_inicio", ((Date)paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
-                query.setParameter("fh_fin", ((Date)paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
+            if (paramConsulta.getParametroConsulta1() != null
+                    && paramConsulta.getParametroConsulta2() != null) {
+                query.setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
+                query.setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
+            } else if (paramConsulta.getParametroConsulta1() != null) {
+                query.setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
+            } else if (paramConsulta.getParametroConsulta2() != null) {
+                query.setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
             }
             
             List<GpActividades> list = query
