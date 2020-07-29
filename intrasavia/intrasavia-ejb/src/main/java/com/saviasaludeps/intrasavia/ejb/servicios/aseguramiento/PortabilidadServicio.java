@@ -84,6 +84,9 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
                         case "origenSolicitud":
                             strQuery += "AND a.origenSolicitud = " + e.getValue() + " ";
                             break;
+                        case "ubicacion.nombre":
+                            strQuery += "AND a.ubicacionesId.nombre LIKE '%" + e.getValue() + "%' ";
+                            break;
                     }
                 }
             }
@@ -143,6 +146,9 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
                     case "origenSolicitud":
                         strQuery += "AND a.origenSolicitud = " + e.getValue() + " ";
                         break;
+                    case "ubicacion.nombre":
+                            strQuery += "AND a.ubicacionesId.nombre LIKE '%" + e.getValue() + "%' ";
+                            break;
                 }
             }
         }

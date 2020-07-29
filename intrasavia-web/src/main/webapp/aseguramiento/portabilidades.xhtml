@@ -127,6 +127,16 @@
                         </f:facet>
                         <h:outputText value="#{portabilidadBean.getTipoGenero(obj.asegAfiliado.genero)}" title="#{portabilidadBean.getTipoGenero(obj.asegAfiliado.genero)}"/>
                     </p:column>
+                    
+                    <p:column headerText="Municipio Portabilidad" sortBy="#{obj.ubicacion.nombre}" filterBy="#{obj.ubicacion.nombre}">
+                        <f:facet name="filter">
+                            <p:inputText label="Documento" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <p:outputLabel value="#{portabilidadBean.getUbicacionRecursiva(obj.ubicacion.id)}"/>
+                    </p:column>
 
                     <p:column headerText="Periodo Inicial" sortBy="#{obj.periodoInicial}">
                         <h:outputText value="#{obj.periodoInicial}" title="#{obj.periodoInicial}">
