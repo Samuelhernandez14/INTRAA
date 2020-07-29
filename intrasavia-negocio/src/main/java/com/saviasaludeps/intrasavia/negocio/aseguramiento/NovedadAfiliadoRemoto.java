@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.negocio.aseguramiento;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRadicadoNovedad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRegistroNovedad;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import java.util.Date;
 import java.util.List;
 
 public interface NovedadAfiliadoRemoto {    
@@ -31,4 +32,6 @@ public interface NovedadAfiliadoRemoto {
      * @throws Exception 
      */
     List<AsegRadicadoNovedad> consultarPorAfiliado(int id)throws Exception;
+    
+    AsegRegistroNovedad consultar(int idAfiliado, int estado, Date fecha, String codigoNovedad) throws Exception;
 }

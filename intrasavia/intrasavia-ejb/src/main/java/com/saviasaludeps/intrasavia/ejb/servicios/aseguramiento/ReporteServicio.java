@@ -252,5 +252,26 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
 
         return per;
     }
+
+    @Override
+    public int consultarCantidadPorTipoYEstado(int tipo, int estado) throws java.lang.Exception {
+        int cant = 0;
+        try {
+            String strQuery = "SELECT COUNT(p) FROM AsegInformes p "
+                    + "WHERE p.tipo = " + tipo + " "
+                    + "AND p.estado = "+ estado + " ";
+            
+            cant = (int) (long) getEntityManager().createQuery(strQuery)
+                    //.setParameter("empresa_id", paramConsulta.getEmpresaId())
+                    .getSingleResult();
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cant;
+    }
    
 }

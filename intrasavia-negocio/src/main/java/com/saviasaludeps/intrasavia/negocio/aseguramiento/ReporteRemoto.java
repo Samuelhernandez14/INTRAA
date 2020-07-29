@@ -65,4 +65,14 @@ public interface ReporteRemoto {
      */
     List<AsegInforme> consultarTodos() throws Exception;
     
+   /**
+    * Consultar cantidad de reportes por tipo y estado de reporte.
+    * 
+    * @param tipo Tipo de Reporte a consultar
+    * @param estado Estado del Reporte a consultar
+    * @return
+    * @throws Exception 
+    */
+    int consultarCantidadPorTipoYEstado(int tipo, int estado) throws Exception;
+    
 }
