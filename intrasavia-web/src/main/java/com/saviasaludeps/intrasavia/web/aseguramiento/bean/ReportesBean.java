@@ -45,6 +45,12 @@ public class ReportesBean extends Url {
     
     public final static int TIPO_ARCHIVO_AFILIADOS_NUEVOS = 1;
     public final static int TIPO_ARCHIVO_NOVEDADES = 2;
+    public final static int TIPO_ARCHIVO_TRASLADOS = 3;
+    //no normativos
+    public final static int TIPO_ARCHIVO_PORTABILIDAD = 4;
+    public final static int TIPO_ARCHIVO_DIGITACION_USUARIOS = 5;
+    public final static int TIPO_ARCHIVO_ENCUESTAS_AFILIADOS = 6;
+    
     
     public final static int IDENTIFICADOR_DEPARTAMENTO_POR_DEFECTO = 2;
     public final static String IDENTIFICADOR_DIVIPOLA_POR_DEFECTO = "05001";

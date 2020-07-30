@@ -379,5 +379,30 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
         }
         return novedadResult;
     }
+    
+    @Override
+    public AsegRegistroNovedad consultarPorReporteNovedad(int idAfiliado, String codigoNovedad) throws java.lang.Exception {
+        AsegRegistroNovedad novedadResult = null;
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        try {
+            String strQuery = "FROM AsegRegistroNovedades p "
+                    + " WHERE p.fechaMarcacion IS NULL "
+                    + " AND p.idAfiliado = " + idAfiliado
+                    + " AND p.asegReporteNovedadesId.asegAfiliadosId.id = " + idAfiliado
+                    + " AND p.asegReporteNovedadesId.codigoNovedad = '" + codigoNovedad + "' ";
+            
+                    /*+ " AND p.maeEstadoNovedad = '" + estado + "' " -- Se elimina porque el valor no esta siendo usado en PDN - no esta configurado el maestro y hay datos diferentes en Pruebas */
+                    
+            AsegRegistroNovedades obj = (AsegRegistroNovedades) getEntityManager().createQuery(strQuery).getSingleResult();
+            novedadResult = castEntidadNegocio(obj);
+        } catch (NoResultException e) {
+            novedadResult = null;
+        } catch (Exception e) {
+            novedadResult = null;
+        } finally {
+            cerrarEntityManager();
+        }
+        return novedadResult;
+    }
 
 }

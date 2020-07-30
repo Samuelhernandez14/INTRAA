@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.negocio.aseguramiento;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegInforme;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegMaestrosSubsidiado;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegNovedadSubsidiado;
 import java.util.Date;
 import java.util.List;
 
@@ -86,4 +87,14 @@ public interface ReporteRemoto {
      * @throws Exception 
      */
     List<VAsegMaestrosSubsidiado> consultarReporteAfiliadosNuevosMS (Date fechaInicio, Date fechaFin) throws Exception;
+    
+    /**
+     * Consultar registros de la Vista VAsegNovedadesAfiliado que 
+     * esten entre la fechaInicio y la fechaFin
+     * @param fechaInicio
+     * @param fechaFin
+     * @return
+     * @throws Exception 
+     */
+    List<VAsegNovedadSubsidiado> consultarReporteNovedadesAfiliadoNS(Date fechaInicio, Date fechaFin) throws Exception;
 }

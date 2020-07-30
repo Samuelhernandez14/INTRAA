@@ -39,6 +39,9 @@ public class VAsegNovedadSubsidiado extends Auditoria {
     private int ad;
     private Date fechaHoraCrea;
     private String usuarioCrea;
+    
+    // campos adicionales
+    private boolean novedadActualizada;
 
     public VAsegNovedadSubsidiado() {
     }
@@ -241,6 +244,49 @@ public class VAsegNovedadSubsidiado extends Auditoria {
 
     public void setUsuarioCrea(String usuarioCrea) {
         this.usuarioCrea = usuarioCrea;
+    }
+
+    /**
+     * @return the novedadActualizada
+     */
+    public boolean isNovedadActualizada() {
+        return novedadActualizada;
+    }
+
+    /**
+     * @param novedadActualizada the novedadActualizada to set
+     */
+    public void setNovedadActualizada(boolean novedadActualizada) {
+        this.novedadActualizada = novedadActualizada;
+    }
+    
+    @Override
+    public String toString() {
+        return codigoEps + "," +
+    tipoDocumento + "," +
+    numeroDocumento + "," +
+    primerApellido + "," +
+    segundoApellido + "," +
+    primerNombre + "," +
+    segundoNombre + "," +
+    fechaNacimiento + "," +
+    codigoDepartamento + "," +
+    codigoMunicipio + "," +
+    codigoNovedad + "," +
+    fechaNovedad + "," +
+    valor1 + "," +
+    valor2 + "," +
+    valor3 + "," +
+    valor4 + "," +
+    valor5 + "," +
+    valor6 + "," +
+    valor7 + "," +
+    contratoAfiliado + "," +
+    estadoAfiliacion + "," +
+    causaNovedad + "," +
+    ad + "," +
+    fechaHoraCrea + "," +
+    usuarioCrea + "\n";
     }
     
 }

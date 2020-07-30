@@ -277,12 +277,25 @@ public class ReportesServicioImpl extends AccionesBO implements ReportesServicio
     private String obtenerNombreArchivo(ReportesBean bean) {
         String archivo = "archivoPrueba";
         SimpleDateFormat sdf = new SimpleDateFormat("ddMMyyyy");
+        SimpleDateFormat sdf1 = new SimpleDateFormat("yyyyMMddHHmmss");
         switch(bean.getObjeto().getTipo() ) {
             case ReportesBean.TIPO_ARCHIVO_AFILIADOS_NUEVOS:
                 archivo = "MSEPSS40"+ sdf.format(bean.getObjeto().getFechaHoraCrea()) + ".txt";// pendiente agregarle algo mas al reporte porque se puede sobreescribir si generan dos el mismo dia
             break;
             case ReportesBean.TIPO_ARCHIVO_NOVEDADES:
                 archivo = "NSEPSS40"+ sdf.format(bean.getObjeto().getFechaHoraCrea()) + ".txt";// pendiente agregarle algo mas al reporte porque se puede sobreescribir si generan dos el mismo dia
+            break;
+            case ReportesBean.TIPO_ARCHIVO_TRASLADOS:
+                archivo = "NSEPSS40"+ sdf.format(bean.getObjeto().getFechaHoraCrea()) + ".txt";// pendiente agregarle algo mas al reporte porque se puede sobreescribir si generan dos el mismo dia
+            break;
+            case ReportesBean.TIPO_ARCHIVO_PORTABILIDAD:
+                archivo = "Portabilidad_"+ sdf1.format(bean.getObjeto().getFechaHoraCrea()) + "_" + bean.getObjeto().getId() + ".txt";
+            break;
+            case ReportesBean.TIPO_ARCHIVO_DIGITACION_USUARIOS:
+                archivo = "Digitacion_Novedades_"+ sdf1.format(bean.getObjeto().getFechaHoraCrea()) + "_" + bean.getObjeto().getId() + ".txt";
+            break;
+            case ReportesBean.TIPO_ARCHIVO_ENCUESTAS_AFILIADOS:
+                archivo = "Encuestas_"+ sdf1.format(bean.getObjeto().getFechaHoraCrea()) +"_" + bean.getObjeto().getId() + ".txt";
             break;
         }
         return archivo;

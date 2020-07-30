@@ -93,7 +93,7 @@ public class ReporteHilo extends Thread {
                 generarReporteAfiliadosNuevosMS();
                 break;
             case REPORTE_NOVEDADES_AFILIADO_NS:
-                //pendiente
+                generarReporteNovedadesAfiliadoNS();
                 break;
             case REPORTE_SOLICITUD_TRASLADO_AFILIADOS_S1:
                 //pendiente
@@ -230,6 +230,124 @@ public class ReporteHilo extends Thread {
                    bw.close();
                } catch (IOException ex1) {
                    Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarArchivoReporteMS] error cerrando archivo.", ex1);
+               }
+           }
+        }
+        return cant;
+    }
+
+    private void generarReporteNovedadesAfiliadoNS() {
+        int registros;
+        try {
+            //1. tomamos los datos del reporte, para realizar la consulta de la vista
+            listaNovedadesAfiliadoNS = getReporteRemoto().consultarReporteNovedadesAfiliadoNS(this.reporte.getFechaDesde(),this.reporte.getFechaHasta());
+        } catch (Exception ex) {
+            Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        //2. validamos la cantidad de registros, que no sea nulo y no sean 0
+        if (listaNovedadesAfiliadoNS != null && listaNovedadesAfiliadoNS.size() > 0) {
+            //2.1 procedemos a realizar la marcación de los registros en el reporte
+                actualizarEstadoNovedadesReporteNS();
+                //2.2 una vez marcados los registros, procedemos a realizar el proceso de generación del reporte
+                registros = generarArchivoReporteNS();
+            try {
+                //2.3 procedemos a la acualización del registro del Reporte (AsegInforme)
+                reporte.setRegistros(registros);
+                // Controlamos el estado de Registros, si es cero, se rechaza el Reporte
+                if (registros == 0) {
+                    reporte.setEstado(ESTADO_RECHAZADO);
+                } else {
+                    reporte.setEstado(ESTADO_PROCESADO);
+                }
+                reporte.setFechaHoraFin(new Date());
+                getReporteRemoto().actualizar(reporte);
+            } catch (Exception ex) {
+                Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarReporteNovedadesAfiliadoNS] Error acualizando AsegInforme con Id " + reporte.getId(), ex);                
+            }
+        }else {
+            // si no hay registros en el reporte, procedemos a hacer la actualización del registro en 0
+            // creamos un archivo vacio, por el momento
+            try {
+                //2.1ERR procedemos a la acualización del registro del Reporte (AsegInforme) como Rechazado con 0 registros
+                reporte.setRegistros(0);
+                reporte.setEstado(ESTADO_RECHAZADO);
+                reporte.setFechaHoraFin(new Date());
+                getReporteRemoto().actualizar(reporte);
+            } catch (Exception ex) {
+                Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarReporteNovedadesAfiliadoNS] Error acualizando AsegInforme con Id " + reporte.getId(), ex);                
+            }
+        }
+        
+    }
+
+    private void actualizarEstadoNovedadesReporteNS() {
+        AsegRegistroNovedad novedad = null;
+        AsegAfiliado afiliado = null;
+        // recorremos la lista actualizando el registro de novedad relacionado al registro en la vista
+        for (VAsegNovedadSubsidiado reg :listaNovedadesAfiliadoNS){
+            try {
+                //consultamos el afiliado
+               afiliado = getAfiliadoRemoto().consultar(reg.getContratoAfiliado());
+                //consultamos el registro de novedad a actualizar
+                novedad = getNovedadAfiliadoRemoto().consultarPorReporteNovedad(afiliado.getId(),reg.getCodigoNovedad());
+            } catch (Exception ex) {
+                if (afiliado == null) {
+                    Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[actualizarEstadoNovedadesReporteNS] Error Consultando afiliado con idAfiliado " + reg.getContratoAfiliado(), ex);
+                } else {
+                    Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[actualizarEstadoNovedadesReporteNS] Error Consultando novedad", ex);
+                }
+            }
+            // validamos que se obtuvo una 
+            if (novedad != null) {
+                // actualizamos la novedad
+                try {
+                    novedad.setFechaMarcacion(reg.getFechaHoraCrea());
+                    novedad.setMaeEstadoNovedad(ESTADO_NOVEDAD_REPORTADO);
+                    // ponemos los campos de auditoria, tomados del objeto de Reporte
+                    novedad.setUsuarioModifica(reporte.getUsuarioCrea());
+                    novedad.setTerminalModifica(reporte.getTerminalCrea());
+                    novedad.setFechaHoraModifica(reporte.getFechaHoraCrea());
+
+                    getNovedadAfiliadoRemoto().actualizar(novedad);
+                    reg.setNovedadActualizada(true);
+                }catch(Exception ex) {
+                    Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[actualizarEstadoNovedadesReporteNS] Error actualizando novedad con id " + novedad.getId(), ex);
+                    //marcamos el registro si la novedad, por excepción no fué actualizada.
+                    reg.setNovedadActualizada(false);
+                }
+            }else {
+                reg.setNovedadActualizada(false);
+            }
+        }
+    }
+
+    private int generarArchivoReporteNS() {
+        int cant = 0;
+        File archivo;
+        BufferedWriter bw= null;
+        try {
+            archivo = new File(reporte.getRuta(), reporte.getArchivo());
+            // validamos que el archivo exista
+            if (!archivo.exists()) {
+                archivo.createNewFile();
+            }
+            bw = new BufferedWriter (new FileWriter(archivo));
+            // empezamos a escribir cada linea de la vista del reporte que haya actualizado la novedad
+            for (VAsegNovedadSubsidiado reg: listaNovedadesAfiliadoNS) {
+                if (reg.isNovedadActualizada()) {
+                    bw.write(reg.toString());
+                    cant++;
+                }
+            }
+            bw.close();
+        } catch (IOException ex) {
+           // no se pdo crear el archivo
+           Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarArchivoReporteNS] Error creando el archivo " + reporte.getRuta() , ex);
+           if ( bw != null ) {
+               try {
+                   bw.close();
+               } catch (IOException ex1) {
+                   Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarArchivoReporteNS] error cerrando archivo.", ex1);
                }
            }
         }
