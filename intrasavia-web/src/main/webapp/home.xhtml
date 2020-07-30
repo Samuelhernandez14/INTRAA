@@ -57,6 +57,178 @@
             overflow: auto;
             width: 206px!important;
         }
+        .ui-dashboard-column {
+            background: #f1f1f1;
+            height: 100vh;
+            width: 19.55%;
+            margin-right: 5px;
+        }
+        .col0{background:#f5f5f5;}
+        .col1{background:#f5f5f5;}
+        .col2{background:#f5f5f5;}
+        .col3{background:#f5f5f5;}
+        .col4{background:#f5f5f5;}
+        .col-titulo{
+            width: 19.6%;
+            float: left;
+            background: #397b7e;
+            color: white;
+            font-weight: bold;
+            font-size: 16px!important;
+            margin-right: 5px;
+            border-style: none;
+            border-color: #dddddd;
+            border-width: 1px;
+            border-radius: 0px;
+            padding: 0px;
+        }
+        .ui-widget-content {
+            text-align: left;
+        }
+        .kanban_responsable {
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: bold;
+            background: #fdfdfd;
+            width: 100%;
+            color: black;
+        }
+        .kanban_avance {
+            display: inline-block;
+            font-size: 11px;
+        }
+        .kanban_tarea {
+            position:relative;
+            word-break: break-all;
+        }
+        .fl {
+            float:left;
+        }
+        .kanban_boton_ver {
+            padding: 0px;
+            width: 19px;
+            float: right;
+            height: 18px;
+        }
+        .kanban_toolbar {
+            background: #234c5a!important;
+            color: white;
+        }
+        .kanban_titulo {
+            color: white;
+            text-align: center;
+            word-break: break-word;
+        }
+        .kanban_titulo_modulo {
+            margin-top: 5px;
+            font-size: 21px;
+            padding-left: 15px;
+        }
+        
+        .form_kanban {
+            background:#234c5a;
+        }
+        
+        .kanban_rojo .ui-panel-titlebar  {
+            background:#b90505!important;
+            color:white;
+        }
+        
+        .kanban_amarillo .ui-panel-titlebar  {
+            background:#deec03!important;
+            color:black;
+        }
+        
+        .kanban_tarea .ui-panel-titlebar .ui-panel-title {
+                display: inline-block;
+                max-width: 82%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                margin-right:0px;
+        }
+        .kanban_tarea .ui-panel-titlebar .ui-panel-titlebar-icon {
+            margin-top:0px;
+        }
+        .kanban_tarea .ui-panel-titlebar {
+            background:#e6e6e6;
+        }
+      
+        .kanban_fecha_vencimiento {
+            font-size: 0.7rem;
+            padding-left: 3px;
+            font-style: italic;
+        }
+        
+        .kanban_proyecto {
+            display: inline-block;
+            width: 100%;
+            font-size: 10px;
+            text-transform: capitalize;
+        }
+        
+        @media only screen and (max-width:1400px) {
+            .ui-dashboard-column {
+                width: 19.45%;
+            }
+            .col-titulo {
+                width: 19.45%;
+            }
+        }
+        
+        @media only screen and (max-width:1300px) {
+            .ui-dashboard-column {
+                width: 19.55%;
+            }
+            .col-titulo {
+                width: 19.55%;
+            }
+        }
+        
+        @media only screen and (max-width:1000px) {
+                        
+            .kanban_tarea .ui-panel-titlebar .ui-panel-title {
+                max-width: 80%;
+            }
+        }
+
+        @media only screen and (max-width:1158px) {
+           
+            .ui-dashboard-column {
+                width: 19%;
+            }
+            .col-titulo {
+                width: 19%;
+            }
+        }
+        
+        @media only screen and (max-width:960px) {
+            .ui-dashboard-column {
+                width: 18.55%;
+            }
+            .col-titulo {
+                width: 18.55%;
+            }
+        }
+        
+        @media only screen and (max-width:720px) {
+            .ui-dashboard-column {
+                width: 18%;
+            }
+            .col-titulo {
+                width: 18%;
+            }
+        }
+        
+        @media only screen and (max-width:400px) {
+            .ui-dashboard-column {
+                width: 17.8%;
+            }
+            .col-titulo {
+                width: 17.8%;
+            }
+        }
+
     </style>
     <div id="overlay">
         <div class="loader">Cargando...</div>

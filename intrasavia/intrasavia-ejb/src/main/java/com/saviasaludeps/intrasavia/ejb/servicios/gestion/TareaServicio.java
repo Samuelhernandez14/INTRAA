@@ -275,6 +275,16 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
             query.setParameter("maeEstado", obj.getMaeEstado());
             
             query.setParameter("priorizacion", obj.getPriorizacion());
+
+            
+            //Avance al 99 si el estado es diferente a 3 finalizado y tenia avance al 100
+            if (obj.getEstado()!=3 && obj.getAvance()==100)
+                obj.setAvance(99);
+            
+            //Auvance al 100 si el estado es 3 finalizado 
+            if (obj.getEstado()==3)
+                obj.setAvance(100);
+                
             query.setParameter("avance", obj.getAvance());
             query.setParameter("usuarioCrea", obj.getUsuarioCrea());
             query.setParameter("terminalCrea", obj.getTerminalCrea());
@@ -485,7 +495,8 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
     }
     
     public static Proyecto castProyecto( GpProyectos gpProyecto) {
-        Proyecto proyecto = new Proyecto(gpProyecto.getId());
+        Proyecto proyecto = new Proyecto(gpProyecto.getId(),gpProyecto.getNombre(),gpProyecto.getDescripcion());
+        
         return proyecto;
     }
 

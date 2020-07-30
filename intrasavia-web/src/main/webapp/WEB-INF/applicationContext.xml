@@ -53,6 +53,8 @@
     </bean>
     <bean id="actividadServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.ActividadServicioImpl">
     </bean>
+    <bean id="kanbanServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.KanbanServicioImpl">
+    </bean>
     <bean id="gestionActividadServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.GestionActividadServicioImpl">
     </bean>
     <bean id="gestionProyectoServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.GestionProyectoServicioImpl">

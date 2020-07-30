@@ -294,7 +294,6 @@
                                 <p:selectOneMenu id="agrupadorCreacion" label="Agrupador" value="#{tareaBean.objeto.agrupador}" converter="agrupadorConverterTarea"  effect="fold" editable="fase" required="true" style="width:400px;" rendered="true" requiredMessage="Agrupador : Este campo es obligatorio." >  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{tareaBean.listaAgrupadores}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
-                                    <p:ajax listener="#{tareaBean.cargarAgrupacionesHijo(2)}" update="agrupadorCreacionHijo" />
                                 </p:selectOneMenu>
                             </p:column>                            
                         </p:row>

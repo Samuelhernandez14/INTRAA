@@ -24,7 +24,7 @@ public interface TareaServicioIface {
      * Cargar lista de Personas, agrupaciones por proyecto, hijos de agrupaciones
      * @param bean 
      */
-    void consultarPersonasPorNombre(TareaBean bean);
+    void consultarPersonasPorNombre(TareaBean bean, String nombre);
     
     void consultarAgrupacionesPorProyecto(TareaBean bean);  
     

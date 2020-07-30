@@ -44,7 +44,9 @@ public class Modulo extends Auditoria {
     public static final int ID_SISTEMAS = 47;
     
     public static final int ID_PROYECTOS = 38;
-    public static final int ID_TAREAS = 39;
+    public static final int ID_TAREAS = 39;    
+    public static final int ID_KANBAN = 97;
+
     public static final int ID_ACTIVIDADES = 40;
     public static final int ID_GESTION_ACTIVIDADES = 41;
     public static final int ID_CONTRATOS = 43;
