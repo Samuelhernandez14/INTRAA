@@ -325,9 +325,9 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
     }
     
     @Override
-    public List<Persona> consultarPorNombre(ParamConsulta paramConsulta) throws Exception {
+    public List<Persona> consultarPorNombre(int empresaId, String nombre) throws Exception {
         List<Persona> listResult = new ArrayList();
-        if (paramConsulta.getParametroConsulta4().equals(""))
+        if (nombre.isEmpty()|| nombre==null)
             return listResult;
         try {
             String strQuery = "FROM Personas p "
@@ -335,8 +335,8 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
                     + "AND p.nombreCompleto LIKE :palabra "
                     + "ORDER BY p.nombreCompleto ASC";
             List<Personas> list = getEntityManager().createQuery(strQuery)
-                    .setParameter("empresaid", paramConsulta.getEmpresaId())
-                    .setParameter("palabra", "%" + paramConsulta.getParametroConsulta4() + "%")
+                    .setParameter("empresaid", empresaId)
+                    .setParameter("palabra", "%" + nombre + "%")
                     .getResultList();
             for (Personas per : list) {
                 listResult.add(castEntidadNegocio(per));

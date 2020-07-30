@@ -406,7 +406,7 @@ public class TareaBean extends Url {
 
     public List<Persona> autoCompletarPersona(String txtInput) {
         this.setTipoBusquedaPersona(txtInput);
-        getTareaServicio().consultarPersonasPorNombre(this);
+        getTareaServicio().consultarPersonasPorNombre(this, txtInput);
         generarMensajes();
         return this.listaPersonas;
     }

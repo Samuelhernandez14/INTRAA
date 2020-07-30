@@ -79,6 +79,6 @@ public interface PersonaRemoto {
     
     List<Persona> consultarInternas(int empresaId) throws Exception;
     
-    List<Persona> consultarPorNombre(ParamConsulta parametroConsulta) throws Exception;
+    List<Persona> consultarPorNombre(int empresaId, String nombre) throws Exception;
     
 }

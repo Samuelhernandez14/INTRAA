@@ -230,7 +230,7 @@ public class AgrupadorServicio extends GenericoServicio implements AgrupadorLoca
                  strQuery += "AND  a.gpProyectosId.id = :proyecto_id ";
             }
             
-             if( agrupadorId != null ) {
+            if( agrupadorId != null ) {
                  strQuery += "AND  a.id != :agrupador_id ";
             }
              

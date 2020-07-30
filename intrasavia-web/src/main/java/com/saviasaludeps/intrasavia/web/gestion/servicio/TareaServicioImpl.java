@@ -232,18 +232,16 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
     }
     
     @Override
-    public void consultarPersonasPorNombre(TareaBean bean) {
+    public void consultarPersonasPorNombre(TareaBean bean, String nombre) {
         if (bean.getTipoBusquedaPersona().equals("")) {
             bean.addMensaje("Debes escribir el nombre del asignado");
             return;
         }
         List<Persona> listaPersonas;
         HashMap<Integer, Persona> hashPersonas = new HashMap();
-        bean.getParamConsulta().setParametroConsulta4(bean.getTipoBusquedaPersona());
-        bean.getParamConsulta().setEmpresaId(bean.getConexion().getEmpresa().getId());
           try {
             
-            listaPersonas = getPersonaRemoto().consultarPorNombre(bean.getParamConsulta());
+            listaPersonas = getPersonaRemoto().consultarPorNombre(bean.getConexion().getEmpresa().getId(), nombre);
             for (Persona persona : listaPersonas) {
                 hashPersonas.put(persona.getId(), persona);
             }
