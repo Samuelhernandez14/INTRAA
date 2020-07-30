@@ -10,6 +10,11 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegInforme;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.ReportesServicioIface;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.ReportesServicioImpl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.io.ByteArrayInputStream;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -17,6 +22,7 @@ import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import org.primefaces.context.RequestContext;
+import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import org.primefaces.model.StreamedContent;
@@ -94,11 +100,11 @@ public class ReportesBean extends Url {
 
     @PostConstruct
     public void postConstruct() {
-        getCargaMasivaServicio().cargaInicial(this);
+        getReporteServicio().cargaInicial(this);
         listar();
     }
 
-    public ReportesServicioIface getCargaMasivaServicio() {
+    public ReportesServicioIface getReporteServicio() {
         if (reporteServicio == null) {
             reporteServicio = new ReportesServicioImpl();
         }
@@ -140,13 +146,13 @@ public class ReportesBean extends Url {
 
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
-        getCargaMasivaServicio().Accion(this);
+        getReporteServicio().Accion(this);
     }
 
     public void ver(int id) {
         getObjeto().setId(id);
         super.setAccion(ACCION_VER);
-        getCargaMasivaServicio().Accion(this);
+        getReporteServicio().Accion(this);
         /*RequestContext.getCurrentInstance().update("frmVer:panelVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
         */
@@ -155,7 +161,7 @@ public class ReportesBean extends Url {
 
     public void crear() {
         super.setAccion(ACCION_CREAR);
-        getCargaMasivaServicio().Accion(this);
+        getReporteServicio().Accion(this);
         RequestContext.getCurrentInstance().reset("frmCrearReporte:panelCrearReporte");
         RequestContext.getCurrentInstance().update("frmCrearReporte:panelCrearReporte");
         RequestContext.getCurrentInstance().execute("PF('dialogoGenerarReporte').show()");
@@ -164,7 +170,7 @@ public class ReportesBean extends Url {
 
     public void guardar() {
         super.setAccion(ACCION_GUARDAR);
-        getCargaMasivaServicio().Accion(this);
+        getReporteServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoGenerarReporte').hide()");
         }
@@ -276,50 +282,22 @@ public class ReportesBean extends Url {
         return deshabilitar;
     }
     
-    public StreamedContent generarArchivoResultados(int id) {
-        StreamedContent streamedContent2 = null;
-        int indiceExtension;
-        String extension;
-        String nombre;
-        String texto = "" ;
+    public StreamedContent generarArchivoReporte(AsegInforme obj) {
+        StreamedContent streamedContent = null;
         try {
-            //listaDetalleCarga = new ArrayList<>();
-            getObjeto().setId(id);
-            super.setAccion(ACCION_ADICIONAL_1);
-            getCargaMasivaServicio().Accion(this);
-            // adicionamos encabezado en la primera línea
-            if (getObjeto().getTipo() == TIPO_ARCHIVO_AFILIADOS_NUEVOS) {
-                texto = "id,consecutivo,existe_bdua,serial_bdua,tipo_documento_bdua,numero_documento_bdua,primer_apellido_bdua,segundo_apellido_bdua,primer_nombre_bdua,segundo_nombre_bdua,fecha_nacimiento_bdua,genero_bdua,tipo_documento,numero_documento,primer_apellido,segundo_apellido,primer_nombre,segundo_nombre,fecha_nacimiento,genero,fecha_expedicion_cedula,tipo_documento_cf,numero_documento_cf,fecha_afiliacion_sgsss,fecha_afiliacion_eps,tipo_beneficiario,estado_afiliacion,origen_afiliado,parentesco_cotizante,autoriza_envio_sms,autoriza_envio_email,telefono_fijo,telefono_movil,email,afiliacion_ubicaciones,zona,direccion_residencia,nivel_sisben,puntaje_sisben,ficha_sisben,fecha_sisben,primaria_prestador_sedes_id,discapacidad,tipo_discapacidad,condicion_discapacidad,fecha_Inicio_discapacidad,fecha_fin_discapacidad,grupo_poblacional,victima,etnia,estado_civil,estado,detalle_fallo,fecha_hora_proceso\n";
-            } else {
-                texto = "id,Consecutivo,contrato_afiliado,registro_bdua,serial_bdua,tipo_documento,numero_documento,fecha_expedicion_cedula,primer_apellido,segundo_apellido,primer_nombre,segundo_nombre,fecha_nacimiento,genero,estado_civil,origen_afiliado,tipo_beneficiario,parentesco_cotizante,tipo_documento_cf,numero_documento_cf,regimen,fecha_movilidad,categoria_ibc,tipo_cotizante,tipo_documento_aportante,numero_documento_aportante,actividad_economica,arl,afp,ccf,fecha_afiliacion_sgsss,fecha_afiliacion_eps,municipio_afiliacion,municipio_residencia,direccion_residencia,barrio,zona,telefono_fijo,telefono_movil,email,autoriza_envio_sms,autoriza_envio_email,codigo_habilitacion_ips_primaria,grupo_poblacional,victima,etnia,nivel_sisben,puntaje_sisben,ficha_sisben,fecha_sisben,discapacidad,tipo_discapacidad,condicion_discapacidad,fecha_Inicio_discapacidad,fecha_fin_discapacidad,modelo_liquidacion,estado_afiliacion,fecha_novedad,causa_novedad,observacion,estado,detalle_fallo,fecha_hora_proceso\n";
-            }
-            
-            /*if(getListaDetalleCarga().size() > 0){
-                //Stream streamDetalle = this.listaDetalleCarga.stream();
-                for (AsegDetalleCarga dc: this.listaDetalleCarga) {
-                    texto = texto + dc.toString();
-                }
-                // construimos el nombre del archivo
-                indiceExtension = this.objeto.getArchivo().lastIndexOf(".");
-                extension = this.objeto.getArchivo().substring(indiceExtension, this.objeto.getArchivo().length());
-                nombre = this.objeto.getArchivo().substring(0, indiceExtension) + "_" + this.objeto.getId() + extension;
-                //debemos generar la cadena de bytes a partir de los registros en la lista
-                byte[] bytes = texto.getBytes();
-                //byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, beanColDataSource);
-                InputStream stream = new ByteArrayInputStream(bytes);
-                stream.mark(0); //remember to this position!
-                streamedContent2 = new DefaultStreamedContent(stream, "application/txt", nombre );
-            }else{
-                addError("No se encontraron datos para generar el archivo");
-                generarMensajes();
-                RequestContext.getCurrentInstance().reset("frmCrearReporte:panelCrearReporte");
-                RequestContext.getCurrentInstance().update("frmCrearReporte:panelCrearReporte");
-            }*/
+            String archivo = obj.getRuta() + obj.getArchivo();
+            Path path = Paths.get(archivo);
+            byte[] bytes = Files.readAllBytes(path);
+            InputStream stream = new ByteArrayInputStream(bytes);
+            stream.mark(0); //remember to this position!
+            streamedContent = new DefaultStreamedContent(stream, "application/txt", obj.getArchivo());
         } catch (Exception ex) {
-            streamedContent2 = null;
+            streamedContent = null;
             System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
+            addError("Ocurrió un error descargando el archivo desde la ruta especificada.");
+            generarMensajes();
         }
-        return streamedContent2;
+        return streamedContent;
     }
 
     /**

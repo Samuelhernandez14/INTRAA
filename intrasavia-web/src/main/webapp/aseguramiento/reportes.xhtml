@@ -48,7 +48,7 @@
                             <h:outputText value="Acciones"/>
                         </f:facet>    
                         <p:commandButton rendered="#{reportesBean.accionAdicional1}" title="Descargar" disabled="#{reportesBean.validarEstadoCarga(obj.estado)}" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-circle-arrow-s">
-                            <p:fileDownload value="#{reportesBean.generarArchivoResultados(obj.id)}" />
+                            <p:fileDownload value="#{reportesBean.generarArchivoReporte(obj)}" />
                         </p:commandButton>
                     </p:column>
 

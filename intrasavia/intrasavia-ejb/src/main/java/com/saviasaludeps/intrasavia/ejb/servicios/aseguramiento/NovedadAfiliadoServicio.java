@@ -310,7 +310,7 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
         per.setTerminalModifica(obj.getTerminalModifica());
         //objetos
         if (obj.getRadicadoNovedad() != null) {
-            per.setRadicadoNovedadesId(new AsegRadicadoNovedades(per.getRadicadoNovedadesId().getId()));
+            per.setRadicadoNovedadesId(new AsegRadicadoNovedades(obj.getRadicadoNovedad().getId()));
         }
         if (obj.getAsegMaNovedad() != null) {
             per.setAsegMaNovedadesId(new AsegMaNovedades(obj.getAsegMaNovedad().getId()));
