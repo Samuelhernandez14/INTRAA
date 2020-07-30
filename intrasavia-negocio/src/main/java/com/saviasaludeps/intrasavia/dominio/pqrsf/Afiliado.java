@@ -5,8 +5,9 @@
  */
 package com.saviasaludeps.intrasavia.dominio.pqrsf;
 
-import com.saviasaludeps.intrasavia.dominio.tutela.*;
 import java.io.Serializable;
+import java.math.BigInteger;
+import java.util.Date;
 
 /**
  *
@@ -16,15 +17,21 @@ public class Afiliado implements Serializable {
 
     public Afiliado() {
     }
-
+    
+    private Integer id;
+    private String idAfiliado;
+    private BigInteger serialBdua;
     private int tipDocumentoId;
     private String tipDocumentoNombre;
     private String documento;
     private String primerNombre;
     private String seguindoNombre;
+    private String nombres;
     private String primerApellido;
     private String seguindoApellido;
+    private String apellidos;
     private String direccion;
+    private Date fechaNacimiento;
 
     public int getTipDocumentoId() {
         return tipDocumentoId;
@@ -97,6 +104,55 @@ public class Afiliado implements Serializable {
     public void setDireccion(String direccion) {
         this.direccion = direccion;
     }
+
+    public Date getFechaNacimiento() {
+        return fechaNacimiento;
+    }
+
+    public void setFechaNacimiento(Date fechaNacimiento) {
+        this.fechaNacimiento = fechaNacimiento;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public String getIdAfiliado() {
+        return idAfiliado;
+    }
+
+    public void setIdAfiliado(String idAfiliado) {
+        this.idAfiliado = idAfiliado;
+    }
+
+    public BigInteger getSerialBdua() {
+        return serialBdua;
+    }
+
+    public void setSerialBdua(BigInteger serialBdua) {
+        this.serialBdua = serialBdua;
+    }
+
+    public String getNombres() {
+        return nombres;
+    }
+
+    public void setNombres(String nombres) {
+        this.nombres = nombres;
+    }
+
+    public String getApellidos() {
+        return apellidos;
+    }
+
+    public void setApellidos(String apellidos) {
+        this.apellidos = apellidos;
+    }
+    
 
     @Override
     public String toString() {

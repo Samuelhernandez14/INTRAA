@@ -29,7 +29,7 @@
                     </f:facet>
                     <f:facet name="right">
                         <p:commandButton rendered="#{reportesBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{reportesBean.refrescar}" icon="ui-icon-refresh"/>
-                        <p:commandButton rendered="#{reportesBean.accionCrear}" title="Crear Adjunto" ajax="false" actionListener="#{reportesBean.crear}" icon="ui-icon-circle-arrow-n"/>
+                        <p:commandButton rendered="#{reportesBean.accionCrear}" title="Crear Reporte" ajax="false" actionListener="#{reportesBean.crear}" icon="ui-icon-circle-arrow-n"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{reportesBean.lazyReportes}" paginator="true" rows="#{reportesBean.tamanoPagina}" 
@@ -48,7 +48,7 @@
                             <h:outputText value="Acciones"/>
                         </f:facet>    
                         <p:commandButton rendered="#{reportesBean.accionAdicional1}" title="Descargar" disabled="#{reportesBean.validarEstadoCarga(obj.estado)}" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-circle-arrow-s">
-                            <p:fileDownload value="#{reportesBean.generarArchivoResultados(obj.id)}" />
+                            <p:fileDownload value="#{reportesBean.generarArchivoReporte(obj)}" />
                         </p:commandButton>
                     </p:column>
 

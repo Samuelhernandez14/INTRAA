@@ -5,17 +5,23 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento;
 
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegMaNovedad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRadicadoNovedad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRegistroNovedad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegReporteNovedad;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegMaNovedades;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegRadicadoNovedades;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegRegistroNovedades;
+import com.saviasaludeps.intrasavia.ejb.entidades.AsegReporteNovedades;
+import static com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento.AfiliadoServicio.castEntidadNegocioCorto;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.NovedadAfiliadoRemoto;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import javax.ejb.Remote;
@@ -287,6 +293,31 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
     public static AsegRegistroNovedades castNegocioEntidad(AsegRegistroNovedad obj) {
         AsegRegistroNovedades per = new AsegRegistroNovedades();
         per.setId(obj.getId());
+        per.setIdAfiliado(obj.getIdAfiliado());
+        per.setFechaNovedad(obj.getFechaNovedad());
+        per.setValorAnterior(obj.getValorAnterior());
+        per.setValorNuevo(obj.getValorNuevo());
+        per.setFechaMarcacion(obj.getFechaMarcacion());
+        per.setMaeEstadoNovedad(obj.getMaeEstadoNovedad());// validar porqué esta este campo si tenemos una relación con la tabla maestra
+        per.setObservacion(obj.getObservacion());
+        per.setSincronizado(obj.getSincronizado());
+        //auditoria
+        per.setUsuarioCrea(obj.getUsuarioCrea());
+        per.setFechaHoraCrea(obj.getFechaHoraCrea());
+        per.setTerminalCrea(obj.getTerminalCrea());
+        per.setUsuarioModifica(obj.getUsuarioModifica());
+        per.setFechaHoraModifica(obj.getFechaHoraModifica());
+        per.setTerminalModifica(obj.getTerminalModifica());
+        //objetos
+        if (obj.getRadicadoNovedad() != null) {
+            per.setRadicadoNovedadesId(new AsegRadicadoNovedades(obj.getRadicadoNovedad().getId()));
+        }
+        if (obj.getAsegMaNovedad() != null) {
+            per.setAsegMaNovedadesId(new AsegMaNovedades(obj.getAsegMaNovedad().getId()));
+        }
+        if (obj.getAsegReporteNovedad() != null) {
+            per.setAsegReporteNovedadesId(new AsegReporteNovedades(obj.getAsegReporteNovedad().getId()));
+        }
         //COMPLETAR
         return per;
     }
@@ -324,6 +355,29 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
         obj.setTerminalModifica(per.getTerminalMofica());// nombre malo
         return obj;
+    }
+
+    @Override
+    public AsegRegistroNovedad consultar(int idAfiliado, String estado, String codigoNovedad) throws java.lang.Exception {
+        AsegRegistroNovedad novedadResult = null;
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        try {
+            String strQuery = "FROM AsegRegistroNovedades p "
+                    + " WHERE p.fechaMarcacion IS NULL "
+                    + " AND p.idAfiliado = " + idAfiliado + " "
+                    + " AND p.asegMaNovedadesId.codigoNovedad = '" + codigoNovedad + "' ";
+                    /*+ " AND p.maeEstadoNovedad = '" + estado + "' " -- Se elimina porque el valor no esta siendo usado en PDN - no esta configurado el maestro y hay datos diferentes en Pruebas */
+                    
+            AsegRegistroNovedades obj = (AsegRegistroNovedades) getEntityManager().createQuery(strQuery).getSingleResult();
+            novedadResult = castEntidadNegocio(obj);
+        } catch (NoResultException e) {
+            novedadResult = null;
+        } catch (Exception e) {
+            novedadResult = null;
+        } finally {
+            cerrarEntityManager();
+        }
+        return novedadResult;
     }
 
 }

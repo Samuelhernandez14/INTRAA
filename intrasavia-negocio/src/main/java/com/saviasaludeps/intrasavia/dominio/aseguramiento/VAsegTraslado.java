@@ -1,0 +1,255 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.dominio.aseguramiento;
+
+import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import java.util.Date;
+
+/**
+ *
+ * @author jyperez
+ */
+public class VAsegTraslado extends Auditoria {
+
+    private String codigoEntidad;
+    private String tipoDocumentoBdua;
+    private String numeroDocumentoBdua;
+    private String primerApellidoBdua;
+    private String segundoApellidoBdua;
+    private String primerNombreBdua;
+    private String segundoNombreBdua;
+    private Date fechaNacimientoBdua;
+    private String generoBdua;
+    private String tipoDocumento;
+    private String numeroDocumento;
+    private String primerApellido;
+    private String segundoApellido;
+    private String primerNombre;
+    private String segundoNombre;
+    private Date fechaNacimiento;
+    private String genero;
+    private String departamentoAfiliacion;
+    private String municipioAfiliacion;
+    private String zona;
+    private Date fechaAfiliacionEps;
+    private String codigoGrupoPoblacional;
+    private String nivelSisben;
+    private String tipoTraslado;
+    private String estadoAfiliado;
+    private Date fechaHoraCrea;
+
+    public VAsegTraslado() {
+    }
+
+    public String getCodigoEntidad() {
+        return codigoEntidad;
+    }
+
+    public void setCodigoEntidad(String codigoEntidad) {
+        this.codigoEntidad = codigoEntidad;
+    }
+
+    public String getTipoDocumentoBdua() {
+        return tipoDocumentoBdua;
+    }
+
+    public void setTipoDocumentoBdua(String tipoDocumentoBdua) {
+        this.tipoDocumentoBdua = tipoDocumentoBdua;
+    }
+
+    public String getNumeroDocumentoBdua() {
+        return numeroDocumentoBdua;
+    }
+
+    public void setNumeroDocumentoBdua(String numeroDocumentoBdua) {
+        this.numeroDocumentoBdua = numeroDocumentoBdua;
+    }
+
+    public String getPrimerApellidoBdua() {
+        return primerApellidoBdua;
+    }
+
+    public void setPrimerApellidoBdua(String primerApellidoBdua) {
+        this.primerApellidoBdua = primerApellidoBdua;
+    }
+
+    public String getSegundoApellidoBdua() {
+        return segundoApellidoBdua;
+    }
+
+    public void setSegundoApellidoBdua(String segundoApellidoBdua) {
+        this.segundoApellidoBdua = segundoApellidoBdua;
+    }
+
+    public String getPrimerNombreBdua() {
+        return primerNombreBdua;
+    }
+
+    public void setPrimerNombreBdua(String primerNombreBdua) {
+        this.primerNombreBdua = primerNombreBdua;
+    }
+
+    public String getSegundoNombreBdua() {
+        return segundoNombreBdua;
+    }
+
+    public void setSegundoNombreBdua(String segundoNombreBdua) {
+        this.segundoNombreBdua = segundoNombreBdua;
+    }
+
+    public Date getFechaNacimientoBdua() {
+        return fechaNacimientoBdua;
+    }
+
+    public void setFechaNacimientoBdua(Date fechaNacimientoBdua) {
+        this.fechaNacimientoBdua = fechaNacimientoBdua;
+    }
+
+    public String getGeneroBdua() {
+        return generoBdua;
+    }
+
+    public void setGeneroBdua(String generoBdua) {
+        this.generoBdua = generoBdua;
+    }
+
+    public String getTipoDocumento() {
+        return tipoDocumento;
+    }
+
+    public void setTipoDocumento(String tipoDocumento) {
+        this.tipoDocumento = tipoDocumento;
+    }
+
+    public String getNumeroDocumento() {
+        return numeroDocumento;
+    }
+
+    public void setNumeroDocumento(String numeroDocumento) {
+        this.numeroDocumento = numeroDocumento;
+    }
+
+    public String getPrimerApellido() {
+        return primerApellido;
+    }
+
+    public void setPrimerApellido(String primerApellido) {
+        this.primerApellido = primerApellido;
+    }
+
+    public String getSegundoApellido() {
+        return segundoApellido;
+    }
+
+    public void setSegundoApellido(String segundoApellido) {
+        this.segundoApellido = segundoApellido;
+    }
+
+    public String getPrimerNombre() {
+        return primerNombre;
+    }
+
+    public void setPrimerNombre(String primerNombre) {
+        this.primerNombre = primerNombre;
+    }
+
+    public String getSegundoNombre() {
+        return segundoNombre;
+    }
+
+    public void setSegundoNombre(String segundoNombre) {
+        this.segundoNombre = segundoNombre;
+    }
+
+    public Date getFechaNacimiento() {
+        return fechaNacimiento;
+    }
+
+    public void setFechaNacimiento(Date fechaNacimiento) {
+        this.fechaNacimiento = fechaNacimiento;
+    }
+
+    public String getGenero() {
+        return genero;
+    }
+
+    public void setGenero(String genero) {
+        this.genero = genero;
+    }
+
+    public String getDepartamentoAfiliacion() {
+        return departamentoAfiliacion;
+    }
+
+    public void setDepartamentoAfiliacion(String departamentoAfiliacion) {
+        this.departamentoAfiliacion = departamentoAfiliacion;
+    }
+
+    public String getMunicipioAfiliacion() {
+        return municipioAfiliacion;
+    }
+
+    public void setMunicipioAfiliacion(String municipioAfiliacion) {
+        this.municipioAfiliacion = municipioAfiliacion;
+    }
+
+    public String getZona() {
+        return zona;
+    }
+
+    public void setZona(String zona) {
+        this.zona = zona;
+    }
+
+    public Date getFechaAfiliacionEps() {
+        return fechaAfiliacionEps;
+    }
+
+    public void setFechaAfiliacionEps(Date fechaAfiliacionEps) {
+        this.fechaAfiliacionEps = fechaAfiliacionEps;
+    }
+
+    public String getCodigoGrupoPoblacional() {
+        return codigoGrupoPoblacional;
+    }
+
+    public void setCodigoGrupoPoblacional(String codigoGrupoPoblacional) {
+        this.codigoGrupoPoblacional = codigoGrupoPoblacional;
+    }
+
+    public String getNivelSisben() {
+        return nivelSisben;
+    }
+
+    public void setNivelSisben(String nivelSisben) {
+        this.nivelSisben = nivelSisben;
+    }
+
+    public String getTipoTraslado() {
+        return tipoTraslado;
+    }
+
+    public void setTipoTraslado(String tipoTraslado) {
+        this.tipoTraslado = tipoTraslado;
+    }
+
+    public String getEstadoAfiliado() {
+        return estadoAfiliado;
+    }
+
+    public void setEstadoAfiliado(String estadoAfiliado) {
+        this.estadoAfiliado = estadoAfiliado;
+    }
+
+    public Date getFechaHoraCrea() {
+        return fechaHoraCrea;
+    }
+
+    public void setFechaHoraCrea(Date fechaHoraCrea) {
+        this.fechaHoraCrea = fechaHoraCrea;
+    }
+    
+}

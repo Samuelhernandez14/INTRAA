@@ -496,6 +496,8 @@ public class AfiliadosBean extends Url {
         this.objeto.setIdAfiliado("0");
         this.objeto.setMaeEstadoAfiliacion(getIdEstadoAfiliacion(AfiliadosBean.ESTADO_AFILIACION_PENDIENTE_SOPORTE));
         this.objeto.setResidenciaUbicacion(this.objeto.getAfiliacionUbicacion());
+        // 2020-07-21 jyperez valor sincronizado inicializado en cero mantis 26X
+        this.objeto.setSincronizado(0);
         getAfiliadosServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");

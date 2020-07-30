@@ -7,6 +7,8 @@ package com.saviasaludeps.intrasavia.negocio.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegInforme;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegMaestrosSubsidiado;
+import java.util.Date;
 import java.util.List;
 
 public interface ReporteRemoto {
@@ -65,4 +67,23 @@ public interface ReporteRemoto {
      */
     List<AsegInforme> consultarTodos() throws Exception;
     
+   /**
+    * Consultar cantidad de reportes por tipo y estado de reporte.
+    * 
+    * @param tipo Tipo de Reporte a consultar
+    * @param estado Estado del Reporte a consultar
+    * @return
+    * @throws Exception 
+    */
+    int consultarCantidadPorTipoYEstado(int tipo, int estado) throws Exception;
+    
+    /**
+     * Consultar registros de la Vista VAsegMaestrosSubsidiado que 
+ esten entre la fechaInicio y la fechaFin
+     * @param fechaInicio
+     * @param fechaFin
+     * @return
+     * @throws Exception 
+     */
+    List<VAsegMaestrosSubsidiado> consultarReporteAfiliadosNuevosMS (Date fechaInicio, Date fechaFin) throws Exception;
 }
