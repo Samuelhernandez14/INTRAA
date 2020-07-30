@@ -12,7 +12,8 @@ import java.util.Date;
  *
  * @author jyperez
  */
-public class VAsegNovedadesSubsidiado extends Auditoria {
+
+public class VAsegMaestrosSubsidiado extends Auditoria {
 
     private String codigoEps;
     private String tipoDocumento;
@@ -22,25 +23,25 @@ public class VAsegNovedadesSubsidiado extends Auditoria {
     private String primerNombre;
     private String segundoNombre;
     private Date fechaNacimiento;
+    private String sexo;
     private String codigoDepartamento;
     private String codigoMunicipio;
-    private String codigoNovedad;
-    private Date fechaNovedad;
-    private String valor1;
-    private String valor2;
-    private String valor3;
-    private String valor4;
-    private String valor5;
-    private String valor6;
-    private String valor7;
+    private String zona;
+    private Date fechaAfiliacionEps;
+    private String grupoPoblacional;
+    private String nivelSisben;
+    private String codigoHabilitacionSede;
     private String contratoAfiliado;
     private String estadoAfiliacion;
-    private String causaNovedad;
-    private int ad;
+    private String tipoDocumentoBdua;
+    private String numeroDocumentoBdua;
+    private String origenAfiliado;
     private Date fechaHoraCrea;
-    private String usuarioCrea;
+    
+    //campos adicionales
+    private boolean novedadActualizada;
 
-    public VAsegNovedadesSubsidiado() {
+    public VAsegMaestrosSubsidiado() {
     }
 
     public String getCodigoEps() {
@@ -107,6 +108,14 @@ public class VAsegNovedadesSubsidiado extends Auditoria {
         this.fechaNacimiento = fechaNacimiento;
     }
 
+    public String getSexo() {
+        return sexo;
+    }
+
+    public void setSexo(String sexo) {
+        this.sexo = sexo;
+    }
+
     public String getCodigoDepartamento() {
         return codigoDepartamento;
     }
@@ -123,76 +132,44 @@ public class VAsegNovedadesSubsidiado extends Auditoria {
         this.codigoMunicipio = codigoMunicipio;
     }
 
-    public String getCodigoNovedad() {
-        return codigoNovedad;
+    public String getZona() {
+        return zona;
     }
 
-    public void setCodigoNovedad(String codigoNovedad) {
-        this.codigoNovedad = codigoNovedad;
+    public void setZona(String zona) {
+        this.zona = zona;
     }
 
-    public Date getFechaNovedad() {
-        return fechaNovedad;
+    public Date getFechaAfiliacionEps() {
+        return fechaAfiliacionEps;
     }
 
-    public void setFechaNovedad(Date fechaNovedad) {
-        this.fechaNovedad = fechaNovedad;
+    public void setFechaAfiliacionEps(Date fechaAfiliacionEps) {
+        this.fechaAfiliacionEps = fechaAfiliacionEps;
     }
 
-    public String getValor1() {
-        return valor1;
+    public String getGrupoPoblacional() {
+        return grupoPoblacional;
     }
 
-    public void setValor1(String valor1) {
-        this.valor1 = valor1;
+    public void setGrupoPoblacional(String grupoPoblacional) {
+        this.grupoPoblacional = grupoPoblacional;
     }
 
-    public String getValor2() {
-        return valor2;
+    public String getNivelSisben() {
+        return nivelSisben;
     }
 
-    public void setValor2(String valor2) {
-        this.valor2 = valor2;
+    public void setNivelSisben(String nivelSisben) {
+        this.nivelSisben = nivelSisben;
     }
 
-    public String getValor3() {
-        return valor3;
+    public String getCodigoHabilitacionSede() {
+        return codigoHabilitacionSede;
     }
 
-    public void setValor3(String valor3) {
-        this.valor3 = valor3;
-    }
-
-    public String getValor4() {
-        return valor4;
-    }
-
-    public void setValor4(String valor4) {
-        this.valor4 = valor4;
-    }
-
-    public String getValor5() {
-        return valor5;
-    }
-
-    public void setValor5(String valor5) {
-        this.valor5 = valor5;
-    }
-
-    public String getValor6() {
-        return valor6;
-    }
-
-    public void setValor6(String valor6) {
-        this.valor6 = valor6;
-    }
-
-    public String getValor7() {
-        return valor7;
-    }
-
-    public void setValor7(String valor7) {
-        this.valor7 = valor7;
+    public void setCodigoHabilitacionSede(String codigoHabilitacionSede) {
+        this.codigoHabilitacionSede = codigoHabilitacionSede;
     }
 
     public String getContratoAfiliado() {
@@ -211,20 +188,28 @@ public class VAsegNovedadesSubsidiado extends Auditoria {
         this.estadoAfiliacion = estadoAfiliacion;
     }
 
-    public String getCausaNovedad() {
-        return causaNovedad;
+    public String getTipoDocumentoBdua() {
+        return tipoDocumentoBdua;
     }
 
-    public void setCausaNovedad(String causaNovedad) {
-        this.causaNovedad = causaNovedad;
+    public void setTipoDocumentoBdua(String tipoDocumentoBdua) {
+        this.tipoDocumentoBdua = tipoDocumentoBdua;
     }
 
-    public int getAd() {
-        return ad;
+    public String getNumeroDocumentoBdua() {
+        return numeroDocumentoBdua;
     }
 
-    public void setAd(int ad) {
-        this.ad = ad;
+    public void setNumeroDocumentoBdua(String numeroDocumentoBdua) {
+        this.numeroDocumentoBdua = numeroDocumentoBdua;
+    }
+
+    public String getOrigenAfiliado() {
+        return origenAfiliado;
+    }
+
+    public void setOrigenAfiliado(String origenAfiliado) {
+        this.origenAfiliado = origenAfiliado;
     }
 
     public Date getFechaHoraCrea() {
@@ -235,12 +220,43 @@ public class VAsegNovedadesSubsidiado extends Auditoria {
         this.fechaHoraCrea = fechaHoraCrea;
     }
 
-    public String getUsuarioCrea() {
-        return usuarioCrea;
+    /**
+     * @return the novedadActualizada
+     */
+    public boolean isNovedadActualizada() {
+        return novedadActualizada;
     }
 
-    public void setUsuarioCrea(String usuarioCrea) {
-        this.usuarioCrea = usuarioCrea;
+    /**
+     * @param novedadActualizada the novedadActualizada to set
+     */
+    public void setNovedadActualizada(boolean novedadActualizada) {
+        this.novedadActualizada = novedadActualizada;
     }
     
+    @Override
+    public String toString() {
+        return codigoEps + "," +
+                tipoDocumento + "," +
+                numeroDocumento+ "," +
+                primerApellido+ "," +
+                segundoApellido+ "," +
+                primerNombre+ "," +
+                segundoNombre+ "," +
+                fechaNacimiento+ "," +
+                sexo+ "," +
+                codigoDepartamento+ "," +
+                codigoMunicipio+ "," +
+                zona+ "," +
+                fechaAfiliacionEps+ "," +
+                grupoPoblacional+ "," +
+                nivelSisben+ "," +
+                codigoHabilitacionSede+ "," +
+                contratoAfiliado+ "," +
+                estadoAfiliacion+ "," +
+                tipoDocumentoBdua+ "," +
+                numeroDocumentoBdua+ "," +
+                origenAfiliado+ "," +
+                fechaHoraCrea + "\n";
+    }
 }

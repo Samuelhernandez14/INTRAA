@@ -29,7 +29,7 @@
                     </f:facet>
                     <f:facet name="right">
                         <p:commandButton rendered="#{reportesBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{reportesBean.refrescar}" icon="ui-icon-refresh"/>
-                        <p:commandButton rendered="#{reportesBean.accionCrear}" title="Crear Adjunto" ajax="false" actionListener="#{reportesBean.crear}" icon="ui-icon-circle-arrow-n"/>
+                        <p:commandButton rendered="#{reportesBean.accionCrear}" title="Crear Reporte" ajax="false" actionListener="#{reportesBean.crear}" icon="ui-icon-circle-arrow-n"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{reportesBean.lazyReportes}" paginator="true" rows="#{reportesBean.tamanoPagina}" 

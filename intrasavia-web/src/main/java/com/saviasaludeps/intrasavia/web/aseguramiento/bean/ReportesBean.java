@@ -38,7 +38,7 @@ public class ReportesBean extends Url {
     public final static int ESTADO_DETALLE_CARGA_FALLIDO = 4;
     
     public final static int TIPO_ARCHIVO_AFILIADOS_NUEVOS = 1;
-    //public final static int TIPO_ARCHIVO_NOVEDADES = 2;
+    public final static int TIPO_ARCHIVO_NOVEDADES = 2;
     
     public final static int IDENTIFICADOR_DEPARTAMENTO_POR_DEFECTO = 2;
     public final static String IDENTIFICADOR_DIVIPOLA_POR_DEFECTO = "05001";

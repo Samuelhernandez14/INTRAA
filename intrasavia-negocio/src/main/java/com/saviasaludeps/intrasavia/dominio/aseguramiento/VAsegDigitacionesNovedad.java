@@ -13,7 +13,7 @@ import java.util.Date;
  *
  * @author jyperez
  */
-public class VAsegDigitacionNovedad extends Auditoria {
+public class VAsegDigitacionesNovedad extends Auditoria {
 
     private int idNovedad;
     private String contratoAfiliado;
@@ -33,7 +33,7 @@ public class VAsegDigitacionNovedad extends Auditoria {
     private String usuarioDigita;
     private Date fechaDigitacion;
 
-    public VAsegDigitacionNovedad() {
+    public VAsegDigitacionesNovedad() {
     }
 
     public int getIdNovedad() {

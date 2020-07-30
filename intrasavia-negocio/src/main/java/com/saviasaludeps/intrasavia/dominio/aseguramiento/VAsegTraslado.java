@@ -12,7 +12,7 @@ import java.util.Date;
  *
  * @author jyperez
  */
-public class VAsegTraslados extends Auditoria {
+public class VAsegTraslado extends Auditoria {
 
     private String codigoEntidad;
     private String tipoDocumentoBdua;
@@ -41,7 +41,7 @@ public class VAsegTraslados extends Auditoria {
     private String estadoAfiliado;
     private Date fechaHoraCrea;
 
-    public VAsegTraslados() {
+    public VAsegTraslado() {
     }
 
     public String getCodigoEntidad() {

@@ -768,6 +768,7 @@ public class AfiliadoValidacion {
                 && objetoAnterior.getResidenciaUbicacion().getId() != objeto.getResidenciaUbicacion().getId()) {
             mensaje = "";
         } else if (objeto.getResidenciaUbicacion() != null
+                && objetoAnterior.getResidenciaUbicacion() != null
                 && objetoAnterior.getResidenciaUbicacion().getId() != objeto.getResidenciaUbicacion().getId()) {
             mensaje = "Si se realiza cambio de Municipio de Residencia, debe seleccionarse una nueva IPS Primaria";
         }
