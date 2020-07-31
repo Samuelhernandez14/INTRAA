@@ -7,8 +7,11 @@ package com.saviasaludeps.intrasavia.negocio.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegInforme;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegDigitacionesNovedad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegMaestrosSubsidiado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegNovedadSubsidiado;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegPortabilidad;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegTraslado;
 import java.util.Date;
 import java.util.List;
 
@@ -97,4 +100,34 @@ public interface ReporteRemoto {
      * @throws Exception 
      */
     List<VAsegNovedadSubsidiado> consultarReporteNovedadesAfiliadoNS(Date fechaInicio, Date fechaFin) throws Exception;
+    
+    /**
+     * Consultar registros de la Vista VAsegTraslados que 
+     * esten entre la fechaInicio y la fechaFin
+     * @param fechaInicio
+     * @param fechaFin
+     * @return
+     * @throws Exception 
+     */
+    List<VAsegTraslado> consultarReporteTrasladoS1(Date fechaInicio, Date fechaFin) throws Exception;
+    
+    /**
+     * Consultar registros de la Vista VAsegPortabilidades que 
+     * esten entre la fechaInicio y la fechaFin
+     * @param fechaInicio
+     * @param fechaFin
+     * @return
+     * @throws Exception 
+     */
+    List<VAsegPortabilidad> consultarReportePortabilidad(Date fechaInicio, Date fechaFin) throws Exception;
+    
+    /**
+     * Consultar registros de la Vista VAsegDigitacionNovedad que 
+     * esten entre la fechaInicio y la fechaFin
+     * @param fechaInicio
+     * @param fechaFin
+     * @return
+     * @throws Exception 
+     */
+    List<VAsegDigitacionesNovedad> consultarReporteDigitacionUsuarios(Date fechaInicio, Date fechaFin) throws Exception;
 }

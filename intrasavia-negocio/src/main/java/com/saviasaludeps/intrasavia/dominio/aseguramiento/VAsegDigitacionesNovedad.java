@@ -32,6 +32,9 @@ public class VAsegDigitacionesNovedad extends Auditoria {
     private String valorAnterior;
     private String usuarioDigita;
     private Date fechaDigitacion;
+    
+    // campos adicionales
+    private boolean novedadActualizada;
 
     public VAsegDigitacionesNovedad() {
     }
@@ -171,5 +174,39 @@ public class VAsegDigitacionesNovedad extends Auditoria {
     public void setFechaDigitacion(Date fechaDigitacion) {
         this.fechaDigitacion = fechaDigitacion;
     }
+
+    /**
+     * @return the novedadActualizada
+     */
+    public boolean isNovedadActualizada() {
+        return novedadActualizada;
+    }
+
+    /**
+     * @param novedadActualizada the novedadActualizada to set
+     */
+    public void setNovedadActualizada(boolean novedadActualizada) {
+        this.novedadActualizada = novedadActualizada;
+    }
     
+    @Override
+    public String toString() {
+        return idNovedad + "," +
+        contratoAfiliado + "," +
+        primerApellido + "," +
+        segundoApellido + "," +
+        primerNombre + "," +
+        segundoNombre + "," +
+        fechaNacimiento + "," +
+        divipolaMunicipioAfiliacion + "," +
+        descripcionMunicipioAfiliacion + "," +
+        radicadoNovedad + "," +
+        codigoNovedad + "," +
+        descripcionNovedad + "," +
+        fechaNovedad + "," +
+        valorNuevo + "," +
+        valorAnterior + "," +
+        usuarioDigita + "," +
+        fechaDigitacion + "\n";
+    }
 }
