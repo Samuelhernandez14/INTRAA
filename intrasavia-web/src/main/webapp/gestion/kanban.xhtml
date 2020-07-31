@@ -11,12 +11,25 @@
         <center>
             <h:form id="frmKanban" class="form_kanban">
                 <p:toolbar class="kanban_toolbar">
-                    <f:facet name="left" >
+                    <f:facet name="left">
                         <span class="kanban_titulo_modulo" title="#{kanbanBean.modulo.descripcion}">#{kanbanBean.modulo.nombre}</span>
+                        <p:outputLabel value="Proyecto" style="float:left;"></p:outputLabel>
+                        <p:selectOneMenu id="proyecto" label="Proyecto" value="#{kanbanBean.objeto.proyecto}" converter="proyectoConverterKanban" effect="fold" editable="fase" style="width: 20%;float: left;margin-left: 12px;margin-right: 12px;">                              <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                            <f:selectItems value="#{kanbanBean.listaProyectos}" var="proyecto" itemValue="#{proyecto}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
+                            <p:ajax listener="#{kanbanBean.cargarAgrupaciones(1)}" update="agrupadorFiltro" />
+                        </p:selectOneMenu>
+                        <p:outputLabel value="Agrupador"  style="float:left;"></p:outputLabel>
+                        <p:selectOneMenu id="agrupadorFiltro" label="Carpeta" value="#{kanbanBean.objeto.agrupador}" converter="agrupadorConverterKanban" effect="fold" editable="fase" style="width: 20%;float: left;margin-left: 12px;margin-right: 12px;">
+                            <f:selectItem itemLabel=" -- " itemValue="#{null}" />
+                            <f:selectItems value="#{kanbanBean.listaAgrupadores}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
+                            <p:ajax listener="#{kanbanBean.cargarAgrupaciones(1)}" />
+                        </p:selectOneMenu>
+                        <p:outputLabel value="Asignado" style="float:left;"></p:outputLabel>
+                       <p:commandButton rendered="#{kanbanBean.accionListar}" value="Filtrar" title="Filtrar" ajax="false" actionListener="#{kanbanBean.refrescarKanban()}" style="float:left;margin-left:12px;"/>
 
                     </f:facet>
+
                     <f:facet name="right">
-                        <p:commandButton rendered="#{kanbanBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{kanbanBean.refrescarKanban()}" icon="ui-icon-refresh"/>
                         <p:commandButton rendered="#{kanbanBean.accionCrear}" title="Crear" actionListener="#{kanbanBean.crear()}" icon="ui-icon-document"/>
                     </f:facet>
                 </p:toolbar>
@@ -38,13 +51,12 @@
                     </p:panel>
                 </div>
                 <h:form id="kanban">
-                    <p:dashboard id="kanbanTareas"
+                    <p:dashboard id="kanbanTareas" 
                                  binding="#{kanbanBean.dashboard}">
                         <p:ajax event="reorder" listener="#{kanbanBean.handleReorder}" />
                     </p:dashboard>
 
-
-                    <div style="clear:both" />
+               <div style="clear:both" />
                 </h:form>
                 <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
                     <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
@@ -58,19 +70,10 @@
 
                         <p:row>
                             <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Agrupador"/>
+                                <p:outputLabel value="Carpeta"/>
                             </p:column>
                             <p:column colspan="3">
                                 <p:outputLabel value="#{kanbanBean.objeto.agrupador.nombre}" title="#{kanbanBean.objeto.agrupador.nombre}" />
-                            </p:column>                            
-                        </p:row>
-
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Agrupador Hijo"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:outputLabel value="#{kanbanBean.objeto.agrupadorHijo.nombre}" title="#{kanbanBean.objeto.agrupadorHijo.nombre}" />
                             </p:column>                            
                         </p:row>
 
@@ -181,10 +184,10 @@
                                 <p:outputLabel value="Proyecto-Proceso" for="proyecto"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="proyecto" label="Proyecto-Proceso" value="#{kanbanBean.objeto.proyecto}" converter="kanbanConverterTarea" effect="fold" editable="fase" required="true" style="width:400px;">  
+                                <p:selectOneMenu id="proyecto" label="Proyecto-Proceso" value="#{kanbanBean.objeto.proyecto}" converter="proyectoConverterKanban" effect="fold" editable="fase" required="true" style="width:400px;">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{kanbanBean.listaProyectos}" var="proyecto" itemValue="#{proyecto}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
-                                    <p:ajax listener="#{kanbanBean.cargarAgrupaciones}" update="carpetaCreacion" />
+                                    <p:ajax listener="#{kanbanBean.cargarAgrupaciones(1)}" update="carpetaCreacion" />
                                 </p:selectOneMenu>
                             </p:column>                            
                         </p:row>

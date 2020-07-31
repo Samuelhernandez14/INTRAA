@@ -5,11 +5,13 @@
  */
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
+import com.saviasaludeps.intrasavia.negocio.gestion.AgrupadorRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ContratoRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
@@ -40,13 +42,17 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
     private PersonaRemoto getPersonaRemoto() throws Exception {
         return (PersonaRemoto) RemotoEJB.getEJBRemoto("PersonaServicio", PersonaRemoto.class.getName());
     }
-    
+
     private ContratoRemoto getContratoRemoto() throws Exception {
         return (ContratoRemoto) com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB.getEJBRemoto("ContratoServicio", ContratoRemoto.class.getName());
     }
 
     private AreaRemoto getAreaRemoto() throws Exception {
         return (AreaRemoto) com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB.getEJBRemoto("AreaServicio", AreaRemoto.class.getName());
+    }
+    
+    private AgrupadorRemoto getAgrupadorRemoto() throws Exception {
+        return (AgrupadorRemoto) RemotoEJB.getEJBRemoto("AgrupadorServicio", AgrupadorRemoto.class.getName());
     }
 
     @Override
@@ -92,6 +98,11 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
 
     private void listar(ProyectoBean bean) {
         try {
+            if (!bean.isAccionAdicional1()) {
+                Persona objPersona = bean.getConexion().getUsuario().getPersona();
+                Area objAreaCargo = bean.getConexion().getAreaCargo();
+                bean.getParamConsulta().setParametroConsulta1((objAreaCargo == null) ? 0 : objAreaCargo.getId());
+            }
             bean.getParamConsulta().setCantidadRegistros(getProyectoRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistros(getProyectoRemoto().consultarLista(bean.getParamConsulta()));
         } catch (Exception e) {
@@ -101,7 +112,9 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
 
     private void ver(ProyectoBean bean) {
         try {
-            bean.setObjeto(getProyectoRemoto().consultar(bean.getObjeto().getId()));
+            Proyecto proyecto = getProyectoRemoto().consultar(bean.getObjeto().getId());
+            proyecto.setListaAgrupadores(getAgrupadorRemoto().consultarTodos(proyecto.getId(), null));
+            bean.setObjeto(proyecto);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -110,6 +123,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
     private void crear(ProyectoBean bean) {
         try {
             bean.setObjeto(new Proyecto());
+            bean.setListaAgrupadores(new ArrayList());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -117,7 +131,9 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
 
     private void editar(ProyectoBean bean) {
         try {
-            bean.setObjeto(getProyectoRemoto().consultar(bean.getObjeto().getId()));
+            Proyecto proyecto = getProyectoRemoto().consultar(bean.getObjeto().getId());
+            proyecto.setListaAgrupadores(getAgrupadorRemoto().consultarTodos(proyecto.getId(), null));
+            bean.setObjeto(proyecto);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -173,6 +189,49 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
     @Override
     public void cargaInial(ProyectoBean bean) {
         try {
+            Usuario objUsuario = bean.getConexion().getUsuario();
+            Persona objPersona = bean.getConexion().getPersona();
+            Area objArea = bean.getConexion().getArea();
+            Area objAreaCargo = bean.getConexion().getAreaCargo();
+            //--------------------------------------
+            //CARGAR PERSONAS (Depende del permiso adicional 1)
+            //GENERAL --> Solo las personas de mi área
+            //ADICIONAL 1 --> Todas las personas
+            HashMap<Integer, Persona> hashPersonas = new HashMap();
+            List<Persona> listaPersonas;
+            if (bean.isAccionAdicional1()) {
+                listaPersonas = getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
+            } else {
+                listaPersonas = getPersonaRemoto().consultarLista(
+                        bean.getConexion().getEmpresa().getId(), 
+                        ((objAreaCargo == null) ? 0 : objAreaCargo.getId()), 
+                        null, 
+                        null
+                );
+                listaPersonas.add(objPersona);
+            }
+            for (Persona persona : listaPersonas) {
+                hashPersonas.put(persona.getId(), persona);
+            }
+            bean.setListaPersonas(listaPersonas);
+            bean.setHashPersonas(hashPersonas);
+            //--------------------------------------
+            //CARGAR AREAS
+            //General --> Solo el árera que está a mi cargo
+            //ADICIONAL 1 --> Todas las áreas
+            HashMap<Integer, Area> hashAreas = new HashMap();
+            List<Area> listaAreas = new ArrayList();
+            if (bean.isAccionAdicional1()) {//Todas las áreas
+                listaAreas = getAreaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
+            } else {
+                listaAreas.add(getAreaRemoto().consultar((objAreaCargo == null) ? 0 : objAreaCargo.getId()));
+            }
+            for (Area area : listaAreas) {
+                hashAreas.put(area.getId(), area);
+            }
+            bean.setListaAreas(listaAreas);
+            bean.setHashAreas(hashAreas);
+            //--------------------------------------
             //CARGAR PROVEEDORES
             HashMap<Integer, Proveedor> hashProveedores = new HashMap();
             List<Proveedor> listaProveedores = getProveedorRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
@@ -181,6 +240,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             }
             bean.setListaProveedores(listaProveedores);
             bean.setHashProveedores(hashProveedores);
+            //--------------------------------------
             //CARGAR CONTRATOS
             HashMap<Integer, Contrato> hashContratos = new HashMap();
             List<Contrato> listaContratos = getContratoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId());
@@ -189,29 +249,19 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             }
             bean.setListaContratos(listaContratos);
             bean.setHashContratos(hashContratos);
-            //CARGAR AREAS
-            HashMap<Integer, Area> hashAreas = new HashMap();
-            List<Area> listaAreas = new ArrayList();
-            if(bean.getParamConsulta().getAreaId() == null){
-                listaAreas = getAreaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
-            }else{
-                listaAreas.add(getAreaRemoto().consultar(bean.getParamConsulta().getAreaId()));
-            }
-            for (Area area : listaAreas) {
-                hashAreas.put(area.getId(), area);
-            }
-            bean.setListaAreas(listaAreas);
-            bean.setHashAreas(hashAreas);
-            //CARGAR PERSONAS
-            HashMap<Integer, Persona> hashPersonas = new HashMap();
-            List<Persona> listaPersonas = getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
-            for (Persona persona : listaPersonas) {
-                hashPersonas.put(persona.getId(), persona);
-            }
-            bean.setListaPersonas(listaPersonas);
-            bean.setHashPersonas(hashPersonas);
         } catch (Exception ex) {
         }
+    }
+
+    @Override
+    public List<Persona> consultarPersonasPorNombre(int empresaId, Integer areaId, String nombre) {
+        List<Persona> listaPersonas;
+        try {
+            listaPersonas = getPersonaRemoto().consultarLista(empresaId, areaId, null, nombre);
+        } catch (Exception ex) {
+            listaPersonas = new ArrayList();
+        }
+        return listaPersonas;
     }
 
 }

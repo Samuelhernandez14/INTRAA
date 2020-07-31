@@ -21,9 +21,9 @@ public interface PersonaRemoto {
 //     * @throws java.lang.Exception 
 //     */
 //    List<Persona> consultarTodos() throws Exception;
-    
     /**
      * Consulta de cantidad de registros en una lista
+     *
      * @param paramConsulta
      * @return
      * @throws Exception 
@@ -32,6 +32,7 @@ public interface PersonaRemoto {
     
     /**
      * Consultar lista de registros
+     *
      * @param paramConsulta
      * @return
      * @throws Exception 
@@ -40,6 +41,7 @@ public interface PersonaRemoto {
     
     /**
      * Método para consultar un registro por ID
+     *
      * @param id
      * @return (Personas) cargado
      * @throws java.lang.Exception
@@ -48,6 +50,7 @@ public interface PersonaRemoto {
     
     /**
      * Método para crear una nuevo registro
+     *
      * @param obj (Personas)
      * @return (int) id del registro generado
      * @throws java.lang.Exception
@@ -56,6 +59,7 @@ public interface PersonaRemoto {
     
     /**
      * Método para actualizar la información de un registro
+     *
      * @param obj (Personas)
      * @throws java.lang.Exception
      */
@@ -63,6 +67,7 @@ public interface PersonaRemoto {
     
     /**
      * Método para eliminar un registro
+     *
      * @param id
      * @return (Personas) La persistencia del objeto eliminado
      * @throws java.lang.Exception
@@ -71,14 +76,27 @@ public interface PersonaRemoto {
     
     /**
      * Consultar todas las Personas
+     *
      * @param empresaId
      * @return
      * @throws Exception 
      */
     List<Persona> consultarTodas(int empresaId) throws Exception;
     
-    List<Persona> consultarInternas(int empresaId) throws Exception;
-    
-    List<Persona> consultarPorNombre(int empresaId, String nombre) throws Exception;
+    /**
+     * Método pára consultar personas de manera segmentrada dependiedo de las 
+     * variables ingresadas.
+     *
+     * @param empresaId (Obligatorio) Id de la empresa
+     * @param areaId (Opcional) Id del área para restringir la consulta a las
+     * personas del área.
+     * @param proyectoId (Opcional) Id del proyecto para restringir la consulta
+     * @param nombre (Opcional) segmento del nombre y/o apellido para consulta
+     * LIKE
+     * @return Retirna lista de personas encontradas
+     * @throws java.lang.Exception 
+     */
+    List<Persona> consultarLista(int empresaId, Integer areaId, Integer proyectoId, String nombre) throws Exception;
+//    List<Persona> consultarPorNombre(ParamConsulta parametroConsulta) throws Exception;
     
 }

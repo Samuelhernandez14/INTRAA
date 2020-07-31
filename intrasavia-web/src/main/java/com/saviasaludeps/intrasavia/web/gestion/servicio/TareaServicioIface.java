@@ -4,7 +4,9 @@
  */
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.web.gestion.bean.TareaBean;
+import java.util.List;
 
 /**
  *
@@ -22,13 +24,13 @@ public interface TareaServicioIface {
     
     /**
      * Cargar lista de Personas, agrupaciones por proyecto, hijos de agrupaciones
-     * @param bean 
+     * @param empresaId
+     * @param nombre 
+     * @return  
      */
-    void consultarPersonasPorNombre(TareaBean bean, String nombre);
+
+    List<Persona> consultarPersonasPorNombre(int empresaId, String nombre);
     
     void consultarAgrupacionesPorProyecto(TareaBean bean);  
-    
-    void consultarAgrupacionesHijo(TareaBean bean);
-
     
 }

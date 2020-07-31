@@ -25,33 +25,22 @@
                              rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
                              widgetVar="tablaWidget"
                              rowKey="#{obj.id}" reflow="true">
-
-                    <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
-                        <f:facet name="filter">
-                            <p:inputText label="Nombre" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                        </f:facet>
-                        <h:outputText value="#{obj.nombre}" title="#{obj.nombre}"/>
-                    </p:column>
                     
                     <p:column headerText="Proyecto" filterBy="#{obj.proyecto.id}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" >
                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                <f:selectItems value="#{agrupadorBean.listaProyectos}" var="proyecto" itemValue="#{proyecto.id}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
-                               <p:ajax listener="#{agrupadorBean.cargarAgrupacionesPadreFiltro}" update="agrupadorPadreFiltro" />
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{obj.proyecto.nombre}"/>
                     </p:column>
-  
-                    <p:column headerText="Agrupador Padre" filterBy="#{obj.agrupadorPadre.id}">
+
+                    <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
                         <f:facet name="filter">
-                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" id="agrupadorPadreFiltro" >
-                               <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                               <f:selectItems value="#{agrupadorBean.listaAgrupadoresPadreFiltro}" var="agrupadorPadreFiltro" itemValue="#{agrupadorPadreFiltro.id}" itemLabel="#{agrupadorPadreFiltro.nombre}" itemDescription="#{agrupadorPadreFiltro.descripcion}"/>
-                            </p:selectOneMenu>
+                            <p:inputText label="Nombre" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
-                        <h:outputText value="#{obj.agrupadorPadre.nombre}"/>
+                        <h:outputText value="#{obj.nombre}" title="#{obj.nombre}"/>
                     </p:column>
                     
                     <p:column headerText="F.H. Crea" sortBy="#{obj.fechaHoraCrea}" style="width: 125px;text-align: center;">                        

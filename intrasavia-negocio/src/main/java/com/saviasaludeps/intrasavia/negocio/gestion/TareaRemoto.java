@@ -25,20 +25,18 @@ public interface TareaRemoto {
     /**
      * Consulta de cantidad de registros en una lista
      * @param paramConsulta
-     * @param soloActivos
      * @return
      * @throws Exception 
      */
-    int consultarCantidadLista(ParamConsulta paramConsulta, boolean soloActivos) throws Exception;
+    int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception;
     
     /**
      * Consultar lista de registros
      * @param paramConsulta
-     * @param soloActivos
      * @return
      * @throws Exception 
      */
-    List<Tarea> consultarLista(ParamConsulta paramConsulta, boolean soloActivos) throws Exception;
+    List<Tarea> consultarLista(ParamConsulta paramConsulta) throws Exception;
     
     /**
      * Método para consultar un registro por ID
@@ -74,11 +72,18 @@ public interface TareaRemoto {
     /**
      * Consultar todas las Tareas
      * @param proyectoId
-     * @param usuarioId
+     * @param personaId
      * @return
      * @throws Exception 
      */
-    List<Tarea> consultarTodas(Integer proyectoId, Integer usuarioId) throws Exception ;    
+    List<Tarea> consultarTodas(Integer proyectoId, Integer personaId) throws Exception ;
+    
+    /**
+     * 
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
     List<Tarea> consultarTodasPorNombre(ParamConsulta paramConsulta) throws Exception ;
 
     

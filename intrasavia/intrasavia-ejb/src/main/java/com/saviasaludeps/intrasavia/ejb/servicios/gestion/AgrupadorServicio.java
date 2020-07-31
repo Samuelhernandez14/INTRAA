@@ -224,28 +224,22 @@ public class AgrupadorServicio extends GenericoServicio implements AgrupadorLoca
     public List<Agrupador> consultarTodos(Integer proyectoId, Integer agrupadorId) throws Exception {
         List<Agrupador> listResult = new ArrayList();
         try {
-            String strQuery = "FROM GpAgrupadores a WHERE 1 = 1 ";
-            
+            String strQuery = "FROM GpAgrupadores a "
+                    + "WHERE 1 = 1 ";            
             if( proyectoId != null ) {
                  strQuery += "AND  a.gpProyectosId.id = :proyecto_id ";
-            }
-            
+            }            
             if( agrupadorId != null ) {
                  strQuery += "AND  a.id != :agrupador_id ";
-            }
-             
-            strQuery +=  "ORDER BY a.fechaHoraCrea DESC";
-             
-            Query query = getEntityManager().createQuery(strQuery);
-              
+            }             
+            strQuery +=  "ORDER BY a.fechaHoraCrea DESC";             
+            Query query = getEntityManager().createQuery(strQuery);              
             if (proyectoId != null) {
                 query.setParameter("proyecto_id", proyectoId);
-            }
-            
+            }            
             if (agrupadorId != null) {
                 query.setParameter("agrupador_id", agrupadorId);
-            }
-             
+            }             
             List<GpAgrupadores> list = query
                     .getResultList();
             for (GpAgrupadores per : list) {

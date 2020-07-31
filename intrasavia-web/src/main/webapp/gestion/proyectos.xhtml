@@ -59,6 +59,7 @@
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{proyectoBean.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}"/>
                             </p:selectOneMenu>
+
                         </f:facet>
                         <h:outputText value="#{obj.persona.nombreCompleto}" title="#{obj.persona.documento}"/>
                     </p:column>
@@ -101,116 +102,121 @@
                 </p:confirmDialog>
             </h:form>
 
-            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
-                <h:form id="frmVer">
-                    <p:panelGrid id="panelVer">
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmVer">
+                        <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;">
+                            <p:panelGrid id="panelProyecto" style="width:100%;margin:10px 0px;">
 
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Proveedor"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:outputLabel value="#{proyectoBean.objeto.proveedor.nombreComercial}" title="#{proyectoBean.objeto.proveedor.razonSocial}" />
-                            </p:column>                            
-                        </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Proveedor"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{proyectoBean.objeto.proveedor.nombreComercial}" title="#{proyectoBean.objeto.proveedor.razonSocial}" />
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Contrato"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{proyectoBean.objeto.contrato.numero} - #{proyectoBean.objeto.contrato.tipoContrato}" title="#{proyectoBean.objeto.contrato.objeto}" />
+                                    </p:column>
+                                </p:row>
 
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Area"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:outputLabel value="#{proyectoBean.objeto.area.nombre}" title="#{proyectoBean.objeto.area.descripcion}" />
-                            </p:column>                            
-                        </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Area"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{proyectoBean.objeto.area.nombre}" title="#{proyectoBean.objeto.area.descripcion}" />
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Responsable"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{proyectoBean.objeto.persona.nombreCompleto}" title="#{proyectoBean.objeto.persona.documento}" />
+                                    </p:column>                            
+                                </p:row>
 
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Responsable"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:outputLabel value="#{proyectoBean.objeto.persona.nombreCompleto}" title="#{proyectoBean.objeto.persona.documento}" />
-                            </p:column>                            
-                        </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Nombre" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{proyectoBean.objeto.nombre}" />
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Avance" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{proyectoBean.objeto.avance}%" />
+                                    </p:column>
+                                </p:row>
 
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Area"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:outputLabel value="#{proyectoBean.objeto.area.nombre}" title="#{proyectoBean.objeto.area.descripcion}" />
-                            </p:column>                            
-                        </p:row>
+                                <p:row>                            
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Descripcion" />
+                                    </p:column>
+                                    <p:column colspan="3">
+                                        <p:outputLabel value="#{proyectoBean.objeto.descripcion}" />
+                                    </p:column>
+                                </p:row>
 
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Contrato"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:outputLabel value="#{proyectoBean.objeto.contrato.numero} - #{proyectoBean.objeto.contrato.tipoContrato}" title="#{proyectoBean.objeto.contrato.objeto}" />
-                            </p:column>                            
-                        </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha Inicio" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{proyectoBean.objeto.fechaInicio}" >
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                        </p:outputLabel>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha Fin" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{proyectoBean.objeto.fechaFin}" >
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                        </p:outputLabel>
+                                    </p:column>
+                                </p:row>
 
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Nombre" />
-                            </p:column>
-                            <p:column>
-                                <p:outputLabel value="#{proyectoBean.objeto.nombre}" />
-                            </p:column>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Avance" />
-                            </p:column>
-                            <p:column>
-                                <p:outputLabel value="#{proyectoBean.objeto.avance}%" />
-                            </p:column>
-                        </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha Inicio Real" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{proyectoBean.objeto.fechaInicioReal}" >
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                        </p:outputLabel>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha Fin Real" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{proyectoBean.objeto.fechaFinReal}" >
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                        </p:outputLabel>
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>
+                        </p:panel>
 
-                        <p:row>                            
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Descripcion" />
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:outputLabel value="#{proyectoBean.objeto.descripcion}" />
-                            </p:column>
-                        </p:row>
-
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Fecha Inicio" />
-                            </p:column>
-                            <p:column>
-                                <p:outputLabel value="#{proyectoBean.objeto.fechaInicio}" >
-                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
-                                </p:outputLabel>
-                            </p:column>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Fecha Fin" />
-                            </p:column>
-                            <p:column>
-                                <p:outputLabel value="#{proyectoBean.objeto.fechaFin}" >
-                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
-                                </p:outputLabel>
-                            </p:column>
-                        </p:row>
-
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Fecha Inicio Real" />
-                            </p:column>
-                            <p:column>
-                                <p:outputLabel value="#{proyectoBean.objeto.fechaInicioReal}" >
-                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
-                                </p:outputLabel>
-                            </p:column>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Fecha Fin Real" />
-                            </p:column>
-                            <p:column>
-                                <p:outputLabel value="#{proyectoBean.objeto.fechaFinReal}" >
-                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
-                                </p:outputLabel>
-                            </p:column>
-                        </p:row>
+                        <p:panel id="pAgrupadores" header="Carpetas" style="margin-bottom:10px;">
+                            <p:dataTable id="tablaAgrupadores" var="agrupador" value="#{proyectoBean.objeto.listaAgrupadores}" widgetVar="tablaWidgetAgrupadores" scrollable="true" emptyMessage="No se encontraron regsitros">
+                                <p:column headerText="Nombre">
+                                    <h:outputText value="#{agrupador.nombre}"/>
+                                </p:column>
+                                <p:column headerText="Descripción">
+                                    <h:outputText value="#{agrupador.descripcion})"/>
+                                </p:column>
+                                <p:column headerText="Fecha Hora">
+                                    <h:outputText value="#{agrupador.fechaHoraCrea}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+                            </p:dataTable>
+                        </p:panel>
 
                         <f:facet name="footer">
                             <p:row>
@@ -221,136 +227,158 @@
                                 </p:column>
                             </p:row>
                         </f:facet>
-
-                    </p:panelGrid>
-                </h:form>
+                    </h:form>
+                </p:scrollPanel>
             </p:dialog>
 
-            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
-                <h:form id="frmCrear">
-                    <p:panelGrid id="panelCrear">
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmCrear">
+                        <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;">
+                            <p:panelGrid id="panelProyecto" style="width:100%;margin:10px 0px;">
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Proveedor" for="proveedor"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:selectOneMenu id="proveedor" label="Proveedor" value="#{proyectoBean.objeto.proveedor}" converter="proveedorConverterProyecto" effect="fold" editable="fase" style="width:400px;">  
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                            <f:selectItems value="#{proyectoBean.listaProveedores}" var="proveedor" itemValue="#{proveedor}" itemLabel="#{proveedor.nombreComercial}" itemDescription="#{proveedor.razonSocial}"/>
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Contrato" for="contrato"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:selectOneMenu id="contrato" label="Contrato" value="#{proyectoBean.objeto.contrato}" converter="contratoConverterProyecto" effect="fold" editable="true" style="width:400px;">  
+                                            <f:selectItem itemLabel=" -- NINGUNO -- " itemValue="#{null}" noSelectionOption="true"/>
+                                            <f:selectItems value="#{proyectoBean.listaContratos}" var="contrato" itemValue="#{contrato}" itemLabel="#{contrato.numero} - #{contrato.tipoContrato}" itemDescription="#{contrato.objeto}"/>
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                </p:row>
 
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Proveedor" for="proveedor"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:selectOneMenu id="proveedor" label="Proveedor" value="#{proyectoBean.objeto.proveedor}" converter="proveedorConverterProyecto" effect="fold" editable="fase" style="width:400px;">  
-                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                    <f:selectItems value="#{proyectoBean.listaProveedores}" var="proveedor" itemValue="#{proveedor}" itemLabel="#{proveedor.nombreComercial}" itemDescription="#{proveedor.razonSocial}"/>
-                                </p:selectOneMenu>
-                            </p:column>                            
-                        </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Area" for="area"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:selectOneMenu id="area" label="Area" value="#{proyectoBean.objeto.area}" converter="areaConverterProyecto" effect="fold" editable="fase" style="width:400px;" required="true">  
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                            <f:selectItems value="#{proyectoBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Responsable" for="responsable"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:selectOneMenu id="responsable" label="Responsable" value="#{proyectoBean.objeto.persona}" converter="personaConverterProyecto" effect="fold" editable="fase" style="width:400px;" required="true">  
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                            <f:selectItems value="#{proyectoBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
+                                        </p:selectOneMenu>
+                                    </p:column>                            
+                                </p:row>
 
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Area" for="area"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:selectOneMenu id="area" label="Area" value="#{proyectoBean.objeto.area}" converter="areaConverterProyecto" effect="fold" editable="fase" style="width:400px;" required="true">  
-                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                    <f:selectItems value="#{proyectoBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
-                                </p:selectOneMenu>
-                            </p:column>                            
-                        </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Nombre" for="nombre" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:inputText id="nombre" label="Nombre" value="#{proyectoBean.objeto.nombre}" size="30" maxlength="32" required="true">
+                                        </p:inputText>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Avance"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{proyectoBean.objeto.avance}%" />
+                                    </p:column>
+                                </p:row>
 
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Responsable" for="responsable"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:selectOneMenu id="responsable" label="Responsable" value="#{proyectoBean.objeto.persona}" converter="personaConverterProyecto" effect="fold" editable="fase" style="width:400px;" required="true">  
-                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                    <f:selectItems value="#{proyectoBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
-                                </p:selectOneMenu>
-                            </p:column>                            
-                        </p:row>
+                                <p:row>                            
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Descripcion" for="descripcion"/>
+                                    </p:column>
+                                    <p:column colspan="3">
+                                        <p:inputTextarea id="descripcion" label="Descripción" value="#{proyectoBean.objeto.descripcion}" cols="100" maxlength="2048"/>
+                                    </p:column>
+                                </p:row>
 
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Contrato" for="contrato"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:selectOneMenu id="contrato" label="Contrato" value="#{proyectoBean.objeto.contrato}" converter="contratoConverterProyecto" effect="fold" editable="true" style="width:400px;">  
-                                    <f:selectItem itemLabel=" -- NINGUNO -- " itemValue="#{null}" noSelectionOption="true"/>
-                                    <f:selectItems value="#{proyectoBean.listaContratos}" var="contrato" itemValue="#{contrato}" itemLabel="#{contrato.numero} - #{contrato.tipoContrato}" itemDescription="#{contrato.objeto}"/>
-                                </p:selectOneMenu>
-                            </p:column>
-                        </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:calendar id="fechaInicio" label="Fecha Inicio" navigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
+                                        </p:calendar>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha Fin" for="fechaFin"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:calendar id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaFin}" size="7" maxlength="10">
+                                        </p:calendar>
+                                    </p:column>
+                                </p:row>
 
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Nombre" for="nombre" />
-                            </p:column>
-                            <p:column>
-                                <p:inputText id="nombre" label="Nombre" value="#{proyectoBean.objeto.nombre}" size="30" maxlength="32" required="true">
-                                </p:inputText>
-                            </p:column>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Avance"/>
-                            </p:column>
-                            <p:column>
-                                <p:outputLabel value="#{proyectoBean.objeto.avance}%" />
-                            </p:column>
-                        </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha Inicio Real" for="fechaInicioReal"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:calendar id="fechaInicioReal" label="Fecha Inicio Real" navigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaInicioReal}" size="7" maxlength="10">
+                                        </p:calendar>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha Fin Real" for="fechaFinReal"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:calendar id="fechaFinReal" label="Fecha Fin Real" navigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaFinReal}" size="7" maxlength="10">
+                                        </p:calendar>
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>
+                        </p:panel>
 
-                        <p:row>                            
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Descripcion" for="descripcion"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:inputTextarea id="descripcion" label="Descripción" value="#{proyectoBean.objeto.descripcion}" cols="100" maxlength="2048"/>
-                            </p:column>
-                        </p:row>
+                        <p:panel id="pAgrupadores" header="Carpetas" style="margin-bottom:10px;">
+                            <p:toolbar>
+                                <f:facet name="left" >
+                                    <p:commandButton rendered="#{proyectoBean.accionAdicional2}" title="Crear Carpeta" actionListener="#{proyectoBean.adicionarAgrupadorCreacion()}" icon="ui-icon-document" immediate="true"/>
+                                </f:facet>
+                                <f:facet name="right">
 
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
-                            </p:column>
-                            <p:column>
-                                <p:calendar id="fechaInicio" label="Fecha Inicio" navigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
-                                </p:calendar>
-                            </p:column>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Fecha Fin" for="fechaFin"/>
-                            </p:column>
-                            <p:column>
-                                <p:calendar id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaFin}" size="7" maxlength="10">
-                                </p:calendar>
-                            </p:column>
-                        </p:row>
-
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Fecha Inicio Real" for="fechaInicioReal"/>
-                            </p:column>
-                            <p:column>
-                                <p:calendar id="fechaInicioReal" label="Fecha Inicio Real" navigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaInicioReal}" size="7" maxlength="10">
-                                </p:calendar>
-                            </p:column>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Fecha Fin Real" for="fechaFinReal"/>
-                            </p:column>
-                            <p:column>
-                                <p:calendar id="fechaFinReal" label="Fecha Fin Real" navigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaFinReal}" size="7" maxlength="10">
-                                </p:calendar>
-                            </p:column>
-                        </p:row>
-
-                        <f:facet name="footer">
-                            <p:row>
-                                <p:column colspan="4" style="text-align: center">
-                                    <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                        <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
-                                        <p:remoteCommand name="guardarRemote" action ="#{proyectoBean.guardar}" update="panelCrear"/>
-                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
-                                    </h:panelGroup>
+                                </f:facet>
+                            </p:toolbar>
+                            <p:dataTable id="tablaAgrupadores" var="agrupador" value="#{proyectoBean.listaAgrupadores}" widgetVar="tablaWidgetAgrupadores" scrollable="true" emptyMessage="No se encontraron regsitros">
+                                <p:column headerText="Nombre">
+                                    <h:outputText value="#{agrupador.nombre}"/>
                                 </p:column>
-                            </p:row>
-                        </f:facet>
+                                <p:column headerText="Descripción">
+                                    <h:outputText value="#{agrupador.descripcion})"/>
+                                </p:column>
+                                <p:column headerText="Acciones" style="text-align: center;">
+                                    <p:commandButton rendered="#{proyectoBean.accionBorrar}" title="Borrar" action="#{proyectoBean.retirarAgrupadorCreacion(agrupador.idInsertar)}" icon="ui-icon-trash" immediate="true">
+                                        <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                                    </p:commandButton>
+                                </p:column>
+                            </p:dataTable>
+                        </p:panel>
 
-                    </p:panelGrid>
-                </h:form>
+                        <p:panelGrid  style="width:100%;margin:10px 0px">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center;">
+                                            <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
+                                            <p:remoteCommand name="guardarRemote" action ="#{proyectoBean.guardar}" update="panelCrear"/>
+                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+
+                    </h:form>
+                </p:scrollPanel>
             </p:dialog>
 
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
@@ -480,6 +508,45 @@
 
                     </p:panelGrid>
                 </h:form>
+            </p:dialog>
+
+            <p:dialog header="Crear Agrupador"  widgetVar="dialogoCrearAgrupador" appendTo="@(body)" modal="true" width="60%" dynamic="true">
+                <p:scrollPanel mode="native" style="height:205px">
+                    <h:form id="frmCrearAgrupador">
+                        <p:panelGrid id="panelCrearAgrupador" style="width:100%; margin:10px 0px;" >
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Nombre" for="nombre" />
+                                </p:column>
+                                <p:column colspan="3">
+                                    <p:inputText id="nombre" label="Nombre" value="#{proyectoBean.agrupador.nombre}" size="64" maxlength="64" required="true" requiredMessage="Nombre : Este campo es obligatorio." >
+                                    </p:inputText>
+                                </p:column>
+                            </p:row>
+                            <p:row>                            
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Descripcion" for="descripcion"/>
+                                </p:column>
+                                <p:column colspan="3">
+                                    <p:inputTextarea id="descripcion" label="Descripción" value="#{proyectoBean.agrupador.descripcion}" cols="100" maxlength="2048"/>
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                        <p:panelGrid style="width:100%; margin:10px 0px;">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column colspan="4" style="text-align: center;">
+                                        <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                            <p:remoteCommand name="guardarAgrupadorRemote" action="#{proyectoBean.guardarAgrupadorCreacion()}"  />
+                                            <p:commandButton value="Guardar" type="button" onclick="guardarAgrupadorRemote()" validateClient="true"/>
+                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrearAgrupador').hide()" immediate="true" style="margin-left: 5px;"/>                                           
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel> 
             </p:dialog>
         </center>
     </ui:define>

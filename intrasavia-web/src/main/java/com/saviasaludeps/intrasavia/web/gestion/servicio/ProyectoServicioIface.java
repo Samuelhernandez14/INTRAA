@@ -4,7 +4,9 @@
  */
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.web.gestion.bean.ProyectoBean;
+import java.util.List;
 
 /**
  *
@@ -19,5 +21,7 @@ public interface ProyectoServicioIface {
      * @param bean 
      */
     void cargaInial(ProyectoBean bean);
+    
+    List<Persona> consultarPersonasPorNombre(int empresaId, Integer areaId, String nombre);
     
 }

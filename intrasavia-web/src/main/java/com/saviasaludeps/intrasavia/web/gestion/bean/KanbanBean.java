@@ -42,11 +42,11 @@ import org.primefaces.model.DefaultDashboardModel;
 @ManagedBean
 @ViewScoped
 public class KanbanBean extends Url {
-    
+
     private static final int COLUMNAS = 5;
     private static final int MAX_CHAR_TITULO = 36;
     private static final int MAX_CHAR_DESCRIPCION = 54;
-    private static final int MAX_CHAR_RESPONSABLE = 23;    
+    private static final int MAX_CHAR_RESPONSABLE = 23;
     private static final int MAX_CHAR_PROYECTO = 36;
 
     private KanbanServicioIface vendedorServicio;
@@ -61,6 +61,8 @@ public class KanbanBean extends Url {
     private List<Persona> listaPersonas;
     private HashMap<Integer, Persona> hashPersonas;
     private Boolean cambioColumna = false;
+    private int tipoBusquedaAgrupacion;
+    
 
     public KanbanBean() {
         this.objeto = new Tarea();
@@ -81,8 +83,8 @@ public class KanbanBean extends Url {
     @PostConstruct
     public void postConstruct() {
         getKanbanServicio().cargaInicial(this);
-
         listar();
+
     }
 
     public Tarea getObjeto() {
@@ -154,17 +156,16 @@ public class KanbanBean extends Url {
             crearLog(getObjeto().toString());
             switch (getAccion()) {
                 case Url.ACCION_GUARDAR:
-                    RequestContext.getCurrentInstance().update("frmKanban");
+                    regenerarKanban();
                 case Url.ACCION_MODIFICAR:
-                    listar();
-                    refrescarKanban();
+                    regenerarKanban();
                 case Url.ACCION_BORRAR:
-
                     break;
                 case Url.ACCION_LISTAR:
                     break;
+                default:
+                    break;
             }
-
         }
         generarMensajes();
     }
@@ -199,7 +200,6 @@ public class KanbanBean extends Url {
         super.setAccion(Url.ACCION_MODIFICAR);
         getKanbanServicio().Accion(this);
         procesoFinal();
-
     }
 
     public void handleClose(CloseEvent event) {
@@ -207,17 +207,15 @@ public class KanbanBean extends Url {
     }
 
     public void refrescarKanban() {
-        FacesContext.getCurrentInstance().getPartialViewContext().getRenderIds().add("frmKanban:kanban:kanbanTareas");
-        FacesContext context = FacesContext.getCurrentInstance();
-        Application application = context.getApplication();
-        ViewHandler viewHandler = application.getViewHandler();
-        UIViewRoot viewRoot = viewHandler.createView(context, context.getViewRoot().getViewId());
-        context.setViewRoot(viewRoot);
-        context.renderResponse(); 
+        try {
+            RequestContext.getCurrentInstance().update("frmKanban:kanban:kanbanTareas");
+        } catch (Exception ex) {
+            return;
+        }
     }
 
     public void handleToggle(ToggleEvent event) {
-        
+
     }
 
     public DashboardModel getModel() {
@@ -235,6 +233,11 @@ public class KanbanBean extends Url {
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
         getKanbanServicio().Accion(this);
+        construirKanban();
+        procesoFinal();
+    }
+
+    public void construirKanban() {
         int index = 0;
         FacesContext fc = FacesContext.getCurrentInstance();
         Application application = fc.getApplication();
@@ -244,143 +247,150 @@ public class KanbanBean extends Url {
                 "org.primefaces.component.DashboardRenderer");
         dashboard.setId("dashboard");
 
-        DashboardModel model = new DefaultDashboardModel();
+        model = new DefaultDashboardModel();
         for (int i = 0; i < COLUMNAS; i++) {
             DefaultDashboardColumn column = new DefaultDashboardColumn();
             column.setStyleClass("col" + i);
-
             model.addColumn(column);
         }
+        
         dashboard.setModel(model);
+        if (this.getRegistros() != null) {
+            for (Tarea tarea : this.getRegistros()) {
+                Panel panel = (Panel) application.createComponent(fc, "org.primefaces.component.Panel", "org.primefaces.component.PanelRenderer");
+                panel.setId("id" + tarea.getId().toString());
+                int longitudTitulo = (tarea.getNombre().length() < MAX_CHAR_TITULO) ? tarea.getNombre().length() : MAX_CHAR_TITULO;
+                panel.setHeader(tarea.getNombre().substring(0, longitudTitulo));
+                panel.setToggleable(true);
+                panel.setStyleClass("kanban_tarea");
 
-        for (Tarea tarea : this.getRegistros()) {
-            Panel panel = (Panel) application.createComponent(fc, "org.primefaces.component.Panel", "org.primefaces.component.PanelRenderer");
-            panel.setId("id" + tarea.getId().toString());
-            int longitudTitulo = (tarea.getNombre().length() < MAX_CHAR_TITULO) ? tarea.getNombre().length() : MAX_CHAR_TITULO;
-            panel.setHeader(tarea.getNombre().substring(0, longitudTitulo));
-            panel.setToggleable(true);
-            panel.setStyleClass("kanban_tarea");
-
-            //Cambiar clase si tiene fecha fin y ya expiró
-            if (tarea.getFechaFin() != null && (tarea.getEstado() != 3 || tarea.getEstado() != 4)) {
-                if (tarea.getFechaFin().before(new Date())) {
-                    panel.setStyleClass("kanban_tarea kanban_rojo");
+                //Cambiar clase si tiene fecha fin y ya expiró
+                if (tarea.getFechaFin() != null && (tarea.getEstado() == 0 || tarea.getEstado() == 1)) {
+                    if (tarea.getFechaFin().before(new Date())) {
+                        panel.setStyleClass("kanban_tarea kanban_rojo");
+                    }
+                    if (DateUtils.isSameDay(tarea.getFechaFin(), new Date())) {
+                        panel.setStyleClass("kanban_tarea kanban_amarillo");
+                    }
                 }
-                if (DateUtils.isSameDay(tarea.getFechaFin(), new Date())) {
-                    panel.setStyleClass("kanban_tarea kanban_amarillo");
+
+                DashboardColumn columna;
+                //TODO : SWITCH ESTADO 
+                switch (tarea.getEstado()) {
+                    case 0: //Pendiente
+                        columna = model.getColumn(0);
+                        break;
+                    case 1: //En ejecución
+                        columna = model.getColumn(1);
+                        break;
+                    case 2: //Suspendida
+                        columna = model.getColumn(2);
+                        panel.setCollapsed(false);
+                        break;
+                    case 3: //Finalizada
+                        columna = model.getColumn(3);
+                        panel.setCollapsed(false);
+                        break;
+                    case 4:  //Canscelada
+                        columna = model.getColumn(4);
+                        panel.setCollapsed(false);
+                        break;
+                    default:
+                        columna = model.getColumn(0);
+                        break;
                 }
+
+                //Agregar panel del dashboard
+                dashboard.getChildren().add(panel);
+
+                //Descripción tarea
+                columna.addWidget(panel.getId());
+                HtmlOutputText descripcion = new HtmlOutputText();
+                int longitudDescripcion = (tarea.getDescripcion().length() < MAX_CHAR_DESCRIPCION) ? tarea.getDescripcion().length() : MAX_CHAR_DESCRIPCION;
+                descripcion.setValue(tarea.getDescripcion().substring(0, longitudDescripcion) + "...");
+
+                //Responsable
+                HtmlOutputText responsable = new HtmlOutputText();
+                int longitudResponsable = (tarea.getPersona().getNombreCompleto().length() < MAX_CHAR_RESPONSABLE) ? tarea.getPersona().getNombreCompleto().length() : MAX_CHAR_RESPONSABLE;
+                responsable.setValue(tarea.getPersona().getNombreCompleto().substring(0, longitudResponsable) + "...");
+                responsable.setStyleClass("kanban_responsable");
+
+                //Proyecto
+                HtmlOutputText proyecto = new HtmlOutputText();
+                int longitudProyecto = (tarea.getProyecto().getNombre().length() < MAX_CHAR_PROYECTO) ? tarea.getProyecto().getNombre().length() : MAX_CHAR_PROYECTO;
+                proyecto.setValue(tarea.getProyecto().getNombre().substring(0, longitudProyecto));
+                proyecto.setStyleClass("kanban_proyecto");
+                
+                //Carpeta
+                HtmlOutputText carpeta = new HtmlOutputText();
+                int longitudCarpeta = (tarea.getAgrupador().getNombre().length() < MAX_CHAR_PROYECTO) ? tarea.getAgrupador().getNombre().length() : MAX_CHAR_PROYECTO;
+                carpeta.setValue(tarea.getAgrupador().getNombre().substring(0, longitudCarpeta));
+                carpeta.setStyleClass("kanban_carpeta");
+
+                //Avance
+                HtmlOutputText avance = new HtmlOutputText();
+                avance.setValue(tarea.getAvance() + "%");
+                avance.setStyleClass("kanban_avance");
+
+                //Icono avance
+                HtmlOutputText iconoAvance = new HtmlOutputText();
+                iconoAvance.setValue("");
+                iconoAvance.setStyleClass("ui-button-icon-left ui-icon ui-c ui-icon-clock fl");
+
+                //Fecha de vencimiento
+                HtmlOutputText fechaVencimiento = new HtmlOutputText();
+                if (tarea.getFechaFin() != null) {
+                    fechaVencimiento.setValue("Vence: " + tarea.getFechaFin());
+                } else {
+                    fechaVencimiento.setValue("Vence sin definir");
+                }
+                fechaVencimiento.setStyleClass("kanban_fecha_vencimiento");
+
+                //Botón ver
+                CommandButton btnVer = new CommandButton();
+                btnVer.setIcon("ui-icon-search");
+                btnVer.setTitle("Ver");
+                btnVer.setRendered(isAccionVer());
+                btnVer.setStyleClass("kanban_boton_ver");
+                MethodExpression methodExpressionVer = fc
+                        .getApplication()
+                        .getExpressionFactory()
+                        .createMethodExpression(fc.getELContext(),
+                                "#{kanbanBean.ver(" + tarea.getId() + ")}", null,
+                                new Class[]{KanbanServicioIface.class});
+                btnVer.addActionListener(new MethodExpressionActionListener(
+                        methodExpressionVer));
+
+                //Botón editar (gestionar)
+                CommandButton btnEditar = new CommandButton();
+                btnEditar.setIcon("ui-icon-wrench");
+                btnEditar.setTitle("Gestionar");
+                btnEditar.setRendered(isAccionVer());
+                btnEditar.setStyleClass("kanban_boton_ver");
+
+                MethodExpression methodExpressionEditar = fc
+                        .getApplication()
+                        .getExpressionFactory()
+                        .createMethodExpression(fc.getELContext(),
+                                "#{kanbanBean.editar(" + tarea.getId() + ")}", null,
+                                new Class[]{KanbanServicioIface.class});
+
+                btnEditar.addActionListener(new MethodExpressionActionListener(
+                        methodExpressionEditar));
+
+                panel.getChildren().add(descripcion);
+                panel.getChildren().add(responsable);
+                panel.getChildren().add(proyecto);                
+                panel.getChildren().add(carpeta);
+                panel.getChildren().add(avance);
+                panel.getChildren().add(iconoAvance);
+                panel.getChildren().add(fechaVencimiento);
+                panel.getChildren().add(btnVer);
+                panel.getChildren().add(btnEditar);
+
+                index++;
             }
-
-            DashboardColumn columna;
-            //TODO : SWITCH ESTADO 
-            switch (tarea.getEstado()) {
-                case 0: //Pendiente
-                    columna = model.getColumn(0);
-                    break;
-                case 1: //En ejecución
-                    columna = model.getColumn(1);
-                    break;
-                case 2: //Suspendida
-                    columna = model.getColumn(2);
-                    panel.setCollapsed(true);
-                    break;
-                case 3: //Finalizada
-                    columna = model.getColumn(3);
-                    panel.setCollapsed(true);
-                    break;
-                case 4:  //Canscelada
-                    columna = model.getColumn(4);
-                    panel.setCollapsed(true);
-                    break;
-                default:
-                    columna = model.getColumn(0);
-                    break;
-            }
-
-            //Agregar panel del dashboard
-            dashboard.getChildren().add(panel);
-
-            //Descripción tarea
-            columna.addWidget(panel.getId());
-            HtmlOutputText descripcion = new HtmlOutputText();
-            int longitudDescripcion = (tarea.getDescripcion().length() < MAX_CHAR_DESCRIPCION) ? tarea.getDescripcion().length() : MAX_CHAR_DESCRIPCION;
-            descripcion.setValue(tarea.getDescripcion().substring(0, longitudDescripcion) + "...");
-
-            //Responsable
-            HtmlOutputText responsable = new HtmlOutputText();
-            int longitudResponsable = (tarea.getPersona().getNombreCompleto().length() < MAX_CHAR_RESPONSABLE) ? tarea.getPersona().getNombreCompleto().length() : MAX_CHAR_RESPONSABLE;
-            responsable.setValue(tarea.getPersona().getNombreCompleto().substring(0, longitudResponsable) + "...");
-            responsable.setStyleClass("kanban_responsable");
-            
-            //Proyecto
-            HtmlOutputText proyecto = new HtmlOutputText();
-            int longitudProyecto = (tarea.getProyecto().getNombre().length() < MAX_CHAR_PROYECTO) ? tarea.getProyecto().getNombre().length() : MAX_CHAR_PROYECTO;
-            proyecto.setValue(tarea.getProyecto().getNombre().substring(0,longitudProyecto)+"...");
-            proyecto.setStyleClass("kanban_proyecto");
-
-            //Avance
-            HtmlOutputText avance = new HtmlOutputText();
-            avance.setValue(tarea.getAvance() + "%");
-            avance.setStyleClass("kanban_avance");
-
-            //Icono avance
-            HtmlOutputText iconoAvance = new HtmlOutputText();
-            iconoAvance.setValue("");
-            iconoAvance.setStyleClass("ui-button-icon-left ui-icon ui-c ui-icon-clock fl");
-
-            //Fecha de vencimiento
-            HtmlOutputText fechaVencimiento = new HtmlOutputText();
-            if (tarea.getFechaFin() != null) {
-                fechaVencimiento.setValue("Vence: " + tarea.getFechaFin());
-            } else {
-                fechaVencimiento.setValue("Vence sin definir");
-            }
-            fechaVencimiento.setStyleClass("kanban_fecha_vencimiento");
-
-            //Botón ver
-            CommandButton btnVer = new CommandButton();
-            btnVer.setIcon("ui-icon-search");
-            btnVer.setTitle("Ver");
-            btnVer.setRendered(isAccionVer());
-            btnVer.setStyleClass("kanban_boton_ver");
-            MethodExpression methodExpressionVer = fc
-                    .getApplication()
-                    .getExpressionFactory()
-                    .createMethodExpression(fc.getELContext(),
-                            "#{kanbanBean.ver(" + tarea.getId() + ")}", null,
-                            new Class[]{KanbanServicioIface.class});
-            btnVer.addActionListener(new MethodExpressionActionListener(
-                    methodExpressionVer));
-
-            //Botón editar (gestionar)
-            CommandButton btnEditar = new CommandButton();
-            btnEditar.setIcon("ui-icon-wrench");
-            btnEditar.setTitle("Gestionar");
-            btnEditar.setRendered(isAccionVer());
-            btnEditar.setStyleClass("kanban_boton_ver");
-
-            MethodExpression methodExpressionEditar = fc
-                    .getApplication()
-                    .getExpressionFactory()
-                    .createMethodExpression(fc.getELContext(),
-                            "#{kanbanBean.editar(" + tarea.getId() + ")}", null,
-                            new Class[]{KanbanServicioIface.class});
-
-            btnEditar.addActionListener(new MethodExpressionActionListener(
-                    methodExpressionEditar));
-
-            panel.getChildren().add(descripcion);
-            panel.getChildren().add(responsable);            
-            panel.getChildren().add(proyecto);
-            panel.getChildren().add(avance);
-            panel.getChildren().add(iconoAvance);
-            panel.getChildren().add(fechaVencimiento);
-            panel.getChildren().add(btnVer);
-            panel.getChildren().add(btnEditar);
-
-            index++;
         }
-        procesoFinal();
     }
 
     public void ver(int _id) {
@@ -431,15 +441,23 @@ public class KanbanBean extends Url {
         procesoFinal();
     }
 
-    public void cargarAgrupaciones() {
+    public void cargarAgrupaciones(int tipoBusqueda) {
+        this.setTipoBusquedaAgrupacion(tipoBusqueda);
         getKanbanServicio().consultarAgrupacionesPorProyecto(this);
-        generarMensajes();
+        super.setAccion(Url.ACCION_LISTAR);
+        getKanbanServicio().Accion(this);
+        this.dashboard=null;
+        construirKanban();
+        procesoFinal();
     }
 
-    public List<Persona> autoCompletarPersona(String txtInput) {
-        getKanbanServicio().consultarPersonasPorNombre(this, txtInput);
-        generarMensajes();
+    public List<Persona> autoCompletarPersona(String nombre) {
+        this.setListaPersonas(getKanbanServicio().consultarPersonasPorNombre(getConexion().getEmpresa().getId(), nombre));
         return this.listaPersonas;
+    }
+    
+    public void listarPorProyecto() {
+        
     }
 
     public Dashboard getDashboard() {
@@ -468,6 +486,24 @@ public class KanbanBean extends Url {
 
     public boolean isAccionVer() {
         return getModulo().getPrivilegios().contains(String.valueOf(ACCION_VER));
+    }
+
+    public int getTipoBusquedaAgrupacion() {
+        return tipoBusquedaAgrupacion;
+    }
+
+    public void setTipoBusquedaAgrupacion(int tipoBusquedaAgrupacion) {
+        this.tipoBusquedaAgrupacion = tipoBusquedaAgrupacion;
+    }
+    
+    public void regenerarKanban() {
+        FacesContext.getCurrentInstance().getPartialViewContext().getRenderIds().add("frmKanban:kanban:kanbanTareas");
+        FacesContext context = FacesContext.getCurrentInstance();
+        Application application = context.getApplication();
+        ViewHandler viewHandler = application.getViewHandler();
+        UIViewRoot viewRoot = viewHandler.createView(context, context.getViewRoot().getViewId());
+        context.setViewRoot(viewRoot);
+        context.renderResponse();
     }
 
 }

@@ -78,12 +78,14 @@ public interface ProyectoRemoto {
     Proyecto eliminar(int id) throws Exception;
     
     /**
-     * Consultar todos los Proyectos por empresa y usuario si lo tiene
-     * @param empresaId
-     * @param usuarioId
+     * Consultar todos los Proyectos por empresa y persona si lo tiene
+     * @param empresaId (Obligatorio)
+     * @param areaId (Opcional) área asignada a los proyectos
+     * @param personaId (Opcional) persona asignada a los proyectos
+     * @param nombre (opcional) Like del nombre
      * @return
      * @throws Exception 
      */
-    List<Proyecto> consultarTodos(int empresaId, Integer usuarioId) throws Exception;
+    List<Proyecto> consultarTodos(int empresaId, Integer areaId, Integer personaId, String nombre) throws Exception;
     
 }

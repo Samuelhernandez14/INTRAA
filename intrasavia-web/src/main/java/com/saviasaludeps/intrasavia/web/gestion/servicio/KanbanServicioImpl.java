@@ -2,6 +2,7 @@ package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
+import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.negocio.gestion.AgrupadorRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
@@ -12,25 +13,25 @@ import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 
 import com.saviasaludeps.intrasavia.web.gestion.bean.KanbanBean;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.util.Map;
 
 public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIface {
 
     private TareaRemoto getTareaRemoto() throws Exception {
         return (TareaRemoto) RemotoEJB.getEJBRemoto("TareaServicio", TareaRemoto.class.getName());
     }
-    
+
     private AgrupadorRemoto getAgrupadorRemoto() throws Exception {
         return (AgrupadorRemoto) RemotoEJB.getEJBRemoto("AgrupadorServicio", AgrupadorRemoto.class.getName());
     }
-    
+
     private PersonaRemoto getPersonaRemoto() throws Exception {
         return (PersonaRemoto) RemotoEJB.getEJBRemoto("PersonaServicio", PersonaRemoto.class.getName());
     }
-    
+
     private ProyectoRemoto getProyectoRemoto() throws Exception {
         return (ProyectoRemoto) RemotoEJB.getEJBRemoto("ProyectoServicio", ProyectoRemoto.class.getName());
     }
@@ -47,7 +48,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                     break;
                 case Url.ACCION_CREAR:
                     crear(bean);
-                     break;
+                    break;
                 case Url.ACCION_GUARDAR:
                     guardar(bean);
                     break;
@@ -55,13 +56,12 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                     editar(bean);
                     break;
                 case Url.ACCION_MODIFICAR:
-                    if (bean.getCambioColumna())
-                    {
+                    if (bean.getCambioColumna()) {
                         modificar(bean);
                     } else {
                         gestionar(bean);
                     }
-                    
+
                     break;
                 case Url.ACCION_BORRAR:
                     break;
@@ -79,7 +79,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             System.err.println("Sesion inactiva");
         }
     }
-    
+
     private void cargas(KanbanBean bean) {
         try {
             switch (bean.getAccion()) {
@@ -101,18 +101,40 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
     }
 
     private void listar(KanbanBean bean) {
-        try {           
-            //bean.getParamConsulta().setCantidadRegistros(getTareaRemoto().consultarCantidadLista(bean.getParamConsulta(), false));
+        try {
             bean.getParamConsulta().setPrimerRegistro(0);
             bean.getParamConsulta().setRegistrosPagina(10000);
             bean.getParamConsulta().setOrden("fechaFin");
             bean.getParamConsulta().setAscendente(true);
-            bean.setRegistros(getTareaRemoto().consultarLista(bean.getParamConsulta(), false));
+            Map<String, Object> filtros = new HashMap<String, Object>();
+            
+            if (!bean.isAccionAdicional1()) {
+                Persona objPersona = bean.getConexion().getUsuario().getPersona();
+                bean.getParamConsulta().setParametroConsulta2((objPersona == null) ? 0 : objPersona.getId());
+                //Área a cargo
+                Area objAreaCargo = bean.getConexion().getAreaCargo();
+                bean.getParamConsulta().setParametroConsulta3((objAreaCargo == null) ? 0 : objAreaCargo.getId());
+            }
+
+            bean.getParamConsulta().setFiltros(filtros);
+            if (bean.getObjeto() != null) {
+                if (bean.getObjeto().getProyecto() != null) {
+                    if (bean.getObjeto().getProyecto().getId() != null) {
+                        bean.getParamConsulta().getFiltros().put("proyecto.id", bean.getObjeto().getProyecto().getId());
+                    }
+                }
+                if (bean.getObjeto().getAgrupador() != null) {
+                    if (bean.getObjeto().getAgrupador().getId() != null) {
+                        bean.getParamConsulta().getFiltros().put("agrupador.id", bean.getObjeto().getAgrupador().getId());
+                    }
+                }
+            }
+            bean.setRegistros(getTareaRemoto().consultarLista(bean.getParamConsulta()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void ver(KanbanBean bean) {
         try {
             bean.setObjeto(getTareaRemoto().consultar(bean.getObjeto().getId()));
@@ -120,7 +142,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void crear(KanbanBean bean) {
         try {
             bean.setObjeto(new Tarea());
@@ -128,9 +150,10 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void guardar(KanbanBean bean) {
         try {
+            bean.setListaPersonas(consultarPersonasPorNombre(bean.getConexion().getEmpresa().getId(), bean.getObjeto().getPersona().getNombreCompleto()));
             bean.auditoriaGuardar(bean.getObjeto());
             getTareaRemoto().insertar(bean.getObjeto());
             bean.addMensaje("Se creó un registro de manera exitosa");
@@ -139,23 +162,26 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void editar(KanbanBean bean) {
         try {
             bean.setObjeto(getTareaRemoto().consultar(bean.getObjeto().getId()));
             //Setear listado con persona actual
-            consultarPersonasPorNombre(bean, bean.getObjeto().getPersona().getNombreCompleto());
+            bean.setListaPersonas(consultarPersonasPorNombre(bean.getConexion().getEmpresa().getId(), bean.getObjeto().getPersona().getNombreCompleto()));
 
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
-    
-   private void modificar(KanbanBean bean) {
+
+    private void modificar(KanbanBean bean) {
         try {
             int estado = bean.getObjeto().getEstado();
             bean.setObjeto(getTareaRemoto().consultar(bean.getObjeto().getId()));
             bean.getObjeto().setEstado(estado);
+            if (estado == 3) {
+                bean.getObjeto().setAvance(100);
+            }
             bean.auditoriaModificar(bean.getObjeto());
             getTareaRemoto().actualizar(bean.getObjeto());
             bean.addMensaje("Se actualizó el estado de la tarea");
@@ -163,7 +189,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             bean.addError(e.getMessage());
         }
     }
-   
+
     private void gestionar(KanbanBean bean) {
         try {
             bean.auditoriaModificar(bean.getObjeto());
@@ -179,52 +205,50 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
         try {
             //CARGAR PROYECTOS
             HashMap<Integer, Proyecto> hashProyectos = new HashMap();
-            List<Proyecto> listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), null);
+            Integer areaId = null;
+            Integer personaId = null;
+            if (!bean.isAccionAdicional1()) {
+                if (bean.getConexion().getAreaCargo() != null) {
+                    areaId = bean.getConexion().getAreaCargo().getId();
+                }
+                if (bean.getConexion().getPersona() == null) {
+                    personaId = 0;
+                } else {
+                    personaId = bean.getConexion().getPersona().getId();
+                }
+            }
+            List<Proyecto> listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), areaId, personaId, null);
             for (Proyecto proveedor : listaProyectos) {
                 hashProyectos.put(proveedor.getId(), proveedor);
             }
             bean.setListaProyectos(listaProyectos);
             bean.setHashProyectos(hashProyectos);
         } catch (Exception ex) {
-            
+
         }
     }
-    
+
     @Override
     public void consultarAgrupacionesPorProyecto(KanbanBean bean) {
         try {
             bean.setListaAgrupadores(getAgrupadorRemoto().consultarTodos(bean.getObjeto().getProyecto().getId(), null));
-            
+
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
-
     }
 
-   @Override
-    public void consultarPersonasPorNombre(KanbanBean bean, String nombre) {
-        if (nombre.isEmpty() || nombre == null) {
-            bean.addMensaje("Debes escribir el nombre del asignado");
-            return;
-        }
+    @Override
+    public List<Persona> consultarPersonasPorNombre(int empresaId, String nombre) {
         List<Persona> listaPersonas;
-        HashMap<Integer, Persona> hashPersonas = new HashMap();
-          try {
-            listaPersonas = getPersonaRemoto().consultarPorNombre(bean.getConexion().getEmpresa().getId(),nombre);
-            for (Persona persona : listaPersonas) {
-                hashPersonas.put(persona.getId(), persona);
-            }
-
-            bean.setListaPersonas(listaPersonas);
-            bean.setHashPersonas(hashPersonas);
-            if (bean.getListaPersonas().isEmpty()) {
-                bean.addMensaje("No se encontró ningún resultado");
-           }
+        try {
+            listaPersonas = getPersonaRemoto().consultarLista(empresaId, null, null, nombre);
         } catch (Exception ex) {
-            
+            listaPersonas = new ArrayList();
         }
+        return listaPersonas;
     }
-
-
+    
+    
 
 }
