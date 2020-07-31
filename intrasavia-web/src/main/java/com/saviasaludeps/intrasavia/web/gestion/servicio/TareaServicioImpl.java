@@ -93,12 +93,10 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
         try {
             if (!bean.isAccionAdicional1()) {
                 Persona objPersona = bean.getConexion().getUsuario().getPersona();
-                if (objPersona == null) {
-                    bean.getParamConsulta().setParametroConsulta2((objPersona == null) ? 0 : objPersona.getId());
-                    //Área a cargo
-                    Area objAreaCargo = bean.getConexion().getAreaCargo();
-                    bean.getParamConsulta().setParametroConsulta3((objAreaCargo == null) ? 0 : objAreaCargo.getId());
-                }
+                bean.getParamConsulta().setParametroConsulta2((objPersona == null) ? 0 : objPersona.getId());
+                //Área a cargo
+                Area objAreaCargo = bean.getConexion().getAreaCargo();
+                bean.getParamConsulta().setParametroConsulta3((objAreaCargo == null) ? 0 : objAreaCargo.getId());
             }
             bean.getParamConsulta().setCantidadRegistros(getTareaRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistros(getTareaRemoto().consultarLista(bean.getParamConsulta()));

@@ -55,19 +55,20 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                 }
             }
             if (paramConsulta.getParametroConsulta2() != null) {
-                strQuery += "AND (t.personasId.id = :persona_id "
-                        + "OR t.gpAgrupadoresId.gpProyectosId.personasId.id = :persona_proyecto_id) ";
-            }
-            if (paramConsulta.getParametroConsulta3() != null) {
-                strQuery += "AND (t.personasId.id = :persona_id "
-                        + "OR t.gpAgrupadoresId.gpProyectosId.personasId.id = :persona_proyecto_id "
-                        + "OR t.gpAgrupadoresId.gpProyectosId.areasId.id = :area_proyecto_id) ";
+                if (paramConsulta.getParametroConsulta3() != null) {
+                    strQuery += "AND (t.personasId.id = :persona_id "
+                            + "OR t.gpAgrupadoresId.gpProyectosId.personasId.id = :persona_proyecto_id "
+                            + "OR t.gpAgrupadoresId.gpProyectosId.areasId.id = :area_proyecto_id) ";
+                } else {
+                    strQuery += "AND (t.personasId.id = :persona_id "
+                            + "OR t.gpAgrupadoresId.gpProyectosId.personasId.id = :persona_proyecto_id) ";
+                }
             }
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "proyecto.id":
-                            strQuery += "AND t.proyectosId.id = " + e.getValue() + " ";
+                            strQuery += "AND t.gpAgrupadoresId.gpProyectosId.id = " + e.getValue() + " ";
                             break;
                         case "persona.id":
                             strQuery += "AND t.personasId.id = " + e.getValue() + " ";
@@ -134,19 +135,20 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                 }
             }
             if (paramConsulta.getParametroConsulta2() != null) {
-                strQuery += "AND (t.personasId.id = :persona_id "
-                        + "OR t.gpAgrupadoresId.gpProyectosId.personasId.id = :persona_proyecto_id) ";
-            }
-            if (paramConsulta.getParametroConsulta3() != null) {
-                strQuery += "AND (t.personasId.id = :persona_id "
-                        + "OR t.gpAgrupadoresId.gpProyectosId.personasId.id = :persona_proyecto_id "
-                        + "OR t.gpAgrupadoresId.gpProyectosId.areasId.id = :area_proyecto_id) ";
+                if (paramConsulta.getParametroConsulta3() != null) {
+                    strQuery += "AND (t.personasId.id = :persona_id "
+                            + "OR t.gpAgrupadoresId.gpProyectosId.personasId.id = :persona_proyecto_id "
+                            + "OR t.gpAgrupadoresId.gpProyectosId.areasId.id = :area_proyecto_id) ";
+                } else {
+                    strQuery += "AND (t.personasId.id = :persona_id "
+                            + "OR t.gpAgrupadoresId.gpProyectosId.personasId.id = :persona_proyecto_id) ";
+                }
             }
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "proyecto.id":
-                            // strQuery += "AND t.proyectosId.id = " + e.getValue() + " ";
+                            strQuery += "AND t.gpAgrupadoresId.gpProyectosId.id = " + e.getValue() + " ";
                             break;
                         case "persona.id":
                             strQuery += "AND t.personasId.id = " + e.getValue() + " ";
