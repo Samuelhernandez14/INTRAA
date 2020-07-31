@@ -436,10 +436,9 @@ public class KanbanBean extends Url {
         generarMensajes();
     }
 
-    public List<Persona> autoCompletarPersona(String txtInput) {
-        getKanbanServicio().consultarPersonasPorNombre(this, txtInput);
-        generarMensajes();
-        return this.listaPersonas;
+    public List<Persona> autoCompletarPersona(String nombre) {
+        return getKanbanServicio().consultarPersonasPorNombre(getConexion().getEmpresa().getId(), nombre);
+
     }
 
     public Dashboard getDashboard() {

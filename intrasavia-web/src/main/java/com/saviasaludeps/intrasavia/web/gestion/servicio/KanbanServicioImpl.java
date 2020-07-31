@@ -12,6 +12,7 @@ import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 
 import com.saviasaludeps.intrasavia.web.gestion.bean.KanbanBean;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
@@ -20,15 +21,15 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
     private TareaRemoto getTareaRemoto() throws Exception {
         return (TareaRemoto) RemotoEJB.getEJBRemoto("TareaServicio", TareaRemoto.class.getName());
     }
-    
+
     private AgrupadorRemoto getAgrupadorRemoto() throws Exception {
         return (AgrupadorRemoto) RemotoEJB.getEJBRemoto("AgrupadorServicio", AgrupadorRemoto.class.getName());
     }
-    
+
     private PersonaRemoto getPersonaRemoto() throws Exception {
         return (PersonaRemoto) RemotoEJB.getEJBRemoto("PersonaServicio", PersonaRemoto.class.getName());
     }
-    
+
     private ProyectoRemoto getProyectoRemoto() throws Exception {
         return (ProyectoRemoto) RemotoEJB.getEJBRemoto("ProyectoServicio", ProyectoRemoto.class.getName());
     }
@@ -45,7 +46,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                     break;
                 case Url.ACCION_CREAR:
                     crear(bean);
-                     break;
+                    break;
                 case Url.ACCION_GUARDAR:
                     guardar(bean);
                     break;
@@ -53,13 +54,12 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                     editar(bean);
                     break;
                 case Url.ACCION_MODIFICAR:
-                    if (bean.getCambioColumna())
-                    {
+                    if (bean.getCambioColumna()) {
                         modificar(bean);
                     } else {
                         gestionar(bean);
                     }
-                    
+
                     break;
                 case Url.ACCION_BORRAR:
                     break;
@@ -77,7 +77,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             System.err.println("Sesion inactiva");
         }
     }
-    
+
     private void cargas(KanbanBean bean) {
         try {
             switch (bean.getAccion()) {
@@ -110,7 +110,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
 //            bean.addError(e.getMessage());
 //        }
     }
-    
+
     private void ver(KanbanBean bean) {
         try {
             bean.setObjeto(getTareaRemoto().consultar(bean.getObjeto().getId()));
@@ -118,7 +118,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void crear(KanbanBean bean) {
         try {
             bean.setObjeto(new Tarea());
@@ -126,7 +126,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void guardar(KanbanBean bean) {
         try {
             bean.auditoriaGuardar(bean.getObjeto());
@@ -137,19 +137,19 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void editar(KanbanBean bean) {
         try {
             bean.setObjeto(getTareaRemoto().consultar(bean.getObjeto().getId()));
             //Setear listado con persona actual
-            consultarPersonasPorNombre(bean, bean.getObjeto().getPersona().getNombreCompleto());
+            //consultarPersonasPorNombre(bean, bean.getObjeto().getPersona().getNombreCompleto());
 
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
-    
-   private void modificar(KanbanBean bean) {
+
+    private void modificar(KanbanBean bean) {
         try {
             int estado = bean.getObjeto().getEstado();
             bean.setObjeto(getTareaRemoto().consultar(bean.getObjeto().getId()));
@@ -161,7 +161,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             bean.addError(e.getMessage());
         }
     }
-   
+
     private void gestionar(KanbanBean bean) {
         try {
             bean.auditoriaModificar(bean.getObjeto());
@@ -187,42 +187,27 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
 //            
 //        }
     }
-    
+
     @Override
     public void consultarAgrupacionesPorProyecto(KanbanBean bean) {
         try {
             bean.setListaAgrupadores(getAgrupadorRemoto().consultarTodos(bean.getObjeto().getProyecto().getId(), null));
-            
+
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
 
     }
 
-   @Override
-    public void consultarPersonasPorNombre(KanbanBean bean, String nombre) {
-//        if (nombre.isEmpty() || nombre == null) {
-//            bean.addMensaje("Debes escribir el nombre del asignado");
-//            return;
-//        }
-//        List<Persona> listaPersonas;
-//        HashMap<Integer, Persona> hashPersonas = new HashMap();
-//          try {
-//            listaPersonas = getPersonaRemoto().consultarPorNombre(bean.getConexion().getEmpresa().getId(),nombre);
-//            for (Persona persona : listaPersonas) {
-//                hashPersonas.put(persona.getId(), persona);
-//            }
-//
-//            bean.setListaPersonas(listaPersonas);
-//            bean.setHashPersonas(hashPersonas);
-//            if (bean.getListaPersonas().isEmpty()) {
-//                bean.addMensaje("No se encontró ningún resultado");
-//           }
-//        } catch (Exception ex) {
-//            
-//        }
+    @Override
+    public List<Persona> consultarPersonasPorNombre(int empresaId, String nombre) {
+        List<Persona> listaPersonas;
+        try {
+            listaPersonas = getPersonaRemoto().consultarLista(empresaId, null, null, nombre);
+        } catch (Exception ex) {
+            listaPersonas = new ArrayList();
+        }
+        return listaPersonas;
     }
-
-
 
 }

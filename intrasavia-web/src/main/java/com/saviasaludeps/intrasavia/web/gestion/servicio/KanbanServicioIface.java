@@ -4,7 +4,9 @@
  */
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.web.gestion.bean.KanbanBean;
+import java.util.List;
 
 public interface KanbanServicioIface {
     
@@ -16,7 +18,7 @@ public interface KanbanServicioIface {
      */
     void cargaInicial(KanbanBean bean);
 
-    void consultarPersonasPorNombre(KanbanBean bean, String nombre);
+    List<Persona> consultarPersonasPorNombre(int empresaId, String nombre);
     
     void consultarAgrupacionesPorProyecto(KanbanBean bean);  
     
