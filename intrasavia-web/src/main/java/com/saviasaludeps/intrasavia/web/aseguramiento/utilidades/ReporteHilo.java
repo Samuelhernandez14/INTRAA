@@ -289,7 +289,7 @@ public class ReporteHilo extends Thread {
                 //consultamos el afiliado
                afiliado = getAfiliadoRemoto().consultar(reg.getContratoAfiliado());
                 //consultamos el registro de novedad a actualizar
-                novedad = getNovedadAfiliadoRemoto().consultarPorReporteNovedad(afiliado.getId(),reg.getCodigoNovedad());
+                novedad = getNovedadAfiliadoRemoto().consultarPorReporteNovedad(afiliado.getId(),reg.getFechaHoraCrea(),reg.getCodigoNovedad());
             } catch (Exception ex) {
                 if (afiliado == null) {
                     Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[actualizarEstadoNovedadesReporteNS] Error Consultando afiliado con idAfiliado " + reg.getContratoAfiliado(), ex);
@@ -301,7 +301,7 @@ public class ReporteHilo extends Thread {
             if (novedad != null) {
                 // actualizamos la novedad
                 try {
-                    novedad.setFechaMarcacion(reg.getFechaHoraCrea());
+                    novedad.setFechaMarcacion(reporte.getFechaHoraCrea());
                     novedad.setMaeEstadoNovedad(ESTADO_NOVEDAD_REPORTADO);
                     // ponemos los campos de auditoria, tomados del objeto de Reporte
                     novedad.setUsuarioModifica(reporte.getUsuarioCrea());

@@ -27,6 +27,7 @@ import java.util.Map;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
+import org.hibernate.Session;
 
 @Stateless
 @Remote(NovedadAfiliadoRemoto.class)
@@ -204,7 +205,39 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
     @Override
     public void actualizar(AsegRegistroNovedad obj) throws java.lang.Exception {
         try {
-            getEntityManager().merge(castNegocioEntidad(obj));
+            //getEntityManager().merge(castNegocioEntidad(obj));
+            AsegRegistroNovedades regn = castNegocioEntidad(obj);
+            Session session = getEntityManager().unwrap(Session.class);
+            String strQuery = "UPDATE AsegRegistroNovedades a SET ";
+            strQuery += " a.idAfiliado = :idAfiliado ,";
+            strQuery += " a.valorAnterior = :valorAnterior ,";
+            strQuery += " a.valorNuevo = :valorNuevo ,";
+            strQuery += " a.fechaMarcacion = :fechaMarcacion ,";
+            strQuery += " a.maeEstadoNovedad = :maeEstadoNovedad ,";
+            strQuery += " a.observacion = :observacion ,";
+            strQuery += " a.sincronizado = :sincronizado ,";
+            strQuery += " a.usuarioCrea = :usuarioCrea ,";
+            strQuery += " a.fechaHoraCrea = :fechaHoraCrea ,";
+            strQuery += " a.terminalCrea = :terminalCrea ,";
+            strQuery += " a.usuarioModifica = :usuarioModifica ,";
+            strQuery += " a.fechaHoraModifica = :fechaHoraModifica ,";
+            strQuery += " a.terminalModifica = :terminalModifica ";
+            //campos objetos
+            if (regn.getRadicadoNovedadesId()!= null) {
+                strQuery += ", a.radicadoNovedadesId.id = " + regn.getRadicadoNovedadesId().getId() + " ";
+            }
+            if (regn.getAsegMaNovedadesId() != null) {
+                strQuery += ", a.asegMaNovedadesId.id = " + regn.getAsegMaNovedadesId().getId() + " ";
+            }
+            if (regn.getAsegReporteNovedadesId()!= null) {
+                strQuery += ", a.asegReporteNovedadesId.id = " + regn.getAsegReporteNovedadesId().getId() + " ";
+            }
+            
+            strQuery += " WHERE a.id = :id ";
+            org.hibernate.Query query = session.createQuery(strQuery);
+            query.setProperties(regn);
+            query.executeUpdate();
+            
         } catch (NoResultException e) {
 
         } catch (Exception e) {
@@ -381,15 +414,15 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
     }
     
     @Override
-    public AsegRegistroNovedad consultarPorReporteNovedad(int idAfiliado, String codigoNovedad) throws java.lang.Exception {
+    public AsegRegistroNovedad consultarPorReporteNovedad(int idAfiliado, Date fechaHoraCrea, String codigoNovedad) throws java.lang.Exception {
         AsegRegistroNovedad novedadResult = null;
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
         try {
             String strQuery = "FROM AsegRegistroNovedades p "
                     + " WHERE p.fechaMarcacion IS NULL "
-                    + " AND p.idAfiliado = " + idAfiliado
                     + " AND p.asegReporteNovedadesId.asegAfiliadosId.id = " + idAfiliado
-                    + " AND p.asegReporteNovedadesId.codigoNovedad = '" + codigoNovedad + "' ";
+                    + " AND p.asegReporteNovedadesId.codigoNovedad = '" + codigoNovedad + "' "
+                    + " AND p.asegReporteNovedadesId.fechaHoraCrea = '" + sdf.format(fechaHoraCrea) + "' ";
             
                     /*+ " AND p.maeEstadoNovedad = '" + estado + "' " -- Se elimina porque el valor no esta siendo usado en PDN - no esta configurado el maestro y hay datos diferentes en Pruebas */
                     

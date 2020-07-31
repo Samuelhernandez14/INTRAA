@@ -35,5 +35,5 @@ public interface NovedadAfiliadoRemoto {
     
     AsegRegistroNovedad consultar(int idAfiliado, String estado, String codigoNovedad) throws Exception;
     
-    AsegRegistroNovedad consultarPorReporteNovedad(int idAfiliado, String codigoNovedad) throws Exception;
+    AsegRegistroNovedad consultarPorReporteNovedad(int idAfiliado, Date fechaHoraCrea, String codigoNovedad) throws Exception;
 }
