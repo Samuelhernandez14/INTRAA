@@ -1,0 +1,410 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+
+    <ui:define name="bodyJR">
+        <center>
+            <h:form id="frmKanban" class="form_kanban">
+                <p:toolbar class="kanban_toolbar">
+                    <f:facet name="left" >
+                        <span class="kanban_titulo_modulo" title="#{kanbanBean.modulo.descripcion}">#{kanbanBean.modulo.nombre}</span>
+
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{kanbanBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{kanbanBean.refrescarKanban()}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{kanbanBean.accionCrear}" title="Crear" actionListener="#{kanbanBean.crear()}" icon="ui-icon-document"/>
+                    </f:facet>
+                </p:toolbar>
+                <div class="ui-g cont_kanban">
+                    <p:panel class="col-titulo" >
+                        <p:outputLabel value="Pendiente" class="kanban_titulo" />
+                    </p:panel>
+                    <p:panel class="col-titulo" >
+                        <p:outputLabel value="En ejecución" class="kanban_titulo" />
+                    </p:panel>
+                    <p:panel class="col-titulo" >
+                        <p:outputLabel value="Suspendida" class="kanban_titulo" />
+                    </p:panel>
+                    <p:panel class="col-titulo" >
+                        <p:outputLabel value="Finalizada" class="kanban_titulo" />
+                    </p:panel>
+                    <p:panel class="col-titulo" >
+                        <p:outputLabel value="Cancelada" class="kanban_titulo" />
+                    </p:panel>
+                </div>
+                <h:form id="kanban">
+                    <p:dashboard id="kanbanTareas"
+                                 binding="#{kanbanBean.dashboard}">
+                        <p:ajax event="reorder" listener="#{kanbanBean.handleReorder}" />
+                    </p:dashboard>
+
+
+                    <div style="clear:both" />
+                </h:form>
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                    <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
+                </p:confirmDialog>
+            </h:form>
+
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
+                <h:form id="frmVer">
+                    <p:panelGrid id="panelVer">
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Agrupador"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:outputLabel value="#{kanbanBean.objeto.agrupador.nombre}" title="#{kanbanBean.objeto.agrupador.nombre}" />
+                            </p:column>                            
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Agrupador Hijo"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:outputLabel value="#{kanbanBean.objeto.agrupadorHijo.nombre}" title="#{kanbanBean.objeto.agrupadorHijo.nombre}" />
+                            </p:column>                            
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Asignado"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:outputLabel value="#{kanbanBean.objeto.persona.nombreCompleto}" title="#{kanbanBean.objeto.persona.documento}" />
+                            </p:column>                            
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nombre" />
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{kanbanBean.objeto.nombre}" />
+                            </p:column>
+                            <p:column style="text-align: center;" styleClass="ui-widget-header">
+                                <p:outputLabel value="Recurrencia" />
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{kanbanBean.objeto.recurrenciaStr}" />
+                            </p:column>
+                        </p:row>
+
+                        <p:row>                            
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Descripcion" />
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:outputLabel value="#{kanbanBean.objeto.descripcion}" />
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Estado"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{kanbanBean.objeto.estadoStr}" />
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Avance" />
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{kanbanBean.objeto.avance}%" />
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Inicio" />
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{kanbanBean.objeto.fechaInicio}" >
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </p:outputLabel>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Fin" />
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{kanbanBean.objeto.fechaFin}" >
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </p:outputLabel>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Inicio Real" />
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{kanbanBean.objeto.fechaInicioReal}" >
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </p:outputLabel>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Fin Real" />
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{kanbanBean.objeto.fechaFinReal}" >
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </p:outputLabel>
+                            </p:column>
+                        </p:row>
+
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                        <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
+                                    </h:panelGroup>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
+                <h:form id="frmCrear">
+                    <p:panelGrid id="panelCrear">
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Proyecto-Proceso" for="proyecto"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectOneMenu id="proyecto" label="Proyecto-Proceso" value="#{kanbanBean.objeto.proyecto}" converter="kanbanConverterTarea" effect="fold" editable="fase" required="true" style="width:400px;">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{kanbanBean.listaProyectos}" var="proyecto" itemValue="#{proyecto}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
+                                    <p:ajax listener="#{kanbanBean.cargarAgrupaciones}" update="carpetaCreacion" />
+                                </p:selectOneMenu>
+                            </p:column>                            
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Carpeta" for="carpetaCreacion"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectOneMenu id="carpetaCreacion" label="Carpeta" value="#{kanbanBean.objeto.agrupador}" converter="agrupadorConverterKanban"  effect="fold" editable="fase" required="true" style="width:400px;" rendered="true" requiredMessage="Carpeta : Este campo es obligatorio." >  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{kanbanBean.listaAgrupadores}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
+                                </p:selectOneMenu>
+                            </p:column>                            
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Asignado" for="asignado"/>
+                            </p:column>
+                            <p:column colspan="3">
+
+                                <p:autoComplete 
+                                    id="asignado"
+                                    placeholder="--"
+                                    itemValue="#{persona}" value="#{kanbanBean.objeto.persona}"
+                                    var="persona" dropdown="true" 
+                                    itemLabel="#{persona.nombreCompleto}" 
+                                    converter="personaConverterKanban"
+                                    minQueryLength="3" class="w60" 
+                                    completeMethod="#{kanbanBean.autoCompletarPersona}" 
+                                    queryDelay="1000" >
+                                </p:autoComplete>
+                            </p:column>                            
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nombre" for="nombre" />
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:inputText id="nombre" label="Nombre" value="#{kanbanBean.objeto.nombre}" size="64" maxlength="64" required="true">
+                                </p:inputText>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Recurrencia" for="recurrencia"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectOneRadio id="recurrencia" label="Recurrencia" value="#{kanbanBean.objeto.recurrencia}" required="true">
+                                    <f:selectItem itemLabel="Unica" itemValue="0" />
+                                    <f:selectItem itemLabel="Diaria" itemValue="1" />
+                                    <f:selectItem itemLabel="Semanal" itemValue="2" />
+                                    <f:selectItem itemLabel="Mensual" itemValue="3" />
+                                    <f:selectItem itemLabel="Anual" itemValue="4" />
+                                </p:selectOneRadio>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>                            
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Descripcion" for="descripcion"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:inputTextarea id="descripcion" label="Descripción" value="#{kanbanBean.objeto.descripcion}" cols="100" maxlength="2048"/>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Estado" for="estado"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneRadio id="estado" label="Estado" value="#{kanbanBean.objeto.estado}" required="true">
+                                    <f:selectItem itemLabel="Por Iniciar" itemValue="0" />
+                                    <f:selectItem itemLabel="En Proceso" itemValue="1" />
+                                    <f:selectItem itemLabel="Suspendido" itemValue="2" />
+                                    <f:selectItem itemLabel="Finalizado" itemValue="3" />
+                                    <f:selectItem itemLabel="Anulado" itemValue="4" />
+                                </p:selectOneRadio>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Avance" for="avance"/>
+                            </p:column>
+                            <p:column>
+                                <p:inputNumber id="avance" label="Avance" value="#{kanbanBean.objeto.avance}" minValue="0" maxValue="100" decimalPlaces="0" symbol="%" symbolPosition="s" emptyValue="sign" required="true">  
+                                </p:inputNumber>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="fechaInicio" label="Fecha Inicio" navigator="true" pattern="yyyy-MM-dd"  value="#{kanbanBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
+                                </p:calendar>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Fin" for="fechaFin"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{kanbanBean.objeto.fechaFin}" size="7" maxlength="10">
+                                </p:calendar>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Inicio Real" for="fechaInicioReal"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="fechaInicioReal" label="Fecha Inicio Real" navigator="true" pattern="yyyy-MM-dd"  value="#{kanbanBean.objeto.fechaInicioReal}" size="7" maxlength="10">
+                                </p:calendar>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Fin Real" for="fechaFinReal"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="fechaFinReal" label="Fecha Fin Real" navigator="true" pattern="yyyy-MM-dd"  value="#{kanbanBean.objeto.fechaFinReal}" size="7" maxlength="10">
+                                </p:calendar>
+                            </p:column>
+                        </p:row>
+
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                        <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
+                                        <p:remoteCommand name="guardarRemote" action ="#{kanbanBean.guardar}" update="panelCrear"/>
+                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                    </h:panelGroup>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
+                <h:form id="frmEditar">
+                    <p:panelGrid id="panelEditar">
+                        <h:inputHidden id="id" value="#{kanbanBean.objeto.id}" />
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Asignado" for="asignado"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:autoComplete 
+                                    id="asignado"
+                                    placeholder="--"
+                                    itemValue="#{persona}" value="#{kanbanBean.objeto.persona}"
+                                    var="persona" dropdown="true" 
+                                    itemLabel="#{persona.nombreCompleto}" 
+                                    converter="personaConverterKanban"
+                                    minQueryLength="3" class="w60" 
+                                    completeMethod="#{kanbanBean.autoCompletarPersona}" 
+                                    queryDelay="1000" >
+                                </p:autoComplete>
+
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Estado" for="estado"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneRadio id="estado" label="Estado" value="#{kanbanBean.objeto.estado}" required="true">
+                                    <f:selectItem itemLabel="Pendiente" itemValue="0" />
+                                    <f:selectItem itemLabel="En Ejecución" itemValue="1" />
+                                    <f:selectItem itemLabel="Suspendida" itemValue="2" />
+                                    <f:selectItem itemLabel="Finalizada" itemValue="3" />
+                                    <f:selectItem itemLabel="Cancelada" itemValue="4" />
+                                </p:selectOneRadio>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Avance" for="avance"/>
+                            </p:column>
+                            <p:column>
+                                <p:inputNumber id="avance" label="Avance" value="#{kanbanBean.objeto.avance}" minValue="0" maxValue="100" decimalPlaces="0" symbol="%" symbolPosition="s" emptyValue="sign" required="true">  
+                                </p:inputNumber>
+                            </p:column>
+                        </p:row>
+
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Inicio Real" for="fechaInicioReal"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="fechaInicioReal" label="Fecha Inicio Real" navigator="true" pattern="yyyy-MM-dd"  value="#{kanbanBean.objeto.fechaInicioReal}" size="7" maxlength="10">
+                                </p:calendar>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Fin Real" for="fechaFinReal"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="fechaFinReal" label="Fecha Fin Real" navigator="true" pattern="yyyy-MM-dd"  value="#{kanbanBean.objeto.fechaFinReal}" size="7" maxlength="10">
+                                </p:calendar>
+                            </p:column>
+                        </p:row>
+
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                        <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
+                                        <p:remoteCommand name="modificarRemote" action="#{kanbanBean.modificar}" update="panelEditar" />
+                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                    </h:panelGroup>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+        </center>
+    </ui:define>
+</ui:composition>

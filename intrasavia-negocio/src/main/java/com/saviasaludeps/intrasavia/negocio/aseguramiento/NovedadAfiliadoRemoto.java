@@ -33,5 +33,7 @@ public interface NovedadAfiliadoRemoto {
      */
     List<AsegRadicadoNovedad> consultarPorAfiliado(int id)throws Exception;
     
-    AsegRegistroNovedad consultar(int idAfiliado, int estado, Date fecha, String codigoNovedad) throws Exception;
+    AsegRegistroNovedad consultar(int idAfiliado, String estado, String codigoNovedad) throws Exception;
+    
+    AsegRegistroNovedad consultarPorReporteNovedad(int idAfiliado, String codigoNovedad) throws Exception;
 }

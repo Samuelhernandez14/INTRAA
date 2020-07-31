@@ -14,80 +14,89 @@ import java.util.List;
  * @author rpalacic
  */
 public interface PersonaRemoto {
-    
+
 //    /**
 //     * Método para consultar todos los registros
 //     * @return 
 //     * @throws java.lang.Exception 
 //     */
 //    List<Persona> consultarTodos() throws Exception;
-    
     /**
      * Consulta de cantidad de registros en una lista
+     *
      * @param paramConsulta
      * @return
-     * @throws Exception 
+     * @throws Exception
      */
     int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception;
-    
+
     /**
      * Consultar lista de registros
+     *
      * @param paramConsulta
      * @return
-     * @throws Exception 
+     * @throws Exception
      */
     List<Persona> consultarLista(ParamConsulta paramConsulta) throws Exception;
-    
+
     /**
      * Método para consultar un registro por ID
+     *
      * @param id
      * @return (Personas) cargado
      * @throws java.lang.Exception
      */
     Persona consultar(int id) throws Exception;
-    
+
     /**
      * Método para crear una nuevo registro
+     *
      * @param obj (Personas)
      * @return (int) id del registro generado
      * @throws java.lang.Exception
      */
     int insertar(Persona obj) throws Exception;
-    
+
     /**
      * Método para actualizar la información de un registro
+     *
      * @param obj (Personas)
      * @throws java.lang.Exception
      */
     void actualizar(Persona obj) throws Exception;
-    
+
     /**
      * Método para eliminar un registro
+     *
      * @param id
      * @return (Personas) La persistencia del objeto eliminado
      * @throws java.lang.Exception
      */
     Persona eliminar(int id) throws Exception;
-    
+
     /**
      * Consultar todas las Personas
+     *
      * @param empresaId
      * @return
-     * @throws Exception 
+     * @throws Exception
      */
     List<Persona> consultarTodas(int empresaId) throws Exception;
-    
+
     /**
-     * Método pára consultar personas de manera segmentrada dependiedo de las 
+     * Método pára consultar personas de manera segmentrada dependiedo de las
      * variables ingresadas.
+     *
      * @param empresaId (Obligatorio) Id de la empresa
-     * @param areaId (Opcional) Id del área para restringir la consulta a las personas del área.
+     * @param areaId (Opcional) Id del área para restringir la consulta a las
+     * personas del área.
      * @param proyectoId (Opcional) Id del proyecto para restringir la consulta
-     * @param nombre (Opcional) segmento del nombre y/o apellido para consulta LIKE
+     * @param nombre (Opcional) segmento del nombre y/o apellido para consulta
+     * LIKE
      * @return Retirna lista de personas encontradas
-     * @throws java.lang.Exception 
+     * @throws java.lang.Exception
      */
     List<Persona> consultarLista(int empresaId, Integer areaId, Integer proyectoId, String nombre) throws Exception;
 //    List<Persona> consultarPorNombre(ParamConsulta parametroConsulta) throws Exception;
-    
+
 }

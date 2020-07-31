@@ -350,6 +350,33 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
         }
         return listResult;
     }
+    
+//    @Override
+//    public List<Persona> consultarPorNombre(int empresaId, String nombre) throws Exception {
+//        List<Persona> listResult = new ArrayList();
+//        if (nombre.isEmpty()|| nombre==null)
+//            return listResult;
+//        try {
+//            String strQuery = "FROM Personas p "
+//                    + "WHERE p.empresasId.id = :empresaid "                   
+//                    + "AND p.nombreCompleto LIKE :palabra "
+//                    + "ORDER BY p.nombreCompleto ASC";
+//            List<Personas> list = getEntityManager().createQuery(strQuery)
+//                    .setParameter("empresaid", empresaId)
+//                    .setParameter("palabra", "%" + nombre + "%")
+//                    .getResultList();
+//            for (Personas per : list) {
+//                listResult.add(castEntidadNegocio(per));
+//            }
+//        } catch (NoResultException e) {
+//            listResult = new ArrayList();
+//        } catch (Exception e) {
+//            Exception(CONSULTAR_TODOS, e);
+//        } finally {
+//            cerrarEntityManager();
+//        }
+//        return listResult;
+//    } 	
 
     public static Persona castEntidadNegocio(Personas per) {
         Persona obj = new Persona();

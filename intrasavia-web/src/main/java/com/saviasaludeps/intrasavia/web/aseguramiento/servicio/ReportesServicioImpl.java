@@ -15,14 +15,12 @@ import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.List;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.ReporteRemoto;
-import com.saviasaludeps.intrasavia.web.aseguramiento.utilidades.CargaMasivaHilo;
+import com.saviasaludeps.intrasavia.web.aseguramiento.utilidades.ReporteHilo;
 import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
-import java.io.*;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.OutputStream;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -125,47 +123,32 @@ public class ReportesServicioImpl extends AccionesBO implements ReportesServicio
             SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
             Date fecha = new Date();
             PropApl propiedades = new PropApl();
-            CargaMasivaHilo cargaMasivaHilo;
+            ReporteHilo reporteHilo;
             String ruta;
             ruta = propiedades.get(PropApl.RUTA_ASEGURAMIENTO_REPORTES);
             // validamos si el archivo cargado es correcto
-            String mensaje = "";//validarArchivo(bean);
-            mensaje = validarFechasValidas(bean);
-            if (mensaje.trim().equals("")) {
                 // actualizamos valores del objeto a guardar
                 // el id de radicado es autoincremental, por eso no se asigna valor. El tipo se seleccionó en la lista de la pantalla
                 bean.getObjeto().setRuta(ruta);
-                // obtenemos la extensión del archivo, y el nombre separado
-                indiceExtension = 0;
-                extension = ".txt";
-                nombre = "ejemplo_"+sdf.toString();
+                //generamos la auditoria para el objeto nuevo
+                bean.auditoriaGuardar(bean.getObjeto());
+                //adicionamos la fecha hora crea, similar al a fecha hora inicio
+                bean.getObjeto().setFechaHoraInicio(bean.getObjeto().getFechaHoraCrea());
                 // generamos el nombre de archivo
-                bean.getObjeto().setArchivo(nombre + "_" + sdf.format(fecha) + extension);
-                // guardamos el estado
+                bean.getObjeto().setArchivo(obtenerNombreArchivo(bean));
                 //2020-07-17 jyperez los registros, iniciaran en el estado Procesando, debido a que automáticamente quedan
                 // trabajando sobre un hilo
                 bean.getObjeto().setEstado(ReportesBean.ESTADO_EN_PROCESO);
-                // guardamos la fecha
-                bean.getObjeto().setFechaHoraInicio(fecha);
-                //guardamos el archivo en la ruta
-                //generarArchivo(bean);  ESTA FUNCIONALIDAD PENDIENTE DE REVISAR. EL ARCHIVO SE GUARDA EN EL HILO
-                //generamos la auditoria para el objeto nuevo
-                bean.auditoriaGuardar(bean.getObjeto());
-                //generamos la auditoria para el objeto modificado
-                //bean.auditoriaModificar(bean.getObjeto());
-                //guardamos el registro en asegCarga
+                //guardamos el registro en asegInforme
                 id = getReporteRemoto().insertar(bean.getObjeto());
                 bean.getObjeto().setId(id);
                 bean.addMensaje("El reporte " + bean.getObjeto().getArchivo() + " se cargó con exito, con número de radicado " + bean.getObjeto().getId());
                 // aca se llama al proceso que ejecutará el hilo
                 if (id != 0) {
-                    //cargaMasivaHilo = new CargaMasivaHilo(bean.getObjeto().getTipo(), bean.getObjeto());
-                    //cargaMasivaHilo.start();
+                    reporteHilo = new ReporteHilo(bean.getObjeto().getTipo(), bean.getObjeto());
+                    reporteHilo.start();
                     //el procesamiento del archivo se realiza en el hilo, y se actualiza solo.
                 }
-            } else {
-                bean.addError(mensaje);
-            }
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -289,5 +272,32 @@ public class ReportesServicioImpl extends AccionesBO implements ReportesServicio
             }
         }
         return mensaje;
+    }
+
+    private String obtenerNombreArchivo(ReportesBean bean) {
+        String archivo = "archivoPrueba";
+        SimpleDateFormat sdf = new SimpleDateFormat("ddMMyyyy");
+        SimpleDateFormat sdf1 = new SimpleDateFormat("yyyyMMddHHmmss");
+        switch(bean.getObjeto().getTipo() ) {
+            case ReportesBean.TIPO_ARCHIVO_AFILIADOS_NUEVOS:
+                archivo = "MSEPSS40"+ sdf.format(bean.getObjeto().getFechaHoraCrea()) + ".txt";// pendiente agregarle algo mas al reporte porque se puede sobreescribir si generan dos el mismo dia
+            break;
+            case ReportesBean.TIPO_ARCHIVO_NOVEDADES:
+                archivo = "NSEPSS40"+ sdf.format(bean.getObjeto().getFechaHoraCrea()) + ".txt";// pendiente agregarle algo mas al reporte porque se puede sobreescribir si generan dos el mismo dia
+            break;
+            case ReportesBean.TIPO_ARCHIVO_TRASLADOS:
+                archivo = "NSEPSS40"+ sdf.format(bean.getObjeto().getFechaHoraCrea()) + ".txt";// pendiente agregarle algo mas al reporte porque se puede sobreescribir si generan dos el mismo dia
+            break;
+            case ReportesBean.TIPO_ARCHIVO_PORTABILIDAD:
+                archivo = "Portabilidad_"+ sdf1.format(bean.getObjeto().getFechaHoraCrea()) + "_" + bean.getObjeto().getId() + ".txt";
+            break;
+            case ReportesBean.TIPO_ARCHIVO_DIGITACION_USUARIOS:
+                archivo = "Digitacion_Novedades_"+ sdf1.format(bean.getObjeto().getFechaHoraCrea()) + "_" + bean.getObjeto().getId() + ".txt";
+            break;
+            case ReportesBean.TIPO_ARCHIVO_ENCUESTAS_AFILIADOS:
+                archivo = "Encuestas_"+ sdf1.format(bean.getObjeto().getFechaHoraCrea()) +"_" + bean.getObjeto().getId() + ".txt";
+            break;
+        }
+        return archivo;
     }
 }

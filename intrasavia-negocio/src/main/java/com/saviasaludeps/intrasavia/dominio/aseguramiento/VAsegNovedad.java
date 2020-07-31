@@ -12,7 +12,7 @@ import java.util.Date;
  *
  * @author jyperez
  */
-public class VAsegNovedades extends Auditoria {
+public class VAsegNovedad extends Auditoria {
 
     private int id;
     private String tipoDocumento;
@@ -36,7 +36,7 @@ public class VAsegNovedades extends Auditoria {
     private String observacion;
     private Date fechaHoraNotificacion;
 
-    public VAsegNovedades() {
+    public VAsegNovedad() {
     }
 
     public int getId() {

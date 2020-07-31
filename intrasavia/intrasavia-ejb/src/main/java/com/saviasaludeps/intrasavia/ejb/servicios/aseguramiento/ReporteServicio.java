@@ -6,8 +6,12 @@
 package com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegInforme;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegMaestrosSubsidiado;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegNovedadSubsidiado;
+import com.saviasaludeps.intrasavia.ejb.entidades.VAsegMaestroSubsidiado;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegInformes;
+import com.saviasaludeps.intrasavia.ejb.entidades.VAsegNovedadesSubsidiado;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,6 +20,8 @@ import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.ReporteRemoto;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 /**
  *
@@ -272,6 +278,115 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
             cerrarEntityManager();
         }
         return cant;
+    }
+
+    @Override
+    public List<VAsegMaestrosSubsidiado> consultarReporteAfiliadosNuevosMS(Date fechaInicio, Date fechaFin) throws java.lang.Exception {
+        List<VAsegMaestrosSubsidiado> listResult = new ArrayList();
+        int i = 0;
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        try {
+            String strQuery = "FROM VAsegMaestroSubsidiado p "
+                    + "WHERE p.fechaHoraCrea >= '" + sdf.format(fechaInicio) + "' "
+                    + "AND p.fechaHoraCrea <= '" + sdf.format(fechaFin) + "' ";
+            
+            List<VAsegMaestroSubsidiado> list = getEntityManager().createQuery(strQuery).getResultList();
+            for (VAsegMaestroSubsidiado reg : list) {
+                listResult.add(castEntidadNegocioVAsegMaestroSubsidiado(reg));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    private VAsegMaestrosSubsidiado castEntidadNegocioVAsegMaestroSubsidiado(VAsegMaestroSubsidiado per) {
+        VAsegMaestrosSubsidiado obj = new VAsegMaestrosSubsidiado();
+        obj.setCodigoEps(per.getCodigoEps());
+        obj.setTipoDocumento(per.getTipoDocumento());
+        obj.setNumeroDocumento(per.getNumeroDocumento());
+        obj.setPrimerApellido(per.getPrimerApellido());
+        obj.setSegundoApellido(per.getSegundoApellido());
+        obj.setPrimerNombre(per.getPrimerNombre());
+        obj.setSegundoNombre(per.getSegundoNombre());
+        obj.setFechaNacimiento(per.getFechaNacimiento());
+        obj.setSexo(per.getSexo());
+        obj.setCodigoDepartamento(per.getCodigoDepartamento());
+        obj.setCodigoMunicipio(per.getCodigoMunicipio());
+        obj.setZona(per.getZona());
+        obj.setFechaAfiliacionEps(per.getFechaAfiliacionEps());
+        obj.setGrupoPoblacional(per.getGrupoPoblacional());
+        obj.setNivelSisben(per.getNivelSisben());
+        obj.setCodigoHabilitacionSede(per.getCodigoHabilitacionSede());
+        obj.setContratoAfiliado(per.getContratoAfiliado());
+        obj.setEstadoAfiliacion(per.getEstadoAfiliacion());
+        obj.setTipoDocumentoBdua(per.getTipoDocumentoBdua());
+        obj.setNumeroDocumentoBdua(per.getNumeroDocumentoBdua());
+        obj.setOrigenAfiliado(per.getOrigenAfiliado());
+        // auditoria
+        obj.setFechaHoraCrea(per.getFechaHoraCrea());
+        //objetos
+
+        return obj;
+    }
+    
+    @Override
+    public List<VAsegNovedadSubsidiado> consultarReporteNovedadesAfiliadoNS(Date fechaInicio, Date fechaFin) throws java.lang.Exception {
+        List<VAsegNovedadSubsidiado> listResult = new ArrayList();
+        int i = 0;
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        try {
+            String strQuery = "FROM VAsegNovedadesSubsidiado p "
+                    + "WHERE p.fechaHoraCrea >= '" + sdf.format(fechaInicio) + "' "
+                    + "AND p.fechaHoraCrea <= '" + sdf.format(fechaFin) + "' ";
+            
+            List<VAsegNovedadesSubsidiado> list = getEntityManager().createQuery(strQuery).getResultList();
+            for (VAsegNovedadesSubsidiado reg : list) {
+                listResult.add(castEntidadNegocioVAsegNovedadesSubsidiado(reg));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    private VAsegNovedadSubsidiado castEntidadNegocioVAsegNovedadesSubsidiado(VAsegNovedadesSubsidiado reg) {
+        VAsegNovedadSubsidiado obj = new VAsegNovedadSubsidiado();
+
+        obj.setCodigoEps(reg.getCodigoEps());
+        obj.setTipoDocumento(reg.getTipoDocumento());
+        obj.setNumeroDocumento(reg.getNumeroDocumento());
+        obj.setPrimerApellido(reg.getPrimerApellido());
+        obj.setSegundoApellido(reg.getSegundoApellido());
+        obj.setPrimerNombre(reg.getPrimerNombre());
+        obj.setSegundoNombre(reg.getSegundoNombre());
+        obj.setFechaNacimiento(reg.getFechaNacimiento());
+        obj.setCodigoDepartamento(reg.getCodigoDepartamento());
+        obj.setCodigoMunicipio(reg.getCodigoMunicipio());
+        obj.setCodigoNovedad(reg.getCodigoNovedad());
+        obj.setFechaNovedad(reg.getFechaNovedad());
+        obj.setValor1(reg.getValor1());
+        obj.setValor2(reg.getValor2());
+        obj.setValor3(reg.getValor3());
+        obj.setValor4(reg.getValor4());
+        obj.setValor5(reg.getValor5());
+        obj.setValor6(reg.getValor6());
+        obj.setValor7(reg.getValor7());
+        obj.setContratoAfiliado(reg.getContratoAfiliado());
+        obj.setEstadoAfiliacion(reg.getEstadoAfiliacion());
+        obj.setCausaNovedad(reg.getCausaNovedad());
+        obj.setAd(reg.getAd());
+        obj.setFechaHoraCrea(reg.getFechaHoraCrea());
+        obj.setUsuarioCrea(reg.getUsuarioCrea());
+        return obj;
     }
    
 }

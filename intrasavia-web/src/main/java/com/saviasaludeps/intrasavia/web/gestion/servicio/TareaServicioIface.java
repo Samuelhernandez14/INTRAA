@@ -28,11 +28,9 @@ public interface TareaServicioIface {
      * @param nombre 
      * @return  
      */
-    List<Persona> consultarPersonasPorNombre(int empresaId, String nombre);
-    
-    void consultarAgrupacionesPorProyecto(TareaBean bean);  
-    
-//    void consultarAgrupacionesHijo(String nombre);
 
+    List<Persona> consultarPersonasPorNombre(int empresaId, String nombre);
+ 
+    void consultarAgrupacionesPorProyecto(TareaBean bean);  
     
 }

@@ -375,6 +375,16 @@
     </managed-bean>
     
     <managed-bean>
+        <managed-bean-name>kanbanBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.gestion.bean.KanbanBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>kanbanServicio</property-name>
+            <value>#{kanbanServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
         <managed-bean-name>gestionActividadBean</managed-bean-name>
         <managed-bean-class>com.saviasaludeps.intrasavia.web.gestion.bean.GestionActividadBean</managed-bean-class>
         <managed-bean-scope>view</managed-bean-scope>

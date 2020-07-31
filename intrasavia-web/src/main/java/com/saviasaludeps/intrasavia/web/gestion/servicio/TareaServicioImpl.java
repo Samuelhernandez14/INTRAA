@@ -247,6 +247,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
 //            bean.addError(e.getMessage());
 //        }
 //    }
+    
     @Override
     public List<Persona> consultarPersonasPorNombre(int empresaId, String nombre) {
         List<Persona> listaPersonas;
