@@ -58,7 +58,7 @@
 
                     <p:column headerText="Asignado" style="text-align:center;" filterBy="#{obj.persona.id}">
                         <f:facet name="filter" >
-                            <p:autoComplete onchange="PF('tablaWidget').filter()" 
+                            <p:autoComplete 
                                             id="ddFiltroNombre"
                                             itemValue="#{persona}" value="#{persona}"
                                             var="persona" dropdown="false" 

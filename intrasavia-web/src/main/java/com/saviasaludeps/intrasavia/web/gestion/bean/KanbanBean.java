@@ -262,7 +262,7 @@ public class KanbanBean extends Url {
                 panel.setStyleClass("kanban_tarea");
 
                 //Cambiar clase si tiene fecha fin y ya expiró
-                if (tarea.getFechaFin() != null && (tarea.getEstado() != 3 || tarea.getEstado() != 4)) {
+                if (tarea.getFechaFin() != null && (tarea.getEstado() == 0 || tarea.getEstado() == 1)) {
                     if (tarea.getFechaFin().before(new Date())) {
                         panel.setStyleClass("kanban_tarea kanban_rojo");
                     }
