@@ -18,10 +18,11 @@
                             <f:selectItems value="#{kanbanBean.listaProyectos}" var="proyecto" itemValue="#{proyecto}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
                             <p:ajax listener="#{kanbanBean.cargarAgrupaciones(1)}" update="agrupadorFiltro" />
                         </p:selectOneMenu>
-                        <p:outputLabel value="Carpeta" style="float:left;"></p:outputLabel>
-                        <p:selectOneMenu id="agrupadorFiltro" onchange="PF('tablaWidget').filter()" style="width: 20%;float: left;margin-left: 12px;margin-right: 12px;">
-                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                        <p:outputLabel value="Agrupador"  style="float:left;"></p:outputLabel>
+                        <p:selectOneMenu id="agrupadorFiltro" label="Carpeta" value="#{kanbanBean.objeto.agrupador}" converter="agrupadorConverterKanban" effect="fold" editable="fase" style="width: 20%;float: left;margin-left: 12px;margin-right: 12px;">
+                            <f:selectItem itemLabel=" -- " itemValue="#{null}" />
                             <f:selectItems value="#{kanbanBean.listaAgrupadores}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
+                            <p:ajax listener="#{kanbanBean.cargarAgrupaciones(1)}" />
                         </p:selectOneMenu>
                         <p:outputLabel value="Asignado" style="float:left;"></p:outputLabel>
                        <p:commandButton rendered="#{kanbanBean.accionListar}" value="Filtrar" title="Filtrar" ajax="false" actionListener="#{kanbanBean.refrescarKanban()}" style="float:left;margin-left:12px;"/>

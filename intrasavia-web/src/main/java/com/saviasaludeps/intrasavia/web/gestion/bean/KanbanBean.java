@@ -318,8 +318,14 @@ public class KanbanBean extends Url {
                 //Proyecto
                 HtmlOutputText proyecto = new HtmlOutputText();
                 int longitudProyecto = (tarea.getProyecto().getNombre().length() < MAX_CHAR_PROYECTO) ? tarea.getProyecto().getNombre().length() : MAX_CHAR_PROYECTO;
-                proyecto.setValue(tarea.getProyecto().getNombre().substring(0, longitudProyecto) + "...");
+                proyecto.setValue(tarea.getProyecto().getNombre().substring(0, longitudProyecto));
                 proyecto.setStyleClass("kanban_proyecto");
+                
+                //Carpeta
+                HtmlOutputText carpeta = new HtmlOutputText();
+                int longitudCarpeta = (tarea.getAgrupador().getNombre().length() < MAX_CHAR_PROYECTO) ? tarea.getAgrupador().getNombre().length() : MAX_CHAR_PROYECTO;
+                carpeta.setValue(tarea.getAgrupador().getNombre().substring(0, longitudCarpeta));
+                carpeta.setStyleClass("kanban_carpeta");
 
                 //Avance
                 HtmlOutputText avance = new HtmlOutputText();
@@ -374,7 +380,8 @@ public class KanbanBean extends Url {
 
                 panel.getChildren().add(descripcion);
                 panel.getChildren().add(responsable);
-                panel.getChildren().add(proyecto);
+                panel.getChildren().add(proyecto);                
+                panel.getChildren().add(carpeta);
                 panel.getChildren().add(avance);
                 panel.getChildren().add(iconoAvance);
                 panel.getChildren().add(fechaVencimiento);
