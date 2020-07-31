@@ -42,11 +42,11 @@ import org.primefaces.model.DefaultDashboardModel;
 @ManagedBean
 @ViewScoped
 public class KanbanBean extends Url {
-    
+
     private static final int COLUMNAS = 5;
     private static final int MAX_CHAR_TITULO = 36;
     private static final int MAX_CHAR_DESCRIPCION = 54;
-    private static final int MAX_CHAR_RESPONSABLE = 23;    
+    private static final int MAX_CHAR_RESPONSABLE = 23;
     private static final int MAX_CHAR_PROYECTO = 36;
 
     private KanbanServicioIface vendedorServicio;
@@ -213,11 +213,11 @@ public class KanbanBean extends Url {
         ViewHandler viewHandler = application.getViewHandler();
         UIViewRoot viewRoot = viewHandler.createView(context, context.getViewRoot().getViewId());
         context.setViewRoot(viewRoot);
-        context.renderResponse(); 
+        context.renderResponse();
     }
 
     public void handleToggle(ToggleEvent event) {
-        
+
     }
 
     public DashboardModel getModel() {
@@ -252,133 +252,134 @@ public class KanbanBean extends Url {
             model.addColumn(column);
         }
         dashboard.setModel(model);
+        if (this.getRegistros() != null) {
+            for (Tarea tarea : this.getRegistros()) {
+                Panel panel = (Panel) application.createComponent(fc, "org.primefaces.component.Panel", "org.primefaces.component.PanelRenderer");
+                panel.setId("id" + tarea.getId().toString());
+                int longitudTitulo = (tarea.getNombre().length() < MAX_CHAR_TITULO) ? tarea.getNombre().length() : MAX_CHAR_TITULO;
+                panel.setHeader(tarea.getNombre().substring(0, longitudTitulo));
+                panel.setToggleable(true);
+                panel.setStyleClass("kanban_tarea");
 
-        for (Tarea tarea : this.getRegistros()) {
-            Panel panel = (Panel) application.createComponent(fc, "org.primefaces.component.Panel", "org.primefaces.component.PanelRenderer");
-            panel.setId("id" + tarea.getId().toString());
-            int longitudTitulo = (tarea.getNombre().length() < MAX_CHAR_TITULO) ? tarea.getNombre().length() : MAX_CHAR_TITULO;
-            panel.setHeader(tarea.getNombre().substring(0, longitudTitulo));
-            panel.setToggleable(true);
-            panel.setStyleClass("kanban_tarea");
-
-            //Cambiar clase si tiene fecha fin y ya expiró
-            if (tarea.getFechaFin() != null && (tarea.getEstado() != 3 || tarea.getEstado() != 4)) {
-                if (tarea.getFechaFin().before(new Date())) {
-                    panel.setStyleClass("kanban_tarea kanban_rojo");
+                //Cambiar clase si tiene fecha fin y ya expiró
+                if (tarea.getFechaFin() != null && (tarea.getEstado() != 3 || tarea.getEstado() != 4)) {
+                    if (tarea.getFechaFin().before(new Date())) {
+                        panel.setStyleClass("kanban_tarea kanban_rojo");
+                    }
+                    if (DateUtils.isSameDay(tarea.getFechaFin(), new Date())) {
+                        panel.setStyleClass("kanban_tarea kanban_amarillo");
+                    }
                 }
-                if (DateUtils.isSameDay(tarea.getFechaFin(), new Date())) {
-                    panel.setStyleClass("kanban_tarea kanban_amarillo");
+
+                DashboardColumn columna;
+                //TODO : SWITCH ESTADO 
+                switch (tarea.getEstado()) {
+                    case 0: //Pendiente
+                        columna = model.getColumn(0);
+                        break;
+                    case 1: //En ejecución
+                        columna = model.getColumn(1);
+                        break;
+                    case 2: //Suspendida
+                        columna = model.getColumn(2);
+                        panel.setCollapsed(true);
+                        break;
+                    case 3: //Finalizada
+                        columna = model.getColumn(3);
+                        panel.setCollapsed(true);
+                        break;
+                    case 4:  //Canscelada
+                        columna = model.getColumn(4);
+                        panel.setCollapsed(true);
+                        break;
+                    default:
+                        columna = model.getColumn(0);
+                        break;
                 }
+
+                //Agregar panel del dashboard
+                dashboard.getChildren().add(panel);
+
+                //Descripción tarea
+                columna.addWidget(panel.getId());
+                HtmlOutputText descripcion = new HtmlOutputText();
+                int longitudDescripcion = (tarea.getDescripcion().length() < MAX_CHAR_DESCRIPCION) ? tarea.getDescripcion().length() : MAX_CHAR_DESCRIPCION;
+                descripcion.setValue(tarea.getDescripcion().substring(0, longitudDescripcion) + "...");
+
+                //Responsable
+                HtmlOutputText responsable = new HtmlOutputText();
+                int longitudResponsable = (tarea.getPersona().getNombreCompleto().length() < MAX_CHAR_RESPONSABLE) ? tarea.getPersona().getNombreCompleto().length() : MAX_CHAR_RESPONSABLE;
+                responsable.setValue(tarea.getPersona().getNombreCompleto().substring(0, longitudResponsable) + "...");
+                responsable.setStyleClass("kanban_responsable");
+
+                //Proyecto
+                HtmlOutputText proyecto = new HtmlOutputText();
+                int longitudProyecto = (tarea.getProyecto().getNombre().length() < MAX_CHAR_PROYECTO) ? tarea.getProyecto().getNombre().length() : MAX_CHAR_PROYECTO;
+                proyecto.setValue(tarea.getProyecto().getNombre().substring(0, longitudProyecto) + "...");
+                proyecto.setStyleClass("kanban_proyecto");
+
+                //Avance
+                HtmlOutputText avance = new HtmlOutputText();
+                avance.setValue(tarea.getAvance() + "%");
+                avance.setStyleClass("kanban_avance");
+
+                //Icono avance
+                HtmlOutputText iconoAvance = new HtmlOutputText();
+                iconoAvance.setValue("");
+                iconoAvance.setStyleClass("ui-button-icon-left ui-icon ui-c ui-icon-clock fl");
+
+                //Fecha de vencimiento
+                HtmlOutputText fechaVencimiento = new HtmlOutputText();
+                if (tarea.getFechaFin() != null) {
+                    fechaVencimiento.setValue("Vence: " + tarea.getFechaFin());
+                } else {
+                    fechaVencimiento.setValue("Vence sin definir");
+                }
+                fechaVencimiento.setStyleClass("kanban_fecha_vencimiento");
+
+                //Botón ver
+                CommandButton btnVer = new CommandButton();
+                btnVer.setIcon("ui-icon-search");
+                btnVer.setTitle("Ver");
+                btnVer.setRendered(isAccionVer());
+                btnVer.setStyleClass("kanban_boton_ver");
+                MethodExpression methodExpressionVer = fc
+                        .getApplication()
+                        .getExpressionFactory()
+                        .createMethodExpression(fc.getELContext(),
+                                "#{kanbanBean.ver(" + tarea.getId() + ")}", null,
+                                new Class[]{KanbanServicioIface.class});
+                btnVer.addActionListener(new MethodExpressionActionListener(
+                        methodExpressionVer));
+
+                //Botón editar (gestionar)
+                CommandButton btnEditar = new CommandButton();
+                btnEditar.setIcon("ui-icon-wrench");
+                btnEditar.setTitle("Gestionar");
+                btnEditar.setRendered(isAccionVer());
+                btnEditar.setStyleClass("kanban_boton_ver");
+
+                MethodExpression methodExpressionEditar = fc
+                        .getApplication()
+                        .getExpressionFactory()
+                        .createMethodExpression(fc.getELContext(),
+                                "#{kanbanBean.editar(" + tarea.getId() + ")}", null,
+                                new Class[]{KanbanServicioIface.class});
+
+                btnEditar.addActionListener(new MethodExpressionActionListener(
+                        methodExpressionEditar));
+
+                panel.getChildren().add(descripcion);
+                panel.getChildren().add(responsable);
+                panel.getChildren().add(proyecto);
+                panel.getChildren().add(avance);
+                panel.getChildren().add(iconoAvance);
+                panel.getChildren().add(fechaVencimiento);
+                panel.getChildren().add(btnVer);
+                panel.getChildren().add(btnEditar);
+
+                index++;
             }
-
-            DashboardColumn columna;
-            //TODO : SWITCH ESTADO 
-            switch (tarea.getEstado()) {
-                case 0: //Pendiente
-                    columna = model.getColumn(0);
-                    break;
-                case 1: //En ejecución
-                    columna = model.getColumn(1);
-                    break;
-                case 2: //Suspendida
-                    columna = model.getColumn(2);
-                    panel.setCollapsed(true);
-                    break;
-                case 3: //Finalizada
-                    columna = model.getColumn(3);
-                    panel.setCollapsed(true);
-                    break;
-                case 4:  //Canscelada
-                    columna = model.getColumn(4);
-                    panel.setCollapsed(true);
-                    break;
-                default:
-                    columna = model.getColumn(0);
-                    break;
-            }
-
-            //Agregar panel del dashboard
-            dashboard.getChildren().add(panel);
-
-            //Descripción tarea
-            columna.addWidget(panel.getId());
-            HtmlOutputText descripcion = new HtmlOutputText();
-            int longitudDescripcion = (tarea.getDescripcion().length() < MAX_CHAR_DESCRIPCION) ? tarea.getDescripcion().length() : MAX_CHAR_DESCRIPCION;
-            descripcion.setValue(tarea.getDescripcion().substring(0, longitudDescripcion) + "...");
-
-            //Responsable
-            HtmlOutputText responsable = new HtmlOutputText();
-            int longitudResponsable = (tarea.getPersona().getNombreCompleto().length() < MAX_CHAR_RESPONSABLE) ? tarea.getPersona().getNombreCompleto().length() : MAX_CHAR_RESPONSABLE;
-            responsable.setValue(tarea.getPersona().getNombreCompleto().substring(0, longitudResponsable) + "...");
-            responsable.setStyleClass("kanban_responsable");
-            
-            //Proyecto
-            HtmlOutputText proyecto = new HtmlOutputText();
-            int longitudProyecto = (tarea.getProyecto().getNombre().length() < MAX_CHAR_PROYECTO) ? tarea.getProyecto().getNombre().length() : MAX_CHAR_PROYECTO;
-            proyecto.setValue(tarea.getProyecto().getNombre().substring(0,longitudProyecto)+"...");
-            proyecto.setStyleClass("kanban_proyecto");
-
-            //Avance
-            HtmlOutputText avance = new HtmlOutputText();
-            avance.setValue(tarea.getAvance() + "%");
-            avance.setStyleClass("kanban_avance");
-
-            //Icono avance
-            HtmlOutputText iconoAvance = new HtmlOutputText();
-            iconoAvance.setValue("");
-            iconoAvance.setStyleClass("ui-button-icon-left ui-icon ui-c ui-icon-clock fl");
-
-            //Fecha de vencimiento
-            HtmlOutputText fechaVencimiento = new HtmlOutputText();
-            if (tarea.getFechaFin() != null) {
-                fechaVencimiento.setValue("Vence: " + tarea.getFechaFin());
-            } else {
-                fechaVencimiento.setValue("Vence sin definir");
-            }
-            fechaVencimiento.setStyleClass("kanban_fecha_vencimiento");
-
-            //Botón ver
-            CommandButton btnVer = new CommandButton();
-            btnVer.setIcon("ui-icon-search");
-            btnVer.setTitle("Ver");
-            btnVer.setRendered(isAccionVer());
-            btnVer.setStyleClass("kanban_boton_ver");
-            MethodExpression methodExpressionVer = fc
-                    .getApplication()
-                    .getExpressionFactory()
-                    .createMethodExpression(fc.getELContext(),
-                            "#{kanbanBean.ver(" + tarea.getId() + ")}", null,
-                            new Class[]{KanbanServicioIface.class});
-            btnVer.addActionListener(new MethodExpressionActionListener(
-                    methodExpressionVer));
-
-            //Botón editar (gestionar)
-            CommandButton btnEditar = new CommandButton();
-            btnEditar.setIcon("ui-icon-wrench");
-            btnEditar.setTitle("Gestionar");
-            btnEditar.setRendered(isAccionVer());
-            btnEditar.setStyleClass("kanban_boton_ver");
-
-            MethodExpression methodExpressionEditar = fc
-                    .getApplication()
-                    .getExpressionFactory()
-                    .createMethodExpression(fc.getELContext(),
-                            "#{kanbanBean.editar(" + tarea.getId() + ")}", null,
-                            new Class[]{KanbanServicioIface.class});
-
-            btnEditar.addActionListener(new MethodExpressionActionListener(
-                    methodExpressionEditar));
-
-            panel.getChildren().add(descripcion);
-            panel.getChildren().add(responsable);            
-            panel.getChildren().add(proyecto);
-            panel.getChildren().add(avance);
-            panel.getChildren().add(iconoAvance);
-            panel.getChildren().add(fechaVencimiento);
-            panel.getChildren().add(btnVer);
-            panel.getChildren().add(btnEditar);
-
-            index++;
         }
         procesoFinal();
     }
