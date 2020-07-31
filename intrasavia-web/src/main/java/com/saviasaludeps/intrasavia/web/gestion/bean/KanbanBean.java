@@ -282,15 +282,15 @@ public class KanbanBean extends Url {
                         break;
                     case 2: //Suspendida
                         columna = model.getColumn(2);
-                        panel.setCollapsed(true);
+                        panel.setCollapsed(false);
                         break;
                     case 3: //Finalizada
                         columna = model.getColumn(3);
-                        panel.setCollapsed(true);
+                        panel.setCollapsed(false);
                         break;
                     case 4:  //Canscelada
                         columna = model.getColumn(4);
-                        panel.setCollapsed(true);
+                        panel.setCollapsed(false);
                         break;
                     default:
                         columna = model.getColumn(0);
