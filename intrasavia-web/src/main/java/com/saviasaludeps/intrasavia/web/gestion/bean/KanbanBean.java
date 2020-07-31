@@ -61,6 +61,8 @@ public class KanbanBean extends Url {
     private List<Persona> listaPersonas;
     private HashMap<Integer, Persona> hashPersonas;
     private Boolean cambioColumna = false;
+    private int tipoBusquedaAgrupacion;
+    
 
     public KanbanBean() {
         this.objeto = new Tarea();
@@ -81,8 +83,8 @@ public class KanbanBean extends Url {
     @PostConstruct
     public void postConstruct() {
         getKanbanServicio().cargaInicial(this);
-
         listar();
+
     }
 
     public Tarea getObjeto() {
@@ -159,12 +161,12 @@ public class KanbanBean extends Url {
                     listar();
                     refrescarKanban();
                 case Url.ACCION_BORRAR:
-
                     break;
                 case Url.ACCION_LISTAR:
                     break;
+                default:
+                    break;
             }
-
         }
         generarMensajes();
     }
@@ -207,13 +209,11 @@ public class KanbanBean extends Url {
     }
 
     public void refrescarKanban() {
-        FacesContext.getCurrentInstance().getPartialViewContext().getRenderIds().add("frmKanban:kanban:kanbanTareas");
-        FacesContext context = FacesContext.getCurrentInstance();
-        Application application = context.getApplication();
-        ViewHandler viewHandler = application.getViewHandler();
-        UIViewRoot viewRoot = viewHandler.createView(context, context.getViewRoot().getViewId());
-        context.setViewRoot(viewRoot);
-        context.renderResponse();
+        try {
+            RequestContext.getCurrentInstance().update("frmKanban:kanban:kanbanTareas");
+        } catch (Exception ex) {
+            return;
+        }
     }
 
     public void handleToggle(ToggleEvent event) {
@@ -235,6 +235,11 @@ public class KanbanBean extends Url {
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
         getKanbanServicio().Accion(this);
+        construirKanban();
+        procesoFinal();
+    }
+
+    public void construirKanban() {
         int index = 0;
         FacesContext fc = FacesContext.getCurrentInstance();
         Application application = fc.getApplication();
@@ -244,13 +249,13 @@ public class KanbanBean extends Url {
                 "org.primefaces.component.DashboardRenderer");
         dashboard.setId("dashboard");
 
-        DashboardModel model = new DefaultDashboardModel();
+        model = new DefaultDashboardModel();
         for (int i = 0; i < COLUMNAS; i++) {
             DefaultDashboardColumn column = new DefaultDashboardColumn();
             column.setStyleClass("col" + i);
-
             model.addColumn(column);
         }
+        
         dashboard.setModel(model);
         if (this.getRegistros() != null) {
             for (Tarea tarea : this.getRegistros()) {
@@ -381,7 +386,6 @@ public class KanbanBean extends Url {
                 index++;
             }
         }
-        procesoFinal();
     }
 
     public void ver(int _id) {
@@ -432,14 +436,23 @@ public class KanbanBean extends Url {
         procesoFinal();
     }
 
-    public void cargarAgrupaciones() {
+    public void cargarAgrupaciones(int tipoBusqueda) {
+        this.setTipoBusquedaAgrupacion(tipoBusqueda);
         getKanbanServicio().consultarAgrupacionesPorProyecto(this);
-        generarMensajes();
+        super.setAccion(Url.ACCION_LISTAR);
+        getKanbanServicio().Accion(this);
+        this.dashboard=null;
+        construirKanban();
+        procesoFinal();
     }
 
     public List<Persona> autoCompletarPersona(String nombre) {
         return getKanbanServicio().consultarPersonasPorNombre(getConexion().getEmpresa().getId(), nombre);
 
+    }
+    
+    public void listarPorProyecto() {
+        
     }
 
     public Dashboard getDashboard() {
@@ -468,6 +481,14 @@ public class KanbanBean extends Url {
 
     public boolean isAccionVer() {
         return getModulo().getPrivilegios().contains(String.valueOf(ACCION_VER));
+    }
+
+    public int getTipoBusquedaAgrupacion() {
+        return tipoBusquedaAgrupacion;
+    }
+
+    public void setTipoBusquedaAgrupacion(int tipoBusquedaAgrupacion) {
+        this.tipoBusquedaAgrupacion = tipoBusquedaAgrupacion;
     }
 
 }
