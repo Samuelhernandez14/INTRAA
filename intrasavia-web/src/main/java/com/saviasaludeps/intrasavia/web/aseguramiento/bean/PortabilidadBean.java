@@ -76,7 +76,7 @@ public class PortabilidadBean extends Url {
     public final static int IDENTIFICADOR_ESTADO_ACTIVO_AFILIACION = 134;
     public final static String IDENTIFICADOR_REGIMEN_SUBSIDIADO = "1";
     
-    public final static int PERIODO_MAXIMO_PORTABILIDAD = 24;
+    public final static int PERIODO_MAXIMO_PORTABILIDAD = 12;
 
     //Objetos para reporte portabilidad
     private ReportePortabilidad reporte;
@@ -373,7 +373,7 @@ public class PortabilidadBean extends Url {
             }  
         }
         
-        //periodo debe ser menor o igual a 24 meses
+        //periodo debe ser menor o igual a 12 meses
          if (objeto.getPeriodoFinal() != null
                 && objeto.getPeriodoInicial() != null) {
             Calendar fechaInicioCalendar = new GregorianCalendar();
@@ -385,7 +385,7 @@ public class PortabilidadBean extends Url {
             int diferenciaMeses = diferenciaAnios * 12 + fechaFinCalendar.get(Calendar.MONTH) - fechaInicioCalendar.get(Calendar.MONTH);
             
             if( PERIODO_MAXIMO_PORTABILIDAD < diferenciaMeses  ){
-               addError("El período de de portabiliad no debe superar los 24 meses.");
+               addError("El período de de portabiliad no debe superar los "+PERIODO_MAXIMO_PORTABILIDAD+" meses.");
             }else{
               if(PERIODO_MAXIMO_PORTABILIDAD == diferenciaMeses){        
                  Calendar fechaInicialCalendar = Calendar.getInstance();
@@ -395,7 +395,7 @@ public class PortabilidadBean extends Url {
                  int diaFechaInicial = fechaInicialCalendar.get(Calendar.DAY_OF_MONTH);
                  int diaFechaFinal = fechaFinalCalendar.get(Calendar.DAY_OF_MONTH);
                   if(diaFechaFinal > diaFechaInicial){
-                     addError("El período de de portabiliad no debe superar los 24 meses.");
+                     addError("El período de de portabiliad no debe superar los "+PERIODO_MAXIMO_PORTABILIDAD+" meses.");
                   }
               }
             } 
