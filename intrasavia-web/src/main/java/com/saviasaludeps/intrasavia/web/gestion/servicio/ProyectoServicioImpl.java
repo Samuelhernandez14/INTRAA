@@ -11,6 +11,7 @@ import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
+import com.saviasaludeps.intrasavia.negocio.gestion.AgrupadorRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ContratoRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
@@ -48,6 +49,10 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
 
     private AreaRemoto getAreaRemoto() throws Exception {
         return (AreaRemoto) com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB.getEJBRemoto("AreaServicio", AreaRemoto.class.getName());
+    }
+    
+    private AgrupadorRemoto getAgrupadorRemoto() throws Exception {
+        return (AgrupadorRemoto) RemotoEJB.getEJBRemoto("AgrupadorServicio", AgrupadorRemoto.class.getName());
     }
 
     @Override
@@ -107,7 +112,9 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
 
     private void ver(ProyectoBean bean) {
         try {
-            bean.setObjeto(getProyectoRemoto().consultar(bean.getObjeto().getId()));
+            Proyecto proyecto = getProyectoRemoto().consultar(bean.getObjeto().getId());
+            proyecto.setListaAgrupadores(getAgrupadorRemoto().consultarTodos(proyecto.getId(), null));
+            bean.setObjeto(proyecto);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -116,6 +123,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
     private void crear(ProyectoBean bean) {
         try {
             bean.setObjeto(new Proyecto());
+            bean.setListaAgrupadores(new ArrayList());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -123,7 +131,9 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
 
     private void editar(ProyectoBean bean) {
         try {
-            bean.setObjeto(getProyectoRemoto().consultar(bean.getObjeto().getId()));
+            Proyecto proyecto = getProyectoRemoto().consultar(bean.getObjeto().getId());
+            proyecto.setListaAgrupadores(getAgrupadorRemoto().consultarTodos(proyecto.getId(), null));
+            bean.setObjeto(proyecto);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

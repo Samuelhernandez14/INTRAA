@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.web.gestion.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
+import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
@@ -35,6 +36,8 @@ public class ProyectoBean extends Url {
     private Proyecto objeto;
     private List<Proyecto> registros;
     private LazyDataModel<Proyecto> lazyProyecto;
+    private Agrupador agrupador;
+    private List<Agrupador> listaAgrupadores;
 
     private List<Contrato> listaContratos;
     private HashMap<Integer, Contrato> hashContratos;
@@ -117,6 +120,22 @@ public class ProyectoBean extends Url {
 
     public void setLazyProyecto(LazyDataModel<Proyecto> lazyProyecto) {
         this.lazyProyecto = lazyProyecto;
+    }
+
+    public Agrupador getAgrupador() {
+        return agrupador;
+    }
+
+    public void setAgrupador(Agrupador agrupador) {
+        this.agrupador = agrupador;
+    }
+
+    public List<Agrupador> getListaAgrupadores() {
+        return listaAgrupadores;
+    }
+
+    public void setListaAgrupadores(List<Agrupador> listaAgrupadores) {
+        this.listaAgrupadores = listaAgrupadores;
     }
 
     public ProyectoServicioIface getVendedorServicio() {
@@ -208,7 +227,7 @@ public class ProyectoBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getProyectoServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer:panelVer");
+        RequestContext.getCurrentInstance().update("frmVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
         procesoFinal();
     }
@@ -216,10 +235,40 @@ public class ProyectoBean extends Url {
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getProyectoServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
+        RequestContext.getCurrentInstance().reset("frmCrear");
+        RequestContext.getCurrentInstance().update("frmCrear");
         RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
         procesoFinal();
+    }
+
+    public void adicionarAgrupadorCreacion() {
+        agrupador = new Agrupador();
+        RequestContext.getCurrentInstance().reset("frmCrearAgrupador");
+        RequestContext.getCurrentInstance().update("frmCrearAgrupador");
+        RequestContext.getCurrentInstance().execute("PF('dialogoCrearAgrupador').show()");
+    }
+
+    public void guardarAgrupadorCreacion() {
+        int idInsertar = 1;
+        for (Agrupador agrup : listaAgrupadores) {
+            if (idInsertar <= agrup.getIdInsertar()) {
+                idInsertar = agrup.getIdInsertar() + 1;
+            }
+        }
+        agrupador.setIdInsertar(idInsertar);
+        listaAgrupadores.add(agrupador);
+        RequestContext.getCurrentInstance().update("frmCrear:tablaAgrupadores");
+        RequestContext.getCurrentInstance().execute("PF('dialogoCrearAgrupador').hide()");
+    }
+
+    public void retirarAgrupadorCreacion(int id) {
+        for (Agrupador agrup : listaAgrupadores) {
+            if (agrup.getIdInsertar() == id) {
+                listaAgrupadores.remove(agrup);
+                break;
+            }
+        }
+        RequestContext.getCurrentInstance().update("frmCrear:tablaAgrupadores");
     }
 
     public void guardar() {
@@ -248,8 +297,8 @@ public class ProyectoBean extends Url {
         if (getObjeto().getContrato() != null) {
             getObjeto().setContrato(getHashContratos().get(getObjeto().getContrato().getId()));
         }
-        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
+        RequestContext.getCurrentInstance().reset("frmEditar");
+        RequestContext.getCurrentInstance().update("frmEditar");
         RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
         procesoFinal();
     }
@@ -289,9 +338,9 @@ public class ProyectoBean extends Url {
 
     public List<Persona> autoCompletarPersona(String nombre) {
         Integer areaId = null;
-        if(!isAccionAdicional1()){
+        if (!isAccionAdicional1()) {
             areaId = (getConexion().getAreaCargo() == null) ? 0 : getConexion().getAreaCargo().getId();
-        }        
+        }
         return getProyectoServicio().consultarPersonasPorNombre(getConexion().getEmpresa().getId(), areaId, nombre);
     }
 

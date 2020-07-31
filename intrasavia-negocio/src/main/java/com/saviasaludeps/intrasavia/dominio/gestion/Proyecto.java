@@ -31,7 +31,7 @@ public class Proyecto extends Auditoria {
     private int avance;
     private double costo;
     private List<Tarea> listaTareas;
-    private List<Obligacion> listaObligaciones;
+    private List<Agrupador> listaAgrupadores;
 
     public Proyecto() {
     }
@@ -166,17 +166,12 @@ public class Proyecto extends Auditoria {
         this.listaTareas = listaTareas;
     }
 
-    public List<Obligacion> getListaObligaciones() {
-        return listaObligaciones;
+    public List<Agrupador> getListaAgrupadores() {
+        return listaAgrupadores;
     }
 
-    public void setListaObligaciones(List<Obligacion> listaObligaciones) {
-        this.listaObligaciones = listaObligaciones;
-    }
-
-    @Override
-    public String toString() {
-        return "Proyecto{" + "id=" + id + ", empresa=" + empresa + ", conrato=" + contrato + ", area=" + area + ", persona=" + persona + ", proveedor=" + proveedor + ", nombre=" + nombre + ", descripcion=" + descripcion + ", fechaInicio=" + fechaInicio + ", fechaFin=" + fechaFin + ", fechaInicioReal=" + fechaInicioReal + ", fechaFinReal=" + fechaFinReal + ", avance=" + avance + ", costo=" + costo + ", listaTareas=" + listaTareas + ", listaObligaciones=" + listaObligaciones + '}';
+    public void setListaAgrupadores(List<Agrupador> listaAgrupadores) {
+        this.listaAgrupadores = listaAgrupadores;
     }
 
 }
