@@ -368,8 +368,7 @@
                                 <p:row>
                                     <p:column style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center;">
-                                            <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
-                                            <p:remoteCommand name="guardarRemote" action ="#{proyectoBean.guardar}" update="panelCrear"/>
+                                            <p:commandButton action="#{proyectoBean.guardar()}" value="Guardar"/>
                                             <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
                                         </h:panelGroup>
                                     </p:column>

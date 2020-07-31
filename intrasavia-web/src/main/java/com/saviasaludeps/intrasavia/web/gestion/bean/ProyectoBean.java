@@ -272,6 +272,7 @@ public class ProyectoBean extends Url {
     }
 
     public void guardar() {
+        getObjeto().setListaAgrupadores(listaAgrupadores);
         super.setAccion(ACCION_GUARDAR);
         getProyectoServicio().Accion(this);
         if (!super.isError()) {

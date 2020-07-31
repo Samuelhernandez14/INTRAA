@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
+import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
@@ -50,7 +51,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
     private AreaRemoto getAreaRemoto() throws Exception {
         return (AreaRemoto) com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB.getEJBRemoto("AreaServicio", AreaRemoto.class.getName());
     }
-    
+
     private AgrupadorRemoto getAgrupadorRemoto() throws Exception {
         return (AgrupadorRemoto) RemotoEJB.getEJBRemoto("AgrupadorServicio", AgrupadorRemoto.class.getName());
     }
@@ -142,7 +143,14 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
     private void guardar(ProyectoBean bean) {
         try {
             bean.auditoriaGuardar(bean.getObjeto());
-            getProyectoRemoto().insertar(bean.getObjeto());
+            bean.getObjeto().setId(getProyectoRemoto().insertar(bean.getObjeto()));
+            if (bean.getObjeto().getListaAgrupadores() != null) {
+                for (Agrupador agrupador : bean.getObjeto().getListaAgrupadores()) {
+                    agrupador.setProyecto(new Proyecto(bean.getObjeto().getId()));
+                    bean.auditoriaGuardar(agrupador);
+                    getAgrupadorRemoto().insertar(agrupador);
+                }
+            }
             bean.addMensaje("Se creo un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -203,9 +211,9 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                 listaPersonas = getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
             } else {
                 listaPersonas = getPersonaRemoto().consultarLista(
-                        bean.getConexion().getEmpresa().getId(), 
-                        ((objAreaCargo == null) ? 0 : objAreaCargo.getId()), 
-                        null, 
+                        bean.getConexion().getEmpresa().getId(),
+                        ((objAreaCargo == null) ? 0 : objAreaCargo.getId()),
+                        null,
                         null
                 );
                 listaPersonas.add(objPersona);
