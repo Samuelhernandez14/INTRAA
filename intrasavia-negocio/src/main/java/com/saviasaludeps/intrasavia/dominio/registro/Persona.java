@@ -25,6 +25,7 @@ public class Persona extends Auditoria {
     private Integer id;
     private Empresa empresa;
     private Area area;
+    private Area areaCargo;
     private boolean usuarioAsignado;
     private String usuarioNombre;
     private Usuario usuario;
@@ -89,6 +90,14 @@ public class Persona extends Auditoria {
 
     public void setArea(Area area) {
         this.area = area;
+    }
+
+    public Area getAreaCargo() {
+        return areaCargo;
+    }
+
+    public void setAreaCargo(Area areaCargo) {
+        this.areaCargo = areaCargo;
     }
 
     public Usuario getUsuario() {

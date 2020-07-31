@@ -25,7 +25,6 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
@@ -47,8 +46,8 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
         try {
             String strQuery = "SELECT COUNT(p) FROM GpProyectos p "
                     + "WHERE p.empresasId.id = :empresa_id ";
-            if(paramConsulta.getAreaId() != null){
-                strQuery += "AND p.areasId.id = " + paramConsulta.getAreaId() + " ";
+            if (paramConsulta.getParametroConsulta1() != null) {
+                strQuery += "AND p.areasId.id = " + paramConsulta.getParametroConsulta1() + " ";
             }
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -89,9 +88,9 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
         List<Proyecto> listResult = new ArrayList();
         try {
             String strQuery = "FROM GpProyectos p "
-                    + "WHERE p.empresasId.id = :empresa_id ";            
-            if(paramConsulta.getAreaId() != null){
-                strQuery += "AND p.areasId.id = " + paramConsulta.getAreaId() + " ";
+                    + "WHERE p.empresasId.id = :empresa_id ";
+            if (paramConsulta.getParametroConsulta1() != null) {
+                strQuery += "AND p.areasId.id = " + paramConsulta.getParametroConsulta1() + " ";
             }
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -138,15 +137,15 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
         }
         return listResult;
     }
-    
+
     @Override
     public List<Proyecto> consultarListaSinPaginacion(ParamConsulta paramConsulta) throws Exception {
         List<Proyecto> listResult = new ArrayList();
         try {
             String strQuery = "FROM GpProyectos p "
-                    + "WHERE p.empresasId.id = :empresa_id ";            
-            if(paramConsulta.getAreaId() != null){
-                strQuery += "AND p.areasId.id = " + paramConsulta.getAreaId() + " ";
+                    + "WHERE p.empresasId.id = :empresa_id ";
+            if (paramConsulta.getParametroConsulta1() != null) {
+                strQuery += "AND p.areasId.id = " + paramConsulta.getParametroConsulta1() + " ";
             }
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -239,38 +238,29 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                     + " avance = :avance, "
                     + " costo = :costo,"
                     + " estado = :estado, ";
-         
             if (proyecto.getEmpresasId() != null
                     && proyecto.getEmpresasId().getId() > 0) {
                 hql += " empresasId.id = :empresasId, ";
             }
-            
             if (proyecto.getAreasId() != null
                     && proyecto.getAreasId().getId() > 0) {
                 hql += " areasId.id = :areasId, ";
             }
-            
-         
             hql += " pcContratosId.id = :pcContratosId, ";
-            
-             if (proyecto.getPersonasId() != null
+            if (proyecto.getPersonasId() != null
                     && proyecto.getPersonasId().getId() > 0) {
                 hql += " personasId.id = :personasId, ";
             }
-             
-            
             hql += " proveedoresId.id = :proveedoresId, ";
-
             hql += " sistemasId.id = :sistemasId, ";
-
-            hql   += " usuarioCrea = :usuarioCrea,"
+            hql += " usuarioCrea = :usuarioCrea,"
                     + " terminalCrea = :terminalCrea,"
                     + " fechaHoraCrea = :fechaHoraCrea,"
                     + " usuarioModifica = :usuarioModifica,"
                     + " terminalModifica = :terminalModifica,"
                     + " fechaHoraModifica = :fechaHoraModifica "
                     + " WHERE id = :id";
-            
+
             Query query = getEntityManager().createQuery(hql);
             query.setParameter("nombre", proyecto.getNombre());
             query.setParameter("descripcion", proyecto.getDescripcion());
@@ -286,38 +276,38 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                     && proyecto.getEmpresasId().getId() > 0) {
                 query.setParameter("empresasId", proyecto.getEmpresasId().getId());
             }
-            
+
             if (proyecto.getAreasId() != null
                     && proyecto.getAreasId().getId() > 0) {
                 query.setParameter("areasId", proyecto.getAreasId().getId());
             }
-             
+
             if (proyecto.getPcContratosId() != null
                     && proyecto.getPcContratosId().getId() > 0) {
                 query.setParameter("pcContratosId", proyecto.getPcContratosId().getId());
-            }else{
+            } else {
                 query.setParameter("pcContratosId", null);
             }
-            
+
             if (proyecto.getPersonasId() != null
                     && proyecto.getPersonasId().getId() > 0) {
                 query.setParameter("personasId", proyecto.getPersonasId().getId());
             }
-             
+
             if (proyecto.getProveedoresId() != null
                     && proyecto.getProveedoresId().getId() > 0) {
                 query.setParameter("proveedoresId", proyecto.getProveedoresId().getId());
-            }else{
-                query.setParameter("proveedoresId",null);
+            } else {
+                query.setParameter("proveedoresId", null);
             }
-              
+
             if (proyecto.getSistemasId() != null
                     && proyecto.getSistemasId().getId() > 0) {
                 query.setParameter("sistemasId", proyecto.getSistemasId().getId());
-            }else{
+            } else {
                 query.setParameter("sistemasId", null);
             }
-     
+
             query.setParameter("usuarioCrea", proyecto.getUsuarioCrea());
             query.setParameter("terminalCrea", proyecto.getTerminalCrea());
             query.setParameter("fechaHoraCrea", proyecto.getFechaHoraCrea());
@@ -326,7 +316,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
             query.setParameter("fechaHoraModifica", proyecto.getFechaHoraModifica());
             query.setParameter("id", proyecto.getId());
             query.executeUpdate();
-            
+
         } catch (NoResultException e) {
 
         } catch (Exception e) {
@@ -356,34 +346,45 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
     }
 
     @Override
-    public List<Proyecto> consultarTodos(int empresaId, Integer usuarioId) throws Exception {
+    public List<Proyecto> consultarTodos(int empresaId, Integer areaId, Integer personaId, String nombre) throws Exception {
         List<Proyecto> listResult = new ArrayList();
         try {
-            String strQuery = "FROM GpProyectos p "
+            String strQuery;
+            strQuery = "SELECT p FROM GpProyectos p "
                     + "WHERE p.empresasId.id = :empresa_id ";
-            if (usuarioId != null) {
-                strQuery += "AND p.personasId.usuariosId.id = :usuario_id ";
+            if (personaId != null) {
+                if (areaId == null) {
+                    strQuery += "AND p.personasId.id = :persona_id ";
+                } else {
+                    strQuery += "AND (p.areasId.id = :area_id ";
+                    strQuery += "OR p.personasId.id = :persona_id) ";
+                }
+            }
+            if (nombre != null) {
+                strQuery += "AND p.nmbre LIKE '%:nombre%' ";
             }
             strQuery += "ORDER BY p.nombre ASC";
-                   
             Query query = getEntityManager().createQuery(strQuery);
             query.setParameter("empresa_id", empresaId);
-            if (usuarioId != null) {
-                query.setParameter("usuario_id", usuarioId);
+            if (personaId != null) {
+                query.setParameter("persona_id", personaId);
+                if (areaId != null) {
+                    query.setParameter("area_id", areaId);
+                }
+            }
+            if (nombre != null) {
+                query.setParameter("nombre", nombre);
             }
             List<GpProyectos> list = query.getResultList();
             for (GpProyectos per : list) {
                 Proyecto obj = castEntidadNegocio(per);
                 try {
-                    if (!Objects.equals(per.getPersonasId().getUsuariosId().getId(), usuarioId)) {
-                        obj.setNombre(per.getNombre());
-                    }
+                    obj.setNombre(per.getNombre());
                 } catch (Exception e) {
                     obj.setNombre("- " + per.getNombre());
                 }
                 listResult.add(obj);
             }
-            
         } catch (NoResultException e) {
             listResult = new ArrayList();
         } catch (Exception e) {
@@ -393,8 +394,8 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
         }
         return listResult;
     }
-    
-     public static Proyecto castEntidadNegocio(GpProyectos per) {
+
+    public static Proyecto castEntidadNegocio(GpProyectos per) {
         Proyecto obj = new Proyecto();
         obj.setId(per.getId());
         obj.setEmpresa(new Empresa(per.getEmpresasId().getId()));
@@ -412,7 +413,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
         obj.setFechaFin(per.getFechaFin());
         obj.setFechaInicioReal(per.getFechaInicioReal());
         obj.setFechaFinReal(per.getFechaFinReal());
-        obj.setAvance(per.getAvance() );
+        obj.setAvance(per.getAvance());
         obj.setCosto(per.getCosto().doubleValue());
         //Auditoría
         obj.setUsuarioCrea(per.getUsuarioCrea());
@@ -453,7 +454,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
         return obj;
     }
-    
+
     public static GpProyectos castNegocioEntidad(Proyecto obj) {
         GpProyectos per = new GpProyectos();
         per.setId(obj.getId());

@@ -233,12 +233,12 @@ public class AreaBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
         getAreaServicio().Accion(this);
-        if (getObjeto().getArea() != null) {
-            getObjeto().setArea(getHashAreas().get(getObjeto().getArea().getId()));
-        }
-        if (getObjeto().getPersona() != null) {
-            getObjeto().setPersona(getHashPersonas().get(getObjeto().getPersona().getId()));
-        }
+//        if (getObjeto().getArea() != null) {
+//            getObjeto().setArea(getHashAreas().get(getObjeto().getArea().getId()));
+//        }
+//        if (getObjeto().getPersona() != null) {
+//            getObjeto().setPersona(getHashPersonas().get(getObjeto().getPersona().getId()));
+//        }
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");

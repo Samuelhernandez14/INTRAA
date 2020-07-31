@@ -8,6 +8,8 @@ package com.saviasaludeps.intrasavia.web.utilidades;
 import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
+import com.saviasaludeps.intrasavia.dominio.registro.Area;
+import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import java.util.ArrayList;
 import java.util.GregorianCalendar;
 import java.util.List;
@@ -36,6 +38,26 @@ public class Conexion extends Url{
     }
     public void setUsuario(Usuario usuario) {
         this.usuario = usuario;
+    }
+    
+    public Persona getPersona(){
+        return usuario.getPersona();
+    }
+    
+    public Area getArea(){
+        if(usuario.getPersona() != null && usuario.getPersona().getArea() != null){
+            return usuario.getPersona().getArea();
+        }else{
+            return null;
+        }
+    }
+    
+    public Area getAreaCargo(){
+        if(usuario.getPersona() != null && usuario.getPersona().getAreaCargo()!= null){
+            return usuario.getPersona().getAreaCargo();
+        }else{
+            return null;
+        }
     }
 
     public Empresa getEmpresa() {

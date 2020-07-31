@@ -17,14 +17,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
-import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
-import javax.faces.bean.ManagedProperty;
 import javax.faces.bean.ViewScoped;
 import javax.faces.model.SelectItem;
 import javax.faces.model.SelectItemGroup;
 import org.primefaces.context.RequestContext;
-import org.primefaces.event.SelectEvent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 
@@ -35,7 +32,6 @@ import org.primefaces.model.SortOrder;
 @ManagedBean
 @ViewScoped
 public class TareaBean extends Url {
-
 
     private TareaServicioIface vendedorServicio;
     private Tarea objeto;
@@ -69,9 +65,7 @@ public class TareaBean extends Url {
     public static final int BUSQUEDA_AGRUPACION_MODIFICACION = 2;
 
     private int tipoBusquedaAgrupacion;
-    private int tipoBusquedaAgrupacionHijo;    
-    private String tipoBusquedaPersona;
-
+    private int tipoBusquedaAgrupacionHijo;
 
     public TareaBean() {
         this.objeto = new Tarea();
@@ -268,14 +262,6 @@ public class TareaBean extends Url {
     public void setHashAgrupadores(HashMap<Integer, Agrupador> hashAgrupadores) {
         this.hashAgrupadores = hashAgrupadores;
     }
-    
-    public String getTipoBusquedaPersona() {
-        return tipoBusquedaPersona;
-    }
-
-    public void setTipoBusquedaPersona(String tipoBusquedaPersona) {
-        this.tipoBusquedaPersona = tipoBusquedaPersona;
-    }
 
     public List<SelectItem> getCategoriasAgrupadores() {
         if (categoriasAgrupadores == null) {
@@ -398,17 +384,8 @@ public class TareaBean extends Url {
         generarMensajes();
     }
 
-    public void cargarAgrupacionesHijo(int tipoBusqueda) {
-        this.setTipoBusquedaAgrupacionHijo(tipoBusqueda);
-        getTareaServicio().consultarAgrupacionesHijo(this);
-        generarMensajes();
-    }
-
-    public List<Persona> autoCompletarPersona(String txtInput) {
-        this.setTipoBusquedaPersona(txtInput);
-        getTareaServicio().consultarPersonasPorNombre(this);
-        generarMensajes();
-        return this.listaPersonas;
+    public List<Persona> autoCompletarPersona(String nombre) {
+        return getTareaServicio().consultarPersonasPorNombre(getConexion().getEmpresa().getId(), nombre);
     }
 
 }

@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
+import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.negocio.gestion.AgrupadorRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -19,8 +20,6 @@ import com.saviasaludeps.intrasavia.web.gestion.bean.TareaBean;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 /**
  *
@@ -75,7 +74,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                     consultarAgrupacionesPorProyecto(bean);
                     break;
                 case Url.ACCION_ADICIONAL_3:
-                    consultarAgrupacionesHijo(bean);
+//                    consultarAgrupacionesHijo(bean);
                     break;
                 case Url.ACCION_ADICIONAL_4:
                     break;
@@ -92,8 +91,17 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
 
     private void listar(TareaBean bean) {
         try {
-            bean.getParamConsulta().setCantidadRegistros(getTareaRemoto().consultarCantidadLista(bean.getParamConsulta(), false));
-            bean.setRegistros(getTareaRemoto().consultarLista(bean.getParamConsulta(), false));
+            if (!bean.isAccionAdicional1()) {
+                Persona objPersona = bean.getConexion().getUsuario().getPersona();
+                if (objPersona == null) {
+                    bean.getParamConsulta().setParametroConsulta2((objPersona == null) ? 0 : objPersona.getId());
+                    //Área a cargo
+                    Area objAreaCargo = bean.getConexion().getAreaCargo();
+                    bean.getParamConsulta().setParametroConsulta3((objAreaCargo == null) ? 0 : objAreaCargo.getId());
+                }
+            }
+            bean.getParamConsulta().setCantidadRegistros(getTareaRemoto().consultarCantidadLista(bean.getParamConsulta()));
+            bean.setRegistros(getTareaRemoto().consultarLista(bean.getParamConsulta()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -173,15 +181,26 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
     @Override
     public void cargaInial(TareaBean bean) {
         try {
-            //CARGAR PROVEEDORES
+            //CARGAR PROYECTOS
             HashMap<Integer, Proyecto> hashProyectos = new HashMap();
-            List<Proyecto> listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), null);
+            Integer areaId = null;
+            Integer personaId = null;
+            if (!bean.isAccionAdicional1()) {
+                if (bean.getConexion().getAreaCargo() != null) {
+                    areaId = bean.getConexion().getAreaCargo().getId();
+                }
+                if (bean.getConexion().getPersona() == null) {
+                    personaId = 0;
+                } else {
+                    personaId = bean.getConexion().getPersona().getId();
+                }
+            }
+            List<Proyecto> listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), areaId, personaId, null);
             for (Proyecto proveedor : listaProyectos) {
                 hashProyectos.put(proveedor.getId(), proveedor);
             }
             bean.setListaProyectos(listaProyectos);
             bean.setHashProyectos(hashProyectos);
-
         } catch (Exception ex) {
             bean.addError(ex.getMessage());
         }
@@ -209,53 +228,36 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
         }
 
     }
-    
-    @Override
-    public void consultarAgrupacionesHijo(TareaBean bean) {
-        try {
-            Integer idAgrupadorPadre = 0;
-            if (bean.getTipoBusquedaAgrupacionHijo() == TareaBean.BUSQUEDA_AGRUPACION_FILTRO) {
-                if (bean.getParamConsulta().getFiltros().get("agrupador.id") != null) {
-                    idAgrupadorPadre = Integer.parseInt((String) bean.getParamConsulta().getFiltros().get("agrupador.id"));
-                    bean.setListaAgrupadoresFiltroHijo(getAgrupadorRemoto().consultarHijos(idAgrupadorPadre));
-                }
-            }
 
-            if (bean.getTipoBusquedaAgrupacionHijo() == TareaBean.BUSQUEDA_AGRUPACION_MODIFICACION) {
-                idAgrupadorPadre = bean.getObjeto().getAgrupador().getId();
-                bean.setListaAgrupadoresHijo(getAgrupadorRemoto().consultarHijos(idAgrupadorPadre));
-            }
-
-        } catch (Exception e) {
-            bean.addError(e.getMessage());
-        }
-    }
-    
+//    @Override
+//    public void consultarAgrupacionesHijo(TareaBean bean) {
+//        try {
+//            Integer idAgrupadorPadre = 0;
+//            if (bean.getTipoBusquedaAgrupacionHijo() == TareaBean.BUSQUEDA_AGRUPACION_FILTRO) {
+//                if (bean.getParamConsulta().getFiltros().get("agrupador.id") != null) {
+//                    idAgrupadorPadre = Integer.parseInt((String) bean.getParamConsulta().getFiltros().get("agrupador.id"));
+//                    bean.setListaAgrupadoresFiltroHijo(getAgrupadorRemoto().consultarHijos(idAgrupadorPadre));
+//                }
+//            }
+//
+//            if (bean.getTipoBusquedaAgrupacionHijo() == TareaBean.BUSQUEDA_AGRUPACION_MODIFICACION) {
+//                idAgrupadorPadre = bean.getObjeto().getAgrupador().getId();
+//                bean.setListaAgrupadoresHijo(getAgrupadorRemoto().consultarHijos(idAgrupadorPadre));
+//            }
+//
+//        } catch (Exception e) {
+//            bean.addError(e.getMessage());
+//        }
+//    }
     @Override
-    public void consultarPersonasPorNombre(TareaBean bean) {
-        if (bean.getTipoBusquedaPersona().equals("")) {
-            bean.addMensaje("Debes escribir el nombre del asignado");
-            return;
-        }
+    public List<Persona> consultarPersonasPorNombre(int empresaId, String nombre) {
         List<Persona> listaPersonas;
-        HashMap<Integer, Persona> hashPersonas = new HashMap();
-        bean.getParamConsulta().setParametroConsulta4(bean.getTipoBusquedaPersona());
-        bean.getParamConsulta().setEmpresaId(bean.getConexion().getEmpresa().getId());
-          try {
-            
-            listaPersonas = getPersonaRemoto().consultarPorNombre(bean.getParamConsulta());
-            for (Persona persona : listaPersonas) {
-                hashPersonas.put(persona.getId(), persona);
-            }
-
-            bean.setListaPersonas(listaPersonas);
-            bean.setHashPersonas(hashPersonas);
-            if (bean.getListaPersonas().isEmpty()) {
-                bean.addMensaje("No se encontró ningun resultado");
-           }
+        try {
+            listaPersonas = getPersonaRemoto().consultarLista(empresaId, null, null, nombre);
         } catch (Exception ex) {
-            //TODO: Handle and log exception
+            listaPersonas = new ArrayList();
         }
+        return listaPersonas;
     }
 
 }

@@ -12,12 +12,12 @@ import com.saviasaludeps.intrasavia.web.gestion.bean.GestionProyectoBean;
  */
 public interface GestionProyectoServicioIface {
     
-    void Accion(GestionProyectoBean bean);
-    
-    /**
-     * Cargar lista de Zonas
-     * @param bean 
-     */
-    void cargaInial(GestionProyectoBean bean);
+//    void Accion(GestionProyectoBean bean);
+//    
+//    /**
+//     * Cargar lista de Zonas
+//     * @param bean 
+//     */
+//    void cargaInial(GestionProyectoBean bean);
     
 }

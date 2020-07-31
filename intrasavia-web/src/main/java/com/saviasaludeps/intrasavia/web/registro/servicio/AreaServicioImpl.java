@@ -15,9 +15,9 @@ import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Objects;
 
 /**
  *
@@ -32,7 +32,7 @@ public class AreaServicioImpl extends AccionesBO implements AreaServicioIface {
     private PersonaRemoto getPersonaRemoto() throws Exception {
         return (PersonaRemoto) RemotoEJB.getEJBRemoto("PersonaServicio", PersonaRemoto.class.getName());
     }
-    
+
     private MaestroRemoto getMaestroRemoto() throws Exception {
         return (MaestroRemoto) RemotoEJB.getEJBRemoto("MaestroServicio", MaestroRemoto.class.getName());
     }
@@ -110,7 +110,7 @@ public class AreaServicioImpl extends AccionesBO implements AreaServicioIface {
             bean.auditoriaGuardar(bean.getObjeto());
             bean.getObjeto().setId(getAreaRemoto().insertar(bean.getObjeto()));
             bean.addMensaje("Se creo un registro de manera exitosa");
-            cargarAreas(bean);
+//            cargarAreas(bean);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -121,7 +121,7 @@ public class AreaServicioImpl extends AccionesBO implements AreaServicioIface {
             bean.auditoriaModificar(bean.getObjeto());
             getAreaRemoto().actualizar(bean.getObjeto());
             bean.addMensaje("Se actualizó el registro de manera exitosa");
-            cargarAreas(bean);
+//            cargarAreas(bean);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -172,7 +172,7 @@ public class AreaServicioImpl extends AccionesBO implements AreaServicioIface {
             }
             bean.setListaPersonas(listaPersonas);
             bean.setHashPersonas(hashPersonas);
-            
+
             bean.setListaMaeTiposArea(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_AREA));
             bean.setHashMaeTiposArea(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_AREA));
         } catch (Exception ex) {
@@ -183,14 +183,13 @@ public class AreaServicioImpl extends AccionesBO implements AreaServicioIface {
         try {
             //CARGAR AREAS
             HashMap<Integer, Area> hashAreas = new HashMap();
-            List<Area> listaAreas = new ArrayList();
-            if (bean.getParamConsulta().getAreaId() == null) {
-                listaAreas = getAreaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
-            } else {
-                listaAreas.add(getAreaRemoto().consultar(bean.getParamConsulta().getAreaId()));
-            }
+            List<Area> listaAreas = getAreaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
             for (Area area : listaAreas) {
-                hashAreas.put(area.getId(), area);
+                if (bean.getObjeto() != null && Objects.equals(area.getId(), bean.getObjeto().getId())) {
+                    listaAreas.remove(area);
+                } else {
+                    hashAreas.put(area.getId(), area);
+                }
             }
             bean.setListaAreas(listaAreas);
             bean.setHashAreas(hashAreas);

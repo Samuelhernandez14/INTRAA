@@ -77,8 +77,17 @@ public interface PersonaRemoto {
      */
     List<Persona> consultarTodas(int empresaId) throws Exception;
     
-    List<Persona> consultarInternas(int empresaId) throws Exception;
-    
-    List<Persona> consultarPorNombre(ParamConsulta parametroConsulta) throws Exception;
+    /**
+     * Método pára consultar personas de manera segmentrada dependiedo de las 
+     * variables ingresadas.
+     * @param empresaId (Obligatorio) Id de la empresa
+     * @param areaId (Opcional) Id del área para restringir la consulta a las personas del área.
+     * @param proyectoId (Opcional) Id del proyecto para restringir la consulta
+     * @param nombre (Opcional) segmento del nombre y/o apellido para consulta LIKE
+     * @return Retirna lista de personas encontradas
+     * @throws java.lang.Exception 
+     */
+    List<Persona> consultarLista(int empresaId, Integer areaId, Integer proyectoId, String nombre) throws Exception;
+//    List<Persona> consultarPorNombre(ParamConsulta parametroConsulta) throws Exception;
     
 }

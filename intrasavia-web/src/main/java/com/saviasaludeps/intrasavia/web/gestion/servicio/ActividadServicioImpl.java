@@ -19,8 +19,6 @@ import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.gestion.bean.ActividadBean;
 import java.util.HashMap;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 /**
  *
@@ -169,12 +167,35 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
         try {
             //CARGAR PROYECTOS
             HashMap<Integer, Proyecto> hashProyectos = new HashMap();
-            List<Proyecto> listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), null);
-            for (Proyecto proyecto : listaProyectos) {
-                hashProyectos.put(proyecto.getId(), proyecto);
+            Integer areaId = null;
+            Integer personaId = null;
+            if (!bean.isAccionAdicional1()) {
+                if (bean.getConexion().getAreaCargo() != null) {
+                    areaId = bean.getConexion().getAreaCargo().getId();
+                }
+                if (bean.getConexion().getPersona() == null) {
+                    personaId = 0;
+                } else {
+                    personaId = bean.getConexion().getPersona().getId();
+                }
+            }
+            List<Proyecto> listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), areaId, personaId, null);
+            for (Proyecto proveedor : listaProyectos) {
+                hashProyectos.put(proveedor.getId(), proveedor);
             }
             bean.setListaProyectos(listaProyectos);
             bean.setHashProyectos(hashProyectos);
+//            HashMap<Integer, Proyecto> hashProyectos = new HashMap();
+//            Integer usuarioId = null;
+//            if (!bean.isAccionAdicional1()) {
+//                usuarioId = bean.getConexion().getUsuario().getId();
+//            }
+//            List<Proyecto> listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), usuarioId, usuarioId);
+//            for (Proyecto proyecto : listaProyectos) {
+//                hashProyectos.put(proyecto.getId(), proyecto);
+//            }
+//            bean.setListaProyectos(listaProyectos);
+//            bean.setHashProyectos(hashProyectos);
 
             //CARGAR PERSONAS
             HashMap<Integer, Persona> hashPersonasUsuario = new HashMap();
@@ -200,7 +221,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
                 bean.addMensaje("Debes escribir el nombre de la tarea");
                 return;
             }
-            
+
             //CARGAR TAREAS
             HashMap<Integer, Tarea> hashTareas = new HashMap();
             List<Tarea> listaTareas = getTareaRemoto().consultarTodasPorNombre(bean.getParamConsulta());
@@ -217,6 +238,5 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             //TODO: Catch exception
         }
     }
-
 
 }

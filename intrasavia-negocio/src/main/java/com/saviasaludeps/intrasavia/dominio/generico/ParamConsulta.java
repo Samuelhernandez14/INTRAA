@@ -8,9 +8,9 @@ public class ParamConsulta implements Serializable{
 
     private int pagina;
     private Integer empresaId;    
-    private Integer areaId;
+//    private Integer areaId;
     private Integer usuarioId;
-    private Integer padreId;
+//    private Integer padreId;
     
     private int primerRegistro;
     private int registrosPagina;
@@ -45,13 +45,13 @@ public class ParamConsulta implements Serializable{
         this.empresaId = empresaId;
     }
 
-    public Integer getAreaId() {
-        return areaId;
-    }
-
-    public void setAreaId(Integer areaId) {
-        this.areaId = areaId;
-    }
+//    public Integer getAreaId() {
+//        return areaId;
+//    }
+//
+//    public void setAreaId(Integer areaId) {
+//        this.areaId = areaId;
+//    }
 
     public Integer getUsuarioId() {
         return usuarioId;
@@ -61,13 +61,13 @@ public class ParamConsulta implements Serializable{
         this.usuarioId = usuarioId;
     }
 
-    public Integer getPadreId() {
-        return padreId;
-    }
-
-    public void setPadreId(Integer padreId) {
-        this.padreId = padreId;
-    }
+//    public Integer getPadreId() {
+//        return padreId;
+//    }
+//
+//    public void setPadreId(Integer padreId) {
+//        this.padreId = padreId;
+//    }
 
     public int getPrimerRegistro() {
         return primerRegistro;

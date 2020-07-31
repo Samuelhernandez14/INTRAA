@@ -14,6 +14,7 @@ import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.ejb.entidades.Areas;
 import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
+import com.saviasaludeps.intrasavia.ejb.entidades.GpProyectos;
 import com.saviasaludeps.intrasavia.ejb.entidades.Usuarios;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import java.util.ArrayList;
@@ -160,8 +161,8 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
     @Override
     public void actualizar(Persona obj) throws Exception {
         try {
-           // getEntityManager().merge(castNegocioEntidad(obj));
-            Personas persona = castNegocioEntidad(obj);    
+            // getEntityManager().merge(castNegocioEntidad(obj));
+            Personas persona = castNegocioEntidad(obj);
             String hql = "UPDATE Personas SET "
                     + " usuarioAsignado = :usuarioAsignado,"
                     + " maeTipo = :maeTipo,"
@@ -178,23 +179,23 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
                     + " fechaNacimiento = :fechaNacimiento,"
                     + " modProyectos = :modProyectos,"
                     + " modContratos = :modContratos,"
-                    + " modSistemas = :modSistemas,"  ;
-            
-                    if ( persona.getEmpresasId() != null &&
-                         persona.getEmpresasId().getId() > 0) {
-                        hql += " empresasId.id = :empresasId,";
-                    }
-                    if ( persona.getUsuariosId() != null &&
-                         persona.getUsuariosId().getId() > 0) {
-                        hql +=  " usuariosId.id = :usuariosId, ";
-                    }
-                 
-                    if ( persona.getAreasId() != null && 
-                         persona.getAreasId().getId() > 0 ) {
-                        hql +=  " areasId.id = :areasId,";
-                    }
-      
-               hql += " usuarioCrea = :usuarioCrea,"
+                    + " modSistemas = :modSistemas,";
+
+            if (persona.getEmpresasId() != null
+                    && persona.getEmpresasId().getId() > 0) {
+                hql += " empresasId.id = :empresasId,";
+            }
+            if (persona.getUsuariosId() != null
+                    && persona.getUsuariosId().getId() > 0) {
+                hql += " usuariosId.id = :usuariosId, ";
+            }
+
+            if (persona.getAreasId() != null
+                    && persona.getAreasId().getId() > 0) {
+                hql += " areasId.id = :areasId,";
+            }
+
+            hql += " usuarioCrea = :usuarioCrea,"
                     + " terminalCrea = :terminalCrea,"
                     + " fechaHoraCrea = :fechaHoraCrea,"
                     + " usuarioModifica = :usuarioModifica,"
@@ -203,53 +204,52 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
                     + " WHERE id = :id";
 
             Query query = getEntityManager().createQuery(hql);
-            query.setParameter("usuarioAsignado", persona.getUsuarioAsignado() );
+            query.setParameter("usuarioAsignado", persona.getUsuarioAsignado());
             query.setParameter("maeTipo", persona.getMaeTipo());
             query.setParameter("maeTipoDocumento", persona.getMaeTipoDocumento());
             query.setParameter("documento", persona.getDocumento());
             query.setParameter("nombres", persona.getNombres());
             query.setParameter("apellidos", persona.getApellidos());
-            
+
             query.setParameter("nombreCompleto", persona.getNombreCompleto());
             query.setParameter("maeEstado", persona.getMaeEstado());
             query.setParameter("maeCargo", persona.getMaeCargo());
             query.setParameter("correoElectronico", persona.getCorreoElectronico());
-            
+
             query.setParameter("telefono", persona.getTelefono());
             query.setParameter("celular", persona.getCelular());
             query.setParameter("fechaNacimiento", persona.getFechaNacimiento());
             query.setParameter("modProyectos", persona.getModProyectos());
-            
+
             query.setParameter("modContratos", persona.getModContratos());
-            query.setParameter("modSistemas", persona.getModSistemas()); 
-               
-            if ( persona.getEmpresasId() != null && 
-                 persona.getEmpresasId().getId() > 0){
-                query.setParameter("empresasId", persona.getEmpresasId().getId()); 
+            query.setParameter("modSistemas", persona.getModSistemas());
+
+            if (persona.getEmpresasId() != null
+                    && persona.getEmpresasId().getId() > 0) {
+                query.setParameter("empresasId", persona.getEmpresasId().getId());
             }
-               
-            if ( persona.getUsuariosId() != null &&
-                 persona.getUsuariosId().getId() > 0) {
-                 query.setParameter("usuariosId", persona.getUsuariosId().getId()); 
+
+            if (persona.getUsuariosId() != null
+                    && persona.getUsuariosId().getId() > 0) {
+                query.setParameter("usuariosId", persona.getUsuariosId().getId());
             }
-                  
-            if ( persona.getAreasId() != null && 
-                 persona.getAreasId().getId() > 0 ) {
-                 query.setParameter("areasId", persona.getAreasId().getId());
+
+            if (persona.getAreasId() != null
+                    && persona.getAreasId().getId() > 0) {
+                query.setParameter("areasId", persona.getAreasId().getId());
             }
-         
-            
+
             query.setParameter("usuarioCrea", persona.getUsuarioCrea());
             query.setParameter("terminalCrea", persona.getTerminalCrea());
             query.setParameter("fechaHoraCrea", persona.getFechaHoraCrea());
-            
+
             query.setParameter("usuarioModifica", persona.getUsuarioModifica());
             query.setParameter("terminalModifica", persona.getTerminalModifica());
-            query.setParameter("fechaHoraModifica", persona.getFechaHoraModifica());     
+            query.setParameter("fechaHoraModifica", persona.getFechaHoraModifica());
             query.setParameter("id", persona.getId());
-                        
+
             query.executeUpdate();
-            
+
         } catch (NoResultException e) {
 
         } catch (Exception e) {
@@ -300,17 +300,44 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
         }
         return listResult;
     }
-    
+
     @Override
-    public List<Persona> consultarInternas(int empresaId) throws Exception {
+    public List<Persona> consultarLista(int empresaId, Integer areaId, Integer proyectoId, String nombre) throws Exception {
         List<Persona> listResult = new ArrayList();
         try {
-            String strQuery = "FROM Personas p "
-                    + "WHERE p.empresasId.id = :empresaid "
-                    + "ORDER BY p.nombreCompleto ASC";
-            List<Personas> list = getEntityManager().createQuery(strQuery)
-                    .setParameter("empresaid", empresaId)
-                    .getResultList();
+            GpProyectos gp;
+            String strQuery;
+            if (proyectoId == null) {
+                strQuery = "SELECT p "
+                        + "FROM Personas p "
+                        + "WHERE p.empresasId.id = :empresaid ";
+            } else {
+                strQuery = "SELECT p "
+                        + "FROM GpProyectos gp "
+                        + "INNER JOIN gp.personasId p "
+                        + "WHERE p.empresasId.id = :empresaid "
+//                        + "AND gp.empresasId.id = :empresaid "
+                        + "AND gp.id = :proyecto ";
+            }
+            if (areaId != null) {
+                strQuery += "AND p.areasId.id = :area ";
+            }
+            if (nombre != null) {
+                strQuery += "AND p.nombreCompleto LIKE :nombre ";
+            }
+            strQuery += "ORDER BY p.nombreCompleto ASC";
+            Query query = getEntityManager().createQuery(strQuery);
+            query.setParameter("empresaid", empresaId);
+            if (areaId != null) {
+                query.setParameter("area", areaId);
+            }
+            if (proyectoId != null) {
+                query.setParameter("proyecto", proyectoId);
+            }
+            if (nombre != null) {
+                query.setParameter("nombre", "%" + nombre + "%");
+            }
+            List<Personas> list = query.getResultList();
             for (Personas per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
@@ -323,35 +350,7 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
         }
         return listResult;
     }
-    
-    @Override
-    public List<Persona> consultarPorNombre(ParamConsulta paramConsulta) throws Exception {
-        List<Persona> listResult = new ArrayList();
-        if (paramConsulta.getParametroConsulta4().equals(""))
-            return listResult;
-        try {
-            String strQuery = "FROM Personas p "
-                    + "WHERE p.empresasId.id = :empresaid "                   
-                    + "AND p.nombreCompleto LIKE :palabra "
-                    + "ORDER BY p.nombreCompleto ASC";
-            List<Personas> list = getEntityManager().createQuery(strQuery)
-                    .setParameter("empresaid", paramConsulta.getEmpresaId())
-                    .setParameter("palabra", "%" + paramConsulta.getParametroConsulta4() + "%")
-                    .getResultList();
-            for (Personas per : list) {
-                listResult.add(castEntidadNegocio(per));
-            }
-        } catch (NoResultException e) {
-            listResult = new ArrayList();
-        } catch (Exception e) {
-            Exception(CONSULTAR_TODOS, e);
-        } finally {
-            cerrarEntityManager();
-        }
-        return listResult;
-    } 	
 
-    
     public static Persona castEntidadNegocio(Personas per) {
         Persona obj = new Persona();
         obj.setId(per.getId());
@@ -367,13 +366,13 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
         obj.setTelefono(per.getTelefono());
         obj.setCelular(per.getCelular());
         obj.setUsuarioAsignado(per.getUsuarioAsignado());
-        if(obj.isUsuarioAsignado()){
+        if (obj.isUsuarioAsignado()) {
             obj.setUsuario(new Usuario(per.getUsuariosId().getId()));
         }
         Area area = new Area(per.getAreasId().getId(), per.getAreasId().getNombre(), per.getAreasId().getDescripcion());
-        Integer idPersonaArea = ( per.getAreasId().getPersonasId() != null &&
-                                  per.getAreasId().getPersonasId().getId() != null) ?  
-                                  per.getAreasId().getPersonasId().getId() : null ;
+        Integer idPersonaArea = (per.getAreasId().getPersonasId() != null
+                && per.getAreasId().getPersonasId().getId() != null)
+                ? per.getAreasId().getPersonasId().getId() : null;
         area.setPersona(new Persona(idPersonaArea));
         obj.setArea(area);
         obj.setMaeCargo(per.getMaeCargo());
@@ -406,7 +405,7 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
         per.setTelefono(obj.getTelefono());
         per.setCelular(obj.getCelular());
         per.setUsuarioAsignado(obj.isUsuarioAsignado());
-        if(obj.isUsuarioAsignado()){
+        if (obj.isUsuarioAsignado()) {
             per.setUsuariosId(new Usuarios(obj.getUsuario().getId()));
         }
         per.setAreasId(new Areas(obj.getArea().getId()));
@@ -414,7 +413,7 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
         per.setModProyectos(obj.getModProyectos());
         per.setModContratos(obj.getModContratos());
         per.setModSistemas(obj.getModSistemas());
-        
+
         //Auditoria
         per.setFechaNacimiento(obj.getFechaNacimiento());
         per.setUsuarioCrea(obj.getUsuarioCrea());
@@ -425,7 +424,7 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
         per.setFechaHoraModifica(obj.getFechaHoraModifica());
         return per;
     }
-    
+
 //    @Override
 //    public List<Persona> consultarPorUsuario(int usuarioId) throws Exception {
 //        List<Persona> listResult = new ArrayList();
@@ -448,5 +447,4 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
 //        }
 //        return listResult;
 //    }
-
 }

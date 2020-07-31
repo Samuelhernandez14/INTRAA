@@ -55,12 +55,6 @@ public class RecursoServicio extends GenericoServicio implements RecursoLocal, R
                 }
             }
             Query query = getEntityManager().createQuery(strQuery);
-            if (paramConsulta.getPadreId() != null) {
-                query.setParameter("proyecto_id", paramConsulta.getPadreId());
-            }
-            if (paramConsulta.getUsuarioId() != null) {
-                query.setParameter("usuario_id", (int) paramConsulta.getUsuarioId());
-            }
             cant = (int) (long) query.getSingleResult();
         } catch (NoResultException e) {
             cant = 0;
@@ -103,12 +97,6 @@ public class RecursoServicio extends GenericoServicio implements RecursoLocal, R
             Query query = getEntityManager().createQuery(strQuery);
             query.setFirstResult(paramConsulta.getPrimerRegistro());
             query.setMaxResults(paramConsulta.getRegistrosPagina());
-            if (paramConsulta.getPadreId() != null) {
-                query.setParameter("proyecto_id", paramConsulta.getPadreId());
-            }
-            if (paramConsulta.getUsuarioId() != null) {
-                query.setParameter("usuario_id", (int) paramConsulta.getUsuarioId());
-            }
             List<IntRecursos> list = query.getResultList();
             for (IntRecursos per : list) {
                 listResult.add(castEntidadNegocio(per));

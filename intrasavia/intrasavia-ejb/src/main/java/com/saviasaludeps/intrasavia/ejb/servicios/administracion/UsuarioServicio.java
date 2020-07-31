@@ -11,7 +11,9 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Rol;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.administracion.UsuarioRol;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
+import com.saviasaludeps.intrasavia.ejb.entidades.Areas;
 import com.saviasaludeps.intrasavia.negocio.administracion.UsuarioRemoto;
 import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
 import com.saviasaludeps.intrasavia.ejb.entidades.Perfiles;
@@ -28,6 +30,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
@@ -436,9 +439,9 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         }
         return listResult;
     }
-    
+
     @Override
-    public List<Usuario> consultarPorEmpresaSimplificado(int empresaId) throws Exception{
+    public List<Usuario> consultarPorEmpresaSimplificado(int empresaId) throws Exception {
         List<Usuario> listResult = new ArrayList();
         String strQuery = "FROM Usuarios"
                 + " WHERE empresasId.id = :empresa_id"
@@ -543,7 +546,7 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         }
         return listResult;
     }
-    
+
     public static Usuario castEntidadNegocioCorto(Usuarios per) {
         Usuario obj = new Usuario();
         obj.setEmpresa(new Empresa(per.getEmpresasId().getId()));
@@ -592,8 +595,8 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
         return obj;
     }
-    
-    public static Usuario CastEntidadNegocionSimple(Usuarios per){
+
+    public static Usuario CastEntidadNegocionSimple(Usuarios per) {
         Usuario obj = new Usuario();
         obj.setEmpresa(new Empresa(per.getEmpresasId().getId()));
         obj.setId(per.getId());
@@ -681,6 +684,28 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
                             personas.getNombreCompleto()
                     )
             );
+            //Area a la que pertenece la persona
+            if (personas.getAreasId() != null) {
+                obj.getPersona().setArea(
+                        new Area(
+                                personas.getAreasId().getId(),
+                                personas.getAreasId().getNombre(),
+                                personas.getAreasId().getDescripcion()
+                        )
+                );
+            }
+            for (Areas areas : personas.getAreasId().getAreasList()) {
+                if (areas.getPersonasId() != null && areas.getPersonasId().getAreasId() != null && Objects.equals(areas.getPersonasId().getId(), personas.getId())) {
+                    obj.getPersona().setAreaCargo(
+                            new Area(
+                                    areas.getId(),
+                                    areas.getNombre(),
+                                    areas.getDescripcion()
+                            )
+                    );
+                    break;
+                }
+            }
 //            Persona persona = PersonaServicio.castEntidadNegocio(per.getPersonasList().get(0));
 //            obj.setPersona(persona);
         }

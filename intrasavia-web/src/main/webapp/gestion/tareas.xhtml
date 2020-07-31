@@ -28,7 +28,7 @@
                              widgetVar="tablaWidget"
                              rowKey="#{obj.id}" reflow="true">                    
 
-                    <p:column headerText="Proyecto" filterBy="#{obj.proyecto.id}" class="no-padding">
+                    <p:column headerText="Proyecto" filterBy="#{obj.proyecto.id}" >
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
@@ -39,53 +39,40 @@
                         <h:outputText value="#{obj.proyecto.nombre}" title="#{obj.proyecto.descripcion}"/>
                     </p:column>
 
-                    <p:column headerText="Agrupador Padre" filterBy="#{obj.agrupador.id}" class="no-padding">
+                    <p:column headerText="Carpeta" filterBy="#{obj.agrupador.id}" >
                         <f:facet name="filter">
                             <p:selectOneMenu id="agrupadorFiltro" onchange="PF('tablaWidget').filter()" style="width: 88%;">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{tareaBean.listaAgrupadoresFiltro}" var="agrupador" itemValue="#{agrupador.id}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
-                                <p:ajax listener="#{tareaBean.cargarAgrupacionesHijo(1)}" update="agrupadorFiltroHijo" />
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{obj.agrupador.nombre}" title="#{obj.agrupador.nombre}"/>
                     </p:column>
 
-                    <p:column headerText="Agrupador Hijo" filterBy="#{obj.agrupadorHijo.id}"  class="no-padding" >
-                        <f:facet name="filter">
-                            <p:selectOneMenu id="agrupadorFiltroHijo" onchange="PF('tablaWidget').filter()" style="width: 88%;">
-                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{tareaBean.listaAgrupadoresFiltroHijo}" var="agrupadorH" itemValue="#{agrupadorH.id}" itemLabel="#{agrupadorH.nombre}" itemDescription="#{agrupadorH.descripcion}"/>
-                            </p:selectOneMenu>
-                        </f:facet>
-                        <h:outputText value="#{obj.agrupadorHijo.nombre}" title="#{obj.agrupadorHijo.nombre}"/>
-                    </p:column>
-
-                    <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}" class="no-padding">
+                    <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}" >
                         <f:facet name="filter">
                             <p:inputText label="Nombre" maxlength="64" style="width: 69%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.nombre}" title="#{obj.descripcion}"/>
                     </p:column>
 
-                    <p:column headerText="Asignado" style="text-align:center;" filterBy="#{obj.persona.id}" class="no-padding">
+                    <p:column headerText="Asignado" style="text-align:center;" filterBy="#{obj.persona.id}">
                         <f:facet name="filter" >
                             <p:autoComplete onchange="PF('tablaWidget').filter()" 
                                             id="ddFiltroNombre"
                                             itemValue="#{persona}" value="#{persona}"
-                                            var="persona" dropdown="true" 
+                                            var="persona" dropdown="false" 
                                             itemLabel="#{persona.nombreCompleto}" 
                                             converter="personaConverterTareaAutoComplete"
                                             minQueryLength="3" class="w60" 
-                                            completeMethod="#{tareaBean.autoCompletarPersona}" queryDelay="1000" >
+                                            completeMethod="#{tareaBean.autoCompletarPersona}" >
                                 <p:ajax event="itemSelect" oncomplete="PF('tablaWidget').filter()"  />
-
-                                </p:autoComplete>
-
+                            </p:autoComplete>
                         </f:facet>
                         <h:outputText value="#{obj.persona.nombreCompleto}" title="#{obj.persona.documento}"/>
                     </p:column>
 
-                    <p:column headerText="Recurrencia" filterBy="#{obj.recurrencia}" class="no-padding">
+                    <p:column headerText="Recurrencia" filterBy="#{obj.recurrencia}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
@@ -99,7 +86,7 @@
                         <h:outputText value="#{obj.recurrenciaStr}"/>
                     </p:column>
 
-                    <p:column headerText="Estado" filterBy="#{obj.estado}" class="no-padding">
+                    <p:column headerText="Estado" filterBy="#{obj.estado}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
@@ -316,7 +303,7 @@
                                 <p:outputLabel value="Asignado" for="asignado"/>
                             </p:column>
                             <p:column colspan="3">
-          
+
                                 <p:autoComplete 
                                     id="asignado"
                                     placeholder="--"
@@ -459,7 +446,7 @@
                                 <p:outputLabel value="Agrupador Padre" for="agrupadorModificacion"/>
                             </p:column>
                             <p:column colspan="3">
-                                
+
                                 <p:selectOneMenu id="agrupadorModificacion" label="Agrupador" value="#{tareaBean.objeto.agrupador}" converter="agrupadorConverterTarea"  effect="fold" editable="fase" required="true" style="width:400px;" requiredMessage="Agrupador : Este campo es obligatorio.">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{tareaBean.listaAgrupadores}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
@@ -496,7 +483,7 @@
                                     completeMethod="#{tareaBean.autoCompletarPersona}" 
                                     queryDelay="1000" >
                                 </p:autoComplete>
-    
+
                             </p:column>
                         </p:row>
 

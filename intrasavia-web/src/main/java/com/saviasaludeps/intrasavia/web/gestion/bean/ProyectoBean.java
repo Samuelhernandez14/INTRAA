@@ -92,16 +92,6 @@ public class ProyectoBean extends Url {
 
     @PostConstruct
     public void postConstruct() {
-        if (super.isAccionAdicional1()) {
-            Persona persona = new Persona();
-            if (persona == null) {
-                super.getParamConsulta().setAreaId(0);
-            } else {
-                super.getParamConsulta().setAreaId(persona.getArea().getId());
-            }
-        } else {
-            super.getParamConsulta().setAreaId(null);
-        }
         getProyectoServicio().cargaInial(this);
     }
 
@@ -254,11 +244,10 @@ public class ProyectoBean extends Url {
         if (getObjeto().getPersona() != null) {
             getObjeto().setPersona(getHashPersonas().get(getObjeto().getPersona().getId()));
         }
-        
+
         if (getObjeto().getContrato() != null) {
             getObjeto().setContrato(getHashContratos().get(getObjeto().getContrato().getId()));
         }
-        
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
@@ -286,10 +275,7 @@ public class ProyectoBean extends Url {
             crearLog(getObjeto().toString());
             switch (getAccion()) {
                 case Url.ACCION_GUARDAR:
-                    break;
                 case Url.ACCION_MODIFICAR:
-                    RequestContext.getCurrentInstance().update("frmProyectos");
-                    break;
                 case Url.ACCION_BORRAR:
                     RequestContext.getCurrentInstance().update("frmProyectos");
                     break;
@@ -299,6 +285,14 @@ public class ProyectoBean extends Url {
 
         }
         generarMensajes();
+    }
+
+    public List<Persona> autoCompletarPersona(String nombre) {
+        Integer areaId = null;
+        if(!isAccionAdicional1()){
+            areaId = (getConexion().getAreaCargo() == null) ? 0 : getConexion().getAreaCargo().getId();
+        }        
+        return getProyectoServicio().consultarPersonasPorNombre(getConexion().getEmpresa().getId(), areaId, nombre);
     }
 
 }
