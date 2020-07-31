@@ -21,12 +21,15 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
+import java.util.GregorianCalendar;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
@@ -72,6 +75,8 @@ public class PortabilidadBean extends Url {
     public final static String IDENTIFICADOR_DIVIPOLA_POR_DEFECTO = "05001";
     public final static int IDENTIFICADOR_ESTADO_ACTIVO_AFILIACION = 134;
     public final static String IDENTIFICADOR_REGIMEN_SUBSIDIADO = "1";
+    
+    public final static int PERIODO_MAXIMO_PORTABILIDAD = 24;
 
     //Objetos para reporte portabilidad
     private ReportePortabilidad reporte;
@@ -344,6 +349,7 @@ public class PortabilidadBean extends Url {
     }
 
     public void guardar() {
+        
         if (objeto.getAsegAfiliado().getId() == null) {
             addError("Debe seleccionar un Afiliado previamente");
         }
@@ -356,6 +362,45 @@ public class PortabilidadBean extends Url {
                 && (objeto.getTelefonoContacto2() == null || objeto.getTelefonoContacto2().trim().isEmpty())) {
             addError("Debe diligenciar el teléfono o celular");
         }
+        
+        //Municiopio debe ser diferente
+        if( objeto.getAsegAfiliado() != null && 
+            objeto.getAsegAfiliado().getAfiliacionUbicacion() != null &&     
+            objeto.getAsegAfiliado().getAfiliacionUbicacion().getId() > 0 && 
+            objeto.getUbicacion() != null ){
+            if(Objects.equals(objeto.getUbicacion().getId(), objeto.getAsegAfiliado().getAfiliacionUbicacion().getId())){
+              addError("El municipio de portabilidad debe ser diferente al municipio de Afiliación");
+            }  
+        }
+        
+        //periodo debe ser menor o igual a 24 meses
+         if (objeto.getPeriodoFinal() != null
+                && objeto.getPeriodoInicial() != null) {
+            Calendar fechaInicioCalendar = new GregorianCalendar();
+            fechaInicioCalendar.setTime(objeto.getPeriodoInicial());
+            Calendar fechaFinCalendar = new GregorianCalendar();
+            fechaFinCalendar.setTime(objeto.getPeriodoFinal());
+
+            int diferenciaAnios = fechaFinCalendar.get(Calendar.YEAR) - fechaInicioCalendar.get(Calendar.YEAR);
+            int diferenciaMeses = diferenciaAnios * 12 + fechaFinCalendar.get(Calendar.MONTH) - fechaInicioCalendar.get(Calendar.MONTH);
+            
+            if( PERIODO_MAXIMO_PORTABILIDAD < diferenciaMeses  ){
+               addError("El período de de portabiliad no debe superar los 24 meses.");
+            }else{
+              if(PERIODO_MAXIMO_PORTABILIDAD == diferenciaMeses){        
+                 Calendar fechaInicialCalendar = Calendar.getInstance();
+                 fechaInicialCalendar.setTime(objeto.getPeriodoInicial());
+                 Calendar fechaFinalCalendar = Calendar.getInstance();
+                 fechaFinalCalendar.setTime(objeto.getPeriodoFinal());
+                 int diaFechaInicial = fechaInicialCalendar.get(Calendar.DAY_OF_MONTH);
+                 int diaFechaFinal = fechaFinalCalendar.get(Calendar.DAY_OF_MONTH);
+                  if(diaFechaFinal > diaFechaInicial){
+                     addError("El período de de portabiliad no debe superar los 24 meses.");
+                  }
+              }
+            } 
+        }
+        
         if (!super.isError()) {
             super.setAccion(ACCION_GUARDAR);
             getPortabilidadServicio().Accion(this);
