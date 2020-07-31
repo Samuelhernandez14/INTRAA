@@ -100,7 +100,6 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
 
     private void listar(KanbanBean bean) {
         try {           
-            //bean.getParamConsulta().setCantidadRegistros(getTareaRemoto().consultarCantidadLista(bean.getParamConsulta(), false));
             bean.getParamConsulta().setPrimerRegistro(0);
             bean.getParamConsulta().setRegistrosPagina(10000);
             bean.getParamConsulta().setOrden("fechaFin");
