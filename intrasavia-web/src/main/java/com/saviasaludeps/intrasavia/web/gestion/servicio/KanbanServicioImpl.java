@@ -99,16 +99,16 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
     }
 
     private void listar(KanbanBean bean) {
-//        try {           
-//            //bean.getParamConsulta().setCantidadRegistros(getTareaRemoto().consultarCantidadLista(bean.getParamConsulta(), false));
-//            bean.getParamConsulta().setPrimerRegistro(0);
-//            bean.getParamConsulta().setRegistrosPagina(10000);
-//            bean.getParamConsulta().setOrden("fechaFin");
-//            bean.getParamConsulta().setAscendente(true);
-//            bean.setRegistros(getTareaRemoto().consultarLista(bean.getParamConsulta(), false));
-//        } catch (Exception e) {
-//            bean.addError(e.getMessage());
-//        }
+        try {           
+            //bean.getParamConsulta().setCantidadRegistros(getTareaRemoto().consultarCantidadLista(bean.getParamConsulta(), false));
+            bean.getParamConsulta().setPrimerRegistro(0);
+            bean.getParamConsulta().setRegistrosPagina(10000);
+            bean.getParamConsulta().setOrden("fechaFin");
+            bean.getParamConsulta().setAscendente(true);
+            bean.setRegistros(getTareaRemoto().consultarLista(bean.getParamConsulta()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
     }
 
     private void ver(KanbanBean bean) {
@@ -154,6 +154,8 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             int estado = bean.getObjeto().getEstado();
             bean.setObjeto(getTareaRemoto().consultar(bean.getObjeto().getId()));
             bean.getObjeto().setEstado(estado);
+            if (estado==3)
+                bean.getObjeto().setAvance(100);
             bean.auditoriaModificar(bean.getObjeto());
             getTareaRemoto().actualizar(bean.getObjeto());
             bean.addMensaje("Se actualizó el estado de la tarea");
