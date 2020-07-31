@@ -407,19 +407,18 @@ public class ReporteHilo extends Thread {
 
     private void actualizarEstadoNovedadesReporteS1() {
         AsegRegistroNovedad novedad = null;
-        AsegAfiliado afiliado = null;
         AsegTraslado traslado = null;
         // recorremos la lista actualizando el registro de novedad relacionado al registro en la vista
         for (VAsegTraslado reg :listaTrasladosAfiliadosS1){
             try {
                 //consultamos el traslado para obtener el id del afiliado
-                traslado = new AsegTraslado(0) ;//getTrasladoRemoto().consultar(reg.getId());
+                traslado = getTrasladoRemoto().consultar(reg.getId());
                 //consultamos el registro de novedad a actualizar  PENDIENTE VALIDACION
-                novedad = getNovedadAfiliadoRemoto().consultarPorReporteNovedad(traslado.getAsegAfiliado().getId(),reg.getFechaHoraCrea(),CODIGO_NOVEDAD_NUEVO_AFILIADO);
+                novedad = getNovedadAfiliadoRemoto().consultar(traslado.getAsegAfiliado().getId(),ESTADO_NOVEDAD_PENDIENTE,CODIGO_NOVEDAD_NUEVO_AFILIADO);
             } catch (Exception ex) {
-                if (afiliado == null) {
+                if (traslado == null) {
                     // CAMBIAR
-                    Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[actualizarEstadoNovedadesReporteS1] Error Consultando afiliado con id traslado "  + reg.getCodigoEntidad(), ex);
+                    Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[actualizarEstadoNovedadesReporteS1] Error Consultando afiliado con id traslado "  + reg.getId(), ex);
                 } else {
                     Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[actualizarEstadoNovedadesReporteS1] Error Consultando novedad", ex);
                 }

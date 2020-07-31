@@ -366,6 +366,7 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
 
     private VAsegNovedadSubsidiado castEntidadNegocioVAsegNovedadesSubsidiado(VAsegNovedadesSubsidiado reg) {
         VAsegNovedadSubsidiado obj = new VAsegNovedadSubsidiado();
+        obj.setId(reg.getId());
         obj.setCodigoEps(reg.getCodigoEps());
         obj.setTipoDocumento(reg.getTipoDocumento());
         obj.setNumeroDocumento(reg.getNumeroDocumento());
@@ -420,6 +421,7 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
 
     private VAsegTraslado castEntidadNegocioVAsegTraslados(VAsegTraslados reg) {
         VAsegTraslado obj = new VAsegTraslado();
+        obj.setId(reg.getId());
         obj.setCodigoEntidad(reg.getCodigoEntidad());
         obj.setTipoDocumentoBdua(reg.getTipoDocumentoBdua());
         obj.setNumeroDocumentoBdua(reg.getNumeroDocumentoBdua());

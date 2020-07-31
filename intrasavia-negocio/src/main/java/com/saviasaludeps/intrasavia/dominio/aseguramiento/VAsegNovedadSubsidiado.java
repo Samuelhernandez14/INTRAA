@@ -14,6 +14,7 @@ import java.util.Date;
  */
 public class VAsegNovedadSubsidiado extends Auditoria {
 
+    private int id;
     private String codigoEps;
     private String tipoDocumento;
     private String numeroDocumento;
@@ -287,6 +288,20 @@ public class VAsegNovedadSubsidiado extends Auditoria {
     ad + "," +
     fechaHoraCrea + "," +
     usuarioCrea + "\n";
+    }
+
+    /**
+     * @return the id
+     */
+    public int getId() {
+        return id;
+    }
+
+    /**
+     * @param id the id to set
+     */
+    public void setId(int id) {
+        this.id = id;
     }
     
 }
