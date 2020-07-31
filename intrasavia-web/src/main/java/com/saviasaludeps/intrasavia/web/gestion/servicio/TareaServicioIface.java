@@ -30,7 +30,7 @@ public interface TareaServicioIface {
      */
 
     List<Persona> consultarPersonasPorNombre(int empresaId, String nombre);
- 
+    
     void consultarAgrupacionesPorProyecto(TareaBean bean);  
     
 }

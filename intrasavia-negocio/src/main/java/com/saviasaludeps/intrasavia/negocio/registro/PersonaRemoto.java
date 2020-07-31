@@ -14,7 +14,7 @@ import java.util.List;
  * @author rpalacic
  */
 public interface PersonaRemoto {
-
+    
 //    /**
 //     * Método para consultar todos los registros
 //     * @return 
@@ -26,19 +26,19 @@ public interface PersonaRemoto {
      *
      * @param paramConsulta
      * @return
-     * @throws Exception
+     * @throws Exception 
      */
     int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception;
-
+    
     /**
      * Consultar lista de registros
      *
      * @param paramConsulta
      * @return
-     * @throws Exception
+     * @throws Exception 
      */
     List<Persona> consultarLista(ParamConsulta paramConsulta) throws Exception;
-
+    
     /**
      * Método para consultar un registro por ID
      *
@@ -47,7 +47,7 @@ public interface PersonaRemoto {
      * @throws java.lang.Exception
      */
     Persona consultar(int id) throws Exception;
-
+    
     /**
      * Método para crear una nuevo registro
      *
@@ -56,7 +56,7 @@ public interface PersonaRemoto {
      * @throws java.lang.Exception
      */
     int insertar(Persona obj) throws Exception;
-
+    
     /**
      * Método para actualizar la información de un registro
      *
@@ -64,7 +64,7 @@ public interface PersonaRemoto {
      * @throws java.lang.Exception
      */
     void actualizar(Persona obj) throws Exception;
-
+    
     /**
      * Método para eliminar un registro
      *
@@ -73,18 +73,18 @@ public interface PersonaRemoto {
      * @throws java.lang.Exception
      */
     Persona eliminar(int id) throws Exception;
-
+    
     /**
      * Consultar todas las Personas
      *
      * @param empresaId
      * @return
-     * @throws Exception
+     * @throws Exception 
      */
     List<Persona> consultarTodas(int empresaId) throws Exception;
-
+    
     /**
-     * Método pára consultar personas de manera segmentrada dependiedo de las
+     * Método pára consultar personas de manera segmentrada dependiedo de las 
      * variables ingresadas.
      *
      * @param empresaId (Obligatorio) Id de la empresa
@@ -94,9 +94,9 @@ public interface PersonaRemoto {
      * @param nombre (Opcional) segmento del nombre y/o apellido para consulta
      * LIKE
      * @return Retirna lista de personas encontradas
-     * @throws java.lang.Exception
+     * @throws java.lang.Exception 
      */
     List<Persona> consultarLista(int empresaId, Integer areaId, Integer proyectoId, String nombre) throws Exception;
 //    List<Persona> consultarPorNombre(ParamConsulta parametroConsulta) throws Exception;
-
+    
 }
