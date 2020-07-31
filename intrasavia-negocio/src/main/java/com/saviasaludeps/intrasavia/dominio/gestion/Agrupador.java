@@ -19,6 +19,7 @@ public class Agrupador extends Auditoria implements Serializable{
 
     private static final long serialVersionUID = 1L;
     private Integer id;
+    private Integer idInsertar;
     private String nombre;
     private String descripcion;
     private Agrupador agrupadorPadre;
@@ -44,6 +45,14 @@ public class Agrupador extends Auditoria implements Serializable{
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public Integer getIdInsertar() {
+        return idInsertar;
+    }
+
+    public void setIdInsertar(Integer idInsertar) {
+        this.idInsertar = idInsertar;
     }
 
     public String getNombre() {
