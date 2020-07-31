@@ -166,7 +166,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
         try {
             bean.setObjeto(getTareaRemoto().consultar(bean.getObjeto().getId()));
             //Setear listado con persona actual
-            //consultarPersonasPorNombre(bean, bean.getObjeto().getPersona().getNombreCompleto());
+            bean.setListaPersonas(consultarPersonasPorNombre(bean.getConexion().getEmpresa().getId(), bean.getObjeto().getPersona().getNombreCompleto()));
 
         } catch (Exception e) {
             bean.addError(e.getMessage());

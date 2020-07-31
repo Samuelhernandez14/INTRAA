@@ -185,17 +185,9 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             }
             bean.setListaProyectos(listaProyectos);
             bean.setHashProyectos(hashProyectos);
-//            HashMap<Integer, Proyecto> hashProyectos = new HashMap();
-//            Integer usuarioId = null;
-//            if (!bean.isAccionAdicional1()) {
-//                usuarioId = bean.getConexion().getUsuario().getId();
-//            }
-//            List<Proyecto> listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), usuarioId, usuarioId);
-//            for (Proyecto proyecto : listaProyectos) {
-//                hashProyectos.put(proyecto.getId(), proyecto);
-//            }
-//            bean.setListaProyectos(listaProyectos);
-//            bean.setHashProyectos(hashProyectos);
+
+            List<Tarea> listaTareas = getTareaRemoto().consultarTodas(null, bean.getParamConsulta().getUsuarioId());
+            bean.setListaTareasFiltro(listaTareas);
 
             //CARGAR PERSONAS
             HashMap<Integer, Persona> hashPersonasUsuario = new HashMap();
@@ -210,6 +202,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             bean.setListaPersonas(listaPersonas);
             bean.setHashPersonasUsuario(hashPersonasUsuario);
             bean.setHashPersonas(hashPersonas);
+            
         } catch (Exception ex) {
         }
     }

@@ -201,7 +201,6 @@ public class KanbanBean extends Url {
         super.setAccion(Url.ACCION_MODIFICAR);
         getKanbanServicio().Accion(this);
         procesoFinal();
-
     }
 
     public void handleClose(CloseEvent event) {
