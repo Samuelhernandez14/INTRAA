@@ -156,10 +156,9 @@ public class KanbanBean extends Url {
             crearLog(getObjeto().toString());
             switch (getAccion()) {
                 case Url.ACCION_GUARDAR:
-                    RequestContext.getCurrentInstance().update("frmKanban");
+                    regenerarKanban();
                 case Url.ACCION_MODIFICAR:
-                    listar();
-                    refrescarKanban();
+                    regenerarKanban();
                 case Url.ACCION_BORRAR:
                     break;
                 case Url.ACCION_LISTAR:
@@ -446,8 +445,8 @@ public class KanbanBean extends Url {
     }
 
     public List<Persona> autoCompletarPersona(String nombre) {
-        return getKanbanServicio().consultarPersonasPorNombre(getConexion().getEmpresa().getId(), nombre);
-
+        this.setListaPersonas(getKanbanServicio().consultarPersonasPorNombre(getConexion().getEmpresa().getId(), nombre));
+        return this.listaPersonas;
     }
     
     public void listarPorProyecto() {
@@ -488,6 +487,16 @@ public class KanbanBean extends Url {
 
     public void setTipoBusquedaAgrupacion(int tipoBusquedaAgrupacion) {
         this.tipoBusquedaAgrupacion = tipoBusquedaAgrupacion;
+    }
+    
+    public void regenerarKanban() {
+        FacesContext.getCurrentInstance().getPartialViewContext().getRenderIds().add("frmKanban:kanban:kanbanTareas");
+        FacesContext context = FacesContext.getCurrentInstance();
+        Application application = context.getApplication();
+        ViewHandler viewHandler = application.getViewHandler();
+        UIViewRoot viewRoot = viewHandler.createView(context, context.getViewRoot().getViewId());
+        context.setViewRoot(viewRoot);
+        context.renderResponse();
     }
 
 }
