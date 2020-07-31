@@ -153,6 +153,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
 
     private void guardar(KanbanBean bean) {
         try {
+            bean.setListaPersonas(consultarPersonasPorNombre(bean.getConexion().getEmpresa().getId(), bean.getObjeto().getPersona().getNombreCompleto()));
             bean.auditoriaGuardar(bean.getObjeto());
             getTareaRemoto().insertar(bean.getObjeto());
             bean.addMensaje("Se creó un registro de manera exitosa");
@@ -247,5 +248,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
         }
         return listaPersonas;
     }
+    
+    
 
 }

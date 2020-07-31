@@ -156,10 +156,9 @@ public class KanbanBean extends Url {
             crearLog(getObjeto().toString());
             switch (getAccion()) {
                 case Url.ACCION_GUARDAR:
-                    RequestContext.getCurrentInstance().update("frmKanban");
+                    regenerarKanban();
                 case Url.ACCION_MODIFICAR:
-                    listar();
-                    refrescarKanban();
+                    regenerarKanban();
                 case Url.ACCION_BORRAR:
                     break;
                 case Url.ACCION_LISTAR:
@@ -319,8 +318,14 @@ public class KanbanBean extends Url {
                 //Proyecto
                 HtmlOutputText proyecto = new HtmlOutputText();
                 int longitudProyecto = (tarea.getProyecto().getNombre().length() < MAX_CHAR_PROYECTO) ? tarea.getProyecto().getNombre().length() : MAX_CHAR_PROYECTO;
-                proyecto.setValue(tarea.getProyecto().getNombre().substring(0, longitudProyecto) + "...");
+                proyecto.setValue(tarea.getProyecto().getNombre().substring(0, longitudProyecto));
                 proyecto.setStyleClass("kanban_proyecto");
+                
+                //Carpeta
+                HtmlOutputText carpeta = new HtmlOutputText();
+                int longitudCarpeta = (tarea.getAgrupador().getNombre().length() < MAX_CHAR_PROYECTO) ? tarea.getAgrupador().getNombre().length() : MAX_CHAR_PROYECTO;
+                carpeta.setValue(tarea.getAgrupador().getNombre().substring(0, longitudCarpeta));
+                carpeta.setStyleClass("kanban_carpeta");
 
                 //Avance
                 HtmlOutputText avance = new HtmlOutputText();
@@ -375,7 +380,8 @@ public class KanbanBean extends Url {
 
                 panel.getChildren().add(descripcion);
                 panel.getChildren().add(responsable);
-                panel.getChildren().add(proyecto);
+                panel.getChildren().add(proyecto);                
+                panel.getChildren().add(carpeta);
                 panel.getChildren().add(avance);
                 panel.getChildren().add(iconoAvance);
                 panel.getChildren().add(fechaVencimiento);
@@ -446,8 +452,8 @@ public class KanbanBean extends Url {
     }
 
     public List<Persona> autoCompletarPersona(String nombre) {
-        return getKanbanServicio().consultarPersonasPorNombre(getConexion().getEmpresa().getId(), nombre);
-
+        this.setListaPersonas(getKanbanServicio().consultarPersonasPorNombre(getConexion().getEmpresa().getId(), nombre));
+        return this.listaPersonas;
     }
     
     public void listarPorProyecto() {
@@ -488,6 +494,16 @@ public class KanbanBean extends Url {
 
     public void setTipoBusquedaAgrupacion(int tipoBusquedaAgrupacion) {
         this.tipoBusquedaAgrupacion = tipoBusquedaAgrupacion;
+    }
+    
+    public void regenerarKanban() {
+        FacesContext.getCurrentInstance().getPartialViewContext().getRenderIds().add("frmKanban:kanban:kanbanTareas");
+        FacesContext context = FacesContext.getCurrentInstance();
+        Application application = context.getApplication();
+        ViewHandler viewHandler = application.getViewHandler();
+        UIViewRoot viewRoot = viewHandler.createView(context, context.getViewRoot().getViewId());
+        context.setViewRoot(viewRoot);
+        context.renderResponse();
     }
 
 }

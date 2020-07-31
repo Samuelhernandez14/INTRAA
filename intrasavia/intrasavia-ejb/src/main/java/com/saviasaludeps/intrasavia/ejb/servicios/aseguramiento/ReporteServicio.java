@@ -360,7 +360,6 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
 
     private VAsegNovedadSubsidiado castEntidadNegocioVAsegNovedadesSubsidiado(VAsegNovedadesSubsidiado reg) {
         VAsegNovedadSubsidiado obj = new VAsegNovedadSubsidiado();
-
         obj.setCodigoEps(reg.getCodigoEps());
         obj.setTipoDocumento(reg.getTipoDocumento());
         obj.setNumeroDocumento(reg.getNumeroDocumento());
