@@ -241,36 +241,6 @@ public class ProyectoBean extends Url {
         procesoFinal();
     }
 
-    public void adicionarAgrupadorCreacion() {
-        agrupador = new Agrupador();
-        RequestContext.getCurrentInstance().reset("frmCrearAgrupador");
-        RequestContext.getCurrentInstance().update("frmCrearAgrupador");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrearAgrupador').show()");
-    }
-
-    public void guardarAgrupadorCreacion() {
-        int idInsertar = 1;
-        for (Agrupador agrup : listaAgrupadores) {
-            if (idInsertar <= agrup.getIdInsertar()) {
-                idInsertar = agrup.getIdInsertar() + 1;
-            }
-        }
-        agrupador.setIdInsertar(idInsertar);
-        listaAgrupadores.add(agrupador);
-        RequestContext.getCurrentInstance().update("frmCrear:tablaAgrupadores");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrearAgrupador').hide()");
-    }
-
-    public void retirarAgrupadorCreacion(int id) {
-        for (Agrupador agrup : listaAgrupadores) {
-            if (agrup.getIdInsertar() == id) {
-                listaAgrupadores.remove(agrup);
-                break;
-            }
-        }
-        RequestContext.getCurrentInstance().update("frmCrear:tablaAgrupadores");
-    }
-
     public void guardar() {
         getObjeto().setListaAgrupadores(listaAgrupadores);
         super.setAccion(ACCION_GUARDAR);
@@ -302,6 +272,76 @@ public class ProyectoBean extends Url {
         RequestContext.getCurrentInstance().update("frmEditar");
         RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
         procesoFinal();
+    }
+
+    public void adicionarAgrupador() {
+        agrupador = new Agrupador();
+        RequestContext.getCurrentInstance().reset("frmCrearAgrupador");
+        RequestContext.getCurrentInstance().update("frmCrearAgrupador");
+        RequestContext.getCurrentInstance().execute("PF('dialogoCrearAgrupador').show()");
+    }
+
+    public void guardarAgrupador() {
+        int idInsertar = 1;
+        for (Agrupador agrup : listaAgrupadores) {
+            if (agrup.getIdInsertar() != null && idInsertar <= agrup.getIdInsertar()) {
+                idInsertar = agrup.getIdInsertar() + 1;
+            }
+        }
+        agrupador.setIdInsertar(idInsertar);
+        listaAgrupadores.add(agrupador);
+        RequestContext.getCurrentInstance().update("frmCrear:tablaAgrupadores");
+        RequestContext.getCurrentInstance().update("frmEditar:tablaAgrupadores");
+        RequestContext.getCurrentInstance().execute("PF('dialogoCrearAgrupador').hide()");
+    }
+
+    public void retirarAgrupador(int id) {
+        for (int i = 0; i < listaAgrupadores.size(); i++) {
+            Agrupador agrup = listaAgrupadores.get(i);
+            if (agrup.getIdInsertar() != null && agrup.getIdInsertar() == id) {
+                listaAgrupadores.remove(i);
+                break;
+            }
+        }
+        RequestContext.getCurrentInstance().update("frmCrear:tablaAgrupadores");
+        RequestContext.getCurrentInstance().update("frmEditar:tablaAgrupadores");
+    }
+
+    public void editarAgrupador(int id) {
+        agrupador = new Agrupador();
+        for (Agrupador agrup : listaAgrupadores) {
+            if (agrup.getId() != null && agrup.getId() == id) {
+                agrupador = agrup;
+                break;
+            }
+        }
+        RequestContext.getCurrentInstance().reset("frmEditarAgrupador");
+        RequestContext.getCurrentInstance().update("frmEditarAgrupador");
+        RequestContext.getCurrentInstance().execute("PF('dialogoEditarAgrupador').show()");
+    }
+
+    public void modificarAgrupador() {
+//        for (int i = 0; i < listaAgrupadores.size(); i++) {
+//            Agrupador agrup = listaAgrupadores.get(i);
+//            if (agrup.getId() != null && Objects.equals(agrupador.getId(), agrup.getId())) {
+//                listaAgrupadores.add(i, agrupador);
+//                break;
+//            }
+//        }
+        agrupador.setIdInsertar(0);
+        RequestContext.getCurrentInstance().update("frmEditar:tablaAgrupadores");
+        RequestContext.getCurrentInstance().execute("PF('dialogoEditarAgrupador').hide()");
+    }
+
+    public void borrarAgrupador(int id) {
+        for (int i = 0; i < listaAgrupadores.size(); i++) {
+            Agrupador agrup = listaAgrupadores.get(i);
+            if (agrup.getId() == id) {
+                listaAgrupadores.remove(i);
+                break;
+            }
+        }
+        RequestContext.getCurrentInstance().update("frmEditar:tablaAgrupadores");
     }
 
     public void modificar() {
