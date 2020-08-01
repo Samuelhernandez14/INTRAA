@@ -14,6 +14,7 @@ import java.util.Date;
  */
 public class VAsegTraslado extends Auditoria {
 
+    private int id;
     private String codigoEntidad;
     private String tipoDocumentoBdua;
     private String numeroDocumentoBdua;
@@ -40,6 +41,9 @@ public class VAsegTraslado extends Auditoria {
     private String tipoTraslado;
     private String estadoAfiliado;
     private Date fechaHoraCrea;
+    
+    // campos adicionales
+    private boolean novedadActualizada;
 
     public VAsegTraslado() {
     }
@@ -251,5 +255,62 @@ public class VAsegTraslado extends Auditoria {
     public void setFechaHoraCrea(Date fechaHoraCrea) {
         this.fechaHoraCrea = fechaHoraCrea;
     }
+
+    /**
+     * @return the novedadActualizada
+     */
+    public boolean isNovedadActualizada() {
+        return novedadActualizada;
+    }
+
+    /**
+     * @param novedadActualizada the novedadActualizada to set
+     */
+    public void setNovedadActualizada(boolean novedadActualizada) {
+        this.novedadActualizada = novedadActualizada;
+    }
     
+    @Override
+    public String toString() {
+        return codigoEntidad + "," +
+        tipoDocumentoBdua + "," +
+        numeroDocumentoBdua + "," +
+        primerApellidoBdua + "," +
+        segundoApellidoBdua + "," +
+        primerNombreBdua + "," +
+        segundoNombreBdua + "," +
+        fechaNacimientoBdua + "," +
+        generoBdua + "," +
+        tipoDocumento + "," +
+        numeroDocumento + "," +
+        primerApellido + "," +
+        segundoApellido + "," +
+        primerNombre + "," +
+        segundoNombre + "," +
+        fechaNacimiento + "," +
+        genero + "," +
+        departamentoAfiliacion + "," +
+        municipioAfiliacion + "," +
+        zona + "," +
+        fechaAfiliacionEps + "," +
+        codigoGrupoPoblacional + "," +
+        nivelSisben + "," +
+        tipoTraslado + "," +
+        estadoAfiliado + "," +
+        fechaHoraCrea + "\n";
+    }
+
+    /**
+     * @return the id
+     */
+    public int getId() {
+        return id;
+    }
+
+    /**
+     * @param id the id to set
+     */
+    public void setId(int id) {
+        this.id = id;
+    }
 }

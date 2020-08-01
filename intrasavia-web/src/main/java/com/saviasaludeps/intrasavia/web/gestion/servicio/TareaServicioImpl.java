@@ -226,27 +226,6 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
         }
 
     }
-
-//    @Override
-//    public void consultarAgrupacionesHijo(TareaBean bean) {
-//        try {
-//            Integer idAgrupadorPadre = 0;
-//            if (bean.getTipoBusquedaAgrupacionHijo() == TareaBean.BUSQUEDA_AGRUPACION_FILTRO) {
-//                if (bean.getParamConsulta().getFiltros().get("agrupador.id") != null) {
-//                    idAgrupadorPadre = Integer.parseInt((String) bean.getParamConsulta().getFiltros().get("agrupador.id"));
-//                    bean.setListaAgrupadoresFiltroHijo(getAgrupadorRemoto().consultarHijos(idAgrupadorPadre));
-//                }
-//            }
-//
-//            if (bean.getTipoBusquedaAgrupacionHijo() == TareaBean.BUSQUEDA_AGRUPACION_MODIFICACION) {
-//                idAgrupadorPadre = bean.getObjeto().getAgrupador().getId();
-//                bean.setListaAgrupadoresHijo(getAgrupadorRemoto().consultarHijos(idAgrupadorPadre));
-//            }
-//
-//        } catch (Exception e) {
-//            bean.addError(e.getMessage());
-//        }
-//    }
     
     @Override
     public List<Persona> consultarPersonasPorNombre(int empresaId, String nombre) {

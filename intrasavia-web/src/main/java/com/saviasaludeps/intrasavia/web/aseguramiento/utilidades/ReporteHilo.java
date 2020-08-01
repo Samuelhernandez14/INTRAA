@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.web.aseguramiento.utilidades;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegInforme;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRegistroNovedad;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegDigitacionesNovedad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegMaestrosSubsidiado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegNovedadSubsidiado;
@@ -17,6 +18,7 @@ import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.NovedadAfiliadoRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.ReporteRemoto;
+import com.saviasaludeps.intrasavia.negocio.aseguramiento.TrasladoRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -84,6 +86,11 @@ public class ReporteHilo extends Thread {
         return (AfiliadoRemoto) object;
     }
     
+    private TrasladoRemoto getTrasladoRemoto() throws Exception {
+        Object object = RemotoEJB.getEJBRemoto("TrasladoServicio", TrasladoRemoto.class.getName());
+        return (TrasladoRemoto) object;
+    }
+    
     @Override
     public void run() {
         
@@ -96,7 +103,7 @@ public class ReporteHilo extends Thread {
                 generarReporteNovedadesAfiliadoNS();
                 break;
             case REPORTE_SOLICITUD_TRASLADO_AFILIADOS_S1:
-                //pendiente
+                generarReporteTrasladoAfiliadosS1();
                 break;
             case REPORTE_PORTABILIDAD:
                 //pendiente
@@ -289,7 +296,7 @@ public class ReporteHilo extends Thread {
                 //consultamos el afiliado
                afiliado = getAfiliadoRemoto().consultar(reg.getContratoAfiliado());
                 //consultamos el registro de novedad a actualizar
-                novedad = getNovedadAfiliadoRemoto().consultarPorReporteNovedad(afiliado.getId(),reg.getCodigoNovedad());
+                novedad = getNovedadAfiliadoRemoto().consultarPorReporteNovedad(afiliado.getId(),reg.getFechaHoraCrea(),reg.getCodigoNovedad());
             } catch (Exception ex) {
                 if (afiliado == null) {
                     Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[actualizarEstadoNovedadesReporteNS] Error Consultando afiliado con idAfiliado " + reg.getContratoAfiliado(), ex);
@@ -301,7 +308,7 @@ public class ReporteHilo extends Thread {
             if (novedad != null) {
                 // actualizamos la novedad
                 try {
-                    novedad.setFechaMarcacion(reg.getFechaHoraCrea());
+                    novedad.setFechaMarcacion(reporte.getFechaHoraCrea());
                     novedad.setMaeEstadoNovedad(ESTADO_NOVEDAD_REPORTADO);
                     // ponemos los campos de auditoria, tomados del objeto de Reporte
                     novedad.setUsuarioModifica(reporte.getUsuarioCrea());
@@ -348,6 +355,125 @@ public class ReporteHilo extends Thread {
                    bw.close();
                } catch (IOException ex1) {
                    Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarArchivoReporteNS] error cerrando archivo.", ex1);
+               }
+           }
+        }
+        return cant;
+    }
+
+    private void generarReporteTrasladoAfiliadosS1() {
+        int registros;
+        try {
+            //1. tomamos los datos del reporte, para realizar la consulta de la vista
+            listaTrasladosAfiliadosS1 = getReporteRemoto().consultarReporteTrasladoS1(this.reporte.getFechaDesde(),this.reporte.getFechaHasta());
+        } catch (Exception ex) {
+            Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        //2. validamos la cantidad de registros, que no sea nulo y no sean 0
+        if (listaTrasladosAfiliadosS1 != null && listaTrasladosAfiliadosS1.size() > 0) {
+            //2.1 procedemos a realizar la marcación de los registros en el reporte
+                actualizarEstadoNovedadesReporteS1();
+                //2.2 una vez marcados los registros, procedemos a realizar el proceso de generación del reporte
+                registros = generarArchivoReporteS1();
+            try {
+                //2.3 procedemos a la acualización del registro del Reporte (AsegInforme)
+                reporte.setRegistros(registros);
+                // Controlamos el estado de Registros, si es cero, se rechaza el Reporte
+                if (registros == 0) {
+                    reporte.setEstado(ESTADO_RECHAZADO);
+                } else {
+                    reporte.setEstado(ESTADO_PROCESADO);
+                }
+                reporte.setFechaHoraFin(new Date());
+                getReporteRemoto().actualizar(reporte);
+            } catch (Exception ex) {
+                Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarReporteTrasladoAfiliadosS1] Error acualizando AsegInforme con Id " + reporte.getId(), ex);                
+            }
+        }else {
+            // si no hay registros en el reporte, procedemos a hacer la actualización del registro en 0
+            // creamos un archivo vacio, por el momento
+            try {
+                //2.1ERR procedemos a la acualización del registro del Reporte (AsegInforme) como Rechazado con 0 registros
+                reporte.setRegistros(0);
+                reporte.setEstado(ESTADO_RECHAZADO);
+                reporte.setFechaHoraFin(new Date());
+                getReporteRemoto().actualizar(reporte);
+            } catch (Exception ex) {
+                Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarReporteTrasladoAfiliadosS1] Error acualizando AsegInforme con Id " + reporte.getId(), ex);                
+            }
+        }
+        
+    }
+
+    private void actualizarEstadoNovedadesReporteS1() {
+        AsegRegistroNovedad novedad = null;
+        AsegTraslado traslado = null;
+        // recorremos la lista actualizando el registro de novedad relacionado al registro en la vista
+        for (VAsegTraslado reg :listaTrasladosAfiliadosS1){
+            try {
+                //consultamos el traslado para obtener el id del afiliado
+                traslado = getTrasladoRemoto().consultar(reg.getId());
+                //consultamos el registro de novedad a actualizar  PENDIENTE VALIDACION
+                novedad = getNovedadAfiliadoRemoto().consultar(traslado.getAsegAfiliado().getId(),ESTADO_NOVEDAD_PENDIENTE,CODIGO_NOVEDAD_NUEVO_AFILIADO);
+            } catch (Exception ex) {
+                if (traslado == null) {
+                    // CAMBIAR
+                    Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[actualizarEstadoNovedadesReporteS1] Error Consultando afiliado con id traslado "  + reg.getId(), ex);
+                } else {
+                    Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[actualizarEstadoNovedadesReporteS1] Error Consultando novedad", ex);
+                }
+            }
+            // validamos que se obtuvo una 
+            if (novedad != null) {
+                // actualizamos la novedad
+                try {
+                    novedad.setFechaMarcacion(reporte.getFechaHoraCrea());
+                    novedad.setMaeEstadoNovedad(ESTADO_NOVEDAD_REPORTADO);
+                    // ponemos los campos de auditoria, tomados del objeto de Reporte
+                    novedad.setUsuarioModifica(reporte.getUsuarioCrea());
+                    novedad.setTerminalModifica(reporte.getTerminalCrea());
+                    novedad.setFechaHoraModifica(reporte.getFechaHoraCrea());
+
+                    getNovedadAfiliadoRemoto().actualizar(novedad);
+                    reg.setNovedadActualizada(true);
+                }catch(Exception ex) {
+                    Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[actualizarEstadoNovedadesReporteS1] Error actualizando novedad con id " + novedad.getId(), ex);
+                    //marcamos el registro si la novedad, por excepción no fué actualizada.
+                    reg.setNovedadActualizada(false);
+                }
+            }else {
+                reg.setNovedadActualizada(false);
+            }
+        }
+    }
+
+    private int generarArchivoReporteS1() {
+        int cant = 0;
+        File archivo;
+        BufferedWriter bw= null;
+        try {
+            archivo = new File(reporte.getRuta(), reporte.getArchivo());
+            // validamos que el archivo exista
+            if (!archivo.exists()) {
+                archivo.createNewFile();
+            }
+            bw = new BufferedWriter (new FileWriter(archivo));
+            // empezamos a escribir cada linea de la vista del reporte que haya actualizado la novedad
+            for (VAsegTraslado reg: listaTrasladosAfiliadosS1) {
+                if (reg.isNovedadActualizada()) {
+                    bw.write(reg.toString());
+                    cant++;
+                }
+            }
+            bw.close();
+        } catch (IOException ex) {
+           // no se pdo crear el archivo
+           Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarArchivoReporteS1] Error creando el archivo " + reporte.getRuta() , ex);
+           if ( bw != null ) {
+               try {
+                   bw.close();
+               } catch (IOException ex1) {
+                   Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarArchivoReporteS1] error cerrando archivo.", ex1);
                }
            }
         }

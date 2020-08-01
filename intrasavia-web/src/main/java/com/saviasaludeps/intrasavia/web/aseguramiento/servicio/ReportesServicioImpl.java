@@ -142,6 +142,9 @@ public class ReportesServicioImpl extends AccionesBO implements ReportesServicio
                 //guardamos el registro en asegInforme
                 id = getReporteRemoto().insertar(bean.getObjeto());
                 bean.getObjeto().setId(id);
+                // Actualizamos el nombre del archivo con el correspondiente Id
+                bean.getObjeto().setArchivo(obtenerNombreArchivo(bean));
+                getReporteRemoto().actualizar(bean.getObjeto());
                 bean.addMensaje("El reporte " + bean.getObjeto().getArchivo() + " se cargó con exito, con número de radicado " + bean.getObjeto().getId());
                 // aca se llama al proceso que ejecutará el hilo
                 if (id != 0) {
@@ -280,13 +283,13 @@ public class ReportesServicioImpl extends AccionesBO implements ReportesServicio
         SimpleDateFormat sdf1 = new SimpleDateFormat("yyyyMMddHHmmss");
         switch(bean.getObjeto().getTipo() ) {
             case ReportesBean.TIPO_ARCHIVO_AFILIADOS_NUEVOS:
-                archivo = "MSEPSS40"+ sdf.format(bean.getObjeto().getFechaHoraCrea()) + ".txt";// pendiente agregarle algo mas al reporte porque se puede sobreescribir si generan dos el mismo dia
+                archivo = "MSEPSS40"+ sdf.format(bean.getObjeto().getFechaHoraCrea()) + "_" + bean.getObjeto().getId() + ".txt";// pendiente agregarle algo mas al reporte porque se puede sobreescribir si generan dos el mismo dia
             break;
             case ReportesBean.TIPO_ARCHIVO_NOVEDADES:
-                archivo = "NSEPSS40"+ sdf.format(bean.getObjeto().getFechaHoraCrea()) + ".txt";// pendiente agregarle algo mas al reporte porque se puede sobreescribir si generan dos el mismo dia
+                archivo = "NSEPSS40"+ sdf.format(bean.getObjeto().getFechaHoraCrea()) + "_" + bean.getObjeto().getId() + ".txt";// pendiente agregarle algo mas al reporte porque se puede sobreescribir si generan dos el mismo dia
             break;
             case ReportesBean.TIPO_ARCHIVO_TRASLADOS:
-                archivo = "NSEPSS40"+ sdf.format(bean.getObjeto().getFechaHoraCrea()) + ".txt";// pendiente agregarle algo mas al reporte porque se puede sobreescribir si generan dos el mismo dia
+                archivo = "NSEPSS40"+ sdf.format(bean.getObjeto().getFechaHoraCrea()) + "_" + bean.getObjeto().getId() + ".txt";// pendiente agregarle algo mas al reporte porque se puede sobreescribir si generan dos el mismo dia
             break;
             case ReportesBean.TIPO_ARCHIVO_PORTABILIDAD:
                 archivo = "Portabilidad_"+ sdf1.format(bean.getObjeto().getFechaHoraCrea()) + "_" + bean.getObjeto().getId() + ".txt";

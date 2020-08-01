@@ -29,6 +29,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "VAsegNovedadesSubsidiado.findAll", query = "SELECT v FROM VAsegNovedadesSubsidiado v"),
+    @NamedQuery(name = "VAsegNovedadesSubsidiado.findById", query = "SELECT v FROM VAsegNovedadesSubsidiado v WHERE v.id = :id"),
     @NamedQuery(name = "VAsegNovedadesSubsidiado.findByCodigoEps", query = "SELECT v FROM VAsegNovedadesSubsidiado v WHERE v.codigoEps = :codigoEps"),
     @NamedQuery(name = "VAsegNovedadesSubsidiado.findByTipoDocumento", query = "SELECT v FROM VAsegNovedadesSubsidiado v WHERE v.tipoDocumento = :tipoDocumento"),
     @NamedQuery(name = "VAsegNovedadesSubsidiado.findByNumeroDocumento", query = "SELECT v FROM VAsegNovedadesSubsidiado v WHERE v.numeroDocumento = :numeroDocumento"),
@@ -59,6 +60,11 @@ public class VAsegNovedadesSubsidiado implements Serializable {
     private static final long serialVersionUID = 1L;
     @Basic(optional = false)
     @NotNull
+    @Column(name = "id")
+    @Id
+    private int id;
+    @Basic(optional = false)
+    @NotNull
     @Size(min = 1, max = 8)
     @Column(name = "codigo_eps")
     private String codigoEps;
@@ -71,7 +77,6 @@ public class VAsegNovedadesSubsidiado implements Serializable {
     @NotNull
     @Size(min = 1, max = 16)
     @Column(name = "numero_documento")
-    @Id
     private String numeroDocumento;
     @Basic(optional = false)
     @NotNull
@@ -166,6 +171,14 @@ public class VAsegNovedadesSubsidiado implements Serializable {
     private String usuarioCrea;
 
     public VAsegNovedadesSubsidiado() {
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getCodigoEps() {
