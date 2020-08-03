@@ -9,6 +9,7 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegInforme;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRegistroNovedad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslado;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegCartillaDerechoDeber;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegDigitacionesNovedad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegMaestrosSubsidiado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegNovedadSubsidiado;
@@ -59,7 +60,7 @@ public class ReporteHilo extends Thread {
     //no normativos
     List<VAsegPortabilidad> listaPortabilidad;
     List<VAsegDigitacionesNovedad> listaDigitacionUsuarios;
-    //PENDIENTE ENCUESTAS QUE NO LO HAN GENERADO
+    List<VAsegCartillaDerechoDeber> ListaEncuestaAfiliados;
     
     public ReporteHilo(int tipoReporte, AsegInforme reporte) {
         this.tipoReporte = tipoReporte;
@@ -205,44 +206,6 @@ public class ReporteHilo extends Thread {
         }
     }
 
-    /**
-     * Función que genera el archivo de Reporte MS y lo almacena en la ruta designada
-     * @return 
-     */
-    
-    private int generarArchivoReporteMS() {
-        int cant = 0;
-        File archivo;
-        BufferedWriter bw= null;
-        try {
-            archivo = new File(reporte.getRuta(), reporte.getArchivo());
-            // validamos que el archivo exista
-            if (!archivo.exists()) {
-                archivo.createNewFile();
-            }
-            bw = new BufferedWriter (new FileWriter(archivo));
-            // empezamos a escribir cada linea de la vista del reporte que haya actualizado la novedad
-            for (VAsegMaestrosSubsidiado reg: listaAfiliadosNuevosMS) {
-                if (reg.isNovedadActualizada()) {
-                    bw.write(reg.toString());
-                    cant++;
-                }
-            }
-            bw.close();
-        } catch (IOException ex) {
-           // no se pdo crear el archivo
-           Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarArchivoReporteMS] Error creando el archivo " + reporte.getRuta() , ex);
-           if ( bw != null ) {
-               try {
-                   bw.close();
-               } catch (IOException ex1) {
-                   Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarArchivoReporteMS] error cerrando archivo.", ex1);
-               }
-           }
-        }
-        return cant;
-    }
-
     private void generarReporteNovedadesAfiliadoNS() {
         int registros;
         try {
@@ -326,39 +289,6 @@ public class ReporteHilo extends Thread {
                 reg.setNovedadActualizada(false);
             }
         }
-    }
-
-    private int generarArchivoReporteNS() {
-        int cant = 0;
-        File archivo;
-        BufferedWriter bw= null;
-        try {
-            archivo = new File(reporte.getRuta(), reporte.getArchivo());
-            // validamos que el archivo exista
-            if (!archivo.exists()) {
-                archivo.createNewFile();
-            }
-            bw = new BufferedWriter (new FileWriter(archivo));
-            // empezamos a escribir cada linea de la vista del reporte que haya actualizado la novedad
-            for (VAsegNovedadSubsidiado reg: listaNovedadesAfiliadoNS) {
-                if (reg.isNovedadActualizada()) {
-                    bw.write(reg.toString());
-                    cant++;
-                }
-            }
-            bw.close();
-        } catch (IOException ex) {
-           // no se pdo crear el archivo
-           Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarArchivoReporteNS] Error creando el archivo " + reporte.getRuta() , ex);
-           if ( bw != null ) {
-               try {
-                   bw.close();
-               } catch (IOException ex1) {
-                   Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarArchivoReporteNS] error cerrando archivo.", ex1);
-               }
-           }
-        }
-        return cant;
     }
 
     private void generarReporteTrasladoAfiliadosS1() {
@@ -447,39 +377,6 @@ public class ReporteHilo extends Thread {
         }
     }
 
-    private int generarArchivoReporteS1() {
-        int cant = 0;
-        File archivo;
-        BufferedWriter bw= null;
-        try {
-            archivo = new File(reporte.getRuta(), reporte.getArchivo());
-            // validamos que el archivo exista
-            if (!archivo.exists()) {
-                archivo.createNewFile();
-            }
-            bw = new BufferedWriter (new FileWriter(archivo));
-            // empezamos a escribir cada linea de la vista del reporte que haya actualizado la novedad
-            for (VAsegTraslado reg: listaTrasladosAfiliadosS1) {
-                if (reg.isNovedadActualizada()) {
-                    bw.write(reg.toString());
-                    cant++;
-                }
-            }
-            bw.close();
-        } catch (IOException ex) {
-           // no se pdo crear el archivo
-           Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarArchivoReporteS1] Error creando el archivo " + reporte.getRuta() , ex);
-           if ( bw != null ) {
-               try {
-                   bw.close();
-               } catch (IOException ex1) {
-                   Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarArchivoReporteS1] error cerrando archivo.", ex1);
-               }
-           }
-        }
-        return cant;
-    }
-
     private void generarReportePortabilidad() {
         int registros;
         try {
@@ -563,7 +460,44 @@ public class ReporteHilo extends Thread {
     }
 
     private void generarReporteEncuestasAfiliados() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        int registros;
+        try {
+            //1. tomamos los datos del reporte, para realizar la consulta de la vista
+            ListaEncuestaAfiliados = getReporteRemoto().consultarReporteEncuestasAfiliados(this.reporte.getFechaDesde(),this.reporte.getFechaHasta());
+        } catch (Exception ex) {
+            Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        //2. validamos la cantidad de registros, que no sea nulo y no sean 0
+        if (ListaEncuestaAfiliados != null && ListaEncuestaAfiliados.size() > 0) {
+                //2.1 procedemos a realizar el proceso de generación del reporte
+                registros = generarArchivoReporte(REPORTE_ENCUESTAS_AFILIADOS);
+            try {
+                //2.2 procedemos a la acualización del registro del Reporte (AsegInforme)
+                reporte.setRegistros(registros);
+                // Controlamos el estado de Registros, si es cero, se rechaza el Reporte
+                if (registros == 0) {
+                    reporte.setEstado(ESTADO_RECHAZADO);
+                } else {
+                    reporte.setEstado(ESTADO_PROCESADO);
+                }
+                reporte.setFechaHoraFin(new Date());
+                getReporteRemoto().actualizar(reporte);
+            } catch (Exception ex) {
+                Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarReporteEncuestasAfiliados] Error acualizando AsegInforme con Id " + reporte.getId(), ex);                
+            }
+        }else {
+            // si no hay registros en el reporte, procedemos a hacer la actualización del registro en 0
+            // creamos un archivo vacio, por el momento
+            try {
+                //2.1ERR procedemos a la acualización del registro del Reporte (AsegInforme) como Rechazado con 0 registros
+                reporte.setRegistros(0);
+                reporte.setEstado(ESTADO_RECHAZADO);
+                reporte.setFechaHoraFin(new Date());
+                getReporteRemoto().actualizar(reporte);
+            } catch (Exception ex) {
+                Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarReporteEncuestasAfiliados] Error acualizando AsegInforme con Id " + reporte.getId(), ex);                
+            }
+        }
     }
 
     private int generarArchivoReporte(int tipoReporte) {
