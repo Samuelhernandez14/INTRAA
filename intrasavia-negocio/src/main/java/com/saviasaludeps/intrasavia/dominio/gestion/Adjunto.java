@@ -3,6 +3,7 @@ package com.saviasaludeps.intrasavia.dominio.gestion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.io.InputStream;
+import java.text.SimpleDateFormat;
 
 /**
  *
@@ -34,7 +35,15 @@ public class Adjunto extends Auditoria{
     private String nombre;
     private String ruta;
     private String archivo;
-    private InputStream inputStream;
+    private transient InputStream inputStream;
+    
+    public String getGenerarArchivo() {
+       SimpleDateFormat df = new SimpleDateFormat("YYYYMMddHHmmss");
+       int indiceExtension = getNombre().lastIndexOf(".");
+       String ext = getNombre().substring(indiceExtension, getNombre().length());
+       archivo = "mantenimiento_" + getTarea().getId() + "_" + getTipo() + "_" + getIdInsertar() + "_" + df.format(getFechaHoraCrea()) + ext;
+       return archivo;
+   }
 
     public Integer getId() {
         return id;

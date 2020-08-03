@@ -115,9 +115,9 @@ public class Tarea extends Auditoria {
             case ESTADO_EN_PROCESO:
                 return "En Proceso";
             case ESTADO_FINALIZADO:
-                return "Suspendida";
-            case ESTADO_SUSPENDIDO:
                 return "Finalizada";
+            case ESTADO_SUSPENDIDO:
+                return "Suspendida";
             case ESTADO_CANCELADO:
                 return "Cancelada";
             default:

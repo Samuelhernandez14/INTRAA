@@ -116,6 +116,7 @@
                         </f:facet>    
                         <p:commandButton rendered="#{tareaBean.accionVer}" title="Ver" actionListener="#{tareaBean.ver(obj.id)}" icon="ui-icon-search"/>
                         <p:commandButton rendered="#{tareaBean.accionEditar}" title="Editar" actionListener="#{tareaBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{tareaBean.accionAdicional2}" title="Gestionar" actionListener="#{tareaBean.gestionar(obj.id)}" icon="ui-icon-seek-next"/>
                         <p:commandButton rendered="#{tareaBean.accionBorrar}" title="Borrar" action="#{tareaBean.borrar(obj.id)}" icon="ui-icon-trash">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
@@ -295,7 +296,7 @@
                                         <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
                                     </h:outputText>
                                 </p:column>
-                                <p:column headerText="Acciones">
+                                <p:column headerText="Acciones" style="text-align: center;">
                                     <p:commandButton title="Descargar" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
                                         <p:fileDownload value="#{tareaBean.descargarAdjunto(adjunto)}" />
                                     </p:commandButton>
@@ -411,7 +412,7 @@
                                         <p:outputLabel value="Carpeta"/>
                                     </p:column>
                                     <p:column colspan="3">
-                                        <p:selectOneMenu id="agrupadorCreacion" label="Agrupador" value="#{tareaBean.objeto.agrupador}" converter="agrupadorConverterTarea"  effect="fold" editable="fase" required="true" rendered="true" requiredMessage="Agrupador : Este campo es obligatorio." >  
+                                        <p:selectOneMenu id="agrupadorCreacion" label="Agrupador" value="#{tareaBean.objeto.agrupador}" converter="agrupadorConverterTarea"  effect="fold" editable="fase" required="true" rendered="true" requiredMessage="Carpeta : Este campo es obligatorio." >  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{tareaBean.listaAgrupadores}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
                                         </p:selectOneMenu>
@@ -533,7 +534,7 @@
                                         <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
                                     </h:outputText>
                                 </p:column>
-                                <p:column headerText="Acciones">
+                                <p:column headerText="Acciones" style="text-align: center;">
                                     <p:commandButton title="Borrar" action="#{tareaBean.retirarAdjunto(adjunto.idInsertar)}" icon="ui-icon-trash" update="tablaAdjuntos" immediate="true">
                                         <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                                     </p:commandButton>
@@ -567,9 +568,9 @@
                 </p:scrollPanel>
             </p:dialog>
 
-            <p:dialog header="Modificar" widgetVar="dialogoModificar" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
-                    <h:form id="frmModificar">
+                    <h:form id="frmEditar">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:panelGrid id="panelProyecto" style="width:100%;margin:10px 0px;">
                                 <p:row>
@@ -758,9 +759,12 @@
                                         <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
                                     </h:outputText>
                                 </p:column>
-                                <p:column headerText="Acciones">
-                                    <p:commandButton title="Borrar" action="#{tareaBean.retirarAdjunto(adjunto.idInsertar)}" icon="ui-icon-trash" update="tablaAdjuntos" immediate="true">
+                                <p:column headerText="Acciones" style="text-align: center;">
+                                    <p:commandButton rendered="#{adjunto.id != null}" title="Borrar Adjunto" action="#{tareaBean.borrarAdjunto(adjunto.id)}" icon="ui-icon-trash" immediate="true">
                                         <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                                    </p:commandButton>
+                                    <p:commandButton rendered="#{adjunto.id == null}" title="Retirar Adjunto" action="#{tareaBean.retirarAdjunto(adjunto.idInsertar)}" icon="ui-icon-close" immediate="true">
+                                        <p:confirm header="Confirmación" message="Está seguro que desea retirar?" icon="ui-icon-alert" />
                                     </p:commandButton>
                                 </p:column>
                             </p:dataTable>
@@ -773,6 +777,30 @@
                                           dragDropSupport="true" auto="true" multiple="true"
                                           fileLimit="5" sizeLimit="1000000"
                                           allowTypes="/(\.|\/)(gif|jpe?g|png|pdf|doc|docx|xls|xlsx)$/" />
+                        </p:panel>
+                        
+                        <p:panel id="pActividades" header="Actividades" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                            <p:dataTable id="tablaActividades" var="actividad" value="#{tareaBean.listaActividades}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron regsitros">
+                                <p:column headerText="Nombre">
+                                    <h:outputText value="#{actividad.persona.nombreCompleto}" title="#{actividad.persona.usuarioCrea}"/>
+                                </p:column>
+                                <p:column headerText="Descripción">
+                                    <h:outputText value="#{actividad.descripcion}"/>
+                                </p:column>
+                                <p:column headerText="Tiempo(Min)">
+                                    <h:outputText value="#{actividad.tiempo} Min"/>
+                                </p:column>
+                                <p:column headerText="Fecha Actividad">
+                                    <h:outputText value="#{actividad.fechaHora}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+                                <p:column headerText="Fecha Hora Registro">
+                                    <h:outputText value="#{actividad.fechaHoraCrea}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+                            </p:dataTable>
                         </p:panel>
 
                         <p:panelGrid  style="width:100%;margin:10px 0px">
@@ -791,7 +819,7 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-            
+
             <p:dialog header="Gestionar" widgetVar="dialogoGestionar" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmGestionar">
@@ -959,15 +987,32 @@
                                         <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
                                     </h:outputText>
                                 </p:column>
-                                <p:column headerText="Acciones">
+                                <p:column headerText="Acciones" style="text-align: center;">
                                     <p:commandButton title="Descargar" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
                                         <p:fileDownload value="#{tareaBean.descargarAdjunto(adjunto)}" />
                                     </p:commandButton>
                                 </p:column>
                             </p:dataTable>
+                            <p:fileUpload id="anexo" label="Agregar archivo" uploadLabel="Subir" cancelLabel="Cancelar"
+                                          fileLimitMessage="Máximo número de archivos excedido"
+                                          invalidFileMessage="Tipo de archivo Iinválido"
+                                          fileUploadListener="#{tareaBean.adicionarAdjunto}"
+                                          mode="advanced"
+                                          update="tablaAdjuntos"
+                                          dragDropSupport="true" auto="true" multiple="true"
+                                          fileLimit="5" sizeLimit="1000000"
+                                          allowTypes="/(\.|\/)(gif|jpe?g|png|pdf|doc|docx|xls|xlsx)$/" />
                         </p:panel>
 
                         <p:panel id="pActividades" header="Actividades" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                            <p:toolbar>
+                                <f:facet name="left" >
+                                    <p:commandButton title="Agregar Carpeta" actionListener="#{tareaBean.adicionarActividad()}" icon="ui-icon-document" immediate="true"/>
+                                </f:facet>
+                                <f:facet name="right">
+
+                                </f:facet>
+                            </p:toolbar>
                             <p:dataTable id="tablaActividades" var="actividad" value="#{tareaBean.listaActividades}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron regsitros">
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{actividad.persona.nombreCompleto}" title="#{actividad.persona.usuarioCrea}"/>
@@ -996,7 +1041,8 @@
                                 <p:row>
                                     <p:column style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center;">
-                                            <p:commandButton value="Salir" type="button" onclick="PF('dialogoGestionar').hide()" immediate="true" />
+                                            <p:commandButton action="#{tareaBean.modificarGestion()}" value="Guardar"/>
+                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoGestionar').hide()" immediate="true" style="margin-left: 5px;"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -1004,6 +1050,57 @@
                         </p:panelGrid>
                     </h:form>
                 </p:scrollPanel>
+            </p:dialog>
+
+            <p:dialog header="Crear Actividad"  widgetVar="dialogoCrearActividad" appendTo="@(body)" modal="true" width="60%" dynamic="true">
+                <p:scrollPanel mode="native" style="height:205px">
+                    <h:form id="frmCrearActividad">
+                        <p:panelGrid id="panelCrearActividad" style="width:100%; margin:10px 0px;" >
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Fecha" for="fechaHora"/>
+                                </p:column>
+                                <p:column>
+                                    <p:calendar id="fechaHora" label="Fecha" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.actividad.fechaHora}" size="7" maxlength="10" required="true" requiredMessage="Fecha : Este campo es obligatorio.">
+                                    </p:calendar>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Tiempo" for="tiempo"/>
+                                </p:column>
+                                <p:column>
+                                    <p:inputNumber id="tiempo" value="#{tareaBean.actividad.tiempo}" minValue="1" maxValue="1440" decimalPlaces="0" maxlength="4"
+                                                   symbol="min" symbolPosition="s" emptyValue="sign" required="true">
+                                    </p:inputNumber>
+                                </p:column>
+                            </p:row>
+
+                            <p:row>                            
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Descripcion" for="descripcion"/>
+                                </p:column>
+                                <p:column colspan="3">
+                                    <p:inputTextarea id="descripcion" label="Descripción" value="#{tareaBean.actividad.descripcion}" cols="100" maxlength="2048"/>
+                                </p:column>
+                            </p:row>
+                            
+                        </p:panelGrid>
+                        
+                        <p:panelGrid style="width:100%; margin:10px 0px;">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column colspan="4" style="text-align: center;">
+                                        <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                            <p:commandButton value="Guardar" type="button" onclick="guardarActividadRemote()" validateClient="true"/>
+                                            <p:remoteCommand name="guardarActividadRemote" action="#{tareaBean.guardarActividad()}"  />
+                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrearActividad').hide()" immediate="true" style="margin-left: 5px;"/>                                           
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                        
+                    </h:form>
+                </p:scrollPanel> 
             </p:dialog>
 
         </center>
