@@ -6,13 +6,23 @@
 package com.saviasaludeps.intrasavia.web.gestion.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import com.saviasaludeps.intrasavia.dominio.gestion.Actividad;
+import com.saviasaludeps.intrasavia.dominio.gestion.Adjunto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.web.gestion.servicio.KanbanServicioIface;
 import com.saviasaludeps.intrasavia.web.historico.servicio.AfiliadoServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_2;
+import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_BORRAR;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -24,6 +34,7 @@ import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import javax.faces.component.UIViewRoot;
 import javax.faces.component.html.HtmlOutputText;
+import javax.faces.context.ExternalContext;
 import javax.faces.context.FacesContext;
 import javax.faces.event.MethodExpressionActionListener;
 import org.apache.commons.lang3.time.DateUtils;
@@ -33,11 +44,13 @@ import org.primefaces.component.panel.Panel;
 import org.primefaces.context.RequestContext;
 import org.primefaces.event.CloseEvent;
 import org.primefaces.event.DashboardReorderEvent;
+import org.primefaces.event.FileUploadEvent;
 import org.primefaces.event.ToggleEvent;
 import org.primefaces.model.DashboardColumn;
 import org.primefaces.model.DashboardModel;
 import org.primefaces.model.DefaultDashboardColumn;
 import org.primefaces.model.DefaultDashboardModel;
+import org.primefaces.model.UploadedFile;
 
 @ManagedBean
 @ViewScoped
@@ -62,7 +75,10 @@ public class KanbanBean extends Url {
     private HashMap<Integer, Persona> hashPersonas;
     private Boolean cambioColumna = false;
     private int tipoBusquedaAgrupacion;
-    
+    private Actividad actividad;
+    private List<Actividad> listaActividades;
+    private Adjunto adjunto;
+    private List<Adjunto> listaAdjuntos;
 
     public KanbanBean() {
         this.objeto = new Tarea();
@@ -84,70 +100,6 @@ public class KanbanBean extends Url {
     public void postConstruct() {
         getKanbanServicio().cargaInicial(this);
         listar();
-    }
-
-    public Tarea getObjeto() {
-        return objeto;
-    }
-
-    public void setObjeto(Tarea objeto) {
-        this.objeto = objeto;
-    }
-
-    public List<Proyecto> getListaProyectos() {
-        return listaProyectos;
-    }
-
-    public void setListaProyectos(List<Proyecto> listaProyectos) {
-        this.listaProyectos = listaProyectos;
-    }
-
-    public HashMap<Integer, Proyecto> getHashProyectos() {
-        return hashProyectos;
-    }
-
-    public void setHashProyectos(HashMap<Integer, Proyecto> hashProyectos) {
-        this.hashProyectos = hashProyectos;
-    }
-
-    public List<Persona> getListaPersonas() {
-        return listaPersonas;
-    }
-
-    public void setListaPersonas(List<Persona> listaPersonas) {
-        this.listaPersonas = listaPersonas;
-    }
-
-    public HashMap<Integer, Persona> getHashPersonas() {
-        return hashPersonas;
-    }
-
-    public void setHashPersonas(HashMap<Integer, Persona> hashPersonas) {
-        this.hashPersonas = hashPersonas;
-    }
-
-    public List<Agrupador> getListaAgrupadores() {
-        return listaAgrupadores;
-    }
-
-    public void setListaAgrupadores(List<Agrupador> listaAgrupadores) {
-        this.listaAgrupadores = listaAgrupadores;
-    }
-
-    public HashMap<Integer, Agrupador> getHashAgrupadores() {
-        return hashAgrupadores;
-    }
-
-    public void setHashAgrupadores(HashMap<Integer, Agrupador> hashAgrupadores) {
-        this.hashAgrupadores = hashAgrupadores;
-    }
-
-    public Boolean getCambioColumna() {
-        return cambioColumna;
-    }
-
-    public void setCambioColumna(Boolean cambioColumna) {
-        this.cambioColumna = cambioColumna;
     }
 
     private void procesoFinal() {
@@ -252,7 +204,7 @@ public class KanbanBean extends Url {
             column.setStyleClass("col" + i);
             model.addColumn(column);
         }
-        
+
         dashboard.setModel(model);
         if (this.getRegistros() != null) {
             for (Tarea tarea : this.getRegistros()) {
@@ -319,7 +271,7 @@ public class KanbanBean extends Url {
                 int longitudProyecto = (tarea.getProyecto().getNombre().length() < MAX_CHAR_PROYECTO) ? tarea.getProyecto().getNombre().length() : MAX_CHAR_PROYECTO;
                 proyecto.setValue(tarea.getProyecto().getNombre().substring(0, longitudProyecto));
                 proyecto.setStyleClass("kanban_proyecto");
-                
+
                 //Carpeta
                 HtmlOutputText carpeta = new HtmlOutputText();
                 int longitudCarpeta = (tarea.getAgrupador().getNombre().length() < MAX_CHAR_PROYECTO) ? tarea.getAgrupador().getNombre().length() : MAX_CHAR_PROYECTO;
@@ -379,7 +331,7 @@ public class KanbanBean extends Url {
 
                 panel.getChildren().add(descripcion);
                 panel.getChildren().add(responsable);
-                panel.getChildren().add(proyecto);                
+                panel.getChildren().add(proyecto);
                 panel.getChildren().add(carpeta);
                 panel.getChildren().add(avance);
                 panel.getChildren().add(iconoAvance);
@@ -396,7 +348,7 @@ public class KanbanBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getKanbanServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer:panelVer");
+        RequestContext.getCurrentInstance().update("frmVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
         procesoFinal();
     }
@@ -404,8 +356,8 @@ public class KanbanBean extends Url {
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getKanbanServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
+        RequestContext.getCurrentInstance().reset("frmCrear");
+        RequestContext.getCurrentInstance().update("frmCrear");
         RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
         procesoFinal();
     }
@@ -437,6 +389,9 @@ public class KanbanBean extends Url {
     public void modificar() {
         super.setAccion(Url.ACCION_MODIFICAR);
         getKanbanServicio().Accion(this);
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+        }
         procesoFinal();
     }
 
@@ -447,14 +402,169 @@ public class KanbanBean extends Url {
         getKanbanServicio().Accion(this);
         construirKanban();
     }
+    
+    public void cargarAgrupacionesCrear() {
+        listaAgrupadores = getKanbanServicio().consultarAgrupadoresPorProyecto((objeto.getProyecto() == null) ? null : objeto.getProyecto().getId());
+        hashAgrupadores = new HashMap();
+        for (Agrupador agru : listaAgrupadores) {
+            hashAgrupadores.put(agru.getId(), agru);
+        }
+    }
 
     public List<Persona> autoCompletarPersona(String nombre) {
         this.setListaPersonas(getKanbanServicio().consultarPersonasPorNombre(getConexion().getEmpresa().getId(), nombre));
         return this.listaPersonas;
     }
-    
+
+    /*----------------------
+    --------ADJUNTOS--------
+    ------------------------*/
+    public void adicionarAdjunto(FileUploadEvent event) throws IOException {
+        String ruta = PropApl.getInstance().get(PropApl.RUTA_ADJUNTOS_GESTION);
+        UploadedFile archivoCarga = event.getFile();
+        String nombre = archivoCarga.getFileName();
+        InputStream inputStream = archivoCarga.getInputstream();
+        int idInsertar = 1;
+        for (Adjunto adj : listaAdjuntos) {
+            if (adj.getIdInsertar() >= idInsertar) {
+                idInsertar = adj.getIdInsertar() + 1;
+            }
+        }
+        Adjunto adj = new Adjunto(Adjunto.TIPO_CREACION, nombre, ruta, inputStream);
+        auditoriaGuardar(adj);
+        adj.setIdInsertar(idInsertar);
+        listaAdjuntos.add(adj);
+        getObjeto().setListaAdjuntos(listaAdjuntos);
+    }
+
+    public void retirarAdjunto(int id) {
+        if (id != 0) {
+            for (int i = 0; i < listaAdjuntos.size(); i++) {
+                Adjunto adj = listaAdjuntos.get(i);
+                if (adj.getIdInsertar() == id) {
+                    listaAdjuntos.remove(i);
+                    break;
+                }
+            }
+            getObjeto().setListaAdjuntos(listaAdjuntos);
+        }
+        RequestContext.getCurrentInstance().update("frmCrear:tablaAdjuntos");
+        RequestContext.getCurrentInstance().update("frmEditar:tablaAdjuntos");
+    }
+
+    public void descargarAdjunto(Adjunto adj) {
+        String rutaCompleta = adj.getRuta() + adj.getArchivo();
+        try {
+            File file = new File(rutaCompleta);
+            byte[] exportContent = new byte[(int) file.length()];
+            FileInputStream fis = new FileInputStream(file);
+            fis.read(exportContent);
+            int i = rutaCompleta.lastIndexOf(".");
+            String ext = rutaCompleta.substring(i, rutaCompleta.length());
+            FacesContext fc = FacesContext.getCurrentInstance();
+            ExternalContext ec = fc.getExternalContext();
+            ec.responseReset();
+            ec.setResponseContentLength(exportContent.length);
+            String attachmentName = "attachment; filename=\"" + adj.getNombre() + "\"";
+            ec.setResponseHeader("Content-Disposition", attachmentName);
+            if (ext.equalsIgnoreCase(".doc")) {
+                ec.setResponseContentType("application/doc");
+            } else if (ext.equalsIgnoreCase(".docx")) {
+                ec.setResponseContentType("application/docx");
+            } else if (ext.equalsIgnoreCase(".xls")) {
+                ec.setResponseContentType("application/xls");
+            } else if (ext.equalsIgnoreCase(".xlsx")) {
+                ec.setResponseContentType("application/xlsx");
+            } else if (ext.equalsIgnoreCase(".pdf")) {
+                ec.setResponseContentType("application/pdf");
+            } else if (ext.equalsIgnoreCase(".jpg")) {
+                ec.setResponseContentType("image/jpg");
+            } else if (ext.equalsIgnoreCase(".jpeg")) {
+                ec.setResponseContentType("image/jpeg");
+            } else if (ext.equalsIgnoreCase(".png")) {
+                ec.setResponseContentType("image/png");
+            } else {
+                throw new Exception();
+            }
+            try (OutputStream output = ec.getResponseOutputStream()) {
+                output.write(exportContent);
+            }
+            fc.responseComplete();
+        } catch (Exception e) {
+            this.addError("Ocurrio un error al intentar descargar el archivo");
+        }
+        procesoFinal();
+    }
+
+    public void borrarAdjunto(int id) {
+        if (isAccionAdicional2()) {
+            getAdjunto().setId(id);
+            super.setAccion(ACCION_ADICIONAL_2);
+            super.setDoAccion(ACCION_BORRAR);
+//            getInstalacionMantenimientoServicio().Accion(this);
+        } else {
+            addError("Por control, el sistema no te permite esta accion");
+            super.setDoAccion(ACCION_BORRAR);
+        }
+        if (!super.isError()) {
+            //Cargar lista
+            super.setDoAccion(Url.ACCION_LISTAR);
+//            getInstalacionMantenimientoServicio().Accion(this);
+//           RequestContext.getCurrentInstance().update("frmAdjuntos");
+//           RequestContext.getCurrentInstance().execute("PF('dialogoAdjuntos').show()");
+        }
+        procesoFinal();
+    }
+
+    /*----------------------
+    ------ACTIVIDADES-------
+    ------------------------*/
+    public void adicionarActividad() {
+        actividad = new Actividad();
+        RequestContext.getCurrentInstance().reset("frmCrearActividad");
+        RequestContext.getCurrentInstance().update("frmCrearActividad");
+        RequestContext.getCurrentInstance().execute("PF('dialogoCrearActividad').show()");
+    }
+
+    public void guardarActividad() {
+        int idInsertar = 1;
+        for (Actividad activ : listaActividades) {
+            if (activ.getIdInsertar() != null && idInsertar <= activ.getIdInsertar()) {
+                idInsertar = activ.getIdInsertar() + 1;
+            }
+        }
+        actividad.setIdInsertar(idInsertar);
+        listaActividades.add(actividad);
+        RequestContext.getCurrentInstance().update("frmCrear:tablaActividades");
+        RequestContext.getCurrentInstance().update("frmEditar:tablaActividades");
+        RequestContext.getCurrentInstance().execute("PF('dialogoCrearActividad').hide()");
+    }
+
+    public void retirarActividad(int id) {
+        for (int i = 0; i < listaActividades.size(); i++) {
+            Actividad activ = listaActividades.get(i);
+            if (activ.getIdInsertar() != null && activ.getIdInsertar() == id) {
+                listaActividades.remove(i);
+                break;
+            }
+        }
+        RequestContext.getCurrentInstance().update("frmCrear:tablaActividades");
+        RequestContext.getCurrentInstance().update("frmEditar:tablaActividades");
+    }
+
+    public void borrarActividad(int id) {
+        for (int i = 0; i < listaAgrupadores.size(); i++) {
+            Actividad activ = listaActividades.get(i);
+            if (activ.getId() == id) {
+                listaActividades.remove(i);
+                break;
+            }
+        }
+        RequestContext.getCurrentInstance().update("frmEditar:tablaActividades");
+    }
+
     public void listarPorProyecto() {
-        
+
     }
 
     public Dashboard getDashboard() {
@@ -492,7 +602,103 @@ public class KanbanBean extends Url {
     public void setTipoBusquedaAgrupacion(int tipoBusquedaAgrupacion) {
         this.tipoBusquedaAgrupacion = tipoBusquedaAgrupacion;
     }
-    
+
+    public Tarea getObjeto() {
+        return objeto;
+    }
+
+    public void setObjeto(Tarea objeto) {
+        this.objeto = objeto;
+    }
+
+    public List<Proyecto> getListaProyectos() {
+        return listaProyectos;
+    }
+
+    public void setListaProyectos(List<Proyecto> listaProyectos) {
+        this.listaProyectos = listaProyectos;
+    }
+
+    public HashMap<Integer, Proyecto> getHashProyectos() {
+        return hashProyectos;
+    }
+
+    public void setHashProyectos(HashMap<Integer, Proyecto> hashProyectos) {
+        this.hashProyectos = hashProyectos;
+    }
+
+    public List<Persona> getListaPersonas() {
+        return listaPersonas;
+    }
+
+    public void setListaPersonas(List<Persona> listaPersonas) {
+        this.listaPersonas = listaPersonas;
+    }
+
+    public HashMap<Integer, Persona> getHashPersonas() {
+        return hashPersonas;
+    }
+
+    public void setHashPersonas(HashMap<Integer, Persona> hashPersonas) {
+        this.hashPersonas = hashPersonas;
+    }
+
+    public List<Agrupador> getListaAgrupadores() {
+        return listaAgrupadores;
+    }
+
+    public void setListaAgrupadores(List<Agrupador> listaAgrupadores) {
+        this.listaAgrupadores = listaAgrupadores;
+    }
+
+    public HashMap<Integer, Agrupador> getHashAgrupadores() {
+        return hashAgrupadores;
+    }
+
+    public void setHashAgrupadores(HashMap<Integer, Agrupador> hashAgrupadores) {
+        this.hashAgrupadores = hashAgrupadores;
+    }
+
+    public Boolean getCambioColumna() {
+        return cambioColumna;
+    }
+
+    public void setCambioColumna(Boolean cambioColumna) {
+        this.cambioColumna = cambioColumna;
+    }
+
+    public Actividad getActividad() {
+        return actividad;
+    }
+
+    public void setActividad(Actividad actividad) {
+        this.actividad = actividad;
+    }
+
+    public List<Actividad> getListaActividades() {
+        return listaActividades;
+    }
+
+    public void setListaActividades(List<Actividad> listaActividades) {
+        this.listaActividades = listaActividades;
+    }
+
+    public Adjunto getAdjunto() {
+        return adjunto;
+    }
+
+    public void setAdjunto(Adjunto adjunto) {
+        this.adjunto = adjunto;
+    }
+
+    public List<Adjunto> getListaAdjuntos() {
+        return listaAdjuntos;
+    }
+
+    public void setListaAdjuntos(List<Adjunto> listaAdjuntos) {
+        this.listaAdjuntos = listaAdjuntos;
+    }
+
     public void regenerarKanban() {
         FacesContext.getCurrentInstance().getPartialViewContext().getRenderIds().add("frmKanban:kanban:kanbanTareas");
         FacesContext context = FacesContext.getCurrentInstance();

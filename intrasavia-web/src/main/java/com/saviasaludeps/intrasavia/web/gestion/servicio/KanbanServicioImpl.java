@@ -1,9 +1,13 @@
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.gestion.Actividad;
+import com.saviasaludeps.intrasavia.dominio.gestion.Adjunto;
+import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
+import com.saviasaludeps.intrasavia.negocio.gestion.ActividadRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.AgrupadorRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -34,6 +38,10 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
 
     private ProyectoRemoto getProyectoRemoto() throws Exception {
         return (ProyectoRemoto) RemotoEJB.getEJBRemoto("ProyectoServicio", ProyectoRemoto.class.getName());
+    }
+    
+    private ActividadRemoto getActividadRemoto() throws Exception {
+        return (ActividadRemoto) RemotoEJB.getEJBRemoto("ActividadServicio", ActividadRemoto.class.getName());
     }
 
     @Override
@@ -136,8 +144,6 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             }
             bean.setRegistros(getTareaRemoto().consultarLista(bean.getParamConsulta()));
             bean.setDashboard(null);
-
-
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -145,7 +151,20 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
 
     private void ver(KanbanBean bean) {
         try {
-            bean.setObjeto(getTareaRemoto().consultar(bean.getObjeto().getId()));
+            Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
+            //Actividades
+            List<Actividad> listaActividades = getActividadRemoto().consultarTodas(
+                    bean.getConexion().getEmpresa().getId(),
+                    null,
+                    tarea.getId()
+            );
+            bean.setListaActividades(listaActividades);
+            tarea.setListaActividades(listaActividades);
+            //Adjuntos
+            List<Adjunto> listaAdjuntos = getTareaRemoto().consultarAdjuntos(0);
+            bean.setListaAdjuntos(listaAdjuntos);
+            tarea.setListaAdjuntos(listaAdjuntos);
+            bean.setObjeto(tarea);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -280,6 +299,19 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
+    }
+    
+    @Override
+    public List<Agrupador> consultarAgrupadoresPorProyecto(Integer proyectoId) {
+        List<Agrupador> listaAgrupadores = new ArrayList();
+        if (proyectoId != null) {
+            try {
+                listaAgrupadores = getAgrupadorRemoto().consultarTodos(proyectoId, null);
+            } catch (Exception ex) {
+                listaAgrupadores = new ArrayList();
+            }
+        }
+        return listaAgrupadores;
     }
 
     @Override
