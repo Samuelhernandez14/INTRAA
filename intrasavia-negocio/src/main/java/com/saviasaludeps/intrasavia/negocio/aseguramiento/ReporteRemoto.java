@@ -83,6 +83,16 @@ public interface ReporteRemoto {
     int consultarCantidadPorTipoYEstado(int tipo, int estado) throws Exception;
     
     /**
+     * Consulta un Reporte por tipo, fecha Desde y fecha Hasta que no se encuentre en estado Rechazado = 3
+     * @param tipo
+     * @param fechaInicio
+     * @param fechaFin
+     * @return
+     * @throws Exception 
+     */
+    int consultarCantidadPorTipoYRangoFechas(int tipo, Date fechaDesde, Date fechaHasta) throws Exception;
+    
+    /**
      * Consultar registros de la Vista VAsegMaestrosSubsidiado que 
  esten entre la fechaInicio y la fechaFin
      * @param fechaInicio

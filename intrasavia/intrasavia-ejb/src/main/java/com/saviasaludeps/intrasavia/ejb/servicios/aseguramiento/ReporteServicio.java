@@ -602,4 +602,28 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
         obj.setUsuarioCrea(reg.getUsuarioCrea());
         return obj;
     }
+
+    @Override
+    public int consultarCantidadPorTipoYRangoFechas(int tipo, Date fechaDesde, Date fechaHasta) throws java.lang.Exception {
+        int cantidad = 0;
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        try {
+            String strQuery = "SELECT COUNT(p) FROM AsegInformes p "
+                    + "WHERE p.fechaDesde = '" + sdf.format(fechaDesde) + "' "
+                    + "AND p.fechaHasta <= '" + sdf.format(fechaHasta) + "' "
+                    + "AND p.tipo <> 3 "  ;// Reporte Rechazado
+            
+            cantidad = (int) (long) getEntityManager().createQuery(strQuery)
+                    //.setParameter("empresa_id", paramConsulta.getEmpresaId())
+                    .getSingleResult();
+            
+        } catch (NoResultException e) {
+            cantidad = 0;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cantidad;
+    }
 }
