@@ -161,7 +161,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             bean.setListaActividades(listaActividades);
             tarea.setListaActividades(listaActividades);
             //Adjuntos
-            List<Adjunto> listaAdjuntos = getTareaRemoto().consultarAdjuntos(0);
+            List<Adjunto> listaAdjuntos = getTareaRemoto().consultarAdjuntos(tarea.getId());
             bean.setListaAdjuntos(listaAdjuntos);
             tarea.setListaAdjuntos(listaAdjuntos);
             bean.setObjeto(tarea);
