@@ -22,6 +22,8 @@ public class AgrupadorConverterKanban implements Converter {
     @Override
     public Agrupador getAsObject(FacesContext context, UIComponent component, String value) {
         Agrupador obj = null;
+        if (value.equals("--"))
+            return null;
         if (value != null && value.trim().length() > 0) {
             try {
                 Map<String, Object> viewMap = FacesContext.getCurrentInstance().getViewRoot().getViewMap();
