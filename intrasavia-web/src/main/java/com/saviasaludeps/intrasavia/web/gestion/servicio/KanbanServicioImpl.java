@@ -135,6 +135,9 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                 }
             }
             bean.setRegistros(getTareaRemoto().consultarLista(bean.getParamConsulta()));
+            bean.setDashboard(null);
+
+
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

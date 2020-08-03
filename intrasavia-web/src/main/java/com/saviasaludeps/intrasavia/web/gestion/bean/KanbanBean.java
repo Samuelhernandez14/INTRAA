@@ -84,7 +84,6 @@ public class KanbanBean extends Url {
     public void postConstruct() {
         getKanbanServicio().cargaInicial(this);
         listar();
-
     }
 
     public Tarea getObjeto() {
@@ -441,14 +440,12 @@ public class KanbanBean extends Url {
         procesoFinal();
     }
 
-    public void cargarAgrupaciones(int tipoBusqueda) {
+    public void cargarAgrupaciones(int tipoBusqueda) throws InterruptedException {
         this.setTipoBusquedaAgrupacion(tipoBusqueda);
         getKanbanServicio().consultarAgrupacionesPorProyecto(this);
         super.setAccion(Url.ACCION_LISTAR);
         getKanbanServicio().Accion(this);
-        this.dashboard=null;
         construirKanban();
-        procesoFinal();
     }
 
     public List<Persona> autoCompletarPersona(String nombre) {
