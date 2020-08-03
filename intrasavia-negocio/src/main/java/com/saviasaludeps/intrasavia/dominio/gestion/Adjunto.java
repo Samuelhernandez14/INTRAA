@@ -13,6 +13,9 @@ public class Adjunto extends Auditoria{
     public static final int TIPO_CREACION = 0;
     public static final int TIPO_GESTION = 2;
 
+    public Adjunto() {
+    }
+
     public Adjunto(Integer id) {
         this.id = id;
     }

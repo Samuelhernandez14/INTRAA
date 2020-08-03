@@ -340,10 +340,20 @@ public class TareaBean extends Url {
         RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
         procesoFinal();
     }
+
+    public void modificar() {
+        super.setAccion(ACCION_MODIFICAR);
+        getTareaServicio().Accion(this);
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+        }
+        procesoFinal();
+    }
     
     public void gestionar(int id) {
         getObjeto().setId(id);
-        super.setAccion(ACCION_EDITAR);
+        super.setAccion(ACCION_ADICIONAL_2);
+        super.setDoAccion(ACCION_EDITAR);
         getTareaServicio().Accion(this);
         if (getObjeto().getProyecto() != null) {
             getObjeto().setProyecto(getHashProyectos().get(getObjeto().getProyecto().getId()));
@@ -356,12 +366,13 @@ public class TareaBean extends Url {
         RequestContext.getCurrentInstance().execute("PF('dialogoGestionar').show()");
         procesoFinal();
     }
-
-    public void modificar() {
-        super.setAccion(ACCION_MODIFICAR);
+    
+    public void modificarGestion() {
+        super.setAccion(ACCION_ADICIONAL_2);
+        super.setDoAccion(ACCION_MODIFICAR);
         getTareaServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+            RequestContext.getCurrentInstance().execute("PF('dialogoGestionar').hide();");
         }
         procesoFinal();
     }

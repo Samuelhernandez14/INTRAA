@@ -76,7 +76,7 @@ public class PortabilidadBean extends Url {
     public final static int IDENTIFICADOR_ESTADO_ACTIVO_AFILIACION = 134;
     public final static String IDENTIFICADOR_REGIMEN_SUBSIDIADO = "1";
     
-    public final static int PERIODO_MAXIMO_PORTABILIDAD = 12;
+    public final static int PERIODO_MAXIMO_PORTABILIDAD = 24;
 
     //Objetos para reporte portabilidad
     private ReportePortabilidad reporte;
@@ -373,7 +373,7 @@ public class PortabilidadBean extends Url {
             }  
         }
         
-        //periodo debe ser menor o igual a 12 meses
+        //periodo debe ser menor o igual a  meses maximos portabilidad.
          if (objeto.getPeriodoFinal() != null
                 && objeto.getPeriodoInicial() != null) {
             Calendar fechaInicioCalendar = new GregorianCalendar();
@@ -559,7 +559,7 @@ public class PortabilidadBean extends Url {
         RequestContext.getCurrentInstance().update("frmCrear");
         RequestContext.getCurrentInstance().update("frmEditar");
     }
-
+    
     /**
      * Valida si el estado de portabilidad es cancelado por usuario
      *
@@ -567,6 +567,10 @@ public class PortabilidadBean extends Url {
      */
     public boolean isCancelacion() {
         return (getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_CANCELADA_USUARIO);
+    }
+    
+    public boolean isProrroga() {
+        return (getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_PRORROGA);
     }
 
     private void procesoFinal() {
