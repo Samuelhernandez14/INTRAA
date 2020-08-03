@@ -181,4 +181,26 @@ public class VAsegCartillaDerechoDeber extends Auditoria {
         this.usuarioCrea = usuarioCrea;
     }
     
+    @Override
+    public String toString() {
+        return id + "," +
+        consecutivoPregunta + "," +
+        tipoDocumento + "," +
+        numeroDocumento + "," +
+        primerApellido + "," +
+        segundoApellido + "," +
+        primerNombre + "," +
+        segundoNombre + "," +
+        fechaNacimiento + "," +
+        municipioAfiliacion + "," +
+        divipolaMunicipioAfiliacion + "," +
+        direccionResidencia + "," +
+        telefonoFijo + "," +
+        telefonoMovil + "," +
+        pregunta + "," +
+        respuesta + "," +
+        fechaHoraCrea + "," +
+        usuarioCrea + "\n";
+    }
+    
 }

@@ -543,40 +543,43 @@ public class ReporteHilo extends Thread {
                 case REPORTE_PORTABILIDAD:
                     // empezamos a escribir cada linea de la vista del reporte que haya actualizado la novedad
                     for (VAsegPortabilidad reg: listaPortabilidad) {
-                        if (reg.isNovedadActualizada()) {
-                            bw.write(reg.toString());
-                            cant++;
-                        }
+                        bw.write(reg.toString());
+                        cant++;
                     }
                 break;
                 case REPORTE_DIGITACION_USUARIOS:
                     // empezamos a escribir cada linea de la vista del reporte que haya actualizado la novedad
                     for (VAsegDigitacionesNovedad reg: listaDigitacionUsuarios) {
-                        if (reg.isNovedadActualizada()) {
-                            bw.write(reg.toString());
-                            cant++;
-                        }
+                        bw.write(reg.toString());
+                        cant++;
                     }
                 break;
                 case REPORTE_ENCUESTAS_AFILIADOS:
                     //PENDIENTE empezamos a escribir cada linea de la vista del reporte que haya actualizado la novedad
-                    for (VAsegPortabilidad reg: listaPortabilidad) {
-                        if (reg.isNovedadActualizada()) {
-                            bw.write(reg.toString());
-                            cant++;
-                        }
+                    for (VAsegCartillaDerechoDeber reg: ListaEncuestaAfiliados) {
+                        bw.write(reg.toString());
+                        cant++;
                     }
                 break;
             }
             bw.close();
         } catch (IOException ex) {
            // no se pdo crear el archivo
-           Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarArchivoReporte - " + getTipoReporte(tipoReporte) +"] Error creando el archivo " + reporte.getRuta() , ex);
+           Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarArchivoReporte - " + getTipoReporte(tipoReporte) +"] Error creando el archivo " + reporte.getRuta() + reporte.getArchivo() , ex);
            if ( bw != null ) {
                try {
                    bw.close();
                } catch (IOException ex1) {
-                   Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarArchivoReporte - " + getTipoReporte(tipoReporte) +"] error cerrando archivo.", ex1);
+                   Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarArchivoReporte - " + getTipoReporte(tipoReporte) +"] error cerrando archivo "+ reporte.getRuta() + reporte.getArchivo(), ex1);
+               }
+           }
+        } catch (Exception e) {
+            Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarArchivoReporte - " + getTipoReporte(tipoReporte) +"] Error escribiendo en el archivo " + reporte.getRuta() + reporte.getArchivo() , e);
+            if ( bw != null ) {
+               try {
+                   bw.close();
+               } catch (IOException ex1) {
+                   Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarArchivoReporte - " + getTipoReporte(tipoReporte) +"] error cerrando archivo " + reporte.getRuta() + reporte.getArchivo(), ex1);
                }
            }
         }
