@@ -295,7 +295,7 @@
                                         <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
                                     </h:outputText>
                                 </p:column>
-                                <p:column headerText="Acciones">
+                                <p:column headerText="Acciones" style="text-align: center;">
                                     <p:commandButton title="Descargar" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
                                         <p:fileDownload value="#{tareaBean.descargarAdjunto(adjunto)}" />
                                     </p:commandButton>
@@ -533,7 +533,7 @@
                                         <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
                                     </h:outputText>
                                 </p:column>
-                                <p:column headerText="Acciones">
+                                <p:column headerText="Acciones" style="text-align: center;">
                                     <p:commandButton title="Borrar" action="#{tareaBean.retirarAdjunto(adjunto.idInsertar)}" icon="ui-icon-trash" update="tablaAdjuntos" immediate="true">
                                         <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                                     </p:commandButton>
@@ -567,9 +567,9 @@
                 </p:scrollPanel>
             </p:dialog>
 
-            <p:dialog header="Modificar" widgetVar="dialogoModificar" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
-                    <h:form id="frmModificar">
+                    <h:form id="frmEditar">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:panelGrid id="panelProyecto" style="width:100%;margin:10px 0px;">
                                 <p:row>
@@ -758,9 +758,12 @@
                                         <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
                                     </h:outputText>
                                 </p:column>
-                                <p:column headerText="Acciones">
-                                    <p:commandButton title="Borrar" action="#{tareaBean.retirarAdjunto(adjunto.idInsertar)}" icon="ui-icon-trash" update="tablaAdjuntos" immediate="true">
+                                <p:column headerText="Acciones" style="text-align: center;">
+                                    <p:commandButton rendered="#{adjunto.id != null}" title="Borrar Adjunto" action="#{tareaBean.borrarAdjunto(adjunto.id)}" icon="ui-icon-trash" immediate="true">
                                         <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                                    </p:commandButton>
+                                    <p:commandButton rendered="#{adjunto.id == null}" title="Retirar Adjunto" action="#{tareaBean.retirarAdjunto(adjunto.idInsertar)}" icon="ui-icon-close" immediate="true">
+                                        <p:confirm header="Confirmación" message="Está seguro que desea retirar?" icon="ui-icon-alert" />
                                     </p:commandButton>
                                 </p:column>
                             </p:dataTable>
@@ -959,7 +962,7 @@
                                         <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
                                     </h:outputText>
                                 </p:column>
-                                <p:column headerText="Acciones">
+                                <p:column headerText="Acciones" style="text-align: center;">
                                     <p:commandButton title="Descargar" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
                                         <p:fileDownload value="#{tareaBean.descargarAdjunto(adjunto)}" />
                                     </p:commandButton>
