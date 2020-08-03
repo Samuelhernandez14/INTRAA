@@ -7,10 +7,12 @@ package com.saviasaludeps.intrasavia.ejb.servicios.gestion;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.gestion.Adjunto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
+import com.saviasaludeps.intrasavia.ejb.entidades.GpAdjuntos;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpAgrupadores;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpProyectos;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpTareas;
@@ -271,67 +273,52 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                     + " usuarioModifica = :usuarioModifica,"
                     + " terminalModifica = :terminalModifica,"
                     + " fechaHoraModifica = :fechaHoraModifica ";
-
             if (obj.getAgrupador() != null) {
                 hql += ", gpAgrupadoresId.id = :gpAgrupadoresId ";
             }
-
             if (obj.getPersona() != null
                     && obj.getPersona().getId() > 0) {
                 hql += ", personasId.id = :personasId";
             }
-
             hql += " WHERE id = :id";
-
             Query query = getEntityManager().createQuery(hql);
             query.setParameter("tipoElemento", obj.getTipo());
             query.setParameter("estado", obj.getEstado());
             query.setParameter("nombre", obj.getNombre());
             query.setParameter("descripcion", obj.getDescripcion());
             query.setParameter("recurrencia", obj.getRecurrencia());
-
             query.setParameter("fechaInicio", obj.getFechaInicio());
             query.setParameter("fechaFin", obj.getFechaFin());
             query.setParameter("fechaInicioReal", obj.getFechaInicioReal());
             query.setParameter("fechaFinReal", obj.getFechaFinReal());
             query.setParameter("maeEstado", obj.getMaeEstado());
-
             query.setParameter("priorizacion", obj.getPriorizacion());
-
             //Avance al 99 si el estado es diferente a 3 finalizado y tenia avance al 100
             if (obj.getEstado() != 3 && obj.getAvance() == 100) {
                 obj.setAvance(99);
             }
-
             //Auvance al 100 si el estado es 3 finalizado 
             if (obj.getEstado() == 3) {
                 obj.setAvance(100);
             }
-
             query.setParameter("avance", obj.getAvance());
             query.setParameter("usuarioCrea", obj.getUsuarioCrea());
             query.setParameter("terminalCrea", obj.getTerminalCrea());
             query.setParameter("fechaHoraCrea", obj.getFechaHoraCrea());
-
             query.setParameter("usuarioModifica", obj.getUsuarioModifica());
             query.setParameter("terminalModifica", obj.getTerminalModifica());
             query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());
-
             if (obj.getAgrupador() != null) {
                 Integer idAgrupador = (obj.getAgrupadorHijo() != null && obj.getAgrupadorHijo().getId() != null)
                         ? obj.getAgrupadorHijo().getId() : obj.getAgrupador().getId();
                 query.setParameter("gpAgrupadoresId", idAgrupador);
             }
-
             if (obj.getPersona() != null
                     && obj.getPersona().getId() > 0) {
                 query.setParameter("personasId", obj.getPersona().getId());
             }
-
             query.setParameter("id", obj.getId());
-
             query.executeUpdate();
-
         } catch (NoResultException e) {
 
         } catch (Exception e) {
@@ -462,7 +449,6 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
             Usuario usuario = new Usuario(per.getPersonasId().getUsuariosId().getId());
             persona.setUsuario(usuario);
         }
-
         obj.setPersona(persona);
         obj.setRecurrencia(per.getRecurrencia());
         obj.setNombre(per.getNombre());
@@ -555,6 +541,95 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
             per.setGpAgrupadoresId(new GpAgrupadores(idAgrupador));
         }
 
+        return per;
+    }
+    
+    @Override
+    public List<Adjunto> consultarAdjuntos(Integer tareaId) throws Exception {
+        List<Adjunto> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM GpAdjuntos a "
+                    + "WHERE t.gpTareasId.id = :tarea_id ";
+            strQuery += "ORDER BY a.fechaHoraCrea DESC";
+            Query query = getEntityManager().createQuery(strQuery);
+            query.setParameter("tarea_id", tareaId);
+            List<GpAdjuntos> list = query.getResultList();
+            for (GpAdjuntos per : list) {
+                Adjunto obj = castEntidadNegocio(per);
+                listResult.add(obj);
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+    
+    @Override
+    public int insertarAdjunto(Adjunto obj) throws Exception {
+        int _id = 0;
+        try {
+            _id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
+            obj.setId(_id);
+        } catch (NoResultException e) {
+            _id = 0;
+        } catch (Exception e) {
+            Exception(INSERTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return _id;
+    }
+    
+    @Override
+    public Adjunto eliminarAdjunto(int id) throws Exception {
+        Adjunto obj = null;
+        try {
+            GpAdjuntos ent = getEntityManager().find(GpAdjuntos.class, id);
+            if (ent != null) {
+                obj = castEntidadNegocio(ent);
+                getEntityManager().remove(ent);
+            }
+        } catch (NoResultException e) {
+            obj = null;
+        } catch (Exception e) {
+            Exception(ELIMINAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return obj;
+    }
+    
+    public static Adjunto castEntidadNegocio(GpAdjuntos per) {
+        Adjunto obj = new Adjunto();
+        obj.setId(per.getId());
+        obj.setTarea(new Tarea(per.getGpTareasId().getId()));
+        obj.setTipo(per.getTipo());
+        obj.setNombre(per.getNombre());
+        obj.setRuta(per.getRuta());
+        obj.setArchivo(per.getArchivo());
+        //Auditoría
+        obj.setUsuarioCrea(per.getUsuarioCrea());
+        obj.setTerminalCrea(per.getTerminalCrea());
+        obj.setFechaHoraCrea(per.getFechaHoraCrea());
+        return obj;
+    }
+    
+    public static GpAdjuntos castNegocioEntidad(Adjunto obj) {
+        GpAdjuntos per = new GpAdjuntos();
+        per.setId(obj.getId());
+        per.setGpTareasId(new GpTareas(obj.getTarea().getId()));
+        per.setTipo(obj.getTipo());
+        per.setNombre(obj.getNombre());
+        per.setRuta(obj.getRuta());
+        per.setArchivo(obj.getArchivo());
+        //Auditoría
+        per.setUsuarioCrea(obj.getUsuarioCrea());
+        per.setTerminalCrea(obj.getTerminalCrea());
+        per.setFechaHoraCrea(obj.getFechaHoraCrea());
         return per;
     }
 

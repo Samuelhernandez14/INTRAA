@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.negocio.gestion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.gestion.Adjunto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import java.util.List;
 
@@ -86,5 +87,28 @@ public interface TareaRemoto {
      */
     List<Tarea> consultarTodasPorNombre(ParamConsulta paramConsulta) throws Exception ;
 
+    /**
+     * 
+     * @param tareaId
+     * @return
+     * @throws Exception 
+     */
+    List<Adjunto> consultarAdjuntos(Integer tareaId) throws Exception;
+    
+    /**
+     * 
+     * @param obj
+     * @return
+     * @throws Exception 
+     */
+    int insertarAdjunto(Adjunto obj) throws Exception;
+    
+    /**
+     * 
+     * @param id
+     * @return
+     * @throws Exception 
+     */
+    Adjunto eliminarAdjunto(int id) throws Exception;
     
 }

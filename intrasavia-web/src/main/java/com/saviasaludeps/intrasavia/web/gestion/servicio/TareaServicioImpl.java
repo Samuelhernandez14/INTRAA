@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.gestion.Actividad;
+import com.saviasaludeps.intrasavia.dominio.gestion.Adjunto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
@@ -78,10 +79,16 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 case Url.ACCION_ADICIONAL_1:
                     break;
                 case Url.ACCION_ADICIONAL_2:
-//                    consultarAgrupacionesPorProyecto(bean);
+                    switch (bean.getDoAccion()) {
+                        case Url.ACCION_EDITAR:
+                            gestionar(bean);
+                            break;
+                        case Url.ACCION_MODIFICAR:
+                            modificarGestion(bean);
+                            break;
+                    }
                     break;
                 case Url.ACCION_ADICIONAL_3:
-//                    consultarAgrupacionesHijo(bean);
                     break;
                 case Url.ACCION_ADICIONAL_4:
                     break;
@@ -115,6 +122,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
     private void ver(TareaBean bean) {
         try {
             Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
+            //Actividades
             List<Actividad> listaActividades = getActividadRemoto().consultarTodas(
                     bean.getConexion().getEmpresa().getId(),
                     null,
@@ -122,6 +130,10 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             );
             bean.setListaActividades(listaActividades);
             tarea.setListaActividades(listaActividades);
+            //Adjuntos
+            List<Adjunto> listaAdjuntos = getTareaRemoto().consultarAdjuntos(0);
+            bean.setListaAdjuntos(listaAdjuntos);
+            tarea.setListaAdjuntos(listaAdjuntos);
             bean.setObjeto(tarea);
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -140,6 +152,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
     private void editar(TareaBean bean) {
         try {
             Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
+            //Actividades
             List<Actividad> listaActividades = getActividadRemoto().consultarTodas(
                     bean.getConexion().getEmpresa().getId(),
                     null,
@@ -147,7 +160,11 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             );
             bean.setListaActividades(listaActividades);
             tarea.setListaActividades(listaActividades);
-            bean.setObjeto(tarea); 
+            //Adjuntos
+            List<Adjunto> listaAdjuntos = getTareaRemoto().consultarAdjuntos(0);
+            bean.setListaAdjuntos(listaAdjuntos);
+            tarea.setListaAdjuntos(listaAdjuntos);
+            bean.setObjeto(tarea);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -167,6 +184,45 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
         try {
             bean.auditoriaModificar(bean.getObjeto());
             getTareaRemoto().actualizar(bean.getObjeto());
+            //Actividades
+            
+            //Adjuntos
+            
+            bean.addMensaje("Se actualizó un registro de manera exitosa");
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void gestionar(TareaBean bean) {
+        try {
+            Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
+            //Actividades
+            List<Actividad> listaActividades = getActividadRemoto().consultarTodas(
+                    bean.getConexion().getEmpresa().getId(),
+                    null,
+                    tarea.getId()
+            );
+            bean.setListaActividades(listaActividades);
+            tarea.setListaActividades(listaActividades);
+            //Adjuntos
+            List<Adjunto> listaAdjuntos = getTareaRemoto().consultarAdjuntos(0);
+            bean.setListaAdjuntos(listaAdjuntos);
+            tarea.setListaAdjuntos(listaAdjuntos);
+            bean.setObjeto(tarea);
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void modificarGestion(TareaBean bean) {
+        try {
+            bean.auditoriaModificar(bean.getObjeto());
+            getTareaRemoto().actualizar(bean.getObjeto());
+            //Actividades
+            
+            //Adjuntos
+            
             bean.addMensaje("Se actualizó un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
