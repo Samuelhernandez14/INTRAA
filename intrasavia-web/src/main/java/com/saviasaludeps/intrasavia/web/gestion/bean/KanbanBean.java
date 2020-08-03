@@ -226,7 +226,6 @@ public class KanbanBean extends Url {
                 }
 
                 DashboardColumn columna;
-                //TODO : SWITCH ESTADO 
                 switch (tarea.getEstado()) {
                     case 0: //Pendiente
                         columna = model.getColumn(0);
@@ -242,7 +241,7 @@ public class KanbanBean extends Url {
                         columna = model.getColumn(3);
                         panel.setCollapsed(false);
                         break;
-                    case 4:  //Canscelada
+                    case 4:  //Cancelada
                         columna = model.getColumn(4);
                         panel.setCollapsed(false);
                         break;
@@ -416,7 +415,7 @@ public class KanbanBean extends Url {
         return this.listaPersonas;
     }
 
-    /*----------------------
+   /*----------------------
     --------ADJUNTOS--------
     ------------------------*/
     public void adicionarAdjunto(FileUploadEvent event) throws IOException {
@@ -426,7 +425,7 @@ public class KanbanBean extends Url {
         InputStream inputStream = archivoCarga.getInputstream();
         int idInsertar = 1;
         for (Adjunto adj : listaAdjuntos) {
-            if (adj.getIdInsertar() >= idInsertar) {
+            if (adj.getIdInsertar() != null && adj.getIdInsertar() >= idInsertar) {
                 idInsertar = adj.getIdInsertar() + 1;
             }
         }
@@ -434,21 +433,30 @@ public class KanbanBean extends Url {
         auditoriaGuardar(adj);
         adj.setIdInsertar(idInsertar);
         listaAdjuntos.add(adj);
-        getObjeto().setListaAdjuntos(listaAdjuntos);
     }
 
     public void retirarAdjunto(int id) {
         if (id != 0) {
             for (int i = 0; i < listaAdjuntos.size(); i++) {
                 Adjunto adj = listaAdjuntos.get(i);
-                if (adj.getIdInsertar() == id) {
+                if (adj.getIdInsertar() != null && adj.getIdInsertar() == id) {
                     listaAdjuntos.remove(i);
                     break;
                 }
             }
-            getObjeto().setListaAdjuntos(listaAdjuntos);
         }
         RequestContext.getCurrentInstance().update("frmCrear:tablaAdjuntos");
+        RequestContext.getCurrentInstance().update("frmEditar:tablaAdjuntos");
+    }
+    
+    public void borrarAdjunto(int id) {
+        for (int i = 0; i < listaAdjuntos.size(); i++) {
+            Adjunto adj = listaAdjuntos.get(i);
+            if (adj.getId() != null && adj.getId() == id) {
+                listaAdjuntos.remove(i);
+                break;
+            }
+        }
         RequestContext.getCurrentInstance().update("frmEditar:tablaAdjuntos");
     }
 
@@ -492,26 +500,6 @@ public class KanbanBean extends Url {
             fc.responseComplete();
         } catch (Exception e) {
             this.addError("Ocurrio un error al intentar descargar el archivo");
-        }
-        procesoFinal();
-    }
-
-    public void borrarAdjunto(int id) {
-        if (isAccionAdicional2()) {
-            getAdjunto().setId(id);
-            super.setAccion(ACCION_ADICIONAL_2);
-            super.setDoAccion(ACCION_BORRAR);
-//            getInstalacionMantenimientoServicio().Accion(this);
-        } else {
-            addError("Por control, el sistema no te permite esta accion");
-            super.setDoAccion(ACCION_BORRAR);
-        }
-        if (!super.isError()) {
-            //Cargar lista
-            super.setDoAccion(Url.ACCION_LISTAR);
-//            getInstalacionMantenimientoServicio().Accion(this);
-//           RequestContext.getCurrentInstance().update("frmAdjuntos");
-//           RequestContext.getCurrentInstance().execute("PF('dialogoAdjuntos').show()");
         }
         procesoFinal();
     }
