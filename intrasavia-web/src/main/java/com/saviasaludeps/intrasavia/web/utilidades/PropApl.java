@@ -57,6 +57,8 @@ public class PropApl {
     public static final int WS_CONTRASENA_TOKEN_CONCILIACION_FACTURA = 31;
     public static final int RUTA_SERVICIO_TOKEN_CONCILIACION_FACTURA = 32;
     public static final int RUTA_SERVICIO_CONCILIACION_FACTURA = 33;
+    
+    public static final int RUTA_ADJUNTOS_GESTION = 35;
 
     public PropApl() {
         try {

@@ -6,12 +6,20 @@
 package com.saviasaludeps.intrasavia.web.gestion.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import com.saviasaludeps.intrasavia.dominio.gestion.Actividad;
+import com.saviasaludeps.intrasavia.dominio.gestion.Adjunto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.web.gestion.servicio.TareaServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -19,11 +27,13 @@ import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import javax.faces.model.SelectItem;
-import javax.faces.model.SelectItemGroup;
+import javax.faces.context.ExternalContext;
+import javax.faces.context.FacesContext;
 import org.primefaces.context.RequestContext;
+import org.primefaces.event.FileUploadEvent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
+import org.primefaces.model.UploadedFile;
 
 /**
  *
@@ -46,27 +56,21 @@ public class TareaBean extends Url {
     private List<Agrupador> listaAgrupadores;
     private HashMap<Integer, Agrupador> hashAgrupadores;
     private List<Agrupador> listaAgrupadoresFiltro;
-    private List<Agrupador> listaAgrupadoresHijo;
-    private List<Agrupador> listaAgrupadoresFiltroHijo;
 
-    private List<SelectItem> categoriasAgrupadores;
-    private Persona persona;
-    private String seleccion;
+    private Actividad actividad;
+    private List<Actividad> listaActividades;
+    private Adjunto adjunto;
+    private List<Adjunto> listaAdjuntos;
 
-    public String getSeleccion() {
-        return seleccion;
-    }
-
-    public void setSeleccion(String seleccion) {
-        this.seleccion = seleccion;
-    }
-
-    public static final int BUSQUEDA_AGRUPACION_FILTRO = 1;
-    public static final int BUSQUEDA_AGRUPACION_MODIFICACION = 2;
-
-    private int tipoBusquedaAgrupacion;
-    private int tipoBusquedaAgrupacionHijo;
-
+//    private List<SelectItem> categoriasAgrupadores;
+//    private String seleccion;
+//    public String getSeleccion() {
+//        return seleccion;
+//    }
+//
+//    public void setSeleccion(String seleccion) {
+//        this.seleccion = seleccion;
+//    }
     public TareaBean() {
         this.objeto = new Tarea();
         Modulo mod = super.validarModulo(Modulo.ID_TAREAS);
@@ -194,17 +198,6 @@ public class TareaBean extends Url {
         this.vendedorServicio = vendedorServicio;
     }
 
-    public List<Agrupador> getListaAgrupadoresHijo() {
-        if (listaAgrupadoresHijo == null) {
-            listaAgrupadoresHijo = new ArrayList<>();
-        }
-        return listaAgrupadoresHijo;
-    }
-
-    public void setListaAgrupadoresHijo(List<Agrupador> listaAgrupadoresHijo) {
-        this.listaAgrupadoresHijo = listaAgrupadoresHijo;
-    }
-
     public List<Agrupador> getListaAgrupadores() {
         if (listaAgrupadores == null) {
             listaAgrupadores = new ArrayList<>();
@@ -216,21 +209,7 @@ public class TareaBean extends Url {
         this.listaAgrupadores = listaAgrupadores;
     }
 
-    public List<Agrupador> getListaAgrupadoresFiltroHijo() {
-        if (listaAgrupadoresFiltroHijo == null) {
-            listaAgrupadoresFiltroHijo = new ArrayList<>();
-        }
-        return listaAgrupadoresFiltroHijo;
-    }
-
-    public void setListaAgrupadoresFiltroHijo(List<Agrupador> listaAgrupadoresFiltroHijo) {
-        this.listaAgrupadoresFiltroHijo = listaAgrupadoresFiltroHijo;
-    }
-
     public List<Agrupador> getListaAgrupadoresFiltro() {
-        if (listaAgrupadoresFiltro == null) {
-            listaAgrupadoresFiltro = new ArrayList<>();
-        }
         return listaAgrupadoresFiltro;
     }
 
@@ -238,20 +217,36 @@ public class TareaBean extends Url {
         this.listaAgrupadoresFiltro = listaAgrupadoresFiltro;
     }
 
-    public int getTipoBusquedaAgrupacion() {
-        return tipoBusquedaAgrupacion;
+    public Actividad getActividad() {
+        return actividad;
     }
 
-    public void setTipoBusquedaAgrupacion(int tipoBusquedaAgrupacion) {
-        this.tipoBusquedaAgrupacion = tipoBusquedaAgrupacion;
+    public void setActividad(Actividad actividad) {
+        this.actividad = actividad;
     }
 
-    public int getTipoBusquedaAgrupacionHijo() {
-        return tipoBusquedaAgrupacionHijo;
+    public List<Actividad> getListaActividades() {
+        return listaActividades;
     }
 
-    public void setTipoBusquedaAgrupacionHijo(int tipoBusquedaAgrupacionHijo) {
-        this.tipoBusquedaAgrupacionHijo = tipoBusquedaAgrupacionHijo;
+    public void setListaActividades(List<Actividad> listaActividades) {
+        this.listaActividades = listaActividades;
+    }
+
+    public Adjunto getAdjunto() {
+        return adjunto;
+    }
+
+    public void setAdjunto(Adjunto adjunto) {
+        this.adjunto = adjunto;
+    }
+
+    public List<Adjunto> getListaAdjuntos() {
+        return listaAdjuntos;
+    }
+
+    public void setListaAdjuntos(List<Adjunto> listaAdjuntos) {
+        this.listaAdjuntos = listaAdjuntos;
     }
 
     public HashMap<Integer, Agrupador> getHashAgrupadores() {
@@ -263,28 +258,26 @@ public class TareaBean extends Url {
         this.hashAgrupadores = hashAgrupadores;
     }
 
-    public List<SelectItem> getCategoriasAgrupadores() {
-        if (categoriasAgrupadores == null) {
-            categoriasAgrupadores = new ArrayList<>();
-            SelectItemGroup group1 = new SelectItemGroup("Proyecto");
-            SelectItem item = new SelectItem(1, "Simsa");
-            SelectItem item1 = new SelectItem(2, "Simsa1");
-            SelectItem item2 = new SelectItem(3, "Simsa2");
-            SelectItem item3 = new SelectItem(4, "Simsa3");
-            SelectItemGroup group2 = new SelectItemGroup("Proyecto2");
-            group1.setSelectItems(new SelectItem[]{item, item1, item2, item3});
-            group2.setSelectItems(new SelectItem[]{item, item1, item2, item3});
-            categoriasAgrupadores.add(group1);
-            categoriasAgrupadores.add(group2);
-
-        }
-        return categoriasAgrupadores;
-    }
-
-    public void setCategoriasAgrupadores(List<SelectItem> categoriasAgrupadores) {
-        this.categoriasAgrupadores = categoriasAgrupadores;
-    }
-
+//    public List<SelectItem> getCategoriasAgrupadores() {
+//        if (categoriasAgrupadores == null) {
+//            categoriasAgrupadores = new ArrayList<>();
+//            SelectItemGroup group1 = new SelectItemGroup("Proyecto");
+//            SelectItem item = new SelectItem(1, "Simsa");
+//            SelectItem item1 = new SelectItem(2, "Simsa1");
+//            SelectItem item2 = new SelectItem(3, "Simsa2");
+//            SelectItem item3 = new SelectItem(4, "Simsa3");
+//            SelectItemGroup group2 = new SelectItemGroup("Proyecto2");
+//            group1.setSelectItems(new SelectItem[]{item, item1, item2, item3});
+//            group2.setSelectItems(new SelectItem[]{item, item1, item2, item3});
+//            categoriasAgrupadores.add(group1);
+//            categoriasAgrupadores.add(group2);
+//
+//        }
+//        return categoriasAgrupadores;
+//    }
+//    public void setCategoriasAgrupadores(List<SelectItem> categoriasAgrupadores) {
+//        this.categoriasAgrupadores = categoriasAgrupadores;
+//    }
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getTareaServicio().Accion(this);
@@ -296,11 +289,11 @@ public class TareaBean extends Url {
         procesoFinal();
     }
 
-    public void ver(int _id) {
-        getObjeto().setId(_id);
+    public void ver(int id) {
+        getObjeto().setId(id);
         super.setAccion(ACCION_VER);
         getTareaServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer:panelVer");
+        RequestContext.getCurrentInstance().update("frmVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
         procesoFinal();
     }
@@ -311,10 +304,14 @@ public class TareaBean extends Url {
         String proyectoId = (String) getParamConsulta().getFiltros().get("proyecto.id");
         if (proyectoId != null) {
             getObjeto().setProyecto(getHashProyectos().get(Integer.parseInt(proyectoId)));
-            cargarAgrupaciones(TareaBean.BUSQUEDA_AGRUPACION_MODIFICACION);
+            cargarAgrupaciones();
+            String agrupadorId = (String) getParamConsulta().getFiltros().get("agrupador.id");
+            if (agrupadorId != null) {
+                getObjeto().setAgrupador(getHashAgrupadores().get(Integer.parseInt(agrupadorId)));
+            }
         }
-        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
+        RequestContext.getCurrentInstance().reset("frmCrear");
+        RequestContext.getCurrentInstance().update("frmCrear");
         RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
         procesoFinal();
     }
@@ -328,19 +325,18 @@ public class TareaBean extends Url {
         procesoFinal();
     }
 
-    public void editar(int _id) {
-        getObjeto().setId(_id);
+    public void editar(int id) {
+        getObjeto().setId(id);
         super.setAccion(ACCION_EDITAR);
         getTareaServicio().Accion(this);
         if (getObjeto().getProyecto() != null) {
             getObjeto().setProyecto(getHashProyectos().get(getObjeto().getProyecto().getId()));
-            cargarAgrupaciones(TareaBean.BUSQUEDA_AGRUPACION_MODIFICACION);
         }
         if (getObjeto().getPersona() != null) {
             getObjeto().setPersona(getObjeto().getPersona());
         }
-        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
+        RequestContext.getCurrentInstance().reset("frmEditar");
+        RequestContext.getCurrentInstance().update("frmEditar");
         RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
         procesoFinal();
     }
@@ -353,9 +349,36 @@ public class TareaBean extends Url {
         }
         procesoFinal();
     }
+    
+    public void gestionar(int id) {
+        getObjeto().setId(id);
+        super.setAccion(ACCION_ADICIONAL_2);
+        super.setDoAccion(ACCION_EDITAR);
+        getTareaServicio().Accion(this);
+        if (getObjeto().getProyecto() != null) {
+            getObjeto().setProyecto(getHashProyectos().get(getObjeto().getProyecto().getId()));
+        }
+        if (getObjeto().getPersona() != null) {
+            getObjeto().setPersona(getObjeto().getPersona());
+        }
+        RequestContext.getCurrentInstance().reset("frmGestionar");
+        RequestContext.getCurrentInstance().update("frmGestionar");
+        RequestContext.getCurrentInstance().execute("PF('dialogoGestionar').show()");
+        procesoFinal();
+    }
+    
+    public void modificarGestion() {
+        super.setAccion(ACCION_ADICIONAL_2);
+        super.setDoAccion(ACCION_MODIFICAR);
+        getTareaServicio().Accion(this);
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().execute("PF('dialogoGestionar').hide();");
+        }
+        procesoFinal();
+    }
 
-    public void borrar(int _id) {
-        getObjeto().setId(_id);
+    public void borrar(int id) {
+        getObjeto().setId(id);
         super.setAccion(ACCION_BORRAR);
         getTareaServicio().Accion(this);
         procesoFinal();
@@ -373,19 +396,168 @@ public class TareaBean extends Url {
                 case Url.ACCION_LISTAR:
                     break;
             }
-
         }
         generarMensajes();
     }
 
-    public void cargarAgrupaciones(int tipoBusqueda) {
-        this.setTipoBusquedaAgrupacion(tipoBusqueda);
-        getTareaServicio().consultarAgrupacionesPorProyecto(this);
-        generarMensajes();
+    public void cargarAgrupacionesFiltro() {
+        String proyectoId = (String) getParamConsulta().getFiltros().get("proyecto.id");
+        listaAgrupadoresFiltro = getTareaServicio().consultarAgrupadoresPorProyecto((proyectoId == null) ? null : Integer.parseInt(proyectoId));
     }
 
-    public List<Persona> autoCompletarPersona(String nombre) {
-        return getTareaServicio().consultarPersonasPorNombre(getConexion().getEmpresa().getId(), nombre);
+    public void cargarAgrupaciones() {
+        listaAgrupadores = getTareaServicio().consultarAgrupadoresPorProyecto((objeto.getProyecto() == null) ? null : objeto.getProyecto().getId());
+        hashAgrupadores = new HashMap();
+        for (Agrupador agru : listaAgrupadores) {
+            hashAgrupadores.put(agru.getId(), agru);
+        }
+    }
+
+    /*----------------------
+    --------ADJUNTOS--------
+    ------------------------*/
+    public void adicionarAdjunto(FileUploadEvent event) throws IOException {
+        String ruta = PropApl.getInstance().get(PropApl.RUTA_ADJUNTOS_GESTION);
+        UploadedFile archivoCarga = event.getFile();
+        String nombre = archivoCarga.getFileName();
+        InputStream inputStream = archivoCarga.getInputstream();
+        int idInsertar = 1;
+        for (Adjunto adj : listaAdjuntos) {
+            if (adj.getIdInsertar() >= idInsertar) {
+                idInsertar = adj.getIdInsertar() + 1;
+            }
+        }
+        Adjunto adj = new Adjunto(Adjunto.TIPO_CREACION, nombre, ruta, inputStream);
+        auditoriaGuardar(adj);
+        adj.setIdInsertar(idInsertar);
+        listaAdjuntos.add(adj);
+        getObjeto().setListaAdjuntos(listaAdjuntos);
+    }
+
+    public void retirarAdjunto(int id) {
+        if (id != 0) {
+            for (int i = 0; i < listaAdjuntos.size(); i++) {
+                Adjunto adj = listaAdjuntos.get(i);
+                if (adj.getIdInsertar() == id) {
+                    listaAdjuntos.remove(i);
+                    break;
+                }
+            }
+            getObjeto().setListaAdjuntos(listaAdjuntos);
+        }
+        RequestContext.getCurrentInstance().update("frmCrear:tablaAdjuntos");
+        RequestContext.getCurrentInstance().update("frmEditar:tablaAdjuntos");
+    }
+
+    public void descargarAdjunto(Adjunto adj) {
+        String rutaCompleta = adj.getRuta() + adj.getArchivo();
+        try {
+            File file = new File(rutaCompleta);
+            byte[] exportContent = new byte[(int) file.length()];
+            FileInputStream fis = new FileInputStream(file);
+            fis.read(exportContent);
+            int i = rutaCompleta.lastIndexOf(".");
+            String ext = rutaCompleta.substring(i, rutaCompleta.length());
+            FacesContext fc = FacesContext.getCurrentInstance();
+            ExternalContext ec = fc.getExternalContext();
+            ec.responseReset();
+            ec.setResponseContentLength(exportContent.length);
+            String attachmentName = "attachment; filename=\"" + adj.getNombre() + "\"";
+            ec.setResponseHeader("Content-Disposition", attachmentName);
+            if (ext.equalsIgnoreCase(".doc")) {
+                ec.setResponseContentType("application/doc");
+            } else if (ext.equalsIgnoreCase(".docx")) {
+                ec.setResponseContentType("application/docx");
+            } else if (ext.equalsIgnoreCase(".xls")) {
+                ec.setResponseContentType("application/xls");
+            } else if (ext.equalsIgnoreCase(".xlsx")) {
+                ec.setResponseContentType("application/xlsx");
+            } else if (ext.equalsIgnoreCase(".pdf")) {
+                ec.setResponseContentType("application/pdf");
+            } else if (ext.equalsIgnoreCase(".jpg")) {
+                ec.setResponseContentType("image/jpg");
+            } else if (ext.equalsIgnoreCase(".jpeg")) {
+                ec.setResponseContentType("image/jpeg");
+            } else if (ext.equalsIgnoreCase(".png")) {
+                ec.setResponseContentType("image/png");
+            } else {
+                throw new Exception();
+            }
+            try (OutputStream output = ec.getResponseOutputStream()) {
+                output.write(exportContent);
+            }
+            fc.responseComplete();
+        } catch (Exception e) {
+            this.addError("Ocurrio un error al intentar descargar el archivo");
+        }
+        procesoFinal();
+    }
+
+    public void borrarAdjunto(int id) {
+        if (isAccionAdicional2()) {
+            getAdjunto().setId(id);
+            super.setAccion(ACCION_ADICIONAL_2);
+            super.setDoAccion(ACCION_BORRAR);
+//            getInstalacionMantenimientoServicio().Accion(this);
+        } else {
+            addError("Por control, el sistema no te permite esta accion");
+            super.setDoAccion(ACCION_BORRAR);
+        }
+        if (!super.isError()) {
+            //Cargar lista
+            super.setDoAccion(Url.ACCION_LISTAR);
+//            getInstalacionMantenimientoServicio().Accion(this);
+//           RequestContext.getCurrentInstance().update("frmAdjuntos");
+//           RequestContext.getCurrentInstance().execute("PF('dialogoAdjuntos').show()");
+        }
+        procesoFinal();
+    }
+
+    /*----------------------
+    ------ACTIVIDADES-------
+    ------------------------*/
+    public void adicionarActividad() {
+        actividad = new Actividad();
+        RequestContext.getCurrentInstance().reset("frmCrearActividad");
+        RequestContext.getCurrentInstance().update("frmCrearActividad");
+        RequestContext.getCurrentInstance().execute("PF('dialogoCrearActividad').show()");
+    }
+
+    public void guardarActividad() {
+        int idInsertar = 1;
+        for (Actividad activ : listaActividades) {
+            if (activ.getIdInsertar() != null && idInsertar <= activ.getIdInsertar()) {
+                idInsertar = activ.getIdInsertar() + 1;
+            }
+        }
+        actividad.setIdInsertar(idInsertar);
+        listaActividades.add(actividad);
+        RequestContext.getCurrentInstance().update("frmCrear:tablaActividades");
+        RequestContext.getCurrentInstance().update("frmEditar:tablaActividades");
+        RequestContext.getCurrentInstance().execute("PF('dialogoCrearActividad').hide()");
+    }
+
+    public void retirarActividad(int id) {
+        for (int i = 0; i < listaActividades.size(); i++) {
+            Actividad activ = listaActividades.get(i);
+            if (activ.getIdInsertar() != null && activ.getIdInsertar() == id) {
+                listaActividades.remove(i);
+                break;
+            }
+        }
+        RequestContext.getCurrentInstance().update("frmCrear:tablaActividades");
+        RequestContext.getCurrentInstance().update("frmEditar:tablaActividades");
+    }
+
+    public void borrarActividad(int id) {
+        for (int i = 0; i < listaAgrupadores.size(); i++) {
+            Actividad activ = listaActividades.get(i);
+            if (activ.getId() == id) {
+                listaActividades.remove(i);
+                break;
+            }
+        }
+        RequestContext.getCurrentInstance().update("frmEditar:tablaActividades");
     }
 
 }

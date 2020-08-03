@@ -1,8 +1,4 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+
 package com.saviasaludeps.intrasavia.dominio.gestion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
@@ -16,18 +12,18 @@ public class Tarea extends Auditoria {
     public static final int TIPO_RESUMEN = 1;
     public static final int TIPO_TAREA = 2;
     public static final int TIPO_HITO = 3;
-    
+
     public static final int RECURRENCIA_UNICA = 0;
     public static final int RECURRENCIA_DIARIO = 1;
     public static final int RECURRENCIA_SEMANAL = 2;
     public static final int RECURRENCIA_MENSUAL = 3;
     public static final int RECURRENCIA_ANUAL = 4;
 
-    public static final int ESTADO_POR_INICIAR = 0;
+    public static final int ESTADO_PENDIENTE = 0;
     public static final int ESTADO_EN_PROCESO = 1;
     public static final int ESTADO_SUSPENDIDO = 2;
     public static final int ESTADO_FINALIZADO = 3;
-    public static final int ESTADO_ANULADO = 4;
+    public static final int ESTADO_CANCELADO = 4;
 
     private Integer id;
     private Proyecto proyecto;
@@ -44,6 +40,7 @@ public class Tarea extends Auditoria {
     private Date fechaFinReal;
     private int avance;
     private List<Actividad> listaActividades;
+    private List<Adjunto> listaAdjuntos;
     private Persona persona;
     private Agrupador agrupador;
     private Agrupador agrupadorHijo;
@@ -98,7 +95,7 @@ public class Tarea extends Auditoria {
         }
         return str;
     }
-    
+
     public int getTipo() {
         return tipo;
     }
@@ -110,19 +107,19 @@ public class Tarea extends Auditoria {
     public int getEstado() {
         return estado;
     }
-    
+
     public String getEstadoStr() {
-        switch(estado) {
-            case ESTADO_POR_INICIAR:
-                return "Por Iniciar";
+        switch (estado) {
+            case ESTADO_PENDIENTE:
+                return "Pendiente";
             case ESTADO_EN_PROCESO:
                 return "En Proceso";
             case ESTADO_FINALIZADO:
-                return "Finalizado";
+                return "Suspendida";
             case ESTADO_SUSPENDIDO:
-                    return "Suspendido";
-            case ESTADO_ANULADO:
-                    return "Anulado";
+                return "Finalizada";
+            case ESTADO_CANCELADO:
+                return "Cancelada";
             default:
                 return "";
         }
@@ -153,7 +150,7 @@ public class Tarea extends Auditoria {
     }
 
     public String getRecurrenciaStr() {
-        switch(recurrencia) {
+        switch (recurrencia) {
             case RECURRENCIA_UNICA:
                 return "Unica";
             case RECURRENCIA_DIARIO:
@@ -237,6 +234,14 @@ public class Tarea extends Auditoria {
         this.listaActividades = listaActividades;
     }
 
+    public List<Adjunto> getListaAdjuntos() {
+        return listaAdjuntos;
+    }
+
+    public void setListaAdjuntos(List<Adjunto> listaAdjuntos) {
+        this.listaAdjuntos = listaAdjuntos;
+    }
+
     public Persona getPersona() {
         return persona;
     }
@@ -255,7 +260,7 @@ public class Tarea extends Auditoria {
     public void setAgrupadorHijo(Agrupador agrupadorHijo) {
         this.agrupadorHijo = agrupadorHijo;
     }
-    
+
     public Agrupador getAgrupador() {
         if (agrupador == null) {
             agrupador = new Agrupador();
@@ -269,7 +274,7 @@ public class Tarea extends Auditoria {
 
     @Override
     public String toString() {
-        return "Tarea{" + "id=" + id + ", proyecto=" + proyecto + ", tipo=" + tipo + ", estado=" + estado + ", nombre=" + nombre + ", descripcion=" + descripcion + ", recurrencia=" + recurrencia + ", priorizacion=" + priorizacion + ", maeEstado=" + maeEstado + ", fechaInicio=" + fechaInicio + ", fechaFin=" + fechaFin + ", fechaInicioReal=" + fechaInicioReal + ", fechaFinReal=" + fechaFinReal + ", avance=" + avance + ", listaActividades=" + listaActividades + ", persona=" + persona + ", agrupador=" + agrupador + '}';
+        return "Tarea{" + "id=" + id + ", proyecto=" + proyecto + ", tipo=" + tipo + ", estado=" + estado + ", nombre=" + nombre + ", descripcion=" + descripcion + ", recurrencia=" + recurrencia + ", priorizacion=" + priorizacion + ", maeEstado=" + maeEstado + ", fechaInicio=" + fechaInicio + ", fechaFin=" + fechaFin + ", fechaInicioReal=" + fechaInicioReal + ", fechaFinReal=" + fechaFinReal + ", avance=" + avance + ", listaActividades=" + listaActividades + ", listaAdjuntos=" + listaAdjuntos + ", persona=" + persona + ", agrupador=" + agrupador + ", agrupadorHijo=" + agrupadorHijo + '}';
     }
-   
+
 }

@@ -6,21 +6,8 @@
 package com.saviasaludeps.intrasavia.dominio.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
-import java.io.Serializable;
 import java.math.BigInteger;
 import java.util.Date;
-import javax.persistence.Basic;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Lob;
-import javax.persistence.NamedQueries;
-import javax.persistence.NamedQuery;
-import javax.persistence.Table;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
-import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
@@ -60,6 +47,9 @@ public class VAsegPortabilidad extends Auditoria {
     private BigInteger duracion;
     private String usuarioCrea;
     private String observacionAseguramiento;
+    
+    // campos adicionales
+    private boolean novedadActualizada;
 
     public VAsegPortabilidad() {
     }
@@ -318,6 +308,56 @@ public class VAsegPortabilidad extends Auditoria {
 
     public void setObservacionAseguramiento(String observacionAseguramiento) {
         this.observacionAseguramiento = observacionAseguramiento;
+    }
+
+    /**
+     * @return the novedadActualizada
+     */
+    public boolean isNovedadActualizada() {
+        return novedadActualizada;
+    }
+
+    /**
+     * @param novedadActualizada the novedadActualizada to set
+     */
+    public void setNovedadActualizada(boolean novedadActualizada) {
+        this.novedadActualizada = novedadActualizada;
+    }
+    
+    @Override
+    public String toString() {
+        return radicadoPortabilidad + "," +
+        fechaRadicacion + "," +
+        contratoAfiliado + "," +
+        tipoDocumento + "," +
+        numeroDocumento + "," +
+        primerNombre + "," +
+        segundoNombre + "," +
+        primerApellido + "," +
+        segundoApellido + "," +
+        fechaNacimiento + "," +
+        departamentoAfiliacion + "," +
+        municipioAfiliacion + "," +
+        direccionResidencia + "," +
+        telefono1Afiliado + "," +
+        telefono2Afiliado + "," +
+        telefono3Portabilidad + "," +
+        telefono4Portabilidad + "," +
+        correoElectronicoPortabilidad + "," +
+        grupoPoblacional + "," +
+        estadoPortabilidad + "," +
+        ipsPrimariaSede + "," +
+        departamentoPortabilidad + "," +
+        municipioPortabilidad + "," +
+        codigoHabilitacionIpsPortabilidad + "," +
+        ipsPortabilidad + "," +
+        fichaSisben + "," +
+        descMigracion + "," +
+        periodoInicial + "," +
+        periodoFinal + "," +
+        duracion + "," +
+        usuarioCrea + "," +
+        observacionAseguramiento + "\n";
     }
     
 }

@@ -29,6 +29,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "VAsegTraslados.findAll", query = "SELECT v FROM VAsegTraslados v"),
+    @NamedQuery(name = "VAsegTraslados.findById", query = "SELECT v FROM VAsegTraslados v WHERE v.id = :id"),
     @NamedQuery(name = "VAsegTraslados.findByCodigoEntidad", query = "SELECT v FROM VAsegTraslados v WHERE v.codigoEntidad = :codigoEntidad"),
     @NamedQuery(name = "VAsegTraslados.findByTipoDocumentoBdua", query = "SELECT v FROM VAsegTraslados v WHERE v.tipoDocumentoBdua = :tipoDocumentoBdua"),
     @NamedQuery(name = "VAsegTraslados.findByNumeroDocumentoBdua", query = "SELECT v FROM VAsegTraslados v WHERE v.numeroDocumentoBdua = :numeroDocumentoBdua"),
@@ -58,6 +59,11 @@ import javax.xml.bind.annotation.XmlRootElement;
 public class VAsegTraslados implements Serializable {
 
     private static final long serialVersionUID = 1L;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "id")
+    @Id
+    private int id;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 6)
@@ -104,7 +110,6 @@ public class VAsegTraslados implements Serializable {
     @NotNull
     @Size(min = 1, max = 16)
     @Column(name = "numero_documento")
-    @Id
     private String numeroDocumento;
     @Basic(optional = false)
     @NotNull
@@ -173,6 +178,14 @@ public class VAsegTraslados implements Serializable {
     private Date fechaHoraCrea;
 
     public VAsegTraslados() {
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getCodigoEntidad() {

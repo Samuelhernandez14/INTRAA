@@ -5,8 +5,8 @@
  */
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
+import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
@@ -24,6 +24,7 @@ import com.saviasaludeps.intrasavia.web.gestion.bean.ProyectoBean;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Objects;
 
 /**
  *
@@ -50,7 +51,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
     private AreaRemoto getAreaRemoto() throws Exception {
         return (AreaRemoto) com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB.getEJBRemoto("AreaServicio", AreaRemoto.class.getName());
     }
-    
+
     private AgrupadorRemoto getAgrupadorRemoto() throws Exception {
         return (AgrupadorRemoto) RemotoEJB.getEJBRemoto("AgrupadorServicio", AgrupadorRemoto.class.getName());
     }
@@ -113,7 +114,9 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
     private void ver(ProyectoBean bean) {
         try {
             Proyecto proyecto = getProyectoRemoto().consultar(bean.getObjeto().getId());
-            proyecto.setListaAgrupadores(getAgrupadorRemoto().consultarTodos(proyecto.getId(), null));
+            List<Agrupador> listaAgrupadores = getAgrupadorRemoto().consultarTodos(proyecto.getId(), null);
+            bean.setListaAgrupadores(listaAgrupadores);
+            proyecto.setListaAgrupadores(listaAgrupadores);
             bean.setObjeto(proyecto);
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -124,6 +127,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
         try {
             bean.setObjeto(new Proyecto());
             bean.setListaAgrupadores(new ArrayList());
+            bean.setListaAgrupadores(new ArrayList());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -132,7 +136,14 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
     private void editar(ProyectoBean bean) {
         try {
             Proyecto proyecto = getProyectoRemoto().consultar(bean.getObjeto().getId());
-            proyecto.setListaAgrupadores(getAgrupadorRemoto().consultarTodos(proyecto.getId(), null));
+            List<Agrupador> agrupadoresOriginales = new ArrayList();
+            List<Agrupador> agrupadoresNuevos = new ArrayList();
+            for (Agrupador agrupador : getAgrupadorRemoto().consultarTodos(proyecto.getId(), null)) {
+                agrupadoresOriginales.add(agrupador);
+                agrupadoresNuevos.add(agrupador);
+            }
+            proyecto.setListaAgrupadores(agrupadoresOriginales);
+            bean.setListaAgrupadores(agrupadoresNuevos);
             bean.setObjeto(proyecto);
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -142,7 +153,14 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
     private void guardar(ProyectoBean bean) {
         try {
             bean.auditoriaGuardar(bean.getObjeto());
-            getProyectoRemoto().insertar(bean.getObjeto());
+            bean.getObjeto().setId(getProyectoRemoto().insertar(bean.getObjeto()));
+            if (bean.getObjeto().getListaAgrupadores() != null) {
+                for (Agrupador agrupador : bean.getObjeto().getListaAgrupadores()) {
+                    agrupador.setProyecto(new Proyecto(bean.getObjeto().getId()));
+                    bean.auditoriaGuardar(agrupador);
+                    getAgrupadorRemoto().insertar(agrupador);
+                }
+            }
             bean.addMensaje("Se creo un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -154,6 +172,51 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             bean.auditoriaModificar(bean.getObjeto());
             getProyectoRemoto().actualizar(bean.getObjeto());
             bean.addMensaje("Se actualizó un registro de manera exitosa");
+            List<Agrupador> agrupadoresOriginales = bean.getObjeto().getListaAgrupadores();
+            List<Agrupador> agrupadoresNuevos = bean.getListaAgrupadores();
+            //INSERTAR NUEVOS
+            for (Agrupador agrupadorNuevo : agrupadoresNuevos) {
+                if (agrupadorNuevo.getIdInsertar() != null && agrupadorNuevo.getIdInsertar() != 0) {
+                    //Insertar
+                    agrupadorNuevo.setProyecto(new Proyecto(bean.getObjeto().getId()));
+                    bean.auditoriaGuardar(agrupadorNuevo);
+                    getAgrupadorRemoto().insertar(agrupadorNuevo);
+                }
+            }
+            //BORRAR RETIRADOS
+            for (Agrupador agrupadorOriginal : agrupadoresOriginales) {
+                boolean borrar = true;
+                boolean editar = false;
+                for (Agrupador agrupadorNuevo : agrupadoresNuevos) {
+                    if (Objects.equals(agrupadorOriginal.getId(), agrupadorNuevo.getId())) {
+                        borrar = false;
+                        if (agrupadorNuevo.getIdInsertar() != null && agrupadorNuevo.getIdInsertar() == 0) {
+                            editar = true;
+                        }
+                        break;
+                    }
+                }
+                if (borrar) {
+                    try {
+//                        if (getTareaRemoto().consultar(agrupadorOriginal.getId()) != null) {
+//                            throw new Exception("No se borro la carpeta '" + agrupadorOriginal.getNombre() + "' dado que tiene tareas asignadas");
+//                        }
+                        getAgrupadorRemoto().eliminar(agrupadorOriginal.getId());
+                    } catch (Exception e) {
+                        bean.addMensaje(e.getMessage());
+                    }
+                }
+                if (editar) {
+                    try {
+                        if (getAgrupadorRemoto().consultar(agrupadorOriginal.getId()) == null) {
+                            throw new Exception("No se edito la carpeta '" + agrupadorOriginal.getNombre() + " dado que esta ya no se encontraba registrada");
+                        }
+                        getAgrupadorRemoto().actualizar(agrupadorOriginal);
+                    } catch (Exception e) {
+                        bean.addMensaje(e.getMessage());
+                    }
+                }
+            }
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -189,9 +252,9 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
     @Override
     public void cargaInial(ProyectoBean bean) {
         try {
-            Usuario objUsuario = bean.getConexion().getUsuario();
+//            Usuario objUsuario = bean.getConexion().getUsuario();
             Persona objPersona = bean.getConexion().getPersona();
-            Area objArea = bean.getConexion().getArea();
+//            Area objArea = bean.getConexion().getArea();
             Area objAreaCargo = bean.getConexion().getAreaCargo();
             //--------------------------------------
             //CARGAR PERSONAS (Depende del permiso adicional 1)
@@ -203,9 +266,9 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                 listaPersonas = getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
             } else {
                 listaPersonas = getPersonaRemoto().consultarLista(
-                        bean.getConexion().getEmpresa().getId(), 
-                        ((objAreaCargo == null) ? 0 : objAreaCargo.getId()), 
-                        null, 
+                        bean.getConexion().getEmpresa().getId(),
+                        ((objAreaCargo == null) ? 0 : objAreaCargo.getId()),
+                        null,
                         null
                 );
                 listaPersonas.add(objPersona);
