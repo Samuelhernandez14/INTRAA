@@ -128,6 +128,11 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                         bean.getParamConsulta().getFiltros().put("agrupador.id", bean.getObjeto().getAgrupador().getId());
                     }
                 }
+                if (bean.getObjeto().getPersona() != null) {
+                    if (bean.getObjeto().getPersona().getId() != null) {
+                        bean.getParamConsulta().getFiltros().put("persona.id", bean.getObjeto().getPersona().getId());
+                    }
+                }
             }
             bean.setRegistros(getTareaRemoto().consultarLista(bean.getParamConsulta()));
         } catch (Exception e) {
@@ -203,6 +208,9 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
     @Override
     public void cargaInicial(KanbanBean bean) {
         try {
+            Persona objPersona = bean.getConexion().getPersona();
+            Area objArea = bean.getConexion().getArea();
+            Area objAreaCargo = bean.getConexion().getAreaCargo();
             //CARGAR PROYECTOS
             HashMap<Integer, Proyecto> hashProyectos = new HashMap();
             Integer areaId = null;
@@ -223,6 +231,39 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             }
             bean.setListaProyectos(listaProyectos);
             bean.setHashProyectos(hashProyectos);
+             HashMap<Integer, Persona> hashPersonas = new HashMap();
+             
+            List<Persona> listaPersonas;
+            if (bean.isAccionAdicional1()) {
+                listaPersonas = getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
+            } else {
+                listaPersonas = new ArrayList();
+                listaPersonas.add(objPersona);
+                listaPersonas.addAll(
+                        getPersonaRemoto().consultarLista(
+                                bean.getConexion().getEmpresa().getId(),
+                                ((objArea == null) ? 0 : objArea.getId()),
+                                null,
+                                null
+                        )
+                );
+                if (objAreaCargo != null) {
+                    listaPersonas.addAll(
+                            getPersonaRemoto().consultarLista(
+                                    bean.getConexion().getEmpresa().getId(),
+                                    objAreaCargo.getId(),
+                                    null,
+                                    null
+                            )
+                    );
+                }
+
+            }
+            for (Persona persona : listaPersonas) {
+                hashPersonas.put(persona.getId(), persona);
+            }
+            bean.setListaPersonas(listaPersonas);
+            bean.setHashPersonas(hashPersonas);
         } catch (Exception ex) {
 
         }
