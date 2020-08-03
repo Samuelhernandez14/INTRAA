@@ -5,7 +5,6 @@
  */
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
@@ -15,7 +14,6 @@ import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.negocio.gestion.AgrupadorRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ContratoRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
-import com.saviasaludeps.intrasavia.negocio.gestion.TareaRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -56,10 +54,6 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
 
     private AgrupadorRemoto getAgrupadorRemoto() throws Exception {
         return (AgrupadorRemoto) RemotoEJB.getEJBRemoto("AgrupadorServicio", AgrupadorRemoto.class.getName());
-    }
-    
-    private TareaRemoto getTareaRemoto() throws Exception {
-        return (TareaRemoto) RemotoEJB.getEJBRemoto("TareaServicio", TareaRemoto.class.getName());
     }
 
     @Override
@@ -196,7 +190,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                 for (Agrupador agrupadorNuevo : agrupadoresNuevos) {
                     if (Objects.equals(agrupadorOriginal.getId(), agrupadorNuevo.getId())) {
                         borrar = false;
-                        if(agrupadorNuevo.getIdInsertar()==0){
+                        if (agrupadorNuevo.getIdInsertar() != null && agrupadorNuevo.getIdInsertar() == 0) {
                             editar = true;
                         }
                         break;
@@ -258,9 +252,9 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
     @Override
     public void cargaInial(ProyectoBean bean) {
         try {
-            Usuario objUsuario = bean.getConexion().getUsuario();
+//            Usuario objUsuario = bean.getConexion().getUsuario();
             Persona objPersona = bean.getConexion().getPersona();
-            Area objArea = bean.getConexion().getArea();
+//            Area objArea = bean.getConexion().getArea();
             Area objAreaCargo = bean.getConexion().getAreaCargo();
             //--------------------------------------
             //CARGAR PERSONAS (Depende del permiso adicional 1)
