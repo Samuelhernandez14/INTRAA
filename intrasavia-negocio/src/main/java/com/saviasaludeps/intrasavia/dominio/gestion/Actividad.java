@@ -12,6 +12,7 @@ import java.util.Date;
 public class Actividad extends Auditoria {
 
     private Integer id;
+    private Integer idInsertar;
     private Proyecto proyecto;
     private Tarea tarea;
     private Persona persona;
@@ -32,6 +33,14 @@ public class Actividad extends Auditoria {
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public Integer getIdInsertar() {
+        return idInsertar;
+    }
+
+    public void setIdInsertar(Integer idInsertar) {
+        this.idInsertar = idInsertar;
     }
 
     public Proyecto getProyecto() {

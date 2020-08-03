@@ -22,8 +22,8 @@ public class ProyectoConverterTarea implements Converter {
     @Override
     public Proyecto getAsObject(FacesContext context, UIComponent component, String value) {
         Proyecto obj = null;
-        if (value != null && value.trim().length() > 0) {
-            try {
+        try {
+            if (value != null && value.trim().length() > 0) {
                 Map<String, Object> viewMap = FacesContext.getCurrentInstance().getViewRoot().getViewMap();
                 TareaBean service = (TareaBean) viewMap.get("tareaBean");
                 for (Proyecto objRec : service.getListaProyectos()) {
@@ -32,11 +32,11 @@ public class ProyectoConverterTarea implements Converter {
                         break;
                     }
                 }
-            } catch (NumberFormatException e) {
-//                throw new ConverterException(new FacesMessage(FacesMessage.SEVERITYERROR, "Error de Conversión", "Ubicación Inválida."));
+            } else {
+                obj = null;
             }
-        } else {
-            return null;
+        } catch (NumberFormatException e) {
+            obj = null;
         }
         return obj;
     }
