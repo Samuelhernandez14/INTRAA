@@ -107,9 +107,9 @@ public class KanbanBean extends Url {
             crearLog(getObjeto().toString());
             switch (getAccion()) {
                 case Url.ACCION_GUARDAR:
-                    regenerarKanban();
+                    refrescar();
                 case Url.ACCION_MODIFICAR:
-                    regenerarKanban();
+                    refrescar();
                 case Url.ACCION_BORRAR:
                     break;
                 case Url.ACCION_LISTAR:
@@ -124,27 +124,27 @@ public class KanbanBean extends Url {
     //Acción cambio de columna estado en tarea
     public void handleReorder(DashboardReorderEvent event) {
         int id = Integer.parseInt(event.getWidgetId().replace("id", ""));
-        //Cuando es null es la misma
+        //Cuando es null es la misma columna
         if (event.getSenderColumnIndex() == null) {
             refrescarKanban();
             return;
         }
         getObjeto().setId(id);
         switch (event.getColumnIndex()) {
-            case 0: //Pendiente
-                getObjeto().setEstado(0);
+            case Tarea.ESTADO_PENDIENTE: 
+                getObjeto().setEstado(Tarea.ESTADO_PENDIENTE);
                 break;
-            case 1: //En ejecucion
-                getObjeto().setEstado(1);
+            case Tarea.ESTADO_EN_PROCESO:
+                getObjeto().setEstado(Tarea.ESTADO_EN_PROCESO);
                 break;
-            case 2: //Suspendida
-                getObjeto().setEstado(2);
+            case Tarea.ESTADO_SUSPENDIDO:
+                getObjeto().setEstado(Tarea.ESTADO_SUSPENDIDO);
                 break;
-            case 3: //Finalizada
-                getObjeto().setEstado(3);
+            case Tarea.ESTADO_FINALIZADO:
+                getObjeto().setEstado(Tarea.ESTADO_FINALIZADO);
                 break;
-            case 4: //Cancelada
-                getObjeto().setEstado(4);
+            case Tarea.ESTADO_CANCELADO:
+                getObjeto().setEstado(Tarea.ESTADO_CANCELADO);
                 break;
         }
         this.setCambioColumna(true);
@@ -155,14 +155,6 @@ public class KanbanBean extends Url {
 
     public void handleClose(CloseEvent event) {
 
-    }
-
-    public void refrescarKanban() {
-        try {
-            RequestContext.getCurrentInstance().update("frmKanban:kanban:kanbanTareas");
-        } catch (Exception ex) {
-            return;
-        }
     }
 
     public void handleToggle(ToggleEvent event) {
@@ -227,26 +219,26 @@ public class KanbanBean extends Url {
 
                 DashboardColumn columna;
                 switch (tarea.getEstado()) {
-                    case 0: //Pendiente
-                        columna = model.getColumn(0);
+                    case Tarea.ESTADO_PENDIENTE: 
+                        columna = model.getColumn(Tarea.ESTADO_PENDIENTE);
                         break;
-                    case 1: //En ejecución
-                        columna = model.getColumn(1);
+                    case Tarea.ESTADO_EN_PROCESO: 
+                        columna = model.getColumn(Tarea.ESTADO_EN_PROCESO);
                         break;
-                    case 2: //Suspendida
-                        columna = model.getColumn(2);
+                    case Tarea.ESTADO_SUSPENDIDO: 
+                        columna = model.getColumn(Tarea.ESTADO_SUSPENDIDO);
                         panel.setCollapsed(false);
                         break;
-                    case 3: //Finalizada
-                        columna = model.getColumn(3);
+                    case Tarea.ESTADO_FINALIZADO: 
+                        columna = model.getColumn(Tarea.ESTADO_FINALIZADO);
                         panel.setCollapsed(false);
                         break;
-                    case 4:  //Cancelada
-                        columna = model.getColumn(4);
+                    case Tarea.ESTADO_CANCELADO:  
+                        columna = model.getColumn(Tarea.ESTADO_CANCELADO);
                         panel.setCollapsed(false);
                         break;
                     default:
-                        columna = model.getColumn(0);
+                        columna = model.getColumn(Tarea.ESTADO_PENDIENTE);
                         break;
                 }
 
@@ -687,7 +679,7 @@ public class KanbanBean extends Url {
         this.listaAdjuntos = listaAdjuntos;
     }
 
-    public void regenerarKanban() {
+    public void refrescar() {
         FacesContext.getCurrentInstance().getPartialViewContext().getRenderIds().add("frmKanban:kanban:kanbanTareas");
         FacesContext context = FacesContext.getCurrentInstance();
         Application application = context.getApplication();
@@ -695,6 +687,14 @@ public class KanbanBean extends Url {
         UIViewRoot viewRoot = viewHandler.createView(context, context.getViewRoot().getViewId());
         context.setViewRoot(viewRoot);
         context.renderResponse();
+    }
+    
+    public void refrescarKanban() {
+        try {
+            RequestContext.getCurrentInstance().update("frmKanban:kanban:kanbanTareas");
+        } catch (Exception ex) {
+            return;
+        }
     }
 
 }
