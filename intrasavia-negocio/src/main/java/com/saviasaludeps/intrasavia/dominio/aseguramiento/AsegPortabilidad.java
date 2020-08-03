@@ -10,12 +10,14 @@ public class AsegPortabilidad extends Auditoria {
     public static final int ESTADO_RECHAZADA = 3;
     public static final int ESTADO_CANCELADA_USUARIO = 4;
     public static final int ESTADO_FINALIZADA = 5;
+    public static final int ESTADO_PRORROGA = 6;
 
     public static final String ESTADO_EN_TRAMITE_STRING = "En Trámite";
     public static final String ESTADO_APROBADA_STRING = "Aprobada";
     public static final String ESTADO_RECHAZADA_STRING = "Rechazada";
     public static final String ESTADO_CANCELADA_USUARIO_STRING = "Cancelada por Usuario";
-    public static final String ESTADO_FINALIZADA_STRING = "Finalizada";
+    public static final String ESTADO_FINALIZADA_STRING = "Finalizada"; 
+    public static final String ESTADO_PRORROGA_STRING = "Aprobado con Prórroga";
 
     public static final int TIPO_OCASIONAL = 1;
     public static final int TIPO_TEMPORTAL = 2;
@@ -52,12 +54,15 @@ public class AsegPortabilidad extends Auditoria {
     private String observacionUsuario;
     private String observacionAseguramiento;
     private Date fechaSolicitudCancelacion;
+    private Date fechaSolicitudProrroga;
     private Date fechaCancelacion;
     private String usuarioCancela;
     private String observacionCancelacion;
+    private String observacionProrroga;
     private AsegAfiliado asegAfiliado;
     private CntPrestadorSede cntPrestadorSede;
     private Ubicacion ubicacion;
+    private int numeroMeses;
     // Campos para Manejo de Dirección
 //    private String direccionVia;
 //    private String direccionNro;
@@ -161,6 +166,8 @@ public class AsegPortabilidad extends Auditoria {
                 return ESTADO_FINALIZADA_STRING;
             case ESTADO_RECHAZADA:
                 return ESTADO_RECHAZADA_STRING;
+            case ESTADO_PRORROGA:
+                return ESTADO_PRORROGA_STRING;
             default:
                 return "";
         }
@@ -281,6 +288,36 @@ public class AsegPortabilidad extends Auditoria {
     public void setEstadoInicialPortab(int estadoInicialPortab) {
         this.estadoInicialPortab = estadoInicialPortab;
     }
+
+    public int getNumeroMeses() {
+        return numeroMeses;
+    }
+
+    public void setNumeroMeses(int numeroMeses) {
+        this.numeroMeses = numeroMeses;
+    }
+
+    public String getObservacionProrroga() {
+        return observacionProrroga;
+    }
+
+    public void setObservacionProrroga(String observacionProrroga) {
+        this.observacionProrroga = observacionProrroga;
+    }
+
+    public Date getFechaSolicitudProrroga() {
+        if(fechaSolicitudProrroga == null){
+          fechaSolicitudProrroga =  new Date();
+        }
+        return fechaSolicitudProrroga;
+    }
+
+    public void setFechaSolicitudProrroga(Date fechaSolicitudProrroga) {
+        this.fechaSolicitudProrroga = fechaSolicitudProrroga;
+    }
+    
+    
+    
 
     @Override
     public String toString() {
