@@ -520,9 +520,11 @@ public class TareaBean extends Url {
             }
         }
         actividad.setIdInsertar(idInsertar);
+        actividad.setPersona(getConexion().getPersona());
+        auditoriaGuardar(actividad);
         listaActividades.add(actividad);
-        RequestContext.getCurrentInstance().update("frmCrear:tablaActividades");
         RequestContext.getCurrentInstance().update("frmEditar:tablaActividades");
+        RequestContext.getCurrentInstance().update("frmGestionar:tablaActividades");
         RequestContext.getCurrentInstance().execute("PF('dialogoCrearActividad').hide()");
     }
 

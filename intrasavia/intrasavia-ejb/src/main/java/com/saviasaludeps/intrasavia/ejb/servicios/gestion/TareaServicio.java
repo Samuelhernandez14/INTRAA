@@ -548,9 +548,9 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
     public List<Adjunto> consultarAdjuntos(Integer tareaId) throws Exception {
         List<Adjunto> listResult = new ArrayList();
         try {
-            String strQuery = "FROM GpAdjuntos t "
-                    + "WHERE t.gpTareasId.id = :tarea_id ";
-            strQuery += "ORDER BY t.fechaHoraCrea DESC";
+            String strQuery = "FROM GpAdjuntos a "
+                    + "WHERE a.gpTareasId.id = :tarea_id ";
+            strQuery += "ORDER BY a.fechaHoraCrea DESC";
             Query query = getEntityManager().createQuery(strQuery);
             query.setParameter("tarea_id", tareaId);
             List<GpAdjuntos> list = query.getResultList();

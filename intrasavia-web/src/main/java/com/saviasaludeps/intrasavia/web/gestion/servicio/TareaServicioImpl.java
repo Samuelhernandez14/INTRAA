@@ -174,8 +174,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             tarea.setListaActividades(actividadesOriginales);
             bean.setListaActividades(actividadesNuevos);
             //Adjuntos
-            List<Adjunto> listaAdjuntos = getTareaRemoto().consultarAdjuntos(tarea.getId());
-            
+            List<Adjunto> listaAdjuntos = getTareaRemoto().consultarAdjuntos(tarea.getId());            
             List<Adjunto> adjuntosOriginales = new ArrayList();
             List<Adjunto> adjuntosNuevos = new ArrayList();
             for (Adjunto adjunto : listaAdjuntos) {
@@ -297,9 +296,16 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             bean.setListaActividades(listaActividades);
             tarea.setListaActividades(listaActividades);
             //ADJUNTOS
-            List<Adjunto> listaAdjuntos = getTareaRemoto().consultarAdjuntos(0);
-            bean.setListaAdjuntos(listaAdjuntos);
-            tarea.setListaAdjuntos(listaAdjuntos);
+            //Adjuntos
+            List<Adjunto> listaAdjuntos = getTareaRemoto().consultarAdjuntos(tarea.getId());            
+            List<Adjunto> adjuntosOriginales = new ArrayList();
+            List<Adjunto> adjuntosNuevos = new ArrayList();
+            for (Adjunto adjunto : listaAdjuntos) {
+                adjuntosOriginales.add(adjunto);
+                adjuntosNuevos.add(adjunto);
+            }
+            tarea.setListaAdjuntos(adjuntosOriginales);
+            bean.setListaAdjuntos(adjuntosNuevos);
             bean.setObjeto(tarea);
         } catch (Exception e) {
             bean.addError(e.getMessage());
