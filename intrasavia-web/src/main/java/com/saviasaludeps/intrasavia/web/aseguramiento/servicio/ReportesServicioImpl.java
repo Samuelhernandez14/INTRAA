@@ -124,7 +124,9 @@ public class ReportesServicioImpl extends AccionesBO implements ReportesServicio
             ruta = propiedades.get(PropApl.RUTA_ASEGURAMIENTO_REPORTES);
             //validamos que no exista un reporte del mismo tipo en Proceso
             mostrarMensajeErrorPantalla(bean,validarReporteProceso(bean));
-            mostrarMensajeErrorPantalla(bean, validarReporteExistente(bean));
+            if (bean.getObjeto().getTipo() != ReportesBean.TIPO_ARCHIVO_NOVEDADES_ASEGURAMIENTO) {
+                mostrarMensajeErrorPantalla(bean, validarReporteExistente(bean));
+            }
             if (!bean.isError()) {
                 // actualizamos valores del objeto a guardar
                 // el id de radicado es autoincremental, por eso no se asigna valor. El tipo se seleccionó en la lista de la pantalla
@@ -299,6 +301,9 @@ public class ReportesServicioImpl extends AccionesBO implements ReportesServicio
             break;
             case ReportesBean.TIPO_ARCHIVO_ENCUESTAS_AFILIADOS:
                 archivo = "Encuestas_"+ sdf1.format(bean.getObjeto().getFechaHoraCrea()) +"_" + bean.getObjeto().getId() + ".txt";
+            break;
+            case ReportesBean.TIPO_ARCHIVO_NOVEDADES_ASEGURAMIENTO:
+                archivo = "Novedades_Aseguramiento_"+ sdf1.format(bean.getObjeto().getFechaHoraCrea()) +"_" + bean.getObjeto().getId() + ".txt";
             break;
         }
         return archivo;
