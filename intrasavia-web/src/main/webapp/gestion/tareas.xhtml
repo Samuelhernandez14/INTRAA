@@ -918,16 +918,23 @@
 
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Estado"/>
+                                        <p:outputLabel value="Estado" for="estado"/>
                                     </p:column>
                                     <p:column>
-                                        <p:outputLabel value="#{tareaBean.objeto.estadoStr}" />
+                                        <p:selectOneRadio id="estado" label="Estado" value="#{tareaBean.objeto.estado}" required="true">
+                                            <f:selectItem itemLabel="Por Iniciar" itemValue="0" />
+                                            <f:selectItem itemLabel="En Proceso" itemValue="1" />
+                                            <f:selectItem itemLabel="Suspendido" itemValue="2" />
+                                            <f:selectItem itemLabel="Finalizado" itemValue="3" />
+                                            <f:selectItem itemLabel="Anulado" itemValue="4" />
+                                        </p:selectOneRadio>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Avance" />
+                                        <p:outputLabel value="Avance" for="avance"/>
                                     </p:column>
                                     <p:column>
-                                        <p:outputLabel value="#{tareaBean.objeto.avance}%" />
+                                        <p:inputNumber id="avance" label="Avance" value="#{tareaBean.objeto.avance}" minValue="0" maxValue="100" decimalPlaces="0" symbol="%" symbolPosition="s" emptyValue="sign" required="true">  
+                                        </p:inputNumber>
                                     </p:column>
                                 </p:row>
 
@@ -952,22 +959,21 @@
 
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Inicio Real" />
+                                        <p:outputLabel value="Fecha Inicio Real" for="fechaInicioReal"/>
                                     </p:column>
                                     <p:column>
-                                        <p:outputLabel value="#{tareaBean.objeto.fechaInicioReal}" >
-                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
-                                        </p:outputLabel>
+                                        <p:calendar id="fechaInicioReal" label="Fecha Inicio Real" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicioReal}" size="7" maxlength="10">
+                                        </p:calendar>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Fin Real" />
+                                        <p:outputLabel value="Fecha Fin Real" for="fechaFinReal"/>
                                     </p:column>
                                     <p:column>
-                                        <p:outputLabel value="#{tareaBean.objeto.fechaFinReal}" >
-                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
-                                        </p:outputLabel>
+                                        <p:calendar id="fechaFinReal" label="Fecha Fin Real" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFinReal}" size="7" maxlength="10">
+                                        </p:calendar>
                                     </p:column>
                                 </p:row>
+                                
                             </p:panelGrid>
                         </p:panel>
 
