@@ -58,9 +58,6 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "GpTareas.findByFechaHoraModifica", query = "SELECT g FROM GpTareas g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
 public class GpTareas implements Serializable {
 
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasId")
-    private List<GpAdjuntos> gpAdjuntosList;
-
     private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -137,6 +134,8 @@ public class GpTareas implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasId")
+    private List<GpAdjuntos> gpAdjuntosList;
     @JoinColumn(name = "gp_agrupadores_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private GpAgrupadores gpAgrupadoresId;
@@ -320,6 +319,15 @@ public class GpTareas implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
+    @XmlTransient
+    public List<GpAdjuntos> getGpAdjuntosList() {
+        return gpAdjuntosList;
+    }
+
+    public void setGpAdjuntosList(List<GpAdjuntos> gpAdjuntosList) {
+        this.gpAdjuntosList = gpAdjuntosList;
+    }
+
     public GpAgrupadores getGpAgrupadoresId() {
         return gpAgrupadoresId;
     }
@@ -368,15 +376,6 @@ public class GpTareas implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GpTareas[ id=" + id + " ]";
-    }
-
-    @XmlTransient
-    public List<GpAdjuntos> getGpAdjuntosList() {
-        return gpAdjuntosList;
-    }
-
-    public void setGpAdjuntosList(List<GpAdjuntos> gpAdjuntosList) {
-        this.gpAdjuntosList = gpAdjuntosList;
     }
     
 }

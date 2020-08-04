@@ -47,6 +47,9 @@ import javax.xml.bind.annotation.XmlRootElement;
     , @NamedQuery(name = "AsegPortabilidades.findByFechaSolicitudCancelacion", query = "SELECT a FROM AsegPortabilidades a WHERE a.fechaSolicitudCancelacion = :fechaSolicitudCancelacion")
     , @NamedQuery(name = "AsegPortabilidades.findByFechaCancelacion", query = "SELECT a FROM AsegPortabilidades a WHERE a.fechaCancelacion = :fechaCancelacion")
     , @NamedQuery(name = "AsegPortabilidades.findByUsuarioCancela", query = "SELECT a FROM AsegPortabilidades a WHERE a.usuarioCancela = :usuarioCancela")
+    , @NamedQuery(name = "AsegPortabilidades.findByNumeroProrroga", query = "SELECT a FROM AsegPortabilidades a WHERE a.numeroProrroga = :numeroProrroga")
+    , @NamedQuery(name = "AsegPortabilidades.findByMesesProrroga", query = "SELECT a FROM AsegPortabilidades a WHERE a.mesesProrroga = :mesesProrroga")
+    , @NamedQuery(name = "AsegPortabilidades.findByFechaProrroga", query = "SELECT a FROM AsegPortabilidades a WHERE a.fechaProrroga = :fechaProrroga")
     , @NamedQuery(name = "AsegPortabilidades.findByUsuarioCrea", query = "SELECT a FROM AsegPortabilidades a WHERE a.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "AsegPortabilidades.findByFechaHoraCrea", query = "SELECT a FROM AsegPortabilidades a WHERE a.fechaHoraCrea = :fechaHoraCrea")
     , @NamedQuery(name = "AsegPortabilidades.findByTerminalCrea", query = "SELECT a FROM AsegPortabilidades a WHERE a.terminalCrea = :terminalCrea")
@@ -118,6 +121,13 @@ public class AsegPortabilidades implements Serializable {
     @Size(max = 65535)
     @Column(name = "observacion_cancelacion")
     private String observacionCancelacion;
+    @Column(name = "numero_prorroga")
+    private Integer numeroProrroga;
+    @Column(name = "meses_prorroga")
+    private Integer mesesProrroga;
+    @Column(name = "fecha_prorroga")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaProrroga;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 64)
@@ -298,6 +308,30 @@ public class AsegPortabilidades implements Serializable {
 
     public void setObservacionCancelacion(String observacionCancelacion) {
         this.observacionCancelacion = observacionCancelacion;
+    }
+
+    public Integer getNumeroProrroga() {
+        return numeroProrroga;
+    }
+
+    public void setNumeroProrroga(Integer numeroProrroga) {
+        this.numeroProrroga = numeroProrroga;
+    }
+
+    public Integer getMesesProrroga() {
+        return mesesProrroga;
+    }
+
+    public void setMesesProrroga(Integer mesesProrroga) {
+        this.mesesProrroga = mesesProrroga;
+    }
+
+    public Date getFechaProrroga() {
+        return fechaProrroga;
+    }
+
+    public void setFechaProrroga(Date fechaProrroga) {
+        this.fechaProrroga = fechaProrroga;
     }
 
     public String getUsuarioCrea() {

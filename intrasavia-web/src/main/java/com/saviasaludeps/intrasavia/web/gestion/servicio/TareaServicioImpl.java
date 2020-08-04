@@ -325,6 +325,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             for (Actividad actividadNuevo : actividadesNuevos) {
                 if (actividadNuevo.getIdInsertar() != null && actividadNuevo.getIdInsertar() != 0) {
                     //Insertar
+                    actividadNuevo.setTarea(new Tarea(bean.getObjeto().getId()));
                     actividadNuevo.setProyecto(new Proyecto(bean.getObjeto().getId()));
                     bean.auditoriaGuardar(actividadNuevo);
                     getActividadRemoto().insertar(actividadNuevo);
