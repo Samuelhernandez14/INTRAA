@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegInforme;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegCartillaDerechoDeber;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegDigitacionesNovedad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegMaestrosSubsidiado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegNovedadSubsidiado;
@@ -14,6 +15,7 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegTraslado;
 import com.saviasaludeps.intrasavia.ejb.entidades.VAsegMaestroSubsidiado;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegInformes;
+import com.saviasaludeps.intrasavia.ejb.entidades.VAsegCartillaDerechosDeberes;
 import com.saviasaludeps.intrasavia.ejb.entidades.VAsegDigitacionNovedad;
 import com.saviasaludeps.intrasavia.ejb.entidades.VAsegNovedadesSubsidiado;
 import com.saviasaludeps.intrasavia.ejb.entidades.VAsegPortabilidades;
@@ -552,5 +554,76 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
         obj.setUsuarioDigita(reg.getUsuarioDigita());
         obj.setFechaDigitacion(reg.getFechaDigitacion());
         return obj;
+    }
+
+    @Override
+    public List<VAsegCartillaDerechoDeber> consultarReporteEncuestasAfiliados(Date fechaInicio, Date fechaFin) throws java.lang.Exception {
+        List<VAsegCartillaDerechoDeber> listResult = new ArrayList();
+        int i = 0;
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        try {
+            String strQuery = "FROM VAsegCartillaDerechosDeberes p "
+                    + "WHERE p.fechaHoraCrea >= '" + sdf.format(fechaInicio) + "' "
+                    + "AND p.fechaHoraCrea <= '" + sdf.format(fechaFin) + "' ";
+            
+            List<VAsegCartillaDerechosDeberes> list = getEntityManager().createQuery(strQuery).getResultList();
+            for (VAsegCartillaDerechosDeberes reg : list) {
+                listResult.add(castEntidadNegocioVAsegCartillaDerechosDeberes(reg));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    private VAsegCartillaDerechoDeber castEntidadNegocioVAsegCartillaDerechosDeberes(VAsegCartillaDerechosDeberes reg) {
+        VAsegCartillaDerechoDeber obj = new VAsegCartillaDerechoDeber();
+        obj.setId(reg.getId());
+        obj.setConsecutivoPregunta(reg.getConsecutivoPregunta());
+        obj.setTipoDocumento(reg.getTipoDocumento());
+        obj.setNumeroDocumento(reg.getNumeroDocumento());
+        obj.setPrimerApellido(reg.getPrimerApellido());
+        obj.setSegundoApellido(reg.getSegundoApellido());
+        obj.setPrimerNombre(reg.getPrimerNombre());
+        obj.setSegundoNombre(reg.getSegundoNombre());
+        obj.setFechaNacimiento(reg.getFechaNacimiento());
+        obj.setMunicipioAfiliacion(reg.getMunicipioAfiliacion());
+        obj.setDivipolaMunicipioAfiliacion(reg.getDivipolaMunicipioAfiliacion());
+        obj.setDireccionResidencia(reg.getDireccionResidencia());
+        obj.setTelefonoFijo(reg.getTelefonoFijo());
+        obj.setTelefonoMovil(reg.getTelefonoMovil());
+        obj.setPregunta(reg.getPregunta());
+        obj.setRespuesta(reg.getRespuesta());
+        obj.setFechaHoraCrea(reg.getFechaHoraCrea());
+        obj.setUsuarioCrea(reg.getUsuarioCrea());
+        return obj;
+    }
+
+    @Override
+    public int consultarCantidadPorTipoYRangoFechas(int tipo, Date fechaDesde, Date fechaHasta) throws java.lang.Exception {
+        int cantidad = 0;
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        try {
+            String strQuery = "SELECT COUNT(p) FROM AsegInformes p "
+                    + "WHERE p.fechaDesde = '" + sdf.format(fechaDesde) + "' "
+                    + "AND p.fechaHasta <= '" + sdf.format(fechaHasta) + "' "
+                    + "AND p.tipo <> 3 "  ;// Reporte Rechazado
+            
+            cantidad = (int) (long) getEntityManager().createQuery(strQuery)
+                    //.setParameter("empresa_id", paramConsulta.getEmpresaId())
+                    .getSingleResult();
+            
+        } catch (NoResultException e) {
+            cantidad = 0;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cantidad;
     }
 }

@@ -240,7 +240,7 @@ public class ReportesBean extends Url {
                 descripcion = "Portabilidad";
             break;
             case 5:
-                descripcion = "Digitalización de Usuarios";
+                descripcion = "Digitación de Usuarios";
             break;
             case 6:
                 descripcion = "Encuestas Afiliados";

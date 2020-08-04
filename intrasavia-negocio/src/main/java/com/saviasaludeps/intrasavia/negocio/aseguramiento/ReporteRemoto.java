@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.negocio.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegInforme;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegCartillaDerechoDeber;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegDigitacionesNovedad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegMaestrosSubsidiado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegNovedadSubsidiado;
@@ -82,6 +83,16 @@ public interface ReporteRemoto {
     int consultarCantidadPorTipoYEstado(int tipo, int estado) throws Exception;
     
     /**
+     * Consulta un Reporte por tipo, fecha Desde y fecha Hasta que no se encuentre en estado Rechazado = 3
+     * @param tipo
+     * @param fechaInicio
+     * @param fechaFin
+     * @return
+     * @throws Exception 
+     */
+    int consultarCantidadPorTipoYRangoFechas(int tipo, Date fechaDesde, Date fechaHasta) throws Exception;
+    
+    /**
      * Consultar registros de la Vista VAsegMaestrosSubsidiado que 
  esten entre la fechaInicio y la fechaFin
      * @param fechaInicio
@@ -130,4 +141,15 @@ public interface ReporteRemoto {
      * @throws Exception 
      */
     List<VAsegDigitacionesNovedad> consultarReporteDigitacionUsuarios(Date fechaInicio, Date fechaFin) throws Exception;
+    
+    /**
+     * Consultar registros de la Vista VAsegCartillaDerechoDeber que 
+     * esten entre la fechaInicio y la fechaFin
+     * @param fechaInicio
+     * @param fechaFin
+     * @return
+     * @throws Exception 
+     */
+    List<VAsegCartillaDerechoDeber> consultarReporteEncuestasAfiliados(Date fechaInicio, Date fechaFin) throws Exception;
+    
 }
