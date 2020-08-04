@@ -9,6 +9,7 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegInforme;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegCartillaDerechoDeber;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegDigitacionesNovedad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegMaestrosSubsidiado;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegNovedad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegNovedadSubsidiado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegPortabilidad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegTraslado;
@@ -17,6 +18,7 @@ import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegInformes;
 import com.saviasaludeps.intrasavia.ejb.entidades.VAsegCartillaDerechosDeberes;
 import com.saviasaludeps.intrasavia.ejb.entidades.VAsegDigitacionNovedad;
+import com.saviasaludeps.intrasavia.ejb.entidades.VAsegNovedades;
 import com.saviasaludeps.intrasavia.ejb.entidades.VAsegNovedadesSubsidiado;
 import com.saviasaludeps.intrasavia.ejb.entidades.VAsegPortabilidades;
 import com.saviasaludeps.intrasavia.ejb.entidades.VAsegTraslados;
@@ -625,5 +627,58 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
             cerrarEntityManager();
         }
         return cantidad;
+    }
+
+    @Override
+    public List<VAsegNovedad> consultarReporteNovedadesAseguramiento() throws java.lang.Exception {
+        List<VAsegNovedad> listResult = new ArrayList();
+        int i = 0;
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        try {
+            String strQuery = "FROM VAsegNovedades p "
+                    + "WHERE p.fechaHoraNotificacion IS NULL ";
+            
+            List<VAsegNovedades> list = getEntityManager().createQuery(strQuery).getResultList();
+            for (VAsegNovedades reg : list) {
+                listResult.add(castEntidadNegocioVAsegNovedades(reg));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    private VAsegNovedad castEntidadNegocioVAsegNovedades(VAsegNovedades per) {
+        VAsegNovedad obj = new VAsegNovedad();
+        obj.setId(per.getId());
+        obj.setTipoDocumento(per.getTipoDocumento());
+        obj.setNumeroDocumento(per.getNumeroDocumento());
+        obj.setPrimerApellido(per.getPrimerApellido());
+        obj.setSegundoApellido(per.getSegundoApellido());
+        obj.setPrimerNombre(per.getPrimerNombre());
+        obj.setSegundoNombre(per.getSegundoNombre());
+        obj.setFechaNacimiento(per.getFechaNacimiento());
+        obj.setSexo(per.getSexo());
+        obj.setDepartamentoAfiliacion(per.getDepartamentoAfiliacion());
+        obj.setMunicipioAfiliacion(per.getMunicipioAfiliacion());
+        obj.setEstadoAfiliacion(per.getEstadoAfiliacion());
+        obj.setContratoAfiliado(per.getContratoAfiliado());
+        obj.setZona(per.getZona());
+        obj.setDireccionAfiliado(per.getDireccionAfiliado());
+        obj.setTelefono(per.getTelefono());
+        obj.setCelular(per.getCelular());
+        obj.setEmail(per.getEmail());
+        obj.setFechaExpedicionDocumento(per.getFechaExpedicionDocumento());
+        obj.setObservacion(per.getObservacion());
+        //auditoria
+        //obj.setFechaHoraCrea(per.getFechaHoraCrea());
+        obj.setFechaHoraNotificacion(per.getFechaHoraNotificacion());
+        //objetos
+
+        return obj;
     }
 }

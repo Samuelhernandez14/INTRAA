@@ -10,6 +10,7 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegInforme;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegCartillaDerechoDeber;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegDigitacionesNovedad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegMaestrosSubsidiado;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegNovedad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegNovedadSubsidiado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegPortabilidad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegTraslado;
@@ -151,5 +152,14 @@ public interface ReporteRemoto {
      * @throws Exception 
      */
     List<VAsegCartillaDerechoDeber> consultarReporteEncuestasAfiliados(Date fechaInicio, Date fechaFin) throws Exception;
+    
+    /**
+     * Consultar registros de la Vista VAsegNovedad que tengan la fechaHoraNotificacion nula
+     * @param fechaInicio
+     * @param fechaFin
+     * @return
+     * @throws Exception 
+     */
+    List<VAsegNovedad> consultarReporteNovedadesAseguramiento() throws Exception;
     
 }

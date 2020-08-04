@@ -9,15 +9,18 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegInforme;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRegistroNovedad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslado;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.NovedadAseguramiento;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegCartillaDerechoDeber;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegDigitacionesNovedad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegMaestrosSubsidiado;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegNovedad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegNovedadSubsidiado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegPortabilidad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegTraslado;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.NovedadAfiliadoRemoto;
+import com.saviasaludeps.intrasavia.negocio.aseguramiento.NovedadAseguramientoRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.ReporteRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.TrasladoRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
@@ -42,6 +45,7 @@ public class ReporteHilo extends Thread {
     public static final int REPORTE_PORTABILIDAD = 4;
     public static final int REPORTE_DIGITACION_USUARIOS = 5;
     public static final int REPORTE_ENCUESTAS_AFILIADOS = 6;
+    public static final int REPORTE_NOVEDADES_ASEGURAMIENTO = 7;
     
     public final static int ESTADO_EN_PROCESO = 1;
     public final static int ESTADO_PROCESADO = 2;
@@ -60,8 +64,8 @@ public class ReporteHilo extends Thread {
     //no normativos
     List<VAsegPortabilidad> listaPortabilidad;
     List<VAsegDigitacionesNovedad> listaDigitacionUsuarios;
-    List<VAsegCartillaDerechoDeber> ListaEncuestaAfiliados;
-    
+    List<VAsegCartillaDerechoDeber> listaEncuestaAfiliados;
+    List<VAsegNovedad> listaNovedadesAseguramiento;
     public ReporteHilo(int tipoReporte, AsegInforme reporte) {
         this.tipoReporte = tipoReporte;
         this.reporte = reporte;
@@ -92,6 +96,11 @@ public class ReporteHilo extends Thread {
         return (TrasladoRemoto) object;
     }
     
+    private NovedadAseguramientoRemoto getNovedadAseguramientoRemoto() throws Exception {
+        Object object = RemotoEJB.getEJBRemoto("NovedadAseguramientoServicio", NovedadAseguramientoRemoto.class.getName());
+        return (NovedadAseguramientoRemoto) object;
+    }
+    
     @Override
     public void run() {
         
@@ -115,6 +124,10 @@ public class ReporteHilo extends Thread {
             case REPORTE_ENCUESTAS_AFILIADOS:
                 generarReporteEncuestasAfiliados();
                 break;
+            case REPORTE_NOVEDADES_ASEGURAMIENTO:
+                generarReporteNovedadesAseguramiento();
+            break;
+
         }
     }
 
@@ -463,12 +476,12 @@ public class ReporteHilo extends Thread {
         int registros;
         try {
             //1. tomamos los datos del reporte, para realizar la consulta de la vista
-            ListaEncuestaAfiliados = getReporteRemoto().consultarReporteEncuestasAfiliados(this.reporte.getFechaDesde(),this.reporte.getFechaHasta());
+            listaEncuestaAfiliados = getReporteRemoto().consultarReporteEncuestasAfiliados(this.reporte.getFechaDesde(),this.reporte.getFechaHasta());
         } catch (Exception ex) {
             Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, null, ex);
         }
         //2. validamos la cantidad de registros, que no sea nulo y no sean 0
-        if (ListaEncuestaAfiliados != null && ListaEncuestaAfiliados.size() > 0) {
+        if (listaEncuestaAfiliados != null && listaEncuestaAfiliados.size() > 0) {
                 //2.1 procedemos a realizar el proceso de generación del reporte
                 registros = generarArchivoReporte(REPORTE_ENCUESTAS_AFILIADOS);
             try {
@@ -541,24 +554,30 @@ public class ReporteHilo extends Thread {
                     }
                 break;
                 case REPORTE_PORTABILIDAD:
-                    // empezamos a escribir cada linea de la vista del reporte que haya actualizado la novedad
                     for (VAsegPortabilidad reg: listaPortabilidad) {
                         bw.write(reg.toString());
                         cant++;
                     }
                 break;
                 case REPORTE_DIGITACION_USUARIOS:
-                    // empezamos a escribir cada linea de la vista del reporte que haya actualizado la novedad
                     for (VAsegDigitacionesNovedad reg: listaDigitacionUsuarios) {
                         bw.write(reg.toString());
                         cant++;
                     }
                 break;
                 case REPORTE_ENCUESTAS_AFILIADOS:
-                    //PENDIENTE empezamos a escribir cada linea de la vista del reporte que haya actualizado la novedad
-                    for (VAsegCartillaDerechoDeber reg: ListaEncuestaAfiliados) {
+                    for (VAsegCartillaDerechoDeber reg: listaEncuestaAfiliados) {
                         bw.write(reg.toString());
                         cant++;
+                    }
+                break;
+                case REPORTE_NOVEDADES_ASEGURAMIENTO:
+                    // empezamos a escribir cada linea de la vista del reporte que haya actualizado la novedad
+                    for (VAsegNovedad reg: listaNovedadesAseguramiento) {
+                        if (reg.isNovedadActualizada()) {
+                            bw.write(reg.toString());
+                            cant++;
+                        }
                     }
                 break;
             }
@@ -607,11 +626,91 @@ public class ReporteHilo extends Thread {
             case REPORTE_ENCUESTAS_AFILIADOS:
                 descripcion = "Encuestas Afiliados";
             break;
+            case REPORTE_NOVEDADES_ASEGURAMIENTO:
+                descripcion = "Novedades Aseguramiento";
+            break;
             default:
                 descripcion = "";
             break;
         }
         
         return descripcion;
+    }
+    
+    
+    private void generarReporteNovedadesAseguramiento() {
+        int registros;
+        try {
+            //1. tomamos los datos del reporte, para realizar la consulta de la vista
+            listaNovedadesAseguramiento = getReporteRemoto().consultarReporteNovedadesAseguramiento();
+        } catch (Exception ex) {
+            Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarReporteNovedadesAseguramiento] Error consultando vista", ex);
+        }
+        //2. validamos la cantidad de registros, que no sea nulo y no sean 0
+        if (listaNovedadesAseguramiento != null && listaNovedadesAseguramiento.size() > 0) {
+            //2.1 procedemos a realizar la marcación de los registros en el reporte
+                actualizarNovedadesReporteNovedadesAseguramiento();
+                //2.2 una vez marcados los registros, procedemos a realizar el proceso de generación del reporte
+                registros = generarArchivoReporte(REPORTE_NOVEDADES_ASEGURAMIENTO);
+            try {
+                //2.3 procedemos a la acualización del registro del Reporte (AsegInforme)
+                reporte.setRegistros(registros);
+                // Controlamos el estado de Registros, si es cero, se rechaza el Reporte
+                if (registros == 0) {
+                    reporte.setEstado(ESTADO_RECHAZADO);
+                } else {
+                    reporte.setEstado(ESTADO_PROCESADO);
+                }
+                reporte.setFechaHoraFin(new Date());
+                getReporteRemoto().actualizar(reporte);
+            } catch (Exception ex) {
+                Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarReporteNovedadesAseguramiento] Error acualizando AsegInforme con Id " + reporte.getId(), ex);                
+            }
+        }else {
+            // si no hay registros en el reporte, procedemos a hacer la actualización del registro en 0
+            // creamos un archivo vacio, por el momento
+            try {
+                //2.1ERR procedemos a la acualización del registro del Reporte (AsegInforme) como Rechazado con 0 registros
+                reporte.setRegistros(0);
+                reporte.setEstado(ESTADO_RECHAZADO);
+                reporte.setFechaHoraFin(new Date());
+                getReporteRemoto().actualizar(reporte);
+            } catch (Exception ex) {
+                Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[generarReporteNovedadesAseguramiento] Error acualizando AsegInforme con Id " + reporte.getId(), ex);                
+            }
+        }
+    }
+
+    private void actualizarNovedadesReporteNovedadesAseguramiento() {
+        NovedadAseguramiento novedad = null;
+        // recorremos la lista actualizando el registro de novedad relacionado al registro en la vista
+        for (VAsegNovedad reg :listaNovedadesAseguramiento){
+            try {
+                //consultamos el traslado para obtener el id del afiliado
+                novedad = getNovedadAseguramientoRemoto().consultar(reg.getId());
+            } catch (Exception ex) {
+                Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[actualizarNovedadesReporteNovedadesAseguramiento] Error Consultando novedad con id " + reg.getId(), ex);
+            }
+            // validamos que se obtuvo una y que esta, tiene la fecha de notificación nula
+            if (novedad != null && novedad.getFechaHoraNotificacion() == null) {
+                // actualizamos la novedad
+                try {
+                    novedad.setFechaHoraNotificacion(reporte.getFechaHoraCrea());
+                    // ponemos los campos de auditoria, tomados del objeto de Reporte
+                    novedad.setUsuarioModifica(reporte.getUsuarioCrea());
+                    novedad.setTerminalModifica(reporte.getTerminalCrea());
+                    novedad.setFechaHoraModifica(reporte.getFechaHoraCrea());
+
+                    getNovedadAseguramientoRemoto().actualizar(novedad);
+                    reg.setNovedadActualizada(true);
+                }catch(Exception ex) {
+                    Logger.getLogger(ReporteHilo.class.getName()).log(Level.SEVERE, "[actualizarNovedadesReporteNovedadesAseguramiento] Error actualizando novedad con id " + novedad.getId(), ex);
+                    //marcamos el registro si la novedad, por excepción no fué actualizada.
+                    reg.setNovedadActualizada(false);
+                }
+            }else {
+                reg.setNovedadActualizada(false);
+            }
+        }
     }
 }
