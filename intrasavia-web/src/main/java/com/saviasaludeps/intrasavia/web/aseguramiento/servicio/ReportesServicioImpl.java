@@ -126,6 +126,10 @@ public class ReportesServicioImpl extends AccionesBO implements ReportesServicio
             mostrarMensajeErrorPantalla(bean,validarReporteProceso(bean));
             if (bean.getObjeto().getTipo() != ReportesBean.TIPO_ARCHIVO_NOVEDADES_ASEGURAMIENTO) {
                 mostrarMensajeErrorPantalla(bean, validarReporteExistente(bean));
+            } else {
+                // ponemos la fecha del sistema, debido a que en BD es requerida y por pantalla no permite su ingreso.
+                bean.getObjeto().setFechaDesde(new Date());
+                bean.getObjeto().setFechaHasta(bean.getObjeto().getFechaDesde());
             }
             if (!bean.isError()) {
                 // actualizamos valores del objeto a guardar

@@ -251,7 +251,7 @@ public class ReportesBean extends Url {
                 descripcion = "Encuestas Afiliados";
             break;
             case TIPO_ARCHIVO_NOVEDADES_ASEGURAMIENTO:
-                descripcion = "Novedades Aseguramiento";
+                descripcion = "Actualización de Datos";
             break;
             default:
                 descripcion = "";

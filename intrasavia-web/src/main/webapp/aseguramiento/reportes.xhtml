@@ -73,7 +73,7 @@
                                 <f:selectItem itemLabel="Portabilidad" itemValue="4"  />
                                 <f:selectItem itemLabel="Digitado por Usuario" itemValue="5" />
                                 <f:selectItem itemLabel="Encuestas Afiliados" itemValue="6" />
-                                <f:selectItem itemLabel="Novedades Aseguramiento" itemValue="7" />
+                                <f:selectItem itemLabel="Actualización de Datos" itemValue="7" />
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{reportesBean.getTipoArchivo(obj.tipo)} " title="#{reportesBean.getTipoArchivo(obj.tipo)}"/>
@@ -151,7 +151,7 @@
                                         <f:selectItem itemLabel="Portabilidad" itemValue="4"  />
                                         <f:selectItem itemLabel="Digitado por Usuarios" itemValue="5" />
                                         <f:selectItem itemLabel="Encuestas Afiliados" itemValue="6" />
-                                        <f:selectItem itemLabel="Novedades Aseguramiento" itemValue="7" />
+                                        <f:selectItem itemLabel="Actualización de Datos" itemValue="7" />
                                         <p:ajax event="change" listener="#{reportesBean.validarReporteObligatorio()}" update="tipoReporte,fechaInicial,fechaFinal"/>
                                     </p:selectOneMenu>
                                 </p:column>
@@ -163,7 +163,7 @@
                                 <p:column>
                                     <p:calendar id="fechaInicial" label="Fecha Inicial" navigator="true" pattern="yyyy-MM-dd" maxdate="#{reportesBean.fechaActual}"
                                                 value="#{reportesBean.objeto.fechaDesde}" 
-                                                yearRange="c-100:c" size="30" maxlength="10" required="#{reportesBean.requeridoReporte}" requiredMessage="Fecha Inicial: Este campo es obligatorio.">
+                                                yearRange="c-100:c" size="30" maxlength="10" disabled="#{!reportesBean.requeridoReporte}" required="#{reportesBean.requeridoReporte}" requiredMessage="Fecha Inicial: Este campo es obligatorio.">
                                     </p:calendar>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -172,7 +172,7 @@
                                 <p:column>
                                     <p:calendar id="fechaFinal" label="Fecha Final" navigator="true" pattern="yyyy-MM-dd" maxdate="#{reportesBean.fechaActual}"
                                                 value="#{reportesBean.objeto.fechaHasta}" 
-                                                yearRange="c-100:c" size="30" maxlength="10" required="#{reportesBean.requeridoReporte}" requiredMessage="Fecha Final: Este campo es obligatorio.">
+                                                yearRange="c-100:c" size="30" maxlength="10" disabled="#{!reportesBean.requeridoReporte}" required="#{reportesBean.requeridoReporte}" requiredMessage="Fecha Final: Este campo es obligatorio.">
                                     </p:calendar>
                                 </p:column>
                             </p:row>
