@@ -54,6 +54,11 @@
                     <f:facet name="right">
                         <p:commandButton value="Conciliar Facturas" process="@form" action="#{cmFacturaConciliacionBean.verConciliarMasivo( )}" rendered="#{cmFacturaConciliacionBean.accionAdicional1}" icon="ui-icon-disk"/>
                         <p:commandButton rendered="#{cmFacturaConciliacionBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{cmFacturaConciliacionBean.refrescar()}" icon="ui-icon-refresh"/>
+                        <h:commandLink class="ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only">
+                        <p:commandButton icon="ui-icon-excel"/>
+                            <p:dataExporter type="xls" postProcessor="#{cmFacturaConciliacionBean.postProcessXLS}"
+                                            target="tablaRegistros" fileName="intrasavia-conciliacion" />
+                        </h:commandLink>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{cmFacturaConciliacionBean.lazyRegistro}" 
@@ -73,7 +78,7 @@
                              style="font-size:12px;"
                              rowKey="#{obj.id}" reflow="true">
                     
-                    <p:column width="80"  selectionMode="multiple"  style="text-align: center;" rendered="#{cmFacturaConciliacionBean.accionAdicional1}" />
+                    <p:column width="80"  selectionMode="multiple"  style="text-align: center;" rendered="#{cmFacturaConciliacionBean.accionAdicional1}" exportable="false"/>
                    
                     <p:ajax event="toggleSelect" listener="#{cmFacturaConciliacionBean.procesarFacturasSeleccionadas}" />
                     <p:ajax event="rowSelectCheckbox" listener="#{cmFacturaConciliacionBean.selectCheckbox}"/>
@@ -81,7 +86,7 @@
                     <p:ajax event="rowSelect" listener="#{cmFacturaConciliacionBean.onRowSelect}"  />
                     <p:ajax event="rowUnselect" listener="#{cmFacturaConciliacionBean.onRowUnselect}" /> 
                     
-                    <p:column width="80" style="text-align: center;">
+                    <p:column width="80" style="text-align: center;" exportable="false">
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>
