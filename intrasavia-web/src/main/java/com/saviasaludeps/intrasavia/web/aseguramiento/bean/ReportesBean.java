@@ -50,6 +50,7 @@ public class ReportesBean extends Url {
     public final static int TIPO_ARCHIVO_PORTABILIDAD = 4;
     public final static int TIPO_ARCHIVO_DIGITACION_USUARIOS = 5;
     public final static int TIPO_ARCHIVO_ENCUESTAS_AFILIADOS = 6;
+    public final static int TIPO_ARCHIVO_NOVEDADES_ASEGURAMIENTO = 7;
     
     
     public final static int IDENTIFICADOR_DEPARTAMENTO_POR_DEFECTO = 2;
@@ -58,10 +59,13 @@ public class ReportesBean extends Url {
     public final static String IDENTIFICADOR_REGIMEN_SUBSIDIADO = "1";
     
     private Date fechaActual;
+    
+    private boolean requeridoReporte;
 
     public ReportesBean() {
         this.objeto = new AsegInforme();
         fechaActual = new Date();
+        requeridoReporte = false;
         Modulo mod = super.validarModulo(Modulo.ID_ASEGURAMIENTO_REPORTES);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
@@ -166,6 +170,7 @@ public class ReportesBean extends Url {
     }
 
     public void crear() {
+        this.requeridoReporte = true;
         super.setAccion(ACCION_CREAR);
         getReporteServicio().Accion(this);
         RequestContext.getCurrentInstance().reset("frmCrearReporte:panelCrearReporte");
@@ -227,23 +232,26 @@ public class ReportesBean extends Url {
     public String getTipoArchivo(int tipo) {
         String descripcion;
         switch(tipo) {
-            case 1:
+            case TIPO_ARCHIVO_AFILIADOS_NUEVOS:
                 descripcion = "Afiliados Nuevos (MS)";
             break;
-            case 2:
+            case TIPO_ARCHIVO_NOVEDADES:
                 descripcion = "Novedades de Afiliado (NS)";
             break;
-            case 3:
+            case TIPO_ARCHIVO_TRASLADOS:
                 descripcion = "Solicitud Traslado de Afiliados (S1)";
             break;
-            case 4:
+            case TIPO_ARCHIVO_PORTABILIDAD:
                 descripcion = "Portabilidad";
             break;
-            case 5:
-                descripcion = "Digitalización de Usuarios";
+            case TIPO_ARCHIVO_DIGITACION_USUARIOS:
+                descripcion = "Digitado por Usuario";
             break;
-            case 6:
+            case TIPO_ARCHIVO_ENCUESTAS_AFILIADOS:
                 descripcion = "Encuestas Afiliados";
+            break;
+            case TIPO_ARCHIVO_NOVEDADES_ASEGURAMIENTO:
+                descripcion = "Actualización de Datos";
             break;
             default:
                 descripcion = "";
@@ -305,6 +313,14 @@ public class ReportesBean extends Url {
         }
         return streamedContent;
     }
+    
+    public void validarReporteObligatorio() {
+        if (this.objeto.getTipo() == TIPO_ARCHIVO_NOVEDADES_ASEGURAMIENTO) {
+            this.requeridoReporte = false;
+        }else {
+            this.requeridoReporte = true;
+        }
+    }
 
     /**
      * @return the fechaActual
@@ -318,6 +334,20 @@ public class ReportesBean extends Url {
      */
     public void setFechaActual(Date fechaActual) {
         this.fechaActual = fechaActual;
+    }
+
+    /**
+     * @return the requeridoReporte
+     */
+    public boolean isRequeridoReporte() {
+        return requeridoReporte;
+    }
+
+    /**
+     * @param requeridoReporte the requeridoReporte to set
+     */
+    public void setRequeridoReporte(boolean requeridoReporte) {
+        this.requeridoReporte = requeridoReporte;
     }
 
 }

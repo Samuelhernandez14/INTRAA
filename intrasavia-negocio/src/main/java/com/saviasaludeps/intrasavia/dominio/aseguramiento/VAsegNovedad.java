@@ -35,6 +35,9 @@ public class VAsegNovedad extends Auditoria {
     private String email;
     private String observacion;
     private Date fechaHoraNotificacion;
+    
+    // campos adicionales
+    private boolean novedadActualizada;
 
     public VAsegNovedad() {
     }
@@ -206,5 +209,43 @@ public class VAsegNovedad extends Auditoria {
     public void setFechaHoraNotificacion(Date fechaHoraNotificacion) {
         this.fechaHoraNotificacion = fechaHoraNotificacion;
     }
+
+    /**
+     * @return the novedadActualizada
+     */
+    public boolean isNovedadActualizada() {
+        return novedadActualizada;
+    }
+
+    /**
+     * @param novedadActualizada the novedadActualizada to set
+     */
+    public void setNovedadActualizada(boolean novedadActualizada) {
+        this.novedadActualizada = novedadActualizada;
+    }
     
+    @Override
+    public String toString() {
+        return id + "," +
+        tipoDocumento + "," +
+        numeroDocumento + "," +
+        fechaExpedicionDocumento + "," +
+        primerApellido + "," +
+        segundoApellido + "," +
+        primerNombre + "," +
+        segundoNombre + "," +
+        fechaNacimiento + "," +
+        sexo + "," +
+        departamentoAfiliacion + "," +
+        municipioAfiliacion + "," +
+        estadoAfiliacion + "," +
+        contratoAfiliado + "," +
+        zona + "," +
+        direccionAfiliado + "," +
+        telefono + "," +
+        celular + "," +
+        email + "," +
+        observacion + "," +
+        fechaHoraNotificacion + "\n";
+    }
 }

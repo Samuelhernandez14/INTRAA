@@ -167,6 +167,8 @@ public class AfiliadoValidacion {
         if (tipoValidacion == TIPO_VALIDACION_CARGA_MASIVA) {
             addError(consultarAfiliadoExistenteCargaMasiva(objeto,objetoAnterior));
             addError(validarAfiliadoExistenteDatosBasicosCargaMasiva(objeto, objetoAnterior));
+            //2020-08-05 jyperez INC 263 No se debe permitir la reactivación de un usuario que tiene otro registro Activo.
+            addError(validarAfiliadoActivoExistenteDatosBasicos(objeto,objetoAnterior));
         }
         addError(validarNumeroDocumentoPermiteLetras(objeto));
         //addError(consultarAfiliadoCabezaFamilia(objeto));
@@ -727,7 +729,8 @@ public class AfiliadoValidacion {
             mensaje = "";
 
         } else if (objeto.getEmail() != null
-                && !objeto.getEmail().trim().equals("")) {
+                && !objeto.getEmail().trim().equals("")
+                && !contieneSoloCaracteresEspacio(objeto.getEmail())) {
             mensaje = "Email: Debe ingresarse un email válido";
         }
 
@@ -1137,7 +1140,7 @@ public class AfiliadoValidacion {
         int prefijo = 0;
         //2020-07-27 jyperez se controla excepción debido a que hay datos erróneos ingresados por carga masiva - INC 261
         try{
-            if(objeto.getTelefonoMovil() != null && !objeto.getTelefonoMovil().equals("")) {
+            if(objeto.getTelefonoMovil() != null && !objeto.getTelefonoMovil().equals("") && !contieneSoloCaracteresEspacio(objeto.getTelefonoMovil())) {
                 if (objeto.getTelefonoMovil().length() >= 3) {
                     prefijo = Integer.valueOf(objeto.getTelefonoMovil().substring(0, 3));
                     if (prefijo >= 300 && prefijo <= 350) {
@@ -1166,12 +1169,53 @@ public class AfiliadoValidacion {
      */
     private String validarTelefonosFijosNoPermitidos(AsegAfiliado objeto) {
         String mensaje = "";
-        if (objeto.getTelefonoFijo() != null && !objeto.getTelefonoFijo().equals("")) {
+        if (objeto.getTelefonoFijo() != null && !objeto.getTelefonoFijo().equals("") && !contieneSoloCaracteresEspacio(objeto.getTelefonoFijo())) {
             if (valoresNoPermitidosTelefonoFijo.contains(objeto.getTelefonoFijo())) {
                 mensaje = "el telefono fijo no puede contener una secuencia de números repetitivos, lo cual lo hace inválido.";
             }
         }
         return mensaje;
+        
+    }
+
+    private String validarAfiliadoActivoExistenteDatosBasicos(AsegAfiliado objeto, AsegAfiliado objetoAnterior) {
+        String mensaje = "";
+        AsegAfiliado afiliadoConsulta;
+        try {
+            //validamos si se esta realizando un cambio de estado de Retirado a Activo
+            if (hashEstadosAfiliacion.get(objetoAnterior.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_RETIRADO) &&
+                    hashEstadosAfiliacion.get(objeto.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_ACTIVO)) {
+                // validamos si existe un afiliado con los mismos datos del objeto
+                afiliadoConsulta = getAfiliadoRemoto().consultar(objeto.getMaeTipoDocumento(),objeto.getNumeroDocumento(), objeto.getPrimerApellido(),
+                        objeto.getSegundoApellido() , objeto.getPrimerNombre(), objeto.getSegundoNombre(), objeto.getFechaNacimiento());
+                if (afiliadoConsulta != null
+                        && afiliadoConsulta.getId() != null
+                        && afiliadoConsulta.getId().compareTo(objeto.getId()) != 0 // registro afiliado diferente al que estamos modificando
+                        && ( hashEstadosAfiliacion.get(afiliadoConsulta.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_ACTIVO))
+                        ) {
+                    mensaje = "Existe un afiliado Activo registrado con los datos ingresados: Tipo Documento, Numero Documento, Primer Apellido, Segundo Apellido, Primer Nombre, Segundo Nombre, Fecha de Nacimiento";
+                } else {
+                    mensaje = "";
+                }
+            }
+        } catch (Exception ex) {
+            mensaje = "Ocurrió un error consultando afliado Existente Activo por Datos Básicos. Mensaje: " + ex.getMessage();
+        }
+        return mensaje;
+    }
+    
+    /**
+     * Función para validar que una cadena sólo contenga caracteres espacio
+     * @param texto
+     * @return 
+     */
+    private boolean contieneSoloCaracteresEspacio(String texto) {
+        boolean resultado = false;
+        int cantidad = 0;
+        if (texto.replace(' ','_').length() == texto.length()){
+            resultado = true;
+        }
+        return resultado;
         
     }
 

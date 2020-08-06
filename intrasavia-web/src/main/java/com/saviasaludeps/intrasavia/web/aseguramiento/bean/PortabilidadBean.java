@@ -17,6 +17,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.Direccion;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
+import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -77,7 +78,9 @@ public class PortabilidadBean extends Url {
     public final static String IDENTIFICADOR_REGIMEN_SUBSIDIADO = "1";
     
     public final static int PERIODO_MAXIMO_PORTABILIDAD = 24;
-
+    public final static int LIMITE_HABILITACION_ESTADO_TERMINADO = 10;
+    public final static int LIMITE_HABILITACION_ESTADO_APROBADO = 3;
+    public final static int LIMITE_HABILITACION_ESTADO_PRORROGA = 3;
     //Objetos para reporte portabilidad
     private ReportePortabilidad reporte;
     private List<ReportePortabilidad> listaReportesPortabilidad;
@@ -373,6 +376,8 @@ public class PortabilidadBean extends Url {
             }  
         }
         
+        calcularTipoPortabilidad();
+        
         //periodo debe ser menor o igual a  meses maximos portabilidad.
          if (objeto.getPeriodoFinal() != null
                 && objeto.getPeriodoInicial() != null) {
@@ -400,7 +405,7 @@ public class PortabilidadBean extends Url {
               }
             } 
         }
-        
+                
         if (!super.isError()) {
             super.setAccion(ACCION_GUARDAR);
             getPortabilidadServicio().Accion(this);
@@ -437,7 +442,7 @@ public class PortabilidadBean extends Url {
         if (getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_CANCELADA_USUARIO
                 && objeto.getFechaSolicitudCancelacion().after(new Date())) {
             addError("La Fecha de Solicitud de Cancelación no puede ser superior a la fecha actual");
-        }
+        }      
         if (!super.isError()) {
             super.setAccion(ACCION_MODIFICAR);
             getPortabilidadServicio().Accion(this);
@@ -572,7 +577,7 @@ public class PortabilidadBean extends Url {
     public boolean isProrroga() {
         return (getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_PRORROGA);
     }
-
+    
     private void procesoFinal() {
         switch (getAccion()) {
             case Url.ACCION_VER:

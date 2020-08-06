@@ -30,7 +30,7 @@ import org.apache.commons.io.IOUtils;
 
 /**
  *
- * @author Jaime Andres Olarte
+ * @author jyperez
  */
 public class ReportesServicioImpl extends AccionesBO implements ReportesServicioIface {
 
@@ -117,16 +117,21 @@ public class ReportesServicioImpl extends AccionesBO implements ReportesServicio
     private void guardar(ReportesBean bean) {
         try {
             int id = 0;
-            int indiceExtension;
-            String extension;
-            String nombre;
             SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
-            Date fecha = new Date();
             PropApl propiedades = new PropApl();
             ReporteHilo reporteHilo;
             String ruta;
             ruta = propiedades.get(PropApl.RUTA_ASEGURAMIENTO_REPORTES);
-            // validamos si el archivo cargado es correcto
+            //validamos que no exista un reporte del mismo tipo en Proceso
+            mostrarMensajeErrorPantalla(bean,validarReporteProceso(bean));
+            if (bean.getObjeto().getTipo() != ReportesBean.TIPO_ARCHIVO_NOVEDADES_ASEGURAMIENTO) {
+                mostrarMensajeErrorPantalla(bean, validarReporteExistente(bean));
+            } else {
+                // ponemos la fecha del sistema, debido a que en BD es requerida y por pantalla no permite su ingreso.
+                bean.getObjeto().setFechaDesde(new Date());
+                bean.getObjeto().setFechaHasta(bean.getObjeto().getFechaDesde());
+            }
+            if (!bean.isError()) {
                 // actualizamos valores del objeto a guardar
                 // el id de radicado es autoincremental, por eso no se asigna valor. El tipo se seleccionó en la lista de la pantalla
                 bean.getObjeto().setRuta(ruta);
@@ -152,6 +157,7 @@ public class ReportesServicioImpl extends AccionesBO implements ReportesServicio
                     reporteHilo.start();
                     //el procesamiento del archivo se realiza en el hilo, y se actualiza solo.
                 }
+            }
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -300,7 +306,57 @@ public class ReportesServicioImpl extends AccionesBO implements ReportesServicio
             case ReportesBean.TIPO_ARCHIVO_ENCUESTAS_AFILIADOS:
                 archivo = "Encuestas_"+ sdf1.format(bean.getObjeto().getFechaHoraCrea()) +"_" + bean.getObjeto().getId() + ".txt";
             break;
+            case ReportesBean.TIPO_ARCHIVO_NOVEDADES_ASEGURAMIENTO:
+                archivo = "Novedades_Aseguramiento_"+ sdf1.format(bean.getObjeto().getFechaHoraCrea()) +"_" + bean.getObjeto().getId() + ".txt";
+            break;
         }
         return archivo;
+    }
+    
+    private void mostrarMensajeErrorPantalla(ReportesBean bean, String msj) {
+        if (msj != null && !msj.trim().equals("")) {
+            bean.addError(msj);
+        }
+    }
+
+    /**
+     * Función para validar que no se encuentra en estado "En Proceso" un Reporte del mismo tipo que el que se está enviando.
+     * 
+     * @param bean
+     * @return 
+     */
+    private String validarReporteProceso(ReportesBean bean) {
+        String mensaje = "";
+        int cantidad;
+        try {
+            cantidad = getReporteRemoto().consultarCantidadPorTipoYEstado(bean.getObjeto().getTipo(), ReportesBean.ESTADO_EN_PROCESO);
+            if (cantidad > 0) {
+                mensaje = "No se puede crear un reporte de tipo " + bean.getTipoArchivo(bean.getObjeto().getTipo()) + " si existe uno en proceso.";
+            }
+        } catch (Exception ex) {
+            Logger.getLogger(ReportesServicioImpl.class.getName()).log(Level.SEVERE, "[validarReporteProceso] Error en ejecución de consulta.", ex);
+        }
+        
+        return mensaje;
+    }
+
+    /**
+     * Función que valida que no exista un Reporte del mismo tipo, con el mismo Rango de Fechas que el solicitado.
+     * @param bean
+     * @return 
+     */
+    private String validarReporteExistente(ReportesBean bean) {
+        String mensaje = "";
+        int cantidad;
+        try {
+            cantidad = getReporteRemoto().consultarCantidadPorTipoYRangoFechas(bean.getObjeto().getTipo(), bean.getObjeto().getFechaDesde(), bean.getObjeto().getFechaHasta());
+            if (cantidad > 0) {
+                mensaje = "No se puede crear el reporte de tipo " + bean.getTipoArchivo(bean.getObjeto().getTipo()) + ". Ya existe uno en el sistema con los mismos rangos de Fecha.";
+            }
+        } catch (Exception ex) {
+            Logger.getLogger(ReportesServicioImpl.class.getName()).log(Level.SEVERE, "[validarReporteExistente] Error en ejecución de consulta.", ex);
+        }
+        
+        return mensaje;
     }
 }
