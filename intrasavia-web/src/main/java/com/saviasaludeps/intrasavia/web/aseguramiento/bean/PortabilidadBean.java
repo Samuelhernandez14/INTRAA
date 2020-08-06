@@ -77,9 +77,10 @@ public class PortabilidadBean extends Url {
     public final static int IDENTIFICADOR_ESTADO_ACTIVO_AFILIACION = 134;
     public final static String IDENTIFICADOR_REGIMEN_SUBSIDIADO = "1";
     
-    public final static int PERIODO_MAXIMO_PORTABILIDAD = 24;
+    public final static int PERIODO_MAXIMO_PORTABILIDAD_CREACION = 12;
+    public final static int PERIODO_MAXIMO_PORTABILIDAD_PRORROGA = 24;
     public final static int LIMITE_HABILITACION_ESTADO_TERMINADO = 10;
-    public final static int LIMITE_HABILITACION_ESTADO_APROBADO = 3;
+    public final static int LIMITE_HABILITACION_ESTADO_APROBADO = 4;
     public final static int LIMITE_HABILITACION_ESTADO_PRORROGA = 3;
     //Objetos para reporte portabilidad
     private ReportePortabilidad reporte;
@@ -389,10 +390,10 @@ public class PortabilidadBean extends Url {
             int diferenciaAnios = fechaFinCalendar.get(Calendar.YEAR) - fechaInicioCalendar.get(Calendar.YEAR);
             int diferenciaMeses = diferenciaAnios * 12 + fechaFinCalendar.get(Calendar.MONTH) - fechaInicioCalendar.get(Calendar.MONTH);
             
-            if( PERIODO_MAXIMO_PORTABILIDAD < diferenciaMeses  ){
-               addError("El período de de portabiliad no debe superar los "+PERIODO_MAXIMO_PORTABILIDAD+" meses.");
+            if( PERIODO_MAXIMO_PORTABILIDAD_CREACION < diferenciaMeses  ){
+               addError("El período de de portabiliad no debe superar los "+PERIODO_MAXIMO_PORTABILIDAD_CREACION+" meses.");
             }else{
-              if(PERIODO_MAXIMO_PORTABILIDAD == diferenciaMeses){        
+              if(PERIODO_MAXIMO_PORTABILIDAD_CREACION == diferenciaMeses){        
                  Calendar fechaInicialCalendar = Calendar.getInstance();
                  fechaInicialCalendar.setTime(objeto.getPeriodoInicial());
                  Calendar fechaFinalCalendar = Calendar.getInstance();
@@ -400,7 +401,7 @@ public class PortabilidadBean extends Url {
                  int diaFechaInicial = fechaInicialCalendar.get(Calendar.DAY_OF_MONTH);
                  int diaFechaFinal = fechaFinalCalendar.get(Calendar.DAY_OF_MONTH);
                   if(diaFechaFinal > diaFechaInicial){
-                     addError("El período de de portabiliad no debe superar los "+PERIODO_MAXIMO_PORTABILIDAD+" meses.");
+                     addError("El período de de portabiliad no debe superar los "+PERIODO_MAXIMO_PORTABILIDAD_CREACION+" meses.");
                   }
               }
             } 
@@ -424,6 +425,7 @@ public class PortabilidadBean extends Url {
         for (CntPrestadorSede sedeIps : listaCntPrestadorSedes) {
             if (getObjeto().getCntPrestadorSede().getId().intValue() == sedeIps.getId().intValue()) {
                 getObjeto().setCntPrestadorSede(sedeIps);
+                break;
             }
         }
         getObjeto().setEstadoInicialPortab(getObjeto().getEstadoPortabilidad());
@@ -434,15 +436,44 @@ public class PortabilidadBean extends Url {
     }
 
     public void modificar() {
-//        if (getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_CANCELADA_USUARIO
-//                || getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_FINALIZADA
-//                || getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_RECHAZADA) {
-//            addError("Esta solicitud ya fue gestionada y se encuentra en estada");
-//        } else {
+        
         if (getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_CANCELADA_USUARIO
                 && objeto.getFechaSolicitudCancelacion().after(new Date())) {
             addError("La Fecha de Solicitud de Cancelación no puede ser superior a la fecha actual");
-        }      
+        }  
+        
+        if (AsegPortabilidad.ESTADO_PRORROGA == getObjeto().getEstadoPortabilidad()) {
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+            String fechaActual = sdf.format(objeto.getFechaSolicitudProrroga());
+            validarTiempoProrroga();
+            if (!super.isError()) {
+                int numeroProrroga = objeto.getNumeroProrroga() == null
+                        || objeto.getNumeroProrroga() == 0 ? 1
+                        : objeto.getNumeroProrroga() + 1;
+
+                if (objeto.getFechaSolicitudProrrogaAnterior() != null) {
+                    String fechaAnterior = sdf.format(objeto.getFechaSolicitudProrrogaAnterior());
+                    if (fechaAnterior.equals(fechaActual) && Objects.equals(objeto.getMesesProrroga(), objeto.getMesesProrrogaAnterior())) {
+                        numeroProrroga = objeto.getNumeroProrroga();
+                    }
+                }
+                objeto.setNumeroProrroga(numeroProrroga);
+                objeto.setFechaSolicitudProrroga(new Date());
+                
+                if(objeto.getObservacionProrroga() != null ){
+                   StringBuilder observacionBuilder = new StringBuilder();
+                   observacionBuilder.append("Observación prórroga ");
+                   observacionBuilder.append(fechaActual);
+                   observacionBuilder.append("  : { ");
+                   observacionBuilder.append(objeto.getObservacionProrroga());
+                   observacionBuilder.append(" }, ");
+                   observacionBuilder.append(objeto.getObservacionAseguramiento());
+                   objeto.setObservacionProrroga(observacionBuilder.toString());
+                }   
+            }
+        }
+
+        
         if (!super.isError()) {
             super.setAccion(ACCION_MODIFICAR);
             getPortabilidadServicio().Accion(this);
@@ -450,7 +481,7 @@ public class PortabilidadBean extends Url {
                 RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
             }
         }
-//        }
+
         procesoFinal();
     }
 
@@ -504,21 +535,107 @@ public class PortabilidadBean extends Url {
      * Método para calcular el TIPO DE PORTABILIDAD a partir de rango de fechas
      */
     public void calcularTipoPortabilidad() {
-        if (objeto.getPeriodoInicial() != null
-                && objeto.getPeriodoFinal() != null) {
-            LocalDate periodoInicio = objeto.getPeriodoInicial().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
-            LocalDate periodoFinal = objeto.getPeriodoFinal().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
-            Long diasDuracion = Duration.between(periodoInicio.atStartOfDay(), periodoFinal.atStartOfDay()).toDays();
+        try {
+            if (objeto.getPeriodoInicial() != null
+                    && objeto.getPeriodoFinal() != null) {
+                LocalDate periodoInicio = objeto.getPeriodoInicial().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+                LocalDate periodoFinal = objeto.getPeriodoFinal().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+                Long diasDuracion = Duration.between(periodoInicio.atStartOfDay(), periodoFinal.atStartOfDay()).toDays();
 
-            if (diasDuracion >= 0 && diasDuracion <= 30) {
-                getObjeto().setTipoPortabilidad(AsegPortabilidad.TIPO_OCASIONAL);
-            } else if (diasDuracion > 30 && diasDuracion <= 365) {
-                getObjeto().setTipoPortabilidad(AsegPortabilidad.TIPO_TEMPORTAL);
-            } else if (diasDuracion > 365) {
-                getObjeto().setTipoPortabilidad(AsegPortabilidad.TIPO_PERMANENTE);
+                if (diasDuracion >= 0 && diasDuracion <= 30) {
+                    getObjeto().setTipoPortabilidad(AsegPortabilidad.TIPO_OCASIONAL);
+                } else if (diasDuracion > 30 && diasDuracion <= 365) {
+                    getObjeto().setTipoPortabilidad(AsegPortabilidad.TIPO_TEMPORTAL);
+                } else if (diasDuracion > 365) {
+                    getObjeto().setTipoPortabilidad(AsegPortabilidad.TIPO_PERMANENTE);
+                }
             }
+        } catch (Exception e) {
+            this.addError("Error en calcularTipoPortabilidad " + e.getMessage());
         }
     }
+    
+    public boolean habilitarBotonParaProrroga( AsegPortabilidad objeto ){
+        boolean habilitarBoton = false;
+        try {
+            if (AsegPortabilidad.ESTADO_FINALIZADA == objeto.getEstadoPortabilidad()
+                    || AsegPortabilidad.ESTADO_PRORROGA == objeto.getEstadoPortabilidad()) {
+                Date fechaActual = new Date();
+                Date fechFinalizacion = objeto.getPeriodoFinal();
+                Calendar calendar = Calendar.getInstance();
+                calendar.setTime(fechFinalizacion);
+
+                if (AsegPortabilidad.ESTADO_PRORROGA == objeto.getEstadoPortabilidad()) {
+                    calendar.add(Calendar.HOUR_OF_DAY, 23);
+                    calendar.add(Calendar.MINUTE, 59);
+                    fechFinalizacion = calendar.getTime();
+                    if (fechFinalizacion.after(fechaActual)) {
+                        long diferencia = fechFinalizacion.getTime() - fechaActual.getTime();
+                        long diasVencerProrroga = diferencia / 1000 / 60 / 60 / 24;
+                        if (diasVencerProrroga >= 0 && LIMITE_HABILITACION_ESTADO_PRORROGA >= diasVencerProrroga) {
+                            habilitarBoton = true;
+                        }
+                    }
+                }
+
+                if (AsegPortabilidad.ESTADO_FINALIZADA == objeto.getEstadoPortabilidad()) {
+                    fechFinalizacion = calendar.getTime();
+                    if (fechaActual.after(fechFinalizacion)) {
+                        long diff = fechaActual.getTime() - fechFinalizacion.getTime();
+                        long diasVencerProrroga = diff / 1000 / 60 / 60 / 24;
+                        if ( diasVencerProrroga >= 0 &&  LIMITE_HABILITACION_ESTADO_TERMINADO >= diasVencerProrroga) {
+                            habilitarBoton = true;
+                        }
+                    } else {
+                        habilitarBoton = true;
+                    }
+                }
+            }
+        } catch (Exception e) {
+            this.addError("Error en habilitarBotonParaProrroga " + e.getMessage());
+        }
+       return habilitarBoton;
+    }
+    
+    public void validarTiempoProrroga(){
+        try{
+            if (getObjeto().getMesesProrroga() > 0) {
+                SimpleDateFormat format1 = new SimpleDateFormat("dd-MM-yyyy");
+                Calendar fechaTentativaPeriodoFinalCalendar = new GregorianCalendar();
+                fechaTentativaPeriodoFinalCalendar.setTime(objeto.getPeriodoFinal());
+                fechaTentativaPeriodoFinalCalendar.add(Calendar.MONTH, (int) getObjeto().getMesesProrroga());
+           
+                Calendar fechaMaximaPortabilidadCalendar = new GregorianCalendar();
+                fechaMaximaPortabilidadCalendar.setTime(objeto.getPeriodoInicial());
+                fechaMaximaPortabilidadCalendar.add(Calendar.MONTH, PERIODO_MAXIMO_PORTABILIDAD_PRORROGA);
+                fechaMaximaPortabilidadCalendar.add(Calendar.HOUR_OF_DAY, 23);
+                fechaMaximaPortabilidadCalendar.add(Calendar.MINUTE, 59);
+                String fechaMaxima = format1.format(fechaMaximaPortabilidadCalendar.getTime());
+
+                Calendar fechaPeriodoFinalCalendar = new GregorianCalendar();
+                fechaPeriodoFinalCalendar.setTime(objeto.getPeriodoFinal());
+                fechaPeriodoFinalCalendar.add(Calendar.HOUR_OF_DAY, 23);
+                fechaPeriodoFinalCalendar.add(Calendar.MINUTE, 59);
+                objeto.setPeriodoFinal(fechaPeriodoFinalCalendar.getTime());
+
+                Calendar fechaPeriodoInicialCalendar = new GregorianCalendar();
+                fechaPeriodoInicialCalendar.setTime(objeto.getPeriodoInicial());
+                objeto.setPeriodoInicial(fechaPeriodoInicialCalendar.getTime());
+                      
+                if (fechaTentativaPeriodoFinalCalendar.after(fechaMaximaPortabilidadCalendar)) {
+                    addError("Los meses de prórrogan agregados a fecha actual superan la fecha máxima de " + fechaMaxima + ", hasta la cual es posible prórrogar.");
+                } else {
+                    if (fechaTentativaPeriodoFinalCalendar.after(fechaPeriodoFinalCalendar)) {
+                        this.getObjeto().setPeriodoFinal(fechaTentativaPeriodoFinalCalendar.getTime());
+                        calcularTipoPortabilidad();
+                    }
+                }
+            }
+        } catch (Exception e) {
+            this.addError("Error en validarTiempoProrroga " + e.getMessage());
+        }
+     
+    } 
 
     /**
      * Método que retorna el nombre del maestro ORIGEN DE PORTABILIDAD a partir
@@ -541,14 +658,18 @@ public class PortabilidadBean extends Url {
      */
     public void cargarSedes() {
         this.setListaCntPrestadorSedes(new ArrayList());
-        if (objeto.getUbicacion() != null) {
-            for (Ubicacion ubi : listaUbicaciones) {
-                if (objeto.getUbicacion().getId().intValue() == ubi.getId().intValue()) {
-                    objeto.setUbicacion(ubi);
-//                    objeto.getUbicacion().setUbicacionPadre(ubi.getUbicacionPadre());
-                    break;
+        if (objeto.getUbicacion() != null) {          
+            if (hashUbicaciones.get(objeto.getUbicacion().getId()) != null) {
+                objeto.setUbicacion(hashUbicaciones.get(objeto.getUbicacion().getId()));
+            } else {
+                for (Ubicacion ubi : listaUbicaciones) {
+                    if (objeto.getUbicacion().getId().intValue() == ubi.getId().intValue()) {
+                        objeto.setUbicacion(ubi);
+                        break;
+                    }
                 }
             }
+         
             try {
                 this.setListaCntPrestadorSedes(getPortabilidadServicio().listarSedesPorMunicipio(objeto.getUbicacion().getUbicacionPadre().getPrefijo() + objeto.getUbicacion().getPrefijo()));
             } catch (Exception ex) {

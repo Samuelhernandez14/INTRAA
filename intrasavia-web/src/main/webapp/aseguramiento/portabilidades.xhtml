@@ -49,7 +49,7 @@
                             <h:outputText value="Acciones"/>
                         </f:facet>    
                         <p:commandButton rendered="#{portabilidadBean.accionVer}" title="Ver" actionListener="#{portabilidadBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{portabilidadBean.accionEditar and (obj.estadoPortabilidad == '1' || obj.estadoPortabilidad == '2')}" title="Gestionar" actionListener="#{portabilidadBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{portabilidadBean.accionEditar and (obj.estadoPortabilidad == '1' || obj.estadoPortabilidad == '2' || portabilidadBean.habilitarBotonParaProrroga(obj))}" title="Gestionar" actionListener="#{portabilidadBean.editar(obj.id)}" icon="ui-icon-pencil"/>
                         <p:commandButton rendered="#{portabilidadBean.accionBorrar}" title="Borrar" action="#{portabilidadBean.borrar(obj.id)}" icon="ui-icon-trash">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
@@ -851,7 +851,7 @@
                                 </p:column>
                                 <p:column width="300px" colspan="5">
                                     <p:inputText value="#{portabilidadBean.objeto.observacionAseguramiento}"
-                                                 style="width: 95%;"
+                                                 style="width: 95%; max-height:50px; overflow: scroll;"
                                                  onkeypress="return noPuntuacion(event)"/>
                                 </p:column>
                             </p:row>
@@ -862,6 +862,14 @@
                                     <hr color="blue" />
                                 </p:column>
                             </p:row>
+                            
+                            <p:row rendered="#{portabilidadBean.prorroga}">
+                                <p:column colspan="6">
+                                    <b>Prórroga</b>
+                                    <hr color="blue" />
+                                </p:column>
+                            </p:row>
+                            
                             <p:row rendered="#{portabilidadBean.cancelacion}">
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Fecha Solicitud Cancelación" for="cldFechaCancela"/>
@@ -893,6 +901,44 @@
                                     <p:outputLabel value="#{portabilidadBean.objeto.usuarioCancela}"/>
                                 </p:column>
                             </p:row>
+                            
+                            <p:row rendered="#{portabilidadBean.prorroga and portabilidadBean.objeto.hayProrrogaAnterior }">
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Fecha Solicitud Prórroga Actual"/>
+                                </p:column>
+                                <p:column>
+                                    <h:outputText value="#{portabilidadBean.objeto.fechaSolicitudProrrogaAnterior}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>                                
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Meses de Prórroga Actual" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{portabilidadBean.objeto.mesesProrrogaAnterior}"/>
+                                </p:column>
+                            </p:row>
+                            
+                            <p:row rendered="#{portabilidadBean.prorroga}">
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Fecha Solicitud Prórroga" for="cldFechaSolicitud"/>
+                                </p:column>
+                                <p:column>
+                                    <h:outputText id="cldFechaSolicitud" value="#{portabilidadBean.objeto.fechaSolicitudProrroga}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>                                
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Meses de Prórroga" for="numeroMeses" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputNumber id="numeroMeses" label="Meses de Prórroga" value="#{portabilidadBean.objeto.mesesProrroga}" required="true" requiredMessage="Meses de Prórroga: Este campo es obligatorio."
+                                                   size="30" maxlength="2" minValue="0" emptyValue="empty" maxValue="24" >
+                                        <p:keyFilter regEx="/[\d\-\.]/"/> 
+                                    </p:inputNumber>
+                                </p:column>
+                            </p:row>
+                            
                             <p:row rendered="#{portabilidadBean.cancelacion}">                                
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Observación Cancelación" />
@@ -902,6 +948,18 @@
                                                  style="width: 95%;"
                                                  onkeypress="return noPuntuacion(event)"/>
                                     <p:outputLabel value="#{portabilidadBean.objeto.observacionCancelacion}" />
+                                </p:column>                                
+                            </p:row>
+                            
+                            <p:row rendered="#{portabilidadBean.prorroga}">                                
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Observación" />
+                                </p:column>
+                                <p:column width="300px" colspan="5">
+                                    <p:inputText value="#{portabilidadBean.objeto.observacionProrroga}"
+                                                 style="width: 95%;"
+                                                 onkeypress="return noPuntuacion(event)"/>
+                                    <h:outputText value="&lt;br/&gt;" escape="false" />
                                 </p:column>                                
                             </p:row>
 
