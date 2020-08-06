@@ -62,7 +62,12 @@ public class AsegPortabilidad extends Auditoria {
     private AsegAfiliado asegAfiliado;
     private CntPrestadorSede cntPrestadorSede;
     private Ubicacion ubicacion;
-    private int numeroMeses;
+    private Integer numeroProrroga;
+    private Integer mesesProrroga;
+    private Date fechaSolicitudProrrogaAnterior;
+    private Integer mesesProrrogaAnterior;
+    private boolean hayProrrogaAnterior;
+    private String observacionProrrogaAnterior;
     // Campos para Manejo de Dirección
 //    private String direccionVia;
 //    private String direccionNro;
@@ -289,12 +294,56 @@ public class AsegPortabilidad extends Auditoria {
         this.estadoInicialPortab = estadoInicialPortab;
     }
 
-    public int getNumeroMeses() {
-        return numeroMeses;
+    public Integer getNumeroProrroga() {
+        return numeroProrroga;
     }
 
-    public void setNumeroMeses(int numeroMeses) {
-        this.numeroMeses = numeroMeses;
+    public void setNumeroProrroga(Integer numeroProrroga) {
+        this.numeroProrroga = numeroProrroga;
+    }
+
+    public Integer getMesesProrroga() {
+        return mesesProrroga;
+    }
+
+    public void setMesesProrroga(Integer mesesProrroga) {
+        this.mesesProrroga = mesesProrroga;
+    } 
+
+    public Date getFechaSolicitudProrrogaAnterior() {
+        return fechaSolicitudProrrogaAnterior;
+    }
+
+    public void setFechaSolicitudProrrogaAnterior(Date fechaSolicitudProrrogaAnterior) {
+        this.fechaSolicitudProrrogaAnterior = fechaSolicitudProrrogaAnterior;
+    }
+
+    public Integer getMesesProrrogaAnterior() {
+        return mesesProrrogaAnterior;
+    }
+
+    public void setMesesProrrogaAnterior(Integer mesesProrrogaAnterior) {
+        this.mesesProrrogaAnterior = mesesProrrogaAnterior;
+    }
+
+    public boolean isHayProrrogaAnterior() {
+        return hayProrrogaAnterior;
+    }
+
+    public void setHayProrrogaAnterior(boolean hayProrrogaAnterior) {
+        this.hayProrrogaAnterior = hayProrrogaAnterior;
+    }
+    
+    public boolean getHayProrrogaAnterior() {
+        return hayProrrogaAnterior;
+    }
+
+    public String getObservacionProrrogaAnterior() {
+        return observacionProrrogaAnterior;
+    }
+
+    public void setObservacionProrrogaAnterior(String observacionProrrogaAnterior) {
+        this.observacionProrrogaAnterior = observacionProrrogaAnterior;
     }
 
     public String getObservacionProrroga() {
@@ -306,9 +355,6 @@ public class AsegPortabilidad extends Auditoria {
     }
 
     public Date getFechaSolicitudProrroga() {
-        if(fechaSolicitudProrroga == null){
-          fechaSolicitudProrroga =  new Date();
-        }
         return fechaSolicitudProrroga;
     }
 
