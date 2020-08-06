@@ -612,8 +612,9 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
         try {
             String strQuery = "SELECT COUNT(p) FROM AsegInformes p "
                     + "WHERE p.fechaDesde = '" + sdf.format(fechaDesde) + "' "
-                    + "AND p.fechaHasta <= '" + sdf.format(fechaHasta) + "' "
-                    + "AND p.tipo <> 3 "  ;// Reporte Rechazado
+                    + "AND p.fechaHasta = '" + sdf.format(fechaHasta) + "' "
+                    + "AND p.tipo = " + tipo + " "
+                    + "AND p.estado <> 3 "  ;// Reporte Rechazado
             
             cantidad = (int) (long) getEntityManager().createQuery(strQuery)
                     //.setParameter("empresa_id", paramConsulta.getEmpresaId())

@@ -15,12 +15,18 @@ import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.negocio.gestion.TareaRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
-
 import com.saviasaludeps.intrasavia.web.gestion.bean.KanbanBean;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import org.apache.poi.util.IOUtils;
 
 public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIface {
 
@@ -64,18 +70,22 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                     editar(bean);
                     break;
                 case Url.ACCION_MODIFICAR:
-                    if (bean.getCambioColumna()) {
-                        modificar(bean);
-                    } else {
-                        gestionar(bean);
-                    }
-
+                    modificar(bean);
                     break;
                 case Url.ACCION_BORRAR:
                     break;
                 case Url.ACCION_ADICIONAL_1:
                     break;
                 case Url.ACCION_ADICIONAL_2:
+                     switch (bean.getDoAccion()) {
+                        case Url.ACCION_EDITAR:
+                            gestionar(bean);
+                            break;
+                        case Url.ACCION_MODIFICAR:
+                            modificarGestion(bean);
+                            break;
+                    }
+                    gestionar(bean);
                     break;
                 case Url.ACCION_ADICIONAL_3:
                     break;
@@ -219,12 +229,142 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
 
     private void gestionar(KanbanBean bean) {
         try {
-            bean.auditoriaModificar(bean.getObjeto());
-            getTareaRemoto().actualizar(bean.getObjeto());
-            bean.addMensaje("Se actualizó el estado de la tarea");
+            Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
+            //ACTIVIDADES
+            List<Actividad> listaActividades = getActividadRemoto().consultarTodas(
+                    bean.getConexion().getEmpresa().getId(),
+                    null,
+                    tarea.getId()
+            );
+            bean.setListaActividades(listaActividades);
+            tarea.setListaActividades(listaActividades);
+            //ADJUNTOS
+            //Adjuntos
+            List<Adjunto> listaAdjuntos = getTareaRemoto().consultarAdjuntos(tarea.getId());            
+            List<Adjunto> adjuntosOriginales = new ArrayList();
+            List<Adjunto> adjuntosNuevos = new ArrayList();
+            for (Adjunto adjunto : listaAdjuntos) {
+                adjuntosOriginales.add(adjunto);
+                adjuntosNuevos.add(adjunto);
+            }
+            tarea.setListaAdjuntos(adjuntosOriginales);
+            bean.setListaAdjuntos(adjuntosNuevos);
+            bean.setObjeto(tarea);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
+    }
+    
+    private void modificarGestion(KanbanBean bean) {
+        try {
+            SimpleDateFormat sdf = new SimpleDateFormat("YYYY-MM-dd HH:mm:ss");
+            bean.auditoriaModificar(bean.getObjeto());
+            getTareaRemoto().actualizar(bean.getObjeto());
+            bean.addMensaje("Se actualizó un registro de manera exitosa");
+            //ACTIVIDADES
+            List<Actividad> actividadesOriginales = bean.getObjeto().getListaActividades();
+            List<Actividad> actividadesNuevos = bean.getListaActividades();
+            //INSERTAR NUEVOS
+            for (Actividad actividadNuevo : actividadesNuevos) {
+                if (actividadNuevo.getIdInsertar() != null && actividadNuevo.getIdInsertar() != 0) {
+                    //Insertar
+                    actividadNuevo.setProyecto(new Proyecto(bean.getObjeto().getId()));
+                    bean.auditoriaGuardar(actividadNuevo);
+                    getActividadRemoto().insertar(actividadNuevo);
+                }
+            }
+            //BORRAR RETIRADOS
+            for (Actividad actividadOriginal : actividadesOriginales) {
+                boolean borrar = true;
+                boolean editar = false;
+                for (Actividad actividadNuevo : actividadesNuevos) {
+                    if (Objects.equals(actividadOriginal.getId(), actividadNuevo.getId())) {
+                        borrar = false;
+                        if (actividadNuevo.getIdInsertar() != null && actividadNuevo.getIdInsertar() == 0) {
+                            editar = true;
+                        }
+                        break;
+                    }
+                }
+                if (borrar) {
+                    try {
+//                        if (getTareaRemoto().consultar(actividadOriginal.getId()) != null) {
+//                            throw new Exception("No se borro la actividad '" + sdf.format(actividadOriginal.getFechaHora()) + "' dado que tiene actividades asignadas");
+//                        }
+                        getAgrupadorRemoto().eliminar(actividadOriginal.getId());
+                    } catch (Exception e) {
+                        bean.addMensaje(e.getMessage());
+                    }
+                }
+                if (editar) {
+                    try {
+                        if (getAgrupadorRemoto().consultar(actividadOriginal.getId()) == null) {
+                            throw new Exception("No se edito la actividad de las '" + sdf.format(actividadOriginal.getFechaHora()) + " dado que esta ya no se encontraba registrada");
+                        }
+                        getActividadRemoto().actualizar(actividadOriginal);
+                    } catch (Exception e) {
+                        bean.addMensaje(e.getMessage());
+                    }
+                }
+            }
+            //ADJUNTOS
+            List<Adjunto> adjuntosOriginales = bean.getObjeto().getListaAdjuntos();
+            List<Adjunto> adjuntosNuevos = bean.getListaAdjuntos();
+            //INSERTAR NUEVOS
+            for (Adjunto adjuntoNuevo : adjuntosNuevos) {
+                if (adjuntoNuevo.getIdInsertar() != null && adjuntoNuevo.getIdInsertar() != 0) {
+                    //Insertar
+                    adjuntoNuevo.setTarea(new Tarea(bean.getObjeto().getId()));
+                    adjuntoNuevo.getGenerarArchivo();
+                    crearArchivo(adjuntoNuevo);
+                    adjuntoNuevo.setInputStream(null);
+                    bean.auditoriaGuardar(adjuntoNuevo);
+                    getTareaRemoto().insertarAdjunto(adjuntoNuevo);
+                }
+            }
+            //BORRAR RETIRADOS
+            for (Adjunto adjuntoOriginal : adjuntosOriginales) {
+                boolean borrar = true;
+                for (Adjunto adjuntoNuevo : adjuntosNuevos) {
+                    if (Objects.equals(adjuntoOriginal.getId(), adjuntoNuevo.getId())) {
+                        borrar = false;
+                        break;
+                    }
+                }
+                if (borrar) {
+                    try {
+                        getTareaRemoto().eliminarAdjunto(adjuntoOriginal.getId());
+                    } catch (Exception e) {
+                        bean.addMensaje(e.getMessage());
+                    }
+                }
+            }
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+     private boolean crearArchivo(Adjunto adjunto) {
+        boolean guardado = false;
+        OutputStream destino = null;
+        try {
+            File archivo = new File(adjunto.getRuta(), adjunto.getArchivo());
+            destino = new FileOutputStream(archivo);
+            IOUtils.copy(adjunto.getInputStream(), destino);
+            IOUtils.closeQuietly(adjunto.getInputStream());
+            IOUtils.closeQuietly(destino);
+            guardado = true;
+        } catch (IOException e) {
+            guardado = false;
+        } finally {
+            if (destino != null) {
+                try {
+                    destino.close();
+                } catch (IOException e) {
+                }
+            }
+        }
+        return guardado;
     }
 
     @Override
