@@ -73,7 +73,6 @@ public class KanbanBean extends Url {
     private HashMap<Integer, Proyecto> hashProyectos;
     private List<Persona> listaPersonas;
     private HashMap<Integer, Persona> hashPersonas;
-    private Boolean cambioColumna = false;
     private int tipoBusquedaAgrupacion;
     private Actividad actividad;
     private List<Actividad> listaActividades;
@@ -147,7 +146,6 @@ public class KanbanBean extends Url {
                 getObjeto().setEstado(Tarea.ESTADO_CANCELADO);
                 break;
         }
-        this.setCambioColumna(true);
         super.setAccion(Url.ACCION_MODIFICAR);
         getKanbanServicio().Accion(this);
         procesoFinal();
@@ -314,7 +312,7 @@ public class KanbanBean extends Url {
                         .getApplication()
                         .getExpressionFactory()
                         .createMethodExpression(fc.getELContext(),
-                                "#{kanbanBean.editar(" + tarea.getId() + ")}", null,
+                                "#{kanbanBean.gestionar(" + tarea.getId() + ")}", null,
                                 new Class[]{KanbanServicioIface.class});
 
                 btnEditar.addActionListener(new MethodExpressionActionListener(
@@ -353,17 +351,20 @@ public class KanbanBean extends Url {
         procesoFinal();
     }
 
-    public void editar(int _id) {
-        getObjeto().setId(_id);
-        this.setCambioColumna(false);
-        super.setAccion(ACCION_EDITAR);
+    public void gestionar(int id) {
+        getObjeto().setId(id);
+        super.setAccion(ACCION_ADICIONAL_2);
+        super.setDoAccion(ACCION_EDITAR);
         getKanbanServicio().Accion(this);
+        if (getObjeto().getProyecto() != null) {
+            getObjeto().setProyecto(getHashProyectos().get(getObjeto().getProyecto().getId()));
+        }
         if (getObjeto().getPersona() != null) {
             getObjeto().setPersona(getObjeto().getPersona());
         }
-        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+        RequestContext.getCurrentInstance().reset("frmGestionar");
+        RequestContext.getCurrentInstance().update("frmGestionar");
+        RequestContext.getCurrentInstance().execute("PF('dialogoGestionar').show()");
         procesoFinal();
     }
 
@@ -639,14 +640,6 @@ public class KanbanBean extends Url {
         this.hashAgrupadores = hashAgrupadores;
     }
 
-    public Boolean getCambioColumna() {
-        return cambioColumna;
-    }
-
-    public void setCambioColumna(Boolean cambioColumna) {
-        this.cambioColumna = cambioColumna;
-    }
-
     public Actividad getActividad() {
         return actividad;
     }
@@ -677,6 +670,14 @@ public class KanbanBean extends Url {
 
     public void setListaAdjuntos(List<Adjunto> listaAdjuntos) {
         this.listaAdjuntos = listaAdjuntos;
+    }
+    
+    public boolean isAccionAdicional1() {
+        return getModulo().getPrivilegios().contains(String.valueOf(ACCION_ADICIONAL_1));
+    }
+
+    public boolean isAccionAdicional2() {
+        return getModulo().getPrivilegios().contains(String.valueOf(ACCION_ADICIONAL_2));
     }
 
     public void refrescar() {
