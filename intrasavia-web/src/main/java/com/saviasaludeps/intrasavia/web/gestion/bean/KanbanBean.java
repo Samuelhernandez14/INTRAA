@@ -386,6 +386,16 @@ public class KanbanBean extends Url {
         }
         procesoFinal();
     }
+    
+    public void modificarGestion() {
+        super.setAccion(ACCION_ADICIONAL_2);
+        super.setDoAccion(ACCION_MODIFICAR);
+        getKanbanServicio().Accion(this);
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().execute("PF('dialogoGestionar').hide();");
+        }
+        procesoFinal();
+    }
 
     public void cargarAgrupaciones(int tipoBusqueda) throws InterruptedException {
         this.setTipoBusquedaAgrupacion(tipoBusqueda);
