@@ -21,6 +21,7 @@ import static com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento.AfiliadoS
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.ejb.utilidades.Util;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.PortabilidadRemoto;
+import java.text.SimpleDateFormat;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -219,13 +220,13 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
     public void actualizar(AsegPortabilidad obj) throws Exception {
         try {
 //            getEntityManager().merge(castNegocioEntidad(obj)).getId();            
-
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
             Session session = getEntityManager().unwrap(Session.class);
             String strQuery = "UPDATE AsegPortabilidades a SET ";
             strQuery += " a.cntPrestadorSedesId.id = '" + obj.getCntPrestadorSede().getId() + "',";
             strQuery += " a.estadoPortabilidad = " + obj.getEstadoPortabilidad() + ", ";
             strQuery += " a.observacionAseguramiento = '" + obj.getObservacionAseguramiento() + "', ";
-            strQuery += " a.fechaHoraModifica = '" + Util.fechaDateAString(obj.getFechaHoraModifica()) + "', ";
+            strQuery += " a.fechaHoraModifica = '" + sdf.format(obj.getFechaHoraModifica()) + "', ";
             strQuery += " a.usuarioModifica = '" + obj.getUsuarioModifica() + "', ";
             strQuery += " a.terminalModifica = '" + obj.getTerminalModifica() + "' ";
             // campos objetos 
@@ -235,6 +236,16 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
                 strQuery += ", a.usuarioCancela = '" + obj.getUsuarioCancela() + "'";
                 strQuery += ", a.observacionCancelacion = '" + obj.getObservacionCancelacion() + "'";
             }
+            
+             if (obj.getEstadoPortabilidad() == AsegPortabilidad.ESTADO_PRORROGA) {
+                strQuery += ", a.periodoFinal = '" + Util.fechaDateAString(obj.getPeriodoFinal()) + "' ";
+                strQuery += ", a.tipoPortabilidad = '" + obj.getTipoPortabilidad()  + "' ";
+                strQuery += ", a.numeroProrroga = '" + obj.getNumeroProrroga()  + "' ";
+                strQuery += ", a.mesesProrroga = '" + obj.getMesesProrroga() + "' ";
+                strQuery += ", a.fechaProrroga = '" +  sdf.format(obj.getFechaSolicitudProrroga()) + "' ";
+                strQuery += ", a.observacionAseguramiento = '" + obj.getObservacionProrroga() + "' ";  
+            }
+             
             strQuery += " WHERE a.id = " + obj.getId();
             org.hibernate.Query query = session.createQuery(strQuery);
             query.executeUpdate();
@@ -389,6 +400,10 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         }
         obj.setEstadoPortabilidad(per.getEstadoPortabilidad());
         obj.setObservacionAseguramiento(per.getObservacionAseguramiento());
+        obj.setObservacionProrrogaAnterior(per.getObservacionAseguramiento());
+        obj.setNumeroProrroga(per.getNumeroProrroga());
+        obj.setMesesProrrogaAnterior(per.getMesesProrroga());
+        obj.setFechaSolicitudProrrogaAnterior(per.getFechaProrroga());
         obj.setFechaSolicitudCancelacion(per.getFechaSolicitudCancelacion());
         obj.setFechaCancelacion(per.getFechaCancelacion());
         obj.setUsuarioCancela(per.getUsuarioCancela());
@@ -429,7 +444,9 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         per.setFechaSolicitudCancelacion(obj.getFechaSolicitudCancelacion());
         per.setFechaCancelacion(obj.getFechaCancelacion());
         per.setUsuarioCancela(obj.getUsuarioCancela());
-        per.setObservacionCancelacion(obj.getObservacionCancelacion());
+        per.setNumeroProrroga(obj.getNumeroProrroga());
+        per.setMesesProrroga(obj.getMesesProrroga());
+        per.setFechaProrroga(obj.getFechaSolicitudProrroga());
         //Audotiría
         per.setTerminalCrea(obj.getTerminalCrea());
         per.setFechaHoraCrea(obj.getFechaHoraCrea());

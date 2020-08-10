@@ -23,6 +23,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AsegUbicacionRemoto;
+import java.util.Calendar;
 
 /**
  *
@@ -240,18 +241,58 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
                 case Url.ACCION_EDITAR:
                     //Estado
                     bean.setHashEstadoPortabilidadInterno(new LinkedHashMap());
-                    if (bean.getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_APROBADA) {
-                        bean.getHashEstadoPortabilidadInterno().put(AsegPortabilidad.ESTADO_CANCELADA_USUARIO, "Cancelada x Usuario");
-                    } else if (bean.getObjeto().getEstadoPortabilidad() == AsegPortabilidad.ESTADO_EN_TRAMITE) {
-                        bean.getHashEstadoPortabilidadInterno().put(AsegPortabilidad.ESTADO_APROBADA, "Aprobada");
-                        bean.getHashEstadoPortabilidadInterno().put(AsegPortabilidad.ESTADO_RECHAZADA, "Rechazada");
-                        bean.getHashEstadoPortabilidadInterno().put(AsegPortabilidad.ESTADO_CANCELADA_USUARIO, "Cancelada x Usuario");
+
+                    switch (bean.getObjeto().getEstadoPortabilidad()) {
+                        case AsegPortabilidad.ESTADO_APROBADA:
+                            Date fecha = bean.getObjeto().getFechaSolicitudProrroga() == null ? new Date()
+                                    : bean.getObjeto().getFechaSolicitudProrroga();
+                            bean.getObjeto().setFechaSolicitudProrroga(fecha);
+                            bean.getObjeto().setObservacionProrroga("");
+
+                            Date fechaActual = new Date();
+                            Date fechFinalizacion = bean.getObjeto().getPeriodoFinal();
+                            Calendar calendar = Calendar.getInstance();
+                            calendar.setTime(fechFinalizacion);
+                            calendar.add(Calendar.HOUR_OF_DAY, 23);
+                            calendar.add(Calendar.MINUTE, 59);
+                            fechFinalizacion = calendar.getTime();
+
+                            if (fechFinalizacion.after(fechaActual)) {
+                                long diff = fechFinalizacion.getTime() - fechaActual.getTime();
+                                long diasVencimiento = diff / 1000 / 60 / 60 / 24;
+                                if (diasVencimiento >= 0 && PortabilidadBean.LIMITE_HABILITACION_ESTADO_APROBADO >= diasVencimiento) {
+                                    bean.getHashEstadoPortabilidadInterno().put(AsegPortabilidad.ESTADO_PRORROGA, AsegPortabilidad.ESTADO_PRORROGA_STRING);
+                                }
+                            }
+                            bean.getHashEstadoPortabilidadInterno().put(AsegPortabilidad.ESTADO_CANCELADA_USUARIO, "Cancelada x Usuario");
+                            break;
+                        case AsegPortabilidad.ESTADO_EN_TRAMITE:
+                            bean.getHashEstadoPortabilidadInterno().put(AsegPortabilidad.ESTADO_APROBADA, "Aprobada");
+                            bean.getHashEstadoPortabilidadInterno().put(AsegPortabilidad.ESTADO_RECHAZADA, "Rechazada");
+                            bean.getHashEstadoPortabilidadInterno().put(AsegPortabilidad.ESTADO_CANCELADA_USUARIO, "Cancelada x Usuario");
+                            break;
+                        case AsegPortabilidad.ESTADO_FINALIZADA:
+                            bean.getHashEstadoPortabilidadInterno().put(AsegPortabilidad.ESTADO_PRORROGA, AsegPortabilidad.ESTADO_PRORROGA_STRING);
+                            break;
+                        case AsegPortabilidad.ESTADO_PRORROGA:
+                            if (bean.getObjeto().getFechaSolicitudProrrogaAnterior() != null
+                                    && (bean.getObjeto().getMesesProrrogaAnterior()!= null &&
+                                    bean.getObjeto().getMesesProrrogaAnterior() > 0)) {
+                                bean.getObjeto().setHayProrrogaAnterior(true);
+                                bean.getObjeto().setFechaSolicitudProrroga(new Date());
+                            }
+                            bean.getHashEstadoPortabilidadInterno().put(AsegPortabilidad.ESTADO_PRORROGA, AsegPortabilidad.ESTADO_PRORROGA_STRING);
+                            bean.getHashEstadoPortabilidadInterno().put(AsegPortabilidad.ESTADO_CANCELADA_USUARIO, "Cancelada x Usuario");
+                            break;
+                        default:
+                            break;
                     }
                     break;
                 default:
                     break;
             }
         } catch (Exception e) {
+             bean.addError(e.getMessage());
         }
     }
 
@@ -305,8 +346,8 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
             bean.getHashEstadoPortabilidad().put(AsegPortabilidad.ESTADO_APROBADA, "Aprobada");
             bean.getHashEstadoPortabilidad().put(AsegPortabilidad.ESTADO_RECHAZADA, "Rechazada");
             bean.getHashEstadoPortabilidad().put(AsegPortabilidad.ESTADO_CANCELADA_USUARIO, "Cancelada x Usuario");
+            bean.getHashEstadoPortabilidad().put(AsegPortabilidad.ESTADO_PRORROGA, AsegPortabilidad.ESTADO_PRORROGA_STRING);
             bean.getHashEstadoPortabilidad().put(AsegPortabilidad.ESTADO_FINALIZADA, "Finalizada");
-
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
