@@ -546,25 +546,53 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //primer_apellido
         if (campos[i] != null && !campos[i].equals("")) {
-            obj.setPrimerApellido(campos[i]);
+            aux = validarCampoTexto(campos[i]);
+            if (aux.equals("")) {
+                obj.setPrimerApellido(campos[i]);
+            }else {
+                aux = obj.getErrorCarga() + "[primer_apellido]: " + aux;
+                obj.setErrorCarga(aux);
+            }
         } else {
             aux = obj.getErrorCarga() + "[primer_apellido]: valor obligatorio.";
             obj.setErrorCarga(aux);
         }
         i++;
         //segundo_apellido
-        obj.setSegundoApellido(campos[i]);
+        if (campos[i] != null && !campos[i].equals("")) {
+            aux = validarCampoTexto(campos[i]);
+            if (aux.equals("")) {
+                obj.setSegundoApellido(campos[i]);
+            }else {
+                aux = obj.getErrorCarga() + "[segundo_apellido]: " + aux;
+                obj.setErrorCarga(aux);
+            }
+        }
         i++;
         //primer_nombre
         if (campos[i] != null && !campos[i].equals("")) {
-            obj.setPrimerNombre(campos[i]);
+            aux = validarCampoTexto(campos[i]);
+            if (aux.equals("")) {
+                obj.setPrimerNombre(campos[i]);
+            }else {
+                aux = obj.getErrorCarga() + "[primer_nombre]: " + aux;
+                obj.setErrorCarga(aux);
+            }
         } else {
             aux = obj.getErrorCarga() + "[primer_nombre]: valor obligatorio.";
             obj.setErrorCarga(aux);
         }
         i++;
         //segundo_nombre
-        obj.setSegundoNombre(campos[i]);
+        if (campos[i] != null && !campos[i].equals("")) {
+            aux = validarCampoTexto(campos[i]);
+            if (aux.equals("")) {
+                obj.setSegundoNombre(campos[i]);
+            }else {
+                aux = obj.getErrorCarga() + "[segundo_nombre]: " + aux;
+                obj.setErrorCarga(aux);
+            }
+        }
         i++;
         //fecha_nacimiento
         try {
@@ -923,25 +951,53 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //primer_apellido
         if (campos[i] != null && !campos[i].equals("")) {
-            obj.setPrimerApellido(campos[i]);
+            aux = validarCampoTexto(campos[i]);
+            if (aux.equals("")) {
+                obj.setPrimerApellido(campos[i]);
+            }else {
+                aux = obj.getErrorCarga() + "[primer_apellido]: " + aux;
+                obj.setErrorCarga(aux);
+            }
         } else {
             aux = obj.getErrorCarga() + "[primer_apellido]: valor obligatorio.";
             obj.setErrorCarga(aux);
         }
         i++;
         //segundo_apellido
-        obj.setSegundoApellido(campos[i]);
+        if (campos[i] != null && !campos[i].equals("")) {
+            aux = validarCampoTexto(campos[i]);
+            if (aux.equals("")) {
+                obj.setSegundoApellido(campos[i]);
+            }else {
+                aux = obj.getErrorCarga() + "[segundo_apellido]: " + aux;
+                obj.setErrorCarga(aux);
+            }
+        }
         i++;
         //primer_nombre
         if (campos[i] != null && !campos[i].equals("")) {
-            obj.setPrimerNombre(campos[i]);
+            aux = validarCampoTexto(campos[i]);
+            if (aux.equals("")) {
+                obj.setPrimerNombre(campos[i]);
+            }else {
+                aux = obj.getErrorCarga() + "[primer_nombre]: " + aux;
+                obj.setErrorCarga(aux);
+            }
         } else {
             aux = obj.getErrorCarga() + "[primer_nombre]: valor obligatorio.";
             obj.setErrorCarga(aux);
         }
         i++;
         //segundo_nombre
-        obj.setSegundoNombre(campos[i]);
+        if (campos[i] != null && !campos[i].equals("")) {
+            aux = validarCampoTexto(campos[i]);
+            if (aux.equals("")) {
+                obj.setSegundoNombre(campos[i]);
+            }else {
+                aux = obj.getErrorCarga() + "[segundo_nombre]: " + aux;
+                obj.setErrorCarga(aux);
+            }
+        }
         i++;
         //fecha_nacimiento
         try {
@@ -1810,6 +1866,14 @@ public class CargaMasivaHilo extends Thread {
             mensaje = "no cumple con el formato numérico menor a " + tamanio + " dígitos." ;
         }
         
+        return mensaje;
+    }
+    
+    private String validarCampoTexto(String texto) {
+        String mensaje = "";
+         if (!texto.matches("/[A-ZÀ-ÿ\\s]/i")) {
+            mensaje = "no cumple con el formato Texto." ;
+        }
         return mensaje;
     }
     
