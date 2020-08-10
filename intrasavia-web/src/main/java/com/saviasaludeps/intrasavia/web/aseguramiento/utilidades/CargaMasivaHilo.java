@@ -21,9 +21,11 @@ import com.saviasaludeps.intrasavia.negocio.aseguramiento.PrestadoresRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.TrasladoRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import java.io.BufferedReader;
+import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.math.BigInteger;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -34,6 +36,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  *
@@ -434,7 +438,7 @@ public class CargaMasivaHilo extends Thread {
             // lectura del archivo en ruta
             String texto;
             archivo = new FileReader(this.carga.getRuta()+this.carga.getArchivo());
-            buffer = new BufferedReader(archivo);
+            buffer = new BufferedReader(new InputStreamReader(new FileInputStream(this.carga.getRuta()+this.carga.getArchivo()),"utf-8") );
             // leemos la primera linea pero no se usará. esto debido a que es el encabezado.
             texto = buffer.readLine();
             while((texto = buffer.readLine())!=null) {
@@ -546,25 +550,53 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //primer_apellido
         if (campos[i] != null && !campos[i].equals("")) {
-            obj.setPrimerApellido(campos[i]);
+            aux = validarCampoTexto(campos[i]);
+            if (aux.equals("")) {
+                obj.setPrimerApellido(campos[i]);
+            }else {
+                aux = obj.getErrorCarga() + "[primer_apellido]: " + aux;
+                obj.setErrorCarga(aux);
+            }
         } else {
             aux = obj.getErrorCarga() + "[primer_apellido]: valor obligatorio.";
             obj.setErrorCarga(aux);
         }
         i++;
         //segundo_apellido
-        obj.setSegundoApellido(campos[i]);
+        if (campos[i] != null && !campos[i].equals("")) {
+            aux = validarCampoTexto(campos[i]);
+            if (aux.equals("")) {
+                obj.setSegundoApellido(campos[i]);
+            }else {
+                aux = obj.getErrorCarga() + "[segundo_apellido]: " + aux;
+                obj.setErrorCarga(aux);
+            }
+        }
         i++;
         //primer_nombre
         if (campos[i] != null && !campos[i].equals("")) {
-            obj.setPrimerNombre(campos[i]);
+            aux = validarCampoTexto(campos[i]);
+            if (aux.equals("")) {
+                obj.setPrimerNombre(campos[i]);
+            }else {
+                aux = obj.getErrorCarga() + "[primer_nombre]: " + aux;
+                obj.setErrorCarga(aux);
+            }
         } else {
             aux = obj.getErrorCarga() + "[primer_nombre]: valor obligatorio.";
             obj.setErrorCarga(aux);
         }
         i++;
         //segundo_nombre
-        obj.setSegundoNombre(campos[i]);
+        if (campos[i] != null && !campos[i].equals("")) {
+            aux = validarCampoTexto(campos[i]);
+            if (aux.equals("")) {
+                obj.setSegundoNombre(campos[i]);
+            }else {
+                aux = obj.getErrorCarga() + "[segundo_nombre]: " + aux;
+                obj.setErrorCarga(aux);
+            }
+        }
         i++;
         //fecha_nacimiento
         try {
@@ -831,7 +863,7 @@ public class CargaMasivaHilo extends Thread {
             // lectura del archivo en ruta
             String texto;
             archivo = new FileReader(this.carga.getRuta()+this.carga.getArchivo());
-            buffer = new BufferedReader(archivo);
+            buffer = new BufferedReader(new InputStreamReader(new FileInputStream(this.carga.getRuta()+this.carga.getArchivo()),"utf-8") );
             // leemos la primera linea pero no se usará. esto debido a que es el encabezado.
             buffer.readLine();
             while((texto = buffer.readLine())!=null) {
@@ -923,25 +955,53 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //primer_apellido
         if (campos[i] != null && !campos[i].equals("")) {
-            obj.setPrimerApellido(campos[i]);
+            aux = validarCampoTexto(campos[i]);
+            if (aux.equals("")) {
+                obj.setPrimerApellido(campos[i]);
+            }else {
+                aux = obj.getErrorCarga() + "[primer_apellido]: " + aux;
+                obj.setErrorCarga(aux);
+            }
         } else {
             aux = obj.getErrorCarga() + "[primer_apellido]: valor obligatorio.";
             obj.setErrorCarga(aux);
         }
         i++;
         //segundo_apellido
-        obj.setSegundoApellido(campos[i]);
+        if (campos[i] != null && !campos[i].equals("")) {
+            aux = validarCampoTexto(campos[i]);
+            if (aux.equals("")) {
+                obj.setSegundoApellido(campos[i]);
+            }else {
+                aux = obj.getErrorCarga() + "[segundo_apellido]: " + aux;
+                obj.setErrorCarga(aux);
+            }
+        }
         i++;
         //primer_nombre
         if (campos[i] != null && !campos[i].equals("")) {
-            obj.setPrimerNombre(campos[i]);
+            aux = validarCampoTexto(campos[i]);
+            if (aux.equals("")) {
+                obj.setPrimerNombre(campos[i]);
+            }else {
+                aux = obj.getErrorCarga() + "[primer_nombre]: " + aux;
+                obj.setErrorCarga(aux);
+            }
         } else {
             aux = obj.getErrorCarga() + "[primer_nombre]: valor obligatorio.";
             obj.setErrorCarga(aux);
         }
         i++;
         //segundo_nombre
-        obj.setSegundoNombre(campos[i]);
+        if (campos[i] != null && !campos[i].equals("")) {
+            aux = validarCampoTexto(campos[i]);
+            if (aux.equals("")) {
+                obj.setSegundoNombre(campos[i]);
+            }else {
+                aux = obj.getErrorCarga() + "[segundo_nombre]: " + aux;
+                obj.setErrorCarga(aux);
+            }
+        }
         i++;
         //fecha_nacimiento
         try {
@@ -1810,6 +1870,16 @@ public class CargaMasivaHilo extends Thread {
             mensaje = "no cumple con el formato numérico menor a " + tamanio + " dígitos." ;
         }
         
+        return mensaje;
+    }
+    
+    private String validarCampoTexto(String texto) {
+        String mensaje = "";
+        Pattern patron = Pattern.compile("[A-ZÑÁÀÂÄÉÈÊËÍÌÎÏÓÒÔÖÚÙÛÜ.\\s]+");
+        Matcher emparejador = patron.matcher(texto);
+        if (!emparejador.matches()) {
+            mensaje = "no cumple con el formato Texto." ;
+        }
         return mensaje;
     }
     
