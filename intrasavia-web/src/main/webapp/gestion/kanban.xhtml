@@ -17,19 +17,20 @@
                         <span class="kanban_titulo_modulo" title="#{kanbanBean.modulo.descripcion}">#{kanbanBean.modulo.nombre}</span>
                         <div id="filtros_kanban">
                             <p:outputLabel value="Proyecto" style="float:left;padding-top:5px;"></p:outputLabel>
-                            <p:selectOneMenu id="proyecto" label="Proyecto" value="#{kanbanBean.objeto.proyecto}" converter="proyectoConverterKanban" effect="fold" editable="fase" style="width: 15%;float: left;margin-left: 12px;margin-right: 12px;">                              <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                            <p:selectOneMenu id="proyecto" label="Proyecto" value="#{kanbanBean.proyectoFiltro}" converter="proyectoConverterKanban" effect="fold" editable="fase" style="width: 15%;float: left;margin-left: 12px;margin-right: 12px;">                              
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{kanbanBean.listaProyectos}"  var="proyecto" itemValue="#{proyecto}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
                                 <p:ajax event="change" listener="#{kanbanBean.cargarAgrupaciones(1)}" update="agrupadorFiltro" oncomplete="remoteActualizarKanban()" />
 
                             </p:selectOneMenu>
                             <p:outputLabel value="Carpeta"  style="float:left;padding-top:5px;"></p:outputLabel>
-                            <p:selectOneMenu id="agrupadorFiltro" label="Carpeta" value="#{kanbanBean.objeto.agrupador}" converter="agrupadorConverterKanban" effect="fold" editable="fase" style="width: 15%;float: left;margin-left: 12px;margin-right: 12px;">
+                            <p:selectOneMenu id="agrupadorFiltro" label="Carpeta" value="#{kanbanBean.agrupadorFiltro}" converter="agrupadorConverterKanban" effect="fold" editable="fase" style="width: 15%;float: left;margin-left: 12px;margin-right: 12px;">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" />
                                 <f:selectItems value="#{kanbanBean.listaAgrupadores}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
                                 <p:ajax listener="#{kanbanBean.cargarAgrupaciones(1)}" oncomplete="remoteActualizarKanban()" />
                             </p:selectOneMenu>
                             <p:outputLabel value="Asignado" style="float:left;padding-top:5px;"></p:outputLabel>
-                            <p:selectOneMenu id="asignado" value="#{kanbanBean.objeto.persona}"  converter="personaConverterKanban" style="width: 15%;float: left;margin-left: 12px;margin-right: 12px;">
+                            <p:selectOneMenu id="asignado" value="#{kanbanBean.personaFiltro}"  converter="personaConverterKanban" style="width: 15%;float: left;margin-left: 12px;margin-right: 12px;">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" />
                                 <f:selectItems value="#{kanbanBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}"/>
                                 <p:ajax listener="#{kanbanBean.cargarAgrupaciones(1)}" oncomplete="remoteActualizarKanban()" />
@@ -60,7 +61,7 @@
                 <h:form id="kanban">
                     <p:dashboard id="kanbanTareas" model="#{kanbanBean.model}"
                                  binding="#{kanbanBean.dashboard}" >
-                        <p:ajax event="reorder" listener="#{kanbanBean.handleReorder}" />
+                        <p:ajax event="reorder" listener="#{kanbanBean.handleReorder}" oncomplete="remoteActualizarKanban()"/>
                     </p:dashboard>
 
                     <div style="clear:both" />
@@ -608,16 +609,23 @@
 
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Estado"/>
+                                        <p:outputLabel value="Estado" for="estado"/>
                                     </p:column>
                                     <p:column>
-                                        <p:outputLabel value="#{kanbanBean.objeto.estadoStr}" />
+                                        <p:selectOneRadio id="estado" label="Estado" value="#{kanbanBean.objeto.estado}" required="true">
+                                            <f:selectItem itemLabel="Por Iniciar" itemValue="0" />
+                                            <f:selectItem itemLabel="En Proceso" itemValue="1" />
+                                            <f:selectItem itemLabel="Suspendido" itemValue="2" />
+                                            <f:selectItem itemLabel="Finalizado" itemValue="3" />
+                                            <f:selectItem itemLabel="Anulado" itemValue="4" />
+                                        </p:selectOneRadio>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Avance" />
+                                        <p:outputLabel value="Avance" for="avance"/>
                                     </p:column>
                                     <p:column>
-                                        <p:outputLabel value="#{kanbanBean.objeto.avance}%" />
+                                        <p:inputNumber id="avance" label="Avance" value="#{kanbanBean.objeto.avance}" minValue="0" maxValue="100" decimalPlaces="0" symbol="%" symbolPosition="s" emptyValue="sign" required="true">  
+                                        </p:inputNumber>
                                     </p:column>
                                 </p:row>
 
@@ -642,22 +650,21 @@
 
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Inicio Real" />
+                                        <p:outputLabel value="Fecha Inicio Real" for="fechaInicioReal"/>
                                     </p:column>
                                     <p:column>
-                                        <p:outputLabel value="#{kanbanBean.objeto.fechaInicioReal}" >
-                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
-                                        </p:outputLabel>
+                                        <p:calendar id="fechaInicioReal" label="Fecha Inicio Real" navigator="true" pattern="yyyy-MM-dd"  value="#{kanbanBean.objeto.fechaInicioReal}" size="7" maxlength="10">
+                                        </p:calendar>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Fin Real" />
+                                        <p:outputLabel value="Fecha Fin Real" for="fechaFinReal"/>
                                     </p:column>
                                     <p:column>
-                                        <p:outputLabel value="#{kanbanBean.objeto.fechaFinReal}" >
-                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
-                                        </p:outputLabel>
+                                        <p:calendar id="fechaFinReal" label="Fecha Fin Real" navigator="true" pattern="yyyy-MM-dd"  value="#{kanbanBean.objeto.fechaFinReal}" size="7" maxlength="10">
+                                        </p:calendar>
                                     </p:column>
                                 </p:row>
+                                
                             </p:panelGrid>
                         </p:panel>
 
@@ -731,7 +738,7 @@
                                 <p:row>
                                     <p:column style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center;">
-                                            <p:commandButton action="#{kanbanBean.modificarGestion()}" value="Guardar"/>
+                                            <p:commandButton action="#{kanbanBean.modificarGestion()}" value="Guardar" oncomplete="remoteActualizarKanban()" />
                                             <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoGestionar').hide()" immediate="true" style="margin-left: 5px;"/>
                                         </h:panelGroup>
                                     </p:column>
