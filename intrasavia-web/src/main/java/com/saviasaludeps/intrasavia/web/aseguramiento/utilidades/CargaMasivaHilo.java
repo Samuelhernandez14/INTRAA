@@ -21,9 +21,11 @@ import com.saviasaludeps.intrasavia.negocio.aseguramiento.PrestadoresRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.TrasladoRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import java.io.BufferedReader;
+import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.math.BigInteger;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -34,6 +36,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  *
@@ -434,7 +438,7 @@ public class CargaMasivaHilo extends Thread {
             // lectura del archivo en ruta
             String texto;
             archivo = new FileReader(this.carga.getRuta()+this.carga.getArchivo());
-            buffer = new BufferedReader(archivo);
+            buffer = new BufferedReader(new InputStreamReader(new FileInputStream(this.carga.getRuta()+this.carga.getArchivo()),"utf-8") );
             // leemos la primera linea pero no se usará. esto debido a que es el encabezado.
             texto = buffer.readLine();
             while((texto = buffer.readLine())!=null) {
@@ -859,7 +863,7 @@ public class CargaMasivaHilo extends Thread {
             // lectura del archivo en ruta
             String texto;
             archivo = new FileReader(this.carga.getRuta()+this.carga.getArchivo());
-            buffer = new BufferedReader(archivo);
+            buffer = new BufferedReader(new InputStreamReader(new FileInputStream(this.carga.getRuta()+this.carga.getArchivo()),"utf-8") );
             // leemos la primera linea pero no se usará. esto debido a que es el encabezado.
             buffer.readLine();
             while((texto = buffer.readLine())!=null) {
@@ -1871,7 +1875,9 @@ public class CargaMasivaHilo extends Thread {
     
     private String validarCampoTexto(String texto) {
         String mensaje = "";
-         if (!texto.matches("/[A-ZÀ-ÿ\\s]/i")) {
+        Pattern patron = Pattern.compile("[A-ZÑÁÀÂÄÉÈÊËÍÌÎÏÓÒÔÖÚÙÛÜ\\s]+");
+        Matcher emparejador = patron.matcher(texto);
+        if (!emparejador.matches()) {
             mensaje = "no cumple con el formato Texto." ;
         }
         return mensaje;
