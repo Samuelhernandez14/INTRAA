@@ -132,7 +132,67 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
             listResult = new ArrayList();
         } catch (Exception e) {
             Exception(CONSULTAR_TODOS, e);
-        } finally {
+            } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+    
+    @Override
+    public List<Proyecto> consultarListaConTareasUsuario(ParamConsulta paramConsulta) throws Exception {
+        List<Proyecto> listResult = new ArrayList();
+        try {
+            String strQuery = "SELECT p FROM GpTareas t "
+                    + "INNER JOIN t.gpAgrupadoresId a "                    
+                    + "INNER JOIN a.gpProyectosId p "
+                    + "WHERE p.empresasId.id = :empresa_id "                   
+                    + "AND t.personasId.id = :usuario_id ";
+
+            if (paramConsulta.getParametroConsulta1() != null) {
+                strQuery += "AND p.areasId.id = " + paramConsulta.getParametroConsulta1() + " ";
+            }
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "nombre":
+                            strQuery += "AND p.nombre LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "area.id":
+                            strQuery += "AND p.areasId.id = " + e.getValue() + " ";
+                            break;
+                        case "persona.id":
+                            strQuery += "AND p.personasId.id = " + e.getValue() + " ";
+                            break;
+                        case "proveedor.id":
+                            strQuery += "AND p.proveedoresId.id = " + e.getValue() + " ";
+                            break;
+                        case "contrato":
+                            strQuery += "AND p.contrato = " + e.getValue() + " ";
+                            break;
+                    }
+                }
+            }
+            strQuery += "ORDER BY ";
+            if (paramConsulta.getOrden() != null) {
+                strQuery += "p." + paramConsulta.getOrden() + " "
+                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+            } else {
+                strQuery += "p.nombre ASC";
+            }
+            List<GpProyectos> list = getEntityManager().createQuery(strQuery)
+                    .setFirstResult(paramConsulta.getPrimerRegistro())
+                    .setMaxResults(paramConsulta.getRegistrosPagina())
+                    .setParameter("empresa_id", paramConsulta.getEmpresaId())                    
+                    .setParameter("usuario_id", paramConsulta.getUsuarioId())
+                    .getResultList();
+            for (GpProyectos per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+            } finally {
             cerrarEntityManager();
         }
         return listResult;

@@ -99,13 +99,19 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
 
     private void listar(ProyectoBean bean) {
         try {
+            bean.getParamConsulta().setUsuarioId(bean.getConexion().getUsuario().getId());
             if (!bean.isAccionAdicional1()) {
                 Persona objPersona = bean.getConexion().getUsuario().getPersona();
                 Area objAreaCargo = bean.getConexion().getAreaCargo();
-                bean.getParamConsulta().setParametroConsulta1((objAreaCargo == null) ? 0 : objAreaCargo.getId());
+                
+                bean.getParamConsulta().setParametroConsulta1((objAreaCargo == null) ? null : objAreaCargo.getId());
+                bean.getParamConsulta().setCantidadRegistros(getProyectoRemoto().consultarCantidadLista(bean.getParamConsulta()));
+                bean.setRegistros(getProyectoRemoto().consultarListaConTareasUsuario(bean.getParamConsulta()));
+            } else {
+                bean.getParamConsulta().setCantidadRegistros(getProyectoRemoto().consultarCantidadLista(bean.getParamConsulta()));
+                bean.setRegistros(getProyectoRemoto().consultarLista(bean.getParamConsulta())); 
             }
-            bean.getParamConsulta().setCantidadRegistros(getProyectoRemoto().consultarCantidadLista(bean.getParamConsulta()));
-            bean.setRegistros(getProyectoRemoto().consultarLista(bean.getParamConsulta()));
+
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -267,7 +273,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             } else {
                 listaPersonas = getPersonaRemoto().consultarLista(
                         bean.getConexion().getEmpresa().getId(),
-                        ((objAreaCargo == null) ? 0 : objAreaCargo.getId()),
+                        ((objAreaCargo == null) ? null : objAreaCargo.getId()),
                         null,
                         null
                 );
@@ -286,8 +292,8 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             List<Area> listaAreas = new ArrayList();
             if (bean.isAccionAdicional1()) {//Todas las áreas
                 listaAreas = getAreaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
-            } else {
-                listaAreas.add(getAreaRemoto().consultar((objAreaCargo == null) ? 0 : objAreaCargo.getId()));
+            } else if (objAreaCargo!=null) {
+                    listaAreas.add(getAreaRemoto().consultar(objAreaCargo.getId()));
             }
             for (Area area : listaAreas) {
                 hashAreas.put(area.getId(), area);
@@ -313,6 +319,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             bean.setListaContratos(listaContratos);
             bean.setHashContratos(hashContratos);
         } catch (Exception ex) {
+            System.out.println("Exception" + ex.toString());
         }
     }
 

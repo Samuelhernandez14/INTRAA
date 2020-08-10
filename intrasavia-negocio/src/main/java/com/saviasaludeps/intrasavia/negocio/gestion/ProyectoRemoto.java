@@ -36,7 +36,9 @@ public interface ProyectoRemoto {
      * @return
      * @throws Exception 
      */
-    List<Proyecto> consultarLista(ParamConsulta paramConsulta) throws Exception;
+    List<Proyecto> consultarLista(ParamConsulta paramConsulta) throws Exception;    
+    List<Proyecto> consultarListaConTareasUsuario(ParamConsulta paramConsulta) throws Exception;
+
     
     /**
      * Consulatr lista de registros sin paginación
