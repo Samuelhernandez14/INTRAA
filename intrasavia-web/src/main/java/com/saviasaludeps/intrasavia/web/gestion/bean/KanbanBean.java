@@ -78,6 +78,9 @@ public class KanbanBean extends Url {
     private List<Actividad> listaActividades;
     private Adjunto adjunto;
     private List<Adjunto> listaAdjuntos;
+    private Persona personaFiltro;
+    private Proyecto proyectoFiltro;
+    private Agrupador agrupadorFiltro;
 
     public KanbanBean() {
         this.objeto = new Tarea();
@@ -106,12 +109,17 @@ public class KanbanBean extends Url {
             crearLog(getObjeto().toString());
             switch (getAccion()) {
                 case Url.ACCION_GUARDAR:
-                    refrescar();
+                    construirKanban();
+                    break;
                 case Url.ACCION_MODIFICAR:
-                    refrescar();
+                    construirKanban();
+                    break;
                 case Url.ACCION_BORRAR:
                     break;
                 case Url.ACCION_LISTAR:
+                    break;
+                case Url.ACCION_ADICIONAL_2:
+                    construirKanban();
                     break;
                 default:
                     break;
@@ -125,7 +133,6 @@ public class KanbanBean extends Url {
         int id = Integer.parseInt(event.getWidgetId().replace("id", ""));
         //Cuando es null es la misma columna
         if (event.getSenderColumnIndex() == null) {
-            refrescarKanban();
             return;
         }
         getObjeto().setId(id);
@@ -187,6 +194,7 @@ public class KanbanBean extends Url {
                 "org.primefaces.component.Dashboard",
                 "org.primefaces.component.DashboardRenderer");
         dashboard.setId("dashboard");
+        
 
         model = new DefaultDashboardModel();
         for (int i = 0; i < COLUMNAS; i++) {
@@ -707,5 +715,30 @@ public class KanbanBean extends Url {
             return;
         }
     }
+    
+    public Persona getPersonaFiltro() {
+        return personaFiltro;
+    }
 
+    public void setPersonaFiltro(Persona personaFiltro) {
+        this.personaFiltro = personaFiltro;
+    }
+
+    public Agrupador getAgrupadorFiltro() {
+        return agrupadorFiltro;
+    }
+
+    public void setAgrupadorFiltro(Agrupador agrupadorFiltro) {
+        this.agrupadorFiltro = agrupadorFiltro;
+    }
+
+    public Proyecto getProyectoFiltro() {
+        return proyectoFiltro;
+    }
+
+    public void setProyectoFiltro(Proyecto proyectoFiltro) {
+        this.proyectoFiltro = proyectoFiltro;
+    }
+
+    
 }

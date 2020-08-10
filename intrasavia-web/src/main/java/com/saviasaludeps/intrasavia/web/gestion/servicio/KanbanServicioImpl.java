@@ -136,19 +136,19 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
 
             bean.getParamConsulta().setFiltros(filtros);
             if (bean.getObjeto() != null) {
-                if (bean.getObjeto().getProyecto() != null) {
-                    if (bean.getObjeto().getProyecto().getId() != null) {
-                        bean.getParamConsulta().getFiltros().put("proyecto.id", bean.getObjeto().getProyecto().getId());
+                if (bean.getProyectoFiltro() != null) {
+                    if (bean.getProyectoFiltro().getId() != null) {
+                        bean.getParamConsulta().getFiltros().put("proyecto.id", bean.getProyectoFiltro().getId());
                     }
                 }
-                if (bean.getObjeto().getAgrupador() != null) {
-                    if (bean.getObjeto().getAgrupador().getId() != null) {
-                        bean.getParamConsulta().getFiltros().put("agrupador.id", bean.getObjeto().getAgrupador().getId());
+                if (bean.getAgrupadorFiltro() != null) {
+                    if (bean.getAgrupadorFiltro().getId() != null) {
+                        bean.getParamConsulta().getFiltros().put("agrupador.id", bean.getAgrupadorFiltro().getId());
                     }
                 }
-                if (bean.getObjeto().getPersona() != null) {
-                    if (bean.getObjeto().getPersona().getId() != null) {
-                        bean.getParamConsulta().getFiltros().put("persona.id", bean.getObjeto().getPersona().getId());
+                if (bean.getPersonaFiltro() != null) {
+                    if (bean.getPersonaFiltro().getId() != null) {
+                        bean.getParamConsulta().getFiltros().put("persona.id", bean.getPersonaFiltro().getId());
                     }
                 }
             }
@@ -183,6 +183,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
     private void crear(KanbanBean bean) {
         try {
             bean.setObjeto(new Tarea());
+            listar(bean);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -194,7 +195,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             bean.auditoriaGuardar(bean.getObjeto());
             getTareaRemoto().insertar(bean.getObjeto());
             bean.addMensaje("Se creó un registro de manera exitosa");
-
+            listar(bean);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -222,6 +223,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             bean.auditoriaModificar(bean.getObjeto());
             getTareaRemoto().actualizar(bean.getObjeto());
             bean.addMensaje("Se actualizó el estado de la tarea");
+            this.listar(bean);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -339,6 +341,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                     }
                 }
             }
+            listar(bean);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
