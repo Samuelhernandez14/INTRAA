@@ -41,10 +41,25 @@ import java.util.Map;
 public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements CargaMasivaConciliacionServicioIface {
 
     public static final int TIPO_CONCILIACION_MASIVA = 2;
+     
+    public static final int TIPO_AJUSTE_EPS = 1;
+    public static final int TIPO_AJUSTE_IPS = 2;
     
     private Map<Integer, CmFactura> hashFactura;
     private List<String> listaRadicadosAcargar;
+    private Map<Integer, BigDecimal> mapAjuste;
 
+    public Map<Integer, BigDecimal> getMapAjuste() {
+         if (mapAjuste == null) {
+            mapAjuste = new HashMap<>();
+        }
+        return mapAjuste;
+    }
+
+    public void setMapAjuste(Map<Integer, BigDecimal> mapAjuste) {
+        this.mapAjuste = mapAjuste;
+    } 
+    
     public List<String> getListaRadicadosAcargar() {
         if (listaRadicadosAcargar == null) {
             listaRadicadosAcargar = new ArrayList<>();
@@ -487,6 +502,9 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                         List<CmDetalle> detallesPorFactura = listarDetallesSinPaginar(bean, cmFactura.getId());
 
                         if (!detallesPorFactura.isEmpty()) {
+                            setMapAjuste(new HashMap<>());
+                            ajusteValores(detallesPorFactura, cmFactura);
+                            
                             BigDecimal valorPendienteTotalRespuestaDetalle = new BigDecimal("0");
                             BigDecimal valorPagadoTotalRespuestaDetalle = new BigDecimal("0");
                             BigDecimal valorFacturadoTotalRespuestaDetalle = new BigDecimal("0");
@@ -518,7 +536,7 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                             respuestaDetalle.setPorcentajePagadoEps(cmFactura.getPorcentajePagadoEPS());
                             respuestaDetalle.setPorcentajeAceptadoIps(cmFactura.getPorcentajeAceptadoIPS());
                             respuestaDetalle.setObservacion(observacionFactura);
-
+                                 
                             for (CmDetalle detalle : detallesPorFactura) {
 
                                 if (detalle.getValorPendienteActual().compareTo(new BigDecimal(BigInteger.ZERO)) > 0) {
@@ -560,6 +578,26 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                                     actualizarValorPendienteActualDetalles(detalle, respuestaDetalle, bean);
                                 }
                             }
+                            
+                            //recalculo de valores:
+                            //el valor de eps es mayor que eps de la factura      
+                            /*
+                            if (valorTotalPagadoEPS.compareTo(new BigDecimal("0.0")) > 0) {
+                                if (valorTotalPagadoEPS.compareTo(cmFactura.getValorPagadoEPS()) > 0) {
+                                    BigDecimal camparacion = valorTotalPagadoEPS.subtract(cmFactura.getValorPagadoEPS());
+                                    valorTotalAceptadoIPS = valorTotalAceptadoIPS.add(camparacion);
+                                    valorTotalPagadoEPS = cmFactura.getPorcentajePagadoEPS();
+                                }
+                            }
+                            
+                             if (valorTotalAceptadoIPS.compareTo(new BigDecimal("0.0")) > 0) {
+                                if (valorTotalAceptadoIPS.compareTo(cmFactura.getValorAceptadoIPS()) > 0) {
+                                    BigDecimal camparacion = valorTotalAceptadoIPS.subtract(cmFactura.getValorAceptadoIPS());
+                                    valorTotalPagadoEPS = valorTotalPagadoEPS.add(camparacion);
+                                    valorTotalAceptadoIPS = cmFactura.getPorcentajeAceptadoIPS();
+                                }
+                            }
+                           */
                             //actualiza : respuesta con acumulados de sumas de detalles
                             respuesta.setValorCobroDetalle(valorFacturadoTotalRespuestaDetalle);
                             respuesta.setValorFacturado(valorFacturadoTotalRespuestaDetalle);
@@ -583,6 +621,50 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
             }
         } catch (Exception e) {
             bean.addError(e.getMessage());
+        }
+    }
+    
+    
+    public void ajusteValores(List<CmDetalle> detallesPorFactura, CmFactura cmFactura ) {
+        BigDecimal valorTotalPagadoEPS = new BigDecimal("0");
+        BigDecimal valorTotalAceptadoIPS = new BigDecimal("0");
+        CmGlosaRespuestaDetalle respuestaDetalle = new CmGlosaRespuestaDetalle();
+        respuestaDetalle.setPorcentajePagadoEps(cmFactura.getPorcentajePagadoEPS());
+        respuestaDetalle.setPorcentajeAceptadoIps(cmFactura.getPorcentajeAceptadoIPS());
+        int numeroDetallesCalculados = 0;
+        for (CmDetalle detalle : detallesPorFactura) {
+            if (detalle.getValorPendienteActual().compareTo(new BigDecimal(BigInteger.ZERO)) > 0) {
+                calcularPorcentajesRespuestaDetalle(detalle, respuestaDetalle, TIPO_CONCILIACION_MASIVA);
+
+                valorTotalPagadoEPS = valorTotalPagadoEPS.
+                        add(respuestaDetalle.getValorPagadoEps()).
+                        setScale(4, RoundingMode.HALF_UP);
+
+                valorTotalAceptadoIPS = valorTotalAceptadoIPS.
+                        add(respuestaDetalle.getValorAceptadoIps()).
+                        setScale(4, RoundingMode.HALF_UP);
+                numeroDetallesCalculados++;
+            }
+        }
+
+        if (valorTotalPagadoEPS.compareTo(new BigDecimal("0.0")) > 0) {
+            if (valorTotalPagadoEPS.compareTo(cmFactura.getValorPagadoEPS()) > 0) {
+                BigDecimal camparacion = valorTotalPagadoEPS.subtract(cmFactura.getValorPagadoEPS());
+                BigDecimal agrearIpsPorRegistro = camparacion.divide(new BigDecimal(numeroDetallesCalculados));
+                getMapAjuste().put(TIPO_AJUSTE_EPS, agrearIpsPorRegistro);
+                //valorTotalAceptadoIPS = valorTotalAceptadoIPS.add(camparacion);
+                //valorTotalPagadoEPS = cmFactura.getValorPagadoEPS();
+            }
+        }
+
+        if (valorTotalAceptadoIPS.compareTo(new BigDecimal("0.0")) > 0) {
+            if (valorTotalAceptadoIPS.compareTo(cmFactura.getValorAceptadoIPS()) > 0) {
+                BigDecimal camparacion = valorTotalAceptadoIPS.subtract(cmFactura.getValorAceptadoIPS());
+                BigDecimal agrearEpsPorRegistro = camparacion.divide(new BigDecimal(numeroDetallesCalculados));
+                getMapAjuste().put(TIPO_AJUSTE_IPS, agrearEpsPorRegistro);
+                //valorTotalPagadoEPS = valorTotalPagadoEPS.add(camparacion);
+                //valorTotalAceptadoIPS = cmFactura.getValorAceptadoIPS();
+            }
         }
     }
 
@@ -657,10 +739,31 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
         if( porcentajePagadoEPS != null ){
             BigDecimal promedio = porcentajePagadoEPS.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
             respuestaDetalle.setValorPagadoEps(promedio.multiply(valorPendientePagoDetalle).setScale(4, RoundingMode.HALF_UP));
+            
+            if(!getMapAjuste().isEmpty()){
+                if (getMapAjuste().get(TIPO_AJUSTE_EPS) != null) {
+                    BigDecimal ajuste = respuestaDetalle.getValorPagadoEps().subtract(getMapAjuste().get(TIPO_AJUSTE_EPS));
+                    respuestaDetalle.setValorPagadoEps(ajuste);
+                }
+                if (getMapAjuste().get(TIPO_AJUSTE_IPS) != null) {
+                    BigDecimal ajuste = respuestaDetalle.getValorAceptadoIps().subtract(getMapAjuste().get(TIPO_AJUSTE_IPS));
+                    respuestaDetalle.setValorAceptadoIps(ajuste);
+                }   
+            }  
         }
         if( porcentajeAceptadoIPS != null ){
             BigDecimal promedio = porcentajeAceptadoIPS.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
             respuestaDetalle.setValorAceptadoIps( promedio.multiply(valorPendientePagoDetalle).setScale(4, RoundingMode.HALF_UP));
+            if (!getMapAjuste().isEmpty()) {
+                if (getMapAjuste().get(TIPO_AJUSTE_EPS) != null) {
+                    BigDecimal ajuste = respuestaDetalle.getValorAceptadoIps().add(getMapAjuste().get(TIPO_AJUSTE_EPS));
+                    respuestaDetalle.setValorAceptadoIps(ajuste);
+                }
+                if (getMapAjuste().get(TIPO_AJUSTE_IPS) != null) {
+                    BigDecimal ajuste = respuestaDetalle.getValorPagadoEps().add(getMapAjuste().get(TIPO_AJUSTE_IPS));
+                    respuestaDetalle.setValorPagadoEps(ajuste);
+                }
+            }
         }
         
         // Valor pagado = valor aceptado ips + valor pagado eps
