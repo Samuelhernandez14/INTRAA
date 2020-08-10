@@ -1875,7 +1875,7 @@ public class CargaMasivaHilo extends Thread {
     
     private String validarCampoTexto(String texto) {
         String mensaje = "";
-        Pattern patron = Pattern.compile("[A-ZÑÁÀÂÄÉÈÊËÍÌÎÏÓÒÔÖÚÙÛÜ\\s]+");
+        Pattern patron = Pattern.compile("[A-ZÑÁÀÂÄÉÈÊËÍÌÎÏÓÒÔÖÚÙÛÜ.\\s]+");
         Matcher emparejador = patron.matcher(texto);
         if (!emparejador.matches()) {
             mensaje = "no cumple con el formato Texto." ;
