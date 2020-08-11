@@ -373,31 +373,84 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
     @Override
     public void cargaInicial(KanbanBean bean) {
         try {
+//            Persona objPersona = bean.getConexion().getPersona();
+//            Area objArea = bean.getConexion().getArea();
+//            Area objAreaCargo = bean.getConexion().getAreaCargo();
+//            //CARGAR PROYECTOS
+//            HashMap<Integer, Proyecto> hashProyectos = new HashMap();
+//            Integer areaId = null;
+//            Integer personaId = null;
+//            if (!bean.isAccionAdicional1()) {
+//                if (bean.getConexion().getAreaCargo() != null) {
+//                    areaId = bean.getConexion().getAreaCargo().getId();
+//                }
+//                if (bean.getConexion().getPersona() == null) {
+//                    personaId = 0;
+//                } else {
+//                    personaId = bean.getConexion().getPersona().getId();
+//                }
+//            }
+//            List<Proyecto> listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), areaId, personaId, null);
+//            for (Proyecto proveedor : listaProyectos) {
+//                hashProyectos.put(proveedor.getId(), proveedor);
+//            }
+//            bean.setListaProyectos(listaProyectos);
+//            bean.setHashProyectos(hashProyectos);
+//             HashMap<Integer, Persona> hashPersonas = new HashMap();
+//             
+//            List<Persona> listaPersonas;
+//            if (bean.isAccionAdicional1()) {
+//                listaPersonas = getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
+//            } else {
+//                listaPersonas = new ArrayList();
+//                listaPersonas.add(objPersona);
+//                listaPersonas.addAll(
+//                        getPersonaRemoto().consultarLista(
+//                                bean.getConexion().getEmpresa().getId(),
+//                                ((objArea == null) ? 0 : objArea.getId()),
+//                                null,
+//                                null
+//                        )
+//                );
+//                if (objAreaCargo != null) {
+//                    listaPersonas.addAll(
+//                            getPersonaRemoto().consultarLista(
+//                                    bean.getConexion().getEmpresa().getId(),
+//                                    objAreaCargo.getId(),
+//                                    null,
+//                                    null
+//                            )
+//                    );
+//                }
+//
+//            }
+//            for (Persona persona : listaPersonas) {
+//                hashPersonas.put(persona.getId(), persona);
+//            }
+//            bean.setListaPersonas(listaPersonas);
+//            bean.setHashPersonas(hashPersonas);
             Persona objPersona = bean.getConexion().getPersona();
             Area objArea = bean.getConexion().getArea();
             Area objAreaCargo = bean.getConexion().getAreaCargo();
+            //--------------------------------------
             //CARGAR PROYECTOS
             HashMap<Integer, Proyecto> hashProyectos = new HashMap();
-            Integer areaId = null;
-            Integer personaId = null;
-            if (!bean.isAccionAdicional1()) {
-                if (bean.getConexion().getAreaCargo() != null) {
-                    areaId = bean.getConexion().getAreaCargo().getId();
-                }
-                if (bean.getConexion().getPersona() == null) {
-                    personaId = 0;
-                } else {
-                    personaId = bean.getConexion().getPersona().getId();
-                }
+            List<Proyecto> listaProyectos;
+            if (objAreaCargo == null) {
+                listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), null, objPersona.getId(), null);
+            } else {
+                listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), objAreaCargo.getId(), objPersona.getId(), null);
             }
-            List<Proyecto> listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), areaId, personaId, null);
             for (Proyecto proveedor : listaProyectos) {
                 hashProyectos.put(proveedor.getId(), proveedor);
             }
             bean.setListaProyectos(listaProyectos);
             bean.setHashProyectos(hashProyectos);
-             HashMap<Integer, Persona> hashPersonas = new HashMap();
-             
+            //--------------------------------------
+            //CARGAR PERSONAS (Depende del permiso adicional 1)
+            //GENERAL --> Solo las personas de mi área
+            //ADICIONAL 1 --> Todas las personas
+            HashMap<Integer, Persona> hashPersonas = new HashMap();
             List<Persona> listaPersonas;
             if (bean.isAccionAdicional1()) {
                 listaPersonas = getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
@@ -422,7 +475,6 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                             )
                     );
                 }
-
             }
             for (Persona persona : listaPersonas) {
                 hashPersonas.put(persona.getId(), persona);
@@ -431,16 +483,6 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             bean.setHashPersonas(hashPersonas);
         } catch (Exception ex) {
 
-        }
-    }
-
-    @Override
-    public void consultarAgrupacionesPorProyecto(KanbanBean bean) {
-        try {
-            bean.setListaAgrupadores(getAgrupadorRemoto().consultarTodos(bean.getObjeto().getProyecto().getId(), null));
-
-        } catch (Exception e) {
-            bean.addError(e.getMessage());
         }
     }
     
