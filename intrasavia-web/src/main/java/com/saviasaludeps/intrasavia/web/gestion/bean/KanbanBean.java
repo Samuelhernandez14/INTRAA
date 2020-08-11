@@ -185,7 +185,6 @@ public class KanbanBean extends Url {
     }
 
     public void construirKanban() {
-        int index = 0;
         FacesContext fc = FacesContext.getCurrentInstance();
         Application application = fc.getApplication();
 
@@ -311,7 +310,9 @@ public class KanbanBean extends Url {
                 CommandButton btnEditar = new CommandButton();
                 btnEditar.setIcon("ui-icon-wrench");
                 btnEditar.setTitle("Gestionar");
+                //btnEditar.setRendered(isAccionAdicional2());                
                 btnEditar.setRendered(isAccionVer());
+
                 btnEditar.setStyleClass("kanban_boton_ver");
 
                 MethodExpression methodExpressionEditar = fc
@@ -320,10 +321,10 @@ public class KanbanBean extends Url {
                         .createMethodExpression(fc.getELContext(),
                                 "#{kanbanBean.gestionar(" + tarea.getId() + ")}", null,
                                 new Class[]{KanbanServicioIface.class});
-
+                
                 btnEditar.addActionListener(new MethodExpressionActionListener(
                         methodExpressionEditar));
-
+                
                 panel.getChildren().add(descripcion);
                 panel.getChildren().add(responsable);
                 panel.getChildren().add(proyecto);
@@ -333,8 +334,6 @@ public class KanbanBean extends Url {
                 panel.getChildren().add(fechaVencimiento);
                 panel.getChildren().add(btnVer);
                 panel.getChildren().add(btnEditar);
-
-                index++;
             }
         }
     }
@@ -362,7 +361,7 @@ public class KanbanBean extends Url {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_EDITAR);
         getKanbanServicio().Accion(this);
-        if (getObjeto().getProyecto() != null) {
+        if (getObjeto().getProyecto() != null && getHashProyectos() != null ) {
             getObjeto().setProyecto(getHashProyectos().get(getObjeto().getProyecto().getId()));
         }
         if (getObjeto().getPersona() != null) {
@@ -410,9 +409,6 @@ public class KanbanBean extends Url {
         } else {
             listaAgrupadores = getKanbanServicio().consultarAgrupadoresPorProyecto(this.getProyectoFiltro().getId());             
        }
-        super.setAccion(Url.ACCION_LISTAR);
-        getKanbanServicio().Accion(this);
-        construirKanban();
     }
 
     public void cargarAgrupadoresCrear() {
@@ -459,7 +455,7 @@ public class KanbanBean extends Url {
             }
         }
         RequestContext.getCurrentInstance().update("frmCrear:tablaAdjuntos");
-        RequestContext.getCurrentInstance().update("frmEditar:tablaAdjuntos");
+        RequestContext.getCurrentInstance().update("frmGestionar:tablaAdjuntos");
     }
 
     public void borrarAdjunto(int id) {
@@ -470,7 +466,7 @@ public class KanbanBean extends Url {
                 break;
             }
         }
-        RequestContext.getCurrentInstance().update("frmEditar:tablaAdjuntos");
+        RequestContext.getCurrentInstance().update("frmGestionar:tablaAdjuntos");
     }
 
     public void descargarAdjunto(Adjunto adj) {
@@ -535,9 +531,10 @@ public class KanbanBean extends Url {
             }
         }
         actividad.setIdInsertar(idInsertar);
+        actividad.setPersona(getConexion().getPersona());
+        auditoriaGuardar(actividad);
         listaActividades.add(actividad);
-        RequestContext.getCurrentInstance().update("frmCrear:tablaActividades");
-        RequestContext.getCurrentInstance().update("frmEditar:tablaActividades");
+        RequestContext.getCurrentInstance().update("frmGestionar:tablaActividades");
         RequestContext.getCurrentInstance().execute("PF('dialogoCrearActividad').hide()");
     }
 
@@ -550,7 +547,7 @@ public class KanbanBean extends Url {
             }
         }
         RequestContext.getCurrentInstance().update("frmCrear:tablaActividades");
-        RequestContext.getCurrentInstance().update("frmEditar:tablaActividades");
+        RequestContext.getCurrentInstance().update("frmGestionar:tablaActividades");
     }
 
     public void borrarActividad(int id) {
@@ -561,7 +558,7 @@ public class KanbanBean extends Url {
                 break;
             }
         }
-        RequestContext.getCurrentInstance().update("frmEditar:tablaActividades");
+        RequestContext.getCurrentInstance().update("frmGestionar:tablaActividades");
     }
 
     public void listarPorProyecto() {
@@ -689,22 +686,19 @@ public class KanbanBean extends Url {
     }
 
     public void refrescar() {
-        FacesContext.getCurrentInstance().getPartialViewContext().getRenderIds().add("frmKanban:kanban:kanbanTareas");
-        FacesContext context = FacesContext.getCurrentInstance();
-        Application application = context.getApplication();
-        ViewHandler viewHandler = application.getViewHandler();
-        UIViewRoot viewRoot = viewHandler.createView(context, context.getViewRoot().getViewId());
-        context.setViewRoot(viewRoot);
-        context.renderResponse();
-    }
-
-    public void refrescarKanban() {
         try {
-            RequestContext.getCurrentInstance().update("frmKanban:kanban:kanbanTareas");
+            super.setAccion(Url.ACCION_LISTAR);
+            getKanbanServicio().Accion(this);
+            construirKanban();
         } catch (Exception ex) {
             return;
         }
     }
+    
+    public void refrescarKanban() {
+        RequestContext.getCurrentInstance().update("frmKanban:kanban:kanbanTareas");
+    }
+
 
     public Persona getPersonaFiltro() {
         return personaFiltro;

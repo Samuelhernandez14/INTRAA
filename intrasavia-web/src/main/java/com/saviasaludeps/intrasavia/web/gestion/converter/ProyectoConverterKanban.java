@@ -26,10 +26,12 @@ public class ProyectoConverterKanban implements Converter {
             try {
                 Map<String, Object> viewMap = FacesContext.getCurrentInstance().getViewRoot().getViewMap();
                 KanbanBean service = (KanbanBean) viewMap.get("kanbanBean");
-                for (Proyecto objRec : service.getListaProyectos()) {
-                    if (Integer.parseInt(value) == objRec.getId()) {
-                        obj = objRec;
-                        break;
+                if (service.getListaProyectos()!=null) {
+                    for (Proyecto objRec : service.getListaProyectos()) {
+                        if (Integer.parseInt(value) == objRec.getId()) {
+                            obj = objRec;
+                            break;
+                        }
                     }
                 }
             } catch (NumberFormatException e) {
