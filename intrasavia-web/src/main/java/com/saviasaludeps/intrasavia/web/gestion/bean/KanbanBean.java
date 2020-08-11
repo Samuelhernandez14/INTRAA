@@ -110,7 +110,8 @@ public class KanbanBean extends Url {
                     construirKanban();
                     break;
                 case Url.ACCION_MODIFICAR:
-                    construirKanban();
+                    construirKanban
+        ();
                     break;
                 case Url.ACCION_BORRAR:
                     break;
