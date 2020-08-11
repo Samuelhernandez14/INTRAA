@@ -763,7 +763,7 @@
                                 </p:column>
                                 <p:column>   
                                     <p:calendar id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="yyyy-MM-dd"  maxdate="#{afiliadosBean.fechaActual}"
-                                                value="#{afiliadosBean.objeto.fechaNacimiento}" 
+                                                value="#{afiliadosBean.objeto.fechaNacimiento}" timeZone="America/Bogota"
                                                 yearRange="c-100:c" size="30" maxlength="10" required="true" requiredMessage="Fecha Nacimiento: Este campo es obligatorio." >
                                     </p:calendar>
                                 </p:column>
@@ -969,7 +969,7 @@
                                         </p:column>
                                         <p:column>   
                                             <p:calendar id="fechaNacimientoBDUA" label="Fecha Nacimiento BDUA" navigator="true" pattern="yyyy-MM-dd"  maxdate="#{afiliadosBean.fechaActual}"
-                                                        value="#{afiliadosBean.objetoTraslado.fechaNacimientoBdua}" 
+                                                        value="#{afiliadosBean.objetoTraslado.fechaNacimientoBdua}" timeZone="America/Bogota"
                                                         yearRange="c-100:c" size="30" maxlength="10" required="false" disabled="#{!afiliadosBean.objeto.registroBdua}" >
                                             </p:calendar>
                                         </p:column>
@@ -1369,7 +1369,7 @@
                                 </p:column>
                                 <p:column>   
                                     <p:calendar id="fechaNacimiento" label="Fecha Nacimiento" navigator="true" pattern="yyyy-MM-dd" maxdate="#{afiliadosBean.fechaActual}"
-                                                value="#{afiliadosBean.objeto.fechaNacimiento}" 
+                                                value="#{afiliadosBean.objeto.fechaNacimiento}" timeZone="America/Bogota"
                                                 yearRange="c-100:c" size="30" maxlength="10" required="true" requiredMessage="Fecha Nacimiento: Este campo es obligatorio." >
                                     </p:calendar>
                                 </p:column>
@@ -1561,7 +1561,7 @@
                                         </p:column>
                                         <p:column>   
                                             <p:calendar id="fechaNacimientoBDUA" label="Fecha Nacimiento BDUA" navigator="true" pattern="yyyy-MM-dd"  maxdate="#{afiliadosBean.fechaActual}"
-                                                        value="#{afiliadosBean.objetoTraslado.fechaNacimientoBdua}" 
+                                                        value="#{afiliadosBean.objetoTraslado.fechaNacimientoBdua}" timeZone="America/Bogota"
                                                         yearRange="c-100:c" size="30" maxlength="10" required="false" disabled="#{!afiliadosBean.objeto.registroBdua}" >
                                             </p:calendar>
                                         </p:column>
