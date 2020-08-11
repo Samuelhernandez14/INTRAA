@@ -426,7 +426,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             bean.setListaPersonas(listaPersonas);
             bean.setHashPersonas(hashPersonas);
         } catch (Exception ex) {
-
+            bean.addError(ex.getMessage());
         }
     }
     

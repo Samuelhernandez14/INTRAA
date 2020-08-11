@@ -27,13 +27,13 @@
                             <p:selectOneMenu id="agrupadorFiltro" label="Carpeta" value="#{kanbanBean.agrupadorFiltro}" converter="agrupadorConverterKanban" effect="fold" editable="fase" style="width: 15%;float: left;margin-left: 12px;margin-right: 12px;">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" />
                                 <f:selectItems value="#{kanbanBean.listaAgrupadores}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
-                                <p:ajax listener="#{kanbanBean.cargarAgrupadores}" oncomplete="remoteActualizarKanban()" />
+                                <p:ajax listener="#{kanbanBean.refrescar}" oncomplete="remoteActualizarKanban()" />
                             </p:selectOneMenu>
                             <p:outputLabel value="Asignado" style="float:left;padding-top:5px;"></p:outputLabel>
                             <p:selectOneMenu id="asignado" value="#{kanbanBean.personaFiltro}"  converter="personaConverterKanban" style="width: 15%;float: left;margin-left: 12px;margin-right: 12px;">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" />
                                 <f:selectItems value="#{kanbanBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}"/>
-                                <p:ajax listener="#{kanbanBean.cargarAgrupadores}" oncomplete="remoteActualizarKanban()" />
+                                <p:ajax listener="#{kanbanBean.refrescar}" oncomplete="remoteActualizarKanban()" />
 
                             </p:selectOneMenu>
                             <p:commandButton rendered="#{kanbanBean.accionCrear}" title="Crear" actionListener="#{kanbanBean.crear()}" icon="ui-icon-document" style="float:right;"/>
@@ -710,9 +710,9 @@
 
                                 </f:facet>
                             </p:toolbar>
-                            <p:dataTable id="tablaActividades" var="actividad" value="#{tareaBean.listaActividades}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron regsitros">
+                            <p:dataTable id="tablaActividades" var="actividad" value="#{kanbanBean.listaActividades}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron regsitros">
                                 <p:column headerText="Nombre">
-                                    <h:outputText value="#{kanbanBean.persona.nombreCompleto}" title="#{kanbanBean.persona.usuarioCrea}"/>
+                                    <h:outputText value="#{actividad.persona.nombreCompleto}" title="#{actividad.persona.usuarioCrea}"/>
                                 </p:column>
                                 <p:column headerText="Descripción">
                                     <h:outputText value="#{actividad.descripcion}"/>
