@@ -21,7 +21,6 @@ public interface KanbanServicioIface {
 
     List<Persona> consultarPersonasPorNombre(int empresaId, String nombre);
     
-    void consultarAgrupacionesPorProyecto(KanbanBean bean);  
     List<Agrupador> consultarAgrupadoresPorProyecto(Integer proyectoId);  
     
 
