@@ -381,6 +381,22 @@
                                 </p:column>
                             </p:row>
                             <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Fecha Retiro" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{afiliadosBean.objeto.fechaEgresoEps}" >
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                    </p:outputLabel>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Serial BDUA" />
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{afiliadosBean.objeto.serialBdua}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
                                 <p:column colspan="4">
                                     <b>Datos Afiliación</b>
                                     <hr color="#0F6ED3" size="3"/>
@@ -588,6 +604,11 @@
                                                 </p:column>
                                                 <p:column headerText="Apellidos">
                                                     <h:outputText value="#{objGrupoFamiliar.primerApellido} #{objGrupoFamiliar.segundoApellido}"/>
+                                                </p:column>
+                                                <p:column headerText="Fecha de Nacimiento">
+                                                    <h:outputText value="#{objGrupoFamiliar.fechaNacimiento}" >
+                                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                                    </h:outputText>
                                                 </p:column>
                                                 <p:column headerText="Parentesco Cotizante">
                                                     <h:outputText value="#{afiliadosBean.getParentescoCotizante(objGrupoFamiliar.parentescoCotizante)}"/>
@@ -1220,6 +1241,15 @@
                                 </p:column>
                                 <p:column>
                                     <p:selectBooleanCheckbox id="victima" value="#{afiliadosBean.objeto.victima}" itemLabel="Si"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Observación" for="observacion"/>
+                                </p:column>
+                                <p:column colspan="3">
+                                    <p:inputTextarea id="observacion" value="#{afiliadosBean.objeto.observacionNovedad}"  required="false" rows="5" maxlength="1024" style="width: 400px;">
+                                    </p:inputTextarea>
                                 </p:column>
                             </p:row>
                         </p:panelGrid>
@@ -1890,6 +1920,12 @@
                                                 yearRange="c-100:c" size="30" maxlength="10" required="false" >
                                     </p:calendar>
                                 </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Víctima" for="victima" />
+                                </p:column>
+                                <p:column>
+                                    <p:selectBooleanCheckbox id="victima" value="#{afiliadosBean.objeto.victima}" itemLabel="Si"/>
+                                </p:column>
                             </p:row>
                         </p:panelGrid>
                         <p:panelGrid id="panelEditar7" style="width:98%;margin:5px 5px">
@@ -2274,7 +2310,7 @@
                                                      effect="fold" editable="fase" style="width: 170px;" requiredMessage="Tipo Archivo: Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItem itemLabel="FUA - Novedades" itemValue="50" />
-                                        <f:selectItem itemLabel="FUA - Novedades con Soportes" itemValue="52" />
+                                        <f:selectItem itemLabel="FUA - Novedades con Soportes" itemValue="51" />
                                         <f:selectItem itemLabel="Documento de Identidad" itemValue="52" />
                                         <f:selectItem itemLabel="Carta de Deberes y Derechos FO-GA-15" itemValue="53" />
                                         <f:selectItem itemLabel="Certificado Sisbén" itemValue="54" />
@@ -2282,6 +2318,7 @@
                                         <f:selectItem itemLabel="Certificado de Defunción" itemValue="56" />
                                         <f:selectItem itemLabel="Certificado de Nacido Vivo" itemValue="57" />
                                         <f:selectItem itemLabel="Certificado de Discapacidad" itemValue="58" />
+                                        <f:selectItem itemLabel="FALLO DE TUTELA" itemValue="59" />
                                     </p:selectOneMenu>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">

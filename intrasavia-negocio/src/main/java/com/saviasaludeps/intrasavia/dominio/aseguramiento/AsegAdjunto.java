@@ -38,6 +38,7 @@ public class AsegAdjunto extends Auditoria {
     public static final int TIPO_CERTIFICADO_DEFUNCION = 56;
     public static final int TIPO_CERTIFICADO_NACIDO_VIVO = 57;
     public static final int TIPO_CERTIFICADO_DISCAPACIDAD = 58;
+    public static final int TIPO_CERTIFICADO_FALLO_DE_TUTELA = 59;
 
     private Integer id;
     private int tipoArchivo;
@@ -140,6 +141,9 @@ public class AsegAdjunto extends Auditoria {
             case TIPO_CERTIFICADO_DISCAPACIDAD:
                 str = "Certificado de Discapacidad";
                 break;
+            case TIPO_CERTIFICADO_FALLO_DE_TUTELA:
+            str = "FALLO DE TUTELA";
+            break;
             default:
                 str = "DESCONOCIDO";
                 break;
