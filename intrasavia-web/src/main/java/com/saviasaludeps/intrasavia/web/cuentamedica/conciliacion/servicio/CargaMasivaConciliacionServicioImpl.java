@@ -650,20 +650,16 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
         if (valorTotalPagadoEPS.compareTo(new BigDecimal("0.0")) > 0) {
             if (valorTotalPagadoEPS.compareTo(cmFactura.getValorPagadoEPS()) > 0) {
                 BigDecimal camparacion = valorTotalPagadoEPS.subtract(cmFactura.getValorPagadoEPS());
-                BigDecimal agrearIpsPorRegistro = camparacion.divide(new BigDecimal(numeroDetallesCalculados));
+                BigDecimal agrearIpsPorRegistro = camparacion.divide(new BigDecimal(numeroDetallesCalculados),5, RoundingMode.CEILING);
                 getMapAjuste().put(TIPO_AJUSTE_EPS, agrearIpsPorRegistro);
-                //valorTotalAceptadoIPS = valorTotalAceptadoIPS.add(camparacion);
-                //valorTotalPagadoEPS = cmFactura.getValorPagadoEPS();
             }
         }
 
         if (valorTotalAceptadoIPS.compareTo(new BigDecimal("0.0")) > 0) {
             if (valorTotalAceptadoIPS.compareTo(cmFactura.getValorAceptadoIPS()) > 0) {
                 BigDecimal camparacion = valorTotalAceptadoIPS.subtract(cmFactura.getValorAceptadoIPS());
-                BigDecimal agrearEpsPorRegistro = camparacion.divide(new BigDecimal(numeroDetallesCalculados));
+                BigDecimal agrearEpsPorRegistro = camparacion.divide(new BigDecimal(numeroDetallesCalculados),5, RoundingMode.CEILING);
                 getMapAjuste().put(TIPO_AJUSTE_IPS, agrearEpsPorRegistro);
-                //valorTotalPagadoEPS = valorTotalPagadoEPS.add(camparacion);
-                //valorTotalAceptadoIPS = cmFactura.getValorAceptadoIPS();
             }
         }
     }
@@ -735,33 +731,45 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
         respuestaDetalle.setPorcentajeAceptadoIps(porcentajeAceptadoIPS);
         respuestaDetalle.setPorcentajePagadoEps(porcentajePagadoEPS);
         
+         BigDecimal ajuste ;
+         BigDecimal valorAjuste = new BigDecimal("0.0");
         //se calcula porcentaje(ips,eps)  con base al valor pendiente de cada detalle
         if( porcentajePagadoEPS != null ){
             BigDecimal promedio = porcentajePagadoEPS.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
             respuestaDetalle.setValorPagadoEps(promedio.multiply(valorPendientePagoDetalle).setScale(4, RoundingMode.HALF_UP));
             
+            if( porcentajeAceptadoIPS != null ){
+              BigDecimal promedioIps = porcentajeAceptadoIPS.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
+              respuestaDetalle.setValorAceptadoIps( promedioIps.multiply(valorPendientePagoDetalle).setScale(4, RoundingMode.HALF_UP));
+            } 
+             
             if(!getMapAjuste().isEmpty()){
                 if (getMapAjuste().get(TIPO_AJUSTE_EPS) != null) {
-                    BigDecimal ajuste = respuestaDetalle.getValorPagadoEps().subtract(getMapAjuste().get(TIPO_AJUSTE_EPS));
+                    ajuste = respuestaDetalle.getValorPagadoEps().subtract(getMapAjuste().get(TIPO_AJUSTE_EPS));
                     respuestaDetalle.setValorPagadoEps(ajuste);
+                    valorAjuste = getMapAjuste().get(TIPO_AJUSTE_EPS);
                 }
                 if (getMapAjuste().get(TIPO_AJUSTE_IPS) != null) {
-                    BigDecimal ajuste = respuestaDetalle.getValorAceptadoIps().subtract(getMapAjuste().get(TIPO_AJUSTE_IPS));
-                    respuestaDetalle.setValorAceptadoIps(ajuste);
-                }   
+                    ajuste = respuestaDetalle.getValorPagadoEps().add(getMapAjuste().get(TIPO_AJUSTE_IPS));
+                    respuestaDetalle.setValorPagadoEps(ajuste);
+                    valorAjuste = getMapAjuste().get(TIPO_AJUSTE_IPS);
+                }  
             }  
         }
         if( porcentajeAceptadoIPS != null ){
             BigDecimal promedio = porcentajeAceptadoIPS.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
             respuestaDetalle.setValorAceptadoIps( promedio.multiply(valorPendientePagoDetalle).setScale(4, RoundingMode.HALF_UP));
+      
             if (!getMapAjuste().isEmpty()) {
                 if (getMapAjuste().get(TIPO_AJUSTE_EPS) != null) {
-                    BigDecimal ajuste = respuestaDetalle.getValorAceptadoIps().add(getMapAjuste().get(TIPO_AJUSTE_EPS));
+                    ajuste = respuestaDetalle.getValorAceptadoIps().add(getMapAjuste().get(TIPO_AJUSTE_EPS));
                     respuestaDetalle.setValorAceptadoIps(ajuste);
+                    valorAjuste = getMapAjuste().get(TIPO_AJUSTE_EPS);
                 }
                 if (getMapAjuste().get(TIPO_AJUSTE_IPS) != null) {
-                    BigDecimal ajuste = respuestaDetalle.getValorPagadoEps().add(getMapAjuste().get(TIPO_AJUSTE_IPS));
-                    respuestaDetalle.setValorPagadoEps(ajuste);
+                    ajuste = respuestaDetalle.getValorAceptadoIps().subtract(getMapAjuste().get(TIPO_AJUSTE_IPS));
+                    respuestaDetalle.setValorAceptadoIps(ajuste);
+                    valorAjuste = getMapAjuste().get(TIPO_AJUSTE_IPS);
                 }
             }
         }
@@ -774,6 +782,15 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
          //Valor pendiente = valor pendiente en detalle -  valor pagado(eps+ips)
          BigDecimal valorPendiente = valorPendientePagoDetalle.subtract(respuestaDetalle.getValorPagado())
                                      .setScale(4, RoundingMode.HALF_UP);
+         
+         
+         if(valorPendiente.compareTo( new BigDecimal("0.0") ) < 0){
+             BigDecimal deuda = valorPendiente.abs();
+             if(valorAjuste.compareTo(new BigDecimal("0.0")) > 0 &&  valorAjuste.compareTo(deuda) >= 0 ){
+                 valorPendiente = new BigDecimal("0.0");
+             }
+         }
+         
          //para distribucion de valores 50% con decimales impares se equilibra a cero
          if(valorPendiente.equals(new BigDecimal("-0.0001"))){
             valorPendiente = new BigDecimal(BigInteger.ZERO);
@@ -788,7 +805,26 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
             BigDecimal valorPendienteActual = detalle.getValorPendienteActual() == null ? 
                                               new BigDecimal("0") : detalle.getValorPendienteActual();
             BigDecimal nuevoPendientaActual = valorPendienteActual.subtract(respuestaDetalle.getValorPagado())
-                                             .setScale(4, RoundingMode.HALF_UP);
+                  .setScale(4, RoundingMode.HALF_UP);
+            
+            BigDecimal ajuste = new BigDecimal("0.0");
+            
+            if (!getMapAjuste().isEmpty()) {
+               if(getMapAjuste().get(TIPO_AJUSTE_EPS) != null){
+                  ajuste = getMapAjuste().get(TIPO_AJUSTE_EPS);
+               }
+               if (getMapAjuste().get(TIPO_AJUSTE_EPS) != null) {
+                  ajuste = getMapAjuste().get(TIPO_AJUSTE_EPS);
+               }
+            }
+
+            if (nuevoPendientaActual.compareTo(new BigDecimal("0.0")) < 0) {
+                BigDecimal deuda = nuevoPendientaActual.abs();
+                if (ajuste.compareTo(new BigDecimal("0.0")) > 0 && ajuste.compareTo(deuda) >= 0) {
+                    nuevoPendientaActual = new BigDecimal("0.0");
+                }
+            }
+            
             if(nuevoPendientaActual.equals(new BigDecimal("-0.0001"))){
               nuevoPendientaActual = new BigDecimal(BigInteger.ZERO);
             }
@@ -810,6 +846,10 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
         
         if( nuevoPendientaActual.compareTo(new BigDecimal("0.1")) <= 0 && 
             nuevoPendientaActual.compareTo(new BigDecimal("0.0001")) >= 0){
+            nuevoPendientaActual = new BigDecimal(BigInteger.ZERO);
+        }
+        if( nuevoPendientaActual.compareTo(new BigDecimal("0.1")) <= 0 && 
+            nuevoPendientaActual.compareTo(new BigDecimal("-0.0001")) >= 0){
             nuevoPendientaActual = new BigDecimal(BigInteger.ZERO);
         }
         
