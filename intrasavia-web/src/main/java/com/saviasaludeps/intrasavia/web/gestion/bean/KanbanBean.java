@@ -185,7 +185,6 @@ public class KanbanBean extends Url {
     }
 
     public void construirKanban() {
-        int index = 0;
         FacesContext fc = FacesContext.getCurrentInstance();
         Application application = fc.getApplication();
 
@@ -311,7 +310,9 @@ public class KanbanBean extends Url {
                 CommandButton btnEditar = new CommandButton();
                 btnEditar.setIcon("ui-icon-wrench");
                 btnEditar.setTitle("Gestionar");
+                //btnEditar.setRendered(isAccionAdicional2());                
                 btnEditar.setRendered(isAccionVer());
+
                 btnEditar.setStyleClass("kanban_boton_ver");
 
                 MethodExpression methodExpressionEditar = fc
@@ -320,10 +321,10 @@ public class KanbanBean extends Url {
                         .createMethodExpression(fc.getELContext(),
                                 "#{kanbanBean.gestionar(" + tarea.getId() + ")}", null,
                                 new Class[]{KanbanServicioIface.class});
-
+                
                 btnEditar.addActionListener(new MethodExpressionActionListener(
                         methodExpressionEditar));
-
+                
                 panel.getChildren().add(descripcion);
                 panel.getChildren().add(responsable);
                 panel.getChildren().add(proyecto);
@@ -333,8 +334,6 @@ public class KanbanBean extends Url {
                 panel.getChildren().add(fechaVencimiento);
                 panel.getChildren().add(btnVer);
                 panel.getChildren().add(btnEditar);
-
-                index++;
             }
         }
     }
@@ -362,7 +361,7 @@ public class KanbanBean extends Url {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_EDITAR);
         getKanbanServicio().Accion(this);
-        if (getObjeto().getProyecto() != null) {
+        if (getObjeto().getProyecto() != null && getHashProyectos() != null ) {
             getObjeto().setProyecto(getHashProyectos().get(getObjeto().getProyecto().getId()));
         }
         if (getObjeto().getPersona() != null) {
@@ -535,9 +534,11 @@ public class KanbanBean extends Url {
             }
         }
         actividad.setIdInsertar(idInsertar);
+        actividad.setPersona(getConexion().getPersona());
+        auditoriaGuardar(actividad);
         listaActividades.add(actividad);
-        RequestContext.getCurrentInstance().update("frmCrear:tablaActividades");
         RequestContext.getCurrentInstance().update("frmEditar:tablaActividades");
+        RequestContext.getCurrentInstance().update("frmGestionar:tablaActividades");
         RequestContext.getCurrentInstance().execute("PF('dialogoCrearActividad').hide()");
     }
 

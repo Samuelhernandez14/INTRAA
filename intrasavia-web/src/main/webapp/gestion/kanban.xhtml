@@ -704,15 +704,15 @@
                         <p:panel id="pActividades" header="Actividades" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:toolbar>
                                 <f:facet name="left" >
-                                    <p:commandButton title="Agregar Carpeta" actionListener="#{kanbanBean.adicionarActividad()}" icon="ui-icon-document" immediate="true"/>
+                                    <p:commandButton title="Agregar Actividad" actionListener="#{kanbanBean.adicionarActividad()}" icon="ui-icon-document" immediate="true"/>
                                 </f:facet>
                                 <f:facet name="right">
 
                                 </f:facet>
                             </p:toolbar>
-                            <p:dataTable id="tablaActividades" var="actividad" value="#{kanbanBean.listaActividades}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron regsitros">
+                            <p:dataTable id="tablaActividades" var="actividad" value="#{tareaBean.listaActividades}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron regsitros">
                                 <p:column headerText="Nombre">
-                                    <h:outputText value="#{actividad.persona.nombreCompleto}" title="#{actividad.persona.usuarioCrea}"/>
+                                    <h:outputText value="#{kanbanBean.persona.nombreCompleto}" title="#{kanbanBean.persona.usuarioCrea}"/>
                                 </p:column>
                                 <p:column headerText="Descripción">
                                     <h:outputText value="#{actividad.descripcion}"/>
@@ -748,6 +748,58 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
+            
+            <p:dialog header="Crear Actividad"  widgetVar="dialogoCrearActividad" appendTo="@(body)" modal="true" width="60%" dynamic="true">
+                <p:scrollPanel mode="native" style="height:205px">
+                    <h:form id="frmCrearActividad">
+                        <p:panelGrid id="panelCrearActividad" style="width:100%; margin:10px 0px;" >
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Fecha" for="fechaHora"/>
+                                </p:column>
+                                <p:column>
+                                    <p:calendar id="fechaHora" label="Fecha" navigator="true" pattern="yyyy-MM-dd"  value="#{kanbanBean.actividad.fechaHora}" size="7" maxlength="10" required="true" requiredMessage="Fecha : Este campo es obligatorio.">
+                                    </p:calendar>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Tiempo" for="tiempo"/>
+                                </p:column>
+                                <p:column>
+                                    <p:inputNumber id="tiempo" value="#{kanbanBean.actividad.tiempo}" minValue="1" maxValue="1440" decimalPlaces="0" maxlength="4"
+                                                   symbol="min" symbolPosition="s" emptyValue="sign" required="true">
+                                    </p:inputNumber>
+                                </p:column>
+                            </p:row>
+
+                            <p:row>                            
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Descripcion" for="descripcion"/>
+                                </p:column>
+                                <p:column colspan="3">
+                                    <p:inputTextarea id="descripcion" label="Descripción" value="#{kanbanBean.actividad.descripcion}" cols="100" maxlength="2048"/>
+                                </p:column>
+                            </p:row>
+                            
+                        </p:panelGrid>
+                        
+                        <p:panelGrid style="width:100%; margin:10px 0px;">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column colspan="4" style="text-align: center;">
+                                        <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                            <p:commandButton value="Guardar" type="button" onclick="guardarActividadRemote()" validateClient="true"/>
+                                            <p:remoteCommand name="guardarActividadRemote" action="#{kanbanBean.guardarActividad()}"  />
+                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrearActividad').hide()" immediate="true" style="margin-left: 5px;"/>                                           
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                        
+                    </h:form>
+                </p:scrollPanel> 
+            </p:dialog>
+            
         </center>
     </ui:define>
 </ui:composition>
