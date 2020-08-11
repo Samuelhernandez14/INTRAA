@@ -102,7 +102,9 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             if (!bean.isAccionAdicional1()) {
                 Persona objPersona = bean.getConexion().getUsuario().getPersona();
                 Area objAreaCargo = bean.getConexion().getAreaCargo();
+                Area objArea = bean.getConexion().getArea();
                 bean.getParamConsulta().setParametroConsulta1((objAreaCargo == null) ? 0 : objAreaCargo.getId());
+                bean.getParamConsulta().setParametroConsulta2((objPersona == null) ? 0 : objPersona.getId());
             }
             bean.getParamConsulta().setCantidadRegistros(getProyectoRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistros(getProyectoRemoto().consultarLista(bean.getParamConsulta()));
@@ -254,7 +256,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
         try {
 //            Usuario objUsuario = bean.getConexion().getUsuario();
             Persona objPersona = bean.getConexion().getPersona();
-//            Area objArea = bean.getConexion().getArea();
+            Area objArea = bean.getConexion().getArea();
             Area objAreaCargo = bean.getConexion().getAreaCargo();
             //--------------------------------------
             //CARGAR PERSONAS (Depende del permiso adicional 1)
@@ -287,7 +289,12 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             if (bean.isAccionAdicional1()) {//Todas las áreas
                 listaAreas = getAreaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
             } else {
-                listaAreas.add(getAreaRemoto().consultar((objAreaCargo == null) ? 0 : objAreaCargo.getId()));
+                if (objArea != null) {
+                    listaAreas.add(getAreaRemoto().consultar(objArea.getId()));
+                }
+                if (objAreaCargo != null) {
+                    listaAreas.add(getAreaRemoto().consultar(objAreaCargo.getId()));
+                }
             }
             for (Area area : listaAreas) {
                 hashAreas.put(area.getId(), area);
@@ -307,8 +314,8 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             //CARGAR CONTRATOS
             HashMap<Integer, Contrato> hashContratos = new HashMap();
             List<Contrato> listaContratos = getContratoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId());
-            for (Contrato area : listaContratos) {
-                hashContratos.put(area.getId(), area);
+            for (Contrato contrato : listaContratos) {
+                hashContratos.put(contrato.getId(), contrato);
             }
             bean.setListaContratos(listaContratos);
             bean.setHashContratos(hashContratos);

@@ -13,16 +13,15 @@ import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.web.gestion.servicio.KanbanServicioIface;
-import com.saviasaludeps.intrasavia.web.historico.servicio.AfiliadoServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_2;
-import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_BORRAR;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -73,7 +72,6 @@ public class KanbanBean extends Url {
     private HashMap<Integer, Proyecto> hashProyectos;
     private List<Persona> listaPersonas;
     private HashMap<Integer, Persona> hashPersonas;
-    private int tipoBusquedaAgrupacion;
     private Actividad actividad;
     private List<Actividad> listaActividades;
     private Adjunto adjunto;
@@ -138,7 +136,7 @@ public class KanbanBean extends Url {
         }
         getObjeto().setId(id);
         switch (event.getColumnIndex()) {
-            case Tarea.ESTADO_PENDIENTE: 
+            case Tarea.ESTADO_PENDIENTE:
                 getObjeto().setEstado(Tarea.ESTADO_PENDIENTE);
                 break;
             case Tarea.ESTADO_EN_PROCESO:
@@ -195,7 +193,6 @@ public class KanbanBean extends Url {
                 "org.primefaces.component.Dashboard",
                 "org.primefaces.component.DashboardRenderer");
         dashboard.setId("dashboard");
-        
 
         model = new DefaultDashboardModel();
         for (int i = 0; i < COLUMNAS; i++) {
@@ -226,21 +223,21 @@ public class KanbanBean extends Url {
 
                 DashboardColumn columna;
                 switch (tarea.getEstado()) {
-                    case Tarea.ESTADO_PENDIENTE: 
+                    case Tarea.ESTADO_PENDIENTE:
                         columna = model.getColumn(Tarea.ESTADO_PENDIENTE);
                         break;
-                    case Tarea.ESTADO_EN_PROCESO: 
+                    case Tarea.ESTADO_EN_PROCESO:
                         columna = model.getColumn(Tarea.ESTADO_EN_PROCESO);
                         break;
-                    case Tarea.ESTADO_SUSPENDIDO: 
+                    case Tarea.ESTADO_SUSPENDIDO:
                         columna = model.getColumn(Tarea.ESTADO_SUSPENDIDO);
                         panel.setCollapsed(false);
                         break;
-                    case Tarea.ESTADO_FINALIZADO: 
+                    case Tarea.ESTADO_FINALIZADO:
                         columna = model.getColumn(Tarea.ESTADO_FINALIZADO);
                         panel.setCollapsed(false);
                         break;
-                    case Tarea.ESTADO_CANCELADO:  
+                    case Tarea.ESTADO_CANCELADO:
                         columna = model.getColumn(Tarea.ESTADO_CANCELADO);
                         panel.setCollapsed(false);
                         break;
@@ -395,7 +392,7 @@ public class KanbanBean extends Url {
         }
         procesoFinal();
     }
-    
+
     public void modificarGestion() {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_MODIFICAR);
@@ -406,15 +403,19 @@ public class KanbanBean extends Url {
         procesoFinal();
     }
 
-    public void cargarAgrupaciones(int tipoBusqueda) throws InterruptedException {
-        this.setTipoBusquedaAgrupacion(tipoBusqueda);
-        getKanbanServicio().consultarAgrupacionesPorProyecto(this);
+    public void cargarAgrupadores() throws InterruptedException {
+        if (this.getProyectoFiltro() == null) {
+            listaAgrupadores = new ArrayList();
+            agrupadorFiltro = null;
+        } else {
+            listaAgrupadores = getKanbanServicio().consultarAgrupadoresPorProyecto(this.getProyectoFiltro().getId());             
+       }
         super.setAccion(Url.ACCION_LISTAR);
         getKanbanServicio().Accion(this);
         construirKanban();
     }
-    
-    public void cargarAgrupacionesCrear() {
+
+    public void cargarAgrupadoresCrear() {
         listaAgrupadores = getKanbanServicio().consultarAgrupadoresPorProyecto((objeto.getProyecto() == null) ? null : objeto.getProyecto().getId());
         hashAgrupadores = new HashMap();
         for (Agrupador agru : listaAgrupadores) {
@@ -427,7 +428,7 @@ public class KanbanBean extends Url {
         return this.listaPersonas;
     }
 
-   /*----------------------
+    /*----------------------
     --------ADJUNTOS--------
     ------------------------*/
     public void adicionarAdjunto(FileUploadEvent event) throws IOException {
@@ -460,7 +461,7 @@ public class KanbanBean extends Url {
         RequestContext.getCurrentInstance().update("frmCrear:tablaAdjuntos");
         RequestContext.getCurrentInstance().update("frmEditar:tablaAdjuntos");
     }
-    
+
     public void borrarAdjunto(int id) {
         for (int i = 0; i < listaAdjuntos.size(); i++) {
             Adjunto adj = listaAdjuntos.get(i);
@@ -591,18 +592,6 @@ public class KanbanBean extends Url {
         this.registros = registros;
     }
 
-    public boolean isAccionVer() {
-        return getModulo().getPrivilegios().contains(String.valueOf(ACCION_VER));
-    }
-
-    public int getTipoBusquedaAgrupacion() {
-        return tipoBusquedaAgrupacion;
-    }
-
-    public void setTipoBusquedaAgrupacion(int tipoBusquedaAgrupacion) {
-        this.tipoBusquedaAgrupacion = tipoBusquedaAgrupacion;
-    }
-
     public Tarea getObjeto() {
         return objeto;
     }
@@ -690,7 +679,7 @@ public class KanbanBean extends Url {
     public void setListaAdjuntos(List<Adjunto> listaAdjuntos) {
         this.listaAdjuntos = listaAdjuntos;
     }
-    
+
     public boolean isAccionAdicional1() {
         return getModulo().getPrivilegios().contains(String.valueOf(ACCION_ADICIONAL_1));
     }
@@ -708,7 +697,7 @@ public class KanbanBean extends Url {
         context.setViewRoot(viewRoot);
         context.renderResponse();
     }
-    
+
     public void refrescarKanban() {
         try {
             RequestContext.getCurrentInstance().update("frmKanban:kanban:kanbanTareas");
@@ -716,7 +705,7 @@ public class KanbanBean extends Url {
             return;
         }
     }
-    
+
     public Persona getPersonaFiltro() {
         return personaFiltro;
     }
@@ -741,5 +730,4 @@ public class KanbanBean extends Url {
         this.proyectoFiltro = proyectoFiltro;
     }
 
-    
 }

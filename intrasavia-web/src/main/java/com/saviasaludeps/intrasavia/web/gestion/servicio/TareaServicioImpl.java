@@ -174,7 +174,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             tarea.setListaActividades(actividadesOriginales);
             bean.setListaActividades(actividadesNuevos);
             //Adjuntos
-            List<Adjunto> listaAdjuntos = getTareaRemoto().consultarAdjuntos(tarea.getId());            
+            List<Adjunto> listaAdjuntos = getTareaRemoto().consultarAdjuntos(tarea.getId());
             List<Adjunto> adjuntosOriginales = new ArrayList();
             List<Adjunto> adjuntosNuevos = new ArrayList();
             for (Adjunto adjunto : listaAdjuntos) {
@@ -283,7 +283,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void gestionar(TareaBean bean) {
         try {
             Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
@@ -297,7 +297,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             tarea.setListaActividades(listaActividades);
             //ADJUNTOS
             //Adjuntos
-            List<Adjunto> listaAdjuntos = getTareaRemoto().consultarAdjuntos(tarea.getId());            
+            List<Adjunto> listaAdjuntos = getTareaRemoto().consultarAdjuntos(tarea.getId());
             List<Adjunto> adjuntosOriginales = new ArrayList();
             List<Adjunto> adjuntosNuevos = new ArrayList();
             for (Adjunto adjunto : listaAdjuntos) {
@@ -311,7 +311,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void modificarGestion(TareaBean bean) {
         try {
             SimpleDateFormat sdf = new SimpleDateFormat("YYYY-MM-dd HH:mm:ss");
@@ -438,7 +438,12 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             //--------------------------------------
             //CARGAR PROYECTOS
             HashMap<Integer, Proyecto> hashProyectos = new HashMap();
-            List<Proyecto> listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), objArea.getId(), null, null);
+            List<Proyecto> listaProyectos;
+            if (objAreaCargo == null) {
+                listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), null, objPersona.getId(), null);
+            } else {
+                listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), objAreaCargo.getId(), objPersona.getId(), null);
+            }
             for (Proyecto proveedor : listaProyectos) {
                 hashProyectos.put(proveedor.getId(), proveedor);
             }
@@ -496,7 +501,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
         }
         return listaAgrupadores;
     }
-    
+
     private boolean crearArchivo(Adjunto adjunto) {
         boolean guardado = false;
         OutputStream destino = null;

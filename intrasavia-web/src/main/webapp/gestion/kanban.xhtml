@@ -20,20 +20,20 @@
                             <p:selectOneMenu id="proyecto" label="Proyecto" value="#{kanbanBean.proyectoFiltro}" converter="proyectoConverterKanban" effect="fold" editable="fase" style="width: 15%;float: left;margin-left: 12px;margin-right: 12px;">                              
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{kanbanBean.listaProyectos}"  var="proyecto" itemValue="#{proyecto}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
-                                <p:ajax event="change" listener="#{kanbanBean.cargarAgrupaciones(1)}" update="agrupadorFiltro" oncomplete="remoteActualizarKanban()" />
+                                <p:ajax event="change" listener="#{kanbanBean.cargarAgrupadores}" update="agrupadorFiltro" oncomplete="remoteActualizarKanban()" />
 
                             </p:selectOneMenu>
                             <p:outputLabel value="Carpeta"  style="float:left;padding-top:5px;"></p:outputLabel>
                             <p:selectOneMenu id="agrupadorFiltro" label="Carpeta" value="#{kanbanBean.agrupadorFiltro}" converter="agrupadorConverterKanban" effect="fold" editable="fase" style="width: 15%;float: left;margin-left: 12px;margin-right: 12px;">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" />
                                 <f:selectItems value="#{kanbanBean.listaAgrupadores}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
-                                <p:ajax listener="#{kanbanBean.cargarAgrupaciones(1)}" oncomplete="remoteActualizarKanban()" />
+                                <p:ajax listener="#{kanbanBean.cargarAgrupadores}" oncomplete="remoteActualizarKanban()" />
                             </p:selectOneMenu>
                             <p:outputLabel value="Asignado" style="float:left;padding-top:5px;"></p:outputLabel>
                             <p:selectOneMenu id="asignado" value="#{kanbanBean.personaFiltro}"  converter="personaConverterKanban" style="width: 15%;float: left;margin-left: 12px;margin-right: 12px;">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" />
                                 <f:selectItems value="#{kanbanBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}"/>
-                                <p:ajax listener="#{kanbanBean.cargarAgrupaciones(1)}" oncomplete="remoteActualizarKanban()" />
+                                <p:ajax listener="#{kanbanBean.cargarAgrupadores}" oncomplete="remoteActualizarKanban()" />
 
                             </p:selectOneMenu>
                             <p:commandButton rendered="#{kanbanBean.accionCrear}" title="Crear" actionListener="#{kanbanBean.crear()}" icon="ui-icon-document" style="float:right;"/>
@@ -299,7 +299,7 @@
                                             <p:selectOneMenu id="proyecto" label="Proyecto" value="#{kanbanBean.objeto.proyecto}" converter="proyectoConverterKanban" effect="fold" editable="fase" required="true">  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{kanbanBean.listaProyectos}" var="proyecto" itemValue="#{proyecto}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
-                                            <p:ajax listener="#{kanbanBean.cargarAgrupacionesCrear}" 
+                                            <p:ajax listener="#{kanbanBean.cargarAgrupadoresCrear}" 
                                                     update="proyectoAvance,proyectoAreaNombre,proyectoPersonaNombre,proyectoDescripcion,proyectoFechaInicio,proyectoFechaFin,agrupadorCreacion" />
                                         </p:selectOneMenu>
                                     </p:column>                                    

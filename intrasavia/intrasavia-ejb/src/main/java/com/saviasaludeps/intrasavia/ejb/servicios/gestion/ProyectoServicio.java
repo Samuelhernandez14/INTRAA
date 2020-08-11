@@ -46,8 +46,23 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
         try {
             String strQuery = "SELECT COUNT(p) FROM GpProyectos p "
                     + "WHERE p.empresasId.id = :empresa_id ";
-            if (paramConsulta.getParametroConsulta1() != null) {
-                strQuery += "AND p.areasId.id = " + paramConsulta.getParametroConsulta1() + " ";
+            if (paramConsulta.getParametroConsulta1() != null
+                    || paramConsulta.getParametroConsulta2() != null) {
+                String where = "";
+                if (paramConsulta.getParametroConsulta1() != null) {
+                    where += "AND ( ";
+                    where += "p.areasId.id = " + paramConsulta.getParametroConsulta1() + " ";
+                }
+                if (paramConsulta.getParametroConsulta2() != null) {
+                    if (where.equals("")) {
+                        where += "AND ( ";
+                    } else {
+                        where += "OR ";
+                    }
+                    where += "p.personasId.id = " + paramConsulta.getParametroConsulta2() + " ";
+                }
+                where += ") ";
+                strQuery += where;
             }
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -89,8 +104,23 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
         try {
             String strQuery = "FROM GpProyectos p "
                     + "WHERE p.empresasId.id = :empresa_id ";
-            if (paramConsulta.getParametroConsulta1() != null) {
-                strQuery += "AND p.areasId.id = " + paramConsulta.getParametroConsulta1() + " ";
+            if (paramConsulta.getParametroConsulta1() != null
+                    || paramConsulta.getParametroConsulta2() != null) {
+                String where = "";
+                if (paramConsulta.getParametroConsulta1() != null) {
+                        where += "AND ( ";
+                    where += "p.areasId.id = " + paramConsulta.getParametroConsulta1() + " ";
+                }
+                if (paramConsulta.getParametroConsulta2() != null) {
+                    if (where.equals("")) {
+                        where += "AND ( ";
+                    } else {
+                        where += "OR ";
+                    }
+                    where += "p.personasId.id = " + paramConsulta.getParametroConsulta2() + " ";
+                }
+                where += ") ";
+                strQuery += where;
             }
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -144,8 +174,23 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
         try {
             String strQuery = "FROM GpProyectos p "
                     + "WHERE p.empresasId.id = :empresa_id ";
-            if (paramConsulta.getParametroConsulta1() != null) {
-                strQuery += "AND p.areasId.id = " + paramConsulta.getParametroConsulta1() + " ";
+            if (paramConsulta.getParametroConsulta1() != null
+                    || paramConsulta.getParametroConsulta2() != null) {
+                String where = "";
+                if (paramConsulta.getParametroConsulta1() != null) {
+                        where += "AND ( ";
+                    where += "p.areasId.id = " + paramConsulta.getParametroConsulta1() + " ";
+                }
+                if (paramConsulta.getParametroConsulta2() != null) {
+                    if (where.equals("")) {
+                        where += "AND ( ";
+                    } else {
+                        where += "OR ";
+                    }
+                    where += "p.personasId.id = " + paramConsulta.getParametroConsulta2() + " ";
+                }
+                where += ") ";
+                strQuery += where;
             }
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
