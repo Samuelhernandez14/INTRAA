@@ -122,6 +122,8 @@ public class ReportesServicioImpl extends AccionesBO implements ReportesServicio
             ReporteHilo reporteHilo;
             String ruta;
             ruta = propiedades.get(PropApl.RUTA_ASEGURAMIENTO_REPORTES);
+            //validarFechasValidas
+            mostrarMensajeErrorPantalla(bean, validarFechasValidas(bean));
             //validamos que no exista un reporte del mismo tipo en Proceso
             mostrarMensajeErrorPantalla(bean,validarReporteProceso(bean));
             if (bean.getObjeto().getTipo() != ReportesBean.TIPO_ARCHIVO_NOVEDADES_ASEGURAMIENTO) {
