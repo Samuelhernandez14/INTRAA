@@ -388,7 +388,7 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                     
                     if (esVerificableSuma) {
                         valorEpsSumaIps = valorEpsSumaIps.add(valorPagadoEpsTemp).
-                                add(valorPagadoIpsTemp).setScale(2, RoundingMode.HALF_UP);
+                                add(valorPagadoIpsTemp);
                         if (valorEpsSumaIps.compareTo(pendienteActualTemp) > 0) {
                             builderErrorPorFactura.append(" - Se presenta un error de datos, la suma de EPS e IPS supera el valor pendiente ");
                             builderErrorPorFactura.append(pendienteActualTemp);
