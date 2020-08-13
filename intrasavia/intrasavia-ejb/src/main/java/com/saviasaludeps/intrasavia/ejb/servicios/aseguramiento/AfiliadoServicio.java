@@ -85,7 +85,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                             strQuery += "AND p.fechaNacimiento = '" + (String) e.getValue() + "' ";
                             break;
                         case "afiliacionUbicacion.nombre":
-                            strQuery += "AND UPPER(p.afiliacionUbicacionesId.nombre) LIKE UPPER('%" + (String) e.getValue() + "%') ";
+                            strQuery += "AND p.afiliacionUbicacionesId.nombre LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "nivelSisben":
                             strQuery += "AND p.nivelSisben LIKE '%" + (String) e.getValue() + "%' ";
@@ -103,7 +103,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                             strQuery += "AND p.modeloLiquidacion LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "primariaPrestadorSede.nombreSede":
-                            strQuery += "AND UPPER(p.primariaCntPrestadorSedesId.nombreSede) LIKE  UPPER('%" + (String) e.getValue() + "%') ";
+                            strQuery += "AND p.primariaCntPrestadorSedesId.nombreSede LIKE  '%" + (String) e.getValue() + "%' ";
                             break;
                     }
                 }
@@ -165,7 +165,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                             strQuery += "AND p.fechaNacimiento = '" + (String) e.getValue() + "' ";
                             break;
                         case "afiliacionUbicacion.nombre":
-                            strQuery += "AND UPPER(p.afiliacionUbicacionesId.nombre) LIKE UPPER('%" + (String) e.getValue() + "%') ";
+                            strQuery += "AND p.afiliacionUbicacionesId.nombre LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "nivelSisben":
                             strQuery += "AND p.nivelSisben LIKE '%" + (String) e.getValue() + "%' ";
@@ -183,7 +183,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                             strQuery += "AND p.modeloLiquidacion LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "primariaPrestadorSede.nombreSede":
-                            strQuery += "AND UPPER(p.primariaCntPrestadorSedesId.nombreSede) LIKE  UPPER('%" + (String) e.getValue() + "%') ";
+                            strQuery += "AND p.primariaCntPrestadorSedesId.nombreSede LIKE  '%" + (String) e.getValue() + "%' ";
                             break;
                     }
                 }
@@ -648,8 +648,8 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         try {
             String strQuery = "FROM AsegAfiliados p "
                     + " WHERE p.fechaNacimiento = '" + sdf.format(fechaNacimiento) + "' "
-                    + " AND UPPER(p.primerApellido) = UPPER('" + primerApellido + "') "
-                    + " AND UPPER(p.primerNombre) = UPPER('" + primerNombre + "') ";
+                    + " AND p.primerApellido = '" + primerApellido + "' "
+                    + " AND p.primerNombre = '" + primerNombre + "' ";
             AsegAfiliados obj = (AsegAfiliados) getEntityManager().createQuery(strQuery).getSingleResult();
             afiliadoResult = castEntidadNegocioCorto(obj);
         } catch (NoResultException e) {
@@ -1121,10 +1121,10 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         try {
             String strQuery = "FROM AsegAfiliados p "
                     + " WHERE p.fechaNacimiento = '" + sdf.format(fechaNacimiento) + "' "
-                    + " AND UPPER(p.primerApellido) = UPPER('" + primerApellido + "') "
-                    + " AND UPPER(p.segundoApellido) = UPPER('" + segundoApellido + "') "
-                    + " AND UPPER(p.primerNombre) = UPPER('" + primerNombre + "') "
-                    + " AND UPPER(p.segundoNombre) = UPPER('" + segundoNombre + "') ";
+                    + " AND p.primerApellido = '" + primerApellido + "' "
+                    + " AND p.segundoApellido = '" + segundoApellido + "' "
+                    + " AND p.primerNombre = '" + primerNombre + "' "
+                    + " AND p.segundoNombre = '" + segundoNombre + "' ";
             AsegAfiliados obj = (AsegAfiliados) getEntityManager().createQuery(strQuery).getSingleResult();
             afiliadoResult = castEntidadNegocioCorto(obj);
         } catch (NoResultException e) {
@@ -1144,10 +1144,10 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         try {
             String strQuery = "FROM AsegAfiliados p "
                     + " WHERE p.fechaNacimiento = '" + sdf.format(fechaNacimiento) + "' "
-                    + " AND UPPER(p.primerApellido) = UPPER('" + primerApellido + "') "
-                    + " AND UPPER(p.segundoApellido) = UPPER('" + segundoApellido + "') "
-                    + " AND UPPER(p.primerNombre) = UPPER('" + primerNombre + "') "
-                    + " AND UPPER(p.segundoNombre) = UPPER('" + segundoNombre + "') "
+                    + " AND p.primerApellido = '" + primerApellido + "' "
+                    + " AND p.segundoApellido = '" + segundoApellido + "' "
+                    + " AND p.primerNombre = '" + primerNombre + "' "
+                    + " AND p.segundoNombre = '" + segundoNombre + "' "
                     + " AND p.maeTipoDocumentoId = " + codigoDocumento + " "
                     + " AND p.numeroDocumento = '" + numeroDocumento + "' ";
             AsegAfiliados obj = (AsegAfiliados) getEntityManager().createQuery(strQuery).getSingleResult();

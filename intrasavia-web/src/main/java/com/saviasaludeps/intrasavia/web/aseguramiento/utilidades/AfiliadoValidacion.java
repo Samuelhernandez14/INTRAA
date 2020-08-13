@@ -11,6 +11,7 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslado;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
 import com.saviasaludeps.intrasavia.web.aseguramiento.bean.AfiliadosBean;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
+import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -148,7 +149,7 @@ public class AfiliadoValidacion {
         addError(validarRangoTelefonoMovil(objeto));
     }
 
-    public void validarEdicion(AsegAfiliado objeto, AsegAfiliado objetoAnterior, int tipoValidacion) {
+    public void validarEdicion(AsegAfiliado objeto, AsegAfiliado objetoAnterior, int tipoValidacion, char accionAdicional) {
         errores = new ArrayList();
         
         if (tipoValidacion == TIPO_VALIDACION_APLICACION_WEB) {
@@ -177,7 +178,7 @@ public class AfiliadoValidacion {
         addError(validarRegimenEstadoAfiliacion(objeto));
         addError(validarCategoriaIBC(objeto));
         addError(validarCambioRegimenAfiliado(objeto, objetoAnterior));
-        addError(validarCambioEstadoAfiliado(objeto, objetoAnterior));
+        addError(validarCambioEstadoAfiliado(objeto, objetoAnterior,accionAdicional));
         addError(validarDiscapacidadTemporal(objeto));
         addError(validarEmailCorrecto(objeto));
         addError(validarMunicipioAfiliacion(objeto));
@@ -673,8 +674,16 @@ public class AfiliadoValidacion {
      * @param objeto
      * @return
      */
-    private String validarCambioEstadoAfiliado(AsegAfiliado objeto, AsegAfiliado objetoAnterior) {
+    private String validarCambioEstadoAfiliado(AsegAfiliado objeto, AsegAfiliado objetoAnterior, char accionAdicional) {
         String mensaje = "";
+        // 2020-08-13 jyperez Se incluye el campo AccionAdicional para validar el rol "Rol Analista"
+        // se validará que si el cambio de estado es Retiro y la accion Adicional es la 5 (Rol Analista) se omitirá la validación de cambio de estado
+        if (objeto.getMaeEstadoAfiliacion() != objetoAnterior.getMaeEstadoAfiliacion()
+                && accionAdicional == Url.ACCION_ADICIONAL_5 
+                && hashEstadosAfiliacion.get(objeto.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_RETIRADO)) {
+            return mensaje;
+        }
+        
         if (objeto.getMaeEstadoAfiliacion() != objetoAnterior.getMaeEstadoAfiliacion()
                 && objeto.getFechaNovedad() != null
                 && objeto.getMaeCausaNovedad() != 0) {
