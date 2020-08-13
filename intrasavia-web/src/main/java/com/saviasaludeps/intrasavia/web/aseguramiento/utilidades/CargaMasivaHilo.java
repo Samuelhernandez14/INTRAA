@@ -311,6 +311,7 @@ public class CargaMasivaHilo extends Thread {
         int exitosos = 0;
         int fallidos = 0;
         AsegDetalleCarga detalleCarga = null;
+        char accionAdicional = 0;// Se inicializa en 0 que es un valor que no esta entre los que se definen para acciones adicionales
         // Obtener registros de afiliado del archivo de AsegCarga
         obtenerListaCargaNovedades();
         
@@ -326,7 +327,8 @@ public class CargaMasivaHilo extends Thread {
                         throw new Exception("Error consultando el afiliado a editar.");
                     }
                     //ejecutamos validaciones de negocio
-                    validacion.validarEdicion(objeto,objetoAnterior, AfiliadoValidacion.TIPO_VALIDACION_CARGA_MASIVA);
+                    //2020-08-13 se adiciona campo de accion adicional, necesario para validaciones con permisos de usuario. Por el momento enviaremos 0
+                    validacion.validarEdicion(objeto,objetoAnterior, AfiliadoValidacion.TIPO_VALIDACION_CARGA_MASIVA,accionAdicional);
                     if (validacion.isError()) {
                         throw new Exception(validacion.getErroresStr());
                     }

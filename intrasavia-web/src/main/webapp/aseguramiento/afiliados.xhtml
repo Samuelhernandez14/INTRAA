@@ -1460,7 +1460,7 @@
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Parentesco" for="parentesco" />
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column>
                                     <p:selectOneMenu id="parentesco" label="Parentesco" required="#{!afiliadosBean.beneficiario}" value="#{afiliadosBean.objeto.parentescoCotizante}" disabled="#{afiliadosBean.beneficiario}"
                                                      effect="fold" editable="fase" style="width: 170px;" >
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
@@ -1472,6 +1472,17 @@
                                         <f:selectItem itemLabel="Padres que dependan económicamente de alguno de los cónyuges o compañero(a) permanente del cotizante, cuando ambos cotizan, cabeza de familia" itemValue="7" />
                                         <f:selectItem itemLabel="Afiliado adicional" itemValue="8" />
                                         <f:selectItem itemLabel="Hijos del cotizante o del compañero(a) permanente, de cualquier edad si tienen incapacidad permanente y depende económicamente del cotizante, cabeza de familia" itemValue="9" />
+                                    </p:selectOneMenu>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Modelo Liquidación" for="modeloLiquidacion" />
+                                </p:column>
+                                <p:column>
+                                    <p:selectOneMenu id="modeloLiquidacion" label="Modelo Liquidación" required="true" value="#{afiliadosBean.objeto.modeloLiquidacion}" disabled="#{!afiliadosBean.accionAdicional5}"
+                                                     effect="fold" editable="fase" style="width: 170px;" requiredMessage="Modelo Liquidación : Este campo es obligatorio.">
+                                        <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItem itemLabel="CAPITA" itemValue="0" />
+                                        <f:selectItem itemLabel="EVENTO" itemValue="1" />
                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>
