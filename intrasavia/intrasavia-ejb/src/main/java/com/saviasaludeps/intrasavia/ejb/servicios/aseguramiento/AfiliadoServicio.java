@@ -764,6 +764,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         AsegAfiliado obj = new AsegAfiliado();
         obj.setId(per.getId());
         obj.setIdAfiliado(per.getIdAfiliado());//Contrato
+        obj.setSerialBdua(per.getSerialBdua());
         obj.setPrimerNombre(per.getPrimerNombre());
         obj.setSegundoNombre(per.getSegundoNombre());
         obj.setPrimerApellido(per.getPrimerApellido());
