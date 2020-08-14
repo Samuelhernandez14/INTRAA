@@ -1288,7 +1288,6 @@ public final class CmFacturaGlosaBean extends Url {
     }
     
     public void registrarObservacion(){ 
-        System.out.println("registrarObservacion()" +getDetalleEditadoActual().getCodigoServicio()); 
        setDetalleEditadoActual(new CmDetalle());
        RequestContext.getCurrentInstance().reset("frmObservacionDetalle");
        RequestContext.getCurrentInstance().update("frmObservacionDetalle");
