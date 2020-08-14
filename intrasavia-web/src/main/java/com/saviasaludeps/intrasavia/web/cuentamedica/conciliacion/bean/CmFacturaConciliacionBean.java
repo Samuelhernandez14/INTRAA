@@ -119,6 +119,8 @@ public final class CmFacturaConciliacionBean extends Url {
     private ReporteConciliacion reporteConciliacionMasiva;
     private List<ReporteConciliacion> listaReporteConsiliacionMasiva;
     
+    CmDetalle detalleEditadoActual;
+    
     public CmFacturaConciliacionBean() {
         this.objeto = new CmFactura();
         Modulo mod = super.validarModulo(Modulo.ID_FACTURA_CONCILIACIONES);
@@ -445,7 +447,16 @@ public final class CmFacturaConciliacionBean extends Url {
         this.paramConsultaUtilitario = paramConsultaUtilitario;
     }
     
-    
+    public CmDetalle getDetalleEditadoActual() {
+        if(detalleEditadoActual == null){
+            detalleEditadoActual = new CmDetalle();
+        }
+        return detalleEditadoActual;
+    }
+
+    public void setDetalleEditadoActual(CmDetalle detalleEditadoActual) {
+        this.detalleEditadoActual = detalleEditadoActual;
+    }
 
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
@@ -888,6 +899,10 @@ public final class CmFacturaConciliacionBean extends Url {
         RequestContext.getCurrentInstance().reset("frmObservacion");
         RequestContext.getCurrentInstance().update("frmObservacion");
         RequestContext.getCurrentInstance().execute("PF('dlgMsg').show();");
+    }
+    
+    public void actualizarPanelMostrarMensaje( ) {
+        RequestContext.getCurrentInstance().update("frmObservacion");
     }
     
     public void cerrarVentanaConciliacionMasiva(){
@@ -1995,5 +2010,16 @@ public final class CmFacturaConciliacionBean extends Url {
             }
         }
         
+    }
+    
+    public void actualizarPanelObservacion(){
+      RequestContext.getCurrentInstance().update("frmObservacionDetalle");
+    }
+    
+    public void registrarObservacion(){ 
+       setDetalleEditadoActual(new CmDetalle());
+       RequestContext.getCurrentInstance().reset("frmObservacionDetalle");
+       RequestContext.getCurrentInstance().update("frmObservacionDetalle");
+       RequestContext.getCurrentInstance().execute("PF('dlgObservacionDetalle').hide()");
     }
 }
