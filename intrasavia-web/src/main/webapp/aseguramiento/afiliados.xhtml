@@ -74,6 +74,15 @@
                         </f:facet>
                         <h:outputText value="#{obj.idAfiliado} " title="#{obj.idAfiliado}"/>
                     </p:column>
+                    <p:column headerText="BDUA" sortBy="#{obj.serialBdua}" filterBy="#{obj.serialBdua}">
+                        <f:facet name="filter">
+                            <p:inputText label="BDUA" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.serialBdua} " title="#{obj.serialBdua}"/>
+                    </p:column>
                     <p:column headerText="Tipo Documento" filterBy="#{obj.maeTipoDocumento}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
