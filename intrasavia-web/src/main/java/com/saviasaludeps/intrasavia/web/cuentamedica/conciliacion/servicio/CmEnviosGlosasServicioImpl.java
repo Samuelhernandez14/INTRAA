@@ -25,6 +25,7 @@ import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincroni
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.SincronizacionNotificacionFactura;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.servicio.NotificacionFacturaServicio;
 import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
@@ -191,17 +192,22 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
                     valor_documento = BigDecimal.ZERO;
 
                     for (CmGlosaRespuestaDetalle cmGlosaRespuestaDetalle : cmGlosaRespuesta.getListaGlosaRespuestaDetalle()) {
-                        for (CmConceptoContable cmConceptoContable : cmGlosaRespuestaDetalle.getCmDetalle().getCmConceptoContableList()) {
-                            cmSincronizacionDetalle = new CmSincronizacionDetalle();
-                            valor_operacion = BigDecimal.ZERO;
-                            cmSincronizacionDetalle.setConsecutivo("0");
-                            cmSincronizacionDetalle.setCodigoMunicipio(cmConceptoContable.getCodigoMunicipio());
-                            cmSincronizacionDetalle.setConceptoContable("" + cmConceptoContable.getIdConcepto());
-                            valor_operacion = cmGlosaRespuestaDetalle.getValorPagadoEps().multiply(cmConceptoContable.getPorcentaje()).divide(BigDecimal.valueOf(100D));
-                            valor_documento = valor_documento.add(valor_operacion);
-                            cmSincronizacionDetalle.setValorOperacion(valor_operacion);
-                            url.auditoriaGuardar(cmSincronizacionDetalle);
-                            listSincronizacionDetalle.add(cmSincronizacionDetalle);
+                       // si existe valor de detalle en eps se agrega a la sincronizacion.
+                        if( cmGlosaRespuestaDetalle.getValorPagadoEps() != null && 
+                           cmGlosaRespuestaDetalle.getValorPagadoEps().compareTo(new BigDecimal(BigInteger.ZERO)) > 0) {
+
+                            for (CmConceptoContable cmConceptoContable : cmGlosaRespuestaDetalle.getCmDetalle().getCmConceptoContableList()) {
+                                cmSincronizacionDetalle = new CmSincronizacionDetalle();
+                                valor_operacion = BigDecimal.ZERO;
+                                cmSincronizacionDetalle.setConsecutivo("0");
+                                cmSincronizacionDetalle.setCodigoMunicipio(cmConceptoContable.getCodigoMunicipio());
+                                cmSincronizacionDetalle.setConceptoContable("" + cmConceptoContable.getIdConcepto());
+                                valor_operacion = cmGlosaRespuestaDetalle.getValorPagadoEps().multiply(cmConceptoContable.getPorcentaje()).divide(BigDecimal.valueOf(100D));
+                                valor_documento = valor_documento.add(valor_operacion);
+                                cmSincronizacionDetalle.setValorOperacion(valor_operacion);
+                                url.auditoriaGuardar(cmSincronizacionDetalle);
+                                listSincronizacionDetalle.add(cmSincronizacionDetalle);
+                            }
                         }
                     }
 
