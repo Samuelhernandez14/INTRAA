@@ -33,17 +33,6 @@
                 display: none;
             }
         </style>
-         <script type="text/javascript">
-            function validacionEnter(e) {
-                var keyCode = event.keyCode ? event.keyCode : event.which ? event.which : event.charCode;
-                if (keyCode === 13)
-                {
-                  return false;
-                }else{
-                    PF('dlgObservacionDetalle').show();
-                }                    
-            };
-        </script>
         <center>
             <h:form id="frmGlosas">
                 <p:toolbar>
@@ -534,7 +523,7 @@
                 <p:ajax event="open" listener="#{cmFacturaGlosaBean.mostrarFaceMensajeGeneral()}" oncomplete="PF('tablaWidgetDetalles').filter();"/>
                 <p:ajax event="close" listener="#{cmFacturaGlosaBean.cerrarVentanaGestionarGlosas}" />
                 <p:scrollPanel mode="native" style="height:500px">
-                    <h:form id="frmGestionarGlosas" onkeypress="validacionEnter(this)">
+                    <h:form id="frmGestionarGlosas">
                         <p:panel id="pGlosasFactura" header="Factura" style="margin-bottom:10px;">
                             <p:panelGrid id="panelFacturaGlosa" style="width:100%;margin:10px 0px;">
                               <p:row>
