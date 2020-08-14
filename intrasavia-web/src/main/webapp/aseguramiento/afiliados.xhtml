@@ -2069,9 +2069,9 @@
                             <p:column headerText="Observación" >
                                 <h:outputText value="#{objHistorial.observacion}" title="#{objHistorial.observacion}"/>
                             </p:column>
-                            <p:column headerText="Fecha Registro" sortBy="#{objHistorial.fechaHoraCrea}">
+                            <p:column headerText="Fecha Hora Registro" sortBy="#{objHistorial.fechaHoraCrea}">
                                 <h:outputText value="#{objHistorial.fechaHoraCrea}" title="#{objHistorial.fechaHoraCrea}">
-                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
                                 </h:outputText>
                             </p:column>
                             <p:column headerText="Usuario" sortBy="#{objHistorial.usuarioCrea}" filterBy="#{objHistorial.usuarioCrea}">
