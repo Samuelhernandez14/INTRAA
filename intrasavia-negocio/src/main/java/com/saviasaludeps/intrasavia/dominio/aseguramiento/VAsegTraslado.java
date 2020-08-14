@@ -272,32 +272,33 @@ public class VAsegTraslado extends Auditoria {
     
     @Override
     public String toString() {
-        return codigoEntidad + "," +
-        tipoDocumentoBdua + "," +
-        numeroDocumentoBdua + "," +
-        primerApellidoBdua + "," +
-        segundoApellidoBdua + "," +
-        primerNombreBdua + "," +
-        segundoNombreBdua + "," +
-        fechaNacimientoBdua + "," +
-        generoBdua + "," +
-        tipoDocumento + "," +
-        numeroDocumento + "," +
-        primerApellido + "," +
-        segundoApellido + "," +
-        primerNombre + "," +
-        segundoNombre + "," +
-        fechaNacimiento + "," +
-        genero + "," +
-        departamentoAfiliacion + "," +
-        municipioAfiliacion + "," +
-        zona + "," +
-        fechaAfiliacionEps + "," +
-        codigoGrupoPoblacional + "," +
-        nivelSisben + "," +
-        tipoTraslado + "," +
-        estadoAfiliado + "," +
-        fechaHoraCrea + "\n";
+        return id + "," +
+            codigoEntidad + "," +
+            tipoDocumentoBdua + "," +
+            numeroDocumentoBdua + "," +
+            primerApellidoBdua + "," +
+            segundoApellidoBdua + "," +
+            primerNombreBdua + "," +
+            segundoNombreBdua + "," +
+            fechaNacimientoBdua + "," +
+            generoBdua + "," +
+            tipoDocumento + "," +
+            numeroDocumento + "," +
+            primerApellido + "," +
+            segundoApellido + "," +
+            primerNombre + "," +
+            segundoNombre + "," +
+            fechaNacimiento + "," +
+            genero + "," +
+            departamentoAfiliacion + "," +
+            municipioAfiliacion + "," +
+            zona + "," +
+            fechaAfiliacionEps + "," +
+            codigoGrupoPoblacional + "," +
+            nivelSisben + "," +
+            tipoTraslado + "," +
+            estadoAfiliado + "," +
+            fechaHoraCrea + "\n";
     }
 
     /**

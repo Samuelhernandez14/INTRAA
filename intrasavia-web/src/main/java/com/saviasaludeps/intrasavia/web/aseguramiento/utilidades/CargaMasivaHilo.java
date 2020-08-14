@@ -105,7 +105,7 @@ public class CargaMasivaHilo extends Thread {
     public final static String ESTADO_AFILIACION_SUSPENDIDO = "103";
     public final static String ESTADO_AFILIACION_RETIRADO = "104";
     public final static String ESTADO_AFILIACION_FALLECIDO = "107";
-    
+
     private final int tipoCarga;
     private List<AsegAfiliado> listaCarga;
     private AsegCarga carga;
@@ -128,9 +128,8 @@ public class CargaMasivaHilo extends Thread {
     private HashMap<String, Maestro> hashValorARL;
     private HashMap<String, Maestro> hashValorAFP;
     private HashMap<String, Maestro> hashValorCCF;
-    
 
-    public CargaMasivaHilo(int tipoCarga,  AsegCarga carga) {
+    public CargaMasivaHilo(int tipoCarga, AsegCarga carga) {
         this.tipoCarga = tipoCarga;
         this.carga = carga;
         validacion = new AfiliadoValidacion();
@@ -157,8 +156,7 @@ public class CargaMasivaHilo extends Thread {
             this.hashValorARL = getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_ARL);
             this.hashValorAFP = getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_AFP);
             this.hashValorCCF = getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_CAJA_COMPENSACION);
-            
-            
+
         } catch (Exception ex) {
 
         }
@@ -173,23 +171,23 @@ public class CargaMasivaHilo extends Thread {
         Object object = RemotoEJB.getEJBRemoto("AfiliadoServicio", AfiliadoRemoto.class.getName());
         return (AfiliadoRemoto) object;
     }
-    
+
     private CargaRemoto getCargaRemoto() throws Exception {
         return (CargaRemoto) RemotoEJB.getEJBRemoto(("CargaServicio"), CargaRemoto.class.getName());
     }
-    
+
     private DetalleCargaRemoto getDetalleCargaRemoto() throws Exception {
         return (DetalleCargaRemoto) RemotoEJB.getEJBRemoto(("DetalleCargaServicio"), DetalleCargaRemoto.class.getName());
     }
-    
+
     private AsegUbicacionRemoto getUbicacionRemoto() throws Exception {
         return (AsegUbicacionRemoto) RemotoEJB.getEJBRemoto("AsegUbicacionServicio", AsegUbicacionRemoto.class.getName());
     }
-    
+
     private PrestadoresRemoto getPrestadoresRemoto() throws Exception {
         return (PrestadoresRemoto) RemotoEJB.getEJBRemoto("PrestadoresServicio", PrestadoresRemoto.class.getName());
     }
-    
+
     private TrasladoRemoto getTrasladoRemoto() throws Exception {
         return (TrasladoRemoto) RemotoEJB.getEJBRemoto("TrasladoServicio", TrasladoRemoto.class.getName());
     }
@@ -210,14 +208,14 @@ public class CargaMasivaHilo extends Thread {
         AsegDetalleCarga detalleCarga = null;
         // Obtener registros de afiliado del archivo de AsegCarga
         obtenerListaCargaAfiliados();
-        
+
         for (AsegAfiliado objeto : listaCarga) {
             try {
                 detalleCarga = new AsegDetalleCarga();
                 // validamos si el registro en la lista, no contiene errores
                 if (objeto.getErrorCarga().equals("")) {
                     //ejecutamos validaciones de negocio
-                    validacion.validarCreacion(objeto,AfiliadoValidacion.TIPO_VALIDACION_CARGA_MASIVA);
+                    validacion.validarCreacion(objeto, AfiliadoValidacion.TIPO_VALIDACION_CARGA_MASIVA);
                     if (validacion.isError()) {
                         throw new Exception(validacion.getErroresStr());
                     }
@@ -237,7 +235,7 @@ public class CargaMasivaHilo extends Thread {
                     detalleCarga.setFechaHoraProceso(new Date());
                     getDetalleCargaRemoto().insertar(detalleCarga);
                     exitosos++;
-                }else {
+                } else {
                     // el registro contiene errores de transformación de datos, guardamos el detalle carga como error
                     detalleCarga.setAsegCarga(carga);
                     detalleCarga.setEstado(ESTADO_DETALLE_CARGA_FALLIDO);// Fallido
@@ -249,14 +247,16 @@ public class CargaMasivaHilo extends Thread {
                 }
             } catch (Exception ex) {
                 //Aqui se controla el error
-                if (detalleCarga == null) {detalleCarga = new AsegDetalleCarga();}
+                if (detalleCarga == null) {
+                    detalleCarga = new AsegDetalleCarga();
+                }
                 detalleCarga.setId(null);
                 detalleCarga.setAsegCarga(carga);
                 detalleCarga.setEstado(ESTADO_DETALLE_CARGA_FALLIDO);// Fallido
                 detalleCarga.setDetalleFallo("Error: " + ex.getMessage());
                 detalleCarga.setData(objeto.getRegistroArchivo().getBytes());// validar que si se guarde como es
                 detalleCarga.setFechaHoraProceso(new Date());
-                try{
+                try {
                     getDetalleCargaRemoto().insertar(detalleCarga);
                     fallidos++;
                 } catch (Exception e) {
@@ -294,15 +294,15 @@ public class CargaMasivaHilo extends Thread {
         }
         if (pos > 0) {
             //Actualizar estado de carga
-                carga.setExitosos(exitosos);
-                carga.setFallidos(fallidos);
-                carga.setFechaHoraFin(new Date());
-                carga.setEstado(ESTADO_CARGA_PROCESADO);
-                try {
-                    getCargaRemoto().actualizar(carga);
-                } catch (Exception ex) {
-                    Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
-                }
+            carga.setExitosos(exitosos);
+            carga.setFallidos(fallidos);
+            carga.setFechaHoraFin(new Date());
+            carga.setEstado(ESTADO_CARGA_PROCESADO);
+            try {
+                getCargaRemoto().actualizar(carga);
+            } catch (Exception ex) {
+                Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
+            }
         }
     }
 
@@ -314,33 +314,33 @@ public class CargaMasivaHilo extends Thread {
         char accionAdicional = 0;// Se inicializa en 0 que es un valor que no esta entre los que se definen para acciones adicionales
         // Obtener registros de afiliado del archivo de AsegCarga
         obtenerListaCargaNovedades();
-        
+
         for (AsegAfiliado objeto : listaCarga) {
             try {
                 detalleCarga = new AsegDetalleCarga();
                 // validamos si el registro en la lista, no contiene errores
                 if (objeto.getErrorCarga().equals("")) {
                     // obtenemos los datos del afiliado anterior
-                    try{
+                    try {
                         objetoAnterior = getAfiliadoRemoto().consultar(objeto.getId());
                     } catch (Exception e) {
                         throw new Exception("Error consultando el afiliado a editar.");
                     }
                     //ejecutamos validaciones de negocio
                     //2020-08-13 se adiciona campo de accion adicional, necesario para validaciones con permisos de usuario. Por el momento enviaremos 0
-                    validacion.validarEdicion(objeto,objetoAnterior, AfiliadoValidacion.TIPO_VALIDACION_CARGA_MASIVA,accionAdicional);
+                    validacion.validarEdicion(objeto, objetoAnterior, AfiliadoValidacion.TIPO_VALIDACION_CARGA_MASIVA, accionAdicional);
                     if (validacion.isError()) {
                         throw new Exception(validacion.getErroresStr());
                     }
                     // actualizamos las fechas de reactivación o de egreso, según sea el caso del afiliado
-                    if (objetoAnterior.getMaeEstadoAfiliacion() != objeto.getMaeEstadoAfiliacion() &&
-                            hashEstadoAfiliacion.get(objeto.getMaeEstadoAfiliacion()).getValor().equals(ESTADO_AFILIACION_ACTIVO) ) {
+                    if (objetoAnterior.getMaeEstadoAfiliacion() != objeto.getMaeEstadoAfiliacion()
+                            && hashEstadoAfiliacion.get(objeto.getMaeEstadoAfiliacion()).getValor().equals(ESTADO_AFILIACION_ACTIVO)) {
                         objeto.setFechaReactivacion(objeto.getFechaNovedad());
-                    } else if (objetoAnterior.getMaeEstadoAfiliacion() != objeto.getMaeEstadoAfiliacion() &&
-                            hashEstadoAfiliacion.get(objeto.getMaeEstadoAfiliacion()).getValor().equals(ESTADO_AFILIACION_RETIRADO) ) {
+                    } else if (objetoAnterior.getMaeEstadoAfiliacion() != objeto.getMaeEstadoAfiliacion()
+                            && hashEstadoAfiliacion.get(objeto.getMaeEstadoAfiliacion()).getValor().equals(ESTADO_AFILIACION_RETIRADO)) {
                         objeto.setFechaEgresoEps(objeto.getFechaNovedad());
-                    } else if (objetoAnterior.getMaeEstadoAfiliacion() != objeto.getMaeEstadoAfiliacion() &&
-                            hashEstadoAfiliacion.get(objeto.getMaeEstadoAfiliacion()).getValor().equals(ESTADO_AFILIACION_FALLECIDO) ) {
+                    } else if (objetoAnterior.getMaeEstadoAfiliacion() != objeto.getMaeEstadoAfiliacion()
+                            && hashEstadoAfiliacion.get(objeto.getMaeEstadoAfiliacion()).getValor().equals(ESTADO_AFILIACION_FALLECIDO)) {
                         objeto.setFechaEgresoEps(objeto.getFechaNovedad());
                     }
                     // se actualiza el registro en AsegAfiliados
@@ -354,7 +354,7 @@ public class CargaMasivaHilo extends Thread {
                     detalleCarga.setFechaHoraProceso(new Date());
                     getDetalleCargaRemoto().insertar(detalleCarga);
                     exitosos++;
-                }else {
+                } else {
                     // el registro contiene errores de transformación de datos, guardamos el detalle carga como error
                     detalleCarga.setAsegCarga(carga);
                     detalleCarga.setEstado(ESTADO_DETALLE_CARGA_FALLIDO);// Fallido
@@ -366,18 +366,20 @@ public class CargaMasivaHilo extends Thread {
                 }
             } catch (Exception ex) {
                 //Aqui se controla el error
-                if (detalleCarga == null) {detalleCarga = new AsegDetalleCarga();}
+                if (detalleCarga == null) {
+                    detalleCarga = new AsegDetalleCarga();
+                }
                 detalleCarga.setId(null);
                 detalleCarga.setAsegCarga(carga);
                 detalleCarga.setEstado(ESTADO_DETALLE_CARGA_FALLIDO);// Fallido
-                if(ex.getMessage() == null) {
-                detalleCarga.setDetalleFallo("Error: Error no controlado en el Sistema. Puede ocurrir por inconsistencia de Datos. Descripción: " + ex.toString());
+                if (ex.getMessage() == null) {
+                    detalleCarga.setDetalleFallo("Error: Error no controlado en el Sistema. Puede ocurrir por inconsistencia de Datos. Descripción: " + ex.toString());
                 } else {
                     detalleCarga.setDetalleFallo("Error: " + ex.getMessage());
                 }
                 detalleCarga.setData(objeto.getRegistroArchivo().getBytes());// validar que si se guarde como es
                 detalleCarga.setFechaHoraProceso(new Date());
-                try{
+                try {
                     getDetalleCargaRemoto().insertar(detalleCarga);
                     fallidos++;
                 } catch (Exception e) {
@@ -415,21 +417,22 @@ public class CargaMasivaHilo extends Thread {
         }
         if (pos > 0) {
             //Actualizar estado de carga
-                carga.setExitosos(exitosos);
-                carga.setFallidos(fallidos);
-                carga.setFechaHoraFin(new Date());
-                carga.setEstado(ESTADO_CARGA_PROCESADO);
-                try {
-                    getCargaRemoto().actualizar(carga);
-                } catch (Exception ex) {
-                    Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
-                }
+            carga.setExitosos(exitosos);
+            carga.setFallidos(fallidos);
+            carga.setFechaHoraFin(new Date());
+            carga.setEstado(ESTADO_CARGA_PROCESADO);
+            try {
+                getCargaRemoto().actualizar(carga);
+            } catch (Exception ex) {
+                Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
+            }
         }
     }
 
     /**
-     * Función que obtiene del archivo cargado, los registros y los transforma uno a uno en un objeto de Afiliado
-     * 
+     * Función que obtiene del archivo cargado, los registros y los transforma
+     * uno a uno en un objeto de Afiliado
+     *
      */
     private void obtenerListaCargaAfiliados() {
         try {
@@ -439,11 +442,11 @@ public class CargaMasivaHilo extends Thread {
             AsegAfiliado objeto;
             // lectura del archivo en ruta
             String texto;
-            archivo = new FileReader(this.carga.getRuta()+this.carga.getArchivo());
-            buffer = new BufferedReader(new InputStreamReader(new FileInputStream(this.carga.getRuta()+this.carga.getArchivo()),"utf-8") );
+            archivo = new FileReader(this.carga.getRuta() + this.carga.getArchivo());
+            buffer = new BufferedReader(new InputStreamReader(new FileInputStream(this.carga.getRuta() + this.carga.getArchivo()), "utf-8"));
             // leemos la primera linea pero no se usará. esto debido a que es el encabezado.
             texto = buffer.readLine();
-            while((texto = buffer.readLine())!=null) {
+            while ((texto = buffer.readLine()) != null) {
                 // obtención de campo a campo del valor y transformación
                 objeto = obtenerAfiliado(texto);
                 // 2020-07-23 jyperez incidente 259 se adiciona el valor de sincronizado en 0
@@ -467,39 +470,39 @@ public class CargaMasivaHilo extends Thread {
         } catch (IOException ex) {
             Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
-            
+
         }
     }
-    
+
     private AsegAfiliado obtenerAfiliado(String texto) {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         Date fecha = new Date();
         Calendar cal;
         AsegAfiliado obj = new AsegAfiliado();
-        int i=0;
-        String [] campos;
+        int i = 0;
+        String[] campos;
         String aux;
         obj.setErrorCarga("");
         // valores por defecto de los campos obligatorios
         obj.setRegimen(REGIMEN_SUBSIDIADO);
         obj.setModeloLiquidacion(MODELO_LIQUIDACION_EVENTO);
         obj.setIdAfiliado("0");
-        
+
         //guardamos el registro completo en el objeto
         obj.setRegistroArchivo(texto);
         campos = texto.split(",");
         //consecutivo
         i++;
         //existe_bdua
-        if (campos[i].equals("1")) {
+        if (campos[i].trim().equals("1")) {
             obj.setRegistroBdua(true);
             obj.setAsegTraslado(new AsegTraslado());
             i++;
             //serial_bdua
-            if (campos[i] != null && !campos[i].equals("")) {
+            if (campos[i] != null && !campos[i].trim().equals("")) {
                 try {
-                    obj.setSerialBdua(BigInteger.valueOf(Long.valueOf(campos[i])));
-                }catch (Exception e) {
+                    obj.setSerialBdua(BigInteger.valueOf(Long.valueOf(campos[i].trim())));
+                } catch (Exception e) {
                     //obj.setSerialBdua(new BigInteger("0"));
                     aux = obj.getErrorCarga() + "[serial_bdua]: valor no válido.";
                     obj.setErrorCarga(aux);
@@ -507,55 +510,55 @@ public class CargaMasivaHilo extends Thread {
             }
             i++;
             //tipo_documento_bdua
-            obj.getAsegTraslado().setTipoDocumentoBdua( String.valueOf(getTipoDocumento(campos[i])));
+            obj.getAsegTraslado().setTipoDocumentoBdua(String.valueOf(getTipoDocumento(campos[i].trim())));
             i++;
             //numero_documento_bdua
-            obj.getAsegTraslado().setNumeroDocumentoBdua(campos[i]);
+            obj.getAsegTraslado().setNumeroDocumentoBdua(campos[i].trim());
             i++;
             //primer_apellido_bdua
-            obj.getAsegTraslado().setPrimerApellidoBdua(campos[i]);
+            obj.getAsegTraslado().setPrimerApellidoBdua(campos[i].trim());
             i++;
             //segundo_apellido_bdua
-            obj.getAsegTraslado().setSegundoApellidoBdua(campos[i]);
+            obj.getAsegTraslado().setSegundoApellidoBdua(campos[i].trim());
             i++;
             //primer_nombre_bdua
-            obj.getAsegTraslado().setPrimerNombreBdua(campos[i]);
+            obj.getAsegTraslado().setPrimerNombreBdua(campos[i].trim());
             i++;
             //segundo_nombre_bdua
-            obj.getAsegTraslado().setSegundoNombreBdua(campos[i]);
+            obj.getAsegTraslado().setSegundoNombreBdua(campos[i].trim());
             i++;
             //fecha_nacimiento_bdua
             try {
-                obj.getAsegTraslado().setFechaNacimientoBdua(sdf.parse(campos[i]));
+                obj.getAsegTraslado().setFechaNacimientoBdua(sdf.parse(campos[i].trim()));
             } catch (ParseException ex) {
                 //Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
                 obj.getAsegTraslado().setFechaNacimientoBdua(null);
             }
             i++;
             //genero_bdua
-            obj.getAsegTraslado().setGeneroBdua(getGenero(campos[i]));
+            obj.getAsegTraslado().setGeneroBdua(getGenero(campos[i].trim()));
             i++;
-        }else {
+        } else {
             obj.setRegistroBdua(false);
-            i=i+10;// los campos que se corren porque no vendría la información del registro
+            i = i + 10;// los campos que se corren porque no vendría la información del registro
         }
         //tipo_documento
-        if (getTipoDocumento(campos[i]) != 0) {
-            obj.setMaeTipoDocumento(getTipoDocumento(campos[i]));
+        if (getTipoDocumento(campos[i].trim()) != 0) {
+            obj.setMaeTipoDocumento(getTipoDocumento(campos[i].trim()));
         } else {
             aux = obj.getErrorCarga() + "[tipo_documento]: valor nulo.";
             obj.setErrorCarga(aux);
         }
         i++;
         //numero_documento
-        obj.setNumeroDocumento(campos[i]);
+        obj.setNumeroDocumento(campos[i].trim());
         i++;
         //primer_apellido
-        if (campos[i] != null && !campos[i].equals("")) {
-            aux = validarCampoTexto(campos[i]);
+        if (campos[i] != null && !campos[i].trim().equals("")) {
+            aux = validarCampoTexto(campos[i].trim());
             if (aux.equals("")) {
-                obj.setPrimerApellido(campos[i]);
-            }else {
+                obj.setPrimerApellido(campos[i].trim());
+            } else {
                 aux = obj.getErrorCarga() + "[primer_apellido]: " + aux;
                 obj.setErrorCarga(aux);
             }
@@ -565,22 +568,22 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //segundo_apellido
-        if (campos[i] != null && !campos[i].equals("")) {
-            aux = validarCampoTexto(campos[i]);
+        if (campos[i] != null && !campos[i].trim().equals("")) {
+            aux = validarCampoTexto(campos[i].trim());
             if (aux.equals("")) {
-                obj.setSegundoApellido(campos[i]);
-            }else {
+                obj.setSegundoApellido(campos[i].trim());
+            } else {
                 aux = obj.getErrorCarga() + "[segundo_apellido]: " + aux;
                 obj.setErrorCarga(aux);
             }
         }
         i++;
         //primer_nombre
-        if (campos[i] != null && !campos[i].equals("")) {
-            aux = validarCampoTexto(campos[i]);
+        if (campos[i] != null && !campos[i].trim().equals("")) {
+            aux = validarCampoTexto(campos[i].trim());
             if (aux.equals("")) {
-                obj.setPrimerNombre(campos[i]);
-            }else {
+                obj.setPrimerNombre(campos[i].trim());
+            } else {
                 aux = obj.getErrorCarga() + "[primer_nombre]: " + aux;
                 obj.setErrorCarga(aux);
             }
@@ -590,11 +593,11 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //segundo_nombre
-        if (campos[i] != null && !campos[i].equals("")) {
-            aux = validarCampoTexto(campos[i]);
+        if (campos[i] != null && !campos[i].trim().equals("")) {
+            aux = validarCampoTexto(campos[i].trim());
             if (aux.equals("")) {
-                obj.setSegundoNombre(campos[i]);
-            }else {
+                obj.setSegundoNombre(campos[i].trim());
+            } else {
                 aux = obj.getErrorCarga() + "[segundo_nombre]: " + aux;
                 obj.setErrorCarga(aux);
             }
@@ -602,7 +605,7 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //fecha_nacimiento
         try {
-            obj.setFechaNacimiento(sdf.parse(campos[i]));
+            obj.setFechaNacimiento(sdf.parse(campos[i].trim()));
         } catch (ParseException ex) {
             //Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
             obj.setFechaNacimiento(null);
@@ -612,7 +615,7 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //genero
         if (getGenero(campos[i]) != null) {
-            obj.setGenero(getGenero(campos[i]));
+            obj.setGenero(getGenero(campos[i].trim()));
         } else {
             aux = obj.getErrorCarga() + "[genero]: valor erróneo.";
             obj.setErrorCarga(aux);
@@ -620,21 +623,21 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //fecha_expedicion_cedula
         try {
-            obj.setFechaExpedicionCedula(sdf.parse(campos[i]));
+            obj.setFechaExpedicionCedula(sdf.parse(campos[i].trim()));
         } catch (ParseException ex) {
             //Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
             obj.setFechaExpedicionCedula(null);
         }
         i++;
         //tipo_documento_cf
-        obj.setMaeTipoDocumentoCf(getTipoDocumento(campos[i]));
+        obj.setMaeTipoDocumentoCf(getTipoDocumento(campos[i].trim()));
         i++;
         //numero_documento_cf
-        obj.setNumeroDocumentoCf(campos[i]);
+        obj.setNumeroDocumentoCf(campos[i].trim());
         i++;
         //fecha_afiliacion_sgsss
         try {
-            obj.setFechaAfiliacionSgsss(sdf.parse(campos[i]));
+            obj.setFechaAfiliacionSgsss(sdf.parse(campos[i].trim()));
         } catch (ParseException ex) {
             //Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
             obj.setFechaAfiliacionSgsss(null);
@@ -642,38 +645,38 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //fecha_afiliacion_eps
         try {
-            obj.setFechaAfiliacionEps(sdf.parse(campos[i]));
+            obj.setFechaAfiliacionEps(sdf.parse(campos[i].trim()));
         } catch (ParseException ex) {
             //Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
             obj.setFechaAfiliacionEps(null);
         }
         i++;
         //tipo_beneficiario (tipo Afiliado)
-        obj.setTipoBeneficiario(getTipoAfiliado(campos[i]));
+        obj.setTipoBeneficiario(getTipoAfiliado(campos[i].trim()));
         if (obj.getTipoBeneficiario().equals("")) {
             aux = obj.getErrorCarga() + "[tipo_beneficiario]: valor no válido.";
             obj.setErrorCarga(aux);
         }
         i++;
         //estado_afiliacion
-        obj.setMaeEstadoAfiliacion(getEstadoAfiliacion(campos[i]));
+        obj.setMaeEstadoAfiliacion(getEstadoAfiliacion(campos[i].trim()));
         if (obj.getMaeEstadoAfiliacion() == 0) {
             aux = obj.getErrorCarga() + "[estado_afiliacion]: valor erróneo.";
             obj.setErrorCarga(aux);
         }
         i++;
         //origen_afiliado
-        obj.setMaeOrigenAfiliado(getOrigenAfiliado(campos[i]));
+        obj.setMaeOrigenAfiliado(getOrigenAfiliado(campos[i].trim()));
         if (obj.getMaeOrigenAfiliado() == 0) {
             aux = obj.getErrorCarga() + "[origen_afiliado]: valor erróneo.";
             obj.setErrorCarga(aux);
         }
         i++;
         //parentesco_cotizante
-        obj.setParentescoCotizante(getParentesco(campos[i]));
+        obj.setParentescoCotizante(getParentesco(campos[i].trim()));
         i++;
         //autoriza_envio_sms
-        switch (campos[i]) {
+        switch (campos[i].trim()) {
             case "S":
                 obj.setAutorizaEnvioSms(true);
                 break;
@@ -683,7 +686,7 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //autoriza_envio_email
-        switch (campos[i]) {
+        switch (campos[i].trim()) {
             case "S":
                 obj.setAutorizaEnvioEmail(true);
                 break;
@@ -693,36 +696,36 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //telefono_fijo
-        if(!campos[i].equals("")) {
-            aux = validarCampoNumerico(campos[i],7);
+        if (!campos[i].trim().equals("")) {
+            aux = validarCampoNumerico(campos[i].trim(), 7);
             if (aux.equals("")) {
-                obj.setTelefonoFijo(campos[i]);
+                obj.setTelefonoFijo(campos[i].trim());
             } else {
                 aux = obj.getErrorCarga() + "[telefono_fijo]: " + aux;
                 obj.setErrorCarga(aux);
             }
         } else {
-            obj.setTelefonoFijo(campos[i]);
+            obj.setTelefonoFijo(campos[i].trim());
         }
         i++;
         //telefono_movil
-        if(!campos[i].equals("")) {
-            aux = validarCampoNumerico(campos[i],10);
+        if (!campos[i].trim().equals("")) {
+            aux = validarCampoNumerico(campos[i].trim(), 10);
             if (aux.equals("")) {
-                obj.setTelefonoMovil(campos[i]);
-            }else {
+                obj.setTelefonoMovil(campos[i].trim());
+            } else {
                 aux = obj.getErrorCarga() + "[telefono_movil]: " + aux;
                 obj.setErrorCarga(aux);
             }
-        }else {
-            obj.setTelefonoMovil(campos[i]);
+        } else {
+            obj.setTelefonoMovil(campos[i].trim());
         }
         i++;
         //email
-        obj.setEmail(campos[i]);
+        obj.setEmail(campos[i].trim());
         i++;
         //afiliacion_ubicaciones
-        obj.setAfiliacionUbicacion(obtenerUbicacion(campos[i]));
+        obj.setAfiliacionUbicacion(obtenerUbicacion(campos[i].trim()));
         obj.setResidenciaUbicacion(obj.getAfiliacionUbicacion());
         if (obj.getAfiliacionUbicacion() == null) {
             aux = obj.getErrorCarga() + "[afiliacion_ubicaciones]: valor no válido.";
@@ -730,31 +733,31 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //zona
-        obj.setZona(getZona(campos[i]));
-        if(obj.getZona().equals("")) {
+        obj.setZona(getZona(campos[i].trim()));
+        if (obj.getZona().equals("")) {
             aux = obj.getErrorCarga() + "[zona]: valor no válido.";
             obj.setErrorCarga(aux);
         }
         i++;
         //direccion_residencia
-        if (campos[i] != null && !campos[i].equals("")) {
-            obj.setDireccionResidencia(campos[i]);
+        if (campos[i] != null && !campos[i].trim().equals("")) {
+            obj.setDireccionResidencia(campos[i].trim());
         } else {
             aux = obj.getErrorCarga() + "[direccion_residencia]: valor obligatorio.";
             obj.setErrorCarga(aux);
         }
         i++;
         //nivel_sisben
-        obj.setNivelSisben(getNivelSisben(campos[i]));
+        obj.setNivelSisben(getNivelSisben(campos[i].trim()));
         if (obj.getNivelSisben().equals("")) {
             aux = obj.getErrorCarga() + "[nivel_sisben]: valor no válido.";
             obj.setErrorCarga(aux);
         }
         i++;
         //puntaje_sisben
-        try{
-            obj.setPuntajeSisben(Double.parseDouble(campos[i]));
-        }catch (Exception e) {
+        try {
+            obj.setPuntajeSisben(Double.parseDouble(campos[i].trim()));
+        } catch (Exception e) {
             // si el valor llega malo o nulo, se ingresará el valor 0. Las validaciones de negocio se encargan de determinar 
             //la obligatoriedad del campo y si el valor es correcto para el nivel
             obj.setPuntajeSisben(new Double(0));
@@ -763,25 +766,25 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //ficha_sisben
-        obj.setFichaSisben(campos[i]);
+        obj.setFichaSisben(campos[i].trim());
         i++;
         //fecha_sisben
         try {
-            obj.setFechaSisben(sdf.parse(campos[i]));
+            obj.setFechaSisben(sdf.parse(campos[i].trim()));
         } catch (ParseException ex) {
             //Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
             obj.setFechaSisben(null);
         }
         i++;
         //primaria_prestador_sedes_id
-        obj.setPrimariaPrestadorSede(getPrestadorSede(campos[i]));
+        obj.setPrimariaPrestadorSede(getPrestadorSede(campos[i].trim()));
         if (obj.getPrimariaPrestadorSede() == null) {
             aux = obj.getErrorCarga() + "[primaria_prestador_sedes_id]: valor no válido.";
             obj.setErrorCarga(aux);
         }
         i++;
         //discapacidad
-        switch (campos[i]) {
+        switch (campos[i].trim()) {
             case "S":
                 obj.setDiscapacidad(true);
                 break;
@@ -792,15 +795,15 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //tipo_discapacidad
         // VALIDAR
-        obj.setTipoDiscapacidad(campos[i]);
+        obj.setTipoDiscapacidad(campos[i].trim());
         i++;
         //condicion_discapacidad
         // VALIDAR
-        obj.setCondicionDiscapacidad(campos[i]);
+        obj.setCondicionDiscapacidad(campos[i].trim());
         i++;
         //fecha_Inicio_discapacidad
         try {
-            obj.setFechaIniciodiscapacidad(sdf.parse(campos[i]));
+            obj.setFechaIniciodiscapacidad(sdf.parse(campos[i].trim()));
         } catch (ParseException ex) {
             //Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
             obj.setFechaIniciodiscapacidad(null);
@@ -808,21 +811,21 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //fecha_fin_discapacidad
         try {
-            obj.setFechaFinDiscapacidad(sdf.parse(campos[i]));
+            obj.setFechaFinDiscapacidad(sdf.parse(campos[i].trim()));
         } catch (ParseException ex) {
             //Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
             obj.setFechaFinDiscapacidad(null);
         }
         i++;
         //grupo_poblacional
-        obj.setMaeGrupoPoblacional(getGrupoPoblacional(campos[i]));
-        if(obj.getMaeGrupoPoblacional() == 0) {
+        obj.setMaeGrupoPoblacional(getGrupoPoblacional(campos[i].trim()));
+        if (obj.getMaeGrupoPoblacional() == 0) {
             aux = obj.getErrorCarga() + "[grupo_poblacional]: valor no válido.";
-                obj.setErrorCarga(aux);
+            obj.setErrorCarga(aux);
         }
         i++;
         //victima
-        switch (campos[i]) {
+        switch (campos[i].trim()) {
             case "S":
                 obj.setVictima(true);
                 break;
@@ -836,14 +839,14 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //etnia
-        obj.setEtnia(getEtnia(campos[i]));
+        obj.setEtnia(getEtnia(campos[i].trim()));
         if (obj.getEtnia().equals("")) {
             aux = obj.getErrorCarga() + "[etnia]: valor no válido.";
             obj.setErrorCarga(aux);
         }
         i++;
         //estado_civil
-        obj.setEstadoCivil(getEstadoCivil(campos[i]));
+        obj.setEstadoCivil(getEstadoCivil(campos[i].trim()));
         if (obj.getEstadoCivil().equals("")) {
             aux = obj.getErrorCarga() + "[estado_civil]: valor no válido.";
             obj.setErrorCarga(aux);
@@ -851,10 +854,11 @@ public class CargaMasivaHilo extends Thread {
         i++;
         return obj;
     }
-    
+
     /**
-     * Función que obtiene del archivo cargado, los registros y los transforma uno a uno en un objeto de Afiliado
-     * 
+     * Función que obtiene del archivo cargado, los registros y los transforma
+     * uno a uno en un objeto de Afiliado
+     *
      */
     private void obtenerListaCargaNovedades() {
         try {
@@ -864,11 +868,11 @@ public class CargaMasivaHilo extends Thread {
             AsegAfiliado objeto;
             // lectura del archivo en ruta
             String texto;
-            archivo = new FileReader(this.carga.getRuta()+this.carga.getArchivo());
-            buffer = new BufferedReader(new InputStreamReader(new FileInputStream(this.carga.getRuta()+this.carga.getArchivo()),"utf-8") );
+            archivo = new FileReader(this.carga.getRuta() + this.carga.getArchivo());
+            buffer = new BufferedReader(new InputStreamReader(new FileInputStream(this.carga.getRuta() + this.carga.getArchivo()), "utf-8"));
             // leemos la primera linea pero no se usará. esto debido a que es el encabezado.
             buffer.readLine();
-            while((texto = buffer.readLine())!=null) {
+            while ((texto = buffer.readLine()) != null) {
                 // obtención de campo a campo del valor y transformación
                 objeto = obtenerNovedadesAfiliado(texto);
                 // copiamos en el objeto los datos de auditoria cargados en carga
@@ -888,24 +892,26 @@ public class CargaMasivaHilo extends Thread {
             Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
-    
+
     private AsegAfiliado obtenerNovedadesAfiliado(String texto) {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         Date fecha = new Date();
         Calendar cal;
         AsegAfiliado obj;
-        int i=0;
-        String [] campos;
+        int i = 0;
+        String[] campos;
         String aux;
         campos = texto.split(",");
         //Consecutivo
         i++;
         //contrato_afiliado ( llega pero no debemos cambiarlo, con este consultamos el afiliado)
         // obtenemos el afiliado
-        try{
-            obj = getAfiliadoRemoto().consultar(campos[i]);
-            if(obj == null) { throw new Exception("Usuario no existe");}
-        }catch(Exception e) {
+        try {
+            obj = getAfiliadoRemoto().consultar(campos[i].trim());
+            if (obj == null) {
+                throw new Exception("Usuario no existe");
+            }
+        } catch (Exception e) {
             obj = new AsegAfiliado();
             obj.setErrorCarga("El contrato_afiliado no está registrado en el sistema");
             //guardamos el registro completo en el objeto
@@ -917,20 +923,20 @@ public class CargaMasivaHilo extends Thread {
         obj.setRegistroArchivo(texto);
         i++;
         //registro_bdua
-        switch (campos[i]) {
+        switch (campos[i].trim()) {
             case "1":
                 obj.setRegistroBdua(true);
-            break;
+                break;
             default:
                 obj.setRegistroBdua(false);
-            break;
+                break;
         }
         i++;
         //serial_bdua
-        if (campos[i] != null && !campos[i].equals("")) {
+        if (campos[i] != null && !campos[i].trim().equals("")) {
             try {
-                obj.setSerialBdua(BigInteger.valueOf(Long.valueOf(campos[i])));
-            }catch (Exception e) {
+                obj.setSerialBdua(BigInteger.valueOf(Long.valueOf(campos[i].trim())));
+            } catch (Exception e) {
                 //obj.setSerialBdua(new BigInteger("0"));
                 aux = obj.getErrorCarga() + "[serial_bdua]: valor no válido.";
                 obj.setErrorCarga(aux);
@@ -938,29 +944,29 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //tipo_documento
-        obj.setMaeTipoDocumento(getTipoDocumento(campos[i]));
+        obj.setMaeTipoDocumento(getTipoDocumento(campos[i].trim()));
         if (obj.getMaeTipoDocumento() == 0) {
             aux = obj.getErrorCarga() + "[tipo_documento]: valor nulo.";
             obj.setErrorCarga(aux);
         }
         i++;
         //numero_documento
-        obj.setNumeroDocumento(campos[i]);
+        obj.setNumeroDocumento(campos[i].trim());
         i++;
         //fecha_expedicion_cedula
         try {
-            obj.setFechaExpedicionCedula(sdf.parse(campos[i]));
+            obj.setFechaExpedicionCedula(sdf.parse(campos[i].trim()));
         } catch (ParseException ex) {
             //Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
             obj.setFechaExpedicionCedula(null);
         }
         i++;
         //primer_apellido
-        if (campos[i] != null && !campos[i].equals("")) {
-            aux = validarCampoTexto(campos[i]);
+        if (campos[i] != null && !campos[i].trim().equals("")) {
+            aux = validarCampoTexto(campos[i].trim());
             if (aux.equals("")) {
-                obj.setPrimerApellido(campos[i]);
-            }else {
+                obj.setPrimerApellido(campos[i].trim());
+            } else {
                 aux = obj.getErrorCarga() + "[primer_apellido]: " + aux;
                 obj.setErrorCarga(aux);
             }
@@ -970,22 +976,22 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //segundo_apellido
-        if (campos[i] != null && !campos[i].equals("")) {
-            aux = validarCampoTexto(campos[i]);
+        if (campos[i] != null && !campos[i].trim().equals("")) {
+            aux = validarCampoTexto(campos[i].trim());
             if (aux.equals("")) {
-                obj.setSegundoApellido(campos[i]);
-            }else {
+                obj.setSegundoApellido(campos[i].trim());
+            } else {
                 aux = obj.getErrorCarga() + "[segundo_apellido]: " + aux;
                 obj.setErrorCarga(aux);
             }
         }
         i++;
         //primer_nombre
-        if (campos[i] != null && !campos[i].equals("")) {
-            aux = validarCampoTexto(campos[i]);
+        if (campos[i] != null && !campos[i].trim().equals("")) {
+            aux = validarCampoTexto(campos[i].trim());
             if (aux.equals("")) {
-                obj.setPrimerNombre(campos[i]);
-            }else {
+                obj.setPrimerNombre(campos[i].trim());
+            } else {
                 aux = obj.getErrorCarga() + "[primer_nombre]: " + aux;
                 obj.setErrorCarga(aux);
             }
@@ -995,11 +1001,11 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //segundo_nombre
-        if (campos[i] != null && !campos[i].equals("")) {
-            aux = validarCampoTexto(campos[i]);
+        if (campos[i] != null && !campos[i].trim().equals("")) {
+            aux = validarCampoTexto(campos[i].trim());
             if (aux.equals("")) {
-                obj.setSegundoNombre(campos[i]);
-            }else {
+                obj.setSegundoNombre(campos[i].trim());
+            } else {
                 aux = obj.getErrorCarga() + "[segundo_nombre]: " + aux;
                 obj.setErrorCarga(aux);
             }
@@ -1007,7 +1013,7 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //fecha_nacimiento
         try {
-            obj.setFechaNacimiento(sdf.parse(campos[i]));
+            obj.setFechaNacimiento(sdf.parse(campos[i].trim()));
         } catch (ParseException ex) {
             obj.setFechaNacimiento(null);
             aux = obj.getErrorCarga() + "[fecha_nacimiento]: valor obligatorio.";
@@ -1015,45 +1021,45 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //genero
-        if (getGenero(campos[i]) != null) {
-            obj.setGenero(getGenero(campos[i]));
+        if (getGenero(campos[i].trim()) != null) {
+            obj.setGenero(getGenero(campos[i].trim()));
         } else {
             aux = obj.getErrorCarga() + "[genero]: valor erróneo.";
             obj.setErrorCarga(aux);
         }
         i++;
         //estado_civil
-        obj.setEstadoCivil(getEstadoCivil(campos[i]));
+        obj.setEstadoCivil(getEstadoCivil(campos[i].trim()));
         if (obj.getEstadoCivil().equals("")) {
             aux = obj.getErrorCarga() + "[estado_civil]: valor no válido.";
             obj.setErrorCarga(aux);
         }
         i++;
         //origen_afiliado
-        obj.setMaeOrigenAfiliado(getOrigenAfiliado(campos[i]));
+        obj.setMaeOrigenAfiliado(getOrigenAfiliado(campos[i].trim()));
         if (obj.getMaeOrigenAfiliado() == 0) {
             aux = obj.getErrorCarga() + "[origen_afiliado]: valor erróneo.";
             obj.setErrorCarga(aux);
         }
         i++;
         //tipo_beneficiario
-        obj.setTipoBeneficiario(getTipoAfiliado(campos[i]));
+        obj.setTipoBeneficiario(getTipoAfiliado(campos[i].trim()));
         if (obj.getTipoBeneficiario().equals("")) {
             aux = obj.getErrorCarga() + "[tipo_beneficiario]: valor no válido.";
             obj.setErrorCarga(aux);
         }
         i++;
         //parentesco_cotizante
-        obj.setParentescoCotizante(getParentesco(campos[i]));
+        obj.setParentescoCotizante(getParentesco(campos[i].trim()));
         i++;
         //tipo_documento_cf
-        obj.setMaeTipoDocumentoCf(getTipoDocumento(campos[i]));
+        obj.setMaeTipoDocumentoCf(getTipoDocumento(campos[i].trim()));
         i++;
         //numero_documento_cf
-        obj.setNumeroDocumentoCf(campos[i]);
+        obj.setNumeroDocumentoCf(campos[i].trim());
         i++;
         //regimen
-        obj.setRegimen(getRegimen(campos[i]));
+        obj.setRegimen(getRegimen(campos[i].trim()));
         if (obj.getRegimen().equals("")) {
             aux = obj.getErrorCarga() + "[regimen]: valor no válido.";
             obj.setErrorCarga(aux);
@@ -1061,45 +1067,45 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //fecha_movilidad
         try {
-            obj.setFechaMovilidad(sdf.parse(campos[i]));
+            obj.setFechaMovilidad(sdf.parse(campos[i].trim()));
         } catch (ParseException ex) {
             obj.setFechaMovilidad(null);
         }
         i++;
         //categoria_ibc
-        obj.setCategoriaIbc(getCategoriaIbc(campos[i]));
+        obj.setCategoriaIbc(getCategoriaIbc(campos[i].trim()));
         i++;
         //tipo_cotizante
-        //obj.setTipoCotizante(campos[i]);
-        if (obj.getRegimen().equals(REGIMEN_CONTRIBUTIVO) && !campos[i].equals("")) {
-            obj.setTipoCotizante(getTipoAfiliadoCotizante(campos[i]));
+        //obj.setTipoCotizante(campos[i].trim());
+        if (obj.getRegimen().equals(REGIMEN_CONTRIBUTIVO) && !campos[i].trim().equals("")) {
+            obj.setTipoCotizante(getTipoAfiliadoCotizante(campos[i].trim()));
             if (obj.getTipoCotizante().equals("")) {
                 aux = obj.getErrorCarga() + "[tipo_cotizante]: Se debe ingresar un valor válido cuando el regimen es Contributivo";
                 obj.setErrorCarga(aux);
             }
-        }else if (obj.getRegimen().equals(REGIMEN_CONTRIBUTIVO)) {
+        } else if (obj.getRegimen().equals(REGIMEN_CONTRIBUTIVO)) {
             aux = obj.getErrorCarga() + "[tipo_cotizante]: Se debe ingresar un valor cuando el regimen es Contributivo";
             obj.setErrorCarga(aux);
-        } else if (!campos[i].equals("")) {
+        } else if (!campos[i].trim().equals("")) {
             aux = obj.getErrorCarga() + "[tipo_cotizante]: No se debe ingresar un valor cuando el regimen es Subsidiado";
             obj.setErrorCarga(aux);
         }
         i++;
         //tipo_documento_aportante
         //VALIDAR- solo si el regimen es contributivo
-        obj.setMaeTipoDocumentoAportante(getTipoDocumento(campos[i]));
+        obj.setMaeTipoDocumentoAportante(getTipoDocumento(campos[i].trim()));
         i++;
         //numero_documento_aportante
-        obj.setNumeroDocumentoAportante(campos[i]);
+        obj.setNumeroDocumentoAportante(campos[i].trim());
         i++;
         //actividad_economica
-        obj.setMaeActividadEconomica(getActividadEconomica(campos[i]));
+        obj.setMaeActividadEconomica(getActividadEconomica(campos[i].trim()));
         i++;
         //arl
         // VALIDAR -- se dicen enteros pero no sé que me llegará aqui
-        if (!campos[i].equals("")) {
-            obj.setMaeArl( getArl(campos[i]));
-            if(obj.getMaeArl() == 0) {
+        if (!campos[i].trim().equals("")) {
+            obj.setMaeArl(getArl(campos[i].trim()));
+            if (obj.getMaeArl() == 0) {
                 aux = obj.getErrorCarga() + "[arl]: Se debe ingresar un valor válido.";
                 obj.setErrorCarga(aux);
             }
@@ -1107,9 +1113,9 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //afp
         // VALIDAR -- se dicen enteros pero no sé que me llegará aqui
-        if (!campos[i].equals("")) {
-            obj.setMaeAfp( getAfp(campos[i]));
-            if(obj.getMaeAfp()== 0) {
+        if (!campos[i].trim().equals("")) {
+            obj.setMaeAfp(getAfp(campos[i].trim()));
+            if (obj.getMaeAfp() == 0) {
                 aux = obj.getErrorCarga() + "[afp]: Se debe ingresar un valor válido.";
                 obj.setErrorCarga(aux);
             }
@@ -1118,9 +1124,9 @@ public class CargaMasivaHilo extends Thread {
         //ccf
         // VALIDAR -- se dicen enteros pero no sé que me llegará aqui
         // es caja de compensación familiar??
-        if (!campos[i].equals("")) {
-            obj.setMaeCajaCompensacion(getCcf(campos[i]));
-            if(obj.getMaeCajaCompensacion()== 0) {
+        if (!campos[i].trim().equals("")) {
+            obj.setMaeCajaCompensacion(getCcf(campos[i].trim()));
+            if (obj.getMaeCajaCompensacion() == 0) {
                 aux = obj.getErrorCarga() + "[ccf]: Se debe ingresar un valor válido.";
                 obj.setErrorCarga(aux);
             }
@@ -1128,7 +1134,7 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //fecha_afiliacion_sgsss
         try {
-            obj.setFechaAfiliacionSgsss(sdf.parse(campos[i]));
+            obj.setFechaAfiliacionSgsss(sdf.parse(campos[i].trim()));
         } catch (ParseException ex) {
             //Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
             obj.setFechaAfiliacionSgsss(null);
@@ -1136,14 +1142,14 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //fecha_afiliacion_eps
         try {
-            obj.setFechaAfiliacionEps(sdf.parse(campos[i]));
+            obj.setFechaAfiliacionEps(sdf.parse(campos[i].trim()));
         } catch (ParseException ex) {
             //Logger.getLogger(CargaMasivaHilo.class.getName()).log(Level.SEVERE, null, ex);
             obj.setFechaAfiliacionEps(null);
         }
         i++;
         //municipio_afiliacion
-        obj.setAfiliacionUbicacion(obtenerUbicacion(campos[i]));
+        obj.setAfiliacionUbicacion(obtenerUbicacion(campos[i].trim()));
         if (obj.getAfiliacionUbicacion() == null) {
             aux = obj.getErrorCarga() + "[municipio_afiliacion]: valor no válido.";
             obj.setErrorCarga(aux);
@@ -1151,35 +1157,35 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //municipio_residencia
         // VALIDAR si este municipio debe tener cobertura o no
-        obj.setResidenciaUbicacion(obtenerUbicacion(campos[i]));
+        obj.setResidenciaUbicacion(obtenerUbicacion(campos[i].trim()));
         if (obj.getResidenciaUbicacion() == null) {
             aux = obj.getErrorCarga() + "[municipio_residencia]: valor no válido.";
             obj.setErrorCarga(aux);
         }
         i++;
         //direccion_residencia
-        if (campos[i] != null && !campos[i].equals("")) {
-            obj.setDireccionResidencia(campos[i]);
+        if (campos[i] != null && !campos[i].trim().equals("")) {
+            obj.setDireccionResidencia(campos[i].trim());
         }/* else {
             aux = obj.getErrorCarga() + "[direccion_residencia]: valor obligatorio.";
             obj.setErrorCarga(aux);
         }*/
         i++;
         //barrio
-        obj.setBarrio(campos[i]);
+        obj.setBarrio(campos[i].trim());
         i++;
         //zona
-        obj.setZona(getZona(campos[i]));
-        if(obj.getZona().equals("")) {
+        obj.setZona(getZona(campos[i].trim()));
+        if (obj.getZona().equals("")) {
             aux = obj.getErrorCarga() + "[zona]: valor no válido.";
             obj.setErrorCarga(aux);
         }
         i++;
         //telefono_fijo
-        if (campos[i] != null && !campos[i].equals("")) {
-            aux = validarCampoNumerico(campos[i],7);
+        if (campos[i] != null && !campos[i].trim().equals("")) {
+            aux = validarCampoNumerico(campos[i].trim(), 7);
             if (aux.equals("")) {
-                obj.setTelefonoFijo(campos[i]);
+                obj.setTelefonoFijo(campos[i].trim());
             } else {
                 aux = obj.getErrorCarga() + "[telefono_fijo]: " + aux;
                 obj.setErrorCarga(aux);
@@ -1187,21 +1193,21 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //telefono_movil
-        if (campos[i] != null && !campos[i].equals("")) {
-            aux = validarCampoNumerico(campos[i],10);
+        if (campos[i] != null && !campos[i].trim().equals("")) {
+            aux = validarCampoNumerico(campos[i].trim(), 10);
             if (aux.equals("")) {
-                obj.setTelefonoMovil(campos[i]);
-            }else {
+                obj.setTelefonoMovil(campos[i].trim());
+            } else {
                 aux = obj.getErrorCarga() + "[telefono_movil]: " + aux;
                 obj.setErrorCarga(aux);
             }
         }
         i++;
         //email
-        obj.setEmail(campos[i]);
+        obj.setEmail(campos[i].trim());
         i++;
         //autoriza_envio_sms
-        switch (campos[i]) {
+        switch (campos[i].trim()) {
             case "S":
                 obj.setAutorizaEnvioSms(true);
                 break;
@@ -1211,7 +1217,7 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //autoriza_envio_email
-        switch (campos[i]) {
+        switch (campos[i].trim()) {
             case "S":
                 obj.setAutorizaEnvioEmail(true);
                 break;
@@ -1221,21 +1227,21 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //codigo_habilitacion_ips_primaria
-        obj.setPrimariaPrestadorSede(getPrestadorSede(campos[i]));
+        obj.setPrimariaPrestadorSede(getPrestadorSede(campos[i].trim()));
         if (obj.getPrimariaPrestadorSede() == null) {
             aux = obj.getErrorCarga() + "[codigo_habilitacion_ips_primaria]: valor no válido.";
             obj.setErrorCarga(aux);
         }
         i++;
         //grupo_poblacional
-        obj.setMaeGrupoPoblacional(getGrupoPoblacional(campos[i]));
-        if(obj.getMaeGrupoPoblacional() == 0) {
+        obj.setMaeGrupoPoblacional(getGrupoPoblacional(campos[i].trim()));
+        if (obj.getMaeGrupoPoblacional() == 0) {
             aux = obj.getErrorCarga() + "[grupo_poblacional]: valor no válido.";
-                obj.setErrorCarga(aux);
+            obj.setErrorCarga(aux);
         }
         i++;
         //victima
-        switch (campos[i]) {
+        switch (campos[i].trim()) {
             case "S":
                 obj.setVictima(true);
                 break;
@@ -1249,24 +1255,24 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //etnia
-        obj.setEtnia(getEtnia(campos[i]));
+        obj.setEtnia(getEtnia(campos[i].trim()));
         if (obj.getEtnia().equals("")) {
             aux = obj.getErrorCarga() + "[etnia]: valor no válido.";
             obj.setErrorCarga(aux);
         }
         i++;
         //nivel_sisben
-        obj.setNivelSisben(getNivelSisben(campos[i]));
+        obj.setNivelSisben(getNivelSisben(campos[i].trim()));
         if (obj.getNivelSisben().equals("")) {
             aux = obj.getErrorCarga() + "[nivel_sisben]: valor no válido.";
             obj.setErrorCarga(aux);
         }
         i++;
         //puntaje_sisben
-        if (campos[i] != null && !campos[i].equals("")) {
-            try{
-                obj.setPuntajeSisben(Double.parseDouble(campos[i]));
-            }catch (Exception e) {
+        if (campos[i] != null && !campos[i].trim().equals("")) {
+            try {
+                obj.setPuntajeSisben(Double.parseDouble(campos[i].trim()));
+            } catch (Exception e) {
                 // si el valor llega malo o nulo, se ingresará el valor 0. Las validaciones de negocio se encargan de determinar 
                 //la obligatoriedad del campo y si el valor es correcto para el nivel
                 obj.setPuntajeSisben(new Double(0));
@@ -1276,17 +1282,17 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //ficha_sisben
-        obj.setFichaSisben(campos[i]);
+        obj.setFichaSisben(campos[i].trim());
         i++;
         //fecha_sisben
         try {
-            obj.setFechaSisben(sdf.parse(campos[i]));
+            obj.setFechaSisben(sdf.parse(campos[i].trim()));
         } catch (ParseException ex) {
             obj.setFechaSisben(null);
         }
         i++;
         //discapacidad
-        switch (campos[i]) {
+        switch (campos[i].trim()) {
             case "S":
                 obj.setDiscapacidad(true);
                 break;
@@ -1297,14 +1303,14 @@ public class CargaMasivaHilo extends Thread {
         i++;
         if (obj.isDiscapacidad()) {
             //tipo_discapacidad
-            obj.setTipoDiscapacidad(getTipoDiscapacidad(campos[i]));
+            obj.setTipoDiscapacidad(getTipoDiscapacidad(campos[i].trim()));
             if (obj.getTipoDiscapacidad().equals("ERROR")) {
                 aux = obj.getErrorCarga() + "[tipo_discapacidad]: valor no válido.";
                 obj.setErrorCarga(aux);
             }
             i++;
             //condicion_discapacidad
-            obj.setCondicionDiscapacidad(getCondicionDiscapacidad(campos[i]));
+            obj.setCondicionDiscapacidad(getCondicionDiscapacidad(campos[i].trim()));
             if (obj.getCondicionDiscapacidad().equals("")) {
                 aux = obj.getErrorCarga() + "[condicion_discapacidad]: valor no válido.";
                 obj.setErrorCarga(aux);
@@ -1312,8 +1318,8 @@ public class CargaMasivaHilo extends Thread {
             i++;
             //fecha_Inicio_discapacidad -- ESTE VALOR PUEDE SER NULO
             try {
-                if (obj.isDiscapacidad() && !campos[i].equals("")) {
-                    obj.setFechaIniciodiscapacidad(sdf.parse(campos[i]));
+                if (obj.isDiscapacidad() && !campos[i].trim().equals("")) {
+                    obj.setFechaIniciodiscapacidad(sdf.parse(campos[i].trim()));
                 } else if (obj.isDiscapacidad()) {
                     aux = obj.getErrorCarga() + "[fecha_Inicio_discapacidad]: el valor no debe ser vacio si tiene discapacidad.";
                     obj.setErrorCarga(aux);
@@ -1328,8 +1334,8 @@ public class CargaMasivaHilo extends Thread {
             i++;
             //fecha_fin_discapacidad -- ESTE VALOR PUEDE SER NULO
             try {
-                if (obj.isDiscapacidad() && !campos[i].equals("")) {
-                    obj.setFechaFinDiscapacidad(sdf.parse(campos[i]));
+                if (obj.isDiscapacidad() && !campos[i].trim().equals("")) {
+                    obj.setFechaFinDiscapacidad(sdf.parse(campos[i].trim()));
                 } else if (obj.isDiscapacidad()) {
                     aux = obj.getErrorCarga() + "[fecha_fin_discapacidad]: el valor no debe ser vacio si tiene discapacidad.";
                     obj.setErrorCarga(aux);
@@ -1347,10 +1353,10 @@ public class CargaMasivaHilo extends Thread {
             i = i + 4;
         }
         //modelo_liquidacion
-        obj.setModeloLiquidacion(getModeloLiquidacion(campos[i]));
+        obj.setModeloLiquidacion(getModeloLiquidacion(campos[i].trim()));
         i++;
         //estado_afiliacion
-        obj.setMaeEstadoAfiliacion(getEstadoAfiliacion(campos[i]));
+        obj.setMaeEstadoAfiliacion(getEstadoAfiliacion(campos[i].trim()));
         if (obj.getMaeEstadoAfiliacion() == 0) {
             aux = obj.getErrorCarga() + "[estado_afiliacion]: valor erróneo.";
             obj.setErrorCarga(aux);
@@ -1358,9 +1364,9 @@ public class CargaMasivaHilo extends Thread {
         i++;
         //fecha_novedad
         try {
-            obj.setFechaNovedad(sdf.parse(campos[i]));
+            obj.setFechaNovedad(sdf.parse(campos[i].trim()));
             if (obj.getFechaNovedad().compareTo(fechaActual) > 0) {
-                aux = obj.getErrorCarga() + "[fecha_novedad]: el valor de fecha no puede ser mayor a la fecha de hoy: " + sdf.format(fechaActual) + ". " ;
+                aux = obj.getErrorCarga() + "[fecha_novedad]: el valor de fecha no puede ser mayor a la fecha de hoy: " + sdf.format(fechaActual) + ". ";
                 obj.setErrorCarga(aux);
             }
         } catch (ParseException ex) {
@@ -1368,15 +1374,15 @@ public class CargaMasivaHilo extends Thread {
         }
         i++;
         //causa_novedad
-        obj.setMaeCausaNovedad(getCausaNovedad(campos[i],obj.getMaeEstadoAfiliacion()));
-        if (obj.getMaeCausaNovedad()== 0) {
+        obj.setMaeCausaNovedad(getCausaNovedad(campos[i].trim(), obj.getMaeEstadoAfiliacion()));
+        if (obj.getMaeCausaNovedad() == 0) {
             aux = obj.getErrorCarga() + "[causa_novedad]: valor erróneo.";
             obj.setErrorCarga(aux);
         }
         i++;
         //observacion
-        try{
-            obj.setObservacionNovedad(campos[i]);
+        try {
+            obj.setObservacionNovedad(campos[i].trim());
         } catch (Exception ex) {
             // se controla la excepción debido a que, cuando se da split y no se envia campo observación, el sistema
             // no genera el ultimo campo, por lo tanto causaría una excepción. No se modifica el campo
@@ -1386,14 +1392,14 @@ public class CargaMasivaHilo extends Thread {
 
     private String getGenero(String campo) {
         String mensaje = null;
-        try{
+        try {
             if (campo.equals("M")) {
                 mensaje = this.hashValorGenero.get(GENERO_MASCULINO).getId().toString();
 
             } else if (campo.equals("F")) {
                 mensaje = this.hashValorGenero.get(GENERO_FEMENINO).getId().toString();
             }
-        }catch (Exception e) {
+        } catch (Exception e) {
             mensaje = null;
         }
         return mensaje;
@@ -1401,9 +1407,9 @@ public class CargaMasivaHilo extends Thread {
 
     private int getTipoDocumento(String campo) {
         int resultado = 0;
-        try{
+        try {
             resultado = this.hashValorTipoDocumento.get(campo).getId();
-        }catch (Exception e) {
+        } catch (Exception e) {
             resultado = 0;
         }
         return resultado;
@@ -1411,10 +1417,10 @@ public class CargaMasivaHilo extends Thread {
 
     private int getEstadoAfiliacion(String campo) {
         int resultado = 0;
-        try{
+        try {
             resultado = this.hashValorEstadoAfiliacion.get(campo).getId();
-        }catch (Exception e) {
-            
+        } catch (Exception e) {
+
         }
         return resultado;
     }
@@ -1422,17 +1428,19 @@ public class CargaMasivaHilo extends Thread {
     private int getOrigenAfiliado(String campo) {
         int resultado = 0;
         Integer valor;
-        try{
+        try {
             valor = Integer.valueOf(campo);
             resultado = this.hashOrigenAfiliado.get(valor).getId();
-        }catch (Exception e) {
-            
+        } catch (Exception e) {
+
         }
         return resultado;
     }
 
     /**
-     * Funcion para obtener el registro de Ubicacion, a partir del valor de divipola
+     * Funcion para obtener el registro de Ubicacion, a partir del valor de
+     * divipola
+     *
      * @param campo valor de la divipola
      * @return Ubicacion ingresada
      */
@@ -1442,7 +1450,7 @@ public class CargaMasivaHilo extends Thread {
         String prefMunicipio;
         try {
             prefDepartamento = campo.substring(0, 2);
-        prefMunicipio = campo.substring(2, 5);
+            prefMunicipio = campo.substring(2, 5);
             obj = getUbicacionRemoto().consultarMunicipiosPorPrefijoCobertura(prefDepartamento, prefMunicipio);
         } catch (Exception ex) {
             obj = null;
@@ -1451,9 +1459,11 @@ public class CargaMasivaHilo extends Thread {
     }
 
     /**
-     * Función para obtener el registro de CntPrestadorSede a partir del valor de codigo_habilitacion_sede
+     * Función para obtener el registro de CntPrestadorSede a partir del valor
+     * de codigo_habilitacion_sede
+     *
      * @param campo
-     * @return 
+     * @return
      */
     private CntPrestadorSede getPrestadorSede(String campo) {
         CntPrestadorSede obj;
@@ -1467,10 +1477,10 @@ public class CargaMasivaHilo extends Thread {
 
     private int getGrupoPoblacional(String campo) {
         int resultado = 0;
-        try{
+        try {
             resultado = this.hashValorGrupoPoblacional.get(campo).getId();
-        }catch (Exception e) {
-            
+        } catch (Exception e) {
+
         }
         return resultado;
     }
@@ -1554,11 +1564,11 @@ public class CargaMasivaHilo extends Thread {
                 break;
             default:
                 equivalente = "";
-            break;
+                break;
         }
         return equivalente;
     }
-    
+
     public String getTipoAfiliadoCotizante(String valor) {
         String equivalente;
         switch (valor) {
@@ -1624,7 +1634,7 @@ public class CargaMasivaHilo extends Thread {
                 break;
             default:
                 equivalente = "";
-            break;
+                break;
         }
         return equivalente;
     }
@@ -1634,31 +1644,31 @@ public class CargaMasivaHilo extends Thread {
         switch (campo) {
             case PARENTESCO_CONYUGE:
                 equivalente = campo;
-            break;
+                break;
             case PARENTESCO_HIJOS_DEL_COTIZANTE:
                 equivalente = campo;
-            break;
+                break;
             case PARENTESCO_PADRE_O_MADRE:
                 equivalente = campo;
-            break;
+                break;
             case PARENTESCO_HIJOS_BENEFICIARIO:
                 equivalente = campo;
-            break;
+                break;
             case PARENTESCO_TERCER_GRADO_CONSANGUINIDAD:
                 equivalente = campo;
-            break;
+                break;
             case PARENTESCO_PADRES_DEPENDIENTES:
                 equivalente = campo;
-            break;
+                break;
             case PARENTESCO_AFILIADO_ADICIONAL:
                 equivalente = campo;
-            break;
+                break;
             case PARENTESCO_HIJOS_COTIZANTE_CON_DISCAPACIDAD:
                 equivalente = campo;
-            break;
+                break;
             default:
                 equivalente = "";
-            break;
+                break;
         }
         return equivalente;
     }
@@ -1668,13 +1678,13 @@ public class CargaMasivaHilo extends Thread {
         switch (campo) {
             case ZONA_RURAL:
                 equivalente = campo;
-            break;
+                break;
             case ZONA_URBANA:
                 equivalente = campo;
-            break;
+                break;
             default:
                 equivalente = "";
-            break;
+                break;
         }
         return equivalente;
     }
@@ -1684,13 +1694,13 @@ public class CargaMasivaHilo extends Thread {
         switch (campo) {
             case REGIMEN_CONTRIBUTIVO:
                 equivalente = campo;
-            break;
+                break;
             case REGIMEN_SUBSIDIADO:
                 equivalente = campo;
-            break;
+                break;
             default:
                 equivalente = "";
-            break;
+                break;
         }
         return equivalente;
     }
@@ -1700,16 +1710,16 @@ public class CargaMasivaHilo extends Thread {
         switch (campo) {
             case CATEGORIA_IBC_CATEGORIA_A:
                 equivalente = campo;
-            break;
+                break;
             case CATEGORIA_IBC_CATEGORIA_B:
                 equivalente = campo;
-            break;
+                break;
             case CATEGORIA_IBC_CATEGORIA_C:
                 equivalente = campo;
-            break;
+                break;
             default:
                 equivalente = "";
-            break;
+                break;
         }
         return equivalente;
     }
@@ -1719,29 +1729,29 @@ public class CargaMasivaHilo extends Thread {
         switch (campo) {
             case NIVEL_SISBEN_1:
                 equivalente = campo;
-            break;
+                break;
             case NIVEL_SISBEN_2:
                 equivalente = campo;
-            break;
+                break;
             case NIVEL_SISBEN_3:
                 equivalente = campo;
-            break;
+                break;
             case NIVEL_SISBEN_NO_APLICA:
                 equivalente = campo;
-            break;
+                break;
             default:
                 equivalente = "";
-            break;
+                break;
         }
         return equivalente;
     }
 
     private int getActividadEconomica(String campo) {
         int resultado = 0;
-        try{
+        try {
             resultado = this.hashValorActividadEconomica.get(campo).getId();
-        }catch (Exception e) {
-            
+        } catch (Exception e) {
+
         }
         return resultado;
     }
@@ -1751,19 +1761,19 @@ public class CargaMasivaHilo extends Thread {
         switch (campo) {
             case TIPO_DISCAPACIDAD_FISICA:
                 equivalente = campo;
-            break;
+                break;
             case TIPO_DISCAPACIDAD_MENTAL:
                 equivalente = campo;
-            break;
+                break;
             case TIPO_DISCAPACIDAD_NEURO_SENSORIAL:
                 equivalente = campo;
-            break;
+                break;
             case "":
                 equivalente = campo;
-            break;
+                break;
             default:
                 equivalente = "ERROR";
-            break;
+                break;
         }
         return equivalente;
     }
@@ -1773,13 +1783,13 @@ public class CargaMasivaHilo extends Thread {
         switch (campo) {
             case CONDICION_DISCAPACIDAD_PERMANENTE:
                 equivalente = campo;
-            break;
+                break;
             case CONDICION_DISCAPACIDAD_TEMPORAL:
                 equivalente = campo;
-            break;
+                break;
             default:
                 equivalente = "";
-            break;
+                break;
         }
         return equivalente;
     }
@@ -1789,18 +1799,18 @@ public class CargaMasivaHilo extends Thread {
         switch (campo) {
             case MODELO_LIQUIDACION_CAPITA:
                 equivalente = campo;
-            break;
+                break;
             case MODELO_LIQUIDACION_EVENTO:
                 equivalente = campo;
-            break;
+                break;
             default:
                 equivalente = "";
-            break;
+                break;
         }
         return equivalente;
     }
 
-    private int getCausaNovedad(String campo,int estado) {
+    private int getCausaNovedad(String campo, int estado) {
         int resultado = 0;
         Integer valor;
         try {
@@ -1825,7 +1835,7 @@ public class CargaMasivaHilo extends Thread {
                     resultado = 0;
                     break;
             }
-        }catch (Exception e) {
+        } catch (Exception e) {
             return resultado;
         }
         return resultado;
@@ -1833,56 +1843,55 @@ public class CargaMasivaHilo extends Thread {
 
     private Integer getArl(String campo) {
         int resultado = 0;
-        try{
+        try {
             resultado = this.hashValorARL.get(campo).getId();
-        }catch (Exception e) {
-            
+        } catch (Exception e) {
+
         }
         return resultado;
     }
 
     private Integer getAfp(String campo) {
         int resultado = 0;
-        try{
+        try {
             resultado = this.hashValorAFP.get(campo).getId();
-        }catch (Exception e) {
-            
+        } catch (Exception e) {
+
         }
         return resultado;
     }
 
     private Integer getCcf(String campo) {
         int resultado = 0;
-        try{
+        try {
             resultado = this.hashValorCCF.get(campo).getId();
-        }catch (Exception e) {
-            
+        } catch (Exception e) {
+
         }
         return resultado;
     }
-    
 
-    private String validarCampoNumerico( String numero,int tamanio) {
+    private String validarCampoNumerico(String numero, int tamanio) {
         String mensaje = "";
         if (numero.matches("\\d*") && numero.length() <= tamanio) {
             mensaje = "";
         } else if (!numero.matches("\\d*")) {
-            mensaje = "no cumple con el formato numérico." ;
+            mensaje = "no cumple con el formato numérico.";
         } else {
-            mensaje = "no cumple con el formato numérico menor a " + tamanio + " dígitos." ;
+            mensaje = "no cumple con el formato numérico menor a " + tamanio + " dígitos.";
         }
-        
+
         return mensaje;
     }
-    
+
     private String validarCampoTexto(String texto) {
         String mensaje = "";
         Pattern patron = Pattern.compile("[A-ZÑÁÀÂÄÉÈÊËÍÌÎÏÓÒÔÖÚÙÛÜ.\\s]+");
         Matcher emparejador = patron.matcher(texto);
         if (!emparejador.matches()) {
-            mensaje = "no cumple con el formato Texto." ;
+            mensaje = "no cumple con el formato Texto.";
         }
         return mensaje;
     }
-    
+
 }

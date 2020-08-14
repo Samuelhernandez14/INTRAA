@@ -89,5 +89,21 @@ public interface GsSolicitudRemoto {
      */
     List<GsMensaje> consultarMensajesPorTipoEstado(int tipo, int estado) throws Exception;
     
+    /**
+     * Consulta de cantidad de registros en una lista
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    int consultarCantidadListaExterna(ParamConsulta paramConsulta) throws Exception;
+    
+    /**
+     * Consultar lista de registros
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    List<GsSolicitud> consultarListaExterna(ParamConsulta paramConsulta) throws Exception;
+    
     
 }

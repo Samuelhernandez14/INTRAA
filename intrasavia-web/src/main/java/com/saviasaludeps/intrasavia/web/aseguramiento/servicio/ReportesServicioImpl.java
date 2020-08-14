@@ -297,7 +297,7 @@ public class ReportesServicioImpl extends AccionesBO implements ReportesServicio
                 archivo = "NSEPSS40"+ sdf.format(bean.getObjeto().getFechaHoraCrea()) + "_" + bean.getObjeto().getId() + ".txt";// pendiente agregarle algo mas al reporte porque se puede sobreescribir si generan dos el mismo dia
             break;
             case ReportesBean.TIPO_ARCHIVO_TRASLADOS:
-                archivo = "NSEPSS40"+ sdf.format(bean.getObjeto().getFechaHoraCrea()) + "_" + bean.getObjeto().getId() + ".txt";// pendiente agregarle algo mas al reporte porque se puede sobreescribir si generan dos el mismo dia
+                archivo = "S1EPSS40"+ sdf.format(bean.getObjeto().getFechaHoraCrea()) + "_" + bean.getObjeto().getId() + ".txt";// pendiente agregarle algo mas al reporte porque se puede sobreescribir si generan dos el mismo dia
             break;
             case ReportesBean.TIPO_ARCHIVO_PORTABILIDAD:
                 archivo = "Portabilidad_"+ sdf1.format(bean.getObjeto().getFechaHoraCrea()) + "_" + bean.getObjeto().getId() + ".txt";
@@ -309,7 +309,7 @@ public class ReportesServicioImpl extends AccionesBO implements ReportesServicio
                 archivo = "Encuestas_"+ sdf1.format(bean.getObjeto().getFechaHoraCrea()) +"_" + bean.getObjeto().getId() + ".txt";
             break;
             case ReportesBean.TIPO_ARCHIVO_NOVEDADES_ASEGURAMIENTO:
-                archivo = "Novedades_Aseguramiento_"+ sdf1.format(bean.getObjeto().getFechaHoraCrea()) +"_" + bean.getObjeto().getId() + ".txt";
+                archivo = "Actualizacion_Datos_"+ sdf1.format(bean.getObjeto().getFechaHoraCrea()) +"_" + bean.getObjeto().getId() + ".txt";
             break;
         }
         return archivo;

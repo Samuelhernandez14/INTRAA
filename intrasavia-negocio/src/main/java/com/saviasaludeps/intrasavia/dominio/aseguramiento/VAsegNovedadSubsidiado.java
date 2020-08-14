@@ -263,31 +263,32 @@ public class VAsegNovedadSubsidiado extends Auditoria {
     
     @Override
     public String toString() {
-        return codigoEps + "," +
-    tipoDocumento + "," +
-    numeroDocumento + "," +
-    primerApellido + "," +
-    segundoApellido + "," +
-    primerNombre + "," +
-    segundoNombre + "," +
-    fechaNacimiento + "," +
-    codigoDepartamento + "," +
-    codigoMunicipio + "," +
-    codigoNovedad + "," +
-    fechaNovedad + "," +
-    valor1 + "," +
-    valor2 + "," +
-    valor3 + "," +
-    valor4 + "," +
-    valor5 + "," +
-    valor6 + "," +
-    valor7 + "," +
-    contratoAfiliado + "," +
-    estadoAfiliacion + "," +
-    causaNovedad + "," +
-    ad + "," +
-    fechaHoraCrea + "," +
-    usuarioCrea + "\n";
+        return id + "," +
+        codigoEps + "," +
+        tipoDocumento + "," +
+        numeroDocumento + "," +
+        primerApellido + "," +
+        segundoApellido + "," +
+        primerNombre + "," +
+        segundoNombre + "," +
+        fechaNacimiento + "," +
+        codigoDepartamento + "," +
+        codigoMunicipio + "," +
+        codigoNovedad + "," +
+        fechaNovedad + "," +
+        valor1 + "," +
+        valor2 + "," +
+        valor3 + "," +
+        valor4 + "," +
+        valor5 + "," +
+        valor6 + "," +
+        valor7 + "," +
+        contratoAfiliado + "," +
+        estadoAfiliacion + "," +
+        causaNovedad + "," +
+        ad + "," +
+        fechaHoraCrea + "," +
+        usuarioCrea + "\n";
     }
 
     /**
