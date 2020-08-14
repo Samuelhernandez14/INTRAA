@@ -1224,7 +1224,6 @@ public final class CmFacturaGlosaBean extends Url {
         } catch (JRException ex) {
             streamedContent2 = null;
             this.addError("Error Reporte: "+ ex.toString() + ex.getMessage());
-            System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
             generarMensajes();
         }
         return streamedContent2;
