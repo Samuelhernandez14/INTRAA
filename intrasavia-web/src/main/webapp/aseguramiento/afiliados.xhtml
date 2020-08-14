@@ -1460,7 +1460,7 @@
                                 <p:column styleClass="ui-widget-header">
                                     <p:outputLabel value="Parentesco" for="parentesco" />
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column>
                                     <p:selectOneMenu id="parentesco" label="Parentesco" required="#{!afiliadosBean.beneficiario}" value="#{afiliadosBean.objeto.parentescoCotizante}" disabled="#{afiliadosBean.beneficiario}"
                                                      effect="fold" editable="fase" style="width: 170px;" >
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
@@ -1472,6 +1472,17 @@
                                         <f:selectItem itemLabel="Padres que dependan económicamente de alguno de los cónyuges o compañero(a) permanente del cotizante, cuando ambos cotizan, cabeza de familia" itemValue="7" />
                                         <f:selectItem itemLabel="Afiliado adicional" itemValue="8" />
                                         <f:selectItem itemLabel="Hijos del cotizante o del compañero(a) permanente, de cualquier edad si tienen incapacidad permanente y depende económicamente del cotizante, cabeza de familia" itemValue="9" />
+                                    </p:selectOneMenu>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Modelo Liquidación" for="modeloLiquidacion" />
+                                </p:column>
+                                <p:column>
+                                    <p:selectOneMenu id="modeloLiquidacion" label="Modelo Liquidación" required="true" value="#{afiliadosBean.objeto.modeloLiquidacion}" disabled="#{!afiliadosBean.accionAdicional5}"
+                                                     effect="fold" editable="fase" style="width: 170px;" requiredMessage="Modelo Liquidación : Este campo es obligatorio.">
+                                        <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItem itemLabel="CAPITA" itemValue="0" />
+                                        <f:selectItem itemLabel="EVENTO" itemValue="1" />
                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>
@@ -2308,7 +2319,6 @@
                                 <p:column>
                                     <p:selectOneMenu id="tipoArchivo" label="Tipo Archivo" required="true" value="#{afiliadosBean.adjunto.tipoArchivo}" 
                                                      effect="fold" editable="fase" style="width: 170px;" requiredMessage="Tipo Archivo: Este campo es obligatorio.">
-                                        <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItem itemLabel="FUA - Novedades" itemValue="50" />
                                         <f:selectItem itemLabel="FUA - Novedades con Soportes" itemValue="51" />
                                         <f:selectItem itemLabel="Documento de Identidad" itemValue="52" />
@@ -2319,6 +2329,7 @@
                                         <f:selectItem itemLabel="Certificado de Nacido Vivo" itemValue="57" />
                                         <f:selectItem itemLabel="Certificado de Discapacidad" itemValue="58" />
                                         <f:selectItem itemLabel="FALLO DE TUTELA" itemValue="59" />
+                                        <p:ajax event="change" listener="#{afiliadosBean.cargarDato}" update="tipoArchivo"/>
                                     </p:selectOneMenu>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -2327,8 +2338,8 @@
                                 <p:column>
                                     <p:selectOneMenu id="fechaNovedad" label="Fecha de Novedad" required="true" value="#{afiliadosBean.adjunto.radicadoNovedad}"  converter="asegRadicadoNovedadAfiliadoConverter"
                                                      effect="fold" editable="fase" style="width: 170px;" requiredMessage="Fecha de Novedad : Este campo es obligatorio.">
-                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaRadicados}" var="nov" itemValue="#{nov}" itemLabel="#{nov.fechaHoraCrea}" />
+                                        <p:ajax event="change" listener="#{afiliadosBean.cargarDato}" update="fechaNovedad"/>
                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>
@@ -2342,25 +2353,14 @@
                             </p:row>
                             <p:row>
                                 <p:column colspan="4">
-                                    <p:fileUpload id="cargarDocumento" label="Agregar Documento" 
+                                    <p:fileUpload id="cargarDocumento" label="Agregar Documento" uploadLabel="Cargar" cancelLabel="Cancelar"
                                                   fileLimitMessage="Máximo número de archivos excedido, los permitidos son: 1" 
                                                   invalidFileMessage="Tipo inválido de archivo"   
-                                                  fileUploadListener="#{afiliadosBean.cargarAdjunto}" mode="advanced" dragDropSupport="true" auto="true"
+                                                  fileUploadListener="#{afiliadosBean.cargarAdjunto}" mode="advanced" dragDropSupport="false"
                                                   required="true" requiredMessage="Se debe agregar un Documento."
                                                   sizeLimit="10000000" fileLimit="1" allowTypes="/(\.|\/)(pdf|PDF|jpe?g|png)$/" />
                                 </p:column>
                             </p:row>
-                            <f:facet name="footer">
-                                <p:row>
-                                    <p:column colspan="4" style="text-align: center">
-                                        <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                            <p:commandButton value="Guardar" type="button" onclick="guardarAdjuntoRemote()" validateClient="true"/>
-                                            <p:remoteCommand name="guardarAdjuntoRemote" action ="#{afiliadosBean.guardarAdjunto}" update="panelCrearAdjunto"/>
-                                            <p:commandButton value="Cerrar" type="button" onclick="PF('dialogoCrearAdjunto').hide()" immediate="true"/>
-                                        </h:panelGroup>
-                                    </p:column>
-                                </p:row>
-                            </f:facet>
                         </p:panelGrid>
                     </h:form>
                 </p:scrollPanel>

@@ -118,6 +118,8 @@ public class AfiliadosBean extends Url {
     public final static String GRUPO_POBLACIONAL_POBLACION_SISBENIZADA = "5";
     
     public final static String CONDICION_DISCAPACIDAD_TEMPORAL = "2";
+    
+    public final static int TIPO_ARCHIVO_NOVEDADES = 50;
 
     private AfiliadosServicioIface afiliadoServicio;
     private AsegAfiliado objeto;
@@ -2271,6 +2273,8 @@ public class AfiliadosBean extends Url {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_CREAR);
         getAfiliadosServicio().Accion(this);
+        this.adjunto.setTipoArchivo(TIPO_ARCHIVO_NOVEDADES);
+        this.adjunto.setRadicadoNovedad(listaRadicados.get(0));
         RequestContext.getCurrentInstance().reset("frmCrearAdjunto:panelCrearAdjunto");
         RequestContext.getCurrentInstance().update("frmCrearAdjunto:panelCrearAdjunto");
         RequestContext.getCurrentInstance().execute("PF('dialogoCrearAdjunto').show()");
@@ -2303,16 +2307,32 @@ public class AfiliadosBean extends Url {
 
     public void cargarAdjunto(FileUploadEvent event) throws IOException {
         try {
-            AsegAdjunto adjuntoDocumento = new AsegAdjunto();
-            UploadedFile archivo = event.getFile();
-            adjuntoDocumento.setAdjuntoStream(archivo.getInputstream());
-            String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
-            int indiceExtension = nombreAdjunto.lastIndexOf(".");
-            String extension = nombreAdjunto.substring(indiceExtension, nombreAdjunto.length());
-            adjuntoDocumento.setObservacion(nombreAdjunto);
-            adjuntoDocumento.setExtensionAdjunto(extension);
-            adjuntoDocumento.setNombreArchivo(nombreAdjunto);
-            setAdjunto(adjuntoDocumento);
+            if (this.adjunto.getTipoArchivo() != 0 && this.adjunto.getRadicadoNovedad() != null) {
+                AsegAdjunto adjuntoDocumento = new AsegAdjunto();
+                UploadedFile archivo = event.getFile();
+                adjuntoDocumento.setAdjuntoStream(archivo.getInputstream());
+                String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
+                int indiceExtension = nombreAdjunto.lastIndexOf(".");
+                String extension = nombreAdjunto.substring(indiceExtension, nombreAdjunto.length());
+                adjuntoDocumento.setObservacion(nombreAdjunto);
+                adjuntoDocumento.setExtensionAdjunto(extension);
+                adjuntoDocumento.setNombreArchivo(nombreAdjunto);
+                //2020-08-12 jyperez se incluye adicionarle los campos de evento debido a que, como estaba actualmente se cargaban siempre sobre el nuevo objeto.
+                adjuntoDocumento.setTipoArchivo(adjunto.getTipoArchivo());
+                adjuntoDocumento.setRadicadoNovedad(adjunto.getRadicadoNovedad());
+                setAdjunto(adjuntoDocumento);
+                //2020-08-12 jperez se adiciona el llamado a la funcionalidad que guarda el adjuto, para volver automático el proceso
+                // y eliminar el botón guardar de la pantalla
+                this.guardarAdjunto();
+            } else {
+                if (this.adjunto.getRadicadoNovedad() == null) {
+                    this.addError("Fecha de Novedad: Este campo es obligatorio.");
+                }
+                if (this.adjunto.getTipoArchivo() == 0) {
+                    this.addError("Tipo Archivo: Este campo es obligatorio.");
+                }
+                procesoFinal();
+            }
         } catch (IOException ex) {
             Logger.getLogger(AfiliadosBean.class.getName()).log(Level.SEVERE, null, ex);
         }
@@ -2622,6 +2642,10 @@ public class AfiliadosBean extends Url {
      */
     public void setTrasladoExistente(boolean trasladoExistente) {
         this.trasladoExistente = trasladoExistente;
+    }
+    
+    public void cargarDato() {
+        
     }
 
 }

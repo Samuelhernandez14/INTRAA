@@ -337,6 +337,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
     private void modificar(AfiliadosBean bean) {
         try {
+               char accionAdicional = 0;// Se inicializa en 0 que es un valor que no esta entre los que se definen para acciones adicionales
 //            String mensaje = "";
 //            // sección validaciones
 //            
@@ -427,7 +428,11 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             validacion.setHashTiposDocumento(bean.getHashTiposDocumento());
             // 2020-07-14 jyperez se adiciona el objetoTraslado al objeto de Afiliado, para realizar su respectiva validación
             bean.getObjeto().setAsegTraslado(bean.getObjetoTraslado());
-            validacion.validarEdicion(bean.getObjeto(), bean.getObjetoAnterior(),AfiliadoValidacion.TIPO_VALIDACION_APLICACION_WEB);
+            //2020-08-13 jyperez Se adiciona campo con el valor de la acción adicional
+            if (bean.isAccionAdicional5()) {
+                accionAdicional = AfiliadosBean.ACCION_ADICIONAL_5;
+            }
+            validacion.validarEdicion(bean.getObjeto(), bean.getObjetoAnterior(),AfiliadoValidacion.TIPO_VALIDACION_APLICACION_WEB,accionAdicional);
             bean.addErrores(validacion.getErrores());
 
             // validamos el vector de errores asi como lo preguntamos al inicio
