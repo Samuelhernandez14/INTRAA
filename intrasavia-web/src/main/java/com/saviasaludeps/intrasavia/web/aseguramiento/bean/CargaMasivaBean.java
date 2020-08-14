@@ -257,7 +257,7 @@ public class CargaMasivaBean extends Url {
                 descripcion = "En Cola";
             break;
             case ESTADO_PROCESANDO:
-                descripcion = "Procesando";
+                descripcion = "En Proceso";
             break;
             case ESTADO_PROCESADO:
                 descripcion = "Procesado";

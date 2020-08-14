@@ -101,6 +101,8 @@ public final class CmFacturaGlosaBean extends Url {
     private ParamConsulta paramConsultaDestallesGlosa;
     private ParamConsulta paramConsultaUtilitario;
     
+    CmDetalle detalleEditadoActual;
+    
     public CmFacturaGlosaBean() {
         this.objeto = new CmFactura();
         Modulo mod = super.validarModulo(Modulo.ID_FACTURA_GLOSAS);
@@ -358,7 +360,21 @@ public final class CmFacturaGlosaBean extends Url {
     public void setParamConsultaUtilitario(ParamConsulta paramConsultaUtilitario) {
         this.paramConsultaUtilitario = paramConsultaUtilitario;
     }
+
+    public CmDetalle getDetalleEditadoActual() {
+        if(detalleEditadoActual == null){
+            detalleEditadoActual = new CmDetalle();
+        }
+        return detalleEditadoActual;
+    }
+
+    public void setDetalleEditadoActual(CmDetalle detalleEditadoActual) {
+        this.detalleEditadoActual = detalleEditadoActual;
+    }
      
+    
+    
+    
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
         procesoFinal();
@@ -792,6 +808,10 @@ public final class CmFacturaGlosaBean extends Url {
         RequestContext.getCurrentInstance().execute("PF('dlgMsg').show();");
     }
     
+    public void actualizarPanelMostrarMensaje( ) {
+        RequestContext.getCurrentInstance().update("frmObservacion");
+    }
+    
     public void mostrarFaceMensajeGeneral(){   
        if( getMensajeFaceGeneral() != null &&  ! getMensajeFaceGeneral().isEmpty()){
             this.addMensaje(getMensajeFaceGeneral());
@@ -1204,7 +1224,6 @@ public final class CmFacturaGlosaBean extends Url {
         } catch (JRException ex) {
             streamedContent2 = null;
             this.addError("Error Reporte: "+ ex.toString() + ex.getMessage());
-            System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
             generarMensajes();
         }
         return streamedContent2;
@@ -1262,4 +1281,16 @@ public final class CmFacturaGlosaBean extends Url {
             }
         }
     }
+    
+    public void actualizarPanelObservacion(){
+      RequestContext.getCurrentInstance().update("frmObservacionDetalle");
+    }
+    
+    public void registrarObservacion(){ 
+       setDetalleEditadoActual(new CmDetalle());
+       RequestContext.getCurrentInstance().reset("frmObservacionDetalle");
+       RequestContext.getCurrentInstance().update("frmObservacionDetalle");
+       RequestContext.getCurrentInstance().execute("PF('dlgObservacionDetalle').hide()");
+    }
+      
 }

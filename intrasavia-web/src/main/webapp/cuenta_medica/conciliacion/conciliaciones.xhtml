@@ -1028,8 +1028,9 @@
                                         }"  onchange="PF('tablaWidgetDetalles').filter()" />
                                     </f:facet>     
                                    <h:outputText value="#{obj.nombreServicioCorto}" title="#{obj.nombreServicioCorto}"/>
-                                       <p:commandButton  rendered="#{obj.nombreServicioCorto.length() > 1 }" onclick="abrirDescripcionLarga()" type="button" icon="ui-icon-comment" title="Ver completo"/>   
-                                       <p:remoteCommand immediate="true" name="abrirDescripcionLarga" action ="#{cmFacturaConciliacionBean.mostrarMensajeGeneral(obj.nombreServicio)}" />
+                                   <p:commandButton rendered="#{obj.nombreServicioCorto.length() > 1 }" onmouseup="PF('dlgMsg').show();" process="@this"  immediate="true"  icon="ui-icon-comment" title="Ver completo" actionListener="#{cmFacturaConciliacionBean.actualizarPanelMostrarMensaje()}">
+                                           <f:setPropertyActionListener value="#{obj.nombreServicio}" target="#{cmFacturaConciliacionBean.mensajeGeneral}" />
+                                   </p:commandButton>                          
                                </p:column>
                               
                                 <p:column  headerText="Documento afiliado" sortBy="#{obj.documento}" filterBy="#{obj.documento}">     
@@ -1162,13 +1163,15 @@
                                     </p:cellEditor>
                                  </p:column> 
 
-                              <p:column  headerText="Observación" sortBy="#{obj.observacionGlosa}">
+                              <p:column  headerText="Observación" sortBy="#{obj.observacionGlosa}" style="text-align: center;">
                                      <p:cellEditor>       
                                         <f:facet name="output">
                                             <h:outputText value="#{obj.observacionGlosaCorto}" title="#{obj.observacionGlosaCorto}"/> 
                                         </f:facet>
                                         <f:facet name="input">
-                                              <h:inputTextarea value="#{obj.observacionGlosa}"/>
+                                             <p:commandButton onmouseup="PF('dlgObservacionDetalle').show();" process="@this"  immediate="true"  icon="ui-icon-comment" title="Ver completo" actionListener="#{cmFacturaConciliacionBean.actualizarPanelObservacion()}">
+                                              <f:setPropertyActionListener value="#{obj}" target="#{cmFacturaConciliacionBean.detalleEditadoActual}" />
+                                            </p:commandButton>
                                         </f:facet>
                                     </p:cellEditor>
                                 </p:column>
@@ -1521,6 +1524,26 @@
                                         <h:panelGroup style="display:block; text-align:center;">   
                                             <p:commandButton value="Registrar Respuesta"  actionListener="#{cmFacturaConciliacionBean.responderConciliacionMasiva()}" />
                                             <p:commandButton value="Salir" type="button" onclick="PF('dialogoRegistrarConciliacionMasiva').hide()" immediate="true"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+            
+             <p:dialog header="Observación" widgetVar="dlgObservacionDetalle" minHeight="200" appendTo="@(body)" modal="true"  width="90%" dynamic="true">           
+                <p:scrollPanel mode="native" style="height:200px">
+                    <h:form id="frmObservacionDetalle" style="padding: 10px;">          
+                        <p:inputTextarea style="width: 100%;" value="#{cmFacturaConciliacionBean.detalleEditadoActual.observacionGlosa}"/>
+                        <p:panelGrid  style="width:100%;margin:10px 0px">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center;">
+                                            <p:commandButton value="Aceptar" actionListener="#{cmFacturaConciliacionBean.registrarObservacion( )}" />
+                                            <p:commandButton value="Salir" type="button" onclick="PF('dlgObservacionDetalle').hide()" immediate="true"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>

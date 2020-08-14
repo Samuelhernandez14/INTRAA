@@ -91,6 +91,10 @@ public class AsegCarga extends Auditoria {
         return registros;
     }
 
+    public Integer getRegistrosPendientes() {
+        return exitosos + fallidos;
+    }
+
     public void setRegistros(Integer registros) {
         this.registros = registros;
     }
@@ -167,5 +171,5 @@ public class AsegCarga extends Auditoria {
     public void setAdjuntoStream(InputStream adjuntoStream) {
         this.adjuntoStream = adjuntoStream;
     }
-    
+
 }

@@ -703,9 +703,10 @@
                                         return false;
                                         }"  onchange="PF('tablaWidgetDetalles').filter()" />
                                     </f:facet>     
-                                   <h:outputText value="#{obj.nombreServicioCorto}" title="#{obj.nombreServicioCorto}"/>
-                                       <p:commandButton  rendered="#{obj.nombreServicioCorto.length() > 1 }" onclick="abrirDescripcionLarga()" type="button" icon="ui-icon-comment" title="Ver completo"/>   
-                                       <p:remoteCommand immediate="true" name="abrirDescripcionLarga" action ="#{cmFacturaGlosaBean.mostrarMensaje(obj.nombreServicio)}" />
+                                    <h:outputText value="#{obj.nombreServicioCorto}" title="#{obj.nombreServicioCorto}"/>
+                                    <p:commandButton rendered="#{obj.nombreServicioCorto.length() > 1 }" onmouseup="PF('dlgMsg').show();" process="@this"  immediate="true"  icon="ui-icon-comment" title="Ver completo" actionListener="#{cmFacturaGlosaBean.actualizarPanelMostrarMensaje()}">
+                                           <f:setPropertyActionListener value="#{obj.nombreServicio}" target="#{cmFacturaGlosaBean.mensaje}" />
+                                     </p:commandButton>
                                </p:column>
                               
                                 <p:column  headerText="Documento afiliado" sortBy="#{obj.documento}" filterBy="#{obj.documento}">     
@@ -756,9 +757,10 @@
                                     </f:facet>
                                      
                                     <h:outputText value="#{obj.observacionDetalleCorto}" title="#{obj.observacionDetalleCorto}"/>
-                                    <p:commandButton  rendered="#{obj.observacionDetalleCorto.length() > 1 }" onclick="abrirObservacionDescripcion()" type="button" icon="ui-icon-comment" title="Ver completo"/>   
-                                    <p:remoteCommand immediate="true" name="abrirObservacionDescripcion" action ="#{cmFacturaGlosaBean.mostrarMensaje(obj.observacion)}" />
-                                                        
+                                    <p:commandButton rendered="#{obj.observacionDetalleCorto.length() > 1 }" onmouseup="PF('dlgMsg').show();" process="@this"  immediate="true"  icon="ui-icon-comment" title="Ver completo" actionListener="#{cmFacturaGlosaBean.actualizarPanelMostrarMensaje()}">
+                                           <f:setPropertyActionListener value="#{obj.observacion}" target="#{cmFacturaGlosaBean.mensaje}" />
+                                    </p:commandButton>
+                                    
                                </p:column>
                                 
                                 <p:column  headerText="Valor cobro detalle glosa" sortBy="#{obj.valorTotalDetalle}">
@@ -852,13 +854,15 @@
                                     </p:cellEditor>
                                  </p:column> 
 
-                              <p:column  headerText="Observación Respuesta" sortBy="#{obj.observacionGlosa}">
+                              <p:column  headerText="Observación Respuesta" sortBy="#{obj.observacionGlosa}" style="text-align: center;" >
                                      <p:cellEditor>       
                                         <f:facet name="output">
                                             <h:outputText value="#{obj.observacionGlosaCorto}" title="#{obj.observacionGlosaCorto}"/> 
                                         </f:facet>
-                                        <f:facet name="input">
-                                            <p:inputTextarea rows="1" cols="8" value="#{obj.observacionGlosa}"/>
+                                        <f:facet name="input" >
+                                            <p:commandButton onmouseup="PF('dlgObservacionDetalle').show();" process="@this"  immediate="true"  icon="ui-icon-comment" title="Ver completo" actionListener="#{cmFacturaGlosaBean.actualizarPanelObservacion()}">
+                                              <f:setPropertyActionListener value="#{obj}" target="#{cmFacturaGlosaBean.detalleEditadoActual}" />
+                                            </p:commandButton>
                                         </f:facet>
                                     </p:cellEditor>
                                 </p:column>
@@ -1189,6 +1193,26 @@
                                         <h:panelGroup style="display:block; text-align:center;">   
                                             <p:commandButton value="Registrar Respuesta"  actionListener="#{cmFacturaGlosaBean.responderGlosa( )}" />
                                             <p:commandButton value="Salir" type="button" onclick="PF('dialogoRegistrarGlosa').hide()" immediate="true" onkeypress="if (event.keyCode === 13) { return false; }"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+            
+             <p:dialog header="Observación" widgetVar="dlgObservacionDetalle" minHeight="200" appendTo="@(body)" modal="true"  width="90%" dynamic="true">           
+                <p:scrollPanel mode="native" style="height:200px">
+                    <h:form id="frmObservacionDetalle" style="padding: 10px;">          
+                        <p:inputTextarea style="width: 100%;" value="#{cmFacturaGlosaBean.detalleEditadoActual.observacionGlosa}"/>
+                        <p:panelGrid  style="width:100%;margin:10px 0px">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center;">
+                                            <p:commandButton value="Aceptar" actionListener="#{cmFacturaGlosaBean.registrarObservacion( )}" />
+                                            <p:commandButton value="Salir" type="button" onclick="PF('dlgObservacionDetalle').hide()" immediate="true"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
