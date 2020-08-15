@@ -217,64 +217,6 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             String mensaje = "";
             // sección validaciones
             if (!bean.isAfiliadoExistente()) {
-
-//                mensaje = bean.validarEnvioSMS();
-//                mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//                mensaje = bean.validarEnvioEmail();
-//                mostrarMensajeErrorPantalla(bean, mensaje);
-//                
-//                mensaje = bean.validarFechaAfiliacionEPS();
-//                mostrarMensajeErrorPantalla(bean, mensaje);
-//                
-//                mensaje = validarAfiliadoExistenteDatosBasicos(bean);
-//                mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//                mensaje = bean.validarDireccion();
-//                mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//                mensaje = bean.validarEmailCorrecto();
-//                mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//                mensaje = bean.validarMunicipioAfiliacion();
-//                mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//                mensaje = bean.validarTipoAfiliadoBeneficiario();
-//                mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//                mensaje = bean.validarOrigenAfiliadoNacimiento();
-//                mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//                mensaje = bean.validarOrigenAfiliadoFechaNacimiento();
-//                mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//                mensaje = bean.validarFechaExpedicionCedulaCiudadania();
-//                mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//                mensaje = bean.validarRegistroBDUA();
-//                mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//                mensaje = bean.validarIngresoCelularTelefono();
-//                mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//                mensaje = bean.validarFechaAfiliacionFechaIngreso();
-//                mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//                mensaje = bean.validarTipoDocumentoEdad();
-//                mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//                mensaje = bean.validarFechaExpedicionCedulaCiudadFechaNac();
-//                mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//                mensaje = bean.validarFechaNacimientoNoMayorAnio();
-//                mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//                mensaje = bean.validarPuntajeSisben();
-//                mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//                mensaje = bean.validarGrupoPoblacional();
-//                mostrarMensajeErrorPantalla(bean, mensaje);
-
                 //Proceso de validación
                 AfiliadoValidacion validacion = new AfiliadoValidacion();
                 validacion.setHashCausaNovedad(bean.getHashCausaNovedad());
@@ -284,7 +226,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                 validacion.setHashTiposDocumento(bean.getHashTiposDocumento());
                 //2020-06-08 Se adiciona almacenamiento de objeto de traslado al objeto de afiliado.
                 bean.getObjeto().setAsegTraslado(bean.getObjetoTraslado());
-                validacion.validarCreacion(bean.getObjeto(),AfiliadoValidacion.TIPO_VALIDACION_APLICACION_WEB);
+                validacion.validarCreacion(bean.getObjeto(), AfiliadoValidacion.TIPO_VALIDACION_APLICACION_WEB);
                 bean.addErrores(validacion.getErrores());
 
                 // validamos el vector de errores asi como lo preguntamos al inicio
@@ -337,88 +279,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
     private void modificar(AfiliadosBean bean) {
         try {
-               char accionAdicional = 0;// Se inicializa en 0 que es un valor que no esta entre los que se definen para acciones adicionales
-//            String mensaje = "";
-//            // sección validaciones
-//            
-//            mensaje = consultarAfiliadoExistenteEditar(bean);
-//            mostrarMensajeErrorPantalla(bean, mensaje);
-//            
-//            mensaje = validarAfiliadoExistenteDatosBasicosEditar(bean);
-//            mostrarMensajeErrorPantalla(bean, mensaje);
-//            
-//            mensaje = bean.validarEnvioSMS();
-//            mostrarMensajeErrorPantalla(bean, mensaje);
-//                
-//            mensaje = bean.validarEnvioEmail();
-//            mostrarMensajeErrorPantalla(bean, mensaje);
-//            
-//            mensaje = bean.validarOrigenAfiliadoCausaNovedad();
-//            mostrarMensajeErrorPantalla(bean, mensaje);
-//            
-//            mensaje = bean.validarRegimenEstadoAfiliacion();
-//            mostrarMensajeErrorPantalla(bean, mensaje);
-//            
-//            mensaje = bean.validarCategoriaIBC();
-//            mostrarMensajeErrorPantalla(bean, mensaje);
-//            
-//            mensaje = bean.validarCambioRegimenAfiliado();
-//            mostrarMensajeErrorPantalla(bean, mensaje);
-//            
-//            mensaje = bean.validarCambioEstadoAfiliado();
-//            mostrarMensajeErrorPantalla(bean, mensaje);
-//            
-//            mensaje = bean.validarDiscapacidadTemporal();
-//            mostrarMensajeErrorPantalla(bean, mensaje);
-//            
-//            mensaje = bean.validarDireccion();
-//            mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//            mensaje = bean.validarEmailCorrecto();
-//            mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//            mensaje = bean.validarMunicipioAfiliacion();
-//            mostrarMensajeErrorPantalla(bean, mensaje);
-//            
-//            mensaje = bean.validarMunicipioResidencia();
-//            mostrarMensajeErrorPantalla(bean, mensaje);
-//            
-//            mensaje = bean.validarCambioMunicipioAfiliado();
-//            mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//            mensaje = bean.validarTipoAfiliadoBeneficiario();
-//            mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//            mensaje = bean.validarOrigenAfiliadoNacimiento();
-//            mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//            mensaje = bean.validarOrigenAfiliadoFechaNacimiento();
-//            mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//            mensaje = bean.validarFechaExpedicionCedulaCiudadania();
-//            mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//            mensaje = bean.validarIngresoCelularTelefono();
-//            mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//            mensaje = bean.validarFechaAfiliacionFechaIngreso();
-//            mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//            mensaje = bean.validarTipoDocumentoEdad();
-//            mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//            mensaje = bean.validarFechaExpedicionCedulaCiudadFechaNac();
-//            mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//            /*mensaje = bean.validarFechaNacimientoNoMayorAnio();
-//            mostrarMensajeErrorPantalla(bean, mensaje);*/
-//
-//            mensaje = bean.validarPuntajeSisben();
-//            mostrarMensajeErrorPantalla(bean, mensaje);
-//
-//            mensaje = bean.validarGrupoPoblacional();
-//            mostrarMensajeErrorPantalla(bean, mensaje);
-
+            char accionAdicional = 0;// Se inicializa en 0 que es un valor que no esta entre los que se definen para acciones adicionales
             //Proceso de validación
             AfiliadoValidacion validacion = new AfiliadoValidacion();
             validacion.setHashCausaNovedad(bean.getHashCausaNovedad());
@@ -432,7 +293,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             if (bean.isAccionAdicional5()) {
                 accionAdicional = AfiliadosBean.ACCION_ADICIONAL_5;
             }
-            validacion.validarEdicion(bean.getObjeto(), bean.getObjetoAnterior(),AfiliadoValidacion.TIPO_VALIDACION_APLICACION_WEB,accionAdicional);
+            validacion.validarEdicion(bean.getObjeto(), bean.getObjetoAnterior(), AfiliadoValidacion.TIPO_VALIDACION_APLICACION_WEB, accionAdicional);
             bean.addErrores(validacion.getErrores());
 
             // validamos el vector de errores asi como lo preguntamos al inicio
@@ -460,7 +321,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                         bean.addMensaje("Se creó el registro de BDUA de manera exitosa");
                     }
                 }
-                
+
                 bean.addMensaje("Se actualizó un registro de manera exitosa");
             }
         } catch (Exception e) {

@@ -32,6 +32,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;
 import javax.persistence.Query;
+import javax.persistence.TemporalType;
 import org.hibernate.Session;
 
 /**
@@ -266,7 +267,11 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
             strQuery += " a.segundoNombre = :segundoNombre ,";
             strQuery += " a.primerApellido = :primerApellido ,";
             strQuery += " a.segundoApellido = :segundoApellido ,";
-            strQuery += " a.fechaNacimiento = :fechaNacimiento ,";
+            //Cambio fecha nacimiento
+            SimpleDateFormat formatoFecha = new SimpleDateFormat("YYYY-MM-dd");
+            String fechaNacimiento = formatoFecha.format(obj.getFechaNacimiento());
+            strQuery += " a.fechaNacimiento = '" + fechaNacimiento + "', ";
+//            strQuery += " a.fechaNacimiento = :fechaNacimiento ,";
             strQuery += " a.genero = :genero ,";
             strQuery += " a.fechaExpedicionCedula = :fechaExpedicionCedula ,";
             strQuery += " a.maeTipoDocumentoId = :maeTipoDocumentoId ,";
@@ -346,7 +351,6 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
             query.setProperties(per);
             query.executeUpdate();
             //session.beginTransaction().commit();
-
         } catch (NoResultException e) {
 
         } catch (Exception e) {
@@ -794,8 +798,8 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
     @Override
     public List<ReporteAfiliacion> reporteAfiliacion(String id) throws Exception {
         List<ReporteAfiliacion> listaReportes = new ArrayList();
-        AsegAfiliados afiliado = new AsegAfiliados();
-        Set<String> listaMae = new HashSet<String>();
+        AsegAfiliados afiliado;
+        Set<String> listaMae = new HashSet();
         try {
             String strQuery = "SELECT rad FROM AsegRadicadoNovedades rad WHERE rad.asegAfiliadosId = " + id;
 
