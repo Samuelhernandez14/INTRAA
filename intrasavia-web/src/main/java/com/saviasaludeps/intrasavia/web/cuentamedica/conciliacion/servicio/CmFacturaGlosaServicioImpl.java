@@ -281,6 +281,27 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
 
                             //actualiza: valor pendiente actual detalle - valor pagado respuesta detalle
                             actualizarValorPendienteActualDetalles(detalle, respuestaDetalle, bean);
+                        } else {
+                            if (detalle.getValorPendienteActual().compareTo(new BigDecimal(BigInteger.ZERO)) > 0
+                                    && (detalle.getValorPagadoEPS().compareTo(new BigDecimal(BigInteger.ZERO)) == 0
+                                    || detalle.getValorAceptadoIPS().compareTo(new BigDecimal(BigInteger.ZERO)) == 0)
+                                    && (detalle.getObservacionGlosa() != null && detalle.getObservacionGlosa().trim().length() > 5)) {
+                                BigDecimal valorDefecto = new BigDecimal(BigInteger.ZERO);
+                                respuestaDetalle.setCmGlosaRespuesta(new CmGlosaRespuesta(idRespuesta));
+                                respuestaDetalle.setCmDetalle(new CmDetalle(detalle.getId()));
+                                respuestaDetalle.setDocumento(detalle.getDocumento());
+                                respuestaDetalle.setValorCobroDetalle(detalle.getValorFacturado());
+                                respuestaDetalle.setValorFacturado(detalle.getValorFacturado());
+                                respuestaDetalle.setValorPagado(valorDefecto);
+                                respuestaDetalle.setValorPagadoEps(valorDefecto);
+                                respuestaDetalle.setPorcentajePagadoEps(null);
+                                respuestaDetalle.setValorPendiente(detalle.getValorPendienteActual());
+                                respuestaDetalle.setValorAceptadoIps(valorDefecto);
+                                respuestaDetalle.setPorcentajeAceptadoIps(null);
+                                respuestaDetalle.setObservacion(observacionGlosa);
+                                bean.auditoriaGuardar(respuestaDetalle);
+                                getCmGlosaRespuestaDetalleRemoto().insertar(respuestaDetalle);
+                            }
                         }
                     }
                     //actualiza : respuesta con acumulados de sumas de detalles
