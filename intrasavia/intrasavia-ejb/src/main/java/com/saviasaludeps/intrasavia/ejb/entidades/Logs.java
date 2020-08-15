@@ -76,7 +76,7 @@ public class Logs implements Serializable {
     private String empresaUsuario;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 2048)
+    @Size(min = 1, max = 16384)
     @Column(name = "descripcion")
     private String descripcion;
     @Basic(optional = false)

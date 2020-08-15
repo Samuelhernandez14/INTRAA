@@ -36,12 +36,11 @@ import java.io.OutputStream;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import java.util.Date;
 import java.util.List;
 import org.apache.commons.io.IOUtils;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AsegUbicacionRemoto;
+import java.util.Objects;
 
 /**
  *
@@ -211,10 +210,6 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
     private void guardar(AfiliadosBean bean) {
         try {
-            int id = 0;
-            int idTraslado = 0;
-            int idEncuesta = 0;
-            String mensaje = "";
             // sección validaciones
             if (!bean.isAfiliadoExistente()) {
                 //Proceso de validación
@@ -235,10 +230,11 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                     bean.auditoriaGuardar(bean.getObjetoTraslado());
                     // 2020-04-15  jyperez aca se debe realizar la inserción del afiliado, la inserción de la encuesta
                     //   y la inserción del objeto de Traslado, en caso de que exista la BDUA seleccionada
-                    id = getAfiliadoRemoto().insertar(bean.getObjeto());
+                    int id = getAfiliadoRemoto().insertar(bean.getObjeto());
+                    bean.getObjeto().setId(id);
                     if (bean.getObjeto().isRegistroBdua()) {
                         bean.getObjetoTraslado().setAsegAfiliado(new AsegAfiliado(id));
-                        idTraslado = getTrasladoRemoto().insertar(bean.getObjetoTraslado());
+                        bean.getObjetoTraslado().setId(getTrasladoRemoto().insertar(bean.getObjetoTraslado()));
                     }
                     // aca se insertaria tambien la capa para la creación de la encuesta
                     if (bean.getListaEncuestaAfiliado() != null && !bean.getListaEncuestaAfiliado().isEmpty()) {
@@ -251,7 +247,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                             enc.setFechaNacimiento(bean.getObjeto().getFechaNacimiento());
                             //adicionar datos de auditoría
                             bean.auditoriaGuardar(enc);
-                            idEncuesta = getEncuestaRemoto().insertar(enc);
+                            enc.setId(getEncuestaRemoto().insertar(enc));
                         }
                     }
                     bean.addMensaje("Se creo un registro de manera exitosa");
@@ -302,7 +298,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                 if (bean.getObjetoAnterior().getPrimariaPrestadorSede() != null
                         && bean.getObjetoAnterior().getPrimariaPrestadorSede().getId() != null
                         && bean.getObjetoAnterior().getPrimariaPrestadorSede().getId() != 0
-                        && bean.getObjetoAnterior().getPrimariaPrestadorSede().getId() != bean.getObjeto().getPrimariaPrestadorSede().getId()) {
+                        && !Objects.equals(bean.getObjetoAnterior().getPrimariaPrestadorSede().getId(), bean.getObjeto().getPrimariaPrestadorSede().getId())) {
                     bean.getObjeto().setPrimariaPrestadorSede(bean.getObjetoAnterior().getPrimariaPrestadorSede());
                 }
 
@@ -417,7 +413,6 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     public void consultarSedesMunicipio(AfiliadosBean bean) {
         String divipola;
         Ubicacion padre;
-
         try {
             // 2020-05-20 adicionamos validación del campo consultarResidencia, para poder realizar el cambio en edición. Siempre consultará por residencia como se indica.
             if (bean.isConsultarResidencia()) {
@@ -443,16 +438,15 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                     bean.setHashPrestadoresSedes(getPrestadoresRemoto().consultarHashSedesPorId(divipola));
                 }
             }
-
         } catch (Exception ex) {
-            Logger.getLogger(AfiliadosServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+//            Logger.getLogger(AfiliadosServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
         }
 
     }
 
     @Override
     public void consultarAfiliadoExistente(AfiliadosBean bean) {
-        AsegAfiliado afiliadoResultado = null;
+        AsegAfiliado afiliadoResultado;
         if (bean.getObjeto() != null) {
             try {
                 afiliadoResultado = getAfiliadoRemoto().consultar(bean.getObjeto().getMaeTipoDocumento(), bean.getObjeto().getNumeroDocumento());
@@ -476,7 +470,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
     @Override
     public void consultarAfiliadoCabezaFamilia(AfiliadosBean bean) {
-        AsegAfiliado afiliadoResultado = null;
+        AsegAfiliado afiliadoResultado;
         if (bean.getObjeto() != null) {
             try {
                 afiliadoResultado = getAfiliadoRemoto().consultar(bean.getObjeto().getMaeTipoDocumentoCf(), bean.getObjeto().getNumeroDocumentoCf());
@@ -665,7 +659,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             try {
                 destino.close();
             } catch (IOException ex) {
-                Logger.getLogger(AfiliadosServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+                
             }
         }
 
@@ -674,12 +668,11 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
     @Override
     public void reporte016(AfiliadosBean bean) {
-        ReporteEncuesta016 reporte = new ReporteEncuesta016();
         try {
-            reporte = getAfiliadoRemoto().reporte016(bean.getReporte().getId());
+            ReporteEncuesta016 reporte = getAfiliadoRemoto().reporte016(bean.getReporte().getId());
             bean.setReporte(reporte);
         } catch (Exception ex) {
-            Logger.getLogger(AfiliadosServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+//            Logger.getLogger(AfiliadosServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
 
@@ -691,7 +684,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     /**
      * Función que valida un afiliado existente en función de Primer Nombre
      * Primer Apellido Fecha de Nacimiento
-     *
+     * @param bean
      * @return
      */
     public String validarAfiliadoExistenteDatosBasicos(AfiliadosBean bean) {
@@ -717,7 +710,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
      * Primer Apellido Fecha de Nacimiento Esta funcionalidad aplica para un
      * usuario que se está editando, al cual se le está cambiando sus datos
      * basicos
-     *
+     * @param bean
      * @return
      */
     public String validarAfiliadoExistenteDatosBasicosEditar(AfiliadosBean bean) {
@@ -747,13 +740,12 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
      * Función para validar que cuando se editan los valores tipo documento y
      * número documento de un afiliado existente, que no exista un afliado
      * registrado con los valores a editar.
-     *
      * @param bean
      * @return
      */
     public String consultarAfiliadoExistenteEditar(AfiliadosBean bean) {
         String mensaje = "";
-        AsegAfiliado afiliadoResultado = null;
+        AsegAfiliado afiliadoResultado;
         try {
             if (bean.getObjeto().getMaeTipoDocumento() != bean.getObjetoAnterior().getMaeTipoDocumento()
                     || !bean.getObjeto().getNumeroDocumento().equals(bean.getObjetoAnterior().getNumeroDocumento())) {
@@ -778,9 +770,8 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
     @Override
     public void reporteAfiliacion(AfiliadosBean bean) {
-        List<ReporteAfiliacion> listaReportes = new ArrayList();
         try {
-            listaReportes = getAfiliadoRemoto().reporteAfiliacion(bean.getReporteAfiliacion().getId());
+            List<ReporteAfiliacion> listaReportes = getAfiliadoRemoto().reporteAfiliacion(bean.getReporteAfiliacion().getId());
             bean.setListaReporteAfiliacion(listaReportes);
         } catch (Exception ex) {
             bean.addError(ex.getMessage());
