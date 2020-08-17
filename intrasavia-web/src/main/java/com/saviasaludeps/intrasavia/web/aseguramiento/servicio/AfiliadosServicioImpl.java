@@ -365,10 +365,10 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     public void cargaInicial(AfiliadosBean bean) {
         try {
             // carga de listas maestras
-            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO));
-            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_DOCUMENTO));
-            bean.setListaTiposGenero(getMaestroRemoto().consultarPorTipo(Maestro.SEXO));
-            bean.setHashTiposGenero(getMaestroRemoto().consultarHashPorTipo(Maestro.SEXO));
+            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.GN_TIPO_DOCUMENTO));
+            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.GN_TIPO_DOCUMENTO));
+            bean.setListaTiposGenero(getMaestroRemoto().consultarPorTipo(Maestro.GN_SEXO));
+            bean.setHashTiposGenero(getMaestroRemoto().consultarHashPorTipo(Maestro.GN_SEXO));
             bean.setListaEstadosAfiliacion(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_ESTADO_AFILIACION));
             bean.setListaEstadosAfiliacionListar(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_ESTADO_AFILIACION));
             bean.setHashEstadosAfiliacion(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ESTADO_AFILIACION));

@@ -7,15 +7,11 @@ package com.saviasaludeps.intrasavia.web.historico.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
-import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliado;
-import com.saviasaludeps.intrasavia.dominio.historico.CrContacto;
 import com.saviasaludeps.intrasavia.dominio.historico.CrContactoDatoClinico;
 import com.saviasaludeps.intrasavia.dominio.historico.HistDescarga;
 import com.saviasaludeps.intrasavia.negocio.administracion.HistDescargasRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.historico.CentroReguladorRemoto;
-import com.saviasaludeps.intrasavia.negocio.historico.CentroReguladorRemoto;
-import com.saviasaludeps.intrasavia.web.historico.bean.AutorizacionBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -212,8 +208,8 @@ public class CentroReguladorServicioImpl extends AccionesBO implements CentroReg
     @Override
     public void cargaInial(CentroReguladorBean bean) {
         try {
-            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO));
-            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(Maestro.TIPO_DOCUMENTO));
+            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.GN_TIPO_DOCUMENTO));
+            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(Maestro.GN_TIPO_DOCUMENTO));
         } catch (Exception ex) {
         }
     }

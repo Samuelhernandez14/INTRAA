@@ -140,9 +140,9 @@ public class CargaMasivaHilo extends Thread {
             validacion.setHashEstadosAfiliacion(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ESTADO_AFILIACION));
             validacion.setHashGrupoPoblacional(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_GRUPO_POBLACIONAL));
             validacion.setHashOrigenAfiliado(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ORIGEN_AFILIADO));
-            validacion.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_DOCUMENTO));
-            this.hashValorGenero = getMaestroRemoto().consultarHashPorTipoValor(Maestro.SEXO);
-            this.hashValorTipoDocumento = getMaestroRemoto().consultarHashPorTipoValor(Maestro.TIPO_DOCUMENTO);
+            validacion.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.GN_TIPO_DOCUMENTO));
+            this.hashValorGenero = getMaestroRemoto().consultarHashPorTipoValor(Maestro.GN_SEXO);
+            this.hashValorTipoDocumento = getMaestroRemoto().consultarHashPorTipoValor(Maestro.GN_TIPO_DOCUMENTO);
             this.hashValorEstadoAfiliacion = getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_ESTADO_AFILIACION);
             this.hashEstadoAfiliacion = getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ESTADO_AFILIACION);
             this.hashOrigenAfiliado = getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ORIGEN_AFILIADO);
@@ -502,7 +502,7 @@ public class CargaMasivaHilo extends Thread {
             if (campos[i] != null && !campos[i].trim().equals("")) {
                 try {
                     obj.setSerialBdua(BigInteger.valueOf(Long.valueOf(campos[i].trim())));
-                } catch (Exception e) {
+                } catch (NumberFormatException e) {
                     //obj.setSerialBdua(new BigInteger("0"));
                     aux = obj.getErrorCarga() + "[serial_bdua]: valor no válido.";
                     obj.setErrorCarga(aux);
@@ -1272,7 +1272,7 @@ public class CargaMasivaHilo extends Thread {
         if (campos[i] != null && !campos[i].trim().equals("")) {
             try {
                 obj.setPuntajeSisben(Double.parseDouble(campos[i].trim()));
-            } catch (Exception e) {
+            } catch (NumberFormatException e) {
                 // si el valor llega malo o nulo, se ingresará el valor 0. Las validaciones de negocio se encargan de determinar 
                 //la obligatoriedad del campo y si el valor es correcto para el nivel
                 obj.setPuntajeSisben(new Double(0));
@@ -1835,7 +1835,7 @@ public class CargaMasivaHilo extends Thread {
                     resultado = 0;
                     break;
             }
-        } catch (Exception e) {
+        } catch (NumberFormatException e) {
             return resultado;
         }
         return resultado;
@@ -1872,7 +1872,7 @@ public class CargaMasivaHilo extends Thread {
     }
 
     private String validarCampoNumerico(String numero, int tamanio) {
-        String mensaje = "";
+        String mensaje;
         if (numero.matches("\\d*") && numero.length() <= tamanio) {
             mensaje = "";
         } else if (!numero.matches("\\d*")) {

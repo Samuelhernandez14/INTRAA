@@ -58,8 +58,8 @@ public class SolicitudConsultaServicioImpl extends AccionesBO implements Solicit
     @Override
     public void cargaInicial(SolicitudConsultaBean bean) {
         try {
-            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO));
-            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_DOCUMENTO));
+            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.GN_TIPO_DOCUMENTO));
+            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.GN_TIPO_DOCUMENTO));
         } catch (Exception ex) {
             bean.addError("Error carga inicial : " + ex.getMessage());
         }

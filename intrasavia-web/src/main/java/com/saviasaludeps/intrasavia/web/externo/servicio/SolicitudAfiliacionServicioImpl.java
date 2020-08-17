@@ -228,8 +228,8 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
     @Override
     public void cargaInicial(SolicitudAfiliacionBean bean) {
         try {
-            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO));
-            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_DOCUMENTO));
+            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.GN_TIPO_DOCUMENTO));
+            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.GN_TIPO_DOCUMENTO));
             bean.setUbicaciones(getUbicacionRemoto().consultarHijosSegunIdPadre(AfiliadoActualizacionBean.IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO));
             bean.setUbicacionesRecursiva(getUbicacionRemoto().consultarMunicipiosSegunIdPadre(AfiliadoActualizacionBean.IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO));
         } catch (Exception ex) {

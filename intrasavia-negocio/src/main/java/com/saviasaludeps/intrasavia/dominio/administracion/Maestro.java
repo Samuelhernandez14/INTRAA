@@ -15,46 +15,55 @@ import java.util.Map;
  */
 public class Maestro extends Auditoria {
 
-    public static final String NINGUNO = "00";
-    public static final String SEXO = "01";
-    public static final String TIPO_DOCUMENTO = "02";
-    public static final String CARGO = "03";
-    public static final String TIPO_PERSONA = "04";
-    public static final String TIPO_SISTEMA = "05";
-    public static final String TIPO_HISTORICO_PERSONA = "06";
+    //General
+    public static final String GN_NINGUNO = "00";
+    public static final String GN_SEXO = "01";
+    public static final String GN_TIPO_DOCUMENTO = "02";
 
+    //Registros
+    public static final String REG_CARGO = "03";
+    public static final String REG_TIPO_PERSONA = "04";
+    public static final String REG_TIPO_SISTEMA = "05";
+    public static final String REG_TIPO_HISTORICO_PERSONA = "06";
+    public static final String REG_TIPO_AREA = "10";
+    public static final String REG_SEDES = "35";
+
+    //Financiero
     public static final String FI_TIPO_ORDEN = "07";
     public static final String FI_TIPO_ACTA = "08";
     public static final String FI_UNIDAD_MEDIDA = "09";
 
-    public static final String TIPO_AREA = "10";
+    //Recobros tutelas
+    public static final String REC_TUT_AMBITO = "11";
+    public static final String REC_TUT_TECNOLOGIA = "12";
+    public static final String REC_TUT_FALLO_PLATAFORMA = "13";
+    public static final String REC_TUT_ESTADO_TECNOLOGIA = "14";
+    public static final String REC_TUT_DECICISION_EVALUADOR_INTEGRA = "15";
+    public static final String REC_TUT_GRUPO_RIESGO_PACIENTE = "16";
+    public static final String REC_TUT_TECNOLOGIA_CUBIERTA_FALLO = "17";
+    public static final String REC_TUT_DECISION_RECOBRO = "18";
+    public static final String REC_TUT_PRESCRIPCION_FORMULA = "19";
 
-    public static final String AMBITO = "11";
-    public static final String TECNOLOGIA = "12";
-    public static final String FALLO_PLATAFORMA = "13";
-    public static final String ESTADO_TECNOLOGIA = "14";
-    public static final String DECICISION_EVALUADOR_INTEGRA = "15";
-    public static final String GRUPO_RIESGO_PACIENTE = "16";
-    public static final String TECNOLOGIA_CUBIERTA_FALLO = "17";
-    public static final String DECISION_RECOBRO = "18";
-    public static final String PRESCRIPCION_FORMULA = "19";
-    public static final String TIPO_ESTADO_SOLICITUD = "20";
-    
+    //Gestón de solicitudes
+    public static final String GES_SOL_TIPO_ESTADO_SOLICITUD = "20";
+
     //2020-04-13 jyperez Aseguramiento
     public static final String ASEG_ESTADO_AFILIACION = "21";
     public static final String ASEG_GRUPO_POBLACIONAL = "22";
-    public static final String ASEG_ORIGEN_AFILIADO = "23";//23
-    public static final String ASEG_CAUSA_NOVEDAD_ACTIVACION = "24";//24
-    public static final String ASEG_CAJA_COMPENSACION = "25";//25
-    public static final String ASEG_ARL = "26";//26
-    public static final String ASEG_AFP = "27";//27
-    public static final String ASEG_ACTIVIDAD_ECONOMICA = "28";//28
-    public static final String ASEG_CAUSA_NOVEDAD_RETIRO = "29";//29
-    public static final String ASEG_CAUSA_NOVEDAD_SUSPENSION = "30";//30
-    public static final String ASEG_CAUSA_NOVEDAD_FALLECIDO = "31";//31
-    public static final String ASEG_CAUSA_NOVEDAD_PENDIENTE_SOPORTE = "32";//31
+    public static final String ASEG_ORIGEN_AFILIADO = "23";
+    public static final String ASEG_CAUSA_NOVEDAD_ACTIVACION = "24";
+    public static final String ASEG_CAJA_COMPENSACION = "25";
+    public static final String ASEG_ARL = "26";
+    public static final String ASEG_AFP = "27";
+    public static final String ASEG_ACTIVIDAD_ECONOMICA = "28";
+    public static final String ASEG_CAUSA_NOVEDAD_RETIRO = "29";
+    public static final String ASEG_CAUSA_NOVEDAD_SUSPENSION = "30";
+    public static final String ASEG_CAUSA_NOVEDAD_FALLECIDO = "31";
+    public static final String ASEG_CAUSA_NOVEDAD_PENDIENTE_SOPORTE = "32";
+    public static final String ASEG_TIPO_DOCUMENTO = "33";
+    public static final String ASEG_EPS = "34";
 
-private Integer id;
+    private Integer id;
     private String tipo = "";
     private String valor = "";
     private String nombre = "";
@@ -86,136 +95,145 @@ private Integer id;
     }
 
     public static String getTipoStr(String tipo) {
-        String _str;
+        String str;
         switch (tipo) {
-            case SEXO:
-                _str = "Sexo";
+            case GN_SEXO:
+                str = "GN Sexo";
                 break;
-            case TIPO_DOCUMENTO:
-                _str = "Tipo Documento";
+            case GN_TIPO_DOCUMENTO:
+                str = "GN Tipo Documento";
                 break;
-            case CARGO:
-                _str = "Cargo";
+            case REG_CARGO:
+                str = "REG Cargo";
                 break;
-            case TIPO_PERSONA:
-                _str = "Tipo Persona";
+            case REG_TIPO_PERSONA:
+                str = "REG Tipo Persona";
                 break;
-            case TIPO_SISTEMA:
-                _str = "Tipo Sistema";
+            case REG_TIPO_SISTEMA:
+                str = "REG Tipo Sistema";
                 break;
-            case TIPO_HISTORICO_PERSONA:
-                _str = "Tipo Historico Persona";
+            case REG_TIPO_HISTORICO_PERSONA:
+                str = "REG Tipo Historico Persona";
+                break;
+            case REG_TIPO_AREA:
+                str = "REG Tipo Área";
+                break;
+            case REG_SEDES:
+                str = "REG Sede";
                 break;
             case FI_TIPO_ORDEN:
-                _str = "Financiero Tipo Orden";
+                str = "FI Tipo Orden";
                 break;
             case FI_TIPO_ACTA:
-                _str = "Financiera Tipo Acta";
+                str = "FI Tipo Acta";
                 break;
             case FI_UNIDAD_MEDIDA:
-                _str = "Financiero Unidad Medida";
+                str = "FI Unidad Medida";
                 break;
-            case TIPO_AREA:
-                _str = "Tipo Área";
+            case REC_TUT_AMBITO:
+                str = "REC-TUT Ambito";
                 break;
-            case AMBITO:
-                _str = "Ambito";
+            case REC_TUT_TECNOLOGIA:
+                str = "REC-TUT Tecnología";
                 break;
-            case TECNOLOGIA:
-                _str = "Tecnología";
+            case REC_TUT_FALLO_PLATAFORMA:
+                str = "REC-TUT Fallo Plataforma";
                 break;
-            case FALLO_PLATAFORMA:
-                _str = "Fallo Plataforma";
+            case REC_TUT_ESTADO_TECNOLOGIA:
+                str = "REC-TUT Estado Tecnología";
                 break;
-            case ESTADO_TECNOLOGIA:
-                _str = "Estado Tecnología";
+            case REC_TUT_DECICISION_EVALUADOR_INTEGRA:
+                str = "REC-TUT Decisión Evaluador Integra";
                 break;
-            case DECICISION_EVALUADOR_INTEGRA:
-                _str = "Decisión Evaluador Integra";
+            case REC_TUT_GRUPO_RIESGO_PACIENTE:
+                str = "REC-TUT Grupo Riesgo Paciente";
                 break;
-            case GRUPO_RIESGO_PACIENTE:
-                _str = "Grupo Riesgo Paciente";
+            case REC_TUT_TECNOLOGIA_CUBIERTA_FALLO:
+                str = "REC-TUT Tecnología Cubierta por Fallo";
                 break;
-            case TECNOLOGIA_CUBIERTA_FALLO:
-                _str = "Tecnología Cubierta por Fallo";
+            case REC_TUT_DECISION_RECOBRO:
+                str = "REC-TUT Decisión Recobro";
                 break;
-            case DECISION_RECOBRO:
-                _str = "Decisión Recobro";
-                break;     
-            case PRESCRIPCION_FORMULA:
-                _str = "Prescripción Formula";
+            case REC_TUT_PRESCRIPCION_FORMULA:
+                str = "REC-TUT Prescripción Formula";
                 break;
-            case TIPO_ESTADO_SOLICITUD:
-                _str = "Tipo Estado Solicitud";
+            case GES_SOL_TIPO_ESTADO_SOLICITUD:
+                str = "GES-SOL Tipo Estado Solicitud";
                 break;
             case ASEG_ESTADO_AFILIACION:
-                _str = "Estado Afiliación";
+                str = "ASEG Estado Afiliación";
                 break;
             case ASEG_GRUPO_POBLACIONAL:
-                _str = "Grupo Poblacional";
+                str = "ASEG Grupo Poblacional";
                 break;
             case ASEG_ORIGEN_AFILIADO:
-                _str = "Origen Afiliado";
+                str = "ASEG Origen Afiliado";
                 break;
             case ASEG_CAUSA_NOVEDAD_ACTIVACION:
-                _str = "Causa Novedad";
+                str = "ASEG Causa Novedad";
                 break;
             case ASEG_CAUSA_NOVEDAD_RETIRO:
-                _str = "Causa Novedad";
+                str = "ASEG Causa Novedad";
                 break;
             case ASEG_CAUSA_NOVEDAD_SUSPENSION:
-                _str = "Causa Novedad";
+                str = "ASEG Causa Novedad";
                 break;
             case ASEG_CAUSA_NOVEDAD_FALLECIDO:
-                _str = "Causa Novedad";
+                str = "ASEG Causa Novedad";
                 break;
             case ASEG_CAJA_COMPENSACION:
-                _str = "Caja de Compensación";
+                str = "ASEG Caja de Compensación";
                 break;
             case ASEG_ARL:
-                _str = "ARL";
+                str = "ASEG ARL";
                 break;
             case ASEG_AFP:
-                _str = "AFP";
+                str = "ASEG AFP";
                 break;
             case ASEG_ACTIVIDAD_ECONOMICA:
-                _str = "Actividad Económica";
+                str = "ASEG Actividad Económica";
                 break;
             case ASEG_CAUSA_NOVEDAD_PENDIENTE_SOPORTE:
-                _str = "Causa Novedad";
-                break;    
+                str = "ASEG Causa Novedad";
+                break;
+            case ASEG_TIPO_DOCUMENTO:
+                str = "ASEG Tipo Documento";
+                break;
+            case ASEG_EPS:
+                str = "ASEG EPS's";
+                break;
             default:
-                _str = "Ninguno";
+                str = "NINGUNO";
                 break;
         }
-        return _str;
+        return str;
     }
 
     public static Map<String, String> getTipos() {
         Map<String, String> tipos = new HashMap<>();
-        tipos.put(Maestro.getTipoStr(Maestro.TIPO_DOCUMENTO), Maestro.TIPO_DOCUMENTO);
-        tipos.put(Maestro.getTipoStr(Maestro.SEXO), Maestro.SEXO);
-        tipos.put(Maestro.getTipoStr(Maestro.CARGO), Maestro.CARGO);
-        tipos.put(Maestro.getTipoStr(Maestro.TIPO_PERSONA), Maestro.TIPO_PERSONA);
-        tipos.put(Maestro.getTipoStr(Maestro.TIPO_SISTEMA), Maestro.TIPO_SISTEMA);
-        tipos.put(Maestro.getTipoStr(Maestro.TIPO_HISTORICO_PERSONA), Maestro.TIPO_HISTORICO_PERSONA);
+        tipos.put(Maestro.getTipoStr(Maestro.GN_TIPO_DOCUMENTO), Maestro.GN_TIPO_DOCUMENTO);
+        tipos.put(Maestro.getTipoStr(Maestro.GN_SEXO), Maestro.GN_SEXO);
+        tipos.put(Maestro.getTipoStr(Maestro.REG_CARGO), Maestro.REG_CARGO);
+        tipos.put(Maestro.getTipoStr(Maestro.REG_TIPO_PERSONA), Maestro.REG_TIPO_PERSONA);
+        tipos.put(Maestro.getTipoStr(Maestro.REG_TIPO_SISTEMA), Maestro.REG_TIPO_SISTEMA);
+        tipos.put(Maestro.getTipoStr(Maestro.REG_TIPO_HISTORICO_PERSONA), Maestro.REG_TIPO_HISTORICO_PERSONA);
+        tipos.put(Maestro.getTipoStr(Maestro.REG_TIPO_AREA), Maestro.REG_TIPO_AREA);
+        tipos.put(Maestro.getTipoStr(Maestro.REG_SEDES), Maestro.REG_SEDES);
 
         tipos.put(Maestro.getTipoStr(Maestro.FI_TIPO_ORDEN), Maestro.FI_TIPO_ORDEN);
         tipos.put(Maestro.getTipoStr(Maestro.FI_TIPO_ACTA), Maestro.FI_TIPO_ACTA);
         tipos.put(Maestro.getTipoStr(Maestro.FI_UNIDAD_MEDIDA), Maestro.FI_UNIDAD_MEDIDA);
 
-        tipos.put(Maestro.getTipoStr(Maestro.TIPO_AREA), Maestro.TIPO_AREA);
-
-        tipos.put(Maestro.getTipoStr(Maestro.AMBITO), Maestro.AMBITO);
-        tipos.put(Maestro.getTipoStr(Maestro.TECNOLOGIA), Maestro.TECNOLOGIA);
-        tipos.put(Maestro.getTipoStr(Maestro.FALLO_PLATAFORMA), Maestro.FALLO_PLATAFORMA);
-        tipos.put(Maestro.getTipoStr(Maestro.ESTADO_TECNOLOGIA), Maestro.ESTADO_TECNOLOGIA);
-        tipos.put(Maestro.getTipoStr(Maestro.DECICISION_EVALUADOR_INTEGRA), Maestro.DECICISION_EVALUADOR_INTEGRA);
-        tipos.put(Maestro.getTipoStr(Maestro.GRUPO_RIESGO_PACIENTE), Maestro.GRUPO_RIESGO_PACIENTE);
-        tipos.put(Maestro.getTipoStr(Maestro.TECNOLOGIA_CUBIERTA_FALLO), Maestro.TECNOLOGIA_CUBIERTA_FALLO);
-        tipos.put(Maestro.getTipoStr(Maestro.DECISION_RECOBRO), Maestro.DECISION_RECOBRO);
-        tipos.put(Maestro.getTipoStr(Maestro.PRESCRIPCION_FORMULA), Maestro.PRESCRIPCION_FORMULA);
-        tipos.put(Maestro.getTipoStr(Maestro.TIPO_ESTADO_SOLICITUD), Maestro.TIPO_ESTADO_SOLICITUD);
+        tipos.put(Maestro.getTipoStr(Maestro.REC_TUT_AMBITO), Maestro.REC_TUT_AMBITO);
+        tipos.put(Maestro.getTipoStr(Maestro.REC_TUT_TECNOLOGIA), Maestro.REC_TUT_TECNOLOGIA);
+        tipos.put(Maestro.getTipoStr(Maestro.REC_TUT_FALLO_PLATAFORMA), Maestro.REC_TUT_FALLO_PLATAFORMA);
+        tipos.put(Maestro.getTipoStr(Maestro.REC_TUT_ESTADO_TECNOLOGIA), Maestro.REC_TUT_ESTADO_TECNOLOGIA);
+        tipos.put(Maestro.getTipoStr(Maestro.REC_TUT_DECICISION_EVALUADOR_INTEGRA), Maestro.REC_TUT_DECICISION_EVALUADOR_INTEGRA);
+        tipos.put(Maestro.getTipoStr(Maestro.REC_TUT_GRUPO_RIESGO_PACIENTE), Maestro.REC_TUT_GRUPO_RIESGO_PACIENTE);
+        tipos.put(Maestro.getTipoStr(Maestro.REC_TUT_TECNOLOGIA_CUBIERTA_FALLO), Maestro.REC_TUT_TECNOLOGIA_CUBIERTA_FALLO);
+        tipos.put(Maestro.getTipoStr(Maestro.REC_TUT_DECISION_RECOBRO), Maestro.REC_TUT_DECISION_RECOBRO);
+        tipos.put(Maestro.getTipoStr(Maestro.REC_TUT_PRESCRIPCION_FORMULA), Maestro.REC_TUT_PRESCRIPCION_FORMULA);
+        tipos.put(Maestro.getTipoStr(Maestro.GES_SOL_TIPO_ESTADO_SOLICITUD), Maestro.GES_SOL_TIPO_ESTADO_SOLICITUD);
         // 2020-04-16 jyperez Aseguramiento
         tipos.put(Maestro.getTipoStr(Maestro.ASEG_ESTADO_AFILIACION), Maestro.ASEG_ESTADO_AFILIACION);
         tipos.put(Maestro.getTipoStr(Maestro.ASEG_GRUPO_POBLACIONAL), Maestro.ASEG_GRUPO_POBLACIONAL);
@@ -229,6 +247,8 @@ private Integer id;
         tipos.put(Maestro.getTipoStr(Maestro.ASEG_AFP), Maestro.ASEG_AFP);
         tipos.put(Maestro.getTipoStr(Maestro.ASEG_ACTIVIDAD_ECONOMICA), Maestro.ASEG_ACTIVIDAD_ECONOMICA);
         tipos.put(Maestro.getTipoStr(Maestro.ASEG_CAUSA_NOVEDAD_PENDIENTE_SOPORTE), Maestro.ASEG_CAUSA_NOVEDAD_PENDIENTE_SOPORTE);
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_TIPO_DOCUMENTO), Maestro.ASEG_TIPO_DOCUMENTO);
+        tipos.put(Maestro.getTipoStr(Maestro.ASEG_EPS), Maestro.ASEG_EPS);
         
         return tipos;
     }

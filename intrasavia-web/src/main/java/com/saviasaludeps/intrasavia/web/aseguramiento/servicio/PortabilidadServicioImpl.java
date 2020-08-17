@@ -300,7 +300,7 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
     public void cargaInial(PortabilidadBean bean) {
         try {
             //Maestro Tipo Documento
-            List<Maestro> listaTipoDocumentos = getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO);
+            List<Maestro> listaTipoDocumentos = getMaestroRemoto().consultarPorTipo(Maestro.GN_TIPO_DOCUMENTO);
             HashMap<Integer, Maestro> hashTipoDocumentos = new HashMap();
             for (Maestro m : listaTipoDocumentos) {
                 hashTipoDocumentos.put(m.getId(), m);
@@ -308,7 +308,7 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
             bean.setListaTiposDocumento(listaTipoDocumentos);
             bean.setHashTiposDocumento(hashTipoDocumentos);
             //Maestro Sexo(Genero)
-            List<Maestro> listaSexos = getMaestroRemoto().consultarPorTipo(Maestro.SEXO);
+            List<Maestro> listaSexos = getMaestroRemoto().consultarPorTipo(Maestro.GN_SEXO);
             HashMap<Integer, Maestro> hashSexos = new HashMap();
             for (Maestro m : listaSexos) {
                 hashSexos.put(m.getId(), m);
@@ -355,10 +355,8 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
 
     @Override
     public void reportePortabilidad(PortabilidadBean bean) {
-        
-        ReportePortabilidad reporte = new ReportePortabilidad();
         try {
-            reporte = getPortabilidadRemoto().reportePortabilidad(bean.getReporte().getId());
+            ReportePortabilidad reporte = getPortabilidadRemoto().reportePortabilidad(bean.getReporte().getId());
             bean.setReporte(reporte);
         } catch (Exception ex) {
             //Logger.getLogger(AfiliadosServicioImpl.class.getName()).log(Level.SEVERE, null, ex);

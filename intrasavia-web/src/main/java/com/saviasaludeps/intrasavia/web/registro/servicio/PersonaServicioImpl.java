@@ -235,12 +235,12 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
     @Override
     public void cargaInial(PersonaBean bean) {
         try {
-            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO));
-            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_DOCUMENTO));
-            bean.setListaCargos(getMaestroRemoto().consultarPorTipo(Maestro.CARGO));
-            bean.setHashCargos(getMaestroRemoto().consultarHashPorTipo(Maestro.CARGO));
-            bean.setListaTiposPersona(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_PERSONA));
-            bean.setHashTiposPersona(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_PERSONA));
+            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.GN_TIPO_DOCUMENTO));
+            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.GN_TIPO_DOCUMENTO));
+            bean.setListaCargos(getMaestroRemoto().consultarPorTipo(Maestro.REG_CARGO));
+            bean.setHashCargos(getMaestroRemoto().consultarHashPorTipo(Maestro.REG_CARGO));
+            bean.setListaTiposPersona(getMaestroRemoto().consultarPorTipo(Maestro.REG_TIPO_PERSONA));
+            bean.setHashTiposPersona(getMaestroRemoto().consultarHashPorTipo(Maestro.REG_TIPO_PERSONA));
             //CARGAR AREAS
             HashMap<Integer, Area> hashAreas = new HashMap();
             List<Area> listaAreas = getAreaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());

@@ -142,8 +142,8 @@ public class RecursoServicioImpl extends AccionesBO implements RecursoServicioIf
     @Override
     public void cargaInicial(RecursoBean bean) {
         try {
-            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_DOCUMENTO));
-            bean.setHashTiposSistema(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_SISTEMA));            
+            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.GN_TIPO_DOCUMENTO));
+            bean.setHashTiposSistema(getMaestroRemoto().consultarHashPorTipo(Maestro.REG_TIPO_SISTEMA));            
 //            bean.setListaSistemas(getSistemaRemoto().consultarTodos(bean.getParamConsulta().getEmpresaId()));
 //            bean.setListaPersonas(getPersonaRemoto().consultarInternas(bean.getParamConsulta().getEmpresaId()));
             //Carga personas

@@ -162,8 +162,8 @@ public class SistemaServicioImpl extends AccionesBO implements SistemaServicioIf
     @Override
     public void cargaInial(SistemaBean bean) {
         try {
-            bean.setListaTiposSistema(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_SISTEMA));
-            bean.setHashTiposSistema(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_SISTEMA));            
+            bean.setListaTiposSistema(getMaestroRemoto().consultarPorTipo(Maestro.REG_TIPO_SISTEMA));
+            bean.setHashTiposSistema(getMaestroRemoto().consultarHashPorTipo(Maestro.REG_TIPO_SISTEMA));            
             //CARGAR PERSONAS
             HashMap<Integer, Persona> hashPersonas = new HashMap();
             List<Persona> listaPersonas = getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());

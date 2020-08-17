@@ -110,7 +110,7 @@ public class OrdenServicioImpl extends AccionesBO implements OrdenServicioIface 
     private void generarReporteOC(OrdenBean bean) {
         try {
             bean.getObjeto().setEmpresa(bean.getConexion().getEmpresa());
-            bean.setHashMaeTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_DOCUMENTO));
+            bean.setHashMaeTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.GN_TIPO_DOCUMENTO));
             bean.setObjeto(getOrdenRemoto().consultarReporteOC(bean.getObjeto().getId()));
         } catch (Exception e) {
             bean.addError(e.getMessage());

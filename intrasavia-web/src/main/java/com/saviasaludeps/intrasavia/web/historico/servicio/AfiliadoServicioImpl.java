@@ -13,7 +13,6 @@ import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.web.historico.bean.AfiliadoBean;
-import java.util.HashMap;
 
 /**
  *
@@ -163,10 +162,10 @@ public class AfiliadoServicioImpl extends AccionesBO implements AfiliadoServicio
     @Override
     public void cargaInial(AfiliadoBean bean) {
         try {
-           bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO));
-           bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(Maestro.TIPO_DOCUMENTO));
-           bean.setListaTiposGenero(getMaestroRemoto().consultarPorTipo(Maestro.SEXO));
-           bean.setHashTiposGenero(getMaestroRemoto().consultarHashPorTipoValor(Maestro.SEXO));
+           bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.GN_TIPO_DOCUMENTO));
+           bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(Maestro.GN_TIPO_DOCUMENTO));
+           bean.setListaTiposGenero(getMaestroRemoto().consultarPorTipo(Maestro.GN_SEXO));
+           bean.setHashTiposGenero(getMaestroRemoto().consultarHashPorTipoValor(Maestro.GN_SEXO));
         } catch (Exception ex) {
         }
     }

@@ -164,8 +164,8 @@ public class AutorizacionServicioImpl extends AccionesBO implements Autorizacion
     @Override
     public void cargaInial(AutorizacionBean bean) {
         try {
-            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO));
-            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(Maestro.TIPO_DOCUMENTO));
+            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.GN_TIPO_DOCUMENTO));
+            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(Maestro.GN_TIPO_DOCUMENTO));
         } catch (Exception ex) {
         }
     }

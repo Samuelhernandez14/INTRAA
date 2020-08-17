@@ -162,34 +162,34 @@ public class RecobrosTutelaServicioImpl extends AccionesBO implements RecobrosTu
     @Override
     public void cargaInial(RecobrosTutelaBean bean) {
         try {
-            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO));
-            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_DOCUMENTO));
-            bean.setListaTiposGenero(getMaestroRemoto().consultarPorTipo (Maestro.SEXO));
-            bean.setHashTiposGenero(getMaestroRemoto().consultarHashPorTipo(Maestro.SEXO));
-            bean.setListaTiposAmbito(getMaestroRemoto().consultarPorTipo (Maestro.AMBITO));
-            bean.setHashTiposAmbito(getMaestroRemoto().consultarHashPorTipo(Maestro.AMBITO));
-            bean.setListaTiposFallo(getMaestroRemoto().consultarPorTipo (Maestro.FALLO_PLATAFORMA));
-            bean.setHashTiposFallo(getMaestroRemoto().consultarHashPorTipo(Maestro.FALLO_PLATAFORMA));
-            bean.setListaTiposTecnologiaCubiertaFallo(getMaestroRemoto().consultarPorTipo (Maestro.TECNOLOGIA_CUBIERTA_FALLO));
-            bean.setHashTiposTecnologiaCubiertaFallo(getMaestroRemoto().consultarHashPorTipo(Maestro.TECNOLOGIA_CUBIERTA_FALLO));
-            bean.setListaTiposEstadoTecnologia(getMaestroRemoto().consultarPorTipo (Maestro.ESTADO_TECNOLOGIA));
-            bean.setHashTiposEstadoTecnologia(getMaestroRemoto().consultarHashPorTipo(Maestro.ESTADO_TECNOLOGIA));
-            bean.setListaTiposGrupoDeRiesgo(getMaestroRemoto().consultarPorTipo (Maestro.GRUPO_RIESGO_PACIENTE));
-            bean.setHashTiposGrupoDeRiesgo(getMaestroRemoto().consultarHashPorTipo(Maestro.GRUPO_RIESGO_PACIENTE));
-            bean.setListaDecisionDelEvaluador(getMaestroRemoto().consultarPorTipo (Maestro.DECICISION_EVALUADOR_INTEGRA));
-            bean.setHashDecisionDelEvaluador(getMaestroRemoto().consultarHashPorTipo(Maestro.DECICISION_EVALUADOR_INTEGRA));
-            bean.setListaDecisionDelRecobro(getMaestroRemoto().consultarPorTipo (Maestro.DECISION_RECOBRO));
-            bean.setHashDecisionDelRecobro(getMaestroRemoto().consultarHashPorTipo(Maestro.DECISION_RECOBRO));
+            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.GN_TIPO_DOCUMENTO));
+            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.GN_TIPO_DOCUMENTO));
+            bean.setListaTiposGenero(getMaestroRemoto().consultarPorTipo (Maestro.GN_SEXO));
+            bean.setHashTiposGenero(getMaestroRemoto().consultarHashPorTipo(Maestro.GN_SEXO));
+            bean.setListaTiposAmbito(getMaestroRemoto().consultarPorTipo (Maestro.REC_TUT_AMBITO));
+            bean.setHashTiposAmbito(getMaestroRemoto().consultarHashPorTipo(Maestro.REC_TUT_AMBITO));
+            bean.setListaTiposFallo(getMaestroRemoto().consultarPorTipo (Maestro.REC_TUT_FALLO_PLATAFORMA));
+            bean.setHashTiposFallo(getMaestroRemoto().consultarHashPorTipo(Maestro.REC_TUT_FALLO_PLATAFORMA));
+            bean.setListaTiposTecnologiaCubiertaFallo(getMaestroRemoto().consultarPorTipo (Maestro.REC_TUT_TECNOLOGIA_CUBIERTA_FALLO));
+            bean.setHashTiposTecnologiaCubiertaFallo(getMaestroRemoto().consultarHashPorTipo(Maestro.REC_TUT_TECNOLOGIA_CUBIERTA_FALLO));
+            bean.setListaTiposEstadoTecnologia(getMaestroRemoto().consultarPorTipo (Maestro.REC_TUT_ESTADO_TECNOLOGIA));
+            bean.setHashTiposEstadoTecnologia(getMaestroRemoto().consultarHashPorTipo(Maestro.REC_TUT_ESTADO_TECNOLOGIA));
+            bean.setListaTiposGrupoDeRiesgo(getMaestroRemoto().consultarPorTipo (Maestro.REC_TUT_GRUPO_RIESGO_PACIENTE));
+            bean.setHashTiposGrupoDeRiesgo(getMaestroRemoto().consultarHashPorTipo(Maestro.REC_TUT_GRUPO_RIESGO_PACIENTE));
+            bean.setListaDecisionDelEvaluador(getMaestroRemoto().consultarPorTipo (Maestro.REC_TUT_DECICISION_EVALUADOR_INTEGRA));
+            bean.setHashDecisionDelEvaluador(getMaestroRemoto().consultarHashPorTipo(Maestro.REC_TUT_DECICISION_EVALUADOR_INTEGRA));
+            bean.setListaDecisionDelRecobro(getMaestroRemoto().consultarPorTipo (Maestro.REC_TUT_DECISION_RECOBRO));
+            bean.setHashDecisionDelRecobro(getMaestroRemoto().consultarHashPorTipo(Maestro.REC_TUT_DECISION_RECOBRO));
             bean.setListaUsuariosEvaluador(getUsuarioRemoto().consultarPorPerfil(bean.getConexion().getEmpresa().getId(), ConfigGetIdPerfil.ID_PERFIL_EVALUADOR ));
             bean.setHashUsuariosEvaluador(getUsuarioRemoto().consultarHashPorPerfil(bean.getConexion().getEmpresa().getId(), ConfigGetIdPerfil.ID_PERFIL_EVALUADOR ));
             bean.setListaUsuariosGestor(getUsuarioRemoto().consultarPorPerfil(bean.getConexion().getEmpresa().getId(), ConfigGetIdPerfil.ID_PERFIL_GESTOR));
             bean.setHashUsuariosGestor(getUsuarioRemoto().consultarHashPorPerfil(bean.getConexion().getEmpresa().getId(), ConfigGetIdPerfil.ID_PERFIL_GESTOR));
             bean.setListaUsuariosMedico(getUsuarioRemoto().consultarPorPerfil(bean.getConexion().getEmpresa().getId(), ConfigGetIdPerfil.ID_PERFIL_MEDICO_AUDITOR));
             bean.setHashUsuariosMedico(getUsuarioRemoto().consultarHashPorPerfil(bean.getConexion().getEmpresa().getId(), ConfigGetIdPerfil.ID_PERFIL_MEDICO_AUDITOR));
-            bean.setListaTiposTecnologiaSolicitada(getMaestroRemoto().consultarPorTipo (Maestro.TECNOLOGIA));
-            bean.setHashTiposTecnologiaSolicitada(getMaestroRemoto().consultarHashPorTipo(Maestro.TECNOLOGIA));
-            bean.setListaTiposPrescripcionFormula(getMaestroRemoto().consultarPorTipo (Maestro.PRESCRIPCION_FORMULA));
-            bean.setHashTiposPrescripcionFormula(getMaestroRemoto().consultarHashPorTipo(Maestro.PRESCRIPCION_FORMULA));
+            bean.setListaTiposTecnologiaSolicitada(getMaestroRemoto().consultarPorTipo (Maestro.REC_TUT_TECNOLOGIA));
+            bean.setHashTiposTecnologiaSolicitada(getMaestroRemoto().consultarHashPorTipo(Maestro.REC_TUT_TECNOLOGIA));
+            bean.setListaTiposPrescripcionFormula(getMaestroRemoto().consultarPorTipo (Maestro.REC_TUT_PRESCRIPCION_FORMULA));
+            bean.setHashTiposPrescripcionFormula(getMaestroRemoto().consultarHashPorTipo(Maestro.REC_TUT_PRESCRIPCION_FORMULA));
         } catch (Exception ex) {
         }
     }

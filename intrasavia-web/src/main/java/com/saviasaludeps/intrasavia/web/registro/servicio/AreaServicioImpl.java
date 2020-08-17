@@ -173,8 +173,8 @@ public class AreaServicioImpl extends AccionesBO implements AreaServicioIface {
             bean.setListaPersonas(listaPersonas);
             bean.setHashPersonas(hashPersonas);
 
-            bean.setListaMaeTiposArea(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_AREA));
-            bean.setHashMaeTiposArea(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_AREA));
+            bean.setListaMaeTiposArea(getMaestroRemoto().consultarPorTipo(Maestro.REG_TIPO_AREA));
+            bean.setHashMaeTiposArea(getMaestroRemoto().consultarHashPorTipo(Maestro.REG_TIPO_AREA));
         } catch (Exception ex) {
         }
     }

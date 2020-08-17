@@ -149,10 +149,10 @@ public class CtcServicioImpl extends AccionesBO implements CtcServicioIface {
     @Override
     public void cargaInial(CtcBean bean) {
         try {
-           bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO));
-           bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(Maestro.TIPO_DOCUMENTO));
-           bean.setListaTiposGenero(getMaestroRemoto().consultarPorTipo(Maestro.SEXO));
-           bean.setHashTiposGenero(getMaestroRemoto().consultarHashPorTipoValor(Maestro.SEXO));
+           bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.GN_TIPO_DOCUMENTO));
+           bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(Maestro.GN_TIPO_DOCUMENTO));
+           bean.setListaTiposGenero(getMaestroRemoto().consultarPorTipo(Maestro.GN_SEXO));
+           bean.setHashTiposGenero(getMaestroRemoto().consultarHashPorTipoValor(Maestro.GN_SEXO));
         } catch (Exception ex) {
         }
     }

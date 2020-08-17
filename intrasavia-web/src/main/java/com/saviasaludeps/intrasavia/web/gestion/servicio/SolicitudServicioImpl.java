@@ -273,8 +273,8 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             bean.setListaPersonas(listaPersonas);
             bean.setHashPersonas(hashPersonas);
             //carga estadoSolicitudGestion
-            bean.setListaTipoEstadoSolicitud(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_ESTADO_SOLICITUD));
-            bean.setHashTipoEstadoSolicitud(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_ESTADO_SOLICITUD));  
+            bean.setListaTipoEstadoSolicitud(getMaestroRemoto().consultarPorTipo(Maestro.GES_SOL_TIPO_ESTADO_SOLICITUD));
+            bean.setHashTipoEstadoSolicitud(getMaestroRemoto().consultarHashPorTipo(Maestro.GES_SOL_TIPO_ESTADO_SOLICITUD));  
             
     
             HashMap<Integer, Sistema> hashSistemas = new HashMap();
