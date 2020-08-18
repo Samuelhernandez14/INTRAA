@@ -37,10 +37,11 @@ import javax.xml.bind.annotation.XmlTransient;
 @NamedQueries({
     @NamedQuery(name = "PcContratoHistoricos.findAll", query = "SELECT p FROM PcContratoHistoricos p")
     , @NamedQuery(name = "PcContratoHistoricos.findById", query = "SELECT p FROM PcContratoHistoricos p WHERE p.id = :id")
-    , @NamedQuery(name = "PcContratoHistoricos.findByTipoEspecificacion", query = "SELECT p FROM PcContratoHistoricos p WHERE p.tipoEspecificacion = :tipoEspecificacion")
+    , @NamedQuery(name = "PcContratoHistoricos.findByMaeTipoEspecificacion", query = "SELECT p FROM PcContratoHistoricos p WHERE p.maeTipoEspecificacion = :maeTipoEspecificacion")
     , @NamedQuery(name = "PcContratoHistoricos.findByNombre", query = "SELECT p FROM PcContratoHistoricos p WHERE p.nombre = :nombre")
-    , @NamedQuery(name = "PcContratoHistoricos.findByFechaFin", query = "SELECT p FROM PcContratoHistoricos p WHERE p.fechaFin = :fechaFin")
+    , @NamedQuery(name = "PcContratoHistoricos.findByEncabezado", query = "SELECT p FROM PcContratoHistoricos p WHERE p.encabezado = :encabezado")
     , @NamedQuery(name = "PcContratoHistoricos.findByFechaInicio", query = "SELECT p FROM PcContratoHistoricos p WHERE p.fechaInicio = :fechaInicio")
+    , @NamedQuery(name = "PcContratoHistoricos.findByFechaFin", query = "SELECT p FROM PcContratoHistoricos p WHERE p.fechaFin = :fechaFin")
     , @NamedQuery(name = "PcContratoHistoricos.findByValor", query = "SELECT p FROM PcContratoHistoricos p WHERE p.valor = :valor")
     , @NamedQuery(name = "PcContratoHistoricos.findByUsuarioCrea", query = "SELECT p FROM PcContratoHistoricos p WHERE p.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "PcContratoHistoricos.findByTerminalCrea", query = "SELECT p FROM PcContratoHistoricos p WHERE p.terminalCrea = :terminalCrea")
@@ -58,8 +59,8 @@ public class PcContratoHistoricos implements Serializable {
     private Integer id;
     @Basic(optional = false)
     @NotNull
-    @Column(name = "tipo_especificacion")
-    private int tipoEspecificacion;
+    @Column(name = "mae_tipo_especificacion")
+    private int maeTipoEspecificacion;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -67,14 +68,19 @@ public class PcContratoHistoricos implements Serializable {
     private String nombre;
     @Basic(optional = false)
     @NotNull
-    @Column(name = "fecha_fin")
-    @Temporal(TemporalType.DATE)
-    private Date fechaFin;
+    @Size(min = 1, max = 4096)
+    @Column(name = "encabezado")
+    private String encabezado;
     @Basic(optional = false)
     @NotNull
     @Column(name = "fecha_inicio")
     @Temporal(TemporalType.DATE)
     private Date fechaInicio;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "fecha_fin")
+    @Temporal(TemporalType.DATE)
+    private Date fechaFin;
     // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
     @Basic(optional = false)
     @NotNull
@@ -117,12 +123,13 @@ public class PcContratoHistoricos implements Serializable {
         this.id = id;
     }
 
-    public PcContratoHistoricos(Integer id, int tipoEspecificacion, String nombre, Date fechaFin, Date fechaInicio, BigDecimal valor, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public PcContratoHistoricos(Integer id, int maeTipoEspecificacion, String nombre, String encabezado, Date fechaInicio, Date fechaFin, BigDecimal valor, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
-        this.tipoEspecificacion = tipoEspecificacion;
+        this.maeTipoEspecificacion = maeTipoEspecificacion;
         this.nombre = nombre;
-        this.fechaFin = fechaFin;
+        this.encabezado = encabezado;
         this.fechaInicio = fechaInicio;
+        this.fechaFin = fechaFin;
         this.valor = valor;
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
@@ -137,12 +144,12 @@ public class PcContratoHistoricos implements Serializable {
         this.id = id;
     }
 
-    public int getTipoEspecificacion() {
-        return tipoEspecificacion;
+    public int getMaeTipoEspecificacion() {
+        return maeTipoEspecificacion;
     }
 
-    public void setTipoEspecificacion(int tipoEspecificacion) {
-        this.tipoEspecificacion = tipoEspecificacion;
+    public void setMaeTipoEspecificacion(int maeTipoEspecificacion) {
+        this.maeTipoEspecificacion = maeTipoEspecificacion;
     }
 
     public String getNombre() {
@@ -153,12 +160,12 @@ public class PcContratoHistoricos implements Serializable {
         this.nombre = nombre;
     }
 
-    public Date getFechaFin() {
-        return fechaFin;
+    public String getEncabezado() {
+        return encabezado;
     }
 
-    public void setFechaFin(Date fechaFin) {
-        this.fechaFin = fechaFin;
+    public void setEncabezado(String encabezado) {
+        this.encabezado = encabezado;
     }
 
     public Date getFechaInicio() {
@@ -167,6 +174,14 @@ public class PcContratoHistoricos implements Serializable {
 
     public void setFechaInicio(Date fechaInicio) {
         this.fechaInicio = fechaInicio;
+    }
+
+    public Date getFechaFin() {
+        return fechaFin;
+    }
+
+    public void setFechaFin(Date fechaFin) {
+        this.fechaFin = fechaFin;
     }
 
     public BigDecimal getValor() {

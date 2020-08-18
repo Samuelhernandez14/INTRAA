@@ -38,6 +38,7 @@ import javax.xml.bind.annotation.XmlTransient;
 @NamedQueries({
     @NamedQuery(name = "GpTareas.findAll", query = "SELECT g FROM GpTareas g")
     , @NamedQuery(name = "GpTareas.findById", query = "SELECT g FROM GpTareas g WHERE g.id = :id")
+    , @NamedQuery(name = "GpTareas.findByGpTareaPlantillasId", query = "SELECT g FROM GpTareas g WHERE g.gpTareaPlantillasId = :gpTareaPlantillasId")
     , @NamedQuery(name = "GpTareas.findByTipoElemento", query = "SELECT g FROM GpTareas g WHERE g.tipoElemento = :tipoElemento")
     , @NamedQuery(name = "GpTareas.findByEstado", query = "SELECT g FROM GpTareas g WHERE g.estado = :estado")
     , @NamedQuery(name = "GpTareas.findByNombre", query = "SELECT g FROM GpTareas g WHERE g.nombre = :nombre")
@@ -64,6 +65,8 @@ public class GpTareas implements Serializable {
     @Basic(optional = false)
     @Column(name = "id")
     private Integer id;
+    @Column(name = "gp_tarea_plantillas_id")
+    private Integer gpTareaPlantillasId;
     @Basic(optional = false)
     @NotNull
     @Column(name = "tipo_elemento")
@@ -140,8 +143,14 @@ public class GpTareas implements Serializable {
     @ManyToOne(optional = false)
     private GpAgrupadores gpAgrupadoresId;
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne
     private Personas personasId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasPadreId")
+    private List<GpTareaDependencias> gpTareaDependenciasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasHijoId")
+    private List<GpTareaDependencias> gpTareaDependenciasList1;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasId")
+    private List<GpItems> gpItemsList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasId")
     private List<GpActividades> gpActividadesList;
 
@@ -173,6 +182,14 @@ public class GpTareas implements Serializable {
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public Integer getGpTareaPlantillasId() {
+        return gpTareaPlantillasId;
+    }
+
+    public void setGpTareaPlantillasId(Integer gpTareaPlantillasId) {
+        this.gpTareaPlantillasId = gpTareaPlantillasId;
     }
 
     public int getTipoElemento() {
@@ -342,6 +359,33 @@ public class GpTareas implements Serializable {
 
     public void setPersonasId(Personas personasId) {
         this.personasId = personasId;
+    }
+
+    @XmlTransient
+    public List<GpTareaDependencias> getGpTareaDependenciasList() {
+        return gpTareaDependenciasList;
+    }
+
+    public void setGpTareaDependenciasList(List<GpTareaDependencias> gpTareaDependenciasList) {
+        this.gpTareaDependenciasList = gpTareaDependenciasList;
+    }
+
+    @XmlTransient
+    public List<GpTareaDependencias> getGpTareaDependenciasList1() {
+        return gpTareaDependenciasList1;
+    }
+
+    public void setGpTareaDependenciasList1(List<GpTareaDependencias> gpTareaDependenciasList1) {
+        this.gpTareaDependenciasList1 = gpTareaDependenciasList1;
+    }
+
+    @XmlTransient
+    public List<GpItems> getGpItemsList() {
+        return gpItemsList;
+    }
+
+    public void setGpItemsList(List<GpItems> gpItemsList) {
+        this.gpItemsList = gpItemsList;
     }
 
     @XmlTransient

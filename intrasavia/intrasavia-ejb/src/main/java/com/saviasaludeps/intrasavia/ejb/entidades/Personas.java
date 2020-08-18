@@ -47,6 +47,7 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Personas.findByNombreCompleto", query = "SELECT p FROM Personas p WHERE p.nombreCompleto = :nombreCompleto")
     , @NamedQuery(name = "Personas.findByMaeEstado", query = "SELECT p FROM Personas p WHERE p.maeEstado = :maeEstado")
     , @NamedQuery(name = "Personas.findByMaeCargo", query = "SELECT p FROM Personas p WHERE p.maeCargo = :maeCargo")
+    , @NamedQuery(name = "Personas.findByMaeSede", query = "SELECT p FROM Personas p WHERE p.maeSede = :maeSede")
     , @NamedQuery(name = "Personas.findByCorreoElectronico", query = "SELECT p FROM Personas p WHERE p.correoElectronico = :correoElectronico")
     , @NamedQuery(name = "Personas.findByTelefono", query = "SELECT p FROM Personas p WHERE p.telefono = :telefono")
     , @NamedQuery(name = "Personas.findByCelular", query = "SELECT p FROM Personas p WHERE p.celular = :celular")
@@ -100,14 +101,14 @@ public class Personas implements Serializable {
     @Size(min = 1, max = 257)
     @Column(name = "nombre_completo")
     private String nombreCompleto;
-    @Basic(optional = false)
-    @NotNull
     @Column(name = "mae_estado")
-    private int maeEstado;
+    private Integer maeEstado;
     @Basic(optional = false)
     @NotNull
     @Column(name = "mae_cargo")
     private int maeCargo;
+    @Column(name = "mae_sede")
+    private Integer maeSede;
     @Size(max = 128)
     @Column(name = "correo_electronico")
     private String correoElectronico;
@@ -180,8 +181,10 @@ public class Personas implements Serializable {
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<GpProyectos> gpProyectosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
-    private List<Proyectos> proyectosList;
+    private List<IntPersonaNovedades> intPersonaNovedadesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
+    private List<Proyectos> proyectosList;
+    @OneToMany(mappedBy = "personasId")
     private List<GpTareas> gpTareasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<PcContratos> pcContratosList;
@@ -217,7 +220,7 @@ public class Personas implements Serializable {
         this.id = id;
     }
 
-    public Personas(Integer id, boolean usuarioAsignado, int maeTipo, int maeTipoDocumento, String documento, String nombres, String apellidos, String nombreCompleto, int maeEstado, int maeCargo, boolean modProyectos, boolean modContratos, boolean modSistemas, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public Personas(Integer id, boolean usuarioAsignado, int maeTipo, int maeTipoDocumento, String documento, String nombres, String apellidos, String nombreCompleto, int maeCargo, boolean modProyectos, boolean modContratos, boolean modSistemas, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.usuarioAsignado = usuarioAsignado;
         this.maeTipo = maeTipo;
@@ -226,7 +229,6 @@ public class Personas implements Serializable {
         this.nombres = nombres;
         this.apellidos = apellidos;
         this.nombreCompleto = nombreCompleto;
-        this.maeEstado = maeEstado;
         this.maeCargo = maeCargo;
         this.modProyectos = modProyectos;
         this.modContratos = modContratos;
@@ -300,11 +302,11 @@ public class Personas implements Serializable {
         this.nombreCompleto = nombreCompleto;
     }
 
-    public int getMaeEstado() {
+    public Integer getMaeEstado() {
         return maeEstado;
     }
 
-    public void setMaeEstado(int maeEstado) {
+    public void setMaeEstado(Integer maeEstado) {
         this.maeEstado = maeEstado;
     }
 
@@ -314,6 +316,14 @@ public class Personas implements Serializable {
 
     public void setMaeCargo(int maeCargo) {
         this.maeCargo = maeCargo;
+    }
+
+    public Integer getMaeSede() {
+        return maeSede;
+    }
+
+    public void setMaeSede(Integer maeSede) {
+        this.maeSede = maeSede;
     }
 
     public String getCorreoElectronico() {
@@ -505,6 +515,15 @@ public class Personas implements Serializable {
 
     public void setGpProyectosList(List<GpProyectos> gpProyectosList) {
         this.gpProyectosList = gpProyectosList;
+    }
+
+    @XmlTransient
+    public List<IntPersonaNovedades> getIntPersonaNovedadesList() {
+        return intPersonaNovedadesList;
+    }
+
+    public void setIntPersonaNovedadesList(List<IntPersonaNovedades> intPersonaNovedadesList) {
+        this.intPersonaNovedadesList = intPersonaNovedadesList;
     }
 
     @XmlTransient

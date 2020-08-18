@@ -45,6 +45,7 @@ import javax.xml.bind.annotation.XmlRootElement;
     , @NamedQuery(name = "AsegTraslados.findByGeneroBdua", query = "SELECT a FROM AsegTraslados a WHERE a.generoBdua = :generoBdua")
     , @NamedQuery(name = "AsegTraslados.findByFechaReporte", query = "SELECT a FROM AsegTraslados a WHERE a.fechaReporte = :fechaReporte")
     , @NamedQuery(name = "AsegTraslados.findByUbicacionesId", query = "SELECT a FROM AsegTraslados a WHERE a.ubicacionesId = :ubicacionesId")
+    , @NamedQuery(name = "AsegTraslados.findByMaeEpsOrigenId", query = "SELECT a FROM AsegTraslados a WHERE a.maeEpsOrigenId = :maeEpsOrigenId")
     , @NamedQuery(name = "AsegTraslados.findByUsuarioCrea", query = "SELECT a FROM AsegTraslados a WHERE a.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "AsegTraslados.findByTerminalCrea", query = "SELECT a FROM AsegTraslados a WHERE a.terminalCrea = :terminalCrea")
     , @NamedQuery(name = "AsegTraslados.findByFechaHoraCrea", query = "SELECT a FROM AsegTraslados a WHERE a.fechaHoraCrea = :fechaHoraCrea")
@@ -101,6 +102,8 @@ public class AsegTraslados implements Serializable {
     private Date fechaReporte;
     @Column(name = "ubicaciones_id")
     private Integer ubicacionesId;
+    @Column(name = "mae_eps_origen_id")
+    private Integer maeEpsOrigenId;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 64)
@@ -242,6 +245,14 @@ public class AsegTraslados implements Serializable {
 
     public void setUbicacionesId(Integer ubicacionesId) {
         this.ubicacionesId = ubicacionesId;
+    }
+
+    public Integer getMaeEpsOrigenId() {
+        return maeEpsOrigenId;
+    }
+
+    public void setMaeEpsOrigenId(Integer maeEpsOrigenId) {
+        this.maeEpsOrigenId = maeEpsOrigenId;
     }
 
     public String getUsuarioCrea() {

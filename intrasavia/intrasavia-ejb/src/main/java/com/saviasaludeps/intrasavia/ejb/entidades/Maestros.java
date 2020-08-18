@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.ejb.entidades;
 
 import java.io.Serializable;
 import java.util.Date;
+import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -17,12 +18,14 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
@@ -100,6 +103,11 @@ public class Maestros implements Serializable {
     @JoinColumn(name = "maestro_acciones_id", referencedColumnName = "id")
     @ManyToOne
     private MaestroAcciones maestroAccionesId;
+    @OneToMany(mappedBy = "maestrosId")
+    private List<Maestros> maestrosList;
+    @JoinColumn(name = "maestros_id", referencedColumnName = "id")
+    @ManyToOne
+    private Maestros maestrosId;
 
     public Maestros() {
     }
@@ -220,6 +228,23 @@ public class Maestros implements Serializable {
 
     public void setMaestroAccionesId(MaestroAcciones maestroAccionesId) {
         this.maestroAccionesId = maestroAccionesId;
+    }
+
+    @XmlTransient
+    public List<Maestros> getMaestrosList() {
+        return maestrosList;
+    }
+
+    public void setMaestrosList(List<Maestros> maestrosList) {
+        this.maestrosList = maestrosList;
+    }
+
+    public Maestros getMaestrosId() {
+        return maestrosId;
+    }
+
+    public void setMaestrosId(Maestros maestrosId) {
+        this.maestrosId = maestrosId;
     }
 
     @Override
