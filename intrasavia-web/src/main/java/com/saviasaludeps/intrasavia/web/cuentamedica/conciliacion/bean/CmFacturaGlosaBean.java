@@ -87,6 +87,7 @@ public final class CmFacturaGlosaBean extends Url {
     public static final char ACCION_LISTAR_DETALLES = 'Y';
     public static final char ACCION_LISTAR_DETALLES_SIN_PAGINAR = 'Z';
     public static final int  DIAS_ADICIONALES_BLOQUEO = 15;
+    public static final int  LONGITUD_OBSERVACION_RATIFICACION = 5;
     private boolean seleccionarTodosDetalles;
   
     private String mensaje;
@@ -508,9 +509,20 @@ public final class CmFacturaGlosaBean extends Url {
         }
         
         if (CmGlosaRespuesta.TIPO_RESPUESTA_RESPUESTA == respuestaGlosa.getTipoEstadoRespuesta()) {
-            if (valorIPS.compareTo(new BigDecimal("0")) == 0 && valorEPS.compareTo(new BigDecimal("0")) == 0) {
-                this.addError("Para realizar el proceso los detalles o servicios deseados deben tener valor EPS o Valor aceptado IPS ");
-                validacionProceso = false;
+            if (valorIPS.compareTo(new BigDecimal("0")) == 0
+                    && valorEPS.compareTo(new BigDecimal("0")) == 0
+                    && this.getRegistrosDetalles() != null) {
+                int contador = 0;
+                for (CmDetalle detalle : this.getRegistrosDetalles()) {
+                    if (detalle.getObservacionGlosa() != null && 
+                        LONGITUD_OBSERVACION_RATIFICACION < detalle.getObservacionGlosa().trim().length() ) {
+                        contador++;
+                    }
+                }
+                if (this.getRegistrosDetalles().size() != contador) {
+                    this.addError("Para realizar el proceso los detalles deseados deben tener solo observación para ratificar o para glosar el valor EPS o valor aceptado IPS ");
+                    validacionProceso = false;
+                }
             }
 
             if (respuestaGlosa.getValorPendienteActualPrecalculado().compareTo(new BigDecimal("0")) == 0) {

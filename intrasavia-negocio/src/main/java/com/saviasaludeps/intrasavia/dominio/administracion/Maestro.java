@@ -27,6 +27,7 @@ public class Maestro extends Auditoria {
     public static final String REG_TIPO_HISTORICO_PERSONA = "06";
     public static final String REG_TIPO_AREA = "10";
     public static final String REG_SEDES = "35";
+    public static final String REG_ESTADO_PERSONA = "36";
 
     //Financiero
     public static final String FI_TIPO_ORDEN = "07";
@@ -120,6 +121,9 @@ public class Maestro extends Auditoria {
                 break;
             case REG_SEDES:
                 str = "REG Sede";
+                break;
+            case REG_ESTADO_PERSONA:
+                str = "REG Estado Persona";
                 break;
             case FI_TIPO_ORDEN:
                 str = "FI Tipo Orden";
@@ -219,6 +223,7 @@ public class Maestro extends Auditoria {
         tipos.put(Maestro.getTipoStr(Maestro.REG_TIPO_HISTORICO_PERSONA), Maestro.REG_TIPO_HISTORICO_PERSONA);
         tipos.put(Maestro.getTipoStr(Maestro.REG_TIPO_AREA), Maestro.REG_TIPO_AREA);
         tipos.put(Maestro.getTipoStr(Maestro.REG_SEDES), Maestro.REG_SEDES);
+        tipos.put(Maestro.getTipoStr(Maestro.REG_ESTADO_PERSONA), Maestro.REG_ESTADO_PERSONA);
 
         tipos.put(Maestro.getTipoStr(Maestro.FI_TIPO_ORDEN), Maestro.FI_TIPO_ORDEN);
         tipos.put(Maestro.getTipoStr(Maestro.FI_TIPO_ACTA), Maestro.FI_TIPO_ACTA);
