@@ -479,6 +479,43 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                     //se encontró un afiliado
                     bean.setMensajeAfiliadoCFExistente("");
                     bean.setAfiliadoCFExistente(false);
+                    //2020-08-18 jyperez CC afiliado Se adicionan los campos nombres CF y apellidos CF
+                    bean.getObjeto().setNombresCF(afiliadoResultado.getPrimerNombre() + " "+ afiliadoResultado.getSegundoNombre());
+                    bean.getObjeto().setApellidosCF(afiliadoResultado.getPrimerApellido() + " " + afiliadoResultado.getSegundoApellido());
+                    // copiamos los datos necesarios de las secciones Georeferenciacion, IPS Atención Primaria y Datos Socioeconómicos
+                   copiarDatosAfiliadoCF(bean,afiliadoResultado);
+                   //consultamos la lista de sedes del municipio
+                   bean.setConsultarResidencia(false);
+                   consultarSedesMunicipio(bean);
+                } else {
+                    //bean.addError("El afiliado registrado como Cabeza de Familia no se encuentra activo o registrado en el Sistema");
+                    bean.setMensajeAfiliadoCFExistente("El afiliado registrado como Cabeza de Familia no se encuentra activo o registrado en el sistema");
+                    bean.setAfiliadoCFExistente(true);
+                    bean.getObjeto().setNombresCF("");
+                    bean.getObjeto().setApellidosCF("");
+                }
+
+            } catch (Exception ex) {
+                //bean.addError(ex.getMessage());
+                bean.setMensajeAfiliadoCFExistente("");
+                bean.setAfiliadoCFExistente(false);
+                bean.getObjeto().setNombresCF("");
+                bean.getObjeto().setApellidosCF("");
+            }
+        }
+    }
+    
+    @Override
+    public void consultarAfiliadoCabezaFamiliaEditar(AfiliadosBean bean) {
+        AsegAfiliado afiliadoResultado;
+        if (bean.getObjeto() != null) {
+            try {
+                afiliadoResultado = getAfiliadoRemoto().consultar(bean.getObjeto().getMaeTipoDocumentoCf(), bean.getObjeto().getNumeroDocumentoCf());
+                if (afiliadoResultado != null && afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0
+                        && bean.getValorEstadoAfiliacion(afiliadoResultado.getMaeEstadoAfiliacion()).equals(AfiliadosBean.ESTADO_AFILIACION_ACTIVO)) {
+                    //se encontró un afiliado
+                    bean.setMensajeAfiliadoCFExistente("");
+                    bean.setAfiliadoCFExistente(false);
                 } else {
                     //bean.addError("El afiliado registrado como Cabeza de Familia no se encuentra activo o registrado en el Sistema");
                     bean.setMensajeAfiliadoCFExistente("El afiliado registrado como Cabeza de Familia no se encuentra activo o registrado en el sistema");
@@ -776,6 +813,34 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         } catch (Exception ex) {
             bean.addError(ex.getMessage());
         }
+    }
+
+    private void copiarDatosAfiliadoCF(AfiliadosBean bean, AsegAfiliado afiliado) {
+        
+        // copiar datos GeoReferenciacion
+        bean.getObjeto().setAfiliacionUbicacion(afiliado.getAfiliacionUbicacion());
+        bean.getObjeto().setDireccionResidencia(afiliado.getDireccionResidencia());
+        bean.getObjeto().setZona(afiliado.getZona());
+        bean.getObjeto().setTelefonoFijo(afiliado.getTelefonoFijo());
+        bean.getObjeto().setTelefonoMovil(afiliado.getTelefonoMovil());
+        bean.getObjeto().setEmail(afiliado.getEmail());
+        bean.getObjeto().setAutorizaEnvioEmail(afiliado.getAutorizaEnvioEmail());
+        bean.getObjeto().setAutorizaEnvioSms(afiliado.getAutorizaEnvioSms());
+        
+        // copiar datos IPS Primaria
+        bean.getObjeto().setPrimariaPrestadorSede(afiliado.getPrimariaPrestadorSede());
+        
+        // copiar datos socioeconómicos
+        bean.getObjeto().setMaeGrupoPoblacional(afiliado.getMaeGrupoPoblacional());
+        bean.getObjeto().setEtnia(afiliado.getEtnia());
+        bean.getObjeto().setNivelSisben(afiliado.getNivelSisben());
+        bean.getObjeto().setPuntajeSisben(afiliado.getPuntajeSisben());
+        bean.getObjeto().setFichaSisben(afiliado.getFichaSisben());
+        bean.getObjeto().setFechaSisben(afiliado.getFechaSisben());
+        bean.getObjeto().setDiscapacidad(afiliado.isDiscapacidad());
+        bean.getObjeto().setTipoDiscapacidad(afiliado.getTipoDiscapacidad());
+        bean.getObjeto().setVictima(afiliado.getVictima());
+        bean.getObjeto().setObservacionNovedad(afiliado.getObservacionNovedad());
     }
 
 }

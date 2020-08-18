@@ -910,11 +910,27 @@
                                 </p:column>
                             </p:row>
                             <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Nombres CF" for="nombresCF" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="nombresCF" label="Nombres CF" value="#{afiliadosBean.objeto.nombresCF}" 
+                                                 size="30" maxlength="100" disabled="#{afiliadosBean.beneficiario}" readonly="true"/>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Apellidos CF" for="apellidosCF" />
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="apellidosCF" label="Apellidos CF" value="#{afiliadosBean.objeto.apellidosCF}" 
+                                                 size="30" maxlength="100" disabled="#{afiliadosBean.beneficiario}" readonly="true"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
                                 <p:column colspan="4">
                                     <b>
                                         <h:outputLabel id="afiliadoCFNoExiste" rendered="#{afiliadosBean.afiliadoCFExistente}" value="#{afiliadosBean.mensajeAfiliadoCFExistente}" style="color:red;" />
                                     </b>
-                                </p:column>                                
+                                </p:column>
                             </p:row>
                         </p:panelGrid>
                         <p:panel  id="accordionPanelCrear8" header="Registrado en BDUA" toggleable="true" style="height:auto; position:upper; width:98%" >
@@ -1516,7 +1532,7 @@
                                     <p:inputText id="numeroDocumentoCF" label="Número Documento CF" value="#{afiliadosBean.objeto.numeroDocumentoCf}" 
                                                  size="30" maxlength="45" disabled="#{afiliadosBean.beneficiario}">
                                         <p:keyFilter regEx="/[a-z0-9_]/i"/>
-                                        <p:ajax event="change" listener="#{afiliadosBean.validarAfiliadoCFExistente()}" update="panelEditar3"/>
+                                        <p:ajax event="change" listener="#{afiliadosBean.validarAfiliadoCFExistenteEditar()}" update="panelEditar3"/>
                                     </p:inputText>
                                 </p:column>
                             </p:row>

@@ -1083,13 +1083,16 @@ public class CargaMasivaHilo extends Thread {
                 aux = obj.getErrorCarga() + "[tipo_cotizante]: Se debe ingresar un valor válido cuando el regimen es Contributivo";
                 obj.setErrorCarga(aux);
             }
-        } else if (obj.getRegimen().equals(REGIMEN_CONTRIBUTIVO)) {
+        }
+        // 2020-08-18 Control de Cambios Carga Masiva:
+        // si el tipo_cotizante es "", debe dejarlo ingresar. Se levantan entonces las restricciones para el valor vacio
+        /*else if (obj.getRegimen().equals(REGIMEN_CONTRIBUTIVO)) {
             aux = obj.getErrorCarga() + "[tipo_cotizante]: Se debe ingresar un valor cuando el regimen es Contributivo";
             obj.setErrorCarga(aux);
         } else if (!campos[i].trim().equals("")) {
             aux = obj.getErrorCarga() + "[tipo_cotizante]: No se debe ingresar un valor cuando el regimen es Subsidiado";
             obj.setErrorCarga(aux);
-        }
+        }*/
         i++;
         //tipo_documento_aportante
         //VALIDAR- solo si el regimen es contributivo
