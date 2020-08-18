@@ -203,6 +203,11 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             } else {
                 bean.setTrasladoExistente(false);
             }
+            //2020-08-18 jyperez INC 274 adicionar cmapos nombres CF y Apellidos CF
+            // hacemos llamado a la funcion de consulta
+            if (bean.getObjeto().getTipoBeneficiario().equals(AfiliadosBean.TIPO_AFILIADO_BENEFICIARIO)) {
+                consultarAfiliadoCabezaFamiliaEditar(bean);
+            }
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -516,16 +521,23 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                     //se encontró un afiliado
                     bean.setMensajeAfiliadoCFExistente("");
                     bean.setAfiliadoCFExistente(false);
+                    //2020-08-18 jyperez CC afiliado Se adicionan los campos nombres CF y apellidos CF
+                    bean.getObjeto().setNombresCF(afiliadoResultado.getPrimerNombre() + " "+ afiliadoResultado.getSegundoNombre());
+                    bean.getObjeto().setApellidosCF(afiliadoResultado.getPrimerApellido() + " " + afiliadoResultado.getSegundoApellido());
                 } else {
                     //bean.addError("El afiliado registrado como Cabeza de Familia no se encuentra activo o registrado en el Sistema");
                     bean.setMensajeAfiliadoCFExistente("El afiliado registrado como Cabeza de Familia no se encuentra activo o registrado en el sistema");
                     bean.setAfiliadoCFExistente(true);
+                    bean.getObjeto().setNombresCF("");
+                    bean.getObjeto().setApellidosCF("");
                 }
 
             } catch (Exception ex) {
                 //bean.addError(ex.getMessage());
                 bean.setMensajeAfiliadoCFExistente("");
                 bean.setAfiliadoCFExistente(false);
+                bean.getObjeto().setNombresCF("");
+                bean.getObjeto().setApellidosCF("");
             }
         }
     }
