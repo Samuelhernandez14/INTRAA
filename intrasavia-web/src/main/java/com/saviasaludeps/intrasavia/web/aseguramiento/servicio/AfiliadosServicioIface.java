@@ -41,6 +41,12 @@ public interface AfiliadosServicioIface {
      * 
      * @param bean 
      */
+    public void consultarAfiliadoCabezaFamiliaEditar(AfiliadosBean bean);
+    
+    /**
+     * 
+     * @param bean 
+     */
     public void consultarListaCausaNovedad(AfiliadosBean bean);
     
     /**

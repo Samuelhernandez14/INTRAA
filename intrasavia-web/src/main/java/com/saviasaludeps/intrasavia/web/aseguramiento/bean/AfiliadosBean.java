@@ -861,6 +861,18 @@ public class AfiliadosBean extends Url {
         getAfiliadosServicio().consultarAfiliadoCabezaFamilia(this);
         // solo se actualiza el panelGrid donde está incluido los componentes que llaman a la funcionalidad
         RequestContext.getCurrentInstance().update("frmCrear:panelCrear7");
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrear3");// Georeferenciacion
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrear10");//Dirección
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrear4");// Zona y los otros campos, IPS Atención Primaria, Datos Socioeconómicos
+        //RequestContext.getCurrentInstance().update("frmEditar:panelEditar3");
+    }
+    
+    /**
+     * funcion para consultar si un afiliado ya existe en la base de datos
+     */
+    public void validarAfiliadoCFExistenteEditar() {
+        getAfiliadosServicio().consultarAfiliadoCabezaFamiliaEditar(this);
+        // solo se actualiza el panelGrid donde está incluido los componentes que llaman a la funcionalidad
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar3");
     }
 

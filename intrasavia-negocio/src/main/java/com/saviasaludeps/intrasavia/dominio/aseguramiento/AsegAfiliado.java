@@ -101,6 +101,9 @@ public class AsegAfiliado extends Auditoria implements  Cloneable {
     private String direccionDescripcion;
     private String observacionNovedad;
     private Date fechaNovedad;
+    //2020-08-18 jyperez campos adicionales Control de Cambios - Adicion Campos para el Cabeza de Familia
+    private String nombresCF;
+    private String apellidosCF;
     //campos para carga masiva
     private AsegTraslado asegTraslado;
     private String errorCarga;
@@ -886,5 +889,33 @@ public class AsegAfiliado extends Auditoria implements  Cloneable {
     public Object clone()throws CloneNotSupportedException{  
 	return (AsegAfiliado)super.clone();  
    }
+
+    /**
+     * @return the nombresCF
+     */
+    public String getNombresCF() {
+        return nombresCF;
+    }
+
+    /**
+     * @param nombresCF the nombresCF to set
+     */
+    public void setNombresCF(String nombresCF) {
+        this.nombresCF = nombresCF;
+    }
+
+    /**
+     * @return the apellidosCF
+     */
+    public String getApellidosCF() {
+        return apellidosCF;
+    }
+
+    /**
+     * @param apellidosCF the apellidosCF to set
+     */
+    public void setApellidosCF(String apellidosCF) {
+        this.apellidosCF = apellidosCF;
+    }
 
 }

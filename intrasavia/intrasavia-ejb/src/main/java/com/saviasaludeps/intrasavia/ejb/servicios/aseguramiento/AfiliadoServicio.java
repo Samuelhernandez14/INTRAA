@@ -784,6 +784,26 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         obj.setNivelSisben(per.getNivelSisben());
         obj.setCategoriaIbc(per.getCategoriaIbc());
         obj.setModeloLiquidacion(per.getModeloLiquidacion());
+        //2020-08-18 jyperez nuevos campos solicitados
+        obj.setDireccionResidencia(per.getDireccionResidencia());
+        obj.setZona(per.getZona());
+        obj.setTelefonoFijo(per.getTelefonoFijo());
+        obj.setTelefonoMovil(per.getTelefonoMovil());
+        obj.setEmail(per.getEmail());
+        obj.setAutorizaEnvioEmail(per.getAutorizaEnvioEmail());
+        obj.setAutorizaEnvioSms(per.getAutorizaEnvioSms());
+        obj.setMaeGrupoPoblacional(per.getMaeGrupoPoblacionalId());
+        obj.setEtnia(per.getEtnia());
+        if (per.getPuntajeSisben() != null) {
+            obj.setPuntajeSisben(per.getPuntajeSisben().doubleValue());
+        }
+        obj.setFichaSisben(per.getFichaSisben());
+        obj.setFechaSisben(per.getFechaSisben());
+        obj.setDiscapacidad(per.getDiscapacidad());
+        obj.setTipoDiscapacidad(per.getTipoDiscapacidad());
+        obj.setVictima(per.getVictima());
+        obj.setObservacionNovedad(per.getObservacion());
+        
         if (per.getPrimariaCntPrestadorSedesId() != null) {
             obj.setPrimariaPrestadorSede(new CntPrestadorSede(per.getPrimariaCntPrestadorSedesId().getId(), per.getPrimariaCntPrestadorSedesId().getNombreSede(), null));
             //obj.setPrimariaPrestadorSede(castPrestadorSedesEntidadNegocio(per.getPrimariaCntPrestadorSedesId()));
