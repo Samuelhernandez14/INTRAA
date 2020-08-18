@@ -201,7 +201,8 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
             CmFactura factura = bean.getObjeto();
             List<CmFactura> registroVerificar = new ArrayList<>();
             registroVerificar.add(factura);
-
+            BigDecimal valorDefecto = new BigDecimal(BigInteger.ZERO);
+            
             if (verificarBloqueoFacturas(bean, registroVerificar)) {
 
                 CmGlosaRespuestaDetalle respuestaDetalle = factura.getCmGlosaRespuestaDetalle();
@@ -282,11 +283,12 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                             //actualiza: valor pendiente actual detalle - valor pagado respuesta detalle
                             actualizarValorPendienteActualDetalles(detalle, respuestaDetalle, bean);
                         } else {
-                            if (detalle.getValorPendienteActual().compareTo(new BigDecimal(BigInteger.ZERO)) > 0
-                                    && (detalle.getValorPagadoEPS().compareTo(new BigDecimal(BigInteger.ZERO)) == 0
-                                    || detalle.getValorAceptadoIPS().compareTo(new BigDecimal(BigInteger.ZERO)) == 0)
-                                    && (detalle.getObservacionGlosa() != null && detalle.getObservacionGlosa().trim().length() > 5)) {
-                                BigDecimal valorDefecto = new BigDecimal(BigInteger.ZERO);
+                            if ( detalle.getValorPendienteActual().compareTo(new BigDecimal(BigInteger.ZERO)) > 0
+                                    && ( detalle.getValorPagadoEPS().compareTo(new BigDecimal(BigInteger.ZERO)) == 0
+                                    &&   detalle.getValorAceptadoIPS().compareTo(new BigDecimal(BigInteger.ZERO)) == 0 )
+                                    && ( detalle.getObservacionGlosa() != null && 
+                                         CmFacturaGlosaBean.LONGITUD_OBSERVACION_RATIFICACION < detalle.getObservacionGlosa().trim().length())) {
+                               
                                 respuestaDetalle.setCmGlosaRespuesta(new CmGlosaRespuesta(idRespuesta));
                                 respuestaDetalle.setCmDetalle(new CmDetalle(detalle.getId()));
                                 respuestaDetalle.setDocumento(detalle.getDocumento());
