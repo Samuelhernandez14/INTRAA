@@ -1036,9 +1036,10 @@ public final class CmFacturaGlosaBean extends Url {
         BigDecimal valorIPS =  respuestGlosa.getValorAceptadoIps() == null ? new BigDecimal("0") : respuestGlosa.getValorAceptadoIps();
         BigDecimal valorEPS =  respuestGlosa.getValorPagadoEps() == null ? new BigDecimal("0")   : respuestGlosa.getValorPagadoEps();
            
+        /*
         if ( valorIPS.compareTo(BigDecimal.ZERO) == 0 &&  valorEPS.compareTo(BigDecimal.ZERO) == 0) {
             this.addError("Debe ingregar uno de los valores masivos para poder realizar el cálculo"); 
-        }
+        }*/
         
        List<CmDetalle> registrosDetallesProcesar  = getRegistrosDetallesFiltrados() != null ? 
                                                     getRegistrosDetallesFiltrados() :  getRegistrosDetalles();
