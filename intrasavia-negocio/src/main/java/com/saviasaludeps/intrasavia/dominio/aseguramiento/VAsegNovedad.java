@@ -245,7 +245,7 @@ public class VAsegNovedad extends Auditoria {
         telefono + "," +
         celular + "," +
         email + "," +
-        observacion + "," +
+        observacion.replace("\n", "").replace("\r", "") + "," +
         fechaHoraNotificacion + "\n";
     }
 }

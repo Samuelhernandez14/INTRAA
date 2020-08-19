@@ -357,7 +357,7 @@ public class VAsegPortabilidad extends Auditoria {
         periodoFinal + "," +
         duracion + "," +
         usuarioCrea + "," +
-        observacionAseguramiento + "\n";
+        observacionAseguramiento.replace("\n", "").replace("\r", "") + "\n";
     }
     
 }
