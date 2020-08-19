@@ -200,6 +200,10 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             bean.setObjetoTraslado(getTrasladoRemoto().consultarPorAfiliado(bean.getObjeto().getId()));
             if (bean.getObjetoTraslado().getId() != null) {
                 bean.setTrasladoExistente(true);
+                //2020-08-19 jyperez se adiciona la carga del objeto maestro de eps anterior
+                if (bean.getObjetoTraslado().getMaeEpsOrigenId() != null) {
+                    bean.getObjetoTraslado().setMaestroEps(bean.getListadoEpsRecursiva().get(bean.getObjetoTraslado().getMaeEpsOrigenId()));
+                }
             } else {
                 bean.setTrasladoExistente(false);
             }
@@ -402,6 +406,10 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
             // carga de listas para encuesta
             bean.setListaPreguntasEncuesta(getEncuestaRemoto().consultarPreguntasEncuesta());
+            
+            //2020-08-19 jyperez carga lista eps anteriores
+            bean.setListadoEps(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_EPS));
+            bean.setListadoEpsRecursiva(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_EPS));
 
         } catch (Exception ex) {
         }

@@ -5,6 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.dominio.aseguramiento;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.util.Date;
 
@@ -27,6 +28,9 @@ public class AsegTraslado extends Auditoria {
     private Date fechaReporte;
     private int ubicacion;
     private AsegAfiliado asegAfiliado;
+    private Integer maeEpsOrigenId;
+    //2020-08-19 jyperez adición objeto Maestro para tratamiento de lista
+    private Maestro maestroEps;
 
     public AsegTraslado() {
     }
@@ -152,6 +156,34 @@ public class AsegTraslado extends Auditoria {
     @Override
     public String toString() {
         return "AsegTraslado{" + "id=" + id + ", codigoEps=" + codigoEps + ", tipoDocumentoBdua=" + tipoDocumentoBdua + ", numeroDocumentoBdua=" + numeroDocumentoBdua + ", primerApellidoBdua=" + primerApellidoBdua + ", segundoApellidoBdua=" + segundoApellidoBdua + ", primerNombreBdua=" + primerNombreBdua + ", segundoNombreBdua=" + segundoNombreBdua + ", fechaNacimientoBdua=" + fechaNacimientoBdua + ", generoBdua=" + generoBdua + ", fechaReporte=" + fechaReporte + ", ubicacion=" + ubicacion + ", asegAfiliado=" + asegAfiliado + '}';
+    }
+
+    /**
+     * @return the maeEpsOrigenId
+     */
+    public Integer getMaeEpsOrigenId() {
+        return maeEpsOrigenId;
+    }
+
+    /**
+     * @param maeEpsOrigenId the maeEpsOrigenId to set
+     */
+    public void setMaeEpsOrigenId(Integer maeEpsOrigenId) {
+        this.maeEpsOrigenId = maeEpsOrigenId;
+    }
+
+    /**
+     * @return the maestroEps
+     */
+    public Maestro getMaestroEps() {
+        return maestroEps;
+    }
+
+    /**
+     * @param maestroEps the maestroEps to set
+     */
+    public void setMaestroEps(Maestro maestroEps) {
+        this.maestroEps = maestroEps;
     }
     
 }

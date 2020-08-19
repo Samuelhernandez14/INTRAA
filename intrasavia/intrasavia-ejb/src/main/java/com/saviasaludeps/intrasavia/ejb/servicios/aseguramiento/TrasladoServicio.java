@@ -339,7 +339,8 @@ public class TrasladoServicio extends GenericoServicio implements TrasladoRemoto
             strQuery += " a.fechaHoraCrea = :fechaHoraCrea, ";
             strQuery += " a.usuarioModifica = :usuarioModifica, ";
             strQuery += " a.terminalModifica = :terminalModifica, ";
-            strQuery += " a.fechaHoraModifica = :fechaHoraModifica ";
+            strQuery += " a.fechaHoraModifica = :fechaHoraModifica, ";
+            strQuery += " a.maeEpsOrigenId = :maeEpsOrigenId ";
             if (per.getAsegAfiliadosId() != null) {
                 strQuery += ", a.asegAfiliadosId.id = " + per.getAsegAfiliadosId().getId() + " ";
             }
@@ -417,37 +418,9 @@ public class TrasladoServicio extends GenericoServicio implements TrasladoRemoto
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
         obj.setTerminalModifica(per.getTerminalModifica());
         obj.setUbicacion(per.getUbicacionesId());
+        obj.setMaeEpsOrigenId(per.getMaeEpsOrigenId());
         if (per.getAsegAfiliadosId()!= null) {
             obj.setAsegAfiliado(new AsegAfiliado(per.getAsegAfiliadosId().getId()));
-        }
-        return obj;
-    }
-    
-    public static Ubicacion castUbicacionEntidadNegocio(Ubicaciones per) {
-        Ubicacion obj = new Ubicacion();
-        if (per != null) {
-            obj.setId(per.getId());
-            obj.setNombre(per.getNombre());
-            obj.setTipo(per.getTipo());
-            obj.setPrefijo(per.getPrefijo());
-        }
-        return obj;
-    }
-    
-    public static CntPrestadorSede castPrestadorSedesEntidadNegocio(CntPrestadorSedes per) {
-        CntPrestadorSede obj = new CntPrestadorSede();
-        if (per != null) {
-            obj.setId(Integer.SIZE);
-            obj.setCodigoPrestador(per.getCodigoPrestador());
-            obj.setNombreSede(per.getNombreSede());
-            obj.setCodigoSede(per.getCodigoSede());
-            obj.setEstadoSede(per.getEstadoSede());
-            obj.setMunicipioDivipola(per.getMunicipioDivipola());
-            obj.setClasePrestador(per.getClasePrestador());
-            obj.setCodigoHabilitacionSede(per.getCodigoHabilitacionSede());
-            obj.setNivelAtencion(per.getNivelAtencion());
-            obj.setDescEstadoSede(per.getDescEstadoSede());
-            obj.setDescClasePrestador(per.getDescClasePrestador());
         }
         return obj;
     }
@@ -472,6 +445,7 @@ public class TrasladoServicio extends GenericoServicio implements TrasladoRemoto
         per.setFechaHoraModifica(obj.getFechaHoraModifica());
         per.setTerminalModifica(obj.getTerminalModifica());
         per.setUbicacionesId(obj.getUbicacion());
+        per.setMaeEpsOrigenId(obj.getMaeEpsOrigenId());
         if (obj.getAsegAfiliado()!= null) {
             per.setAsegAfiliadosId(new AsegAfiliados(obj.getAsegAfiliado().getId()));
         }

@@ -161,6 +161,9 @@ public class AfiliadosBean extends Url {
 
     private List<Ubicacion> ubicaciones;
     private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
+    
+    private List<Maestro> listadoEps;
+    private HashMap<Integer, Maestro> listadoEpsRecursiva;
 
     private boolean beneficiario;
 
@@ -500,6 +503,12 @@ public class AfiliadosBean extends Url {
         this.objeto.setResidenciaUbicacion(this.objeto.getAfiliacionUbicacion());
         // 2020-07-21 jyperez valor sincronizado inicializado en cero mantis 26X
         this.objeto.setSincronizado(0);
+        //2020-08-19 jyperez se obtiene el registro de EPS si fué seleccionado y se almacena el id en el objeto traslado
+        if (this.objetoTraslado != null) {
+            if (this.objetoTraslado.getMaestroEps() != null) {
+                this.objetoTraslado.setMaeEpsOrigenId(this.objetoTraslado.getMaestroEps().getId());
+            }
+        }
         getAfiliadosServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
@@ -567,6 +576,12 @@ public class AfiliadosBean extends Url {
         }
         // 2020-05-27 jyperez ajuste 211: actualizar valor sincronizado a 0
         this.objeto.setSincronizado(0);
+        //2020-08-19 jyperez se obtiene el registro de EPS si fué seleccionado y se almacena el id en el objeto traslado
+        if (this.objetoTraslado != null) {
+            if (this.objetoTraslado.getMaestroEps() != null) {
+                this.objetoTraslado.setMaeEpsOrigenId(this.objetoTraslado.getMaestroEps().getId());
+            }
+        }
         getAfiliadosServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
@@ -768,6 +783,18 @@ public class AfiliadosBean extends Url {
         this.estaHabilitadoCampo = estaHabilitadoCampo;
     }
 
+    public String getMaestroEpsRecursiva(int id) {
+        String ubicacionStr = "";
+        Maestro eps = null;
+        if (getListadoEpsRecursiva()!= null) {
+            eps = getListadoEpsRecursiva().get(id);
+        }
+        if (eps != null) {
+            ubicacionStr = eps.getNombre();
+        }
+        return ubicacionStr;
+    }
+    
     public String getUbicacionRecursiva(int id) {
         String ubicacionStr = "";
         Ubicacion _municipio = null;
@@ -802,6 +829,19 @@ public class AfiliadosBean extends Url {
             ubicacionStr = _municipio.getNombre() + " - " + ubicacionStr;
         }
         return ubicacionStr;
+    }
+    
+    public List<Maestro> completarMaestroEPS(String query) {
+        List<Maestro> epsFiltradas = new ArrayList<>();
+        for (Maestro maestro : getListadoEps()) {
+            if (maestro.getNombre().toLowerCase().contains(query.toLowerCase())) {
+                epsFiltradas.add(maestro);
+            }
+        }
+        if (epsFiltradas.size() == 1) {
+            getObjetoTraslado().setMaestroEps(epsFiltradas.get(0));
+        }
+        return epsFiltradas;
     }
 
     public List<Ubicacion> completarUbicacion(String query) {
@@ -2658,6 +2698,34 @@ public class AfiliadosBean extends Url {
     
     public void cargarDato() {
         
+    }
+
+    /**
+     * @return the listadoEps
+     */
+    public List<Maestro> getListadoEps() {
+        return listadoEps;
+    }
+
+    /**
+     * @param listadoEps the listadoEps to set
+     */
+    public void setListadoEps(List<Maestro> listadoEps) {
+        this.listadoEps = listadoEps;
+    }
+
+    /**
+     * @return the listadoEpsRecursiva
+     */
+    public HashMap<Integer, Maestro> getListadoEpsRecursiva() {
+        return listadoEpsRecursiva;
+    }
+
+    /**
+     * @param listadoEpsRecursiva the listadoEpsRecursiva to set
+     */
+    public void setListadoEpsRecursiva(HashMap<Integer, Maestro> listadoEpsRecursiva) {
+        this.listadoEpsRecursiva = listadoEpsRecursiva;
     }
 
 }

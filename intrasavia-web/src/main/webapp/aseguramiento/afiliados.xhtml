@@ -1019,6 +1019,13 @@
                                                         yearRange="c-100:c" size="30" maxlength="10" required="false" disabled="#{!afiliadosBean.objeto.registroBdua}" >
                                             </p:calendar>
                                         </p:column>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="EPS BDUA" for="epsBDUA" />
+                                        </p:column>
+                                        <p:column>
+                                            <p:autoComplete id="epsBDUA" dropdown="false" value="#{afiliadosBean.objetoTraslado.maestroEps}" completeMethod="#{afiliadosBean.completarMaestroEPS}"
+                                                            var="eps" itemLabel="#{afiliadosBean.getMaestroEpsRecursiva(eps.id)}" itemValue="#{eps}" converter="maestroEpsConverterAfiliado" forceSelection="true" size="30" required="false" /> 
+                                        </p:column>
                                     </p:row>
                                 </p:panelGrid>
                         </p:panel>
@@ -1647,6 +1654,13 @@
                                                         value="#{afiliadosBean.objetoTraslado.fechaNacimientoBdua}" timeZone="America/Bogota"
                                                         yearRange="c-100:c" size="30" maxlength="10" required="false" disabled="#{!afiliadosBean.objeto.registroBdua}" >
                                             </p:calendar>
+                                        </p:column>
+                                        <p:column styleClass="ui-widget-header">
+                                            <p:outputLabel value="EPS BDUA" for="epsBDUA" />
+                                        </p:column>
+                                        <p:column>
+                                            <p:autoComplete id="epsBDUA" dropdown="false" value="#{afiliadosBean.objetoTraslado.maestroEps}" completeMethod="#{afiliadosBean.completarMaestroEPS}"
+                                                            var="eps" itemLabel="#{afiliadosBean.getMaestroEpsRecursiva(eps.id)}" itemValue="#{eps}" converter="maestroEpsConverterAfiliado" forceSelection="true" size="30" required="false" disabled="#{!afiliadosBean.objeto.registroBdua}" /> 
                                         </p:column>
                                     </p:row>
                                 </p:panelGrid>
