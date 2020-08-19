@@ -140,9 +140,9 @@ public class CargaMasivaHilo extends Thread {
             validacion.setHashEstadosAfiliacion(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ESTADO_AFILIACION));
             validacion.setHashGrupoPoblacional(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_GRUPO_POBLACIONAL));
             validacion.setHashOrigenAfiliado(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ORIGEN_AFILIADO));
-            validacion.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.GN_TIPO_DOCUMENTO));
+            validacion.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_TIPO_DOCUMENTO));
             this.hashValorGenero = getMaestroRemoto().consultarHashPorTipoValor(Maestro.GN_SEXO);
-            this.hashValorTipoDocumento = getMaestroRemoto().consultarHashPorTipoValor(Maestro.GN_TIPO_DOCUMENTO);
+            this.hashValorTipoDocumento = getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_TIPO_DOCUMENTO);
             this.hashValorEstadoAfiliacion = getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_ESTADO_AFILIACION);
             this.hashEstadoAfiliacion = getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ESTADO_AFILIACION);
             this.hashOrigenAfiliado = getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ORIGEN_AFILIADO);

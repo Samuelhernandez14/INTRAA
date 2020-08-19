@@ -300,7 +300,7 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
     public void cargaInial(PortabilidadBean bean) {
         try {
             //Maestro Tipo Documento
-            List<Maestro> listaTipoDocumentos = getMaestroRemoto().consultarPorTipo(Maestro.GN_TIPO_DOCUMENTO);
+            List<Maestro> listaTipoDocumentos = getMaestroRemoto().consultarPorTipo(Maestro.ASEG_TIPO_DOCUMENTO);
             HashMap<Integer, Maestro> hashTipoDocumentos = new HashMap();
             for (Maestro m : listaTipoDocumentos) {
                 hashTipoDocumentos.put(m.getId(), m);
