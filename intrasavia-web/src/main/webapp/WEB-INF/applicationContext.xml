@@ -188,6 +188,9 @@
     <bean id="consultarAfiliadoServicio" class="com.saviasaludeps.intrasavia.web.pqrsf.servicio.ConsultarAfiliadoServicioImpl">
     </bean>
     
+    <bean id="reporteCuentasMedicasServicio" class="com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.ReporteCuentasMedicasServicioImpl">
+    </bean>
+    
     <!--bean id="propertyConfigurer"
           class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"
           p:location="/WEB-INF/jdbc.properties" />

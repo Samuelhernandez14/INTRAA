@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <ui:define name="bodyJR"> 
+
+        <center>
+
+            <h:form id="frmReportes">
+                <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="#{reporteCuentasMedicasBean.modulo.descripcion}">#{reporteCuentasMedicasBean.modulo.nombre}</span>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{reporteCuentasMedicasBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{reporteCuentasMedicasBean.refrescar()}" icon="ui-icon-refresh"/>
+                    </f:facet>
+                </p:toolbar>
+                <p:panelGrid id="panelBuscarReportes" style="margin-top: 20px;">
+                    <p:row>
+                        <p:column styleClass="ui-widget-header" colspan="2">
+                                <p:outputLabel value="Tipo de reporte" for="tipoInforme"/>
+                            </p:column>
+                            <p:column colspan="2">
+                                <p:selectOneMenu id="tipoInforme" label="Tipos Informes" value="#{reporteCuentasMedicasBean.objeto.tipoReporte}" style="width: 200px;" effect="fold" editable="false" required="true" requiredMessage="Tipo de reporte : Este campo es obligatorio.">
+                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />  
+                                         <f:selectItem itemLabel="Informe Motivos" itemValue="1" />
+                                         <f:selectItem itemLabel="Informe EPS" itemValue="2" />
+                                     <p:ajax event="change" update="frmReportes:panelBuscarReportes" listener="#{reporteCuentasMedicasBean.mostrarFormularioSegunTipoReporte()}" />
+                                </p:selectOneMenu>
+                            </p:column>
+                    </p:row>
+                    
+                    <p:row rendered="#{reporteCuentasMedicasBean.objeto.reporteMotivos}">
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Radicación Inicial" for="fechaInicialRadicado"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="fechaInicialRadicado" yearRange="c-100:c" label="Fecha Inicial" navigator="true" pattern="yyyy-MM-dd"  value="#{reporteCuentasMedicasBean.objeto.fechaInicioRadicacion}" size="7" maxlength="10" required="true" requiredMessage="Fecha Radicación Inicial : Este campo es obligatorio."></p:calendar>     
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Radicación Final" for="fechaFinalRadicado"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="fechaFinalRadicado" yearRange="c-100:c" label="Fecha Final" navigator="true" pattern="yyyy-MM-dd"  value="#{reporteCuentasMedicasBean.objeto.fechaFinRadicacion}" size="7" maxlength="10" required="true" requiredMessage="Fecha Radicación Final : Este campo es obligatorio."></p:calendar>     
+                            </p:column>
+                    </p:row>
+                    
+                    <p:row rendered="#{reporteCuentasMedicasBean.objeto.reporteEps}">
+                           <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Radicación Inicial" for="fechaInicial"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="fechaInicial" yearRange="c-100:c" label="Fecha Inicial" navigator="true" pattern="yyyy-MM-dd"  value="#{reporteCuentasMedicasBean.objeto.fechaInicioRadicacion}" size="7" maxlength="10" required="true" requiredMessage="Fecha Radicación Inicial : Este campo es obligatorio."></p:calendar>     
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Fecha Radicación Final" for="fechaFinal"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="fechaFinal" yearRange="c-100:c" label="Fecha Final" navigator="true" pattern="yyyy-MM-dd"  value="#{reporteCuentasMedicasBean.objeto.fechaFinRadicacion}" size="7" maxlength="10" required="true" requiredMessage="Fecha Radicación Final : Este campo es obligatorio."></p:calendar>     
+                            </p:column>
+                    </p:row>
+                    
+                     <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <p:commandButton action="#{reporteCuentasMedicasBean.buscarReporte() }"
+                                        icon="ui-icon-document-b"
+                                        value="Buscar"
+                                        ajax="false" process="@this"/>
+                                    <p:commandButton  ajax="false" process="@this" value="Cancelar" action="#{informesBean.limpiarFormularioBusqueda()}" immediate="true" style="margin-left: 5px;"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                </p:panelGrid>    
+            </h:form>
+        </center>
+    </ui:define>
+</ui:composition>
