@@ -116,7 +116,7 @@ public class AfiliadosBean extends Url {
     public final static String TIPO_DOCUMENTO_SALVOCONDUCTO = "SC";
     public final static String TIPO_DOCUMENTO_TARJETA_IDENTIDAD = "TI";
     public final static String GRUPO_POBLACIONAL_POBLACION_SISBENIZADA = "5";
-    
+    public final static String GRUPO_POBLACIONAL_POBLACION_31 = "31";
     public final static String CONDICION_DISCAPACIDAD_TEMPORAL = "2";
     
     public final static int TIPO_ARCHIVO_NOVEDADES = 50;
@@ -211,6 +211,9 @@ public class AfiliadosBean extends Url {
     
     // variables hash
     private LinkedHashMap<String, String> hashTipoAfiliado;
+    
+    // variables hash
+    private LinkedHashMap<String, String> hashNivelSisben;
 
 //    private List<AsegRadicadoNovedad> listaRadicadoAfiliado;
     private AsegRadicadoNovedad objetoRadicado;
@@ -485,6 +488,8 @@ public class AfiliadosBean extends Url {
         this.setAfiliadoExistente(false);
         this.setAfiliadoCFExistente(false);
         this.setConsultarResidencia(false);
+        //2020-08-20 jyperez Control de cambios población 31
+        cargarListaNivelSisben();
         //RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
         resetearFormularioCrear();
         //RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
@@ -549,6 +554,8 @@ public class AfiliadosBean extends Url {
         //this.setMaeTipoDocumento(objeto.getMaeTipoDocumento()); OK
         //this.setNumeroDocumento(objeto.getNumeroDocumento()); Ok
         cargarListaTipoAfiliado();
+        //2020-08-20 jyperez Control de cambios población 31
+        cargarListaNivelSisben();
         actualizarListaCausaNovedad();
         //RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
         resetearFormularioEditar();
@@ -1238,6 +1245,18 @@ public class AfiliadosBean extends Url {
                 break;
             case "N":
                 equivalente = "No Aplica";
+                break;
+            case "A":
+                equivalente = "Categoría A";
+                break;
+            case "B":
+                equivalente = "Categoría B";
+                break;
+            case "C":
+                equivalente = "Categoría C";
+                break;
+            case "O":
+                equivalente = "Categoría O";
                 break;
             default:
                 equivalente = "";
@@ -2255,6 +2274,25 @@ public class AfiliadosBean extends Url {
             this.hashTipoAfiliado.put("103","Cabeza de Hogar");
         }
     }
+    
+    /**
+     * Función para cargar dinámicamente la lista de TipoAfiliado en Editar
+     */
+    public void cargarListaNivelSisben() {
+        if (this.objeto.getMaeGrupoPoblacional() != 0 && hashGrupoPoblacional.get(this.objeto.getMaeGrupoPoblacional()).getValor().equals(GRUPO_POBLACIONAL_POBLACION_31) ) {
+            this.hashNivelSisben = new LinkedHashMap();
+            this.hashNivelSisben.put("A", "Categoría A");
+            this.hashNivelSisben.put("B", "Categoría B");
+            this.hashNivelSisben.put("C", "Categoría C");
+            this.hashNivelSisben.put("O", "Categoría O");
+        } else {
+            this.hashNivelSisben = new LinkedHashMap();
+            this.hashNivelSisben.put("1","Nivel 1");
+            this.hashNivelSisben.put("2","Nivel 2");
+            this.hashNivelSisben.put("3","Nivel 3");
+            this.hashNivelSisben.put("N","No Aplica");
+        }
+    }
 
     public boolean isAfiliadoCFExistente() {
         return afiliadoCFExistente;
@@ -2726,6 +2764,20 @@ public class AfiliadosBean extends Url {
      */
     public void setListadoEpsRecursiva(HashMap<Integer, Maestro> listadoEpsRecursiva) {
         this.listadoEpsRecursiva = listadoEpsRecursiva;
+    }
+
+    /**
+     * @return the hashNivelSisben
+     */
+    public LinkedHashMap<String, String> getHashNivelSisben() {
+        return hashNivelSisben;
+    }
+
+    /**
+     * @param hashNivelSisben the hashNivelSisben to set
+     */
+    public void setHashNivelSisben(LinkedHashMap<String, String> hashNivelSisben) {
+        this.hashNivelSisben = hashNivelSisben;
     }
 
 }

@@ -445,14 +445,17 @@ public class AfiliadoValidacion {
      * @return
      */
     private String validarGrupoPoblacional(AsegAfiliado objeto) {
-        String mensaje;
-        if (!hashGrupoPoblacional.get(objeto.getMaeGrupoPoblacional()).getValor().equals(AfiliadosBean.GRUPO_POBLACIONAL_POBLACION_SISBENIZADA)
-                && objeto.getNivelSisben().equals("N")) {
-            mensaje = "";
-        } else if (!hashGrupoPoblacional.get(objeto.getMaeGrupoPoblacional()).getValor().equals(AfiliadosBean.GRUPO_POBLACIONAL_POBLACION_SISBENIZADA)) {
-            mensaje = "El valor del Nivel de Sisben debe ser No Aplica si el Grupo Poblacional es " + hashGrupoPoblacional.get(objeto.getMaeGrupoPoblacional()).getNombre();
-        } else {
-            mensaje = "";
+        String mensaje = "";
+        //2020-08-20 solo se aplicará validación de grupo poblacional cuando no sea grupo poblacional 31
+        if (!hashGrupoPoblacional.get(objeto.getMaeGrupoPoblacional()).getValor().equals(AfiliadosBean.GRUPO_POBLACIONAL_POBLACION_31)) {
+            if (!hashGrupoPoblacional.get(objeto.getMaeGrupoPoblacional()).getValor().equals(AfiliadosBean.GRUPO_POBLACIONAL_POBLACION_SISBENIZADA)
+                    && objeto.getNivelSisben().equals("N")) {
+                mensaje = "";
+            } else if (!hashGrupoPoblacional.get(objeto.getMaeGrupoPoblacional()).getValor().equals(AfiliadosBean.GRUPO_POBLACIONAL_POBLACION_SISBENIZADA)) {
+                mensaje = "El valor del Nivel de Sisben debe ser No Aplica si el Grupo Poblacional es " + hashGrupoPoblacional.get(objeto.getMaeGrupoPoblacional()).getNombre();
+            } else {
+                mensaje = "";
+            }
         }
         return mensaje;
     }
