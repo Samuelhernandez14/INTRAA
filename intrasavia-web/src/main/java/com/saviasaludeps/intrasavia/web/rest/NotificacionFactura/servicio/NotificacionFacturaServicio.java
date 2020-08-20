@@ -147,10 +147,15 @@ public class NotificacionFacturaServicio {
                  * inicio nuevo proceso sincronizacion
                  */
                 for (CmSincronizacion cmSincronizacion : listaSincronizacion) {
-                    cmSincronizacion.setJsonRespuesta("La operación se esta realizando pendiente por respuesta SAP");
-                    cmSincronizacion.setCodigoRespuesta(100);
+                    String mensajeError = token == null ?  "Se ha producido un error en el servicio :" + 
+                                              propiedades.get(PropApl.RUTA_SERVICIO_TOKEN_CONCILIACION_FACTURA) : 
+                                             "La operación se esta realizando pendiente por respuesta SAP";
+                    int codigo = token == null ? 101: 100;
+                    cmSincronizacion.setJsonRespuesta(mensajeError);
+                    cmSincronizacion.setCodigoRespuesta(codigo);
                     getCmSincronizacionRemoto().actualizar(cmSincronizacion);
                 }
+                
                 NotificacionFacturaHilo notificacionHilos = new NotificacionFacturaHilo(rutaServicio, token, jsonEntrada, listaSincronizacion);
                 notificacionHilos.start();
                 /**
@@ -312,11 +317,11 @@ public class NotificacionFacturaServicio {
                 }
             }
         } catch (MalformedURLException ex) {
-            System.err.println("ERROR: " + ex.getMessage());
+            Logger.getLogger("Error consumoToken : "+NotificacionFacturaServicio.class.getName()).log(Level.SEVERE, null, ex);
         } catch (IOException ex) {
-            System.err.println("ERROR: " + ex.getMessage());
+            Logger.getLogger("Error consumoToken : "+NotificacionFacturaServicio.class.getName()).log(Level.SEVERE, null, ex);
         } catch (JsonSyntaxException | org.primefaces.json.JSONException ex) {
-            System.err.println("ERROR: " + ex.toString());
+            Logger.getLogger("Error consumoToken : "+NotificacionFacturaServicio.class.getName()).log(Level.SEVERE, null, ex);
         }
         return respuesta;
     }
