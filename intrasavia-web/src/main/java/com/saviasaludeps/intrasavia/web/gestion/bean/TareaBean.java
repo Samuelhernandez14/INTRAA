@@ -298,7 +298,7 @@ public class TareaBean extends Url {
         procesoFinal();
     }
 
-    public void crear() {
+    public void crear(int id) {
         super.setAccion(ACCION_CREAR);
         getTareaServicio().Accion(this);
         String proyectoId = (String) getParamConsulta().getFiltros().get("proyecto.id");
@@ -310,9 +310,15 @@ public class TareaBean extends Url {
                 getObjeto().setAgrupador(getHashAgrupadores().get(Integer.parseInt(agrupadorId)));
             }
         }
-        RequestContext.getCurrentInstance().reset("frmCrear");
-        RequestContext.getCurrentInstance().update("frmCrear");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+        if (id==0) {
+            RequestContext.getCurrentInstance().reset("frmCrear");
+            RequestContext.getCurrentInstance().update("frmCrear");
+            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+        } else {
+            RequestContext.getCurrentInstance().reset("frmCrearPlantilla");
+            RequestContext.getCurrentInstance().update("frmCrearPlantilla");
+            RequestContext.getCurrentInstance().execute("PF('dialogoCrearPlantilla').show()");
+        }
         procesoFinal();
     }
 
