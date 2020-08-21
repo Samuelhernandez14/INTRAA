@@ -41,13 +41,13 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Proyectos.findById", query = "SELECT p FROM Proyectos p WHERE p.id = :id")
     , @NamedQuery(name = "Proyectos.findByNombre", query = "SELECT p FROM Proyectos p WHERE p.nombre = :nombre")
     , @NamedQuery(name = "Proyectos.findByDescripcion", query = "SELECT p FROM Proyectos p WHERE p.descripcion = :descripcion")
+    , @NamedQuery(name = "Proyectos.findByEstado", query = "SELECT p FROM Proyectos p WHERE p.estado = :estado")
     , @NamedQuery(name = "Proyectos.findByFechaInicio", query = "SELECT p FROM Proyectos p WHERE p.fechaInicio = :fechaInicio")
     , @NamedQuery(name = "Proyectos.findByFechaFin", query = "SELECT p FROM Proyectos p WHERE p.fechaFin = :fechaFin")
     , @NamedQuery(name = "Proyectos.findByFechaInicioReal", query = "SELECT p FROM Proyectos p WHERE p.fechaInicioReal = :fechaInicioReal")
     , @NamedQuery(name = "Proyectos.findByFechaFinReal", query = "SELECT p FROM Proyectos p WHERE p.fechaFinReal = :fechaFinReal")
     , @NamedQuery(name = "Proyectos.findByAvance", query = "SELECT p FROM Proyectos p WHERE p.avance = :avance")
     , @NamedQuery(name = "Proyectos.findByCosto", query = "SELECT p FROM Proyectos p WHERE p.costo = :costo")
-    , @NamedQuery(name = "Proyectos.findByEstado", query = "SELECT p FROM Proyectos p WHERE p.estado = :estado")
     , @NamedQuery(name = "Proyectos.findByUsuarioCrea", query = "SELECT p FROM Proyectos p WHERE p.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "Proyectos.findByTerminalCrea", query = "SELECT p FROM Proyectos p WHERE p.terminalCrea = :terminalCrea")
     , @NamedQuery(name = "Proyectos.findByFechaHoraCrea", query = "SELECT p FROM Proyectos p WHERE p.fechaHoraCrea = :fechaHoraCrea")
@@ -74,6 +74,10 @@ public class Proyectos implements Serializable {
     private String descripcion;
     @Basic(optional = false)
     @NotNull
+    @Column(name = "estado")
+    private int estado;
+    @Basic(optional = false)
+    @NotNull
     @Column(name = "fecha_inicio")
     @Temporal(TemporalType.DATE)
     private Date fechaInicio;
@@ -95,10 +99,6 @@ public class Proyectos implements Serializable {
     @NotNull
     @Column(name = "costo")
     private BigDecimal costo;
-    @Basic(optional = false)
-    @NotNull
-    @Column(name = "estado")
-    private int estado;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -151,14 +151,14 @@ public class Proyectos implements Serializable {
         this.id = id;
     }
 
-    public Proyectos(Integer id, String nombre, String descripcion, Date fechaInicio, int avance, BigDecimal costo, int estado, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public Proyectos(Integer id, String nombre, String descripcion, int estado, Date fechaInicio, int avance, BigDecimal costo, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.nombre = nombre;
         this.descripcion = descripcion;
+        this.estado = estado;
         this.fechaInicio = fechaInicio;
         this.avance = avance;
         this.costo = costo;
-        this.estado = estado;
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
         this.fechaHoraCrea = fechaHoraCrea;
@@ -186,6 +186,14 @@ public class Proyectos implements Serializable {
 
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
+    }
+
+    public int getEstado() {
+        return estado;
+    }
+
+    public void setEstado(int estado) {
+        this.estado = estado;
     }
 
     public Date getFechaInicio() {
@@ -234,14 +242,6 @@ public class Proyectos implements Serializable {
 
     public void setCosto(BigDecimal costo) {
         this.costo = costo;
-    }
-
-    public int getEstado() {
-        return estado;
-    }
-
-    public void setEstado(int estado) {
-        this.estado = estado;
     }
 
     public String getUsuarioCrea() {
