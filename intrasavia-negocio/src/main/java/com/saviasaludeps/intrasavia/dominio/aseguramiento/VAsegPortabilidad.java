@@ -326,7 +326,7 @@ public class VAsegPortabilidad extends Auditoria {
     
     @Override
     public String toString() {
-        return radicadoPortabilidad + "," +
+        String mensaje = radicadoPortabilidad + "," +
         fechaRadicacion + "," +
         contratoAfiliado + "," +
         tipoDocumento + "," +
@@ -356,8 +356,13 @@ public class VAsegPortabilidad extends Auditoria {
         periodoInicial + "," +
         periodoFinal + "," +
         duracion + "," +
-        usuarioCrea + "," +
-        observacionAseguramiento.replace("\n", "").replace("\r", "") + "\n";
+        usuarioCrea + ",";
+        if (observacionAseguramiento != null) {
+            mensaje = mensaje + observacionAseguramiento.replace("\n", "").replace("\r", "") + "\n";
+        } else {
+            mensaje = mensaje + "\n";
+        }
+        return mensaje;
     }
     
 }

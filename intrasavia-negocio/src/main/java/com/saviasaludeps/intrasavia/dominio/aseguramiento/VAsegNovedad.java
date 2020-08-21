@@ -226,7 +226,7 @@ public class VAsegNovedad extends Auditoria {
     
     @Override
     public String toString() {
-        return id + "," +
+        String mensaje = id + "," +
         tipoDocumento + "," +
         numeroDocumento + "," +
         fechaExpedicionDocumento + "," +
@@ -244,8 +244,14 @@ public class VAsegNovedad extends Auditoria {
         direccionAfiliado + "," +
         telefono + "," +
         celular + "," +
-        email + "," +
-        observacion.replace("\n", "").replace("\r", "") + "," +
-        fechaHoraNotificacion + "\n";
+        email + ",";
+        if (observacion != null) {
+            mensaje = mensaje + observacion.replace("\n", "").replace("\r", "") + ",";
+        } else {
+            mensaje = mensaje + ",";
+        }
+        mensaje = mensaje + fechaHoraNotificacion + "\n";
+        
+        return mensaje;
     }
 }
