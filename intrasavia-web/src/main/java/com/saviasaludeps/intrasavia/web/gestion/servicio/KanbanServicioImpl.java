@@ -20,8 +20,10 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -191,6 +193,9 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
 
     private void guardar(KanbanBean bean) {
         try {
+            bean=validar(bean);
+            if (!bean.getErrores().isEmpty())
+                return;
             bean.setListaPersonas(consultarPersonasPorNombre(bean.getConexion().getEmpresa().getId(), bean.getObjeto().getPersona().getNombreCompleto()));
             bean.auditoriaGuardar(bean.getObjeto());
             getTareaRemoto().insertar(bean.getObjeto());
@@ -214,6 +219,10 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
 
     private void modificar(KanbanBean bean) {
         try {
+            bean=validar(bean);
+            if (!bean.getErrores().isEmpty())
+                return;
+            
             int estado = bean.getObjeto().getEstado();
             bean.setObjeto(getTareaRemoto().consultar(bean.getObjeto().getId()));
             bean.getObjeto().setEstado(estado);
@@ -290,9 +299,6 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                 }
                 if (borrar) {
                     try {
-//                        if (getTareaRemoto().consultar(actividadOriginal.getId()) != null) {
-//                            throw new Exception("No se borro la actividad '" + sdf.format(actividadOriginal.getFechaHora()) + "' dado que tiene actividades asignadas");
-//                        }
                         getAgrupadorRemoto().eliminar(actividadOriginal.getId());
                     } catch (Exception e) {
                         bean.addMensaje(e.getMessage());
@@ -454,6 +460,42 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
         return listaPersonas;
     }
     
-    
+    private KanbanBean validar(KanbanBean bean) {
+        try {
+            
+            //Concordancia entre Fecha Inicio y Fecha Actual 
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy/MM/dd");
+            Date fechaActual = sdf.parse(sdf.format(new Date()));
+            if (!bean.getObjeto().getFechaInicio().after(fechaActual)) {
+                bean.addError("La fecha inicio debe ser superior a la fecha actual");
+                return bean;
+            }
+            //Concordancia entre Fecha Inicio y Fecha Fin
+            if (bean.getObjeto().getFechaFin()!=null){
+                if (bean.getObjeto().getFechaInicio().after(bean.getObjeto().getFechaFin())) {
+                    bean.addError("La fecha fin no puede ser superior a la fecha inicio");
+                    return bean;
+                }
+            }
+            
+            //Concordancia Fecha Inicio Real y Fecha Fin Real
+            if (bean.getObjeto().getFechaInicioReal()!=null && bean.getObjeto().getFechaFinReal()!=null) 
+            {
+                if (bean.getObjeto().getFechaInicioReal().after(bean.getObjeto().getFechaFinReal())){
+                    bean.addError("La fecha fin real no puede ser superior a la fecha inicio real");
+                    return bean;
+                }
+            }
+            //Regla sin asignación solo se permite al dueño del proyecto
+            if (bean.getObjeto().getPersona()==null &&
+                bean.getObjeto().getProyecto().getPersona().getId() != bean.getConexion().getUsuario().getId()){
+                bean.addError("Solamente el responsable del proyecto puede crear tareas sin un asignado (Las tareas sin asignados son tareas compartidas para todo el área)");
+                return bean;
+            } 
+        } catch (ParseException ex) {
+            bean.addError(ex.toString());
+        }
+        return bean;
+    }
 
 }

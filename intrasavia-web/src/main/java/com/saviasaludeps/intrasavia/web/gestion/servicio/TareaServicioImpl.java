@@ -124,6 +124,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 bean.getParamConsulta().setParametroConsulta3((objAreaCargo == null) ? 0 : objAreaCargo.getId());
             }
             bean.getParamConsulta().setCantidadRegistros(getTareaRemoto().consultarCantidadLista(bean.getParamConsulta()));
+            //Añadir tareas asignadas al area
             bean.setRegistros(getTareaRemoto().consultarLista(bean.getParamConsulta()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -163,6 +164,11 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
 
     private void editar(TareaBean bean) {
         try {
+            bean = validar(bean);
+            if (!bean.getErrores().isEmpty()) {
+                return;
+            }
+            
             Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
             //Actividades
             List<Actividad> listaActividades = getActividadRemoto().consultarTodas(

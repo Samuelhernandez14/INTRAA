@@ -254,8 +254,12 @@ public class KanbanBean extends Url {
 
                 //Responsable
                 HtmlOutputText responsable = new HtmlOutputText();
-                int longitudResponsable = (tarea.getPersona().getNombreCompleto().length() < MAX_CHAR_RESPONSABLE) ? tarea.getPersona().getNombreCompleto().length() : MAX_CHAR_RESPONSABLE;
-                responsable.setValue(tarea.getPersona().getNombreCompleto().substring(0, longitudResponsable) + "...");
+                if (tarea.getPersona()!=null){
+                    int longitudResponsable = (tarea.getPersona().getNombreCompleto().length() < MAX_CHAR_RESPONSABLE) ? tarea.getPersona().getNombreCompleto().length() : MAX_CHAR_RESPONSABLE;
+                    responsable.setValue(tarea.getPersona().getNombreCompleto().substring(0, longitudResponsable) + "...");
+                } else {
+                    responsable.setValue("Tarea de área");
+                }
                 responsable.setStyleClass("kanban_responsable");
 
                 //Proyecto
@@ -345,12 +349,18 @@ public class KanbanBean extends Url {
         procesoFinal();
     }
 
-    public void crear() {
+    public void crear(int id) {
         super.setAccion(ACCION_CREAR);
         getKanbanServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrear");
-        RequestContext.getCurrentInstance().update("frmCrear");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+        if (id==0) {
+            RequestContext.getCurrentInstance().reset("frmCrear");
+            RequestContext.getCurrentInstance().update("frmCrear");
+            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+        } else {
+            RequestContext.getCurrentInstance().reset("frmCrearPlantilla");
+            RequestContext.getCurrentInstance().update("frmCrearPlantilla");
+            RequestContext.getCurrentInstance().execute("PF('dialogoCrearPlantilla').show()");
+        }
         procesoFinal();
     }
 

@@ -8,6 +8,5 @@
     <module>
         <ejb>intrasavia-ejb-1.0-SNAPSHOT.jar</ejb>
     </module>
-  
      <library-directory>lib</library-directory>
 </application>

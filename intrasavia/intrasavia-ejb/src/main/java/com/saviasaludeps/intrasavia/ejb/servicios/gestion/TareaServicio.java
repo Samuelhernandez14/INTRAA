@@ -444,12 +444,15 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
     public static Tarea castEntidadNegocio(GpTareas per) {
         Tarea obj = new Tarea();
         obj.setId(per.getId());
-        Persona persona = new Persona(per.getPersonasId().getId(), per.getPersonasId().getNombreCompleto());
-        if (per.getPersonasId().getUsuariosId() != null) {
-            Usuario usuario = new Usuario(per.getPersonasId().getUsuariosId().getId());
-            persona.setUsuario(usuario);
+        if (per.getPersonasId()!=null){
+            Persona persona = new Persona(per.getPersonasId().getId(), per.getPersonasId().getNombreCompleto());
+            if (per.getPersonasId().getUsuariosId() != null) {
+                Usuario usuario = new Usuario(per.getPersonasId().getUsuariosId().getId());
+                persona.setUsuario(usuario);
+            }
+            obj.setPersona(persona);
         }
-        obj.setPersona(persona);
+            
         obj.setRecurrencia(per.getRecurrencia());
         obj.setNombre(per.getNombre());
         obj.setDescripcion(per.getDescripcion());
