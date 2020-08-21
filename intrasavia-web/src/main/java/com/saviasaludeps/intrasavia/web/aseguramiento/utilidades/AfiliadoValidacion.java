@@ -284,7 +284,9 @@ public class AfiliadoValidacion {
         double puntajeNivel2RuralMin = 32.99;
         double puntajeNivel2RuralMax = 37.80;
         // validar inicialmente si el grupo poblacional seleccionado es Población Sisbenizada
-        if (hashGrupoPoblacional.get(objeto.getMaeGrupoPoblacional()).getValor().equals(AfiliadosBean.GRUPO_POBLACIONAL_POBLACION_SISBENIZADA)) {
+        // 2020-08-20 jpyerez incluimos que se valide que el valor de puntaje sisben
+        if (hashGrupoPoblacional.get(objeto.getMaeGrupoPoblacional()).getValor().equals(AfiliadosBean.GRUPO_POBLACIONAL_POBLACION_SISBENIZADA)
+                && objeto.getPuntajeSisben() !=  null) {
             //validamos si el municipio de afiliacion es medellin
             if (objeto.getAfiliacionUbicacion().getId() == AfiliadosBean.IDENTIFICADOR_MEDELLIN) {
 
@@ -327,6 +329,10 @@ public class AfiliadoValidacion {
                     }
                 }
             }
+        } else if (hashGrupoPoblacional.get(objeto.getMaeGrupoPoblacional()).getValor().equals(AfiliadosBean.GRUPO_POBLACIONAL_POBLACION_SISBENIZADA)
+                && ( objeto.getNivelSisben().equals(AfiliadosBean.NIVEL_1_SISBEN) || objeto.getNivelSisben().equals(AfiliadosBean.NIVEL_2_SISBEN))
+                ) {
+            mensaje = "El valor del puntaje del Sisben para Nivel " + objeto.getNivelSisben() + " es obligatorio";
         }
         return mensaje;
     }
