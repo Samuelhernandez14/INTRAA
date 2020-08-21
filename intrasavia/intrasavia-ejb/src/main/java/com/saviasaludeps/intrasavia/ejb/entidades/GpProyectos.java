@@ -38,6 +38,7 @@ import javax.xml.bind.annotation.XmlTransient;
 @NamedQueries({
     @NamedQuery(name = "GpProyectos.findAll", query = "SELECT g FROM GpProyectos g")
     , @NamedQuery(name = "GpProyectos.findById", query = "SELECT g FROM GpProyectos g WHERE g.id = :id")
+    , @NamedQuery(name = "GpProyectos.findByTipoGenerico", query = "SELECT g FROM GpProyectos g WHERE g.tipoGenerico = :tipoGenerico")
     , @NamedQuery(name = "GpProyectos.findByNombre", query = "SELECT g FROM GpProyectos g WHERE g.nombre = :nombre")
     , @NamedQuery(name = "GpProyectos.findByDescripcion", query = "SELECT g FROM GpProyectos g WHERE g.descripcion = :descripcion")
     , @NamedQuery(name = "GpProyectos.findByFechaInicio", query = "SELECT g FROM GpProyectos g WHERE g.fechaInicio = :fechaInicio")
@@ -61,6 +62,10 @@ public class GpProyectos implements Serializable {
     @Basic(optional = false)
     @Column(name = "id")
     private Integer id;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "tipo_generico")
+    private boolean tipoGenerico;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 64)
@@ -150,8 +155,9 @@ public class GpProyectos implements Serializable {
         this.id = id;
     }
 
-    public GpProyectos(Integer id, String nombre, String descripcion, Date fechaInicio, int avance, BigDecimal costo, int estado, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public GpProyectos(Integer id, boolean tipoGenerico, String nombre, String descripcion, Date fechaInicio, int avance, BigDecimal costo, int estado, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
+        this.tipoGenerico = tipoGenerico;
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.fechaInicio = fechaInicio;
@@ -169,6 +175,14 @@ public class GpProyectos implements Serializable {
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public boolean getTipoGenerico() {
+        return tipoGenerico;
+    }
+
+    public void setTipoGenerico(boolean tipoGenerico) {
+        this.tipoGenerico = tipoGenerico;
     }
 
     public String getNombre() {

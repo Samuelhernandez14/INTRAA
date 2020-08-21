@@ -266,7 +266,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             }
 
         } catch (Exception e) {
-            bean.addError(e.getMessage());
+            bean.addError("Ocurrió un error. Contacte al administrador del sistema. Mensaje: " + e.toString());
         }
     }
 
@@ -330,7 +330,7 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                 bean.addMensaje("Se actualizó un registro de manera exitosa");
             }
         } catch (Exception e) {
-            bean.addError(e.getMessage());
+            bean.addError("Ocurrió un error. Contacte al administrador del sistema. Mensaje: " + e.toString());
         }
     }
 
