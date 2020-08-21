@@ -286,7 +286,7 @@ public class CmSincronizacionServicio extends GenericoServicio implements CmSinc
         ent.setJsonRespuesta(Arrays.toString(neg.getJsonRespuesta()));
         ent.setJsonRespuestaByte(neg.getJsonRespuesta());
         ent.setCodigoRetorno(neg.getCodigoRetorno());
-        ent.setCodigoRespuesta(ent.getCodigoRespuesta());
+        ent.setCodigoRespuesta(neg.getCodigoRespuesta());
         ent.setMensajeRespuesta(neg.getMensajeRespuesta());
         ent.setFechaHoraRespuesta(neg.getFechaHoraRespuesta());
         return ent;

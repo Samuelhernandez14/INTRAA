@@ -96,6 +96,8 @@ public class Modulo extends Auditoria {
     
     public static final int ID_FACTURA_CONCILIACIONES = 85;
     public static final int ID_FACTURA_GLOSAS = 86;
+    public static final int ID_FACTURA_CARGA_MASIVA_CONC = 94;
+    public static final int ID_FACTURA_REPORTES = 98;
     
     public static final int ID_REINTENTOS_RESPUESTAS_GLOSAS = 93;
     
@@ -103,7 +105,6 @@ public class Modulo extends Auditoria {
     public static final int ID_TECNOLOGIAS = 90;
     public static final int ID_FECHA_CONTRATO = 91;
     public static final int ID_HABILITAR_CONTRATO = 92;
-    public static final int ID_FACTURA_CARGA_MASIVA_CONC = 94;
     public static final int ID_RESTAURAR_PRESCRIPCION = 95; 
     public static final int ID_CONSULTAR_AFILIADO_PQRSF = 96;
 

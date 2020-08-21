@@ -1,0 +1,96 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion;
+
+import java.io.Serializable;
+import java.util.Date;
+
+/**
+ *
+ * @author Admin
+ */
+public class Reporte implements Serializable{
+    
+    public static final int REPORTE_MOTIVOS = 1;
+    public static final int REPORTE_EPS = 2;
+    private Integer tipoReporte;
+    private byte[] contenidoEnBytes;
+    private String nombreReporte;
+    private boolean reporteMotivos;
+    private boolean reporteEps;
+    private Date fechaInicioRadicacion;
+    private Date fechaFinRadicacion;
+    
+    public Integer getTipoReporte() {
+        return tipoReporte;
+    }
+
+    public void setTipoReporte(Integer tipoReporte) {
+        this.tipoReporte = tipoReporte;
+    }
+
+    public byte[] getContenidoEnBytes() {
+        return contenidoEnBytes;
+    }
+
+    public void setContenidoEnBytes(byte[] contenidoEnBytes) {
+        this.contenidoEnBytes = contenidoEnBytes;
+    }
+
+    public String getNombreReporte() {
+        return nombreReporte;
+    }
+
+    public void setNombreReporte(String nombreReporte) {
+        this.nombreReporte = nombreReporte;
+    }
+
+    public boolean isReporteMotivos() {
+        reporteMotivos = false;
+        if(getTipoReporte()!= null && getTipoReporte() == REPORTE_MOTIVOS){
+          reporteMotivos = true;
+        }
+        return reporteMotivos;
+    }
+
+    public void setReporteMotivos(boolean reporteMotivos) {
+        this.reporteMotivos = reporteMotivos;
+    }
+
+    public boolean isReporteEps() {
+        reporteEps = false;
+        if(getTipoReporte()!= null && getTipoReporte() == REPORTE_EPS){
+          reporteEps = true;
+        }
+        return reporteEps;
+    }
+
+    public void setReporteEps(boolean reporteEps) {
+        this.reporteEps = reporteEps;
+    }   
+
+    public Date getFechaInicioRadicacion() {
+        return fechaInicioRadicacion;
+    }
+
+    public void setFechaInicioRadicacion(Date fechaInicioRadicacion) {
+        this.fechaInicioRadicacion = fechaInicioRadicacion;
+    }
+
+    public Date getFechaFinRadicacion() {
+        return fechaFinRadicacion;
+    }
+
+    public void setFechaFinRadicacion(Date fechaFinRadicacion) {
+        this.fechaFinRadicacion = fechaFinRadicacion;
+    }
+
+    @Override
+    public String toString() {
+        return "Reporte{" + "tipoReporte=" + tipoReporte +", nombreReporte=" + nombreReporte + '}';
+    }
+    
+}

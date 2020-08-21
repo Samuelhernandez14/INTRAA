@@ -212,6 +212,11 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
                     }
 
                     cmSincronizacionEncabezado.setValorDocumento(valor_documento);
+                    //el encabezado no tiene detalles a enviar
+                    if (listSincronizacionDetalle.isEmpty()) {
+                        cmSincronizacionEncabezado.setEstado(1);
+                    }
+                    
                     int idSincronizacionEncabezado = getCmSincronizacionEncabezadoRemoto().insertar(cmSincronizacionEncabezado);
 
                     for (CmSincronizacionDetalle cmSincronizacionDetalle1 : listSincronizacionDetalle) {

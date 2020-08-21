@@ -702,5 +702,15 @@
             <value>#{consultarAfiliadoServicio}</value>
         </managed-property>
     </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>reporteCuentasMedicasBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.ReporteCuentasMedicasBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>reporteCuentasMedicasServicio</property-name>
+            <value>#{reporteCuentasMedicasServicio}</value>
+        </managed-property>
+    </managed-bean>
 
 </faces-config>

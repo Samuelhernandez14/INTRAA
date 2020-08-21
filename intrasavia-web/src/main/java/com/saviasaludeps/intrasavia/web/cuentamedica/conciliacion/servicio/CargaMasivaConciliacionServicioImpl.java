@@ -580,26 +580,7 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                                     actualizarValorPendienteActualDetalles(detalle, respuestaDetalle, bean);
                                 }
                             }
-                            
-                            //recalculo de valores:
-                            //el valor de eps es mayor que eps de la factura      
-                            /*
-                            if (valorTotalPagadoEPS.compareTo(new BigDecimal("0.0")) > 0) {
-                                if (valorTotalPagadoEPS.compareTo(cmFactura.getValorPagadoEPS()) > 0) {
-                                    BigDecimal camparacion = valorTotalPagadoEPS.subtract(cmFactura.getValorPagadoEPS());
-                                    valorTotalAceptadoIPS = valorTotalAceptadoIPS.add(camparacion);
-                                    valorTotalPagadoEPS = cmFactura.getPorcentajePagadoEPS();
-                                }
-                            }
-                            
-                             if (valorTotalAceptadoIPS.compareTo(new BigDecimal("0.0")) > 0) {
-                                if (valorTotalAceptadoIPS.compareTo(cmFactura.getValorAceptadoIPS()) > 0) {
-                                    BigDecimal camparacion = valorTotalAceptadoIPS.subtract(cmFactura.getValorAceptadoIPS());
-                                    valorTotalPagadoEPS = valorTotalPagadoEPS.add(camparacion);
-                                    valorTotalAceptadoIPS = cmFactura.getPorcentajeAceptadoIPS();
-                                }
-                            }
-                           */
+
                             //actualiza : respuesta con acumulados de sumas de detalles
                             respuesta.setValorCobroDetalle(valorFacturadoTotalRespuestaDetalle);
                             respuesta.setValorFacturado(valorFacturadoTotalRespuestaDetalle);

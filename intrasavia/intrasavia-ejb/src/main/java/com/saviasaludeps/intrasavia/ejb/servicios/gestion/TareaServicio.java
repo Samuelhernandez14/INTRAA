@@ -515,7 +515,9 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
         GpTareas per = new GpTareas();
         per.setId(obj.getId());
         //per.setProyectosId(new Proyectos(obj.getProyecto().getId()));
-        per.setPersonasId(new Personas(obj.getPersona().getId()));
+        if (obj.getPersona()!=null){
+            per.setPersonasId(new Personas(obj.getPersona().getId()));
+        }
         per.setRecurrencia(obj.getRecurrencia());
         per.setNombre(obj.getNombre());
         per.setDescripcion(obj.getDescripcion());

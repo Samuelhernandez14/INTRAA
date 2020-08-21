@@ -19,12 +19,13 @@ import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmRadicado
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionDetalleRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionEncabezadoRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionRemoto;
+import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.utilidades.NotificacionFacturaHilo;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.RespuestaTokenIntersavia;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.SolicitudToken;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.DetalleServicio;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.NotificacionFactura;
-import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.RespuestaNotificacionFactura;
-import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.RespuestaSolicitudNotificacionFactura;
+//import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.RespuestaNotificacionFactura;
+//import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.RespuestaSolicitudNotificacionFactura;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.SincronizacionNotificacionFactura;
 import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
@@ -42,6 +43,8 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
 
@@ -56,6 +59,8 @@ public class NotificacionFacturaServicio {
     public static final String STRING_CERO = "0";
     public static final String TIPO_TRANSACCION = "3";
     PropApl propiedades = new PropApl();
+    public static final int CODIGO_RESPUESTA_ENVIO_SAP = 100;
+    public static final int CODIGO_RESPUESTA_ERROR_TOKEN = 101;
 
     private CmSincronizacionEncabezadoRemoto getCmSincronizacionEncabezadoRemoto() throws Exception {
         return (CmSincronizacionEncabezadoRemoto) RemotoEJB.getEJBRemoto("CmSincronizacionEncabezadoServicio", CmSincronizacionEncabezadoRemoto.class.getName());
@@ -121,9 +126,18 @@ public class NotificacionFacturaServicio {
 
                         }
                     } catch (Exception ex) {
-
+                      Logger.getLogger("Error en sincronizacionNotificacionFactura : "+NotificacionFacturaServicio.class.getName()).log(Level.SEVERE, null, ex);
                     }
                 }
+                
+                String mensajeSincronizacion = "";
+                boolean hayFacturasEnviar = true;
+                if(solicitud.getFacturas() == null || (solicitud.getFacturas() !=null && solicitud.getFacturas().isEmpty())){
+                  mensajeSincronizacion = "No se han generado facturas para enviar a sap";
+                  hayFacturasEnviar = false;
+                }
+                
+                
                 String jsonEntrada = gson.toJson(solicitud);
                 for (SincronizacionNotificacionFactura sincronizacionNotificacionFactura : listSincronizacionNotificacionFactura) {
                     CmSincronizacion sincronizacion = new CmSincronizacion();
@@ -131,14 +145,46 @@ public class NotificacionFacturaServicio {
                     sincronizacion.setCmConciliacion(new CmConciliacion(sincronizacionNotificacionFactura.getConciliacionId()));
                     sincronizacion.setCmRadicado(new CmRadicado(sincronizacionNotificacionFactura.getRadicadoId()));
                     sincronizacion.setJsonEnvio(jsonEntrada);
-                    sincronizacion.setJsonRespuesta("");
+                    sincronizacion.setJsonRespuesta(mensajeSincronizacion);
                     sincronizacion.setFechaHoraEnvio(new Date());
                     sincronizacion.setId(getCmSincronizacionRemoto().insertar(sincronizacion));
                     listaSincronizacion.add(sincronizacion);
-
+                    
+                    if( ! hayFacturasEnviar ){
+                        CmRadicado radicado = getCmRadicadoRemoto().consultar(sincronizacionNotificacionFactura.getRadicadoId());
+                        radicado.setEstado_radicado(Boolean.TRUE);
+                        getCmRadicadoRemoto().actualizar(radicado);
+                    }
                 }
+                
                 RespuestaTokenIntersavia token = generarTokenExterno();
                 String rutaServicio = propiedades.get(PropApl.RUTA_SERVICIO_CONCILIACION_FACTURA);
+                 
+                /**
+                 * inicio nuevo proceso sincronizacion
+                 */
+                if (hayFacturasEnviar) {
+                    for (CmSincronizacion cmSincronizacion : listaSincronizacion) {
+                        String mensajeError = token == null ? "Se ha producido un error en el servicio :"
+                                + propiedades.get(PropApl.RUTA_SERVICIO_TOKEN_CONCILIACION_FACTURA)
+                                : "La operación se esta realizando pendiente por respuesta SAP";
+                        int codigo = token == null ? CODIGO_RESPUESTA_ERROR_TOKEN : CODIGO_RESPUESTA_ENVIO_SAP;
+                        cmSincronizacion.setJsonRespuesta(mensajeError);
+                        cmSincronizacion.setCodigoRespuesta(codigo);
+                        getCmSincronizacionRemoto().actualizar(cmSincronizacion);
+                    }
+
+                    NotificacionFacturaHilo notificacionHilos = new NotificacionFacturaHilo(rutaServicio, token, jsonEntrada, listaSincronizacion);
+                    notificacionHilos.start();
+                }
+                /**
+                 * fin nuevo proceso sincronizacion
+                 */
+
+                /**
+                 * inicio viejo proceso 
+                 */
+                /*
                 response = consumoPostGenerico(rutaServicio, token, jsonEntrada);
                 if (response != null && response.getStatus() == 200) {
                     RespuestaSolicitudNotificacionFactura respuesta = gson.fromJson(response.getEntity().toString(), RespuestaSolicitudNotificacionFactura.class
@@ -176,11 +222,14 @@ public class NotificacionFacturaServicio {
                         getCmRadicadoRemoto().actualizar(radicado);
                     }
                 }
-
+                */
+                /**
+                 * fin viejo proceso
+                 */
             }
 
         } catch (Exception ex) {
-
+            Logger.getLogger("Error al notificar factura a SAP : "+NotificacionFacturaServicio.class.getName()).log(Level.SEVERE, null, ex);
         }
 
     }
@@ -287,11 +336,11 @@ public class NotificacionFacturaServicio {
                 }
             }
         } catch (MalformedURLException ex) {
-            System.err.println("ERROR: " + ex.getMessage());
+            Logger.getLogger("Error consumoToken : "+NotificacionFacturaServicio.class.getName()).log(Level.SEVERE, null, ex);
         } catch (IOException ex) {
-            System.err.println("ERROR: " + ex.getMessage());
+            Logger.getLogger("Error consumoToken : "+NotificacionFacturaServicio.class.getName()).log(Level.SEVERE, null, ex);
         } catch (JsonSyntaxException | org.primefaces.json.JSONException ex) {
-            System.err.println("ERROR: " + ex.toString());
+            Logger.getLogger("Error consumoToken : "+NotificacionFacturaServicio.class.getName()).log(Level.SEVERE, null, ex);
         }
         return respuesta;
     }
