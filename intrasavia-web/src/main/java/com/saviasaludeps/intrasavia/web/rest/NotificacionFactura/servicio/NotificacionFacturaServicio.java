@@ -59,6 +59,8 @@ public class NotificacionFacturaServicio {
     public static final String STRING_CERO = "0";
     public static final String TIPO_TRANSACCION = "3";
     PropApl propiedades = new PropApl();
+    public static final int CODIGO_RESPUESTA_ENVIO_SAP = 100;
+    public static final int CODIGO_RESPUESTA_ERROR_TOKEN = 101;
 
     private CmSincronizacionEncabezadoRemoto getCmSincronizacionEncabezadoRemoto() throws Exception {
         return (CmSincronizacionEncabezadoRemoto) RemotoEJB.getEJBRemoto("CmSincronizacionEncabezadoServicio", CmSincronizacionEncabezadoRemoto.class.getName());
@@ -124,9 +126,18 @@ public class NotificacionFacturaServicio {
 
                         }
                     } catch (Exception ex) {
-
+                      Logger.getLogger("Error en sincronizacionNotificacionFactura : "+NotificacionFacturaServicio.class.getName()).log(Level.SEVERE, null, ex);
                     }
                 }
+                
+                String mensajeSincronizacion = "";
+                boolean hayFacturasEnviar = true;
+                if(solicitud.getFacturas() == null || (solicitud.getFacturas() !=null && solicitud.getFacturas().isEmpty())){
+                  mensajeSincronizacion = "No se han generado facturas para enviar a sap";
+                  hayFacturasEnviar = false;
+                }
+                
+                
                 String jsonEntrada = gson.toJson(solicitud);
                 for (SincronizacionNotificacionFactura sincronizacionNotificacionFactura : listSincronizacionNotificacionFactura) {
                     CmSincronizacion sincronizacion = new CmSincronizacion();
@@ -134,30 +145,38 @@ public class NotificacionFacturaServicio {
                     sincronizacion.setCmConciliacion(new CmConciliacion(sincronizacionNotificacionFactura.getConciliacionId()));
                     sincronizacion.setCmRadicado(new CmRadicado(sincronizacionNotificacionFactura.getRadicadoId()));
                     sincronizacion.setJsonEnvio(jsonEntrada);
-                    sincronizacion.setJsonRespuesta("");
+                    sincronizacion.setJsonRespuesta(mensajeSincronizacion);
                     sincronizacion.setFechaHoraEnvio(new Date());
                     sincronizacion.setId(getCmSincronizacionRemoto().insertar(sincronizacion));
                     listaSincronizacion.add(sincronizacion);
-
+                    
+                    if( ! hayFacturasEnviar ){
+                        CmRadicado radicado = getCmRadicadoRemoto().consultar(sincronizacionNotificacionFactura.getRadicadoId());
+                        radicado.setEstado_radicado(Boolean.TRUE);
+                        getCmRadicadoRemoto().actualizar(radicado);
+                    }
                 }
+                
                 RespuestaTokenIntersavia token = generarTokenExterno();
                 String rutaServicio = propiedades.get(PropApl.RUTA_SERVICIO_CONCILIACION_FACTURA);
                  
                 /**
                  * inicio nuevo proceso sincronizacion
                  */
-                for (CmSincronizacion cmSincronizacion : listaSincronizacion) {
-                    String mensajeError = token == null ?  "Se ha producido un error en el servicio :" + 
-                                              propiedades.get(PropApl.RUTA_SERVICIO_TOKEN_CONCILIACION_FACTURA) : 
-                                             "La operación se esta realizando pendiente por respuesta SAP";
-                    int codigo = token == null ? 101: 100;
-                    cmSincronizacion.setJsonRespuesta(mensajeError);
-                    cmSincronizacion.setCodigoRespuesta(codigo);
-                    getCmSincronizacionRemoto().actualizar(cmSincronizacion);
+                if (hayFacturasEnviar) {
+                    for (CmSincronizacion cmSincronizacion : listaSincronizacion) {
+                        String mensajeError = token == null ? "Se ha producido un error en el servicio :"
+                                + propiedades.get(PropApl.RUTA_SERVICIO_TOKEN_CONCILIACION_FACTURA)
+                                : "La operación se esta realizando pendiente por respuesta SAP";
+                        int codigo = token == null ? CODIGO_RESPUESTA_ERROR_TOKEN : CODIGO_RESPUESTA_ENVIO_SAP;
+                        cmSincronizacion.setJsonRespuesta(mensajeError);
+                        cmSincronizacion.setCodigoRespuesta(codigo);
+                        getCmSincronizacionRemoto().actualizar(cmSincronizacion);
+                    }
+
+                    NotificacionFacturaHilo notificacionHilos = new NotificacionFacturaHilo(rutaServicio, token, jsonEntrada, listaSincronizacion);
+                    notificacionHilos.start();
                 }
-                
-                NotificacionFacturaHilo notificacionHilos = new NotificacionFacturaHilo(rutaServicio, token, jsonEntrada, listaSincronizacion);
-                notificacionHilos.start();
                 /**
                  * fin nuevo proceso sincronizacion
                  */
