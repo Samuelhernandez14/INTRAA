@@ -79,7 +79,7 @@ public class NotificacionFacturaHilo extends Thread {
             if (response != null && response.getStatus() == 200) {
                 RespuestaSolicitudNotificacionFactura respuesta = 
                    gson.fromJson(response.getEntity().toString(), RespuestaSolicitudNotificacionFactura.class);
-                if (respuesta != null && !respuesta.getFacturas().isEmpty()) {
+                if (respuesta != null && respuesta.getFacturas() != null && !respuesta.getFacturas().isEmpty()) {
                     for (RespuestaNotificacionFactura factura : respuesta.getFacturas()) {
                         if (factura.getCodigoResultado().equals("13")) {
                             CmSincronizacionEncabezado enca = getCmSincronizacionEncabezadoRemoto().consultarEnacabezadoNitNumeroDocumento(factura.getNITProveedor(), factura.getNumeroDocumento());
