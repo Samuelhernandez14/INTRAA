@@ -129,6 +129,12 @@ public class AfiliadoValidacion {
             addError(validarFechaExpedicionCedulaCiudadania(objeto));
             addError(validarFechaExpedicionCedulaCiudadFechaNac(objeto));
             addError(validarTipoDocumentoEdad(objeto));
+            //2020-08-21 jyperez INC 277 adicionar validacion EPS BDUA
+            addError(validarRegistroBDUA(objeto, objeto.getAsegTraslado()));
+        }
+        //2020-08-21 jyperez INC 277 adicionar validacion EPS BDUA
+        if (tipoValidacion == TIPO_VALIDACION_CARGA_MASIVA) {
+            addError(validarRegistroBDUACargaMasiva(objeto, objeto.getAsegTraslado()));
         }
         addError(validarNumeroDocumentoPermiteLetras(objeto));
         addError(validarAfiliadoExistenteDatosBasicos(objeto));
@@ -138,7 +144,6 @@ public class AfiliadoValidacion {
         addError(validarTipoAfiliadoBeneficiario(objeto));
         addError(validarOrigenAfiliadoNacimiento(objeto));
         addError(validarOrigenAfiliadoFechaNacimiento(objeto));
-        addError(validarRegistroBDUA(objeto, objeto.getAsegTraslado()));
         addError(validarIngresoCelularTelefono(objeto));
         addError(validarFechaAfiliacionFechaIngreso(objeto));
         addError(validarFechaNacimientoNoMayorAnio(objeto));
@@ -389,6 +394,35 @@ public class AfiliadoValidacion {
      * @return
      */
     private String validarRegistroBDUA(AsegAfiliado objeto, AsegTraslado objetoTraslado) {
+        String mensaje;
+        // 2020-08-21 jyperez INC 277 adiciona validacion EPS BDUA
+        if (objeto.isRegistroBdua()
+                && (objetoTraslado.getTipoDocumentoBdua() != null && !objetoTraslado.getTipoDocumentoBdua().trim().equals(""))
+                && (objetoTraslado.getNumeroDocumentoBdua() != null && !objetoTraslado.getNumeroDocumentoBdua().trim().equals(""))
+                && (objetoTraslado.getPrimerApellidoBdua() != null && !objetoTraslado.getPrimerApellidoBdua().trim().equals(""))
+                && (objetoTraslado.getPrimerNombreBdua() != null && !objetoTraslado.getPrimerNombreBdua().trim().equals(""))
+                && (objetoTraslado.getFechaNacimientoBdua() != null)
+                && objetoTraslado.getMaeEpsOrigenId() != null) {
+            mensaje = "";
+        } else if (!objeto.isRegistroBdua()) {
+            mensaje = "";
+        } else {
+            mensaje = "Si seleccionaste 'Si' en Registra en BDUA, los campos Tipo Documento,Número Documento,"
+                    + "Primer Apellido, Primer Nombre, Fecha Nacimiento y EPS en esa sección deben tener valores";
+        }
+
+        return mensaje;
+
+    }
+    
+    /**
+     * Metodo para validar
+     *
+     * @param objeto
+     * @param objetoTraslado
+     * @return
+     */
+    private String validarRegistroBDUACargaMasiva(AsegAfiliado objeto, AsegTraslado objetoTraslado) {
         String mensaje;
         if (objeto.isRegistroBdua()
                 && (objetoTraslado.getTipoDocumentoBdua() != null && !objetoTraslado.getTipoDocumentoBdua().trim().equals(""))
