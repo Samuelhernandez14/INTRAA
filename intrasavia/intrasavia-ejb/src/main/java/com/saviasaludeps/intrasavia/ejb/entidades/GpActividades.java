@@ -34,6 +34,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 @NamedQueries({
     @NamedQuery(name = "GpActividades.findAll", query = "SELECT g FROM GpActividades g")
     , @NamedQuery(name = "GpActividades.findById", query = "SELECT g FROM GpActividades g WHERE g.id = :id")
+    , @NamedQuery(name = "GpActividades.findByTipo", query = "SELECT g FROM GpActividades g WHERE g.tipo = :tipo")
     , @NamedQuery(name = "GpActividades.findByFechaHora", query = "SELECT g FROM GpActividades g WHERE g.fechaHora = :fechaHora")
     , @NamedQuery(name = "GpActividades.findByTiempo", query = "SELECT g FROM GpActividades g WHERE g.tiempo = :tiempo")
     , @NamedQuery(name = "GpActividades.findByDescripcion", query = "SELECT g FROM GpActividades g WHERE g.descripcion = :descripcion")
@@ -53,13 +54,15 @@ public class GpActividades implements Serializable {
     private Integer id;
     @Basic(optional = false)
     @NotNull
+    @Column(name = "tipo")
+    private int tipo;
+    @Basic(optional = false)
+    @NotNull
     @Column(name = "fecha_hora")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHora;
-    @Basic(optional = false)
-    @NotNull
     @Column(name = "tiempo")
-    private int tiempo;
+    private Integer tiempo;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 2056)
@@ -103,10 +106,10 @@ public class GpActividades implements Serializable {
         this.id = id;
     }
 
-    public GpActividades(Integer id, Date fechaHora, int tiempo, String descripcion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public GpActividades(Integer id, int tipo, Date fechaHora, String descripcion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
+        this.tipo = tipo;
         this.fechaHora = fechaHora;
-        this.tiempo = tiempo;
         this.descripcion = descripcion;
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
@@ -121,6 +124,14 @@ public class GpActividades implements Serializable {
         this.id = id;
     }
 
+    public int getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(int tipo) {
+        this.tipo = tipo;
+    }
+
     public Date getFechaHora() {
         return fechaHora;
     }
@@ -129,11 +140,11 @@ public class GpActividades implements Serializable {
         this.fechaHora = fechaHora;
     }
 
-    public int getTiempo() {
+    public Integer getTiempo() {
         return tiempo;
     }
 
-    public void setTiempo(int tiempo) {
+    public void setTiempo(Integer tiempo) {
         this.tiempo = tiempo;
     }
 

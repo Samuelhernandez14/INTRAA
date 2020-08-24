@@ -114,5 +114,9 @@
     <class>com.saviasaludeps.intrasavia.ejb.entidades.WsExternoUsuarios</class>
     <class>com.saviasaludeps.intrasavia.ejb.entidades.WsTransacciones</class>
     <class>com.saviasaludeps.intrasavia.ejb.entidades.FeProveedores</class>
+    <properties>
+      <property name="hibernate.show_sql" value="true"/>
+      <property name="hibernate.format_sql" value="true"/>
+    </properties>
   </persistence-unit>
 </persistence>
