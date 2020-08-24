@@ -447,36 +447,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
         obj.setPersona(new Persona(per.getPersonasId().getId(), per.getPersonasId().getNombreCompleto()));
         obj.setNombre(per.getNombre());
         obj.setDescripcion(per.getDescripcion());
-        obj.setFechaInicio(per.getFechaInicio());
-        obj.setFechaFin(per.getFechaFin());
-        obj.setFechaInicioReal(per.getFechaInicioReal());
-        obj.setFechaFinReal(per.getFechaFinReal());
-        obj.setAvance(per.getAvance());
-        obj.setCosto(per.getCosto().doubleValue());
-        //Auditoría
-        obj.setUsuarioCrea(per.getUsuarioCrea());
-        obj.setTerminalCrea(per.getTerminalCrea());
-        obj.setFechaHoraCrea(per.getFechaHoraCrea());
-        obj.setUsuarioModifica(per.getUsuarioModifica());
-        obj.setTerminalModifica(per.getTerminalModifica());
-        obj.setFechaHoraModifica(per.getFechaHoraModifica());
-        return obj;
-    }
-
-    public static Proyecto castEntidadNegocio(Proyectos per) {
-        Proyecto obj = new Proyecto();
-        obj.setId(per.getId());
-        obj.setEmpresa(new Empresa(per.getEmpresasId().getId()));
-        if (per.getProveedoresId() != null) {
-            obj.setProveedor(new Proveedor(per.getProveedoresId().getId(), per.getProveedoresId().getNombreComercial(), per.getProveedoresId().getRazonSocial()));
-        }
-        if (per.getPcContratosId() != null) {
-            obj.setContrato(new Contrato(per.getPcContratosId().getId(), per.getPcContratosId().getNumero(), per.getPcContratosId().getTipoContrato()));
-        }
-        obj.setArea(new Area(per.getAreasId().getId(), per.getAreasId().getNombre(), per.getAreasId().getDescripcion()));
-        obj.setPersona(new Persona(per.getPersonasId().getId(), per.getPersonasId().getNombreCompleto()));
-        obj.setNombre(per.getNombre());
-        obj.setDescripcion(per.getDescripcion());
+        obj.setTipoGenerico(per.getTipoGenerico());
         obj.setFechaInicio(per.getFechaInicio());
         obj.setFechaFin(per.getFechaFin());
         obj.setFechaInicioReal(per.getFechaInicioReal());
@@ -507,6 +478,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
         per.setPersonasId(new Personas(obj.getPersona().getId()));
         per.setNombre(obj.getNombre());
         per.setDescripcion(obj.getDescripcion());
+        per.setTipoGenerico(obj.isTipoGenerico());
         per.setFechaInicio(obj.getFechaInicio());
         per.setFechaFin(obj.getFechaFin());
         per.setFechaInicioReal(obj.getFechaInicioReal());

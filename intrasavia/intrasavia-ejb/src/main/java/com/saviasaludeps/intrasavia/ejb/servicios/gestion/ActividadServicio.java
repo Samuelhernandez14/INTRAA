@@ -10,7 +10,6 @@ import com.saviasaludeps.intrasavia.dominio.gestion.Actividad;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
-import com.saviasaludeps.intrasavia.ejb.entidades.Actividades;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpActividades;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpProyectos;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpTareas;
@@ -345,6 +344,7 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
         obj.setPersona(new Persona(per.getPersonasId().getId(), per.getPersonasId().getNombreCompleto()));
         obj.setFechaHora(per.getFechaHora());
         obj.setTiempo(per.getTiempo());
+        obj.setTipo(per.getTipo());
         obj.setDescripcion(per.getDescripcion());
         //Auditoría
         obj.setUsuarioCrea(per.getUsuarioCrea());
@@ -364,6 +364,7 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
         per.setPersonasId(new Personas(obj.getPersona().getId()));
         per.setFechaHora(obj.getFechaHora());
         per.setTiempo(obj.getTiempo());
+        per.setTipo(obj.getTipo());
         per.setDescripcion(obj.getDescripcion());
         //Auditoria
         per.setUsuarioCrea(obj.getUsuarioCrea());

@@ -22,6 +22,7 @@ public class Proyecto extends Auditoria {
     private Area area;
     private Persona persona;
     private Proveedor proveedor;
+    private boolean tipoGenerico;
     private String nombre;
     private String descripcion;
     private Date fechaInicio;
@@ -92,6 +93,14 @@ public class Proyecto extends Auditoria {
 
     public void setProveedor(Proveedor proveedor) {
         this.proveedor = proveedor;
+    }
+
+    public boolean isTipoGenerico() {
+        return tipoGenerico;
+    }
+
+    public void setTipoGenerico(boolean tipoGenerico) {
+        this.tipoGenerico = tipoGenerico;
     }
 
     public String getNombre() {

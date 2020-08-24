@@ -11,6 +11,11 @@ import java.util.Date;
 
 public class Actividad extends Auditoria {
 
+    public static final int TIPO_TIEMPOS = 0;
+    public static final int TIPO_REASIGNACION = 1;
+    public static final int TIPO_COMENTARIO = 2;
+    public static final int TIPO_ESTADO = 3;
+
     private Integer id;
     private Integer idInsertar;
     private Proyecto proyecto;
@@ -18,6 +23,7 @@ public class Actividad extends Auditoria {
     private Persona persona;
     private Date fechaHora;
     private int tiempo;
+    private int tipo;
     private String descripcion;
 
     public Actividad() {
@@ -83,6 +89,29 @@ public class Actividad extends Auditoria {
         this.tiempo = tiempo;
     }
 
+    public int getTipo() {
+        return tipo;
+    }
+
+    public String getTipoStr() {
+        switch (tipo) {
+            case TIPO_TIEMPOS:
+                return "Tiempos";
+            case TIPO_REASIGNACION:
+                return "Reasignación";
+            case TIPO_COMENTARIO:
+                return "Comentario";
+            case TIPO_ESTADO:
+                return "Estado";
+            default:
+                return "N/A";
+        }
+    }
+
+    public void setTipo(int tipo) {
+        this.tipo = tipo;
+    }
+
     public String getDescripcion() {
         return descripcion;
     }
@@ -95,5 +124,5 @@ public class Actividad extends Auditoria {
     public String toString() {
         return "Actividad{" + "id=" + id + ", tarea=" + tarea + ", persona=" + persona + ", fechaHora=" + fechaHora + ", tiempo=" + tiempo + ", descripcion=" + descripcion + '}';
     }
-    
+
 }
