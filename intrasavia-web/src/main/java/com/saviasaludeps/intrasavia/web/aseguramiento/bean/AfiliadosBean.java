@@ -99,6 +99,7 @@ public class AfiliadosBean extends Url {
     public final static String TIPO_AFILIADO_BENEFICIARIO = "102";
     public final static String ORIGEN_AFILIADO_NACIMIENTO = "NPNA";
     public final static String ORIGEN_AFILIADO_TRASLADO_OTRA_EPS = "TSOE";
+    public final static String ORIGEN_AFILIADO_TRASLADO_EPS_LIQUIDADA = "296";
     public final static String ORIGEN_AFILIADO_AFILIACION_TRANSACCIONAL_SAT = "ASAT";
 
     public final static String TIPO_DOCUMENTO_CEDULA_DE_CIUDADANIA = "CC";
@@ -208,6 +209,8 @@ public class AfiliadosBean extends Url {
     //private String numeroDocumento; ok
     private boolean consultarResidencia;
     private boolean trasladoExistente;
+    //2020-08-24 jyperez INC 279
+    private boolean trasladoEPS;
     
     // variables hash
     private LinkedHashMap<String, String> hashTipoAfiliado;
@@ -2778,6 +2781,46 @@ public class AfiliadosBean extends Url {
      */
     public void setHashNivelSisben(LinkedHashMap<String, String> hashNivelSisben) {
         this.hashNivelSisben = hashNivelSisben;
+    }
+    
+    /**
+     * Función para bloquear y obligar a registrar la sección BDUA cuando el origen de un afiliado sea TRaslado de Otra EPS o
+     * Transferido de EPS liquidada
+     * 
+     */
+    public void actualizaRegistraBDUA() {
+        if (this.objeto.getMaeOrigenAfiliado() != 0
+                && ( hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliado()).getValor().equals(ORIGEN_AFILIADO_TRASLADO_OTRA_EPS)
+                || hashOrigenAfiliado.get(this.objeto.getMaeOrigenAfiliado()).getValor().equals(ORIGEN_AFILIADO_TRASLADO_EPS_LIQUIDADA)) ) {
+            this.objeto.setRegistroBdua(true);
+            this.trasladoEPS = true;
+        }else {
+            //this.objeto.setRegistroBdua(false);
+            this.trasladoEPS = false;
+        }
+    }
+    
+    /**
+     * función para validar si se debe deshabilitar o no el campo ingresoBdua, dependiendo de si es trasladoExistente o
+     * si se encuentra activo el campo trasladoEPS
+     * @return 
+     */
+    public boolean validarTrasladoExistenteOrigenAfiliado() {
+        return (this.trasladoExistente || this.trasladoEPS);
+    }
+
+    /**
+     * @return the trasladoEPS
+     */
+    public boolean isTrasladoEPS() {
+        return trasladoEPS;
+    }
+
+    /**
+     * @param trasladoEPS the trasladoEPS to set
+     */
+    public void setTrasladoEPS(boolean trasladoEPS) {
+        this.trasladoEPS = trasladoEPS;
     }
 
 }

@@ -169,6 +169,8 @@ public class AfiliadoValidacion {
             addError(validarPuntajeSisben(objeto));
             //2020-07-14 jyperez se adiciona validación relacionada a los campos BDUA
             addError(validarRegistroBDUA(objeto, objeto.getAsegTraslado()));
+            //2020-08-24 jyperez INC 278 : validación de estados Retirado a Afiliado y fecha de afiliación de EPS en el mes actual
+            addError(validarAfliadoRetiradoFechaAfiliacion(objeto,objetoAnterior));
         }
         if (tipoValidacion == TIPO_VALIDACION_CARGA_MASIVA) {
             addError(consultarAfiliadoExistenteCargaMasiva(objeto,objetoAnterior));
@@ -1253,6 +1255,23 @@ public class AfiliadoValidacion {
         } catch (Exception ex) {
             mensaje = "Ocurrió un error consultando afliado Existente Activo por Datos Básicos. Mensaje: " + ex.getMessage();
         }
+        return mensaje;
+    }
+    
+    private String validarAfliadoRetiradoFechaAfiliacion(AsegAfiliado objeto, AsegAfiliado objetoAnterior) {
+        String mensaje = "";
+        if (objeto.getMaeEstadoAfiliacion() != objetoAnterior.getMaeEstadoAfiliacion()
+            && hashEstadosAfiliacion.get(objeto.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_PENDIENTE_SOPORTE) 
+            && hashEstadosAfiliacion.get(objetoAnterior.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_RETIRADO)
+            && validarMesFecha(objeto.getFechaAfiliacionEps(), fechaActual) == 0) {
+            mensaje = "";
+            
+        }else if (objeto.getMaeEstadoAfiliacion() != objetoAnterior.getMaeEstadoAfiliacion()
+            && hashEstadosAfiliacion.get(objeto.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_PENDIENTE_SOPORTE) 
+            && hashEstadosAfiliacion.get(objetoAnterior.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_RETIRADO)) {
+            mensaje = "Es necesario que la fecha de afiliación EPS se encuentre en el mes actual para realizar la actualización de estado.";
+        }
+        
         return mensaje;
     }
     

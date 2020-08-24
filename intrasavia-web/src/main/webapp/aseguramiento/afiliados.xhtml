@@ -853,6 +853,7 @@
                                                      effect="fold" editable="fase" style="width: 170px;" requiredMessage="Origen Afiliado : Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaOrigenAfiliado}" var="TIPO_ORIGENAF" itemValue="#{TIPO_ORIGENAF.id}" itemLabel="#{TIPO_ORIGENAF.nombre}" itemDescription="#{TIPO_ORIGENAF.descripcion}" />
+                                        <p:ajax event="itemSelect" listener="#{afiliadosBean.actualizaRegistraBDUA()}" update="panelCrear8"/>
                                     </p:selectOneMenu>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -945,7 +946,7 @@
                                             <p:outputLabel value="Registra en BDUA?" for="registraBDUA" />
                                         </p:column>
                                         <p:column>
-                                            <p:selectBooleanCheckbox id="registraBDUA" value="#{afiliadosBean.objeto.registroBdua}" itemLabel="Si">
+                                            <p:selectBooleanCheckbox id="registraBDUA" value="#{afiliadosBean.objeto.registroBdua}" itemLabel="Si" disabled="#{afiliadosBean.trasladoEPS}">
                                                 <p:ajax event="change" update="panelCrear8"/>
                                             </p:selectBooleanCheckbox>
 
@@ -1476,6 +1477,7 @@
                                                      effect="fold" editable="fase" style="width: 170px;" requiredMessage="Origen Afiliado : Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" --  " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaOrigenAfiliado}" var="TIPO_ORIGENAF" itemValue="#{TIPO_ORIGENAF.id}" itemLabel="#{TIPO_ORIGENAF.nombre}" itemDescription="#{TIPO_ORIGENAF.descripcion}" />
+                                        <p:ajax event="itemSelect" listener="#{afiliadosBean.actualizaRegistraBDUA()}" update="panelEditar10"/>
                                     </p:selectOneMenu>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
@@ -1579,7 +1581,7 @@
                                             <p:outputLabel value="Registra en BDUA?" for="registraBDUA" />
                                         </p:column>
                                         <p:column>
-                                            <p:selectBooleanCheckbox id="registraBDUA" value="#{afiliadosBean.objeto.registroBdua}" itemLabel="Si" disabled="#{afiliadosBean.trasladoExistente}">
+                                            <p:selectBooleanCheckbox id="registraBDUA" value="#{afiliadosBean.objeto.registroBdua}" itemLabel="Si" disabled="#{afiliadosBean.validarTrasladoExistenteOrigenAfiliado()}">
                                                 <p:ajax event="change" update="panelEditar10"/>
                                             </p:selectBooleanCheckbox>
 
