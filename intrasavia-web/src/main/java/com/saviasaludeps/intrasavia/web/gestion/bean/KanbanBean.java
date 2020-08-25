@@ -21,6 +21,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import static java.lang.Integer.parseInt;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -34,6 +35,7 @@ import javax.faces.component.html.HtmlOutputText;
 import javax.faces.context.ExternalContext;
 import javax.faces.context.FacesContext;
 import javax.faces.event.MethodExpressionActionListener;
+import javax.faces.event.ValueChangeEvent;
 import org.apache.commons.lang3.time.DateUtils;
 import org.primefaces.component.commandbutton.CommandButton;
 import org.primefaces.component.dashboard.Dashboard;
@@ -77,6 +79,9 @@ public class KanbanBean extends Url {
     private Persona personaFiltro;
     private Proyecto proyectoFiltro;
     private Agrupador agrupadorFiltro;
+    private Boolean tipoActividadTiempo;
+    private Boolean estadoModificado;
+    private int estadoAnterior;
 
     public KanbanBean() {
         this.objeto = new Tarea();
@@ -201,6 +206,9 @@ public class KanbanBean extends Url {
         dashboard.setModel(model);
         if (this.getRegistros() != null) {
             for (Tarea tarea : this.getRegistros()) {
+                if (tarea.getRecurrencia()!=0)
+                    continue;
+                
                 Panel panel = (Panel) application.createComponent(fc, "org.primefaces.component.Panel", "org.primefaces.component.PanelRenderer");
                 panel.setId("id" + tarea.getId().toString());
                 int longitudTitulo = (tarea.getNombre().length() < MAX_CHAR_TITULO) ? tarea.getNombre().length() : MAX_CHAR_TITULO;
@@ -363,6 +371,8 @@ public class KanbanBean extends Url {
         }
         procesoFinal();
     }
+    
+    
 
     public void gestionar(int id) {
         getObjeto().setId(id);
@@ -415,7 +425,8 @@ public class KanbanBean extends Url {
             listaAgrupadores = new ArrayList();
             agrupadorFiltro = null;
         } else {
-            listaAgrupadores = getKanbanServicio().consultarAgrupadoresPorProyecto(this.getProyectoFiltro().getId());             
+            listaAgrupadores = getKanbanServicio().consultarAgrupadoresPorProyecto(this.getProyectoFiltro().getId());  
+            refrescar();
        }
     }
 
@@ -524,7 +535,12 @@ public class KanbanBean extends Url {
     /*----------------------
     ------ACTIVIDADES-------
     ------------------------*/
-    public void adicionarActividad() {
+    public void adicionarActividad(int id) {
+        if (id == 0) {
+            this.setTipoActividadTiempo(true);
+        } else {
+            this.setTipoActividadTiempo(false);
+        }
         actividad = new Actividad();
         RequestContext.getCurrentInstance().reset("frmCrearActividad");
         RequestContext.getCurrentInstance().update("frmCrearActividad");
@@ -731,5 +747,35 @@ public class KanbanBean extends Url {
     public void setProyectoFiltro(Proyecto proyectoFiltro) {
         this.proyectoFiltro = proyectoFiltro;
     }
+
+    public Boolean getTipoActividadTiempo() {
+        return tipoActividadTiempo;
+    }
+
+    public void setTipoActividadTiempo(Boolean tipoActividadTiempo) {
+        this.tipoActividadTiempo = tipoActividadTiempo;
+    }
+
+    public Boolean getEstadoModificado() {
+        return estadoModificado;
+    }
+
+    public void setEstadoModificado(Boolean estadoModificado) {
+        this.estadoModificado = estadoModificado;
+    }
+
+    public int getEstadoAnterior() {
+        return estadoAnterior;
+    }
+
+    public void setEstadoAnterior(int estadoAnterior) {
+        this.estadoAnterior = estadoAnterior;
+    }
+    
+    public void estadoModificado(ValueChangeEvent event) {
+        this.estadoAnterior=parseInt(event.getOldValue().toString());
+        this.estadoModificado = true;
+    }   
+    
 
 }

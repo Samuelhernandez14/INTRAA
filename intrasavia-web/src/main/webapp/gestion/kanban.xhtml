@@ -37,7 +37,7 @@
 
                             </p:selectOneMenu>
                             <p:commandButton rendered="#{kanbanBean.accionCrear}" title="Crear" actionListener="#{kanbanBean.crear(0)}" icon="ui-icon-document" style="float:right;"/>
-                            <p:commandButton rendered="#{kanbanBean.accionCrear}" title="Crear Plantilla" actionListener="#{kanbanBean.crearPlantilla(1)}" icon="ui-icon-document" style="float:right;"/>
+                            <p:commandButton rendered="#{kanbanBean.accionCrear}" title="Crear Plantilla" actionListener="#{kanbanBean.crear(1)}" icon="ui-icon-folder-open" style="float:right;"/>
                         </div>
                     </f:facet>
 
@@ -823,7 +823,7 @@
                                         <p:outputLabel value="Estado" for="estado"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneRadio id="estado" label="Estado" value="#{kanbanBean.objeto.estado}" required="true">
+                                        <p:selectOneRadio id="estado" label="Estado" value="#{kanbanBean.objeto.estado}" required="true" valueChangeListener="#{kanbanBean.estadoModificado}">
                                             <f:selectItem itemLabel="Por Iniciar" itemValue="0" />
                                             <f:selectItem itemLabel="En Proceso" itemValue="1" />
                                             <f:selectItem itemLabel="Suspendido" itemValue="2" />
@@ -915,15 +915,39 @@
                         <p:panel id="pActividades" header="Actividades" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:toolbar>
                                 <f:facet name="left" >
-                                    <p:commandButton title="Agregar Actividad" actionListener="#{kanbanBean.adicionarActividad()}" icon="ui-icon-document" immediate="true"/>
+                                    <p:commandButton title="Registrar Tiempo" actionListener="#{kanbanBean.adicionarActividad(0)}" icon="ui-icon-clock" immediate="true"/>
+                                    <p:commandButton title="Comentario" actionListener="#{kanbanBean.adicionarActividad(1)}" icon="ui-icon-document" immediate="true"/>
+                                
                                 </f:facet>
                                 <f:facet name="right">
 
                                 </f:facet>
                             </p:toolbar>
-                            <p:dataTable id="tablaActividades" var="actividad" value="#{kanbanBean.listaActividades}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron regsitros">
-                                <p:column headerText="Nombre">
+                            <p:dataTable id="tablaActividades" var="actividad" value="#{kanbanBean.listaActividades}" 
+                                         widgetVar="tablaWidgetActividades" 
+                                         scrollable="true" 
+                                         emptyMessage="No se encontraron regsitros"
+                                         rowKey="#{actividad.id}" reflow="true">
+                                <p:column headerText="Nombre" filterBy="#{actividad.persona.id}">
+                                    <f:facet name="filter">
+                                        <p:selectOneMenu onchange="PF('tablaWidgetActividades').filter()" style="width: 88%;" >
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItems value="#{kanban.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
+                                        </p:selectOneMenu>
+                                    </f:facet>
                                     <h:outputText value="#{actividad.persona.nombreCompleto}" title="#{actividad.persona.usuarioCrea}"/>
+                                </p:column>
+                                 <p:column headerText="Tipo" filterBy="#{actividad.tipo}">
+                                <f:facet name="filter">
+                                    <p:selectOneMenu onchange="PF('tablaWidgetActividades').filter()" style="width: 85%;">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItem itemLabel="Tiempo" itemValue="0" />
+                                        <f:selectItem itemLabel="Reasignación" itemValue="1" />
+                                        <f:selectItem itemLabel="Comentario" itemValue="2" />
+                                        <f:selectItem itemLabel="Cambio de estado" itemValue="3" />
+                                    </p:selectOneMenu>
+                                </f:facet>
+                                    <h:outputText value="#{actividad.tipoStr}"/>
                                 </p:column>
                                 <p:column headerText="Descripción">
                                     <h:outputText value="#{actividad.descripcion}"/>
@@ -966,18 +990,19 @@
                         <p:panelGrid id="panelCrearActividad" style="width:100%; margin:10px 0px;" >
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Fecha" for="fechaHora"/>
+                                    <p:outputLabel value="Fecha" for="fechaHora" rendered="#{kanbanBean.tipoActividadTiempo}"/>
                                 </p:column>
                                 <p:column>
-                                    <p:calendar id="fechaHora" label="Fecha" navigator="true" pattern="yyyy-MM-dd"  value="#{kanbanBean.actividad.fechaHora}" size="7" maxlength="10" required="true" requiredMessage="Fecha : Este campo es obligatorio.">
+                                    <p:calendar id="fechaHora" rendered="#{kanbanBean.tipoActividadTiempo}"
+                                                label="Fecha" navigator="true" pattern="yyyy-MM-dd"  value="#{kanbanBean.actividad.fechaHora}" size="7" maxlength="10" required="true" requiredMessage="Fecha : Este campo es obligatorio.">
                                     </p:calendar>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Tiempo" for="tiempo"/>
+                                    <p:outputLabel value="Tiempo" for="tiempo" rendered="#{kanbanBean.tipoActividadTiempo}"/>
                                 </p:column>
                                 <p:column>
                                     <p:inputNumber id="tiempo" value="#{kanbanBean.actividad.tiempo}" minValue="1" maxValue="1440" decimalPlaces="0" maxlength="4"
-                                                   symbol="min" symbolPosition="s" emptyValue="sign" required="true">
+                                                   symbol="min" symbolPosition="s" emptyValue="sign" required="true" rendered="#{kanbanBean.tipoActividadTiempo}">
                                     </p:inputNumber>
                                 </p:column>
                             </p:row>

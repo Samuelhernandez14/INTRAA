@@ -593,8 +593,6 @@ public class TareaBean extends Url {
         this.estadoAnterior = estadoAnterior;
     }
     
-    
-    
     public void estadoModificado(ValueChangeEvent event) {
         this.estadoAnterior=parseInt(event.getOldValue().toString());
         this.estadoModificado = true;

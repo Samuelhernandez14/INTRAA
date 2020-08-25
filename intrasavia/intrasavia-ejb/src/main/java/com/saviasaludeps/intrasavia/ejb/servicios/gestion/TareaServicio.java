@@ -637,5 +637,31 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
         per.setFechaHoraCrea(obj.getFechaHoraCrea());
         return per;
     }
+    
+    @Override
+    public int validarPendientes(int idProyecto) throws Exception {
+        int pendientesCierre = 0;
+        try {
+            String strQuery = "FROM GpTareas t "
+                    + "WHERE t.gpAgrupadoresId.gpProyectosId.id = :proyecto_id ";
+            List<GpTareas> list = getEntityManager().createQuery(strQuery)
+                    .setParameter("proyecto_id", idProyecto)
+                    .getResultList();
+            for (GpTareas perTareas : list) {
+                if (perTareas.getEstado() == Tarea.ESTADO_EN_PROCESO
+                        || perTareas.getEstado() == Tarea.ESTADO_PENDIENTE
+                        || perTareas.getEstado() == Tarea.ESTADO_SUSPENDIDO) {
+                    pendientesCierre++;
+                }
+            }
+        } catch (NoResultException e) {
+            Exception(CONSULTAR_TODOS, e);
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return pendientesCierre;
+    }
 
 }

@@ -25,7 +25,6 @@ public class DiagnosticoServicioImpl extends AccionesBO implements DiagnosticoSe
     
     private static final int BASE_DATOS_SQL = 4;
     private static final String MENSAJE_ERROR = "error";
-    private BaseDatos baseDatosSqlServer = null;
     
     private DiagnosticoRemoto getDiagnosticoRemoto() throws Exception {
         return (DiagnosticoRemoto) RemotoEJB.getEJBRemotoExterno("DiagnosticoServicio", DiagnosticoRemoto.class.getName());
@@ -34,19 +33,6 @@ public class DiagnosticoServicioImpl extends AccionesBO implements DiagnosticoSe
     private BaseDatosRemoto getBaseDatosRemoto() throws Exception {
         return (BaseDatosRemoto) RemotoEJB.getEJBRemoto("BaseDatosServicio", BaseDatosRemoto.class.getName());
     }
-
-    public BaseDatos getBaseDatosSqlServer() {
-        if (baseDatosSqlServer == null) {
-            try {
-                baseDatosSqlServer = getBaseDatosRemoto().consultar(BASE_DATOS_SQL);
-            } catch (Exception ex) {
-                Logger.getLogger(DiagnosticoServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
-            }
-        }
-        return baseDatosSqlServer;
-    }
-    
-    
 
     @Override
     public void Accion(DiagnosticoBean bean) {
@@ -83,7 +69,8 @@ public class DiagnosticoServicioImpl extends AccionesBO implements DiagnosticoSe
                             return;
                         }
                         
-                        String mensaje = getDiagnosticoRemoto().editar(bean.getObjeto(), getBaseDatosSqlServer());
+                        BaseDatos baseDatos = getBaseDatosRemoto().consultar(BASE_DATOS_SQL);
+                        String mensaje = getDiagnosticoRemoto().editar(bean.getObjeto(), baseDatos);
                         
                         if (mensaje.contains(MENSAJE_ERROR)) {                            
                             bean.addError(mensaje);
@@ -91,7 +78,8 @@ public class DiagnosticoServicioImpl extends AccionesBO implements DiagnosticoSe
                             bean.addMensaje(mensaje);
                         }
                     } catch (Exception ex) {
-                        Logger.getLogger(DiagnosticoServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+                        bean.addError("Error al momento de realizar el guardado.");
+                        bean.crearLog(ex.getMessage());
                     }
                 }
                     break;
@@ -115,10 +103,12 @@ public class DiagnosticoServicioImpl extends AccionesBO implements DiagnosticoSe
     
     private void listar(DiagnosticoBean bean) {
         try {
-            bean.setRegistros(getDiagnosticoRemoto().consultarDiagnosticos(bean.getParamConsulta(), getBaseDatosSqlServer()));
-            bean.getParamConsulta().setCantidadRegistros(getDiagnosticoRemoto().contarDiagnosticos(bean.getParamConsulta(), getBaseDatosSqlServer()));
+            BaseDatos baseDatos = getBaseDatosRemoto().consultar(BASE_DATOS_SQL);
+            bean.setRegistros(getDiagnosticoRemoto().consultarDiagnosticos(bean.getParamConsulta(), baseDatos));
+            bean.getParamConsulta().setCantidadRegistros(getDiagnosticoRemoto().contarDiagnosticos(bean.getParamConsulta(), baseDatos));
         } catch (Exception ex) {
-            Logger.getLogger(DiagnosticoServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+            bean.addError("Error al momento de realizar la acción.");
+            bean.crearLog(ex.getMessage());
         }
     }   
     
@@ -133,7 +123,8 @@ public class DiagnosticoServicioImpl extends AccionesBO implements DiagnosticoSe
            BaseDatos baseDatos = getBaseDatosRemoto().consultar(BASE_DATOS_SQL);
            bean.setMensaje(getDiagnosticoRemoto().consultarByCodigo(bean.getObjeto().getCodigoCIE4(), baseDatos));
         } catch (Exception ex) {
-            Logger.getLogger(DiagnosticoServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+            bean.addError("Error al momento de realizar la acción.");
+            bean.crearLog(ex.getMessage());
         }
     }
     

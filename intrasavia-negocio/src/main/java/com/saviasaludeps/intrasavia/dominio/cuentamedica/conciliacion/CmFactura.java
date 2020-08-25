@@ -15,7 +15,7 @@ import java.util.List;
  *
  * @author rpalacios
  */
-public class CmFactura extends Auditoria {
+public class CmFactura extends Auditoria implements Cloneable{
 
     private Integer id;
     private int numeroRadicado;
@@ -73,6 +73,18 @@ public class CmFactura extends Auditoria {
 
     public CmFactura(Integer id) {
         this.id = id;
+    }
+    
+     @Override
+    public Object clone()throws CloneNotSupportedException{  
+        CmFactura clone;
+           try {
+              clone = (CmFactura)super.clone(); 
+           }
+           catch (CloneNotSupportedException e) {
+               throw new Error("Error al clonar objeto CmFactura");
+           }
+	 return clone;
     }
     
     public CmFactura(Integer id, String estadoFactura, int numeroRadicado, String nit, String ips) {

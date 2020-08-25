@@ -14,6 +14,7 @@ import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.negocio.gestion.AgrupadorRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ContratoRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
+import com.saviasaludeps.intrasavia.negocio.gestion.TareaRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -54,6 +55,10 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
 
     private AgrupadorRemoto getAgrupadorRemoto() throws Exception {
         return (AgrupadorRemoto) RemotoEJB.getEJBRemoto("AgrupadorServicio", AgrupadorRemoto.class.getName());
+    }
+
+    private TareaRemoto getTareaRemoto() throws Exception {
+        return (TareaRemoto) RemotoEJB.getEJBRemoto("TareaServicio", TareaRemoto.class.getName());
     }
 
     @Override
@@ -171,6 +176,12 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
 
     private void modificar(ProyectoBean bean) {
         try {
+            if (bean.getObjeto().getEstado() == Proyecto.ESTADO_FINALIZADO) {
+                int tareasPendientes = getTareaRemoto().validarPendientes(bean.getObjeto().getId());
+                if(tareasPendientes > 0){
+                    throw new Exception("No puede finalizar este proyecto debido a que aun tiene " + tareasPendientes + " tareas pendientes");
+                }
+            }
             bean.auditoriaModificar(bean.getObjeto());
             getProyectoRemoto().actualizar(bean.getObjeto());
             bean.addMensaje("Se actualizó un registro de manera exitosa");

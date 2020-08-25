@@ -111,4 +111,12 @@ public interface TareaRemoto {
      */
     Adjunto eliminarAdjunto(int id) throws Exception;
     
+    /**
+     * Validar el número de tareas pendientes por finalizar de un proyecto
+     * @param idProyecto
+     * @return
+     * @throws Exception 
+     */
+    int validarPendientes(int idProyecto) throws Exception;
+    
 }

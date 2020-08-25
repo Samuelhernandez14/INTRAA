@@ -109,10 +109,13 @@ public class ReportePortabilidad implements Serializable{
             strEstadoAfiliacion = "Rechazada";
         }
         if(strEstadoAfiliacion.equals("4")){
-            strEstadoAfiliacion = "Cancelada x usuario";
+            strEstadoAfiliacion = "Cancelada por usuario";
         }
         if(strEstadoAfiliacion.equals("5")){
             strEstadoAfiliacion = "Finalizada";
+        }
+        if(strEstadoAfiliacion.equals("6")){
+            strEstadoAfiliacion = "Aprobado con Prórroga";
         }
         this.strEstadoAfiliacion = strEstadoAfiliacion;
     }

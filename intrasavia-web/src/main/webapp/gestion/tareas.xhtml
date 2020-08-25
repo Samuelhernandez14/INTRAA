@@ -861,20 +861,6 @@
                                         </p:selectOneMenu>
                                     </p:column>                            
                                 </p:row>
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Recurrencia" for="recurrencia"/>
-                                    </p:column>
-                                    <p:column colspan="3">
-                                        <p:selectOneRadio id="recurrencia" label="Recurrencia" value="#{tareaBean.objeto.recurrencia}" required="true">
-                                            <f:selectItem itemLabel="Unica" itemValue="0" />
-                                            <f:selectItem itemLabel="Diaria" itemValue="1" />
-                                            <f:selectItem itemLabel="Semanal" itemValue="2" />
-                                            <f:selectItem itemLabel="Mensual" itemValue="3" />
-                                            <f:selectItem itemLabel="Anual" itemValue="4" />
-                                        </p:selectOneRadio>
-                                    </p:column>
-                                </p:row>
                                 <p:row>                            
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Descripcion" for="descripcion"/>
@@ -1267,7 +1253,7 @@
                                     <p:column style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center;">
                                             <p:commandButton action="#{tareaBean.modificarGestion()}" value="Guardar"/>
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogo|').hide()" immediate="true" style="margin-left: 5px;"/>
+                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoGestionar').hide()" immediate="true" style="margin-left: 5px;"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -1286,7 +1272,8 @@
                                     <p:outputLabel value="Fecha" for="fechaHora" />
                                 </p:column>
                                 <p:column>
-                                    <p:calendar id="fechaHora" label="Fecha" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.actividad.fechaHora}" size="7" maxlength="10" required="true" requiredMessage="Fecha : Este campo es obligatorio.">
+                                    <p:calendar id="fechaHora" label="Fecha" navigator="true" pattern="yyyy-MM-dd"
+                                                rendered="#{tareaBean.tipoActividadTiempo}" value="#{tareaBean.actividad.fechaHora}" size="7" maxlength="10" required="true" requiredMessage="Fecha : Este campo es obligatorio.">
                                     </p:calendar>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
