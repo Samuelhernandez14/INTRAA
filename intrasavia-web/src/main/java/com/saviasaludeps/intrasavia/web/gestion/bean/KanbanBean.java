@@ -422,7 +422,8 @@ public class KanbanBean extends Url {
             listaAgrupadores = new ArrayList();
             agrupadorFiltro = null;
         } else {
-            listaAgrupadores = getKanbanServicio().consultarAgrupadoresPorProyecto(this.getProyectoFiltro().getId());             
+            listaAgrupadores = getKanbanServicio().consultarAgrupadoresPorProyecto(this.getProyectoFiltro().getId());  
+            refrescar();
        }
     }
 
