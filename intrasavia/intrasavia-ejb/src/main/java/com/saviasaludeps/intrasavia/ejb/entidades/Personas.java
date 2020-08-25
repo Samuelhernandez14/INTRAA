@@ -212,6 +212,8 @@ public class Personas implements Serializable {
     private List<Tareas> tareasList;
     @OneToMany(mappedBy = "personasId")
     private List<Sistemas> sistemasList;
+    @OneToMany(mappedBy = "personasId")
+    private List<GpConfiguracion> gpConfiguracionList;
 
     public Personas() {
     }
@@ -659,6 +661,15 @@ public class Personas implements Serializable {
 
     public void setSistemasList(List<Sistemas> sistemasList) {
         this.sistemasList = sistemasList;
+    }
+
+    @XmlTransient
+    public List<GpConfiguracion> getGpConfiguracionList() {
+        return gpConfiguracionList;
+    }
+
+    public void setGpConfiguracionList(List<GpConfiguracion> gpConfiguracionList) {
+        this.gpConfiguracionList = gpConfiguracionList;
     }
 
     @Override
