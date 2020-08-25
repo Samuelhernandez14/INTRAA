@@ -615,7 +615,7 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                 **/
                 /***** Fin vieja forma carga*****/
                  
-                bean.addMensaje(" Se ha creado la respuesta conciliación de manera exitosa de id " + idConciliacion);
+                bean.addMensaje(" En este momento se realiza el proceso de conciliación de id " + idConciliacion);
                 ReporteConciliacion reporteConciliacion = new ReporteConciliacion();
                 reporteConciliacion.setId(idConciliacion);
                 bean.setReporteConciliacion(reporteConciliacion);
