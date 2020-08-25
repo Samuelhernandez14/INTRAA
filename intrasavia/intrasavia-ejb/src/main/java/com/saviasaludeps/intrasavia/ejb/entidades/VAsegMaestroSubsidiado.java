@@ -50,7 +50,8 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "VAsegMaestroSubsidiado.findByTipoDocumentoBdua", query = "SELECT v FROM VAsegMaestroSubsidiado v WHERE v.tipoDocumentoBdua = :tipoDocumentoBdua"),
     @NamedQuery(name = "VAsegMaestroSubsidiado.findByNumeroDocumentoBdua", query = "SELECT v FROM VAsegMaestroSubsidiado v WHERE v.numeroDocumentoBdua = :numeroDocumentoBdua"),
     @NamedQuery(name = "VAsegMaestroSubsidiado.findByOrigenAfiliado", query = "SELECT v FROM VAsegMaestroSubsidiado v WHERE v.origenAfiliado = :origenAfiliado"),
-    @NamedQuery(name = "VAsegMaestroSubsidiado.findByFechaHoraCrea", query = "SELECT v FROM VAsegMaestroSubsidiado v WHERE v.fechaHoraCrea = :fechaHoraCrea")})
+    @NamedQuery(name = "VAsegMaestroSubsidiado.findByFechaHoraCrea", query = "SELECT v FROM VAsegMaestroSubsidiado v WHERE v.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "VAsegMaestroSubsidiado.findByUsuarioCrea", query = "SELECT v FROM VAsegMaestroSubsidiado v WHERE v.usuarioCrea = :usuarioCrea")})
 public class VAsegMaestroSubsidiado implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -143,6 +144,11 @@ public class VAsegMaestroSubsidiado implements Serializable {
     @Column(name = "fecha_hora_crea")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraCrea;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 64)
+    @Column(name = "usuario_crea")
+    private String usuarioCrea;
 
     public VAsegMaestroSubsidiado() {
     }
@@ -321,6 +327,14 @@ public class VAsegMaestroSubsidiado implements Serializable {
 
     public void setFechaHoraCrea(Date fechaHoraCrea) {
         this.fechaHoraCrea = fechaHoraCrea;
+    }
+
+    public String getUsuarioCrea() {
+        return usuarioCrea;
+    }
+
+    public void setUsuarioCrea(String usuarioCrea) {
+        this.usuarioCrea = usuarioCrea;
     }
     
 }

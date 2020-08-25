@@ -52,7 +52,7 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "VAsegNovedadesSubsidiado.findByContratoAfiliado", query = "SELECT v FROM VAsegNovedadesSubsidiado v WHERE v.contratoAfiliado = :contratoAfiliado"),
     @NamedQuery(name = "VAsegNovedadesSubsidiado.findByEstadoAfiliacion", query = "SELECT v FROM VAsegNovedadesSubsidiado v WHERE v.estadoAfiliacion = :estadoAfiliacion"),
     @NamedQuery(name = "VAsegNovedadesSubsidiado.findByCausaNovedad", query = "SELECT v FROM VAsegNovedadesSubsidiado v WHERE v.causaNovedad = :causaNovedad"),
-    @NamedQuery(name = "VAsegNovedadesSubsidiado.findByAd", query = "SELECT v FROM VAsegNovedadesSubsidiado v WHERE v.ad = :ad"),
+    @NamedQuery(name = "VAsegNovedadesSubsidiado.findByCodigoCausaNovedad", query = "SELECT v FROM VAsegNovedadesSubsidiado v WHERE v.codigoCausaNovedad = :codigoCausaNovedad"),
     @NamedQuery(name = "VAsegNovedadesSubsidiado.findByFechaHoraCrea", query = "SELECT v FROM VAsegNovedadesSubsidiado v WHERE v.fechaHoraCrea = :fechaHoraCrea"),
     @NamedQuery(name = "VAsegNovedadesSubsidiado.findByUsuarioCrea", query = "SELECT v FROM VAsegNovedadesSubsidiado v WHERE v.usuarioCrea = :usuarioCrea")})
 public class VAsegNovedadesSubsidiado implements Serializable {
@@ -150,15 +150,11 @@ public class VAsegNovedadesSubsidiado implements Serializable {
     @Size(max = 512)
     @Column(name = "estado_afiliacion")
     private String estadoAfiliacion;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 512)
+    @Size(max = 512)
     @Column(name = "causa_novedad")
     private String causaNovedad;
-    @Basic(optional = false)
-    @NotNull
-    @Column(name = "ad")
-    private int ad;
+    @Column(name = "codigo_causa_novedad")
+    private Integer codigoCausaNovedad;
     @Basic(optional = false)
     @NotNull
     @Column(name = "fecha_hora_crea")
@@ -357,12 +353,12 @@ public class VAsegNovedadesSubsidiado implements Serializable {
         this.causaNovedad = causaNovedad;
     }
 
-    public int getAd() {
-        return ad;
+    public Integer getCodigoCausaNovedad() {
+        return codigoCausaNovedad;
     }
 
-    public void setAd(int ad) {
-        this.ad = ad;
+    public void setCodigoCausaNovedad(Integer codigoCausaNovedad) {
+        this.codigoCausaNovedad = codigoCausaNovedad;
     }
 
     public Date getFechaHoraCrea() {

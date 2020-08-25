@@ -38,14 +38,15 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "VAsegDigitacionNovedad.findByPrimerNombre", query = "SELECT v FROM VAsegDigitacionNovedad v WHERE v.primerNombre = :primerNombre"),
     @NamedQuery(name = "VAsegDigitacionNovedad.findBySegundoNombre", query = "SELECT v FROM VAsegDigitacionNovedad v WHERE v.segundoNombre = :segundoNombre"),
     @NamedQuery(name = "VAsegDigitacionNovedad.findByFechaNacimiento", query = "SELECT v FROM VAsegDigitacionNovedad v WHERE v.fechaNacimiento = :fechaNacimiento"),
-    @NamedQuery(name = "VAsegDigitacionNovedad.findByDivipolaMunicipioAfiliacion", query = "SELECT v FROM VAsegDigitacionNovedad v WHERE v.divipolaMunicipioAfiliacion = :divipolaMunicipioAfiliacion"),
+    @NamedQuery(name = "VAsegDigitacionNovedad.findByCodigoDepartamentoAfiliacion", query = "SELECT v FROM VAsegDigitacionNovedad v WHERE v.codigoDepartamentoAfiliacion = :codigoDepartamentoAfiliacion"),
+    @NamedQuery(name = "VAsegDigitacionNovedad.findByCodigoMunicipioAfiliacion", query = "SELECT v FROM VAsegDigitacionNovedad v WHERE v.codigoMunicipioAfiliacion = :codigoMunicipioAfiliacion"),
     @NamedQuery(name = "VAsegDigitacionNovedad.findByDescripcionMunicipioAfiliacion", query = "SELECT v FROM VAsegDigitacionNovedad v WHERE v.descripcionMunicipioAfiliacion = :descripcionMunicipioAfiliacion"),
     @NamedQuery(name = "VAsegDigitacionNovedad.findByRadicadoNovedad", query = "SELECT v FROM VAsegDigitacionNovedad v WHERE v.radicadoNovedad = :radicadoNovedad"),
     @NamedQuery(name = "VAsegDigitacionNovedad.findByCodigoNovedad", query = "SELECT v FROM VAsegDigitacionNovedad v WHERE v.codigoNovedad = :codigoNovedad"),
     @NamedQuery(name = "VAsegDigitacionNovedad.findByDescripcionNovedad", query = "SELECT v FROM VAsegDigitacionNovedad v WHERE v.descripcionNovedad = :descripcionNovedad"),
     @NamedQuery(name = "VAsegDigitacionNovedad.findByFechaNovedad", query = "SELECT v FROM VAsegDigitacionNovedad v WHERE v.fechaNovedad = :fechaNovedad"),
     @NamedQuery(name = "VAsegDigitacionNovedad.findByUsuarioDigita", query = "SELECT v FROM VAsegDigitacionNovedad v WHERE v.usuarioDigita = :usuarioDigita"),
-    @NamedQuery(name = "VAsegDigitacionNovedad.findByFechaDigitacion", query = "SELECT v FROM VAsegDigitacionNovedad v WHERE v.fechaDigitacion = :fechaDigitacion")})
+    @NamedQuery(name = "VAsegDigitacionNovedad.findByFechaDigitracion", query = "SELECT v FROM VAsegDigitacionNovedad v WHERE v.fechaDigitracion = :fechaDigitracion")})
 public class VAsegDigitacionNovedad implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -80,9 +81,14 @@ public class VAsegDigitacionNovedad implements Serializable {
     @Column(name = "fecha_nacimiento")
     @Temporal(TemporalType.DATE)
     private Date fechaNacimiento;
-    @Size(max = 7)
-    @Column(name = "divipola_municipio_afiliacion")
-    private String divipolaMunicipioAfiliacion;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 2)
+    @Column(name = "codigo_departamento_afiliacion")
+    private String codigoDepartamentoAfiliacion;
+    @Size(max = 5)
+    @Column(name = "codigo_municipio_afiliacion")
+    private String codigoMunicipioAfiliacion;
     @Size(max = 16)
     @Column(name = "descripcion_municipio_afiliacion")
     private String descripcionMunicipioAfiliacion;
@@ -113,9 +119,9 @@ public class VAsegDigitacionNovedad implements Serializable {
     @Size(min = 1, max = 64)
     @Column(name = "usuario_digita")
     private String usuarioDigita;
-    @Column(name = "fecha_digitacion")
+    @Column(name = "fecha_digitracion")
     @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaDigitacion;
+    private Date fechaDigitracion;
 
     public VAsegDigitacionNovedad() {
     }
@@ -176,12 +182,20 @@ public class VAsegDigitacionNovedad implements Serializable {
         this.fechaNacimiento = fechaNacimiento;
     }
 
-    public String getDivipolaMunicipioAfiliacion() {
-        return divipolaMunicipioAfiliacion;
+    public String getCodigoDepartamentoAfiliacion() {
+        return codigoDepartamentoAfiliacion;
     }
 
-    public void setDivipolaMunicipioAfiliacion(String divipolaMunicipioAfiliacion) {
-        this.divipolaMunicipioAfiliacion = divipolaMunicipioAfiliacion;
+    public void setCodigoDepartamentoAfiliacion(String codigoDepartamentoAfiliacion) {
+        this.codigoDepartamentoAfiliacion = codigoDepartamentoAfiliacion;
+    }
+
+    public String getCodigoMunicipioAfiliacion() {
+        return codigoMunicipioAfiliacion;
+    }
+
+    public void setCodigoMunicipioAfiliacion(String codigoMunicipioAfiliacion) {
+        this.codigoMunicipioAfiliacion = codigoMunicipioAfiliacion;
     }
 
     public String getDescripcionMunicipioAfiliacion() {
@@ -248,12 +262,12 @@ public class VAsegDigitacionNovedad implements Serializable {
         this.usuarioDigita = usuarioDigita;
     }
 
-    public Date getFechaDigitacion() {
-        return fechaDigitacion;
+    public Date getFechaDigitracion() {
+        return fechaDigitracion;
     }
 
-    public void setFechaDigitacion(Date fechaDigitacion) {
-        this.fechaDigitacion = fechaDigitacion;
+    public void setFechaDigitracion(Date fechaDigitracion) {
+        this.fechaDigitracion = fechaDigitracion;
     }
     
 }

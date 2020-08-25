@@ -530,10 +530,8 @@ public class ReporteHilo extends Thread {
                 case REPORTE_AFILIADOS_NUEVOS_MS:
                     // empezamos a escribir cada linea de la vista del reporte que haya actualizado la novedad
                     // 2020-08-14 jyperez INC270 adicionarle los encabezados a los informes.
-                    encabezado = "codigo_eps,tipo_documento,numero_documento,primer_apellido,segundo_apellido,primer_nombre,segundo_nombre,fecha_nacimiento,sexo,codigo_departamento,codigo_municipio,"
-                            + "zona,fecha_afiliacion_eps,grupo_poblacional,nivel_sisben,codigo_habilitacion_sede,contrato_afiliado,estado_afiliacion,tipo_documento_bdua,numero_documento_bdua,"
-                            + "origen_afiliado,fecha_hora_crea\n";
-                    bw.write(encabezado);
+                    // 2020-08-24 jyperez INC 280 cambios Reportes - cambiamos el encabezado a función estatica para mantenimiento desde el objeto de negocio
+                    bw.write(VAsegMaestrosSubsidiado.getEncabezado());
                     for (VAsegMaestrosSubsidiado reg: listaAfiliadosNuevosMS) {
                         if (reg.isNovedadActualizada()) {
                             bw.write(reg.toString());
@@ -543,10 +541,8 @@ public class ReporteHilo extends Thread {
                 break;
                 case REPORTE_NOVEDADES_AFILIADO_NS:
                     // 2020-08-14 jyperez INC270 adicionarle los encabezados a los informes.
-                    encabezado = "id,codigo_eps,tipo_documento,numero_documento,primer_apellido,segundo_apellido,primer_nombre,segundo_nombre,fecha_nacimiento,"
-                            + "codigo_departamento,codigo_municipio,codigo_novedad,fecha_novedad,valor_1,valor_2,valor_3,valor_4,valor_5,valor_6,valor_7,contrato_afiliado,"
-                            + "estado_afiliacion,causa_novedad,ad,fecha_hora_crea,usuario_crea\n";
-                    bw.write(encabezado);
+                    // 2020-08-24 jyperez INC 280 cambios Reportes - cambiamos el encabezado a función estatica para mantenimiento desde el objeto de negocio
+                    bw.write(VAsegNovedadSubsidiado.getEncabezado());
                     // empezamos a escribir cada linea de la vista del reporte que haya actualizado la novedad
                     for (VAsegNovedadSubsidiado reg: listaNovedadesAfiliadoNS) {
                         if (reg.isNovedadActualizada()) {
@@ -557,10 +553,8 @@ public class ReporteHilo extends Thread {
                 break;
                 case REPORTE_SOLICITUD_TRASLADO_AFILIADOS_S1:
                     // 2020-08-14 jyperez INC270 adicionarle los encabezados a los informes.
-                    encabezado = "id,codigo_entidad,tipo_documento_bdua,numero_documento_bdua,primer_apellido_bdua,segundo_apellido_bdua,primer_nombre_bdua,segundo_nombre_bdua,fecha_nacimiento_bdua,genero_bdua,tipo_documento,numero_documento,primer_apellido,segundo_apellido,"
-                            + "primer_nombre,segundo_nombre,fecha_nacimiento,genero,departamento_afiliacion,municipio_afiliacion,zona,fecha_afiliacion_eps,codigo_grupo_poblacional,nivel_sisben,"
-                            + "tipo_traslado,estado_afiliado,fecha_hora_crea\n";
-                    bw.write(encabezado);
+                    // 2020-08-24 jyperez INC 280 cambios Reportes - cambiamos el encabezado a función estatica para mantenimiento desde el objeto de negocio
+                    bw.write(VAsegTraslado.getEncabezado());
                     // empezamos a escribir cada linea de la vista del reporte que haya actualizado la novedad
                     for (VAsegTraslado reg: listaTrasladosAfiliadosS1) {
                         if (reg.isNovedadActualizada()) {
@@ -571,11 +565,8 @@ public class ReporteHilo extends Thread {
                 break;
                 case REPORTE_PORTABILIDAD:
                     // 2020-08-14 jyperez INC270 adicionarle los encabezados a los informes.
-                    encabezado = "radicado_portabilidad,fecha_radicacion,contrato_afiliado,tipo_documento,numero_documento,primer_nombre,segundo_nombre,primer_apellido,segundo_apellido,fecha_nacimiento,"
-                            + "departamento_afiliacion,municipio_afiliacion,direccion_residencia,telefono1_afiliado,telefono2_afiliado,telefono3_portabilidad,telefono4_portabilidad,correo_electronico_portabilidad,"
-                            + "grupo_poblacional,estado_portabilidad,ips_primaria_sede,departamento_portabilidad,municipio_portabilidad,codigo_habilitacion_ips_portabilidad,"
-                            + "ips_portabilidad,ficha_sisben,desc_migracion,periodo_inicial,periodo_final,duracion,usuario_crea,observacion_aseguramiento\n";
-                    bw.write(encabezado);
+                    // 2020-08-24 jyperez INC 280 cambios Reportes - cambiamos el encabezado a función estatica para mantenimiento desde el objeto de negocio
+                    bw.write(VAsegPortabilidad.getEncabezado());
                     for (VAsegPortabilidad reg: listaPortabilidad) {
                         bw.write(reg.toString());
                         cant++;
@@ -583,9 +574,8 @@ public class ReporteHilo extends Thread {
                 break;
                 case REPORTE_DIGITACION_USUARIOS:
                     // 2020-08-14 jyperez INC270 adicionarle los encabezados a los informes.
-                    encabezado = "id_novedad,contrato_afiliado,primer_apellido,segundo_apellido,primer_nombre,segundo_nombre,fecha_nacimiento,divipola_municipio_afiliacion,descripcion_municipio_afiliacion,radicado_novedad,"
-                            + "codigo_novedad,descripcion_novedad,fecha_novedad,valor_nuevo,valor_anterior,usuario_digita,fecha_digitacion\n";
-                    bw.write(encabezado);
+                    // 2020-08-24 jyperez INC 280 cambios Reportes - cambiamos el encabezado a función estatica para mantenimiento desde el objeto de negocio
+                    bw.write(VAsegDigitacionesNovedad.getEncabezado());
                     for (VAsegDigitacionesNovedad reg: listaDigitacionUsuarios) {
                         bw.write(reg.toString());
                         cant++;
@@ -593,9 +583,8 @@ public class ReporteHilo extends Thread {
                 break;
                 case REPORTE_ENCUESTAS_AFILIADOS:
                     // 2020-08-14 jyperez INC270 adicionarle los encabezados a los informes.
-                    encabezado = "id,consecutivo_pregunta,tipo_documento,numero_documento,primer_apellido,segundo_apellido,primer_nombre,segundo_nombre,fecha_nacimiento,municipio_afiliacion,divipola_municipio_afiliacion,"
-                            + "direccion_residencia,telefono_fijo,telefono_movil,pregunta,respuesta,fecha_hora_crea,usuario_crea\n";
-                    bw.write(encabezado);
+                    // 2020-08-24 jyperez INC 280 cambios Reportes - cambiamos el encabezado a función estatica para mantenimiento desde el objeto de negocio
+                    bw.write(VAsegCartillaDerechoDeber.getEncabezado());
                     for (VAsegCartillaDerechoDeber reg: listaEncuestaAfiliados) {
                         bw.write(reg.toString());
                         cant++;
@@ -603,9 +592,8 @@ public class ReporteHilo extends Thread {
                 break;
                 case REPORTE_NOVEDADES_ASEGURAMIENTO:
                     // 2020-08-14 jyperez INC270 adicionarle los encabezados a los informes.
-                    encabezado = "id,tipo_documento,numero_documento,fecha_expedicion_documento,primer_apellido,segundo_apellido,primer_nombre,segundo_nombre,fecha_nacimiento,sexo,departamento_afiliacion,municipio_afiliacion,"
-                            + "estado_afiliacion,contrato_afiliado,zona,direccion_afiliado,telefono,celular,email,observacion,fecha_hora_notificacion\n";
-                    bw.write(encabezado);
+                    // 2020-08-24 jyperez INC 280 cambios Reportes - cambiamos el encabezado a función estatica para mantenimiento desde el objeto de negocio
+                    bw.write(VAsegNovedad.getEncabezado());
                     // empezamos a escribir cada linea de la vista del reporte que haya actualizado la novedad
                     for (VAsegNovedad reg: listaNovedadesAseguramiento) {
                         if (reg.isNovedadActualizada()) {
