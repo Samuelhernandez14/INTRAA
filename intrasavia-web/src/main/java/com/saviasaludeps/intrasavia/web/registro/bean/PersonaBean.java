@@ -43,6 +43,8 @@ public class PersonaBean extends Url {
     private HashMap<Integer, Maestro> hashCargos;
     private List<Maestro> listaTiposPersona;
     private HashMap<Integer, Maestro> hashTiposPersona;
+    private List<Maestro> listaSedes;
+    private HashMap<Integer, Maestro> hashSedes;
     private List<Area> listaAreas;
     private HashMap<Integer, Area> hashAreas;
     private List<Usuario> listaUsuarios;
@@ -194,6 +196,30 @@ public class PersonaBean extends Url {
 
     public void setHashTiposPersona(HashMap<Integer, Maestro> hashTiposPersona) {
         this.hashTiposPersona = hashTiposPersona;
+    }
+
+    public List<Maestro> getListaSedes() {
+        return listaSedes;
+    }
+    
+    public String getSede(int id) {
+        try{
+            return hashSedes.get(id).getNombre();
+        }catch(Exception e){
+            return "";
+        }
+    }
+
+    public void setListaSedes(List<Maestro> listaSedes) {
+        this.listaSedes = listaSedes;
+    }
+
+    public HashMap<Integer, Maestro> getHashSedes() {
+        return hashSedes;
+    }
+
+    public void setHashSedes(HashMap<Integer, Maestro> hashSedes) {
+        this.hashSedes = hashSedes;
     }
 
     public List<Area> getListaAreas() {

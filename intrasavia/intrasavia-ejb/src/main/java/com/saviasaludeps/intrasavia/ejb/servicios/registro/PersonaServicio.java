@@ -173,6 +173,7 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
                     + " nombreCompleto = :nombreCompleto,"
                     + " maeEstado = :maeEstado,"
                     + " maeCargo = :maeCargo,"
+                    + " maeSede = :maeSede,"
                     + " correoElectronico = :correoElectronico,"
                     + " telefono = :telefono,"
                     + " celular = :celular,"
@@ -214,6 +215,7 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
             query.setParameter("nombreCompleto", persona.getNombreCompleto());
             query.setParameter("maeEstado", persona.getMaeEstado());
             query.setParameter("maeCargo", persona.getMaeCargo());
+            query.setParameter("maeSede", persona.getMaeSede());
             query.setParameter("correoElectronico", persona.getCorreoElectronico());
 
             query.setParameter("telefono", persona.getTelefono());
@@ -403,6 +405,7 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
         area.setPersona(new Persona(idPersonaArea));
         obj.setArea(area);
         obj.setMaeCargo(per.getMaeCargo());
+        obj.setMaeSede(per.getMaeSede());
         obj.setModProyectos(per.getModProyectos());
         obj.setModContratos(per.getModContratos());
         obj.setModSistemas(per.getModSistemas());
@@ -437,6 +440,7 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
         }
         per.setAreasId(new Areas(obj.getArea().getId()));
         per.setMaeCargo(obj.getMaeCargo());
+        per.setMaeSede(obj.getMaeSede());
         per.setModProyectos(obj.getModProyectos());
         per.setModContratos(obj.getModContratos());
         per.setModSistemas(obj.getModSistemas());

@@ -42,6 +42,7 @@ public class Persona extends Auditoria {
     private String apellidos;
     private String nombreCompleto;
     private int maeCargo;
+    private Integer maeSede;
     private String correoElectronico;
     private String telefono;
     private String celular;
@@ -194,6 +195,14 @@ public class Persona extends Auditoria {
 
     public void setMaeCargo(int maeCargo) {
         this.maeCargo = maeCargo;
+    }
+
+    public Integer getMaeSede() {
+        return maeSede;
+    }
+
+    public void setMaeSede(Integer maeSede) {
+        this.maeSede = maeSede;
     }
 
     public String getCorreoElectronico() {
