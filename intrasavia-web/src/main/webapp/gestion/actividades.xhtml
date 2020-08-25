@@ -30,7 +30,7 @@
                         <p:commandButton rendered="#{actividadBean.accionCrear}" title="Crear" actionListener="#{actividadBean.crear()}" icon="ui-icon-document"/>
                         <h:commandLink class="ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only">
                         <p:commandButton icon="ui-icon-excel"/>
-                            <p:dataExporter type="xls" postProcessor="#{actividadBean.postProcessXLS}"
+                        <p:dataExporter type="xls" preProcessor="#{actividadBean.postProcessXLS}" postProcessor="#{actividadBean.postProcessXLS}"
                                             target="tablaRegistros" fileName="intrasavia-actividades" />
                         </h:commandLink>
                     </f:facet>
@@ -43,12 +43,12 @@
                              rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
                              widgetVar="tablaWidget"
                              rowKey="#{obj.id}" reflow="true">
-
-                    <p:column headerText="Proyecto" filterBy="#{obj.proyecto.id}"  >
+                    
+                     <p:column headerText="Proyecto" filterBy="#{obj.proyecto.id}" >
                         <f:facet name="filter">
-                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" id="proyecto" style="width: 88%;" >
-                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{actividadBean.listaProyectosFiltro}" var="proyecto" itemValue="#{proyecto.id}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
+                               <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                               <f:selectItems value="#{actividadBean.listaProyectosFiltro}" var="proyecto" itemValue="#{proyecto.id}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{obj.proyecto.nombre}" title="#{obj.proyecto.descripcion}"/>

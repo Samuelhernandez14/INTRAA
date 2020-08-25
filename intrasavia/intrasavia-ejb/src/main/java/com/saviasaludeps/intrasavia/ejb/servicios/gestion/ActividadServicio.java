@@ -58,7 +58,7 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "proyecto.id":
-                            strQuery += "AND a.tareasId.proyectosId.id = " + (String) e.getValue() + " ";
+                            strQuery += "AND a.gpTareasId.gpAgrupadoresId.gpProyectosId.id = " + (String) e.getValue() + " ";
                             break;
                         case "tarea.id":
                             strQuery += "AND a.gpTareasId.id = " + e.getValue() + " ";
@@ -119,7 +119,7 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "proyecto.id":
-                            strQuery += "AND a.tareasId.proyectosId.id = " + (String) e.getValue() + " ";
+                            strQuery += "AND a.gpTareasId.gpAgrupadoresId.gpProyectosId.id = " + (String) e.getValue() + " ";
                             break;
                         case "tarea.id":
                             strQuery += "AND a.gpTareasId.id = " + e.getValue() + " ";
