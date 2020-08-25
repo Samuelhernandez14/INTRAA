@@ -19,7 +19,6 @@ import com.saviasaludeps.intrasavia.ejb.entidades.GpTareas;
 import com.saviasaludeps.intrasavia.ejb.entidades.PcContratos;
 import com.saviasaludeps.intrasavia.ejb.entidades.Personas;
 import com.saviasaludeps.intrasavia.ejb.entidades.Proveedores;
-import com.saviasaludeps.intrasavia.ejb.entidades.Proyectos;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
 import java.math.BigDecimal;
@@ -84,6 +83,9 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                         case "contrato":
                             strQuery += "AND p.contrato = " + e.getValue() + " ";
                             break;
+                        case "estado":
+                            strQuery += "AND p.estado = " + e.getValue() + " ";
+                            break;
                     }
                 }
             }
@@ -141,6 +143,9 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                             break;
                         case "contrato":
                             strQuery += "AND p.contrato = " + e.getValue() + " ";
+                            break;
+                        case "estado":
+                            strQuery += "AND p.estado = " + e.getValue() + " ";
                             break;
                     }
                 }
@@ -485,6 +490,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
         per.setFechaFinReal(obj.getFechaFinReal());
         per.setAvance(obj.getAvance());
         per.setCosto(new BigDecimal(obj.getCosto()));
+        per.setEstado(obj.getEstado());
         //Auditoria
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setTerminalCrea(obj.getTerminalCrea());
