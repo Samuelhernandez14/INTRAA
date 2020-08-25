@@ -14,6 +14,7 @@ import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.negocio.gestion.AgrupadorRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ContratoRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
+import com.saviasaludeps.intrasavia.negocio.gestion.TareaRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -54,6 +55,10 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
 
     private AgrupadorRemoto getAgrupadorRemoto() throws Exception {
         return (AgrupadorRemoto) RemotoEJB.getEJBRemoto("AgrupadorServicio", AgrupadorRemoto.class.getName());
+    }
+
+    private TareaRemoto getTareaRemoto() throws Exception {
+        return (TareaRemoto) RemotoEJB.getEJBRemoto("TareaServicio", TareaRemoto.class.getName());
     }
 
     @Override
@@ -138,6 +143,12 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
     private void editar(ProyectoBean bean) {
         try {
             Proyecto proyecto = getProyectoRemoto().consultar(bean.getObjeto().getId());
+            if (proyecto.getEstado() == Proyecto.ESTADO_FINALIZADO) {
+                int tareasPendientes = getTareaRemoto().validarPendientes(proyecto.getId());
+                if(tareasPendientes > 0){
+                    throw new Exception("No puede finalizar este proyecto debido a que aun tiene " + tareasPendientes + " tareas pendientes");
+                }
+            }
             List<Agrupador> agrupadoresOriginales = new ArrayList();
             List<Agrupador> agrupadoresNuevos = new ArrayList();
             for (Agrupador agrupador : getAgrupadorRemoto().consultarTodos(proyecto.getId(), null)) {

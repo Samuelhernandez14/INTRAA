@@ -56,7 +56,26 @@
                         </f:facet>
                         <h:outputText value="#{obj.apellidos}" title="#{obj.apellidos}"/>
                     </p:column>
-
+                    
+                    <p:column headerText="Estado" filterBy="#{obj.maeEstado}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{personaBean.listaEstados}" var="estado" itemValue="#{estado.id}" itemLabel="#{estado.nombre}" itemDescription="#{estado.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{personaBean.getEstado(obj.maeEstado)}"/>
+                    </p:column>                    
+                    <p:column headerText="Sede" filterBy="#{obj.maeSede}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{personaBean.listaSedes}" var="sede" itemValue="#{sede.id}" itemLabel="#{sede.nombre}" itemDescription="#{sede.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{personaBean.getSede(obj.maeSede)}"/>
+                    </p:column>
+                    
                     <p:column headerText="Area" filterBy="#{obj.area.id}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
@@ -67,14 +86,14 @@
                         <h:outputText title="#{obj.area.descripcion}" value="#{obj.area.nombre}"/>
                     </p:column>
 
-                    <p:column headerText="Cargo">
+                    <p:column headerText="Cargo" filterBy="#{obj.maeCargo}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{personaBean.listaCargos}" var="cargo" itemValue="#{cargo.id}" itemLabel="#{cargo.nombre}" itemDescription="#{cargo.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
                         <h:outputText value="#{personaBean.getCargo(obj.maeCargo)}"/>
-                    </p:column>
-
-                    <p:column headerText="F.H. Registro" sortBy="#{obj.fechaHoraCrea}" >
-                        <h:outputText value="#{obj.fechaHoraCrea}" title="#{obj.fechaHoraCrea}">
-                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
-                        </h:outputText>
                     </p:column>
 
                     <p:column style="text-align: center;">
@@ -161,21 +180,33 @@
                                 <p:outputLabel value="#{personaBean.objeto.correoElectronico}" />
                             </p:column>
                         </p:row>
-
+                        
                         <p:row>
                             <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Area" />
+                                <p:outputLabel value="Estado" />
                             </p:column>
-                            <p:column colspan="3">
-                                <p:outputLabel value="#{personaBean.objeto.area.nombre}" />
+                            <p:column>
+                                <p:outputLabel value="#{personaBean.getEstado(personaBean.objeto.maeEstado)}" />
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Sede" />
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{personaBean.getSede(personaBean.objeto.maeSede)}" />
                             </p:column>
                         </p:row>
 
                         <p:row>
                             <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Area" />
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{personaBean.objeto.area.nombre}" />
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Cargo" />
                             </p:column>
-                            <p:column colspan="3">
+                            <p:column>
                                 <p:outputLabel value="#{personaBean.getCargo(personaBean.objeto.maeCargo)}" />
                             </p:column>
                         </p:row>
@@ -282,6 +313,27 @@
                                 </p:inputText>
                             </p:column>
                         </p:row>
+                        
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Estado" for="estado" />
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="estado" label="Estado" required="true" value="#{personaBean.objeto.maeEstado}" effect="fold" editable="fase" style="width: 170px;">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItems value="#{personaBean.listaEstados}" var="estado" itemValue="#{estado.id}" itemLabel="#{estado.nombre}" itemDescription="#{estado.descripcion}" />
+                                </p:selectOneMenu>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Sede" for="sede" />
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="sede" label="Sede" required="true" value="#{personaBean.objeto.maeSede}" effect="fold" editable="fase" style="width: 170px;">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItems value="#{personaBean.listaSedes}" var="sede" itemValue="#{sede.id}" itemLabel="#{sede.nombre}" itemDescription="#{sede.descripcion}" />
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
 
                         <p:row>
                             <p:column styleClass="ui-widget-header">
@@ -293,9 +345,6 @@
                                     <f:selectItems value="#{personaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
                                 </p:selectOneMenu>
                             </p:column>
-                        </p:row>
-
-                        <p:row>
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Cargo" for="cargo" />
                             </p:column>
@@ -434,24 +483,42 @@
                                 </p:inputText>
                             </p:column>
                         </p:row>
-
+                        
                         <p:row>
                             <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Area" for="area"/>
+                                <p:outputLabel value="Estado" for="estado" />
                             </p:column>
-                            <p:column colspan="3">
-                                <p:selectOneMenu id="area" label="Area" value="#{personaBean.objeto.area}" converter="areaConverterPersona" effect="fold" editable="fase" style="width:300px;" required="true">  
-                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                    <f:selectItems value="#{personaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
+                            <p:column>
+                                <p:selectOneMenu id="estado" label="Estado" required="true" value="#{personaBean.objeto.maeEstado}" effect="fold" editable="fase" style="width: 170px;">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItems value="#{personaBean.listaEstados}" var="estado" itemValue="#{estado.id}" itemLabel="#{estado.nombre}" itemDescription="#{estado.descripcion}" />
+                                </p:selectOneMenu>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Sede" for="sede" />
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="sede" label="Sede" required="true" value="#{personaBean.objeto.maeSede}" effect="fold" editable="fase" style="width: 170px;">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItems value="#{personaBean.listaSedes}" var="sede" itemValue="#{sede.id}" itemLabel="#{sede.nombre}" itemDescription="#{sede.descripcion}" />
                                 </p:selectOneMenu>
                             </p:column>
                         </p:row>
 
                         <p:row>
                             <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Area" for="area"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="area" label="Area" value="#{personaBean.objeto.area}" converter="areaConverterPersona" effect="fold" editable="fase" style="width:300px;" required="true">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{personaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
+                                </p:selectOneMenu>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Cargo" for="cargo" />
                             </p:column>
-                            <p:column colspan="3">
+                            <p:column>
                                 <p:selectOneMenu id="cargo" label="Cargo" required="true" value="#{personaBean.objeto.maeCargo}" effect="fold" editable="fase" style="width: 300px;">
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                     <f:selectItems value="#{personaBean.listaCargos}" var="cargo" itemValue="#{cargo.id}" itemLabel="#{cargo.nombre}" itemDescription="#{cargo.descripcion}" />
