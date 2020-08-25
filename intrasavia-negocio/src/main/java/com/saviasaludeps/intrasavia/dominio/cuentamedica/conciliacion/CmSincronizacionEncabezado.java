@@ -15,6 +15,11 @@ import java.util.Date;
  */
 public class CmSincronizacionEncabezado extends Auditoria {
 
+    public static final int ESTADO_PROCESO    = 0;
+    public static final int ESTADO_FINALIZADO  = 1;
+    public static final int ESTADO_SIN_CONCEPTOS_CANTABLES  = 2;
+    public static final int ESTADO_SIN_VALORES_EPS = 3;
+    
     private Integer id;
     private int estado;
     private String proveedorNit;
@@ -146,6 +151,21 @@ public class CmSincronizacionEncabezado extends Auditoria {
                 return "S";
             case "CONTRIBUTIVO":
                 return "C";
+            default:
+                return "";
+        }
+    }
+    
+      public String getEstadoStr() {
+        switch (estado) {
+            case ESTADO_PROCESO:
+                return "En proceso";
+            case ESTADO_FINALIZADO:
+                return "Finalizado";
+            case ESTADO_SIN_CONCEPTOS_CANTABLES:
+                return "Sin conceptos contables";
+            case ESTADO_SIN_VALORES_EPS:
+                return "Sin valores EPS";
             default:
                 return "";
         }
