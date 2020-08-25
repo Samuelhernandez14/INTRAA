@@ -25,6 +25,9 @@ public class VAsegPortabilidad extends Auditoria {
     private String primerApellido;
     private String segundoApellido;
     private Date fechaNacimiento;
+    // 2020-08-25 jyperez INC 280 cambios Reportes
+    private String codigoDepartamentoAfiliacion;
+    private String codigoMunicipioAfiliacion;
     private String departamentoAfiliacion;
     private String municipioAfiliacion;
     private String direccionResidencia;
@@ -36,6 +39,9 @@ public class VAsegPortabilidad extends Auditoria {
     private String grupoPoblacional;
     private String estadoPortabilidad;
     private String ipsPrimariaSede;
+    // 2020-08-24 jyperez INC 280 cambios Reportes
+    private String codigoDepartamentoPortabilidad;
+    private String codigoMunicipioPortabilidad;
     private String departamentoPortabilidad;
     private String municipioPortabilidad;
     private String codigoHabilitacionIpsPortabilidad;
@@ -44,9 +50,16 @@ public class VAsegPortabilidad extends Auditoria {
     private String descMigracion;
     private Date periodoInicial;
     private Date periodoFinal;
-    private BigInteger duracion;
+    // 2020-08-24 jyperez INC 280 cambios Reportes
+    private BigInteger duracionPortabilidad;
     private String usuarioCrea;
     private String observacionAseguramiento;
+    // 2020-08-24 jyperez INC 280 cambios Reportes
+    private String origenSolicitudPortabilidad;
+    private Integer cantidadProrrogas;
+    private Date fechaProrroga;
+    private Integer mesesAdicionProrroga;
+    private Date fechaCancelacion;
     
     // campos adicionales
     private boolean novedadActualizada;
@@ -222,20 +235,20 @@ public class VAsegPortabilidad extends Auditoria {
         this.ipsPrimariaSede = ipsPrimariaSede;
     }
 
-    public String getDepartamentoPortabilidad() {
-        return departamentoPortabilidad;
+    public String getCodigoDepartamentoPortabilidad() {
+        return codigoDepartamentoPortabilidad;
     }
 
-    public void setDepartamentoPortabilidad(String departamentoPortabilidad) {
-        this.departamentoPortabilidad = departamentoPortabilidad;
+    public void setCodigoDepartamentoPortabilidad(String codigoDepartamentoPortabilidad) {
+        this.codigoDepartamentoPortabilidad = codigoDepartamentoPortabilidad;
     }
 
-    public String getMunicipioPortabilidad() {
-        return municipioPortabilidad;
+    public String getCodigoMunicipioPortabilidad() {
+        return codigoMunicipioPortabilidad;
     }
 
-    public void setMunicipioPortabilidad(String municipioPortabilidad) {
-        this.municipioPortabilidad = municipioPortabilidad;
+    public void setCodigoMunicipioPortabilidad(String codigoMunicipioPortabilidad) {
+        this.codigoMunicipioPortabilidad = codigoMunicipioPortabilidad;
     }
 
     public String getCodigoHabilitacionIpsPortabilidad() {
@@ -286,12 +299,12 @@ public class VAsegPortabilidad extends Auditoria {
         this.periodoFinal = periodoFinal;
     }
 
-    public BigInteger getDuracion() {
-        return duracion;
+    public BigInteger getDuracionPortabilidad() {
+        return duracionPortabilidad;
     }
 
-    public void setDuracion(BigInteger duracion) {
-        this.duracion = duracion;
+    public void setDuracionPortabilidad(BigInteger duracionPortabilidad) {
+        this.duracionPortabilidad = duracionPortabilidad;
     }
 
     public String getUsuarioCrea() {
@@ -336,6 +349,8 @@ public class VAsegPortabilidad extends Auditoria {
         primerApellido + "," +
         segundoApellido + "," +
         fechaNacimiento + "," +
+        codigoDepartamentoAfiliacion + "," +
+        codigoMunicipioAfiliacion + "," +
         departamentoAfiliacion + "," +
         municipioAfiliacion + "," +
         direccionResidencia + "," +
@@ -347,6 +362,8 @@ public class VAsegPortabilidad extends Auditoria {
         grupoPoblacional + "," +
         estadoPortabilidad + "," +
         ipsPrimariaSede + "," +
+        codigoDepartamentoPortabilidad + "," +
+        codigoMunicipioPortabilidad + "," +
         departamentoPortabilidad + "," +
         municipioPortabilidad + "," +
         codigoHabilitacionIpsPortabilidad + "," +
@@ -355,14 +372,153 @@ public class VAsegPortabilidad extends Auditoria {
         descMigracion + "," +
         periodoInicial + "," +
         periodoFinal + "," +
-        duracion + "," +
+        duracionPortabilidad + "," +
+        origenSolicitudPortabilidad + "," +
+        cantidadProrrogas + "," +
+        fechaProrroga + "," +
+        mesesAdicionProrroga + "," +
+        fechaCancelacion + "," +
         usuarioCrea + ",";
         if (observacionAseguramiento != null) {
-            mensaje = mensaje + observacionAseguramiento.replace("\n", "").replace("\r", "") + "\n";
+            mensaje = mensaje + observacionAseguramiento.replace("\n", "").replace("\r", "").replace(",","") + "\n";
         } else {
             mensaje = mensaje + "\n";
         }
         return mensaje;
+    }
+    
+    public static String getEncabezado() {
+        return "radicado_portabilidad,fecha_radicacion,contrato_afiliado,tipo_documento,numero_documento,primer_nombre,segundo_nombre,primer_apellido,segundo_apellido,fecha_nacimiento,"
+                            + "codigo_departamento_afiliacion,codigo_municipio_afiliacion,departamento_afiliacion,municipio_afiliacion,direccion_residencia,telefono1_afiliado,telefono2_afiliado,telefono3_portabilidad,telefono4_portabilidad,correo_electronico_portabilidad,"
+                            + "grupo_poblacional,estado_portabilidad,ips_primaria_sede,codigo_departamento_portabilidad,codigo_municipio_portabilidad,departamento_portabilidad,municipio_portabilidad,codigo_habilitacion_ips_portabilidad,"
+                            + "ips_portabilidad,ficha_sisben,desc_migracion,periodo_inicial,periodo_final,duracion_portabilidad,origen_solicitud_portabilidad,cantidad_prorrogas,fecha_prorroga,meses_adicion_prorroga,"
+                + "fecha_cancelacion,usuario_crea,observacion_aseguramiento\n";
+    }
+
+    /**
+     * @return the origenSolicitudPortabilidad
+     */
+    public String getOrigenSolicitudPortabilidad() {
+        return origenSolicitudPortabilidad;
+    }
+
+    /**
+     * @param origenSolicitudPortabilidad the origenSolicitudPortabilidad to set
+     */
+    public void setOrigenSolicitudPortabilidad(String origenSolicitudPortabilidad) {
+        this.origenSolicitudPortabilidad = origenSolicitudPortabilidad;
+    }
+
+    /**
+     * @return the cantidadProrrogas
+     */
+    public Integer getCantidadProrrogas() {
+        return cantidadProrrogas;
+    }
+
+    /**
+     * @param cantidadProrrogas the cantidadProrrogas to set
+     */
+    public void setCantidadProrrogas(Integer cantidadProrrogas) {
+        this.cantidadProrrogas = cantidadProrrogas;
+    }
+
+    /**
+     * @return the fechaProrroga
+     */
+    public Date getFechaProrroga() {
+        return fechaProrroga;
+    }
+
+    /**
+     * @param fechaProrroga the fechaProrroga to set
+     */
+    public void setFechaProrroga(Date fechaProrroga) {
+        this.fechaProrroga = fechaProrroga;
+    }
+
+    /**
+     * @return the mesesAdicionProrroga
+     */
+    public Integer getMesesAdicionProrroga() {
+        return mesesAdicionProrroga;
+    }
+
+    /**
+     * @param mesesAdicionProrroga the mesesAdicionProrroga to set
+     */
+    public void setMesesAdicionProrroga(Integer mesesAdicionProrroga) {
+        this.mesesAdicionProrroga = mesesAdicionProrroga;
+    }
+
+    /**
+     * @return the fechaCancelacion
+     */
+    public Date getFechaCancelacion() {
+        return fechaCancelacion;
+    }
+
+    /**
+     * @param fechaCancelacion the fechaCancelacion to set
+     */
+    public void setFechaCancelacion(Date fechaCancelacion) {
+        this.fechaCancelacion = fechaCancelacion;
+    }
+
+    /**
+     * @return the codigoDepartamentoAfiliacion
+     */
+    public String getCodigoDepartamentoAfiliacion() {
+        return codigoDepartamentoAfiliacion;
+    }
+
+    /**
+     * @param codigoDepartamentoAfiliacion the codigoDepartamentoAfiliacion to set
+     */
+    public void setCodigoDepartamentoAfiliacion(String codigoDepartamentoAfiliacion) {
+        this.codigoDepartamentoAfiliacion = codigoDepartamentoAfiliacion;
+    }
+
+    /**
+     * @return the codigoMunicipioAfiliacion
+     */
+    public String getCodigoMunicipioAfiliacion() {
+        return codigoMunicipioAfiliacion;
+    }
+
+    /**
+     * @param codigoMunicipioAfiliacion the codigoMunicipioAfiliacion to set
+     */
+    public void setCodigoMunicipioAfiliacion(String codigoMunicipioAfiliacion) {
+        this.codigoMunicipioAfiliacion = codigoMunicipioAfiliacion;
+    }
+
+    /**
+     * @return the departamentoPortabilidad
+     */
+    public String getDepartamentoPortabilidad() {
+        return departamentoPortabilidad;
+    }
+
+    /**
+     * @param departamentoPortabilidad the departamentoPortabilidad to set
+     */
+    public void setDepartamentoPortabilidad(String departamentoPortabilidad) {
+        this.departamentoPortabilidad = departamentoPortabilidad;
+    }
+
+    /**
+     * @return the municipioPortabilidad
+     */
+    public String getMunicipioPortabilidad() {
+        return municipioPortabilidad;
+    }
+
+    /**
+     * @param municipioPortabilidad the municipioPortabilidad to set
+     */
+    public void setMunicipioPortabilidad(String municipioPortabilidad) {
+        this.municipioPortabilidad = municipioPortabilidad;
     }
     
 }

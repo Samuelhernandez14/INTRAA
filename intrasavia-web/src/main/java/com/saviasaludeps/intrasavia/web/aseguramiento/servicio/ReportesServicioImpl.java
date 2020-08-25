@@ -122,8 +122,6 @@ public class ReportesServicioImpl extends AccionesBO implements ReportesServicio
             ReporteHilo reporteHilo;
             String ruta;
             ruta = propiedades.get(PropApl.RUTA_ASEGURAMIENTO_REPORTES);
-            //validarFechasValidas
-            mostrarMensajeErrorPantalla(bean, validarFechasValidas(bean));
             //validamos que no exista un reporte del mismo tipo en Proceso
             mostrarMensajeErrorPantalla(bean,validarReporteProceso(bean));
             if (bean.getObjeto().getTipo() != ReportesBean.TIPO_ARCHIVO_NOVEDADES_ASEGURAMIENTO) {
@@ -133,6 +131,8 @@ public class ReportesServicioImpl extends AccionesBO implements ReportesServicio
                 bean.getObjeto().setFechaDesde(new Date());
                 bean.getObjeto().setFechaHasta(bean.getObjeto().getFechaDesde());
             }
+            //validarFechasValidas
+            mostrarMensajeErrorPantalla(bean, validarFechasValidas(bean));
             if (!bean.isError()) {
                 // actualizamos valores del objeto a guardar
                 // el id de radicado es autoincremental, por eso no se asigna valor. El tipo se seleccionó en la lista de la pantalla

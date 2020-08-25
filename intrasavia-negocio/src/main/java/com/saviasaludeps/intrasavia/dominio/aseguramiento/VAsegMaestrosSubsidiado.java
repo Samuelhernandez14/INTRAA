@@ -37,6 +37,8 @@ public class VAsegMaestrosSubsidiado extends Auditoria {
     private String numeroDocumentoBdua;
     private String origenAfiliado;
     private Date fechaHoraCrea;
+    // 2020-08-24 jyperez INC 280 cambios Reportes
+    private String usuarioCrea;
     
     //campos adicionales
     private boolean novedadActualizada;
@@ -256,7 +258,28 @@ public class VAsegMaestrosSubsidiado extends Auditoria {
                 estadoAfiliacion+ "," +
                 tipoDocumentoBdua+ "," +
                 numeroDocumentoBdua+ "," +
-                origenAfiliado+ "," +
-                fechaHoraCrea + "\n";
+                origenAfiliado + "," +
+                fechaHoraCrea+ "," +
+                usuarioCrea+ "\n";
+    }
+    
+    public static String getEncabezado() {
+        return "codigo_eps,tipo_documento,numero_documento,primer_apellido,segundo_apellido,primer_nombre,segundo_nombre,fecha_nacimiento,sexo,codigo_departamento,codigo_municipio,"
+                            + "zona,fecha_afiliacion_eps,grupo_poblacional,nivel_sisben,codigo_habilitacion_sede,contrato_afiliado,estado_afiliacion,tipo_documento_bdua,numero_documento_bdua,"
+                            + "origen_afiliado,fecha_hora_crea,usuario_crea\n";
+    }
+
+    /**
+     * @return the usuarioCrea
+     */
+    public String getUsuarioCrea() {
+        return usuarioCrea;
+    }
+
+    /**
+     * @param usuarioCrea the usuarioCrea to set
+     */
+    public void setUsuarioCrea(String usuarioCrea) {
+        this.usuarioCrea = usuarioCrea;
     }
 }

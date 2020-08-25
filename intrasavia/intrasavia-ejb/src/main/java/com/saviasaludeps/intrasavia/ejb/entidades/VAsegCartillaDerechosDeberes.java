@@ -31,6 +31,7 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "VAsegCartillaDerechosDeberes.findAll", query = "SELECT v FROM VAsegCartillaDerechosDeberes v"),
     @NamedQuery(name = "VAsegCartillaDerechosDeberes.findById", query = "SELECT v FROM VAsegCartillaDerechosDeberes v WHERE v.id = :id"),
     @NamedQuery(name = "VAsegCartillaDerechosDeberes.findByConsecutivoPregunta", query = "SELECT v FROM VAsegCartillaDerechosDeberes v WHERE v.consecutivoPregunta = :consecutivoPregunta"),
+    @NamedQuery(name = "VAsegCartillaDerechosDeberes.findByContratoAfiliado", query = "SELECT v FROM VAsegCartillaDerechosDeberes v WHERE v.contratoAfiliado = :contratoAfiliado"),
     @NamedQuery(name = "VAsegCartillaDerechosDeberes.findByTipoDocumento", query = "SELECT v FROM VAsegCartillaDerechosDeberes v WHERE v.tipoDocumento = :tipoDocumento"),
     @NamedQuery(name = "VAsegCartillaDerechosDeberes.findByNumeroDocumento", query = "SELECT v FROM VAsegCartillaDerechosDeberes v WHERE v.numeroDocumento = :numeroDocumento"),
     @NamedQuery(name = "VAsegCartillaDerechosDeberes.findByPrimerApellido", query = "SELECT v FROM VAsegCartillaDerechosDeberes v WHERE v.primerApellido = :primerApellido"),
@@ -39,7 +40,8 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "VAsegCartillaDerechosDeberes.findBySegundoNombre", query = "SELECT v FROM VAsegCartillaDerechosDeberes v WHERE v.segundoNombre = :segundoNombre"),
     @NamedQuery(name = "VAsegCartillaDerechosDeberes.findByFechaNacimiento", query = "SELECT v FROM VAsegCartillaDerechosDeberes v WHERE v.fechaNacimiento = :fechaNacimiento"),
     @NamedQuery(name = "VAsegCartillaDerechosDeberes.findByMunicipioAfiliacion", query = "SELECT v FROM VAsegCartillaDerechosDeberes v WHERE v.municipioAfiliacion = :municipioAfiliacion"),
-    @NamedQuery(name = "VAsegCartillaDerechosDeberes.findByDivipolaMunicipioAfiliacion", query = "SELECT v FROM VAsegCartillaDerechosDeberes v WHERE v.divipolaMunicipioAfiliacion = :divipolaMunicipioAfiliacion"),
+    @NamedQuery(name = "VAsegCartillaDerechosDeberes.findByCodigoDepartamentoAfiliacion", query = "SELECT v FROM VAsegCartillaDerechosDeberes v WHERE v.codigoDepartamentoAfiliacion = :codigoDepartamentoAfiliacion"),
+    @NamedQuery(name = "VAsegCartillaDerechosDeberes.findByCodigoMunicipioAfiliacion", query = "SELECT v FROM VAsegCartillaDerechosDeberes v WHERE v.codigoMunicipioAfiliacion = :codigoMunicipioAfiliacion"),
     @NamedQuery(name = "VAsegCartillaDerechosDeberes.findByDireccionResidencia", query = "SELECT v FROM VAsegCartillaDerechosDeberes v WHERE v.direccionResidencia = :direccionResidencia"),
     @NamedQuery(name = "VAsegCartillaDerechosDeberes.findByTelefonoFijo", query = "SELECT v FROM VAsegCartillaDerechosDeberes v WHERE v.telefonoFijo = :telefonoFijo"),
     @NamedQuery(name = "VAsegCartillaDerechosDeberes.findByTelefonoMovil", query = "SELECT v FROM VAsegCartillaDerechosDeberes v WHERE v.telefonoMovil = :telefonoMovil"),
@@ -59,6 +61,11 @@ public class VAsegCartillaDerechosDeberes implements Serializable {
     @NotNull
     @Column(name = "consecutivo_pregunta")
     private int consecutivoPregunta;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 45)
+    @Column(name = "contrato_afiliado")
+    private String contratoAfiliado;
     @Size(max = 16)
     @Column(name = "tipo_documento")
     private String tipoDocumento;
@@ -91,9 +98,14 @@ public class VAsegCartillaDerechosDeberes implements Serializable {
     @Size(max = 512)
     @Column(name = "municipio_afiliacion")
     private String municipioAfiliacion;
-    @Size(max = 7)
-    @Column(name = "divipola_municipio_afiliacion")
-    private String divipolaMunicipioAfiliacion;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 2)
+    @Column(name = "codigo_departamento_afiliacion")
+    private String codigoDepartamentoAfiliacion;
+    @Size(max = 5)
+    @Column(name = "codigo_municipio_afiliacion")
+    private String codigoMunicipioAfiliacion;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 512)
@@ -143,6 +155,14 @@ public class VAsegCartillaDerechosDeberes implements Serializable {
 
     public void setConsecutivoPregunta(int consecutivoPregunta) {
         this.consecutivoPregunta = consecutivoPregunta;
+    }
+
+    public String getContratoAfiliado() {
+        return contratoAfiliado;
+    }
+
+    public void setContratoAfiliado(String contratoAfiliado) {
+        this.contratoAfiliado = contratoAfiliado;
     }
 
     public String getTipoDocumento() {
@@ -209,12 +229,20 @@ public class VAsegCartillaDerechosDeberes implements Serializable {
         this.municipioAfiliacion = municipioAfiliacion;
     }
 
-    public String getDivipolaMunicipioAfiliacion() {
-        return divipolaMunicipioAfiliacion;
+    public String getCodigoDepartamentoAfiliacion() {
+        return codigoDepartamentoAfiliacion;
     }
 
-    public void setDivipolaMunicipioAfiliacion(String divipolaMunicipioAfiliacion) {
-        this.divipolaMunicipioAfiliacion = divipolaMunicipioAfiliacion;
+    public void setCodigoDepartamentoAfiliacion(String codigoDepartamentoAfiliacion) {
+        this.codigoDepartamentoAfiliacion = codigoDepartamentoAfiliacion;
+    }
+
+    public String getCodigoMunicipioAfiliacion() {
+        return codigoMunicipioAfiliacion;
+    }
+
+    public void setCodigoMunicipioAfiliacion(String codigoMunicipioAfiliacion) {
+        this.codigoMunicipioAfiliacion = codigoMunicipioAfiliacion;
     }
 
     public String getDireccionResidencia() {
