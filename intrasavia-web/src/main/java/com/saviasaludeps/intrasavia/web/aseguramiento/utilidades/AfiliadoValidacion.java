@@ -1005,13 +1005,31 @@ public class AfiliadoValidacion {
     private String validarAfiliadoExistenteDatosBasicosEditar(AsegAfiliado objeto, AsegAfiliado objetoAnterior) {
         String mensaje = "";
         AsegAfiliado afiliadoConsulta;
+        String segundoApellido = "";
+        String segundoApellidoAnterior = "";
+        String segundoNombre = "";
+        String segundoNombreAnterior = "";
+        
+        // 2020-08-25 jyperez INC 281 erro con valores nulos en los campos segundo nombre y segundo apellido
+        if (objeto.getSegundoApellido() != null) {
+            segundoApellido = objeto.getSegundoApellido();
+        }
+        if (objetoAnterior.getSegundoApellido() != null) {
+            segundoApellidoAnterior = objetoAnterior.getSegundoApellido();
+        }
+        if (objeto.getSegundoNombre() != null) {
+            segundoNombre = objeto.getSegundoNombre();
+        }
+        if (objetoAnterior.getSegundoNombre() != null) {
+            segundoNombreAnterior = objetoAnterior.getSegundoNombre();
+        }
         try {
             //validamos que sus datos básicos hayan cambiado para ejecutar la consulta
             //2020-07-24 jyperez Se ajusta la consulta para adicionar los campos segundoApellido y SegundoNombre, solicitados en el inc 260
             if (!objeto.getPrimerApellido().equals(objetoAnterior.getPrimerApellido())
-                    || !objeto.getSegundoApellido().equals(objetoAnterior.getSegundoApellido())
+                    || !segundoApellido.equals(segundoApellidoAnterior)
                     || !objeto.getPrimerNombre().equals(objetoAnterior.getPrimerNombre())
-                    || !objeto.getSegundoNombre().equals(objetoAnterior.getSegundoNombre())
+                    || !segundoNombre.equals(segundoNombreAnterior)
                     || !(objeto.getFechaNacimiento().compareTo(objetoAnterior.getFechaNacimiento()) == 0)) {
                     //2020-07-24 jyperez Se ajusta la consulta para adicionar los campos segundoApellido y SegundoNombre, solicitados en el inc 260
                     afiliadoConsulta = getAfiliadoRemoto().consultar(objeto.getPrimerApellido(),objeto.getSegundoApellido() , objeto.getPrimerNombre(), objeto.getSegundoNombre(), objeto.getFechaNacimiento());
@@ -1156,13 +1174,31 @@ public class AfiliadoValidacion {
     private String validarAfiliadoExistenteDatosBasicosCargaMasiva(AsegAfiliado objeto, AsegAfiliado objetoAnterior) {
         String mensaje = "";
         AsegAfiliado afiliadoConsulta;
+        String segundoApellido = "";
+        String segundoApellidoAnterior = "";
+        String segundoNombre = "";
+        String segundoNombreAnterior = "";
+        
+        // 2020-08-25 jyperez INC 281 erro con valores nulos en los campos segundo nombre y segundo apellido
+        if (objeto.getSegundoApellido() != null) {
+            segundoApellido = objeto.getSegundoApellido();
+        }
+        if (objetoAnterior.getSegundoApellido() != null) {
+            segundoApellidoAnterior = objetoAnterior.getSegundoApellido();
+        }
+        if (objeto.getSegundoNombre() != null) {
+            segundoNombre = objeto.getSegundoNombre();
+        }
+        if (objetoAnterior.getSegundoNombre() != null) {
+            segundoNombreAnterior = objetoAnterior.getSegundoNombre();
+        }
         try {
             //validamos que sus datos básicos hayan cambiado para ejecutar la consulta
             //2020-07-24 jyperez Se ajusta la consulta para adicionar los campos segundoApellido y SegundoNombre, solicitados en el inc 260
             if (!objeto.getPrimerApellido().equals(objetoAnterior.getPrimerApellido())
-                    || !objeto.getSegundoApellido().equals(objetoAnterior.getSegundoApellido())
+                    || !segundoApellido.equals(segundoApellidoAnterior)
                     || !objeto.getPrimerNombre().equals(objetoAnterior.getPrimerNombre())
-                    || !objeto.getSegundoNombre().equals(objetoAnterior.getSegundoNombre())
+                    || !segundoNombre.equals(segundoNombreAnterior)
                     || !(objeto.getFechaNacimiento().compareTo(objetoAnterior.getFechaNacimiento()) == 0)) {
                 //2020-07-24 jyperez Se ajusta la consulta para adicionar los campos segundoApellido y SegundoNombre, solicitados en el inc 260
                 afiliadoConsulta = getAfiliadoRemoto().consultar(objeto.getPrimerApellido(),objeto.getSegundoApellido() , objeto.getPrimerNombre(), objeto.getSegundoNombre(), objeto.getFechaNacimiento());
