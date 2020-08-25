@@ -23,7 +23,6 @@ public class HabilitarContratoServicioImpl extends AccionesBO implements Habilit
 
     private static final int BASE_DATOS_SQL = 4;
     private static final String MENSAJE_ERROR = "error";
-    private BaseDatos baseDatosSqlServer = null;
 
     private HabilitarContratoRemoto getHabilitarContratoRemoto() throws Exception {
         return (HabilitarContratoRemoto) RemotoEJB.getEJBRemotoExterno("HabilitarContratoServicio", HabilitarContratoRemoto.class.getName());
@@ -33,24 +32,14 @@ public class HabilitarContratoServicioImpl extends AccionesBO implements Habilit
         return (BaseDatosRemoto) RemotoEJB.getEJBRemoto("BaseDatosServicio", BaseDatosRemoto.class.getName());
     }
 
-    public BaseDatos getBaseDatosSqlServer() {
-        if (baseDatosSqlServer == null) {
-            try {
-                baseDatosSqlServer = getBaseDatosRemoto().consultar(BASE_DATOS_SQL);
-            } catch (Exception ex) {
-                Logger.getLogger(TecnologiaServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
-            }
-        }
-        return baseDatosSqlServer;
-    }
-
     @Override
     public void Accion(HabilitarContratoBean bean) {
         try {
             if (super.ValidarSesion(bean)) {
                 switch (bean.getAccion()) {
                     case Url.ACCION_EDITAR:
-                        String mensaje = getHabilitarContratoRemoto().editar(bean.getObjeto(), getBaseDatosSqlServer());
+                        BaseDatos baseDatos = getBaseDatosRemoto().consultar(BASE_DATOS_SQL);
+                        String mensaje = getHabilitarContratoRemoto().editar(bean.getObjeto(), baseDatos);
                         
                         if (mensaje.contains(MENSAJE_ERROR)) {                            
                             bean.addError(mensaje);
@@ -62,7 +51,8 @@ public class HabilitarContratoServicioImpl extends AccionesBO implements Habilit
                 }
             }
         } catch (Exception ex) {
-            Logger.getLogger(HabilitarContratoServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+            bean.addError("Error al momento de realizar la acción.");
+            bean.crearLog(ex.getMessage());
         }
     }
 
