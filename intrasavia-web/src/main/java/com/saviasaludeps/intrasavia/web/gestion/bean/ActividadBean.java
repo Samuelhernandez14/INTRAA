@@ -318,8 +318,9 @@ public class ActividadBean extends Url {
         procesoFinal();
     }
 
-    public void borrar(int _id) {
+    public void borrar(int _id, int tipo) {
         getObjeto().setId(_id);
+        getObjeto().setTipo(tipo);
         super.setAccion(ACCION_BORRAR);
         getActividadServicio().Accion(this);
         procesoFinal();
@@ -328,7 +329,7 @@ public class ActividadBean extends Url {
     public void cargarTareas() {
         List<Tarea> lista = new ArrayList();
         if (getObjeto().getProyecto() != null)  {
-            for (Tarea tar : listaTareas) {
+            for (Tarea tar : this.listaTareas) {
 //                if (Objects.equals(tar.getProyecto().getId(), getObjeto().getProyecto().getId())
 //                        && Objects.equals(tar.getPersona().getUsuario().getId(), getConexion().getUsuario().getId())) {
                 if (Objects.equals(tar.getProyecto().getId(), getObjeto().getProyecto().getId())) {
