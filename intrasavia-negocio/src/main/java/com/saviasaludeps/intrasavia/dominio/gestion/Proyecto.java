@@ -16,6 +16,12 @@ import java.util.List;
 
 public class Proyecto extends Auditoria {
 
+    public static final int ESTADO_PENDIENTE = 0;
+    public static final int ESTADO_EN_PROCESO = 1;
+    public static final int ESTADO_SUSPENDIDO = 2;
+    public static final int ESTADO_FINALIZADO = 3;
+    public static final int ESTADO_CANCELADO = 4;
+
     private Integer id;
     private Empresa empresa;
     private Contrato contrato;
@@ -31,6 +37,7 @@ public class Proyecto extends Auditoria {
     private Date fechaFinReal;
     private int avance;
     private double costo;
+    private int estado;
     private List<Tarea> listaTareas;
     private List<Agrupador> listaAgrupadores;
 
@@ -165,6 +172,31 @@ public class Proyecto extends Auditoria {
 
     public void setCosto(double costo) {
         this.costo = costo;
+    }
+
+    public int getEstado() {
+        return estado;
+    }
+
+    public String getEstadoStr() {
+        switch (estado) {
+            case ESTADO_PENDIENTE:
+                return "Pendiente";
+            case ESTADO_EN_PROCESO:
+                return "En Proceso";
+            case ESTADO_FINALIZADO:
+                return "Finalizado";
+            case ESTADO_SUSPENDIDO:
+                return "Suspendido";
+            case ESTADO_CANCELADO:
+                return "Cancelado";
+            default:
+                return "N/A";
+        }
+    }
+
+    public void setEstado(int estado) {
+        this.estado = estado;
     }
 
     public List<Tarea> getListaTareas() {

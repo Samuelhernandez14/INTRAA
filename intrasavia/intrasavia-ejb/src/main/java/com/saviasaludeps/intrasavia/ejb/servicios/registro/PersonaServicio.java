@@ -56,8 +56,17 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
                         case "apellidos":
                             strQuery += "AND p.apellidos LIKE '%" + (String) e.getValue() + "%' ";
                             break;
+                        case "maeEstado":
+                            strQuery += "AND p.maeEstado = " + (String) e.getValue() + " ";
+                            break;
+                        case "maeSede":
+                            strQuery += "AND p.maeSede = " + (String) e.getValue() + " ";
+                            break;
                         case "area.id":
                             strQuery += "AND p.areasId.id = " + e.getValue() + " ";
+                            break;
+                        case "maeCargo":
+                            strQuery += "AND p.maeCargo = " + (String) e.getValue() + " ";
                             break;
                     }
                 }
@@ -96,8 +105,17 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
                         case "apellidos":
                             strQuery += "AND p.apellidos LIKE '%" + (String) e.getValue() + "%' ";
                             break;
+                        case "maeEstado":
+                            strQuery += "AND p.maeEstado = " + (String) e.getValue() + " ";
+                            break;
+                        case "maeSede":
+                            strQuery += "AND p.maeSede = " + (String) e.getValue() + " ";
+                            break;
                         case "area.id":
                             strQuery += "AND p.areasId.id = " + e.getValue() + " ";
+                            break;
+                        case "maeCargo":
+                            strQuery += "AND p.maeCargo = " + (String) e.getValue() + " ";
                             break;
                     }
                 }
