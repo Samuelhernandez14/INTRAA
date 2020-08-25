@@ -297,12 +297,12 @@ public class ActividadBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
         getActividadServicio().Accion(this);
-        if (getObjeto().getTarea() != null) {
+        /*if (getObjeto().getTarea() != null) {
             getObjeto().setTarea(getHashTareas().get(getObjeto().getTarea().getId()));
         }
         if (getObjeto().getPersona() != null) {
             getObjeto().setPersona(getHashPersonas().get(getObjeto().getPersona().getId()));
-        }
+        }*/
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
