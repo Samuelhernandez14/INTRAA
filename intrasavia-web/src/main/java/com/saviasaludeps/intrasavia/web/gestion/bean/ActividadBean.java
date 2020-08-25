@@ -21,6 +21,7 @@ import java.util.Objects;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import org.apache.poi.hssf.usermodel.HSSFRow;
 import org.apache.poi.hssf.usermodel.HSSFSheet;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.Cell;
@@ -45,6 +46,7 @@ public class ActividadBean extends Url {
     private LazyDataModel<Actividad> lazyActividad;
 
     private List<Proyecto> listaProyectos;
+    private List<Proyecto> listaProyectosFiltro;
     private HashMap<Integer, Proyecto> hashProyectos;
     private List<Tarea> listaTareas;
     private List<Tarea> listaTareasFiltro;
@@ -70,7 +72,7 @@ public class ActividadBean extends Url {
             lazyActividad = new LazyDataModel<Actividad>() {
 
                 private List<Actividad> vendedores;
-                
+
                 @Override
                 public List<Actividad> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
@@ -148,6 +150,14 @@ public class ActividadBean extends Url {
 
     public void setListaProyectos(List<Proyecto> listaProyectos) {
         this.listaProyectos = listaProyectos;
+    }
+
+    public List<Proyecto> getListaProyectosFiltro() {
+        return listaProyectosFiltro;
+    }
+
+    public void setListaProyectosFiltro(List<Proyecto> listaProyectosFiltro) {
+        this.listaProyectosFiltro = listaProyectosFiltro;
     }
 
     public HashMap<Integer, Proyecto> getHashProyectos() {
@@ -268,8 +278,8 @@ public class ActividadBean extends Url {
             RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
             RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
             RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
-        }else{
-          this.addError("Para realizar la operación debe estar registrado en tabla persona");
+        } else {
+            this.addError("Para realizar la operación debe estar registrado en tabla persona");
         }
         procesoFinal();
     }
@@ -317,7 +327,7 @@ public class ActividadBean extends Url {
 
     public void cargarTareas() {
         List<Tarea> lista = new ArrayList();
-        if (getObjeto().getProyecto() != null) {
+        if (getObjeto().getProyecto() != null)  {
             for (Tarea tar : listaTareas) {
 //                if (Objects.equals(tar.getProyecto().getId(), getObjeto().getProyecto().getId())
 //                        && Objects.equals(tar.getPersona().getUsuario().getId(), getConexion().getUsuario().getId())) {
@@ -360,24 +370,53 @@ public class ActividadBean extends Url {
         }
         generarMensajes();
     }
-    
+
     public List<Tarea> autoCompletarTarea(String txtInput) {
         this.getParamConsulta().setParametroConsulta1(txtInput);
         getActividadServicio().consultarTodasPorNombre(this);
         generarMensajes();
         return this.listaTareas;
     }
-    
-     public void postProcessXLS(Object document) {
+
+    public void postProcessXLS(Object document) {
         HSSFWorkbook wb = (HSSFWorkbook) document;
         HSSFSheet sheet = wb.getSheetAt(0);
+
         CellStyle style = wb.createCellStyle();
         style.setFillBackgroundColor(IndexedColors.AQUA.getIndex());
- 
+        String[] borrar = new String[this.registros.size()+1];
+        int y = 0;
         for (Row row : sheet) {
+            int x = -1;
             for (Cell cell : row) {
+                ++x;
+                if (x==1 && row.getRowNum()!=0){
+                    String valor = cell.getStringCellValue();
+                    if (!valor.equals("Tiempos")) {
+                        borrar[y]=(Integer.toString(cell.getRowIndex()));
+                    }
+                }
                 cell.setCellValue(cell.getStringCellValue().toUpperCase());
                 cell.setCellStyle(style);
+            }
+            y++;
+        }
+        
+        for (int x=0;x <= borrar.length-1;x++) {
+            if (borrar[x]!=null)
+                removeRow(sheet,x);
+        }
+    }
+
+    public static void removeRow(HSSFSheet sheet, int rowIndex) {
+        int lastRowNum = sheet.getLastRowNum();
+        if (rowIndex >= 0 && rowIndex < lastRowNum) {
+            sheet.shiftRows(rowIndex + 1, lastRowNum, -1);
+        }
+        if (rowIndex == lastRowNum) {
+            HSSFRow removingRow = sheet.getRow(rowIndex);
+            if (removingRow != null) {
+                sheet.removeRow(removingRow);
             }
         }
     }

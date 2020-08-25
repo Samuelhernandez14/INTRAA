@@ -137,6 +137,10 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
 
     private void borrar(ActividadBean bean) {
         try {
+            if (bean.getObjeto().getTipo()== Actividad.TIPO_ESTADO || bean.getObjeto().getTipo() == Actividad.TIPO_REASIGNACION ) {
+                bean.addMensaje("Solo se pueden eliminar registros de tipo tiempo o comentarios");
+                return;
+            }
             bean.setObjeto(getActividadRemoto().eliminar(bean.getObjeto().getId()));
             bean.addMensaje("Se eliminó un registro de manera exitosa");
         } catch (Exception e) {
@@ -185,6 +189,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             }
             bean.setListaProyectos(listaProyectos);
             bean.setHashProyectos(hashProyectos);
+            bean.setListaProyectosFiltro(listaProyectos);
 
             List<Tarea> listaTareas = getTareaRemoto().consultarTodas(null, bean.getParamConsulta().getUsuarioId());
             bean.setListaTareasFiltro(listaTareas);

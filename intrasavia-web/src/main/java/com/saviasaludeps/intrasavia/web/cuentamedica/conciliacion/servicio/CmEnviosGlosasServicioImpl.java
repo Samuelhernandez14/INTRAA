@@ -12,6 +12,7 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmRadicado
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionEncabezado;
+import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CmEnviosGlosaBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
@@ -24,9 +25,11 @@ import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincroni
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionRemoto;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.SincronizacionNotificacionFactura;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.servicio.NotificacionFacturaServicio;
+import com.saviasaludeps.intrasavia.web.utilidades.Conexion;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -40,7 +43,16 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
     public static final int TIPO_CONCILIACION_INDIVIDUAL = 1;
     public static final int TIPO_CONCILIACION_MASIVA = 2;
     public static final int TIPO_RESPUESTA_GLOSA = 3;
-    
+    private Conexion conexion = null;
+
+    public Conexion getConexion() {
+        return conexion;
+    }
+
+    public void setConexion(Conexion conexion) {
+        this.conexion = conexion;
+    }
+       
     private CmEnviosGlosaRemoto getCmReintentoGlosaRemoto() throws Exception {
         return (CmEnviosGlosaRemoto) RemotoEJB.getEJBRemoto(("CmEnviosGlosasServicio"), CmEnviosGlosaRemoto.class.getName());
     }
@@ -167,11 +179,10 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
             CmSincronizacionEncabezado cmSincronizacionEncabezado = null;
             CmSincronizacionDetalle cmSincronizacionDetalle = null;
             List<CmSincronizacionDetalle> listSincronizacionDetalle = new ArrayList<>();
-            Url url = new Url();
-
+           
             cmRadicado.setEstado_radicado(false);
             cmRadicado.setRadicado(0); //@Alert Verificar como generar el consecutivo que se guarda.
-            url.auditoriaGuardar(cmRadicado);
+            setVariablesAuditoria(cmRadicado);
             int idCmRadicado = getCmRadicadoServicioRemoto().insertar(cmRadicado);
             BigDecimal valor_documento = BigDecimal.ZERO;
             BigDecimal valor_operacion = BigDecimal.ZERO;
@@ -188,7 +199,7 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
                     cmSincronizacionEncabezado.setRegimen(cmGlosaRespuesta.getCmFactura().getRegimen());
                     cmSincronizacionEncabezado.setFechaHoraDocumento(cmGlosaRespuesta.getCmFactura().getFechaRadicacion());
                     cmSincronizacionEncabezado.setFechaHoraProceso(cmGlosaRespuesta.getCmFactura().getFechaPrestacion());
-                    url.auditoriaGuardar(cmSincronizacionEncabezado);
+                    setVariablesAuditoria(cmSincronizacionEncabezado);
                     valor_documento = BigDecimal.ZERO;
 
                     for (CmGlosaRespuestaDetalle cmGlosaRespuestaDetalle : cmGlosaRespuesta.getListaGlosaRespuestaDetalle()) {
@@ -205,7 +216,7 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
                                 valor_operacion = cmGlosaRespuestaDetalle.getValorPagadoEps().multiply(cmConceptoContable.getPorcentaje()).divide(BigDecimal.valueOf(100D));
                                 valor_documento = valor_documento.add(valor_operacion);
                                 cmSincronizacionDetalle.setValorOperacion(valor_operacion);
-                                url.auditoriaGuardar(cmSincronizacionDetalle);
+                                setVariablesAuditoria(cmSincronizacionDetalle);
                                 listSincronizacionDetalle.add(cmSincronizacionDetalle);
                             }
                         }
@@ -224,9 +235,7 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
                         getCmSincronizacionDetalleRemoto().insertar(cmSincronizacionDetalle1);
                     }
                 }
-                //List<Integer> listIdCmRadicadicados = new ArrayList<>();
-                //listIdCmRadicadicados.add(idCmRadicado);
-                //getNotificacionFacturaServicio().consumoServicioNotificacionFactura(listIdCmRadicadicados);
+
                 List<SincronizacionNotificacionFactura> listSincornizacionNotificacion = new ArrayList<>();
                 SincronizacionNotificacionFactura sincronizacionNotificacion = new SincronizacionNotificacionFactura();    
                 sincronizacionNotificacion.setRadicadoId(idCmRadicado);
@@ -271,4 +280,29 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
             bean.addError(e.getMessage());
         }
     }
+     
+     private void setVariablesAuditoria( Auditoria objAuditoria){
+         
+         Url url = null;
+         try {
+             url = new Url();
+         } catch (Exception e) {}
+
+         try {
+             if (url != null) {
+                 url.auditoriaGuardar(objAuditoria);
+             } else {
+                 if (getConexion() != null) {
+                     objAuditoria.setUsuarioCrea(getConexion().getUsuario().getUsuarioNombre());
+                     objAuditoria.setTerminalCrea(getConexion().getIp());
+                     objAuditoria.setFechaHoraCrea(new Date());
+                 } else {
+                     Logger.getLogger("Error en setVariablesAuditoria " + CmEnviosGlosasServicioImpl.class.getName()).
+                             log(Level.SEVERE, null, new Exception("Error al obtener objeto URL u Objeto Conexion"));
+                 }
+             }    
+         } catch (Exception ex) {
+             Logger.getLogger(CmEnviosGlosasServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+         }
+     }
 }
