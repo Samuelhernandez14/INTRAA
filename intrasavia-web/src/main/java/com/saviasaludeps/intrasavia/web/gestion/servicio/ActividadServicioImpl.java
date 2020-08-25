@@ -216,7 +216,6 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             //GENERAL --> Solo las personas de mi área
             //ADICIONAL 1 --> Todas las personas
             HashMap<Integer, Persona> hashPersonas = new HashMap();
-            HashMap<Integer, Persona> hashPersonasUsuario = new HashMap();
             List<Persona> listaPersonas;
             if (bean.isAccionAdicional1()) {
                 listaPersonas = getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
