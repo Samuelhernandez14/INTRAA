@@ -1209,7 +1209,7 @@
                         <p:panel id="pActividades" header="Actividades" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:toolbar>
                                 <f:facet name="left" >
-                                    <p:commandButton title="Registrar Tiempo" actionListener="#{tareaBean.adicionarActividad(0)}" icon="ui-icon-document" immediate="true"/>
+                                    <p:commandButton title="Registrar Tiempo" actionListener="#{tareaBean.adicionarActividad(0)}" icon="ui-icon-clock" immediate="true"/>
                                     <p:commandButton title="Comentario" actionListener="#{tareaBean.adicionarActividad(1)}" icon="ui-icon-document" immediate="true"/>
                                 </f:facet>
                                 <f:facet name="right">
@@ -1219,6 +1219,9 @@
                             <p:dataTable id="tablaActividades" var="actividad" value="#{tareaBean.listaActividades}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron regsitros">
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{actividad.persona.nombreCompleto}" title="#{actividad.persona.usuarioCrea}"/>
+                                </p:column>
+                                <p:column headerText="Tipo">
+                                    <h:outputText value="#{actividad.tipoStr}"/>
                                 </p:column>
                                 <p:column headerText="Descripción">
                                     <h:outputText value="#{actividad.descripcion}"/>
