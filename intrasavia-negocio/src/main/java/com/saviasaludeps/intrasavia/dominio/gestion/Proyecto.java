@@ -105,6 +105,11 @@ public class Proyecto extends Auditoria {
     public boolean isTipoGenerico() {
         return tipoGenerico;
     }
+    
+    public String getTipoGenericoStr() {
+        return (tipoGenerico)?"SI":"NO";
+    }
+
 
     public void setTipoGenerico(boolean tipoGenerico) {
         this.tipoGenerico = tipoGenerico;
