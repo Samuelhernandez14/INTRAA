@@ -272,15 +272,9 @@ public class ActividadBean extends Url {
         if (tareaId != null) {
             getObjeto().setTarea(getHashTareas().get(Integer.parseInt(tareaId)));
         }
-        Persona persona = getPersonaUsuario(getConexion().getUsuario().getId());
-        getObjeto().setPersona(persona);
-        if (persona != null) {
-            RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
-            RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
-        } else {
-            this.addError("Para realizar la operación debe estar registrado en tabla persona");
-        }
+        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
+        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
         procesoFinal();
     }
 
@@ -297,12 +291,12 @@ public class ActividadBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
         getActividadServicio().Accion(this);
-        if (getObjeto().getTarea() != null) {
+        /*if (getObjeto().getTarea() != null) {
             getObjeto().setTarea(getHashTareas().get(getObjeto().getTarea().getId()));
         }
         if (getObjeto().getPersona() != null) {
             getObjeto().setPersona(getHashPersonas().get(getObjeto().getPersona().getId()));
-        }
+        }*/
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
@@ -318,8 +312,9 @@ public class ActividadBean extends Url {
         procesoFinal();
     }
 
-    public void borrar(int _id) {
+    public void borrar(int _id, int tipo) {
         getObjeto().setId(_id);
+        getObjeto().setTipo(tipo);
         super.setAccion(ACCION_BORRAR);
         getActividadServicio().Accion(this);
         procesoFinal();
@@ -328,7 +323,7 @@ public class ActividadBean extends Url {
     public void cargarTareas() {
         List<Tarea> lista = new ArrayList();
         if (getObjeto().getProyecto() != null)  {
-            for (Tarea tar : listaTareas) {
+            for (Tarea tar : this.listaTareas) {
 //                if (Objects.equals(tar.getProyecto().getId(), getObjeto().getProyecto().getId())
 //                        && Objects.equals(tar.getPersona().getUsuario().getId(), getConexion().getUsuario().getId())) {
                 if (Objects.equals(tar.getProyecto().getId(), getObjeto().getProyecto().getId())) {

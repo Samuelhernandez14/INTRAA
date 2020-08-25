@@ -23,7 +23,6 @@ public class FechaContratoServicioImpl extends AccionesBO implements FechaContra
 
     private static final int BASE_DATOS_SQL = 4;
     private static final String MENSAJE_ERROR = "error";
-    private BaseDatos baseDatosSqlServer = null;
 
     private FechaContratoRemoto getFechaContratoRemoto() throws Exception {
         return (FechaContratoRemoto) RemotoEJB.getEJBRemotoExterno("FechaContratoServicio", FechaContratoRemoto.class.getName());
@@ -33,24 +32,14 @@ public class FechaContratoServicioImpl extends AccionesBO implements FechaContra
         return (BaseDatosRemoto) RemotoEJB.getEJBRemoto("BaseDatosServicio", BaseDatosRemoto.class.getName());
     }
 
-    public BaseDatos getBaseDatosSqlServer() {
-        if (baseDatosSqlServer == null) {
-            try {
-                baseDatosSqlServer = getBaseDatosRemoto().consultar(BASE_DATOS_SQL);
-            } catch (Exception ex) {
-                Logger.getLogger(TecnologiaServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
-            }
-        }
-        return baseDatosSqlServer;
-    }
-
     @Override
     public void Accion(FechaContratoBean bean) {
         if (super.ValidarSesion(bean)) {
             switch (bean.getAccion()) {
                 case Url.ACCION_EDITAR:
                     try {
-                        String mensaje = getFechaContratoRemoto().editar(bean.getObjeto(), getBaseDatosSqlServer());
+                        BaseDatos baseDatos = getBaseDatosRemoto().consultar(BASE_DATOS_SQL);
+                        String mensaje = getFechaContratoRemoto().editar(bean.getObjeto(), baseDatos);
 
                         if (mensaje.contains(MENSAJE_ERROR)) {                            
                             bean.addError(mensaje);
@@ -58,7 +47,8 @@ public class FechaContratoServicioImpl extends AccionesBO implements FechaContra
                             bean.addMensaje(mensaje);
                         }
                     } catch (Exception ex) {
-                        Logger.getLogger(TecnologiaServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+                        bean.addError("Error al momento de realizar el guardado.");
+                        bean.crearLog(ex.getMessage());
                     }
                     break;
 

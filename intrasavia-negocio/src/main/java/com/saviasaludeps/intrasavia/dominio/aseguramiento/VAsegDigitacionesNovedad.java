@@ -22,7 +22,9 @@ public class VAsegDigitacionesNovedad extends Auditoria {
     private String primerNombre;
     private String segundoNombre;
     private Date fechaNacimiento;
-    private String divipolaMunicipioAfiliacion;
+    // 2020-08-24 jyperez INC 280 cambios Reportes
+    private String codigoDepartamentoAfiliacion;
+    private String codigoMunicipioAfiliacion;
     private String descripcionMunicipioAfiliacion;
     private int radicadoNovedad;
     private BigInteger codigoNovedad;
@@ -93,14 +95,6 @@ public class VAsegDigitacionesNovedad extends Auditoria {
 
     public void setFechaNacimiento(Date fechaNacimiento) {
         this.fechaNacimiento = fechaNacimiento;
-    }
-
-    public String getDivipolaMunicipioAfiliacion() {
-        return divipolaMunicipioAfiliacion;
-    }
-
-    public void setDivipolaMunicipioAfiliacion(String divipolaMunicipioAfiliacion) {
-        this.divipolaMunicipioAfiliacion = divipolaMunicipioAfiliacion;
     }
 
     public String getDescripcionMunicipioAfiliacion() {
@@ -198,7 +192,8 @@ public class VAsegDigitacionesNovedad extends Auditoria {
         primerNombre + "," +
         segundoNombre + "," +
         fechaNacimiento + "," +
-        divipolaMunicipioAfiliacion + "," +
+        codigoDepartamentoAfiliacion + "," +
+        codigoMunicipioAfiliacion + "," +
         descripcionMunicipioAfiliacion + "," +
         radicadoNovedad + "," +
         codigoNovedad + "," +
@@ -208,5 +203,39 @@ public class VAsegDigitacionesNovedad extends Auditoria {
         valorAnterior + "," +
         usuarioDigita + "," +
         fechaDigitacion + "\n";
+    }
+    
+    public static String getEncabezado() {
+        return "id_novedad,contrato_afiliado,primer_apellido,segundo_apellido,primer_nombre,segundo_nombre,fecha_nacimiento,codigo_departamento_afiliacion,codigo_municipio_afiliacion,"
+                + "descripcion_municipio_afiliacion,radicado_novedad,"
+                            + "codigo_novedad,descripcion_novedad,fecha_novedad,valor_nuevo,valor_anterior,usuario_digita,fecha_digitacion\n";
+    }
+
+    /**
+     * @return the codigoDepartamentoAfiliacion
+     */
+    public String getCodigoDepartamentoAfiliacion() {
+        return codigoDepartamentoAfiliacion;
+    }
+
+    /**
+     * @param codigoDepartamentoAfiliacion the codigoDepartamentoAfiliacion to set
+     */
+    public void setCodigoDepartamentoAfiliacion(String codigoDepartamentoAfiliacion) {
+        this.codigoDepartamentoAfiliacion = codigoDepartamentoAfiliacion;
+    }
+
+    /**
+     * @return the codigoMunicipioAfiliacion
+     */
+    public String getCodigoMunicipioAfiliacion() {
+        return codigoMunicipioAfiliacion;
+    }
+
+    /**
+     * @param codigoMunicipioAfiliacion the codigoMunicipioAfiliacion to set
+     */
+    public void setCodigoMunicipioAfiliacion(String codigoMunicipioAfiliacion) {
+        this.codigoMunicipioAfiliacion = codigoMunicipioAfiliacion;
     }
 }

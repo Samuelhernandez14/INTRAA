@@ -47,15 +47,20 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "VAsegTraslados.findBySegundoNombre", query = "SELECT v FROM VAsegTraslados v WHERE v.segundoNombre = :segundoNombre"),
     @NamedQuery(name = "VAsegTraslados.findByFechaNacimiento", query = "SELECT v FROM VAsegTraslados v WHERE v.fechaNacimiento = :fechaNacimiento"),
     @NamedQuery(name = "VAsegTraslados.findByGenero", query = "SELECT v FROM VAsegTraslados v WHERE v.genero = :genero"),
-    @NamedQuery(name = "VAsegTraslados.findByDepartamentoAfiliacion", query = "SELECT v FROM VAsegTraslados v WHERE v.departamentoAfiliacion = :departamentoAfiliacion"),
-    @NamedQuery(name = "VAsegTraslados.findByMunicipioAfiliacion", query = "SELECT v FROM VAsegTraslados v WHERE v.municipioAfiliacion = :municipioAfiliacion"),
+    @NamedQuery(name = "VAsegTraslados.findByCodigoDepartamentoAfiliacion", query = "SELECT v FROM VAsegTraslados v WHERE v.codigoDepartamentoAfiliacion = :codigoDepartamentoAfiliacion"),
+    @NamedQuery(name = "VAsegTraslados.findByCodigoMunicipioAfiliacion", query = "SELECT v FROM VAsegTraslados v WHERE v.codigoMunicipioAfiliacion = :codigoMunicipioAfiliacion"),
     @NamedQuery(name = "VAsegTraslados.findByZona", query = "SELECT v FROM VAsegTraslados v WHERE v.zona = :zona"),
     @NamedQuery(name = "VAsegTraslados.findByFechaAfiliacionEps", query = "SELECT v FROM VAsegTraslados v WHERE v.fechaAfiliacionEps = :fechaAfiliacionEps"),
     @NamedQuery(name = "VAsegTraslados.findByCodigoGrupoPoblacional", query = "SELECT v FROM VAsegTraslados v WHERE v.codigoGrupoPoblacional = :codigoGrupoPoblacional"),
     @NamedQuery(name = "VAsegTraslados.findByNivelSisben", query = "SELECT v FROM VAsegTraslados v WHERE v.nivelSisben = :nivelSisben"),
     @NamedQuery(name = "VAsegTraslados.findByTipoTraslado", query = "SELECT v FROM VAsegTraslados v WHERE v.tipoTraslado = :tipoTraslado"),
     @NamedQuery(name = "VAsegTraslados.findByEstadoAfiliado", query = "SELECT v FROM VAsegTraslados v WHERE v.estadoAfiliado = :estadoAfiliado"),
-    @NamedQuery(name = "VAsegTraslados.findByFechaHoraCrea", query = "SELECT v FROM VAsegTraslados v WHERE v.fechaHoraCrea = :fechaHoraCrea")})
+    @NamedQuery(name = "VAsegTraslados.findByFechaHoraCrea", query = "SELECT v FROM VAsegTraslados v WHERE v.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "VAsegTraslados.findByUsuarioCrea", query = "SELECT v FROM VAsegTraslados v WHERE v.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "VAsegTraslados.findByContratoAfiliado", query = "SELECT v FROM VAsegTraslados v WHERE v.contratoAfiliado = :contratoAfiliado"),
+    @NamedQuery(name = "VAsegTraslados.findByOrigenAfiliado", query = "SELECT v FROM VAsegTraslados v WHERE v.origenAfiliado = :origenAfiliado"),
+    @NamedQuery(name = "VAsegTraslados.findByEpsAnterior", query = "SELECT v FROM VAsegTraslados v WHERE v.epsAnterior = :epsAnterior"),
+    @NamedQuery(name = "VAsegTraslados.findByCodigoEpsAnterior", query = "SELECT v FROM VAsegTraslados v WHERE v.codigoEpsAnterior = :codigoEpsAnterior")})
 public class VAsegTraslados implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -140,11 +145,11 @@ public class VAsegTraslados implements Serializable {
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 2)
-    @Column(name = "departamento_afiliacion")
-    private String departamentoAfiliacion;
+    @Column(name = "codigo_departamento_afiliacion")
+    private String codigoDepartamentoAfiliacion;
     @Size(max = 5)
-    @Column(name = "municipio_afiliacion")
-    private String municipioAfiliacion;
+    @Column(name = "codigo_municipio_afiliacion")
+    private String codigoMunicipioAfiliacion;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 8)
@@ -176,6 +181,25 @@ public class VAsegTraslados implements Serializable {
     @Column(name = "fecha_hora_crea")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraCrea;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 64)
+    @Column(name = "usuario_crea")
+    private String usuarioCrea;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 45)
+    @Column(name = "contrato_afiliado")
+    private String contratoAfiliado;
+    @Size(max = 512)
+    @Column(name = "origen_afiliado")
+    private String origenAfiliado;
+    @Size(max = 512)
+    @Column(name = "eps_anterior")
+    private String epsAnterior;
+    @Size(max = 16)
+    @Column(name = "codigo_eps_anterior")
+    private String codigoEpsAnterior;
 
     public VAsegTraslados() {
     }
@@ -324,20 +348,20 @@ public class VAsegTraslados implements Serializable {
         this.genero = genero;
     }
 
-    public String getDepartamentoAfiliacion() {
-        return departamentoAfiliacion;
+    public String getCodigoDepartamentoAfiliacion() {
+        return codigoDepartamentoAfiliacion;
     }
 
-    public void setDepartamentoAfiliacion(String departamentoAfiliacion) {
-        this.departamentoAfiliacion = departamentoAfiliacion;
+    public void setCodigoDepartamentoAfiliacion(String codigoDepartamentoAfiliacion) {
+        this.codigoDepartamentoAfiliacion = codigoDepartamentoAfiliacion;
     }
 
-    public String getMunicipioAfiliacion() {
-        return municipioAfiliacion;
+    public String getCodigoMunicipioAfiliacion() {
+        return codigoMunicipioAfiliacion;
     }
 
-    public void setMunicipioAfiliacion(String municipioAfiliacion) {
-        this.municipioAfiliacion = municipioAfiliacion;
+    public void setCodigoMunicipioAfiliacion(String codigoMunicipioAfiliacion) {
+        this.codigoMunicipioAfiliacion = codigoMunicipioAfiliacion;
     }
 
     public String getZona() {
@@ -394,6 +418,46 @@ public class VAsegTraslados implements Serializable {
 
     public void setFechaHoraCrea(Date fechaHoraCrea) {
         this.fechaHoraCrea = fechaHoraCrea;
+    }
+
+    public String getUsuarioCrea() {
+        return usuarioCrea;
+    }
+
+    public void setUsuarioCrea(String usuarioCrea) {
+        this.usuarioCrea = usuarioCrea;
+    }
+
+    public String getContratoAfiliado() {
+        return contratoAfiliado;
+    }
+
+    public void setContratoAfiliado(String contratoAfiliado) {
+        this.contratoAfiliado = contratoAfiliado;
+    }
+
+    public String getOrigenAfiliado() {
+        return origenAfiliado;
+    }
+
+    public void setOrigenAfiliado(String origenAfiliado) {
+        this.origenAfiliado = origenAfiliado;
+    }
+
+    public String getEpsAnterior() {
+        return epsAnterior;
+    }
+
+    public void setEpsAnterior(String epsAnterior) {
+        this.epsAnterior = epsAnterior;
+    }
+
+    public String getCodigoEpsAnterior() {
+        return codigoEpsAnterior;
+    }
+
+    public void setCodigoEpsAnterior(String codigoEpsAnterior) {
+        this.codigoEpsAnterior = codigoEpsAnterior;
     }
     
 }

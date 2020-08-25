@@ -25,7 +25,6 @@ public class VAsegCartillaDerechoDeber extends Auditoria {
     private String segundoNombre;
     private Date fechaNacimiento;
     private String municipioAfiliacion;
-    private String divipolaMunicipioAfiliacion;
     private String direccionResidencia;
     private String telefonoFijo;
     private String telefonoMovil;
@@ -33,6 +32,10 @@ public class VAsegCartillaDerechoDeber extends Auditoria {
     private String respuesta;
     private Date fechaHoraCrea;
     private String usuarioCrea;
+    // 2020-08-24 jyperez INC 280 cambios Reportes
+    private String contratoAfiliado;
+    private String codigoDepartamentoAfiliacion;
+    private String codigoMunicipioAfiliacion;
 
     public VAsegCartillaDerechoDeber() {
     }
@@ -117,14 +120,6 @@ public class VAsegCartillaDerechoDeber extends Auditoria {
         this.municipioAfiliacion = municipioAfiliacion;
     }
 
-    public String getDivipolaMunicipioAfiliacion() {
-        return divipolaMunicipioAfiliacion;
-    }
-
-    public void setDivipolaMunicipioAfiliacion(String divipolaMunicipioAfiliacion) {
-        this.divipolaMunicipioAfiliacion = divipolaMunicipioAfiliacion;
-    }
-
     public String getDireccionResidencia() {
         return direccionResidencia;
     }
@@ -193,14 +188,63 @@ public class VAsegCartillaDerechoDeber extends Auditoria {
         segundoNombre + "," +
         fechaNacimiento + "," +
         municipioAfiliacion + "," +
-        divipolaMunicipioAfiliacion + "," +
+        codigoDepartamentoAfiliacion + "," +
+        codigoMunicipioAfiliacion + "," +
         direccionResidencia + "," +
         telefonoFijo + "," +
         telefonoMovil + "," +
         pregunta + "," +
         respuesta + "," +
         fechaHoraCrea + "," +
-        usuarioCrea + "\n";
+        usuarioCrea + "," +
+        contratoAfiliado + "\n";
+    }
+    
+    public static String getEncabezado() {
+        return "id,consecutivo_pregunta,tipo_documento,numero_documento,primer_apellido,segundo_apellido,primer_nombre,segundo_nombre,fecha_nacimiento,municipio_afiliacion,"
+                + "codigo_departamento_afiliacion,codigo_municipio_afiliacion,direccion_residencia,telefono_fijo,telefono_movil,pregunta,respuesta,fecha_hora_crea,usuario_crea,contrato_afiliado\n";
+    }
+
+    /**
+     * @return the contratoAfiliado
+     */
+    public String getContratoAfiliado() {
+        return contratoAfiliado;
+    }
+
+    /**
+     * @param contratoAfiliado the contratoAfiliado to set
+     */
+    public void setContratoAfiliado(String contratoAfiliado) {
+        this.contratoAfiliado = contratoAfiliado;
+    }
+
+    /**
+     * @return the codigoDepartamentoAfiliacion
+     */
+    public String getCodigoDepartamentoAfiliacion() {
+        return codigoDepartamentoAfiliacion;
+    }
+
+    /**
+     * @param codigoDepartamentoAfiliacion the codigoDepartamentoAfiliacion to set
+     */
+    public void setCodigoDepartamentoAfiliacion(String codigoDepartamentoAfiliacion) {
+        this.codigoDepartamentoAfiliacion = codigoDepartamentoAfiliacion;
+    }
+
+    /**
+     * @return the codigoMunicipioAfiliacion
+     */
+    public String getCodigoMunicipioAfiliacion() {
+        return codigoMunicipioAfiliacion;
+    }
+
+    /**
+     * @param codigoMunicipioAfiliacion the codigoMunicipioAfiliacion to set
+     */
+    public void setCodigoMunicipioAfiliacion(String codigoMunicipioAfiliacion) {
+        this.codigoMunicipioAfiliacion = codigoMunicipioAfiliacion;
     }
     
 }
