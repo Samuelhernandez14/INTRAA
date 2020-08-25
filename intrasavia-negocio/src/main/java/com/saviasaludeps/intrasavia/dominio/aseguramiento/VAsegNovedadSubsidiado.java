@@ -37,9 +37,10 @@ public class VAsegNovedadSubsidiado extends Auditoria {
     private String contratoAfiliado;
     private String estadoAfiliacion;
     private String causaNovedad;
-    private int ad;
     private Date fechaHoraCrea;
     private String usuarioCrea;
+    // 2020-08-24 jyperez INC 280 cambios Reportes
+    private int codigoCausaNovedad;
     
     // campos adicionales
     private boolean novedadActualizada;
@@ -223,14 +224,6 @@ public class VAsegNovedadSubsidiado extends Auditoria {
         this.causaNovedad = causaNovedad;
     }
 
-    public int getAd() {
-        return ad;
-    }
-
-    public void setAd(int ad) {
-        this.ad = ad;
-    }
-
     public Date getFechaHoraCrea() {
         return fechaHoraCrea;
     }
@@ -286,9 +279,15 @@ public class VAsegNovedadSubsidiado extends Auditoria {
         contratoAfiliado + "," +
         estadoAfiliacion + "," +
         causaNovedad + "," +
-        ad + "," +
+        codigoCausaNovedad + "," +
         fechaHoraCrea + "," +
         usuarioCrea + "\n";
+    }
+    
+    public static String getEncabezado() {
+        return "id,codigo_eps,tipo_documento,numero_documento,primer_apellido,segundo_apellido,primer_nombre,segundo_nombre,fecha_nacimiento,"
+                            + "codigo_departamento,codigo_municipio,codigo_novedad,fecha_novedad,valor_1,valor_2,valor_3,valor_4,valor_5,valor_6,valor_7,contrato_afiliado,"
+                            + "estado_afiliacion,causa_novedad,codigo_causa_novedad,fecha_hora_crea,usuario_crea\n";
     }
 
     /**
@@ -303,6 +302,20 @@ public class VAsegNovedadSubsidiado extends Auditoria {
      */
     public void setId(int id) {
         this.id = id;
+    }
+
+    /**
+     * @return the codigoCausaNovedad
+     */
+    public int getCodigoCausaNovedad() {
+        return codigoCausaNovedad;
+    }
+
+    /**
+     * @param codigoCausaNovedad the codigoCausaNovedad to set
+     */
+    public void setCodigoCausaNovedad(int codigoCausaNovedad) {
+        this.codigoCausaNovedad = codigoCausaNovedad;
     }
     
 }

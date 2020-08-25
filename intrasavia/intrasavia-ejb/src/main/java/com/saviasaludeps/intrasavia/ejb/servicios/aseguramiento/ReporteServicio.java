@@ -296,9 +296,10 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
         int i = 0;
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         try {
+            // 2020-08-24 jyperez INC 280 cambios Reportes
             String strQuery = "FROM VAsegMaestroSubsidiado p "
-                    + "WHERE p.fechaHoraCrea >= '" + sdf.format(fechaInicio) + "' "
-                    + "AND p.fechaHoraCrea <= '" + sdf.format(fechaFin) + "' ";
+                    + "WHERE p.fechaAfiliacionEps >= '" + sdf.format(fechaInicio) + "' "
+                    + "AND p.fechaAfiliacionEps <= '" + sdf.format(fechaFin) + "' ";
             
             List<VAsegMaestroSubsidiado> list = getEntityManager().createQuery(strQuery).getResultList();
             for (VAsegMaestroSubsidiado reg : list) {
@@ -339,6 +340,8 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
         obj.setOrigenAfiliado(per.getOrigenAfiliado());
         // auditoria
         obj.setFechaHoraCrea(per.getFechaHoraCrea());
+        // 2020-08-24 jyperez INC 280 cambios Reportes
+        obj.setUsuarioCrea(per.getUsuarioCrea());
         //objetos
 
         return obj;
@@ -393,7 +396,8 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
         obj.setContratoAfiliado(reg.getContratoAfiliado());
         obj.setEstadoAfiliacion(reg.getEstadoAfiliacion());
         obj.setCausaNovedad(reg.getCausaNovedad());
-        obj.setAd(reg.getAd());
+        // 2020-08-24 jyperez INC 280 cambios Reportes
+        obj.setCodigoCausaNovedad(reg.getCodigoCausaNovedad());
         obj.setFechaHoraCrea(reg.getFechaHoraCrea());
         obj.setUsuarioCrea(reg.getUsuarioCrea());
         return obj;
@@ -405,9 +409,10 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
         int i = 0;
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         try {
+            // 2020-08-24 jyperez INC 280 cambios Reportes
             String strQuery = "FROM VAsegTraslados p "
-                    + "WHERE p.fechaHoraCrea >= '" + sdf.format(fechaInicio) + "' "
-                    + "AND p.fechaHoraCrea <= '" + sdf.format(fechaFin) + "' ";
+                    + "WHERE p.fechaAfiliacionEps >= '" + sdf.format(fechaInicio) + "' "
+                    + "AND p.fechaAfiliacionEps <= '" + sdf.format(fechaFin) + "' ";
             
             List<VAsegTraslados> list = getEntityManager().createQuery(strQuery).getResultList();
             for (VAsegTraslados reg : list) {
@@ -443,8 +448,9 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
         obj.setSegundoNombre(reg.getSegundoNombre());
         obj.setFechaNacimiento(reg.getFechaNacimiento());
         obj.setGenero(reg.getGenero());
-        obj.setDepartamentoAfiliacion(reg.getDepartamentoAfiliacion());
-        obj.setMunicipioAfiliacion(reg.getMunicipioAfiliacion());
+        // 2020-08-24 jyperez INC 280 cambios Reportes
+        obj.setCodigoDepartamentoAfiliacion(reg.getCodigoDepartamentoAfiliacion());
+        obj.setCodigoMunicipioAfiliacion(reg.getCodigoMunicipioAfiliacion());
         obj.setZona(reg.getZona());
         obj.setFechaAfiliacionEps(reg.getFechaAfiliacionEps());
         obj.setCodigoGrupoPoblacional(reg.getCodigoGrupoPoblacional());
@@ -452,6 +458,12 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
         obj.setTipoTraslado(reg.getTipoTraslado());
         obj.setEstadoAfiliado(reg.getEstadoAfiliado());
         obj.setFechaHoraCrea(reg.getFechaHoraCrea());
+        // 2020-08-24 jyperez INC 280 cambios Reportes
+        obj.setUsuarioCrea(reg.getUsuarioCrea());
+        obj.setContratoAfiliado(reg.getContratoAfiliado());
+        obj.setOrigenAfiliado(reg.getOrigenAfiliado());
+        obj.setEpsAnterior(reg.getEpsAnterior());
+        obj.setCodigoEpsAnterior(reg.getCodigoEpsAnterior());
         return obj;
     }
     
@@ -491,6 +503,9 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
         obj.setPrimerApellido(reg.getPrimerApellido());
         obj.setSegundoApellido(reg.getSegundoApellido());
         obj.setFechaNacimiento(reg.getFechaNacimiento());
+        // 2020-08-25 jyperez INC 280 cambios Reportes
+        obj.setCodigoDepartamentoAfiliacion(reg.getCodigoDepartamentoAfiliacion());
+        obj.setCodigoMunicipioAfiliacion(reg.getCodigoMunicipioAfiliacion());
         obj.setDepartamentoAfiliacion(reg.getDepartamentoAfiliacion());
         obj.setMunicipioAfiliacion(reg.getMunicipioAfiliacion());
         obj.setDireccionResidencia(reg.getDireccionResidencia());
@@ -501,14 +516,28 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
         obj.setCorreoElectronicoPortabilidad(reg.getCorreoElectronicoPortabilidad());
         obj.setGrupoPoblacional(reg.getGrupoPoblacional());
         obj.setEstadoPortabilidad(reg.getEstadoPortabilidad());
+        obj.setIpsPrimariaSede(reg.getIpsPrimariaSede());
+        // 2020-08-25 jyperez INC 280 cambios Reportes
+        obj.setCodigoDepartamentoPortabilidad(reg.getCodigoDepartamentoPortabilidad());
+        obj.setCodigoMunicipioPortabilidad(reg.getCodigoMunicipioPortabilidad());
+        obj.setDepartamentoPortabilidad(reg.getDepartamentoPortabilidad());
+        obj.setMunicipioPortabilidad(reg.getMunicipioPortabilidad());
+        obj.setCodigoHabilitacionIpsPortabilidad(reg.getCodigoHabilitacionIpsPortabilidad());
         obj.setIpsPortabilidad(reg.getIpsPortabilidad());
         obj.setFichaSisben(reg.getFichaSisben());
         obj.setDescMigracion(reg.getDescMigracion());
         obj.setPeriodoInicial(reg.getPeriodoInicial());
         obj.setPeriodoFinal(reg.getPeriodoFinal());
-        obj.setDuracion(reg.getDuracion());
+        // 2020-08-24 jyperez INC 280 cambios Reportes
+        obj.setDuracionPortabilidad(reg.getDuracionPortabilidad());
         obj.setUsuarioCrea(reg.getUsuarioCrea());
         obj.setObservacionAseguramiento(reg.getObservacionAseguramiento());
+        // 2020-08-24 jyperez INC 280 cambios Reportes
+        obj.setOrigenSolicitudPortabilidad(reg.getOrigenSolicitudPortabilidad());
+        obj.setCantidadProrrogas(reg.getCantidadProrrogas());
+        obj.setFechaProrroga(reg.getFechaProrroga());
+        obj.setMesesAdicionProrroga(reg.getMesesAdicionProrroga());
+        obj.setFechaCancelacion(reg.getFechaCancelacion());
         return obj;
     }
    
@@ -519,8 +548,8 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         try {
             String strQuery = "FROM VAsegDigitacionNovedad p "
-                    + "WHERE p.fechaDigitacion >= '" + sdf.format(fechaInicio) + "' "
-                    + "AND p.fechaDigitacion <= '" + sdf.format(fechaFin) + "' ";
+                    + "WHERE p.fechaDigitracion >= '" + sdf.format(fechaInicio) + "' "
+                    + "AND p.fechaDigitracion <= '" + sdf.format(fechaFin) + "' ";
             
             List<VAsegDigitacionNovedad> list = getEntityManager().createQuery(strQuery).getResultList();
             for (VAsegDigitacionNovedad reg : list) {
@@ -545,7 +574,9 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
         obj.setPrimerNombre(reg.getPrimerNombre());
         obj.setSegundoNombre(reg.getSegundoNombre());
         obj.setFechaNacimiento(reg.getFechaNacimiento());
-        obj.setDivipolaMunicipioAfiliacion(reg.getDivipolaMunicipioAfiliacion());
+        // 2020-08-24 jyperez INC 280 cambios Reportes
+        obj.setCodigoDepartamentoAfiliacion(reg.getCodigoDepartamentoAfiliacion());
+        obj.setCodigoMunicipioAfiliacion(reg.getCodigoMunicipioAfiliacion());
         obj.setDescripcionMunicipioAfiliacion(reg.getDescripcionMunicipioAfiliacion());
         obj.setRadicadoNovedad(reg.getRadicadoNovedad());
         obj.setCodigoNovedad(reg.getCodigoNovedad());
@@ -554,7 +585,7 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
         obj.setValorNuevo(reg.getValorNuevo());
         obj.setValorAnterior(reg.getValorAnterior());
         obj.setUsuarioDigita(reg.getUsuarioDigita());
-        obj.setFechaDigitacion(reg.getFechaDigitacion());
+        obj.setFechaDigitacion(reg.getFechaDigitracion());
         return obj;
     }
 
@@ -594,7 +625,6 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
         obj.setSegundoNombre(reg.getSegundoNombre());
         obj.setFechaNacimiento(reg.getFechaNacimiento());
         obj.setMunicipioAfiliacion(reg.getMunicipioAfiliacion());
-        obj.setDivipolaMunicipioAfiliacion(reg.getDivipolaMunicipioAfiliacion());
         obj.setDireccionResidencia(reg.getDireccionResidencia());
         obj.setTelefonoFijo(reg.getTelefonoFijo());
         obj.setTelefonoMovil(reg.getTelefonoMovil());
@@ -602,6 +632,10 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
         obj.setRespuesta(reg.getRespuesta());
         obj.setFechaHoraCrea(reg.getFechaHoraCrea());
         obj.setUsuarioCrea(reg.getUsuarioCrea());
+        // 2020-08-24 jyperez INC 280 cambios Reportes
+        obj.setContratoAfiliado(reg.getContratoAfiliado());
+        obj.setCodigoDepartamentoAfiliacion(reg.getCodigoDepartamentoAfiliacion());
+        obj.setCodigoMunicipioAfiliacion(reg.getCodigoMunicipioAfiliacion());
         return obj;
     }
 

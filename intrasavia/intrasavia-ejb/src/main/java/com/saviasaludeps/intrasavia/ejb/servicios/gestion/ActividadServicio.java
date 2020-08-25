@@ -58,13 +58,16 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "proyecto.id":
-                            strQuery += "AND a.tareasId.proyectosId.id = " + (String) e.getValue() + " ";
+                            strQuery += "AND a.gpTareasId.gpAgrupadoresId.gpProyectosId.id = " + (String) e.getValue() + " ";
                             break;
                         case "tarea.id":
                             strQuery += "AND a.gpTareasId.id = " + e.getValue() + " ";
                             break;
                         case "persona.id":
                             strQuery += "AND a.personasId.id = " + e.getValue() + " ";
+                            break;
+                        case "tipo":
+                            strQuery += "AND a.tipo = " + e.getValue() + " ";
                             break;
                     }
                 }
@@ -116,13 +119,16 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "proyecto.id":
-                            strQuery += "AND a.tareasId.proyectosId.id = " + (String) e.getValue() + " ";
+                            strQuery += "AND a.gpTareasId.gpAgrupadoresId.gpProyectosId.id = " + (String) e.getValue() + " ";
                             break;
                         case "tarea.id":
                             strQuery += "AND a.gpTareasId.id = " + e.getValue() + " ";
                             break;
                         case "persona.id":
                             strQuery += "AND a.personasId.id = " + e.getValue() + " ";
+                            break;
+                        case "tipo":
+                            strQuery += "AND a.tipo = " + e.getValue() + " ";
                             break;
                     }
                 }

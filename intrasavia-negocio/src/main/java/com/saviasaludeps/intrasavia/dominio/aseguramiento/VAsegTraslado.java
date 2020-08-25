@@ -32,8 +32,9 @@ public class VAsegTraslado extends Auditoria {
     private String segundoNombre;
     private Date fechaNacimiento;
     private String genero;
-    private String departamentoAfiliacion;
-    private String municipioAfiliacion;
+    // 2020-08-24 jyperez INC 280 cambios Reportes
+    private String codigoDepartamentoAfiliacion;
+    private String codigoMunicipioAfiliacion;
     private String zona;
     private Date fechaAfiliacionEps;
     private String codigoGrupoPoblacional;
@@ -41,6 +42,12 @@ public class VAsegTraslado extends Auditoria {
     private String tipoTraslado;
     private String estadoAfiliado;
     private Date fechaHoraCrea;
+    // 2020-08-24 jyperez INC 280 cambios Reportes
+    private String usuarioCrea;
+    private String contratoAfiliado;
+    private String origenAfiliado;
+    private String epsAnterior;
+    private String codigoEpsAnterior;
     
     // campos adicionales
     private boolean novedadActualizada;
@@ -184,20 +191,20 @@ public class VAsegTraslado extends Auditoria {
         this.genero = genero;
     }
 
-    public String getDepartamentoAfiliacion() {
-        return departamentoAfiliacion;
+    public String getCodigoDepartamentoAfiliacion() {
+        return codigoDepartamentoAfiliacion;
     }
 
-    public void setDepartamentoAfiliacion(String departamentoAfiliacion) {
-        this.departamentoAfiliacion = departamentoAfiliacion;
+    public void setCodigoDepartamentoAfiliacion(String codigoDepartamentoAfiliacion) {
+        this.codigoDepartamentoAfiliacion = codigoDepartamentoAfiliacion;
     }
 
-    public String getMunicipioAfiliacion() {
-        return municipioAfiliacion;
+    public String getCodigoMunicipioAfiliacion() {
+        return codigoMunicipioAfiliacion;
     }
 
-    public void setMunicipioAfiliacion(String municipioAfiliacion) {
-        this.municipioAfiliacion = municipioAfiliacion;
+    public void setCodigoMunicipioAfiliacion(String codigoMunicipioAfiliacion) {
+        this.codigoMunicipioAfiliacion = codigoMunicipioAfiliacion;
     }
 
     public String getZona() {
@@ -290,15 +297,27 @@ public class VAsegTraslado extends Auditoria {
             segundoNombre + "," +
             fechaNacimiento + "," +
             genero + "," +
-            departamentoAfiliacion + "," +
-            municipioAfiliacion + "," +
+            codigoDepartamentoAfiliacion + "," +
+            codigoMunicipioAfiliacion + "," +
             zona + "," +
             fechaAfiliacionEps + "," +
             codigoGrupoPoblacional + "," +
             nivelSisben + "," +
             tipoTraslado + "," +
             estadoAfiliado + "," +
-            fechaHoraCrea + "\n";
+            fechaHoraCrea + "," +
+            usuarioCrea + "," +
+            contratoAfiliado + "," +
+            origenAfiliado + "," +
+            epsAnterior + "," +
+            codigoEpsAnterior + "\n";
+        
+    }
+    
+    public static String getEncabezado() {
+        return "id,codigo_entidad,tipo_documento_bdua,numero_documento_bdua,primer_apellido_bdua,segundo_apellido_bdua,primer_nombre_bdua,segundo_nombre_bdua,fecha_nacimiento_bdua,genero_bdua,tipo_documento,numero_documento,primer_apellido,segundo_apellido,"
+                            + "primer_nombre,segundo_nombre,fecha_nacimiento,genero,codigo_departamento_afiliacion,codigo_municipio_afiliacion,zona,fecha_afiliacion_eps,codigo_grupo_poblacional,nivel_sisben,"
+                            + "tipo_traslado,estado_afiliado,fecha_hora_crea.usuario_crea,contrato_afiliado,origen_afiliado,eps_anterior,codigo_eps_anterior\n";
     }
 
     /**
@@ -313,5 +332,75 @@ public class VAsegTraslado extends Auditoria {
      */
     public void setId(int id) {
         this.id = id;
+    }
+
+    /**
+     * @return the contratoAfiliado
+     */
+    public String getContratoAfiliado() {
+        return contratoAfiliado;
+    }
+
+    /**
+     * @param contratoAfiliado the contratoAfiliado to set
+     */
+    public void setContratoAfiliado(String contratoAfiliado) {
+        this.contratoAfiliado = contratoAfiliado;
+    }
+
+    /**
+     * @return the origenAfiliado
+     */
+    public String getOrigenAfiliado() {
+        return origenAfiliado;
+    }
+
+    /**
+     * @param origenAfiliado the origenAfiliado to set
+     */
+    public void setOrigenAfiliado(String origenAfiliado) {
+        this.origenAfiliado = origenAfiliado;
+    }
+
+    /**
+     * @return the epsAnterior
+     */
+    public String getEpsAnterior() {
+        return epsAnterior;
+    }
+
+    /**
+     * @param epsAnterior the epsAnterior to set
+     */
+    public void setEpsAnterior(String epsAnterior) {
+        this.epsAnterior = epsAnterior;
+    }
+
+    /**
+     * @return the codigoEpsAnterior
+     */
+    public String getCodigoEpsAnterior() {
+        return codigoEpsAnterior;
+    }
+
+    /**
+     * @param codigoEpsAnterior the codigoEpsAnterior to set
+     */
+    public void setCodigoEpsAnterior(String codigoEpsAnterior) {
+        this.codigoEpsAnterior = codigoEpsAnterior;
+    }
+
+    /**
+     * @return the usuarioCrea
+     */
+    public String getUsuarioCrea() {
+        return usuarioCrea;
+    }
+
+    /**
+     * @param usuarioCrea the usuarioCrea to set
+     */
+    public void setUsuarioCrea(String usuarioCrea) {
+        this.usuarioCrea = usuarioCrea;
     }
 }

@@ -289,10 +289,10 @@
                                         </p:inputText>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Avance"/>
+                                        <p:outputLabel value="Avance" for="tipoGenerico"/>
                                     </p:column>
                                     <p:column>
-                                        <p:outputLabel value="#{proyectoBean.objeto.avance}%" />
+                                        <p:selectBooleanButton id="tipoGenerico" value="#{proyectoBean.objeto.tipoGenerico}" onLabel="SI" offLabel="NO" style="width:60px" />
                                     </p:column>
                                 </p:row>
 

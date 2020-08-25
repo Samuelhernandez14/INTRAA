@@ -254,4 +254,9 @@ public class VAsegNovedad extends Auditoria {
         
         return mensaje;
     }
+    
+    public static String getEncabezado() {
+        return "id,tipo_documento,numero_documento,fecha_expedicion_documento,primer_apellido,segundo_apellido,primer_nombre,segundo_nombre,fecha_nacimiento,sexo,departamento_afiliacion,municipio_afiliacion,"
+                            + "estado_afiliacion,contrato_afiliado,zona,direccion_afiliado,telefono,celular,email,observacion,fecha_hora_notificacion\n";
+    }
 }

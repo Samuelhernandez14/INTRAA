@@ -41,6 +41,8 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "VAsegPortabilidades.findByPrimerApellido", query = "SELECT v FROM VAsegPortabilidades v WHERE v.primerApellido = :primerApellido"),
     @NamedQuery(name = "VAsegPortabilidades.findBySegundoApellido", query = "SELECT v FROM VAsegPortabilidades v WHERE v.segundoApellido = :segundoApellido"),
     @NamedQuery(name = "VAsegPortabilidades.findByFechaNacimiento", query = "SELECT v FROM VAsegPortabilidades v WHERE v.fechaNacimiento = :fechaNacimiento"),
+    @NamedQuery(name = "VAsegPortabilidades.findByCodigoDepartamentoAfiliacion", query = "SELECT v FROM VAsegPortabilidades v WHERE v.codigoDepartamentoAfiliacion = :codigoDepartamentoAfiliacion"),
+    @NamedQuery(name = "VAsegPortabilidades.findByCodigoMunicipioAfiliacion", query = "SELECT v FROM VAsegPortabilidades v WHERE v.codigoMunicipioAfiliacion = :codigoMunicipioAfiliacion"),
     @NamedQuery(name = "VAsegPortabilidades.findByDepartamentoAfiliacion", query = "SELECT v FROM VAsegPortabilidades v WHERE v.departamentoAfiliacion = :departamentoAfiliacion"),
     @NamedQuery(name = "VAsegPortabilidades.findByMunicipioAfiliacion", query = "SELECT v FROM VAsegPortabilidades v WHERE v.municipioAfiliacion = :municipioAfiliacion"),
     @NamedQuery(name = "VAsegPortabilidades.findByDireccionResidencia", query = "SELECT v FROM VAsegPortabilidades v WHERE v.direccionResidencia = :direccionResidencia"),
@@ -52,6 +54,8 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "VAsegPortabilidades.findByGrupoPoblacional", query = "SELECT v FROM VAsegPortabilidades v WHERE v.grupoPoblacional = :grupoPoblacional"),
     @NamedQuery(name = "VAsegPortabilidades.findByEstadoPortabilidad", query = "SELECT v FROM VAsegPortabilidades v WHERE v.estadoPortabilidad = :estadoPortabilidad"),
     @NamedQuery(name = "VAsegPortabilidades.findByIpsPrimariaSede", query = "SELECT v FROM VAsegPortabilidades v WHERE v.ipsPrimariaSede = :ipsPrimariaSede"),
+    @NamedQuery(name = "VAsegPortabilidades.findByCodigoDepartamentoPortabilidad", query = "SELECT v FROM VAsegPortabilidades v WHERE v.codigoDepartamentoPortabilidad = :codigoDepartamentoPortabilidad"),
+    @NamedQuery(name = "VAsegPortabilidades.findByCodigoMunicipioPortabilidad", query = "SELECT v FROM VAsegPortabilidades v WHERE v.codigoMunicipioPortabilidad = :codigoMunicipioPortabilidad"),
     @NamedQuery(name = "VAsegPortabilidades.findByDepartamentoPortabilidad", query = "SELECT v FROM VAsegPortabilidades v WHERE v.departamentoPortabilidad = :departamentoPortabilidad"),
     @NamedQuery(name = "VAsegPortabilidades.findByMunicipioPortabilidad", query = "SELECT v FROM VAsegPortabilidades v WHERE v.municipioPortabilidad = :municipioPortabilidad"),
     @NamedQuery(name = "VAsegPortabilidades.findByCodigoHabilitacionIpsPortabilidad", query = "SELECT v FROM VAsegPortabilidades v WHERE v.codigoHabilitacionIpsPortabilidad = :codigoHabilitacionIpsPortabilidad"),
@@ -60,7 +64,12 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "VAsegPortabilidades.findByDescMigracion", query = "SELECT v FROM VAsegPortabilidades v WHERE v.descMigracion = :descMigracion"),
     @NamedQuery(name = "VAsegPortabilidades.findByPeriodoInicial", query = "SELECT v FROM VAsegPortabilidades v WHERE v.periodoInicial = :periodoInicial"),
     @NamedQuery(name = "VAsegPortabilidades.findByPeriodoFinal", query = "SELECT v FROM VAsegPortabilidades v WHERE v.periodoFinal = :periodoFinal"),
-    @NamedQuery(name = "VAsegPortabilidades.findByDuracion", query = "SELECT v FROM VAsegPortabilidades v WHERE v.duracion = :duracion"),
+    @NamedQuery(name = "VAsegPortabilidades.findByDuracionPortabilidad", query = "SELECT v FROM VAsegPortabilidades v WHERE v.duracionPortabilidad = :duracionPortabilidad"),
+    @NamedQuery(name = "VAsegPortabilidades.findByOrigenSolicitudPortabilidad", query = "SELECT v FROM VAsegPortabilidades v WHERE v.origenSolicitudPortabilidad = :origenSolicitudPortabilidad"),
+    @NamedQuery(name = "VAsegPortabilidades.findByCantidadProrrogas", query = "SELECT v FROM VAsegPortabilidades v WHERE v.cantidadProrrogas = :cantidadProrrogas"),
+    @NamedQuery(name = "VAsegPortabilidades.findByFechaProrroga", query = "SELECT v FROM VAsegPortabilidades v WHERE v.fechaProrroga = :fechaProrroga"),
+    @NamedQuery(name = "VAsegPortabilidades.findByMesesAdicionProrroga", query = "SELECT v FROM VAsegPortabilidades v WHERE v.mesesAdicionProrroga = :mesesAdicionProrroga"),
+    @NamedQuery(name = "VAsegPortabilidades.findByFechaCancelacion", query = "SELECT v FROM VAsegPortabilidades v WHERE v.fechaCancelacion = :fechaCancelacion"),
     @NamedQuery(name = "VAsegPortabilidades.findByUsuarioCrea", query = "SELECT v FROM VAsegPortabilidades v WHERE v.usuarioCrea = :usuarioCrea")})
 public class VAsegPortabilidades implements Serializable {
 
@@ -109,6 +118,12 @@ public class VAsegPortabilidades implements Serializable {
     @Column(name = "fecha_nacimiento")
     @Temporal(TemporalType.DATE)
     private Date fechaNacimiento;
+    @Size(max = 5)
+    @Column(name = "codigo_departamento_afiliacion")
+    private String codigoDepartamentoAfiliacion;
+    @Size(max = 5)
+    @Column(name = "codigo_municipio_afiliacion")
+    private String codigoMunicipioAfiliacion;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 16)
@@ -144,12 +159,18 @@ public class VAsegPortabilidades implements Serializable {
     private String grupoPoblacional;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 19)
+    @Size(min = 1, max = 39)
     @Column(name = "estado_portabilidad")
     private String estadoPortabilidad;
     @Size(max = 256)
     @Column(name = "ips_primaria_sede")
     private String ipsPrimariaSede;
+    @Size(max = 5)
+    @Column(name = "codigo_departamento_portabilidad")
+    private String codigoDepartamentoPortabilidad;
+    @Size(max = 5)
+    @Column(name = "codigo_municipio_portabilidad")
+    private String codigoMunicipioPortabilidad;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 16)
@@ -171,7 +192,7 @@ public class VAsegPortabilidades implements Serializable {
     private String fichaSisben;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 10)
+    @Size(min = 1, max = 39)
     @Column(name = "desc_migracion")
     private String descMigracion;
     @Basic(optional = false)
@@ -184,8 +205,23 @@ public class VAsegPortabilidades implements Serializable {
     @Column(name = "periodo_final")
     @Temporal(TemporalType.DATE)
     private Date periodoFinal;
-    @Column(name = "duracion")
-    private BigInteger duracion;
+    @Column(name = "duracion_portabilidad")
+    private BigInteger duracionPortabilidad;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 39)
+    @Column(name = "origen_solicitud_portabilidad")
+    private String origenSolicitudPortabilidad;
+    @Column(name = "cantidad_prorrogas")
+    private Integer cantidadProrrogas;
+    @Column(name = "fecha_prorroga")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaProrroga;
+    @Column(name = "meses_adicion_prorroga")
+    private Integer mesesAdicionProrroga;
+    @Column(name = "fecha_cancelacion")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaCancelacion;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 64)
@@ -279,6 +315,22 @@ public class VAsegPortabilidades implements Serializable {
         this.fechaNacimiento = fechaNacimiento;
     }
 
+    public String getCodigoDepartamentoAfiliacion() {
+        return codigoDepartamentoAfiliacion;
+    }
+
+    public void setCodigoDepartamentoAfiliacion(String codigoDepartamentoAfiliacion) {
+        this.codigoDepartamentoAfiliacion = codigoDepartamentoAfiliacion;
+    }
+
+    public String getCodigoMunicipioAfiliacion() {
+        return codigoMunicipioAfiliacion;
+    }
+
+    public void setCodigoMunicipioAfiliacion(String codigoMunicipioAfiliacion) {
+        this.codigoMunicipioAfiliacion = codigoMunicipioAfiliacion;
+    }
+
     public String getDepartamentoAfiliacion() {
         return departamentoAfiliacion;
     }
@@ -367,6 +419,22 @@ public class VAsegPortabilidades implements Serializable {
         this.ipsPrimariaSede = ipsPrimariaSede;
     }
 
+    public String getCodigoDepartamentoPortabilidad() {
+        return codigoDepartamentoPortabilidad;
+    }
+
+    public void setCodigoDepartamentoPortabilidad(String codigoDepartamentoPortabilidad) {
+        this.codigoDepartamentoPortabilidad = codigoDepartamentoPortabilidad;
+    }
+
+    public String getCodigoMunicipioPortabilidad() {
+        return codigoMunicipioPortabilidad;
+    }
+
+    public void setCodigoMunicipioPortabilidad(String codigoMunicipioPortabilidad) {
+        this.codigoMunicipioPortabilidad = codigoMunicipioPortabilidad;
+    }
+
     public String getDepartamentoPortabilidad() {
         return departamentoPortabilidad;
     }
@@ -431,12 +499,52 @@ public class VAsegPortabilidades implements Serializable {
         this.periodoFinal = periodoFinal;
     }
 
-    public BigInteger getDuracion() {
-        return duracion;
+    public BigInteger getDuracionPortabilidad() {
+        return duracionPortabilidad;
     }
 
-    public void setDuracion(BigInteger duracion) {
-        this.duracion = duracion;
+    public void setDuracionPortabilidad(BigInteger duracionPortabilidad) {
+        this.duracionPortabilidad = duracionPortabilidad;
+    }
+
+    public String getOrigenSolicitudPortabilidad() {
+        return origenSolicitudPortabilidad;
+    }
+
+    public void setOrigenSolicitudPortabilidad(String origenSolicitudPortabilidad) {
+        this.origenSolicitudPortabilidad = origenSolicitudPortabilidad;
+    }
+
+    public Integer getCantidadProrrogas() {
+        return cantidadProrrogas;
+    }
+
+    public void setCantidadProrrogas(Integer cantidadProrrogas) {
+        this.cantidadProrrogas = cantidadProrrogas;
+    }
+
+    public Date getFechaProrroga() {
+        return fechaProrroga;
+    }
+
+    public void setFechaProrroga(Date fechaProrroga) {
+        this.fechaProrroga = fechaProrroga;
+    }
+
+    public Integer getMesesAdicionProrroga() {
+        return mesesAdicionProrroga;
+    }
+
+    public void setMesesAdicionProrroga(Integer mesesAdicionProrroga) {
+        this.mesesAdicionProrroga = mesesAdicionProrroga;
+    }
+
+    public Date getFechaCancelacion() {
+        return fechaCancelacion;
+    }
+
+    public void setFechaCancelacion(Date fechaCancelacion) {
+        this.fechaCancelacion = fechaCancelacion;
     }
 
     public String getUsuarioCrea() {

@@ -20,6 +20,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import static java.lang.Integer.parseInt;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -29,6 +30,7 @@ import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import javax.faces.context.ExternalContext;
 import javax.faces.context.FacesContext;
+import javax.faces.event.ValueChangeEvent;
 import org.primefaces.context.RequestContext;
 import org.primefaces.event.FileUploadEvent;
 import org.primefaces.model.LazyDataModel;
@@ -61,6 +63,9 @@ public class TareaBean extends Url {
     private List<Actividad> listaActividades;
     private Adjunto adjunto;
     private List<Adjunto> listaAdjuntos;
+    private Boolean tipoActividadTiempo;
+    private Boolean estadoModificado;
+    private int estadoAnterior;
 
 //    private List<SelectItem> categoriasAgrupadores;
 //    private String seleccion;
@@ -511,7 +516,14 @@ public class TareaBean extends Url {
     /*----------------------
     ------ACTIVIDADES-------
     ------------------------*/
-    public void adicionarActividad() {
+    public void adicionarActividad(int id) {
+        //0 Registro de Tiempo
+        if (id==0) {
+            this.setTipoActividadTiempo(true);
+        } else {
+            this.setTipoActividadTiempo(false);
+        }
+
         actividad = new Actividad();
         RequestContext.getCurrentInstance().reset("frmCrearActividad");
         RequestContext.getCurrentInstance().update("frmCrearActividad");
@@ -556,5 +568,36 @@ public class TareaBean extends Url {
         }
         RequestContext.getCurrentInstance().update("frmEditar:tablaActividades");
     }
+
+    public Boolean getTipoActividadTiempo() {
+        return tipoActividadTiempo;
+    }
+
+    public void setTipoActividadTiempo(Boolean tipoActividadTiempo) {
+        this.tipoActividadTiempo = tipoActividadTiempo;
+    }
+
+    public Boolean getEstadoModificado() {
+        return estadoModificado;
+    }
+
+    public void setEstadoModificado(Boolean estadoModificado) {
+        this.estadoModificado = estadoModificado;
+    }
+
+    public int getEstadoAnterior() {
+        return estadoAnterior;
+    }
+
+    public void setEstadoAnterior(int estadoAnterior) {
+        this.estadoAnterior = estadoAnterior;
+    }
+    
+    
+    
+    public void estadoModificado(ValueChangeEvent event) {
+        this.estadoAnterior=parseInt(event.getOldValue().toString());
+        this.estadoModificado = true;
+    }    
 
 }
