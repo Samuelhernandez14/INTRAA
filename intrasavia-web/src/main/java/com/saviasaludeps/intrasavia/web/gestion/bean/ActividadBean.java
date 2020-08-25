@@ -327,7 +327,7 @@ public class ActividadBean extends Url {
 
     public void cargarTareas() {
         List<Tarea> lista = new ArrayList();
-        if (getObjeto().getProyecto() != null) {
+        if (getObjeto().getProyecto() != null)  {
             for (Tarea tar : listaTareas) {
 //                if (Objects.equals(tar.getProyecto().getId(), getObjeto().getProyecto().getId())
 //                        && Objects.equals(tar.getPersona().getUsuario().getId(), getConexion().getUsuario().getId())) {
