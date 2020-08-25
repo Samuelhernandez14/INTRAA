@@ -118,6 +118,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
     private void guardar(ActividadBean bean) {
         try {
             bean.auditoriaGuardar(bean.getObjeto());
+            bean.getObjeto().setTipo(0);
             getActividadRemoto().insertar(bean.getObjeto());
             bean.addMensaje("Se creo un registro de manera exitosa");
         } catch (Exception e) {
@@ -193,6 +194,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
 
             List<Tarea> listaTareas = getTareaRemoto().consultarTodas(null, bean.getParamConsulta().getUsuarioId());
             bean.setListaTareasFiltro(listaTareas);
+            bean.setListaTareas(listaTareas);
 
             //CARGAR PERSONAS
             HashMap<Integer, Persona> hashPersonasUsuario = new HashMap();
