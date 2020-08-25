@@ -162,11 +162,6 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
 
     private void editar(TareaBean bean) {
         try {
-            bean = validar(bean);
-            if (!bean.getErrores().isEmpty()) {
-                return;
-            }
-            
             Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
             //Actividades
             List<Actividad> listaActividades = getActividadRemoto().consultarTodas(
@@ -228,6 +223,10 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
 
     private void modificar(TareaBean bean) {
         try {
+            bean = validar(bean);
+            if (!bean.getErrores().isEmpty()) {
+                return;
+            }
             bean.auditoriaModificar(bean.getObjeto());
             getTareaRemoto().actualizar(bean.getObjeto());
             //ACTIVIDADES
