@@ -206,6 +206,9 @@ public class KanbanBean extends Url {
         dashboard.setModel(model);
         if (this.getRegistros() != null) {
             for (Tarea tarea : this.getRegistros()) {
+                if (tarea.getRecurrencia()!=0)
+                    continue;
+                
                 Panel panel = (Panel) application.createComponent(fc, "org.primefaces.component.Panel", "org.primefaces.component.PanelRenderer");
                 panel.setId("id" + tarea.getId().toString());
                 int longitudTitulo = (tarea.getNombre().length() < MAX_CHAR_TITULO) ? tarea.getNombre().length() : MAX_CHAR_TITULO;
