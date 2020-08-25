@@ -30,7 +30,7 @@
                         <p:commandButton rendered="#{actividadBean.accionCrear}" title="Crear" actionListener="#{actividadBean.crear()}" icon="ui-icon-document"/>
                         <h:commandLink class="ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only">
                         <p:commandButton icon="ui-icon-excel"/>
-                            <p:dataExporter type="xls" postProcessor="#{actividadBean.postProcessXLS}"
+                        <p:dataExporter type="xls" preProcessor="#{actividadBean.postProcessXLS}" postProcessor="#{actividadBean.postProcessXLS}"
                                             target="tablaRegistros" fileName="intrasavia-actividades" />
                         </h:commandLink>
                     </f:facet>
