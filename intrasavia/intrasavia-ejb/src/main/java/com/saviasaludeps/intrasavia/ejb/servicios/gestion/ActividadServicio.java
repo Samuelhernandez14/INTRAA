@@ -66,6 +66,9 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
                         case "persona.id":
                             strQuery += "AND a.personasId.id = " + e.getValue() + " ";
                             break;
+                        case "tipo":
+                            strQuery += "AND a.tipo = " + e.getValue() + " ";
+                            break;
                     }
                 }
             }
@@ -123,6 +126,9 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
                             break;
                         case "persona.id":
                             strQuery += "AND a.personasId.id = " + e.getValue() + " ";
+                            break;
+                        case "tipo":
+                            strQuery += "AND a.tipo = " + e.getValue() + " ";
                             break;
                     }
                 }

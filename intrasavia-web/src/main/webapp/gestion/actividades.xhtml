@@ -46,12 +46,24 @@
 
                     <p:column headerText="Proyecto" filterBy="#{obj.proyecto.id}"  >
                         <f:facet name="filter">
-                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" id="tarea" style="width: 88%;" >
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" id="proyecto" style="width: 88%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{actividadBean.listaProyectosFiltro}" var="tarea" itemValue="#{proyecto.id}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
+                                <f:selectItems value="#{actividadBean.listaProyectosFiltro}" var="proyecto" itemValue="#{proyecto.id}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{obj.proyecto.nombre}" title="#{obj.proyecto.descripcion}"/>
+                    </p:column>
+                    <p:column headerText="Tipo" filterBy="#{obj.tipo}"  >
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="Tiempo" itemValue="0" />
+                                <f:selectItem itemLabel="Reasignación" itemValue="1" />
+                                <f:selectItem itemLabel="Comentario" itemValue="2" />
+                                <f:selectItem itemLabel="Cambio de estado" itemValue="3" />
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.tipoStr}" title="#{obj.tipo}"/>
                     </p:column>
                     <p:column headerText="Tarea" filterBy="#{obj.tarea.id}"  >
                         <f:facet name="filter">

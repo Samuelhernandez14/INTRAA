@@ -45,6 +45,7 @@ public class ActividadBean extends Url {
     private LazyDataModel<Actividad> lazyActividad;
 
     private List<Proyecto> listaProyectos;
+    private List<Proyecto> listaProyectosFiltro;
     private HashMap<Integer, Proyecto> hashProyectos;
     private List<Tarea> listaTareas;
     private List<Tarea> listaTareasFiltro;
@@ -149,6 +150,16 @@ public class ActividadBean extends Url {
     public void setListaProyectos(List<Proyecto> listaProyectos) {
         this.listaProyectos = listaProyectos;
     }
+
+    public List<Proyecto> getListaProyectosFiltro() {
+        return listaProyectosFiltro;
+    }
+
+    public void setListaProyectosFiltro(List<Proyecto> listaProyectosFiltro) {
+        this.listaProyectosFiltro = listaProyectosFiltro;
+    }
+    
+    
 
     public HashMap<Integer, Proyecto> getHashProyectos() {
         return hashProyectos;

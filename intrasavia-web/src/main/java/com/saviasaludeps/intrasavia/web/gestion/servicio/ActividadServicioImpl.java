@@ -189,6 +189,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             }
             bean.setListaProyectos(listaProyectos);
             bean.setHashProyectos(hashProyectos);
+            bean.setListaProyectosFiltro(listaProyectos);
 
             List<Tarea> listaTareas = getTareaRemoto().consultarTodas(null, bean.getParamConsulta().getUsuarioId());
             bean.setListaTareasFiltro(listaTareas);
