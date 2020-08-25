@@ -272,15 +272,9 @@ public class ActividadBean extends Url {
         if (tareaId != null) {
             getObjeto().setTarea(getHashTareas().get(Integer.parseInt(tareaId)));
         }
-        Persona persona = getPersonaUsuario(getConexion().getUsuario().getId());
-        getObjeto().setPersona(persona);
-        if (persona != null) {
-            RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
-            RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
-        } else {
-            this.addError("Para realizar la operación debe estar registrado en tabla persona");
-        }
+        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
+        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
+        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
         procesoFinal();
     }
 

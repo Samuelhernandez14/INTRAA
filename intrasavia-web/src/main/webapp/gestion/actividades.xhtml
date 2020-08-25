@@ -202,7 +202,7 @@
                                 <p:outputLabel value="Tarea" for="agrupadorTarea"/>
                             </p:column>
                         <p:column colspan="3">
-                            <p:selectOneMenu id="agrupadorTarea" style="width: 88%;" value="#{actividadBean.objeto.tarea}" converter="tareaConverterActividad" >
+                            <p:selectOneMenu id="agrupadorTarea" style="width: 50%;" value="#{actividadBean.objeto.tarea}" converter="tareaConverterActividad">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{actividadBean.listaTareasCrear}" var="tarea" itemValue="#{tarea}" itemLabel="#{tarea.nombre}" itemDescription="#{tarea.descripcion}"/>
                             </p:selectOneMenu>
