@@ -220,10 +220,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
     //Cambio de estado de columna solamente
     private void modificar(KanbanBean bean) {
         try {
-            bean=validar(bean);
-            if (!bean.getErrores().isEmpty())
-                return;
-            
+
             int estado = bean.getObjeto().getEstado();
             bean.setObjeto(getTareaRemoto().consultar(bean.getObjeto().getId()));
             bean.getObjeto().setEstado(estado);
@@ -285,7 +282,9 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                 if (actividadNuevo.getIdInsertar() != null && actividadNuevo.getIdInsertar() != 0) {
                     //Insertar
                     actividadNuevo.setProyecto(new Proyecto(bean.getObjeto().getId()));
+                    actividadNuevo.setTarea(new Tarea(bean.getObjeto().getId()));
                     bean.auditoriaGuardar(actividadNuevo);
+                    actividadNuevo.setTarea(tarea);
                     getActividadRemoto().insertar(actividadNuevo);
                 }
             }

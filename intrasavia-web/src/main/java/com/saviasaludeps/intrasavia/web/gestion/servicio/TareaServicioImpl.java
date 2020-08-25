@@ -242,6 +242,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 if (actividadNuevo.getIdInsertar() != null && actividadNuevo.getIdInsertar() != 0) {
                     //Insertar
                     actividadNuevo.setProyecto(new Proyecto(bean.getObjeto().getId()));
+                    actividadNuevo.setTarea(new Tarea(bean.getObjeto().getId()));
                     bean.auditoriaGuardar(actividadNuevo);
                     if (actividadNuevo.getFechaHora()==null)
                         actividadNuevo.setFechaHora(new Date());
