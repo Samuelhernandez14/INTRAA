@@ -32,8 +32,6 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import org.apache.poi.util.IOUtils;
 
 /**
@@ -261,6 +259,20 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                     }
                 }
             }
+            //Agregar actividad por cambio de estado
+            if (bean.getEstadoModificado())
+            {
+                String descripcionActividad = "estado -> " + bean.getEstadoAnterior() + " estado -> " + Integer.toString(bean.getObjeto().getEstado()); 
+                Actividad actividad = new Actividad();
+                actividad.setFechaHora(new Date());
+                actividad.setTarea(new Tarea(bean.getObjeto().getId()));
+                actividad.setPersona(new Persona(bean.getConexion().getUsuario().getId()));
+                actividad.setTipo(3);
+                actividad.setDescripcion(descripcionActividad);
+                bean.auditoriaGuardar(actividad);
+                getActividadRemoto().insertar(actividad);
+            }     
+                
             //ADJUNTOS
             List<Adjunto> adjuntosOriginales = bean.getObjeto().getListaAdjuntos();
             List<Adjunto> adjuntosNuevos = bean.getListaAdjuntos();
@@ -380,6 +392,19 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                     }
                 }
             }
+            //Agregar actividad por cambio de estado
+            if (bean.getEstadoModificado())
+            {
+                String descripcionActividad = "estado -> " + bean.getEstadoAnterior() + " estado -> " + Integer.toString(bean.getObjeto().getEstado()); 
+                Actividad actividad = new Actividad();
+                actividad.setFechaHora(new Date());
+                actividad.setTarea(new Tarea(bean.getObjeto().getId()));
+                actividad.setPersona(new Persona(bean.getConexion().getUsuario().getId()));
+                actividad.setTipo(3);
+                actividad.setDescripcion(descripcionActividad);
+                bean.auditoriaGuardar(actividad);
+                getActividadRemoto().insertar(actividad);
+            }    
             //ADJUNTOS
             List<Adjunto> adjuntosOriginales = bean.getObjeto().getListaAdjuntos();
             List<Adjunto> adjuntosNuevos = bean.getListaAdjuntos();
