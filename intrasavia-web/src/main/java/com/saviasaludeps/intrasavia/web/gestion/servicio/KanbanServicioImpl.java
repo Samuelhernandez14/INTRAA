@@ -217,6 +217,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
         }
     }
 
+    //Cambio de estado de columna solamente
     private void modificar(KanbanBean bean) {
         try {
             bean=validar(bean);
@@ -272,6 +273,10 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             bean.auditoriaModificar(bean.getObjeto());
             getTareaRemoto().actualizar(bean.getObjeto());
             bean.addMensaje("Se actualizó un registro de manera exitosa");
+            //ACTUALIZAR AVANCE DEL PROYECTO
+            Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
+            if (tarea.getAvance()!=bean.getObjeto().getAvance()) 
+                getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
             //ACTIVIDADES
             List<Actividad> actividadesOriginales = bean.getObjeto().getListaActividades();
             List<Actividad> actividadesNuevos = bean.getListaActividades();
@@ -314,6 +319,21 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                         bean.addMensaje(e.getMessage());
                     }
                 }
+            }
+            //Agregar actividad por cambio de estado
+            if (bean.getEstadoModificado()!=null){
+                if (bean.getEstadoModificado())
+                {
+                    String descripcionActividad = "estado -> " + bean.getEstadoAnterior() + " estado -> " + Integer.toString(bean.getObjeto().getEstado()); 
+                    Actividad actividad = new Actividad();
+                    actividad.setFechaHora(new Date());
+                    actividad.setTarea(new Tarea(bean.getObjeto().getId()));
+                    actividad.setPersona(new Persona(bean.getConexion().getUsuario().getId()));
+                    actividad.setTipo(3);
+                    actividad.setDescripcion(descripcionActividad);
+                    bean.auditoriaGuardar(actividad);
+                    getActividadRemoto().insertar(actividad);
+                }    
             }
             //ADJUNTOS
             List<Adjunto> adjuntosOriginales = bean.getObjeto().getListaAdjuntos();
