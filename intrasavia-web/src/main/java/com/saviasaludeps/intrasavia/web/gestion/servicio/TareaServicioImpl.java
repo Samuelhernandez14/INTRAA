@@ -252,10 +252,14 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                     }
                 }
                 if (borrar) {
-                    try {
-                        getAgrupadorRemoto().eliminar(actividadOriginal.getId());
-                    } catch (Exception e) {
-                        bean.addMensaje(e.getMessage());
+                    if (actividadOriginal.getTipo() == Actividad.TIPO_ESTADO || actividadOriginal.getTipo() == Actividad.TIPO_REASIGNACION ) {
+                        bean.addMensaje("No se eliminaron las actividades de cambio de estado o reasignación");
+                    } else {
+                        try {
+                            getAgrupadorRemoto().eliminar(actividadOriginal.getId());
+                        } catch (Exception e) {
+                            bean.addMensaje(e.getMessage());
+                        }
                     }
                 }
             }

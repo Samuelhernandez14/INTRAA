@@ -373,7 +373,8 @@ public class ActividadBean extends Url {
         HSSFSheet sheet = wb.getSheetAt(0);
         CellStyle style = wb.createCellStyle();
         style.setFillBackgroundColor(IndexedColors.AQUA.getIndex());
- 
+        
+        //Prevenir exportar filas que no sean de tiempos
         for (Row row : sheet) {
             for (Cell cell : row) {
                 cell.setCellValue(cell.getStringCellValue().toUpperCase());
