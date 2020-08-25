@@ -143,12 +143,6 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
     private void editar(ProyectoBean bean) {
         try {
             Proyecto proyecto = getProyectoRemoto().consultar(bean.getObjeto().getId());
-            if (proyecto.getEstado() == Proyecto.ESTADO_FINALIZADO) {
-                int tareasPendientes = getTareaRemoto().validarPendientes(proyecto.getId());
-                if(tareasPendientes > 0){
-                    throw new Exception("No puede finalizar este proyecto debido a que aun tiene " + tareasPendientes + " tareas pendientes");
-                }
-            }
             List<Agrupador> agrupadoresOriginales = new ArrayList();
             List<Agrupador> agrupadoresNuevos = new ArrayList();
             for (Agrupador agrupador : getAgrupadorRemoto().consultarTodos(proyecto.getId(), null)) {
@@ -182,6 +176,12 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
 
     private void modificar(ProyectoBean bean) {
         try {
+            if (bean.getObjeto().getEstado() == Proyecto.ESTADO_FINALIZADO) {
+                int tareasPendientes = getTareaRemoto().validarPendientes(bean.getObjeto().getId());
+                if(tareasPendientes > 0){
+                    throw new Exception("No puede finalizar este proyecto debido a que aun tiene " + tareasPendientes + " tareas pendientes");
+                }
+            }
             bean.auditoriaModificar(bean.getObjeto());
             getProyectoRemoto().actualizar(bean.getObjeto());
             bean.addMensaje("Se actualizó un registro de manera exitosa");

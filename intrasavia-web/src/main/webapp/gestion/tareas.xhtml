@@ -1272,7 +1272,8 @@
                                     <p:outputLabel value="Fecha" for="fechaHora" />
                                 </p:column>
                                 <p:column>
-                                    <p:calendar id="fechaHora" label="Fecha" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.actividad.fechaHora}" size="7" maxlength="10" required="true" requiredMessage="Fecha : Este campo es obligatorio.">
+                                    <p:calendar id="fechaHora" label="Fecha" navigator="true" pattern="yyyy-MM-dd"
+                                                rendered="#{tareaBean.tipoActividadTiempo}" value="#{tareaBean.actividad.fechaHora}" size="7" maxlength="10" required="true" requiredMessage="Fecha : Este campo es obligatorio.">
                                     </p:calendar>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">

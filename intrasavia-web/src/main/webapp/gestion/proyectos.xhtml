@@ -53,14 +53,15 @@
                         <h:outputText value="#{obj.persona.nombreCompleto}" title="#{obj.persona.documento}"/>
                     </p:column>
 
-                    <p:column headerText="Avance" style="width: 50px;text-align: center;">
+                    <p:column headerText="Avance" >
                         <h:outputText title="#{obj.avance}%" value="#{obj.avance}%"/>
                     </p:column>
 
-                    <p:column headerText="Estado" style="width: 50px;text-align: center;" filterBy="#{obj.estado}">
+                    <p:column headerText="Estado" filterBy="#{obj.estado}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
                                 <f:selectItem itemLabel=" --" itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="Pendiente" itemValue="0" />
                                 <f:selectItem itemLabel="En proceso" itemValue="1"/>
                                 <f:selectItem itemLabel="Suspendido" itemValue="2"/>
                                 <f:selectItem itemLabel="Finalizado" itemValue="3"/>
@@ -70,13 +71,13 @@
                         <h:outputText title="#{obj.estadoStr}" value="#{obj.estadoStr}"/>
                     </p:column>
 
-                    <p:column headerText="Inicio" sortBy="#{obj.fechaInicio}" style="width: 70px;text-align: center;">
+                    <p:column headerText="Inicio" sortBy="#{obj.fechaInicio}">
                         <h:outputText value="#{obj.fechaInicio}" title="#{obj.fechaInicio} - #{obj.fechaInicioReal}">
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                         </h:outputText>
                     </p:column>
 
-                    <p:column headerText="Fin" sortBy="#{obj.fechaFin}" style="width: 70px;text-align: center;">
+                    <p:column headerText="Fin" sortBy="#{obj.fechaFin}">
                         <h:outputText value="#{obj.fechaFin}" title="#{obj.fechaFin} - #{obj.fechaFinReal}">
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                         </h:outputText>
@@ -108,21 +109,6 @@
 
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Proveedor"/>
-                                    </p:column>
-                                    <p:column>
-                                        <p:outputLabel value="#{proyectoBean.objeto.proveedor.nombreComercial}" title="#{proyectoBean.objeto.proveedor.razonSocial}" />
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Contrato"/>
-                                    </p:column>
-                                    <p:column>
-                                        <p:outputLabel value="#{proyectoBean.objeto.contrato.numero} - #{proyectoBean.objeto.contrato.tipoContrato}" title="#{proyectoBean.objeto.contrato.objeto}" />
-                                    </p:column>
-                                </p:row>
-
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Area"/>
                                     </p:column>
                                     <p:column>
@@ -142,6 +128,21 @@
                                     </p:column>
                                     <p:column>
                                         <p:outputLabel value="#{proyectoBean.objeto.nombre}" />
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Estado" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{proyectoBean.objeto.estadoStr}" />
+                                    </p:column>
+                                </p:row>
+
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Genérico" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{proyectoBean.objeto.tipoGenericoStr}" />
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Avance" />
@@ -237,26 +238,6 @@
                     <h:form id="frmCrear">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;">
                             <p:panelGrid id="panelProyecto" style="width:100%;margin:10px 0px;">
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Proveedor" for="proveedor"/>
-                                    </p:column>
-                                    <p:column>
-                                        <p:selectOneMenu id="proveedor" label="Proveedor" value="#{proyectoBean.objeto.proveedor}" converter="proveedorConverterProyecto" effect="fold" editable="fase" style="width:400px;">  
-                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                            <f:selectItems value="#{proyectoBean.listaProveedores}" var="proveedor" itemValue="#{proveedor}" itemLabel="#{proveedor.nombreComercial}" itemDescription="#{proveedor.razonSocial}"/>
-                                        </p:selectOneMenu>
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Contrato" for="contrato"/>
-                                    </p:column>
-                                    <p:column>
-                                        <p:selectOneMenu id="contrato" label="Contrato" value="#{proyectoBean.objeto.contrato}" converter="contratoConverterProyecto" effect="fold" editable="true" style="width:400px;">  
-                                            <f:selectItem itemLabel=" -- NINGUNO -- " itemValue="#{null}" noSelectionOption="true"/>
-                                            <f:selectItems value="#{proyectoBean.listaContratos}" var="contrato" itemValue="#{contrato}" itemLabel="#{contrato.numero} - #{contrato.tipoContrato}" itemDescription="#{contrato.objeto}"/>
-                                        </p:selectOneMenu>
-                                    </p:column>
-                                </p:row>
 
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
@@ -288,10 +269,28 @@
                                         </p:inputText>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Avance" for="tipoGenerico"/>
+                                        <p:outputLabel value="Estado" for="estado"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:selectOneRadio id="estado" label="Estado" value="#{proyectoBean.objeto.estado}" required="true">
+                                            <f:selectItem itemLabel="Pendiente" itemValue="0" />
+                                            <f:selectItem itemLabel="En Proceso" itemValue="1" />
+                                        </p:selectOneRadio>
+                                    </p:column>
+                                </p:row>
+                                
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Genérico" for="tipoGenerico"/>
                                     </p:column>
                                     <p:column>
                                         <p:selectBooleanButton id="tipoGenerico" value="#{proyectoBean.objeto.tipoGenerico}" onLabel="SI" offLabel="NO" style="width:60px" />
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Avance" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{proyectoBean.objeto.avance}%" />
                                     </p:column>
                                 </p:row>
 
@@ -369,26 +368,6 @@
                     <h:form id="frmEditar">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;">
                             <p:panelGrid id="panelProyecto" style="width:100%;margin:10px 0px;">
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Proveedor" for="proveedor"/>
-                                    </p:column>
-                                    <p:column>
-                                        <p:selectOneMenu id="proveedor" label="Proveedor" value="#{proyectoBean.objeto.proveedor}" converter="proveedorConverterProyecto" effect="fold" editable="fase" style="width:400px;">  
-                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                            <f:selectItems value="#{proyectoBean.listaProveedores}" var="proveedor" itemValue="#{proveedor}" itemLabel="#{proveedor.nombreComercial}" itemDescription="#{proveedor.razonSocial}"/>
-                                        </p:selectOneMenu>
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Contrato" for="contrato"/>
-                                    </p:column>
-                                    <p:column>
-                                        <p:selectOneMenu id="contrato" label="Contrato" value="#{proyectoBean.objeto.contrato}" converter="contratoConverterProyecto" effect="fold" editable="true" style="width:400px;">  
-                                            <f:selectItem itemLabel=" -- NINGUNO -- " itemValue="#{null}" noSelectionOption="true"/>
-                                            <f:selectItems value="#{proyectoBean.listaContratos}" var="contrato" itemValue="#{contrato}" itemLabel="#{contrato.numero} - #{contrato.tipoContrato}" itemDescription="#{contrato.objeto}"/>
-                                        </p:selectOneMenu>
-                                    </p:column>
-                                </p:row>
 
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
@@ -420,7 +399,28 @@
                                         </p:inputText>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Avance"/>
+                                        <p:outputLabel value="Estado" for="estado"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:selectOneRadio id="estado" label="Estado" value="#{proyectoBean.objeto.estado}" required="true">
+                                            <f:selectItem itemLabel="Pendiente" itemValue="0" />
+                                            <f:selectItem itemLabel="En Proceso" itemValue="1" />
+                                            <f:selectItem itemLabel="Suspendido" itemValue="2" />
+                                            <f:selectItem itemLabel="Finalizado" itemValue="3" />
+                                            <f:selectItem itemLabel="Anulado" itemValue="4" />
+                                        </p:selectOneRadio>
+                                    </p:column>
+                                </p:row>
+                                
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Genérico"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{proyectoBean.objeto.tipoGenericoStr}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Avance" />
                                     </p:column>
                                     <p:column>
                                         <p:outputLabel value="#{proyectoBean.objeto.avance}%" />
@@ -455,20 +455,23 @@
 
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Inicio Real" for="fechaInicioReal"/>
+                                        <p:outputLabel value="Fecha Inicio Real" />
                                     </p:column>
                                     <p:column>
-                                        <p:calendar id="fechaInicioReal" label="Fecha Inicio Real" navigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaInicioReal}" size="7" maxlength="10">
-                                        </p:calendar>
+                                        <p:outputLabel value="#{proyectoBean.objeto.fechaInicioReal}" >
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                        </p:outputLabel>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Fin Real" for="fechaFinReal"/>
+                                        <p:outputLabel value="Fecha Fin Real" />
                                     </p:column>
                                     <p:column>
-                                        <p:calendar id="fechaFinReal" label="Fecha Fin Real" navigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaFinReal}" size="7" maxlength="10">
-                                        </p:calendar>
+                                        <p:outputLabel value="#{proyectoBean.objeto.fechaFinReal}" >
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                        </p:outputLabel>
                                     </p:column>
                                 </p:row>
+                                
                             </p:panelGrid>
                         </p:panel>
 

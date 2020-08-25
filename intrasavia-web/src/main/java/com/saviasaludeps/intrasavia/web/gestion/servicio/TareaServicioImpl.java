@@ -231,8 +231,8 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             bean.auditoriaModificar(bean.getObjeto());
             getTareaRemoto().actualizar(bean.getObjeto());
             //ACTUALIZAR AVANCE DEL PROYECTO
-            Proyecto proyecto = getProyectoRemoto().consultar(bean.getObjeto().getProyecto().getId());
-            if (proyecto.getAvance()!=bean.getObjeto().getAvance()) 
+            Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
+            if (tarea.getAvance()!=bean.getObjeto().getAvance()) 
                 getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
             //ACTIVIDADES
             List<Actividad> actividadesOriginales = bean.getObjeto().getListaActividades();
@@ -242,7 +242,10 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 if (actividadNuevo.getIdInsertar() != null && actividadNuevo.getIdInsertar() != 0) {
                     //Insertar
                     actividadNuevo.setProyecto(new Proyecto(bean.getObjeto().getId()));
+                    actividadNuevo.setTarea(new Tarea(bean.getObjeto().getId()));
                     bean.auditoriaGuardar(actividadNuevo);
+                    if (actividadNuevo.getFechaHora()==null)
+                        actividadNuevo.setFechaHora(new Date());
                     getActividadRemoto().insertar(actividadNuevo);
                 }
             }
@@ -353,13 +356,13 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             bean.auditoriaModificar(bean.getObjeto());
             getTareaRemoto().actualizar(bean.getObjeto());
             bean.addMensaje("Se actualizó un registro de manera exitosa");
+            //ACTUALIZAR AVANCE DEL PROYECTO
+            Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
+            if (tarea.getAvance()!=bean.getObjeto().getAvance()) 
+                getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
             //ACTIVIDADES
             List<Actividad> actividadesOriginales = bean.getObjeto().getListaActividades();
             List<Actividad> actividadesNuevos = bean.getListaActividades();
-            //ACTUALIZAR AVANCE DEL PROYECTO
-            Proyecto proyecto = getProyectoRemoto().consultar(bean.getObjeto().getProyecto().getId());
-            if (proyecto.getAvance()!=bean.getObjeto().getAvance()) 
-                getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
             //INSERTAR NUEVOS
             for (Actividad actividadNuevo : actividadesNuevos) {
                 if (actividadNuevo.getIdInsertar() != null && actividadNuevo.getIdInsertar() != 0) {
@@ -367,6 +370,8 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                     actividadNuevo.setTarea(new Tarea(bean.getObjeto().getId()));
                     actividadNuevo.setProyecto(new Proyecto(bean.getObjeto().getId()));
                     bean.auditoriaGuardar(actividadNuevo);
+                    if (actividadNuevo.getFechaHora()==null)
+                        actividadNuevo.setFechaHora(new Date());
                     getActividadRemoto().insertar(actividadNuevo);
                 }
             }
