@@ -13,7 +13,7 @@ import java.util.List;
  *
  * @author rpalacios
  */
-public class CmConciliacion extends Auditoria {
+public class CmConciliacion extends Auditoria implements Cloneable{
 
  
     private Integer id;
@@ -37,6 +37,18 @@ public class CmConciliacion extends Auditoria {
     private String representanteIps;
     
     public CmConciliacion() {
+    }
+   
+    @Override
+    public Object clone()throws CloneNotSupportedException{  
+        CmConciliacion clone;
+           try {
+              clone = (CmConciliacion)super.clone(); 
+           }
+           catch (CloneNotSupportedException e) {
+               throw new Error("Error al clonar objeto CmFactura");
+           }
+	 return clone;
     }
 
     public CmConciliacion(Integer id) {

@@ -237,7 +237,7 @@ public class NotificacionFacturaServicio {
     public NotificacionFactura castCmSincronizacionEncabezadoToNotificacionFactura(CmSincronizacionEncabezado encabezado, CmSincronizacionDetalle detalle) {
         DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
         NotificacionFactura notificaccionFactura = new NotificacionFactura();
-        notificaccionFactura.setConsecutivo(detalle.getConsecutivo());
+        notificaccionFactura.setConsecutivo(String.valueOf(encabezado.getId()));
         notificaccionFactura.setNITProveedor(encabezado.getProveedorNit());
         notificaccionFactura.setTipoDocumento("2");
         notificaccionFactura.setNumeroDocumento(encabezado.getNumeroDocumento());
