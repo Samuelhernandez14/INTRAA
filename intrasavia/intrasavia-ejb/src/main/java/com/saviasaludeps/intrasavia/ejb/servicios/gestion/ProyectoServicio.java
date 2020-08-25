@@ -459,6 +459,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
         obj.setFechaFinReal(per.getFechaFinReal());
         obj.setAvance(per.getAvance());
         obj.setCosto(per.getCosto().doubleValue());
+        obj.setEstado(per.getEstado());
         //Auditoría
         obj.setUsuarioCrea(per.getUsuarioCrea());
         obj.setTerminalCrea(per.getTerminalCrea());
