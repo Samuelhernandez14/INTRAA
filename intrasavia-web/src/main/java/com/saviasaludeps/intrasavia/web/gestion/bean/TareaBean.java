@@ -537,6 +537,11 @@ public class TareaBean extends Url {
                 idInsertar = activ.getIdInsertar() + 1;
             }
         }
+        if (this.tipoActividadTiempo==false)
+        {
+            actividad.setTipo(2);
+        }
+
         actividad.setIdInsertar(idInsertar);
         actividad.setPersona(getConexion().getPersona());
         auditoriaGuardar(actividad);
