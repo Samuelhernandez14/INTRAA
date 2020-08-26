@@ -62,11 +62,11 @@ public class ReporteCuentasMedicasServicioImpl extends AccionesBO implements Rep
             switch (bean.getObjeto().getTipoReporte()) {
                 case Reporte.REPORTE_MOTIVOS:
                     reporte = getReporteCuentasMedicasRemoto().generarReporteMotivos(bean.getParamConsulta());
-                    reporte.setNombreReporte("reporteMovitovos_"+postname+".txt");
+                    reporte.setNombreReporte("reporteMotivos_"+postname+".txt");
                     break;
                 case Reporte.REPORTE_EPS:
                     reporte = getReporteCuentasMedicasRemoto().generarReporteEPS(bean.getParamConsulta());
-                    reporte.setNombreReporte("reporteEps"+postname+".txt");
+                    reporte.setNombreReporte("reporteRespuestaDetalles_"+postname+".txt");
                     break;
                 default:
                     break;
