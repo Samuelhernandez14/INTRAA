@@ -397,7 +397,9 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
         obj.setEstadoAfiliacion(reg.getEstadoAfiliacion());
         obj.setCausaNovedad(reg.getCausaNovedad());
         // 2020-08-24 jyperez INC 280 cambios Reportes
-        obj.setCodigoCausaNovedad(reg.getCodigoCausaNovedad());
+        if (reg.getCodigoCausaNovedad() != null) {
+            obj.setCodigoCausaNovedad(reg.getCodigoCausaNovedad());
+        }
         obj.setFechaHoraCrea(reg.getFechaHoraCrea());
         obj.setUsuarioCrea(reg.getUsuarioCrea());
         return obj;
