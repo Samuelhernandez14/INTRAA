@@ -15,7 +15,7 @@ import java.util.Date;
 public class AsegRegistroNovedad extends Auditoria {
 
     private Integer id;
-    private String idAfiliado;
+    private int idAfiliado;
     private Date fechaNovedad;
     private String valorAnterior;
     private String valorNuevo;
@@ -34,7 +34,7 @@ public class AsegRegistroNovedad extends Auditoria {
         this.id = id;
     }
 
-    public AsegRegistroNovedad(Integer id, String idAfiliado, Date fechaNovedad, String maeEstadoNovedad, String usuarioCrea) {
+    public AsegRegistroNovedad(Integer id, int idAfiliado, Date fechaNovedad, String maeEstadoNovedad, String usuarioCrea) {
         this.id = id;
         this.idAfiliado = idAfiliado;
         this.fechaNovedad = fechaNovedad;
@@ -50,11 +50,11 @@ public class AsegRegistroNovedad extends Auditoria {
         this.id = id;
     }
 
-    public String getIdAfiliado() {
+    public int getIdAfiliado() {
         return idAfiliado;
     }
 
-    public void setIdAfiliado(String idAfiliado) {
+    public void setIdAfiliado(int idAfiliado) {
         this.idAfiliado = idAfiliado;
     }
 
