@@ -56,9 +56,8 @@ public class AsegRegistroNovedades implements Serializable {
     private Integer id;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 32)
     @Column(name = "id_afiliado")
-    private String idAfiliado;
+    private int idAfiliado;
     @Basic(optional = false)
     @NotNull
     @Column(name = "fecha_novedad")
@@ -123,7 +122,7 @@ public class AsegRegistroNovedades implements Serializable {
         this.id = id;
     }
 
-    public AsegRegistroNovedades(Integer id, String idAfiliado, Date fechaNovedad, String maeEstadoNovedad, String usuarioCrea) {
+    public AsegRegistroNovedades(Integer id, int idAfiliado, Date fechaNovedad, String maeEstadoNovedad, String usuarioCrea) {
         this.id = id;
         this.idAfiliado = idAfiliado;
         this.fechaNovedad = fechaNovedad;
@@ -139,11 +138,11 @@ public class AsegRegistroNovedades implements Serializable {
         this.id = id;
     }
 
-    public String getIdAfiliado() {
+    public int getIdAfiliado() {
         return idAfiliado;
     }
 
-    public void setIdAfiliado(String idAfiliado) {
+    public void setIdAfiliado(int idAfiliado) {
         this.idAfiliado = idAfiliado;
     }
 
