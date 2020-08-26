@@ -22,6 +22,7 @@ import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaR
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRespuestaDetalleRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRespuestaRemoto;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CargaMasivaConciliacionBean;
+import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.utilidades.CargaMasivaConciliacionHilo;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -491,11 +492,26 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                         : bean.getCmConciliacion().getObservacion();
                 cmConciliacion.setObservacion(observacionConciliacion);
 
-                String representanteEPS = bean.getCmConciliacion().getRepresentanteEps();
-                String representanteIPS = bean.getCmConciliacion().getRepresentanteIps();
 
                 int idConciliacion = getCmConciliacionRemoto().insertar(cmConciliacion);
-
+                
+                /**** Inicio nueva forma carga***/
+                CargaMasivaConciliacionBean copiaBean = (CargaMasivaConciliacionBean) bean.clone();
+                List<CmFactura> facuras = new ArrayList<>( bean.getFacturasEncontradas().size());
+                for (CmFactura facturasEncontrada : bean.getFacturasEncontradas()) {
+                    facuras.add((CmFactura) facturasEncontrada.clone());
+                }
+                copiaBean.setFacturasEncontradas(facuras);
+                copiaBean.setCmConciliacion((CmConciliacion) bean.getCmConciliacion().clone());
+                CargaMasivaConciliacionHilo cargaMasivaHilo = new CargaMasivaConciliacionHilo(copiaBean, idConciliacion, bean.getConexion());
+                cargaMasivaHilo.start();
+                /***** Fin nueva forma carga*****/
+               
+                /***** Inicio viaja forma carga*****/
+                /**
+                String representanteEPS = bean.getCmConciliacion().getRepresentanteEps();
+                String representanteIPS = bean.getCmConciliacion().getRepresentanteIps();
+                
                 for (CmFactura cmFactura : bean.getFacturasEncontradas()) {
 
                     if (cmFactura.getValorPendienteActual() != null
@@ -596,8 +612,10 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                 }
                 CmEnviosGlosasServicioImpl cmEnviosGlosasServicioImpl = new CmEnviosGlosasServicioImpl();
                 cmEnviosGlosasServicioImpl.crearRadicadoXConciliaciones(idConciliacion);
-
-                bean.addMensaje(" Se ha creado la respuesta conciliación de manera exitosa de id " + idConciliacion);
+                **/
+                /***** Fin vieja forma carga*****/
+                 
+                bean.addMensaje(" En este momento se realiza el proceso de conciliación de id " + idConciliacion);
                 ReporteConciliacion reporteConciliacion = new ReporteConciliacion();
                 reporteConciliacion.setId(idConciliacion);
                 bean.setReporteConciliacion(reporteConciliacion);

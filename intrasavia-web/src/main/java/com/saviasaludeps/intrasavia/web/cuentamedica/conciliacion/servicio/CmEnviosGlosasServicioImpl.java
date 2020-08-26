@@ -201,12 +201,12 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
                     cmSincronizacionEncabezado.setFechaHoraProceso(cmGlosaRespuesta.getCmFactura().getFechaPrestacion());
                     setVariablesAuditoria(cmSincronizacionEncabezado);
                     valor_documento = BigDecimal.ZERO;
-
+                    int estadoSincronizacion = CmSincronizacionEncabezado.ESTADO_SIN_VALORES_EPS;
                     for (CmGlosaRespuestaDetalle cmGlosaRespuestaDetalle : cmGlosaRespuesta.getListaGlosaRespuestaDetalle()) {
                        // si existe valor de detalle en eps se agrega a la sincronizacion.
                         if( cmGlosaRespuestaDetalle.getValorPagadoEps() != null && 
                            cmGlosaRespuestaDetalle.getValorPagadoEps().compareTo(new BigDecimal(BigInteger.ZERO)) > 0) {
-
+                           estadoSincronizacion = CmSincronizacionEncabezado.ESTADO_SIN_CONCEPTOS_CANTABLES;
                             for (CmConceptoContable cmConceptoContable : cmGlosaRespuestaDetalle.getCmDetalle().getCmConceptoContableList()) {
                                 cmSincronizacionDetalle = new CmSincronizacionDetalle();
                                 valor_operacion = BigDecimal.ZERO;
@@ -225,7 +225,7 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
                     cmSincronizacionEncabezado.setValorDocumento(valor_documento);
                     //el encabezado no tiene detalles a enviar
                     if (listSincronizacionDetalle.isEmpty()) {
-                        cmSincronizacionEncabezado.setEstado(1);
+                        cmSincronizacionEncabezado.setEstado(estadoSincronizacion);
                     }
                     
                     int idSincronizacionEncabezado = getCmSincronizacionEncabezadoRemoto().insertar(cmSincronizacionEncabezado);

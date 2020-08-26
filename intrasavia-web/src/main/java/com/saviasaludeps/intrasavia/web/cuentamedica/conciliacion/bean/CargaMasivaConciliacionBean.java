@@ -44,7 +44,7 @@ import org.primefaces.model.UploadedFile;
 
 @ManagedBean
 @ViewScoped
-public class CargaMasivaConciliacionBean extends Url {
+public class CargaMasivaConciliacionBean extends Url implements Cloneable{
 
     private CargaMasivaConciliacionServicioIface cargaMasivaConciliacionServicio;  
     public static final char ACCION_CARGAR_CONCILIACIONES = 'S';
@@ -75,6 +75,18 @@ public class CargaMasivaConciliacionBean extends Url {
             super.redireccionar("/intrasavia/home.faces");
         }
         super.setModulo(mod);
+    }
+    
+    @Override
+    public Object clone()throws CloneNotSupportedException{  
+        CargaMasivaConciliacionBean clone;
+           try {
+              clone = (CargaMasivaConciliacionBean)super.clone(); 
+           }
+           catch (CloneNotSupportedException e) {
+               throw new Error("Error al clonar CargaMasivaConciliacionBean");
+           }
+	 return clone;
     }
 
     @PostConstruct
@@ -314,13 +326,20 @@ public class CargaMasivaConciliacionBean extends Url {
     }
     
     public void cerrarVentanaConciliacionMasiva() {
-        actualizaBloqueoFacturas( false );
+       
+        //se libera las factuas en proceso siempre y cuendo no sea un proceso
+        //exitoso dado que el mismo proceso libera las facturas
+        if(getReporteConciliacion() == null){
+              actualizaBloqueoFacturas( false );
+        }
+   
         RequestContext.getCurrentInstance().execute("PF('tablaWidgetDetallesResponder').unselectAllRows();");
         getFacturasEncontradas().clear();
         this.getCmConciliacion().setValorFacturasPagadoEpsPrecalculado(null);
         this.getCmConciliacion().setValorFacturasAceptadoIpsPrecalculado(null);
         this.getCmConciliacion().setRepresentanteEps("");
         this.getCmConciliacion().setRepresentanteIps("");
+        this.getCmConciliacion().setObservacion("");
 
         getFacturasEncontradas().clear();
         if (super.getMensajes() != null && (super.getMensajes().size() > 0 || super.isError())) {
@@ -480,6 +499,8 @@ public class CargaMasivaConciliacionBean extends Url {
         conciliacion.setValorFacturasPagadoEpsPrecalculado(BigDecimal.ZERO);
         conciliacion.setRepresentanteEps("");
         conciliacion.setRepresentanteIps("");
+        conciliacion.setObservacion("");
+        setReporteConciliacion(null);
         
         for (CmFactura factura : getFacturasEncontradas()) {
             if (factura.getValorPendienteActual() != null
