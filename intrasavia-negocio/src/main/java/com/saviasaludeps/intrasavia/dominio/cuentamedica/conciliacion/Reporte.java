@@ -23,6 +23,8 @@ public class Reporte implements Serializable{
     private boolean reporteEps;
     private Date fechaInicioRadicacion;
     private Date fechaFinRadicacion;
+    private String nit;
+    private String ips;
     
     public Integer getTipoReporte() {
         return tipoReporte;
@@ -86,6 +88,22 @@ public class Reporte implements Serializable{
 
     public void setFechaFinRadicacion(Date fechaFinRadicacion) {
         this.fechaFinRadicacion = fechaFinRadicacion;
+    }
+
+    public String getNit() {
+        return nit;
+    }
+
+    public void setNit(String nit) {
+        this.nit = nit;
+    }
+
+    public String getIps() {
+        return ips;
+    }
+
+    public void setIps(String ips) {
+        this.ips = ips;
     }
 
     @Override
