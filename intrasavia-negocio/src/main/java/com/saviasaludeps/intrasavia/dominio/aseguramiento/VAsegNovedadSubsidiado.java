@@ -40,7 +40,7 @@ public class VAsegNovedadSubsidiado extends Auditoria {
     private Date fechaHoraCrea;
     private String usuarioCrea;
     // 2020-08-24 jyperez INC 280 cambios Reportes
-    private int codigoCausaNovedad;
+    private Integer codigoCausaNovedad;
     
     // campos adicionales
     private boolean novedadActualizada;
@@ -307,14 +307,14 @@ public class VAsegNovedadSubsidiado extends Auditoria {
     /**
      * @return the codigoCausaNovedad
      */
-    public int getCodigoCausaNovedad() {
+    public Integer getCodigoCausaNovedad() {
         return codigoCausaNovedad;
     }
 
     /**
      * @param codigoCausaNovedad the codigoCausaNovedad to set
      */
-    public void setCodigoCausaNovedad(int codigoCausaNovedad) {
+    public void setCodigoCausaNovedad(Integer codigoCausaNovedad) {
         this.codigoCausaNovedad = codigoCausaNovedad;
     }
     
