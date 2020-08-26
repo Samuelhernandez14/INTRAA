@@ -5,18 +5,15 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento;
 
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegMaNovedad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRadicadoNovedad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRegistroNovedad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegReporteNovedad;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegMaNovedades;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegRadicadoNovedades;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegRegistroNovedades;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegReporteNovedades;
-import static com.saviasaludeps.intrasavia.ejb.servicios.aseguramiento.AfiliadoServicio.castEntidadNegocioCorto;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.NovedadAfiliadoRemoto;
 import java.text.SimpleDateFormat;
