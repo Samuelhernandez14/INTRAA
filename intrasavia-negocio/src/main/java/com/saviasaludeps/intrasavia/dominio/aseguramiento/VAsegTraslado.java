@@ -317,7 +317,7 @@ public class VAsegTraslado extends Auditoria {
     public static String getEncabezado() {
         return "id,codigo_entidad,tipo_documento_bdua,numero_documento_bdua,primer_apellido_bdua,segundo_apellido_bdua,primer_nombre_bdua,segundo_nombre_bdua,fecha_nacimiento_bdua,genero_bdua,tipo_documento,numero_documento,primer_apellido,segundo_apellido,"
                             + "primer_nombre,segundo_nombre,fecha_nacimiento,genero,codigo_departamento_afiliacion,codigo_municipio_afiliacion,zona,fecha_afiliacion_eps,codigo_grupo_poblacional,nivel_sisben,"
-                            + "tipo_traslado,estado_afiliado,fecha_hora_crea.usuario_crea,contrato_afiliado,origen_afiliado,eps_anterior,codigo_eps_anterior\n";
+                            + "tipo_traslado,estado_afiliado,fecha_hora_crea,usuario_crea,contrato_afiliado,origen_afiliado,eps_anterior,codigo_eps_anterior\n";
     }
 
     /**
