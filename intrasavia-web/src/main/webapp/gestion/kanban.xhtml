@@ -487,6 +487,7 @@
 
                     </h:form>
                 </p:scrollPanel>
+                <p:ajax event="close" listener="#{kanbanBean.refrescar()}" oncomplete="remoteActualizarKanban()" />
             </p:dialog>
 
             <p:dialog header="Gestionar" widgetVar="dialogoGestionar" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
