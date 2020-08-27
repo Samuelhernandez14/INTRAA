@@ -117,7 +117,6 @@ public class KanbanBean extends Url {
                 case Url.ACCION_LISTAR:
                     break;
                 case Url.ACCION_ADICIONAL_2:
-                    construirKanban();
                     break;
                 default:
                     break;
