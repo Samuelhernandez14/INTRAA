@@ -87,6 +87,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
 
     private void listar(ActividadBean bean) {
         try {
+            bean.getParamConsulta().setParametroConsulta3(Actividad.TIPO_TIEMPOS);
             bean.getParamConsulta().setCantidadRegistros(getActividadRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistros(getActividadRemoto().consultarLista(bean.getParamConsulta()));
         } catch (Exception e) {
@@ -104,7 +105,9 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
 
     private void crear(ActividadBean bean) {
         try {
-            bean.setObjeto(new Actividad());
+            Actividad actividad = new Actividad();
+            actividad.setTipo(Actividad.TIPO_TIEMPOS);
+            bean.setObjeto(actividad);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -141,10 +144,6 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
 
     private void borrar(ActividadBean bean) {
         try {
-            if (bean.getObjeto().getTipo()== Actividad.TIPO_ESTADO || bean.getObjeto().getTipo() == Actividad.TIPO_REASIGNACION ) {
-                bean.addMensaje("Solo se pueden eliminar registros de tipo tiempo o comentarios");
-                return;
-            }
             bean.setObjeto(getActividadRemoto().eliminar(bean.getObjeto().getId()));
             bean.addMensaje("Se eliminó un registro de manera exitosa");
         } catch (Exception e) {
@@ -176,7 +175,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             Persona objPersona = bean.getConexion().getPersona();
             Area objArea = bean.getConexion().getArea();
             Area objAreaCargo = bean.getConexion().getAreaCargo();
-            
+
             //--------------------------------------
             //CARGAR PROYECTOS
             HashMap<Integer, Proyecto> hashProyectos = new HashMap();
@@ -205,8 +204,9 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             paramConsulta.setCantidadRegistros(10000);
             paramConsulta.setRegistrosPagina(10000);
             paramConsulta.setParametroConsulta2(bean.getConexion().getUsuario().getId());
-            if (objArea!=null)
+            if (objArea != null) {
                 paramConsulta.setParametroConsulta3(objArea.getId());
+            }
             List<Tarea> listaTareas = getTareaRemoto().consultarLista(paramConsulta);
             bean.setListaTareasFiltro(listaTareas);
             bean.setListaTareas(listaTareas);
@@ -245,9 +245,9 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
                 hashPersonas.put(persona.getId(), persona);
             }
             bean.setListaPersonas(listaPersonas);
-          
+
             bean.setHashPersonas(hashPersonas);
-            
+
         } catch (Exception ex) {
         }
     }

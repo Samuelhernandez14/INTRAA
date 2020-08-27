@@ -43,6 +43,9 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
             String strQuery = "SELECT COUNT(a) "
                     + "FROM GpActividades a "
                     + "WHERE 1 = 1 ";
+            if (paramConsulta.getParametroConsulta3() != null) {
+                strQuery += "AND a.tipo <= :tipo ";
+            }
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
                 strQuery += "AND a.fechaHora BETWEEN :fh_inicio AND :fh_fin ";
@@ -76,6 +79,9 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
             if (paramConsulta.getUsuarioId() != null) {
                 query.setParameter("usuario_id", paramConsulta.getUsuarioId());
             }
+            if (paramConsulta.getParametroConsulta3() != null) {
+                query.setParameter("tipo", paramConsulta.getParametroConsulta3());
+            }
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
                 query.setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
@@ -104,6 +110,9 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
 
             String strQuery = "FROM GpActividades a "
                     + "WHERE 1 = 1 ";
+            if (paramConsulta.getParametroConsulta3() != null) {
+                strQuery += "AND a.tipo <= :tipo ";
+            }
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
                 strQuery += "AND a.fechaHora BETWEEN :fh_inicio AND :fh_fin ";
@@ -143,6 +152,9 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
             Query query = getEntityManager().createQuery(strQuery);
             if (paramConsulta.getUsuarioId() != null) {
                 query.setParameter("usuario_id", paramConsulta.getUsuarioId());
+            }
+            if (paramConsulta.getParametroConsulta3() != null) {
+                query.setParameter("tipo", paramConsulta.getParametroConsulta3());
             }
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
@@ -284,7 +296,7 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
             if (tareaId != null) {
                 strQuery += "AND a.gpTareasId.id = :tarea_id ";
             }
-            strQuery += "ORDER BY a.fechaHora DESC";
+            strQuery += "ORDER BY a.fechaHoraCrea DESC";
             Query query = getEntityManager().createQuery(strQuery);
             query.setParameter("empresa_id", empresaId);            
             if (proyectoId != null) {

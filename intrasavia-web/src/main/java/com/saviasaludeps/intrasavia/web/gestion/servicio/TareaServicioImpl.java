@@ -152,8 +152,8 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
 
     private void crear(TareaBean bean) {
         try {
-
             bean.setObjeto(new Tarea());
+            bean.setEstadoAnterior(null);
             bean.setListaAdjuntos(new ArrayList());
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -163,6 +163,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
     private void editar(TareaBean bean) {
         try {
             Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
+            bean.setEstadoAnterior(tarea.getEstado());
             //Actividades
             List<Actividad> listaActividades = getActividadRemoto().consultarTodas(
                     bean.getConexion().getEmpresa().getId(),
@@ -195,12 +196,13 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
 
     private void guardar(TareaBean bean) {
         try {
-            bean=validar(bean);
-            if (!bean.getErrores().isEmpty())
+            bean = validar(bean);
+            if (!bean.getErrores().isEmpty()) {
                 return;
-            
+            }
             bean.auditoriaGuardar(bean.getObjeto());
             bean.getObjeto().setId(getTareaRemoto().insertar(bean.getObjeto()));
+            registrarCambioEstado(bean);
             getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
             bean.addMensaje("Se creo un registro de manera exitosa");
             //ADJUNTOS
@@ -231,9 +233,8 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             bean.auditoriaModificar(bean.getObjeto());
             getTareaRemoto().actualizar(bean.getObjeto());
             //ACTUALIZAR AVANCE DEL PROYECTO
-            Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
-            if (tarea.getAvance()!=bean.getObjeto().getAvance()) 
-                getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
+//            Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
+            getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
             //ACTIVIDADES
             List<Actividad> actividadesOriginales = bean.getObjeto().getListaActividades();
             List<Actividad> actividadesNuevos = bean.getListaActividades();
@@ -244,8 +245,9 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                     actividadNuevo.setProyecto(new Proyecto(bean.getObjeto().getId()));
                     actividadNuevo.setTarea(new Tarea(bean.getObjeto().getId()));
                     bean.auditoriaGuardar(actividadNuevo);
-                    if (actividadNuevo.getFechaHora()==null)
+                    if (actividadNuevo.getFechaHora() == null) {
                         actividadNuevo.setFechaHora(new Date());
+                    }
                     getActividadRemoto().insertar(actividadNuevo);
                 }
             }
@@ -259,7 +261,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                     }
                 }
                 if (borrar) {
-                    if (actividadOriginal.getTipo() == Actividad.TIPO_ESTADO || actividadOriginal.getTipo() == Actividad.TIPO_REASIGNACION ) {
+                    if (actividadOriginal.getTipo() == Actividad.TIPO_ESTADO || actividadOriginal.getTipo() == Actividad.TIPO_REASIGNACION) {
                         bean.addMensaje("No se eliminaron las actividades de cambio de estado o reasignación");
                     } else {
                         try {
@@ -271,19 +273,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 }
             }
             //Agregar actividad por cambio de estado
-            if (bean.getEstadoModificado())
-            {
-                String descripcionActividad = "estado -> " + bean.getEstadoAnterior() + " estado -> " + Integer.toString(bean.getObjeto().getEstado()); 
-                Actividad actividad = new Actividad();
-                actividad.setFechaHora(new Date());
-                actividad.setTarea(new Tarea(bean.getObjeto().getId()));
-                actividad.setPersona(new Persona(bean.getConexion().getUsuario().getId()));
-                actividad.setTipo(3);
-                actividad.setDescripcion(descripcionActividad);
-                bean.auditoriaGuardar(actividad);
-                getActividadRemoto().insertar(actividad);
-            }     
-                
+            registrarCambioEstado(bean);
             //ADJUNTOS
             List<Adjunto> adjuntosOriginales = bean.getObjeto().getListaAdjuntos();
             List<Adjunto> adjuntosNuevos = bean.getListaAdjuntos();
@@ -325,6 +315,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
     private void gestionar(TareaBean bean) {
         try {
             Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
+            bean.setEstadoAnterior(tarea.getEstado());
             //ACTIVIDADES
             List<Actividad> listaActividades = getActividadRemoto().consultarTodas(
                     bean.getConexion().getEmpresa().getId(),
@@ -358,8 +349,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             bean.addMensaje("Se actualizó un registro de manera exitosa");
             //ACTUALIZAR AVANCE DEL PROYECTO
             Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
-            if (tarea.getAvance()!=bean.getObjeto().getAvance()) 
-                getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
+            getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
             //ACTIVIDADES
             List<Actividad> actividadesOriginales = bean.getObjeto().getListaActividades();
             List<Actividad> actividadesNuevos = bean.getListaActividades();
@@ -370,8 +360,9 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                     actividadNuevo.setTarea(new Tarea(bean.getObjeto().getId()));
                     actividadNuevo.setProyecto(new Proyecto(bean.getObjeto().getId()));
                     bean.auditoriaGuardar(actividadNuevo);
-                    if (actividadNuevo.getFechaHora()==null)
+                    if (actividadNuevo.getFechaHora() == null) {
                         actividadNuevo.setFechaHora(new Date());
+                    }
                     getActividadRemoto().insertar(actividadNuevo);
                 }
             }
@@ -410,20 +401,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 }
             }
             //Agregar actividad por cambio de estado
-            if (bean.getEstadoModificado()!=null){
-                if (bean.getEstadoModificado())
-                {
-                    String descripcionActividad = "estado -> " + bean.getEstadoAnterior() + " estado -> " + Integer.toString(bean.getObjeto().getEstado()); 
-                    Actividad actividad = new Actividad();
-                    actividad.setFechaHora(new Date());
-                    actividad.setTarea(new Tarea(bean.getObjeto().getId()));
-                    actividad.setPersona(new Persona(bean.getConexion().getUsuario().getId()));
-                    actividad.setTipo(3);
-                    actividad.setDescripcion(descripcionActividad);
-                    bean.auditoriaGuardar(actividad);
-                    getActividadRemoto().insertar(actividad);
-                }    
-            }
+            registrarCambioEstado(bean);
             //ADJUNTOS
             List<Adjunto> adjuntosOriginales = bean.getObjeto().getListaAdjuntos();
             List<Adjunto> adjuntosNuevos = bean.getListaAdjuntos();
@@ -464,6 +442,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
     private void borrar(TareaBean bean) {
         try {
             bean.setObjeto(getTareaRemoto().eliminar(bean.getObjeto().getId()));
+            getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
             bean.addMensaje("Se eliminó un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -586,7 +565,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
 
     private TareaBean validar(TareaBean bean) {
         try {
-            
+
             //Concordancia entre Fecha Inicio y Fecha Actual 
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy/MM/dd");
             Date fechaActual = sdf.parse(sdf.format(new Date()));
@@ -595,31 +574,52 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 return bean;
             }
             //Concordancia entre Fecha Inicio y Fecha Fin
-            if (bean.getObjeto().getFechaFin()!=null){
+            if (bean.getObjeto().getFechaFin() != null) {
                 if (bean.getObjeto().getFechaInicio().after(bean.getObjeto().getFechaFin())) {
                     bean.addError("La fecha fin no puede ser superior a la fecha inicio");
                     return bean;
                 }
             }
-            
+
             //Concordancia Fecha Inicio Real y Fecha Fin Real
-            if (bean.getObjeto().getFechaInicioReal()!=null && bean.getObjeto().getFechaFinReal()!=null) 
-            {
-                if (bean.getObjeto().getFechaInicioReal().after(bean.getObjeto().getFechaFinReal())){
+            if (bean.getObjeto().getFechaInicioReal() != null && bean.getObjeto().getFechaFinReal() != null) {
+                if (bean.getObjeto().getFechaInicioReal().after(bean.getObjeto().getFechaFinReal())) {
                     bean.addError("La fecha fin real no puede ser superior a la fecha inicio real");
                     return bean;
                 }
             }
             //Regla sin asignación solo se permite al dueño del proyecto
-            if (bean.getObjeto().getPersona()==null &&
-                bean.getObjeto().getProyecto().getPersona().getId() != bean.getConexion().getUsuario().getId()){
+            if (bean.getObjeto().getPersona() == null
+                    && bean.getObjeto().getProyecto().getPersona().getId() != bean.getConexion().getUsuario().getId()) {
                 bean.addError("Solamente el responsable del proyecto puede crear tareas sin un asignado (Las tareas sin asignados son tareas compartidas para todo el equipo)");
                 return bean;
-            } 
+            }
         } catch (ParseException ex) {
             bean.addError(ex.toString());
         }
         return bean;
+    }
+    
+    private void registrarCambioEstado(TareaBean bean) throws Exception {
+        if(bean.getEstadoAnterior() == null){
+            Actividad actividad = new Actividad();
+            actividad.setFechaHora(new Date());
+            actividad.setTarea(new Tarea(bean.getObjeto().getId()));
+            actividad.setPersona(new Persona(bean.getConexion().getUsuario().getId()));
+            actividad.setTipo(Actividad.TIPO_ESTADO);
+            actividad.setDescripcion("Primer estado: " + bean.getObjeto().getEstadoStr());
+            bean.auditoriaGuardar(actividad);
+            getActividadRemoto().insertar(actividad);
+        }else if (bean.getEstadoAnterior() != bean.getObjeto().getEstado()) {
+            Actividad actividad = new Actividad();
+            actividad.setFechaHora(new Date());
+            actividad.setTarea(new Tarea(bean.getObjeto().getId()));
+            actividad.setPersona(new Persona(bean.getConexion().getUsuario().getId()));
+            actividad.setTipo(Actividad.TIPO_ESTADO);
+            actividad.setDescripcion("Nuevo estado: " + bean.getObjeto().getEstadoStr());
+            bean.auditoriaGuardar(actividad);
+            getActividadRemoto().insertar(actividad);
+        }
     }
 
 }

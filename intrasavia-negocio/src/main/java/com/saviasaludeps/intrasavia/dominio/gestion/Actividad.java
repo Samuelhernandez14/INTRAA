@@ -96,13 +96,13 @@ public class Actividad extends Auditoria {
     public String getTipoStr() {
         switch (tipo) {
             case TIPO_TIEMPOS:
-                return "Tiempos";
+                return "Tiempo";
             case TIPO_REASIGNACION:
                 return "Reasignación";
             case TIPO_COMENTARIO:
                 return "Comentario";
             case TIPO_ESTADO:
-                return "Estado";
+                return "Cambio de estado";
             default:
                 return "N/A";
         }

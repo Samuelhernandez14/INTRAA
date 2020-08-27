@@ -96,7 +96,7 @@
                     </p:column>
 
                     <p:column headerText="Avance">
-                        <h:outputText title="#{obj.avance}%" value="#{obj.avance}%"/>
+                        <h:outputText rendered="#{obj.recurrencia == 0}" title="#{obj.avance}%" value="#{obj.avance}%"/>
                     </p:column>
 
                     <p:column headerText="Inicio" sortBy="#{obj.fechaInicio}" >
@@ -117,7 +117,7 @@
                         </f:facet>    
                         <p:commandButton rendered="#{tareaBean.accionVer}" title="Ver" actionListener="#{tareaBean.ver(obj.id)}" icon="ui-icon-search"/>
                         <p:commandButton rendered="#{tareaBean.accionEditar}" title="Editar" actionListener="#{tareaBean.editar(obj.id)}" icon="ui-icon-pencil"/>
-                        <p:commandButton rendered="#{tareaBean.accionAdicional2}" title="Gestionar" actionListener="#{tareaBean.gestionar(obj.id)}" icon="ui-icon-seek-next"/>
+                        <p:commandButton rendered="#{tareaBean.accionAdicional2 &amp;&amp; obj.recurrencia == 0}" title="Gestionar" actionListener="#{tareaBean.gestionar(obj.id)}" icon="ui-icon-seek-next"/>
                         <p:commandButton rendered="#{tareaBean.accionBorrar}" title="Borrar" action="#{tareaBean.borrar(obj.id)}" icon="ui-icon-trash">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
@@ -234,10 +234,10 @@
                                         <p:outputLabel value="#{tareaBean.objeto.estadoStr}" />
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Avance" />
+                                        <p:outputLabel rendered="#{tareaBean.objeto.recurrencia == 0}" value="Avance" />
                                     </p:column>
                                     <p:column>
-                                        <p:outputLabel value="#{tareaBean.objeto.avance}%" />
+                                        <p:outputLabel rendered="#{tareaBean.objeto.recurrencia == 0}" value="#{tareaBean.objeto.avance}%" />
                                     </p:column>
                                 </p:row>
 
@@ -310,14 +310,26 @@
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{actividad.persona.nombreCompleto}" title="#{actividad.persona.usuarioCrea}"/>
                                 </p:column>
+                                <p:column headerText="Tipo" filterBy="#{actividad.tipo}">
+                                    <f:facet name="filter">
+                                        <p:selectOneMenu onchange="PF('tablaWidgetActividades').filter()" style="width: 85%;">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItem itemLabel="Tiempo" itemValue="0" />
+                                            <f:selectItem itemLabel="Reasignación" itemValue="1" />
+                                            <f:selectItem itemLabel="Comentario" itemValue="2" />
+                                            <f:selectItem itemLabel="Cambio de estado" itemValue="3" />
+                                        </p:selectOneMenu>
+                                    </f:facet>
+                                    <h:outputText value="#{actividad.tipoStr}"/>
+                                </p:column>
                                 <p:column headerText="Descripción">
                                     <h:outputText value="#{actividad.descripcion}"/>
                                 </p:column>
                                 <p:column headerText="Tiempo(Min)">
-                                    <h:outputText value="#{actividad.tiempo} Min"/>
+                                    <h:outputText rendered="#{actividad.tipo == 0}" value="#{actividad.tiempo} Min"/>
                                 </p:column>
                                 <p:column headerText="Fecha Actividad">
-                                    <h:outputText value="#{actividad.fechaHora}">
+                                    <h:outputText rendered="#{actividad.tipo == 0}" value="#{actividad.fechaHora}">
                                         <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                     </h:outputText>
                                 </p:column>
@@ -456,10 +468,6 @@
                                     <p:column>
                                         <p:selectOneRadio id="estado" label="Estado" value="#{tareaBean.objeto.estado}" required="true">
                                             <f:selectItem itemLabel="Por Iniciar" itemValue="0" />
-                                            <f:selectItem itemLabel="En Proceso" itemValue="1" />
-                                            <f:selectItem itemLabel="Suspendido" itemValue="2" />
-                                            <f:selectItem itemLabel="Finalizado" itemValue="3" />
-                                            <f:selectItem itemLabel="Anulado" itemValue="4" />
                                         </p:selectOneRadio>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
@@ -483,22 +491,6 @@
                                     </p:column>
                                     <p:column>
                                         <p:calendar id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10">
-                                        </p:calendar>
-                                    </p:column>
-                                </p:row>
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Inicio Real" for="fechaInicioReal"/>
-                                    </p:column>
-                                    <p:column>
-                                        <p:calendar id="fechaInicioReal" label="Fecha Inicio Real" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicioReal}" size="7" maxlength="10">
-                                        </p:calendar>
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Fin Real" for="fechaFinReal"/>
-                                    </p:column>
-                                    <p:column>
-                                        <p:calendar id="fechaFinReal" label="Fecha Fin Real" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFinReal}" size="7" maxlength="10">
                                         </p:calendar>
                                     </p:column>
                                 </p:row>
@@ -534,7 +526,7 @@
                                           mode="advanced"
                                           update="tablaAdjuntos"
                                           dragDropSupport="true" auto="true" multiple="true"
-                                          fileLimit="5" sizeLimit="1000000"
+                                          fileLimit="5" sizeLimit="5000000"
                                           allowTypes="/(\.|\/)(gif|jpe?g|png|pdf|doc|docx|xls|xlsx)$/" />
                         </p:panel>
 
@@ -646,7 +638,7 @@
                                         <p:outputLabel value="Asignado" for="asignado"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="asignado" label="Asignado" value="#{tareaBean.objeto.persona}" converter="personaConverterTarea" effect="fold" editable="fase">  
+                                        <p:selectOneMenu id="asignado" label="Asignado" value="#{tareaBean.objeto.persona}" required="true" converter="personaConverterTarea" effect="fold" editable="fase">  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{tareaBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
                                         </p:selectOneMenu>
@@ -680,33 +672,28 @@
                                     <p:column>
                                         <p:selectOneRadio id="estado" label="Estado" value="#{tareaBean.objeto.estado}" required="true">
                                             <f:selectItem itemLabel="Por Iniciar" itemValue="0" />
-                                            <f:selectItem itemLabel="En Proceso" itemValue="1" />
-                                            <f:selectItem itemLabel="Suspendido" itemValue="2" />
-                                            <f:selectItem itemLabel="Finalizado" itemValue="3" />
-                                            <f:selectItem itemLabel="Anulado" itemValue="4" />
                                         </p:selectOneRadio>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Avance" for="avance"/>
                                     </p:column>
                                     <p:column>
-                                        <p:inputNumber id="avance" label="Avance" value="#{tareaBean.objeto.avance}" minValue="0" maxValue="100" decimalPlaces="0" symbol="%" symbolPosition="s" emptyValue="sign" required="true">  
-                                        </p:inputNumber>
+                                        <p:outputLabel id="avance" value="#{tareaBean.objeto.avance}%"/>
                                     </p:column>
                                 </p:row>
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
+                                        <p:outputLabel value="Fecha Desde" for="fechaInicio"/>
                                     </p:column>
                                     <p:column>
-                                        <p:calendar id="fechaInicio" label="Fecha Inicio" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
+                                        <p:calendar id="fechaInicio" label="Fecha Desde" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
                                         </p:calendar>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Fin" for="fechaFin"/>
+                                        <p:outputLabel value="Fecha Hasta" for="fechaFin"/>
                                     </p:column>
                                     <p:column>
-                                        <p:calendar id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10">
+                                        <p:calendar id="fechaFin" label="Fecha Hasta" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10">
                                         </p:calendar>
                                     </p:column>
                                 </p:row>
@@ -743,7 +730,7 @@
                                           mode="advanced"
                                           update="tablaAdjuntos"
                                           dragDropSupport="true" auto="true" multiple="true"
-                                          fileLimit="5" sizeLimit="1000000"
+                                          fileLimit="5" sizeLimit="5000000"
                                           allowTypes="/(\.|\/)(gif|jpe?g|png|pdf|doc|docx|xls|xlsx)$/" />
                         </p:panel>
 
@@ -753,7 +740,7 @@
                                     <p:column style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center;">
                                             <p:commandButton action="#{tareaBean.guardar()}" value="Guardar"/>
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrearPlantilla').hide()" immediate="true" style="margin-left: 5px;"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -883,10 +870,10 @@
                                         </p:selectOneRadio>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Avance" for="avance"/>
+                                        <p:outputLabel rendered="#{tareaBean.objeto.recurrencia == 0}" value="Avance" for="avance"/>
                                     </p:column>
                                     <p:column>
-                                        <p:inputNumber id="avance" label="Avance" value="#{tareaBean.objeto.avance}" minValue="0" maxValue="100" decimalPlaces="0" symbol="%" symbolPosition="s" emptyValue="sign" required="true">  
+                                        <p:inputNumber rendered="#{tareaBean.objeto.recurrencia == 0}" id="avance" label="Avance" value="#{tareaBean.objeto.avance}" minValue="0" maxValue="100" decimalPlaces="0" symbol="%" symbolPosition="s" emptyValue="sign" required="true">  
                                         </p:inputNumber>
                                     </p:column>
                                 </p:row>
@@ -957,7 +944,7 @@
                                           mode="advanced"
                                           update="tablaAdjuntos"
                                           dragDropSupport="true" auto="true" multiple="true"
-                                          fileLimit="5" sizeLimit="1000000"
+                                          fileLimit="5" sizeLimit="5000000"
                                           allowTypes="/(\.|\/)(gif|jpe?g|png|pdf|doc|docx|xls|xlsx)$/" />
                         </p:panel>
 
@@ -966,14 +953,26 @@
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{actividad.persona.nombreCompleto}" title="#{actividad.persona.usuarioCrea}"/>
                                 </p:column>
+                                <p:column headerText="Tipo" filterBy="#{actividad.tipo}">
+                                    <f:facet name="filter">
+                                        <p:selectOneMenu onchange="PF('tablaWidgetActividades').filter()" style="width: 85%;">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItem itemLabel="Tiempo" itemValue="0" />
+                                            <f:selectItem itemLabel="Reasignación" itemValue="1" />
+                                            <f:selectItem itemLabel="Comentario" itemValue="2" />
+                                            <f:selectItem itemLabel="Cambio de estado" itemValue="3" />
+                                        </p:selectOneMenu>
+                                    </f:facet>
+                                    <h:outputText value="#{actividad.tipoStr}"/>
+                                </p:column>
                                 <p:column headerText="Descripción">
                                     <h:outputText value="#{actividad.descripcion}"/>
                                 </p:column>
                                 <p:column headerText="Tiempo(Min)">
-                                    <h:outputText value="#{actividad.tiempo} Min"/>
+                                    <h:outputText rendered="#{actividad.tipo == 0}" value="#{actividad.tiempo} Min"/>
                                 </p:column>
                                 <p:column headerText="Fecha Actividad">
-                                    <h:outputText value="#{actividad.fechaHora}">
+                                    <h:outputText rendered="#{actividad.tipo == 0}" value="#{actividad.fechaHora}">
                                         <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                     </h:outputText>
                                 </p:column>
@@ -1103,7 +1102,7 @@
                                         <p:outputLabel value="Estado" for="estado"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneRadio id="estado" label="Estado" value="#{tareaBean.objeto.estado}" required="true" valueChangeListener="#{tareaBean.estadoModificado}">
+                                        <p:selectOneRadio id="estado" label="Estado" value="#{tareaBean.objeto.estado}" required="true" >
                                             <f:selectItem itemLabel="Por Iniciar" itemValue="0" />
                                             <f:selectItem itemLabel="En Proceso" itemValue="1" />
                                             <f:selectItem itemLabel="Suspendido" itemValue="2" />
@@ -1112,10 +1111,10 @@
                                         </p:selectOneRadio>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Avance" for="avance"/>
+                                        <p:outputLabel rendered="#{tareaBean.objeto.recurrencia == 0}" value="Avance" for="avance"/>
                                     </p:column>
                                     <p:column>
-                                        <p:inputNumber id="avance" label="Avance" value="#{tareaBean.objeto.avance}" minValue="0" maxValue="100" decimalPlaces="0" symbol="%" symbolPosition="s" emptyValue="sign" required="true">  
+                                        <p:inputNumber rendered="#{tareaBean.objeto.recurrencia == 0}" id="avance" label="Avance" value="#{tareaBean.objeto.avance}" minValue="0" maxValue="100" decimalPlaces="0" symbol="%" symbolPosition="s" emptyValue="sign" required="true">  
                                         </p:inputNumber>
                                     </p:column>
                                 </p:row>
@@ -1188,7 +1187,7 @@
                                           mode="advanced"
                                           update="tablaAdjuntos"
                                           dragDropSupport="true" auto="true" multiple="true"
-                                          fileLimit="5" sizeLimit="1000000"
+                                          fileLimit="5" sizeLimit="5000000"
                                           allowTypes="/(\.|\/)(gif|jpe?g|png|pdf|doc|docx|xls|xlsx)$/" />
                         </p:panel>
 
@@ -1196,7 +1195,7 @@
                             <p:toolbar>
                                 <f:facet name="left" >
                                     <p:commandButton title="Registrar Tiempo" actionListener="#{tareaBean.adicionarActividad(0)}" icon="ui-icon-clock" immediate="true"/>
-                                    <p:commandButton title="Comentario" actionListener="#{tareaBean.adicionarActividad(1)}" icon="ui-icon-document" immediate="true"/>
+                                    <p:commandButton title="Registrar Comentario" actionListener="#{tareaBean.adicionarActividad(2)}" icon="ui-icon-document" immediate="true"/>
                                 </f:facet>
                                 <f:facet name="right">
 
@@ -1217,25 +1216,25 @@
                                     <h:outputText value="#{actividad.persona.nombreCompleto}" title="#{actividad.persona.usuarioCrea}"/>
                                 </p:column>
                                 <p:column headerText="Tipo" filterBy="#{actividad.tipo}">
-                                <f:facet name="filter">
-                                    <p:selectOneMenu onchange="PF('tablaWidgetActividades').filter()" style="width: 85%;">
-                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                        <f:selectItem itemLabel="Tiempo" itemValue="0" />
-                                        <f:selectItem itemLabel="Reasignación" itemValue="1" />
-                                        <f:selectItem itemLabel="Comentario" itemValue="2" />
-                                        <f:selectItem itemLabel="Cambio de estado" itemValue="3" />
-                                    </p:selectOneMenu>
-                                </f:facet>
+                                    <f:facet name="filter">
+                                        <p:selectOneMenu onchange="PF('tablaWidgetActividades').filter()" style="width: 85%;">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItem itemLabel="Tiempo" itemValue="0" />
+                                            <f:selectItem itemLabel="Reasignación" itemValue="1" />
+                                            <f:selectItem itemLabel="Comentario" itemValue="2" />
+                                            <f:selectItem itemLabel="Cambio de estado" itemValue="3" />
+                                        </p:selectOneMenu>
+                                    </f:facet>
                                     <h:outputText value="#{actividad.tipoStr}"/>
                                 </p:column>
                                 <p:column headerText="Descripción">
                                     <h:outputText value="#{actividad.descripcion}"/>
                                 </p:column>
                                 <p:column headerText="Tiempo(Min)">
-                                    <h:outputText value="#{actividad.tiempo} Min"/>
+                                    <h:outputText rendered="#{actividad.tipo == 0}" value="#{actividad.tiempo} Min"/>
                                 </p:column>
                                 <p:column headerText="Fecha Actividad" sortBy="#{actividad.fechaHora}">
-                                    <h:outputText value="#{actividad.fechaHora}">
+                                    <h:outputText rendered="#{actividad.tipo == 0}" value="#{actividad.fechaHora}">
                                         <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                     </h:outputText>
                                 </p:column>
@@ -1269,19 +1268,19 @@
                         <p:panelGrid id="panelCrearActividad" style="width:100%; margin:10px 0px;" >
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Fecha" for="fechaHora" rendered="#{tareaBean.tipoActividadTiempo}"/>
+                                    <p:outputLabel rendered="#{kanbanBean.actividad.tipo == 0}" value="Fecha" for="fechaHora"/>
                                 </p:column>
                                 <p:column>
-                                    <p:calendar id="fechaHora" label="Fecha" navigator="true" pattern="yyyy-MM-dd"
-                                                rendered="#{tareaBean.tipoActividadTiempo}" value="#{tareaBean.actividad.fechaHora}" size="7" maxlength="10" required="true" requiredMessage="Fecha : Este campo es obligatorio.">
+                                    <p:calendar rendered="#{kanbanBean.actividad.tipo == 0}" id="fechaHora" label="Fecha" navigator="true" pattern="yyyy-MM-dd"
+                                                value="#{tareaBean.actividad.fechaHora}" size="7" maxlength="10" required="true" requiredMessage="Fecha : Este campo es obligatorio.">
                                     </p:calendar>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Tiempo" for="tiempo" rendered="#{tareaBean.tipoActividadTiempo}"/>
+                                    <p:outputLabel rendered="#{kanbanBean.actividad.tipo == 0}" value="Tiempo" for="tiempo" />
                                 </p:column>
                                 <p:column>
-                                    <p:inputNumber id="tiempo" value="#{tareaBean.actividad.tiempo}" minValue="1" maxValue="1440" decimalPlaces="0" maxlength="4"
-                                                   symbol="min" symbolPosition="s" emptyValue="sign" required="true" rendered="#{tareaBean.tipoActividadTiempo}">
+                                    <p:inputNumber rendered="#{kanbanBean.actividad.tipo == 0}" id="tiempo" value="#{tareaBean.actividad.tiempo}" minValue="1" maxValue="1440" decimalPlaces="0" maxlength="4"
+                                                   symbol="min" symbolPosition="s" emptyValue="sign" required="true">
                                     </p:inputNumber>
                                 </p:column>
                             </p:row>
@@ -1294,7 +1293,6 @@
                                     <p:inputTextarea id="descripcion" label="Descripción" value="#{tareaBean.actividad.descripcion}" cols="100" maxlength="2048" required="true"/>
                                 </p:column>
                             </p:row>
-
                         </p:panelGrid>
 
                         <p:panelGrid style="width:100%; margin:10px 0px;">

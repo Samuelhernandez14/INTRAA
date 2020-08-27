@@ -5,12 +5,10 @@
  */
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
-import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.negocio.gestion.AgrupadorRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ContratoRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
@@ -37,17 +35,17 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
         return (ProyectoRemoto) RemotoEJB.getEJBRemoto("ProyectoServicio", ProyectoRemoto.class.getName());
     }
 
-    private ProveedorRemoto getProveedorRemoto() throws Exception {
-        return (ProveedorRemoto) RemotoEJB.getEJBRemoto("ProveedorServicio", ProveedorRemoto.class.getName());
-    }
+//    private ProveedorRemoto getProveedorRemoto() throws Exception {
+//        return (ProveedorRemoto) RemotoEJB.getEJBRemoto("ProveedorServicio", ProveedorRemoto.class.getName());
+//    }
 
     private PersonaRemoto getPersonaRemoto() throws Exception {
         return (PersonaRemoto) RemotoEJB.getEJBRemoto("PersonaServicio", PersonaRemoto.class.getName());
     }
 
-    private ContratoRemoto getContratoRemoto() throws Exception {
-        return (ContratoRemoto) com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB.getEJBRemoto("ContratoServicio", ContratoRemoto.class.getName());
-    }
+//    private ContratoRemoto getContratoRemoto() throws Exception {
+//        return (ContratoRemoto) com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB.getEJBRemoto("ContratoServicio", ContratoRemoto.class.getName());
+//    }
 
     private AreaRemoto getAreaRemoto() throws Exception {
         return (AreaRemoto) com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB.getEJBRemoto("AreaServicio", AreaRemoto.class.getName());
@@ -181,6 +179,11 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                 if(tareasPendientes > 0){
                     throw new Exception("No puede finalizar este proyecto debido a que aun tiene " + tareasPendientes + " tareas pendientes");
                 }
+                bean.getObjeto().setAvance(100);
+            } else {
+                if(bean.getObjeto().getAvance() == 100){
+                    throw new Exception("No puede reactivar un proyecto con un avance del 100%");
+                }
             }
             bean.auditoriaModificar(bean.getObjeto());
             getProyectoRemoto().actualizar(bean.getObjeto());
@@ -211,9 +214,9 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                 }
                 if (borrar) {
                     try {
-//                        if (getTareaRemoto().consultar(agrupadorOriginal.getId()) != null) {
-//                            throw new Exception("No se borro la carpeta '" + agrupadorOriginal.getNombre() + "' dado que tiene tareas asignadas");
-//                        }
+                        if (getTareaRemoto().validarPendientesPorTarea(agrupadorOriginal.getId()) > 0) {
+                            throw new Exception("No se borro la carpeta '" + agrupadorOriginal.getNombre() + "' dado que tiene tareas asignadas");
+                        }
                         getAgrupadorRemoto().eliminar(agrupadorOriginal.getId());
                     } catch (Exception e) {
                         bean.addMensaje(e.getMessage());
@@ -313,23 +316,23 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             bean.setListaAreas(listaAreas);
             bean.setHashAreas(hashAreas);
             //--------------------------------------
-            //CARGAR PROVEEDORES
-            HashMap<Integer, Proveedor> hashProveedores = new HashMap();
-            List<Proveedor> listaProveedores = getProveedorRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
-            for (Proveedor proveedor : listaProveedores) {
-                hashProveedores.put(proveedor.getId(), proveedor);
-            }
-            bean.setListaProveedores(listaProveedores);
-            bean.setHashProveedores(hashProveedores);
-            //--------------------------------------
-            //CARGAR CONTRATOS
-            HashMap<Integer, Contrato> hashContratos = new HashMap();
-            List<Contrato> listaContratos = getContratoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId());
-            for (Contrato contrato : listaContratos) {
-                hashContratos.put(contrato.getId(), contrato);
-            }
-            bean.setListaContratos(listaContratos);
-            bean.setHashContratos(hashContratos);
+//            //CARGAR PROVEEDORES
+//            HashMap<Integer, Proveedor> hashProveedores = new HashMap();
+//            List<Proveedor> listaProveedores = getProveedorRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
+//            for (Proveedor proveedor : listaProveedores) {
+//                hashProveedores.put(proveedor.getId(), proveedor);
+//            }
+//            bean.setListaProveedores(listaProveedores);
+//            bean.setHashProveedores(hashProveedores);
+//            //--------------------------------------
+//            //CARGAR CONTRATOS
+//            HashMap<Integer, Contrato> hashContratos = new HashMap();
+//            List<Contrato> listaContratos = getContratoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId());
+//            for (Contrato contrato : listaContratos) {
+//                hashContratos.put(contrato.getId(), contrato);
+//            }
+//            bean.setListaContratos(listaContratos);
+//            bean.setHashContratos(hashContratos);
         } catch (Exception ex) {
         }
     }

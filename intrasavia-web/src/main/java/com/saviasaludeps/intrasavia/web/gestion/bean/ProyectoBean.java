@@ -255,9 +255,9 @@ public class ProyectoBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
         getProyectoServicio().Accion(this);
-        if (getObjeto().getProveedor() != null) {
-            getObjeto().setProveedor(getHashProveedores().get(getObjeto().getProveedor().getId()));
-        }
+//        if (getObjeto().getProveedor() != null) {
+//            getObjeto().setProveedor(getHashProveedores().get(getObjeto().getProveedor().getId()));
+//        }
         if (getObjeto().getArea() != null) {
             getObjeto().setArea(getHashAreas().get(getObjeto().getArea().getId()));
         }
@@ -265,9 +265,9 @@ public class ProyectoBean extends Url {
             getObjeto().setPersona(getHashPersonas().get(getObjeto().getPersona().getId()));
         }
 
-        if (getObjeto().getContrato() != null) {
-            getObjeto().setContrato(getHashContratos().get(getObjeto().getContrato().getId()));
-        }
+//        if (getObjeto().getContrato() != null) {
+//            getObjeto().setContrato(getHashContratos().get(getObjeto().getContrato().getId()));
+//        }
         RequestContext.getCurrentInstance().reset("frmEditar");
         RequestContext.getCurrentInstance().update("frmEditar");
         RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
@@ -383,6 +383,13 @@ public class ProyectoBean extends Url {
             areaId = (getConexion().getAreaCargo() == null) ? 0 : getConexion().getAreaCargo().getId();
         }
         return getProyectoServicio().consultarPersonasPorNombre(getConexion().getEmpresa().getId(), areaId, nombre);
+    }
+    
+    public void buttonAction() {
+        addMensaje("Un proyecto genérico permite que las personas pertenecientes "
+                + "al área a la que se asignó dicho proyecto, puedan crear sus tareas "
+                + "y gestionarlas de manera independiente");
+        generarMensajes();
     }
 
 }
