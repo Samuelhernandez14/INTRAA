@@ -13,7 +13,6 @@ import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.web.gestion.servicio.ActividadServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
