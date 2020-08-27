@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.Reporte;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -61,11 +62,11 @@ public class ReporteCuentasMedicasServicioImpl extends AccionesBO implements Rep
             switch (bean.getObjeto().getTipoReporte()) {
                 case Reporte.REPORTE_MOTIVOS:
                     reporte = getReporteCuentasMedicasRemoto().generarReporteMotivos(bean.getParamConsulta());
-                    reporte.setNombreReporte("reporteMovitovos_"+postname+".txt");
+                    reporte.setNombreReporte("reporteMotivos_"+postname+".txt");
                     break;
                 case Reporte.REPORTE_EPS:
                     reporte = getReporteCuentasMedicasRemoto().generarReporteEPS(bean.getParamConsulta());
-                    reporte.setNombreReporte("reporteEps"+postname+".txt");
+                    reporte.setNombreReporte("reporteRespuestaDetalles_"+postname+".txt");
                     break;
                 default:
                     break;
@@ -80,7 +81,7 @@ public class ReporteCuentasMedicasServicioImpl extends AccionesBO implements Rep
             } else {
                 mensajeProceso = "El tipo de informe no esta implementado en el sistema.";
             }
-
+            bean.setParamConsulta(new ParamConsulta());
             bean.addMensaje(mensajeProceso);
         } catch (Exception e) {
             bean.addError(e.getMessage());

@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.dominio.administracion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
@@ -213,10 +214,11 @@ public class Maestro extends Auditoria {
         return str;
     }
 
-    public static Map<String, String> getTipos() {
-        Map<String, String> tipos = new HashMap<>();
+    public static LinkedHashMap<String, String> getTipos() {
+        LinkedHashMap<String, String> tipos = new LinkedHashMap<>();
         tipos.put(Maestro.getTipoStr(Maestro.GN_TIPO_DOCUMENTO), Maestro.GN_TIPO_DOCUMENTO);
         tipos.put(Maestro.getTipoStr(Maestro.GN_SEXO), Maestro.GN_SEXO);
+        
         tipos.put(Maestro.getTipoStr(Maestro.REG_CARGO), Maestro.REG_CARGO);
         tipos.put(Maestro.getTipoStr(Maestro.REG_TIPO_PERSONA), Maestro.REG_TIPO_PERSONA);
         tipos.put(Maestro.getTipoStr(Maestro.REG_TIPO_SISTEMA), Maestro.REG_TIPO_SISTEMA);

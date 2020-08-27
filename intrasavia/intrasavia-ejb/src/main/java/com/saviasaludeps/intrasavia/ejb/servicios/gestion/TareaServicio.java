@@ -444,7 +444,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
     public static Tarea castEntidadNegocio(GpTareas per) {
         Tarea obj = new Tarea();
         obj.setId(per.getId());
-        if (per.getPersonasId()!=null){
+        if (per.getPersonasId() != null) {
             Persona persona = new Persona(per.getPersonasId().getId(), per.getPersonasId().getNombreCompleto());
             if (per.getPersonasId().getUsuariosId() != null) {
                 Usuario usuario = new Usuario(per.getPersonasId().getUsuariosId().getId());
@@ -452,7 +452,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
             }
             obj.setPersona(persona);
         }
-            
+
         obj.setRecurrencia(per.getRecurrencia());
         obj.setNombre(per.getNombre());
         obj.setDescripcion(per.getDescripcion());
@@ -507,8 +507,8 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
 
     public static Proyecto castProyecto(GpProyectos gpProyecto) {
         Proyecto proyecto = new Proyecto(
-                gpProyecto.getId(), 
-                gpProyecto.getNombre(), 
+                gpProyecto.getId(),
+                gpProyecto.getNombre(),
                 gpProyecto.getDescripcion()
         );
         return proyecto;
@@ -518,7 +518,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
         GpTareas per = new GpTareas();
         per.setId(obj.getId());
         //per.setProyectosId(new Proyectos(obj.getProyecto().getId()));
-        if (obj.getPersona()!=null){
+        if (obj.getPersona() != null) {
             per.setPersonasId(new Personas(obj.getPersona().getId()));
         }
         per.setRecurrencia(obj.getRecurrencia());
@@ -548,7 +548,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
 
         return per;
     }
-    
+
     @Override
     public List<Adjunto> consultarAdjuntos(Integer tareaId) throws Exception {
         List<Adjunto> listResult = new ArrayList();
@@ -572,7 +572,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
         }
         return listResult;
     }
-    
+
     @Override
     public int insertarAdjunto(Adjunto obj) throws Exception {
         int _id = 0;
@@ -588,7 +588,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
         }
         return _id;
     }
-    
+
     @Override
     public Adjunto eliminarAdjunto(int id) throws Exception {
         Adjunto obj = null;
@@ -607,7 +607,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
         }
         return obj;
     }
-    
+
     public static Adjunto castEntidadNegocio(GpAdjuntos per) {
         Adjunto obj = new Adjunto();
         obj.setId(per.getId());
@@ -622,7 +622,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
         obj.setFechaHoraCrea(per.getFechaHoraCrea());
         return obj;
     }
-    
+
     public static GpAdjuntos castNegocioEntidad(Adjunto obj) {
         GpAdjuntos per = new GpAdjuntos();
         per.setId(obj.getId());
@@ -637,7 +637,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
         per.setFechaHoraCrea(obj.getFechaHoraCrea());
         return per;
     }
-    
+
     @Override
     public int validarPendientes(int idProyecto) throws Exception {
         int pendientesCierre = 0;
@@ -648,12 +648,33 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                     .setParameter("proyecto_id", idProyecto)
                     .getResultList();
             for (GpTareas perTareas : list) {
-                if (perTareas.getEstado() == Tarea.ESTADO_EN_PROCESO
-                        || perTareas.getEstado() == Tarea.ESTADO_PENDIENTE
-                        || perTareas.getEstado() == Tarea.ESTADO_SUSPENDIDO) {
-                    pendientesCierre++;
+                if (perTareas.getRecurrencia() == Tarea.RECURRENCIA_UNICA) {
+                    if (perTareas.getEstado() == Tarea.ESTADO_EN_PROCESO
+                            || perTareas.getEstado() == Tarea.ESTADO_PENDIENTE
+                            || perTareas.getEstado() == Tarea.ESTADO_SUSPENDIDO) {
+                        pendientesCierre++;
+                    }
                 }
             }
+        } catch (NoResultException e) {
+            Exception(CONSULTAR_TODOS, e);
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return pendientesCierre;
+    }
+
+    @Override
+    public int validarPendientesPorTarea(int idAgrupador) throws Exception {
+        int pendientesCierre = 0;
+        try {
+            String strQuery = "SELECT COUNT(t) FROM GpTareas t "
+                    + "WHERE t.gpAgrupadoresId.id = :agrupador_id ";
+            Query query = getEntityManager().createQuery(strQuery);
+            query.setParameter("agrupador_id", idAgrupador);
+            pendientesCierre = (int) (long) query.getSingleResult();
         } catch (NoResultException e) {
             Exception(CONSULTAR_TODOS, e);
         } catch (Exception e) {

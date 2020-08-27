@@ -119,4 +119,12 @@ public interface TareaRemoto {
      */
     int validarPendientes(int idProyecto) throws Exception;
     
+    /**
+     * Validar número de tareas asignadas a una tarea
+     * @param idAgrupador
+     * @return
+     * @throws Exception 
+     */
+    int validarPendientesPorTarea(int idAgrupador) throws Exception;
+    
 }

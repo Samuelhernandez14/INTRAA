@@ -16,6 +16,7 @@ import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import org.primefaces.context.RequestContext;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.MaestroServicioIface;
+import java.util.LinkedHashMap;
 import javax.faces.bean.ViewScoped;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
@@ -83,7 +84,7 @@ public class MaestroBean extends Url {
         procesoFinal();
     }
 
-    private final static Map<String, String> tipos;
+    private final static LinkedHashMap<String, String> tipos;
 
     static {
         tipos = Maestro.getTipos();

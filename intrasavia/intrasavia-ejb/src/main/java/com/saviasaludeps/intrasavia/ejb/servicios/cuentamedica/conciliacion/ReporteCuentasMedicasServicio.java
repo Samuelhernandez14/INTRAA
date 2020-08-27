@@ -33,45 +33,84 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
     
     public final static String SEPARADOR = "|";
     public SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-    public final static String ENCABEZADO_MOTIVOS= "Nit|IPS|Numero Facturado \n";
-    public final static String ENCABEZADO_EPS= "Nit|IPS|Numero Facturado \n";
+    public final static String ENCABEZADO_MOTIVOS= "Nit      | IPS | Numero Facturado | Numero Radicado | Fecha Radicacion | "
+            + " Valor Factura | Valor Pendiente Actual Factura | Codigo Servicio | Nombre Servicio | Valor Pendiente Actual Servicio | "
+            + "Motivo Glosa | Observacion Servicio \n";
+    
+    public final static String ENCABEZADO_EPS= "Nit     | IPS | Numero Facturado | Numero Radicado |"
+            + " Valor Factura | Valor Pendiente Actual Factura | Codigo Servicio | Nombre Servicio |"
+            + " Valor Aceptado EPS Servicio | Valor Aceptado IPS Servicio | Observacion Glosa Servicio \n";
     
     @Override
     public Reporte generarReporteMotivos(ParamConsulta paramConsulta) throws Exception {
         Reporte reporte = new Reporte();
         Connection dbConnection = null;
+        StringBuilder builderCadena = new StringBuilder();
+        PreparedStatement preparedStatement;
+        ResultSet resultSet;
         try {
              
-            String strQuery = "SELECT * FROM intra_savia.cm_facturas cmf where 1 = 1";      
+            String strQuery = "SELECT cmf.nit, cmf.ips, cmf.numero_facturado,"
+                    + " cmf.numero_radicado, cmf.fecha_radicacion , cmf.valor_factura,"
+                    + " cmf.valor_pendiente_actual as valor_pendiente_factura,"
+                    + " cmd.codigo_servicio, cmd.nombre_servicio, "
+                    + " cmd.valor_pendiente_actual as valor_pendiente_servicio, "
+                    + " cmd.motivo_glosa, cmd.observacion as observacion_servicio FROM intra_savia.cm_facturas cmf "
+                    + " INNER JOIN intra_savia.cm_detalles cmd ON cmd.cm_facturas_id = cmf.id "
+                    + " where 1 = 1 ";
+            
+            
             dbConnection = this.getConnection();
             
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
+
                 String fechaInicial = sdf.format(paramConsulta.getParametroConsulta1());
                 String fechaFinal = sdf.format(paramConsulta.getParametroConsulta2());
                 strQuery += " AND (cmf.fecha_radicacion >= '" + fechaInicial + "') AND ( cmf.fecha_radicacion < '" + fechaFinal + "') ";
+
+                if (paramConsulta.getParametroConsulta3() != null) {
+                    strQuery += " AND cmf.nit like '%" + paramConsulta.getParametroConsulta3() + "%'";
+                }
+
+                if (paramConsulta.getParametroConsulta4() != null) {
+                    strQuery += " AND cmf.ips like '%" + paramConsulta.getParametroConsulta4() + "%' ";
+                }
+
+                strQuery += " order by cmf.numero_radicado asc ";
+
+                preparedStatement = dbConnection.prepareStatement(strQuery);
+                resultSet = preparedStatement.executeQuery();
+
+                while (resultSet.next()) {
+                    builderCadena.append(resultSet.getString("nit"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("ips"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("numero_facturado"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("numero_radicado"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("fecha_radicacion"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("valor_factura"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("valor_pendiente_factura"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("codigo_servicio"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("valor_pendiente_servicio"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("motivo_glosa"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("observacion_servicio"));
+                    builderCadena.append("\n");
+                }
             }
-            
-            PreparedStatement preparedStatement = dbConnection.prepareStatement(strQuery);
-            ResultSet resultSet = preparedStatement.executeQuery();
-            StringBuilder builderCadena = new StringBuilder();
-            
-            while (resultSet.next()) {
-                builderCadena.append(resultSet.getString("nit"));
-                builderCadena.append(SEPARADOR);
-                builderCadena.append(resultSet.getString("ips"));
-                builderCadena.append(SEPARADOR);
-                builderCadena.append(resultSet.getString("numero_facturado"));
-                builderCadena.append(SEPARADOR);
-                builderCadena.append(resultSet.getString("numero_radicado"));
-                builderCadena.append(SEPARADOR);
-                builderCadena.append(resultSet.getString("fecha_radicacion"));
-                builderCadena.append("\n");
-            }
-                
+          
             if(builderCadena.length()> 0){
               StringBuilder builderFinal = new StringBuilder(); 
-              builderFinal.append(ENCABEZADO_EPS);
+              builderFinal.append(ENCABEZADO_MOTIVOS);
               builderFinal.append(builderCadena);
               reporte.setContenidoEnBytes(builderFinal.toString().getBytes());
             }
@@ -91,32 +130,67 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
     public Reporte generarReporteEPS(ParamConsulta paramConsulta) throws Exception {
         Reporte reporte = new Reporte();
         Connection dbConnection = null;
+        PreparedStatement preparedStatement;
+        ResultSet resultSet;
+        StringBuilder builderCadena = new StringBuilder();
         try {
-            String strQuery = "SELECT * FROM intra_savia.cm_facturas cmf where 1 = 1";      
+            String strQuery = "SELECT cmf.nit, cmf.ips, cmf.numero_facturado, cmf.numero_radicado, "
+                    + " cmf.fecha_radicacion , cmf.valor_factura, cmf.valor_pendiente_actual as valor_pendiente_factura,"
+                    + " cmd.codigo_servicio , cmd.nombre_servicio, cmrd.valor_aceptado_ips as valor_aceptado_ips_servicio, "
+                    + " cmrd.valor_pagado_eps as valor_aceptado_eps_servicio, "
+                    + " cmrd.observacion as observacion_respuesta_servicio "
+                    + " FROM intra_savia.cm_facturas cmf  INNER JOIN intra_savia.cm_glosa_respuestas cmr ON "
+                    + " cmr.cm_facturas_id = cmf.id INNER JOIN intra_savia.cm_glosa_respuesta_detalles cmrd ON "
+                    + " cmrd.cm_glosa_respuestas_id = cmr.id "
+                    + " INNER JOIN intra_savia.cm_detalles cmd ON cmd.id = cmrd.cm_detalles_id "
+                    + " where 1 = 1 ";           
             dbConnection = this.getConnection();
             
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
+
                 String fechaInicial = sdf.format(paramConsulta.getParametroConsulta1());
                 String fechaFinal = sdf.format(paramConsulta.getParametroConsulta2());
                 strQuery += " AND (cmf.fecha_radicacion >= '" + fechaInicial + "') AND ( cmf.fecha_radicacion < '" + fechaFinal + "') ";
-            }
-            
-            PreparedStatement preparedStatement = dbConnection.prepareStatement(strQuery);
-            ResultSet resultSet = preparedStatement.executeQuery();
-            StringBuilder builderCadena = new StringBuilder();
-            
-            while (resultSet.next()) {
-                builderCadena.append(resultSet.getString("nit"));
-                builderCadena.append(SEPARADOR);
-                builderCadena.append(resultSet.getString("ips"));
-                builderCadena.append(SEPARADOR);
-                builderCadena.append(resultSet.getString("numero_facturado"));
-                builderCadena.append(SEPARADOR);
-                builderCadena.append(resultSet.getString("numero_radicado"));
-                builderCadena.append(SEPARADOR);
-                builderCadena.append(resultSet.getString("fecha_radicacion"));
-                builderCadena.append("\n");
+
+                if(paramConsulta.getParametroConsulta3() != null){
+                    strQuery += " AND cmf.nit like '%" + paramConsulta.getParametroConsulta3() +"%' ";
+                }
+                
+                if(paramConsulta.getParametroConsulta4() != null){
+                    strQuery += " AND cmf.ips like '%"+ paramConsulta.getParametroConsulta4() +"%' ";
+                }
+                
+                 strQuery += " order by cmf.numero_radicado asc";
+                
+                preparedStatement = dbConnection.prepareStatement(strQuery);
+                resultSet = preparedStatement.executeQuery();
+                while (resultSet.next()) {
+                    builderCadena.append(resultSet.getString("nit"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("ips"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("numero_facturado"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("numero_radicado"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("fecha_radicacion"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("valor_factura"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("valor_pendiente_factura"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("codigo_servicio"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("nombre_servicio"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("valor_aceptado_ips_servicio"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("valor_aceptado_eps_servicio"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("observacion_respuesta_servicio"));
+                    builderCadena.append("\n");
+                }
             }
                 
             if(builderCadena.length()> 0){
@@ -145,7 +219,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
             if(data == null){
                throw new Exception("No se pudo obtener el datasource ");
             }
-            dbConnection = (Connection) data.getConnection();
+            dbConnection = (Connection) data.getConnection();        
             if(dbConnection == null){
                throw new Exception("No se pudo obtener la conexion con DB");
             }   

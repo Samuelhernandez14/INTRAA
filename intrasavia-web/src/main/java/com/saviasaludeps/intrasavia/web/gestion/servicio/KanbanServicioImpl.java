@@ -47,7 +47,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
     private ProyectoRemoto getProyectoRemoto() throws Exception {
         return (ProyectoRemoto) RemotoEJB.getEJBRemoto("ProyectoServicio", ProyectoRemoto.class.getName());
     }
-    
+
     private ActividadRemoto getActividadRemoto() throws Exception {
         return (ActividadRemoto) RemotoEJB.getEJBRemoto("ActividadServicio", ActividadRemoto.class.getName());
     }
@@ -79,7 +79,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                 case Url.ACCION_ADICIONAL_1:
                     break;
                 case Url.ACCION_ADICIONAL_2:
-                     switch (bean.getDoAccion()) {
+                    switch (bean.getDoAccion()) {
                         case Url.ACCION_EDITAR:
                             gestionar(bean);
                             break;
@@ -127,7 +127,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             bean.getParamConsulta().setOrden("fechaFin");
             bean.getParamConsulta().setAscendente(true);
             Map<String, Object> filtros = new HashMap<String, Object>();
-            
+
             if (!bean.isAccionAdicional1()) {
                 Persona objPersona = bean.getConexion().getUsuario().getPersona();
                 bean.getParamConsulta().setParametroConsulta2((objPersona == null) ? 0 : objPersona.getId());
@@ -185,6 +185,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
     private void crear(KanbanBean bean) {
         try {
             bean.setObjeto(new Tarea());
+            bean.setEstadoAnterior(null);
             listar(bean);
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -193,12 +194,14 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
 
     private void guardar(KanbanBean bean) {
         try {
-            bean=validar(bean);
-            if (!bean.getErrores().isEmpty())
+            bean = validar(bean);
+            if (!bean.getErrores().isEmpty()) {
                 return;
+            }
             bean.setListaPersonas(consultarPersonasPorNombre(bean.getConexion().getEmpresa().getId(), bean.getObjeto().getPersona().getNombreCompleto()));
             bean.auditoriaGuardar(bean.getObjeto());
-            getTareaRemoto().insertar(bean.getObjeto());
+            bean.getObjeto().setId(getTareaRemoto().insertar(bean.getObjeto()));
+            registrarCambioEstado(bean);
             bean.addMensaje("Se creó un registro de manera exitosa");
             listar(bean);
         } catch (Exception e) {
@@ -220,15 +223,18 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
     //Cambio de estado de columna solamente
     private void modificar(KanbanBean bean) {
         try {
-
             int estado = bean.getObjeto().getEstado();
             bean.setObjeto(getTareaRemoto().consultar(bean.getObjeto().getId()));
+            bean.setEstadoAnterior(bean.getObjeto().getEstado());
             bean.getObjeto().setEstado(estado);
-            if (estado == 3) {
+            if (estado == Tarea.ESTADO_FINALIZADO) {
                 bean.getObjeto().setAvance(100);
             }
             bean.auditoriaModificar(bean.getObjeto());
             getTareaRemoto().actualizar(bean.getObjeto());
+            //Registrar actividad por cambio de estado
+            registrarCambioEstado(bean);
+            getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
             bean.addMensaje("Se actualizó el estado de la tarea");
             this.listar(bean);
         } catch (Exception e) {
@@ -239,6 +245,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
     private void gestionar(KanbanBean bean) {
         try {
             Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
+            bean.setEstadoAnterior(tarea.getEstado());
             //ACTIVIDADES
             List<Actividad> listaActividades = getActividadRemoto().consultarTodas(
                     bean.getConexion().getEmpresa().getId(),
@@ -249,7 +256,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             tarea.setListaActividades(listaActividades);
             //ADJUNTOS
             //Adjuntos
-            List<Adjunto> listaAdjuntos = getTareaRemoto().consultarAdjuntos(tarea.getId());            
+            List<Adjunto> listaAdjuntos = getTareaRemoto().consultarAdjuntos(tarea.getId());
             List<Adjunto> adjuntosOriginales = new ArrayList();
             List<Adjunto> adjuntosNuevos = new ArrayList();
             for (Adjunto adjunto : listaAdjuntos) {
@@ -263,7 +270,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void modificarGestion(KanbanBean bean) {
         try {
             SimpleDateFormat sdf = new SimpleDateFormat("YYYY-MM-dd HH:mm:ss");
@@ -272,8 +279,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             bean.addMensaje("Se actualizó un registro de manera exitosa");
             //ACTUALIZAR AVANCE DEL PROYECTO
             Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
-            if (tarea.getAvance()!=bean.getObjeto().getAvance()) 
-                getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
+            getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
             //ACTIVIDADES
             List<Actividad> actividadesOriginales = bean.getObjeto().getListaActividades();
             List<Actividad> actividadesNuevos = bean.getListaActividades();
@@ -285,8 +291,9 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                     actividadNuevo.setTarea(new Tarea(bean.getObjeto().getId()));
                     bean.auditoriaGuardar(actividadNuevo);
                     actividadNuevo.setTarea(tarea);
-                    if (actividadNuevo.getFechaHora()==null)
+                    if (actividadNuevo.getFechaHora() == null) {
                         actividadNuevo.setFechaHora(new Date());
+                    }
                     getActividadRemoto().insertar(actividadNuevo);
                 }
             }
@@ -322,20 +329,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                 }
             }
             //Agregar actividad por cambio de estado
-            if (bean.getEstadoModificado()!=null){
-                if (bean.getEstadoModificado())
-                {
-                    String descripcionActividad = "estado -> " + bean.getEstadoAnterior() + " estado -> " + Integer.toString(bean.getObjeto().getEstado()); 
-                    Actividad actividad = new Actividad();
-                    actividad.setFechaHora(new Date());
-                    actividad.setTarea(new Tarea(bean.getObjeto().getId()));
-                    actividad.setPersona(new Persona(bean.getConexion().getUsuario().getId()));
-                    actividad.setTipo(3);
-                    actividad.setDescripcion(descripcionActividad);
-                    bean.auditoriaGuardar(actividad);
-                    getActividadRemoto().insertar(actividad);
-                }    
-            }
+            registrarCambioEstado(bean);
             //ADJUNTOS
             List<Adjunto> adjuntosOriginales = bean.getObjeto().getListaAdjuntos();
             List<Adjunto> adjuntosNuevos = bean.getListaAdjuntos();
@@ -373,8 +367,8 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             bean.addError(e.getMessage());
         }
     }
-    
-     private boolean crearArchivo(Adjunto adjunto) {
+
+    private boolean crearArchivo(Adjunto adjunto) {
         boolean guardado = false;
         OutputStream destino = null;
         try {
@@ -456,7 +450,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             bean.addError(ex.getMessage());
         }
     }
-    
+
     @Override
     public List<Agrupador> consultarAgrupadoresPorProyecto(Integer proyectoId) {
         List<Agrupador> listaAgrupadores = new ArrayList();
@@ -480,10 +474,9 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
         }
         return listaPersonas;
     }
-    
+
     private KanbanBean validar(KanbanBean bean) {
         try {
-            
             //Concordancia entre Fecha Inicio y Fecha Actual 
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy/MM/dd");
             Date fechaActual = sdf.parse(sdf.format(new Date()));
@@ -492,31 +485,51 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                 return bean;
             }
             //Concordancia entre Fecha Inicio y Fecha Fin
-            if (bean.getObjeto().getFechaFin()!=null){
+            if (bean.getObjeto().getFechaFin() != null) {
                 if (bean.getObjeto().getFechaInicio().after(bean.getObjeto().getFechaFin())) {
                     bean.addError("La fecha fin no puede ser superior a la fecha inicio");
                     return bean;
                 }
             }
-            
             //Concordancia Fecha Inicio Real y Fecha Fin Real
-            if (bean.getObjeto().getFechaInicioReal()!=null && bean.getObjeto().getFechaFinReal()!=null) 
-            {
-                if (bean.getObjeto().getFechaInicioReal().after(bean.getObjeto().getFechaFinReal())){
+            if (bean.getObjeto().getFechaInicioReal() != null && bean.getObjeto().getFechaFinReal() != null) {
+                if (bean.getObjeto().getFechaInicioReal().after(bean.getObjeto().getFechaFinReal())) {
                     bean.addError("La fecha fin real no puede ser superior a la fecha inicio real");
                     return bean;
                 }
             }
             //Regla sin asignación solo se permite al dueño del proyecto
-            if (bean.getObjeto().getPersona()==null &&
-                bean.getObjeto().getProyecto().getPersona().getId() != bean.getConexion().getUsuario().getId()){
+            if (bean.getObjeto().getPersona() == null
+                    && bean.getObjeto().getProyecto().getPersona().getId() != bean.getConexion().getUsuario().getId()) {
                 bean.addError("Solamente el responsable del proyecto puede crear tareas sin un asignado (Las tareas sin asignados son tareas compartidas para todo el área)");
                 return bean;
-            } 
+            }
         } catch (ParseException ex) {
             bean.addError(ex.toString());
         }
         return bean;
+    }
+
+    private void registrarCambioEstado(KanbanBean bean) throws Exception {
+        if(bean.getEstadoAnterior() == null){
+            Actividad actividad = new Actividad();
+            actividad.setFechaHora(new Date());
+            actividad.setTarea(new Tarea(bean.getObjeto().getId()));
+            actividad.setPersona(new Persona(bean.getConexion().getUsuario().getId()));
+            actividad.setTipo(Actividad.TIPO_ESTADO);
+            actividad.setDescripcion("Primer estado: " + bean.getObjeto().getEstadoStr());
+            bean.auditoriaGuardar(actividad);
+            getActividadRemoto().insertar(actividad);
+        }else if (bean.getEstadoAnterior() != bean.getObjeto().getEstado()) {
+            Actividad actividad = new Actividad();
+            actividad.setFechaHora(new Date());
+            actividad.setTarea(new Tarea(bean.getObjeto().getId()));
+            actividad.setPersona(new Persona(bean.getConexion().getUsuario().getId()));
+            actividad.setTipo(Actividad.TIPO_ESTADO);
+            actividad.setDescripcion("Nuevo estado: " + bean.getObjeto().getEstadoStr());
+            bean.auditoriaGuardar(actividad);
+            getActividadRemoto().insertar(actividad);
+        }
     }
 
 }

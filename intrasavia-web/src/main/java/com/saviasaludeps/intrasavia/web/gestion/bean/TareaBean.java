@@ -20,7 +20,6 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import static java.lang.Integer.parseInt;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -30,7 +29,6 @@ import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import javax.faces.context.ExternalContext;
 import javax.faces.context.FacesContext;
-import javax.faces.event.ValueChangeEvent;
 import org.primefaces.context.RequestContext;
 import org.primefaces.event.FileUploadEvent;
 import org.primefaces.model.LazyDataModel;
@@ -63,9 +61,8 @@ public class TareaBean extends Url {
     private List<Actividad> listaActividades;
     private Adjunto adjunto;
     private List<Adjunto> listaAdjuntos;
-    private Boolean tipoActividadTiempo;
-    private Boolean estadoModificado;
-    private int estadoAnterior;
+    
+    private Integer estadoAnterior;
 
 //    private List<SelectItem> categoriasAgrupadores;
 //    private String seleccion;
@@ -303,7 +300,7 @@ public class TareaBean extends Url {
         procesoFinal();
     }
 
-    public void crear(int id) {
+    public void crear(int recurrencia) {
         super.setAccion(ACCION_CREAR);
         getTareaServicio().Accion(this);
         String proyectoId = (String) getParamConsulta().getFiltros().get("proyecto.id");
@@ -315,7 +312,8 @@ public class TareaBean extends Url {
                 getObjeto().setAgrupador(getHashAgrupadores().get(Integer.parseInt(agrupadorId)));
             }
         }
-        if (id==0) {
+        if (recurrencia == Tarea.RECURRENCIA_UNICA) {
+            getObjeto().setRecurrencia(Tarea.RECURRENCIA_UNICA);
             RequestContext.getCurrentInstance().reset("frmCrear");
             RequestContext.getCurrentInstance().update("frmCrear");
             RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
@@ -332,6 +330,7 @@ public class TareaBean extends Url {
         getTareaServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
+            RequestContext.getCurrentInstance().execute("PF('dialogoCrearPlantilla').hide();");
         }
         procesoFinal();
     }
@@ -360,7 +359,7 @@ public class TareaBean extends Url {
         }
         procesoFinal();
     }
-    
+
     public void gestionar(int id) {
         getObjeto().setId(id);
         super.setAccion(ACCION_ADICIONAL_2);
@@ -377,7 +376,7 @@ public class TareaBean extends Url {
         RequestContext.getCurrentInstance().execute("PF('dialogoGestionar').show()");
         procesoFinal();
     }
-    
+
     public void modificarGestion() {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_MODIFICAR);
@@ -457,7 +456,7 @@ public class TareaBean extends Url {
         RequestContext.getCurrentInstance().update("frmCrear:tablaAdjuntos");
         RequestContext.getCurrentInstance().update("frmEditar:tablaAdjuntos");
     }
-    
+
     public void borrarAdjunto(int id) {
         for (int i = 0; i < listaAdjuntos.size(); i++) {
             Adjunto adj = listaAdjuntos.get(i);
@@ -516,15 +515,9 @@ public class TareaBean extends Url {
     /*----------------------
     ------ACTIVIDADES-------
     ------------------------*/
-    public void adicionarActividad(int id) {
-        //0 Registro de Tiempo
-        if (id==0) {
-            this.setTipoActividadTiempo(true);
-        } else {
-            this.setTipoActividadTiempo(false);
-        }
-
+    public void adicionarActividad(int tipo) {
         actividad = new Actividad();
+        actividad.setTipo(tipo);
         RequestContext.getCurrentInstance().reset("frmCrearActividad");
         RequestContext.getCurrentInstance().update("frmCrearActividad");
         RequestContext.getCurrentInstance().execute("PF('dialogoCrearActividad').show()");
@@ -537,11 +530,9 @@ public class TareaBean extends Url {
                 idInsertar = activ.getIdInsertar() + 1;
             }
         }
-        if (this.tipoActividadTiempo==false)
-        {
-            actividad.setTipo(2);
-        }
-
+//        if (this.tipoActividadTiempo == false) {
+//            actividad.setTipo(2);
+//        }
         actividad.setIdInsertar(idInsertar);
         actividad.setPersona(getConexion().getPersona());
         auditoriaGuardar(actividad);
@@ -574,33 +565,12 @@ public class TareaBean extends Url {
         RequestContext.getCurrentInstance().update("frmEditar:tablaActividades");
     }
 
-    public Boolean getTipoActividadTiempo() {
-        return tipoActividadTiempo;
-    }
-
-    public void setTipoActividadTiempo(Boolean tipoActividadTiempo) {
-        this.tipoActividadTiempo = tipoActividadTiempo;
-    }
-
-    public Boolean getEstadoModificado() {
-        return estadoModificado;
-    }
-
-    public void setEstadoModificado(Boolean estadoModificado) {
-        this.estadoModificado = estadoModificado;
-    }
-
-    public int getEstadoAnterior() {
+    public Integer getEstadoAnterior() {
         return estadoAnterior;
     }
 
-    public void setEstadoAnterior(int estadoAnterior) {
+    public void setEstadoAnterior(Integer estadoAnterior) {
         this.estadoAnterior = estadoAnterior;
     }
-    
-    public void estadoModificado(ValueChangeEvent event) {
-        this.estadoAnterior=parseInt(event.getOldValue().toString());
-        this.estadoModificado = true;
-    }    
 
 }

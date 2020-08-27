@@ -7,9 +7,9 @@
                 xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR"> 
-
+       
         <center>
-
+           
             <h:form id="frmReportes">
                 <p:toolbar>
                     <f:facet name="left" >
@@ -28,7 +28,7 @@
                                 <p:selectOneMenu id="tipoInforme" label="Tipos Informes" value="#{reporteCuentasMedicasBean.objeto.tipoReporte}" style="width: 200px;" effect="fold" editable="false" required="true" requiredMessage="Tipo de reporte : Este campo es obligatorio.">
                                      <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />  
                                          <f:selectItem itemLabel="Informe Motivos" itemValue="1" />
-                                         <f:selectItem itemLabel="Informe EPS" itemValue="2" />
+                                         <f:selectItem itemLabel="Informe Respuesta Detalles" itemValue="2" />
                                      <p:ajax event="change" update="frmReportes:panelBuscarReportes" listener="#{reporteCuentasMedicasBean.mostrarFormularioSegunTipoReporte()}" />
                                 </p:selectOneMenu>
                             </p:column>
@@ -49,6 +49,26 @@
                             </p:column>
                     </p:row>
                     
+                    <p:row rendered="#{reporteCuentasMedicasBean.objeto.reporteMotivos}">
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nit" for="nitMotivo"/>
+                            </p:column>
+                            <p:column>
+                                 <p:inputText id="nitMotivo" label="Nit" value="#{reporteCuentasMedicasBean.objeto.nit}"
+                                                maxlength="13"  >
+                                 </p:inputText> 
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="IPS" for="ipsMotivo"/>
+                            </p:column>
+                            <p:column>
+                                <p:inputText id="ipsMotivo" label="IPS" value="#{reporteCuentasMedicasBean.objeto.ips}"
+                                        maxlength="200" >
+                                    <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
+                                </p:inputText>                             
+                            </p:column>
+                    </p:row>
+                    
                     <p:row rendered="#{reporteCuentasMedicasBean.objeto.reporteEps}">
                            <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Fecha Radicación Inicial" for="fechaInicial"/>
@@ -64,14 +84,34 @@
                             </p:column>
                     </p:row>
                     
+                    <p:row rendered="#{reporteCuentasMedicasBean.objeto.reporteEps}">
+                           <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nit" for="nitEps"/>
+                            </p:column>
+                            <p:column>
+                                <p:inputText id="nitEps" label="Nit" value="#{reporteCuentasMedicasBean.objeto.nit}"
+                                                maxlength="13"  >
+                                 </p:inputText> 
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="IPS" for="ipsEps"/>
+                            </p:column>
+                            <p:column>
+                                <p:inputText id="ipsEps" label="IPS" value="#{reporteCuentasMedicasBean.objeto.ips}"
+                                        maxlength="200" >
+                                    <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
+                                </p:inputText>                              
+                            </p:column>
+                    </p:row>
+                    
                      <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
                                     <p:commandButton action="#{reporteCuentasMedicasBean.buscarReporte() }"
-                                        icon="ui-icon-document-b"
-                                        value="Buscar"
-                                        ajax="false" process="@this"/>
-                                    <p:commandButton  ajax="false" process="@this" value="Cancelar" action="#{informesBean.limpiarFormularioBusqueda()}" immediate="true" style="margin-left: 5px;"/>
+                                        icon="ui-icon-document-b" 
+                                        value="Buscar" ajax="false">
+                                    </p:commandButton>
+                                    <p:commandButton  ajax="false" process="@this" value="Cancelar" action="#{reporteCuentasMedicasBean.limpiarFormularioBusqueda()}" immediate="true" style="margin-left: 5px;"/>
                                 </p:column>
                             </p:row>
                         </f:facet>

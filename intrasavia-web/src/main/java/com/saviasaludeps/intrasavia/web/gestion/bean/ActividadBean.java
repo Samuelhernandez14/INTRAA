@@ -312,9 +312,8 @@ public class ActividadBean extends Url {
         procesoFinal();
     }
 
-    public void borrar(int _id, int tipo) {
+    public void borrar(int _id) {
         getObjeto().setId(_id);
-        getObjeto().setTipo(tipo);
         super.setAccion(ACCION_BORRAR);
         getActividadServicio().Accion(this);
         procesoFinal();

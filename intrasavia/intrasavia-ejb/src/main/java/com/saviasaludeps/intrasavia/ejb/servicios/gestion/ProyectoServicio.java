@@ -9,6 +9,7 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
+import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
@@ -510,28 +511,31 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
             List<GpTareas> list = getEntityManager().createQuery(strQuery)
                     .setParameter("proyecto_id", idProyecto)
                     .getResultList();
-            int registros = list.size();
+            int registros = 0;
             int avanceAcumulado = 0;
             int avance = 0;
             Date fechaInicio = null;
             Date fechaFin = null;
             for (GpTareas perTareas : list) {
-                avanceAcumulado += perTareas.getAvance();
-                if (perTareas.getFechaInicioReal() != null) {
-                    if (fechaInicio == null) {
-                        fechaInicio = perTareas.getFechaInicioReal();
-                    } else {
-                        if(perTareas.getFechaInicioReal().before(fechaInicio)){
-                            fechaInicio = (Date) perTareas.getFechaInicioReal().clone();
+                if (perTareas.getRecurrencia() == Tarea.RECURRENCIA_UNICA && perTareas.getEstado() != Tarea.ESTADO_CANCELADO) {
+                    registros++;
+                    avanceAcumulado += perTareas.getAvance();
+                    if (perTareas.getFechaInicioReal() != null) {
+                        if (fechaInicio == null) {
+                            fechaInicio = perTareas.getFechaInicioReal();
+                        } else {
+                            if (perTareas.getFechaInicioReal().before(fechaInicio)) {
+                                fechaInicio = (Date) perTareas.getFechaInicioReal().clone();
+                            }
                         }
                     }
-                }
-                if (perTareas.getFechaFinReal() != null) {
-                    if (fechaFin == null) {
-                        fechaFin = perTareas.getFechaFinReal();
-                    } else {
-                        if(perTareas.getFechaFinReal().after(fechaFin)){
-                            fechaFin = (Date) perTareas.getFechaFinReal().clone();
+                    if (perTareas.getFechaFinReal() != null) {
+                        if (fechaFin == null) {
+                            fechaFin = perTareas.getFechaFinReal();
+                        } else {
+                            if (perTareas.getFechaFinReal().after(fechaFin)) {
+                                fechaFin = (Date) perTareas.getFechaFinReal().clone();
+                            }
                         }
                     }
                 }
@@ -541,10 +545,15 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
             } else {
                 avance = (int) Math.round(avanceAcumulado / registros);
             }
+            String estado = "";
+            if(avance == 100){
+                estado = " estado = " + Proyecto.ESTADO_FINALIZADO + ",";
+            }
             //Actualizar proyecto            
             String hql = "UPDATE GpProyectos SET "
                     + " fechaInicioReal =: fechaInicioReal, "
                     + " fechaFinReal =:fechaFinReal,"
+                    + estado
                     + " avance = :avance"
                     + " WHERE id = :id";
             Query query = getEntityManager().createQuery(hql);
