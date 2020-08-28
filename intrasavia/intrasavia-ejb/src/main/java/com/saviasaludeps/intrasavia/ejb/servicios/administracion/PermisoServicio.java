@@ -27,13 +27,13 @@ import javax.persistence.Query;
  */
 @Stateless
 @Remote(PermisoRemoto.class)
-public class PermisoServicio extends GenericoServicio implements PermisoRemoto{
+public class PermisoServicio extends GenericoServicio implements PermisoRemoto {
 
     @Override
-    public Permiso consultar(int idModulo, int idPerfil) throws Exception{
+    public Permiso consultar(int idModulo, int idPerfil) throws Exception {
         PermisosPK pk = new PermisosPK(idModulo, idPerfil);
         Permiso objRes = null;
-        try{
+        try {
             objRes = castEntidadNegocio((Permisos) getEntityManager().find(Permisos.class, pk));
         } catch (NoResultException e) {
             objRes = null;
@@ -90,15 +90,18 @@ public class PermisoServicio extends GenericoServicio implements PermisoRemoto{
         }
         return obj;
     }
-    
-    private List<Permiso> permisosModulos = new ArrayList();    
+
+    private List<Permiso> permisosModulos = new ArrayList();
+
     @Override
     public List<Permiso> consultarPermisosModulos(int idPerfil) throws Exception {
         Perfiles _per = (Perfiles) getEntityManager().find(Perfiles.class, idPerfil);
         Modulos _modPadre = (Modulos) getEntityManager().find(Modulos.class, 1);
         permisosModulos = new ArrayList();
-        try{
-            consultarPermisosModulos(_per, _modPadre);
+        try {
+            if (_modPadre.getActivo()) {
+                consultarPermisosModulos(_per, _modPadre);
+            }
         } catch (Exception e) {
             Exception(CONSULTAR, e);
         } finally {
@@ -106,9 +109,9 @@ public class PermisoServicio extends GenericoServicio implements PermisoRemoto{
         }
         return permisosModulos;
     }
-    
+
     private void consultarPermisosModulos(Perfiles _per, Modulos _modPadre) throws Exception {
-        if(_modPadre==null){
+        if (_modPadre == null) {
             _modPadre = (Modulos) getEntityManager().find(Modulos.class, 1);
             permisosModulos = new ArrayList();
         }
@@ -119,30 +122,32 @@ public class PermisoServicio extends GenericoServicio implements PermisoRemoto{
         Query query1 = getEntityManager().createQuery(strQuery1);
         List<Modulos> list1 = query1.getResultList();
         for (Modulos _mod : list1) {
-            String strQuery2 = "FROM Permisos p "
-                + "WHERE p.perfiles.id = " + _per.getId() + " "
-                + "AND p.modulos.id = " + _mod.getId();
-            Query query2 = getEntityManager().createQuery(strQuery2);
-            List<Permisos> list2 = query2.getResultList();
-            Permisos _permiso = new Permisos();
-            if(list2.size() > 0){
-                _permiso = list2.get(0);
-            }else{
-                _permiso.setPrivilegios("");
+            if (_mod.getActivo()) {
+                String strQuery2 = "FROM Permisos p "
+                        + "WHERE p.perfiles.id = " + _per.getId() + " "
+                        + "AND p.modulos.id = " + _mod.getId();
+                Query query2 = getEntityManager().createQuery(strQuery2);
+                List<Permisos> list2 = query2.getResultList();
+                Permisos _permiso = new Permisos();
+                if (list2.size() > 0) {
+                    _permiso = list2.get(0);
+                } else {
+                    _permiso.setPrivilegios("");
+                }
+                _mod.setNombre(_mod.getNombre());
+                _permiso.setModulos(_mod);
+                _permiso.setPerfiles(_per);
+                Permiso objetoPermiso = castEntidadNegocio(_permiso);
+                objetoPermiso.setModulo(ModuloServicio.castEntidadNegocio(_mod));
+                permisosModulos.add(objetoPermiso);
+                consultarPermisosModulos(_per, _mod);
             }
-            _mod.setNombre(_mod.getNombre());
-            _permiso.setModulos(_mod);
-            _permiso.setPerfiles(_per);
-            Permiso objetoPermiso = castEntidadNegocio(_permiso);
-            objetoPermiso.setModulo(ModuloServicio.castEntidadNegocio(_mod));
-            permisosModulos.add(objetoPermiso);
-            consultarPermisosModulos(_per, _mod);
         }
     }
-    
-    public static Permiso castEntidadNegocio(Permisos _per){
+
+    public static Permiso castEntidadNegocio(Permisos _per) {
         Permiso _obj = new Permiso();
-         //Modulo Padre
+        //Modulo Padre
         Modulo _mod = new Modulo();
         _mod.setId(_per.getModulos().getId());
         _mod.setNombre(_per.getModulos().getNombre());
@@ -156,8 +161,9 @@ public class PermisoServicio extends GenericoServicio implements PermisoRemoto{
         _obj.setPrivilegios(_per.getPrivilegios());
         privilegiosABoolean(_obj, _per.getPrivilegios());
         return _obj;
-    }    
-    public static Permisos castNegocioEntidad(Permiso _obj){
+    }
+
+    public static Permisos castNegocioEntidad(Permiso _obj) {
         Permisos _per = new Permisos();
         //Id
         PermisosPK _perId = new PermisosPK(_obj.getPerfil().getId(), _obj.getModulo().getId());
@@ -172,30 +178,32 @@ public class PermisoServicio extends GenericoServicio implements PermisoRemoto{
         _per.setPerfiles(_perf);
         //Privilegios 
         String privilegios = privilegiosAString(_obj);
-        privilegios = privilegios.length() <= 0 ?  " " : privilegios;
+        privilegios = privilegios.length() <= 0 ? " " : privilegios;
         _per.setPrivilegios(privilegios);
         return _per;
-    }    
+    }
+
     private static String privilegiosAString(Permiso _obj) {
         String privilegios = "";
-        privilegios = (_obj.isListarPermiso() ? "L": "");
-        privilegios = (_obj.isVerPermiso() ? privilegios + "V": privilegios); 
-        privilegios = (_obj.isCrearPermiso() ? privilegios + "C": privilegios);
-        privilegios = (_obj.isEditarPermiso() ? privilegios + "E": privilegios);
-        privilegios = (_obj.isBorrarPermiso() ? privilegios + "B": privilegios);
-        privilegios = (_obj.isAccionAdicional1Permiso() ? privilegios + "O": privilegios);
-        privilegios = (_obj.isAccionAdicional2Permiso() ? privilegios + "P": privilegios);
-        privilegios = (_obj.isAccionAdicional3Permiso() ? privilegios + "Q": privilegios);
-        privilegios = (_obj.isAccionAdicional4Permiso() ? privilegios + "R": privilegios);
-        privilegios = (_obj.isAccionAdicional5Permiso() ? privilegios + "S": privilegios);
-        privilegios = (_obj.isAccionAdicional6Permiso() ? privilegios + "T": privilegios);
-        privilegios = (_obj.isAccionAdicional7Permiso() ? privilegios + "U": privilegios);
-        privilegios = (_obj.isAccionAdicional8Permiso() ? privilegios + "W": privilegios);
-        privilegios = (_obj.isAccionAdicional9Permiso() ? privilegios + "X": privilegios);
-        privilegios = (_obj.isAccionAdicional10Permiso() ? privilegios + "Y": privilegios);
-        privilegios = (_obj.isAccionAdicional11Permiso() ? privilegios + "Z": privilegios);
+        privilegios = (_obj.isListarPermiso() ? "L" : "");
+        privilegios = (_obj.isVerPermiso() ? privilegios + "V" : privilegios);
+        privilegios = (_obj.isCrearPermiso() ? privilegios + "C" : privilegios);
+        privilegios = (_obj.isEditarPermiso() ? privilegios + "E" : privilegios);
+        privilegios = (_obj.isBorrarPermiso() ? privilegios + "B" : privilegios);
+        privilegios = (_obj.isAccionAdicional1Permiso() ? privilegios + "O" : privilegios);
+        privilegios = (_obj.isAccionAdicional2Permiso() ? privilegios + "P" : privilegios);
+        privilegios = (_obj.isAccionAdicional3Permiso() ? privilegios + "Q" : privilegios);
+        privilegios = (_obj.isAccionAdicional4Permiso() ? privilegios + "R" : privilegios);
+        privilegios = (_obj.isAccionAdicional5Permiso() ? privilegios + "S" : privilegios);
+        privilegios = (_obj.isAccionAdicional6Permiso() ? privilegios + "T" : privilegios);
+        privilegios = (_obj.isAccionAdicional7Permiso() ? privilegios + "U" : privilegios);
+        privilegios = (_obj.isAccionAdicional8Permiso() ? privilegios + "W" : privilegios);
+        privilegios = (_obj.isAccionAdicional9Permiso() ? privilegios + "X" : privilegios);
+        privilegios = (_obj.isAccionAdicional10Permiso() ? privilegios + "Y" : privilegios);
+        privilegios = (_obj.isAccionAdicional11Permiso() ? privilegios + "Z" : privilegios);
         return privilegios;
-    }    
+    }
+
     private static void privilegiosABoolean(Permiso _obj, String _priv) {
         _obj.setListarPermiso(_priv.contains("L"));
         _obj.setVerPermiso(_priv.contains("V"));
@@ -214,5 +222,5 @@ public class PermisoServicio extends GenericoServicio implements PermisoRemoto{
         _obj.setAccionAdicional10Permiso(_priv.contains("Y"));
         _obj.setAccionAdicional11Permiso(_priv.contains("Z"));
     }
-    
+
 }

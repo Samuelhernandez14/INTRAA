@@ -199,7 +199,7 @@ public class ReporteHilo extends Thread {
             if (novedad != null) {
                 // actualizamos la novedad
                 try {
-                    novedad.setFechaMarcacion(reg.getFechaHoraCrea());
+                    novedad.setFechaMarcacion(reporte.getFechaHoraCrea());
                     novedad.setMaeEstadoNovedad(ESTADO_NOVEDAD_REPORTADO);
                     // ponemos los campos de auditoria, tomados del objeto de Reporte
                     novedad.setUsuarioModifica(reporte.getUsuarioCrea());

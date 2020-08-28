@@ -186,6 +186,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
         try {
             bean.setObjeto(new Tarea());
             bean.setEstadoAnterior(null);
+            bean.setListaAdjuntos(new ArrayList());
             listar(bean);
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -198,17 +199,29 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             if (!bean.getErrores().isEmpty()) {
                 return;
             }
-            bean.setListaPersonas(consultarPersonasPorNombre(bean.getConexion().getEmpresa().getId(), bean.getObjeto().getPersona().getNombreCompleto()));
             bean.auditoriaGuardar(bean.getObjeto());
             bean.getObjeto().setId(getTareaRemoto().insertar(bean.getObjeto()));
             registrarCambioEstado(bean);
-            bean.addMensaje("Se creó un registro de manera exitosa");
-            listar(bean);
+            getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
+            bean.addMensaje("Se creo un registro de manera exitosa");
+            //ADJUNTOS
+            List<Adjunto> adjuntosNuevos = bean.getListaAdjuntos();
+            //Insertar nuevos
+            for (Adjunto adjuntoNuevo : adjuntosNuevos) {
+                if (adjuntoNuevo.getIdInsertar() != null && adjuntoNuevo.getIdInsertar() != 0) {
+                    //Insertar
+                    adjuntoNuevo.setTarea(new Tarea(bean.getObjeto().getId()));
+                    adjuntoNuevo.getGenerarArchivo();
+                    crearArchivo(adjuntoNuevo);
+                    adjuntoNuevo.setInputStream(null);
+                    bean.auditoriaGuardar(adjuntoNuevo);
+                    getTareaRemoto().insertarAdjunto(adjuntoNuevo);
+                }
+            }
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
-
     private void editar(KanbanBean bean) {
         try {
             bean.setObjeto(getTareaRemoto().consultar(bean.getObjeto().getId()));

@@ -306,13 +306,19 @@
                         </p:panel>
 
                         <p:panel id="pActividades" header="Actividades" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaActividades" var="actividad" value="#{tareaBean.listaActividades}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron regsitros">
-                                <p:column headerText="Nombre">
+                            <p:dataTable id="tablaActividades" var="actividad" value="#{tareaBean.listaActividades}" widgetVar="tablaWidgetActividadesVer" scrollable="true" emptyMessage="No se encontraron regsitros">
+                                <p:column headerText="Nombre" filterBy="#{actividad.persona.id}">
+                                    <f:facet name="filter">
+                                        <p:selectOneMenu onchange="PF('tablaWidgetActividadesVer').filter()" style="width: 85%;">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItems value="#{tareaBean.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
+                                        </p:selectOneMenu>
+                                    </f:facet>
                                     <h:outputText value="#{actividad.persona.nombreCompleto}" title="#{actividad.persona.usuarioCrea}"/>
                                 </p:column>
                                 <p:column headerText="Tipo" filterBy="#{actividad.tipo}">
                                     <f:facet name="filter">
-                                        <p:selectOneMenu onchange="PF('tablaWidgetActividades').filter()" style="width: 85%;">
+                                        <p:selectOneMenu onchange="PF('tablaWidgetActividadesVer').filter()" style="width: 85%;">
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                             <f:selectItem itemLabel="Tiempo" itemValue="0" />
                                             <f:selectItem itemLabel="Reasignación" itemValue="1" />
