@@ -100,6 +100,7 @@ public class KanbanBean extends Url {
     public void postConstruct() {
         getKanbanServicio().cargaInicial(this);
         listar();
+
     }
 
     private void procesoFinal() {
@@ -346,9 +347,9 @@ public class KanbanBean extends Url {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_EDITAR);
         getKanbanServicio().Accion(this);
-        if (getObjeto().getProyecto() != null && getHashProyectos() != null) {
+        /*if (getObjeto().getProyecto() != null && getHashProyectos() != null) {
             getObjeto().setProyecto(getHashProyectos().get(getObjeto().getProyecto().getId()));
-        }
+        }*/
         if (getObjeto().getPersona() != null) {
             getObjeto().setPersona(getObjeto().getPersona());
         }
@@ -384,6 +385,7 @@ public class KanbanBean extends Url {
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoGestionar').hide();");
         }
+        refrescar();
         procesoFinal();
     }
 
@@ -675,6 +677,7 @@ public class KanbanBean extends Url {
     }
 
     public void refrescarKanban() {
+        generarMensajes();
         RequestContext.getCurrentInstance().update("frmKanban:kanban:kanbanTareas");
     }
 

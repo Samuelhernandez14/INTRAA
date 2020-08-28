@@ -10,7 +10,7 @@
     <ui:define name="bodyJR">
         <center>
             <h:form id="frmKanban" class="form_kanban">
-                <p:remoteCommand process="@this" name="remoteActualizarKanban" actionListener="#{kanbanBean.refrescarKanban()}" />
+                <p:remoteCommand process="@this" name="remoteActualizarKanban" actionListener="#{kanbanBean.refrescarKanban()}"/>
 
                 <p:toolbar class="kanban_toolbar">
                     <f:facet name="left">
@@ -37,6 +37,7 @@
 
                             </p:selectOneMenu>
                             <p:commandButton rendered="#{kanbanBean.accionCrear}" title="Crear" actionListener="#{kanbanBean.crear}" icon="ui-icon-document" style="float:right;"/>
+                            <p:commandButton rendered="#{kanbanBean.accionListar}" title="Refrescar" actionListener="#{kanbanBean.listar}"  oncomplete="remoteActualizarKanban()" icon="ui-icon-refresh" style="float:right;"/>
                         </div>
                     </f:facet>
 
@@ -249,7 +250,13 @@
 
                         <p:panel id="pActividades" header="Actividades" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:dataTable id="tablaActividades" var="actividad" value="#{kanbanBean.listaActividades}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron regsitros">
-                                <p:column headerText="Nombre">
+                                <p:column headerText="Nombre" filterBy="#{actividad.persona}">
+                                    <f:facet name="filter">
+                                        <p:selectOneMenu onchange="PF('tablaWidgetActividades').filter()" style="width: 88%;" >
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItems value="#{kanbanBean.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
+                                        </p:selectOneMenu>
+                                    </f:facet>
                                     <h:outputText value="#{actividad.persona.nombreCompleto}" title="#{actividad.persona.usuarioCrea}"/>
                                 </p:column>
                                 <p:column headerText="Tipo" filterBy="#{actividad.tipo}">
@@ -700,7 +707,7 @@
                                     <f:facet name="filter">
                                         <p:selectOneMenu onchange="PF('tablaWidgetActividades').filter()" style="width: 88%;" >
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                            <f:selectItems value="#{kanban.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
+                                            <f:selectItems value="#{kanbanBean.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
                                         </p:selectOneMenu>
                                     </f:facet>
                                     <h:outputText value="#{actividad.persona.nombreCompleto}" title="#{actividad.persona.usuarioCrea}"/>
