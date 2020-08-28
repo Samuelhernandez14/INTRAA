@@ -193,13 +193,13 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             bean.setHashProyectos(hashProyectos);
 
             //CARGAR TAREAS
+            ParamConsulta paramConsulta = new ParamConsulta();
             if (!bean.isAccionAdicional1()) {
                 Persona persona = bean.getConexion().getUsuario().getPersona();
-                bean.getParamConsulta().setParametroConsulta2((persona == null) ? 0 : persona.getId());
+                paramConsulta.setParametroConsulta2((persona == null) ? 0 : persona.getId());
                 //Área a cargo
-                bean.getParamConsulta().setParametroConsulta3((objAreaCargo == null) ? 0 : objAreaCargo.getId());
+                paramConsulta.setParametroConsulta3((objAreaCargo == null) ? 0 : objAreaCargo.getId());
             }
-            ParamConsulta paramConsulta = new ParamConsulta();
             paramConsulta.setPrimerRegistro(1);
             paramConsulta.setCantidadRegistros(10000);
             paramConsulta.setRegistrosPagina(10000);
