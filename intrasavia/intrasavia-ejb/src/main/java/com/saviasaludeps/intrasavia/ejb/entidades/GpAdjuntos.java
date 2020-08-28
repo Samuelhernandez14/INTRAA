@@ -55,7 +55,7 @@ public class GpAdjuntos implements Serializable {
     private int tipo;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 128)
+    @Size(min = 1, max = 256)
     @Column(name = "nombre")
     private String nombre;
     @Basic(optional = false)
