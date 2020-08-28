@@ -393,21 +393,19 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
     public List<Proyecto> consultarTodos(int empresaId, Integer areaId, Integer personaId, String nombre) throws Exception {
         List<Proyecto> listResult = new ArrayList();
         try {
-            String strQuery;
-            strQuery = "SELECT DISTINCT p FROM GpProyectos p "
-                    + "LEFT JOIN GpAgrupadores a ON a.gpProyectosId.id = p.id "
-                    + "LEFT JOIN GpTareas t ON t.gpAgrupadoresId.id = a.id "
+
+            String strQuery = "SELECT p FROM GpProyectos p "
                     + "WHERE p.empresasId.id = :empresa_id ";
+
             if (personaId != null) {
                 if (areaId == null) {
-                    strQuery += "AND (p.personasId.id = :persona_id "
-                            + "OR t.personasId.id = :persona_tarea_id) ";
+                    strQuery += "AND p.personasId.id = :persona_id ";
                 } else {
                     strQuery += "AND (p.areasId.id = :area_id ";
-                    strQuery += "OR p.personasId.id = :persona_id "
-                            + "OR t.personasId.id = :persona_tarea_id) ";
+                    strQuery += "OR p.personasId.id = :persona_id) ";
                 }
             }
+
             if (nombre != null) {
                 strQuery += "AND p.nombre LIKE '%:nombre%' ";
             }
@@ -416,7 +414,6 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
             query.setParameter("empresa_id", empresaId);
             if (personaId != null) {
                 query.setParameter("persona_id", personaId);
-                query.setParameter("persona_tarea_id", personaId);
                 if (areaId != null) {
                     query.setParameter("area_id", areaId);
                 }
@@ -434,6 +431,29 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                 }
                 listResult.add(obj);
             }
+            if (personaId != null) {
+                //Agregar a la lista proyectos de tareas
+                strQuery = "SELECT DISTINCT p FROM GpTareas t "
+                        + "LEFT JOIN t.gpAgrupadoresId a "
+                        + "LEFT JOIN a.gpProyectosId p "
+                        + "WHERE p.personasId.id = :persona_tarea_id ";
+                query = getEntityManager().createQuery(strQuery);
+
+                if (personaId != null) {
+                    query.setParameter("persona_tarea_id", personaId);
+                }
+                list = query.getResultList();
+                for (GpProyectos per : list) {
+                    Proyecto obj = castEntidadNegocio(per);
+                    try {
+                        obj.setNombre(per.getNombre());
+                    } catch (Exception e) {
+                        obj.setNombre("- " + per.getNombre());
+                    }
+                    listResult.add(obj);
+                }
+            }
+
         } catch (NoResultException e) {
             listResult = new ArrayList();
         } catch (Exception e) {
@@ -551,7 +571,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                 avance = (int) Math.round(avanceAcumulado / registros);
             }
             String estado = "";
-            if(avance == 100){
+            if (avance == 100) {
                 estado = " estado = " + Proyecto.ESTADO_FINALIZADO + ",";
             }
             //Actualizar proyecto            
