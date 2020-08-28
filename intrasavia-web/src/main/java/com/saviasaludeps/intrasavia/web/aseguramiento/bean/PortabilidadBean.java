@@ -566,16 +566,17 @@ public class PortabilidadBean extends Url {
                 calendar.setTime(fechFinalizacion);
 
                 if (AsegPortabilidad.ESTADO_PRORROGA == objeto.getEstadoPortabilidad()) {
-                    calendar.add(Calendar.HOUR_OF_DAY, 23);
-                    calendar.add(Calendar.MINUTE, 59);
-                    fechFinalizacion = calendar.getTime();
-                    if (fechFinalizacion.after(fechaActual)) {
-                        long diferencia = fechFinalizacion.getTime() - fechaActual.getTime();
-                        long diasVencerProrroga = diferencia / 1000 / 60 / 60 / 24;
-                        if (diasVencerProrroga >= 0 && LIMITE_HABILITACION_ESTADO_PRORROGA >= diasVencerProrroga) {
-                            habilitarBoton = true;
-                        }
-                    }
+                    habilitarBoton = true;
+//                    calendar.add(Calendar.HOUR_OF_DAY, 23);
+//                    calendar.add(Calendar.MINUTE, 59);
+//                    fechFinalizacion = calendar.getTime();
+//                    if (fechFinalizacion.after(fechaActual)) {
+//                        long diferencia = fechFinalizacion.getTime() - fechaActual.getTime();
+//                        long diasVencerProrroga = diferencia / 1000 / 60 / 60 / 24;
+//                        if (diasVencerProrroga >= 0 && LIMITE_HABILITACION_ESTADO_PRORROGA >= diasVencerProrroga) {
+//                            habilitarBoton = true;
+//                        }
+//                    }
                 }
 
                 if (AsegPortabilidad.ESTADO_FINALIZADA == objeto.getEstadoPortabilidad()) {
