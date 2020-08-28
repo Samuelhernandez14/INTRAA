@@ -395,8 +395,8 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
         try {
             String strQuery;
             strQuery = "SELECT DISTINCT p FROM GpProyectos p "
-                    + "LEFT JOIN GpAgrupadores a ON a.gpProyectosId = p "
-                    + "LEFT JOIN GpTareas t ON t.gpAgrupadoresId = a "
+                    + "LEFT JOIN GpAgrupadores a ON a.gpProyectosId.id = p.id "
+                    + "LEFT JOIN GpTareas t ON t.gpAgrupadoresId.id = a.id "
                     + "WHERE p.empresasId.id = :empresa_id ";
             if (personaId != null) {
                 if (areaId == null) {
