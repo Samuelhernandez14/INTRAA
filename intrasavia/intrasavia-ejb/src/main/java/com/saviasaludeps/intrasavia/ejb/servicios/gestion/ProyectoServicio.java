@@ -286,8 +286,8 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                     + " descripcion = :descripcion,"
                     + " fechaInicio = :fechaInicio, "
                     + " fechaFin = :fechaFin, "
-                    + " fechaInicioReal =: fechaInicioReal, "
-                    + " fechaFinReal =:fechaFinReal,"
+                    + " fechaInicioReal = :fechaInicioReal, "
+                    + " fechaFinReal = :fechaFinReal,"
                     + " avance = :avance, "
                     + " costo = :costo,"
                     + " estado = :estado, ";
