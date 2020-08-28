@@ -1274,18 +1274,18 @@
                         <p:panelGrid id="panelCrearActividad" style="width:100%; margin:10px 0px;" >
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel rendered="#{kanbanBean.actividad.tipo == 0}" value="Fecha" for="fechaHora"/>
+                                    <p:outputLabel rendered="#{tareaBean.actividad.tipo eq 0}" value="Fecha" for="fechaHora"/>
                                 </p:column>
                                 <p:column>
-                                    <p:calendar rendered="#{kanbanBean.actividad.tipo == 0}" id="fechaHora" label="Fecha" navigator="true" pattern="yyyy-MM-dd"
+                                    <p:calendar rendered="#{tareaBean.actividad.tipo eq 0}" id="fechaHora" label="Fecha" navigator="true" pattern="yyyy-MM-dd"
                                                 value="#{tareaBean.actividad.fechaHora}" size="7" maxlength="10" required="true" requiredMessage="Fecha : Este campo es obligatorio.">
                                     </p:calendar>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel rendered="#{kanbanBean.actividad.tipo == 0}" value="Tiempo" for="tiempo" />
+                                    <p:outputLabel rendered="#{tareaBean.actividad.tipo eq 0}" value="Tiempo" for="tiempo" />
                                 </p:column>
                                 <p:column>
-                                    <p:inputNumber rendered="#{kanbanBean.actividad.tipo == 0}" id="tiempo" value="#{tareaBean.actividad.tiempo}" minValue="1" maxValue="1440" decimalPlaces="0" maxlength="4"
+                                    <p:inputNumber rendered="#{tareaBean.actividad.tipo eq 0}" id="tiempo" value="#{tareaBean.actividad.tiempo}" minValue="1" maxValue="1440" decimalPlaces="0" maxlength="4"
                                                    symbol="min" symbolPosition="s" emptyValue="sign" required="true">
                                     </p:inputNumber>
                                 </p:column>
