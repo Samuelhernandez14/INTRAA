@@ -317,7 +317,7 @@ public class CargaMasivaConciliacionHilo extends Thread {
         if (valorTotalAceptadoIPS.compareTo(new BigDecimal("0.0")) > 0) {
             if (valorTotalAceptadoIPS.compareTo(cmFactura.getValorAceptadoIPS()) > 0) {
                 BigDecimal camparacion = valorTotalAceptadoIPS.subtract(cmFactura.getValorAceptadoIPS());
-                BigDecimal agrearEpsPorRegistro = camparacion.divide(new BigDecimal(numeroDetallesCalculados),5, RoundingMode.CEILING);
+                BigDecimal agrearEpsPorRegistro = camparacion.divide(new BigDecimal(numeroDetallesCalculados),5, RoundingMode.CEILING);             
                 getMapAjuste().put(TIPO_AJUSTE_IPS, agrearEpsPorRegistro);
             }else{
                 if (cmFactura.getValorAceptadoIPS() != null && cmFactura.getValorAceptadoIPS().compareTo(valorTotalAceptadoIPS) > 0) {
@@ -360,48 +360,37 @@ public class CargaMasivaConciliacionHilo extends Thread {
             } 
              
             if(!getMapAjuste().isEmpty()){
-                boolean noHayAjusteAceptadoIps = true;
+                //eps detalles eps mayor que sugerido
                 if (getMapAjuste().get(TIPO_AJUSTE_EPS) != null) {
                     ajuste = respuestaDetalle.getValorPagadoEps().subtract(getMapAjuste().get(TIPO_AJUSTE_EPS));
                     respuestaDetalle.setValorPagadoEps(ajuste);
                     valorAjuste = getMapAjuste().get(TIPO_AJUSTE_EPS);
                 }
-                if (getMapAjuste().get(TIPO_AJUSTE_IPS) != null) {
-                    ajuste = respuestaDetalle.getValorPagadoEps().add(getMapAjuste().get(TIPO_AJUSTE_IPS));
-                    respuestaDetalle.setValorPagadoEps(ajuste);
-                    valorAjuste = getMapAjuste().get(TIPO_AJUSTE_IPS);
-                    noHayAjusteAceptadoIps = false;
-                }
-                if (getMapAjuste().get(TIPO_AJUSTE_EPS_MENOR) != null && noHayAjusteAceptadoIps) {
+                //es mayor el ips de detalles que el sugerido y el eps sugerido es mayor o igual a sugerido
+                if ( getMapAjuste().get(TIPO_AJUSTE_EPS_MENOR) != null) {
                     ajuste = respuestaDetalle.getValorPagadoEps().add(getMapAjuste().get(TIPO_AJUSTE_EPS_MENOR));
                     respuestaDetalle.setValorPagadoEps(ajuste);
                     valorAjuste = getMapAjuste().get(TIPO_AJUSTE_EPS_MENOR);
-                }
-                
+                }      
             }  
         }
-        if( porcentajeAceptadoIPS != null ){
-            BigDecimal promedio = porcentajeAceptadoIPS.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
-            respuestaDetalle.setValorAceptadoIps( promedio.multiply(valorPendientePagoDetalle).setScale(4, RoundingMode.HALF_UP));
-      
+        if (porcentajeAceptadoIPS != null) {
+            BigDecimal promedio = porcentajeAceptadoIPS.divide(new BigDecimal(100), 4, RoundingMode.CEILING);
+            respuestaDetalle.setValorAceptadoIps(promedio.multiply(valorPendientePagoDetalle).setScale(4, RoundingMode.HALF_UP));
+
             if (!getMapAjuste().isEmpty()) {
-                boolean noHayAjusteAceptadoIps = true;
-                if (getMapAjuste().get(TIPO_AJUSTE_EPS) != null) {
-                    ajuste = respuestaDetalle.getValorAceptadoIps().add(getMapAjuste().get(TIPO_AJUSTE_EPS));
-                    respuestaDetalle.setValorAceptadoIps(ajuste);
-                    valorAjuste = getMapAjuste().get(TIPO_AJUSTE_EPS);
-                    noHayAjusteAceptadoIps = false;
-                }
-                if (getMapAjuste().get(TIPO_AJUSTE_IPS) != null) {
+                //la eps es sugerida es mayor que la detales
+                if (getMapAjuste().get(TIPO_AJUSTE_IPS) != null ) {
                     ajuste = respuestaDetalle.getValorAceptadoIps().subtract(getMapAjuste().get(TIPO_AJUSTE_IPS));
                     respuestaDetalle.setValorAceptadoIps(ajuste);
                     valorAjuste = getMapAjuste().get(TIPO_AJUSTE_IPS);
                 }
-                if (getMapAjuste().get(TIPO_AJUSTE_IPS_MENOR) != null && noHayAjusteAceptadoIps) {
-                    ajuste = respuestaDetalle.getValorAceptadoIps().add(getMapAjuste().get(TIPO_AJUSTE_IPS_MENOR));
+                
+                if (getMapAjuste().get(TIPO_AJUSTE_IPS_MENOR) != null) {
+                    ajuste = respuestaDetalle.getValorAceptadoIps().add(getMapAjuste().get(TIPO_AJUSTE_IPS_MENOR));    
                     respuestaDetalle.setValorAceptadoIps(ajuste);
                     valorAjuste = getMapAjuste().get(TIPO_AJUSTE_IPS_MENOR);
-                }
+                }             
             }
         }
         
