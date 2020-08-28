@@ -96,6 +96,11 @@ public class CargaMasivaConciliacionHilo extends Thread {
             String representanteEPS = bean.getCmConciliacion().getRepresentanteEps();
             String representanteIPS = bean.getCmConciliacion().getRepresentanteIps();
             
+            BigDecimal valorTotalEpsDeseadoConciliar = bean.getCmConciliacion().getValorPagadoEps()== null ?
+                                          new BigDecimal("0") : bean.getCmConciliacion().getValorPagadoEps();
+            BigDecimal valorTotalIpsDeseadoConciliar = bean.getCmConciliacion().getValorAceptadoIps()== null ? 
+                                          new BigDecimal("0") : bean.getCmConciliacion().getValorAceptadoIps();
+            
             for (CmFactura cmFactura : bean.getFacturasEncontradas()) {
 
                 if (cmFactura.getValorPendienteActual() != null
@@ -188,6 +193,29 @@ public class CargaMasivaConciliacionHilo extends Thread {
                         respuesta.setValorPendiente(valorPendienteTotalRespuestaDetalle);
                         respuesta.setValorPagadoEps(valorTotalPagadoEPS);
                         respuesta.setValorAceptadoIps(valorTotalAceptadoIPS);
+                        
+                        if( valorTotalPagadoEPS.compareTo(new BigDecimal("0.0")) > 0 && 
+                            valorTotalEpsDeseadoConciliar.compareTo(new BigDecimal("0.0")) > 0){
+                            if(valorTotalPagadoEPS.compareTo(valorTotalEpsDeseadoConciliar)> 0){
+                                BigDecimal diferencia = valorTotalPagadoEPS.subtract(valorTotalEpsDeseadoConciliar);
+                                BigDecimal diferenciaRedondeoImpar = new BigDecimal("0.0001");
+                                if(diferencia.compareTo(diferenciaRedondeoImpar) == 0){
+                                 respuesta.setValorPagadoEps(valorTotalPagadoEPS.subtract(diferenciaRedondeoImpar));
+                                }
+                            }
+                        }
+                        
+                        if( valorTotalAceptadoIPS.compareTo(new BigDecimal("0.0")) > 0 && 
+                            valorTotalIpsDeseadoConciliar.compareTo(new BigDecimal("0.0")) > 0){
+                            if(valorTotalAceptadoIPS.compareTo(valorTotalIpsDeseadoConciliar)> 0){
+                                BigDecimal diferencia = valorTotalAceptadoIPS.subtract(valorTotalIpsDeseadoConciliar);
+                                BigDecimal diferenciaRedondeoImpar = new BigDecimal("0.0001");
+                                if(diferencia.compareTo(diferenciaRedondeoImpar) == 0){
+                                 respuesta.setValorAceptadoIps(valorTotalAceptadoIPS.subtract(diferenciaRedondeoImpar));
+                                }
+                            }
+                        }
+                                              
                         getCmGlosaRespuestaRemoto().actualizar(respuesta);
                         //actualizo pendiente actual CMFACTURAS
                         actualizarValorPendienteActualFactura(cmFactura, respuesta, bean);
