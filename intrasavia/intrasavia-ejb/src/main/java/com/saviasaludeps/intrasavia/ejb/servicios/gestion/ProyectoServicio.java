@@ -395,13 +395,17 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
         try {
             String strQuery;
             strQuery = "SELECT p FROM GpProyectos p "
+                    + "LEFT JOIN GpAgrupadores a "
+                    + "LEFT JOIN GpTareas t "
                     + "WHERE p.empresasId.id = :empresa_id ";
             if (personaId != null) {
                 if (areaId == null) {
-                    strQuery += "AND p.personasId.id = :persona_id ";
+                    strQuery += "AND (p.personasId.id = :persona_id "
+                            + "OR t.personasId.id = :persona_tarea_id) ";
                 } else {
                     strQuery += "AND (p.areasId.id = :area_id ";
-                    strQuery += "OR p.personasId.id = :persona_id) ";
+                    strQuery += "OR p.personasId.id = :persona_id "
+                            + "OR t.personasId.id = :persona_tarea_id) ";
                 }
             }
             if (nombre != null) {
@@ -412,6 +416,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
             query.setParameter("empresa_id", empresaId);
             if (personaId != null) {
                 query.setParameter("persona_id", personaId);
+                query.setParameter("persona_tarea_id", personaId);
                 if (areaId != null) {
                     query.setParameter("area_id", areaId);
                 }
