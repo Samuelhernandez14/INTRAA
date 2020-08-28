@@ -394,9 +394,9 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
         List<Proyecto> listResult = new ArrayList();
         try {
             String strQuery;
-            strQuery = "SELECT p FROM GpProyectos p "
-                    + "LEFT JOIN GpAgrupadores a "
-                    + "LEFT JOIN GpTareas t "
+            strQuery = "SELECT DISTINCT p FROM GpProyectos p "
+                    + "LEFT JOIN GpAgrupadores a ON a.gpProyectosId = p "
+                    + "LEFT JOIN GpTareas t ON t.gpAgrupadoresId = a "
                     + "WHERE p.empresasId.id = :empresa_id ";
             if (personaId != null) {
                 if (areaId == null) {
@@ -409,7 +409,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                 }
             }
             if (nombre != null) {
-                strQuery += "AND p.nmbre LIKE '%:nombre%' ";
+                strQuery += "AND p.nombre LIKE '%:nombre%' ";
             }
             strQuery += "ORDER BY p.nombre ASC";
             Query query = getEntityManager().createQuery(strQuery);

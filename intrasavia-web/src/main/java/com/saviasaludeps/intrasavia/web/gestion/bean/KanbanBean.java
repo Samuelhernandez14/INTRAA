@@ -300,9 +300,11 @@ public class KanbanBean extends Url {
                 CommandButton btnEditar = new CommandButton();
                 btnEditar.setIcon("ui-icon-wrench");
                 btnEditar.setTitle("Gestionar");
-                //btnEditar.setRendered(isAccionAdicional2());                
-                btnEditar.setRendered(isAccionVer());
+             
+                btnEditar.setRendered(isAccionAdicional2());
                 btnEditar.setStyleClass("kanban_boton_ver");
+                
+                
                 MethodExpression methodExpressionEditar = fc
                         .getApplication()
                         .getExpressionFactory()
