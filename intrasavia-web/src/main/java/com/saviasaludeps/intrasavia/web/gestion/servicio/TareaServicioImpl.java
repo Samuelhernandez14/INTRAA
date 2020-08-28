@@ -605,7 +605,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             Actividad actividad = new Actividad();
             actividad.setFechaHora(new Date());
             actividad.setTarea(new Tarea(bean.getObjeto().getId()));
-            actividad.setPersona(new Persona(bean.getConexion().getUsuario().getId()));
+            actividad.setPersona(new Persona(bean.getConexion().getPersona().getId()));
             actividad.setTipo(Actividad.TIPO_ESTADO);
             actividad.setDescripcion("Primer estado: " + bean.getObjeto().getEstadoStr());
             bean.auditoriaGuardar(actividad);
@@ -614,7 +614,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             Actividad actividad = new Actividad();
             actividad.setFechaHora(new Date());
             actividad.setTarea(new Tarea(bean.getObjeto().getId()));
-            actividad.setPersona(new Persona(bean.getConexion().getUsuario().getId()));
+            actividad.setPersona(new Persona(bean.getConexion().getPersona().getId()));
             actividad.setTipo(Actividad.TIPO_ESTADO);
             actividad.setDescripcion("Nuevo estado: " + bean.getObjeto().getEstadoStr());
             bean.auditoriaGuardar(actividad);
