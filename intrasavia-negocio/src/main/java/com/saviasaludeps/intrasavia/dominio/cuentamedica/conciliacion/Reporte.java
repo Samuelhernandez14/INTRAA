@@ -108,7 +108,7 @@ public class Reporte implements Serializable{
 
     @Override
     public String toString() {
-        return "Reporte{" + "tipoReporte=" + tipoReporte +", nombreReporte=" + nombreReporte + '}';
+        return "Reporte{" + "tipoReporte=" + tipoReporte + ", nombreReporte=" + nombreReporte + ", reporteEps=" + reporteEps + ", fechaInicioRadicacion=" + fechaInicioRadicacion + ", fechaFinRadicacion=" + fechaFinRadicacion + ", nit=" + nit + ", ips=" + ips + '}';
     }
     
 }

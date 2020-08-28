@@ -590,7 +590,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             }
             //Regla sin asignación solo se permite al dueño del proyecto
             if (bean.getObjeto().getPersona() == null
-                    && bean.getObjeto().getProyecto().getPersona().getId() != bean.getConexion().getUsuario().getId()) {
+                    && bean.getObjeto().getProyecto().getPersona().getId() != bean.getConexion().getPersona().getId()) {
                 bean.addError("Solamente el responsable del proyecto puede crear tareas sin un asignado (Las tareas sin asignados son tareas compartidas para todo el equipo)");
                 return bean;
             }

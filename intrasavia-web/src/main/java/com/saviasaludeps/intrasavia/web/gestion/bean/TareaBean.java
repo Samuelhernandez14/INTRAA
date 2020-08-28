@@ -365,12 +365,12 @@ public class TareaBean extends Url {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_EDITAR);
         getTareaServicio().Accion(this);
-        if (getObjeto().getProyecto() != null) {
+        /*if (getObjeto().getProyecto() != null) {
             getObjeto().setProyecto(getHashProyectos().get(getObjeto().getProyecto().getId()));
         }
         if (getObjeto().getPersona() != null) {
             getObjeto().setPersona(getObjeto().getPersona());
-        }
+        }*/
         RequestContext.getCurrentInstance().reset("frmGestionar");
         RequestContext.getCurrentInstance().update("frmGestionar");
         RequestContext.getCurrentInstance().execute("PF('dialogoGestionar').show()");
