@@ -450,7 +450,11 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                     } catch (Exception e) {
                         obj.setNombre("- " + per.getNombre());
                     }
-                    listResult.add(obj);
+                    if (!listResult.contains(obj)) {
+                        listResult.add(obj);
+
+                    }
+
                 }
             }
 
