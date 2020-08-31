@@ -41,6 +41,7 @@ import javax.xml.bind.annotation.XmlRootElement;
     , @NamedQuery(name = "AsegInformes.findByRegistros", query = "SELECT a FROM AsegInformes a WHERE a.registros = :registros")
     , @NamedQuery(name = "AsegInformes.findByRuta", query = "SELECT a FROM AsegInformes a WHERE a.ruta = :ruta")
     , @NamedQuery(name = "AsegInformes.findByArchivo", query = "SELECT a FROM AsegInformes a WHERE a.archivo = :archivo")
+    , @NamedQuery(name = "AsegInformes.findByObservacion", query = "SELECT a FROM AsegInformes a WHERE a.observacion = :observacion")
     , @NamedQuery(name = "AsegInformes.findByUsuarioCrea", query = "SELECT a FROM AsegInformes a WHERE a.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "AsegInformes.findByTerminalCrea", query = "SELECT a FROM AsegInformes a WHERE a.terminalCrea = :terminalCrea")
     , @NamedQuery(name = "AsegInformes.findByFechaHoraCrea", query = "SELECT a FROM AsegInformes a WHERE a.fechaHoraCrea = :fechaHoraCrea")})
@@ -88,6 +89,9 @@ public class AsegInformes implements Serializable {
     @Size(max = 128)
     @Column(name = "archivo")
     private String archivo;
+    @Size(max = 2048)
+    @Column(name = "observacion")
+    private String observacion;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -202,6 +206,14 @@ public class AsegInformes implements Serializable {
 
     public void setArchivo(String archivo) {
         this.archivo = archivo;
+    }
+
+    public String getObservacion() {
+        return observacion;
+    }
+
+    public void setObservacion(String observacion) {
+        this.observacion = observacion;
     }
 
     public String getUsuarioCrea() {
