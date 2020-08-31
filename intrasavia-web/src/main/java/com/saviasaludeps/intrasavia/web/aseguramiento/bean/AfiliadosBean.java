@@ -1374,6 +1374,9 @@ public class AfiliadosBean extends Url {
             case 5:
                 equivalente = "Finalizada";
                 break;
+            case 6:
+                equivalente = "Aprobado con Prórroga";
+                break;
             default:
                 equivalente = "";
                 break;
