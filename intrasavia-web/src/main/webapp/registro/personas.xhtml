@@ -381,10 +381,10 @@
                                 </p:inputText>
                             </p:column>
                             <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Perfil" for="perfil"/>
+                                <p:outputLabel value="Roles" for="roles"/>
                             </p:column>
                             <p:column>
-                                <p:selectCheckboxMenu id="roles" value="#{usuarioBean.seleccionRoles}" label="Roles" multiple="true"
+                                <p:selectCheckboxMenu id="roles" value="#{personaBean.seleccionRoles}" label="Roles" multiple="true"
                                                       filter="true" filterMatchMode="startsWith" panelStyle="width:250px" converter="javax.faces.Integer">
                                     <f:selectItems value="#{personaBean.listaRoles}" var="rol" itemValue="#{rol.id}"  itemLabel="#{rol.nombre}" itemDescription="#{rol.descripcion}"   />
                                 </p:selectCheckboxMenu>
