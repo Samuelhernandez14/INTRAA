@@ -39,6 +39,13 @@ public class Agrupador extends Auditoria implements Serializable{
         this.proyecto = new Proyecto(idProyecto);
     }
 
+    public Agrupador(Integer id, String nombre, String descripcion, Proyecto proyecto) {
+        this.id = id;
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.proyecto = proyecto;
+    }
+
     public Integer getId() {
         return id;
     }

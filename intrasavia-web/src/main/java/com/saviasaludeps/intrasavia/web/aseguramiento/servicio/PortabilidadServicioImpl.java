@@ -163,6 +163,9 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
     private void editar(PortabilidadBean bean) {
         try {
             bean.setObjeto(getPortabilidadRemoto().consultar(bean.getObjeto().getId()));
+            Date fecha = bean.getObjeto().getFechaSolicitudProrroga() == null ? new Date()
+                                    : bean.getObjeto().getFechaSolicitudProrroga();
+             bean.getObjeto().setFechaSolicitudProrroga(fecha);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -200,6 +203,24 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
                     bean.getObjeto().getAsegAfiliado().setPortabilidadPrestadorSede(new CntPrestadorSede(bean.getObjeto().getCntPrestadorSede().getId()));
                     bean.getObjeto().getAsegAfiliado().setModeloLiquidacion("1");
                     getAfiliadoRemoto().actualizarAfiliadoPortabilidad(bean.getObjeto().getAsegAfiliado());
+                    break;
+                case AsegPortabilidad.ESTADO_PRORROGA:
+                    AsegAfiliado asegAfiliados = bean.getObjeto().getAsegAfiliado();
+                    if (asegAfiliados == null) {
+                        throw new Exception("No se encontro ningún afiliado");
+                    } else {
+                        if (asegAfiliados.getId() != null && asegAfiliados.getMaeEstadoAfiliacion() != PortabilidadBean.IDENTIFICADOR_ESTADO_ACTIVO_AFILIACION) {
+                            throw new Exception("El afiliado con número de documento " + asegAfiliados.getNumeroDocumento() + ", no se encuentra en estado activo");
+                        }
+                        List<AsegPortabilidad> listPortabilidad = getPortabilidadRemoto().consultarPorAfiliado(asegAfiliados.getId());
+                        if (!listPortabilidad.isEmpty()) {
+                            for (AsegPortabilidad asegPortabilidad : listPortabilidad) {
+                                if (asegPortabilidad.getEstadoPortabilidad() == AsegPortabilidad.ESTADO_APROBADA) {
+                                    throw new Exception("El Afiliado con número de documento " + asegAfiliados.getNumeroDocumento() + ", tiene una portabilidad en estado aprobada; si desea generar una nueva portabilidad deberá cancelar la actual.");
+                                }
+                            }
+                        }
+                    }
                     break;
             }
             bean.addMensaje("Se actualizó un registro de manera exitosa");

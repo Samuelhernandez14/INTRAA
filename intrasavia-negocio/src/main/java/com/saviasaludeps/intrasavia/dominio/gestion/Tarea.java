@@ -13,11 +13,16 @@ public class Tarea extends Auditoria {
     public static final int TIPO_TAREA = 2;
     public static final int TIPO_HITO = 3;
 
-    public static final int RECURRENCIA_UNICA = 0;
-    public static final int RECURRENCIA_DIARIO = 1;
-    public static final int RECURRENCIA_SEMANAL = 2;
-    public static final int RECURRENCIA_MENSUAL = 3;
-    public static final int RECURRENCIA_ANUAL = 4;
+    public static final int RECURRENCIA_NO_RECURRENTE = 0;
+    public static final int RECURRENCIA_UNICO = 1;
+    public static final int RECURRENCIA_DIARIO = 2;
+    public static final int RECURRENCIA_SEMANAL = 3;
+    public static final int RECURRENCIA_QUINCENAL = 4;
+    public static final int RECURRENCIA_MENSUAL = 5;
+    public static final int RECURRENCIA_BIMENSUAL = 6;
+    public static final int RECURRENCIA_TRIMESTRAL = 7;
+    public static final int RECURRENCIA_SEMESTRAL = 8;
+    public static final int RECURRENCIA_ANUAL = 9;
 
     public static final int ESTADO_PENDIENTE = 0;
     public static final int ESTADO_EN_PROCESO = 1;
@@ -151,14 +156,24 @@ public class Tarea extends Auditoria {
 
     public String getRecurrenciaStr() {
         switch (recurrencia) {
-            case RECURRENCIA_UNICA:
+            case RECURRENCIA_NO_RECURRENTE:
+                return "No Recurrente";
+            case RECURRENCIA_UNICO:
                 return "Unica";
             case RECURRENCIA_DIARIO:
-                return "Diario";
+                return "Diaria";
             case RECURRENCIA_SEMANAL:
                 return "Semanal";
+            case RECURRENCIA_QUINCENAL:
+                return "Quincenal";
             case RECURRENCIA_MENSUAL:
                 return "Mensual";
+            case RECURRENCIA_BIMENSUAL:
+                return "Bimensual";
+            case RECURRENCIA_TRIMESTRAL:
+                return "Trimestral";
+            case RECURRENCIA_SEMESTRAL:
+                return "Semestral";
             case RECURRENCIA_ANUAL:
                 return "Anual";
             default:

@@ -436,7 +436,7 @@
                         </p:panel>
 
                         <p:panel id="pAdjunto" header="Adjuntos" style="margin-bottom:10px;">
-                            <p:dataTable  id="tablaAdjuntos" var="adjunto" value="#{gsSolicitudBean.objeto.listaGsAdjuntos}" widgetVar="tablaWidgetAdjuntos" scrollable="true" emptyMessage="No se encontraron regsitros">                                                           
+                            <p:dataTable  id="tablaAdjuntos" var="adjunto" value="#{gsSolicitudBean.objeto.listaGsAdjuntos}" widgetVar="tablaWidgetAdjuntos" scrollable="true" emptyMessage="No se encontraron registros">                                                           
                                 <p:column headerText="Tipo">
                                     <h:outputText value="#{adjunto.tipoStr}" />
                                 </p:column>
@@ -455,7 +455,7 @@
                         </p:panel>
 
                         <p:panel id="pGestion" header="Gestiones" style="margin-bottom:10px;">
-                            <p:dataTable id="tablaGestiones" var="gestion" value="#{gsSolicitudBean.objeto.listaGsGestiones}" widgetVar="tablaWidgetGestiones" scrollable="true" emptyMessage="No se encontraron regsitros">
+                            <p:dataTable id="tablaGestiones" var="gestion" value="#{gsSolicitudBean.objeto.listaGsGestiones}" widgetVar="tablaWidgetGestiones" scrollable="true" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Estado">
                                     <h:outputText value="#{gestion.estadoStr}"/>
                                 </p:column>
@@ -724,7 +724,7 @@
                         </p:panel>
 
                         <p:panel id="pAdjunto" header="Adjuntos" style="margin-bottom:10px;">
-                            <p:dataTable  id="tablaAdjuntos" var="adjunto" value="#{gsSolicitudBean.objeto.listaGsAdjuntos}" widgetVar="tablaWidgetAdjuntos" scrollable="true" emptyMessage="No se encontraron regsitros">                                                           
+                            <p:dataTable  id="tablaAdjuntos" var="adjunto" value="#{gsSolicitudBean.objeto.listaGsAdjuntos}" widgetVar="tablaWidgetAdjuntos" scrollable="true" emptyMessage="No se encontraron registros">                                                           
                                 <p:column headerText="Tipo">
                                     <h:outputText value="#{adjunto.tipoStr}" />
                                 </p:column>
@@ -752,7 +752,7 @@
                                     <p:commandButton rendered="#{gsSolicitudBean.accionAdicional2}" title="Crear Gestión" actionListener="#{gsSolicitudBean.crearGestion()}" icon="ui-icon-document"/>
                                 </f:facet>
                             </p:toolbar>
-                            <p:dataTable id="tablaGestiones" var="gestion" value="#{gsSolicitudBean.objeto.listaGsGestiones}" widgetVar="tablaWidgetGestiones" scrollable="true" emptyMessage="No se encontraron regsitros">
+                            <p:dataTable id="tablaGestiones" var="gestion" value="#{gsSolicitudBean.objeto.listaGsGestiones}" widgetVar="tablaWidgetGestiones" scrollable="true" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Estado">
                                     <h:outputText value="#{gestion.estadoStr}"/>
                                 </p:column>

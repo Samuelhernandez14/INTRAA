@@ -452,7 +452,23 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
             }
             obj.setPersona(persona);
         }
-
+        if (per.getGpAgrupadoresId() != null) {
+            Proyecto proyecto = null;
+            if (per.getGpAgrupadoresId().getGpProyectosId() != null) {
+                proyecto = new Proyecto(
+                        per.getGpAgrupadoresId().getGpProyectosId().getId(),
+                        per.getGpAgrupadoresId().getGpProyectosId().getNombre(),
+                        per.getGpAgrupadoresId().getGpProyectosId().getDescripcion()
+                );
+            }
+            Agrupador agrupador = new Agrupador(
+                    per.getGpAgrupadoresId().getId(),
+                    per.getGpAgrupadoresId().getNombre(),
+                    per.getGpAgrupadoresId().getDescripcion(),
+                    proyecto
+            );
+            obj.setAgrupador(agrupador);
+        }
         obj.setRecurrencia(per.getRecurrencia());
         obj.setNombre(per.getNombre());
         obj.setDescripcion(per.getDescripcion());
@@ -648,7 +664,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                     .setParameter("proyecto_id", idProyecto)
                     .getResultList();
             for (GpTareas perTareas : list) {
-                if (perTareas.getRecurrencia() == Tarea.RECURRENCIA_UNICA) {
+                if (perTareas.getRecurrencia() == Tarea.RECURRENCIA_NO_RECURRENTE) {
                     if (perTareas.getEstado() == Tarea.ESTADO_EN_PROCESO
                             || perTareas.getEstado() == Tarea.ESTADO_PENDIENTE
                             || perTareas.getEstado() == Tarea.ESTADO_SUSPENDIDO) {

@@ -22,6 +22,7 @@ import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
+import javax.persistence.Query;
 
 /**
  *
@@ -41,11 +42,14 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
-                        case "nombre":
-                            strQuery += "AND a.nombre LIKE '" + (String) e.getValue() + "%' ";
+                        case "area.id":
+                            strQuery += "AND a.areasId.id = " + e.getValue() + " ";
                             break;
                         case "maeTipoArea":
                             strQuery += "AND a.maeTipoArea = " + (String) e.getValue() + " ";
+                            break;
+                        case "nombre":
+                            strQuery += "AND a.nombre LIKE '" + (String) e.getValue() + "%' ";
                             break;
                     }
                 }
@@ -72,11 +76,14 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
-                        case "nombre":
-                            strQuery += "AND a.nombre LIKE '" + (String) e.getValue() + "%' ";
+                        case "area.id":
+                            strQuery += "AND a.areasId.id = " + e.getValue() + " ";
                             break;
                         case "maeTipoArea":
                             strQuery += "AND a.maeTipoArea = " + (String) e.getValue() + " ";
+                            break;
+                        case "nombre":
+                            strQuery += "AND a.nombre LIKE '" + (String) e.getValue() + "%' ";
                             break;
                     }
                 }
@@ -140,7 +147,43 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
     @Override
     public void actualizar(Area obj) throws Exception {
         try {
-            getEntityManager().merge(castNegocioEntidad(obj));
+            String hql = "UPDATE Areas SET "
+                    + "empresasId.id = :empresasId, "
+                    + "maeTipoArea = :maeTipoArea, "
+                    + "nombre = :nombre, "
+                    + "descripcion = :descripcion, ";
+            if (obj.getPersona() != null) {
+                hql += "personasId.id = :personasId, ";
+            }
+            if (obj.getArea() != null) {
+                hql += "areasId.id = :areasId, ";
+            }
+            hql += " usuarioCrea = :usuarioCrea, "
+                    + "terminalCrea = :terminalCrea, "
+                    + "fechaHoraCrea = :fechaHoraCrea, "
+                    + "usuarioModifica = :usuarioModifica, "
+                    + "terminalModifica = :terminalModifica, "
+                    + "fechaHoraModifica = :fechaHoraModifica "
+                    + "WHERE id = :id";
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("empresasId", obj.getEmpresa().getId());
+            query.setParameter("maeTipoArea", obj.getMaeTipoArea());
+            query.setParameter("nombre", obj.getNombre());
+            query.setParameter("descripcion", obj.getDescripcion());
+            if (obj.getPersona() != null) {
+                query.setParameter("personasId", obj.getPersona().getId());
+            }
+            if (obj.getArea() != null) {
+                query.setParameter("areasId", obj.getArea().getId());
+            }
+            query.setParameter("usuarioCrea", obj.getUsuarioCrea());
+            query.setParameter("terminalCrea", obj.getTerminalCrea());
+            query.setParameter("fechaHoraCrea", obj.getFechaHoraCrea());
+            query.setParameter("usuarioModifica", obj.getUsuarioModifica());
+            query.setParameter("terminalModifica", obj.getTerminalModifica());
+            query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());
+            query.setParameter("id", obj.getId());
+            query.executeUpdate();
         } catch (NoResultException e) {
 
         } catch (Exception e) {

@@ -26,12 +26,12 @@ public class PerfilConverterPersona implements Converter {
             try {
                 Map<String, Object> viewMap = FacesContext.getCurrentInstance().getViewRoot().getViewMap();
                 PersonaBean service = (PersonaBean) viewMap.get("personaBean");
-                for (Perfil objRec : service.getListaPerfiles()) {
-                    if (Integer.parseInt(value) == objRec.getId()) {
-                        obj = objRec;
-                        break;
-                    }
-                }
+//                for (Perfil objRec : service.getListaPerfiles()) {
+//                    if (Integer.parseInt(value) == objRec.getId()) {
+//                        obj = objRec;
+//                        break;
+//                    }
+//                }
             } catch (NumberFormatException e) {
 //                throw new ConverterException(new FacesMessage(FacesMessage.SEVERITYERROR, "Error de Conversión", "Ubicación Inválida."));
             }

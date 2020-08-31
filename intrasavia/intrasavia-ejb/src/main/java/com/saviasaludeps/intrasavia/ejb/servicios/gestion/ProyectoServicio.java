@@ -286,8 +286,8 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                     + " descripcion = :descripcion,"
                     + " fechaInicio = :fechaInicio, "
                     + " fechaFin = :fechaFin, "
-                    + " fechaInicioReal =: fechaInicioReal, "
-                    + " fechaFinReal =:fechaFinReal,"
+                    + " fechaInicioReal = :fechaInicioReal, "
+                    + " fechaFinReal = :fechaFinReal,"
                     + " avance = :avance, "
                     + " costo = :costo,"
                     + " estado = :estado, ";
@@ -393,10 +393,8 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
     public List<Proyecto> consultarTodos(int empresaId, Integer areaId, Integer personaId, String nombre) throws Exception {
         List<Proyecto> listResult = new ArrayList();
         try {
-
             String strQuery = "SELECT p FROM GpProyectos p "
                     + "WHERE p.empresasId.id = :empresa_id ";
-
             if (personaId != null) {
                 if (areaId == null) {
                     strQuery += "AND p.personasId.id = :persona_id ";
@@ -405,7 +403,6 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                     strQuery += "OR p.personasId.id = :persona_id) ";
                 }
             }
-
             if (nombre != null) {
                 strQuery += "AND p.nombre LIKE '%:nombre%' ";
             }
@@ -438,7 +435,6 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                         + "LEFT JOIN a.gpProyectosId p "
                         + "WHERE p.personasId.id = :persona_tarea_id ";
                 query = getEntityManager().createQuery(strQuery);
-
                 if (personaId != null) {
                     query.setParameter("persona_tarea_id", personaId);
                 }
@@ -457,7 +453,6 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
 
                 }
             }
-
         } catch (NoResultException e) {
             listResult = new ArrayList();
         } catch (Exception e) {
@@ -546,7 +541,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
             Date fechaInicio = null;
             Date fechaFin = null;
             for (GpTareas perTareas : list) {
-                if (perTareas.getRecurrencia() == Tarea.RECURRENCIA_UNICA && perTareas.getEstado() != Tarea.ESTADO_CANCELADO) {
+                if (perTareas.getRecurrencia() == Tarea.RECURRENCIA_NO_RECURRENTE && perTareas.getEstado() != Tarea.ESTADO_CANCELADO) {
                     registros++;
                     avanceAcumulado += perTareas.getAvance();
                     if (perTareas.getFechaInicioReal() != null) {

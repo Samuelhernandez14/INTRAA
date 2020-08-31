@@ -25,7 +25,13 @@
                              rowsPerPageTemplate="5,10,30,50,100" 
                              emptyMessage="No se encontraron registros">
                     
-                    <p:column headerText="Área Padre">
+                    <p:column headerText="Área Padre" filterBy="#{obj.area.id}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{areaBean.listaAreasFiltro}" var="area" itemValue="#{area.id}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
                         <h:outputText value="#{obj.area.nombre}" />
                     </p:column>
                     <p:column headerText="Tipo Área" filterBy="#{obj.maeTipoArea}">
@@ -39,7 +45,7 @@
                     </p:column>
                     <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
                         <f:facet name="filter">
-                            <p:inputText label="Nombre" maxlength="16" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                            <p:inputText label="Nombre" maxlength="128" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.nombre}" />
                     </p:column>
@@ -153,7 +159,7 @@
                                 <p:outputLabel value="Nombre" for="nombre"/>
                             </p:column>
                             <p:column>
-                                <p:inputText id="nombre" label="Nombre" value="#{areaBean.objeto.nombre}" size="45" maxlength="45" required="true"/>
+                                <p:inputText id="nombre" label="Nombre" value="#{areaBean.objeto.nombre}" size="100" maxlength="128" required="true"/>
                             </p:column>
                         </p:row>
                         <p:row>                            
@@ -217,7 +223,7 @@
                                 <p:outputLabel value="Nombre" for="nombre"/>
                             </p:column>
                             <p:column>
-                                <p:inputText id="nombre" label="Nombre" value="#{areaBean.objeto.nombre}" size="45" maxlength="45" required="true"/>
+                                <p:inputText id="nombre" label="Nombre" value="#{areaBean.objeto.nombre}" size="100" maxlength="128" required="true"/>
                             </p:column>
                         </p:row>
                         <p:row>

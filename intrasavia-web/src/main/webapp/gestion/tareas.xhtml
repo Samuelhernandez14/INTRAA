@@ -282,7 +282,7 @@
                         </p:panel>
 
                         <p:panel id="pAdjuntos" header="Adjuntos" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{tareaBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron regsitros">
+                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{tareaBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{adjunto.nombre}"/>
                                 </p:column>
@@ -306,7 +306,7 @@
                         </p:panel>
 
                         <p:panel id="pActividades" header="Actividades" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaActividades" var="actividad" value="#{tareaBean.listaActividades}" widgetVar="tablaWidgetActividadesVer" scrollable="true" emptyMessage="No se encontraron regsitros">
+                            <p:dataTable id="tablaActividades" var="actividad" value="#{tareaBean.listaActividades}" widgetVar="tablaWidgetActividadesVer" scrollable="true" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Nombre" filterBy="#{actividad.persona.id}">
                                     <f:facet name="filter">
                                         <p:selectOneMenu onchange="PF('tablaWidgetActividadesVer').filter()" style="width: 85%;">
@@ -314,7 +314,7 @@
                                             <f:selectItems value="#{tareaBean.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
                                         </p:selectOneMenu>
                                     </f:facet>
-                                    <h:outputText value="#{actividad.persona.nombreCompleto}" title="#{actividad.persona.usuarioCrea}"/>
+                                    <h:outputText value="#{actividad.persona.nombreCompleto}" title="#{actividad.persona.nombreCompleto}"/>
                                 </p:column>
                                 <p:column headerText="Tipo" filterBy="#{actividad.tipo}">
                                     <f:facet name="filter">
@@ -504,7 +504,7 @@
                         </p:panel>
 
                         <p:panel id="pAdjuntos" header="Adjuntos" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{tareaBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron regsitros">
+                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{tareaBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{adjunto.nombre}"/>
                                 </p:column>
@@ -656,10 +656,15 @@
                                     </p:column>
                                     <p:column colspan="3">
                                         <p:selectOneRadio id="recurrencia" label="Recurrencia" value="#{tareaBean.objeto.recurrencia}" required="true">
-                                            <f:selectItem itemLabel="Diaria" itemValue="1" />
-                                            <f:selectItem itemLabel="Semanal" itemValue="2" />
-                                            <f:selectItem itemLabel="Mensual" itemValue="3" />
-                                            <f:selectItem itemLabel="Anual" itemValue="4" />
+                                            <f:selectItem itemLabel="Única" itemValue="1" />
+                                            <f:selectItem itemLabel="Diaria" itemValue="2" />
+                                            <f:selectItem itemLabel="Semanal" itemValue="3" />
+                                            <f:selectItem itemLabel="Quincenal" itemValue="4" />
+                                            <f:selectItem itemLabel="Mensual" itemValue="5" />
+                                            <f:selectItem itemLabel="Bimensual" itemValue="6" />
+                                            <f:selectItem itemLabel="Trimestral" itemValue="7" />
+                                            <f:selectItem itemLabel="Semestral" itemValue="8" />
+                                            <f:selectItem itemLabel="Anual" itemValue="9" />
                                         </p:selectOneRadio>
                                     </p:column>
                                 </p:row>
@@ -708,7 +713,7 @@
                         </p:panel>
 
                         <p:panel id="pAdjuntos" header="Adjuntos" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{tareaBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron regsitros">
+                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{tareaBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{adjunto.nombre}"/>
                                 </p:column>
@@ -919,7 +924,7 @@
                         </p:panel>
 
                         <p:panel id="pAdjuntos" header="Adjuntos" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{tareaBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron regsitros">
+                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{tareaBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{adjunto.nombre}"/>
                                 </p:column>
@@ -955,9 +960,9 @@
                         </p:panel>
 
                         <p:panel id="pActividades" header="Actividades" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaActividades" var="actividad" value="#{tareaBean.listaActividades}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron regsitros">
+                            <p:dataTable id="tablaActividades" var="actividad" value="#{tareaBean.listaActividades}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Nombre">
-                                    <h:outputText value="#{actividad.persona.nombreCompleto}" title="#{actividad.persona.usuarioCrea}"/>
+                                    <h:outputText value="#{actividad.persona.nombreCompleto}" title="#{actividad.persona.nombreCompleto}"/>
                                 </p:column>
                                 <p:column headerText="Tipo" filterBy="#{actividad.tipo}">
                                     <f:facet name="filter">
@@ -1165,7 +1170,7 @@
                         </p:panel>
 
                         <p:panel id="pAdjuntos" header="Adjuntos" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{tareaBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron regsitros">
+                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{tareaBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{adjunto.nombre}"/>
                                 </p:column>
@@ -1219,7 +1224,7 @@
                                             <f:selectItems value="#{tareaBean.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
                                         </p:selectOneMenu>
                                     </f:facet>
-                                    <h:outputText value="#{actividad.persona.nombreCompleto}" title="#{actividad.persona.usuarioCrea}"/>
+                                    <h:outputText value="#{actividad.persona.nombreCompleto}" title="#{actividad.persona.nombreCompleto}"/>
                                 </p:column>
                                 <p:column headerText="Tipo" filterBy="#{actividad.tipo}">
                                     <f:facet name="filter">

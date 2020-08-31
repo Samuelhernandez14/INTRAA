@@ -96,6 +96,10 @@
                         <h:outputText value="#{personaBean.getCargo(obj.maeCargo)}"/>
                     </p:column>
 
+                    <p:column headerText="Usuario">
+                        <h:outputText value="#{obj.usuario.usuario}" title="#{obj.usuario.nombre}"/>
+                    </p:column>
+
                     <p:column style="text-align: center;">
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
@@ -380,10 +384,10 @@
                                 <p:outputLabel value="Perfil" for="perfil"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="perfil" label="Perfil" value="#{personaBean.objeto.perfil}" style="width: 200px;" converter="perfilConverterPersona"  effect="fold" editable="false">
-                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                    <f:selectItems value="#{personaBean.listaPerfiles}" var="perf" itemValue="#{perf}" itemLabel="#{perf.nombre}" itemDescription="#{perf.descripcion}" />
-                                </p:selectOneMenu>
+                                <p:selectCheckboxMenu id="roles" value="#{usuarioBean.seleccionRoles}" label="Roles" multiple="true"
+                                                      filter="true" filterMatchMode="startsWith" panelStyle="width:250px" converter="javax.faces.Integer">
+                                    <f:selectItems value="#{personaBean.listaRoles}" var="rol" itemValue="#{rol.id}"  itemLabel="#{rol.nombre}" itemDescription="#{rol.descripcion}"   />
+                                </p:selectCheckboxMenu>
                             </p:column>
                         </p:row>
                         
